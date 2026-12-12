@@ -1,0 +1,105 @@
+import hashlib
+import io
+import threading
+from collections import OrderedDict
+
+from fastapi import APIRouter, Depends, Response
+from PIL import Image, ImageOps
+from starlette.concurrency import run_in_threadpool
+
+from core import AppError, current_user, db, now_iso, stable_id
+from storage import APP_NAME, get_object, put_object
+
+VARIANTS = {"thumb": (320, 320, 66), "card": (640, 640, 70), "large": (1600, 1600, 82)}
+EXT = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png"}
+
+
+def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict) -> dict:
+    """Blocking: hash, derive, upload. Returns the asset document."""
+    sha = hashlib.sha256(data).hexdigest()
+    asset_id = stable_id("asset", source_key, sha)
+    img = Image.open(io.BytesIO(data))
+    img.load()
+    img = ImageOps.exif_transpose(img)
+    w, h = img.size
+    base = f"{APP_NAME}/catalogue/{source}/{asset_id}"
+    orig = put_object(f"{base}/original.{EXT.get(mime, 'bin')}", data, mime)
+    variants = {"original": {"path": orig["path"], "w": w, "h": h, "bytes": len(data), "mime": mime}}
+    rgb = img.convert("RGB") if img.mode not in ("RGB", "RGBA") else img
+    for name, (mw, mh, q) in VARIANTS.items():
+        d = rgb.copy()
+        d.thumbnail((mw, mh), Image.LANCZOS)
+        buf = io.BytesIO()
+        d.save(buf, "WEBP", quality=q, method=4)
+        blob = buf.getvalue()
+        res = put_object(f"{base}/{name}.webp", blob, "image/webp")
+        variants[name] = {"path": res["path"], "w": d.size[0], "h": d.size[1], "bytes": len(blob), "mime": "image/webp"}
+    return {"id": asset_id, "source": source, "source_key": source_key, "sha256": sha, "mime": mime,
+            "width": w, "height": h, "variants": variants, "audience": "Private", "meta": meta,
+            "status": "stored", "created_at": now_iso()}
+
+
+class _LRU:
+    def __init__(self, cap_bytes):
+        self.cap, self.size, self.d, self.lock = cap_bytes, 0, OrderedDict(), threading.Lock()
+
+    def get(self, k):
+        with self.lock:
+            v = self.d.get(k)
+            if v:
+                self.d.move_to_end(k)
+            return v
+
+    def put(self, k, v):
+        with self.lock:
+            if k in self.d:
+                return
+            self.d[k] = v
+            self.size += len(v[0])
+            while self.size > self.cap:
+                _, old = self.d.popitem(last=False)
+                self.size -= len(old[0])
+
+
+cache = _LRU(160 * 1024 * 1024)
+router = APIRouter(prefix="/api/media", tags=["media"])
+
+
+public_router = APIRouter(prefix="/api/public/media", tags=["public calculator"])
+
+
+@public_router.get("/{asset_id}/{variant}", summary="Public-safe image: only audience Public with confirmed rights (Own photo / CC0 / Licensed)")
+async def public_media(asset_id: str, variant: str):
+    if variant not in ("thumb", "card", "large"):
+        raise AppError(404, "Image size not found")
+    if not await db.assets.find_one({"id": asset_id, "audience": "Public", "rights": {"$in": ["Own photo", "CC0", "Licensed"]}}, {"_id": 1}):
+        raise AppError(404, "Image not found")
+    data, mime = await _serve(asset_id, variant)
+    return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff"})
+
+
+@router.get("/{asset_id}/{variant}", summary="Private image derivative (session cookie required)")
+async def media(asset_id: str, variant: str, user=Depends(current_user)):
+    if variant not in ("thumb", "card", "large", "original"):
+        raise AppError(404, "Image size not found")
+    data, mime = await _serve(asset_id, variant)
+    return Response(content=data, media_type=mime,
+                    headers={"Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff"})
+
+
+async def _serve(asset_id, variant):
+    key = f"{asset_id}/{variant}"
+    hit = cache.get(key)
+    if not hit:
+        asset = await db.assets.find_one({"id": asset_id}, {"_id": 0, "variants": 1})
+        if not asset or variant not in asset["variants"]:
+            raise AppError(404, "Image not found")
+        v = asset["variants"][variant]
+        try:
+            data, _ = await run_in_threadpool(get_object, v["path"])
+        except Exception:
+            raise AppError(502, "The image store is not answering. Try again shortly")
+        hit = (data, v["mime"])
+        if variant != "original":
+            cache.put(key, hit)
+    return hit

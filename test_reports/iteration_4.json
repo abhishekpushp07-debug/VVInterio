@@ -1,0 +1,47 @@
+{
+  "summary": "Phase 3 VV Price Calculator tested end-to-end (backend + UI). New suite /app/backend/tests/test_vv_phase3_calculator.py: 16/16 pass, with totals worked out separately from GET /api/public/rates. JRN-86 matches exactly: U 10/8/8 + loft + 1 tall unit gives base run 22 and 2 corners; Minimal 1,86,000–2,49,000 · Modern 2,76,000–3,88,000 · Royal 4,02,000–5,30,000. Mumbai factor, contingency, GST and rounding to ₹1,000 all match. Wardrobe gives 71.68 / 16 sq ft; Acrylic→PU changes only Modern (×130/115); 12×14 paint = 442 sq ft. Living: ceiling 252, TV 56. Ceiling with prem-001 at 150 sq ft: line 17,250–26,250, total ₹17,000–₹26,000, Minimal picked. Full home: 3 BHK prefills 1,300; carpet and no-room errors work; per-room mix works. Save, share and PDF work; old share links keep their totals after a publish; revoke works; unknown token shows the 'not available' message. Enquiry phone check, 10-minute dedupe, masked phones and status changes work; Designer, Estimator, Publisher and Finance get 403. Rate book: consultant gets 403, low>high is rejected without publishing, publish works. Public photos and media only serve Public assets with confirmed rights (Private, Unknown and Showroom give 404). Regression: the 4 earlier suites pass 63/63 with -n 0. In the UI all requested flows passed at 1920 and at 390 (level-swipe works, no horizontal overflow, images object-fit cover). Library, design studio and Live Helper still load. Mark reviewed was run LAST and the banner is now gone everywhere.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/public/calc (and /api/public/estimates, staff estimates)", "issue": "A non-integer piece count (e.g. accessories {drawer:'x'}, or a loose/appliance/service count that is not a number) returns HTTP 500. pricing.pieces() calls int(n) with no validation (ValueError is in backend.err.log). It should return 400 with a field message."},
+      {"endpoint": "POST /api/public/calc full_home", "issue": "full_home_lines tags every 'sq ft'/'rft' line with scale. The kitchen 'Tall units' line (14 sq ft per unit, not scaled) is labelled 'scaled × 1.3' in the breakdown although qty stays 14. Only tag lines that were really scaled."},
+      {"endpoint": "POST /api/public/calc kitchen", "issue": "tall_units=2.7 is silently cut to 2 by int(). It should be rejected or rounded explicitly."},
+      {"endpoint": "GET /api/public/estimates/{token}/pdf", "issue": "Breakdown row names come from the first (Minimal) column. 'Countertop — Granite' shows for all three levels, but Modern is Quartz and Royal is Premium quartz/marble."},
+      {"endpoint": "PUT /api/rates", "issue": "There is no concurrency guard. Two publishes at the same time both compute version n+1, and the unique index on version makes one fail with a 500. Add expected_version / retry."},
+      {"endpoint": "POST /api/public/enquiries, /api/public/estimates, /api/public/estimates/{token}/send", "issue": "Unauthenticated endpoints have no rate limit, so they can be used to spam enquiries or outbox entries."},
+      {"endpoint": "POST /api/public/enquiries", "issue": "Dedupe is keyed on phone + estimate_id. The same person booking from two estimates within 10 minutes gets 2 enquiries (seed data already shows 'Test Asha' twice). Consider dedupe on phone alone within the window."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "EstimateDetail edit-estimate-btn", "issue": "Edit writes the revision inputs into localStorage vv-calc-staff-<flow>. Any calculation the staff member had in progress for that flow is silently overwritten.", "selector": "[data-testid='edit-estimate-btn']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Ceiling results / hub Full-home card", "issues": ["Ceiling Minimal column shows armchair/ottoman references (no Minimal ceiling CC0 refs), not ceilings. Full-home columns show only living-room refs and the hub card is a chair. The images are relevant to the brand but weak for the flow."]},
+      {"screen": "Living live summary", "issues": ["No quantities are shown (QLABEL has no TV/ceiling keys), so the summary card has a large empty area under the totals."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase3_calculator.py", "/app/test_reports/pytest/pytest_phase3.xml"],
+  "action_items": [
+    "Validate piece counts in pricing.pieces() (and tall_units) and return 400 instead of 500",
+    "Only set the 'scale' tag on full-home lines whose quantity was really scaled (tall units are not)",
+    "PDF breakdown: show the per-level item name (countertop material) or a neutral name",
+    "Add an optimistic version check to PUT /api/rates",
+    "Optional: rate-limit the public save/enquiry/send endpoints; consider dedupe on phone alone",
+    "Optional: remove leftover 'tscheck-*' approved Studio designs left by earlier test runs (8 approved items with a Public hero asset, not created by this run)"
+  ],
+  "critical_code_review_comments": [
+    "pricing.py pieces(): int(n or 0) on raw client input causes 500s",
+    "pricing.py full_home_lines line ~416: the scale tag is applied by unit, not by whether the line was scaled",
+    "routes_calc.publish_rates: race on the version number; the compute() sanity check only covers kitchen",
+    "routes_calc level_photos: the fallback refs for the ceiling flow mix in Living/Bedroom chair photos when a theme has no ceiling refs"
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase3_calculator.py"],
+  "success_rate": {"backend": "100% (16/16 new + 63/63 regression); 7 minor issues", "frontend": "~97% (all requested flows pass; minor design notes)"},
+  "seed_data_creation": "No seed data. Test records deleted by id: estimates (API EST-2026-000004..006, UI 000007, 000008), their TEST_ enquiries and the test outbox mails. Rate book versions were published on purpose: v5 (TEST_ bump), v6 (revert, same data as v4), v7 (UI publish with no change, same data as v4). Current version is 7 and its rates equal the starter values. rate_meta.reviewed is now true (mark-reviewed was run last, as asked). The EST counter has moved on to 8.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: REACT_APP_BACKEND_URL=<url> pytest backend/tests/test_vv_phase3_calculator.py -n 0. The test publishes a rate bump and then reverts it, so each run adds 2 rate-book versions. The starter banner is gone because review was marked; test_rate_publish accepts reviewed=true. Selector notes: Segmented testids are slugified (level-mode-per-room, units-m, level-swipe-royal). The shared estimate page uses shared-pdf-btn, not download-pdf-btn. Estimates rows navigate via the <a> inside estimate-row-<ref>.",
+  "rca of the issue": "500 on non-numeric piece counts: pricing.pieces() line ~201 runs `int(n or 0)` on client JSON with no try/except, so the ValueError is not turned into an AppError. Reproduce: POST /api/public/calc {flow:'wardrobe', inputs:{width:8, accessories:{drawer:'x'}}}. Fix: wrap it with num(...)/err() like the other fields."
+}

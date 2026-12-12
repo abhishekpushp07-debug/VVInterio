@@ -1,0 +1,32 @@
+{
+  "iteration": 3,
+  "passed": 15,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [
+    {"severity": "minor", "type": "bug", "title": "Full-home per-room mode: quantities.rooms[].level reports the wrong level for every room",
+     "evidence": "POST /api/public/calc full_home {bhk:'3',carpet:1300,level_mode:'per_room',room_levels:{living:'royal'},level:'modern'} -> 200; mix.lines are priced correctly (Living=royal, all others=modern; mix total 14,91,000-20,41,000), but quantities.rooms lists level:'royal' for all 10 rooms. The UI mix card uses mix.lines so it shows the right labels; any consumer of quantities.rooms (e.g. PDF/shared inputs) would show the wrong level."}
+  ],
+  "action_items": [
+    {"type": "note", "detail": "The briefing said rate book v7; it was v9 at start. JRN-107 test published a +20000 bump and then restored the original data (now v11, same data as before). Earlier builder ran revert versions, so the version number keeps going up."},
+    {"type": "note", "detail": "Full-home result shows the debounced earlier result for about 1s after 'See my estimate' before the per-room mix updates. The final value is correct. This is a small polish item."},
+    {"type": "note", "detail": "JRN-121 (mark reviewed) was skipped as instructed. The rate book low>high and Consultant-403 checks are covered by the backend only; the browser check covers staff save, enquiries and revisions."}
+  ],
+  "checks": [
+    {"criterion": "JRN-81..92 Kitchen", "name": "test_tscheck_calc_flows.py::test_kitchen_l_and_u", "lane": "backend", "status": "passed", "evidence": "L 10x8 base 16, minimal 1,03,000-1,38,000; U modern 2,76,000-3,88,000; island 28; 45ft -> 400 'Enter a wall length between 3 and 30 ft'"},
+    {"criterion": "JRN-81..92 Kitchen", "name": "kitchen-flow-public", "lane": "browser", "status": "passed", "evidence": "390px, no sign-in; L diagram A/B labels; base run 16; wall error; metres keep totals; U loft+tall gives 1,86k-2,49k / 2,76k-3,88k / 4,02k-5,30k; Mumbai+GST+10% matches before-factors x1.15x1.1x1.18 rounded to ₹1,000; chimney moves Appliances to included; edit keeps wall 10 + city"},
+    {"criterion": "JRN-93..99 Wardrobe/Living/Ceiling", "name": "test_tscheck_calc_flows.py::test_wardrobe_living_ceiling", "lane": "backend", "status": "passed", "evidence": "71.68/16 sq ft; width 25 -> 400; ceiling 252, tv 56, loose included; prem-001 150 sq ft -> 17,000-26,000"},
+    {"criterion": "JRN-93..96 Wardrobe/bedroom", "name": "wardrobe-bedroom-flow", "lane": "browser", "status": "passed", "evidence": "breakdown shutter 71.68 sq ft, loft 16 sq ft at 70% (1,260-1,680/sq ft), paint 442; width error; Acrylic->PU changes only Modern (1,60,000-2,15,000 -> 1,79,000-2,41,000)"},
+    {"criterion": "JRN-97..99 Living & ceiling", "name": "living-ceiling-flow", "lane": "browser", "status": "passed", "evidence": "ceiling 252 sq ft, TV 56 sq ft, sofa line + Loose furniture included; Classic Perimeter Cove option ₹115-₹175/sq ft; 150 sq ft -> Minimal ₹17,000-₹26,000, picked"},
+    {"criterion": "JRN-100..103 Full home", "name": "test_tscheck_calc_flows.py::test_full_home", "lane": "backend", "status": "passed", "evidence": "3 BHK 1300; carpet 120 -> 400 message; all rooms off -> 400 'Pick at least one room'"},
+    {"criterion": "JRN-100..103 Full home", "name": "full-home-flow", "lane": "browser", "status": "passed", "evidence": "prefill 1300 + 3 bedroom toggles on; carpet error; all off -> rooms-error + Next disabled; living=Royal mix-total ₹14,91,000-₹20,41,000 = API mix"},
+    {"criterion": "JRN-104..109 Exposure", "name": "test_tscheck_calc_flows.py::test_exposure_no_internal_fields", "lane": "backend", "status": "passed", "evidence": "2-3 photos per level, labels only VV catalogue design/Illustrative reference, no storage_path/created_by/rights"},
+    {"criterion": "JRN-104..109 Save/share/PDF", "name": "test_tscheck_pdf_ratefreeze.py", "lane": "backend", "status": "passed", "evidence": "PDF A4 595x842 with Minimal/Modern/Royal/Not included/ref/'not a quotation'; estimator publish +20000 -> 200, saved share totals unchanged; restored original data"},
+    {"criterion": "JRN-104..109 Results/save/share", "name": "results-save-share-pdf", "lane": "browser", "status": "passed", "evidence": "2-3 labelled photos per level; EST-2026-000016 saved; share link in a fresh context shows the same totals; PDF %PDF; unknown token -> 'This estimate link is not available'"},
+    {"criterion": "JRN-110..120 Enquiry/staff/rate book", "name": "test_tscheck_estimates_enquiry.py", "lane": "backend", "status": "passed", "evidence": "invalid phone 400; thank-you exact; duplicate=true one row; masked + IST; designer 403; staff revisions 2; consultant PUT /rates 403; low>high 400 'Low rate must not exceed high rate', version unchanged; send -> outbox"},
+    {"criterion": "JRN-110..113 Enquiry + outbox", "name": "enquiry-send-outbox", "lane": "browser", "status": "passed", "evidence": "form error 'Enter a valid 10-digit mobile number'; exact thank-you; send -> 'Estimate queued'; email in /api/outbox; exactly 1 enquiry row"},
+    {"criterion": "JRN-114..120 Staff mode", "name": "staff-estimate-enquiry-ratebook", "lane": "browser", "status": "passed", "evidence": "consultant saves EST-2026-000023 linked to enquiry; enquiries row '•••••• 2734 ... 21:42 IST'; edit width 10 -> revisions 1 and 2 shown"},
+    {"criterion": "Regression smoke Phases 1-2", "name": "regression (signin-owner-welcome, library-browse-search-detail, live-helper-cards-history, studio-name-required)", "lane": "browser", "status": "passed", "evidence": "all 4 persisted checks re-ran and passed"},
+    {"criterion": "Regression smoke Phases 1-2", "name": "e1_tests full suite", "lane": "backend", "status": "passed", "evidence": "37 passed (phase 1-2 suites + new phase 3 files)"}
+  ]
+}

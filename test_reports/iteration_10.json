@@ -1,0 +1,40 @@
+{
+  "summary": "Cycle 5 iteration-10 retest of the iteration-9 fixes plus a light regression. Backend: 27/27 pass (new test_vv_phase5_iter10.py with 10 tests, test_vv_phase5.py, and test_vv_phase5_iter9.py, which already used /api/public/tv/*). The test_vv_phase1 unauth sweep passes. UI (1920 desktop for tablet + a separate TV browser context, and 390 mobile) checks that pass: TV re-pair without a reload, done 3 times (end-tv-btn takes the TV back to tv-pairing with all 6 boxes empty, and a new code reaches tv-screen); 'Welcome, Kapoor family' and 'Flat A-502' read with spaces on both tablet and TV; End meeting shows the summary and the TV goes back to pairing; reopening /present/<sid> redirects to /families/<id> with no spinner; the TV code card sits bottom-left (x=24, y=865) with no overlap of the decisions panel (x=1277); the archived toggle works; Source and Language edits save and persist after reload; the timeline reads 'Archived', 'Restored' and 'Bedroom 02: Later'; Films shows '1 play'; at 390 px the Present header is a 28px-radius rounded rect with no horizontal overflow. One small deviation: the ended-session toast fires twice in dev.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/families/{id} (Save brief)", "issue": "The timeline logs every field the brief form sends, changed or not. Changing only Source logged 'Updated budget band, move-in month, brief, source'. Compare against the stored values and log only the fields that changed."},
+      {"endpoint": "GET /api/families?archived=true", "issue": "The status chip counts are always taken from active families (archived:false), so the archived view shows counts that don't match its rows."},
+      {"endpoint": "POST /api/present/{sid}/tv", "issue": "Still hands out a TV code for an ended session. The claim then succeeds and the state call returns 410 right away. It should return 409 'This meeting has ended'."},
+      {"endpoint": "GET /api/families", "issue": "The list is open to all staff, including Publisher and Estimator (phones are masked), but the profile now returns 403 for them. Rows link to a page they can't open. Either gate the list with `front` or hide the Families nav for those roles."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Present.jsx ended-session redirect", "issue": "Two 'This meeting has ended' toasts show (stacked). React.StrictMode in index.js runs the effect twice in dev. Fix: toast.message('This meeting has ended', { id: 'meeting-ended' }) so the toasts dedupe.", "selector": "[data-sonner-toast]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Present mode", "issues": ["The bottom-left TV code card (w-80) covers the bottom-left corner of the welcome film/stage at 1920x1080. At 390 px it covers room cards; it can be closed, but making it compact or a bottom sheet on small screens would help."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase5_iter10.py", "/app/backend/tests/test_vv_phase5.py", "/app/backend/tests/test_vv_phase5_iter9.py", "/app/test_reports/pytest/pytest_iter10.xml"],
+  "action_items": [
+    "Dedupe the ended-meeting toast with a toast id",
+    "Make POST /present/{sid}/tv return 409 for an ended session",
+    "Log only fields that changed on the family PATCH (Save brief)",
+    "Decide on Families list access for Publisher/Estimator to match the profile 403",
+    "Optional: compute status counts for the archived view; make the TV code card compact on small screens"
+  ],
+  "critical_code_review_comments": [
+    "families.py tv_code() calls session(sid) but doesn't check ended_at",
+    "patch_family builds 'said' from every non-None field instead of comparing with the stored family",
+    "families() status counts are hardcoded to archived:False"
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase5_iter10.py"],
+  "success_rate": {"backend": "100% (27/27 + unauth sweep)", "frontend": "95% (all requested fixes verified; the duplicate toast in dev is the only deviation)"},
+  "seed_data_creation": "Created and then deleted by id: the TEST Kapoor family (788c5356e864, FS-2026-00015, flat A-502) with its 2 present sessions and 5 tv_links, and a TEST film 142078953565 (dQw4w9WgXcQ). The seeded Anita Kapoor family (c2e14e50a00b) was not touched. Note: the family ref counter advanced to 00015.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && export REACT_APP_BACKEND_URL=$(grep REACT_APP_BACKEND_URL ../frontend/.env | cut -d= -f2) && cd tests && pytest test_vv_phase5_iter10.py test_vv_phase5.py test_vv_phase5_iter9.py -n 0. For UI tests, create a 'TEST Kapoor' family via the API on unit 3250fb62adaa so the heading reads 'Welcome, Kapoor family' without touching seed data. For the TV, use a second browser context (page.context.browser.new_context()), click tv-code-input-0 and type the code."
+}

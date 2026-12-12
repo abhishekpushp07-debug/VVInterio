@@ -1,0 +1,39 @@
+{
+  "iteration": 7,
+  "phase": "5",
+  "passed": 9,
+  "failed": 2,
+  "checks": [
+    {"criterion": "JRN-185..194 Family arrival", "name": "test_tscheck_p5_families.py::test_family_create_validate_dup_rooms_search_archive", "lane": "backend", "status": "passed", "evidence": "POST /families mobile 12345 -> 400 'Enter a valid 10-digit mobile number'; valid -> 200 ref FS-2026-…, flat C-1102 3 BHK 1450 sqft; same mobile -> 409 '…Open existing family'; PATCH rooms deferred/retained ok; GET /families?q=<last4> hit with masked phone, status New; 2nd flat B-502 -> 2 flats; archived row only appears with archived=true"},
+    {"criterion": "JRN-185..194 Family arrival", "name": "p5-family-arrival", "lane": "browser", "status": "passed", "evidence": "Consultant UI: invalid-mobile message, Green Meadows→C→1102 picker, profile FS-2026-…, member Aarav mapped to bedroom, Balcony Later, Living retained Sofa, budget saved, timeline shows IST + actor; duplicate mobile shows 'Open existing family'; list search by last 4 and name finds the row, which shows no full mobile"},
+    {"criterion": "JRN-195..197, 203..209 Present mode / JRN-198..202, 206 Showroom TV", "name": "test_tscheck_p5_families.py::test_present_tv_flow_and_privacy", "lane": "backend", "status": "passed", "evidence": "POST /present/{sid}/tv -> 6-digit code; wrong code claim -> 404 'This code has expired — ask your designer for a new one'; second claim of the same code -> 404 (single use); GET /public/tv/state contains no brief, budget band or phone; after end -> 410; restarting resumes at chapter 'flat'; timeline has 'Meeting ended'"},
+    {"criterion": "JRN-196 Welcome family name (TV/Present)", "name": "test_tscheck_p5_families.py::test_tv_family_name_not_doubled", "lane": "backend", "status": "failed", "evidence": "Created family with name 'Tscheck<sfx> family' (JRN-185 enters 'Mehta family'). GET /public/tv/state -> family='family family'. The DB stores name 'Tscheck… family family'."},
+    {"criterion": "JRN-195..209 Present mode + TV", "name": "p5-present-tv", "lane": "browser", "status": "failed", "evidence": "Passed: full-screen present-mode, 'Coming next' on InDesign, no ₹ shown, Show on TV code, /tv wrong-code message, pairing, TV followed 4 chapter changes within 1.5s, TV DOM has no budget band/brief/phone, Show prices shows 'GST extra' note and hides it when toggled off, End TV session sends TV back to pairing, reopening resumes at Your flat, End meeting summary appears and the timeline shows 'Meeting ended'. Failed: Welcome text is 'Green Meadows · C-1102' with no '· 3 BHK Type C'; Your flat chapter shows no retained Sofa (tv_state/Stage rooms carry only name/L/W/scope)."},
+    {"criterion": "JRN-210..216 Films", "name": "test_tscheck_p5_films.py::test_films_links_play_roles", "lane": "backend", "status": "passed", "evidence": "watch/youtu.be/shorts links -> 200 each with title, thumbnail and a youtube-nocookie embed; vimeo -> 400; bad id -> 400 'can't be played here'; 2 plays -> +2; consultant POST /films 403, PATCH archive 403; youtube/status configured=false with the 'needs the owner's Google login setup' message. Own films archived afterwards"},
+    {"criterion": "JRN-210..216 Films", "name": "p5-films", "lane": "browser", "status": "passed", "evidence": "Owner Films page: shows the not-configured YouTube message; vimeo rejected; youtu.be link added with thumbnail; 0 iframes before click; the click loads a youtube-nocookie iframe; the film set as welcome plays in the Welcome chapter. Film archived afterwards"},
+    {"criterion": "Design tweaks + phone overflow", "name": "p5-design-phone-overflow", "lane": "browser", "status": "passed", "evidence": "Sidebar background is a gradient (light teal in screenshot), selected nav has a pink hint (screenshot); no scrollWidth > viewport on /library, /design-studio, /calculator, /masters, /societies/…/flats/C-1102, /families, /films at 360/390/430"},
+    {"criterion": "Regression smoke", "name": "signin-owner-welcome", "lane": "browser", "status": "passed", "evidence": "rerun persisted: sign-in OK"},
+    {"criterion": "Regression smoke", "name": "kitchen-flow-public", "lane": "browser", "status": "passed", "evidence": "rerun persisted: kitchen estimate OK"},
+    {"criterion": "Regression smoke", "name": "p4b-matrix-flat-view", "lane": "browser", "status": "passed", "evidence": "rerun persisted: InDesign matrix + C-1102 flat view OK"},
+    {"criterion": "Regression smoke", "name": "live-helper-cards-history", "lane": "browser", "status": "passed", "evidence": "rerun persisted: Live Helper OK"},
+    {"criterion": "Regression smoke", "name": "library-browse-search-detail", "lane": "browser", "status": "test_error", "evidence": "Same as iteration 6: the check waits for item-card-sofas:1 under Modern+bouclé. The screenshot shows the search returning 2 bouclé sofas, so library search works. The fixture expectation is stale."}
+  ],
+  "bugs": [
+    {"severity": "medium", "title": "Family name doubled: 'Mehta family' becomes 'Mehta family family' and TV/Present shows 'Welcome, family family'", "evidence": "families.py create_family appends ' family' to the name; tv_state and Present.jsx use name.split()[-1] + ' family'. GET /api/public/tv/state -> family:'family family'. DB name 'Tscheck… family family'. Fix: strip a trailing 'family' or use the full name."},
+    {"severity": "medium", "title": "Welcome chapter lacks the flat type ('Green Meadows · C-1102 · 3 BHK Type C')", "evidence": "Stage.jsx welcome renders only `${project} · ${label}`. Rendered text: 'Green Meadows · C-1102'. The flat_type data is present in state (shown in the Your flat chapter)."},
+    {"severity": "medium", "title": "Retained furniture not shown in the Your flat chapter (tablet or TV)", "evidence": "Family API returns retained:'Sofa' for Living (PATCH /families/{id}/rooms 200). Present.jsx passes the rooms but Stage never renders r.retained, and tv_state rooms carry only name/L/W/scope. Expected 'Yours (retained)'."}
+  ],
+  "notes": [
+    "The Films page plays counter only updates after a reload (backend increments correctly). Improvement.",
+    "No arrow-key or swipe handler found in pages/p5 (JRN-204). Not asserted; the main agent should verify.",
+    "Showing prices only displays the 'GST extra' note: no price figures exist because the price-bearing chapters are 'Coming next'.",
+    "JRN-201 (TV offline/online), JRN-209 (image sharpness and reduced motion at 1920px) and the 10-minute code expiry were not automated.",
+    "The backend test test_tscheck_pdf_ratefreeze::test_pdf_contents (earlier phase, outside this matrix) fails: the PDF text does not contain 'Royal'.",
+    "The family profile chip shows the full mobile number (only list masking was required)."
+  ],
+  "action_items": [
+    {"type": "stale_check", "item": "library-browse-search-detail expects item-card-sofas:1. Update the fixture expectation."},
+    {"type": "info", "item": "This iteration covered 6 criteria."}
+  ],
+  "retest_needed": true
+}

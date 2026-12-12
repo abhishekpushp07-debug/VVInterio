@@ -1,0 +1,53 @@
+{
+  "summary": "Phase 4 (sites, layouts, theme packages, projects) plus the 3 Phase-3 fixes tested through the backend and the UI. Backend: all regression suites pass with -n 0: test_vv_phase4 6/6; test_pricing, phase3_calculator, phase1, phase2_studio and phase2_iter3_retest 79/79. A new file, test_vv_phase4_extended.py, passes 9/9. Frontend: Playwright runs at 1920x1080 as designer, publisher, consultant and owner, plus a 390px mobile check. Every requested journey works end to end. Phase-3 fixes: per-room levels are correct (Living=royal, others modern); a skeleton shows right after 'See my estimate' and the mix updates with no stale result (Royal ₹9.30–12.80L → Minimal ₹6.97–9.62L); /api/rates reviewed=false and the banner shows in the staff calculator and the rate book. Sites: AH/Aranya search, coverage chip '462 mapped + 66 unmapped = 528', towers A/B/C, floors G, UG, 1…11, Ref, 12…22, unit number '0502' kept as text, '502' asks for a tower then shows B-502 → L05 rev 2, and the two standalone sites have no flat number. Layouts: 4 BHK groups (4/7/7/7); L05 revision 2 has 15 room IDs, the provisional banner and the source/orientation chips; pin fractions stay the same through zoom 1×→2×→1×; click-to-place pin, rename with the ID kept, tour reorder with pins unchanged, W01 variance, Estimated → Confirm as measured with who recorded, and assign preview before/after all work; plan upload creates rev 3 with source 'Uploaded plan' and old revisions kept; a variant leaves the parent unchanged. Mutating layout checks were done on a variant, not L05. Packages: 75 cells; theme label rename keeps the code (label restored); duplicate package returns 409 with the right message; hotspot text list with Decorative 'Cushions & throws' marked not estimated; side tables '1 pair (2 pieces)'; BR01 wardrobe ≤1,800 mm left-hand with 3 eligible (excluded: width 3, hand 6); FOY 'Accent bench (extra)' deliberately empty; kitchen run components shown; active revision locked (409 and note in the UI); Designer activate 403 and Publisher activate works in the UI; a required slot with no default blocks activation; compare shows changed defaults; copy-to reports options not copied; preview of B-502 shows 15 rooms in about 22 ms. Projects: pins L05 rev 2 + package rev 1; Replace, Omit (required kitchen run refused with a toast), Client owns it, Reset and out-of-scope all work; five-bed case gives 3 included + 1 replaced + 1 retained → 4 supplied pieces; retained list shows 1 with new supply 0; change log shows before/after, actor and IST time; digest returns the same content and sha256 when read twice; mapping-change flag, upgrade conflicts confirm-then-apply, and mirrored-unit verification all pass. Live Helper streaming works (45–53 SSE events, real cards). Library, design studio, projects and sites smoke loads show no page errors. No critical bugs found; the findings are minor bugs, UX/design issues and pollution from the regression tests.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "packages.count_label (GET /api/packages/{id}, project lines)", "issue": "A set with pieces_per_set=1 renders '1 set (1 pieces)' (L05 KIT Kitchen run). The 'pieces' plural is wrong for 1."},
+      {"endpoint": "POST/GET /api/projects*, /overrides, /scope, /digest, /upgrade", "issue": "Only current_user is checked, so Front desk and Finance accounts can create projects and change overrides. Confirm whether that is intended and restrict roles if not."},
+      {"endpoint": "POST /api/package-revs/{rid}/activate", "issue": "A draft identical to the active revision can be activated. This creates no-op revisions (compare shows 'No changes'). Consider refusing activation when nothing changed."},
+      {"endpoint": "POST /api/package-revs/{rid}/copy-to", "issue": "Silently overwrites every slot in the target theme's draft. Defaults not approved for that theme are cleared, which can leave required slots without a default. It needs a preview/confirm step."},
+      {"endpoint": "POST /api/layouts/{key}/revisions (UI 'Upload plan revision' on L05)", "issue": "Moves L05 current_rev to 3, so /layouts/L05 and the grid then show rev 3. Packages still apply only to rev [2], so units mapped to rev 3 resolve 'Not applicable'. Not run on L05 to protect the seed; confirm this is the intended behaviour."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Project replace dialog", "issue": "The description says 'N compatible designs' (12) but lists N-1 (11), because the current default is filtered out.", "selector": "[data-testid='replace-dialog']", "priority": "LOW"},
+      {"component": "Project page", "issue": "The scope checkbox, 'Freeze review digest' and 'Retained list'/'Estimator lines' have no try/catch, so a failed request gives no toast and leaves an unhandled promise.", "selector": "[data-testid^='scope-'], [data-testid='freeze-digest-btn']", "priority": "LOW"},
+      {"component": "LayoutDetail 'Create project variant'", "issue": "Only shows a toast. There is no link to the new variant, and variants are hidden from /layouts and the grid, so the user cannot reach it from the UI.", "selector": "[data-testid='create-variant-btn']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Layout plan canvas", "issues": ["The zoom control at bottom-right covers the FOY pin at 1× on desktop.", "On mobile (390px) the Live Helper button covers the zoom controls, and the fixed 420px height leaves a large empty white area under the plan."]},
+      {"screen": "Project page change log", "issues": ["Shows raw JSON with item keys, e.g. {\"status\":\"Included · Modern\",\"item\":\"beds:02\"}. Show readable before/after titles instead."]},
+      {"screen": "Package editor room canvas", "issues": ["Scene images are single product photos, so hotspots point at the wrong things: on the BR01 bed photo, 'Side tables' and 'Wardrobe' sit on the bed; on the LIV sofa photo, 'TV & media wall' sits on a side table.", "The hotspot text list items are buttons that do nothing."]},
+      {"screen": "Sites list / Layout forms / Unit cards", "issues": ["'1 units' should be '1 unit'.", "Variance and measurement inputs keep their values after a successful save.", "One-click 'Mark mirrored' with no confirmation on every unit card."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase4_extended.py", "/app/backend/tests/test_vv_phase4.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix count_label so a single piece reads '1 piece' (KIT '1 set (1 pieces)').",
+    "Make variants reachable: navigate or link to the new variant after 'Create project variant', or list variants under their parent.",
+    "Add a confirm/preview step before 'Copy structure to <theme>', which overwrites that theme's draft.",
+    "Show readable before/after (titles, not JSON or item keys) in the project change log; make the replace dialog count match the options shown.",
+    "Move the plan zoom control so it does not cover pins, and so the Live Helper button does not cover it on mobile; reduce the empty canvas height on mobile.",
+    "Decide on role limits for project create/override (Front desk and Finance can currently do it).",
+    "Fix test pollution in test_vv_phase4.py: each run adds a permanent 'LIV 4200 mm Measured' entry to seeded L05 rev 2 (several already), leaves 3 TEST projects, creates a new active royal revision (royal is now at rev 6+ active/draft), and remaps B-502 and flags A-1203. Add cleanup, or run the mutating checks on a variant layout."
+  ],
+  "critical_code_review_comments": [
+    "packages.py:96-103 count_label: 'pieces' plural is used for a set with 1 piece.",
+    "packages.py:470 create_project / 531 override use Depends(current_user) with no role check.",
+    "packages.py:308 activate does not detect an unchanged draft.",
+    "packages.py:350 copy_to replaces target draft slots without a dry run.",
+    "packages.py:508 log() takes an unused p argument; the projects list is not paginated.",
+    "sites.py:310 new_rev on the canonical layout changes current_rev; packages created before then keep applies_to_layout_revs=[old rev].",
+    "Project.jsx: some async handlers have no error handling; the change log uses JSON.stringify.",
+    "There are no DELETE endpoints for projects or layout variants, so test data cannot be cleaned through the API."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase4_extended.py"],
+  "success_rate": {"backend": "100% (94/94 tests across 7 files)", "frontend": "100% of requested journeys work; 3 minor UI bugs and design issues listed"},
+  "seed_data_creation": "No seed scripts run. The modern theme label was renamed and restored. Created during testing and then deleted from Mongo by id: TEST projects 'TEST_P4 lines' and 'TEST_UI project B-502', and variant L05-V1 with its 3 revisions; the extended test file now cleans up after itself. Left in place: L05 minimal package rev 2 activated through the UI (identical to rev 1); the royal draft overwritten by the copy-to test and then restored slot by slot from its active revision (compare shows 'No changes'); 2 small TEST plan PNG uploads in assets. The rate book was not marked reviewed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: export REACT_APP_BACKEND_URL=...; pytest -n 0. test_vv_phase4_extended.py does its mutating layout checks on a fresh variant (L05-V<n>) and deletes it and its project in teardown. It also restores the royal draft after copy-to and checks readiness is still 'Ready'. Use a different account per browser session to avoid login throttling. Phase 5 (client presenter) is not built."
+}

@@ -1,0 +1,7 @@
+{"passed":3,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"notes":"The Project.jsx TDZ crash is fixed. The first rerun of the browser check failed only because Playwright's uncheck() asserts the checkbox state right away, while this checkbox is controlled and updates after the API call. The check now clicks and waits for the result; this was a test artifact, not an app bug. The 401 console errors are pre-login session probes. Mapping review and upgrade conflicts (JRN-157..158) are covered by the backend test; the digest is also verified in the browser.",
+"checks":[
+{"criterion":"Project page loads (TDZ fix) + JRN-150..155 in browser","name":"p4-project-resolve-overrides-digest","lane":"browser","status":"passed","evidence":"New B-502 Modern project renders, also after reload; BR02 bed Included · Modern; LIV sofa Retained with supply 0; LIV coffee Omitted; BAL out of scope shows no supply; change log lists LIV:sofa; retained/omitted/scope state persists after reload"},
+{"criterion":"JRN-156 digest in browser","name":"p4-project-resolve-overrides-digest","lane":"browser","status":"passed","evidence":"Freeze digest gives a 64-hex sha256; a second freeze gives an identical hash"},
+{"criterion":"JRN-150..158 backend + regression","name":"e1_tests full suite","lane":"backend","status":"passed","evidence":"44 passed incl. test_tscheck_p4_projects (4 supplied beds, replace before/after/actor) and test_tscheck_p4_digest (identical digest, mapping flags, upgrade conflicts before apply)"}
+]}

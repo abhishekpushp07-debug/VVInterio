@@ -1,0 +1,801 @@
+id,phase_no,phase,pocket,status,pdf_ref
+V01.01,1,Studio foundation & secure sign-in,Brand typography: serif names + sans controls,Verified,"P01, P02"
+V01.02,1,Studio foundation & secure sign-in,"Liquid-Glass controls (segment, toggle, search, primary)",Verified,"P01, P02"
+V01.03,1,Studio foundation & secure sign-in,Responsive shell 390/768/1024/1440 without side-scroll,Verified,"P01, P02"
+V01.04,1,Studio foundation & secure sign-in,Touch targets ≥ 44 px with visible focus,Verified,"P01, P02"
+V01.05,1,Studio foundation & secure sign-in,Reduced-motion respected,Verified,"P01, P02"
+V01.06,1,Studio foundation & secure sign-in,Staff sign-in opens Studio home,Verified,"P01, P02"
+V01.07,1,Studio foundation & secure sign-in,Wrong password → 'Email or password is incorrect',Verified,"P01, P02"
+V01.08,1,Studio foundation & secure sign-in,Secure session cookie; private API 401 without it,Verified,"P01, P02"
+V01.09,1,Studio foundation & secure sign-in,Eight roles enforced on their routes,Verified,"P01, P02"
+V01.10,1,Studio foundation & secure sign-in,People: owner adds employee with role + branch,Verified,"P01, P02"
+V01.11,1,Studio foundation & secure sign-in,Duplicate email → 'This email is already in the studio',Verified,"P01, P02"
+V01.12,1,Studio foundation & secure sign-in,Revoke employee → next request 401,Verified,"P01, P02"
+V01.13,1,Studio foundation & secure sign-in,End session; back button shows no data,Verified,"P01, P02"
+V01.14,1,Studio foundation & secure sign-in,Login throttle: 5 wrong tries → 15-minute lock,Verified,"P01, P02"
+V01.15,1,Studio foundation & secure sign-in,"Studio profile persists (name, branches, hours, issuer)",Verified,"P01, P02"
+V01.16,1,Studio foundation & secure sign-in,All times in India time (IST),Verified,"P01, P02"
+V01.17,1,Studio foundation & secure sign-in,"Errors carry a reference, no private fields",Verified,"P01, P02"
+V01.18,1,Studio foundation & secure sign-in,API contract at /api/openapi.json,Verified,"P01, P02"
+V01.19,1,Studio foundation & secure sign-in,Test outbox — no real email/SMS,Verified,"P01, P02"
+V01.20,1,Studio foundation & secure sign-in,"Seeded test studio, one account per role",Verified,"P01, P02"
+V01.21,1,Studio foundation & secure sign-in,800-pocket PDF ledger with status counts,Verified,"P01, P02"
+V01.22,1,Studio foundation & secure sign-in,Verified needs evidence note,Verified,"P01, P02"
+V01.23,1,Studio foundation & secure sign-in,Blocked needs reason + missing input,Verified,"P01, P02"
+V01.24,1,Studio foundation & secure sign-in,Only owner edits the ledger (others 403),Verified,"P01, P02"
+V01.25,1,Studio foundation & secure sign-in,Every dialog has an accessible title,Verified,"P01, P02"
+V02.01,2,Catalogue migration & Interior Library,Manifest check refuses a changed source,Verified,"P03, P06, P08"
+V02.02,2,Catalogue migration & Interior Library,"Dry run: 46 families / 1,536 items / 3,605 images",Verified,"P03, P06, P08"
+V02.03,2,Catalogue migration & Interior Library,Originals in private object storage,Verified,"P03, P06, P08"
+V02.04,2,Catalogue migration & Interior Library,Thumbnail / card / large derivatives,Verified,"P03, P06, P08"
+V02.05,2,Catalogue migration & Interior Library,Original IDs (e.g. sofas:1) unique per family,Verified,"P03, P06, P08"
+V02.06,2,Catalogue migration & Interior Library,"Title, room, form, finish, raw text, dimensions kept",Verified,"P03, P06, P08"
+V02.07,2,Catalogue migration & Interior Library,Imported items Unreviewed / Unassigned / Private,Verified,"P03, P06, P08"
+V02.08,2,Catalogue migration & Interior Library,Re-import creates 0 items and 0 images,Verified,"P03, P06, P08"
+V02.09,2,Catalogue migration & Interior Library,Resume after interruption keeps finished rows,Verified,"P03, P06, P08"
+V02.10,2,Catalogue migration & Interior Library,Reconciliation report per family,Verified,"P03, P06, P08"
+V02.11,2,Catalogue migration & Interior Library,Broken / orphan images listed by item + IMGn,Verified,"P03, P06, P08"
+V02.12,2,Catalogue migration & Interior Library,Checklist: 14 groups / 50 questions,Verified,"P03, P06, P08"
+V02.13,2,Catalogue migration & Interior Library,72 proposed families stored as Proposed,Verified,"P03, P06, P08"
+V02.14,2,Catalogue migration & Interior Library,"Ceiling Studio: 325 designs / 331 images, idempotent",Verified,"P03, P06, P08"
+V02.15,2,Catalogue migration & Interior Library,Family navigator with counts,Verified,"P03, P06, P08"
+V02.16,2,Catalogue migration & Interior Library,"Photo-first grid, first 12 cards < 4 s",Verified,"P03, P06, P08"
+V02.17,2,Catalogue migration & Interior Library,Category filter (Minimal / Modern / Luxe / Unassigned),Verified,"P03, P06, P08"
+V02.18,2,Catalogue migration & Interior Library,Room filter,Verified,"P03, P06, P08"
+V02.19,2,Catalogue migration & Interior Library,Accent-insensitive search ('bouclé'),Verified,"P03, P06, P08"
+V02.20,2,Catalogue migration & Interior Library,Empty state with Clear filters,Verified,"P03, P06, P08"
+V02.21,2,Catalogue migration & Interior Library,Item detail with all views + enlarge,Verified,"P03, P06, P08"
+V02.22,2,Catalogue migration & Interior Library,96 free room references labelled Illustrative reference · CC0,Verified,"P03, P06, P08"
+V02.23,2,Catalogue migration & Interior Library,42 swatches + 16 3D models ('File not supplied'),Verified,"P03, P06, P08"
+V02.24,2,Catalogue migration & Interior Library,60 mood boards + 18 room guides,Verified,"P03, P06, P08"
+V02.25,2,Catalogue migration & Interior Library,My ideas notes per staff member,Verified,"P03, P06, P08"
+V03.01,3,Design studio: categories & fields,Add category from a category view (prefilled),Verified,P04
+V03.02,3,Design studio: categories & fields,Destination breadcrumb,Verified,P04
+V03.03,3,Design studio: categories & fields,Similar-name suggestion before creating,Verified,P04
+V03.04,3,Design studio: categories & fields,Choice types: Single / Multiple / Kit / Requirement,Verified,P04
+V03.05,3,Design studio: categories & fields,Empty branch stays Draft and hidden from clients,Verified,P04
+V03.06,3,Design studio: categories & fields,"One category, many placements with own label/order",Verified,P04
+V03.07,3,Design studio: categories & fields,Home / Office / Both,Verified,P04
+V03.08,3,Design studio: categories & fields,Room include / exclude + placement matrix,Verified,P04
+V03.09,3,Design studio: categories & fields,Custom fields live without deployment,Verified,P04
+V03.10,3,Design studio: categories & fields,Number limits with guidance copy,Verified,P04
+V03.11,3,Design studio: categories & fields,Conditional fields,Verified,P04
+V03.12,3,Design studio: categories & fields,Internal fields never shown to clients or helper,Verified,P04
+V03.13,3,Design studio: categories & fields,'Required before firm quote' flag,Verified,P04
+V03.14,3,Design studio: categories & fields,Field versions flag missing values,Verified,P04
+V03.15,3,Design studio: categories & fields,Configurable vs Fixed supply,Verified,P04
+V03.16,3,Design studio: categories & fields,"Quantity units (piece, pair, set, rft, sq ft)",Verified,P04
+V03.17,3,Design studio: categories & fields,Dependencies & exclusions,Verified,P04
+V03.18,3,Design studio: categories & fields,Reorder by drag and by keys,Verified,P04
+V03.19,3,Design studio: categories & fields,Clone branch keeps rights/audience,Verified,P04
+V03.20,3,Design studio: categories & fields,Merge duplicates; old ID resolves,Verified,P04
+V03.21,3,Design studio: categories & fields,Retire shows impact first,Verified,P04
+V03.22,3,Design studio: categories & fields,Numbered tree versions,Verified,P04
+V03.23,3,Design studio: categories & fields,Restore a tree version in one action,Verified,P04
+V03.24,3,Design studio: categories & fields,Legacy families placed without copying,Verified,P04
+V03.25,3,Design studio: categories & fields,Required-by-room default blocks release,Verified,P04
+V04.01,4,"Design studio: photos, versions, approvals & Live Helper",Add design inside a category (context carried),Verified,"P05, P10"
+V04.02,4,"Design studio: photos, versions, approvals & Live Helper",Camera or files; camera denial keeps files,Verified,"P05, P10"
+V04.03,4,"Design studio: photos, versions, approvals & Live Helper",Untitled design stays Draft,Verified,"P05, P10"
+V04.04,4,"Design studio: photos, versions, approvals & Live Helper","Originals keep name, uploader, time, hash",Verified,"P05, P10"
+V04.05,4,"Design studio: photos, versions, approvals & Live Helper","Batch tray: files vs designs, per-file progress/cancel",Verified,"P05, P10"
+V04.06,4,"Design studio: photos, versions, approvals & Live Helper",Group by design code (12 files → 4 designs),Verified,"P05, P10"
+V04.07,4,"Design studio: photos, versions, approvals & Live Helper",Duplicate file flagged,Verified,"P05, P10"
+V04.08,4,"Design studio: photos, versions, approvals & Live Helper",Retry one file + failed-row report,Verified,"P05, P10"
+V04.09,4,"Design studio: photos, versions, approvals & Live Helper",Hero first everywhere,Verified,"P05, P10"
+V04.10,4,"Design studio: photos, versions, approvals & Live Helper","View roles, captions, alt text",Verified,"P05, P10"
+V04.11,4,"Design studio: photos, versions, approvals & Live Helper",Focal-point crops,Verified,"P05, P10"
+V04.12,4,"Design studio: photos, versions, approvals & Live Helper",Variants with their own views,Verified,"P05, P10"
+V04.13,4,"Design studio: photos, versions, approvals & Live Helper",Approximate vs Measured dimensions,Verified,"P05, P10"
+V04.14,4,"Design studio: photos, versions, approvals & Live Helper",Samples 'Sample not verified',Verified,"P05, P10"
+V04.15,4,"Design studio: photos, versions, approvals & Live Helper",Rights + audience; Unknown blocks release,Verified,"P05, P10"
+V04.16,4,"Design studio: photos, versions, approvals & Live Helper",Where used,Verified,"P05, P10"
+V04.17,4,"Design studio: photos, versions, approvals & Live Helper",Replace as new version + side-by-side compare,Verified,"P05, P10"
+V04.18,4,"Design studio: photos, versions, approvals & Live Helper",Client / phone / PDF crop preview,Verified,"P05, P10"
+V04.19,4,"Design studio: photos, versions, approvals & Live Helper",Approve replacement per placement,Verified,"P05, P10"
+V04.20,4,"Design studio: photos, versions, approvals & Live Helper",Restore prior version,Verified,"P05, P10"
+V04.21,4,"Design studio: photos, versions, approvals & Live Helper",Hide from public search,Verified,"P05, P10"
+V04.22,4,"Design studio: photos, versions, approvals & Live Helper",Approval per category without leakage,Verified,"P05, P10"
+V04.23,4,"Design studio: photos, versions, approvals & Live Helper",Readiness lists missing approvals,Verified,"P05, P10"
+V04.24,4,"Design studio: photos, versions, approvals & Live Helper",Live Helper (Claude Sonnet 5.5) cites only real items,Verified,"P05, P10"
+V04.25,4,"Design studio: photos, versions, approvals & Live Helper",Live Helper history + graceful failure,Verified,"P05, P10"
+V05.01,5,Price calculator & rate book,Public hub without sign-in,Verified,"P13 (part), P27 (part)"
+V05.02,5,Price calculator & rate book,Numbered steps with live summary,Verified,"P13 (part), P27 (part)"
+V05.03,5,Price calculator & rate book,Inputs restored per device,Verified,"P13 (part), P27 (part)"
+V05.04,5,Price calculator & rate book,Kitchen shapes with plan diagram,Verified,"P13 (part), P27 (part)"
+V05.05,5,Price calculator & rate book,Live redraw + 3–30 ft validation,Verified,"P13 (part), P27 (part)"
+V05.06,5,Price calculator & rate book,Feet / metres,Verified,"P13 (part), P27 (part)"
+V05.07,5,Price calculator & rate book,"Island, loft, tall units",Verified,"P13 (part), P27 (part)"
+V05.08,5,Price calculator & rate book,"Countertop, accessories, appliances, services",Verified,"P13 (part), P27 (part)"
+V05.09,5,Price calculator & rate book,"Wardrobe: type, size, loft, core, finish",Verified,"P13 (part), P27 (part)"
+V05.10,5,Price calculator & rate book,Bedroom extras + paint area,Verified,"P13 (part), P27 (part)"
+V05.11,5,Price calculator & rate book,Living & dining flow,Verified,"P13 (part), P27 (part)"
+V05.12,5,Price calculator & rate book,False ceiling priced from Ceiling Studio ranges,Verified,"P13 (part), P27 (part)"
+V05.13,5,Price calculator & rate book,"Full home: BHK, carpet area, room toggles",Verified,"P13 (part), P27 (part)"
+V05.14,5,Price calculator & rate book,Different level per room,Verified,"P13 (part), P27 (part)"
+V05.15,5,Price calculator & rate book,Three levels side by side,Verified,"P13 (part), P27 (part)"
+V05.16,5,Price calculator & rate book,Real photos per level or Illustrative reference,Verified,"P13 (part), P27 (part)"
+V05.17,5,Price calculator & rate book,No private images on public APIs,Verified,"P13 (part), P27 (part)"
+V05.18,5,Price calculator & rate book,Breakdown with included / not included,Verified,"P13 (part), P27 (part)"
+V05.19,5,Price calculator & rate book,"GST, contingency, city factor",Verified,"P13 (part), P27 (part)"
+V05.20,5,Price calculator & rate book,"₹1,000 rounding + Indian digit grouping",Verified,"P13 (part), P27 (part)"
+V05.21,5,Price calculator & rate book,"Save, share link, revoke",Verified,"P13 (part), P27 (part)"
+V05.22,5,Price calculator & rate book,Branded A4 PDF with disclaimer,Verified,"P13 (part), P27 (part)"
+V05.23,5,Price calculator & rate book,"Book a free consultation → enquiry (validated, deduped)",Verified,"P13 (part), P27 (part)"
+V05.24,5,Price calculator & rate book,"Staff mode: save to enquiry, revisions, inbox",Verified,"P13 (part), P27 (part)"
+V05.25,5,Price calculator & rate book,Versioned rate book + review banner,Verified,"P13 (part), P27 (part)"
+V06.01,6,"Layouts, packages & default resolution",Development with searchable aliases,Verified,"P11, P12, P19 (part)"
+V06.02,6,"Layouts, packages & default resolution",Floor order G / UG / numbers / Ref,Verified,"P11, P12, P19 (part)"
+V06.03,6,"Layouts, packages & default resolution",Unit numbers kept as text (leading zeros),Verified,"P11, P12, P19 (part)"
+V06.04,6,"Layouts, packages & default resolution",Houses & offices without flat number,Verified,"P11, P12, P19 (part)"
+V06.05,6,"Layouts, packages & default resolution",Ambiguous unit search asks for tower,Verified,"P11, P12, P19 (part)"
+V06.06,6,"Layouts, packages & default resolution",Several layouts per BHK,Verified,"P11, P12, P19 (part)"
+V06.07,6,"Layouts, packages & default resolution",Plan revision source + orientation,Verified,"P11, P12, P19 (part)"
+V06.08,6,"Layouts, packages & default resolution",Provisional plan banner,Verified,"P11, P12, P19 (part)"
+V06.09,6,"Layouts, packages & default resolution",Coverage updates on assignment,Verified,"P11, P12, P19 (part)"
+V06.10,6,"Layouts, packages & default resolution",Mirrored / altered units need verification,Verified,"P11, P12, P19 (part)"
+V06.11,6,"Layouts, packages & default resolution",Zoom-safe room pins,Verified,"P11, P12, P19 (part)"
+V06.12,6,"Layouts, packages & default resolution",Stable room IDs,Verified,"P11, P12, P19 (part)"
+V06.13,6,"Layouts, packages & default resolution",Rename for household keeps ID,Verified,"P11, P12, P19 (part)"
+V06.14,6,"Layouts, packages & default resolution",Shared walls + recorded variances,Verified,"P11, P12, P19 (part)"
+V06.15,6,"Layouts, packages & default resolution",Estimated → Measured only by explicit action,Verified,"P11, P12, P19 (part)"
+V06.16,6,"Layouts, packages & default resolution",Project-specific layout variant,Verified,"P11, P12, P19 (part)"
+V06.17,6,"Layouts, packages & default resolution",One package per layout × category,Verified,"P11, P12, P19 (part)"
+V06.18,6,"Layouts, packages & default resolution",Copy structure skips unapproved options,Verified,"P11, P12, P19 (part)"
+V06.19,6,"Layouts, packages & default resolution",Room canvas + hotspots with text controls,Verified,"P11, P12, P19 (part)"
+V06.20,6,"Layouts, packages & default resolution","Slots: count/unit, fit rules, empty extras",Verified,"P11, P12, P19 (part)"
+V06.21,6,"Layouts, packages & default resolution",Readiness + zero-click preview,Verified,"P11, P12, P19 (part)"
+V06.22,6,"Layouts, packages & default resolution",Immutable activation (Publisher/Owner),Verified,"P11, P12, P19 (part)"
+V06.23,6,"Layouts, packages & default resolution",Revision compare + upgrade conflicts,Verified,"P11, P12, P19 (part)"
+V06.24,6,"Layouts, packages & default resolution",Included / Replaced / Omitted / Retained,Verified,"P11, P12, P19 (part)"
+V06.25,6,"Layouts, packages & default resolution","Change log, line keys, retained list, frozen digest",Verified,"P11, P12, P19 (part)"
+V07.01,7,New look & Masters: Project · Tower · Flat,"No-green colour tokens (sky blue, lightest teal, baby pink, ink)",Active,P11 (better)
+V07.02,7,New look & Masters: Project · Tower · Flat,"Baby-pink selected tabs, segments and cards",Active,P11 (better)
+V07.03,7,New look & Masters: Project · Tower · Flat,Success states without green,Active,P11 (better)
+V07.04,7,New look & Masters: Project · Tower · Flat,Royal shown as 'Luxe' everywhere,Active,P11 (better)
+V07.05,7,New look & Masters: Project · Tower · Flat,AA contrast on 10 key screens,Active,P11 (better)
+V07.06,7,New look & Masters: Project · Tower · Flat,Calculator PDF in the new palette,Active,P11 (better)
+V07.07,7,New look & Masters: Project · Tower · Flat,"Project master form (developer, address, city, PIN)",Active,P11 (better)
+V07.08,7,New look & Masters: Project · Tower · Flat,Project aliases searchable,Active,P11 (better)
+V07.09,7,New look & Masters: Project · Tower · Flat,Project cover + brochure upload,Active,P11 (better)
+V07.10,7,New look & Masters: Project · Tower · Flat,Project status Active / Archived,Active,P11 (better)
+V07.11,7,New look & Masters: Project · Tower · Flat,Tower master form,Active,P11 (better)
+V07.12,7,New look & Masters: Project · Tower · Flat,Floor range + floor labels,Active,P11 (better)
+V07.13,7,New look & Masters: Project · Tower · Flat,"Skipped and special floors (no 13, Ref)",Active,P11 (better)
+V07.14,7,New look & Masters: Project · Tower · Flat,Flats per floor + number pattern,Active,P11 (better)
+V07.15,7,New look & Masters: Project · Tower · Flat,Stack → flat type map,Active,P11 (better)
+V07.16,7,New look & Masters: Project · Tower · Flat,Top-floor rule (penthouse),Active,P11 (better)
+V07.17,7,New look & Masters: Project · Tower · Flat,Generate preview with counts per flat type,Active,P11 (better)
+V07.18,7,New look & Masters: Project · Tower · Flat,Generate exactly the previewed flats,Active,P11 (better)
+V07.19,7,New look & Masters: Project · Tower · Flat,Regenerate shows diff; flats with projects untouched,Active,P11 (better)
+V07.20,7,New look & Masters: Project · Tower · Flat,Flat list per tower with filters,Active,P11 (better)
+V07.21,7,New look & Masters: Project · Tower · Flat,Flat status (Available … Handed over),Active,P11 (better)
+V07.22,7,New look & Masters: Project · Tower · Flat,"Per-flat exceptions (mirrored, altered, merged)",Active,P11 (better)
+V07.23,7,New look & Masters: Project · Tower · Flat,"Smart flat search ('C-1102', '1102 C')",Active,P11 (better)
+V07.24,7,New look & Masters: Project · Tower · Flat,CSV flat import with preview + error rows,Active,P11 (better)
+V07.25,7,New look & Masters: Project · Tower · Flat,Aranya + Green Meadows seeded through masters,Active,P11 (better)
+V08.01,8,Flat profile & all areas,Flat types belong to one project,Active,P11 (better)
+V08.02,8,Flat profile & all areas,Flat type code unique per project,Active,P11 (better)
+V08.03,8,Flat profile & all areas,"BHK, carpet and super built-up area",Active,P11 (better)
+V08.04,8,Flat profile & all areas,"Area types master (20, owner-editable)",Active,P11 (better)
+V08.05,8,Flat profile & all areas,Every room has an area type,Active,P11 (better)
+V08.06,8,Flat profile & all areas,Room size L × W with sq ft,Active,P11 (better)
+V08.07,8,Flat profile & all areas,Facing + ceiling height,Active,P11 (better)
+V08.08,8,Flat profile & all areas,Plan image per flat type,Active,P11 (better)
+V08.09,8,Flat profile & all areas,Flat profile page,Active,P11 (better)
+V08.10,8,Flat profile & all areas,Profile filled from flat type,Active,P11 (better)
+V08.11,8,Flat profile & all areas,Per-flat area change marked 'Differs from type',Active,P11 (better)
+V08.12,8,Flat profile & all areas,Override leaves flat type and other flats unchanged,Active,P11 (better)
+V08.13,8,Flat profile & all areas,Sum of areas vs carpet area (>10 % flagged),Active,P11 (better)
+V08.14,8,Flat profile & all areas,Quick entry: Project → Tower → type flat number,Active,P11 (better)
+V08.15,8,Flat profile & all areas,'Flat N is not in Tower X' with nearest numbers,Active,P11 (better)
+V08.16,8,Flat profile & all areas,Reusable flat-entry component,Active,P11 (better)
+V08.17,8,Flat profile & all areas,Mirrored flats handled,Active,P11 (better)
+V08.18,8,Flat profile & all areas,Merged / duplex flats,Active,P11 (better)
+V08.19,8,Flat profile & all areas,Room tour order per flat type,Active,P11 (better)
+V08.20,8,Flat profile & all areas,Site photos per area,Active,P11 (better)
+V08.21,8,Flat profile & all areas,Flat profile change history,Active,P11 (better)
+V08.22,8,Flat profile & all areas,Flat profile print view,Active,P11 (better)
+V08.23,8,Flat profile & all areas,InDesign sized from the flat's own areas,Active,P11 (better)
+V08.24,8,Flat profile & all areas,Project-level area report,Active,P11 (better)
+V08.25,8,Flat profile & all areas,Clone a flat type,Active,P11 (better)
+V09.01,9,InDesign: 5 ready-made styles per category,15 styles with name + story,Active,P12 (better)
+V09.02,9,InDesign: 5 ready-made styles per category,Each style anchored on a mood board (no greens),Active,P12 (better)
+V09.03,9,InDesign: 5 ready-made styles per category,"Style cover rule (render, else product board + labelled reference)",Active,P12 (better)
+V09.04,9,InDesign: 5 ready-made styles per category,Room recipes: style × area type (300),Active,P12 (better)
+V09.05,9,InDesign: 5 ready-made styles per category,Size rules: fixed / per area / per wall,Active,P12 (better)
+V09.06,9,InDesign: 5 ready-made styles per category,Only designs approved for that category,Active,P12 (better)
+V09.07,9,InDesign: 5 ready-made styles per category,Distinctness check between styles,Active,P12 (better)
+V09.08,9,InDesign: 5 ready-made styles per category,'Create all 15 looks' for a flat type,Active,P12 (better)
+V09.09,9,InDesign: 5 ready-made styles per category,'Create looks for every flat type' in a project,Active,P12 (better)
+V09.10,9,InDesign: 5 ready-made styles per category,Never duplicates (skip or new draft),Active,P12 (better)
+V09.11,9,InDesign: 5 ready-made styles per category,Per-flat-type overrides survive recipe changes,Active,P12 (better)
+V09.12,9,InDesign: 5 ready-made styles per category,'Update available' on recipe change,Active,P12 (better)
+V09.13,9,InDesign: 5 ready-made styles per category,Apply updates to selected looks only,Active,P12 (better)
+V09.14,9,InDesign: 5 ready-made styles per category,Active looks never change by themselves,Active,P12 (better)
+V09.15,9,InDesign: 5 ready-made styles per category,Readiness per look,Active,P12 (better)
+V09.16,9,InDesign: 5 ready-made styles per category,Bulk activate (Publisher/Owner),Active,P12 (better)
+V09.17,9,InDesign: 5 ready-made styles per category,Existing L05 packages become style 1,Active,P12 (better)
+V09.18,9,InDesign: 5 ready-made styles per category,InDesign matrix per project,Active,P12 (better)
+V09.19,9,InDesign: 5 ready-made styles per category,Matrix prices via the calculator engine (GST extra),Active,P12 (better)
+V09.20,9,InDesign: 5 ready-made styles per category,Flat view with category tabs,Active,P12 (better)
+V09.21,9,InDesign: 5 ready-made styles per category,"5 styles side by side, room by room",Active,P12 (better)
+V09.22,9,InDesign: 5 ready-made styles per category,'This look is being prepared',Active,P12 (better)
+V09.23,9,InDesign: 5 ready-made styles per category,Compare one area across styles,Active,P12 (better)
+V09.24,9,InDesign: 5 ready-made styles per category,Seed: Aranya 375 + Green Meadows 89 active looks,Active,P12 (better)
+V09.25,9,InDesign: 5 ready-made styles per category,Matrix renders under 5 s,Active,P12 (better)
+V10.01,10,Family arrival & family profile,'New family' for consultant and front desk,Pending,P15 (part)
+V10.02,10,Family arrival & family profile,"Family name, 10-digit mobile, city validation",Pending,P15 (part)
+V10.03,10,Family arrival & family profile,Duplicate family check by phone,Pending,P15 (part)
+V10.04,10,Family arrival & family profile,Flat attached via quick flat entry,Pending,P15 (part)
+V10.05,10,Family arrival & family profile,Family selection record (FS-2026-xxxx),Pending,P15 (part)
+V10.06,10,Family arrival & family profile,Family members & decision makers,Pending,P15 (part)
+V10.07,10,Family arrival & family profile,Who uses which room,Pending,P15 (part)
+V10.08,10,Family arrival & family profile,Retained furniture per room,Pending,P15 (part)
+V10.09,10,Family arrival & family profile,Rooms in scope / deferred,Pending,P15 (part)
+V10.10,10,Family arrival & family profile,Budget comfort band (private),Pending,P15 (part)
+V10.11,10,Family arrival & family profile,Move-in date & urgency,Pending,P15 (part)
+V10.12,10,Family arrival & family profile,Likes / dislikes quick brief,Pending,P15 (part)
+V10.13,10,Family arrival & family profile,Consultant assignment,Pending,P15 (part)
+V10.14,10,Family arrival & family profile,Resume a family later,Pending,P15 (part)
+V10.15,10,Family arrival & family profile,Family list with search & filters,Pending,P15 (part)
+V10.16,10,Family arrival & family profile,Status chips (New / In meeting / Selected / Confirmed),Pending,P15 (part)
+V10.17,10,Family arrival & family profile,Hindi / English preference,Pending,P15 (part)
+V10.18,10,Family arrival & family profile,Photo & data consent note,Pending,P15 (part)
+V10.19,10,Family arrival & family profile,Phones masked in lists,Pending,P15 (part)
+V10.20,10,Family arrival & family profile,Family timeline,Pending,P15 (part)
+V10.21,10,Family arrival & family profile,Walk-in vs booked source,Pending,P15 (part)
+V10.22,10,Family arrival & family profile,Attach calculator estimate,Pending,P15 (part)
+V10.23,10,Family arrival & family profile,More than one flat per family,Pending,P15 (part)
+V10.24,10,Family arrival & family profile,Archive a family,Pending,P15 (part)
+V10.25,10,Family arrival & family profile,Family profile print,Pending,P15 (part)
+V11.01,11,Present mode & showroom TV (light mode),'Present' opens full screen,Pending,P16
+V11.02,11,Present mode & showroom TV (light mode),Chapter stepper (Welcome · Your flat · InDesign · Customise · Mood boards · Review),Pending,P16
+V11.03,11,Present mode & showroom TV (light mode),"Cinematic layout: 2/3 image, 1/3 decisions",Pending,P16
+V11.04,11,Present mode & showroom TV (light mode),Prices hidden until consultant shows them,Pending,P16
+V11.05,11,Present mode & showroom TV (light mode),No staff tools in presentation,Pending,P16
+V11.06,11,Present mode & showroom TV (light mode),Pair TV with a 6-digit code,Pending,P16
+V11.07,11,Present mode & showroom TV (light mode),TV follows the tablet within 1 s,Pending,P16
+V11.08,11,Present mode & showroom TV (light mode),Pairing expires / can be revoked,Pending,P16
+V11.09,11,Present mode & showroom TV (light mode),TV reconnects after a drop and keeps the last state,Pending,P16
+V11.10,11,Present mode & showroom TV (light mode),Consultant-only controls on the tablet,Pending,P16
+V11.11,11,Present mode & showroom TV (light mode),AA contrast on TV + reduced motion,Pending,P16
+V11.12,11,Present mode & showroom TV (light mode),Swipe + keyboard navigation,Pending,P16
+V11.13,11,Present mode & showroom TV (light mode),Room rail with thumbnails,Pending,P16
+V11.14,11,Present mode & showroom TV (light mode),Text-reveal chapter titles,Pending,P16
+V11.15,11,Present mode & showroom TV (light mode),"Sharp images at 1080p / 4K, next chapter preloaded",Pending,P16
+V11.16,11,Present mode & showroom TV (light mode),"Light presentation theme tuned for TVs (size, contrast)",Pending,P16
+V11.17,11,Present mode & showroom TV (light mode),"Interaction set: skeleton, toast + undo, like counter, badge, soft loaders",Pending,P16
+V11.18,11,Present mode & showroom TV (light mode),Resume from last chapter,Pending,P16
+V11.19,11,Present mode & showroom TV (light mode),Cover flow for the 5 InDesign styles,Pending,P16
+V11.20,11,Present mode & showroom TV (light mode),Split compare on TV,Pending,P16
+V11.21,11,Present mode & showroom TV (light mode),Presenter notes on tablet only,Pending,P16
+V11.22,11,Present mode & showroom TV (light mode),Welcome screen with family name + flat,Pending,P16
+V11.23,11,Present mode & showroom TV (light mode),End-of-meeting summary screen,Pending,P16
+V11.24,11,Present mode & showroom TV (light mode),Tilt cards + hover glow (desktop only),Pending,P16
+V11.25,11,Present mode & showroom TV (light mode),Phone-only fallback without TV,Pending,P16
+V12.01,12,Films library (YouTube),"Add film by YouTube link (watch, youtu.be, shorts)",Pending,new
+V12.02,12,Films library (YouTube),Title + thumbnail fetched automatically,Pending,new
+V12.03,12,Films library (YouTube),Plays inside the ERP (privacy-enhanced),Pending,new
+V12.04,12,Films library (YouTube),Clear message for private / blocked videos,Pending,new
+V12.05,12,Films library (YouTube),"Tags: project, style, room, category",Pending,new
+V12.06,12,Films library (YouTube),Welcome film setting,Pending,new
+V12.07,12,Films library (YouTube),Films in Present mode,Pending,new
+V12.08,12,Films library (YouTube),Films on InDesign style pages,Pending,new
+V12.09,12,Films library (YouTube),Films in World of Aesthetics → Inspiration & films,Pending,new
+V12.10,12,Films library (YouTube),Featured + ordering,Pending,new
+V12.11,12,Films library (YouTube),Click-to-load for fast pages,Pending,new
+V12.12,12,Films library (YouTube),Captions / description,Pending,new
+V12.13,12,Films library (YouTube),Where-used list,Pending,new
+V12.14,12,Films library (YouTube),Archive a film,Pending,new
+V12.15,12,Films library (YouTube),Connect YouTube channel (owner's Google login),Pending,new
+V12.16,12,Films library (YouTube),Upload from ERP with progress (resumable),Pending,new
+V12.17,12,Films library (YouTube),Default Unlisted with embedding allowed,Pending,new
+V12.18,12,Films library (YouTube),Upload processing status,Pending,new
+V12.19,12,Films library (YouTube),Uploaded film auto-added to library,Pending,new
+V12.20,12,Films library (YouTube),Quota + error messages,Pending,new
+V12.21,12,Films library (YouTube),Disconnect channel,Pending,new
+V12.22,12,Films library (YouTube),Upload permissions (Owner / Designer),Pending,new
+V12.23,12,Films library (YouTube),Thumbnails cached,Pending,new
+V12.24,12,Films library (YouTube),Public website shows Public films only,Pending,new
+V12.25,12,Films library (YouTube),Plays counted inside the ERP,Pending,new
+V13.01,13,InDesign selection with the family,Category tabs (baby-pink selected),Pending,"P16, P17"
+V13.02,13,InDesign selection with the family,5 styles for the family's own flat type,Pending,"P16, P17"
+V13.03,13,InDesign selection with the family,"Style card: cover, story, palette, price range",Pending,"P16, P17"
+V13.04,13,InDesign selection with the family,Room-by-room style tour,Pending,"P16, P17"
+V13.05,13,InDesign selection with the family,Compare up to 3 styles,Pending,"P16, P17"
+V13.06,13,InDesign selection with the family,Heart a style,Pending,"P16, P17"
+V13.07,13,InDesign selection with the family,Choose one style,Pending,"P16, P17"
+V13.08,13,InDesign selection with the family,Change style later with history,Pending,"P16, P17"
+V13.09,13,InDesign selection with the family,Price range with 'GST extra' on each style,Pending,"P16, P17"
+V13.10,13,InDesign selection with the family,'Being prepared' styles handled,Pending,"P16, P17"
+V13.11,13,InDesign selection with the family,Deferred rooms hidden,Pending,"P16, P17"
+V13.12,13,InDesign selection with the family,Retained items shown as 'Yours',Pending,"P16, P17"
+V13.13,13,InDesign selection with the family,Flat's own sizes used,Pending,"P16, P17"
+V13.14,13,InDesign selection with the family,Style films,Pending,"P16, P17"
+V13.15,13,InDesign selection with the family,Style mood-board preview,Pending,"P16, P17"
+V13.16,13,InDesign selection with the family,Compare one area across styles,Pending,"P16, P17"
+V13.17,13,InDesign selection with the family,Consultant notes per style,Pending,"P16, P17"
+V13.18,13,InDesign selection with the family,Family reactions (love / maybe / no),Pending,"P16, P17"
+V13.19,13,InDesign selection with the family,Works on the paired TV,Pending,"P16, P17"
+V13.20,13,InDesign selection with the family,Choice pins the package revision,Pending,"P16, P17"
+V13.21,13,InDesign selection with the family,Undo choose,Pending,"P16, P17"
+V13.22,13,InDesign selection with the family,Style switch keeps compatible customisations,Pending,"P16, P17"
+V13.23,13,InDesign selection with the family,'Why this style' text,Pending,"P16, P17"
+V13.24,13,InDesign selection with the family,Keyboard + alt text,Pending,"P16, P17"
+V13.25,13,InDesign selection with the family,Timeline entry when style chosen,Pending,"P16, P17"
+V14.01,14,World of Aesthetics: customise your flat,Opens from the chosen style (in-flow),Pending,"P17, P19 (rest)"
+V14.02,14,World of Aesthetics: customise your flat,Room-by-room navigation,Pending,"P17, P19 (rest)"
+V14.03,14,World of Aesthetics: customise your flat,Included products per room,Pending,"P17, P19 (rest)"
+V14.04,14,World of Aesthetics: customise your flat,Compatible alternatives per slot,Pending,"P17, P19 (rest)"
+V14.05,14,World of Aesthetics: customise your flat,Browse more of that category for the room,Pending,"P17, P19 (rest)"
+V14.06,14,World of Aesthetics: customise your flat,Heart (favourite),Pending,"P17, P19 (rest)"
+V14.07,14,World of Aesthetics: customise your flat,'Use in my flat' replaces the slot,Pending,"P17, P19 (rest)"
+V14.08,14,World of Aesthetics: customise your flat,Add as extra,Pending,"P17, P19 (rest)"
+V14.09,14,World of Aesthetics: customise your flat,Remove an extra,Pending,"P17, P19 (rest)"
+V14.10,14,World of Aesthetics: customise your flat,Restore the included item,Pending,"P17, P19 (rest)"
+V14.11,14,World of Aesthetics: customise your flat,Several favourites per slot → final pick,Pending,"P17, P19 (rest)"
+V14.12,14,World of Aesthetics: customise your flat,Variant / finish pick,Pending,"P17, P19 (rest)"
+V14.13,14,World of Aesthetics: customise your flat,"Fit check (width, hand, material)",Pending,"P17, P19 (rest)"
+V14.14,14,World of Aesthetics: customise your flat,Price change per swap (when shown),Pending,"P17, P19 (rest)"
+V14.15,14,World of Aesthetics: customise your flat,Changes counter per room,Pending,"P17, P19 (rest)"
+V14.16,14,World of Aesthetics: customise your flat,Change log,Pending,"P17, P19 (rest)"
+V14.17,14,World of Aesthetics: customise your flat,Works on the paired TV,Pending,"P17, P19 (rest)"
+V14.18,14,World of Aesthetics: customise your flat,Search within a room,Pending,"P17, P19 (rest)"
+V14.19,14,World of Aesthetics: customise your flat,"Filter by category, colour, material",Pending,"P17, P19 (rest)"
+V14.20,14,World of Aesthetics: customise your flat,Product detail with all views,Pending,"P17, P19 (rest)"
+V14.21,14,World of Aesthetics: customise your flat,Note per product,Pending,"P17, P19 (rest)"
+V14.22,14,World of Aesthetics: customise your flat,Undo last change,Pending,"P17, P19 (rest)"
+V14.23,14,World of Aesthetics: customise your flat,Retained items untouched,Pending,"P17, P19 (rest)"
+V14.24,14,World of Aesthetics: customise your flat,Apply to several rooms with preview,Pending,"P17, P19 (rest)"
+V14.25,14,World of Aesthetics: customise your flat,Two-device conflict detection,Pending,"P17, P19 (rest)"
+V15.01,15,World of Aesthetics: direct access & favourites,Top menu with 4 options,Pending,new
+V15.02,15,World of Aesthetics: direct access & favourites,Shop by room,Pending,new
+V15.03,15,World of Aesthetics: direct access & favourites,Shop by category,Pending,new
+V15.04,15,World of Aesthetics: direct access & favourites,Mood boards & colours,Pending,new
+V15.05,15,World of Aesthetics: direct access & favourites,Inspiration & films,Pending,new
+V15.06,15,World of Aesthetics: direct access & favourites,Save favourite to a family,Pending,new
+V15.07,15,World of Aesthetics: direct access & favourites,Guest board without a family,Pending,new
+V15.08,15,World of Aesthetics: direct access & favourites,Attach guest board to a family later,Pending,new
+V15.09,15,World of Aesthetics: direct access & favourites,Favourites page by room and category,Pending,new
+V15.10,15,World of Aesthetics: direct access & favourites,Remove / move a favourite,Pending,new
+V15.11,15,World of Aesthetics: direct access & favourites,Share favourites list,Pending,new
+V15.12,15,World of Aesthetics: direct access & favourites,Public-safe mode (Public items only),Pending,new
+V15.13,15,World of Aesthetics: direct access & favourites,Sort & filter,Pending,new
+V15.14,15,World of Aesthetics: direct access & favourites,Recently viewed,Pending,new
+V15.15,15,World of Aesthetics: direct access & favourites,Similar products,Pending,new
+V15.16,15,World of Aesthetics: direct access & favourites,Counts per room / category,Pending,new
+V15.17,15,World of Aesthetics: direct access & favourites,Grid under 2.5 s,Pending,new
+V15.18,15,World of Aesthetics: direct access & favourites,Phone layout,Pending,new
+V15.19,15,World of Aesthetics: direct access & favourites,Browse by Minimal / Modern / Luxe,Pending,new
+V15.20,15,World of Aesthetics: direct access & favourites,Price band chip (when allowed),Pending,new
+V15.21,15,World of Aesthetics: direct access & favourites,'Fits your flat' badge when a family is open,Pending,new
+V15.22,15,World of Aesthetics: direct access & favourites,Deep link to a product,Pending,new
+V15.23,15,World of Aesthetics: direct access & favourites,Favourites in Present mode,Pending,new
+V15.24,15,World of Aesthetics: direct access & favourites,Favourites hand off to Customise,Pending,new
+V15.25,15,World of Aesthetics: direct access & favourites,Most-favourited report,Pending,new
+V16.01,16,Mood boards & colour per room,60-board gallery,Pending,P24
+V16.02,16,Mood boards & colour per room,Filter by category,Pending,P24
+V16.03,16,Mood boards & colour per room,Filter by colour family (6 collections),Pending,P24
+V16.04,16,Mood boards & colour per room,Board detail: 5 colour roles with hex + names,Pending,P24
+V16.05,16,Mood boards & colour per room,Material direction + swatches,Pending,P24
+V16.06,16,Mood boards & colour per room,Products in these tones,Pending,P24
+V16.07,16,Mood boards & colour per room,Rooms that suit the board,Pending,P24
+V16.08,16,Mood boards & colour per room,Style's anchor board preselected,Pending,P24
+V16.09,16,Mood boards & colour per room,One board for the whole flat,Pending,P24
+V16.10,16,Mood boards & colour per room,Different boards for different rooms,Pending,P24
+V16.11,16,Mood boards & colour per room,Remark for each room's board,Pending,P24
+V16.12,16,Mood boards & colour per room,Compare 2–3 boards,Pending,P24
+V16.13,16,Mood boards & colour per room,Board on the TV,Pending,P24
+V16.14,16,Mood boards & colour per room,Summary of inherited vs custom rooms,Pending,P24
+V16.15,16,Mood boards & colour per room,Sample request list,Pending,P24
+V16.16,16,Mood boards & colour per room,Paint / finish notes,Pending,P24
+V16.17,16,Mood boards & colour per room,Owner adds new boards,Pending,P24
+V16.18,16,Mood boards & colour per room,Board approval per category,Pending,P24
+V16.19,16,Mood boards & colour per room,Hide a board,Pending,P24
+V16.20,16,Mood boards & colour per room,Colour names + hex for accessibility,Pending,P24
+V16.21,16,Mood boards & colour per room,Print-ready board cards,Pending,P24
+V16.22,16,Mood boards & colour per room,Per-room board history,Pending,P24
+V16.23,16,Mood boards & colour per room,Undo an assignment,Pending,P24
+V16.24,16,Mood boards & colour per room,Board → products → Customise,Pending,P24
+V16.25,16,Mood boards & colour per room,Timeline entry,Pending,P24
+V17.01,17,Product price bands & AI price analysis,Price bands per family × level in the rate book,Pending,P27 (part)
+V17.02,17,Product price bands & AI price analysis,AI places each product in a band (Claude Sonnet 5.5),Pending,P27 (part)
+V17.03,17,Product price bands & AI price analysis,AI confidence + reason stored,Pending,P27 (part)
+V17.04,17,Product price bands & AI price analysis,Estimator override + lock,Pending,P27 (part)
+V17.05,17,Product price bands & AI price analysis,"Bands cached (same product, same band)",Pending,P27 (part)
+V17.06,17,Product price bands & AI price analysis,Bulk-classify catalogue in background,Pending,P27 (part)
+V17.07,17,Product price bands & AI price analysis,Review queue for low confidence,Pending,P27 (part)
+V17.08,17,Product price bands & AI price analysis,Size factor from dimensions / room,Pending,P27 (part)
+V17.09,17,Product price bands & AI price analysis,Style base price per slot,Pending,P27 (part)
+V17.10,17,Product price bands & AI price analysis,Replacement math (− style item + chosen),Pending,P27 (part)
+V17.11,17,Product price bands & AI price analysis,Extras math,Pending,P27 (part)
+V17.12,17,Product price bands & AI price analysis,Retained items priced 0,Pending,P27 (part)
+V17.13,17,Product price bands & AI price analysis,Deferred rooms excluded,Pending,P27 (part)
+V17.14,17,Product price bands & AI price analysis,"Total range, GST exclusive",Pending,P27 (part)
+V17.15,17,Product price bands & AI price analysis,Change vs base style,Pending,P27 (part)
+V17.16,17,Product price bands & AI price analysis,Per-room subtotal,Pending,P27 (part)
+V17.17,17,Product price bands & AI price analysis,Per-category subtotal,Pending,P27 (part)
+V17.18,17,Product price bands & AI price analysis,AI narrative of cost drivers + savings ideas,Pending,P27 (part)
+V17.19,17,Product price bands & AI price analysis,Narrative never invents items or prices (checked),Pending,P27 (part)
+V17.20,17,Product price bands & AI price analysis,Engine-only fallback if AI fails,Pending,P27 (part)
+V17.21,17,Product price bands & AI price analysis,Rate-book version pinned,Pending,P27 (part)
+V17.22,17,Product price bands & AI price analysis,Recompute under 500 ms,Pending,P27 (part)
+V17.23,17,Product price bands & AI price analysis,Internal costs never shown to family,Pending,P27 (part)
+V17.24,17,Product price bands & AI price analysis,Estimator view with full breakdown,Pending,P27 (part)
+V17.25,17,Product price bands & AI price analysis,Audit log of AI calls + overrides,Pending,P27 (part)
+V18.01,18,"Review, remarks & Selection PDF",Review page with every section,Pending,P25
+V18.02,18,"Review, remarks & Selection PDF",Flat details,Pending,P25
+V18.03,18,"Review, remarks & Selection PDF","InDesign style chosen, with pictures",Pending,P25
+V18.04,18,"Review, remarks & Selection PDF",Favourites by room and category,Pending,P25
+V18.05,18,"Review, remarks & Selection PDF",Mood boards per room with remarks,Pending,P25
+V18.06,18,"Review, remarks & Selection PDF",Remarks box 5–7 lines (Hindi + English),Pending,P25
+V18.07,18,"Review, remarks & Selection PDF",Empty remarks print as ruled lines,Pending,P25
+V18.08,18,"Review, remarks & Selection PDF",Price analysis (GST exclusive),Pending,P25
+V18.09,18,"Review, remarks & Selection PDF",Disclaimer,Pending,P25
+V18.10,18,"Review, remarks & Selection PDF",Confirm → frozen v1,Pending,P25
+V18.11,18,"Review, remarks & Selection PDF",Re-confirm → v2 with change list,Pending,P25
+V18.12,18,"Review, remarks & Selection PDF",Reference number + QR,Pending,P25
+V18.13,18,"Review, remarks & Selection PDF",Beautiful A4 layout,Pending,P25
+V18.14,18,"Review, remarks & Selection PDF",Hindi renders correctly,Pending,P25
+V18.15,18,"Review, remarks & Selection PDF",Long remarks flow to next page,Pending,P25
+V18.16,18,"Review, remarks & Selection PDF",Sharp images in print,Pending,P25
+V18.17,18,"Review, remarks & Selection PDF",Expiring share link,Pending,P25
+V18.18,18,"Review, remarks & Selection PDF",Download / print,Pending,P25
+V18.19,18,"Review, remarks & Selection PDF",WhatsApp share text (outbox),Pending,P25
+V18.20,18,"Review, remarks & Selection PDF",Signature area (family + consultant),Pending,P25
+V18.21,18,"Review, remarks & Selection PDF",Same PDF on every reopen (hash),Pending,P25
+V18.22,18,"Review, remarks & Selection PDF",Changes-only appendix,Pending,P25
+V18.23,18,"Review, remarks & Selection PDF",No internal data in PDF,Pending,P25
+V18.24,18,"Review, remarks & Selection PDF",Status Confirmed + timeline entry,Pending,P25
+V18.25,18,"Review, remarks & Selection PDF",Next step: book site measurement,Pending,P25
+V19.01,19,Public website & society showcase,"Home page (brand, hero, film)",Pending,P13
+V19.02,19,Public website & society showcase,Homes / Offices sections,Pending,P13
+V19.03,19,Public website & society showcase,Portfolio,Pending,P13
+V19.04,19,Public website & society showcase,Process page,Pending,P13
+V19.05,19,Public website & society showcase,"Visit us (branches, hours, map link)",Pending,P13
+V19.06,19,Public website & society showcase,Calculator linked,Pending,P13
+V19.07,19,Public website & society showcase,Society showcase (project → flat types → InDesign),Pending,P13
+V19.08,19,Public website & society showcase,Resident entry: tower + flat number → their looks,Pending,P13
+V19.09,19,Public website & society showcase,"Only Public, approved images",Pending,P13
+V19.10,19,Public website & society showcase,Enquiry form,Pending,P13
+V19.11,19,Public website & society showcase,SEO titles + sitemap,Pending,P13
+V19.12,19,Public website & society showcase,Fast loading (LCP < 2.5 s),Pending,P13
+V19.13,19,Public website & society showcase,Phone-first,Pending,P13
+V19.14,19,Public website & society showcase,Hindi toggle,Pending,P13
+V19.15,19,Public website & society showcase,WhatsApp click-to-chat,Pending,P13
+V19.16,19,Public website & society showcase,Privacy policy + terms,Pending,P13
+V19.17,19,Public website & society showcase,Simple privacy-friendly visit counts,Pending,P13
+V19.18,19,Public website & society showcase,404 + error pages,Pending,P13
+V19.19,19,Public website & society showcase,Public films,Pending,P13
+V19.20,19,Public website & society showcase,Testimonials,Pending,P13
+V19.21,19,Public website & society showcase,Public mood-board inspiration,Pending,P13
+V19.22,19,Public website & society showcase,Accessibility AA,Pending,P13
+V19.23,19,Public website & society showcase,Share images (Open Graph),Pending,P13
+V19.24,19,Public website & society showcase,Owner-editable content blocks,Pending,P13
+V19.25,19,Public website & society showcase,Health page,Pending,P13
+V20.01,20,"Enquiries, leads & follow-ups","One inbox: calculator, website, walk-in, phone",Pending,"P13, P14 (part)"
+V20.02,20,"Enquiries, leads & follow-ups",Lead source,Pending,"P13, P14 (part)"
+V20.03,20,"Enquiries, leads & follow-ups",Assign consultant,Pending,"P13, P14 (part)"
+V20.04,20,"Enquiries, leads & follow-ups",Follow-up date + reminder,Pending,"P13, P14 (part)"
+V20.05,20,"Enquiries, leads & follow-ups",Pipeline: New → Contacted → Visit → Selected → Quoted → Won / Lost,Pending,"P13, P14 (part)"
+V20.06,20,"Enquiries, leads & follow-ups",Lost reason,Pending,"P13, P14 (part)"
+V20.07,20,"Enquiries, leads & follow-ups",Merge duplicates,Pending,"P13, P14 (part)"
+V20.08,20,"Enquiries, leads & follow-ups",Notes + call log,Pending,"P13, P14 (part)"
+V20.09,20,"Enquiries, leads & follow-ups",Linked estimate + family,Pending,"P13, P14 (part)"
+V20.10,20,"Enquiries, leads & follow-ups",Masked phones,Pending,"P13, P14 (part)"
+V20.11,20,"Enquiries, leads & follow-ups",Search + filters,Pending,"P13, P14 (part)"
+V20.12,20,"Enquiries, leads & follow-ups",Call-within-1-working-day timer,Pending,"P13, P14 (part)"
+V20.13,20,"Enquiries, leads & follow-ups",Owner sees all leads,Pending,"P13, P14 (part)"
+V20.14,20,"Enquiries, leads & follow-ups",Bulk assign,Pending,"P13, P14 (part)"
+V20.15,20,"Enquiries, leads & follow-ups",CSV export,Pending,"P13, P14 (part)"
+V20.16,20,"Enquiries, leads & follow-ups",Message templates (outbox),Pending,"P13, P14 (part)"
+V20.17,20,"Enquiries, leads & follow-ups",Lead → family conversion,Pending,"P13, P14 (part)"
+V20.18,20,"Enquiries, leads & follow-ups",Society tag,Pending,"P13, P14 (part)"
+V20.19,20,"Enquiries, leads & follow-ups",Today's follow-ups,Pending,"P13, P14 (part)"
+V20.20,20,"Enquiries, leads & follow-ups",Overdue highlights,Pending,"P13, P14 (part)"
+V20.21,20,"Enquiries, leads & follow-ups",Activity timeline,Pending,"P13, P14 (part)"
+V20.22,20,"Enquiries, leads & follow-ups",Permissions,Pending,"P13, P14 (part)"
+V20.23,20,"Enquiries, leads & follow-ups",Simple lead score,Pending,"P13, P14 (part)"
+V20.24,20,"Enquiries, leads & follow-ups",Counts tiles,Pending,"P13, P14 (part)"
+V20.25,20,"Enquiries, leads & follow-ups",Audit log,Pending,"P13, P14 (part)"
+V21.01,21,Visit booking calendar & front desk,Showroom / site / video visits,Pending,P14
+V21.02,21,Visit booking calendar & front desk,Branch + meeting-room capacity,Pending,P14
+V21.03,21,Visit booking calendar & front desk,Consultant availability,Pending,P14
+V21.04,21,Visit booking calendar & front desk,10-minute slot holds,Pending,P14
+V21.05,21,Visit booking calendar & front desk,Public booking from website / calculator,Pending,P14
+V21.06,21,Visit booking calendar & front desk,Staff booking for a family,Pending,P14
+V21.07,21,Visit booking calendar & front desk,Reschedule,Pending,P14
+V21.08,21,Visit booking calendar & front desk,Cancel with reason,Pending,P14
+V21.09,21,Visit booking calendar & front desk,Waitlist,Pending,P14
+V21.10,21,Visit booking calendar & front desk,Walk-ins,Pending,P14
+V21.11,21,Visit booking calendar & front desk,Front-desk agenda for today,Pending,P14
+V21.12,21,Visit booking calendar & front desk,Check-in starts the family flow,Pending,P14
+V21.13,21,Visit booking calendar & front desk,Reminders (outbox),Pending,P14
+V21.14,21,Visit booking calendar & front desk,No double booking,Pending,P14
+V21.15,21,Visit booking calendar & front desk,Business hours + holidays,Pending,P14
+V21.16,21,Visit booking calendar & front desk,IST everywhere,Pending,P14
+V21.17,21,Visit booking calendar & front desk,Video-call link,Pending,P14
+V21.18,21,Visit booking calendar & front desk,Site address from flat profile,Pending,P14
+V21.19,21,Visit booking calendar & front desk,Day / week views,Pending,P14
+V21.20,21,Visit booking calendar & front desk,Consultant's own calendar,Pending,P14
+V21.21,21,Visit booking calendar & front desk,No-show marking,Pending,P14
+V21.22,21,Visit booking calendar & front desk,Booking confirmation,Pending,P14
+V21.23,21,Visit booking calendar & front desk,Permissions,Pending,P14
+V21.24,21,Visit booking calendar & front desk,Booking history per family,Pending,P14
+V21.25,21,Visit booking calendar & front desk,Utilisation report,Pending,P14
+V22.01,22,Site measurement & survey,Schedule measurement,Pending,"P11, P30 (part)"
+V22.02,22,Site measurement & survey,Sheet per area from flat profile,Pending,"P11, P30 (part)"
+V22.03,22,Site measurement & survey,Tablet entry on site,Pending,"P11, P30 (part)"
+V22.04,22,Site measurement & survey,Wall-by-wall lengths,Pending,"P11, P30 (part)"
+V22.05,22,Site measurement & survey,Doors + windows,Pending,"P11, P30 (part)"
+V22.06,22,Site measurement & survey,Ceiling height + beams,Pending,"P11, P30 (part)"
+V22.07,22,Site measurement & survey,Electrical / plumbing points,Pending,"P11, P30 (part)"
+V22.08,22,Site measurement & survey,Photos per area,Pending,"P11, P30 (part)"
+V22.09,22,Site measurement & survey,Variance vs flat type,Pending,"P11, P30 (part)"
+V22.10,22,Site measurement & survey,Estimated → Measured with author,Pending,"P11, P30 (part)"
+V22.11,22,Site measurement & survey,Flat profile updated (override),Pending,"P11, P30 (part)"
+V22.12,22,Site measurement & survey,Retained furniture re-check,Pending,"P11, P30 (part)"
+V22.13,22,Site measurement & survey,Civil issue notes,Pending,"P11, P30 (part)"
+V22.14,22,Site measurement & survey,Measurement approval,Pending,"P11, P30 (part)"
+V22.15,22,Site measurement & survey,Re-price selection with measured sizes,Pending,"P11, P30 (part)"
+V22.16,22,Site measurement & survey,Difference report for the family,Pending,"P11, P30 (part)"
+V22.17,22,Site measurement & survey,Offline capture + sync,Pending,"P11, P30 (part)"
+V22.18,22,Site measurement & survey,Mark up on photos,Pending,"P11, P30 (part)"
+V22.19,22,Site measurement & survey,Measurement PDF,Pending,"P11, P30 (part)"
+V22.20,22,Site measurement & survey,Site access notes,Pending,"P11, P30 (part)"
+V22.21,22,Site measurement & survey,Society work rules,Pending,"P11, P30 (part)"
+V22.22,22,Site measurement & survey,Permissions,Pending,"P11, P30 (part)"
+V22.23,22,Site measurement & survey,Timeline,Pending,"P11, P30 (part)"
+V22.24,22,Site measurement & survey,Re-measure history,Pending,"P11, P30 (part)"
+V22.25,22,Site measurement & survey,Hand-off to quotation,Pending,"P11, P30 (part)"
+V23.01,23,Quotation & proposal,Quote from the confirmed Selection,Pending,P27
+V23.02,23,Quotation & proposal,Choose rate-book version,Pending,P27
+V23.03,23,Quotation & proposal,Lines from the effective selection,Pending,P27
+V23.04,23,Quotation & proposal,Quantities from measured sizes,Pending,P27
+V23.05,23,Quotation & proposal,Estimator adjustments,Pending,P27
+V23.06,23,Quotation & proposal,Discounts need approval,Pending,P27
+V23.07,23,Quotation & proposal,Private cost breakdown,Pending,P27
+V23.08,23,Quotation & proposal,Wastage rules,Pending,P27
+V23.09,23,Quotation & proposal,GST 18 % shown,Pending,P27
+V23.10,23,Quotation & proposal,Payment schedule draft,Pending,P27
+V23.11,23,Quotation & proposal,Validity date,Pending,P27
+V23.12,23,Quotation & proposal,Beautiful proposal PDF,Pending,P27
+V23.13,23,Quotation & proposal,Issue (frozen),Pending,P27
+V23.14,23,Quotation & proposal,Revise → new version with diff,Pending,P27
+V23.15,23,Quotation & proposal,Accept / decline with reason,Pending,P27
+V23.16,23,Quotation & proposal,Four-day quote timer,Pending,P27
+V23.17,23,Quotation & proposal,Owner approval,Pending,P27
+V23.18,23,Quotation & proposal,Quote vs selection range,Pending,P27
+V23.19,23,Quotation & proposal,Terms & conditions,Pending,P27
+V23.20,23,Quotation & proposal,Share link,Pending,P27
+V23.21,23,Quotation & proposal,Outbox messages,Pending,P27
+V23.22,23,Quotation & proposal,Estimator permissions,Pending,P27
+V23.23,23,Quotation & proposal,Quote register,Pending,P27
+V23.24,23,Quotation & proposal,Margin view (owner only),Pending,P27
+V23.25,23,Quotation & proposal,Audit trail,Pending,P27
+V24.01,24,"Interior order booking (family books VV for their flat), agreement & milestones",Interior order from the accepted quote,Pending,P28
+V24.02,24,"Interior order booking (family books VV for their flat), agreement & milestones",Interior work agreement,Pending,P28
+V24.03,24,"Interior order booking (family books VV for their flat), agreement & milestones","Work milestones (design, production, installation, handover)",Pending,P28
+V24.04,24,"Interior order booking (family books VV for their flat), agreement & milestones",Booking advance amount,Pending,P28
+V24.05,24,"Interior order booking (family books VV for their flat), agreement & milestones",Readiness checklist before start,Pending,P28
+V24.06,24,"Interior order booking (family books VV for their flat), agreement & milestones",Confirm interior order,Pending,P28
+V24.07,24,"Interior order booking (family books VV for their flat), agreement & milestones",Interior order number (IO-2026-xxxx),Pending,P28
+V24.08,24,"Interior order booking (family books VV for their flat), agreement & milestones",Hold / resume,Pending,P28
+V24.09,24,"Interior order booking (family books VV for their flat), agreement & milestones",Variation orders,Pending,P28
+V24.10,24,"Interior order booking (family books VV for their flat), agreement & milestones",Cancellation rules,Pending,P28
+V24.11,24,"Interior order booking (family books VV for their flat), agreement & milestones",Interior orders register,Pending,P28
+V24.12,24,"Interior order booking (family books VV for their flat), agreement & milestones",Team assignment,Pending,P28
+V24.13,24,"Interior order booking (family books VV for their flat), agreement & milestones",Timeline,Pending,P28
+V24.14,24,"Interior order booking (family books VV for their flat), agreement & milestones",Client room link,Pending,P28
+V24.15,24,"Interior order booking (family books VV for their flat), agreement & milestones",Documents vault,Pending,P28
+V24.16,24,"Interior order booking (family books VV for their flat), agreement & milestones",Permissions,Pending,P28
+V24.17,24,"Interior order booking (family books VV for their flat), agreement & milestones",Owner approval gates,Pending,P28
+V24.18,24,"Interior order booking (family books VV for their flat), agreement & milestones",Dates + delays,Pending,P28
+V24.19,24,"Interior order booking (family books VV for their flat), agreement & milestones",Change requests,Pending,P28
+V24.20,24,"Interior order booking (family books VV for their flat), agreement & milestones",Booking PDF,Pending,P28
+V24.21,24,"Interior order booking (family books VV for their flat), agreement & milestones",Outbox messages,Pending,P28
+V24.22,24,"Interior order booking (family books VV for their flat), agreement & milestones",Contract value,Pending,P28
+V24.23,24,"Interior order booking (family books VV for their flat), agreement & milestones",Linked payments,Pending,P28
+V24.24,24,"Interior order booking (family books VV for their flat), agreement & milestones",Reports,Pending,P28
+V24.25,24,"Interior order booking (family books VV for their flat), agreement & milestones",Audit,Pending,P28
+V25.01,25,"Payments: record, verify, post",Record payment (UPI / bank / cheque / cash),Pending,P29
+V25.02,25,"Payments: record, verify, post",Money in paise (INR),Pending,P29
+V25.03,25,"Payments: record, verify, post",Reference + proof upload,Pending,P29
+V25.04,25,"Payments: record, verify, post",Pending state,Pending,P29
+V25.05,25,"Payments: record, verify, post",Verify by a different person,Pending,P29
+V25.06,25,"Payments: record, verify, post",Same person blocked,Pending,P29
+V25.07,25,"Payments: record, verify, post",Post payment,Pending,P29
+V25.08,25,"Payments: record, verify, post",Exactly one posting under concurrency,Pending,P29
+V25.09,25,"Payments: record, verify, post",Allocate to milestones,Pending,P29
+V25.10,25,"Payments: record, verify, post",Over-payment → credit,Pending,P29
+V25.11,25,"Payments: record, verify, post",Partial payments,Pending,P29
+V25.12,25,"Payments: record, verify, post",Cheque bounce,Pending,P29
+V25.13,25,"Payments: record, verify, post",Reverse with reason,Pending,P29
+V25.14,25,"Payments: record, verify, post",Idempotency key,Pending,P29
+V25.15,25,"Payments: record, verify, post",Payment register,Pending,P29
+V25.16,25,"Payments: record, verify, post",Due vs received,Pending,P29
+V25.17,25,"Payments: record, verify, post",Family statement,Pending,P29
+V25.18,25,"Payments: record, verify, post",Permissions,Pending,P29
+V25.19,25,"Payments: record, verify, post",Audit trail,Pending,P29
+V25.20,25,"Payments: record, verify, post",Daily cash summary,Pending,P29
+V25.21,25,"Payments: record, verify, post",Bank details,Pending,P29
+V25.22,25,"Payments: record, verify, post",Payment confirmation (outbox),Pending,P29
+V25.23,25,"Payments: record, verify, post",Advance tracking,Pending,P29
+V25.24,25,"Payments: record, verify, post",Payment reminders,Pending,P29
+V25.25,25,"Payments: record, verify, post",Export,Pending,P29
+V26.01,26,"Receipts, refunds & reconciliation",Receipt on posting,Pending,P29
+V26.02,26,"Receipts, refunds & reconciliation",Unique receipt number series,Pending,P29
+V26.03,26,"Receipts, refunds & reconciliation",Receipt PDF,Pending,P29
+V26.04,26,"Receipts, refunds & reconciliation",Reprint identical,Pending,P29
+V26.05,26,"Receipts, refunds & reconciliation",Cancel receipt with reason,Pending,P29
+V26.06,26,"Receipts, refunds & reconciliation",Refund request,Pending,P29
+V26.07,26,"Receipts, refunds & reconciliation",Refund approval,Pending,P29
+V26.08,26,"Receipts, refunds & reconciliation",Refund posting,Pending,P29
+V26.09,26,"Receipts, refunds & reconciliation",Credit notes,Pending,P29
+V26.10,26,"Receipts, refunds & reconciliation",Bank statement import (CSV),Pending,P29
+V26.11,26,"Receipts, refunds & reconciliation",Auto-match by reference / amount,Pending,P29
+V26.12,26,"Receipts, refunds & reconciliation",Manual match,Pending,P29
+V26.13,26,"Receipts, refunds & reconciliation",Unmatched list,Pending,P29
+V26.14,26,"Receipts, refunds & reconciliation",Reconciliation report,Pending,P29
+V26.15,26,"Receipts, refunds & reconciliation",GST summary,Pending,P29
+V26.16,26,"Receipts, refunds & reconciliation",Month close,Pending,P29
+V26.17,26,"Receipts, refunds & reconciliation",Locked periods,Pending,P29
+V26.18,26,"Receipts, refunds & reconciliation",Permissions,Pending,P29
+V26.19,26,"Receipts, refunds & reconciliation",Audit,Pending,P29
+V26.20,26,"Receipts, refunds & reconciliation",Accountant export,Pending,P29
+V26.21,26,"Receipts, refunds & reconciliation",Ageing report,Pending,P29
+V26.22,26,"Receipts, refunds & reconciliation",Family-wise ledger,Pending,P29
+V26.23,26,"Receipts, refunds & reconciliation",Corrections only by adjustment,Pending,P29
+V26.24,26,"Receipts, refunds & reconciliation",Owner tiles,Pending,P29
+V26.25,26,"Receipts, refunds & reconciliation",Finance backups,Pending,P29
+V27.01,27,Customer hub,Customer list,Pending,P15
+V27.02,27,Customer hub,"Customer profile (contacts, flats, projects)",Pending,P15
+V27.03,27,Customer hub,Household + decision makers,Pending,P15
+V27.04,27,Customer hub,Interview + brief,Pending,P15
+V27.05,27,Customer hub,Documents,Pending,P15
+V27.06,27,Customer hub,Communication log,Pending,P15
+V27.07,27,Customer hub,"Preferences (language, contact times)",Pending,P15
+V27.08,27,Customer hub,Selections + quotes history,Pending,P15
+V27.09,27,Customer hub,Payments summary,Pending,P15
+V27.10,27,Customer hub,Visits + bookings,Pending,P15
+V27.11,27,Customer hub,Notes,Pending,P15
+V27.12,27,Customer hub,Tags,Pending,P15
+V27.13,27,Customer hub,Search,Pending,P15
+V27.14,27,Customer hub,Merge duplicates,Pending,P15
+V27.15,27,Customer hub,Masked data + consent,Pending,P15
+V27.16,27,Customer hub,Data export on request,Pending,P15
+V27.17,27,Customer hub,Special dates (optional),Pending,P15
+V27.18,27,Customer hub,Referral source,Pending,P15
+V27.19,27,Customer hub,Feedback + ratings,Pending,P15
+V27.20,27,Customer hub,Permissions,Pending,P15
+V27.21,27,Customer hub,Timeline,Pending,P15
+V27.22,27,Customer hub,Customer print,Pending,P15
+V27.23,27,Customer hub,Bulk messages (outbox),Pending,P15
+V27.24,27,Customer hub,Lifetime value,Pending,P15
+V27.25,27,Customer hub,Audit,Pending,P15
+V28.01,28,Private client room & approvals,Private expiring link,Pending,P26
+V28.02,28,Private client room & approvals,Revoke link,Pending,P26
+V28.03,28,Private client room & approvals,Phone room index,Pending,P26
+V28.04,28,Private client room & approvals,Selection PDF + versions,Pending,P26
+V28.05,28,Private client room & approvals,Films for their style,Pending,P26
+V28.06,28,Private client room & approvals,Comments pinned to rooms / items,Pending,P26
+V28.07,28,Private client room & approvals,Revision comparison,Pending,P26
+V28.08,28,Private client room & approvals,Approve selection online,Pending,P26
+V28.09,28,Private client room & approvals,Approve quote online,Pending,P26
+V28.10,28,Private client room & approvals,Payment schedule view,Pending,P26
+V28.11,28,Private client room & approvals,Upload documents,Pending,P26
+V28.12,28,Private client room & approvals,Progress updates,Pending,P26
+V28.13,28,Private client room & approvals,Site photos,Pending,P26
+V28.14,28,Private client room & approvals,Report a snag,Pending,P26
+V28.15,28,Private client room & approvals,Language toggle,Pending,P26
+V28.16,28,Private client room & approvals,OTP check (outbox),Pending,P26
+V28.17,28,Private client room & approvals,Read receipts,Pending,P26
+V28.18,28,Private client room & approvals,Sees only their project,Pending,P26
+V28.19,28,Private client room & approvals,Download PDFs,Pending,P26
+V28.20,28,Private client room & approvals,Contact consultant,Pending,P26
+V28.21,28,Private client room & approvals,Notifications (outbox),Pending,P26
+V28.22,28,Private client room & approvals,Accessibility,Pending,P26
+V28.23,28,Private client room & approvals,Fast on phones,Pending,P26
+V28.24,28,Private client room & approvals,Security tests,Pending,P26
+V28.25,28,Private client room & approvals,Audit,Pending,P26
+V29.01,29,"Production drawings, procurement & vendors",Execution handoff from the interior order,Pending,P30
+V29.02,29,"Production drawings, procurement & vendors",Production drawings per room,Pending,P30
+V29.03,29,"Production drawings, procurement & vendors",Drawing revisions + approvals,Pending,P30
+V29.04,29,"Production drawings, procurement & vendors",Bill of materials from selection,Pending,P30
+V29.05,29,"Production drawings, procurement & vendors",Vendor master,Pending,P30
+V29.06,29,"Production drawings, procurement & vendors",Purchase orders,Pending,P30
+V29.07,29,"Production drawings, procurement & vendors",PO approval,Pending,P30
+V29.08,29,"Production drawings, procurement & vendors",Vendor delivery dates,Pending,P30
+V29.09,29,"Production drawings, procurement & vendors",Goods receipt,Pending,P30
+V29.10,29,"Production drawings, procurement & vendors",Quality check,Pending,P30
+V29.11,29,"Production drawings, procurement & vendors",Vendor / factory status,Pending,P30
+V29.12,29,"Production drawings, procurement & vendors",Shortage alerts,Pending,P30
+V29.13,29,"Production drawings, procurement & vendors",Cost vs quote,Pending,P30
+V29.14,29,"Production drawings, procurement & vendors",Vendor payments to finance,Pending,P30
+V29.15,29,"Production drawings, procurement & vendors",Documents,Pending,P30
+V29.16,29,"Production drawings, procurement & vendors",Permissions,Pending,P30
+V29.17,29,"Production drawings, procurement & vendors",Timeline,Pending,P30
+V29.18,29,"Production drawings, procurement & vendors",Reports,Pending,P30
+V29.19,29,"Production drawings, procurement & vendors",Substitutions need family approval,Pending,P30
+V29.20,29,"Production drawings, procurement & vendors",Lead times,Pending,P30
+V29.21,29,"Production drawings, procurement & vendors",Delivery scheduling,Pending,P30
+V29.22,29,"Production drawings, procurement & vendors",Damaged goods,Pending,P30
+V29.23,29,"Production drawings, procurement & vendors",Returns,Pending,P30
+V29.24,29,"Production drawings, procurement & vendors",Vendor ratings,Pending,P30
+V29.25,29,"Production drawings, procurement & vendors",Audit,Pending,P30
+V30.01,30,"Site execution, handover & aftercare",Site schedule,Pending,P30
+V30.02,30,"Site execution, handover & aftercare",Tasks per room,Pending,P30
+V30.03,30,"Site execution, handover & aftercare",Daily updates with photos,Pending,P30
+V30.04,30,"Site execution, handover & aftercare",Installer assignment,Pending,P30
+V30.05,30,"Site execution, handover & aftercare",Society work hours,Pending,P30
+V30.06,30,"Site execution, handover & aftercare",Delays + reasons,Pending,P30
+V30.07,30,"Site execution, handover & aftercare",Snag list,Pending,P30
+V30.08,30,"Site execution, handover & aftercare",Snag fix proof,Pending,P30
+V30.09,30,"Site execution, handover & aftercare",Family walkthrough,Pending,P30
+V30.10,30,"Site execution, handover & aftercare",Handover checklist,Pending,P30
+V30.11,30,"Site execution, handover & aftercare",Handover certificate PDF,Pending,P30
+V30.12,30,"Site execution, handover & aftercare",Warranty records,Pending,P30
+V30.13,30,"Site execution, handover & aftercare",Care guide,Pending,P30
+V30.14,30,"Site execution, handover & aftercare",Service tickets,Pending,P30
+V30.15,30,"Site execution, handover & aftercare",Ticket response time,Pending,P30
+V30.16,30,"Site execution, handover & aftercare",Visit scheduling,Pending,P30
+V30.17,30,"Site execution, handover & aftercare",Spare parts,Pending,P30
+V30.18,30,"Site execution, handover & aftercare",Feedback,Pending,P30
+V30.19,30,"Site execution, handover & aftercare",Testimonial capture,Pending,P30
+V30.20,30,"Site execution, handover & aftercare",Before / after photos to portfolio (with consent),Pending,P30
+V30.21,30,"Site execution, handover & aftercare",Permissions,Pending,P30
+V30.22,30,"Site execution, handover & aftercare",Timeline,Pending,P30
+V30.23,30,"Site execution, handover & aftercare",Reports,Pending,P30
+V30.24,30,"Site execution, handover & aftercare",Project closure,Pending,P30
+V30.25,30,"Site execution, handover & aftercare",Audit,Pending,P30
+V31.01,31,"Offices, owner dashboard & reports",Office project type,Pending,"P23, P30"
+V31.02,31,"Offices, owner dashboard & reports","Office fixture (8 zones, 24 seats)",Pending,"P23, P30"
+V31.03,31,"Offices, owner dashboard & reports",Brand palette override,Pending,"P23, P30"
+V31.04,31,"Offices, owner dashboard & reports",Finance contact,Pending,"P23, P30"
+V31.05,31,"Offices, owner dashboard & reports",Workstation + meeting-room recipes,Pending,"P23, P30"
+V31.06,31,"Offices, owner dashboard & reports",Office InDesign styles,Pending,"P23, P30"
+V31.07,31,"Offices, owner dashboard & reports",Office calculator,Pending,"P23, P30"
+V31.08,31,"Offices, owner dashboard & reports",Funnel: enquiry → interior order,Pending,"P23, P30"
+V31.09,31,"Offices, owner dashboard & reports",Conversion by source,Pending,"P23, P30"
+V31.10,31,"Offices, owner dashboard & reports",Contract vs received,Pending,"P23, P30"
+V31.11,31,"Offices, owner dashboard & reports",Delays dashboard,Pending,"P23, P30"
+V31.12,31,"Offices, owner dashboard & reports",Demand by room / category / style,Pending,"P23, P30"
+V31.13,31,"Offices, owner dashboard & reports",Most-favourited products,Pending,"P23, P30"
+V31.14,31,"Offices, owner dashboard & reports",Consultant performance,Pending,"P23, P30"
+V31.15,31,"Offices, owner dashboard & reports",Society performance,Pending,"P23, P30"
+V31.16,31,"Offices, owner dashboard & reports",Rate-book impact,Pending,"P23, P30"
+V31.17,31,"Offices, owner dashboard & reports",Report export,Pending,"P23, P30"
+V31.18,31,"Offices, owner dashboard & reports",Date filters,Pending,"P23, P30"
+V31.19,31,"Offices, owner dashboard & reports",Owner only,Pending,"P23, P30"
+V31.20,31,"Offices, owner dashboard & reports",Phone view,Pending,"P23, P30"
+V31.21,31,"Offices, owner dashboard & reports",Scheduled summary (outbox),Pending,"P23, P30"
+V31.22,31,"Offices, owner dashboard & reports",Data accuracy checks,Pending,"P23, P30"
+V31.23,31,"Offices, owner dashboard & reports",Accessible charts,Pending,"P23, P30"
+V31.24,31,"Offices, owner dashboard & reports",Drill-down,Pending,"P23, P30"
+V31.25,31,"Offices, owner dashboard & reports",Snapshot PDF,Pending,"P23, P30"
+V32.01,32,"Messaging, security, backup & go-live",Message templates,Pending,"P31, P32"
+V32.02,32,"Messaging, security, backup & go-live",WhatsApp / SMS / email providers (switch on later),Pending,"P31, P32"
+V32.03,32,"Messaging, security, backup & go-live",Outbox → real sending switch,Pending,"P31, P32"
+V32.04,32,"Messaging, security, backup & go-live",Opt-out handling,Pending,"P31, P32"
+V32.05,32,"Messaging, security, backup & go-live",Role + permission review,Pending,"P31, P32"
+V32.06,32,"Messaging, security, backup & go-live",Security audit,Pending,"P31, P32"
+V32.07,32,"Messaging, security, backup & go-live",Rate limiting,Pending,"P31, P32"
+V32.08,32,"Messaging, security, backup & go-live",Daily backups,Pending,"P31, P32"
+V32.09,32,"Messaging, security, backup & go-live",Restore drill,Pending,"P31, P32"
+V32.10,32,"Messaging, security, backup & go-live",Performance budget checks,Pending,"P31, P32"
+V32.11,32,"Messaging, security, backup & go-live",Error monitoring,Pending,"P31, P32"
+V32.12,32,"Messaging, security, backup & go-live",Data retention,Pending,"P31, P32"
+V32.13,32,"Messaging, security, backup & go-live",Test data cleanup,Pending,"P31, P32"
+V32.14,32,"Messaging, security, backup & go-live",Real studio setup,Pending,"P31, P32"
+V32.15,32,"Messaging, security, backup & go-live",Owner rehearsal,Pending,"P31, P32"
+V32.16,32,"Messaging, security, backup & go-live",Staff training mode,Pending,"P31, P32"
+V32.17,32,"Messaging, security, backup & go-live",User guides,Pending,"P31, P32"
+V32.18,32,"Messaging, security, backup & go-live",Domain + deployment,Pending,"P31, P32"
+V32.19,32,"Messaging, security, backup & go-live",Uptime checks,Pending,"P31, P32"
+V32.20,32,"Messaging, security, backup & go-live",Idempotency audit,Pending,"P31, P32"
+V32.21,32,"Messaging, security, backup & go-live",Client isolation tests,Pending,"P31, P32"
+V32.22,32,"Messaging, security, backup & go-live",Accessibility audit,Pending,"P31, P32"
+V32.23,32,"Messaging, security, backup & go-live",PDF 800-pocket ledger reconciliation,Pending,"P31, P32"
+V32.24,32,"Messaging, security, backup & go-live",Plan v4 ledger reconciliation,Pending,"P31, P32"
+V32.25,32,"Messaging, security, backup & go-live",Owner acceptance sign-off,Pending,"P31, P32"

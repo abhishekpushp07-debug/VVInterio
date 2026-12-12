@@ -1,0 +1,36 @@
+{
+  "summary": "Cycle 5 iteration-11 retest of the 3 medium bugs. Backend: 33/34 pass, run serially (-n 0). The new file test_vv_phase5_iter11.py has 7 tests; the iter10, phase5 and iter9 suites also ran. UI was tested on a 768x1024 tablet plus a separate 1920x1080 TV browser context, with a TEST Mehta family created through the UI on Green Meadows / Tower C / 1102. Bug 1 is fixed on the profile, Present and TV: the profile title reads 'TEST Mehta family', and the Welcome heading reads 'Welcome, TEST Mehta family' on both tablet and TV. The API turns 'TEST Rao' into 'TEST Rao family', keeps 'TEST Iyer FAMILY' as typed, and collapses extra spaces. One part of Bug 1 is not fixed: the Families LIST ROW still shows the raw typed name ('TEST Rao', not 'TEST Rao family'). Bug 2 is fixed: welcome-flat-line reads 'Green Meadows · C-1102 · 3 BHK Type C' on tablet and TV. Bug 3 is fixed: 'Sofa' typed into room-retained-LIV01 saves on blur and survives a reload. Card 3 (Living) shows 'Yours (retained): Sofa' on tablet and TV. Master bedroom set to Later shows the stage-room-later-0 badge with border-dashed on both. Moving Living to Later from the Decisions panel reached the TV live. TV privacy: the tv/state JSON and the TV page text have no budget band, brief, member name or phone. JRN-185 regression passes: Create is disabled when the form is empty; '12345' gives 'Enter a valid 10-digit mobile number'; FlatQuickEntry chip 'C-1102 · Green Meadows · 3C'; a duplicate mobile shows open-existing-family-btn, which opens the right profile. End meeting sends the TV back to pairing.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/families (list rows)", "issue": "row() in families.py builds 'name' from f['family']['name'], the raw typed name, not from the top-level display name f['name']. A family typed 'TEST Rao' shows 'TEST Rao' in the list but 'TEST Rao family' in the profile and Present. The seeded Anita Kapoor family shows 'Anita Kapoor' in the list but 'Anita Kapoor family' in the profile. Fix: in row(), use f.get('name') or display_name(fam['name']). The search in families() matches on r['name'], so it will also match the display name after the fix."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Families list row name", "issue": "Shows the raw name, not the display name (backend row() cause above).", "affected_selectors": ["[data-testid^='family-row-']"]}
+    ],
+    "design_issues": [
+      {"screen": "Family profile at 768px (tablet)", "issues": ["The brief section uses sm:grid-cols-4 at 768px. The Budget band input overlaps the Move-in field, and the Source input runs past the card's right edge (to about x=754 when the card ends at x=728). Use md:grid-cols-2 lg:grid-cols-4.", "The room table's last column ('Who uses it') is clipped at 768px. The table needs overflow-x-auto or a narrower layout.", "Move-in uses the native <input type='month'> picker, not the shadcn calendar/picker."]},
+      {"screen": "Present / TV 'Your flat' Later card", "issues": ["The dashed border uses the faint rim colour on a glass card, so the dash barely shows. The Later badge carries the meaning. A darker dashed border (e.g. border-ink/25) would make it clearer."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase5_iter11.py", "/app/backend/tests/test_vv_phase5_iter10.py", "/app/backend/tests/test_vv_phase5.py", "/app/backend/tests/test_vv_phase5_iter9.py", "/app/test_reports/pytest/pytest_iter11.xml"],
+  "action_items": [
+    "families.py row(): return the display name (f['name']) so list rows read 'TEST Rao family', matching the profile, Present and TV",
+    "Tablet (768px) layout of the family brief grid and room table (overlap/clipping)",
+    "Optional: make the Later card's dashed border more visible"
+  ],
+  "critical_code_review_comments": [
+    "row() uses fam['name'] (raw) while the profile, Present and TV use the display name. Pick one source of truth.",
+    "display_name() uses endswith('family'), so a typed name like 'Stefamily' gets no suffix. This is a rare edge case; checking the last word (split()[-1].lower() == 'family') is safer.",
+    "create_family stores family.name as b.name.strip() without collapsing spaces, while the display name does collapse them. This only matters for search and list."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase5_iter11.py"],
+  "success_rate": {"backend": "97% (33/34; the only failure is the list row name)", "frontend": "95% (all 3 bug fixes verified on tablet and TV; the list row still shows the raw name)"},
+  "seed_data_creation": "The pytest families (TEST Mehta family, TEST Rao, TEST Iyer FAMILY, TEST Das, plus the iter9/10 fixtures) were deleted by id in teardown. The UI family d068e66c170a (FS-2026-00053, C-1102) was deleted by id with its 1 present session and 1 tv_link. 0 TEST families remain and 0 'family family' names exist in the DB. The seeded Anita Kapoor family was not touched. Note: leftover 'tscheck-*' families from the main agent's e1_tests are still in the DB; they are not ours.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Green Meadows C-1102 unit id is 5c8e99951de3, Living room id LIV01, Master bedroom MBR01. Run: cd /app/backend/tests && export REACT_APP_BACKEND_URL=$(grep REACT_APP_BACKEND_URL ../../frontend/.env | cut -d= -f2) && pytest test_vv_phase5_iter11.py test_vv_phase5_iter10.py test_vv_phase5.py test_vv_phase5_iter9.py -n 0. For the TV, use page.context.browser.new_context(), open /tv, click tv-code-input-0 and type the code. Welcome heading text is the aria-label on '[data-testid=chapter-welcome] h1'."
+}

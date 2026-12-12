@@ -1,0 +1,23 @@
+{
+  "summary": "Verified TDZ crash fix on /projects/:id (Project.jsx: const safe now declared before openAlt). UI-tested as designer via Playwright: created TEST_TDZ_check (B-502, modern) -> landed on /projects/6d5339d07449 with 15 rooms (BR01..FOY), zero pageerrors; direct reload OK. Journeys all pass: retain BR05:bed -> Retained; omit DRW:console -> Omitted; omit KIT:kitchen -> error toast 'This slot is required...' and stays 'Included · Modern'; replace BR02:bed -> replace-dialog with 11 replace-with-* options -> Replaced; scope-BAL toggle -> no-supply-BAL shown, lines 'Out of scope' (toggle back and forth works; changes logged); est-count-bed = 'Bed: 3 included · 1 replaced · 1 retained · 0 omitted → 4 supplied pieces'; retained-BR05:bed 'new supply 0'; freeze digest -> digest-hash shown. Upgrade: as owner created draft rev 3 of modern L05 package (437a39f09f6c), changed BR01:bed default beds:05 -> beds:02, activated -> project showed 'Upgrade to package rev 3', upgrade-conflicts listed conflict-BR01:bed, confirm-upgrade-btn -> 'Upgraded' toast, pinned-versions 'package rev 3' (also after reload), upgrade-btn gone, overrides (BR02 Replaced, BR05 Retained, DRW Omitted) preserved. /sites, /sites/:id, /layouts, /layouts/L05, /packages, /packages/437a39f09f6c, /projects all load with zero pageerrors. Other p4 pages (Sites/Layouts/Packages.jsx) showed no TDZ runtime errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Project.jsx scope checkbox is fully controlled and only flips after POST /scope returns (no optimistic update, no disabled/in-flight state) — rapid double clicks can fire two opposite requests. Playwright's .uncheck() reports 'did not change state' for this reason (test artefact, not a bug).",
+    "Clear-flags button (api.post(...).then(load)) has no error handling — a failure would be an unhandled rejection rather than a toast.",
+    "No DELETE /api/projects/{id} route, so test projects cannot be cleaned up."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100%"},
+  "seed_data_creation": "Created project TEST_TDZ_check (id 6d5339d07449) — could NOT delete (no delete route); now pinned to package rev 3. As instructed by the brief, created and activated modern L05 package revision 3 (BR01:bed default changed beds:05 -> beds:02); rev 2 is now superseded. This changes shared package data: new modern L05 projects will pin rev 3 and all rev-1/rev-2 modern projects (incl. 11557bef9208) will now show an upgrade button.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Modern L05 package 437a39f09f6c active rev is now 3. Project 6d5339d07449 (TEST_TDZ_check) has overrides BR02:bed replaced, BR05:bed retained, DRW:console omitted, BAL out of scope, one digest, and is on rev 3. Use page.click (not .uncheck) for the scope checkboxes and wait ~2s for the API.",
+  "rca of the issue": "TDZ: openAlt = safe(...) ran before 'const safe' was declared in the render body -> ReferenceError on every render after load. Fixed by moving the declaration earlier; I confirmed it by loading, reloading and walking every journey with no pageerror events."
+}

@@ -1,0 +1,63 @@
+{
+  "summary": "Iteration 3 retest of VV Interio Phase 2 (design studio + Live Helper) and a quick Phase 1 regression. Regression pytest: test_vv_phase2_studio.py + test_vv_phase1.py 39/39 passed (-n 0). New file test_vv_phase2_iter3_retest.py: 15 of 16 passed. The failure is a new edge case: a switch that was never toggled does not count as Off. UI checks (Playwright, desktop 1920 and mobile 390) confirmed all 11 retest fixes. Of the not-yet-covered items, finish variants, portrait/EXIF photos, the Office-only segment and per-theme labels all work. Captions and alt text save correctly, but the library detail page and client preview never use them: every img has alt=\"\" and the caption line shows 'Hero ·'. Live Helper works for 'walnut bed' and 'sofa', but the natural phrasing 'walnut bed for a master bedroom' returns the not-found reply.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/helper/ask (helper.search)", "issue": "Recall fails for natural phrasing. 'walnut bed for a master bedroom' gives tokens [walnut, bed, master, bedroom]. Two False-ceiling headboard items (falseceiling:luxu-011, luxu-116) match all 4 tokens through source_room 'Master Bedroom'. Because best==len(toks), need=4, so every walnut bed frame is dropped and the LLM correctly answers 'I couldn't find a matching design in the catalogue'. Seen in the mobile UI and reproduced by calling helper.search directly. Similar weak ranking: 'teak dining table for 6' returns benches, chairs and trolleys with only 1 dining table; 'a sofa for my living room' ranks 5 slipcovers above the real sofas.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "PATCH /api/studio/designs/{key} (field_visible)", "issue": "A switch that was never toggled (value missing) does not count as Off. A field with the condition '<switch> = Off' (condition_value 'false') is hidden in the editor and its value is dropped by check_values until the user ticks and unticks the switch. Fix: treat a missing switch value as false in field_visible (backend) and in visible() in DesignEditor.jsx."},
+      {"endpoint": "GET /api/library/items, helper search", "issue": "Titled designs in a Retired category still appear in the Interior Library grid and helper candidates. Checked after retiring TEST_P3 Office Pods: the grid still returned 1 hit. The client preview correctly hides them. There is also no way to delete or archive a design, so test data piles up (TEST_P3 designs studio:88b59d92, studio:676ca0e1, studio:88655fc9, studio:3027cf3a)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ItemDetail.jsx (library item detail)", "issue": "View alt text and caption are never used. The hero <Photo> gets no alt prop and the thumbnail alts are ''. The caption line renders `{view.role} · {view.imgn}`, so studio designs show 'Hero ·' and never the saved caption. Verified with studio:88b59d92 where caption/alt were saved as 'TEST caption front' / 'TEST alt walnut pod front'.", "selector": "[data-testid=item-hero] img, [data-testid=item-view-caption]", "priority": "HIGH"},
+      {"component": "DesignStudio.jsx Preview", "issue": "Client preview images also render alt=''. Pass im.alt (fall back to the title). The view count reads '1 views' (plural even for one).", "selector": "[data-testid^=preview-design-] img, [data-testid^=preview-viewcount-]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Library item detail", "issues": ["Theme chip reads 'Theme: Modern, royal' (only the first theme is capitalised)", "Audience chip shows the design-level 'private' even after the hero image audience is set to Showroom, which may confuse staff"]},
+      {"screen": "Design editor Image details dialog", "issues": ["The 'Original 80 × 60 · private' line uses lowercase 'private' while the Audience select shows 'Showroom'. The two values look inconsistent."]}
+    ]
+  },
+  "passed_retests": [
+    "(1) New upload stores audience 'Private', rights 'Unknown'. Details dialog: Unknown + Showroom shows 'Rights must be confirmed before release' and the select reverts to Private. Own photo then Showroom saves and persists after reload (API + UI).",
+    "(2) Helper 'walnut bed' returns only bframe:* cards (bframe:2, 44, 27, 16, 3). 'sofa' returns sofas:14/15/16 plus a sofa cover. Nonsense returns the exact not-found text. A Draft design whose category name holds a unique word is not returned by the helper.",
+    "(3) Clone branch: the clone is Draft and its child category is cloned (also Draft).",
+    "(4) Tree restore: a category created after the snapshot becomes Retired and is still listed with include_retired=true.",
+    "(5) UploadTray with 2 valid TQ-1 files + 1 broken ZZ-9 file shows '3 files · 1 design · 1 failed' and 'Create 1 design'. The error message and Retry are shown, and Create made exactly 1 design.",
+    "(6) DELETE field on an unknown category, DELETE an unknown field on a real category, and retire an unknown category all return 404.",
+    "(7) Draft design is absent from the library grid q search; the studio family count equals the grid total.",
+    "(8) Similar for 'Sofa' returns ['Sofa Slipcovers', 'Sofa Cushions', 'Sofas & Sectionals'].",
+    "(9) Switch fields work as a condition: On shows the On-only field and drops the Off one, and vice versa (see the minor issue about an unset switch).",
+    "(10) At mobile 390px the tree names are single-line (width 288px) with no horizontal overflow.",
+    "(11) Internal 'Supplier cost' on studio:fa7642bf: visible to Owner, Designer and Estimator; stripped for Consultant, Publisher and Front desk on both GET /api/library/items/{key} and GET /api/studio/designs/{key}. The text '12000' is absent for those roles.",
+    "Finish variants: Oak added in the editor and assigned to view 1. The Oak chip shows only view-1 and 'All views' shows both. Save persists after reload. In the client preview the Oak chip changes '2 views' to '1 views'.",
+    "Captions/alt persist after save and reload in the editor inputs.",
+    "Portrait 600x900 PNG and an EXIF orientation=6 JPEG (stored as 900x600) are both upright: derivatives are 600x900 / 427x640 with the red band at the top. They display object-contain, untrimmed, in the editor and library detail at 1920 and 390.",
+    "Office-only category: hidden in the Home preview (API + UI) and shown in Office. After renaming the Royal label to 'Floating lantern island', the Modern label stays 'Modern Pods <run>'.",
+    "Phase 1 UI smoke as owner: library (1882 total), boards, guides, ledger, people, starter and studio profile load with no errors. Library search 'walnut' leads to a working item detail with images loading."
+  ],
+  "test_report_links": ["/app/backend/tests/test_vv_phase2_iter3_retest.py", "/app/backend/tests/setup_iter3_ui.py", "/app/backend/tests/check_iter3_api.py", "/app/backend/tests/test_vv_phase2_studio.py", "/app/backend/tests/test_vv_phase1.py", "/app/test_reports/pytest/pytest_results_iter3.xml", "/app/test_reports/pytest/pytest_iter3_retest.xml"],
+  "action_items": [
+    "helper.search: stop requiring all tokens when best==len(toks). Weight form/category/family/title matches above source_room-only matches, so a 'master bedroom' room match cannot crowd out walnut beds. Rank core-family items (Sofas & Sectionals, Dining Tables) above accessories. Retest 'walnut bed for a master bedroom', 'teak dining table for 6' and 'a sofa for my living room'.",
+    "ItemDetail.jsx: pass alt={view?.alt || it.title} to the hero Photo and im.alt to the thumbnails. Show view.caption in item-view-caption, falling back to role/imgn.",
+    "DesignStudio Preview: use im.alt on the images and fix '1 views' pluralisation.",
+    "field_visible (routes_studio.py) and visible() (DesignEditor.jsx): treat a missing switch value as false so 'Off' conditions work by default.",
+    "Exclude designs in Retired/Merged categories from the library grid and helper search, or add a design archive/delete action.",
+    "Minor: capitalise every theme in the item theme chip; reconcile the design-level audience shown in the item chip with the hero image audience."
+  ],
+  "critical_code_review_comments": [
+    "routes_studio.py is 715 lines, above the 700-line guideline. Split it into categories/fields/tree, uploads/assets, and designs/approvals modules.",
+    "restore(): replace_one per snapshot category overwrites any edits made after the snapshot (expected), but the restore is not atomic. A failure part-way leaves a mixed tree. Consider a transaction or a two-phase update.",
+    "strip_internal covers library item and studio design GETs. Keep it in mind for any future endpoint that returns field_values (exports, quotes, helper cards).",
+    "ItemDetail thumbnails use key={im.asset_id}. The same asset used twice in one design would produce duplicate React keys; use view_id."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase2_iter3_retest.py", "/app/backend/tests/setup_iter3_ui.py", "/app/backend/tests/check_iter3_api.py"],
+  "success_rate": {"backend": "94% (15/16 new retest tests; 39/39 regression)", "frontend": "~88% (variants, portrait/EXIF, segment, labels, tray, rights dialog, mobile tree all pass; caption/alt usage in library detail and preview fails)"},
+  "seed_data_creation": "Created TEST_ data only: TEST_P3 categories (retired at the end, including TEST_P3 Office Pods 726f24ad0e5b and TEST_P3 Home Nooks 62c1c2b27ce8, plus categories from the retest file). TEST_P3 designs (approvals withdrawn) and TEST_ uploaded assets. Published 1 new tree version and restored it (pytest restore test) — the only effect was retiring the test's own category. Modified studio:88b59d92 (TEST) with an Oak variant and captions. No seed or production data changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with -n 0. test_vv_phase2_iter3_retest.py: test_switch_off_default_unset fails until an unset switch counts as Off. test_restore_retires_new publishes and restores a new tree version (safe: it only retires the test's own category). UI data for the alt/caption retest: studio:88b59d92 has caption 'TEST caption front' and alt 'TEST alt walnut pod front' on view 0, and an Oak variant on view 1. Its category is now retired and approvals were withdrawn, so re-approve with publisher@ if a client-preview check is needed. Helper: retest the phrase 'walnut bed for a master bedroom'.",
+  "rca of the issue": "Helper recall: in helper.search, need = len(toks) whenever any document matches every token. source_room is part of search_text, so 'master bedroom' matches room metadata of unrelated false-ceiling items that happen to mention a headboard ('bed'). Those items are the only ones that match all 4 tokens, so every real walnut bed is filtered out before ranking. Alt/caption: ItemDetail.jsx was written for legacy items (role + imgn) and was never updated to read the studio view fields caption/alt."
+}

@@ -1,0 +1,147 @@
+import uuid
+from datetime import datetime, timedelta, timezone
+from typing import Optional
+
+from fastapi import APIRouter, Depends, Request, Response
+from pydantic import BaseModel, Field
+
+from core import (COOKIE, ROLES, SESSION_HOURS, AppError, create_session, current_user, db, hash_pw, ist_label,
+                  now_iso, owner_only, public_user, verify_pw)
+from seed import STUDIO_ID
+
+auth = APIRouter(prefix="/api/auth", tags=["auth"])
+private = APIRouter(prefix="/api", tags=["studio"], dependencies=[Depends(current_user)])
+people_owner = owner_only("Only the owner can manage people")
+studio_owner = owner_only("Only the owner can edit the studio profile")
+
+
+class LoginIn(BaseModel):
+    email: str = Field(max_length=200)
+    password: str = Field(max_length=200)
+
+
+async def studio_doc():
+    s = await db.studio.find_one({"id": STUDIO_ID}, {"_id": 0})
+    s["updated_label"] = ist_label(s.get("updated_at"))
+    return s
+
+
+@auth.post("/login", summary="Sign in with email + password; sets the httpOnly session cookie")
+async def login(body: LoginIn, response: Response):
+    email = body.email.strip().lower()
+    since = (datetime.now(timezone.utc) - timedelta(minutes=15)).isoformat()
+    if await db.login_failures.count_documents({"email": email, "at": {"$gte": since}}) >= 5:
+        raise AppError(429, "Too many attempts — try again in 15 minutes", code="throttled")
+    user = await db.users.find_one({"email": email}, {"_id": 0})
+    if not user or not user.get("active") or not verify_pw(body.password, user["password_hash"]):
+        await db.login_failures.insert_one({"email": email, "at": now_iso()})
+        raise AppError(401, "Email or password is incorrect", code="invalid_credentials")
+    await db.login_failures.delete_many({"email": email})
+    token = await create_session(user)
+    response.set_cookie(COOKIE, token, httponly=True, secure=True, samesite="lax", max_age=SESSION_HOURS * 3600, path="/")
+    s = await studio_doc()
+    return {"user": public_user(user), "studio": {"name": s["name"]}, "token": token}
+
+
+@auth.post("/logout", summary="End session")
+async def logout(request: Request, response: Response, user=Depends(current_user)):
+    await db.sessions.update_one({"jti": request.state.session_jti}, {"$set": {"revoked": True, "ended_at": now_iso()}})
+    response.delete_cookie(COOKIE, path="/")
+    return {"ok": True}
+
+
+@auth.get("/me", summary="Current staff member")
+async def me(user=Depends(current_user)):
+    s = await studio_doc()
+    return {"user": public_user(user), "studio": {"name": s["name"], "timezone": s["timezone"]}}
+
+
+class PersonIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: str = Field(min_length=3, max_length=200)
+    role: str
+    branch: str = Field(min_length=1, max_length=120)
+    password: Optional[str] = Field(default=None, max_length=200)
+
+
+@private.get("/people", summary="List staff (owner only)")
+async def list_people(user=Depends(people_owner)):
+    rows = [public_user(u) async for u in db.users.find({}, {"_id": 0}).sort("created_at", 1)]
+    for r in rows:
+        r["created_label"] = ist_label(r["created_at"])
+    return {"people": rows, "roles": ROLES}
+
+
+@private.post("/people", summary="Add an employee (owner only)")
+async def add_person(body: PersonIn, user=Depends(people_owner)):
+    email = body.email.strip().lower()
+    if "@" not in email or "." not in email.split("@")[-1]:
+        raise AppError(400, "Enter a valid email address")
+    if body.role not in ROLES:
+        raise AppError(400, "Choose one of the studio roles")
+    studio = await studio_doc()
+    if body.branch not in studio["branches"]:
+        raise AppError(400, "Choose one of the studio branches")
+    if await db.users.find_one({"email": email}):
+        raise AppError(409, "This email is already in the studio", code="duplicate_email")
+    temp = body.password or ("VV-" + uuid.uuid4().hex[:8])
+    name = body.name.strip()
+    doc = {"id": str(uuid.uuid4()), "name": name, "first_name": name.split()[0], "email": email, "role": body.role,
+           "branch": body.branch, "active": True, "password_hash": hash_pw(temp), "created_at": now_iso(), "created_by": user["id"]}
+    await db.users.insert_one(dict(doc))
+    await db.outbox.insert_one({"id": uuid.uuid4().hex, "channel": "email", "to": email, "subject": "Your VV Interio studio access",
+                                "body": f"Hello {doc['first_name']}, the owner added you as {body.role} at {body.branch}. "
+                                        f"Your temporary password is {temp}.", "status": "Not sent — outbound disabled",
+                                "created_at": now_iso()})
+    return {"person": public_user(doc), "temporary_password": temp}
+
+
+@private.post("/people/{person_id}/revoke", summary="Revoke an employee (owner only)")
+async def revoke(person_id: str, user=Depends(people_owner)):
+    if person_id == user["id"]:
+        raise AppError(400, "You cannot revoke your own access")
+    r = await db.users.update_one({"id": person_id}, {"$set": {"active": False, "revoked_at": now_iso()}})
+    if not r.matched_count:
+        raise AppError(404, "Staff member not found")
+    await db.sessions.update_many({"user_id": person_id}, {"$set": {"revoked": True}})
+    return {"ok": True}
+
+
+class StudioIn(BaseModel):
+    name: str = Field(default="", max_length=160)
+    branches: list[str] = Field(default_factory=list)
+    business_hours: dict
+    issuer: dict
+
+
+@private.get("/studio", summary="Studio profile")
+async def get_studio():
+    return await studio_doc()
+
+
+@private.put("/studio", summary="Update studio profile (owner only)")
+async def put_studio(body: StudioIn, user=Depends(studio_owner)):
+    if not body.name.strip():
+        raise AppError(400, "Studio name is required", fields=["name"])
+    branches = [b.strip() for b in body.branches if b.strip()]
+    if not branches:
+        raise AppError(400, "Add at least one branch", fields=["branches"])
+    hours = {k: str(body.business_hours.get(k, "")).strip() for k in ("open", "close", "days")}
+    for k in ("open", "close"):
+        if len(hours[k]) != 5 or hours[k][2] != ":":
+            raise AppError(400, "Business hours must be HH:MM", fields=["business_hours"])
+    if hours["close"] <= hours["open"]:
+        raise AppError(400, "Closing time must be after opening time", fields=["business_hours"])
+    issuer = {k: str(body.issuer.get(k, "")).strip()[:300] for k in ("legal_name", "gstin", "address", "email", "phone")}
+    await db.studio.update_one({"id": STUDIO_ID}, {"$set": {"name": body.name.strip(), "branches": list(dict.fromkeys(branches)),
+                                                            "business_hours": hours, "issuer": issuer,
+                                                            "updated_at": now_iso(), "updated_by": user["name"]}})
+    return await studio_doc()
+
+
+@private.get("/outbox", summary="In-app test outbox (outbound email/SMS disabled)")
+async def outbox(user=Depends(owner_only("Only the owner can open the outbox"))):
+    rows = [r async for r in db.outbox.find({}, {"_id": 0}).sort("created_at", -1).limit(200)]
+    for r in rows:
+        r["created_label"] = ist_label(r["created_at"])
+    return {"messages": rows, "outbound_enabled": False}

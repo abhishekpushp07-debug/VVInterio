@@ -1,0 +1,21 @@
+{
+ "passed": 9, "failed": 0,
+ "bugs": [],
+ "action_items": [
+  {"type": "stale_check", "severity": "low", "item": "Regression check library-browse-search-detail waits for item-card-sofas:1 under the Modern + 'bouclé' filter. After the Phase 4B theme reassignment that filter shows 2 other bouclé sofas, so the card it expects is no longer there. The library itself renders, search works, and the API answers 200. Update the expected card in the check; this is not an app defect."},
+  {"type": "not_covered_in_ui", "severity": "low", "item": "I edited Master bedroom 13x14 ('Differs from type'), ran tower regenerate and did CSV import only through the API, on a tscheck-p4b-* project that I created. I did not edit seeded C-1102 or run regenerate on any seeded tower, to avoid changing seed data. Recipe override and 'Update available' apply (JRN-171..173) were not re-tested here; the builder's iteration_8 suite covers them."}
+ ],
+ "retest_needed": true,
+ "checks": [
+  {"criterion": "JRN-161..168 Masters; JRN-169..175 styles/looks; JRN-176..180 matrix; JRN-181..184 profile; Ledger v4", "name": "test_tscheck_p4b_masters.py (8 tests)", "lane": "backend", "status": "passed", "evidence": "8 passed (-n 0). Seeded counts AH 3/528/25, GM 8/512/6. Own project: tower I preview counts {2A:12,3C:6,3D:6}, created 24. Tower J has 56 flats with no floor 13. Regenerate conflicts == ['I-101'] (family selection). CSV import: 4 valid + 1 error. Duplicate code returns 409 'This flat type code is already used in this project'. 15 looks created in <30s; rerun skipped 15. Designer activate 403; Publisher activate 200. 15 styles Minimal/Modern/Luxe. Matrix 25 rows in <5s with the Indicative label. A-1801 Luxe style 1 'This look is being prepared'. 1199 returns 404 'Flat 1199 is not in Tower C…'. Area edit sets differs and the sibling flat is unchanged. Ledger v4: 800 rows {Verified:215, Active:10, Pending:575}; PDF ledger 200."},
+  {"criterion": "JRN-181..184 Flat profile quick entry", "name": "p4b-quick-entry-profile", "lane": "browser", "status": "passed", "evidence": "Green Meadows/C/1199 shows the error 'Flat 1199 is not in Tower C'. 1102 opens the profile 'C-1102' with area rows and the carpet check."},
+  {"criterion": "JRN-176..180 Matrix + flat view (via preview ingress)", "name": "p4b-matrix-flat-view", "lane": "browser", "status": "passed", "evidence": "Aranya matrix 375/375 looks active, Indicative price note, Luxe column. C-1102 flat view has 5 style heads."},
+  {"criterion": "Ledger Master plan v4 tab + design kit light", "name": "p4b-ledger-v4-designkit", "lane": "browser", "status": "passed", "evidence": "v4 tab shows 215/575; PDF tab is selectable; /studio/design-kit renders with a light body background."},
+  {"criterion": "JRN-159,160 New look + Luxe label; JRN-169 styles", "name": "p4b-look-luxe-indesign", "lane": "browser", "status": "passed", "evidence": "Calculator shows 'Luxe · Luxury' and no 'Royal'. /indesign shows 300 recipes Ready and Graphite Line. The computed-colour scan found no green on buttons, links, nav or tabs."},
+  {"criterion": "Regression smoke: calculator kitchen", "name": "kitchen-flow-public", "lane": "browser", "status": "passed", "evidence": "rerun by name passed"},
+  {"criterion": "Regression smoke: Live Helper", "name": "live-helper-cards-history", "lane": "browser", "status": "passed", "evidence": "rerun by name passed"},
+  {"criterion": "Regression smoke: sign-in + matrix navigation", "name": "p4b-matrix-flat-view (sign-in step)", "lane": "browser", "status": "passed", "evidence": "designer sign-in reaches home-welcome"},
+  {"criterion": "Regression smoke: design studio/masters nav", "name": "p4b-quick-entry-profile (nav step)", "lane": "browser", "status": "passed", "evidence": "nav-masters lists the project cards aranya and green"},
+  {"criterion": "Regression smoke: library", "name": "library-browse-search-detail", "lane": "browser", "status": "test_error", "evidence": "Timed out waiting for item-card-sofas:1 under the Modern+bouclé filter. The screenshot shows the library rendering 2 other bouclé sofas, and GET /api/library/items?category=sofas returns 200. Stale fixture expectation."}
+ ]
+}

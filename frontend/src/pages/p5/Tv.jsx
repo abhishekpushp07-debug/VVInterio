@@ -1,0 +1,53 @@
+import { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import { BASE } from "../../lib/api";
+import { CodeInput } from "../../components/kit";
+import { Stage } from "./Stage";
+
+const tv = axios.create({ baseURL: `${BASE}/api` });
+const KEY = "vv_tv_token";
+
+export default function Tv() {
+  const [token, setToken] = useState(() => localStorage.getItem(KEY));
+  const [code, setCode] = useState("");
+  const [err, setErr] = useState("");
+  const [s, setS] = useState(null);
+  const [offline, setOffline] = useState(false);
+  const busy = useRef(false);
+
+  useEffect(() => {
+    if (code.length !== 6) return;
+    setErr("");
+    tv.post("/public/tv/claim", { code }).then((r) => { localStorage.setItem(KEY, r.data.token); setToken(r.data.token); setCode(""); })
+      .catch((e) => { setErr(e.response?.data?.error?.message || "This code has expired — ask your designer for a new one"); setCode(""); });
+  }, [code]);
+
+  useEffect(() => {
+    if (!token) return undefined;
+    const tick = async () => {
+      if (busy.current) return;
+      busy.current = true;
+      try { const r = await tv.get("/public/tv/state", { params: { token }, timeout: 4000 }); setS((o) => (o && JSON.stringify(o) === JSON.stringify(r.data) ? o : r.data)); setOffline(false); }
+      catch (e) { if (e.response?.status === 410 || e.response?.status === 404) { localStorage.removeItem(KEY); setToken(null); setS(null); setCode(""); } else setOffline(true); }
+      finally { busy.current = false; }
+    };
+    tick();
+    const t = setInterval(tick, 500);
+    return () => clearInterval(t);
+  }, [token]);
+
+  if (!token || !s) return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-8 px-6 text-center" data-testid="tv-pairing">
+      <div className="eyebrow">VV Interio · Showroom</div>
+      <h1 className="font-serif text-5xl text-ink sm:text-6xl">Enter the code from your designer</h1>
+      <CodeInput value={code} onChange={setCode} testid="tv-code-input" />
+      {err && <p className="font-semibold text-red-700" role="alert" data-testid="tv-code-error">{err}</p>}
+    </div>
+  );
+  return (
+    <div className="min-h-screen px-[5vw] py-[5vh]" data-testid="tv-screen">
+      {offline && <div className="glass fixed right-6 top-6 rounded-full px-4 py-1.5 text-xs font-semibold text-ink/60" data-testid="tv-offline">Reconnecting…</div>}
+      <Stage s={s} tvToken={token} />
+    </div>
+  );
+}

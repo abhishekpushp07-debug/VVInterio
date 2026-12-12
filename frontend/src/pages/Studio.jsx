@@ -1,0 +1,93 @@
+import { useEffect, useState } from "react";
+import { Plus, X } from "lucide-react";
+import { toast } from "sonner";
+import { api, errMsg } from "../lib/api";
+import { useAuth } from "../lib/auth";
+import { PageHead, PrimaryButton, QuietButton } from "../components/glass";
+import { Denied, Label, inputCls } from "./People";
+
+const ISSUER = [["legal_name", "Legal name"], ["gstin", "GSTIN"], ["address", "Registered address"], ["email", "Billing email"], ["phone", "Phone"]];
+
+function useIstClock() {
+  const fmt = () => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short", hourCycle: "h23" }).format(new Date());
+  const [t, setT] = useState(fmt());
+  useEffect(() => { const i = setInterval(() => setT(fmt()), 30000); return () => clearInterval(i); }, []);
+  return t;
+}
+
+export default function Studio() {
+  const { user, refresh } = useAuth();
+  const [s, setS] = useState(null);
+  const [f, setF] = useState(null);
+  const [branch, setBranch] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const clock = useIstClock();
+  useEffect(() => { api.get("/studio").then((r) => { setS(r.data); setF((cur) => cur || r.data); }).catch((e) => setError(errMsg(e))); }, []);
+  if (user.role !== "Owner") return <><PageHead eyebrow="Owner" title="Studio profile" /><Denied message="Only the owner can edit the studio profile" testid="studio-denied" /></>;
+  if (!f) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  const addBranch = () => { if (branch.trim()) { setF({ ...f, branches: [...f.branches, branch.trim()] }); setBranch(""); } };
+  const save = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await api.put("/studio", { name: f.name, branches: f.branches, business_hours: f.business_hours, issuer: f.issuer });
+      setS(data); setF(data); refresh(); toast.success("Studio profile saved");
+    } catch (er) { setError(errMsg(er)); } finally { setBusy(false); }
+  };
+  return (
+    <form onSubmit={save} className="max-w-4xl" data-testid="studio-form">
+      <PageHead eyebrow="Owner · studio profile" title={s.name} testid="studio-title">
+        <div className="text-right text-sm text-ink/60">
+          <div data-testid="studio-ist-clock">Now {clock} IST</div>
+          <div data-testid="studio-updated-label">{s.updated_label ? `Last saved ${s.updated_label}${s.updated_by ? ` by ${s.updated_by}` : ""}` : ""}</div>
+        </div>
+      </PageHead>
+      <div className="space-y-10">
+        <section>
+          <Label htmlFor="studio-name">Studio name</Label>
+          <input id="studio-name" className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} data-testid="studio-name-input" />
+        </section>
+        <section>
+          <Label>Branches</Label>
+          <div className="flex flex-wrap gap-2" data-testid="studio-branches">
+            {f.branches.map((b, i) => (
+              <span key={`${b}-${i}`} className="glass inline-flex min-h-[44px] items-center gap-1 rounded-2xl pl-4 pr-1 text-sm font-semibold text-forest" data-testid={`branch-chip-${i}`}>
+                {b}
+                <button type="button" aria-label={`Remove ${b}`} onClick={() => setF({ ...f, branches: f.branches.filter((_, k) => k !== i) })}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl text-ink/45 hover:bg-white" data-testid={`branch-remove-${i}`}><X className="h-4 w-4" /></button>
+              </span>
+            ))}
+          </div>
+          <div className="mt-3 flex gap-2">
+            <input className={inputCls} placeholder="New branch, e.g. Gurugram showroom" value={branch} onChange={(e) => setBranch(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addBranch(); } }} data-testid="branch-name-input" />
+            <QuietButton type="button" onClick={addBranch} data-testid="branch-add-btn"><Plus className="h-4 w-4" /> Add</QuietButton>
+          </div>
+        </section>
+        <section>
+          <Label>Business hours · India Standard Time (Asia/Kolkata)</Label>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <input type="time" className={inputCls} value={f.business_hours.open} onChange={(e) => setF({ ...f, business_hours: { ...f.business_hours, open: e.target.value } })} data-testid="hours-open-input" aria-label="Opens" />
+            <input type="time" className={inputCls} value={f.business_hours.close} onChange={(e) => setF({ ...f, business_hours: { ...f.business_hours, close: e.target.value } })} data-testid="hours-close-input" aria-label="Closes" />
+            <input className={inputCls} value={f.business_hours.days} onChange={(e) => setF({ ...f, business_hours: { ...f.business_hours, days: e.target.value } })} data-testid="hours-days-input" aria-label="Days" />
+          </div>
+          <div className="mt-2 text-sm text-ink/60" data-testid="hours-display">Open {s.business_hours.open}–{s.business_hours.close} IST · {s.business_hours.days}</div>
+        </section>
+        <section>
+          <Label>Issuer details (quotes & receipts)</Label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {ISSUER.map(([k, l]) => (
+              <div key={k} className={k === "address" ? "sm:col-span-2" : ""}>
+                <input className={inputCls} placeholder={l} aria-label={l} value={f.issuer[k] || ""} onChange={(e) => setF({ ...f, issuer: { ...f.issuer, [k]: e.target.value } })} data-testid={`issuer-${k}-input`} />
+              </div>
+            ))}
+          </div>
+        </section>
+        {error && <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-testid="studio-error">{error}</div>}
+        <PrimaryButton type="submit" loading={busy} data-testid="studio-save-btn">Save studio profile</PrimaryButton>
+      </div>
+    </form>
+  );
+}

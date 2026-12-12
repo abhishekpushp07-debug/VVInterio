@@ -1,0 +1,56 @@
+{
+  "summary": "Phase 4B rev 2 tested end to end (backend + UI). First sequential run of the 5 regression files (-n 0): 49/51 passed. Two failures (test_vv_phase4::test_revision_immutability_compare_upgrade and test_vv_phase4_extended::test_required_slot_blocks_activation_and_copy_to) came from corrupted package state: L05 royal style-1 package bc56e72a1106 had draft_rev == active_rev == 11. It was left by the main agent's parallel (xdist) run at 17:28. Because copy-to has no guard that the target is a draft, the extended test then OVERWROTE ACTIVE rev 11, leaving 35 slots with 0 defaults. Any Luxe family selection on L05 showed 'No default' and supply 0 everywhere. I restored rev 11 rooms from rev 10 (same prior content) and cleared the stale draft pointer. After that, phase4 + phase4_extended passed 15/15 sequentially, and test_vv_phase4b (12), the calculator and pricing tests had already passed. New test_vv_phase4b_iter7.py passes 4/4: an override re-prices only that flat and Reset restores the price, override validation, tower preview counts, and regenerate diff. UI: no green in UI chrome on 12 pages (computed-colour scan). Navy sidebar, sky-blue primary buttons, baby-pink selected tabs. /masters quick entry, nearest-number error and smart search all work as specified. Flat profile 'Differs from type' and Reset work. Tower TESTX preview message is exact and confirm creates 24 flats. Flats tab filters, status, search and CSV preview with error rows work. /indesign: 15 styles, 300/300 recipes, and recipe change gives 'Update available' on 30 looks (reverted). Society matrix: 6 rows, PH·Luxe·Champagne Mist is Draft, tower E filter gives 2B/3C/4E. Flat view C-1102: 3 tabs × 5 styles × 12 rooms with cover boards and 'Illustrative reference'. A-1801 Luxe 'This look is being prepared'. Flat-type page: create-15 skips all 15 (all exist). Family selections: label, heading and button renamed; creating one for B-502 works. Ledger: owner sees both tabs, v4 has 800 pockets with V07–V09 Active; designer is blocked (API 403, UI message). Calculator kitchen and full-home show 'Luxe'.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/package-revs/{rid}/copy-to (packages.py ~L390-410)", "issue": "Writes into the revision that packages.draft_rev points to without checking its status is 'draft'. When draft_rev == active_rev, it mutates an ACTIVE (supposedly immutable) revision. Reproduced: active rev 11 of L05 royal-1 lost all 34 defaults at 17:37:08. Add draft_only(tgt) / filter status:'draft' on the update.", "priority": "CRITICAL"},
+      {"endpoint": "POST /api/packages/{pid}/revisions, looks.ensure_draft, POST /api/package-revs/{rid}/activate, looks.activate_rev", "issue": "Draft/activate are not atomic: read-modify-write on packages.draft_rev/active_rev. Concurrent calls (parallel pytest workers, or two staff) left draft_rev == active_rev == 11, which blocked new drafts (409 on every edit) and enabled the copy-to corruption. Use conditional updates (filter on the expected draft_rev / active_rev), a unique index on package_revs(package_id, rev), and in new_draft verify the draft rev's status is 'draft' before returning it.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/masters/projects/{sid}/towers (regenerate)", "issue": "The 'remove' path only protects flats with family selections. Flats with area_overrides, a non-Available status (Sold/Booked) or type_override are deleted silently, and their floors are left orphaned. The retype path keeps area_overrides keyed to the old type's room ids."},
+      {"endpoint": "Recipe versioning (looks.style_looks)", "issue": "'Update available' compares versions only. Changing a recipe default and changing it back leaves every look flagged (minimal-3:puja is now v3 and 30 looks show Update available although the content matches). Compare a content hash instead."},
+      {"endpoint": "GET /api/flat-types/{fid}/compare", "issue": "styles[].price is null, so the compare view's style heads show '—' instead of the area price."},
+      {"endpoint": "POST /api/masters/projects/{sid}/flats/import", "issue": "The error 'Unknown tower' does not name the tower (e.g. 'Unknown tower QQ')."},
+      {"endpoint": "routes_calc.py L140", "issue": "Hub photo theme still uses the string 'Royal' (internal, but inconsistent with the rename)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Starter.jsx (Free starter library /starter)", "issue": "Theme filter Segmented still shows 'Royal' (options ['All','Minimal','Modern','Royal']). Should be 'Luxe'.", "selector": "[data-testid='ref-theme']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/societies/:id/looks InDesign matrix (1920 viewport)", "issues": ["Mini-cell price range is truncated with an ellipsis (scrollWidth 122 vs clientWidth 64), so you only see '₹7,24,000 …'", "The 5th Luxe column (Plum Library) is clipped at the right edge, with no visible horizontal scroll affordance"]},
+      {"screen": "/masters/:id Towers – New tower form", "issues": ["'Number pattern' input overflows the right edge of the form card", "Tower card headings misalign between cards with and without the Top→PH chip (C/D vertically centred vs A/B top-aligned)"]},
+      {"screen": "/societies/:id/flats/:label flat view", "issues": ["The same CC0 'Illustrative reference' photo is used for all 5 styles of a room, which weakens the side-by-side distinctness", "Utility, Master washroom, Common washroom and Foyer have no reference image (20 of 60 cards)", "Product imagery still carries green: 'Emerald and Brass Luxe Nightstand' is the Minimal·Rice Paper master bedroom default; green sofa thumbnails for Concrete Calm and Ruby Court in the matrix; Rice Paper palette swatch #555B4A is olive. UI chrome itself has no green."]},
+      {"screen": "/calculator/kitchen", "issues": ["The selected shape card (L-shaped) is white with a border, not the baby-pink selected-card treatment the owner asked for"]},
+      {"screen": "Mobile 390px /masters", "issues": ["The floating Live Helper button covers the project card stats (Flats count)", "The 'Active' chip crowds the developer eyebrow on project cards"]},
+      {"screen": "/masters/:id Flats tab", "issues": ["Plural reads '1 flats'"]},
+      {"screen": "/indesign recipe matrix", "issues": ["Status is shown by dot colour only (no text/aria/title). Column headers are truncated and not grouped by Minimal/Modern/Luxe."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase4b.py", "/app/backend/tests/test_vv_phase4b_iter7.py", "/app/backend/tests/test_vv_phase4.py", "/app/backend/tests/test_vv_phase4_extended.py", "/app/test_reports/pytest/pytest_iter7.xml"],
+  "action_items": [
+    "CRITICAL: add a draft-status guard in copy-to (and in every slot/room write path that resolves the target via packages.draft_rev). Make new_draft/ensure_draft/activate atomic with conditional updates and a unique (package_id, rev) index.",
+    "Run the regression suites with -n 0 (or make the L05 package tests serial). The xdist parallel run at 17:28 corrupted shared package state.",
+    "Rename 'Royal' → 'Luxe' in Starter.jsx ref-theme options (and routes_calc.py hub theme).",
+    "Fix matrix mini-cell price truncation and clipped 15th column. Fix the tower form 'Number pattern' overflow.",
+    "Tower regenerate: protect flats with status/area_overrides/type_override from removal, or list them as conflicts.",
+    "Recipe 'Update available': compare content, not version only. Optionally reset minimal-3:puja looks state (now v3, 30 looks flagged) — caused by this test run's change+revert as the brief allowed.",
+    "Optional: different CC0 reference per style; references for utility/washroom/foyer; populate the compare-view style price."
+  ],
+  "critical_code_review_comments": [
+    "packages.py copy-to: tgt = package_revs[p.draft_rev] with no status check → active revision mutation.",
+    "packages.py new_draft L172: returns early whenever draft_rev is truthy, even if that rev is active. This is what produced the 409 loop.",
+    "looks.py is 728 lines (>700) — split generation/matrix/flat-view.",
+    "masters.py tower_apply removes flats without checking status/overrides. Orphan floors are never deleted.",
+    "masters.quick: zfill(4) assumes 4-digit numbers; numbers like 5-digit patterns or G01 work, but the nearest-number sort puts non-numeric numbers last."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase4b_iter7.py"],
+  "data_repairs": "Package bc56e72a1106 (L05 royal style-1): rev 11 rooms restored from rev 10 (the content before the corruption) and draft_rev cleared. The corruption came from my run of test_vv_phase4_extended on top of the inconsistent state left by the main agent's parallel run. After the repeat run the package is active rev 12, draft rev 13 (left by the test, as designed), all with 34/35 defaults. Recipe minimal-3:puja changed to mandir-12 and back to mandir-15 (now v3).",
+  "success_rate": {"backend": "100% after state repair (first run 49/51 = 96%; both failures caused by the state corruption)", "frontend": "~95% (all requested flows pass; 1 'Royal' remnant + design issues)"},
+  "seed_data_creation": "Created and then deleted by id: tower TESTX (24 units, 6 floors) in Green Meadows, and family selection 'TEST_iter7 family B-502' (780972227993). C-1102 MBR01 override set and reset. Green Meadows is back to 512 flats.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "GM id dcd379aacebe, Aranya 5c38b20e89f9, GM 3C flat type 47d49d021510. The masters API prefix is /api/masters (not /api/projects, which is family selections). Always run the regression tests with -n 0: parallel runs corrupt L05 package state. Check packages where draft_rev == active_rev before running. Tabs testid pattern: <segmented testid>-<value> (project-tabs-flats, flat-category-royal, matrix-tower-e, ledger-plan-tabs-v4). Prices are in paise.",
+  "rca of the issue": "Repro: 1) Run the regression suite in parallel (xdist) → package L05 royal-1 ends with active_rev=11 and draft_rev=11 (non-atomic draft/activate). 2) POST /packages/{id}/revisions returns the existing 'draft' (actually active), so slot edits and activation give 409 → test_revision_immutability fails with KeyError 'revision'. 3) copy-to resolves the target via draft_rev=11 and overwrites the ACTIVE revision's rooms. Modern defaults are not eligible for royal, so they are dropped → 0 defaults → family selections on L05 Luxe show 'No default' everywhere. Mitigation: guard the draft status in copy-to and all draft writes, use atomic conditional updates and a unique index, and run the tests serially."
+}

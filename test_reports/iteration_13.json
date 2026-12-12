@@ -1,0 +1,31 @@
+{
+  "summary": "Cycle 6 retest of iteration-12 fixes and a light regression. All 11 requested items pass. Backend: new test_vv_phase6_iter13.py has 16 tests, all passing. Regression run serially (-n 0): test_vv_phase6 + iter12 + iter13 33/33 passed; phase5, iter9, iter10 and iter11 34/34 passed. UI (Playwright, 1920x1080, consultant account): (1) Turning Public-safe mode on filters the WoA grid at once (450 items -> 'No matching items with Public rights yet.') and turning it off restores 450 items, with no reload. On the item page, turning it on shows 'This item is not Public' and turning it off brings the item back. (2) Searching 'sofa(' and '[' shows the 'No matching items' empty state, with no error toast and no 5xx. (3) The item-page heart starts in the right state in guest mode (beds:10 on the guest board shows pressed) and with a family open (beds:09 favourited shows pressed). The first click removes it ('Removed from ...' toast, aria-pressed false); a second click adds it again. Grid hearts match. (4) Toasts appear bottom-center (data-x-position=center) and no longer cover the chapter tabs. (5) The TV code card turns into the 'TV connected' pill about 1.8 s after pairing. The TV follows the InDesign and Customise chapters. 'End TV session' on the pill ends the session (toast) and the TV goes back to its pairing screen. (6) Undo after a style switch: choose Rice Paper (minimal-1), swap MBR01:bed, restore it, choose modern-1, then 'Undo last change' shows the toast 'Nothing to undo' and the lines do not change; the swapped item does not enter the new look. Backend also confirmed: Fits drops from 18 to 0 on balcony items once Balcony is set to Later; revoking an unknown share token returns 404; similar products exclude draft and retired items; apply_rooms rejects an item not approved for the level with 400; publisher and estimator get 403 with family_id on /woa/items and /woa/items/{key}; tv_claim sets tv_paired_at.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/woa/items/{key}?family_id=", "issue": "The role check (403) runs after the item lookup and the public_safe check, so a publisher asking for an unknown or non-public key gets 404 instead of 403. This is cosmetic and leaks nothing."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Present > Customise side panel", "issues": ["After switching style, the change log still lists changes made under the previous look (they are locked, so Undo correctly says 'Nothing to undo'). A 'previous look' label or a divider would make clear that these changes cannot be undone."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase6_iter13.py", "/app/test_reports/pytest/iter13_phase6.xml", "/app/test_reports/pytest/iter13_phase5.xml"],
+  "action_items": [
+    "Optional: in woa.item(), check the role (403) for family_id before the item lookup and the public_safe check",
+    "Optional: label or separate change-log entries from a previous look in the Customise side panel"
+  ],
+  "critical_code_review_comments": [
+    "woa.items() loads every matching item and then slices for paging; this is fine at 450 items but should page in Mongo if the catalogue grows.",
+    "undo_choose restores the previous swaps but the changes stay locked (undo=None), so after undoing a style choice, 'Undo last change' cannot reach the earlier swaps. This looks intended; confirm it with product."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase6_iter13.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created TEST Thirteen / TEST Fits families (deleted by the test teardown) and TEST UI Thirteen family 34e2648f266e with present session 099d00932b9f (session ended and deleted, family deleted). Consultant guest board item beds:10 was added and removed (board empty again, as before).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run serially: pytest test_vv_phase6.py test_vv_phase6_iter12.py test_vv_phase6_iter13.py -n 0. Open family via localStorage key vv_open_family={id,name,unit_id}; public-safe key vv_public_safe. TV pairing: fill tv-code-input-0..5 then Enter; pill testid tv-connected-pill/end-tv-btn-pill. Line keys like MBR01:bed (line-open-, line-title-, line-restore-). Draft/retired items are all family 'studio'."
+}

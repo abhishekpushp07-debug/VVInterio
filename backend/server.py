@@ -1,127 +1,131 @@
-import asyncio
-from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import ASCENDING, DESCENDING, IndexModel
-import os
 import logging
-from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+import os
 import uuid
-from datetime import datetime, timezone
-import boto3
 
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
+from dotenv import load_dotenv
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
-# One entry per collection: every field a route filters, sorts or dedupes on. Add the index in the same edit as the query.
-INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [
-        IndexModel([("id", ASCENDING)], name="id", unique=True),
-        IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
-    ],
-}
+from fastapi import FastAPI, Request  # noqa: E402
+from fastapi.exceptions import RequestValidationError  # noqa: E402
+from fastapi.responses import JSONResponse  # noqa: E402
+from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: E402
+from starlette.middleware.cors import CORSMiddleware  # noqa: E402
 
+import jobs  # noqa: E402
+import media  # noqa: E402
+import helper  # noqa: E402
+import routes_library  # noqa: E402
+import routes_studio  # noqa: E402
+import routes_calc  # noqa: E402
+import sites  # noqa: E402
+import packages  # noqa: E402
+import seed_p4  # noqa: E402
+import seed_p4b  # noqa: E402
+import societies  # noqa: E402
+import looks  # noqa: E402
+import masters  # noqa: E402
+import families  # noqa: E402
+import selection  # noqa: E402
+import woa  # noqa: E402
+import moods  # noqa: E402
+import selprice  # noqa: E402
+import selreview  # noqa: E402
+import routes_owner  # noqa: E402
+import routes_staff  # noqa: E402
+from core import AppError, client  # noqa: E402
+from seed import seed, seed_plan_v4  # noqa: E402
 
-async def ensure_indexes() -> None:
-    for collection, models in INDEXES.items():
-        for model in models:  # one at a time so a bad spec skips only itself
-            try:
-                await db[collection].create_indexes([model])
-            except Exception as exc:  # never block boot on an index; the log line names what to fix
-                logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+log = logging.getLogger("vv")
 
-# Tigris S3-compatible client
-s3_client = boto3.client(
-    's3',
-    endpoint_url=os.environ.get('TIGRIS_ENDPOINT', 'http://localhost:8085'),
-    aws_access_key_id=os.environ.get('TIGRIS_ACCESS_KEY_ID', ''),
-    aws_secret_access_key=os.environ.get('TIGRIS_SECRET_ACCESS_KEY', ''),
-    region_name='auto',
-)
-TIGRIS_BUCKET = os.environ.get('TIGRIS_BUCKET', 'default-bucket')
-
-# Create the main app without a prefix
-app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
-
-
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
+app = FastAPI(title="VV Interio Studio API", version="phase-4", openapi_url="/api/openapi.json",
+              docs_url="/api/docs", redoc_url=None,
+              description="Staff API plus the public price calculator under /api/public/* (no sign-in). All other routes except /api/auth/login, /api/health and this contract require "
+                          "the httpOnly session cookie (or Bearer token). Errors: {error:{status,code,message,reference}}.")
 
 
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
-async def root():
-    return {"message": "Hello World"}
+@app.middleware("http")
+async def correlation(request: Request, call_next):
+    request.state.ref = "VV-" + uuid.uuid4().hex[:12].upper()
+    response = await call_next(request)
+    response.headers["X-Correlation-ID"] = request.state.ref
+    return response
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
 
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
+def err(request: Request, status: int, message: str, code: str, fields=None):
+    ref = getattr(request.state, "ref", "VV-" + uuid.uuid4().hex[:12].upper())
+    body = {"error": {"status": status, "code": code, "message": message, "reference": ref}}
+    if fields:
+        body["error"]["fields"] = fields
+    return JSONResponse(body, status_code=status, headers={"X-Correlation-ID": ref})
 
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
+@app.exception_handler(AppError)
+async def app_error(request: Request, e: AppError):
+    return err(request, e.status, e.message, e.code, e.fields)
 
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
 
-    return status_checks
+@app.exception_handler(StarletteHTTPException)
+async def http_error(request: Request, e: StarletteHTTPException):
+    msg = {404: "Not found", 405: "Method not allowed"}.get(e.status_code, "Request refused")
+    return err(request, e.status_code, msg, {404: "not_found", 405: "method_not_allowed"}.get(e.status_code, "error"))
 
-# Include the router in the main app
-app.include_router(api_router)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, e: RequestValidationError):
+    fields = sorted({str(x["loc"][-1]) for x in e.errors() if x.get("loc")})
+    return err(request, 422, "Some fields are missing or invalid", "invalid", fields)
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+
+@app.exception_handler(Exception)
+async def server_error(request: Request, e: Exception):
+    log.exception("unhandled error ref=%s", getattr(request.state, "ref", "?"))
+    return err(request, 500, "Something went wrong. Quote the reference to support", "server_error")
+
+
+@app.get("/api/health", tags=["platform"], summary="Health check (public)")
+async def health():
+    return {"ok": True}
+
+
+app.include_router(routes_staff.auth)
+app.include_router(routes_staff.private)
+app.include_router(routes_studio.router)
+app.include_router(routes_library.router)
+app.include_router(helper.router)
+app.include_router(routes_owner.router)
+app.include_router(media.router)
+app.include_router(media.public_router)
+app.include_router(routes_calc.public)
+app.include_router(routes_calc.staff)
+app.include_router(sites.router)
+app.include_router(packages.router)
+app.include_router(societies.router)
+app.include_router(looks.router)
+app.include_router(masters.router)
+app.include_router(families.router)
+app.include_router(selection.router)
+app.include_router(woa.router)
+app.include_router(moods.router)
+app.include_router(selprice.router)
+app.include_router(selreview.router)
+
+app.add_middleware(CORSMiddleware, allow_credentials=True,
+                   allow_origins=[o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o and o != "*"] or ["*"],
+                   allow_methods=["*"], allow_headers=["*"])
+
 
 @app.on_event("startup")
-async def start_index_build():
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+async def startup():
+    await seed()
+    await routes_calc.ensure_rate_book()
+    await seed_p4.seed_phase4()
+    await seed_p4b.seed_phase4b()
+    await seed_plan_v4()
+    await jobs.resume_after_restart()
+
 
 @app.on_event("shutdown")
-async def shutdown_db_client():
-    app.state.index_task.cancel()  # stop a build still running before its client closes
-    with suppress(asyncio.CancelledError):
-        await app.state.index_task
+async def shutdown():
     client.close()
