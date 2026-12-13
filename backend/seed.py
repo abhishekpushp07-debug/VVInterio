@@ -2,8 +2,12 @@ import csv
 import os
 import uuid
 
-from core import ROLES, db, hash_pw, now_iso, stable_id
-from importers.legacy import SRC_DIR, build
+import logging
+
+from core import ROLES, db, hash_pw, now_iso, source_path, stable_id
+from importers.legacy import build
+
+log = logging.getLogger("vv.seed")
 
 STUDIO_ID = "studio"
 SEED_USERS = [
@@ -41,9 +45,14 @@ async def ensure_indexes():
 
 async def seed():
     await ensure_indexes()
-    pw = os.environ["SEED_STAFF_PASSWORD"]
-    for name, email, role in SEED_USERS:
+    pw = os.environ.get("SEED_STAFF_PASSWORD")
+    if not pw:
+        log.warning("SEED_STAFF_PASSWORD is not set — no seed accounts created")
+    test_accounts = os.environ.get("VV_SEED_TEST_ACCOUNTS") == "1"
+    for name, email, role in SEED_USERS if pw else []:
         assert role in ROLES
+        if role != "Owner" and not test_accounts:
+            continue
         if not await db.users.find_one({"email": email}):
             await db.users.insert_one({"id": str(uuid.uuid4()), "name": name, "first_name": name.split()[0], "email": email,
                                        "role": role, "branch": "Main showroom", "active": True, "test_only": True,
@@ -54,12 +63,12 @@ async def seed():
         "issuer": {"legal_name": "VV Interio Test Studio (fictional)", "gstin": "", "address": "", "email": "", "phone": ""},
         "updated_at": now_iso(), "updated_by": None}}, upsert=True)
     b = build()
-    for m in b["moodBoards"]:
+    for m in b.get("moodBoards", []):
         await db.boards.update_one({"code": m["code"]}, {"$setOnInsert": {
             "id": stable_id("board", m["code"]), "code": m["code"], "name": m["name"], "collection": m["collection"],
             "roles": [{"role": r, "hex": h} for r, h in m["roles"].items()], "material_direction": m["materialDirection"],
             "status": m["status"]}}, upsert=True)
-    for i, g in enumerate(b["roomGuides"]):
+    for i, g in enumerate(b.get("roomGuides", [])):
         await db.guides.update_one({"order": i}, {"$setOnInsert": {
             "id": stable_id("guide", i), "order": i, "area": g["area"], "question": g["question"],
             "instructions": g["instructions"], "proposed_families": g["proposedFamilies"],
@@ -76,9 +85,10 @@ async def seed():
                 "field_history": [], "legacy_family": f["key"], "merged_into": None, "alias_ids": [], "retired": False, "created_at": now_iso()}}, upsert=True)
         if await db.categories.count_documents({"legacy_family": {"$ne": None}}) >= 47:
             await db.tree_meta.insert_one({"id": "legacy_seeded"})
-    if await db.pockets.count_documents({}) < 800:
-        phases = {p["code"]: p for p in b["pocketPlan"]}
-        with open(os.path.join(SRC_DIR, "pocket_ledger_800.csv"), encoding="utf-8") as f:
+    ledger = source_path("pocket_ledger_800.csv")
+    if await db.pockets.count_documents({}) < 800 and ledger:
+        phases = {p["code"]: p for p in b.get("pocketPlan", [])}
+        with open(ledger, encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 code = row["id"].split(".")[0]
                 await db.pockets.update_one({"id": row["id"]}, {"$setOnInsert": {
@@ -89,8 +99,9 @@ async def seed():
 
 
 async def seed_plan_v4():
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "memory", "product", "plan_v4_ledger.csv")
-    if not os.path.exists(path):
+    path = source_path("plan_v4_ledger.csv")
+    if not path:
+        log.warning("plan_v4_ledger.csv not found — v4 ledger seeding skipped")
         return
     with open(path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))

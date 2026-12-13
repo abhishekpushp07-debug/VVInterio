@@ -49,6 +49,7 @@ import microsite  # noqa: E402
 import quiz  # noqa: E402
 import demo  # noqa: E402
 import nav  # noqa: E402
+import boot  # noqa: E402
 import routes_owner  # noqa: E402
 import routes_staff  # noqa: E402
 from core import AppError, client  # noqa: E402
@@ -107,6 +108,11 @@ async def health():
     return {"ok": True}
 
 
+@app.get("/health", include_in_schema=False)
+async def health_root():
+    return {"ok": True}
+
+
 app.include_router(routes_staff.auth)
 app.include_router(routes_staff.private)
 app.include_router(routes_studio.router)
@@ -146,6 +152,7 @@ app.include_router(microsite.router)
 app.include_router(quiz.router)
 app.include_router(demo.router)
 app.include_router(nav.router)
+app.include_router(boot.router)
 
 app.add_middleware(CORSMiddleware, allow_credentials=True,
                    allow_origins=[o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o and o != "*"] or ["*"],
@@ -154,19 +161,12 @@ app.add_middleware(CORSMiddleware, allow_credentials=True,
 
 @app.on_event("startup")
 async def startup():
-    await seed()
-    await routes_calc.ensure_rate_book()
-    await seed_p4.seed_phase4()
-    await seed_p4b.seed_phase4b()
-    await seed_plan_v4()
-    await jobs.resume_after_restart()
-    await editorial.seed()
-    await editorial.resume_on_startup()
-    await research.seed()
-    await growth.resume_on_startup()
-    await lookfilm.resume_on_startup()
-    await leads.setup()
-    await visits.setup()
+    # Deploy-safe: nothing here may block or crash; every step runs in the background, isolated, status at /api/boot/status
+    boot.start([("seed bundle (empty DB only)", boot.import_bundle), ("accounts, boards, guides, ledger", seed), ("rate book", routes_calc.ensure_rate_book),
+                ("phase 4 seeds", seed_p4.seed_phase4), ("phase 4B seeds", seed_p4b.seed_phase4b), ("v4 ledger", seed_plan_v4),
+                ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("resume editorial", editorial.resume_on_startup),
+                ("research topics", research.seed), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
+                ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe)])
 
 
 @app.on_event("shutdown")

@@ -1,3 +1,4 @@
+import os
 import io
 import re
 from typing import Optional
@@ -15,7 +16,7 @@ from storage import get_object, put_object
 
 router = APIRouter(prefix="/api", tags=["Brand kit (cycle 8A)"])
 owner = roles_only(["Owner"], "Only the owner can change the brand")
-ASSETS = "/app/backend/brand_assets"
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "brand_assets")
 BAD = "Upload an SVG, or a PNG at least 512 px wide"
 FIELDS = ("studio_name", "tagline", "address", "phone", "email", "gstin", "website", "signatory_name", "signatory_title")
 DEFAULT = {"studio_name": "VV Interio", "tagline": "Interior design studio", "address": "", "phone": "", "email": "", "gstin": "", "website": "",

@@ -12,6 +12,8 @@ const ARCH = ["sites", "projects", "enquiries", "visits", "offers", "testimonial
 export default function DemoData() {
   const [d, setD] = useState(null);
   const [ask, setAsk] = useState(false);
+  const [boot, setBoot] = useState(null);
+  useEffect(() => { api.get("/boot/status").then((r) => setBoot(r.data)).catch(() => {}); }, []);
   const load = useCallback(() => api.get("/demo").then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e))), []);
   useEffect(() => { load(); }, [load]);
   useEffect(() => { if (d?.job?.state !== "running") return undefined; const t = setInterval(load, 1500); return () => clearInterval(t); }, [d?.job?.state, load]);
@@ -34,6 +36,11 @@ export default function DemoData() {
           {d.job.state === "done" && d.job.seconds != null && <Chip tone="soft">last run {d.job.seconds}s</Chip>}{d.job.state === "failed" && <Chip tone="line" data-testid="demo-failed">{d.job.step}</Chip>}</div>
         <label className="flex items-center gap-3 text-sm font-semibold text-ink"><Switch checked={!!d.include_demo} onCheckedChange={include} data-testid="demo-include-switch" />Include demo in Owner reports and counts</label>
       </section>
+      {boot && <section className="rounded-2xl border border-sand bg-white/70 p-4 text-sm" data-testid="boot-status">
+        <b>Startup seeding:</b> <span data-testid="boot-state">{boot.state}</span>{boot.bundle && <span className="text-ink/60"> · seed bundle v{boot.bundle.version} imported {boot.bundle.imported_at?.slice(0, 10)}</span>}
+        {boot.steps.filter((x) => !x.ok).map((x) => <div key={x.step} className="mt-1 text-xs text-[#8A2C44]" data-testid="boot-warning">{x.step}: {x.note}</div>)}
+        {boot.steps.filter((x) => x.ok && x.note).map((x) => <div key={x.step} className="mt-1 text-xs text-ink/60">{x.step}: {x.note}</div>)}
+      </section>}
       {!!d.job.errors?.length && <div className="rounded-2xl border border-blush-edge bg-blush p-4 text-xs" data-testid="demo-errors">{d.job.errors.map((e) => <div key={e}>{e}</div>)}</div>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid="demo-counts">
         {Object.keys(LABEL).map((k) => <div key={k} className="rounded-2xl border border-sand bg-white/70 p-4" data-testid={`demo-count-${k}`}>

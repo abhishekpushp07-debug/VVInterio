@@ -1,5 +1,4 @@
 """Cycle 10.3 slice 2 · Family microsite (F-67): private 14-day revocable link; seen tracking, in-app notice + outbox; +2 d / +5 d reminders."""
-import os
 import re
 import secrets
 import uuid
@@ -9,7 +8,7 @@ from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Request
 
-from core import COOKIE, AppError, db, ist_label, now_iso
+from core import COOKIE, AppError, db, ist_label, now_iso, public_origin
 from routes_studio import roles_only
 
 router = APIRouter(prefix="/api", tags=["family microsite"])
@@ -35,7 +34,7 @@ def status(m):
     if not m:
         return None
     live = not m["revoked"] and m["expires_at"] > now_iso()
-    return {"token": m["token"], "url": f"{os.environ['PUBLIC_BASE_URL'].rstrip('/')}/f/{m['token']}", "live": live, "revoked": m["revoked"],
+    return {"token": m["token"], "url": f"{m.get('origin') or public_origin()}/f/{m['token']}", "live": live, "revoked": m["revoked"],
             "expires_label": ist_label(m["expires_at"]), "seen_count": len(m.get("seen", [])), "last_seen_label": ist_label(m["seen"][-1]) if m.get("seen") else None,
             "reminders": m.get("reminders", {}), "booked": bool(m.get("booked_at"))}
 
@@ -47,11 +46,11 @@ async def get_site(fid: str, user=Depends(STAFF)):
 
 
 @router.post("/families/{fid}/microsite", summary="Create a private 14-day link (revokes the previous one) + WhatsApp text in the test outbox")
-async def make_site(fid: str, user=Depends(STAFF)):
+async def make_site(fid: str, request: Request, user=Depends(STAFF)):
     f = await family(fid)
     await db.microsites.update_many({"family_id": fid, "revoked": False}, {"$set": {"revoked": True, "revoked_at": now_iso()}})
     m = {"id": uuid.uuid4().hex, "token": secrets.token_urlsafe(18), "family_id": fid, "created_at": now_iso(), "created_by": user["name"],
-         "expires_at": (datetime.now(timezone.utc) + timedelta(days=DAYS)).isoformat(), "revoked": False, "seen": [], "reminders": {}}
+         "expires_at": (datetime.now(timezone.utc) + timedelta(days=DAYS)).isoformat(), "revoked": False, "seen": [], "reminders": {}, "origin": public_origin(request)}
     await db.microsites.insert_one(dict(m))
     s = status(m)
     mob = re.sub(r"\D", "", (f.get("family") or {}).get("mobile", ""))[-10:]

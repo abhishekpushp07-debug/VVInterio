@@ -27,6 +27,9 @@ async def setup():
     await db.slot_claims.create_index("block")
     await db.slot_claims.create_index("visit_id")
     await db.visits.create_index([("start", 1)])
+    await db.visits.create_index([("status", 1), ("hold_until", 1)])
+    await db.visits.create_index([("status", 1), ("start", 1)])
+    await db.concepts.create_index([("family", 1), ("archived", 1)])
     await db.visits.create_index("lead_id")
     await db.visit_settings.update_one({"id": "default"}, {"$setOnInsert": {"id": "default", **DEFAULTS}}, upsert=True)
     hours = [{"open": "10:00", "close": "19:00"}] * 6 + [None]

@@ -130,28 +130,6 @@ async def fit_sizes(sid):
                 await db.layout_revs.update_one({"id": r["id"]}, {"$set": {"rooms": r["rooms"]}})
 
 
-async def cleanup_rev1():
-    gm = await db.sites.find_one({"name": "Green Meadows"}, {"_id": 0})
-    if gm and not await db.projects.find_one({"site_id": gm["id"]}, {"_id": 1}):
-        lids = await db.layouts.distinct("id", {"site_id": gm["id"]})
-        pids = await db.packages.distinct("id", {"layout_id": {"$in": lids}})
-        await db.package_revs.delete_many({"package_id": {"$in": pids}})
-        await db.packages.delete_many({"id": {"$in": pids}})
-        await db.layout_revs.delete_many({"layout_id": {"$in": lids}})
-        await db.layouts.delete_many({"id": {"$in": lids}})
-        for c in (db.units, db.floors, db.towers):
-            await c.delete_many({"site_id": gm["id"]})
-        await db.sites.delete_one({"id": gm["id"]})
-    await db.room_styles.delete_many({"style_id": None})
-    await db.mapping_rules.delete_many({})
-    pids = await db.package_revs.distinct("package_id", {"rev": 1, "generated_from": "room styles", "created_by": "seed"})
-    pids = [p for p in pids if not await db.projects.find_one({"package_rev_id": {"$in": await db.package_revs.distinct("id", {"package_id": p})}}, {"_id": 1})]
-    await db.package_revs.delete_many({"package_id": {"$in": pids}})
-    await db.packages.delete_many({"id": {"$in": pids}})
-    async for p in db.packages.find({"style_no": None}, {"_id": 0, "id": 1, "theme": 1}):
-        await db.packages.update_one({"id": p["id"]}, {"$set": {"style_no": 1, "style_id": f"{p['theme']}-1"}})
-
-
 async def aranya_masters(sid):
     await db.sites.update_one({"id": sid, "developer": None}, {"$set": {"developer": "Aranya Developers (test)", "address": "Baner–Balewadi Road", "pin": "411045",
                                                                        "possession": {"status": "Ready to move", "date": "2025-06"}, "status": "Active", "cover_asset": None, "brochure_asset": None}})
@@ -210,7 +188,6 @@ async def seed_phase4b():
     aranya = await db.sites.find_one({"name": "Aranya Heights"}, {"_id": 0, "id": 1})
     if not aranya:
         return
-    await cleanup_rev1()
     await migrate_aranya(aranya["id"])
     await aranya_masters(aranya["id"])
     await fit_sizes(aranya["id"])

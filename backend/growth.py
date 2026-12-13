@@ -112,7 +112,7 @@ async def guard(family, spec):
     if await db.concepts.find_one({"family": family, "signature": sig}, {"_id": 1}):
         return "Duplicate — count once (same form + mechanism as an earlier concept)"
     txt = norm(f"{spec['name']} {spec.get('form')} {spec.get('mechanism')}")
-    async for c in db.concepts.find({"family": family}, {"_id": 0, "name": 1, "form": 1, "mechanism": 1}):
+    async for c in db.concepts.find({"family": family, "archived": {"$ne": True}}, {"_id": 0, "name": 1, "form": 1, "mechanism": 1}):
         if difflib.SequenceMatcher(None, txt, norm(f"{c['name']} {c['form']} {c['mechanism']}")).ratio() >= 0.85:
             return f"Duplicate — count once (near-identical to {c['name']})"
     async for i in db.items.find({"family": family}, {"_id": 0, "title": 1}):
@@ -267,7 +267,7 @@ async def store_img(c, kind, data, h, dup, seconds, attempts, extra=None):
 
 
 async def concept_images(c, family_name, force_balance=False):
-    others = [h async for x in db.concepts.find({"family": c["family"], "id": {"$ne": c["id"]}}, {"_id": 0, "images": 1}) for h in (i.get("dhash") for i in x.get("images", [])) if h]
+    others = [h async for x in db.concepts.find({"family": c["family"], "id": {"$ne": c["id"]}, "archived": {"$ne": True}}, {"_id": 0, "images": 1}) for h in (i.get("dhash") for i in x.get("images", [])) if h]
     p = prompts(c, family_name)["product"]
     t0 = time.time()
     for attempt in (1, 2):
@@ -314,7 +314,7 @@ async def publish(cid):
     c = await db.concepts.find_one({"id": cid}, {"_id": 0})
     key = f"concept-{cid[:12]}"
     if not c or not c.get("approved_levels"):
-        await db.items.delete_one({"key": key, "source": "concept"})
+        await db.items.update_one({"key": key, "source": "concept"}, {"$set": {"status": "draft", "withdrawn": True, "withdrawn_at": now_iso()}})
         return None
     fam = await db.families.find_one({"key": c["family"]}, {"_id": 0, "name": 1}) or await db.research_topics.find_one({"key": c["family"]}, {"_id": 0, "name": 1}) or {"name": c["family"]}
     first = await db.items.find_one({"family": c["family"]}, {"_id": 0, "family_order": 1}) or {}
@@ -372,7 +372,7 @@ async def check_fit(b: FitIn, user=Depends(current_user)):
 # ---------- concept run ----------
 async def run_family(wave, family, level, n):
     t = await db.research_topics.find_one({"key": family}, {"_id": 0, "name": 1})
-    earlier = [f"{c['name']} ({c['form']}; {c['mechanism']})" async for c in db.concepts.find({"family": family}, {"_id": 0, "name": 1, "form": 1, "mechanism": 1})]
+    earlier = [f"{c['name']} ({c['form']}; {c['mechanism']})" async for c in db.concepts.find({"family": family, "archived": {"$ne": True}}, {"_id": 0, "name": 1, "form": 1, "mechanism": 1})]
     t0 = time.time()
     specs = []
     while len(specs) < n:
@@ -463,7 +463,7 @@ async def wave_loop(wid):
     else:
         await db.growth_waves.update_one({"id": wid, "status": "running"}, {"$set": {"status": "done", "finished_at": now_iso()}})
     if e:
-        await db.concepts.delete_many({"wave": wid, "status": "generating"})
+        await db.concepts.update_many({"wave": wid, "status": "generating"}, {"$set": {"status": "interrupted", "archived": True, "interrupted_at": now_iso()}})
 
 
 async def wave1_plan(total):
@@ -568,7 +568,7 @@ def start(wid):
 
 
 async def resume_on_startup():
-    await db.concepts.delete_many({"status": "generating"})
+    await db.concepts.update_many({"status": "generating"}, {"$set": {"status": "interrupted", "archived": True, "interrupted_at": now_iso()}})
     async for w in db.growth_waves.find({"status": "running"}, {"_id": 0, "id": 1}):
         start(w["id"])
     TASKS["_auto"] = asyncio.create_task(auto_loop())
@@ -614,7 +614,7 @@ async def owner_pause(wid: str, user=Depends(owner)):
         t.cancel()
     await db.growth_waves.update_one({"id": wid}, {"$set": {"status": "paused", "pause_kind": "owner", "message": OWNER_PAUSED, "owner_paused_at": now_iso(), "owner_paused_by": user["name"]},
                                                    "$unset": {"auto_resume_at": ""}})
-    await db.concepts.delete_many({"wave": wid, "status": "generating"})
+    await db.concepts.update_many({"wave": wid, "status": "generating"}, {"$set": {"status": "interrupted", "archived": True, "interrupted_at": now_iso()}})
     return {"ok": True, "message": OWNER_PAUSED}
 
 

@@ -1,3 +1,4 @@
+import os
 import io
 
 from reportlab.lib import colors
@@ -10,7 +11,7 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 from pricing import DISCLAIMER
 
-FONT_DIR = "/usr/share/fonts/truetype/dejavu/"
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts") + "/"
 pdfmetrics.registerFont(TTFont("VVSans", FONT_DIR + "DejaVuSans.ttf"))
 pdfmetrics.registerFont(TTFont("VVSans-Bold", FONT_DIR + "DejaVuSans-Bold.ttf"))
 pdfmetrics.registerFont(TTFont("VVSerif", FONT_DIR + "DejaVuSerif.ttf"))

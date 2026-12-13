@@ -15,7 +15,7 @@ TITLES = ("Brand settings page · Logo upload (light + dark, SVG/PNG) · Interim
           "PDF favourites page · PDF price + remarks + signatures · Template versioning, old versions untouched · Print quality (images, fonts, Hindi) · "
           "Print-ready board card PDF · Contrast + legibility on dark pages · Regression of cycles 5–7 · Ledger + evidence").split(" · ")
 PHASE = "Brand kit, editorial boards & premium PDF"
-CSV = "/app/memory/product/plan_v4_ledger.csv"
+CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "source_data", "plan_v4_ledger.csv")
 
 
 def main():

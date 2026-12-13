@@ -1,0 +1,801 @@
+id,phase,area,title,pass,page
+P01.01,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Hash the original HTML,Match the manifest byte count and digest,33
+P01.02,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,List existing routes and owners,Each path has a baseline response,33
+P01.03,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Record selection and export behaviour,Legacy CSV and leaflet samples reopen,33
+P01.04,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,"Capture phone, tablet and desktop views",Each shows its viewport and state,33
+P01.05,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Run baseline checks,Existing failures have evidence and separate labels,33
+P01.06,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Provision a staging database,Production credentials are absent,34
+P01.07,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Separate media locations,A staging write never appears publicly,34
+P01.08,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Create fictional studio accounts,Sign-in identifies the test studio,34
+P01.09,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Disable outward sends,Messages appear only in a test inbox,34
+P01.10,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Register a pilot switch,Off returns the original entry page,34
+P01.11,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,"Define public, meeting and staff routes",Each has a distinct response model,35
+P01.12,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Add versioned database migrations,A fresh database reaches the expected version,35
+P01.13,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Implement project-scoped API reads,Unassigned staff receive no details,35
+P01.14,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Add structured error responses,Failures contain a correlation reference,35
+P01.15,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Add an event outbox,A committed test change emits one durable event,35
+P01.16,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Seed BR01 and BR02 with R034 and R038 as ideas,Identical room types retain separate IDs,36
+P01.17,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,"Bind R024, R007 and R033 as inspiration",Preview leaves both bedrooms intact,36
+P01.18,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Save one Modern bed override,Reload changes BR01 alone,36
+P01.19,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Attach one project board,Both rooms resolve its code,36
+P01.20,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Produce a marked draft page,Two beds and one change are legible,36
+P01.21,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Create the pocket ledger,All numbered jobs start as Pending,37
+P01.22,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Enforce prerequisite checks,Blocked work displays the missing ID,37
+P01.23,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Define a test-only evidence store,A screenshot links to one revision,37
+P01.24,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Rehearse switch rollback,Old route and new draft both survive,37
+P01.25,BASELINE AND FIRST WORKING ROOM,VV / INTERIOR,Present the pilot checkpoint,Owner sees measured passes and unresolved gaps,37
+P02.01,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Create editable studio profile,Brand spelling updates a draft header,38
+P02.02,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Add branches and meeting rooms,Each resource belongs to one location,38
+P02.03,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Set India time and business hours,Midnight rolls over locally,38
+P02.04,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Version contact and issuer details,Old documents keep old details,38
+P02.05,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Choose an active branch,Agenda shows that branch alone,38
+P02.06,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Invite an employee by approved contact,Pending invitation has no data access,39
+P02.07,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Bind role and branch,Invitation states exact authority,39
+P02.08,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Set invitation expiry,Old token cannot join,39
+P02.09,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Require stronger sign-in for sensitive roles,Step-up precedes finance approval,39
+P02.10,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Revoke employee access,Open sessions lose further reads,39
+P02.11,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,"Define view, edit and issue capabilities",Publishing can be separated from upload,40
+P02.12,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Assign project membership,Designer sees only allocated files,40
+P02.13,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Separate maker and verifier,Maker cannot approve own payment,40
+P02.14,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Configure client reviewer and approver,Reviewer can comment only,40
+P02.15,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Show an effective permission preview,Owner sees inherited authority,40
+P02.16,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Create role-specific project responses,TV payload has no phone numbers,41
+P02.17,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Restrict supplier costs,Client exports omit margin columns,41
+P02.18,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Tag confidential attachments,Public media search excludes all,41
+P02.19,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Record permission changes,"Audit shows before, after and actor",41
+P02.20,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Offer a session end control,Shared device returns to brand screen,41
+P02.21,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Add quick Create actions,New category and Upload open in one tap each,42
+P02.22,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,List review queues,Counts open their exact records,42
+P02.23,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Show operational alerts,Overdue consults and quotes are separate,42
+P02.24,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Add global lookup,"Flat, receipt and project types are labelled",42
+P02.25,STUDIO ACCESS AND OWNER CONTROLS,VV / INTERIOR,Save personal shortcuts,Another staff account retains its own order,42
+P03.01,CATALOGUE MIGRATION,VV / INTERIOR,Accept a staging file,Display bytes and hash before reading,43
+P03.02,CATALOGUE MIGRATION,VV / INTERIOR,Check the supplied JSON schema,Missing sections have named failures,43
+P03.03,CATALOGUE MIGRATION,VV / INTERIOR,Read literal data safely,No page scripts execute on the server,43
+P03.04,CATALOGUE MIGRATION,VV / INTERIOR,Register a source revision,Reimporting the same file reuses its key,43
+P03.05,CATALOGUE MIGRATION,VV / INTERIOR,Generate a dry run,"Report new, changed and blocked records",43
+P03.06,CATALOGUE MIGRATION,VV / INTERIOR,Map the 15 core arrays,Family totals match the index,44
+P03.07,CATALOGUE MIGRATION,VV / INTERIOR,Map eight photo collections,Source family names remain visible,44
+P03.08,CATALOGUE MIGRATION,VV / INTERIOR,Map 23 registry groups,All 46 families reconcile,44
+P03.09,CATALOGUE MIGRATION,VV / INTERIOR,Preserve original string IDs,beds:01 and beds:REF survive,44
+P03.10,CATALOGUE MIGRATION,VV / INTERIOR,Attach raw text and dimensions,Original units remain inspectable,44
+P03.11,CATALOGUE MIGRATION,VV / INTERIOR,Locate WebP occurrences by offset,"Detect all 3,605 references",45
+P03.12,CATALOGUE MIGRATION,VV / INTERIOR,Decode and hash each original,Repeated bytes share a blob only,45
+P03.13,CATALOGUE MIGRATION,VV / INTERIOR,Bind finished and structure roles,Raw views never replace hero by accident,45
+P03.14,CATALOGUE MIGRATION,VV / INTERIOR,Resolve isolated beds and bench specs,First bed and bench open correctly,45
+P03.15,CATALOGUE MIGRATION,VV / INTERIOR,List broken or orphaned links,Each row offers a repair destination,45
+P03.16,CATALOGUE MIGRATION,VV / INTERIOR,Import 14 groups and 50 questions,Every answer list preserves its order,46
+P03.17,CATALOGUE MIGRATION,VV / INTERIOR,Resolve linked product families,Five missing keys get repair tasks,46
+P03.18,CATALOGUE MIGRATION,VV / INTERIOR,Preserve mattress size formulas,Default and changed sizes remain distinct,46
+P03.19,CATALOGUE MIGRATION,VV / INTERIOR,Preview browser-local selections,Staff confirms project before copying,46
+P03.20,CATALOGUE MIGRATION,VV / INTERIOR,Retain legacy labels as aliases,Old search terms resolve the new cards,46
+P03.21,CATALOGUE MIGRATION,VV / INTERIOR,Compare family totals,"Exactly 1,536 source keys are accounted for",47
+P03.22,CATALOGUE MIGRATION,VV / INTERIOR,Resume an interrupted batch,Row 301 follows 300 without duplication,47
+P03.23,CATALOGUE MIGRATION,VV / INTERIOR,Import the same release again,Zero new items result,47
+P03.24,CATALOGUE MIGRATION,VV / INTERIOR,Review staff edits against source,Chosen edits remain after refresh,47
+P03.25,CATALOGUE MIGRATION,VV / INTERIOR,Activate a private catalogue revision,One switch returns the preceding revision,47
+P04.01,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Open Add category from Modern,Modern is prefilled and editable,48
+P04.02,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Select department and parent,Breadcrumb shows the destination,48
+P04.03,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,"Enter name, aliases and stable key",Matching names suggest existing branches,48
+P04.04,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,"Choose single, multiple, kit or requirement",Preview shows the matching interaction,48
+P04.05,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Save an empty draft,Private tree displays zero designs and Add first design,48
+P04.06,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Select one or several themes,One canonical category has multiple placements,49
+P04.07,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,"Choose home, office or both",Office-only branch disappears in home preview,49
+P04.08,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Add room types and exclusions,Living can include a branch excluded from bedrooms,49
+P04.09,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Set per-theme label and sequence,Renaming Royal display leaves Modern unchanged,49
+P04.10,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Preview the placement matrix,Three themes show visible and hidden cells,49
+P04.11,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,"Add text, enum, number and switch fields",Form changes without deployment,50
+P04.12,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Pick units and permissible values,Negative width fails with field guidance,50
+P04.13,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Make a field conditional,Chaise hand appears for sectional only,50
+P04.14,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Set required stage and audience,Internal supplier field stays private,50
+P04.15,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Version field definitions,Existing records show migration needs,50
+P04.16,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Select configurable or fixed supply,Fixed item has no replacement action,51
+P04.17,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Define allowed quantities and unit,Pairs and single pieces cannot be mixed silently,51
+P04.18,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Set optional or required by room,Missing required default blocks release,51
+P04.19,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Declare dependencies and exclusions,Ceiling reveals dependent light slots,51
+P04.20,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Choose applicable model revisions,Unsupported models do not acquire new defaults,51
+P04.21,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Drag categories to reorder,Keyboard controls achieve the same order,52
+P04.22,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Clone a branch as draft,Media links retain permission status,52
+P04.23,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Merge exact duplicates,Old IDs remain resolvable aliases,52
+P04.24,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Retire a category after impact review,Active drafts receive a repair task,52
+P04.25,OWNER-MANAGED CATEGORIES AND FIELDS,VV / INTERIOR,Publish a checked tree version,Previous release can be restored in one action,52
+P05.01,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Open Add design from a category,Theme and room context carry through,53
+P05.02,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Choose phone camera or files,Camera denial leaves file selection usable,53
+P05.03,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,"Set title, form and design code",Unlabelled item remains a draft,53
+P05.04,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Preview file and orientation,Portrait remains upright without trimming,53
+P05.05,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Store the original privately,Reopening shows file origin and hash,53
+P05.06,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Select multiple files,Each has its own progress and cancel action,54
+P05.07,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Map folder labels to room and theme,Owner reviews proposed destinations,54
+P05.08,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Group angles by design code,Five matching views form one design,54
+P05.09,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Resume failed files individually,Successful files are not resent,54
+P05.10,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Download a failed-row report,Each error has a source filename and remedy,54
+P05.11,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Pick hero and reorder views,Client preview uses chosen hero first,55
+P05.12,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,"Assign context, detail, raw and sample",Tabs list only available roles,55
+P05.13,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Save focal points by aspect ratio,Mobile and widescreen retain the subject,55
+P05.14,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Write view captions and alt text,Keyboard users hear meaningful differences,55
+P05.15,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Compare original and proposed crop,Approval keeps the untouched original,55
+P05.16,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Add size and finish variants,One card opens multiple configurations,56
+P05.17,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Assign images to variants,Changing fabric switches only matching views,56
+P05.18,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Set material and sample references,Unverified samples are labelled,56
+P05.19,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Mark approximate versus measured dimensions,Estimated footprint never appears verified,56
+P05.20,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Record intended audience and rights source,Unknown rights stop publication,56
+P05.21,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Find an image across its uses,Show affected models and documents,57
+P05.22,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Upload a replacement as a new version,Original remains available to history,57
+P05.23,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Compare the two versions,Reviewer identifies the changed detail,57
+P05.24,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,"Preview client, phone and PDF crops",Each channel uses its own clearance,57
+P05.25,OWNER PHOTO AND DESIGN STUDIO,VV / INTERIOR,Approve selected placements only,Only checked placements change on release,57
+P06.01,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Open the supplied manifest,"Counts separate 96 photos, 42 maps and 16 models",58
+P06.02,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Check relative file names,Missing files are listed by ID,58
+P06.03,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Verify file hashes,Only matching bytes reach staging,58
+P06.04,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Show source pages on the asset detail,R012 leads to the correct ceiling file,58
+P06.05,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Import again with identical data,No new asset IDs or copies appear,58
+P06.06,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Present a photo-first grid,A consultant sees room images before metadata,59
+P06.07,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Filter by area and suggested theme,Choose Modern and Sofa sets to see R002 through R009,59
+P06.08,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Open the full frame,Original shape and edges stay visible,59
+P06.09,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Search by visual feature,Curved cove finds R012,59
+P06.10,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Show a readable source chip,The private team can follow the exact landing page,59
+P06.11,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Save a room reference to a project,One private inspiration card appears,60
+P06.12,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Highlight the desired feature,A short designer note persists beside the image,60
+P06.13,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Promote to a design brief,Room requirements carry forward,60
+P06.14,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Show a visual-only label,The consultation distinguishes concept from exact model,60
+P06.15,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Prevent automatic commercial conversion,Saving an image adds zero supplies,60
+P06.16,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Load R024 for a light living direction,Show its restrained proportions,61
+P06.17,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Load R007 for an open Modern arrangement,Facing seats can be discussed,61
+P06.18,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Load R033 for an expressive direction,The arches and warm accents are labelled,61
+P06.19,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Offer side-by-side inspiration cards,Cards explain their different layouts,61
+P06.20,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Separate matched-model comparisons,Only identical shell and camera enable the comparison slider,61
+P06.21,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Detect an empty theme and room,Owner sees an explicit vacancy,62
+P06.22,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Offer an individual free-source page,Lookup works without a paid key,62
+P06.23,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Allow importing an alternate download,Source and one design note are retained,62
+P06.24,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Queue a new render when geometry matters,No third-party contact is required,62
+P06.25,FREE STARTER IMAGE LIBRARY,VV / INTERIOR,Reopen the selection offline in test staging,Bundled imagery uses no remote CDN,62
+P07.01,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Select one of 250 topics,Owner sees a short object phrase,63
+P07.02,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Add a theme-specific feature,Style changes the search terms,63
+P07.03,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Suggest a broader fallback,One click removes over-specific adjectives,63
+P07.04,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,"Show room, item and detail search modes",Choosing detail changes the target,63
+P07.05,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Open a deliberate provider search,Only non-identifying keywords are passed,63
+P07.06,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Load 120 handpicked page links,Twenty topics each offer six choices,64
+P07.07,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Identify the source site,Three Pexels and three Unsplash links appear per topic,64
+P07.08,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Open the native photo page,Owner sees the actual asset before choosing,64
+P07.09,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Give a returning user an Upload action,Previously selected room remains active,64
+P07.10,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Record a stale or paid listing,One item can be replaced without breaking a shelf,64
+P07.11,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Offer free-tier Pexels and Unsplash routes,Paid results are skipped,65
+P07.12,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Offer PxHere as an alternative,Owner can verify its CC0 page,65
+P07.13,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Add manual StockSnap and ISO Republic discovery,Sponsored alternatives remain separate,65
+P07.14,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Keep source and retrieval date,Repeated imports keep first-source history,65
+P07.15,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Attach an image to a designed presentation,Unrelated standalone stock redistribution is excluded,65
+P07.16,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Offer Openverse image lookup,The result leads to its originating file,66
+P07.17,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Open a Commons file record,Creator and exact licence can be recorded,66
+P07.18,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Match an explicit CC0 declaration,Staff skips unnecessary permission emails,66
+P07.19,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Provide credit handling for attributed works,Print preview carries required credit,66
+P07.20,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Offer another source if conditions are unclear,Consultation continues using available records,66
+P07.21,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Track accepted images per topic,Repeated views never increase supply count,67
+P07.22,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Count time to a useful reference,Editor sees which sources worked,67
+P07.23,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Record zero-result and rejection reasons,Shortages lead to concrete search briefs,67
+P07.24,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Offer free alternatives for missing photos,Subscription prompts never block work,67
+P07.25,FIND MORE FREE ROOM PHOTOS,VV / INTERIOR,Compare gallery performance by room,Kitchen photo surplus cannot satisfy missing puja designs,67
+P08.01,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Load T001 through T042,Each image opens under its surface group,68
+P08.02,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Show base colour maps without lighting assumptions,Digital sample label remains visible,68
+P08.03,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Compare two wood grains side by side,Direction and scale are reviewable,68
+P08.04,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Add a finish to a mood board,It does not replace the selected item,68
+P08.05,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Offer a physical-sample field,Owner can enter an actual vendor code later,68
+P08.06,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Register sixteen glTF entries,One folder represents one source model,69
+P08.07,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Resolve local buffers,Geometry loads without network access,69
+P08.08,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Validate local image references,Every external texture has an existing file,69
+P08.09,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Offer a model-detail view,"Source, artist and inspect action appear",69
+P08.10,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Return a useful failure for a missing buffer,Other fifteen models remain available,69
+P08.11,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Search Poly Haven models by category,Furniture candidates return stable asset IDs,70
+P08.12,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Select a resolution before download,File size is visible,70
+P08.13,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Fetch all dependencies under the chosen version,Checksums match provider data,70
+P08.14,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Use ambientCG for additional surface options,Exact asset ID follows the material,70
+P08.15,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Cache chosen files locally,Existing assets remain usable during external downtime,70
+P08.16,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Choose direct camera or local upload,Private tray is the default,71
+P08.17,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Support deliberate selection from a cloud folder,Unselected files stay private,71
+P08.18,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Identify project scope of the original,Personal references remain separate from general inspiration,71
+P08.19,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Set image role and crop,Original remains untouched,71
+P08.20,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Import approved owner assets in batches,Duplicate reports are visible before release,71
+P08.21,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Use the layout shell and a matched camera,The output retains room openings,72
+P08.22,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Place a chosen sofa and a ceiling light,Designer can identify both models,72
+P08.23,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Apply a wood or fabric map,Repeat size is documented,72
+P08.24,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Create three distinct styling directions,All use the same base geometry,72
+P08.25,"FREE MATERIALS, MODELS AND LOCAL FILES",VV / INTERIOR,Approve the finished concept render,It is labelled as a concept for the selected model,72
+P09.01,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Rank layout demand,Show linked units and upcoming meetings,73
+P09.02,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Choose a design family,Brief states exact missing decision,73
+P09.03,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Specify room-use constraints,Retained objects stay in the scene,73
+P09.04,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Select target style cues,Review form before finish,73
+P09.05,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Create named deliverables,"Each view has a role, aspect and owner",73
+P09.06,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Attach a verified plan revision,Artist sees orientation and site notes,74
+P09.07,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,"Fix openings, columns and ceiling geometry",Three themes share the same shell,74
+P09.08,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Place retained objects,Conflicting furniture is identified,74
+P09.09,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Define reusable camera positions,Each viewpoint has a stable code,74
+P09.10,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Save a dimension review,Unverified facts remain marked,74
+P09.11,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Compose a restrained Minimal concept,Storage reads clearly without excess trim,75
+P09.12,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Build a modular Modern option,Functional contrasts identify the design,75
+P09.13,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Develop a proportioned Royal alternative,Craft details carry the distinction,75
+P09.14,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Render a matched three-view comparison,Camera and crop remain aligned,75
+P09.15,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Record the selected object list,Every supplied object maps to a slot,75
+P09.16,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Render the room hero,Major choices are visible at tablet scale,76
+P09.17,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Produce an unobstructed detail,Customer can inspect the focal item,76
+P09.18,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Capture a second angle,Opening direction or circulation is visible,76
+P09.19,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Add a material close-up,Finish is labelled confirmed or illustrative,76
+P09.20,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Bind hotspots to object IDs,Keyboard list reaches the same detail,76
+P09.21,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Check doors and furniture against geometry,Impossible collisions are returned,77
+P09.22,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Verify any generated image manually,Invented details have correction tickets,77
+P09.23,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Compare room image with inclusion list,Props are explicitly marked,77
+P09.24,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Approve render or completed-work label,Portfolio cannot conflate them,77
+P09.25,ORIGINAL ROOM DESIGN PRODUCTION,VV / INTERIOR,Deliver versioned masters and derivatives,Studio can reproduce the chosen composition,77
+P10.01,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Freeze 46 original family denominators,"Source total is 1,536",78
+P10.02,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Compute family targets separately,"Tenfold total equals 15,360",78
+P10.03,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Keep the longer 20× goal,"Stretch total equals 30,720",78
+P10.04,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Separate new-category goals,New topics never inflate legacy coverage,78
+P10.05,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Define approved distinct count,Held and retired options are excluded,78
+P10.06,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Group byte-identical files,One stored master can retain multiple references,79
+P10.07,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Suggest visually similar crops,Reviewer sees paired details,79
+P10.08,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Compare form and function,Different mechanisms can remain separate,79
+P10.09,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Merge genuine duplicates,Aliases and active references resolve,79
+P10.10,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Keep an appeal trail,Reviewer can split a bad merge,79
+P10.11,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Require a form description,Reason explains the silhouette,80
+P10.12,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Review style membership independently,One design can fit two themes,80
+P10.13,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Confirm room and site suitability,Outdoor use requires separate evidence,80
+P10.14,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Validate variant imagery,Every visible variant has an honest label,80
+P10.15,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Approve channels and fit status,Missing approvals show actionable reasons,80
+P10.16,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Calculate vacancy by model and slot,Zero alternatives appear first,81
+P10.17,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Create source tasks from gaps,Each has quantity and acceptance check,81
+P10.18,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Track candidates through review,"Report found, cleared, distinct and live separately",81
+P10.19,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Estimate remaining effort from actual yield,Empty history displays unknown,81
+P10.20,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Assign the next batch by priority,Two editors cannot claim the same batch silently,81
+P10.21,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Preview changes by audience,Unauthorised media is omitted,82
+P10.22,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Validate impacted defaults,Blocking dependencies link to editors,82
+P10.23,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Publish a coherent revision,All affected screens see the same revision,82
+P10.24,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Monitor no-result queries,Failed searches create a review list,82
+P10.25,EDITORIAL REVIEW AND 10× GROWTH,VV / INTERIOR,Restore the previous revision safely,Current withdrawals remain enforced,82
+P11.01,SITES AND MODEL MAPPING,VV / INTERIOR,Create a development,Its name and aliases are searchable,83
+P11.02,SITES AND MODEL MAPPING,VV / INTERIOR,Add towers and floors,Ordering handles non-numeric floor labels,83
+P11.03,SITES AND MODEL MAPPING,VV / INTERIOR,Import unit numbers as text,Leading zeroes survive,83
+P11.04,SITES AND MODEL MAPPING,VV / INTERIOR,Support standalone houses and offices,Company sites need no flat number,83
+P11.05,SITES AND MODEL MAPPING,VV / INTERIOR,Resolve ambiguous unit search,Staff confirms the tower before proceeding,83
+P11.06,SITES AND MODEL MAPPING,VV / INTERIOR,Create a layout key,Same BHK can hold several plans,84
+P11.07,SITES AND MODEL MAPPING,VV / INTERIOR,Upload a plan revision,Source and orientation are visible,84
+P11.08,SITES AND MODEL MAPPING,VV / INTERIOR,Specify measured or provisional status,Unmeasured plans show limits,84
+P11.09,SITES AND MODEL MAPPING,VV / INTERIOR,Map units to the chosen revision,Coverage count changes by assigned units,84
+P11.10,SITES AND MODEL MAPPING,VV / INTERIOR,Mark mirrored or altered units,Exceptions need explicit verification,84
+P11.11,SITES AND MODEL MAPPING,VV / INTERIOR,Draw a normalised pin or outline,Zoom preserves its position,85
+P11.12,SITES AND MODEL MAPPING,VV / INTERIOR,Create stable room instance IDs,Five bedrooms stay independent,85
+P11.13,SITES AND MODEL MAPPING,VV / INTERIOR,Rename the room for the household,Original identity persists,85
+P11.14,SITES AND MODEL MAPPING,VV / INTERIOR,Reorder the tour,Drawing coordinates do not move,85
+P11.15,SITES AND MODEL MAPPING,VV / INTERIOR,Define shared floors and walls,Both rooms reference one physical surface,85
+P11.16,SITES AND MODEL MAPPING,VV / INTERIOR,Record actual site differences,Variance is tied to the affected wall,86
+P11.17,SITES AND MODEL MAPPING,VV / INTERIOR,Attach room-scoped photos,Reviewer opens only relevant evidence,86
+P11.18,SITES AND MODEL MAPPING,VV / INTERIOR,Capture units and measurement author,Estimated values cannot silently become measured,86
+P11.19,SITES AND MODEL MAPPING,VV / INTERIOR,Create a project-specific model variant,Parent layout remains unchanged,86
+P11.20,SITES AND MODEL MAPPING,VV / INTERIOR,Compare before and after assignments,Unmapped choices require intervention,86
+P11.21,SITES AND MODEL MAPPING,VV / INTERIOR,Seed 528 fictional units,Mapped plus unmapped equals 528,87
+P11.22,SITES AND MODEL MAPPING,VV / INTERIOR,Build 25 test layouts,Three themes produce 75 base cells,87
+P11.23,SITES AND MODEL MAPPING,VV / INTERIOR,Show room coverage in each cell,Missing views have a direct action,87
+P11.24,SITES AND MODEL MAPPING,VV / INTERIOR,Sort work by affected appointments,Next relevant unit appears first,87
+P11.25,SITES AND MODEL MAPPING,VV / INTERIOR,Pin the selected layout version,Later mapping changes trigger review,87
+P12.01,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Create stable codes and editable labels,Renaming Minimal leaves references intact,88
+P12.02,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Attach design language and approved cover,Client sees a consistent introduction,88
+P12.03,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Create one package per layout and theme,Duplicate active packages are prevented,88
+P12.04,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Copy room structure between themes,Unapproved options do not transfer,88
+P12.05,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Add future theme drafts,Hidden themes never populate client menus,88
+P12.06,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Open a room canvas,"Plan, scene and decision list stay aligned",89
+P12.07,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Select approved hero and comparison angles,Camera mismatches are marked,89
+P12.08,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Place accessible hotspots,Each has a matching textual control,89
+P12.09,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,"Mark supplied, optional and decorative objects",Props remain out of the estimate,89
+P12.10,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Create a short designer rationale,Client sees what makes this room different,89
+P12.11,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Add a category to one room,Only its eligible options appear,90
+P12.12,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Pick an included variant,Preview displays the exact finish,90
+P12.13,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Set included count and unit,Two tables remain a pair if configured,90
+P12.14,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Enable only compatible replacements,Known fit failures are absent,90
+P12.15,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Mark deliberate empty extras,They contribute no automatic charge,90
+P12.16,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Choose required dimensions,Width checks use a consistent unit,91
+P12.17,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Capture left or right orientation,Wrong-hand offers are excluded,91
+P12.18,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Add material compatibility,Unsupported finishes are held,91
+P12.19,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Map integrated components,Included shelves have no second line,91
+P12.20,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Verify room-specific alternatives,Owner sees the eligible count per slot,91
+P12.21,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Run a three-theme readiness check,Incomplete rooms list missing work,92
+P12.22,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Preview with an example flat,Correct defaults appear without any clicks,92
+P12.23,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Activate an immutable revision,New meetings pin this version,92
+P12.24,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Compare a later revision,Changed defaults and media are highlighted,92
+P12.25,INDESIGN AUTHORING AND DEFAULTS,VV / INTERIOR,Fork a project upgrade,Consultant confirms all conflicts,92
+P13.01,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Build Homes and Offices entrances,One tap changes the relevant portfolio,93
+P13.02,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,"Add Work, Process and Visit routes",Back returns to the previous room,93
+P13.03,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Show a strong design invitation,First screen offers appointment booking,93
+P13.04,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Apply the studio visual system,Phone and desktop use the same identity,93
+P13.05,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Provide accessible navigation,Keyboard reaches every primary action,93
+P13.06,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Select an approved hero,Caption distinguishes concept from installation,94
+P13.07,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Add brief and constraint,Reader understands the room problem,94
+P13.08,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Pair scenes with decisions,Details explain the visible improvement,94
+P13.09,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Publish a before-and-after pair,Both views have appropriate consent,94
+P13.10,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Link to a relevant consultation,Enquiry remembers the case study,94
+P13.11,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Build matched room comparisons,Geometry remains comparable,95
+P13.12,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Add short design explanations,Visitors can distinguish themes without price,95
+P13.13,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Offer office-specific comparisons,Commercial scenes replace domestic examples,95
+P13.14,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Save inspiration privately,Visitor can remove a saved reference,95
+P13.15,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Ask before transferring saved ideas,Only selected ideas reach the consultant,95
+P13.16,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Collect preferred name and contact,One usable channel is sufficient,96
+P13.17,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Offer property and service choices,Office branch asks about capacity,96
+P13.18,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Keep budget optional,Skipping does not prevent submission,96
+P13.19,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Deduplicate repeat submission,One enquiry reference is returned,96
+P13.20,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Assign a follow-up owner,New lead appears on the desk,96
+P13.21,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Preview social card and public metadata,No site or resident details leak,97
+P13.22,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Publish descriptive room page titles,Only public routes enter the sitemap,97
+P13.23,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Provide a no-video alternative,Primary message remains visible,97
+P13.24,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Test low-bandwidth entry,Large films wait for user intent,97
+P13.25,PUBLIC WEBSITE AND ENQUIRY,VV / INTERIOR,Replace a missing campaign image,Page falls back to an approved visual,97
+P14.01,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,"Define showroom, video and site visit",Each has its own duration,98
+P14.02,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Configure prep and travel buffers,Busy time includes both margins,98
+P14.03,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Set staff skills and languages,Only suitable staff are offered,98
+P14.04,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Add location capacity,One room cannot host two private meetings,98
+P14.05,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Set holidays and exceptions,Unbookable dates disappear immediately,98
+P14.06,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Offer dates in local time,Confirmation repeats the exact zone,99
+P14.07,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Show eligible openings,Other client identities remain hidden,99
+P14.08,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Place an expiring hold,Temporarily reserved slot disappears,99
+P14.09,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Release abandoned holds,Slot returns after configured timeout,99
+P14.10,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Suggest nearby alternatives,Client keeps entered information,99
+P14.11,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Link lead or existing household,Repeated contact does not erase history,100
+P14.12,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Collect visit type and property hint,Desk sees the right prep checklist,100
+P14.13,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Confirm slot and resources atomically,One appointment and reference exist,100
+P14.14,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Prepare confirmation with directions,Only authorised send routes dispatch,100
+P14.15,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Expose meeting status,Requested and Confirmed remain distinguishable,100
+P14.16,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Reschedule through an authorised link,Old slot releases after new slot confirms,101
+P14.17,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Cancel with optional reason,History remains linked to the enquiry,101
+P14.18,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Invite from a waitlist,Acceptance rechecks current availability,101
+P14.19,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Reassign a consultant,New owner receives the preparation list,101
+P14.20,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Record missed visits and callback,Next action has an owner and date,101
+P14.21,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Check in a walk-in,Existing contact lookup comes first,102
+P14.22,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Start from today’s agenda,Meeting opens its exact project,102
+P14.23,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Track arrival and start times,Waiting minutes are measurable,102
+P14.24,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Close a visit with outcome,Follow-up or return visit is explicit,102
+P14.25,CONSULTATION BOOKING CALENDAR,VV / INTERIOR,Report confirmations and attendance,Reschedules count once per appointment,102
+P15.01,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Record preferred name and language,Presentation uses the chosen form of address,103
+P15.02,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Add decision makers,Reviewer and final approver differ,103
+P15.03,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Identify company and finance contacts,Office roles are explicit,103
+P15.04,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Record permitted contact channels,Promotion is independently optional,103
+P15.05,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Find existing projects by authorised contact,Staff chooses the correct site,103
+P15.06,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Ask how rooms are used,Answers attach to functional needs,104
+P15.07,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Collect guest and seating patterns,Daily and peak seats remain distinct,104
+P15.08,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Capture optional work routines,Study requests become suggestions,104
+P15.09,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,List accessible movement preferences,Designer sees functional needs without labels,104
+P15.10,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Record dislikes and must-keep features,Brief separates both lists,104
+P15.11,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Confirm the actual flat and plan,Customer sees the right room list,105
+P15.12,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Assign a purpose to each bedroom,Room names survive reordering,105
+P15.13,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,"Select now, later or excluded",Later work is outside the present quote,105
+P15.14,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Choose three priority spaces,Tour starts with those spaces,105
+P15.15,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Mark combined zones,Shared items are attributed once,105
+P15.16,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Add existing furniture to a room,Card shows client-owned status,106
+P15.17,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Attach measurements and confidence,Unknown fit creates a task,106
+P15.18,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Link to the replaced supply slot,New item leaves the estimate,106
+P15.19,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Move retained items between rooms,One inventory record remains,106
+P15.20,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Separate supply from refitting labour,Approved labour can remain chargeable,106
+P15.21,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Build a short client-facing summary,Private budget notes are absent,107
+P15.22,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Offer corrections in place,Previous response remains in audit history,107
+P15.23,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Translate preferences into suggested prompts,Consultant accepts each independently,107
+P15.24,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Save confirmed scope revision,Later changes show a comparison,107
+P15.25,CUSTOMER DISCOVERY AND BRIEF,VV / INTERIOR,Assign unresolved actions,Every open check has a responsible person,107
+P16.01,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Resolve unit-specific film first,Exact asset is correctly labelled,108
+P16.02,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Fall back to matching model film,Model and orientation appear in caption,108
+P16.03,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Queue a second detail film,Consultant can reorder the playlist,108
+P16.04,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Prepare approved stills,Low-bandwidth fallback opens immediately,108
+P16.05,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Save the planned meeting route,Priority rooms appear before the rest,108
+P16.06,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Show poster before playback,Audio waits for a deliberate start,109
+P16.07,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Provide captions and volume controls,Playback works without sound,109
+P16.08,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Save last viewed timestamp,Resume returns near the paused point,109
+P16.09,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Link a timestamp to a room,Jumping does not choose a theme,109
+P16.10,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Offer skip with meeting note,Design comparison remains accessible,109
+P16.11,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Create a short-lived pairing request,Only the intended display joins,110
+P16.12,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Publish an allowlisted presentation view,TV receives no staff payload,110
+P16.13,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Pause display during private work,Neutral cover hides the previous room,110
+P16.14,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Resume the approved scene,Private notes remain off screen,110
+P16.15,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,End and revoke pairing,Refresh returns to neutral state,110
+P16.16,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Show the same room in all themes,Room label remains fixed while switching,111
+P16.17,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Preserve a matched camera and zoom,Key geometry stays aligned,111
+P16.18,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Offer side-by-side or tap comparison,Phone requires no horizontal grid,111
+P16.19,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,"Explain form, function and detail",Each option has a distinct rationale,111
+P16.20,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Block misleading comparison sliders,Different angles carry a visible label,111
+P16.21,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Preview the chosen package,Uncommitted browsing leaves no choices changed,112
+P16.22,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Apply one base theme,Server pins package and defaults,112
+P16.23,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Preview a later theme change,Carried and incompatible choices are listed,112
+P16.24,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Save a comparison branch,Cancel restores prior design exactly,112
+P16.25,"PRESENTER, FILMS AND COMPARISON",VV / INTERIOR,Resume on a second authorised device,Last confirmed room and choices reappear,112
+P17.01,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Create a rail of actual room instances,Five bedrooms have distinct destinations,113
+P17.02,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,"Show included, changed and pending badges",Counts reconcile with review,113
+P17.03,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Open room from the floor plan,Matching list entry becomes active,113
+P17.04,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Keep theme and site in the header,Presenter can confirm context at a glance,113
+P17.05,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Restore scroll on return,Previous alternative is still in view,113
+P17.06,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Require published audience permission,Private drafts are absent,114
+P17.07,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Intersect approved theme and room,Only Modern bedroom choices remain,114
+P17.08,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Apply slot and model restrictions,Different-purpose items never appear,114
+P17.09,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Remove measured failures,Seven excluded from 100 leave 93,114
+P17.10,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Separate unknown dimensions,Provisional choices carry a fit task,114
+P17.11,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Pin the included option,Customer can always see the starting point,115
+P17.12,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Show three curated alternatives,All meet the same eligibility rules,115
+P17.13,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,"Support puja, pooja and mandir",Aliases return the right category,115
+P17.14,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,"Filter by feature, size, finish and material",Counts reflect the current intersection,115
+P17.15,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Use stable cursor pagination,Repeated scrolling never repeats a card,115
+P17.16,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Open the correct finished image,Variant and room are named,116
+P17.17,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Toggle matching construction reference,Unavailable raw view hides its control,116
+P17.18,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Show estimated and verified dimensions,Units are explicit,116
+P17.19,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,List included versus optional parts,Styling props are distinguishable,116
+P17.20,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Display one Apply action with destination,Button names the exact room,116
+P17.21,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Identify over-filtered searches,Clear filters restores permitted choices,117
+P17.22,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Explain unavailable categories,Consultant can keep the included design,117
+P17.23,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Open a sourcing request,Room and fit constraints are prefilled,117
+P17.24,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Show a pending media repair,Another item’s image is never substituted,117
+P17.25,CUSTOM SWATCH DISCOVERY,VV / INTERIOR,Retry interrupted results,Room and query survive,117
+P18.01,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Add a labelled heart control,Tap announces the saved state,118
+P18.02,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,"Bind project, room and variant",Same bed can be saved in two rooms,118
+P18.03,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Store an optional reason,Note reappears beside the saved configuration,118
+P18.04,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Remove and undo,Applied design remains untouched,118
+P18.05,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Set explicit state on retries,Double submission yields one favourite,118
+P18.06,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Show a room-specific tray,Only that room’s preferences appear,119
+P18.07,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Offer a project-wide view,Each result names its room,119
+P18.08,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Group by household member,Author is visible to authorised viewers,119
+P18.09,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Filter selected versus shortlisted,Applied label is independent of heart,119
+P18.10,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Keep old-theme references separate,Incompatible ideas are clearly held,119
+P18.11,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Pin the current choice,Baseline stays visible during comparison,120
+P18.12,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Select up to three candidates,Excess selection prompts replacement,120
+P18.13,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Align footprint and access,Common units support direct comparison,120
+P18.14,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Highlight differences only,Unchanged details collapse without losing data,120
+P18.15,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Compare finishes on phone,Labels remain visible when switching cards,120
+P18.16,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Add a named private reviewer,Recipient sees authorised rooms only,121
+P18.17,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Attach comments to variants,Feedback survives a room rename,121
+P18.18,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Add preference votes,Votes do not change supplied items,121
+P18.19,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Show disagreement to consultant,Both positions remain readable,121
+P18.20,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Record a resolved discussion,Decision and reason have an author,121
+P18.21,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Confirm destination and quantity,Replacement preview identifies current item,122
+P18.22,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Recheck fit and version,Retired alternative cannot be applied,122
+P18.23,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Save the chosen configuration,Reload shows it as effective,122
+P18.24,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Keep unused favourites separate,Quote includes only selected supplies,122
+P18.25,"FAVOURITES, COMPARISON AND COLLABORATION",VV / INTERIOR,Generate optional idea appendix,Unpriced alternatives are visibly separated,122
+P19.01,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Ignore out-of-scope rooms,No supply appears for deferred rooms,123
+P19.02,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Honour a retained object,Supply is suppressed for that slot only,123
+P19.03,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Support permitted omissions,Explicit omission stays distinct from untouched,123
+P19.04,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Prefer a valid override,Current variant replaces the pinned default,123
+P19.05,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Resolve untouched slots,Label reads Included with the chosen theme,123
+P19.06,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Define component membership,Each included component names its parent,124
+P19.07,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,"Support counts, pairs and sets",Unit conversion is visible,124
+P19.08,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Identify separately chargeable extras,Extra drawer appears once,124
+P19.09,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Block mutually exclusive choices,Integrated tables replace standalone ones after confirmation,124
+P19.10,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Keep placements distinct,Identical items on two walls are separately editable,124
+P19.11,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,List matching destinations,Each shows current state and fit,125
+P19.12,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Offer compatible untouched targets,Personal choices start unselected,125
+P19.13,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Preview blocked destinations,Reason is visible beside each room,125
+P19.14,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Commit as one revision group,Only confirmed rooms change,125
+P19.15,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Undo the group safely,Newer edits are protected,125
+P19.16,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Restore one included choice,Room notes and hearts remain,126
+P19.17,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Restore a room with preview,All affected overrides are listed,126
+P19.18,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Detect competing edits,Both choices and actors are presented,126
+P19.19,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Reconcile by slot,Independent changes remain intact,126
+P19.20,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Record every confirmed change,Before and after values are recoverable,126
+P19.21,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Compute effective line identities,Screen and print carry the same keys,127
+P19.22,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Produce a retained-items list,Owned pieces have zero new supply,127
+P19.23,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Count changed versus included,Five beds reconcile after replacement and retention,127
+P19.24,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Create estimator lines,Four supplied beds remain in the five-bed case,127
+P19.25,DEFAULT RESOLUTION AND SAFE CHANGES,VV / INTERIOR,Freeze a review digest,Repeated reads yield identical content,127
+P20.01,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Create a sofa-set parent under sofas,Existing individual sofas stay accessible,128
+P20.02,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Offer 3+2+1 and 3+1+1 presets,Seat counts resolve to six and five,128
+P20.03,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Compose left or right L and U arrangements,Plan shows orientation from a named viewpoint,128
+P20.04,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Allow custom module groups,Each module has a unique placement,128
+P20.05,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Save as a reusable studio template,Customer edits cannot change the template,128
+P20.06,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,"Choose straight, curved or corner form",Only compatible modules remain,129
+P20.07,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,"Record seat height, depth and back",Measurements include units and evidence,129
+P20.08,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Choose arm profile and base,Matching detail is displayed,129
+P20.09,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Record cushion feel as preference,Unverified performance claims are excluded,129
+P20.10,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Select recliner or sleeper functionality,Extended footprint becomes required,129
+P20.11,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Choose upholstery by swatch code,Unapproved finishes remain provisional,130
+P20.12,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Set body and accent fabrics independently,Accent changes do not recolour the whole set,130
+P20.13,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Choose removable covers or fixed upholstery,Incompatible styles are disabled,130
+P20.14,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Map included cushions,Additional cushions have a separate count,130
+P20.15,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Save physical sample outcome,Date and approver are visible,130
+P20.16,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Capture usable wall lengths,Known over-width sets are held,131
+P20.17,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Display door and delivery checks,Unverified access creates a task,131
+P20.18,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Preview recliner or bed opened,Clearance includes movement area,131
+P20.19,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Compare full set and component photos,Images identify exact or illustrative arrangement,131
+P20.20,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Request an original render for custom mixes,Unrendered configuration shows a component board,131
+P20.21,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Select set pricing or component pricing,Only one method contributes charges,132
+P20.22,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Replace a single armchair,Parent count and capacities recalculate,132
+P20.23,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Remove one module,Required end piece is checked again,132
+P20.24,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Print seat count and piece count,The family understands the composition,132
+P20.25,SOFA SETS AND LIVING SYSTEMS,VV / INTERIOR,Export to the workshop,Module codes and fabrics stay linked,132
+P21.01,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Create a ceiling branch per room,Living and bedrooms can differ,133
+P21.02,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Offer exposed slab as a real option,No false-ceiling area is supplied,133
+P21.03,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,"Select border, raft, cove or coffers",Chosen form opens appropriate fields,133
+P21.04,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Record material and finish direction,Unconfirmed system stays provisional,133
+P21.05,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Compare overhead and seated views,Client sees shape and effect together,133
+P21.06,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Attach room survey and scale,Drawing identifies measured revision,134
+P21.07,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Mark beams and service constraints,Plan shows uncertainty flags,134
+P21.08,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Record proposed level zones,Each has a named reference datum,134
+P21.09,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Keep perimeter and field separate,Linear and area quantities cannot mix,134
+P21.10,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Request a reflected ceiling plan,Designer release status is obvious,134
+P21.11,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Place fan and fixture references,Conflicting positions enter review,135
+P21.12,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Reserve AC and grille zones,Required access remains on plan,135
+P21.13,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Record curtain recess and stack direction,Window treatment dependencies are visible,135
+P21.14,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Mark detectors and other service interfaces,Qualified reviewer receives a task,135
+P21.15,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Identify service hatches,Blocked access prevents technical release,135
+P21.16,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,"Build everyday, reading and guest scenes",Each scene names its fixture groups,136
+P21.17,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,"Choose ambient, task and accent layers",Controls remain separately selectable,136
+P21.18,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Compare daylight and evening renders,Camera and ceiling geometry match,136
+P21.19,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Record switching and dimming preferences,Compatibility review has an owner,136
+P21.20,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Capture sample approval,Illustrative light appearance is clearly labelled,136
+P21.21,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Measure board area by approved rule,Area source and deductions are traceable,137
+P21.22,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Measure cove and edge lengths,Returns are counted once,137
+P21.23,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Count fixtures and supplied accessories,Client-owned fittings stay outside supply,137
+P21.24,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Include finishes and installation explicitly,Line scope avoids double charging,137
+P21.25,"FALSE CEILING, LIGHTING AND SERVICES",VV / INTERIOR,Print design intent and review status,Unverified work cannot become a fabrication release,137
+P22.01,WHOLE-HOME DECISIONS,VV / INTERIOR,"Plan shoes, bags and entry seating",Door swing is a visible check,138
+P22.02,WHOLE-HOME DECISIONS,VV / INTERIOR,Distinguish drawing from family living,Shared pieces count once,138
+P22.03,WHOLE-HOME DECISIONS,VV / INTERIOR,Coordinate media wall and equipment,Retained screen has a fit task,138
+P22.04,WHOLE-HOME DECISIONS,VV / INTERIOR,Set dining and guest capacities,Table and chair counts remain independent,138
+P22.05,WHOLE-HOME DECISIONS,VV / INTERIOR,"Link crockery, buffet and pendant",Moving table flags pendant alignment,138
+P22.06,WHOLE-HOME DECISIONS,VV / INTERIOR,"Choose bed, frame and mattress",Overall footprint differs from sleeping area,139
+P22.07,WHOLE-HOME DECISIONS,VV / INTERIOR,Bind headboard and bedside power,Integrated shelves trigger conflict checks,139
+P22.08,WHOLE-HOME DECISIONS,VV / INTERIOR,Compose wardrobe bay internals,Only edited bays change,139
+P22.09,WHOLE-HOME DECISIONS,VV / INTERIOR,Plan study and play zones,Desk and retained toys appear separately,139
+P22.10,WHOLE-HOME DECISIONS,VV / INTERIOR,Preview guest-room changeover,Convertible furniture is supplied once,139
+P22.11,WHOLE-HOME DECISIONS,VV / INTERIOR,Select footprint and handedness,Incompatible islands remain requests,140
+P22.12,WHOLE-HOME DECISIONS,VV / INTERIOR,"Set base, wall and loft runs",Each segment has a stable identity,140
+P22.13,WHOLE-HOME DECISIONS,VV / INTERIOR,"Assign pantry, corners and organisers",Bundled mechanisms suppress duplicates,140
+P22.14,WHOLE-HOME DECISIONS,VV / INTERIOR,"Map sink, appliances and services",Retained fridge has no purchase line,140
+P22.15,WHOLE-HOME DECISIONS,VV / INTERIOR,"Choose shutters, top and backsplash",Finish changes preserve geometry,140
+P22.16,WHOLE-HOME DECISIONS,VV / INTERIOR,Create separate washroom schedules,BA02 can have a different vanity,141
+P22.17,WHOLE-HOME DECISIONS,VV / INTERIOR,"Select basin, storage and partition",Access requirements become review tasks,141
+P22.18,WHOLE-HOME DECISIONS,VV / INTERIOR,Record washer direction and drying routine,Open footprint is considered,141
+P22.19,WHOLE-HOME DECISIONS,VV / INTERIOR,Choose balcony exposure and planting,Suitability checks precede final acceptance,141
+P22.20,WHOLE-HOME DECISIONS,VV / INTERIOR,Separate outdoor and indoor finishes,Exposure filters unverified choices,141
+P22.21,WHOLE-HOME DECISIONS,VV / INTERIOR,Record family-led shrine preferences,Orientation is never inferred automatically,142
+P22.22,WHOLE-HOME DECISIONS,VV / INTERIOR,Retain a mandir and replace its backdrop,Only backdrop enters new supply,142
+P22.23,WHOLE-HOME DECISIONS,VV / INTERIOR,"Select curtains, blinds, rugs and hardware",Measurements attach to correct openings,142
+P22.24,WHOLE-HOME DECISIONS,VV / INTERIOR,"Assign floor, walls, doors and glass",Shared boundaries show all affected rooms,142
+P22.25,WHOLE-HOME DECISIONS,VV / INTERIOR,Run all 50 original planning questions,Answers stay distinct from purchased items,142
+P23.01,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,"Identify company, branch and floor",Flat number stays optional,143
+P23.02,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Set peak and future headcount,Both remain distinct from installed seats,143
+P23.03,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Capture shifts and visitor patterns,Shared seats are explicit,143
+P23.04,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Add landlord and work-hour limits,Restrictions follow affected zones,143
+P23.05,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Assign sponsor and facilities reviewer,Only named approver can confirm design,143
+P23.06,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Show visitor and operator views,Front and back are labelled,144
+P23.07,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Choose reception arrangement,Access review is assigned,144
+P23.08,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Upload authorised brand materials,Unapproved logos stay private,144
+P23.09,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Select waiting seats and bag storage,Guest capacity is separate from staff,144
+P23.10,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,"Plan sign, display and wayfinding",Brand reviewer sees affected surfaces,144
+P23.11,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Create a desk-group template,Group lists included pieces,145
+P23.12,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Set seats per group,Four groups of six report 24,145
+P23.13,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,"Bind power, data and screens",Checks remain distinct from furniture,145
+P23.14,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Assign lockers and mobile pedestals,Counts reflect shared allocation,145
+P23.15,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Show target versus delivered capacity,Shortfall remains visible until resolved,145
+P23.16,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,"Configure boardroom, training or hybrid use",Each layout has its own seat count,146
+P23.17,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Check screen sightlines,Changed table opens a review,146
+P23.18,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Place call booths and quiet areas,Ventilation and services remain pending review,146
+P23.19,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Select acoustic finishes,Performance evidence is separately attached,146
+P23.20,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Request facilities sign-off,Open technical tasks remain visible,146
+P23.21,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Map pantry and print equipment,Retained devices have service tickets,147
+P23.22,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Assign archive and controlled storage,Zone-scoped inventories remain private,147
+P23.23,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Plan phased occupation,Each phase lists affected teams,147
+P23.24,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Export department-specific review,Brand comments exclude supplier margins,147
+P23.25,OFFICE AND COMMERCIAL INTERIORS,VV / INTERIOR,Issue a consolidated office schedule,"Seat, zone and component totals reconcile",147
+P24.01,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Create an editable board name and ID,Renaming leaves existing approvals unchanged,148
+P24.02,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Set five colour roles,Each role has a text name and hex preview,148
+P24.03,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Attach material close-ups,Rights clearance is channel-specific,148
+P24.04,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Link compatible themes and rooms,Unapproved combinations remain hidden,148
+P24.05,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Stage 60 supplied concepts,None claims a supplier match automatically,148
+P24.06,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Curate six starting boards,All approved boards remain accessible,149
+P24.07,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Filter by warmth and contrast,Text alternatives describe each selection,149
+P24.08,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Search by code or name,Board M60 can be located,149
+P24.09,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Compare three palettes side by side,Role order stays aligned,149
+P24.10,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Preview changes in one room,No saved choice changes yet,149
+P24.11,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Set a project-wide board,All unassigned rooms inherit it,150
+P24.12,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Override one named room,Remaining rooms retain project colour,150
+P24.13,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Apply to selected room groups,Explicit target list is recorded,150
+P24.14,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Replace global colour with exceptions protected,Two room overrides survive,150
+P24.15,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Restore one project default,Local override is removed only there,150
+P24.16,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Bind board roles to room surfaces,Unused roles are explicitly skipped,151
+P24.17,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Lock retained finishes,Existing floors keep actual appearance,151
+P24.18,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Detect conflicting shared surfaces,Both room assignments appear together,151
+P24.19,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Resolve by common finish or approved transition,One specification owns each continuous surface,151
+P24.20,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Review unavailable finishes,Material mismatch opens alternatives,151
+P24.21,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Create physical sample request,Supplier and expected response are visible,152
+P24.22,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Record sample review and outcome,Decision links to actual surface,152
+P24.23,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Request replacement of a rejected swatch,Original decision remains in history,152
+P24.24,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Show whole-home mosaic,Missing boards are filterable,152
+P24.25,COLOUR STUDIO AND MATERIAL SCHEDULES,VV / INTERIOR,Require complete room coverage,Final review links to any missing board,152
+P25.01,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Show every room and effective choice,Untouched rooms remain present,153
+P25.02,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Offer Changes only filter,Defaults remain available in full review,153
+P25.03,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Label client-owned and omitted items,Both differ from studio supply,153
+P25.04,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Separate blockers and provisional checks,Each has a resolution link,153
+P25.05,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Confirm remaining included choices together,Approval has a version and actor,153
+P25.06,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Add a full-screen writing space,Paragraphs persist after refresh,154
+P25.07,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,"Attach notes to room, item or project",Each note prints in the correct context,154
+P25.08,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Separate internal and customer remarks,Customer preview contains no private notes,154
+P25.09,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Support Hindi and English shaping,Mixed text prints without broken characters,154
+P25.10,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Preview continuation pages,"Last line of a 4,000-character note appears",154
+P25.11,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Create a restrained A4 cover,Project alias and revision are readable,155
+P25.12,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Build a clickable room index,Room links reach correct spreads,155
+P25.13,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Pair hero with actual changes,Original scene and new detail are distinguished,155
+P25.14,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Add colour strips and schedule,All five roles have names,155
+P25.15,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Provide a dedicated remarks page,Space remains for handwritten additions,155
+P25.16,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Freeze selected content and image versions,Document job reads immutable data,156
+P25.17,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Generate a watermarked working copy,Open issues are visible,156
+P25.18,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Record client confirmation method,Staff-recorded approval is identified,156
+P25.19,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Issue one private PDF per request,Repeat clicks return the same issue,156
+P25.20,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Preserve checksum and template version,Historical reference remains inspectable,156
+P25.21,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Check permitted imagery before rendering,Held asset shows a repair path,157
+P25.22,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Compare printed lines against effective IDs,No omitted or duplicate supplied items,157
+P25.23,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Offer a compressed edition,Text and details remain readable on a phone,157
+P25.24,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Keep highlights leaflet optional,Full schedule stays downloadable,157
+P25.25,"REVIEW, REMARKS AND SELECTION PDF",VV / INTERIOR,Prepare a named-recipient link,Nothing is sent on generation alone,157
+P26.01,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Create a scoped recipient grant,Only selected project material opens,158
+P26.02,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Set an expiry date,Expired access requires fresh authorisation,158
+P26.03,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Offer explicit delivery preview,Consultant verifies recipient and version,158
+P26.04,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Record delivery outcome,Retry excludes already successful sends,158
+P26.05,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Revoke an active link,Future retrieval is denied,158
+P26.06,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Build a mobile room index,Tap opens that room directly,159
+P26.07,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Show selected and retained items,Customer understands what is supplied,159
+P26.08,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Display board and sample status,Pending checks are visible,159
+P26.09,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Offer the permitted edition for download,Historical versions are clearly named,159
+P26.10,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Label next steps,Quotation timing is separate from design confirmation,159
+P26.11,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Add an anchored comment,"Room, image and revision are preserved",160
+P26.12,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Offer Request change or Call me,Consultant receives the right action,160
+P26.13,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Collect reviewer positions,Conflicting requests remain visible,160
+P26.14,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Assign a decision owner,Open questions have due dates,160
+P26.15,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Resolve with a short reason,Original message remains in history,160
+P26.16,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Fork a new draft from approval,Previous issue remains intact,161
+P26.17,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Replace one selection,Only dependent checks reopen,161
+P26.18,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Create an old-versus-new schedule,Added and removed scope are explicit,161
+P26.19,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Check commercial impact,Estimator receives affected lines,161
+P26.20,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Invite approval of the revised copy,Old link cannot approve new work,161
+P26.21,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Mark approval or declined review,Actor and content digest are recorded,162
+P26.22,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Track pending site decisions,Design and technical states stay separate,162
+P26.23,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Identify an obsolete quotation,Hold further acceptance if affected,162
+P26.24,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Convert changes after agreement into requests,Original deal amount remains unchanged,162
+P26.25,PRIVATE CLIENT ROOM AND REVISIONS,VV / INTERIOR,Archive the decision history,Owner can reproduce the sequence,162
+P27.01,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Create one task per confirmed revision,Repeat approval adds no duplicate,163
+P27.02,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Configure calendar or working days,Weekend treatment is explicit,163
+P27.03,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Set the proposed four-day target,12 December plus four calendar days gives 16 December,163
+P27.04,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Assign estimator and dependencies,Missing site evidence has an owner,163
+P27.05,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Surface overdue cases,Staff can propose a revised date,163
+P27.06,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Generate quantity rows from supplied slots,Favourites never enter cost lines,164
+P27.07,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Add approved work and service tasks,Retained objects can have fitting labour,164
+P27.08,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Record measurement basis and evidence,Unknown dimension remains blank,164
+P27.09,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Convert units at a named step,2.4 by 2.1 metres yields 5.04 square metres,164
+P27.10,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Assign survey holds,Provisional allowances have explicit authority,164
+P27.11,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Select a versioned rate book,Saved pricing retains its source,165
+P27.12,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,"Add material, fabrication and fitting components",Cost composition stays private,165
+P27.13,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Define approved waste and rounding rules,Calculation trace exposes each step,165
+P27.14,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Request review of manual rate or discount,Overrides carry reasons and approver,165
+P27.15,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Set applicable charges through business configuration,Owner reviews effective settings,165
+P27.16,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Group lines by room and common works,Subtotals reconcile to total,166
+P27.17,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Separate upgrades from base scope,"Optional 25,000 leaves 6,00,000 unchanged",166
+P27.18,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Show assumptions and exclusions,Customer can inspect conditional scope,166
+P27.19,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Define validity and proposed milestones,Payment schedule sums to agreed basis,166
+P27.20,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Preview a separate branded PDF,No internal margin is exposed,166
+P27.21,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Approve commercial terms,Author and date are captured,167
+P27.22,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Issue an immutable quote revision,Design and price versions are linked,167
+P27.23,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,"Offer accept, revise or decline",Only authorised recipient can accept,167
+P27.24,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Withdraw or expire an offer,Stale acceptance is refused,167
+P27.25,ESTIMATE AND FOUR-DAY QUOTATION,VV / INTERIOR,Show revision differences,Total delta matches changed lines,167
+P28.01,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Open New booking from accepted quote,Site and customer are prefilled,168
+P28.02,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,"Confirm society, tower and flat or office",Duplicate addresses require project selection,168
+P28.03,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Verify accepted scope and version,Superseded offer cannot start a deal,168
+P28.04,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Assign a booking reference,Double submission reopens the same booking,168
+P28.05,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Set project lead and planned start,Owner sees unassigned roles immediately,168
+P28.06,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Attach signed terms,Version and signing date remain visible,169
+P28.07,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Record authorised signatories,Company and family roles are distinct,169
+P28.08,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Lock accepted base value,Changes require formal variation,169
+P28.09,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Set validity and special commitments,Unresolved exceptions have owners,169
+P28.10,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Create a booking summary,Customer sees terms and outstanding conditions,169
+P28.11,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Choose fixed or percentage advance,Amount is derived from the locked basis,170
+P28.12,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Configure dated or event milestones,Each has one trigger type,170
+P28.13,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Reconcile the complete schedule,Remaining rounding difference is explicit,170
+P28.14,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Read posted advance through finance interface,Pending proof contributes zero,170
+P28.15,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Display outstanding prerequisite list,Staff can open the missing record,170
+P28.16,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,"Check agreement, advance and readiness together",All conditions are current at confirmation,171
+P28.17,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Confirm booking atomically,Only one booking confirmation exists,171
+P28.18,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Generate a booking acknowledgement,It is separate from a payment receipt,171
+P28.19,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Reserve an execution window,Resource conflicts require rescheduling,171
+P28.20,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,"Filter by site, owner and status",Counts open exact booking rows,171
+P28.21,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Record a hold reason and review date,Suspended project retains history,172
+P28.22,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Propose an increase or decrease,Original and proposed values appear separately,172
+P28.23,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Approve a variation and rebalance future dues,"6,00,000 plus 20,000 equals 6,20,000",172
+P28.24,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Cancel through a reviewed workflow,Unresolved commitments remain visible,172
+P28.25,PROJECT BOOKING AND DEAL REGISTER,VV / INTERIOR,Send refund request to finance queue,Cancellation itself moves no funds,172
+P29.01,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Search by booking or flat,Site and agreement appear before entry,173
+P29.02,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Enter amount and effective received date,Entry timestamp is separately stored,173
+P29.03,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,"Capture mode, reference and evidence",Proof is restricted to finance,173
+P29.04,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Flag potential duplicates across projects,Reviewer sees matched transactions,173
+P29.05,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Save a pending payment,Collected total remains unchanged,173
+P29.06,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Assign an independent verifier,Maker cannot self-approve,174
+P29.07,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Accept or reject evidence,Reason is retained for rejected entries,174
+P29.08,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Lock payment and allocation scope,Parallel submissions cannot double post,174
+P29.09,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Commit posting and receipt request together,One ledger event survives retries,174
+P29.10,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Notify booking readiness through an event,Advance state recomputes without auto-confirming a missing condition,174
+P29.11,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Allocate to selected milestones,Applied amount cannot exceed eligible balance,175
+P29.12,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Separate unused funds as credit,Credit stays distinct from paid milestones,175
+P29.13,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Show total and currently due balances,Future milestones remain identifiable,175
+P29.14,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Apply permitted credit with approval,Balances recalculate once,175
+P29.15,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Support an as-of date,Later payments stay outside earlier statements,175
+P29.16,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Allocate a unique receipt number,One eligible posting has one original number,176
+P29.17,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,"Render issuer, client, site and amount",Received date and mode are legible,176
+P29.18,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Mask the payment reference,Bank evidence remains private,176
+P29.19,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Reprint the identical receipt,Retry keeps the same reference,176
+P29.20,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Track delivery by recipient,Unsent and failed are different states,176
+P29.21,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Import permitted bank evidence,Candidate matches are reviewed,177
+P29.22,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Match partial receipts,Residual amount stays in the exception queue,177
+P29.23,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Reverse by linked entry,Original posting remains inspectable,177
+P29.24,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Record approved refunds against credit,"10,000 refunded from 20,000 leaves 10,000",177
+P29.25,"PAYMENT ENTRY, RECEIPTS AND RECONCILIATION",VV / INTERIOR,Close the reporting period,Owner totals reconcile by received date,177
+P30.01,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Release the confirmed project pack,Only approved versions enter the handoff,178
+P30.02,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Assign project lead and site team,Permissions follow the assignment,178
+P30.03,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Collect technical drawings and sample approvals,Missing evidence stops fabrication release,178
+P30.04,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Build a room-level work plan,Dependencies determine next actions,178
+P30.05,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Log site readiness,Outstanding tasks have dates and owners,178
+P30.06,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Create material requests from agreed scope,Each line links to a room,179
+P30.07,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Record supplier offer and lead time,Owner sees expected delivery gaps,179
+P30.08,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Require authorised order confirmation,Draft order cannot contact a vendor,179
+P30.09,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Track received and damaged quantities,Partial delivery remains open,179
+P30.10,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Request substitutions through review,Designer and commercial impacts are explicit,179
+P30.11,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Record progress by room and trade,Site manager sees unfinished work,180
+P30.12,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Upload dated site evidence,Project visibility applies by default,180
+P30.13,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Raise a snag against a specific item,Owner and due date are required,180
+P30.14,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Verify repair separately,Reopened defects retain prior evidence,180
+P30.15,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Prepare a handover checklist,Open critical issues remain visible,180
+P30.16,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Record client handover decision,Signed version is preserved,181
+P30.17,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Assemble care and warranty documents,Only confirmed terms are included,181
+P30.18,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Create service requests,Each links to installed scope,181
+P30.19,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Assign follow-up and visit,Client can see agreed timing,181
+P30.20,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Close with evidence,Reopened service ticket retains previous status,181
+P30.21,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Track enquiry to confirmed project,Unique projects avoid double counting,182
+P30.22,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Show appointment and quote delays,Click-through reveals exact cases,182
+P30.23,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,"Separate contract value, receipts and credit",Finance totals reconcile by period,182
+P30.24,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Rank changed defaults and empty searches,Content gaps link to the right family,182
+P30.25,SITE DELIVERY AND OWNER DASHBOARD,VV / INTERIOR,Report room and theme demand,Inactive test data is excluded,182
+P31.01,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Verify studio-scoped foreign keys,Cross-studio links fail on write,183
+P31.02,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Index unit and eligible-option lookups,Query plans demonstrate indexed access,183
+P31.03,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Check active revision uniqueness,Concurrent publishes keep one active release,183
+P31.04,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Bound database connections,Worker load cannot consume every connection,183
+P31.05,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Exercise reversible schema migration,Old application still reads the staged data,183
+P31.06,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,"Produce thumbnail, card, hero and print sizes",Phone first load uses no print original,184
+P31.07,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Cache only versioned public assets,Private documents bypass shared caches,184
+P31.08,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Invalidate withdrawn content,New uses stop across affected views,184
+P31.09,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Prioritise current room and next two,Full catalogue never loads on entry,184
+P31.10,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Serve authorised film variants,Low bandwidth can switch to stills,184
+P31.11,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Enforce expected draft revisions,Stale edits return a readable conflict,185
+P31.12,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Persist idempotent operations,Changed payload cannot reuse an old key,185
+P31.13,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Separate media and finance jobs,Large imports cannot starve receipts,185
+P31.14,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Limit retries with operator recovery,Repeated failure creates a visible work item,185
+P31.15,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Trace a job through the outbox,Every attempt links to one business request,185
+P31.16,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Instrument route and job latency,p95 includes workload and environment,186
+P31.17,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Run a controlled 20-session staging mix,Results include failures and concurrency,186
+P31.18,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Measure PDF and image backlog,Oldest job age is visible,186
+P31.19,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Track storage and provider expenditure,Unusual growth alerts the owner,186
+P31.20,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Review private-log redaction,Test phone and bank details never appear,186
+P31.21,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Check database backup coverage,Recent recovery point is recorded,187
+P31.22,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Verify protected object copies,One image and one receipt restore,187
+P31.23,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Rebuild a private staging instance,Accounts and permissions survive,187
+P31.24,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Reconcile sample project and postings,Amounts and checksums match before and after,187
+P31.25,"SERVER, DATA AND OPERATIONAL RESILIENCE",VV / INTERIOR,Time a full restoration,Actual recovery results are recorded,187
+P32.01,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Resolve test B-502 after an ambiguous search,Correct 15 rooms appear,188
+P32.02,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Run the film and compare all directions,Same kitchen remains in view,188
+P32.03,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Apply Modern and change two items,Thirteen other room assignments stay independent,188
+P32.04,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Set M01 with M22 and M42 overrides,Board counts reconcile to 13 plus one plus one,188
+P32.05,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Issue a test book with long remarks,Last sentence prints without any price,188
+P32.06,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Open the 24-seat project,Eight zones appear,189
+P32.07,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Apply a brand exception,Reception differs from the rest,189
+P32.08,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Remove one six-seat group,Six-seat deficit remains visible,189
+P32.09,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Restore capacity and collect approvals,Facilities and commercial roles stay distinct,189
+P32.10,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Produce office book and separate quote,Both use the same effective scope,189
+P32.11,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Add a Modern-only ceiling subcategory,No developer change is needed,190
+P32.12,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Upload twelve views of four designs,Four distinct draft options exist,190
+P32.13,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Approve two for showroom only,Two eligible choices appear for matching rooms,190
+P32.14,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Add a Royal placement separately,No existing Modern assignment changes,190
+P32.15,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Replace one picture and restore it,Old issued PDF remains identical,190
+P32.16,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Book and reschedule one visit,Exactly one final appointment remains,191
+P32.17,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Accept the fictional quote,One deal exists with the right amount,191
+P32.18,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Verify the split advance,All booking conditions resolve correctly,191
+P32.19,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Reprint receipt and reconcile credit,Receipt reference and totals stay stable,191
+P32.20,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Simulate cancellation and approved refund,Original history remains recoverable,191
+P32.21,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Reconcile all earlier pocket records,Missing evidence blocks full release,192
+P32.22,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Prepare staff walkthroughs by role,Owner completes common tasks unaided,192
+P32.23,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,List required production settings,Unverified fields remain visibly disabled,192
+P32.24,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Stage a limited pilot with rollback,Owner can return to the prior release,192
+P32.25,OWNER ACCEPTANCE AND RELEASE,VV / INTERIOR,Record launch decision and maintenance owners,Deferred scope is explicit and numbered,192

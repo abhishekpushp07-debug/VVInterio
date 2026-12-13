@@ -212,7 +212,7 @@ def test_families_counts(owner):
     by = {f["name"]: f["count"] for f in d["families"]}
     # Cycle 9B: approved AI concepts (source "concept") are published into their family; legacy counts exclude them
     from p7_fixture import db
-    con = {f["key"]: db.items.count_documents({"family": f["key"], "source": "concept"}) for f in d["families"]}
+    con = {f["key"]: db.items.count_documents({"family": f["key"], "source": "concept", "status": {"$ne": "draft"}}) for f in d["families"]}
     assert by.get("Sofas & Sectionals") - con.get("sofas", 0) == 50
     # Phase 2: studio designs (family "studio") also live in items, so total >= legacy 1861
     legacy = sum(f["count"] - con[f["key"]] for f in d["families"] if f["key"] != "studio")

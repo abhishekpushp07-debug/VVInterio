@@ -1,5 +1,5 @@
-import hashlib
 import os
+import hashlib
 import io
 import re
 import secrets
@@ -13,7 +13,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 from PIL import Image
 
-from core import AppError, db, now_iso
+from core import AppError, db, now_iso, public_origin
 from families import display_name, front, ist, log
 from media import _serve
 from moods import rooms_view
@@ -22,7 +22,7 @@ from selprice import LABEL, engine, public_view, rupees
 from storage import get_object, put_object
 
 router = APIRouter(prefix="/api", tags=["Review, remarks & Selection PDF (cycle 7)"])
-FONTS = "/app/backend/fonts"
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 NEXT = "Next step: book site measurement"
 DISCLAIMER = ("Indicative price range for design selection only, GST extra. Final quotation follows the site measurement and may change with "
               "actual dimensions, site conditions and material availability. Images show the design direction; finishes may vary slightly.")
@@ -227,7 +227,7 @@ async def confirm(fid: str, request: Request, unit_id: Optional[str] = None, use
     ref = f"SEL-2026-{c['f']['ref'].split('-')[-1]}-v{n}"
     s["date"] = ist(now_iso())
     appendix = diff(sel["versions"][-1]["snapshot"], s) if sel["versions"] else None
-    origin = os.environ["PUBLIC_BASE_URL"].rstrip("/")
+    origin = public_origin(request)
     from selpdf_v2 import build_v2
     data, tmeta = await build_v2({**s, "rooms": [dict(r) for r in s["rooms"]]}, ref, f"{origin}/families/{fid}", appendix)
     h = hashlib.sha256(data).hexdigest()
@@ -269,7 +269,7 @@ async def share(fid: str, ref: str, request: Request, unit_id: Optional[str] = N
     tok = secrets.token_urlsafe(18)
     exp = (datetime.now(timezone.utc) + timedelta(days=7)).isoformat()
     await db.sel_shares.insert_one({"token": tok, "family_id": fid, "unit_id": unit_id, "ref": ref, "expires_at": exp, "revoked": False, "by": user["name"], "at": now_iso()})
-    origin = os.environ["PUBLIC_BASE_URL"].rstrip("/")
+    origin = public_origin(request)
     url = f"{origin}/api/public/selection/{tok}"
     studio = (await db.brand.find_one({"id": "brand"}) or {}).get("studio_name") or "VV Interio"
     text = f"Namaste {display_name(f['family']['name'])}! Your {studio} selection {ref} is ready: {url} (link valid 7 days). Next step: book site measurement."

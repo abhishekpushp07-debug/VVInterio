@@ -1,5 +1,4 @@
 import io
-import os
 import re
 import secrets
 import uuid
@@ -56,7 +55,9 @@ async def ensure_rate_book():
     if await db.rate_books.find_one({}, {"_id": 1}):
         return
     from importers.ceiling import parse
-    src = parse(os.path.join(os.environ["VV_SOURCE_DIR"], "VV-Interio_False-Ceiling-Catalogue.html"))
+    from core import source_path
+    path = source_path("VV-Interio_False-Ceiling-Catalogue.html")
+    src = parse(path) if path else {"items": []}
     tl = pricing.STARTER["ceiling"]["tier_level"]
     designs = [{"key": f"falseceiling:{x['key']}", "code": x["key"], "title": x["title"], "family": x.get("family"), "tier": x["tier"],
                 "level": tl[x["tier"]], "low": int(x["lo"]) * 100, "high": int(x["hi"]) * 100}

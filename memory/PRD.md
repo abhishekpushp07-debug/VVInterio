@@ -352,3 +352,35 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
   - (4) The cycle10_5a_ screenshots (new sidebar Owner + Consultant, + New menu, finder "C-1102", Start here, a tour step, Societies list, demo family Confirmed with PDF, Demo data page) — not taken yet.
   - (5) Mark X10.5.01–04, 07–10, 17, 25 Verified after that.
 - **Next slice:** 10.5b shared image viewer (REQ-622–628, X10.5.18–24).
+
+
+## Deployment fix — production crash (Dec 13 2026)
+- **Root cause (confirmed in the deploy log):** server.py startup awaited seed() → importers/legacy.build() → open('/opt/vv_source/VV_Interior_V3_Build_Data.json') → FileNotFoundError, so the app never started (CrashLoopBackOff). /opt/vv_source is not deployed.
+- **Startup (`boot.py`):** startup only schedules a background task. /api/health and /health answer at once with {"ok": true} (the contract is unchanged). The 15 steps each run in their own try/except: bundle import, accounts/boards/guides/ledger, rate book, phase 4, 4B, v4 ledger, resumes, schedulers, image-store probe. The Owner sees the result at `GET /api/boot/status`, and the Demo data page shows a "Startup seeding" card.
+- **Source files:**
+  - `core.source_path(name)` checks env `VV_SOURCE_DIR` first, then the in-repo `backend/source_data/`; it returns None when the file is absent.
+  - `legacy.build()` returns {} with a logged warning when the file is missing. seed / seed_p4 / routes_calc (ceiling HTML optional) / research all skip gracefully.
+  - In the repo: `backend/source_data/` holds VV_Interior_V3_Build_Data.json (3.1 MB), pocket_ledger_800.csv and plan_v4_ledger.csv (3.3 MB total). NOT in the repo: the 154 MB / 16 MB HTML catalogues, the master PDF and design_refs — Owner imports from those still need VV_SOURCE_DIR.
+- **Seed bundle:** `backend/seed_data/vv_seed_bundle.json.gz` (2.1 MB, v1, 13,019 documents in 41 collections). Rebuild with `python seed_data/export_bundle.py`; it also writes `bundle_manifest.json`.
+  - It is imported only when the DB has no items and no bundle marker, and never into a collection that already has documents.
+  - Contents: items 2024, categories 106 (test subtrees removed), families 48, assets 4648 (metadata + object-storage paths only), boards 84, concepts 162 approved, research topics 250, proposed families 72, design specs 893, room styles 300, free refs/models 138/16, guides 18, checklist 14, InDesign styles 15, themes 3, area types 20, sites 2 (Aranya Heights, Green Meadows — website ON for Green Meadows only), towers 11, units 1040, floors 203, layouts 41, layout revs 42, packages 465, package revs 610, look films 1, current rate book v83 + rate_meta, price bands, item bands 48, site content, why_vv, pitch / visit / growth settings, pockets 800, pockets_v4 925, seed marks.
+  - Excluded: users, sessions, families (clients), leads, visits, outbox, AI logs, demo records, tscheck/TEST/archived residue, brand (starts empty), testimonials/offers/referrals, branches.
+- **Accounts:** only the Owner is created on a fresh DB (SEED_STAFF_PASSWORD from env). The other roles need VV_SEED_TEST_ACCOUNTS=1; preview already has them.
+- **Object storage:** `storage.storage_key()` uses EMERGENT_STORAGE_KEY if set, otherwise mints a key from EMERGENT_LLM_KEY via /init. In preview the minted key equals the configured key and reads the existing objects (200), because the bucket is per user. Production can therefore read the same keys as long as the deploy carries the same account's EMERGENT_LLM_KEY / EMERGENT_STORAGE_KEY. The boot "image store probe" step confirms this on every start.
+- **Config:**
+  - `core.public_origin(request)`: share links and PDF QR codes use the request host first, PUBLIC_BASE_URL only as a fallback. Microsites store their origin.
+  - DejaVu fonts were copied into backend/fonts (pdf_estimate no longer reads /usr/share/fonts). lookfilm, selreview and brand paths are relative to the module.
+  - migrate_x8 reads source_data. .gitignore no longer ignores .env files (deployment requirement). mobile/.env value quoted.
+- **Non-destructive startup** (deployment-agent blockers fixed): seed_p4b.cleanup_rev1 removed. Growth marks unfinished concepts status "interrupted" + archived instead of deleting them. publish() withdraws an item (status draft) instead of deleting it. Slot claims are released with a flag, not deleted; claim() re-takes released or expired lock documents atomically. New indexes on visits (status, hold_until / start) and concepts (family, archived).
+- **Cold start proof:** a second uvicorn with DB_NAME=vv_coldstart_check, VV_SOURCE_DIR=/nonexistent and an empty EMERGENT_STORAGE_KEY:
+  - /health answered in ≤1 s while the boot was still running; all 15 steps ok, the bundle imported, and the image store was readable with the minted key.
+  - Owner login 200 and Consultant 401. Library 2023 items, InDesign 15 styles, public site (Green Meadows), calculator full_home priced, public and staff images 200.
+  - A restart skipped the bundle (no duplicates). The temporary DB was dropped.
+- **Tests:** `tests/test_vv_deploy_boot.py` (5).
+- **Final regression (serial, paid test skipped):** 451 passed, 4 skipped, 7 failed. Reruns fixed 3 of those: phase1 health contract (restored `{"ok": true}`), phase1 family counts (withdrawn concept drafts excluded), and c10_3 footer plus 10a films, which failed only because of a hot-reload during the run (both pass on rerun). The 4 left are the known AI-limit tests.
+- **Deployment agent (second run):** no blockers. Warnings only: onnxruntime is kept because pymupdf requires it; query optimisations.
+- **Owner before redeploy:**
+  - (1) Make sure the production env has SEED_STAFF_PASSWORD, JWT_SECRET and EMERGENT_LLM_KEY (and EMERGENT_STORAGE_KEY if it is not minted).
+  - (2) Optionally set PUBLIC_BASE_URL to the production domain; links come from the request host anyway.
+  - (3) After the deploy, open Demo data → "Startup seeding" (or GET /api/boot/status) and check that "image store probe" is ok.
+  - (4) Note: .env files are no longer git-ignored, so a GitHub push includes the secrets. Use a private repo or rotate keys.

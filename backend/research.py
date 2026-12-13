@@ -12,7 +12,7 @@ from core import AppError, current_user, db, now_iso
 from routes_studio import roles_only
 
 router = APIRouter(prefix="/api/research", tags=["Source data + research (cycle 9A)"])
-SRC = "/opt/vv_source/VV_Interior_V3_Build_Data.json"
+
 owner = roles_only(["Owner"], "Only the owner can see the source data usage report")
 designer = roles_only(["Owner", "Designer"], "Only the owner or a designer can import research images")
 DISCOVERY = "Discovery only — open free page"
@@ -37,7 +37,8 @@ def num(v):
 
 
 def load():
-    return json.load(open(SRC))
+    from importers.legacy import build
+    return build()
 
 
 async def seed():

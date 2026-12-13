@@ -271,7 +271,8 @@ async def seed_visits(s, leads_, fids):
 async def shift(vid, start):
     v = await db.visits.find_one({"id": vid}, {"_id": 0, "start": 1, "end": 1})
     dur = datetime.fromisoformat(v["end"]) - datetime.fromisoformat(v["start"])
-    await db.slot_claims.delete_many({"visit_id": vid})
+    from slots import release
+    await release(vid)
     await db.visits.update_one({"id": vid}, {"$set": {"start": start.isoformat(), "end": (start + dur).isoformat()}})
 
 

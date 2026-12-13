@@ -1,6 +1,4 @@
 """Phase-4 test-only seed: Aranya Heights (528 units), 25 layouts, L05 rev 2 rooms, standalone sites, themes, L05 packages."""
-import json
-import os
 import re
 
 from core import db, now_iso
@@ -70,7 +68,10 @@ async def seed_phase4():
         return
     for i, (code, label, note) in enumerate(THEMES):
         await db.themes.update_one({"code": code}, {"$setOnInsert": {"code": code, "label": label, "note": note, "cover_asset": None, "hidden_draft": False, "order": i}}, upsert=True)
-    fx = json.load(open(os.path.join(os.environ["VV_SOURCE_DIR"], "VV_Interior_V3_Build_Data.json")))["fixtures"]["home"]
+    from importers.legacy import build
+    fx = build().get("fixtures", {}).get("home")
+    if not fx:
+        return
     lay_ids = {}
     for key, bhk in BHK.items():
         lid = uid()

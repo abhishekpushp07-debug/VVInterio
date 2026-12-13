@@ -31,6 +31,29 @@ def _code(status):
             409: "conflict", 422: "invalid", 500: "server_error"}.get(status, "error")
 
 
+IN_REPO_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "source_data")
+SOURCE_DIR = os.environ.get("VV_SOURCE_DIR") or IN_REPO_SOURCE
+
+
+def source_path(name):
+    """First existing copy of a source file: VV_SOURCE_DIR, then the in-repo backend/source_data. None when absent (callers skip)."""
+    for d in dict.fromkeys((SOURCE_DIR, IN_REPO_SOURCE)):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def public_origin(request=None):
+    """Public site origin for share links / QR: the request's own host first (so production never reuses the preview URL), else PUBLIC_BASE_URL."""
+    if request is not None:
+        h = request.headers
+        host = (h.get("x-forwarded-host") or h.get("host") or "").split(",")[0].strip()
+        if host and not host.split(":")[0] in ("localhost", "127.0.0.1", "0.0.0.0"):
+            return f"{(h.get('x-forwarded-proto') or 'https').split(',')[0].strip()}://{host}"
+    return (os.environ.get("PUBLIC_BASE_URL") or "").rstrip("/")
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
 

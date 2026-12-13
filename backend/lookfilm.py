@@ -1,5 +1,6 @@
 """Cycle 10a — Look films: manifest from the look's rooms / editorial board / palette, in-browser player data,
 server-rendered silent MP4 (1080p H.264, cached per look revision), Studio film, Present → TV film sync."""
+import os
 import asyncio
 import hashlib
 import io
@@ -29,7 +30,7 @@ MAX_ROOMS = 7
 TASKS = {}
 W, H, FPS = 1920, 1080, 24
 IVORY, INK, MAROON, GOLD = (248, 243, 234), (42, 30, 26), (107, 31, 42), (176, 141, 87)
-FONTS = "/app/backend/fonts"
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 
 def flat_type_label(lay):

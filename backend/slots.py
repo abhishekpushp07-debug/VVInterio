@@ -3,7 +3,7 @@ import time as _time
 from datetime import date, datetime, time, timedelta, timezone
 
 from fastapi import Request
-from pymongo.errors import BulkWriteError
+from pymongo.errors import DuplicateKeyError
 
 from core import IST, AppError, db, now_iso
 from public_site import client_ip
@@ -67,7 +67,7 @@ async def branch(bid=None):
 # ---------- slot engine ----------
 async def claimed(lo, hi, ignore=None):
     now = now_iso()
-    q = {"block": {"$gte": bkey(lo), "$lt": bkey(hi)}, "$or": [{"hold_until": None}, {"hold_until": {"$gte": now}}], **({"visit_id": {"$ne": ignore}} if ignore else {})}
+    q = {"block": {"$gte": bkey(lo), "$lt": bkey(hi)}, "released": {"$ne": True}, "$or": [{"hold_until": None}, {"hold_until": {"$gte": now}}], **({"visit_id": {"$ne": ignore}} if ignore else {})}
     return {c["_id"] async for c in db.slot_claims.find(q, {"_id": 1})}
 
 
@@ -156,17 +156,21 @@ async def claim(vid, ids, hold_until=None):
     now = now_iso()
     mine = {c["_id"] async for c in db.slot_claims.find({"visit_id": vid}, {"_id": 1})}
     new = [(i, k) for i, k in ids if i not in mine]
-    await db.slot_claims.delete_many({"_id": {"$in": [i for i, _ in new]}, "hold_until": {"$ne": None, "$lt": now}})
-    try:
-        if new:
-            await db.slot_claims.insert_many([{"_id": i, "block": k, "visit_id": vid, "hold_until": hold_until, "at": now} for i, k in new], ordered=True)
-    except BulkWriteError:
-        await db.slot_claims.delete_many({"visit_id": vid, "_id": {"$in": [i for i, _ in new]}})
-        raise AppError(409, TAKEN, code="slot_taken")
+    for i, k in new:
+        doc = {"block": k, "visit_id": vid, "hold_until": hold_until, "at": now, "released": False}
+        # reuse a released / expired claim atomically (no deletes); otherwise insert — the unique _id is the lock
+        r = await db.slot_claims.update_one({"_id": i, "$or": [{"released": True}, {"hold_until": {"$ne": None, "$lt": now}}]}, {"$set": doc})
+        if not r.matched_count:
+            try:
+                await db.slot_claims.insert_one({"_id": i, **doc})
+            except DuplicateKeyError:
+                await release(vid, keep=mine)
+                raise AppError(409, TAKEN, code="slot_taken")
 
 
 async def release(vid, keep=()):
-    await db.slot_claims.delete_many({"visit_id": vid, "_id": {"$nin": list(keep)}})
+    """Free a visit's claims without deleting: the lock document stays, marked released, and can be re-taken by claim()."""
+    await db.slot_claims.update_many({"visit_id": vid, "_id": {"$nin": list(keep)}}, {"$set": {"visit_id": None, "released": True, "released_from": vid, "released_at": now_iso()}})
 
 
 async def claim_first(vid, cands, start, dur, hold_until=None):

@@ -9,11 +9,12 @@ from functools import lru_cache
 
 from starlette.concurrency import run_in_threadpool
 
-from core import AppError, db, fold, now_iso, stable_id
+import logging
+
+from core import SOURCE_DIR as SRC_DIR, AppError, db, fold, now_iso, source_path, stable_id
 from media import make_asset
 
-SRC_DIR = os.environ["VV_SOURCE_DIR"]
-BUILD_PATH = os.path.join(SRC_DIR, "VV_Interior_V3_Build_Data.json")
+BUILD_NAME = "VV_Interior_V3_Build_Data.json"
 WHOLEFLAT = os.path.join(SRC_DIR, "VV-Interio_Interactive-Whole-Flat-Catalogue.html")
 CEILING = os.path.join(SRC_DIR, "VV-Interio_False-Ceiling-Catalogue.html")
 PDF = os.path.join(SRC_DIR, "VV_Interior_V3_Emergent_Master.pdf")
@@ -26,7 +27,11 @@ DIM_FIELDS = ("planningSize", "size", "dimensions", "dims")
 
 @lru_cache
 def build() -> dict:
-    with open(BUILD_PATH, encoding="utf-8") as f:
+    path = source_path(BUILD_NAME)
+    if not path:
+        logging.getLogger("vv.seed").warning("%s not found in VV_SOURCE_DIR or backend/source_data — build-data seeding skipped", BUILD_NAME)
+        return {}
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -11,11 +11,22 @@ _session = requests.Session()
 _session.mount("https://", requests.adapters.HTTPAdapter(pool_connections=8, pool_maxsize=48))
 
 
-def storage_key() -> str:
+_minted = {}
+
+
+def storage_key(force: bool = False) -> str:
+    """EMERGENT_STORAGE_KEY when set (preview); otherwise mint one per process from EMERGENT_LLM_KEY via /init (production)."""
     key = os.environ.get("EMERGENT_STORAGE_KEY")
-    if not key:
-        raise RuntimeError("EMERGENT_STORAGE_KEY is not set")
-    return key
+    if key:
+        return key
+    if force or "key" not in _minted:
+        llm = os.environ.get("EMERGENT_LLM_KEY")
+        if not llm:
+            raise RuntimeError("Neither EMERGENT_STORAGE_KEY nor EMERGENT_LLM_KEY is set — object storage unavailable")
+        r = _session.post(f"{STORAGE_URL}/init", json={"emergent_key": llm}, timeout=30)
+        r.raise_for_status()
+        _minted["key"] = r.json()["storage_key"]
+    return _minted["key"]
 
 
 def put_object(path: str, data: bytes, content_type: str) -> dict:
