@@ -18,7 +18,7 @@ def run(db=None):
     out = {"leads": db.enquiries.update_many({"id": {"$in": lids}}, {"$set": tag}).modified_count,
            "families": db.projects.update_many({"kind": "family", "$or": [{"name": RX}, {"family.name": RX}], "archived": {"$ne": True}}, {"$set": tag}).modified_count,
            "visits": db.visits.update_many({"$or": [{"name": RX}, {"lead_id": {"$in": lids}}, {"status": "Expired", "name": ""}], "archived": {"$ne": True}}, {"$set": tag}).modified_count}
-    out["societies"] = db.sites.update_many({"name": {"$regex": "^tscheck", "$options": "i"}, "archived": {"$ne": True}}, {"$set": {**tag, "show_on_website": False}}).modified_count
+    out["societies"] = db.sites.update_many({"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}, "archived": {"$ne": True}}, {"$set": {**tag, "show_on_website": False}}).modified_count
     return out
 
 

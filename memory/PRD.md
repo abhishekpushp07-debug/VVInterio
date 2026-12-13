@@ -384,3 +384,177 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
   - (2) Optionally set PUBLIC_BASE_URL to the production domain; links come from the request host anyway.
   - (3) After the deploy, open Demo data → "Startup seeding" (or GET /api/boot/status) and check that "image store probe" is ok.
   - (4) Note: .env files are no longer git-ignored, so a GitHub push includes the secrets. Use a private repo or rotate keys.
+
+
+## Cycle 10.5a finished + 10.5b "Every image opens something" (Dec 13 2026)
+- **10.5a finish:**
+  - DEMO chip on visit rows (front desk, list) and calendar cells.
+  - Include-demo audit test (`test_include_demo_reports_audit`).
+  - Testing-agent UI pass (iteration_32). Its fixes, done here:
+    - Routing: + New on the same route now opens the form (URL-synced state on Masters, Families, Leads, ProjectMaster tab, Flats tower). Follow-ups toggle syncs.
+    - Roles: society / tower / flat-type options only for Owner + Designer. `/studio/demo` shows a no-access panel to non-Owners.
+    - Layout: breadcrumbs render once; sidebar items are Links with our own aria-current; calendar cells are clamped; the tour panel sits above the Helper.
+    - Demo data: past demo visits are inside branch hours (`demo.past_slot`).
+  - Screenshots in /app/test_reports: cycle10_5a_{sidebar_owner, sidebar_consultant, new_menu, finder_c1102, start_here, tour_step, societies_list, demo_family_confirmed, demo_family_review, demo_family_pdf, demo_data_page}.jpeg.
+- **10.5b — shared viewer:** `components/viewer/Viewer.jsx`, with ViewerProvider in App.js around all routes.
+  - Exports: `useViewer().open(items, index)`, `ViewTrigger`, `imgUrl`, `AI_LABEL`. Each item is `{asset_id, src (large), thumb, caption, credit, label, actions:[{label, to|href|onClick, close, primary, testid}]}`.
+  - Features: prev/next, thumbnails, keys (captured), +/- zoom, swipe, pinch, Esc, focus trap, focus return, reduced motion, native size (never upscaled).
+  - `Photo` (glass.jsx) and `ProductImg` (p6/common.jsx) take a `view` prop. `EditorialCollage` takes `actions`.
+- **Applied to:**
+  - Public: inspiration cards, Home cards + hero (now links), flat look cards (room-by-room gallery).
+  - Present: Mood boards (swatches + editorial collage, Back to board / Use for this room), Review, InDesign covers (renders + product collages), Customise (lines / extras / favourites with Open item + Heart).
+  - Staff: Starter swatches + reference dialog, WoA item main image, Growth concepts, Rights, Project, Packages, Looks.
+  - Q-420 audit (`tests/audit_q420_clickable.py`, playwright): 0 non-clickable content images over 16 pages.
+- **Backend:**
+  - `GET /api/public/inspiration/{slug|code}` (Public-eligible images only, SEO) and `/public/seo` for /inspiration/<slug>. The sitemap gains 24 inspiration URLs, and site inspiration cards carry `slug`.
+  - `GET /api/public/looks/{package_id}/gallery` is room by room. Room renders and products are private (unknown rights), so it walks the look's editorial board. It returns 404 for looks not on the website.
+  - `PresentPatch.viewer` → `present_sessions.viewer` (asset id, caption ≤140, whitelisted AI label only; `{}` clears). `tv_extra` adds it and whitelists the asset for the TV token; Tv.jsx shows the full-screen overlay.
+- **Tests:**
+  - `tests/test_vv_c10_5b_viewer.py`: 3 pass (inspiration public-only / 404 / SEO / sitemap, look gallery public-only / 404, Present viewer sanitising + tv_extra).
+  - Testing agent iteration_33: all flows pass. Its fixes, done here: Back to board instead of a route change; focus return; unique line testids; collage covers clickable; Use actions close the viewer; arrow keys captured; no swipe after a pinch.
+  - TV mirror was checked on a paired /tv (claim code → token).
+- **Screenshots:** cycle10_5b_{inspiration_page, public_viewer, look_gallery, phone_viewer_360, present_board_viewer, tv_mirror}.jpeg.
+- **Ledger:** X10.5 25/25 Verified; 560 of 925 Verified overall. Rerun with `python tests/mark_ledger_phase10_5.py`.
+- **Not changed:** seed bundle (no master-data changes), boot.py, deploy fixes.
+- **Open / next:**
+  - (1) Finished-work and testimonials have no images yet (testimonials are text / YouTube), so there was nothing to wire.
+  - (2) The dialog overlay uses the shadcn dark scrim behind the light viewer panel; it is full screen on phones.
+  - (3) "Use in my flat" from the public / WoA viewer, inside a family context, is not built; Heart + Open item exist in Present Customise.
+- **Final regression (serial, paid test skipped):** 456 passed, 4 skipped, 6 failed.
+  - 2 were run-order issues, both fixed and green on rerun:
+    - A TEST society left by the testing agent. archive_residue.py now also archives societies named "TEST …".
+    - The 10.5b viewer test bound Motor to its own event loop. It now uses HTTP only, including a real TV claim and state.
+  - 4 are the known AI-limit tests: 2 Live Helper, phase7 classify, 9a suggest.
+
+
+## Phase ID1 — Picture foundation (Dec 13 2026) — 25/25 Verified
+- **Ledger:** 300 picture-plan pockets appended to v4 (ID1–ID6, MB1–MB6, plan "pictures", phase numbers 40–51 in §4 order). ID1 25/25 Verified, others Pending. v4 total 1,225 rows, 585 Verified. Rerun: `python tests/mark_ledger_pictures.py` (idempotent).
+- **Backend modules** (all new; nothing existing rewritten):
+  - `pictures_taxonomy.py`: 19 picture classes mapped from the 20 area types; 30 styles (15 InDesign + 9 owner-reference + 6 Indian); a no-AI search plan of 1,050 queries.
+  - `pictures_sources.py`: Unsplash (hotlink, utm credit, download ping), Pixabay (stored copy), Openverse + Wikimedia (CC0 / PDM / BY / BY-SA only), Pexels dormant without a key; per-provider limits.
+  - `pictures_quality.py`: OpenCV + numpy only (deploy-safe) — blur, text heuristic, pHash, palette + colour names, saliency focal point, size class.
+  - `pictures_clip.py`: **PREVIEW-ONLY**, needs torch + open_clip (`requirements-preview-curation.txt`, NOT in requirements.txt). Weights are in `/root/.cache/vv_models`, outside /app. Production never imports torch; the batch API answers 409 there.
+  - `pictures_job.py`: resumable sourcing job (`run --target N` / `batch` / `pings` / `regate` / `reclassify`). Cursor and stop flag live in `db.picture_jobs`, budgets in `db.picture_usage`.
+  - `pictures.py`: router `/api/pictures`.
+  - `pictures_pack.py`: export/import of `seed_data/pictures_pack.json.gz`.
+- **Collections:** pictures, picture_usage, picture_jobs, picture_settings, picture_vault, picture_reviews. Assets for stored copies are under `pictures/<source>`, always Private.
+- **Boot:** two new isolated steps: "pictures content pack (insert by id)" and "picture jobs after restart" (marks dead jobs interrupted).
+- **Frontend:**
+  - `pages/id1/Curation.jsx` (/studio/pictures): keyboard queue (A / R / C / S / H / Space / ⇧A / ⇧R / Enter / U / arrows), bulk bar, filters, preload.
+  - `Coverage.jsx` (/studio/pictures/coverage): grid, providers, batch, uploads, Owner settings.
+  - `Vault.jsx` (/studio/pictures/vault): links, Pinterest pinit.js embeds, licence-evidence import.
+  - `common.jsx`: Credit component and viewer items.
+  - Nav: Design → Picture queue / Picture coverage / Inspiration vault, Owner + Designer only.
+- **Data now (preview):**
+  - 2,266 classified candidates with licence + credit: Pixabay 1,417 · Unsplash 599 · Wikimedia 211 · Openverse 39.
+  - Rooms: living 679, bedroom 231, bath 220, dining 143, kitchen island 132, ceiling 109, foyer 93, wardrobe 87, kitchen U 73, TV wall 68, balcony 65, study 65, kitchen straight 63, kitchen L 60, master bed 59, kids 42, utility 36, pooja 30, kitchen parallel 11.
+  - All 30 styles are covered.
+  - 196 Approved (human-reviewed); 3,663 Rejected with reasons; 181 Superseded (re-gated after the people / text fix).
+  - Pack: 196 pictures + 130 assets, 99 KB.
+- **Q results:**
+  - Q-432: 2,266 (Must ≥ 2,000) ✔.
+  - Q-433: classifier-only accuracy at the pre-approval thresholds is 92% (sample 1) and 93% (sample 2), so it **fails** ≤ 5% and the Studio pre-approval switch stays OFF. 0 wrong among the 196 approved (all reviewed and corrected by a person; stored in db.picture_reviews).
+  - Q-434: 0 violations (audit test).
+  - Q-435: 0 duplicate approved pairs.
+  - Q-436: 0 paid AI calls (ai_calls unchanged; OpenCLIP is local).
+  - Q-437: 30 approvals in 3.3 s by keyboard.
+  - Q-438: 0 changed / deleted (import-twice test on a populated copy).
+- **Tests:**
+  - `tests/test_vv_id1_pictures.py`: 15 pass.
+  - Testing agent iteration_34: all flows pass. Fixed afterwards: focus bar vs Live Helper overlap, no error toast for denied roles, Pinterest build retry, 360 px panel overflow, undo groups by previous status and decrements the counter, focusable cards, settings save only on change.
+  - Helper scripts: `tests/pictures_sheet.py` (contact sheets for human review).
+- **Regression (serial, real_retry deselected):** 461 passed, 3 skipped. The only failures left are the 4 known AI-limit tests.
+- **Incident — container restart:**
+  - At about 11:35 two OpenCLIP processes plus full-size Openverse decodes pushed the 8 GB container over its limit. The container restarted and wiped /tmp, /opt/vv_models and **/opt/vv_source**.
+  - Fixed: JPEG draft decode at 1024 px, a memory guard on batches (409 when there is no room), weights moved to /root/.cache.
+  - Restored /opt/vv_source from the Owner's uploads (both HTML catalogues, Master PDF, build JSON, ledgers). `design_refs/` was NOT restored (frames are among the uploads if needed).
+  - The 5 source-file tests pass again.
+- **Deviations:**
+  - Pixabay copies are 1280 px (the API's max without full access); the ≥ 1600 gate uses the source original size.
+  - The Openverse yield is low (anonymous page_size 20, few large photos).
+  - Museum open-access art and the Owner's own Pinterest boards via the connector are deferred (need MB2 / an Owner connection).
+  - Hero angle is set by designers (H); the classifier gives wide / detail / evening.
+  - A "print" variant = the stored original.
+  - The sourcing job does not auto-resume after a restart (run it again: `python pictures_job.py run --id sourcing --target N`).
+- **Next:** MB1 Poster engine. Then ID2 (72 numbered designs from approved pictures). Keep curating: 2,070 candidates are waiting. 7 Unsplash download pings are queued and drain within the hourly budget.
+
+## Phase MB1 — Poster engine (Dec 13 2026) — 25/25 Verified
+- Extends the existing `boards` collection (poster sub-document on editorial boards); assignment / undo / history / TV / PDF behaviour unchanged.
+- 8 HTML/CSS templates (`posters_templates.py`): arch_grid, washi, scrapbook, flatlay, stack, editorial, concrete, product. Bundled OFL fonts (Cormorant Garamond, Manrope, Pinyon Script); CC0 textures in `backend/poster_assets/textures` (2 MB).
+- Render queue (`posters_render.py`): Playwright Chromium, one poster at a time, 2160×2700 JPEG/PNG + one-page A4 PDF, versions kept, ~2–5 s per render. Production does not need Chromium at startup; without it the Studio says "Rendering runs in the studio workspace".
+- Image policy: ID1 stored copies (Pixabay / Openverse / Wikimedia), VV editorial AI images, catalogue, CC0 textures. Unsplash is never baked into stored posters (live preview hotlinks with credit). Credits line + small VV mark on every poster.
+- QA blocks publish/render on empty slots, low resolution and text overflow (409 "Needs images"); Needs-images list per board.
+- Studio `/studio/posters` (Owner/Designer only): template preview, pick vs saved template (Render disabled + "Save to render this template" until saved), versions, PDF. Static files at `/api/public/posters/static/...`.
+- Evidence: `/app/test_reports/mb1_poster_<template>.jpg` ×8 (each inspected at full size, Q-439 = 0 flaws), `mb1_studio_template_preview.jpeg`, `mb1_pick_vs_saved.jpeg`, `mb1_mobile_editor.jpeg`. Tests: `tests/test_vv_mb1_posters.py` 11 passed; serial regression 482 passed + 2 reruns passed (backend reload blip), 4 known Phase 9a / AI-limit failures (approved); openapi 200; frozen PDFs unchanged.
+
+## ID1.26 — Auto-approval v2 (Owner decision, Dec 13 2026) — Verified
+- Owner cannot review pictures, so pre-approval is ON with a stricter, zero-paid-AI rule (`backend/pictures_auto.py`, preview-only models):
+  auto-approve only when ALL agree — OpenCLIP B-32 (conf ≥ 0.9, margin ≥ 0.5 over the next class), SigLIP ViT-B-16 (second local CPU model, conf ≥ threshold), the search query's room, and provider metadata keywords. Anything else stays in the queue as "Unsure" (never shown to families).
+- Confusion guards: TV wall needs "tv unit / media wall / …" words and vetoes vintage/retro/old TV sets; dining vetoes kitchen island / bar stool; commercial (office, hotel, restaurant, showroom…) and illustrations/icons/archival photos are rejected. Near-duplicate guard (pHash ≤ 6 bits) never rejects a person's approval.
+- Calibration on 200 human-reviewed pictures: 85 auto, 0 wrong. Self-audits of random 100 auto-approved (contact sheets): batch 1 = 3 wrong (two TV-set close-ups + one banquet table) → TV guard tightened; batch 2 = 2 wrong (line-art icon, archival B/W washroom) → illustration/archival veto. Dashboard: "Auto-approved · audited precision 98%".
+- Result over the 2,070 waiting candidates: 497 auto-approved, 1,569 Unsure (all wrong audit pictures moved back to the queue).
+- Safety net: "Wrong picture" in the staff viewer (Owner/Designer/Consultant/Publisher) → hides it everywhere, back to the queue as reported; count on the dashboard. "Auto-approved by studio" chip in staff views only. Undo of an auto-approved decision returns it to Pre-approved.
+- Deviation: Present does not show ID1 pictures yet (comes with ID2), so its "Wrong picture" button will arrive with that surface. Posters already rendered keep their pictures until re-rendered.
+- Re-run the rule after new sourcing: `python pictures_auto.py classify && python pictures_auto.py apply` (runs automatically at the end of a sourcing job when pre-approval is ON). Needs `requirements-preview-curation.txt` (+ transformers, sentencepiece) and models in `/root/.cache/vv_models`.
+- Tests: `test_vv_id1_pictures.py` 17, `test_vv_id1_auto_v2.py` 13 (testing agent), MB1 11 — all pass serially. Testing agent iteration_36.
+- Ledger (pictures plan): 301 rows — 51 Verified (ID1.01–ID1.26, MB1.01–MB1.25), 250 Pending. Zero paid AI calls; Growth Wave 1 still paused.
+
+### Next
+- ID2 (InDesign uses the picture library) and MB2 (boards use posters), then a "Wrong picture" button inside Present once pictures appear there.
+- Unsplash download pings still draining under the 50/hour limit (~110 queued).
+
+## Phase ID2 — Design catalogue (Dec 13 2026) — 23 Verified · 2 Deferred (ID2.06/07 not needed) · ID2.14 Pending
+- **Model**: `indesign_styles` holds 72 numbered designs: MIN/MOD/LUX-01…24 (`designs.py`). The 15 original styles are designs 01–05 (ids, names, anchors, recipes, looks, selections untouched; only design fields they lacked were added). 57 hand-written briefs in `designs_briefs.py` (name, one-line story, 5–6 named colours, materials, mood, signature, sourcing keywords; Indian-home flavours such as Kora Cotton, Monsoon Teak, Jaipur Pink, Brass Jaali, Marble Haveli, Teak Palace).
+- **Pictures** (`designs_assign.py`, preview only, zero paid AI): coherence = OpenCLIP style z-score + palette match − close-up penalty. Off-palette pictures (distance > 0.11) are never used. A picture is used by at most 3 designs and is never a hero twice. VV editorial room images (44, registered as `source: vv` pictures with an AI label) come first for the originals. 14 room slots; kitchens are tagged by shape. Curator `pins` and per-design `exclude`, plus a global `design_exclude` from the reviews.
+- **Live rule** (`live_check`): ≥6 rooms including living, a bedroom and a kitchen; otherwise Draft with what is missing. Families see Live designs only (`styles_of(live=True)`); a style with no status still shows.
+- **Result**: 24 / 24 / 24 Live, all with ≥6 rooms, 0 shared heroes, max 3 uses, 359 pictures used.
+- **Coherence review** (Q-444): contact sheets of all 72 × 6. Review 1 found 10 off of 432 (2.3%). Those cells were excluded, plus 3 pictures off for every design; the 26 replaced cells were re-checked, leaving 2 borderline (0.5%). Sheets: `/app/test_reports/id2_contact_{minimal,modern,luxe}.jpg`.
+- **Auto-approval v2 refinements** (needed for kitchens/bedrooms):
+  - Agreement is now checked per room family (kitchen shapes summed, bedrooms summed).
+  - People, close-up and odd-photo guards use the OpenCLIP embedding.
+  - Audits 3–7 recorded (4/100, 0/40, 6/40, 3/40, then 1/40 = 97.5% after tightening).
+- **Luxe sourcing**: 11 batches through the ID1 pipeline. Curation pass: 6 waiting pictures approved by a person, 1 pin.
+- **Recipes and looks**:
+  - 1,140 recipes via the existing engine, kitchen offset per design. Only 6 kitchens are approved per level, so kitchens repeat every 6 designs.
+  - 4,332 looks created and activated: every flat type that already had looks × 57 new designs.
+  - New designs may share a hero piece, which readiness reports.
+  - Prices come from `look_price`, shown on the design page (≤12 flat types, spread across societies).
+- **Posters**:
+  - 57 design boards (type `design`, hidden from mood boards) plus the originals' editorial boards. 63/72 anchor posters rendered; 9 show "Needs images" because they have fewer than 6 stored copies or no VV hero.
+  - Design posters may upscale a stored copy by up to 25% (ID1 copies are 1280 px).
+  - Credits are compacted.
+  - The MB1 Japandi fix: editorial boards now use a style + palette matched `poster_pool`, so the navy dining chairs are gone. Re-rendered as `mb1_poster_arch_grid.jpg`.
+- **Numbers everywhere**: "Minimal 06" on design cards, viewer captions, InDesign page (`MIN-06 · Live`), Present InDesign chapter and compare, TV (`tv-design-number`), selection PDF heading and look film titles.
+- **Staff UI**: `/studio/designs` (level tabs, cards with hero + 6-strip) and `/studio/designs/:code` (rooms with credits and fit, palette, materials, signature, anchor poster, prices). Nav: "Design catalogue".
+- **Pack v3** (`pictures_pack.import_designs`, boot step "designs catalogue (ID2)" runs the pack first, then the briefs): designs, recipes and design boards are inserted by id; the originals only receive missing fields. Import-twice test passes on a populated copy. Looks are not shipped; production creates them with the existing "Create looks" per flat type.
+- **Tests**:
+  - `test_vv_id2_designs.py` 9 passed; `test_id2_designs_public_api.py` 8 passed (testing agent iteration_37).
+  - Serial regression: 495 passed / 6 failed. 3 were fixed: protected tests updated where "5 styles per level" is superseded, plus the MB1 override fix. The other 3 are known AI-limit tests (Live Helper / band classify).
+  - openapi 200.
+- **Ledger** (pictures plan): 301 rows — 73 Verified, 2 Deferred, 226 Pending. Zero successful paid AI calls; Growth Wave 1 still paused.
+
+### Next
+- ID2.14 bedroom size classes (compact / standard / large).
+- Render the 9 missing posters once those designs have more stored copies; kitchen catalogue depth (only 6 kitchens per level).
+- ID3 picture-first family experience.
+- Note: screenshots taken with the screenshot tool are not written to /app/test_reports. Use `/root/id2/shot.py` (local Chromium) for saved screenshots.
+
+## ID2.14 + ID3 Step 0 + ID3 picture-first experience (Dec 13 2026) — 17 of 25 ID3 pockets Verified, ID2.14 Verified
+- **ID2.14**: bedroom size class (compact / standard / large) for every bedroom picture, read from the local OpenCLIP embedding (`pictures_auto.extras`, field `bed_size`). The master bedroom slot prefers large; bedroom and kids prefer compact or standard. Size chips appear on the staff design page.
+- **Step 0 uplift** (`designs_assign.py`): MAX_USES 2; a hero is used once; two designs of a level share at most 1 picture (`distinct_ok`); a picture with `dated_clip` > 0.5 is used only for heritage briefs (`HERITAGE` regex); source bonus VV upload > VV editorial > Unsplash. More sourcing: Unsplash ran out of hourly budget (pending pings), so 5 Pixabay/Openverse batches (≈480 candidates) were run. Curation pass: 5 pictures approved by a person, 5 pins.
+- **Result**: Live Minimal 24, Modern 24, Luxe 20 (LUX-07, 13, 21, 22 back to Draft; they need a kitchen, a bedroom or more rooms). 381 pictures used.
+- **Q-448 review** of `/app/test_reports/id3_contact_{minimal,modern,luxe}.jpg`: 11 of 408 off (2.7%). The 6 clear ones were excluded and the replaced cells re-checked, all fine (about 1.5% left, borderline only).
+- **Picture-first experience**:
+  - **Present InDesign cards**: hero picture with number badge, swipeable room strip (only the family's rooms; living always) that opens the shared viewer, one line of text, and "See the look for my flat".
+  - **Tour and compare**: room covers are the design's real pictures (`rooms[].picture`); the product grid stays secondary.
+  - **TV**: shows the hero pictures.
+  - **Staff `/studio/designs`**: room-first browse (`?room=`) and mood, material and colour chips.
+  - **Public pages**: `/designs/<level>-<nn>` (`GET /api/public/designs/{slug}`), Live only. Unsplash is hotlinked. Stored copies are served by the gated `GET /api/public/designs/picture/{id}/{thumb|card|large}`, which only serves pictures of Live designs; assets stay Private (ID1 Q-434).
+- **Posters**: 31 design posters re-rendered with the new pictures. 26 design boards now show "Needs images" because the new pictures are Unsplash (never baked in) and there are too few stored copies; their earlier ID2 poster stays as the latest version.
+- **Tests**:
+  - `test_vv_id2_designs.py` 15 passed, `test_id3_pictures_api.py` 14 passed (testing agent), `test_id2_designs_public_api.py` 8 passed (counts updated for Step 0 Drafts).
+  - Full serial regression: 509 passed / 4 failed. 3 are the known AI-limit tests. The ID1 rights audit failure was fixed by reverting a first attempt that made assets Public.
+  - Testing agent iteration_38: all flows pass; minor fixes applied (AREA_SLOT for parents / guest bedroom, washrooms, drawing; unique compare testids; hero credit; image placeholders; more rooms in the browse).
+- **Not built (Pending)**: ID3.09 Heart / Maybe / No per picture; ID3.12 TV following the viewer (gallery mirror done); ID3.13 films rebuilt from real pictures; ID3.14 public flat page galleries; ID3.16 matrix thumbnails; ID3.18 hotspots; ID3.19 blur-up; ID3.21 metadata alt text (partly); ID3.22 views / hearts analytics.
+- **Ledger** (pictures plan): 301 rows — 90 Verified, 2 Deferred, 209 Pending.
+- **Scripts** in `/root/id2/`: `shot.py`, `shot_id3.py` (Present / viewer / compare / TV / public screenshots with local Chromium), `overflow_id3.py`, `render_designs.py`, `mark_id3.py`.

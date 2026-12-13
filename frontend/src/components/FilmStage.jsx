@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BrandLogo } from "./BrandLogo";
-import { media } from "../lib/api";
+import { BASE, media } from "../lib/api";
+
+// ID3.13: s.live = a design picture shown live (Unsplash hotlink or the gated public picture route) — never baked into the MP4
+const liveSrc = (l) => (l.src.startsWith("/api/") ? `${BASE}${l.src}` : l.src);
 
 const XF = 0.8;
 export const timeline = (m) => { let t = 0; const st = m.slides.map((s) => { const a = t; t += s.dur - XF; return a; }); return { starts: st, total: m.total_s }; };
@@ -21,11 +24,13 @@ function Panel({ s, full, pref }) {
 }
 
 function Shot({ s, src, layer, imgRef, textRef }) {
-  const im = s.image;
+  const im = s.live || s.image;
+  const credit = s.live?.credit || s.credit;
   return <div ref={layer} className="absolute inset-0 bg-[#F8F3EA]" style={{ opacity: 0, willChange: "opacity" }} data-testid={`film-slide-${s.kind}`}>
     {im && <div className="absolute left-[2%] top-[3.7%] flex h-[92.6%] w-[65.6%] items-center justify-center overflow-hidden">
-      <img ref={imgRef} src={src(im.asset_id)} alt={s.caption || s.title} draggable={false} className="h-auto w-auto max-h-full max-w-full object-contain"
+      <img ref={imgRef} src={s.live ? liveSrc(s.live) : src(im.asset_id)} alt={s.caption || s.title} draggable={false} className="h-auto w-auto max-h-full max-w-full object-contain"
         style={{ maxWidth: `min(100%, ${im.w}px)`, maxHeight: `min(100%, ${im.h}px)`, willChange: "transform", transform: "translateZ(0)" }} /></div>}
+    {im && credit && <p className="absolute bottom-[1%] left-[2%] max-w-[65%] truncate font-sans text-[max(8px,0.8cqw)] text-[#6E6058]" data-testid="film-credit">{credit}</p>}
     <Panel s={s} full={!im} pref={textRef} />
   </div>;
 }
@@ -60,7 +65,7 @@ export function FilmStage({ m, src = (id) => media(id, "large"), t, still, stage
       }
     });
   }, [t, m, starts, still]);
-  useEffect(() => { const n = m.slides[i + 1]?.image; if (n) { const p = new Image(); p.src = src(n.asset_id); } }, [i, m, src]);
+  useEffect(() => { const n = m.slides[i + 1]; if (n?.live || n?.image) { const p = new Image(); p.src = n.live ? liveSrc(n.live) : src(n.image.asset_id); } }, [i, m, src]);
   return <div ref={stageRef} className="relative aspect-video w-full overflow-hidden rounded-[22px] bg-[#F8F3EA] [container-type:inline-size]" data-testid="film-stage">
     {m.slides.map((s, k) => (Math.abs(k - i) <= 1 ? <Shot key={k} s={s} src={src} layer={(el) => { layers.current[k] = el; }} imgRef={(el) => { imgs.current[k] = el; }} textRef={(el) => { texts.current[k] = el; }} /> : null))}
     <p className="sr-only" aria-live="polite" data-testid="film-caption">{m.slides[i]?.caption || m.slides[i]?.title}</p>

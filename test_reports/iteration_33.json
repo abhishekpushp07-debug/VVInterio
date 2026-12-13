@@ -1,0 +1,52 @@
+{
+  "summary": "Cycle 10.5b shared Viewer, frontend only. Tested in Playwright: public /inspiration + Home links, /inspiration/scandinavian page and viewer (desktop 1440 + phone 360), flat look gallery + film, staff pages (owner), Present chapters (consultant, demo family 8275bbe47ca5, session 089c6b35d953, now ended), TV mirror state via GET /api/present/<sid>, overflow at 360/768/1024, and /library/item zoom. Most flows work. One critical regression found and fixed: on every staff page that uses <Photo view>, the image vanished (button measured 0x0). Still open for the main agent: 1 high (dead 'Open board' action) and 4 medium bugs.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "glass.jsx PhotoFrame / Viewer.jsx ViewTrigger", "issue": "FIXED BY TESTER: ViewTrigger is a <button class='block'>. A block-level button does not stretch to its parent's width, and all its children are absolutely positioned, so it measured 0x0. Every <Photo view> image was invisible: /starter swatches (41), /packages/<id> hero and slot thumbnails, and likely Project.jsx line thumbnails. Fix: PhotoFrame now passes cn('w-full', className) to ViewTrigger. Checked after the fix: swatches 196x196, package slots 80x80, hero 572x429.", "selector": "[data-testid^='swatch-open-'], [data-testid='view-trigger']", "priority": "CRITICAL (fixed)"},
+      {"component": "MoodboardsChapter viewer action 'Open board'", "issue": "Navigates to /boards/M01, which has no route, so the consultant gets a public 404 page and leaves Present in the middle of a meeting. StaffRoutes only has /boards.", "selector": "[data-testid='viewer-open-board']", "priority": "HIGH"},
+      {"component": "CustomiseChapter", "issue": "Duplicate data-testid: the line image ViewTrigger and the 'Alternatives' button both use line-open-<line.key> (for example line-open-MBR01:bed appears twice). This breaks existing tests and selectors. Give the image its own id, e.g. line-img-open-<key>.", "selector": "[data-testid^='line-open-']", "priority": "MEDIUM"},
+      {"component": "Viewer focus return", "issue": "After Esc or viewer-close, focus goes to <body>, not back to the trigger. This happens even when the viewer was opened with the keyboard (Enter). Cause: the Radix Dialog has no DialogTrigger, so its onCloseAutoFocus focuses triggerRef, which is null. Fix: save document.activeElement in open() and focus it again in DialogContent onCloseAutoFocus (call e.preventDefault(), then saved.focus()).", "selector": "[data-testid='viewer']", "priority": "MEDIUM"},
+      {"component": "Viewer + Sonner toast Undo", "issue": "'Use for this room' / 'Use for whole flat' applies the board and shows the 'Mood board X → room | Undo' toast, but the viewer stays open. The modal dialog blocks pointer events outside itself, so the toast's Undo cannot be clicked (click timed out), and the toast is gone by the time the viewer is closed. Either close the viewer after a Use action, or render the Toaster so it can be clicked above the dialog.", "selector": "[data-testid='viewer-use-for-room'], [data-sonner-toast] button", "priority": "MEDIUM"},
+      {"component": "InDesignChapter Tour covers", "issue": "cover-open-* only appears when cover.kind === 'render'. For the demo family (minimal-1 Rice Paper, 15 tour rooms) every cover is a product collage, so 0 covers open in the viewer. The spec says 'InDesign chapter covers open'. Collage covers need a ViewTrigger too.", "selector": "[data-testid^='cover-open-']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Viewer", "issues": ["The first auto-focused control is 'Zoom out', which does nothing at zoom 1, and it shows a focus ring when the viewer is opened by mouse. Close or the image would be a better first focus.", "A Moodboards swatch opens as a single image (1 / 1). Passing all of the board's swatches as items would let the user page through the board.", "/societies/<id>/looks matrix tiles navigate to the package page instead of opening the viewer. The viewer works on the package page that opens."]}
+    ]
+  },
+  "passed_flows": [
+    "/inspiration: 24 board-card-* links go to /inspiration/<slug>. Home: 6 home-board-* links and hero-image-link go to /inspiration/scandinavian",
+    "/inspiration/scandinavian: title, collage (10 inspiration-img-N), palette, materials, rooms and Get this look are all present. Links: /homes?look=E01, /book-visit?look=E01, /price-calculator?level=minimal. SEO title and meta description set; sitemap lists 24 /inspiration/ URLs",
+    "/inspiration/does-not-exist shows inspiration-board-missing",
+    "Viewer at desktop 1440: counter '1 / 14', caption, 'AI concept — VV Interio' label and 14 thumbs show. ArrowRight/Left, next/prev and thumb-3 (counter 4/14) work. +/- keys and zoom buttons change scale 1→1.5→2→1.5→1. Tab stayed inside the dialog for 25 presses. Esc and close both close it. Large image is 1402px natural shown at 775px, so not upscaled",
+    "Viewer actions: book-visit, estimate and find-flat navigate with the right query and close the viewer",
+    "Phone 360x780: viewer is full screen (360x780) with no overflow. Swipe left goes to 2/14 and swipe right back to 1/14. Pinch reaches scale 2.67. Close, zoom, caption, actions and thumbs are visible; prev/next arrows are hidden on phone by design",
+    "/homes/green-meadows/C/1102: 15 look-gallery-* buttons. look-gallery-minimal-1 opens 3 images: 'Rice Paper · Living room / Master bedroom / Study', with AI label. look-film-minimal-1 still opens public-film-dialog",
+    "Staff (owner): woa-main-open shows 1/2 angles. concept-open-* shows the AI concept label. rights-open-* opens. Package slot viewer has 'Open item', which opens /library/item/beds:01 in a new tab. starter swatch-open-* works after the fix",
+    "Present (consultant): board-open-M01 → swatch-open-* shows 'Open board' and 'Use for whole flat'; after picking a room it shows 'Use for this room'; Use applies the board with a toast. line image shows 'Open item' and 'Heart'; Heart saves the favourite and the backend de-duplicates repeats. review-room-open-* shows 1/2. GET /api/present/<sid> returns viewer {asset_id, caption, label} while the viewer is open and null after Esc",
+    "No horizontal overflow at 360/768/1024 on /inspiration/scandinavian, /inspiration, /, /homes/green-meadows and /homes/green-meadows/C/1102",
+    "/library/item/<key> Enlarge opens item-zoom-dialog and Esc closes it",
+    "backend tests/test_vv_c10_5b_viewer.py: 3 passed"
+  ],
+  "test_report_links": ["/app/backend/tests/test_vv_c10_5b_viewer.py"],
+  "action_items": [
+    "Fix the 'Open board' viewer action in Present: it goes to /boards/<code>, which has no route (404) and leaves Present. Stay in Present (for example close the viewer) or point it at a real route",
+    "Give the CustomiseChapter line image a unique testid; it currently duplicates line-open-<key> with the Alternatives button",
+    "Return focus to the trigger when the viewer closes (onCloseAutoFocus with the element saved at open time)",
+    "Make Undo reachable after 'Use for this room' / 'Use for whole flat' from the viewer: close the viewer, or make the toaster clickable above the modal",
+    "Make collage covers (cover.kind != 'render') in the InDesign tour open in the viewer",
+    "Review the tester fix in glass.jsx PhotoFrame (w-full); consider adding w-full to ViewTrigger defaults for other callers"
+  ],
+  "critical_code_review_comments": [
+    "Viewer.jsx: the swipe check runs in pointerup. If a pinch ends at zoom 1, lifting one finger can count as a swipe, because start.x is the second finger's down position.",
+    "Viewer.jsx Stage registers its keydown listener on window, so arrow keys could also reach other handlers on the page underneath (for example a Present chapter's key nav) while the viewer is open.",
+    "MoodboardsChapter: the room used by 'Use for this room' is fixed when the viewer opens. That is fine now, but stale if the room select changes while the viewer is open."
+  ],
+  "updated_files": ["/app/frontend/src/components/glass.jsx"],
+  "success_rate": {"backend": "N/A (skipped; 3/3 existing pass)", "frontend": "~85% (6 open issues out of ~40 checks)"},
+  "seed_data_creation": "None. Present session 089c6b35d953 was started on demo family 8275bbe47ca5 and has ended; the API reports ended_at set and viewer null. Two board changes were undone with board-undo-btn; rooms are back to Petal Silk, and Bedroom 2 (Smoked Walnut, Custom) was like that before testing. The test favourite 7d6c6971 was removed. The family timeline keeps the meeting started/ended entries and a +1 selection version.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Credentials: /app/memory/test_credentials.md. Demo Confirmed family: 8275bbe47ca5 (C-1003). Package: 449e6382b201. WOA item key: concept-49d89561d1d6. Present board M01 = Rice Paper. On /starter, click the Swatches tab to see swatch-open-*. The InDesign tour opens via style-open-*. Retest: Open board action, line testid, focus return, toast Undo while the viewer is open, collage covers. Always end Present sessions you start."
+}

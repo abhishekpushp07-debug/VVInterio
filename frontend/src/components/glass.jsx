@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Search, X, Loader2 } from "lucide-react";
 import { media } from "../lib/api";
 import { cn } from "../lib/utils";
+import { ViewTrigger } from "./viewer/Viewer";
 
 export function Segmented({ options, value, onChange, testid, className }) {
   const track = useRef(null);
@@ -75,12 +76,18 @@ export const Chip = ({ tone = "soft", children, className, ...p }) => (
   </span>
 );
 
-export function Photo({ id, variant = "card", alt, ratio = "aspect-[4/5]", fit = "object-cover", className, imgClass, testid, eager, focal }) {
+function PhotoFrame({ view, id, alt, className, testid, children }) {
+  if (!view || !id) return <div className={className} data-testid={testid}>{children}</div>;
+  const items = view.items || [{ asset_id: id, src: media(id, "large"), thumb: media(id, "thumb"), caption: view.caption || alt, credit: view.credit, label: view.label, actions: view.actions }];
+  return <ViewTrigger items={items} index={view.index || 0} className={cn("w-full", className)} testid={view.testid || testid} label={`Open ${view.caption || alt || "image"} full screen`}>{children}</ViewTrigger>;
+}
+
+export function Photo({ id, variant = "card", alt, ratio = "aspect-[4/5]", fit = "object-cover", className, imgClass, testid, eager, focal, view }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const src = media(id, variant);
   return (
-    <div className={cn("relative overflow-hidden bg-paper-2", ratio, className)} data-testid={testid}>
+    <PhotoFrame view={view} id={src && !failed ? id : null} alt={alt} className={cn("relative overflow-hidden bg-paper-2", ratio, className)} testid={testid}>
       {src && !failed ? (
         <img src={src} alt={alt || ""} loading={eager ? "eager" : "lazy"} decoding="async"
           onLoad={() => setLoaded(true)} onError={() => setFailed(true)} style={focal ? { objectPosition: `${focal.x}% ${focal.y}%` } : undefined}
@@ -88,7 +95,7 @@ export function Photo({ id, variant = "card", alt, ratio = "aspect-[4/5]", fit =
       ) : (
         <div className="absolute inset-0 flex items-center justify-center text-xs text-forest/40">No image</div>
       )}
-    </div>
+    </PhotoFrame>
   );
 }
 

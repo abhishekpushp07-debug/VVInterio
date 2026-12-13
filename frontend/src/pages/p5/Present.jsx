@@ -6,6 +6,7 @@ import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 import { Toggle } from "../../components/kit";
 import { CHAPTERS, Stage } from "./Stage";
+import { useViewer } from "../../components/viewer/Viewer";
 import InDesignChapter from "../p6/InDesignChapter";
 import CustomiseChapter from "../p6/CustomiseChapter";
 import { openFamily } from "../p6/common";
@@ -34,6 +35,8 @@ export default function Present() {
     const t = setInterval(() => api.get(`/present/${sid}`).then((r) => { if (r.data.tv_paired_at && r.data.tv_paired_at !== tv.before) setTv((x) => x && { ...x, paired: true }); }).catch(() => {}), 2000);
     return () => clearInterval(t);
   }, [tv, sid]);
+  const { setMirror } = useViewer();
+  useEffect(() => { setMirror((v) => api.patch(`/present/${sid}`, { viewer: v || {} }).catch(() => {})); return () => setMirror(null); }, [sid, setMirror]);
   useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
   const focus = (fc) => api.patch(`/present/${sid}`, { focus: fc }).catch(() => {});
   const patch = async (body) => { try { setS((await api.patch(`/present/${sid}`, body)).data); } catch (e) { toast.error(errMsg(e)); } };

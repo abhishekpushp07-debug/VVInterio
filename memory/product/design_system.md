@@ -81,3 +81,12 @@ The whole light mode should feel like clear iPhone glass, a pearl's soft sheen, 
 - Sidebar / phone drawer background = the same lightest-teal droplet gradient as the horizontal "Families" bar in the Library (≈ #DDF3F0 → #CFEFEA, glassy, with the pearl sheen), not near-white.
 - Baby pink must be ~75 % faded — only a hint. Selected fill ≈ rgba(249,220,229,0.25) (≈ #FDF3F6) with a very soft edge ≈ rgba(232,169,188,0.35); never a solid pink block.
 - "Bubbly bubbly": rounder, softer, more droplet — fully pill-shaped selected items and bars, softer glossy highlights, gentle droplet settle animation on selection.
+
+## v3 — "Liquid Lucidity" (owner, Dec 13 2026) — supersedes conflicting lines above
+Owner: "I am not asking you to just see the toggle — see the lucidity, the effect. I want it in my whole website and application… so aesthetic, so beautiful." References: `/app/memory/product/refs/liquid_glass/` (4 frames of a glass toggle morphing). Full phase: [plan_liquid_glass.md](plan_liquid_glass.md).
+- Material: thick lucid glass with real depth — bright outer hairline rim, inner bevel, soft bottom inner shadow, curved top specular highlight, champagne/pearl glints that travel along the rim when a control moves.
+- Refraction: glass controls bend what is behind them at their edges (SVG displacement where supported; matching non-refraction look on Safari/Firefox/slow devices). This replaces the earlier "CSS only; no WebGL" line only to allow SVG filters — still no WebGL, still ≤ 2 stacked blur layers per view.
+- Silk light: backgrounds are satin silk waves with a fine brushed grain and a slow light sweep (static on phones and under reduced motion), drawn in code. Each app area has its own silk tint (table in plan_liquid_glass.md); the faded baby-pink selected rule stays.
+- Liquidity: knobs and selection pills stretch in the direction of travel, narrow into a round lens mid-way, then settle with a small overshoot (~320–420 ms spring). Reduced motion = instant.
+- Still light-only. The dark frames are studied for glass, rim glow and morph only — no dark mode, no theme toggle feature.
+- Photos remain crisp and colour-true; glass, silk, refraction and glints never cover product or room photos.

@@ -244,6 +244,7 @@ class PresentPatch(BaseModel):
     phone_only: Optional[bool] = None
     unit_id: Optional[str] = None
     focus: Optional[dict] = Field(default=None, description="What the tablet is looking at: theme, style_id, room_id, item_key (TV follows)")
+    viewer: Optional[dict] = Field(default=None, description="Shared image viewer on the tablet: {asset_id, caption, label} mirrored on the TV; {} closes it")
 
 
 async def session(sid):
@@ -279,6 +280,11 @@ async def patch_present(sid: str, b: PresentPatch, user=Depends(front)):
     if s.get("ended_at"):
         raise AppError(409, "This meeting has ended")
     upd = b.model_dump(exclude_none=True)
+    if "viewer" in upd:  # mirror only an image id, a caption and an AI label — never prices, notes or contact details
+        v = upd["viewer"] or {}
+        lab = v.get("label") if v.get("label") in ("AI concept — VV Interio", "AI visualisation") else None
+        upd["viewer"] = {"asset_id": str(v.get("asset_id"))[:64], "caption": str(v.get("caption") or "")[:140], "label": lab} if v.get("asset_id") else \
+            {"picture_id": str(v.get("picture_id"))[:64], "caption": str(v.get("caption") or "")[:140], "label": lab} if v.get("picture_id") else None  # ID3.12: a design picture
     if upd.get("chapter") and upd["chapter"] not in CHAPTERS:
         raise AppError(400, "Unknown chapter", fields=["chapter"])
     await db.present_sessions.update_one({"id": sid}, {"$set": {**upd, "updated_at": now_iso()}, "$inc": {"seq": 1},
@@ -354,6 +360,23 @@ async def tv_state(token: str):
 
 
 async def tv_extra(link, s, f):
+    out = await tv_chapter(link, s, f)
+    v = s.get("viewer") or {}
+    if v.get("asset_id") and await db.assets.find_one({"id": v["asset_id"]}, {"_id": 1}):
+        out["viewer"] = v
+        await db.tv_links.update_one({"token": link["token"]}, {"$addToSet": {"assets": v["asset_id"]}})
+    elif v.get("picture_id"):  # ID3.12: TV follows the open design picture — Unsplash hotlinked with credit, stored copies via the TV allow-list
+        p = await db.pictures.find_one({"id": v["picture_id"], "status": {"$in": ["Approved", "Pre-approved"]}, "reported": {"$ne": True}},
+                                       {"_id": 0, "source": 1, "asset_id": 1, "display": 1, "credit": 1, "ai_label": 1})
+        if p and p["source"] == "unsplash" and (p.get("display") or {}).get("src"):
+            out["viewer"] = {"src": p["display"]["src"], "caption": v["caption"], "label": None, "credit": f"Photo by {(p.get('credit') or {}).get('name', '')} on Unsplash"}
+        elif p and p.get("asset_id"):
+            out["viewer"] = {"asset_id": p["asset_id"], "caption": v["caption"], "label": p.get("ai_label"), "credit": (p.get("credit") or {}).get("text")}
+            await db.tv_links.update_one({"token": link["token"]}, {"$addToSet": {"assets": p["asset_id"]}})
+    return out
+
+
+async def tv_chapter(link, s, f):
     from selection import context, customise_view, indesign_view
     if s["chapter"] not in ("indesign", "customise", "moodboards", "review") or not f.get("flats"):
         return {}

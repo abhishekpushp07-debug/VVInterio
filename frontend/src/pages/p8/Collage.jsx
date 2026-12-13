@@ -1,6 +1,10 @@
 import { RotateCcw } from "lucide-react";
 import { media } from "../../lib/api";
 import { tvMedia } from "../p6/common";
+import { ViewTrigger } from "../../components/viewer/Viewer";
+
+export const boardItems = (b, actions) => (b.images || []).filter((x) => x.asset_id && (x.status || "ready") === "ready").map((x) => ({
+  asset_id: x.asset_id, src: media(x.asset_id, "large"), thumb: media(x.asset_id, "thumb"), caption: `${b.name} · ${x.caption}`, label: x.label, actions }));
 
 const SCRIPT = { fontFamily: "'Pinyon Script', 'Cormorant Garamond', cursive" };
 export const LEVEL = { minimal: "Minimal", modern: "Modern", royal: "Luxe" };
@@ -14,8 +18,10 @@ function Img({ b, slot, ctx, className = "", fit = "cover", frame }) {
     : <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#EFEAE1] p-3 text-center" data-testid={`collage-pending-${slot}`}>
       <span className="text-xs font-semibold text-ink/60">{im.status === "awaiting approval" ? "Awaiting designer approval" : im.status === "rejected" ? "Rejected — regenerate" : im.status === "generating" ? "Generating…" : "Pending generation"}</span>
       {ctx.onRetry && (im.failed || im.status === "Pending generation" || im.status === "rejected") && <button type="button" onClick={() => ctx.onRetry(slot)} className="droplet-pill inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold" data-testid={`collage-retry-${slot}`}><RotateCcw className="h-3 w-3" />Retry</button>}</div>;
+  const items = src && !ctx.tvToken && !ctx.review ? boardItems(b, ctx.actions) : null;
+  const at = items ? items.findIndex((x) => x.asset_id === im.asset_id) : -1;
   return <figure className={`relative overflow-hidden ${frame || ""} ${className}`}>
-    {body}
+    {at >= 0 ? <ViewTrigger items={items} index={at} className="h-full w-full" testid={`collage-open-${slot}`} label={`Open ${im.caption} full screen`}>{body}</ViewTrigger> : body}
     {src && <figcaption className="pointer-events-none absolute bottom-1.5 left-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[9px] font-semibold text-ink/70" data-testid={`collage-label-${slot}`}>{im.label}</figcaption>}
     {ctx.review && im.asset_id && ctx.review(im)}
   </figure>;
@@ -87,8 +93,8 @@ function Luxe({ b, ctx }) {
     <p className="mt-5 max-w-3xl font-serif text-xl italic text-ink/80" data-testid="collage-story">{b.story}</p><Mood b={b} ctx={ctx} /></div>;
 }
 
-export function EditorialCollage({ b, tvToken, showMood = true, onRetry, review }) {
-  const ctx = { tvToken, showMood, onRetry, review };
+export function EditorialCollage({ b, tvToken, showMood = true, onRetry, review, actions }) {
+  const ctx = { tvToken, showMood, onRetry, review, actions };
   const L = b.level === "royal" ? Luxe : b.level === "modern" ? Modern : Minimal;
   return <div data-testid={`editorial-collage-${b.code}`}><L b={b} ctx={ctx} /></div>;
 }

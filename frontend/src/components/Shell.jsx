@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, LogOut, Menu, Lock, Search } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { Sheet, SheetContent, SheetTitle } from "./ui/sheet";
@@ -22,13 +22,13 @@ function isOn(l, loc) {
 }
 
 const Item = ({ l, onClick, locked, on }) => (
-  <NavLink to={l.to} end={l.end} onClick={onClick} data-testid={`nav-${l.id}`} aria-current={on ? "page" : undefined}
+  <Link to={l.to} onClick={onClick} data-testid={`nav-${l.id}`} aria-current={on ? "page" : undefined}
     className={cn("group flex min-h-[44px] items-center gap-3 rounded-full px-4 text-[14px] font-medium transition-[background-color,color] duration-200", l.sub && "ml-5 min-h-[40px] text-[13px]",
       on ? "droplet-pill text-ink" : "text-ink/70 hover:bg-white/60 hover:text-ink")}>
     <l.icon className="h-[18px] w-[18px] shrink-0 opacity-80" strokeWidth={1.6} />
     <span className="flex-1">{l.label}</span>
     {locked && <Lock className="h-3.5 w-3.5 opacity-50" />}
-  </NavLink>
+  </Link>
 );
 
 function useOpenGroups() {
@@ -135,11 +135,11 @@ export default function Shell() {
       </Sheet>
       <main className="lg:pl-72">
         <div className="sticky top-0 z-20 hidden items-center justify-between gap-4 border-b border-sand/60 bg-paper/80 px-10 py-3 backdrop-blur-2xl lg:flex" data-testid="top-bar">
-          <Breadcrumbs />
+          <div className="min-w-0 flex-1" />
           <div className="flex shrink-0 items-center gap-2"><SearchBtn onClick={() => setFind(true)} /><NewMenu /></div>
         </div>
         <div className="mx-auto w-full max-w-[1480px] px-4 pb-24 pt-6 sm:px-6 md:px-10 lg:pt-8">
-          <div className="mb-4 lg:hidden"><Breadcrumbs /></div>
+          <div className="mb-4 empty:hidden"><Breadcrumbs /></div>
           <Outlet />
         </div>
       </main>

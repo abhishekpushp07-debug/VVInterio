@@ -1,0 +1,41 @@
+{
+  "summary": "ID2.14 + ID3 testing. Backend: new test_id3_pictures_api.py passes 14/14 (run serially). The earlier ID2 suites (test_vv_id2_designs.py + test_id2_designs_public_api.py) pass 23/23. Counts are correct (Minimal 24/0, Modern 24/0, Luxe 20 Live + 4 Draft; every Draft lists what is missing: LUX-07, 13, 21, 22). Room-first browse works: modern kitchen has 24/24 room_pictures and room=garage gives 400. Public design API works: minimal-99, garden-01 and Draft luxe slugs give 404. The gated picture route returns 200 webp, and 404 for 'original', for unknown ids and for pictures used only in a Draft design. MIN-01 bedroom pictures carry bed_size. Present InDesign rows all have a hero, a strip that starts with living, room pictures and a label. Step 0 rules were checked across all 72 designs: no picture is used more than 2 times, no two designs in a level share more than 1 picture, no hero is shared, and no hero appears in another design. Frontend: the public /designs/minimal-06 page works (hero, number, name, 5 palette chips, 6 room figures with credits, viewer with caption and 1/7 counter, 'more' links go to minimal-01, Book a visit goes to /book-visit), and minimal-99 shows 'Pictures coming'. Present InDesign works: 24 cards with number badges, hero, a 7-thumb strip opening the viewer ('Minimal 01 · Rice Paper · Living', arrow key moves to Dining), the look tour with 7 room pictures, compare with 14 real room pictures and numbered headers, and choose followed by Undo. /studio/designs works: the Kitchens room grid has 24 room cards that open the viewer, all 18 filter chips narrow the grid (none empty), and MIN-01 has bed size chips (large, compact). No page-level horizontal overflow at 360/768/1024 on /designs/luxe-01 or Present InDesign (the only wide elements sit inside overflow-x scrollers). Not tested: the TV mirror hero (needs TV pairing), PDFs and Customise.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "selection.indesign_view / designs.design_pictures (AREA_SLOT)", "issue": "AREA_SLOT has no entry for parents_bedroom, guest_bedroom, master_washroom, common_washroom or drawing, which are the seeded area codes (seed_p4b.AREA_OF). Two effects follow. (1) The strip filter 'want' never includes bath, so a design's bath picture never appears in the Present strip even when the family has washrooms. Example: Luxe 01 has a bath picture on its public page but not in its strip for family c2e14e50a00b. (2) The 'Parents', 'Washroom 01' and 'Washroom 02' rooms get picture=None in the tour and in compare, so they fall back to product covers. Add parents_bedroom/guest_bedroom→bedroom, master_washroom/common_washroom→bath and drawing→living to AREA_SLOT."},
+      {"endpoint": "GET /api/designs", "issue": "The room param is checked only after the Mongo query has run. Move the check above the query. It costs a little extra work, and the result is still correct."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "InDesignChapter RoomPic in Compare", "issue": "data-testid room-picture-<roomName> repeats for every compared design (2–3 elements with the same id). Add style_id to it, e.g. room-picture-<style_id>-<room>.", "selector": "[data-testid^='room-picture-']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Present InDesign tour/compare", "issue": "Parents bedroom and washrooms show product-grid covers instead of design pictures (see the AREA_SLOT backend issue).", "affected_selectors": ["[data-testid='compare-view']", "[data-testid='style-tour']"]}
+    ],
+    "design_issues": [
+      {"screen": "/designs/<slug> public page", "issues": ["The hero picture has no credit next to it on the page; it shows only inside the viewer. Room tiles do show credits. Unsplash/Pixabay attribution should appear near the hero too.", "The hero <img> has no background placeholder, so on slow mobile loads the alt text flashes (seen at 360px on luxe-01). Add bg-paper-2 or an aspect box."]},
+      {"screen": "/studio/designs room select", "issues": ["Only 5 rooms can be chosen (Living, Kitchens, Master bedrooms, Dining, Baths), but the API supports 14 slots (study, pooja, foyer, balcony…)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_id3_pictures_api.py", "/app/test_reports/pytest/pytest_id3.xml"],
+  "action_items": [
+    "Add parents_bedroom, guest_bedroom, master_washroom, common_washroom and drawing to designs.AREA_SLOT so family rooms map to design pictures and bath appears in the strip",
+    "Make the Compare room-picture testids unique per style",
+    "Show the hero credit on the public design page and add an image placeholder background",
+    "Optional: offer more rooms in designs-room-select"
+  ],
+  "critical_code_review_comments": [
+    "public_design 'more' runs pic_map once per design (6 extra queries); fetch the heroes in a single query instead",
+    "public_picture runs a 14-clause $or over rooms.<slot> on every image request; an index or a precomputed set of Live picture ids would help under load (the response is cached by the browser for 1 day)",
+    "Stage.jsx builds the TV hero URL inline instead of using the shared picSrc helper; duplicated logic"
+  ],
+  "updated_files": ["/app/backend/tests/test_id3_pictures_api.py"],
+  "success_rate": {"backend": "100% (14/14 new + 23/23 ID2 regression)", "frontend": "100% of requested flows (minor issues only)"},
+  "seed_data_creation": "None. POST /api/families/c2e14e50a00b/present returned an existing open session d19ea55fc741 (not created by me; left open). Choose minimal-3 followed by Undo on that family added 2 choice-history entries; the chosen state was restored to none. The compare flags minimal-1/minimal-2 were already set and were left unchanged.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest -n 0. The Present session is d19ea55fc741 on family c2e14e50a00b (indesign chapter). The TV mirror hero (tv-style-hero-*) is untested because it needs TV pairing. /tmp/chk.py was a one-off script that checked the Step 0 uniqueness rules over all 72 designs.",
+  "rca of the issue": "Missing room pictures for Parents/Washroom rooms: selection.indesign_view maps the family area_type through designs.AREA_SLOT. The seeded codes parents_bedroom, guest_bedroom, master_washroom and common_washroom have no entry, so AREA_SLOT.get returns None, the bedroom fallback does not trigger, and design_pictures' 'want' set never contains 'bath'."
+}

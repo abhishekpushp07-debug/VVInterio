@@ -56,7 +56,7 @@ export function ProjectPage() {
           {!r.in_scope && <div className="text-sm text-ink/55" data-testid={`no-supply-${r.room_id}`}>Out of scope — no supply</div>}
           <div className="space-y-2">{r.lines.map((l) => (
             <div key={l.key} className="flex gap-3 rounded-2xl bg-white p-2" data-testid={`line-${l.key}`}>
-              <div className="w-14 shrink-0"><Photo id={l.item?.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-xl" /></div>
+              <div className="w-14 shrink-0"><Photo id={l.item?.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-xl" view={l.item && { caption: l.item.title, actions: [{ label: "Open item", href: `/library/item/${l.item.key}` }] }} /></div>
               <div className="min-w-0 flex-1 text-sm">
                 <div className="flex flex-wrap items-center gap-1"><b className="text-forest">{l.slot}</b><Chip tone={tone(l.status)} data-testid={`line-status-${l.key}`}>{l.status}</Chip><span className="font-mono text-[10px] text-ink/40">{l.key}</span></div>
                 <div className="truncate text-ink/70">{l.item?.title || "—"} · {l.count_label} · supply <b data-testid={`line-supply-${l.key}`}>{l.supplied_pieces}</b></div>
@@ -74,7 +74,7 @@ export function ProjectPage() {
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-0 bg-paper p-6" data-testid="replace-dialog">
           <DialogTitle className="display text-3xl">Replace {alt?.line.slot}</DialogTitle><DialogDescription>{alt?.items.length} other compatible designs approved for this theme.</DialogDescription>
           <div className="grid gap-2 sm:grid-cols-2">{alt?.items.map((i) => <button key={i.key} type="button" onClick={() => act({ line_key: alt.line.key, action: "replace", item_key: i.key }, "Replaced")} className="flex gap-2 rounded-xl border border-sand bg-white p-2 text-left" data-testid={`replace-with-${i.key}`}>
-            <div className="w-14 shrink-0"><Photo id={i.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-lg" /></div><span className="text-xs"><b className="text-forest">{i.title}</b><br />{i.spec?.width_mm} mm · {i.spec?.hand} · {i.spec?.material}</span></button>)}</div>
+            <div className="w-14 shrink-0"><Photo id={i.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-lg" view={{ caption: i.title, actions: [{ label: "Open item", href: `/library/item/${i.key}` }] }} /></div><span className="text-xs"><b className="text-forest">{i.title}</b><br />{i.spec?.width_mm} mm · {i.spec?.hand} · {i.spec?.material}</span></button>)}</div>
         </DialogContent>
       </Dialog>
       <Dialog open={!!extra} onOpenChange={(o) => !o && setExtra(null)}>

@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from "./lib/auth";
 import SignIn from "./pages/SignIn";
 import SiteShell from "./site/SiteShell";
 import SiteHome from "./site/Home";
+import { ViewerProvider } from "./components/viewer/Viewer";
 
 const StaffRoutes = lazy(() => import("./StaffRoutes"));
 const page = (name) => lazy(() => import("./site/Pages").then((m) => ({ default: m[name] })));
@@ -19,6 +20,8 @@ const Portfolio = page("Portfolio");
 const Process = page("Process");
 const Visit = page("Visit");
 const Inspiration = page("Inspiration");
+const InspirationBoard = lazy(() => import("./site/InspirationBoard"));
+const PublicDesign = lazy(() => import("./site/PublicDesign"));
 const PublicFilms = page("PublicFilms");
 const Privacy = page("Privacy");
 const Terms = page("Terms");
@@ -43,6 +46,8 @@ function AppRoutes() {
           <Route path="why-vv" element={<WhyVV />} />
           <Route path="f/:token" element={<FamilyPage />} />
           <Route path="inspiration" element={<Inspiration />} />
+          <Route path="inspiration/:slug" element={<InspirationBoard />} />
+          <Route path="designs/:code" element={<PublicDesign />} />
           {!user && !loading && <Route path="films" element={<PublicFilms />} />}
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
@@ -58,7 +63,9 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <AppRoutes />
+        <ViewerProvider>
+          <AppRoutes />
+        </ViewerProvider>
       </BrowserRouter>
       <Toaster position="bottom-center" toastOptions={{ className: "font-sans" }} />
     </AuthProvider>

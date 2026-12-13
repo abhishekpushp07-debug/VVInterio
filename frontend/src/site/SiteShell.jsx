@@ -9,7 +9,7 @@ const BASE = process.env.REACT_APP_BACKEND_URL;
 export const pget = (p) => fetch(`${BASE}/api${p}`, { credentials: "omit" }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j?.error?.message || "Something went wrong"), { status: r.status, body: j }); return j; });
 export const ppost = (p, body) => fetch(`${BASE}/api${p}`, { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
   .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j?.error?.message || "Something went wrong"), { status: r.status, body: j }); return j; });
-export const imgUrl = (u) => (u ? `${BASE}${u}` : null);
+export const imgUrl = (u) => (u ? (/^https?:/.test(u) ? u : `${BASE}${u}`) : null);  // ID3.14: Unsplash pictures are hotlinked (absolute)
 
 const Ctx = createContext({ lang: "en", t: (k) => k, site: null });
 export const useSite = () => useContext(Ctx);

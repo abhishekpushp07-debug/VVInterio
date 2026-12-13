@@ -4,6 +4,8 @@ import { Pause, Play, X } from "lucide-react";
 import { FilmStage, useFilmClock } from "../components/FilmStage";
 import { imgUrl, Img, pget, useSite } from "./SiteShell";
 import { Enquiry } from "./Enquiry";
+import { toast } from "sonner";
+import { AI_LABEL, useViewer } from "../components/viewer/Viewer";
 import { Eyebrow, H1, H2 } from "./Home";
 
 const src = (id) => imgUrl(`/api/public/img/${id}/large`);
@@ -30,11 +32,27 @@ function Player({ m }) {
       <input type="range" min={0} max={m.total_s} step={0.1} value={pos} onChange={(e) => seek(Number(e.target.value))} className="flex-1 accent-[#6B1F2A]" aria-label="Film position" data-testid="public-film-seek" /></div>}</div>;
 }
 
+function useLookGallery() {
+  const { open } = useViewer();
+  return async (l) => {
+    try {
+      const g = await pget(`/public/looks/${l.package_id}/gallery`);
+      const more = g.design_slug ? [{ label: `See ${g.design_label}`, to: `/designs/${g.design_slug}`, testid: "viewer-see-design" }] : [];
+      const items = g.rooms.flatMap((r) => r.images.map((im) => ({ src: imgUrl(im.large), thumb: imgUrl(im.src), caption: im.caption || `${g.name} · ${r.room}`, label: g.label === "AI visualisation" ? AI_LABEL.concept : g.label || undefined, alt: im.alt || `${g.name} — ${r.room}`,
+        credit: im.credit && (im.credit_url ? <a href={im.credit_url} target="_blank" rel="noopener noreferrer" className="underline" data-testid="viewer-pic-credit">{im.credit}</a> : im.credit),
+        actions: [{ label: "Book a visit", to: `/book-visit?look=${l.style_id}`, primary: true, testid: "viewer-get-book-visit" }, { label: "Get my estimate", to: "/price-calculator", testid: "viewer-get-estimate" }, ...more] })));
+      if (items.length) open(items, 0); else toast(`${l.name}: room images coming soon`);
+    } catch (e) { toast.error(e.message || "Could not open the look"); }
+  };
+}
+
 export function LookCard({ l, onFilm }) {
   const { t } = useSite();
+  const gallery = useLookGallery();
   return <article className="glass overflow-hidden rounded-2xl" data-testid={`look-${l.style_id}`}>
-    <Img im={l.image} alt={l.name} sizes="(max-width: 640px) 100vw, 33vw" className="aspect-[4/3] w-full" />
-    <div className="space-y-2 p-4"><h3 className="font-serif text-2xl text-[#6B1F2A]">{l.name}</h3>
+    <button type="button" onClick={() => gallery(l)} className="group block w-full cursor-zoom-in overflow-hidden" aria-label={`Open the ${l.name} look gallery`} data-testid={`look-gallery-${l.style_id}`}>
+      <Img im={l.image} alt={l.name} sizes="(max-width: 640px) 100vw, 33vw" className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-[1.03]" /></button>
+    <div className="space-y-2 p-4">{l.label && <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]" data-testid={`look-number-${l.style_id}`}>{l.label}</div>}<h3 className="font-serif text-2xl text-[#6B1F2A]">{l.name}</h3>
       <div className="flex gap-1.5" aria-label="Palette">{l.palette.slice(0, 5).map((c) => <span key={c} className="h-5 w-5 rounded-full border border-[#E6DED2]" style={{ background: c }} />)}</div>
       {l.price_from && <p className="text-sm font-semibold text-ink" data-testid={`look-price-${l.style_id}`}>{l.price_from}</p>}
       <button type="button" onClick={() => onFilm(l.package_id)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B08D57]/50 bg-white/80 px-4 text-sm font-semibold text-[#6B1F2A]" data-testid={`look-film-${l.style_id}`}><Play className="h-4 w-4" />{t("play_film")}</button></div>

@@ -38,6 +38,7 @@ export function MastersHome() {
   const [prof, setProf] = useState(null);
   const [sp] = useSearchParams();
   const [adding, setAdding] = useState(sp.get("new") === "1");
+  useEffect(() => { if (sp.get("new") === "1") setAdding(true); }, [sp]);
   const load = () => api.get("/masters/projects").then((r) => setRows(r.data.projects));
   useEffect(() => { load(); }, []);
   const search = (e) => { e.preventDefault(); run(() => api.get("/masters/search", { params: { q } })).then((r) => r && setHits(r.data)); };
@@ -160,6 +161,7 @@ export function ProjectMaster() {
   const [s, setS] = useState(null);
   const [sp] = useSearchParams();
   const [tab, setTab] = useState(["details", "towers", "flats", "types"].includes(sp.get("tab")) ? sp.get("tab") : "towers");
+  useEffect(() => { const t = sp.get("tab"); if (["details", "towers", "flats", "types"].includes(t)) setTab(t); }, [sp, id]);
   const [rep, setRep] = useState(null);
   const [areas, setAreas] = useState([]);
   const load = useCallback(() => api.get(`/societies/${id}`).then((r) => setS(r.data)), [id]);
@@ -186,7 +188,7 @@ export function ProjectMaster() {
       <Segmented value={tab} onChange={setTab} testid="project-tabs" options={[{ value: "details", label: "Society details" }, { value: "towers", label: "Towers" }, { value: "flats", label: "Flats" }, { value: "types", label: "Flat types" }]} />
       {tab === "details" && <ProjectForm init={s} onSave={save} testid="edit-project" />}
       {tab === "towers" && <Towers s={s} onDone={load} />}
-      {tab === "flats" && <Flats s={s} tower={sp.get("tower") || ""} />}
+      {tab === "flats" && <Flats key={`${s.id}-${sp.get("tower") || ""}`} s={s} tower={sp.get("tower") || ""} />}
       {tab === "types" && <FlatTypes s={s} areas={areas} onDone={load} />}
     </div>
   );

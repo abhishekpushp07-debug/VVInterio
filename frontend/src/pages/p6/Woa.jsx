@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Search, X } from "lucide-react";
-import { api, errMsg } from "../../lib/api";
+import { api, errMsg, media } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, QuietButton, Segmented } from "../../components/glass";
 import { StatusPill, Toggle } from "../../components/kit";
@@ -116,7 +116,7 @@ export function WoaItem() {
     <WoaNav />
     <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
       <div className="space-y-3"><div className="glass flex min-h-[320px] items-center justify-center rounded-[28px] p-4">
-        {cur && <ProductImg id={cur.asset_id} w={cur.w} variant="large" alt={`${d.title} — ${cur.role}`} className="w-full" />}</div>
+        {cur && <ProductImg id={cur.asset_id} w={cur.w} variant="large" alt={`${d.title} — ${cur.role}`} className="w-full" view={{ testid: "woa-main-open", index: img, items: (d.images || [cur]).map((x) => ({ asset_id: x.asset_id, src: media(x.asset_id, "large"), thumb: media(x.asset_id, "thumb"), caption: `${d.title} · ${x.role || ""}`, credit: d.family_name })) }} />}</div>
         <div className="flex flex-wrap gap-2" data-testid="woa-item-views">{d.images.map((x, i) => <button key={x.asset_id} type="button" onClick={() => setImg(i)} aria-label={x.role} data-testid={`woa-view-${i}`}
           className={`overflow-hidden rounded-xl ${i === img ? "ring-2 ring-blush-edge" : ""}`}><ProductImg id={x.asset_id} variant="thumb" className="h-16 w-20" /></button>)}</div></div>
       <div className="space-y-3"><div className="eyebrow">{d.family_name}</div><h1 className="font-serif text-4xl text-ink" data-testid="woa-item-title">{d.title}</h1>

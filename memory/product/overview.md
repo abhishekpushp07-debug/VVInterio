@@ -95,6 +95,8 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-76 | Clear navigation: workflow-grouped sidebar (Today · Sell · Design · Societies & flats · Studio setup · Data & growth), "+ New" menu, Ctrl/⌘-K quick finder, breadcrumbs, "Start here" panel + guided demo tour | All staff | 10.5 |
 | F-77 | DEMO dataset: 4 more societies with towers, flats, flat types, looks; 12 families across stages with confirmed PDFs; 20 leads; visits; offers; testimonials — labelled DEMO, one-click remove / reload, excluded from reports by default | Owner | 10.5 |
 | F-78 | Every image opens something: shared full-screen viewer (zoom, swipe, set navigation, credits, AI labels, context actions), public inspiration board pages with "Get this look", TV mirroring | All | 10.5 |
+| F-79 | Mood Board Studio: every mood board is a finished poster image (8 templates inspired by owner references — Arch Grid, Scrapbook Script, Editorial Sheet, Concrete Pinboard, Product Pinboard, Washi Paper, Flat-lay, Material Stack), ≥300 boards (~40 styles × room focus), poster-first gallery, share / download / A4, used in Present, TV, PDF, public Inspiration; zero AI spend (VV-owned AI images + catalogue + Pixabay + CC0 textures) | Designer / Consultant / Family | 10.6 |
+| F-80 | Liquid Lucidity: one thick, refractive, liquid-glass material with satin-silk light across every page of the staff app, Present/TV and the public website; each area its own silk tint; light-only; photos never blurred (owner screenshots, Dec 13 2026) | All | LG |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |
@@ -132,6 +134,10 @@ Build cycles (each has its own requirement.md + journeys.md, written right befor
 - Cycle 10.2 → Leads inbox + visit booking & front desk (plan phases 20–21) → [phase10_2/requirement](phase10_2/requirement.md) · [journeys](phase10_2/journeys.md) — DONE
 - Cycle 10.3 → Sales pitch boosters (CTO addition, owner-approved direction Dec 2026): F-60–F-70 → [phase10_3/requirement](phase10_3/requirement.md) · [journeys](phase10_3/journeys.md) — BUILDING
 - Cycle 10.5 → Clear navigation, guided demo data, every image opens something (F-76–F-78; owner feedback Dec 2026) → [phase10_5/requirement](phase10_5/requirement.md) · [journeys](phase10_5/journeys.md) — NEXT (after 10.3 slice 2)
+- PICTURE-FIRST PLAN (owner, Dec 2026): InDesign ID1–ID6 + Mood boards MB1–MB6, 12 phases × 25 pockets → [plan_pictures.md](plan_pictures.md). Free repositories + libraries first, Pinterest via official embeds / Owner's boards, Google links via vault; AI optional. Supersedes cycle 10.6 docs.
+- Cycle 10.6 (superseded by MB1–MB4) → Mood Board Studio — poster boards ×300 (F-79; owner feedback Dec 2026) → [phase10_6/requirement](phase10_6/requirement.md) · [journeys](phase10_6/journeys.md) — NEXT (after 10.5)
+- LG → Liquid Lucidity — whole website + app beautification (F-80; owner, Dec 13 2026) → [plan_liquid_glass.md](plan_liquid_glass.md) — runs right after ID3 is tested, before MB2; every later phase builds its screens in the LG kit.
+- PART 2 (PARKED, memory only — do not plan or build until the Owner discusses it): multi-company sign-up with company codes (e.g. KKFF24), phone + 4-digit PIN logins, staff join by code with owner approval, shared VV database for all companies, plus a mobile app; Part 2 phases P2-01…P2-30 → [part2_memory.md](part2_memory.md). Part 1 (this website + ERP) finishes first.
 - PAUSED by Owner (Dec 2026, Universal Key spend): growth Wave 1 + auto-resume, F-61 room visualisation, F-69 pitch coach, F-72 "Make a VV original". Owner wants the reason explained later; resume only on Owner instruction.
 - Cycle 10.4 → World inspiration engine (F-71–F-75; owner request Dec 2026: use the world's best imagery legally)
 - Cycle 11 → Plan phases 22–24 (site measurement, quotation, interior order booking)
@@ -151,6 +157,7 @@ Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updat
 
 ## UI/UX Rules
 - Palette (owner, Dec 2026): NO green. Sky blue ≈ #5AB4E5 (actions, links, focus; tint #CFEAF8), lightest teal ≈ #E6F6F5 (surfaces), baby-pink hint ≈ #FBE6EC / edge #E8A9BC (selected tabs, segments, cards), deep ink navy ≈ #1F2A37 text, warm white ≈ #FCFBF8 background. Refined serif for room/design names; highly legible sans for controls. Replaces the PDF's forest / brass palette.
+- Liquid Lucidity v3 (owner, Dec 13 2026) governs all surfaces — see design_system.md v3 + plan_liquid_glass.md.
 - Liquid-Glass control style (owner video): frosted translucent segmented controls, toggles, sliders, glass search bar, one softly glowing primary action per screen. Subtle motion; respect reduced-motion.
 - Customer presentation spacious; staff/private operations compact. Desktop presenter: ~2/3 selected room image, ~1/3 decisions. One room image dominates. No prices, staff tools or wall of badges in presentation views.
 - Breakpoints to verify: 390, 768, 1024, 1440 px; tablet landscape keeps a filmstrip. Touch targets ≥ 44 px, visible focus, sticky Apply on phone.

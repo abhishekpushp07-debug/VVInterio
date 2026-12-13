@@ -52,6 +52,7 @@ export function Families() {
   const [status, setStatus] = useState("");
   const [sp] = useSP();
   const [adding, setAdding] = useState(sp.get("new") === "1");
+  useEffect(() => { if (sp.get("new") === "1") setAdding(true); }, [sp]);
   const [archived, setArchived] = useState(false);
   const load = useCallback(() => api.get("/families", { params: { q, status: status || undefined, archived } }).then((r) => setD(r.data)), [q, status, archived]);
   useEffect(() => { load(); }, [load]);

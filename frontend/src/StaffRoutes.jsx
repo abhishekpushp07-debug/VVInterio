@@ -1,6 +1,12 @@
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { TourPanel } from "./components/nav/Tour";
 import DemoData from "./pages/p10_5/DemoData";
+import Curation from "./pages/id1/Curation";
+import Coverage from "./pages/id1/Coverage";
+import Vault from "./pages/id1/Vault";
+import PosterStudio from "./pages/mb1/PosterStudio";
+import Designs from "./pages/id2/Designs";
+import DesignPage from "./pages/id2/DesignPage";
 import { SiteFrame } from "./site/SiteShell";
 import { NotFound } from "./site/Pages";
 import { PATH_FLOW } from "./lib/calc";
@@ -147,6 +153,12 @@ export default function StaffRoutes() {
             <Route path="studio/website" element={<WebsiteAdmin />} />
         <Route path="studio/moodboards" element={<BoardsAdmin />} />
         <Route path="studio/demo" element={<DemoData />} />
+        <Route path="studio/pictures" element={<Curation />} />
+        <Route path="studio/pictures/coverage" element={<Coverage />} />
+        <Route path="studio/pictures/vault" element={<Vault />} />
+        <Route path="studio/posters" element={<PosterStudio />} />
+        <Route path="studio/designs" element={<Designs />} />
+        <Route path="studio/designs/:code" element={<DesignPage />} />
         <Route path="indesign/recipes/:id" element={<RecipeEditor />} />
       </Route>
       <Route path="*" element={<SiteFrame><NotFound /></SiteFrame>} />

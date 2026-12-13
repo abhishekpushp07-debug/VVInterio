@@ -13,6 +13,10 @@ from pymongo import MongoClient  # noqa: E402
 
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+
+
+def live(theme=None):  # ID2: InDesign now has 24 numbered designs per level; looks are made for every Live design (was 5 styles per level)
+    return db.indesign_styles.count_documents({"status": {"$ne": "Draft"}, **({"theme": theme} if theme else {})})
 B = os.environ["REACT_APP_BACKEND_URL"].rstrip("/") + "/api"
 D = login("designer@vvinterio.test")
 P = login("publisher@vvinterio.test")
@@ -52,7 +56,7 @@ def ft():
     assert st == 200, j
     CREATED["layouts"].append(j["id"])
     st, g = call("POST", f"/flat-types/{j['id']}/looks", {}, D)
-    assert st == 200 and g["created"] == 15, g
+    assert st == 200 and g["created"] == live(), g
     return j
 
 
@@ -161,7 +165,7 @@ def test_compare_area_prices():
     assert st == 200
     styles = j["styles"]
     print([(s["style_id"], s.get("price")) for s in styles])
-    assert len(styles) == 5 and all(s.get("price") for s in styles)
+    assert len(styles) == live("modern") and all(s.get("price") for s in styles)
     st2, full = call("GET", f"/societies/{GM}/flats/C-1102?theme=modern", token=D)
     fp = {s["style_id"]: s.get("price") for s in full["styles"]}
     for s in styles:

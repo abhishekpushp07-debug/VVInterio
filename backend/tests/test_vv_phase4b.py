@@ -13,6 +13,10 @@ from pymongo import MongoClient  # noqa: E402
 
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+
+
+def live(theme=None):  # ID2: InDesign now has 24 numbered designs per level; looks are made for every Live design (was 5 styles per level)
+    return db.indesign_styles.count_documents({"status": {"$ne": "Draft"}, **({"theme": theme} if theme else {})})
 D = login("designer@vvinterio.test")
 P = login("publisher@vvinterio.test")
 REC = "modern-2:living"
@@ -131,13 +135,13 @@ def test_profile_quick_entry_and_overrides():
 
 def test_styles_and_recipes():
     st = call("GET", "/indesign-styles", token=D)[1]
-    assert st["count"] == 15 and [c["label"] for c in st["categories"]] == ["Minimal", "Modern", "Luxe"]
-    assert [s["anchor"] for s in st["categories"][1]["styles"]] == ["M51", "M16", "M35", "M60", "M39"]
+    assert st["count"] == 72 and [c["label"] for c in st["categories"]] == ["Minimal", "Modern", "Luxe"]
+    assert [s["anchor"] for s in st["categories"][1]["styles"] if s["order"] <= 5] == ["M51", "M16", "M35", "M60", "M39"]  # ID2: designs 01–05 = the original styles
     for c in st["categories"]:
         for s in c["styles"]:
-            assert s["name"] and len(s["story"]) == 2 and "green" not in (db.boards.find_one({"code": s["anchor"]}).get("collection") or "").lower()
+            assert s["name"] and len(s["story"]) == 2 and (not s.get("anchor") or "green" not in (db.boards.find_one({"code": s["anchor"]}).get("collection") or "").lower())
     m = call("GET", "/room-recipes", token=D)[1]
-    assert m["counts"]["Ready"] == 300 and m["violations"] == 0
+    assert m["counts"]["Ready"] == 20 * db.indesign_styles.count_documents({}) and m["violations"] == 0
     r = call("GET", "/room-recipes/modern-1:master_bedroom", token=D)[1]
     names = {s["name"]: s for s in r["slots"]}
     assert r["style"]["name"] == "Graphite Line" and {"Bed (King)", "Bedside tables", "Full-wall wardrobe", "Dresser", "False ceiling"} <= set(names)
@@ -154,13 +158,15 @@ def test_fifteen_looks_and_no_duplicates():
     ft = call("POST", f"/societies/{gid}/flat-types", {"code": "9Z", "name": "TEST P4B six rooms", "bhk": "2 BHK", "carpet_sqft": 700, "rooms": rooms}, D)[1]
     t0 = time.time()
     r = call("POST", f"/flat-types/{ft['id']}/looks", {}, D)[1]
-    assert time.time() - t0 < 30 and r["created"] == 15 and not any(x["incomplete"] for x in r["looks"])
+    assert time.time() - t0 < 30 and r["created"] == live() and not any(x["incomplete"] for x in r["looks"])
     rev = call("GET", f"/packages/{r['looks'][7]['package_id']}", token=D)[1]["revision"]
     w = next(s for s in next(x for x in rev["rooms"] if x["room_id"] == "MBR01")["slots"] if s["id"] == "wardrobe")
     assert w["size"]["qty"] == 15 * 7
-    assert call("POST", f"/flat-types/{ft['id']}/looks", {}, D)[1]["skipped"] == 15 and db.packages.count_documents({"layout_id": ft["id"]}) == 15
+    assert call("POST", f"/flat-types/{ft['id']}/looks", {}, D)[1]["skipped"] == live() and db.packages.count_documents({"layout_id": ft["id"]}) == live()
     rd = call("GET", f"/flat-types/{ftype(gid, '3C')['id']}/readiness?theme=modern", token=D)[1]
-    assert len(rd["styles"]) == 5 and all(d["area_type"] == "kitchen" for d in rd["duplicates"])
+    orig = {x["name"] for x in db.indesign_styles.find({"theme": "modern", "order": {"$lte": 5}}, {"name": 1})}
+    # ID2: among the 5 original designs only kitchens repeat; the 19 new designs may reuse a hero piece (catalogue depth, reported in readiness)
+    assert len(rd["styles"]) == live("modern") and all(d["area_type"] == "kitchen" for d in rd["duplicates"] if len(set(d["styles"]) & orig) > 1)
 
 
 def test_bulk_activate():
@@ -205,20 +211,20 @@ def test_matrix_flat_view_and_l05():
     aid, gid = proj("Aranya Heights")["id"], proj("Green Meadows")["id"]
     t0 = time.time()
     m = call("GET", f"/societies/{aid}/matrix", token=D)[1]
-    assert time.time() - t0 < 5 and len(m["rows"]) == 25 and m["coverage"] == {"active": 375, "cells": 375}
+    assert time.time() - t0 < 5 and len(m["rows"]) == 25 and m["coverage"] == {"active": 25 * live(), "cells": 25 * live()}
     for c in (c for r in m["rows"] for g in r["categories"] for c in g["cells"]):
         assert c["rooms_filled"] == c["rooms_in_scope"] and c["cover_asset"] and c["price"]["low"] > 0 and c["price_label"] == "Indicative — GST extra — before site measurement"
     l05 = next(r for r in m["rows"] if r["code"] == "L05")
     modern = next(g for g in l05["categories"] if g["theme"] == "modern")["cells"][0]
     assert modern["style"] == "Graphite Line" and modern["package_id"] == db.packages.find_one({"layout_key": "L05", "theme": "modern", "style_no": 1})["id"]
     v = call("GET", f"/societies/{gid}/flats/C-1102?theme=modern", token=D)[1]
-    assert v["flat_type"]["name"] == "3 BHK Type C" and [c["label"] for c in v["categories"]] == ["Minimal", "Modern", "Luxe"] and len(v["styles"]) == 5
+    assert v["flat_type"]["name"] == "3 BHK Type C" and [c["label"] for c in v["categories"]] == ["Minimal", "Modern", "Luxe"] and len(v["styles"]) == live("minimal")
     for s in v["styles"]:
         assert s["prepared"] and s["price"]["low"] > 0 and all(r["cover"]["kind"] in ("board", "render") for r in s["rooms"])
     ref = next(r["cover"]["reference"] for r in v["styles"][0]["rooms"] if r["cover"].get("reference"))
     assert ref["label"] == "Illustrative reference"
     ph = call("GET", f"/societies/{gid}/flats/A-1801?theme=royal", token=D)[1]
-    assert [s["prepared"] for s in ph["styles"]] == [False, True, True, True, True] and ph["styles"][0]["message"] == "This look is being prepared"
+    assert [s["prepared"] for s in ph["styles"]][:5] == [False, True, True, True, True] and ph["styles"][0]["message"] == "This look is being prepared"
 
 
 def rate(rb, ref, level, key):

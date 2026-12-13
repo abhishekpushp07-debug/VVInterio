@@ -49,7 +49,8 @@ def op(tok, fid, body, who="consultant"):
 
 def test_indesign_styles_tour_and_why(tok, fam):
     s, d = call("GET", f"/families/{fam['id']}/indesign?theme=minimal", token=tok["consultant"])
-    assert s == 200 and len(d["styles"]) == 5 and d["flat_type"]["name"] == "3 BHK Type C"
+    live = db.indesign_styles.count_documents({"theme": d["styles"][0]["theme"] if d.get("styles") and "theme" in d["styles"][0] else "minimal", "status": {"$ne": "Draft"}})
+    assert s == 200 and len(d["styles"]) == live and d["flat_type"]["name"] == "3 BHK Type C"  # ID2: 24 numbered designs per level (was 5)
     st = d["styles"][0]
     names = [r["room_id"] for r in st["rooms"]]
     assert fam["living"] in names and (not fam["balcony"] or fam["balcony"] not in names)

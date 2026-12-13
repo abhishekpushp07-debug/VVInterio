@@ -5,11 +5,18 @@ import { api, errMsg } from "../../lib/api";
 import { Chip, PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
 import { Switch } from "../../components/ui/switch";
+import { useAuth } from "../../lib/auth";
 
 const LABEL = { sites: "Societies", towers: "Towers", units: "Flats", layouts: "Flat types", packages: "InDesign looks", projects: "Families", enquiries: "Leads", visits: "Visits", offers: "Offers", testimonials: "Testimonials", referrals: "Referrals", outbox: "Outbox rows (DEMO)" };
 const ARCH = ["sites", "projects", "enquiries", "visits", "offers", "testimonials", "referrals"];
 
 export default function DemoData() {
+  const { user } = useAuth();
+  if (user?.role !== "Owner") return <div className="glass rounded-[26px] p-8" data-testid="demo-no-access"><h1 className="font-serif text-3xl">Demo data</h1><p className="mt-2 text-sm text-ink/70">Only the Owner can manage demo data.</p></div>;
+  return <DemoDataOwner />;
+}
+
+function DemoDataOwner() {
   const [d, setD] = useState(null);
   const [ask, setAsk] = useState(false);
   const [boot, setBoot] = useState(null);

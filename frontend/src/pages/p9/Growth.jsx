@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react";
 import { api, errMsg, media } from "../../lib/api";
 import { PageHead, Segmented } from "../../components/glass";
 import { StatusPill } from "../../components/kit";
+import { ViewTrigger } from "../../components/viewer/Viewer";
 import { useAuth } from "../../lib/auth";
 
 const LV = { minimal: "Minimal", modern: "Modern", royal: "Luxe" };
@@ -12,7 +13,7 @@ const Stat = ({ label, value, testid }) => <div className="glass rounded-2xl p-4
 
 function Concept({ c, onReview }) {
   return <div className="glass overflow-hidden rounded-2xl" data-testid={`concept-${c.id}`}>
-    <div className="grid grid-cols-2 gap-0.5">{(c.images || []).map((i) => <img key={i.kind} src={media(i.asset_id, "card")} alt={`${c.name} ${i.kind} — ${i.label}`} className="aspect-square w-full object-cover" />)}</div>
+    <div className="grid grid-cols-2 gap-0.5">{(c.images || []).map((i, n) => <ViewTrigger key={i.kind} index={n} items={(c.images || []).map((x) => ({ asset_id: x.asset_id, src: media(x.asset_id, "large"), thumb: media(x.asset_id, "thumb"), caption: `${c.name} · ${x.kind}`, label: "AI concept — VV Interio" }))} testid={`concept-open-${c.id}-${i.kind}`}><img src={media(i.asset_id, "card")} alt={`${c.name} ${i.kind} — ${i.label}`} className="aspect-square w-full object-cover" /></ViewTrigger>)}</div>
     <div className="space-y-1 p-3"><div className="font-serif text-lg leading-tight">{c.name}</div><div className="line-clamp-3 text-xs text-ink/60" title={`${c.form} · ${c.mechanism}`}>{c.family} · {LV[c.level]} · {c.form} · {c.mechanism}</div>
       <div className="flex flex-wrap items-center gap-1.5"><StatusPill tone={c.status === "approved" ? "sky" : "pink"} data-testid={`concept-status-${c.id}`}>{c.status}</StatusPill>{c.approval_label && <span className="text-[11px] text-ink/60">{c.approval_label}</span>}</div>
       <div className="text-[11px] text-ink/50">{c.label}</div>

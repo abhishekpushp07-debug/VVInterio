@@ -1,0 +1,50 @@
+{
+  "summary": "Cycle 10.5a frontend test (backend skipped as asked). Most of it works. Grouped sidebar with persisted collapse (vv.nav.open), role filtering for Owner and Consultant, quick finder (Ctrl+K, C-1102 -> Green Meadows C-1102 -> flat page with 4 breadcrumbs, Estimator 'Arjun' gives no results), Start here links 1-8, the 10-step demo tour (back, next, reload persistence, finish, Present chapter changes, PDF link returns 200 application/pdf), DEMO chips on societies (4), families (12), leads (20) and the calendar, the Demo data page (counts, Loaded, boot done, include switch on/off/persist, remove dialog opened then Keep), the mobile drawer, finder and New menu at 360 and 768, and no horizontal overflow at 360/768/1024 on the 4 pages. Problems found: (1) the + New menu and the pick-society dialog do nothing when the target route is already open, because forms and tabs read the URL only on first mount; (2) Leads and Follow-ups in the sidebar do not re-filter each other; (3) the New menu shows society, tower and flat-type items to roles that get a 403 from the backend; (4) demo past visits are shifted to 04:02-11:02 IST, and the calendar draws visits before 9 AM above the grid, over the day headers.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "demo.py seed_visits/shift()", "issue": "Completed, checked-in and no-show demo visits are shifted to now - N days - K hours, so they land at odd IST times such as 04:02, 05:02 and 07:02 AM, outside branch hours 10:00-19:00. Upcoming demo visits are correct (17:00 IST, Mon 14 to Sat 26 Dec)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "NewMenu new-society / Masters.jsx MastersHome", "issue": "On /masters, clicking + New > New society changes the URL to /masters?new=1 but the form does not open. `adding` is useState(sp.get('new')==='1') and is read only on mount. It works from other pages.", "selector": "[data-testid=new-society] -> [data-testid=new-project]", "priority": "HIGH"},
+      {"component": "Families.jsx / Leads.jsx", "issue": "Same bug: + New > New family on /families and + New > New lead on /leads do not open new-family-form or add-lead-form.", "selector": "[data-testid=new-family], [data-testid=new-lead]", "priority": "MEDIUM"},
+      {"component": "Masters.jsx ProjectMaster tab", "issue": "The tab is useState(sp.get('tab')) and is not synced to the URL. From /masters/<A>?tab=flats, New tower > pick Lotus Crest opens /masters/<B>?tab=towers but the Flats tab stays selected and there is no tower form. New flat type from a society page also stays on Towers instead of switching to Flat types. Breadcrumb tower links (?tab=flats&tower=C) have the same problem when you are already on a masters page.", "selector": "[data-testid=pick-society-*], [data-testid=project-tabs]", "priority": "MEDIUM"},
+      {"component": "Leads.jsx sidebar twins", "issue": "Opening Follow-ups (/leads?today=1) from /leads still shows all 20 demo leads; loading the URL directly shows 2. Going back to Leads from Follow-ups keeps the today filter (still 2 rows). `f` is initialised from the URL only once.", "selector": "[data-testid=nav-follow-ups], [data-testid=nav-leads]", "priority": "MEDIUM"},
+      {"component": "Visits.jsx Grid", "issue": "Visits before hours.from (9 AM) get a negative top and are drawn above the grid, over the day headers. Seen with 4 demo visits in the week of 7-13 Dec (Manish Rawat 4:02 AM, Varun Hegde 5:02 AM, and others). The position needs clamping, or out-of-hours visits need their own row.", "selector": "[data-testid^=cal-visit-]", "priority": "LOW"},
+      {"component": "NewMenu OPTS role filter", "issue": "New society, New tower and New flat type have no roles filter, so Estimator, Consultant and Front desk see them. POST /api/masters/projects returns 403 for Estimator (editor = Owner or Designer only).", "selector": "[data-testid=new-society],[data-testid=new-tower],[data-testid=new-flat-type]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Consultant opens /studio/demo directly", "issue": "There is no route guard. The page shows a skeleton that never finishes loading, plus a toast saying 'Only the Owner can manage demo data'. It should redirect or show a no-access state.", "affected_selectors": ["[data-testid=demo-data-page]"]}
+    ],
+    "design_issues": [
+      {"screen": "Shell", "issues": [
+        "Breadcrumbs render twice (top bar and a hidden lg:hidden copy), so crumb-0..n data-testids appear twice and /api/nav/crumbs is called twice per detail page.",
+        "NavLink sets aria-current='page' on Families while on /families?present=1, and on Leads while on /leads?today=1. The highlight is correct but aria-current is wrong.",
+        "The tour panel (bottom-right, z-60) covers the Live Helper button while the tour runs.",
+        "Studio home hero: the text reads 'The interior library holds — migrated designs across — families' (counts missing) and the hero image shows 'No image'. Possibly older than this cycle."
+      ]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Keep MastersHome `adding`, Families `adding`, Leads `adding` and the filter state `f`, and the ProjectMaster `tab`, in sync with useSearchParams (useEffect on sp), so the + New menu, pick-society, breadcrumbs and the Leads/Follow-ups twins work when the route is already open.",
+    "Add roles ['Owner','Designer'] to the society, tower and flat-type entries in NewMenu OPTS (match the backend editor role).",
+    "In demo.py shift(), put past demo visits inside branch hours (for example IST 11:00-16:00 on past days).",
+    "In the calendar Grid, clamp or hide visits outside d.hours.",
+    "Add an Owner route guard for /studio/demo (and other owner-only routes)."
+  ],
+  "critical_code_review_comments": [
+    "Several pages use `useState(sp.get(...))`, so query params are read only on mount. This now breaks with the new + New menu, quick finder and sidebar twins that navigate within the same route.",
+    "Shell renders <Breadcrumbs/> twice; render it once and switch layout with CSS, or skip the fetch for the hidden copy.",
+    "Item passes aria-current={on ? 'page' : undefined}, but NavLink overrides it. Use NavLink's aria-current prop ('page' or false) or a plain Link."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "skipped (frontend only)", "frontend": "~85% (9 of 9 feature areas exercised; 4 functional bugs in same-route navigation and role gating)"},
+  "seed_data_creation": "Created society 'TEST 105a Society' (id d134ed39c615, Pune) with tower T1 (40 flats), then set its status to Archived. Started a Present session for demo family 8275bbe47ca5 through the tour. The demo include switch was turned on, then back OFF. Demo remove was not confirmed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Today in the test env is Sunday 13 Dec 2026, when the branch is closed, so /visits/today has no visits and visit-demo-* cannot be checked today. Upcoming demo visits are at 17:00 IST on 14-19 and 24-26 Dec. Demo society ids: Lotus Crest d23aa9c50d1e, Skyline fb0c0b0f6f71, Palm Grove 7efb77d62615, Sea Breeze f91bc84b27aa. Tour family 8275bbe47ca5 (Arjun Rao); its PDF is at /api/families/8275bbe47ca5/selections/SEL-2026-01216-v1/pdf. Retest the same-route cases: + New > New society while on /masters; New family on /families; New lead on /leads; pick-society from /masters/<id>?tab=flats; Leads <-> Follow-ups.",
+  "rca of the issue": "Same-route navigation bugs: React Router keeps the component mounted when only the query string or :id changes, and state set with useState(searchParams.get(x)) is never re-derived. Fix: a useEffect that watches sp, or read the value from sp directly. Calendar overlap: the top value (v.minute - from*60)/60*H is negative for visits before 9 AM, and demo shift() creates such visits because it uses wall-clock offsets."
+}

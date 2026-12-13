@@ -119,6 +119,7 @@ export function LeadsInbox() {
   const [d, setD] = useState(null);
   const [f, setF] = useState({ today: sp.get("today") === "1" });
   const [adding, setAdding] = useState(sp.get("new") === "1");
+  useEffect(() => { setF((x) => ({ ...x, today: sp.get("today") === "1" })); if (sp.get("new") === "1") setAdding(true); }, [sp]);
   const [picked, setPicked] = useState([]);
   const [error, setError] = useState("");
   const owner = user?.role === "Owner";

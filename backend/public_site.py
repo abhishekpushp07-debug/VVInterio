@@ -149,6 +149,44 @@ def fmt_ft(v):
     return f"{f}'" + (f" {i}\"" if i else "")
 
 
+def pub_img(p, caption=None):
+    from designs import pub_pic
+    q = pub_pic(p)
+    c = p.get("credit") or {}
+    credit = f"Photo by {c.get('name')} on Unsplash" if p["source"] == "unsplash" else c.get("text") or " · ".join(x for x in (c.get("name"), (p.get("licence") or {}).get("label")) if x)
+    return {"src": q["thumb"], "large": q["src"], "caption": caption, "alt": q["alt"], "credit": credit, "credit_url": c.get("url") or p.get("landing_url"), "picture_id": p["id"]}
+
+
+async def design_hero(style_id):
+    from designs import pic_map
+    d = await db.indesign_styles.find_one({"id": style_id, "status": "Live"}, {"_id": 0, "hero": 1})
+    pm = d and d.get("hero") and await pic_map([d["hero"]])
+    return pub_img(pm[d["hero"]]) if pm and d["hero"] in pm else None
+
+
+async def design_gallery(p, rev):
+    """ID3.14: public look gallery from the Live design's own pictures, for this flat's rooms (Unsplash hotlinked; stored copies via the gated route)."""
+    from designs import AREA_SLOT, BEDROOMS, label_of, pic_map
+    st = await db.indesign_styles.find_one({"theme": p.get("theme"), "order": p.get("style_no"), "status": "Live"}, {"_id": 0})
+    if not st or not st.get("rooms"):
+        return None
+    lay = await db.layouts.find_one({"id": p["layout_id"]}, {"_id": 0, "current_rev": 1})
+    lr = await db.layout_revs.find_one({"layout_id": p["layout_id"], "rev": (lay or {}).get("current_rev")}, {"_id": 0, "rooms": 1}) or {}
+    area = {x["id"]: x.get("area_type") for x in lr.get("rooms", [])}
+    pics = await pic_map([x for v in st["rooms"].values() for x in v])
+    rooms, seen = [], set()
+    for r in [{"room_id": None, "name": "Living"}] if not rev.get("rooms") else rev["rooms"]:
+        slot = AREA_SLOT.get(area.get(r.get("room_id")) or "living")
+        cands = st["rooms"].get(slot) or ([x for b in BEDROOMS for x in st["rooms"].get(b, [])] if slot in BEDROOMS else [])
+        pid = next((x for x in cands if x in pics and x not in seen), None)
+        if pid:
+            seen.add(pid)
+            rooms.append({"room": r.get("name"), "note": None, "images": [pub_img(pics[pid], f"{label_of(st)} · {r.get('name')}")]})
+    if st.get("hero") in pics and st["hero"] not in seen:
+        rooms.insert(0, {"room": "Living", "note": None, "images": [pub_img(pics[st["hero"]], f"{label_of(st)} · Living")]})
+    return {"rooms": rooms, "name": st["name"], "label": label_of(st), "slug": f"{label_of(st).split()[0].lower()}-{st['order']:02d}"} if rooms else None
+
+
 async def looks_for(lay, lr, s, u, prices):
     from looks import style_columns
     out = []
@@ -158,8 +196,10 @@ async def looks_for(lay, lr, s, u, prices):
         for st in cols["styles"]:
             if not st.get("prepared") or not st.get("package_id"):
                 continue
-            bi = await board_imgs(st["style_id"])
-            row = {"style_id": st["style_id"], "name": st["name"], "story": st.get("story"), "palette": st.get("palette") or [], "package_id": st["package_id"], "image": img(bi[0] if bi else None)}
+            hero = await design_hero(st["style_id"])  # ID3.14: the design's own hero picture first
+            bi = [] if hero else await board_imgs(st["style_id"])
+            row = {"style_id": st["style_id"], "name": st["name"], "label": st.get("label"), "story": st.get("story"), "palette": st.get("palette") or [], "package_id": st["package_id"],
+                   "image": hero or img(bi[0] if bi else None)}
             if prices and st.get("price"):
                 row["price_from"] = f"from {inr(st['price']['low'])} · GST extra"
             looks.append(row)
@@ -204,7 +244,7 @@ async def site(lang: str = "en"):
     for x in boards:
         hero = next((i["asset_id"] for i in x.get("images", []) if i.get("slot") == "hero" and i.get("asset_id") in ok), None)
         if hero:
-            insp.append({"code": x["code"], "name": x["name"], "level": dict(LEVELS).get(x.get("level"), x.get("level")), "image": img(hero)})
+            insp.append({"code": x["code"], "name": x["name"], "slug": slug(x["name"]), "level": dict(LEVELS).get(x.get("level"), x.get("level")), "image": img(hero)})
     films = [{"video_id": f["video_id"], "title": f["title"]} async for f in db.films.find({"featured": True, "archived": {"$ne": True}, "test_only": {"$ne": True},
                                                                                         "tags.category": {"$not": re.compile("^(tscheck|test)", re.I)}}, {"_id": 0, "video_id": 1, "title": 1}).limit(6)]
     socs = [{"slug": slug(s["name"]), "name": s["name"], "city": s.get("city")} for s in await shown_sites()]
@@ -303,8 +343,13 @@ async def public_film(pid: str):
     m = await manifest(pid)
     ok, spare = await eligible_ids(), await board_imgs(p["style_id"], captions=True)
     used = {s["image"]["asset_id"] for s in m["slides"] if s.get("image")}
+    live_ids = {x for d in await db.indesign_styles.find({"status": "Live", "id": p["style_id"]}, {"_id": 0, "rooms": 1}).to_list(1) for v in (d.get("rooms") or {}).values() for x in v}
     for sl in m["slides"]:
         im = sl.get("image")
+        if im and im.get("picture_id") in live_ids:  # ID3.13: stored design picture → gated public picture route (asset stays Private)
+            sl["live"] = {"src": f"/api/public/designs/picture/{im['picture_id']}/large", "w": im["w"], "h": im["h"], "picture_id": im["picture_id"], "credit": sl.get("credit")}
+            sl["image"] = None
+            continue
         if im and im["asset_id"] not in ok:
             sl["image"] = None
             want = words(sl.get("title")) if sl["kind"] == "room" else None
@@ -483,6 +528,10 @@ async def sitemap(req: Request):
         async for u in db.units.find({"site_id": s["id"], "layout_id": {"$ne": None}}, {"_id": 0, "number": 1, "tower_id": 1}):
             t = await db.towers.find_one({"id": u["tower_id"]}, {"_id": 0, "code": 1})
             urls.append(f"/homes/{sl}/{t['code'].lower()}/{u['number'].lower()}")
+    ok = await eligible_ids()
+    async for b in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0, "name": 1, "images": 1}):
+        if any(i.get("slot") == "hero" and i.get("asset_id") in ok for i in b.get("images", [])):
+            urls.append(f"/inspiration/{slug(b['name'])}")
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
           "".join(f"  <url><loc>{escape(o + u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     return Response(content=xml, media_type="application/xml")
@@ -505,6 +554,13 @@ async def seo_for(path):
     name = b.get("studio_name") or "VV Interio"
     title, desc, image = TITLES.get(path.rstrip("/") or "/", "Page not found"), lang_of(DEFAULT["subheadline"], "en"), None
     c = await content()
+    m = re.match(r"^/inspiration/([a-z0-9-]+)/?$", path)
+    if m:
+        try:
+            ib = await inspiration_board(m.group(1))
+            return {"title": ib["seo"]["title"], "description": ib["seo"]["description"], "image": ib["seo"]["image"]}
+        except AppError:
+            pass
     if path == "/":
         desc = lang_of(c["subheadline"], "en")
     m = re.match(r"^/homes/([a-z0-9-]+)(?:/([a-z0-9]+)/([a-z0-9]+))?/?$", path)
@@ -547,3 +603,53 @@ async def health():
     t0 = time.perf_counter()
     await db.command("ping")
     return {"ok": True, "api": "up", "database": "up", "db_ms": round((time.perf_counter() - t0) * 1000, 1), "time": now_iso()}
+
+
+@router.get("/public/inspiration/{key}", summary="Public inspiration board page (/inspiration/<slug>): collage, palette, materials, rooms — Public-eligible images only")
+async def inspiration_board(key: str):
+    ok = await eligible_ids()
+    async for b in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0}):
+        if key not in (slug(b["name"]), b["code"].lower()):
+            continue
+        ims = [{**img(i["asset_id"]), "caption": i.get("caption") or b["name"], "kind": i.get("kind"), "slot": i.get("slot"), "label": i.get("label") or None}
+               for i in b.get("images", []) if i.get("asset_id") in ok and i.get("status", "ready") == "ready"]
+        if not any(i["slot"] == "hero" for i in ims):
+            break
+        return {"code": b["code"], "slug": slug(b["name"]), "name": b["name"], "subtitle": b.get("subtitle"), "level": dict(LEVELS).get(b.get("level"), b.get("level")),
+                "level_key": b.get("level"), "story": b.get("story"), "mood_words": b.get("mood_words") or [], "palette": [{"name": r.get("name"), "hex": r.get("hex"), "role": r.get("role")} for r in b.get("roles") or []],
+                "materials": b.get("materials") or [], "furniture": b.get("furniture") or [], "rooms": [b.get("hero_room")] + list(b.get("secondary_rooms") or []), "images": ims,
+                "seo": {"title": f"{b['name']} interiors — {b.get('subtitle') or ''} | VV Interio".replace(" —  |", " |"), "description": (b.get("story") or "")[:155], "image": ims[0]["large"] if ims else None}}
+    raise AppError(404, "This inspiration board is not on the website")
+
+
+@router.get("/public/looks/{package_id}/gallery", summary="Public look gallery, room by room (only for looks of societies shown on the website; Public-eligible images only)")
+async def look_gallery(package_id: str):
+    p = await db.packages.find_one({"id": package_id, "active_rev": {"$ne": None}}, {"_id": 0})
+    lay = p and await db.layouts.find_one({"id": p["layout_id"]}, {"_id": 0, "site_id": 1})
+    if not lay or lay.get("site_id") not in {s["id"] for s in await shown_sites()}:
+        raise AppError(404, "This look is not on the website")
+    rev = await db.package_revs.find_one({"package_id": package_id, "rev": p["active_rev"]}, {"_id": 0, "rooms": 1})
+    g = await design_gallery(p, rev or {})
+    if g:
+        return {"package_id": package_id, "name": g["name"], "design_label": g["label"], "design_slug": g["slug"], "level": p.get("theme"), "rooms": g["rooms"], "board": [], "label": None}
+    ok = await eligible_ids()
+    rooms = []
+    for r in (rev or {}).get("rooms", []):
+        ims = [{**img(a["asset_id"]), "caption": r.get("name")} for a in r.get("angles") or [] if a.get("asset_id") in ok]
+        if not ims:  # room render not public: show the room's included products that are Public-eligible
+            keys = [(x.get("included") or {}).get("item_key") for x in r.get("slots") or []]
+            async for it in db.items.find({"key": {"$in": [k for k in keys if k]}}, {"_id": 0, "key": 1, "title": 1, "hero_asset": 1}):
+                if it.get("hero_asset") in ok and len(ims) < 4:
+                    ims.append({**img(it["hero_asset"]), "caption": f"{r.get('name')} · {it['title']}"})
+        if ims:
+            rooms.append({"room": r.get("name"), "note": r.get("rationale"), "images": ims})
+    st = await db.indesign_styles.find_one({"theme": p.get("theme"), "order": p.get("style_no")}, {"_id": 0, "id": 1, "name": 1})
+    bids = await board_imgs(st["id"]) if st else []
+    caps = {}
+    async for b in db.boards.find({"type": "editorial", "images.asset_id": {"$in": bids}}, {"_id": 0, "images": 1}):
+        caps |= {i["asset_id"]: i.get("caption") for i in b["images"]}
+    board = [{**img(i), "caption": caps.get(i) or "Look board"} for i in bids]
+    if not rooms:  # no public room renders: walk the look's board room by room
+        for im in board:
+            rooms.append({"room": im["caption"], "note": None, "images": [im]})
+    return {"package_id": package_id, "name": (st or {}).get("name") or p.get("name"), "level": p.get("theme"), "rooms": rooms, "board": board, "label": "AI visualisation"}

@@ -10,6 +10,7 @@ from core import AppError, current_user, db, now_iso, owner_only
 from packages import eligible, new_package, open_draft, theme_label
 from routes_calc import rate_book
 from routes_studio import approver, editor
+from designs import label_of
 from sites import uid
 from societies import area_map, society
 
@@ -171,8 +172,14 @@ async def ensure_styles():
                 "palette": palette_of(b), "created_at": now_iso()}}, upsert=True)
 
 
-async def styles_of(theme=None):
-    return [s async for s in db.indesign_styles.find({"theme": theme} if theme else {}, {"_id": 0}).sort([("theme", 1), ("order", 1)])]
+async def styles_of(theme=None, live=False, original=False):
+    """live=True → only Live designs (what families see, ID2 REQ-681); original=True → the 15 original styles (designs 01–05)."""
+    q = {"theme": theme} if theme else {}
+    if live:
+        q["status"] = {"$ne": "Draft"}  # Live designs (an original style without a status yet still shows)
+    if original:
+        q["order"] = {"$lte": 5}
+    return [s async for s in db.indesign_styles.find(q, {"_id": 0, "clip_text": 0, "scores": 0}).sort([("theme", 1), ("order", 1)])]
 
 
 @router.get("/indesign-styles", summary="InDesign styles: 5 per category (Minimal, Modern, Luxe) with name, story, anchor mood board and palette")
@@ -444,7 +451,7 @@ class GenIn(BaseModel):
 async def create_looks(fid: str, b: GenIn = GenIn(), user=Depends(editor)):
     t0 = time.perf_counter()
     lay, lr = await flat_type_of(fid)
-    out = [await generate_look(lay, lr, s, user["name"], new_revision=b.new_revision) for s in await styles_of()]
+    out = [await generate_look(lay, lr, s, user["name"], new_revision=b.new_revision) for s in await styles_of(live=True)]
     return {"flat_type": lay.get("code", lay["key"]), "looks": out, "created": sum(x["result"] == "created" for x in out),
             "skipped": sum(x["result"] == "skipped" for x in out), "seconds": round(time.perf_counter() - t0, 2)}
 
@@ -453,7 +460,7 @@ async def create_looks(fid: str, b: GenIn = GenIn(), user=Depends(editor)):
 async def create_society_looks(sid: str, user=Depends(editor)):
     t0 = time.perf_counter()
     await society(sid)
-    sts = await styles_of()
+    sts = await styles_of(live=True)
     ctx = {s["id"]: await gen_context(s) for s in sts}
     res = []
     async for lay in db.layouts.find({"site_id": sid, "variant_of": None}, {"_id": 0}).sort("key", 1):
@@ -470,7 +477,7 @@ async def ft_readiness(fid: str, theme: Optional[str] = None):
     lay, lr = await flat_type_of(fid)
     lrooms = {x["id"]: x for x in lr["rooms"]}
     out, heroes = [], {}
-    for s in await styles_of(theme):
+    for s in await styles_of(theme, live=True):
         p = await db.packages.find_one({"layout_id": lay["id"], "theme": s["theme"], "style_no": s["order"]}, {"_id": 0})
         r = await db.package_revs.find_one({"package_id": p["id"], "rev": p.get("draft_rev") or p.get("active_rev")}, {"_id": 0}) if p else None
         row = {"style_id": s["id"], "style": s["name"], "theme": s["theme"], "package_id": p and p["id"], "status": "Active" if p and p.get("active_rev") else "Draft" if p else "Missing",
@@ -601,7 +608,11 @@ async def matrix(sid: str, block: Optional[str] = None):
     s = await society(sid)
     rb, meta = await rates()
     th = [t async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
-    sts = await styles_of()
+    sts = await styles_of(live=True)
+    from designs import pic_map  # ID3.16: the matrix shows each design's hero picture, not product grids
+    heroes = {d["id"]: d.get("hero") async for d in db.indesign_styles.find({"id": {"$in": [x["id"] for x in sts]}}, {"_id": 0, "id": 1, "hero": 1})}
+    hp = await pic_map(list(heroes.values()))
+    pic = {k: {f: hp[v].get(f) for f in ("id", "source", "asset_id", "display", "credit", "alt", "tone")} for k, v in heroes.items() if v in hp}
     towers = {t["id"]: t["code"] async for t in db.towers.find({"site_id": sid}, {"id": 1, "code": 1})}
     agg = {}
     async for c in db.units.aggregate([{"$match": {"site_id": sid, "layout_id": {"$ne": None}}}, {"$group": {"_id": {"l": "$layout_id", "t": "$tower_id"}, "n": {"$sum": 1}}}]):
@@ -628,13 +639,13 @@ async def matrix(sid: str, block: Optional[str] = None):
                 p = pk.get((lay["id"], t["code"], st["order"]))
                 r = revs.get((p["id"], p.get("active_rev") or p.get("draft_rev"))) if p else None
                 if not r:
-                    cells.append({"style_id": st["id"], "style": st["name"], "readiness": "Missing", "package_id": None})
+                    cells.append({"style_id": st["id"], "style": st["name"], "readiness": "Missing", "package_id": None, "picture": pic.get(st["id"])})
                     continue
                 f, n = filled(r, lrooms)
                 hero = next((x.get("scene_asset") for x in r["rooms"] if lrooms.get(x["room_id"], {}).get("area_type") == "living" and x.get("scene_asset")), None) \
                     or next((x.get("scene_asset") for x in r["rooms"] if x.get("scene_asset")), None)
                 cell = {"style_id": st["id"], "style": st["name"], "readiness": "Ready" if p.get("active_rev") else "Draft", "package_id": p["id"], "rev": r["rev"],
-                        "rooms_filled": f, "rooms_in_scope": n, "cover_asset": hero, "palette": st.get("palette", [])}
+                        "rooms_filled": f, "rooms_in_scope": n, "cover_asset": hero, "palette": st.get("palette", []), "picture": pic.get(st["id"]), "label": label_of(st)}
                 if p.get("active_rev"):
                     cell.update({"price": money(price_of(rb, r, lrooms, city)["total"]), "price_label": PRICE_LABEL})
                 else:
@@ -659,9 +670,9 @@ async def style_columns(lay, lr, s, theme, unit=None, area=None):
     label = await theme_label(theme)
     city = s.get("city", "").lower() or None
     cols = []
-    for st in await styles_of(theme):
+    for st in await styles_of(theme, live=True):
         p = await db.packages.find_one({"layout_id": lay["id"], "theme": theme, "style_no": st["order"]}, {"_id": 0})
-        base = {"style_id": st["id"], "name": st["name"], "story": st.get("story", []), "anchor": st.get("anchor"), "palette": st.get("palette", []), "editorial": st.get("editorial")}
+        base = {"style_id": st["id"], "name": st["name"], "code": st.get("code"), "number": st.get("number"), "label": label_of(st), "story": st.get("story", []), "anchor": st.get("anchor"), "palette": st.get("palette", []), "editorial": st.get("editorial")}
         if not p or not p.get("active_rev"):
             cols.append({**base, "prepared": False, "message": PREPARING})
             continue

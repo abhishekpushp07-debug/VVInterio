@@ -48,7 +48,8 @@ function Alternatives({ fid, unitId, room, line, op, onItem, close, tone }) {
 function Line({ l, room, open, op }) {
   const [note, setNote] = useState(l.note || "");
   return <div className="glass grid grid-cols-[96px_1fr] gap-3 rounded-2xl p-3 sm:grid-cols-[120px_1fr_auto]" data-testid={`line-${l.key}`}>
-    <ProductImg id={l.item?.hero_asset} alt={l.item?.title} className="aspect-square w-full rounded-xl" />
+    <ProductImg id={l.item?.hero_asset} alt={l.item?.title} className="aspect-square w-full rounded-xl" view={l.item && { caption: l.item.title, credit: l.item.family_name, testid: `line-img-open-${l.key}`,
+      actions: [{ label: "Open item", href: `/woa/item/${l.item.key}` }, { label: "Heart", primary: true, onClick: () => op({ op: "fav_add", item_key: l.item.key, room_id: room.room_id, slot_id: l.slot_id }, { ok: `${l.item.title} saved` }) }] }} />
     <div className="min-w-0 space-y-1"><div className="text-xs uppercase tracking-[0.14em] text-ink/50">{l.slot} · {l.item?.family_name}</div>
       <div className="font-semibold text-ink" data-testid={`line-title-${l.key}`}>{l.retained ? `Yours (retained): ${room.retained}` : l.item?.title || "—"}</div>
       <div className="text-xs text-ink/55">{l.count_label}</div>
@@ -85,13 +86,13 @@ export default function CustomiseChapter({ fid, unitId, onFocus, goInDesign, onI
           <div className="flex items-baseline gap-3"><h2 className="display text-3xl">{room.name}</h2><span className="text-sm text-ink/55">{room.L} × {room.W} ft</span>
             <span className="text-sm font-semibold text-ink/70" data-testid="room-change-counter">{room.changes} change{room.changes === 1 ? "" : "s"}</span></div>
           {room.lines.map((l) => <Line key={l.key} l={l} room={room} open={setLine} op={op} />)}
-          {room.extras.map((e) => <div key={e.id} className="glass flex items-center gap-3 rounded-2xl p-3" data-testid={`extra-${e.id}`}><ProductImg id={e.item?.hero_asset} className="h-16 w-16 rounded-xl" />
+          {room.extras.map((e) => <div key={e.id} className="glass flex items-center gap-3 rounded-2xl p-3" data-testid={`extra-${e.id}`}><ProductImg id={e.item?.hero_asset} className="h-16 w-16 rounded-xl" view={e.item && { caption: e.item.title, actions: [{ label: "Open item", href: `/woa/item/${e.item.key}` }] }} />
             <div className="flex-1"><div className="text-xs uppercase tracking-[0.14em] text-ink/50">Extra · {e.item?.family_name}</div><div className="font-semibold">{e.item?.title}</div></div>
             <QuietButton onClick={() => op({ op: "extra_remove", target_id: e.id }, { ok: "Extra removed" })} data-testid={`extra-remove-${e.id}`}><Trash2 className="h-4 w-4" />Remove</QuietButton></div>)}
         </section>
         <aside className="glass h-fit space-y-3 rounded-[28px] p-5" data-testid="customise-side">
           <div className="eyebrow">Favourites for this room</div>
-          {room.favourites.length ? room.favourites.map((f) => <div key={f.id} className="flex items-center gap-2 text-sm" data-testid={`room-fav-${f.id}`}><ProductImg id={f.item?.hero_asset} className="h-10 w-10 rounded-lg" /><span className="flex-1">{f.item?.title}</span>{f.final && <StatusPill tone="sky">Final pick</StatusPill>}</div>)
+          {room.favourites.length ? room.favourites.map((f) => <div key={f.id} className="flex items-center gap-2 text-sm" data-testid={`room-fav-${f.id}`}><ProductImg id={f.item?.hero_asset} className="h-10 w-10 rounded-lg" view={f.item && { caption: f.item.title, actions: [{ label: "Open item", href: `/woa/item/${f.item.key}` }] }} /><span className="flex-1">{f.item?.title}</span>{f.final && <StatusPill tone="sky">Final pick</StatusPill>}</div>)
             : <p className="text-sm text-ink/55">Hearts saved for {room.name} appear here and lead the alternatives.</p>}
           <div className="eyebrow pt-2">Change log</div>
           <ul className="max-h-72 space-y-1.5 overflow-auto text-xs text-ink/70" data-testid="change-log">{d.changes.length ? d.changes.map((c) => <li key={c.id}><span className="text-ink/45">{c.ist}</span> · <b>{c.actor}</b> · {c.room} · {c.slot}: {c.old || "—"} → {c.new || "—"} <i>({c.kind}{c.undone ? ", undone" : ""}{c.previous_look ? ", previous look" : ""})</i></li>) : <li>No changes yet.</li>}</ul>

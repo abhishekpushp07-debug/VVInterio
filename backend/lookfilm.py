@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 from pydantic import BaseModel, Field
 
 from core import AppError, current_user, db, now_iso
+from designs import AREA_SLOT, display_name
 from routes_studio import roles_only
 
 router = APIRouter(prefix="/api")
@@ -69,6 +70,8 @@ async def manifest(pid):
     lay = await db.layouts.find_one({"id": p["layout_id"]}, {"_id": 0}) or {}
     lr = await db.layout_revs.find_one({"layout_id": p["layout_id"], "rev": lay.get("current_rev")}, {"_id": 0, "rooms": 1}) or {}
     sizes = {r.get("id"): r.get("size") or {} for r in lr.get("rooms", [])}
+    areas = {r.get("id"): r.get("area_type") for r in lr.get("rooms", [])}
+    real = await design_shots(st)
     board = st.get("editorial") and await db.boards.find_one({"code": st["editorial"]}, {"_id": 0})
     bimgs = [i for i in (board or {}).get("images", []) if i.get("approved") and i.get("status") == "ready" and i.get("asset_id")]
     used = set()
@@ -82,9 +85,23 @@ async def manifest(pid):
 
     level = LEVEL.get(p.get("theme"), (p.get("theme") or "").title())
     flat_type = flat_type_label(lay)
-    slides = [{"kind": "title", "image": await dims(take(lambda i: i["slot"] == "hero") or "") if bimgs else None,
-               "title": st.get("name"), "sub": f"{level} · {flat_type}", "eyebrow": "VV Interio · InDesign look"}]
+    want = {AREA_SLOT.get(a) for a in areas.values()}
+    t_shot = None
+    for sl in ("foyer", "dining", "tv_wall", "balcony", "study", "living"):  # title card: a picture of the design no room slide will need
+        if sl in real and (sl not in want or sl == "living"):
+            t_shot = await real_shot(real, sl, used)
+            if t_shot:
+                break
+    slides = [{"kind": "title", "image": (t_shot or {}).get("image") or (await dims(take(lambda i: i["slot"] == "hero") or "") if bimgs else None),
+               "title": display_name(st), "sub": f"{level} · {flat_type}", "eyebrow": "VV Interio · InDesign look", **{k: v for k, v in (t_shot or {}).items() if k != "image"}}]
     for r in rev["rooms"][:MAX_ROOMS]:
+        shot = await real_shot(real, AREA_SLOT.get(areas.get(r.get("room_id")) or r.get("area_type") or ""), used)  # ID3.13: the design's real picture of this room
+        if shot and shot.get("image"):
+            name = r.get("name") or (r.get("area_type") or "Room").replace("_", " ").title()
+            sz = sizes.get(r.get("room_id")) or {}
+            slides.append({"kind": "room", "room_id": r.get("room_id"), "title": name, "caption": f"{name} · {ft(sz['L'])} × {ft(sz['W'])}" if sz.get("L") and sz.get("W") else name,
+                           "sub": f"{st.get('name')} · {level}", **shot})
+            continue
         aid = take(lambda i: i["kind"] == "room" and (words(i.get("caption")) & words(r.get("area_type")) or words(i.get("caption")) & words(r.get("name"))))
         if not aid and (r.get("style") or {}).get("id"):
             rs = await db.room_styles.find_one({"id": r["style"]["id"]}, {"_id": 0, "slots": 1}) or {}
@@ -100,12 +117,12 @@ async def manifest(pid):
         sz = sizes.get(r.get("room_id")) or {}
         cap = f"{name} · {ft(sz['L'])} × {ft(sz['W'])}" if sz.get("L") and sz.get("W") else name
         slides.append({"kind": "room", "room_id": r.get("room_id"), "image": aid and await dims(aid), "title": name,
-                       "caption": cap, "sub": f"{st.get('name')} · {level}"})
+                       "caption": cap, "sub": f"{st.get('name')} · {level}", **{k: v for k, v in (shot or {}).items() if k == "live"}})
     while sum(DUR[s["kind"]] for s in slides) + DUR["palette"] + DUR["end"] - XF * (len(slides) + 1) < 20:
         aid = take(lambda i: i["kind"] in ("product", "room", "flatlay"))
         if not aid:
             break
-        slides.append({"kind": "detail", "image": await dims(aid), "title": st.get("name"), "sub": level})
+        slides.append({"kind": "detail", "image": await dims(aid), "title": display_name(st), "sub": level})
     flat = take(lambda i: i["kind"] == "flatlay") or take(lambda i: True)
     slides.append({"kind": "palette", "image": flat and await dims(flat), "title": "Palette", "colors": st.get("palette") or [], "sub": board and board.get("name")})
     slides.append({"kind": "end", "title": "VV Interio", "sub": f"{st.get('name')} · {level} · {flat_type} · Look rev {p['active_rev']}"})
@@ -116,6 +133,38 @@ async def manifest(pid):
     return {"package_id": pid, "rev": p["active_rev"], "style_id": p["style_id"], "style": st.get("name"), "level": level, "flat_type": flat_type,
             "palette": st.get("palette") or [], "board": board and board.get("code"), "slides": slides, "crossfade": XF, "total_s": total,
             "studio_film": sf or None}
+
+
+async def design_shots(st):
+    """ID3.13: the design's own room pictures, per room slot (stored copies go into the MP4; Unsplash is only shown live in the player)."""
+    from designs import pic_map
+    rooms = st.get("rooms") or {}
+    pics = await pic_map([x for v in rooms.values() for x in v])
+    return {slot: [pics[x] for x in ids if x in pics] for slot, ids in rooms.items()}
+
+
+def _credit(p):
+    c = p.get("credit") or {}
+    if p["source"] == "unsplash":
+        return f"Photo by {c.get('name')} on Unsplash"
+    return c.get("text") or " · ".join(x for x in (c.get("name"), (p.get("licence") or {}).get("label")) if x)
+
+
+async def real_shot(real, slot, used):
+    from designs import BEDROOMS
+    cands = real.get(slot) or ([p for b in BEDROOMS for p in real.get(b, [])] if slot in BEDROOMS else [])
+    for p in cands:
+        if p["source"] != "unsplash" and p.get("asset_id") and p["asset_id"] not in used:
+            d = await dims(p["asset_id"])
+            if d and (d["w"] or 0) >= 800:
+                used.add(p["asset_id"])
+                return {"image": {**d, "picture_id": p["id"]}, "credit": _credit(p), **({"label": p["ai_label"]} if p.get("ai_label") else {})}
+    for p in cands:
+        if p["source"] == "unsplash" and (p.get("display") or {}).get("src") and p["id"] not in used:
+            used.add(p["id"])
+            w = min(2000, p.get("width") or 2000)
+            return {"live": {"src": p["display"]["src"], "w": w, "h": round((p.get("height") or 1333) * w / max(1, p.get("width") or 2000)), "picture_id": p["id"], "credit": _credit(p)}}
+    return None
 
 
 # ---------- MP4 rendering ----------
@@ -163,6 +212,11 @@ def _panel(s):
         for ln in _wrap(d, s["sub"], _font(sans, 30), 470)[:2]:
             d.text((x, y + 10), ln, font=_font(sans, 30), fill=(110, 96, 88))
             y += 42
+    if s.get("credit") and s.get("image"):  # licence credit of the stored picture (CC BY / Pixabay / VV)
+        for k, ln in enumerate(_wrap(d, s["credit"][:160], _font(sans, 20), 470)[:3]):
+            d.text((x, 960 + k * 26), ln, font=_font(sans, 20), fill=(130, 118, 108))
+    if s.get("label") and s.get("image"):
+        d.text((x, 920), s["label"].upper(), font=_font(sans6, 18), fill=(28, 110, 158))
     return im
 
 
@@ -209,7 +263,7 @@ def _text(fr, overlay, alpha):
     return out.convert("RGB")
 
 
-RENDERER = 3
+RENDERER = 4  # ID3.13: films rebuilt from the design's real stored pictures (older MP4s become outdated)
 
 
 def render_sync(m, images, logo, progress):

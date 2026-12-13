@@ -116,3 +116,26 @@ def test_jrn406_remove_and_restore_without_duplicates(tok):
     assert db.sites.count_documents({"demo": True}) == 4
     t = call("GET", "/demo/tour", token=tok["consultant"])[1]
     assert t["available"] and len(t["steps"]) == 10 and [x["title"] for x in t["steps"]][3:8] == ["Present", "InDesign", "Customise", "Mood boards", "Review"]
+
+
+def test_include_demo_reports_audit(tok):
+    """Owner reports/counts leave DEMO out by default and add it back only with Include demo on."""
+    o = tok["owner"]
+    from datetime import date, timedelta
+    lo, hi = date.today().isoformat(), (date.today() + timedelta(days=13)).isoformat()
+
+    def snap():
+        u = call("GET", f"/visits-utilisation?start={lo}&end={hi}", token=o)[1]
+        booked = sum(p.get("booked_hours", 0) for p in u.get("consultants", u.get("people", [])))
+        tiles = call("GET", "/leads", token=o)[1]["tiles"]
+        sid = db.sites.find_one({"name": "Lotus Crest", "demo": True})["id"]
+        proof = call("GET", f"/societies/{sid}/proof", token=o)[1]
+        return booked, tiles["new"], proof
+    call("PATCH", "/demo/settings", {"include_demo": False}, token=o)
+    assert call("GET", "/demo", token=o)[1]["include_demo"] is False
+    b0, n0, p0 = snap()
+    call("PATCH", "/demo/settings", {"include_demo": True}, token=o)
+    b1, n1, p1 = snap()
+    call("PATCH", "/demo/settings", {"include_demo": False}, token=o)
+    assert b1 > b0 and n1 > n0, (b0, b1, n0, n1)
+    assert p0.get("count") is None

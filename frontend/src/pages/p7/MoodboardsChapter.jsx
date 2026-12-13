@@ -15,10 +15,12 @@ function BoardDetail({ code, rooms, op, onSee, close }) {
   const [room, setRoom] = useState("");
   useEffect(() => { setB(null); api.get(`/moodboards/${code}`).then((r) => setB(r.data)).catch((e) => toast.error(errMsg(e))); }, [code]);
   if (!b) return <div className="h-80 animate-pulse rounded-3xl bg-paper-2" />;
+  const acts = [{ label: "Back to board", close: true, testid: "viewer-open-board" },
+    { label: room ? "Use for this room" : "Use for whole flat", primary: true, close: true, testid: "viewer-use-for-room", onClick: () => (room ? op({ op: "board_room", room_id: room, value: b.code }, { undo: () => op({ op: "board_undo" }) }) : op({ op: "board_flat", value: b.code }, { undo: () => op({ op: "board_undo" }) })) }];
   return <div className="space-y-4" data-testid="board-detail">
     <div className="flex flex-wrap items-baseline gap-3"><h2 className="font-serif text-4xl text-ink" data-testid="board-detail-name">{b.name}</h2><Chip>{b.type === "editorial" ? `Editorial · ${LEVEL[b.level]}` : b.collection}</Chip><QuietButton onClick={close} data-testid="board-detail-close">All boards</QuietButton>
       {b.type === "editorial" && <QuietButton onClick={() => window.open(`${BASE}/api/editorial/${b.code}/card.pdf`, "_blank")} data-testid="board-print-card"><Printer className="h-4 w-4" />Print board card</QuietButton>}</div>
-    {b.type === "editorial" ? <EditorialCollage b={b} /> : <><Roles roles={b.roles} big />
+    {b.type === "editorial" ? <EditorialCollage b={b} actions={acts} /> : <><Roles roles={b.roles} big />
     <p className="text-sm text-ink/70"><b>Material direction:</b> {b.material_direction}</p>
     <div className="flex flex-wrap gap-1.5 text-xs">Suits: {b.rooms.map((r) => <Chip key={r}>{r.replace("_", " ")}</Chip>)}</div></>}
     <div className="flex flex-wrap items-center gap-2">
@@ -27,12 +29,12 @@ function BoardDetail({ code, rooms, op, onSee, close }) {
       <QuietButton onClick={() => op({ op: "board_flat", value: b.code }, { undo: () => op({ op: "board_undo" }) })} data-testid="board-assign-flat-btn">Use for whole flat</QuietButton>
       <QuietButton onClick={() => onSee(b.tones)} data-testid="board-see-products-btn">See products</QuietButton></div>
     {b.type !== "editorial" && <><div className="eyebrow">Swatches</div>
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{b.swatches.map((s) => <div key={s.code} className="glass overflow-hidden rounded-2xl" data-testid={`swatch-${s.code}`}>
-      <img src={media(s.asset_id, "card")} alt={s.name} style={{ maxWidth: s.img?.card }} className="aspect-square w-full object-cover" />
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{b.swatches.map((s, n) => <div key={s.code} className="glass overflow-hidden rounded-2xl" data-testid={`swatch-${s.code}`}>
+      <ProductImg id={s.asset_id} alt={s.name} className="aspect-square w-full" view={{ caption: `${s.name} · swatch`, testid: `swatch-open-${s.code}`, index: n, items: b.swatches.map((x) => ({ asset_id: x.asset_id, src: media(x.asset_id, "large"), thumb: media(x.asset_id, "thumb"), caption: `${x.name} · swatch`, credit: [x.licence, x.credit].filter(Boolean).join(" · "), actions: acts })) }} />
       <div className="space-y-1 p-2"><div className="text-xs font-semibold">{s.name}</div><div className="text-[10px] text-ink/50">{s.licence} · {s.credit}</div>
         <QuietButton onClick={() => op({ op: "sample_add", value: s.code }, { ok: `${s.name} added to samples` })} data-testid={`swatch-sample-${s.code}`}>Request samples</QuietButton></div></div>)}</div></>}
     <div className="eyebrow">Products in these tones</div>
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">{b.products.map((p) => <div key={p.key} className="glass overflow-hidden rounded-xl" title={p.title}><ProductImg id={p.hero_asset} variant="thumb" className="aspect-square w-full" /><div className="truncate p-1.5 text-[10px]">{p.title}</div></div>)}</div>
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">{b.products.map((p) => <div key={p.key} className="glass overflow-hidden rounded-xl" title={p.title}><ProductImg id={p.hero_asset} variant="thumb" className="aspect-square w-full" view={{ caption: p.title, actions: [{ label: "Open item", href: `/woa/item/${p.key}` }], testid: `product-open-${p.key}` }} /><div className="truncate p-1.5 text-[10px]">{p.title}</div></div>)}</div>
   </div>;
 }
 

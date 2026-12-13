@@ -253,19 +253,27 @@ async def seed_visits(s, leads_, fids):
         vid = await book({"lead_id": lid})
         vids.append(("lead", vid))
         if vid and visit == "noshow":
-            await shift(vid, datetime.now(timezone.utc) - timedelta(days=1, hours=2))
+            await shift(vid, past_slot(1, 11))
             await s.soft("no-show", s.call("POST", f"/visits/{vid}/no-show"))
         elif vid and visit == "done":
-            await shift(vid, datetime.now(timezone.utc) - timedelta(days=2, hours=len(vids)))
+            await shift(vid, past_slot(2, 11 + len(vids) % 5))
             await db.visits.update_one({"id": vid}, {"$set": {"status": "Completed"}})
             await s.soft("stage", s.call("PATCH", f"/leads/{lid}", {"stage": stage}))
     for n, fid in enumerate([fids[i] for i in (2, 3, 4, 0, 1, 5) if i < len(fids)]):
         vid = await book({"family_id": fid})
         vids.append(("family", vid))
         if vid and n < 3:
-            await shift(vid, datetime.now(timezone.utc) - timedelta(days=1, hours=4 + 2 * n))
+            await shift(vid, past_slot(1 + n, 13, 30))
             await s.soft("check-in", s.call("POST", f"/visits/{vid}/check-in"))
     return [v for _, v in vids]
+
+
+def past_slot(days_ago, hour, minute=0):
+    """A past IST time inside branch hours (10:00–19:00), skipping Sundays."""
+    d = datetime.now(IST).date() - timedelta(days=days_ago)
+    while d.weekday() == 6:
+        d -= timedelta(days=1)
+    return datetime(d.year, d.month, d.day, hour, minute, tzinfo=IST).astimezone(timezone.utc)
 
 
 async def shift(vid, start):

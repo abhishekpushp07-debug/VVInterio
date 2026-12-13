@@ -1,0 +1,35 @@
+{
+  "summary": "Frontend-only test of MB1 Poster studio (/studio/posters) as Designer, Owner and Consultant. Nearly everything works: the 24 editorial boards E01-E24 list with status chips, the E03 editor loads, all 8 template buttons are present, and the live iframe preview loaded all images and fonts with no broken images (checked for Editorial Sheet and Washi). Needs images updates per template: E03 Editorial Sheet shows missing-m8 'tile needs >= 174x336 px' with Render disabled; Washi shows poster-all-filled with Render enabled. E02 Arch Grid Render showed 'Render queued' then 'running' then 'Render done in 2.95s' after about 5 s. The thumbnail loads (256 px), the shared viewer opens the poster (1280x1600 large), and the PDF link (/api/posters/renders/E02-v3-arch_grid/pdf) returns 200 application/pdf, inline. E05 Save & render: the version chip went v3 to v4, the render finished in 3.48 s, the iframe shows the new title, and v1-v3 were kept. The title was restored to 'Warm Neutral' (v5) and confirmed after a reload. Consultant sees poster-no-access and has no sidebar entry. No horizontal overflow at 360, 768 or 1024. 3 renders queued in total. No services restarted and no files edited.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Editor Render button / template picker", "issue": "Picking a template only changes the preview and the missing list (GET ?template=). poster-render then POSTs /posters/boards/{code}/render, which renders the SAVED template. Its disabled state, though, is computed from the PICKED template's missing list. Example: E03 is saved as Washi; pick Flat-lay and Render is enabled, but it re-renders Washi. The reverse also happens: a board saved with a complete template has Render disabled while a template with missing slots is picked. Found by reading the code, not run, to stay within the render budget.", "selector": "[data-testid=poster-render]", "priority": "MEDIUM"},
+      {"component": "Versions list", "issue": "Render on a version that was already rendered (same version and template) replaces that row in place: E02 v3's timestamp changed and no new poster-version row appeared. A new row appears only after Save (version+1). The review request expected a new row after Render. This matches the backend id scheme {code}-v{version}-{template}, so either confirm it is intended or say so in the UI.", "selector": "[data-testid^=poster-version-]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Poster preview - Editorial Sheet (E03)", "issues": ["The uppercase subtitle 'BEAUTY IN THE IMPERFECT' over the hero photo is very low contrast and barely readable"]},
+      {"screen": "Poster studio desktop", "issues": ["The floating 'Live Helper' button overlaps the last version row's PDF button (E05 v1) at 1920x1080"]},
+      {"screen": "Poster studio 360/768", "issues": ["The 24-item board list fills the first screen and tapping a board does not scroll to the editor, so on mobile there is no visible feedback after selecting"]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Make Render use the picked template, or disable Render and show 'Save to render this template' when the picked template differs from the saved one (PosterStudio.jsx render() and the disabled condition)",
+    "Decide whether re-rendering the same version should add a new row or replace it; if it replaces, say so in the UI",
+    "Increase contrast of the Editorial Sheet subtitle over the photo (text shadow or scrim)",
+    "Add bottom padding to the Versions panel so Live Helper does not cover the last PDF button",
+    "Mobile: scroll the editor into view after a board is selected"
+  ],
+  "critical_code_review_comments": [
+    "poll(): setInterval is never cleared on unmount or board switch, and api.get errors are not caught (unhandled rejection, interval keeps running and busy stays true)",
+    "poll() closes over a stale `t`. If the user picks another template while a render runs, load(t) reloads the old template's missing list",
+    "Each re-render of the same id creates a new asset (uuid path); the old asset may be orphaned (backend posters_render.py:115)"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "skipped (frontend only)", "frontend": "100% of requested flows passed; 2 behaviour findings"},
+  "seed_data_creation": "None. Side effects: E02 v3 arch_grid re-rendered in place; E05 now has v4 ('Warm Neutral Test') and v5 (title restored to 'Warm Neutral', current).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Login via signin-email-input/password/submit. Poster studio defaults to E02. Version rows: [data-testid=poster-versions] > div. E05 is now at v5 with title Warm Neutral. Renders take about 3 s and the job note says 'done' after about 5 s. The PDF opens inline; headless Chromium shows a blank tab URL, so verify the PDF with page.request.get."
+}

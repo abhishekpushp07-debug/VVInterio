@@ -1,4 +1,4 @@
-import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database } from "lucide-react";
+import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database, Lock } from "lucide-react";
 
 const DESK = ["Owner", "Consultant", "Front desk"];
 const FAM = ["Owner", "Consultant", "Front desk", "Designer"];
@@ -28,6 +28,11 @@ export const GROUPS = [
     { to: "/boards", label: "Mood boards", icon: Palette, id: "boards" },
     { to: "/studio/moodboards", label: "Mood board setup", icon: Palette, id: "moodboards-admin", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/editorial", label: "Editorial boards", icon: Images, id: "editorial-admin", roles: ["Owner", "Designer"] },
+    { to: "/studio/pictures", label: "Picture queue", icon: Images, id: "pictures", roles: ["Owner", "Designer"], end: true },
+    { to: "/studio/pictures/coverage", label: "Picture coverage", icon: BarChart3, id: "pictures-coverage", roles: ["Owner", "Designer"], sub: true },
+    { to: "/studio/pictures/vault", label: "Inspiration vault", icon: Lock, id: "pictures-vault", roles: ["Owner", "Designer"], sub: true },
+    { to: "/studio/posters", label: "Poster studio", icon: Images, id: "posters", roles: ["Owner", "Designer"] },
+    { to: "/studio/designs", label: "Design catalogue", icon: Images, id: "designs", roles: ["Owner", "Designer", "Consultant", "Publisher"] },
     { to: "/films", label: "Films", icon: Film, id: "films" },
     { to: "/guides", label: "Guides & checklist", icon: Compass, id: "guides" },
     { to: "/design-studio", label: "Design studio", icon: Shapes, id: "design-studio" },

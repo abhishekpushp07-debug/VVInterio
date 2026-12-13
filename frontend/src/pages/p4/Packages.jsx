@@ -50,7 +50,7 @@ function Slot({ s, rev, roomId, draft, onChanged }) {
   return (
     <div className="rounded-2xl border border-sand bg-white/70 p-3" data-testid={`slot-${roomId}-${s.id}`}>
       <div className="flex gap-3">
-        <div className="w-20 shrink-0"><Photo id={s.included_item?.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-xl" /></div>
+        <div className="w-20 shrink-0"><Photo id={s.included_item?.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-xl" view={s.included_item && { caption: s.included_item.title, actions: [{ label: "Open item", href: `/library/item/${s.included_item.key}` }] }} /></div>
         <div className="min-w-0 flex-1 space-y-1 text-sm">
           <div className="flex flex-wrap items-center gap-1"><b className="text-forest">{s.name}</b><Chip tone="soft" data-testid={`slot-count-${roomId}-${s.id}`}>{s.count_label}</Chip><Chip tone={s.kind === "Optional" ? "line" : "soft"}>{s.kind}</Chip>{s.required && <Chip tone="brass">Required</Chip>}{s.empty_extra && <Chip tone="line">Empty extra · no charge</Chip>}</div>
           <div className="truncate text-ink/70" data-testid={`slot-default-${roomId}-${s.id}`}>{s.included_item ? s.included_item.title : s.empty_extra ? "Deliberately empty" : "No default yet"}</div>
@@ -63,7 +63,7 @@ function Slot({ s, rev, roomId, draft, onChanged }) {
           <DialogTitle className="display text-3xl">{s.name} — compatible designs</DialogTitle>
           <DialogDescription>{alt?.eligible_count} eligible · excluded by width {alt?.excluded.width}, hand {alt?.excluded.hand}, material {alt?.excluded.material}</DialogDescription>
           <div className="grid gap-2 sm:grid-cols-2">{alt?.items.map((i) => <div key={i.key} className="flex gap-2 rounded-xl border border-sand bg-white p-2" data-testid={`eligible-${i.key}`}>
-            <div className="w-16 shrink-0"><Photo id={i.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-lg" /></div>
+            <div className="w-16 shrink-0"><Photo id={i.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-lg" view={{ caption: i.title, actions: [{ label: "Open item", href: `/library/item/${i.key}` }] }} /></div>
             <div className="min-w-0 text-xs"><div className="truncate font-semibold text-forest">{i.title}</div><div className="text-ink/55">{i.spec?.width_mm} mm · {i.spec?.hand} · {i.spec?.material}</div>
               {draft && <button type="button" onClick={() => choose(i.key)} className="mt-1 min-h-[32px] font-semibold text-brass underline" data-testid={`choose-default-${i.key}`}>Make default</button>}</div></div>)}</div>
         </DialogContent>
@@ -121,7 +121,7 @@ export function PackageEditor() {
       <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]" data-testid="room-canvas">
         <div className="space-y-3">
           <div className="relative overflow-hidden rounded-[26px] bg-white" data-testid="scene">
-            <Photo id={rm.scene_asset} variant="large" ratio="aspect-[4/3]" fit="natural" className="bg-white" />
+            <Photo id={rm.scene_asset} variant="large" ratio="aspect-[4/3]" fit="natural" className="bg-white" view={{ caption: rm.name, label: "AI visualisation" }} />
             {rm.hotspots.map((h) => <span key={h.id} className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-[11px] font-semibold shadow ${spot === h.id ? "bg-brass text-white ring-4 ring-brass/30" : h.kind === "Decorative" ? "bg-white/90 text-ink/60" : "bg-forest text-paper"}`} style={{ left: `${h.x * 100}%`, top: `${h.y * 100}%` }} data-testid={`hotspot-${h.id}`}>{h.label}</span>)}
           </div>
           <ul className="space-y-1 text-sm" data-testid="hotspot-text-controls">{rm.hotspots.map((h) => <li key={h.id}><button type="button" onClick={() => setSpot(spot === h.id ? null : h.id)} aria-pressed={spot === h.id} className={`flex min-h-[40px] w-full items-center justify-between rounded-xl px-3 hover:bg-white ${spot === h.id ? "bg-white ring-1 ring-brass/40" : ""}`} data-testid={`hotspot-text-${h.id}`}><span>{h.label}</span><Chip tone={h.kind === "Decorative" ? "line" : "soft"}>{h.kind}{h.kind === "Decorative" ? " · not estimated" : ""}</Chip></button></li>)}</ul>

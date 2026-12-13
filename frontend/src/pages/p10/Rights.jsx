@@ -5,6 +5,7 @@ import { api, errMsg, media } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { PageHead } from "../../components/glass";
 import { StatusPill } from "../../components/kit";
+import { ViewTrigger } from "../../components/viewer/Viewer";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle } from "../../components/ui/alert-dialog";
 
 const sel = "h-11 min-w-0 rounded-full border border-sand bg-white/80 px-3 text-sm";
@@ -22,7 +23,7 @@ function Filters({ f, setF, fams, rooms }) {
 
 const Tile = ({ r, on, toggle }) => <label className={`glass relative block cursor-pointer overflow-hidden rounded-2xl ${on ? "ring-2 ring-[#6B1F2A]" : ""}`} data-testid={`rights-row-${r.asset_id}`}>
   <input type="checkbox" checked={on} onChange={toggle} className="absolute left-3 top-3 z-10 h-5 w-5 accent-[#6B1F2A]" aria-label={`Select ${r.title}`} data-testid={`rights-select-${r.asset_id}`} />
-  <img src={media(r.asset_id, "thumb")} alt={r.title} loading="lazy" className="aspect-[4/3] w-full bg-white object-cover" />
+  <ViewTrigger items={[{ asset_id: r.asset_id, src: media(r.asset_id, "large"), thumb: media(r.asset_id, "thumb"), caption: r.title, credit: r.licence || r.audience }]} testid={`rights-open-${r.asset_id}`}><img src={media(r.asset_id, "thumb")} alt={r.title} loading="lazy" className="aspect-[4/3] w-full bg-white object-cover" /></ViewTrigger>
   <div className="space-y-1 p-3"><div className="line-clamp-1 text-sm font-semibold text-ink">{r.title}</div><div className="line-clamp-1 text-xs text-ink/60">{r.family} · {r.rooms.join(", ") || "—"}</div>
     <StatusPill tone={r.audience === "Public" ? "sky" : "pink"} data-testid={`rights-audience-${r.asset_id}`}>{r.audience}</StatusPill></div></label>;
 

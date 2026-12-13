@@ -43,7 +43,9 @@ function TvInDesign({ v, t }) {
   }
   return <div className="space-y-6" data-testid="tv-indesign"><Reveal text={v.theme_label} className="text-5xl xl:text-6xl" />
     <div className="grid grid-cols-5 gap-5">{v.styles.map((x) => <div key={x.style_id} className={`glass overflow-hidden rounded-[26px] ${x.chosen ? "ring-2 ring-blush-edge" : ""}`} data-testid={`tv-style-${x.style_id}`}>
-      <Cover cover={x.rooms[0]?.cover} tvToken={t} className="aspect-[4/3] w-full" />
+      {x.hero ? <div className="relative aspect-[4/3] w-full overflow-hidden" data-testid={`tv-style-hero-${x.style_id}`}><img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${process.env.REACT_APP_BACKEND_URL}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="h-full w-full object-cover" />
+        {x.label && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-forest">{x.label}</span>}</div>
+        : <Cover cover={x.rooms[0]?.cover} tvToken={t} className="aspect-[4/3] w-full" />}
       <div className="space-y-2 p-4"><div className="font-serif text-2xl text-ink">{x.name}</div><p className="text-sm text-ink/60">{x.story.join(" ")}</p><Palette colors={x.palette} />
         {!x.prepared && <div className="text-sm font-semibold text-brass">Being prepared</div>}{x.chosen && <div className="text-sm font-semibold text-ink">Chosen</div>}
         {x.price && <div className="text-sm font-semibold text-ink" data-testid={`tv-price-${x.style_id}`}>{range(x.price)} · GST extra</div>}</div></div>)}</div></div>;
@@ -53,7 +55,7 @@ function TvCustomise({ v, t }) {
   if (!v.chosen) return <div data-testid="tv-customise-empty"><Reveal text="Choose an InDesign style first" className="text-5xl" /></div>;
   const r = v.rooms.find((x) => x.room_id === v.focus_room) || v.rooms[0];
   if (!r) return null;
-  return <div className="space-y-6" data-testid="tv-customise"><p className="text-lg text-ink/55">{v.chosen.name}</p><Reveal text={r.name} className="text-5xl xl:text-6xl" />
+  return <div className="space-y-6" data-testid="tv-customise"><p className="text-lg text-ink/55" data-testid="tv-design-number">{v.chosen.label ? `${v.chosen.label} · ` : ""}{v.chosen.name}</p><Reveal text={r.name} className="text-5xl xl:text-6xl" />
     <div className="grid grid-cols-4 gap-5">{[...r.lines, ...r.extras.map((e) => ({ key: e.id, slot: "Extra", item: e.item, extra: true }))].map((l) => <div key={l.key}
       className={`glass overflow-hidden rounded-[26px] ${v.focus_item && l.item?.key === v.focus_item ? "ring-2 ring-blush-edge" : ""}`} data-testid={`tv-line-${l.key}`}>
       <ProductImg id={l.item?.hero_asset} tvToken={t} className="aspect-[4/3] w-full" />

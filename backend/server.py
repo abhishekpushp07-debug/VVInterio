@@ -50,6 +50,10 @@ import quiz  # noqa: E402
 import demo  # noqa: E402
 import nav  # noqa: E402
 import boot  # noqa: E402
+import pictures  # noqa: E402
+import pictures_pack  # noqa: E402
+import posters  # noqa: E402
+import designs  # noqa: E402
 import routes_owner  # noqa: E402
 import routes_staff  # noqa: E402
 from core import AppError, client  # noqa: E402
@@ -153,6 +157,11 @@ app.include_router(quiz.router)
 app.include_router(demo.router)
 app.include_router(nav.router)
 app.include_router(boot.router)
+app.include_router(pictures.router)
+app.include_router(posters.router)
+app.include_router(posters.static_router)
+app.include_router(designs.router)
+app.include_router(designs.public_router)
 
 app.add_middleware(CORSMiddleware, allow_credentials=True,
                    allow_origins=[o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o and o != "*"] or ["*"],
@@ -162,9 +171,9 @@ app.add_middleware(CORSMiddleware, allow_credentials=True,
 @app.on_event("startup")
 async def startup():
     # Deploy-safe: nothing here may block or crash; every step runs in the background, isolated, status at /api/boot/status
-    boot.start([("seed bundle (empty DB only)", boot.import_bundle), ("accounts, boards, guides, ledger", seed), ("rate book", routes_calc.ensure_rate_book),
+    boot.start([("seed bundle (empty DB only)", boot.import_bundle), ("pictures content pack (insert by id)", pictures_pack.import_pack), ("picture jobs after restart", pictures.reset_stale_jobs), ("poster render queue after restart", posters.requeue_after_restart), ("accounts, boards, guides, ledger", seed), ("rate book", routes_calc.ensure_rate_book),
                 ("phase 4 seeds", seed_p4.seed_phase4), ("phase 4B seeds", seed_p4b.seed_phase4b), ("v4 ledger", seed_plan_v4),
-                ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("resume editorial", editorial.resume_on_startup),
+                ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("designs catalogue (ID2)", designs.boot), ("resume editorial", editorial.resume_on_startup),
                 ("research topics", research.seed), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
                 ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe)])
 

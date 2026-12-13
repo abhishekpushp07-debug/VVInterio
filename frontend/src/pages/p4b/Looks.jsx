@@ -5,7 +5,9 @@ import { api } from "../../lib/api";
 import { range } from "../../lib/calc";
 import { Chip, PageHead, Photo, PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 import { run, sqft } from "./Societies";
+import { media } from "../../lib/api";
 import { EditorialSummary, ProgressRing } from "../../components/kit";
+import { PicImg } from "../id1/common";
 
 const lakh = (p) => `₹${(p.low / 1e7).toFixed(1)}–${(p.high / 1e7).toFixed(1)} L`;
 
@@ -17,9 +19,9 @@ function MiniCell({ c, row }) {
   const tid = `mx-${row.code}-${c.style_id}`;
   if (c.readiness === "Missing") return <Link to={`/flat-types/${row.flat_type_id}`} className="flex min-h-[110px] items-center justify-center rounded-xl border border-dashed border-forest/20 text-[11px] text-ink/50" data-testid={tid}>Missing</Link>;
   return <Link to={`/packages/${c.package_id}`} className="group block overflow-hidden rounded-xl border border-sand bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-md" data-testid={tid}>
-    <div className="relative"><Photo id={c.cover_asset} variant="card" ratio="aspect-[16/10]" className={c.readiness === "Draft" ? "opacity-60" : ""} />
+    <div className="relative">{c.picture ? <PicImg p={c.picture} className={`aspect-[16/10] w-full ${c.readiness === "Draft" ? "opacity-60" : ""}`} testid={`${tid}-picture`} /> : <Photo id={c.cover_asset} variant="card" ratio="aspect-[16/10]" className={c.readiness === "Draft" ? "opacity-60" : ""} />}
       <Chip tone={TONE[c.readiness]} className="absolute left-1 top-1 !px-1.5 !py-0 text-[10px]" data-testid={`${tid}-status`}>{c.readiness}</Chip></div>
-    <div className="space-y-0.5 p-1.5"><div className="line-clamp-2 min-h-[26px] break-words text-[10.5px] font-semibold leading-[13px] text-forest" title={c.style}>{c.style}</div>
+    <div className="space-y-0.5 p-1.5"><div className="line-clamp-2 min-h-[26px] break-words text-[10.5px] font-semibold leading-[13px] text-forest" title={c.style}>{c.label ? `${c.label} · ` : ""}{c.style}</div>
       <div className="text-[10px] text-ink/55">{c.rooms_filled}/{c.rooms_in_scope} rooms</div>
       {c.price ? <div className="whitespace-nowrap text-[10px] font-semibold tracking-tight text-ink" title={range(c.price)} data-testid={`${tid}-price`}>{lakh(c.price)}</div> : <div className="truncate text-[10px] text-ink/60" title={(c.reasons || []).join("; ")}>{(c.reasons || [])[0] || "Draft"}</div>}</div></Link>;
 }
@@ -57,10 +59,10 @@ export function SocietyMatrix() {
 }
 
 function Cover({ c, tid }) {
-  if (c.kind === "render") return <Photo id={c.asset_id} variant="large" ratio="aspect-[4/3]" />;
+  if (c.kind === "render") return <Photo id={c.asset_id} variant="large" ratio="aspect-[4/3]" view={{ caption: "Room render", label: "AI visualisation" }} />;
   return <div className="relative aspect-[4/3] overflow-hidden bg-teal" data-testid={tid}>
-    <div className="grid h-full grid-cols-2 grid-rows-2 gap-0.5">{c.products.slice(0, c.reference ? 3 : 4).map((a) => <Photo key={a} id={a} variant="card" ratio="h-full" className="h-full" />)}
-      {c.reference && <div className="relative"><Photo id={c.reference.asset_id} variant="card" ratio="h-full" className="h-full" /><span className="absolute bottom-1 left-1 rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-semibold text-ink" data-testid={`${tid}-ref`}>{c.reference.label}</span></div>}</div>
+    <div className="grid h-full grid-cols-2 grid-rows-2 gap-0.5">{c.products.slice(0, c.reference ? 3 : 4).map((a, n) => <Photo key={a} id={a} variant="card" ratio="h-full" className="h-full" view={{ caption: "Product in this look", index: n, items: c.products.map((x) => ({ asset_id: x, src: media(x, "large"), thumb: media(x, "thumb"), caption: "Product in this look" })) }} />)}
+      {c.reference && <div className="relative"><Photo id={c.reference.asset_id} variant="card" ratio="h-full" className="h-full" view={{ caption: "Reference" }} /><span className="absolute bottom-1 left-1 rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-semibold text-ink" data-testid={`${tid}-ref`}>{c.reference.label}</span></div>}</div>
     <div className="absolute right-2 top-2 rounded-full bg-white/85 px-2 py-1 backdrop-blur"><Swatches p={c.palette} className="h-2.5 w-2.5" /></div>
   </div>;
 }

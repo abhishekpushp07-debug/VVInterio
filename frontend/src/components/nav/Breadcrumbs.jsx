@@ -14,7 +14,7 @@ export function Breadcrumbs() {
     api.get("/nav/crumbs", { params: { path: loc.pathname } }).then((r) => live && setC(r.data.crumbs)).catch(() => live && setC([]));
     return () => { live = false; };
   }, [loc.pathname]);
-  if (!c.length) return <div className="min-w-0 flex-1" />;
+  if (!c.length) return null;
   return (
     <nav aria-label="Breadcrumb" className="min-w-0 flex-1" data-testid="breadcrumbs">
       <ol className="flex flex-wrap items-center gap-1 text-[13px] text-ink/60">

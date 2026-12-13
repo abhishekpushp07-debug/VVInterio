@@ -45,7 +45,7 @@ export function TourPanel() {
   };
   const pct = Math.round(((t.i + 1) / t.steps.length) * 100);
   return (
-    <div className="fixed bottom-4 left-4 right-4 z-[60] mx-auto max-w-md rounded-[24px] border border-sand bg-white/95 p-4 shadow-[0_24px_60px_rgba(31,42,55,0.18)] backdrop-blur-xl sm:left-auto sm:right-6 sm:mx-0 lg:bottom-6" data-testid="tour-panel">
+    <div className="fixed bottom-4 left-4 right-4 z-[60] mx-auto max-w-md rounded-[24px] border border-sand bg-white/95 p-4 shadow-[0_24px_60px_rgba(31,42,55,0.18)] backdrop-blur-xl sm:left-auto sm:right-6 sm:mx-0 sm:bottom-24" data-testid="tour-panel">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0"><div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C6E9E]" data-testid="tour-progress-label">Demo tour · step {t.i + 1} of {t.steps.length}</div>
           <div className="mt-1 font-serif text-2xl leading-tight text-ink" data-testid="tour-step-title">{s.title}</div>

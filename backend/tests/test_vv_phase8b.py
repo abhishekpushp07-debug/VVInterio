@@ -82,7 +82,7 @@ def test_forced_failure_pending_generation_and_board_still_usable(tok):
 
 
 def test_styles_link_editorial_keep_anchor(tok):
-    st = [s for c in call("GET", "/indesign-styles", token=tok["consultant"])[1]["categories"] for s in c["styles"]]
+    st = [s for c in call("GET", "/indesign-styles", token=tok["consultant"])[1]["categories"] for s in c["styles"] if s["order"] <= 5]  # ID2: the 15 original styles = designs 01–05
     assert len(st) == 15 and all(s["editorial_board"] and s["anchor"].startswith("M") for s in st)
     assert len({s["editorial_board"]["code"] for s in st}) == 15
 

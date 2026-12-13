@@ -51,7 +51,7 @@ export function Quotes({ list, t, testid }) {
 
 function BoardGrid({ testid }) {
   const { site } = useSite();
-  return <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid={testid}>{(site?.inspiration || []).map((b) => <figure key={b.code} className="glass overflow-hidden rounded-2xl"><Img im={b.image} alt={b.name} sizes="(max-width: 640px) 50vw, 25vw" className="aspect-[4/5] w-full" /><figcaption className="p-3 text-sm"><span className="font-serif text-lg text-[#6B1F2A]">{b.name}</span><span className="block text-ink/60">{b.level}</span></figcaption></figure>)}</div>;
+  return <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid={testid}>{(site?.inspiration || []).map((b) => <Link key={b.code} to={`/inspiration/${b.slug}`} className="glass group block overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-0.5" data-testid={`board-card-${b.code}`}><figure><Img im={b.image} alt={b.name} sizes="(max-width: 640px) 50vw, 25vw" className="aspect-[4/5] w-full" /><figcaption className="p-3 text-sm"><span className="font-serif text-lg text-[#6B1F2A]">{b.name}</span><span className="block text-ink/60">{b.level}</span></figcaption></figure></Link>)}</div>;
 }
 
 export const Portfolio = () => { const { t } = useSite(); return <Wrap testid="page-portfolio"><H1>{t("nav_portfolio")}</H1><p className="mt-3 text-ink/70">{t("portfolio_sub")}</p><BoardGrid testid="portfolio-grid" /></Wrap>; };

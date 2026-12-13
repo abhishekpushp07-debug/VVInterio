@@ -14,6 +14,7 @@ from fastapi.responses import Response
 from PIL import Image
 
 from core import AppError, db, now_iso, public_origin
+from designs import label_of
 from families import display_name, front, ist, log
 from media import _serve
 from moods import rooms_view
@@ -52,7 +53,7 @@ async def snapshot(c, user):
     return {"family": display_name(f["family"]["name"]), "family_ref": f["ref"], "consultant": user["name"], "city": f["family"].get("city") or "",
             "flat": {"project": (fl.get("project") or {}).get("name"), "label": fl["label"], "flat_type": (fl.get("flat_type") or {}).get("name"),
                      "bhk": (fl.get("flat_type") or {}).get("bhk"), "carpet": (fl.get("flat_type") or {}).get("carpet_sqft")},
-            "style": {"name": st.get("name"), "category": LABEL.get(sel["chosen"]["theme"]), "story": st.get("story", []), "palette": st.get("palette", []), "rev": sel["chosen"]["rev"]},
+            "style": {"name": st.get("name"), "label": label_of(st), "category": LABEL.get(sel["chosen"]["theme"]), "story": st.get("story", []), "palette": st.get("palette", []), "rev": sel["chosen"]["rev"]},
             "rooms": rooms, "favourites": cats, "remarks": sel["remarks"],
             "price": e and {"total": e["total"], "by_room": e["by_room"], "change": e["change"], "label": e["label"], "rate_book_version": e["rate_book_version"], "bands_version": e["bands_version"],
                             "lines": [{k: x[k] for k in ("room", "slot", "item", "kind", "amount")} for x in e["lines"]]}}

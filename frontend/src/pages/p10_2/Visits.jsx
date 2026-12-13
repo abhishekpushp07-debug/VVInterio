@@ -6,6 +6,7 @@ import { api, errMsg } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, PrimaryButton, QuietButton, Segmented, Stat } from "../../components/glass";
 import { SlotPicker } from "../../components/SlotPicker";
+import { DemoChip } from "../../components/nav/DemoChip";
 
 const field = "glass h-11 min-w-0 rounded-xl px-3 text-sm";
 const TYPES = [{ value: "showroom", label: "Showroom" }, { value: "site", label: "Site" }, { value: "video", label: "Video" }];
@@ -100,7 +101,7 @@ export function VisitPanel({ v, reload }) {
   return (
     <div className="glass space-y-3 rounded-3xl p-5" data-testid={`visit-panel-${v.id}`}>
       <div className="flex flex-wrap items-center gap-2"><span className="font-serif text-2xl text-forest" data-testid={`visit-when-${v.id}`}>{v.start_label.split(",")[0]} · {v.time_label}–{v.end_label}</span><Chip tone={TONE[v.status]} data-testid={`visit-status-${v.id}`}>{v.status}</Chip><Chip tone="soft">{v.type_label}</Chip></div>
-      <div className="text-sm"><b data-testid={`visit-name-${v.id}`}>{v.name}</b> · <span className="font-mono" data-testid={`visit-phone-${v.id}`}>{phone || v.phone}</span>
+      <div className="text-sm"><b data-testid={`visit-name-${v.id}`}>{v.name}</b>{v.demo && <DemoChip className="ml-1.5" testid={`visit-demo-${v.id}`} />} · <span className="font-mono" data-testid={`visit-phone-${v.id}`}>{phone || v.phone}</span>
         {v.phone_masked && !phone && ["Owner", "Front desk"].includes(user?.role) && <button type="button" onClick={async () => { try { setPhone((await api.post(`/visits/${v.id}/reveal`)).data.phone); } catch (e) { toast.error(errMsg(e)); } }} className="ml-2 font-semibold text-brass underline" data-testid={`visit-reveal-${v.id}`}>Show number</button>}</div>
       <div className="text-sm text-ink/65">{v.consultant_name || "No consultant yet"}{v.room_name ? ` · ${v.room_name}` : ""}{v.address ? ` · ${v.address}` : ""} · {v.ref}</div>
       {v.lead_id && <Link to={`/leads/${v.lead_id}`} className="text-sm font-semibold text-forest underline" data-testid={`visit-lead-${v.id}`}>Open lead</Link>}
@@ -163,8 +164,8 @@ function Grid({ d, onOpen }) {
             {d.visits.filter((v) => v.date === x.date).map((v) => (
               <button key={v.id} type="button" onClick={() => onOpen(v)} data-testid={`cal-visit-${v.id}`}
                 className={`absolute inset-x-1 overflow-hidden rounded-xl border px-2 py-1 text-left text-[11px] leading-tight ${v.status === "No-show" ? "border-red-200 bg-red-50" : v.status === "Checked in" ? "border-sky/50 bg-sky-tint" : "border-blush-edge bg-blush"}`}
-                style={{ top: ((v.minute - d.hours.from * 60) / 60) * H, height: Math.max(22, (v.duration / 60) * H - 2) }}>
-                <b>{v.time_label}</b> {v.name}<div className="truncate text-ink/60">{v.type_label}{v.consultant_name ? ` · ${v.consultant_name}` : ""}{v.room_name ? ` · ${v.room_name}` : ""}</div>
+                style={{ top: Math.max(0, Math.min(hours.length * H - 22, ((v.minute - d.hours.from * 60) / 60) * H)), height: Math.max(22, (v.duration / 60) * H - 2) }}>
+                <b>{v.time_label}</b> {v.name}{v.demo && <DemoChip className="ml-1" testid={`cal-demo-${v.id}`} />}<div className="truncate text-ink/60">{v.type_label}{v.consultant_name ? ` · ${v.consultant_name}` : ""}{v.room_name ? ` · ${v.room_name}` : ""}</div>
               </button>))}
           </div>))}
       </div>

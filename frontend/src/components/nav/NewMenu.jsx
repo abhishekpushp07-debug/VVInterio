@@ -8,9 +8,9 @@ import { useAuth } from "../../lib/auth";
 import { DemoChip } from "./DemoChip";
 
 const OPTS = [
-  { id: "society", label: "New society", to: "/masters?new=1" },
-  { id: "tower", label: "New tower", pick: "towers" },
-  { id: "flat-type", label: "New flat type", pick: "types" },
+  { id: "society", label: "New society", to: "/masters?new=1", roles: ["Owner", "Designer"] },
+  { id: "tower", label: "New tower", pick: "towers", roles: ["Owner", "Designer"] },
+  { id: "flat-type", label: "New flat type", pick: "types", roles: ["Owner", "Designer"] },
   { id: "family", label: "New family", to: "/families?new=1", roles: ["Owner", "Consultant", "Front desk", "Designer"] },
   { id: "lead", label: "New lead", to: "/leads?new=1", roles: ["Owner", "Consultant", "Front desk"] },
   { id: "visit", label: "New visit", to: "/visits/book", roles: ["Owner", "Consultant", "Front desk"] },

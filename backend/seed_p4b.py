@@ -80,7 +80,7 @@ async def approve_for_styles():
 
 async def seed_recipes():
     areas = {a["code"]: a async for a in db.area_types.find({}, {"_id": 0})}
-    for sty in await styles_of():
+    for sty in await styles_of(original=True):
         for ai, (area, recipe) in enumerate(RECIPES.items()):
             rid = f"{sty['id']}:{area}"
             if await db.room_styles.find_one({"id": rid}, {"_id": 1}):
@@ -97,7 +97,7 @@ async def seed_recipes():
 
 
 async def looks_for(sid, hold=None):
-    sts = await styles_of()
+    sts = await styles_of(original=True)
     ctx = {s["id"]: await gen_context(s) for s in sts}
     async for lay in db.layouts.find({"site_id": sid, "variant_of": None}, {"_id": 0}).sort("key", 1):
         lr = await db.layout_revs.find_one({"layout_id": lay["id"], "rev": lay["current_rev"]}, {"_id": 0})

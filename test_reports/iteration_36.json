@@ -1,0 +1,42 @@
+{
+  "summary": "Tested ID1.26 Auto-approval v2 (backend + UI) and the MB1 Poster Studio follow-up fixes. Backend: 13/13 new tests pass (stats auto block 497/1569/0 reported, 2 audits 3 and 2 wrong, precision 0.98; unsure filter; Pre-approved items carry decided_by 'Auto-approved by studio'; report endpoint 401/422/200/404 + state change; consultant 403 / unauth 401). The 28 existing id1/mb1 regression tests also pass when run serially. UI: Coverage auto-stats correct; queue status select includes Unsure; Pre-approved shows 120/120 'Auto-approved by studio' chips and Unsure shows 120/120 'Unsure' chips with reason titles; total label correct after fast filter switching (497 pre-approved, no stale-response race); viewer 'Wrong picture' button shows a toast, removes the card and drops the count 497->496 (the picture was restored to Pre-approved afterwards and stats are back at 497/0). MB1: Save & render and Render work (v26->v27, about 4 s); no horizontal overflow at 360/768/1024. ONE FIX DOES NOT WORK: picking a different template from the saved one does NOT disable Render and does NOT show 'Save to render this template'.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/posters/boards/{code}?template=X", "issue": "posters.py line 205 sets p['template'] = template, so the response's poster.template is the PICKED template, not the saved one. The frontend check (t !== d.poster.template) is therefore never true after a pick, so the Render-disable / save-hint fix has no effect. Render then queues the saved template while the preview shows the picked one (the same bug the last iteration reported).", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "pictures_auto.dedupe()", "issue": "It sorts by -(rank), which keeps the HIGHER rank number first. The list API treats a lower rank as better ('VV first'), so the worse-ranked duplicate is kept. Also, when two person-Approved pictures are near-duplicates, one of them gets auto-Rejected."},
+      {"endpoint": "pictures_auto.decide()", "issue": "The margin check uses room_alt[0] - room_alt[1] even when room_class differs from room_alt[0]. The margin check is skipped when room_alt has 1 entry or fewer."},
+      {"endpoint": "POST /api/pictures/{id}/report", "issue": "It uses current_user, so any active staff role (finance, front desk, estimator) can hide approved pictures. This may be intended ('staff viewer'), but please confirm."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PosterStudio Editor", "issue": "Render stays enabled and poster-save-hint never shows when the picked template differs from the saved one (verified on E09: saved product, picked arch_grid). Root cause is in the backend, see backend_issues.", "selector": "[data-testid=poster-render], [data-testid=poster-save-hint]", "priority": "HIGH"},
+      {"component": "PosterStudio mobile scroll", "issue": "Picking a board at 390px scrolls only partway: scrollY is 434 and the editor top sits at 364px instead of about 80px. Root cause: scrollIntoView runs 50 ms after setCode, while the Editor is still the h-96 skeleton, so the page is too short to scroll the target to the top. Fix: scroll once the Editor data has loaded (callback or effect), or give the wrapper a min-height.", "selector": "[data-testid=poster-editor]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Picture queue", "issues": ["The sonner toast after 'Wrong picture' overlaps the sticky focus bar at the bottom (minor)."]},
+      {"screen": "Coverage auto-stats", "issues": ["The stat-audits value uses large serif text and wraps as '100 checked · 3 wrong | 100 checked · 2 wrong' across 2 lines; a smaller font or a list would read better."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_id1_auto_v2.py", "/app/test_reports/pytest/pytest_id1_auto_v2.xml"],
+  "action_items": [
+    "Fix the Poster Studio pick-vs-saved check. Either return the saved template separately from GET /posters/boards/{code}?template= (e.g. 'saved_template': poster_of(b)['template']) and compare against that in PosterStudio.jsx, or keep the saved template in a separate frontend state that is updated only on the initial load and after save.",
+    "Make the mobile scroll-to-editor run after the Editor has loaded its data (not 50 ms after setCode).",
+    "Review the dedupe() ordering (rank direction) and avoid auto-rejecting person-Approved duplicates."
+  ],
+  "critical_code_review_comments": [
+    "posters.py board(): the query param overrides poster.template, so the response cannot tell the saved template from the picked one.",
+    "PosterStudio pick(): load(id) has no sequence guard, so fast template clicks can apply a stale response (Curation already uses a seq ref, so reuse that pattern).",
+    "Curation undo for Pre-approved items maps to action 'restore' (back to Candidate), not back to Pre-approved.",
+    "Every current Candidate is unsure (1,569 = 1,569), so the Candidate and Unsure filters show the same list right now."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_id1_auto_v2.py"],
+  "success_rate": {"backend": "100% (13/13 new + 28/28 regression)", "frontend": "about 85% (the Render-disable/hint fix fails; mobile scroll is only partial)"},
+  "seed_data_creation": "No seed data. Tests insert a TEST_auto_* picture (test_only) per test and delete it afterwards (0 left). The UI Wrong-picture test hid real picture 00adf4d8204b; it was restored from a snapshot to status Pre-approved, auto_approved true, decided_by 'Auto-approved by studio', unsure false, and the reported fields were removed. Stats are back at 497 approved / 0 real reported. MB1: board E09 got new version v27 plus one re-render (template unchanged: product).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with -n 0. test_vv_id1_auto_v2.py uses pymongo with test_only pictures. To retest the poster fix: on /studio/posters pick E09, click a template other than the highlighted one, and expect poster-render to be disabled and poster-save-hint to be visible. Do not call preapprove/apply or sourcing jobs."
+}

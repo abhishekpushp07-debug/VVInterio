@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Heart } from "lucide-react";
+import { ViewTrigger } from "../../components/viewer/Viewer";
 import { api, errMsg, media, BASE } from "../../lib/api";
 
 export const STALE = "Updated on another device — reload";
@@ -19,9 +20,14 @@ export function useOpenFamily() {
 
 export const tvMedia = (id, token, variant = "card") => (id ? `${BASE}/api/public/tv/media/${id}/${variant}?token=${encodeURIComponent(token)}` : null);
 
-export function ProductImg({ id, w, variant = "card", alt, className = "", tvToken }) {
+export function ProductImg({ id, w, variant = "card", alt, className = "", tvToken, view }) {
   const src = tvToken ? tvMedia(id, tvToken, variant) : media(id, variant);
   if (!src) return <div className={`flex items-center justify-center bg-paper-2 text-xs text-ink/40 ${className}`}>No image</div>;
+  if (view && !tvToken) {
+    const items = view.items || [{ asset_id: id, src: media(id, "large"), thumb: media(id, "thumb"), caption: view.caption || alt, credit: view.credit, label: view.label, actions: view.actions }];
+    return <ViewTrigger items={items} index={view.index || 0} className={`flex items-center justify-center bg-white ${className}`} testid={view.testid} label={`Open ${view.caption || alt || "image"} full screen`}>
+      <img src={src} alt={alt || ""} loading="lazy" style={w ? { maxWidth: w } : undefined} className="max-h-full w-auto max-w-full object-contain" /></ViewTrigger>;
+  }
   return <div className={`flex items-center justify-center overflow-hidden bg-white ${className}`}><img src={src} alt={alt || ""} loading="lazy" style={w ? { maxWidth: w } : undefined} className="max-h-full w-auto max-w-full object-contain" /></div>;
 }
 

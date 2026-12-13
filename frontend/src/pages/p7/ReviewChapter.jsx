@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Download, FileCheck2, Share2, Sparkles } from "lucide-react";
-import { api, errMsg } from "../../lib/api";
+import { api, errMsg, media } from "../../lib/api";
 import { inr } from "../../lib/calc";
 import { Chip, PrimaryButton, QuietButton } from "../../components/glass";
 import { StatusPill } from "../../components/kit";
@@ -68,7 +68,7 @@ export default function ReviewChapter({ fid, unitId, showPrices, isOwner }) {
         <div className="min-w-0 space-y-6">
           <section data-testid="review-flat"><div className="eyebrow">Your flat</div><h2 className="font-serif text-4xl text-ink">{d.flat.label} · {d.flat.flat_type}</h2><p className="text-sm text-ink/60">{d.flat.project} · {d.flat.bhk} · {d.flat.carpet?.toLocaleString("en-IN")} sq ft carpet</p></section>
           <section className="space-y-3" data-testid="review-style"><div className="eyebrow">InDesign style</div><h3 className="font-serif text-3xl">{d.style.name} <span className="text-base text-ink/55">· {d.style.category}</span></h3>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{d.rooms.map((r) => <div key={r.room} className="glass overflow-hidden rounded-2xl" data-testid={`review-room-${r.room}`}><ProductImg id={r.pictures[0]} variant="card" alt={r.room} className="aspect-[4/3] w-full" />
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{d.rooms.map((r) => <div key={r.room} className="glass overflow-hidden rounded-2xl" data-testid={`review-room-${r.room}`}><ProductImg id={r.pictures[0]} variant="card" alt={r.room} className="aspect-[4/3] w-full" view={{ caption: `${r.room} · ${d.style.name}`, testid: `review-room-open-${r.room}`, items: r.pictures.filter(Boolean).map((p) => ({ asset_id: p, src: media(p, "large"), thumb: media(p, "thumb"), caption: `${r.room} · ${d.style.name}` })) }} />
               <div className="space-y-1 p-3"><div className="text-sm font-semibold">{r.room} <span className="text-xs font-normal text-ink/50">{r.size}</span></div>
                 {r.board && <div className="flex items-center gap-2 text-xs"><span className="flex h-3 w-12 overflow-hidden rounded-full">{r.board.roles.map((x) => <span key={x.role} className="flex-1" style={{ background: x.hex }} />)}</span>{r.board.name}</div>}
                 {r.mood_words && <div className="font-serif text-sm italic text-ink/75">“{r.mood_words}”</div>}</div></div>)}</div></section>

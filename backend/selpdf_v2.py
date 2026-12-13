@@ -73,7 +73,7 @@ def sections(s, theme, tile_imgs, brand, appendix):
     rows = "".join(f"<tr><td>{esc(r['room'])}</td><td>{esc(r['size'])}</td><td>{esc((r['board'] or {}).get('name'))}</td><td>{esc(r['retained'] or '—')}</td></tr>" for r in s["rooms"])
     out.append(header("YOUR FLAT", f"{esc(fl['label'])} · {esc(fl['flat_type'])}", tr) +
                f"""<p class="muted">{esc(fl['project'])} · {esc(fl.get('bhk'))} · {esc(f"{fl['carpet']:,}" if fl.get('carpet') else '—')} sq ft carpet · {esc(s['city'])}</p>
-               <p class="eyebrow">INDESIGN STYLE</p><h3>{esc(st['name'])} · {esc(st['category'])}</h3><p style="font-family:Serif;font-style:italic;font-size:12.5pt">{esc(' '.join(st['story']))}</p>
+               <p class="eyebrow">INDESIGN STYLE</p><h3>{esc(st['label'] + ' · ' if st.get('label') else '')}{esc(st['name'])} · {esc(st['category'])}</h3><p style="font-family:Serif;font-style:italic;font-size:12.5pt">{esc(' '.join(st['story']))}</p>
                <p class="eyebrow">THE FLAT'S MOOD BOARD · {esc(theme['name'])}</p>{named_swatches(tr)}<p class="small">{esc(theme.get('material_direction'))}</p>{tiles(tile_imgs)}
                <p style="height:6pt"></p><table><tr><th>ROOM</th><th>SIZE</th><th>MOOD BOARD</th><th>KEEPING</th></tr>{rows}</table>""")
     from selpdf_8c import room_block, short

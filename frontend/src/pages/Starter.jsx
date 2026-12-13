@@ -32,7 +32,7 @@ const RefCard = ({ r, onOpen }) => (
 
 const SwatchCard = ({ s }) => (
   <div data-testid={`swatch-card-${s.code}`}>
-    <div className="overflow-hidden rounded-[20px] border border-sand"><Photo id={s.asset_id} ratio="aspect-square" alt={s.name} /></div>
+    <div className="overflow-hidden rounded-[20px] border border-sand"><Photo id={s.asset_id} ratio="aspect-square" alt={s.name} view={{ caption: `${s.name} · swatch`, credit: [s.licence, s.credit].filter(Boolean).join(" · "), testid: `swatch-open-${s.code}` }} /></div>
     <div className="px-1 pt-3">
       <div className="font-mono text-[11px] text-brass">{s.code}</div>
       <div className="font-serif text-xl leading-snug text-forest" data-testid={`swatch-name-${s.code}`}>{s.name} <span className="text-ink/45">/ {s.area}</span></div>
@@ -61,7 +61,7 @@ function RefDialog({ code, onClose, onSaved }) {
       <DialogContent className="max-h-[94vh] max-w-[min(96vw,1100px)] overflow-y-auto border-0 bg-paper p-0" data-testid="ref-dialog">
         {r && (
           <div className="grid md:grid-cols-[1.3fr_1fr]">
-            <Photo id={r.asset_id} variant="large" ratio="aspect-[4/3]" fit="object-contain" eager className="bg-forest/[0.04]" />
+            <Photo id={r.asset_id} variant="large" ratio="aspect-[4/3]" fit="object-contain" eager className="bg-forest/[0.04]" view={{ caption: r.name, credit: "VV Interio reference library", testid: "ref-dialog-open" }} />
             <div className="p-6 sm:p-8">
               <div className="font-mono text-xs text-brass">{r.code} · {r.area} · {r.suggested_theme === "Royal" ? "Luxe" : r.suggested_theme} · PDF p.{r.page}</div>
               <DialogTitle className="display mt-2 text-3xl leading-tight" data-testid="ref-dialog-name">{r.name}</DialogTitle>

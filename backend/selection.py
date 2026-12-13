@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from core import AppError, db, now_iso
+from designs import label_of
 from families import display_name, family, front, get_family, ist, log
 from looks import PRICE_LABEL, style_columns, styles_of
 from packages import compatible, count_label, item_brief, specs, uid
@@ -15,7 +16,7 @@ STALE = "Updated on another device — reload"
 REACTIONS = ("love", "maybe", "no")
 BLANK = {"version": 0, "reactions": {}, "compare": [], "notes": {}, "chosen": None, "history": [], "swaps": {}, "extras": {},
          "item_notes": {}, "favourites": [], "changes": [], "dropped": [],
-         "boards": {}, "board_hist": [], "mood_words": {}, "board_compare": [], "samples": [], "remarks": "", "versions": []}
+         "boards": {}, "board_hist": [], "mood_words": {}, "board_compare": [], "samples": [], "remarks": "", "versions": [], "pic_reactions": {}}
 EXTRA_OPS = {}
 ITEM_FIELDS = {"_id": 0, "key": 1, "title": 1, "hero_asset": 1, "family": 1, "family_name": 1, "finish": 1, "images": 1, "approved_themes": 1, "audience": 1}
 COLOURS = ["white", "ivory", "cream", "beige", "grey", "black", "walnut", "oak", "teak", "brass", "gold", "blue", "pink", "rose", "cognac", "brown", "natural", "charcoal", "silver"]
@@ -93,7 +94,7 @@ async def indesign_view(c, theme, public=False, show_prices=True):
             tour.append({"room_id": r["room_id"], "name": fam.get("name") or names.get(r["room_id"], {}).get("name"), "L": fam.get("L"), "W": fam.get("W"),
                          "retained": fam.get("retained", ""), "cover": r["cover"], "items": [{k: i[k] for k in ("slot", "key", "title", "hero_asset")} for i in r["items"]],
                          **({"price": r.get("price")} if show_prices else {})})
-        row = {"style_id": st["style_id"], "name": st["name"], "story": st["story"], "palette": st["palette"], "prepared": st["prepared"],
+        row = {"style_id": st["style_id"], "name": st["name"], "label": st.get("label"), "code": st.get("code"), "story": st["story"], "palette": st["palette"], "prepared": st["prepared"],
                "message": st.get("message"), "rev": st.get("rev"), "rooms": tour, "chosen": (sel.get("chosen") or {}).get("style_id") == st["style_id"]}
         if show_prices and st.get("price"):
             row["price"] = st["price"]
@@ -101,6 +102,18 @@ async def indesign_view(c, theme, public=False, show_prices=True):
             row.update({"package_id": st.get("package_id"), "reaction": sel["reactions"].get(st["style_id"]), "compare": st["style_id"] in sel["compare"],
                         "note": sel["notes"].get(st["style_id"], ""), "why": why_text(c["f"]["family"].get("brief"), st)})
         out.append(row)
+    from designs import design_pictures  # ID3: picture-first cards
+    fam_areas = [names[rid].get("area_type") for rid in names if rooms.get(rid, {}).get("scope", "in") == "in"]
+    dp = await design_pictures([r["style_id"] for r in out], fam_areas)
+    from designs import AREA_SLOT
+    for r in out:
+        r.update(dp.get(r["style_id"]) or {"hero": None, "strip": []})
+        if not public:
+            r["pic_reactions"] = {x["picture"]["id"]: sel["pic_reactions"][x["picture"]["id"]]["value"] for x in r["strip"] if x["picture"]["id"] in sel["pic_reactions"]}
+        by_slot = {x["slot"]: x["picture"] for x in r["strip"]}
+        for room in r.get("rooms") or []:  # ID3.17: room cover = the design's picture of that room
+            at = (names.get(room.get("room_id")) or {}).get("area_type") or room.get("area_type")
+            room["picture"] = by_slot.get(AREA_SLOT.get(at)) or (by_slot.get("bedroom") or by_slot.get("master_bedroom") if AREA_SLOT.get(at) in ("master_bedroom", "bedroom", "kids") else None)
     cats = [{"code": t["code"], "label": t["label"]} async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
     return {"theme": theme, "theme_label": cols["theme_label"], "categories": cats, "styles": out, "price_label": PRICE_LABEL,
             "flat_type": {"name": c["lay"]["name"], "code": c["lay"].get("code", c["lay"]["key"])}}
@@ -160,8 +173,8 @@ async def customise_view(c, public=False):
         if not public:
             room["favourites"] = [{**x, "item": brief(x["item_key"])} for x in sel["favourites"] if x.get("room_id") == r["room_id"]]
         out.append(room)
-    st = await db.indesign_styles.find_one({"id": sel["chosen"]["style_id"]}, {"_id": 0, "name": 1, "palette": 1})
-    res = {"chosen": {**sel["chosen"], "name": st and st["name"], "palette": st and st.get("palette")}, "rooms": out, "unit_id": c["u"]["id"]}
+    st = await db.indesign_styles.find_one({"id": sel["chosen"]["style_id"]}, {"_id": 0, "name": 1, "palette": 1, "theme": 1, "order": 1})
+    res = {"chosen": {**sel["chosen"], "name": st and st["name"], "label": label_of(st), "palette": st and st.get("palette")}, "rooms": out, "unit_id": c["u"]["id"]}
     if not public:
         res.update({"version": sel["version"], "dropped": sel["dropped"], "changes": [{**x, "ist": ist(x["at"])} for x in reversed(sel["changes"][-60:])]})
     return res
@@ -279,6 +292,16 @@ async def selection(fid: str, b: SelOp, user=Depends(front)):
         if b.value and b.value not in REACTIONS:
             raise AppError(400, "React with love, maybe or no")
         sel["reactions"][b.style_id] = b.value
+    elif b.op == "react_pic":  # ID3.09: Heart / Maybe / No on one picture of a design (saved on the family, never on the TV)
+        if b.value and b.value not in REACTIONS:
+            raise AppError(400, "React with love, maybe or no")
+        from designs import SLOTS
+        if not b.target_id or not await db.indesign_styles.find_one({"id": b.style_id, "$or": [{f"rooms.{s}": b.target_id} for s in SLOTS]}, {"_id": 1}):
+            raise AppError(400, "This picture is not part of that design")
+        if b.value:
+            sel["pic_reactions"][b.target_id] = {"value": b.value, "style_id": b.style_id, "at": now_iso(), "by": user["name"]}
+        else:
+            sel["pic_reactions"].pop(b.target_id, None)
     elif b.op == "compare":
         sel["compare"] = [x for x in sel["compare"] if x != b.style_id]
         if b.value == "on":
