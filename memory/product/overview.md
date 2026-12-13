@@ -70,6 +70,31 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-51 | Review & confirm with remarks box (5–7 lines, Hindi + English) | Consultant | 5B |
 | F-52 | AI price analysis: deterministic engine (style base − replaced + chosen + extras, range, GST exclusive) + AI price bands for catalogue products (Claude Sonnet 5.5, estimator-overridable, cached) + AI narrative explaining the drivers | Consultant / Estimator | 5B |
 | F-53 | Selection PDF: flat details, InDesign style with pictures, favourites by room & category, mood boards per room with remarks, remarks box, price analysis; frozen + versioned + shareable | Consultant / Family | 5B |
+| F-54 | Brand kit: VV Interio logo (owner upload; interim vector monogram wordmark until supplied), light + dark versions, studio details, signatory names; used on PDFs, Present mode, TV, share pages | Owner | 8 |
+| F-55 | Editorial mood boards: magazine-style collage boards (hero room, secondary rooms, material flat-lay, named palette, materials & finishes, furniture direction, lighting, feature wall, decor accents, mood words) inspired by owner references (Scandinavian, Japandi, Wabi-Sabi, Neutral Minimalism, Warm Neutral, Luxury New Deco, Industrial, Modern Monochrome, Sage & Stone) + Indian-home styles; each InDesign style gets one | Designer / Family | 8 |
+| F-56 | Premium Selection PDF (template v2): dark maroon + champagne-gold cover, ivory pages, themed by the family's chosen mood board (palette, materials, collage), brand logo; older frozen versions stay byte-identical | Consultant / Family | 8 |
+| F-57 | Source-data completeness: every section of the owner's build data used or explicitly parked with reason (250-topic design research queue with 10X targets, 72 proposed families, 132 subcategories, 120 free discovery links, rugs / curtains / blinds / window hardware / room joinery routes, bench & bed sizing, 80 unmatched images) + in-app "Source data usage" report | Owner | 9 |
+| F-58 | 10X design growth engine: per-family targets (1,536 → 15,360 unique designs, stretch 30,720), AI concept designs (spec + images) and CC0 API imports into a review queue, duplicate guard (count-once rule), designer approval per level, progress dashboard, budget-capped waves | Owner / Designer | 9 |
+| F-59 | Look films: a cinematic film for every InDesign look (auto-built from the look's rooms, palette and board), AI hero clip per style, optional YouTube film per look; plays in Present mode + TV before choosing | Consultant / Family | 10 |
+| F-60 | Style quiz: 6 quick picture swipes in Present mode → recommended InDesign category + style with "why" | Family | 10B |
+| F-61 | "Your room in this style": AI visualisation of the family's own room (builder photo or empty-room photo) in the chosen look, labelled "AI visualisation", day / evening light | Consultant / Family | 10B |
+| F-62 | Society proof: privacy-safe counts ("14 families in Green Meadows chose VV · 3 in Tower C") + completed work in the same society / flat type (owner-approved photos) | Family | 10B |
+| F-63 | "Why VV" chapter: materials (BWP ply, hardware brands, edge banding), warranty cards, process, factory vs local carpentry comparison, physical sample kit — owner-editable | Family | 10B |
+| F-64 | Move-in plan: visual timeline from today to the family's move-in month (design → measurement → production → installation → handover), flags if too tight | Family | 10B |
+| F-65 | Payment comfort view: milestone split and indicative EMI table (no financing integration), shown only when the consultant enables it | Family | 10B |
+| F-66 | Offers: owner-managed offers with expiry ("Book by 31 Jan: free false ceiling in Living"), shown in Present Review + PDF, countdown, audit | Owner / Family | 10B |
+| F-67 | Family microsite: private expiring link with their films, boards, look, favourites and PDF + gentle follow-up reminders to the consultant (outbox) and "seen" signal | Family / Consultant | 10B |
+| F-68 | 3D & AR preview: CC0 glTF models viewable in 3D, "View in your room" AR on phones | Family | 10B |
+| F-69 | Pitch coach (staff only): Claude Sonnet 5.5 suggests talking points, objections and answers from the family brief and selection; never shown to the family | Consultant | 10B |
+| F-70 | Testimonials & referrals: video / text testimonials by society, referral code per family with reward tracking | Owner / Family | 10B |
+| F-71 | Inspiration vault (staff only, private): save any image/link from Livspace, Pinterest, Google or anywhere as internal reference with source URL; never shown to families, TV, PDF or public | Designer / Consultant | 10.4 |
+| F-72 | "Make a VV original": from a vault item, Claude Sonnet 5.5 + image AI create an original VV design / board with the same feel (no copying of identifiable designs); goes through the count-once guard and review | Designer | 10.4 |
+| F-73 | World free-source importers with licence + credit recorded: Unsplash, Pexels, Pixabay (free keys; activate when keys are added), Openverse + Wikimedia (CC0 / PDM / CC-BY with credit), museum open access art (The Met, Art Institute of Chicago, Smithsonian, Rijksmuseum) for wall art, Poly Haven + ambientCG textures, Sketchfab CC0 3D | Designer | 10.4 |
+| F-74 | Supplier media library: official images, textures and drawings from suppliers (Hettich, Häfele, Blum, Merino, Greenlam, Century, Asian Paints, Jaquar, Kajaria…) uploaded with dealer-permission evidence | Designer / Owner | 10.4 |
+| F-75 | Own-project photo shoots: upload finished-project photos by society / flat / room, client consent flag, become Public portfolio + society proof | Owner / Site | 10.4 |
+| F-76 | Clear navigation: workflow-grouped sidebar (Today · Sell · Design · Societies & flats · Studio setup · Data & growth), "+ New" menu, Ctrl/⌘-K quick finder, breadcrumbs, "Start here" panel + guided demo tour | All staff | 10.5 |
+| F-77 | DEMO dataset: 4 more societies with towers, flats, flat types, looks; 12 families across stages with confirmed PDFs; 20 leads; visits; offers; testimonials — labelled DEMO, one-click remove / reload, excluded from reports by default | Owner | 10.5 |
+| F-78 | Every image opens something: shared full-screen viewer (zoom, swipe, set navigation, credits, AI labels, context actions), public inspiration board pages with "Get this look", TV mirroring | All | 10.5 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |
@@ -101,12 +126,19 @@ Build cycles (each has its own requirement.md + journeys.md, written right befor
 - Cycle 5 → Plan phases 10–12 (family arrival, Present mode + TV, Films / YouTube) → [phase5/requirement](phase5/requirement.md) · [journeys](phase5/journeys.md) — DONE
 - Cycle 6 → Plan phases 13–15 (InDesign selection, World of Aesthetics in-flow + top menu) → [phase6/requirement](phase6/requirement.md) · [journeys](phase6/journeys.md) — DONE
 - Cycle 7 → Plan phases 16–18 (mood boards per room, AI price analysis, Selection PDF) → [phase7/requirement](phase7/requirement.md) · [journeys](phase7/journeys.md) — DONE
-- Cycle 8 → Plan phases 19–21 (public website + society showcase, leads, visit booking)
-- Cycle 9 → Plan phases 22–24 (site measurement, quotation, interior order booking)
-- Cycle 10 → Plan phases 25–26 (payments, receipts, reconciliation)
-- Cycle 11 → Plan phases 27–28 (customer hub, private client room)
-- Cycle 12 → Plan phases 29–30 (production, procurement, site execution, aftercare)
-- Cycle 13 → Plan phases 31–32 (offices, dashboard, messaging, security, go-live)
+- Cycle 8 → Brand kit, editorial mood boards, premium Selection PDF (owner request, Dec 2026; extends plan phases 16 & 18) → [phase8/requirement](phase8/requirement.md) · [journeys](phase8/journeys.md) — DONE
+- Cycle 9 → Source-data completeness + 10X design growth engine (extends plan phases 2–3, 31) → [phase9/requirement](phase9/requirement.md) · [journeys](phase9/journeys.md) — DONE except Wave 1 (paused at Universal Key daily spend limit; resumes later)
+- Cycle 10 → Look films + public website & society showcase (plan phase 19 + F-59) → [phase10/requirement](phase10/requirement.md) · [journeys](phase10/journeys.md) — DONE (enquiry society/flat display fixed in 10.2)
+- Cycle 10.2 → Leads inbox + visit booking & front desk (plan phases 20–21) → [phase10_2/requirement](phase10_2/requirement.md) · [journeys](phase10_2/journeys.md) — DONE
+- Cycle 10.3 → Sales pitch boosters (CTO addition, owner-approved direction Dec 2026): F-60–F-70 → [phase10_3/requirement](phase10_3/requirement.md) · [journeys](phase10_3/journeys.md) — BUILDING
+- Cycle 10.5 → Clear navigation, guided demo data, every image opens something (F-76–F-78; owner feedback Dec 2026) → [phase10_5/requirement](phase10_5/requirement.md) · [journeys](phase10_5/journeys.md) — NEXT (after 10.3 slice 2)
+- PAUSED by Owner (Dec 2026, Universal Key spend): growth Wave 1 + auto-resume, F-61 room visualisation, F-69 pitch coach, F-72 "Make a VV original". Owner wants the reason explained later; resume only on Owner instruction.
+- Cycle 10.4 → World inspiration engine (F-71–F-75; owner request Dec 2026: use the world's best imagery legally)
+- Cycle 11 → Plan phases 22–24 (site measurement, quotation, interior order booking)
+- Cycle 12 → Plan phases 25–26 (payments, receipts, reconciliation)
+- Cycle 13 → Plan phases 27–28 (customer hub, private client room)
+- Cycle 14 → Plan phases 29–30 (production, procurement, site execution, aftercare)
+- Cycle 15 → Plan phases 31–32 (offices, dashboard, messaging, security, go-live)
 
 Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updates the in-app ledger only for pockets that were actually tested.
 
@@ -135,10 +167,14 @@ Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updat
 | PDFs | Server-side generation (free library, Hindi-capable font e.g. Noto Sans Devanagari) | Selection book, quote, receipt |
 | Outbound email/SMS | Disabled — in-app test outbox only (PDF P01.09) | Real sending can be enabled later |
 | Payments | Manual entry with maker/checker verification + receipts (PDF P29). No online gateway | Gateway can be added later on request |
+| AI imagery (owner request, Dec 2026) | Generated via Emergent Universal Key (OpenAI GPT Image 1 / Gemini Nano Banana) for editorial boards and 10X concept designs; labelled "AI concept — VV Interio", private until a Designer approves; budget-capped waves | Supersedes the earlier "no paid image generator" note |
+| Imagery rule update (owner, Dec 2026) | Livspace / Pinterest / Google images are inspiration only (private vault, never shown to clients) because Indian Copyright Act 1957 s.51/63 forbids commercial reuse; free-licence commercial sources (Unsplash, Pexels, Pixabay, CC-BY with credit, CC0, museum public domain) are allowed with licence + credit recorded | Replaces the CC0-only restriction |
 | Free imagery | Only free / CC0 sources (PDF pack, legacy HTML, Openverse, Wikimedia Commons, Poly Haven, ambientCG) | No Pinterest, paid stock or paid image generator |
 | Video | YouTube: privacy-enhanced embeds (youtube-nocookie) + oEmbed for title/thumbnail — free, no key; upload from the ERP via YouTube Data API v3 videos.insert with the owner's Google OAuth client (owner's Google Cloud OAuth credentials + channel consent; default Unlisted with embedding allowed) | Paste-link path works without keys; upload stays "Connect YouTube" until the owner provides credentials |
 | AI price analysis | Claude Sonnet 5.5 via Emergent Universal Key for product price-band classification + narrative; all totals computed by the deterministic engine | Estimator can override any AI band |
 | Database | MongoDB (platform stack) with unique indexes + idempotency keys replacing the PDF's PostgreSQL suggestion (PDF p.243 allows an existing sound stack) | Money in integer paise; business dates Asia/Kolkata |
+
+- Selection PDF look (owner, Dec 2026): premium and lavish — deep maroon/oxblood + champagne gold on ivory paper, themed by the family's chosen mood board. This dark palette is for the PDF only; the app UI stays light (sky blue / teal / baby pink).
 
 ## Edge Cases
 - Re-importing the same legacy source creates zero duplicates; a changed source byte refuses automatic migration (sha256 mismatch).

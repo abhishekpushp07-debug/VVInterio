@@ -41,7 +41,9 @@ export function useSelection(fid, unitId, path) {
     ver.current = r.data.version; setData(r.data); setStale(false);
   }, [fid, unitId, path]);
   useEffect(() => { load().catch((e) => toast.error(errMsg(e))); }, [load]);
-  const op = useCallback(async (body, { ok, undo } = {}) => {
+  const queue = useRef(Promise.resolve());
+  // same-device writes run one after another, each with the version left by the previous one
+  const send = useCallback(async (body, { ok, undo } = {}) => {
     try {
       const r = await api.patch(`/families/${fid}/selection`, { unit_id: unitId || undefined, version: ver.current, ...body });
       if (r.data.version) ver.current = r.data.version;
@@ -55,6 +57,11 @@ export function useSelection(fid, unitId, path) {
       return null;
     }
   }, [fid, unitId, load]);
+  const op = useCallback((body, opts) => {
+    const run = queue.current.then(() => send(body, opts));
+    queue.current = run.catch(() => null);
+    return run;
+  }, [send]);
   return { data, load, op, stale, ver };
 }
 

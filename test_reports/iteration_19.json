@@ -1,0 +1,32 @@
+{
+  "summary": "Cycle 8C retest: every requested item PASSES. Backend: test_vv_phase8c.py 6/6. My new test file test_vv_phase8c_iter19.py 9/9. 8A/8B regression 39/39, run serially (-n 0, real_retry deselected). PDF with two boards (Wabi-Sabi for the flat + Maroon & Gold Heritage for the Master bedroom + mood words): exactly 1 'EDITORIAL BOARD · MINIMAL' page (WABI-SABI) and 1 '· LUXE' page. The LUXE page lists Master bedroom with 'regal, festive'; there is no MODERN page. The Master bedroom room page shows the board hero, 3 material tiles, 'Materials:', the mood words, and a 4-per-row grid with a photo, name and category for all 7 items. No image is upscaled on any page. The words budget/supplier/staff note/cost price do not appear. Fallback (Rice Paper, no boards): template_meta fallback=true, theme_board 'Rice Paper Minimal', inner page shows THE FLAT'S MOOD BOARD · Rice Paper Minimal, and there is exactly 1 editorial page. GET /api/editorial/job: 329/329/329/0. All 24 boards have tile captions that match their materials list exactly, in order, with unique assets. The tidy dry run reports 0 orphans and the log exists (28 lines, unchanged). Frozen PDFs keep their SHA-256. UI: the E07 Luxe 'Materials & finishes' shows 8 texture images (all loaded, naturalWidth 640) with names collage-material-1..8. Nero marquina is black marble with white veins, and there are no flat colour blocks or pending tiles. Editorial filter: 60 boards → 24. The E11 detail shows 14/14 images, 0 swatches and the Print board card button. On the paired TV the E11 collage shows 14/14 images and 0 mood words. Brand page loads. No horizontal overflow at 360/768/1024 on /studio/editorial (E07, E01), /studio/brand, /boards or Present. A few minor PDF layout and content issues are listed below.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "selpdf_8c.ed_luxe", "issue": "The Luxe editorial page shows only materials[:6] (tiles and names). Boards with 7–8 materials lose the rest from the PDF: E11 drops 'Hand-knotted rug'; E07 drops 'Silk wallcovering' and 'Gloss lacquer'; E13/E14/E15 drop 1 each. The in-app collage shows all of them. ed_minimal shows tiles 1..6 (its text list is complete) and ed_modern shows tiles 1..3."},
+      {"endpoint": "selpdf_8c.rooms_using", "issue": "'ROOMS USING THIS BOARD' prints one room per line. With 10–11 rooms it spills onto an almost empty extra page (seen for Wabi-Sabi in the two-board PDF and for Rice Paper Minimal in the fallback). Use an inline ' · ' list for rooms without mood words, or keep the block on one page."},
+      {"endpoint": "selpdf_8c.card_grid / selreview cards", "issue": "A retained item shows 'Yours (retained): Sofa' 3 times on the Living page: in the room_block line, on the placeholder tile, and as the card title. Under that is the 'Yours (retained)' tag. The card title already includes the 'Yours (retained):' prefix, so it repeats. Use the plain name ('Sofa') as the card title."},
+      {"endpoint": "selpdf_8c.short", "issue": "short(r) requires that the room has no hero. In prepare, every room with any item photo falls back to that photo as its hero, and inherited rooms get the board hero. So short() is effectively never true and 'two short rooms may share a page' never happens: Puja (1 item) and Utility (1 item) each take a full page. The PDF has 19 pages."},
+      {"endpoint": "selpdf_8c room_block", "issue": "Rooms that inherit the flat board are labelled 'Whole-flat board · Custom' when the flat board was chosen. This may confuse families; consider 'Inherited'. Also, every inherited room (Puja, Washroom) repeats the board's living-room hero image."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_vv_phase8c_iter19.py", "/app/backend/tests/test_vv_phase8c.py", "/app/test_reports/pytest/pytest_8c.xml", "/app/test_reports/pytest/pytest_8c_iter19.xml"],
+  "action_items": [
+    "ed_luxe: show all materials (tile grid wraps at 6 per row) so 7–8 material boards are not cut off in the PDF",
+    "rooms_using: compact the room list so the editorial page does not spill onto an almost empty page",
+    "Retained cards: title = item name, tag = 'Yours (retained)' (remove the triple repetition)",
+    "short(): base it on the number of cards (and maybe whether the hero is the board's own), so 1-item rooms can share a page as specified"
+  ],
+  "critical_code_review_comments": [
+    "selpdf_8c.prepare caches the room material tiles as tile1..3 only; fine for room pages, but ed_* layouts hard-code tile counts (6/6/3) instead of using len(materials).",
+    "asset_jpeg falls back from 'print' to 'large' when there is no print variant; a large variant is ≤ the print size, so img() still avoids upscaling (verified), but print quality may drop silently.",
+    "tidy_orphans.orphans() json-dumps every document in every collection. That is fine at today's size but O(DB); consider limiting it to the collections that hold asset references."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase8c_iter19.py"],
+  "success_rate": {"backend": "100% (54/54 incl. regression)", "frontend": "100% of requested flows"},
+  "seed_data_creation": "None kept. TEST_P8C19 families (Boards, Fallback, Dbg, Dbg2, UI) + present session/tv_links were created and deleted by id. Selection PDFs uploaded for those test families stay in object storage (DELETE returns 405).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && pytest tests/test_vv_phase8c.py tests/test_vv_phase8c_iter19.py tests/test_vv_phase8b.py tests/test_vv_phase8b_iter17.py tests/test_vv_phase8a.py tests/test_vv_phase8a_iter16.py tests/test_vv_phase8b_iter18.py -k 'not real_retry' -n 0. Do not run /editorial/generate or a real retry (paid). template_meta.editorial_pages order is not guaranteed to be [flat, room] (it was ['E11','E03']). UI: the E07 collage is at /studio/editorial → editorial-admin-board-E07 (owner). TV flow: create a present session via POST /families/{fid}/present + PATCH chapter=moodboards, open /present/{sid}, click board-editorial-filter → board-open-E11 → show-on-tv-btn, read tv-code, type it into tv-code-input-0..5 on /tv."
+}

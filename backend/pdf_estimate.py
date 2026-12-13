@@ -25,7 +25,7 @@ def build(e, inr, qty_str):
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm, topMargin=14 * mm, bottomMargin=16 * mm,
                             title=f"VV Interio estimate {e['ref']}", author="VV Interio")
     rng = lambda t: f"{inr(t['low'])} – {inr(t['high'])}"
-    story = [Paragraph("VV Interio", MARK), Spacer(1, 4 * mm), Paragraph(f"{e['flow_name']} — indicative estimate", H1),
+    story = [Spacer(1, 16 * mm), Paragraph(f"{e['flow_name']} — indicative estimate", H1),
              Paragraph(f"{e['ref']} · revision {e['rev']} · rate book v{e['rate_version']} · {e['created_label']} · {res['city']['name']} · "
                        f"contingency {res['contingency_pct']:g}% · GST {'included (18%)' if res['gst'] else 'not included'}", SMALL), Spacer(1, 4 * mm)]
     cols = res["levels"] + ([res["mix"]] if res.get("mix") else [])
@@ -66,5 +66,14 @@ def build(e, inr, qty_str):
         c.drawString(16 * mm, 9 * mm, f"VV Interio · {e['ref']} · {DISCLAIMER}")
         c.drawRightString(194 * mm, 9 * mm, f"Page {d.page}")
         c.restoreState()
-    doc.build(story, onFirstPage=frame, onLaterPages=frame)
+    from reportlab.lib.utils import ImageReader
+    from brand import logo_png_sync
+    logo = ImageReader(io.BytesIO(logo_png_sync("light")))
+    lw, lh = logo.getSize()
+
+    def first(c, d):
+        frame(c, d)
+        w = 58 * mm
+        c.drawImage(logo, 16 * mm, 297 * mm - 12 * mm - w * lh / lw, width=w, height=w * lh / lw, mask="auto")
+    doc.build(story, onFirstPage=first, onLaterPages=frame)
     return buf.getvalue()

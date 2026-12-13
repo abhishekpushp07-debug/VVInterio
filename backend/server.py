@@ -31,6 +31,24 @@ import woa  # noqa: E402
 import moods  # noqa: E402
 import selprice  # noqa: E402
 import selreview  # noqa: E402
+import brand  # noqa: E402
+import editorial  # noqa: E402
+import research  # noqa: E402
+import growth  # noqa: E402
+import lookfilm  # noqa: E402
+import rights  # noqa: E402
+import public_site  # noqa: E402
+import leads  # noqa: E402
+import visits  # noqa: E402
+import branches  # noqa: E402
+import pitch  # noqa: E402
+import whyvv  # noqa: E402
+import proof  # noqa: E402
+import offers  # noqa: E402
+import microsite  # noqa: E402
+import quiz  # noqa: E402
+import demo  # noqa: E402
+import nav  # noqa: E402
 import routes_owner  # noqa: E402
 import routes_staff  # noqa: E402
 from core import AppError, client  # noqa: E402
@@ -110,6 +128,24 @@ app.include_router(woa.router)
 app.include_router(moods.router)
 app.include_router(selprice.router)
 app.include_router(selreview.router)
+app.include_router(brand.router)
+app.include_router(editorial.router)
+app.include_router(research.router)
+app.include_router(growth.router)
+app.include_router(lookfilm.router)
+app.include_router(rights.router)
+app.include_router(public_site.router)
+app.include_router(leads.router)
+app.include_router(visits.router)
+app.include_router(branches.router)
+app.include_router(pitch.router)
+app.include_router(whyvv.router)
+app.include_router(proof.router)
+app.include_router(offers.router)
+app.include_router(microsite.router)
+app.include_router(quiz.router)
+app.include_router(demo.router)
+app.include_router(nav.router)
 
 app.add_middleware(CORSMiddleware, allow_credentials=True,
                    allow_origins=[o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o and o != "*"] or ["*"],
@@ -124,6 +160,13 @@ async def startup():
     await seed_p4b.seed_phase4b()
     await seed_plan_v4()
     await jobs.resume_after_restart()
+    await editorial.seed()
+    await editorial.resume_on_startup()
+    await research.seed()
+    await growth.resume_on_startup()
+    await lookfilm.resume_on_startup()
+    await leads.setup()
+    await visits.setup()
 
 
 @app.on_event("shutdown")

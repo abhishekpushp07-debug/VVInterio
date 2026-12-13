@@ -1,0 +1,20 @@
+{
+  "summary": "Cycle 10.2 STEP 0 bug fixes verified end-to-end. Backend: test_vv_c10_2_step0.py 4/4, new T1 file test_vv_c10_2_iter26_t1.py 3/3 (via public URL), regression phase10b_public + phase10a_films 17/17. (a) GET /api/enquiries returns society/flat/visit_type/channel for owner, consultant and front desk, phone masked, designer gets 403; the staff /enquiries inbox shows 'Green Meadows · C-1102 · site visit' (enquiry-flat-<id>). (b) The film manifest flat_type is '3 BHK Type C', slides[0].sub ends with it, the end card contains it, and 'Type 3C' never appears. The public flat page (Green Meadows switched on through owner PATCH /api/site/projects/{id}, then set back to false) gives the same flat_type. A consultant gets 403 on that PATCH. An older renderer-2 cached film (5146f818389f:1) became 'outdated' on GET, re-rendered to status ready with renderer 3, and the MP4 downloaded as video/mp4. (c) The signed-out public Home made no requests to posthog, google-analytics, googletagmanager or emergent.sh, and window.posthog is undefined. The only third-party hosts were fonts.googleapis/gstatic and static.cloudflareinsights.com (the beacon is injected by the edge; the app HTML does not contain it). (d) Present → TV: paired the TV by code, opened the InDesign chapter, clicked style-film-minimal-1 and pressed Play. No pill showed while playing. After Pause, tv-film-paused ('Paused') appeared on the TV in 0.78 s. It did not show on the tablet. After Play again it disappeared in 0.78 s. Session ended.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_vv_c10_2_step0.py", "/app/backend/tests/test_vv_c10_2_iter26_t1.py", "/app/test_reports/pytest/iter26.xml"],
+  "action_items": [
+    "Optional hygiene: 5 leftover website enquiries named 'tscheck-p10-*' (plus older 'tscheck-enq'/'tscheck-staff' rows) are in db.enquiries from earlier runs. Clean them up by id if they are not wanted.",
+    "Optional: test_vv_c10_2_step0.py cleans up with delete_many by name and turns show_on_website on/off straight in the DB. Prefer delete by returned id and the owner PATCH route."
+  ],
+  "critical_code_review_comments": [
+    "The localhost:3000 HTML (dev server) contains the word 'posthog' only inside a comment in the Emergent dev overlay script, which the platform injects (/__emergent_overlay__/recorder.js, same-origin rrweb). It is not app code and makes no posthog request. frontend/public/index.html itself is clean.",
+    "look_films reuses the id '{pid}:{rev}' when a renderer bump re-renders, so the outdated row is overwritten in place and the earlier MP4 path is lost from the record. This is acceptable, but older objects stay in storage with nothing pointing to them."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_c10_2_iter26_t1.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created and deleted by id: 2 TEST_ website enquiries plus their outbox rows. Re-rendered the MP4 of package 5146f818389f (now renderer 3). Present session fa062d8564c8 for the non-TEST family c2e14e50a00b (Anita Kapoor) was started and ended as the briefing asked; ending it adds a meeting entry to that family's timeline. Green Meadows show_on_website was restored to false.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Staff enquiries inbox route is /enquiries. To sign in in Playwright, call page.request.post(BASE/api/auth/login) first; the cookie is shared with the page. TV flow: on /present/{sid}, click show-on-tv-btn and read tv-code. Open a second browser context at /tv, click the first input in [data-testid=tv-pairing] and type the code; the tablet then shows tv-connected-pill. Then click style-film-<id> and use film-play-btn to toggle. Use wait_until='domcontentloaded' on public pages."
+}

@@ -23,7 +23,8 @@ TONE_WORDS = {"white": "#F7F4EE", "ivory": "#FFFFF0", "cream": "#F3E9D2", "beige
               "natural": "#CDB79A", "charcoal": "#3A3D40", "silver": "#BFC3C7"}
 ROOMS_FOR = {"Warm neutrals": ["living", "master_bedroom", "bedroom", "foyer"], "Clay and sunlight": ["living", "dining", "kitchen", "balcony"],
              "Garden greens": ["balcony", "study", "kids", "living"], "Water and sky": ["bedroom", "kids", "bathroom", "study"],
-             "Jewel tones": ["drawing", "dining", "master_bedroom", "pooja"], "Stone and shadow": ["kitchen", "study", "drawing", "bathroom"]}
+             "Jewel tones": ["drawing", "dining", "master_bedroom", "pooja"], "Stone and shadow": ["kitchen", "study", "drawing", "bathroom"],
+             "Editorial": ["living", "dining", "master_bedroom", "bedroom", "kids", "kitchen", "study", "foyer", "pooja", "balcony", "bathroom"]}
 
 
 def rgb(h):
@@ -57,11 +58,32 @@ async def swatches_for(board):
     return (hit + rest[seed % max(1, len(rest)):] + rest)[:4]
 
 
-def board_out(b, detail=False):
+ED_FIELDS = ("type", "subtitle", "level", "story", "materials", "furniture", "lighting", "feature_wall", "decor", "hero_room", "secondary_rooms")
+
+
+def ed_image(i, all_images=False):
+    o = {k: i.get(k) for k in ("slot", "kind", "caption", "label", "w", "h")}
+    if i["status"] == "ready" and (i.get("approved") is True or all_images):
+        o.update(status="ready", asset_id=i["asset_id"])
+    elif i["status"] == "ready":
+        o["status"] = "rejected" if i.get("approved") is False else "awaiting approval"
+    else:
+        o["status"] = "Pending generation" if i["status"] in ("failed", "pending") else "generating"
+        if i["status"] == "failed":
+            o["failed"] = True
+    if all_images:
+        o.update({k: i.get(k) for k in ("approved", "reviewed_by", "error", "attempts")})
+    return o
+
+
+def board_out(b, detail=False, all_images=False):
     o = {k: b.get(k) for k in ("code", "name", "collection", "material_direction", "approved_levels", "hidden")}
-    o["roles"] = [{**r, "name": nearest(r["hex"], NAMED)} for r in b["roles"]]
+    o["roles"] = [{**r, "name": r.get("name") if b.get("type") == "editorial" and r.get("name") else nearest(r["hex"], NAMED)} for r in b["roles"]]
     o["tones"] = tones(b)
     o["rooms"] = ROOMS_FOR.get(b["collection"], [])
+    if b.get("type") == "editorial":
+        o.update({k: b.get(k) for k in ED_FIELDS})
+        o["images"] = [ed_image(i, all_images) for i in b.get("images", [])]
     return o
 
 
@@ -73,15 +95,16 @@ async def get_board(code, any_state=True):
 
 
 @router.get("/moodboards", summary="Mood-board gallery: category (level) and colour-collection filters; hidden boards excluded")
-async def gallery(level: Optional[str] = None, collection: Optional[str] = None, user=staff):
+async def gallery(level: Optional[str] = None, collection: Optional[str] = None, type: Optional[str] = None, user=staff):
     await ensure_boards()
-    q = {"hidden": {"$ne": True}}
+    kind = {"type": "editorial"} if type == "editorial" else {"type": {"$ne": "editorial"}}
+    q = {"hidden": {"$ne": True}, **kind}
     if level:
         q["approved_levels"] = level
     if collection:
         q["collection"] = collection
     rows = [board_out(b) async for b in db.boards.find(q, {"_id": 0}).sort("code", 1)]
-    return {"boards": rows, "total": len(rows), "collections": sorted(await db.boards.distinct("collection")), "levels": list(LEVELS)}
+    return {"boards": rows, "total": len(rows), "collections": sorted(await db.boards.distinct("collection", kind)), "levels": list(LEVELS)}
 
 
 @router.get("/moodboards/{code}", summary="One board: 5 colour roles with name + hex, material direction, swatches, products in these tones, suitable rooms")
@@ -91,7 +114,10 @@ async def board(code: str, user=staff):
     t = tones(b)
     prods = [tag_item(i) async for i in db.items.find({"status": {"$ne": "draft"}, "category_retired": {"$ne": True}, "approved_themes": {"$in": b.get("approved_levels") or list(LEVELS)}}, ITEM_FIELDS).limit(600)]
     prods = [{k: i.get(k) for k in ("key", "title", "hero_asset", "family_name")} for i in prods if set(i["colours"]) & set(t)][:12]
-    return {**board_out(b), "swatches": await swatches_for(b), "products": prods}
+    out = {**board_out(b, all_images=user["role"] in ("Owner", "Designer")), "swatches": await swatches_for(b), "products": prods}
+    if b.get("type") == "editorial":
+        out["mood_words"] = b.get("mood_words", [])
+    return out
 
 
 class BoardIn(BaseModel):
@@ -146,13 +172,14 @@ async def rooms_view(c, public=False):
         if r["scope"] != "in":
             continue
         a = sel["boards"].get(rid)
-        code = a["code"] if a else anc
-        row = {"room_id": rid, "room": r["name"], "board": bs.get(code), "state": "Custom" if a else "Inherited"}
+        flat = sel["boards"].get(FLAT)
+        code = a["code"] if a else (flat["code"] if flat else anc)
+        row = {"room_id": rid, "room": r["name"], "board": bs.get(code), "state": "Custom" if a else "Inherited", "inherits": None if a else ("flat" if flat else "style")}
         if not public:
             row["mood_words"] = sel["mood_words"].get(rid, "")
             row["history"] = [{**h, "ist": ist(h["at"])} for h in sel["board_hist"] if h["room_id"] == rid]
         rows.append(row)
-    return {"anchor": anc, "rooms": rows}
+    return {"anchor": anc, "flat_board": (sel["boards"].get(FLAT) or {}).get("code"), "rooms": rows}
 
 
 @router.get("/families/{fid}/moodboards", summary="Family's boards per in-scope room (Inherited = style anchor, Custom = assigned), mood words, history, compare set, sample list")
@@ -184,7 +211,11 @@ async def op_board_room(b, c, sel, user):
     return f"Mood board {bd['name']} → {c['rooms'][b.room_id]['name']}"
 
 
+FLAT = "__flat__"
+
+
 async def op_board_flat(b, c, sel, user):
+    """Whole flat = flat-level board; in-scope rooms inherit it (REQ-423/424), earlier room customs are cleared (undoable)."""
     bd = await get_board(b.value)
     if bd.get("hidden"):
         raise AppError(400, "This board is hidden")
@@ -192,8 +223,13 @@ async def op_board_flat(b, c, sel, user):
     if not rooms:
         raise AppError(400, "No rooms are in scope")
     op_id = uid()[:8]
+    prev = sel["boards"].get(FLAT)
+    sel["boards"][FLAT] = {"code": b.value, "at": now_iso(), "by": user["name"]}
+    sel["board_hist"].append({"id": uid()[:8], "op_id": op_id, "room_id": FLAT, "room": "Whole flat", "from": prev and prev["code"], "to": b.value, "actor": user["name"], "at": now_iso(), "prev": prev})
     for rid in rooms:
-        await assign(c, sel, user, rid, b.value, op_id)
+        old = sel["boards"].pop(rid, None)
+        if old:
+            sel["board_hist"].append({"id": uid()[:8], "op_id": op_id, "room_id": rid, "room": c["rooms"][rid]["name"], "from": old["code"], "to": b.value, "actor": user["name"], "at": now_iso(), "prev": old, "inherit": True})
     return f"Mood board {bd['name']} → whole flat"
 
 

@@ -59,10 +59,30 @@ def png_bytes(w=40, h=30, seed=None):
     b = _io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
 
 
+UPLOADED = []
+
+
 def upload(c, data, name="tscheck.png"):
     r = c.post("/studio/uploads", files={"file": (name, data, "image/png")})
     assert r.status_code == 200, r.text
+    UPLOADED.append(r.json()["asset_id"])
     return r.json()
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _private_again_after_tests():
+    """Cycle 10b: test uploads marked Public must not stay Public (public website relies on audience)."""
+    yield
+    import os
+    from pymongo import MongoClient
+    from dotenv import load_dotenv
+    load_dotenv("/app/backend/.env")
+    if UPLOADED:
+        MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]].assets.update_many({"id": {"$in": UPLOADED}}, {"$set": {"audience": "Private"}})
+    import sys
+    sys.path.insert(0, "/app/backend")
+    import archive_residue
+    archive_residue.run(MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]])
 
 
 def new_cat(c, name, **kw):

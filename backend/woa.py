@@ -192,7 +192,8 @@ async def shared(token: str):
 @router.get("/woa/report/most-favourited", summary="Owner: most favourited products across families and guest boards")
 async def report(user=Depends(owner)):
     n = {}
-    async for f in db.projects.find({"kind": "family", "sels": {"$exists": True}}, {"_id": 0, "sels": 1}):
+    import demo
+    async for f in db.projects.find({"kind": "family", "sels": {"$exists": True}, **(await demo.real_filter())}, {"_id": 0, "sels": 1}):
         for sel in (f.get("sels") or {}).values():
             for k in {x["item_key"] for x in sel.get("favourites", [])}:
                 n.setdefault(k, [0, 0])[0] += 1

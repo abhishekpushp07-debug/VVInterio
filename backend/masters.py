@@ -31,14 +31,14 @@ class ProjectIn(BaseModel):
 
 
 async def project_row(s):
-    return {**s, "towers": await db.towers.count_documents({"site_id": s["id"]}), "flats": await db.units.count_documents({"site_id": s["id"]}),
+    return {**s, "demo": bool(s.get("demo")), "towers": await db.towers.count_documents({"site_id": s["id"]}), "flats": await db.units.count_documents({"site_id": s["id"]}),
             "flat_types": await db.layouts.count_documents({"site_id": s["id"], "variant_of": None})}
 
 
 @router.get("/projects", summary="Project masters (developments) — search by name or alias")
 async def projects(q: str = ""):
     f = fold(q)
-    return {"projects": [await project_row(s) async for s in db.sites.find({"kind": "development"}, {"_id": 0}).sort("created_at", 1)
+    return {"projects": [await project_row(s) async for s in db.sites.find({"kind": "development", "archived": {"$ne": True}}, {"_id": 0}).sort("created_at", 1)
                          if not f or any(f in fold(n) for n in [s["name"], *s.get("aliases", [])])]}
 
 
@@ -257,7 +257,7 @@ TOK = re.compile(r"([A-Za-z]{1,2})\s*-?\s*(\d{1,4})|(\d{1,4})\s*-?\s*([A-Za-z]{1
 @router.get("/search", summary="Smart flat search: 'C-1102', '1102 C', 'Green Meadows 1102', 'GM C 1102'")
 async def search(q: str, sid: Optional[str] = None):
     text = q.strip()
-    sites = [s async for s in db.sites.find({"kind": "development"}, {"_id": 0, "id": 1, "name": 1, "aliases": 1}).sort("created_at", 1)]
+    sites = [s async for s in db.sites.find({"kind": "development", "archived": {"$ne": True}}, {"_id": 0, "id": 1, "name": 1, "aliases": 1, "demo": 1}).sort("created_at", 1)]
     hit = None
     for s in sorted(sites, key=lambda s: -max(len(n) for n in [s["name"], *s.get("aliases", [])])):
         for n in sorted([s["name"], *s.get("aliases", [])], key=len, reverse=True):
@@ -276,7 +276,7 @@ async def search(q: str, sid: Optional[str] = None):
     if tower:
         f["tower_id"] = {"$in": [t["id"] async for t in db.towers.find({"code": tower.upper(), **({"site_id": sid} if sid else {})}, {"id": 1})]}
     names = {s["id"]: s["name"] for s in sites}
-    newest = {s["id"]: i for i, s in enumerate(reversed(sites))}
+    newest = {s["id"]: i + (1000 if s.get("demo") else 0) for i, s in enumerate(reversed(sites))}
     out = []
     async for u in db.units.find(f, {"_id": 0}).limit(20):
         lay = await db.layouts.find_one({"id": u.get("layout_id")}, {"_id": 0, "code": 1, "key": 1, "name": 1}) if u.get("layout_id") else None

@@ -22,7 +22,7 @@ export default function SignIn() {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/studio/home" replace />;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -30,7 +30,7 @@ export default function SignIn() {
     setBusy(true);
     try {
       await login(email, password);
-      nav(loc.state?.from || "/", { replace: true });
+      nav(loc.state?.from || "/studio/home", { replace: true });
     } catch (er) {
       setError(errMsg(er, "Email or password is incorrect"));
     } finally {

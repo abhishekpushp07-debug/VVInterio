@@ -1,3 +1,4 @@
+import { BrandLogo } from "../../components/BrandLogo";
 import { useEffect, useState } from "react";
 import { Link, Outlet, useParams } from "react-router-dom";
 import { ArrowUpRight, Download } from "lucide-react";
@@ -65,10 +66,12 @@ export function SharedEstimate() {
   if (!e) return <div className="h-96 animate-pulse rounded-[30px] bg-paper-2" />;
   return (
     <div className="space-y-10" data-testid="shared-estimate">
+      <BrandLogo className="h-12" testid="shared-estimate-brand-logo" />
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div><div className="eyebrow mb-3">Saved estimate</div><h1 className="font-serif text-4xl font-medium text-forest sm:text-5xl lg:text-6xl">{e.flow_name}</h1>
           <div className="mt-4 flex flex-wrap gap-2"><Chip tone="forest" data-testid="shared-ref">{e.ref}</Chip><Chip tone="line" data-testid="shared-rate-version">Rate book v{e.rate_version}</Chip><Chip tone="soft">{e.created_label}</Chip><Chip tone="soft">{e.result.city.name} · contingency {e.result.contingency_pct}% · GST {e.result.gst ? "included" : "not included"}</Chip></div></div>
-        <QuietButton onClick={() => window.open(`${BASE}/api/public/estimates/${e.token}/pdf`, "_blank")} data-testid="shared-pdf-btn"><Download className="h-4 w-4" /> Download PDF</QuietButton>
+        <div className="flex flex-wrap gap-2"><Link to={`/book-visit?estimate=${encodeURIComponent(e.token)}`} className="inline-flex min-h-[44px] items-center rounded-full bg-[#6B1F2A] px-5 text-sm font-semibold text-white" data-testid="shared-book-visit-btn">Book a visit</Link>
+          <QuietButton onClick={() => window.open(`${BASE}/api/public/estimates/${e.token}/pdf`, "_blank")} data-testid="shared-pdf-btn"><Download className="h-4 w-4" /> Download PDF</QuietButton></div>
       </div>
       <details className="glass rounded-2xl px-5 py-3 text-sm" data-testid="shared-inputs"><summary className="min-h-[36px] cursor-pointer font-semibold text-forest">Inputs used</summary><dl className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">{flat(e.inputs).map(([k, v]) => <div key={k} className="flex justify-between gap-3 border-b border-sand/60 py-1"><dt className="capitalize text-ink/55">{k}</dt><dd className="font-mono text-forest" data-testid={`shared-input-${k.replace(/[^a-z0-9]+/gi, "-")}`}>{v}</dd></div>)}</dl></details>
       <ResultView result={e.result} readOnly />

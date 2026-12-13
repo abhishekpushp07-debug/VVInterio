@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Check, Columns3, ThumbsDown, Heart, HelpCircle } from "lucide-react";
+import { Check, Columns3, ThumbsDown, Heart, HelpCircle, Clapperboard } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle } from "../../components/ui/dialog";
+import { LookFilmLoader } from "../../components/LookFilm";
 import { toast } from "sonner";
 import { api } from "../../lib/api";
 import { range } from "../../lib/calc";
@@ -20,14 +22,15 @@ export function Cover({ cover, tvToken, className = "" }) {
 
 const REACT = [{ v: "love", icon: Heart, label: "Love" }, { v: "maybe", icon: HelpCircle, label: "Maybe" }, { v: "no", icon: ThumbsDown, label: "No" }];
 
-function StyleCard({ s, showPrices, open, op }) {
+function StyleCard({ s, showPrices, open, op, film }) {
   return <div className={`glass flex flex-col overflow-hidden rounded-[26px] ${s.chosen ? "ring-2 ring-blush-edge" : ""}`} data-testid={`style-card-${s.style_id}`}>
     <button type="button" onClick={() => s.prepared && open(s)} className="text-left" data-testid={`style-open-${s.style_id}`} disabled={!s.prepared}>
       <Cover cover={s.rooms[0]?.cover} className="aspect-[4/3] w-full" /></button>
     <div className="flex flex-1 flex-col gap-2 p-4">
       <div className="flex items-start justify-between gap-2"><div className="font-serif text-2xl leading-tight text-ink">{s.name}</div>{s.chosen && <StatusPill tone="pink" data-testid={`style-chosen-${s.style_id}`}>Chosen</StatusPill>}</div>
       <p className="line-clamp-2 text-sm text-ink/65">{s.story.join(" ")}</p>
-      <Palette colors={s.palette} />
+      <div className="flex items-center justify-between gap-2"><Palette colors={s.palette} />
+        {s.prepared && s.package_id && <button type="button" onClick={() => film(s)} className="glass inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold" data-testid={`style-film-${s.style_id}`}><Clapperboard className="h-3.5 w-3.5" />Play film</button>}</div>
       {showPrices && s.price && <div className="text-sm font-semibold text-ink" data-testid={`style-price-${s.style_id}`}>{fmt(s.price)} <span className="text-xs font-normal text-ink/55">GST extra</span></div>}
       {!s.prepared ? <StatusPill tone="amber" data-testid={`style-preparing-${s.style_id}`}>Being prepared</StatusPill> : <>
         <div className="flex flex-wrap items-center gap-1.5">{REACT.map(({ v, icon: I, label }) => <button key={v} type="button" aria-pressed={s.reaction === v} onClick={() => op({ op: "react", style_id: s.style_id, value: s.reaction === v ? null : v })}
@@ -61,7 +64,9 @@ function Compare({ fid, unitId, close }) {
     </div></div></div>;
 }
 
-export default function InDesignChapter({ fid, unitId, showPrices, onFocus }) {
+export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFilm }) {
+  const [film, setFilm] = useState(null);
+  const closeFilm = () => { setFilm(null); onFilm && onFilm({ package_id: null, playing: false, pos: 0 }); };
   const [theme, setTheme] = useState("minimal");
   const { data: d, op, stale, load } = useSelection(fid, unitId, `indesign?theme=${theme}`);
   const [open, setOpen] = useState(null);
@@ -83,7 +88,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus }) {
       </div>
       {cmp ? <Compare fid={fid} unitId={unitId} close={() => setCmp(false)} /> : cur ? (
         <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-          <div className="min-w-0 space-y-3"><QuietButton onClick={() => { setOpen(null); setRoom(null); }} data-testid="tour-back-btn">All {d.theme_label} styles</QuietButton><Tour s={cur} showPrices={showPrices} onRoom={setRoom} focusRoom={room} /></div>
+          <div className="min-w-0 space-y-3"><QuietButton onClick={() => { setOpen(null); setRoom(null); }} data-testid="tour-back-btn">All {d.theme_label} styles</QuietButton>{cur.package_id && <div data-testid="tour-film"><LookFilmLoader key={cur.package_id} pid={cur.package_id} onState={onFilm} /></div>}<Tour s={cur} showPrices={showPrices} onRoom={setRoom} focusRoom={room} /></div>
           <aside className="glass h-fit space-y-4 rounded-[28px] p-5" data-testid="style-decisions">
             <div className="font-serif text-3xl text-ink">{cur.name}</div><Palette colors={cur.palette} />
             <div className="pearl rounded-2xl p-4 text-sm text-ink/80" data-testid="why-this-style"><div className="eyebrow mb-1">Why this style</div>{cur.why}</div>
@@ -92,7 +97,13 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus }) {
             <PrimaryButton disabled={cur.chosen} onClick={() => op({ op: "choose", style_id: cur.style_id }, { undo: () => op({ op: "undo_choose" }) })} data-testid="tour-choose-btn"><Check className="h-4 w-4" />{cur.chosen ? "Chosen" : "Choose this style"}</PrimaryButton>
           </aside>
         </div>
-      ) : <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">{d.styles.map((s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} />)}</div>}
+      ) : <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">{d.styles.map((s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} />)}</div>}
+      <Dialog open={!!film} onOpenChange={(o) => !o && closeFilm()}>
+        <DialogContent className="max-w-5xl bg-[#FBF7F0] p-4 sm:p-6" data-testid="film-dialog">
+          <DialogTitle className="font-serif text-2xl text-ink">{film?.name} · film</DialogTitle>
+          {film && <LookFilmLoader pid={film.package_id} onState={onFilm} />}
+        </DialogContent>
+      </Dialog>
       {d.history.length > 0 && <details className="text-sm" data-testid="choice-history"><summary className="cursor-pointer font-semibold text-ink/70">Choice history ({d.history.length})</summary>
         <ul className="mt-2 space-y-1">{[...d.history].reverse().map((h, i) => <li key={i} className="text-ink/70"><span className="text-xs text-ink/45">{h.ist}</span> · <b>{h.actor}</b> · {h.action === "chose" ? `Chose ${h.style} (${h.category}) · revision ${h.rev}` : `Undo — back to ${h.style || "no style"}`}</li>)}</ul></details>}
     </div>

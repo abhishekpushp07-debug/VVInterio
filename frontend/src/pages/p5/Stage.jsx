@@ -1,8 +1,12 @@
+import { EditorialCollage } from "../p8/Collage";
+import { BrandLogo } from "../../components/BrandLogo";
 import { Fragment, useState } from "react";
 import { Play } from "lucide-react";
 import { Cover, Palette } from "../p6/InDesignChapter";
 import { ProductImg } from "../p6/common";
 import { range } from "../../lib/calc";
+import LookFilm from "../../components/LookFilm";
+import { tvMedia } from "../p6/common";
 
 export const CHAPTERS = [
   { key: "welcome", title: "Welcome" },
@@ -25,6 +29,7 @@ function Film({ film, onPlay }) {
 }
 
 function TvInDesign({ v, t }) {
+  if (v.film) return <div className="mx-auto max-w-[1500px]" data-testid="tv-film"><LookFilm m={v.film.manifest} tv sync={{ playing: v.film.playing, pos: v.film.pos }} src={(id) => tvMedia(id, t, "large")} /></div>;
   const st = v.styles.find((x) => x.style_id === v.focus_style);
   if (st) {
     const rooms = v.focus_room ? [...st.rooms.filter((r) => r.room_id === v.focus_room), ...st.rooms.filter((r) => r.room_id !== v.focus_room)] : st.rooms;
@@ -59,7 +64,7 @@ function TvCustomise({ v, t }) {
 function TvBoards({ v, review }) {
   const b = v.board;
   return <div className="space-y-6" data-testid="tv-moodboards">
-    {b ? <><Reveal text={b.name} className="text-5xl xl:text-6xl" /><div className="flex overflow-hidden rounded-[32px]">{b.roles.map((r) => <div key={r.role} className="flex-1"><div style={{ background: r.hex }} className="h-[38vh]" /><div className="bg-white/80 p-4"><div className="text-xl font-semibold text-ink">{r.name}</div><div className="text-ink/55">{r.role} · {r.hex}</div></div></div>)}</div>
+    {b?.type === "editorial" ? <EditorialCollage b={b} tvToken={v.tvToken} showMood={false} /> : b ? <><Reveal text={b.name} className="text-5xl xl:text-6xl" /><div className="flex overflow-hidden rounded-[32px]">{b.roles.map((r) => <div key={r.role} className="flex-1"><div style={{ background: r.hex }} className="h-[38vh]" /><div className="bg-white/80 p-4"><div className="text-xl font-semibold text-ink">{r.name}</div><div className="text-ink/55">{r.role} · {r.hex}</div></div></div>)}</div>
       <p className="text-xl text-ink/70">{b.material_direction}</p></> : <Reveal text={review ? "Your selection" : "Mood boards"} className="text-5xl xl:text-6xl" />}
     {review?.total && <div className="font-serif text-5xl text-ink" data-testid="tv-review-total">{range(review.total)} <span className="text-xl text-ink/55">GST extra</span></div>}
     <div className="grid grid-cols-4 gap-4">{v.rooms.map((r) => <div key={r.room_id} className="glass rounded-[22px] p-4" data-testid={`tv-board-room-${r.room_id}`}><div className="font-serif text-2xl text-ink">{r.room}</div>
@@ -68,10 +73,10 @@ function TvBoards({ v, review }) {
 
 export function Stage({ s, onPlay, tvToken }) {
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || CHAPTERS[0];
-  if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={s.moodboards} review={s.review} />;
+  if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} />;
   if (ch.key === "customise" && s.customise) return <TvCustomise v={s.customise} t={tvToken} />;
-  if (ch.key === "welcome") return <div key="welcome" className="space-y-8" data-testid="chapter-welcome"><Reveal text={`Welcome, ${s.family}`} className="text-5xl sm:text-6xl xl:text-7xl" />
+  if (ch.key === "welcome") return <div key="welcome" className="space-y-8" data-testid="chapter-welcome"><BrandLogo className="h-14 sm:h-16" testid="welcome-brand-logo" /><Reveal text={`Welcome, ${s.family}`} className="text-5xl sm:text-6xl xl:text-7xl" />
     {s.flat && <p className="text-lg text-ink/60" data-testid="welcome-flat-line">{[s.flat.project, s.flat.label, s.flat.flat_type?.name].filter(Boolean).join(" · ")}</p>}<Film film={s.welcome_film} onPlay={onPlay} /></div>;
   if (ch.key === "flat") {
     const total = s.rooms.reduce((a, r) => a + (r.L || 0) * (r.W || 0), 0) || 1;

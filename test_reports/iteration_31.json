@@ -1,0 +1,41 @@
+{
+  "summary": "Cycle 10.3 slice 2 (non-AI pitch boosters + Owner growth pause) tested in backend and UI. Main agent's suites (growth_pause, microsite, offers, proof, quiz) pass with -n 0: 11/11. I wrote a separate suite, tests/test_t1_c10_3_slice2.py: 11/11 pass. It covers the Wave 1 owner-pause state, 403 for non-owners, and that a Designer cannot resume an owner-paused wave. For offers it covers Live/Scheduled/Expired state, the eligible-offer filter (society, level and expiry), validation, consultant 403 and cleanup. For testimonials it covers CRUD, the consent filter on /api/public/site, withdrawing consent and YouTube link checks. For referrals it covers 400 when a family is not Confirmed, a code that does not change on repeat, a lowercase code linked through a public enquiry, Pending->Paid 400, Earned->Paid 200, and Paid->Paid 400. For proof it covers hidden counts below 3, estimator 403 and 404. For the microsite it covers the second link revoking the first (410), no phone/price/notes in the public response, the internal 'seen' notice sent once, the +2d reminder sent once, no reminder after a booking, and revoke giving 410. For the quiz it covers 6 pairs with 12 different boards, images only via /api/public/img, wrong picks 400, 5 picks 422, estimator 403, and the saved result. Regression checks passed: family profile, move-in plan, payment comfort, why-vv and openapi. In the UI: Growth shows 'Paused by Owner — resume anytime' (Resume was not clicked). Offers create/edit/delete works, and a countdown that ticks appears on the family pitch tools. The Family page card can create, open and revoke a link. The public /f/<token> page shows 'Namaste Anita', ARANYA HEIGHTS · A-502, the offer countdown and a Book link to /book-visit?...&fp=token, with no overflow at 390. After revoke the page shows the 'expired' message. The quiz runs 6 taps to a result showing the level, the reason and 'Last result' after reload. Testimonials consent/hide/delete works. The referral card shows only on a confirmed family. No horizontal overflow on offers/testimonials/quiz/family at 360/768/1024.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/public/microsite/{token}", "issue": "Every GET adds an entry to seen[]. In dev, React StrictMode fires the request twice, so one open was stored twice (2 timestamps ~100 ms apart) and the card showed 'Seen 2×'. Production will count once per load, but reloads and staff previews also count. Suggest ignoring repeat views within a few seconds."},
+      {"endpoint": "GET /api/public/microsite/{token}", "issue": "When staff click 'Open private page' on the family card, it counts as the family seeing the page: it records a seen entry, posts the 'Seen — family opened their page' notice and adds a timeline entry. The 'seen' signal can be false. Suggest a staff-preview flag, or skipping seen tracking when a staff cookie is present."},
+      {"endpoint": "GET /api/public/microsite/{token} book_url", "issue": "The society and flat in book_url are not URL-encoded on the server (f-string). A society name containing '&' or '#' would break the booking prefill. Use urllib.parse.urlencode."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/studio/testimonials at 360px", "issues": ["In a testimonial row the name/society/text column is squeezed to about 60 px by the chip and the 'Withdraw consent'/'Hide' buttons. The name 'TEST_UI Sharma' runs under the 'Hidden' chip and the text wraps one word per line. Stack the action buttons under the content on mobile (flex-wrap / grid)."]},
+      {"screen": "/studio/offers", "issues": ["Start/End use the browser's native datetime-local picker, not the shadcn calendar plus a time input.", "When there are no offers, no empty-state text is shown below the form.", "Delete removes an offer at once, with no confirm or undo."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_t1_c10_3_slice2.py", "/app/test_reports/pytest/t1_c10_3_slice2.xml"],
+  "action_items": [
+    "Make microsite seen tracking skip staff previews (and repeat views within a few seconds), so a consultant opening the link does not post 'family opened their page'.",
+    "Build book_url with urlencode.",
+    "Fix the testimonial row layout at 360px (overlapping name and chip).",
+    "Optional: offers empty state, a confirm before delete, and a shadcn date picker.",
+    "Check whether the Owner had customised Why VV content (db.why_vv id 'default'). It may have been deleted by a leftover probe script; see data_incident."
+  ],
+  "critical_code_review_comments": [
+    "growth.wave_loop: if the loop ends with an AppError (non-429) or with force_balance after an owner-pause, lines 454/460 set status paused and overwrite message OWNER_PAUSED. pause_kind 'owner' stays, so auto-resume stays blocked, but the dashboard message would change. Suggest guarding those updates with pause_kind != 'owner'. owner_pause already cancels the task, so the window is small.",
+    "offers.live_for: imports selection inside the call and catches only AppError/KeyError/TypeError. Any other exception from context() would turn GET /families/{fid}/offer and the public microsite into a 500.",
+    "proof.proof_for makes one units query per flat of every Confirmed family (N+1). This is fine at the current size, but should be aggregated once there are many families.",
+    "Auth: when a browser context has a vv_session cookie, the cookie wins over an explicit Authorization: Bearer header (seen in tests). This is not a bug, but tests that mix the two should know it."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_c10_3_slice2.py"],
+  "success_rate": {"backend": "100% (22/22 incl. main agent suites)", "frontend": "100% of flows tested; 1 mobile layout issue + minor UX notes"},
+  "seed_data_creation": "None kept. Created and deleted by id: TEST_ offers (via API and UI), TEST_ testimonials, microsites for c2e14e50a00b plus their outbox rows, a referral, a TEST_ref lead enquiry and its outbox row, and the referral_code on tscheck family 1a57fa1f02f2 (unset again). Family c2e14e50a00b: timeline entries added by my tests (seen and style-quiz logs) were removed, and style_quiz was unset to match its state before my tests. Afterwards offers=0, testimonials=0, microsites for c2e14e50a00b=0, and Wave 1 is still owner-paused.",
+  "data_incident": "At the start I ran a leftover script from an earlier agent, /tmp/probe.py, by mistake. It: (1) created public enquiry 'TEST probe web' (id 262deb90e8994ae4a4ffb600d32e7629), which I deleted by id along with its outbox row; (2) PATCHed move_in on c2e14e50a00b with invalid values (422) and reset it to ''; (3) PUT /api/why-vv with a TEST comparison row, then ran db.why_vv.delete_one({id:'default'}). After the run db.why_vv is empty, so Why VV now shows the built-in defaults. The script had already been run by an earlier agent and ends with the same delete, so the doc was probably already absent. If the Owner had saved custom Why VV content, it is gone and needs re-entering. Not verifiable from here.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with -n 0. Wave 1 id 4cb608d20e614ec18631535d81969016 is owner-paused: never resume it. Sites shown on the public website: none (show_on_website + kind=development), so /homes/<slug> proof cannot be checked live. Every Confirmed family is named TEST/tscheck, so society proof is always hidden (null). Showing proof at 3 or more would need 3 real-named confirmed families, which was not done. To get a referral to Earned I set its status directly in the DB on my own record. My suite tests/test_t1_c10_3_slice2.py restores c2e14e50a00b's timeline and style_quiz itself.",
+  "rca of the issue": "No blocking bugs."
+}

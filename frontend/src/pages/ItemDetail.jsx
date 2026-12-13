@@ -6,6 +6,7 @@ import { Chip, Photo } from "../components/glass";
 import { Dialog, DialogContent, DialogTitle } from "../components/ui/dialog";
 import { cn } from "../lib/utils";
 import Approvals from "../components/Approvals";
+import { CheckFit } from "../components/CheckFit";
 
 const Meta = ({ label, value, testid }) => (
   <div className="border-t border-sand py-4">
@@ -74,7 +75,10 @@ export default function ItemDetail() {
             <Chip tone="line" data-testid="item-source-chip">{it.source_label} · {it.key}</Chip>
             <Chip tone="soft">{it.images.length} {it.images.length === 1 ? "view" : "views"}</Chip>
           </div>
-          <div className="mt-6"><Approvals itemKey={it.key} /></div>
+          {it.source === "concept"
+            ? <p className="mt-6 text-sm text-ink/70" data-testid="concept-level-note">AI concept — VV Interio · approved for {(it.approved_themes || []).map(cap).join(", ")} only (manage in Growth review)</p>
+            : <div className="mt-6"><Approvals itemKey={it.key} /></div>}
+          {(it.source === "concept" || ["beds", "benches", "builtinbench", "dbench"].includes(it.family)) && <CheckFit itemKey={it.key} />}
           {it.source === "studio" && <Link to={`/design-studio/design/${encodeURIComponent(it.key)}`} className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-forest underline-offset-4 hover:underline" data-testid="open-design-editor">Open in design editor</Link>}
           <details className="mt-6 rounded-2xl border border-sand bg-white/50 p-4" data-testid="item-raw-text">
             <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-forest">Raw source text</summary>

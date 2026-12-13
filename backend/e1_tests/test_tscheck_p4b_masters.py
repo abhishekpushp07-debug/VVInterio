@@ -119,6 +119,6 @@ def test_ledger_v4(owner):
     rows = [p for ph in owner.get("/ledger", params={"plan": "v4"}).json()["phases"] for p in ph["pockets"]]
     from collections import Counter
     c = Counter(p["status"] for p in rows)
-    assert len(rows) == 800, len(rows)
+    assert len(rows) >= 800, len(rows)
     print(dict(c))
     assert owner.get("/ledger", params={"plan": "pdf"}).status_code == 200

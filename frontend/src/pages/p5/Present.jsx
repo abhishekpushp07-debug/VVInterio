@@ -34,6 +34,7 @@ export default function Present() {
     const t = setInterval(() => api.get(`/present/${sid}`).then((r) => { if (r.data.tv_paired_at && r.data.tv_paired_at !== tv.before) setTv((x) => x && { ...x, paired: true }); }).catch(() => {}), 2000);
     return () => clearInterval(t);
   }, [tv, sid]);
+  useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
   const focus = (fc) => api.patch(`/present/${sid}`, { focus: fc }).catch(() => {});
   const patch = async (body) => { try { setS((await api.patch(`/present/${sid}`, body)).data); } catch (e) { toast.error(errMsg(e)); } };
   if (!s || !f || film === undefined) return <div className="flex min-h-screen items-center justify-center"><div className="pearl h-16 w-16 animate-pulse rounded-full" /></div>;
@@ -61,7 +62,7 @@ export default function Present() {
       {tv && !tv.paired && <div className="pearl fixed bottom-6 left-6 z-30 w-80 space-y-2 rounded-[26px] p-5" data-testid="tv-code-card"><div className="flex items-center justify-between"><span className="eyebrow">On the TV open /tv and enter</span><button type="button" onClick={() => setTv(null)} aria-label="Close"><X className="h-4 w-4" /></button></div>
         <div className="font-serif text-5xl tracking-[0.2em] text-ink" data-testid="tv-code">{tv.code}</div><p className="text-xs text-ink/55">Valid for {tv.minutes} minutes.</p>
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn">End TV session</QuietButton></div>}
-      {s.chapter === "indesign" && <main className="mt-8"><InDesignChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} onFocus={focus} /></main>}
+      {s.chapter === "indesign" && <main className="mt-8"><InDesignChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} onFocus={focus} onFilm={(st) => api.post(`/present/${sid}/film`, st).catch(() => {})} /></main>}
       {s.chapter === "customise" && <main className="mt-8"><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
       {s.chapter === "moodboards" && <main className="mt-8"><MoodboardsChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} onSee={(t) => { setTones(t); patch({ chapter: "customise" }); }} /></main>}
       {s.chapter === "review" && <main className="mt-8"><ReviewChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} isOwner={["Owner", "Estimator"].includes(user?.role)} /></main>}

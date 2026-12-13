@@ -79,7 +79,8 @@ export function Enquiries() {
           <tbody>{(d?.enquiries || []).map((x) => (
             <tr key={x.id} className="border-t border-sand" data-testid={`enquiry-row-${x.id}`}>
               <td className={`${td} font-semibold text-forest`}>{x.name}<div className="text-xs font-normal text-ink/50">{x.source}</div></td>
-              <td className={`${td} font-mono`} data-testid={`enquiry-phone-${x.id}`}>{x.phone}</td><td className={td}>{x.city}</td>
+              <td className={`${td} font-mono`} data-testid={`enquiry-phone-${x.id}`}>{x.phone}</td><td className={td}>{x.city}
+                {(x.society || x.flat || x.visit_type) && <div className="text-xs text-ink/65" data-testid={`enquiry-flat-${x.id}`}>{[x.society, x.flat].filter(Boolean).join(" · ")}{x.visit_type ? ` · ${x.visit_type} visit` : ""}</div>}</td>
               <td className={td}>{x.estimate_id ? <Link to={`/estimates/${x.estimate_id}`} className="font-mono text-forest underline" data-testid={`enquiry-estimate-${x.id}`}>{x.estimate_ref}</Link> : "—"}</td>
               <td className={td} data-testid={`enquiry-time-${x.id}`}>{x.created_label}</td>
               <td className={td}><select value={x.status} onChange={(e) => setStatus(x.id, e.target.value)} className="glass h-11 rounded-xl px-3 font-semibold text-forest" data-testid={`enquiry-status-${x.id}`} aria-label="Status">{d.statuses.map((s) => <option key={s}>{s}</option>)}</select></td>

@@ -1,0 +1,42 @@
+{
+  "summary": "Cycle 8A (Brand kit + Selection PDF template v2) tested end-to-end. Backend: new independent suite test_vv_phase8a_iter16.py (6 tests, 5 pass, 1 minor fail). UI: Brand page (nav-brand, interim status + previews, GSTIN error, save + persist on reload, <512px PNG rejected with exact message, 700px PNG upload -> Uploaded + preview updates + survives reload, reset -> interim), logo on /tv, Present welcome, shared favourites, shared estimate; no horizontal overflow at 360/768/1024 on Brand (also 360 on shared pages). Cycle 7 Review confirm in UI now works (PATCH selection 200 -> POST confirm 200, review-next-step shown; the iteration-15 409 bug is fixed). UI-confirmed PDF is template v2, hash matches, maroon cover with gold frame + logo + family name, remarks + brand signatory/studio details + GSTIN on last page, no budget/staff/supplier/cost price text. Uploaded dark SVG logo appears on new v2 cover; after logo reset the frozen PDF re-downloads byte-identical. All 18 existing v1 frozen PDFs still match their stored hash. Public estimate PDF has an image on page 1. Brand reset to interim (doc deleted = original state) at the end.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "DELETE /api/brand/logo/{variant}", "issue": "Variant is not checked: DELETE /api/brand/logo/purple returns 200 and writes a stray 'logo_purple': null field into db.brand. Upload and public GET return 404 for the same variant. Fix: add the same check `if variant not in ('light','dark'): raise AppError(404, ...)` in remove_logo."},
+      {"endpoint": "POST /api/brand/logo/{variant}", "issue": "A file over 5 MB is rejected with 400 and the generic BAD message. The storage playbook expects 413 with a size-specific message, for example 'Logo must be 5 MB or smaller'."},
+      {"endpoint": "PATCH /api/brand", "issue": "The GSTIN is checked against an upper-cased copy, but the value is saved exactly as typed, so a lowercase GSTIN is stored and printed in lowercase on PDFs. Upper-case it before saving."},
+      {"endpoint": "brand.logo_png_sync", "issue": "A new synchronous MongoClient is created on every call (every estimate PDF) and never closed. This leaks connections. Reuse one module-level client or pass the brand doc in."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Shell sidebar OWNER nav", "issue": "'Studio profile' (/studio) has no `end: true`, so it also shows as active on /studio/brand (and /studio/moodboards, /studio/bands, /studio/design-kit). Two nav pills are highlighted at once.", "selector": "[data-testid='nav-studio']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Brand page", "issues": ["The brand-field inputs have almost invisible borders/backgrounds on the light glass card. Empty fields are hard to see; raise the border contrast."]},
+      {"screen": "Interim monogram", "issues": ["The overlapping VV monogram reads as a 'W'.", "At the small sizes used on public pages and in the estimate PDF header (h-12, ~48px), the 'INTERIOR DESIGN STUDIO' sub-line is unreadable."]},
+      {"screen": "Estimate PDF page 1", "issues": ["The logo is squeezed into the top-right corner, next to the plain-text 'VV Interio' heading, so the brand appears twice."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase8a_iter16.py", "/app/backend/tests/check_iter16_pdfs.py", "/app/test_reports/pytest/iter16_phase8a.xml"],
+  "action_items": [
+    "Validate variant in DELETE /api/brand/logo/{variant} (404 for anything except light/dark)",
+    "Add `end: true` to the Studio profile nav item in Shell.jsx OWNER list",
+    "Optional: return 413 for >5MB logo; upper-case GSTIN before saving; reuse a single MongoClient in logo_png_sync; make Brand input borders more visible"
+  ],
+  "critical_code_review_comments": [
+    "brand.py get_brand calls brand() twice (two DB reads per request): `b = await brand(); return {**b, **public(b)}`",
+    "remove_logo has no variant check (see backend minor issue)",
+    "Stored logo storage paths are 'brand/...', with no app-name prefix. This matches the existing 'selections/...' convention, but differs from the object-storage playbook guidance.",
+    "selreview.share WhatsApp text hardcodes 'VV Interio' instead of the brand studio_name"
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase8a_iter16.py", "/app/backend/tests/check_iter16_pdfs.py"],
+  "success_rate": {"backend": "83% (5/6; the 1 failure is a minor variant-validation bug)", "frontend": "100% of requested flows"},
+  "seed_data_creation": "Created a TEST P7 UI15 family + present session + favourites share (via setup_iter15_ui.py) and a TEST P8 I16 Sharma family in pytest. All were deleted by id. The brand doc was deleted again, which restores the original state (there was no brand doc before; public brand shows interim defaults, uploaded=false for both logos).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run `REACT_APP_BACKEND_URL=... pytest tests/test_vv_phase8a_iter16.py -n 0`. Its fixture snapshots and restores db.brand. The shared estimate route is /estimate/:token, not /price-calculator/estimate/:token. For UI, use setup_iter15_ui.py for a family + present session, and POST /families/{fid}/favourites/share for a fav token. Review confirm in the UI works now.",
+  "rca of the issue": "DELETE logo variant: remove_logo in brand.py skips the `variant in ('light','dark')` check that upload_logo and public_logo have, so it upserts `logo_<anything>: None`. Nav double-highlight: NavLink for '/studio' has no `end`, so React Router treats every /studio/* route as active."
+}

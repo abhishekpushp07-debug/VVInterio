@@ -1,0 +1,28 @@
+{
+  "summary": "Cycle 9B retest of iteration_21 fixes (read-only: no waves, no image/Claude calls, no approve/reject). All 5 action items from iteration 21 verified fixed. Pytest serial -n 0: test_vv_phase9b.py + test_vv_phase9b_api.py + new test_vv_phase9b_retest.py => 22 passed, 1 skipped (generating-409 skipped: no generating concepts exist, Wave 1 paused). UI verified via Playwright as designer.",
+  "verified": [
+    "check-fit bedside:23 -> no 'bed sizing' basis (400 No indicative dimensions); bedspreads/bedrunners items never bed sizing",
+    "check-fit beds:01 -> 'bed sizing (king mattress + frame allowance)' from dimension_text 'default king'; 12x10 ft => Fits, 203x213 cm, 153 cm clearance",
+    "concept-6afbb57b1207 (Slide-Out Woven Daybed Lounge Duo) -> basis 'concept indicative dimensions'",
+    "room_l_ft 0 / 61 -> 422",
+    "ItemDetail: Check fit hidden on bedside:23, bedspreads:bedspreads-1, bedrunners:bedrunners-1; shown on beds:01, benches:vv-bench-01, builtinbench:builtin-bench-1, dbench:1, concept-6afbb57b1207",
+    "CheckFit invalid '0' and 'abc' show 'Enter room length and width between 1 and 60 ft' (check-fit-error); clears after valid run; bench shows 'Measure on site (bench spec)' + note",
+    "Growth page: 3 Kitchen fill waves show '2/2 generated'; 'Trial wave (9A)' named; Wave 1 paused with exact message 'Paused — add Universal Key balance (Profile → Universal Key → Add balance)'; no unnamed waves",
+    "Growth queue: 0 generating concepts in DB/UI; Approve/Reject gated by c.status !== 'generating' (Growth.jsx L19) and backend PATCH returns 409 for generating (growth.py L575) - code-verified only",
+    "Kitchen looks: per level (minimal-5/modern-5/royal-5) 50 active rev>=2 + 50 rev1 superseded, all activated_by 'Arjun Nair' (Publisher), no package with >1 active rev, 0 drafts left; logs_kitchen_activation.jsonl activated=150 fails=[]; 5 distinct approved kitchens per level in room_styles"
+  ],
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_vv_phase9b_retest.py", "/app/backend/tests/test_vv_phase9b.py", "/app/backend/tests/test_vv_phase9b_api.py", "/app/test_reports/pytest/iter22.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "CheckFit client validation uses >0 && <=60, so 0.5 passes client-side while message says 'between 1 and 60' - trivial inconsistency (backend validation decides)",
+    "Generating-concept 409 path could not be exercised live (none exist); covered by code review only"
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase9b_retest.py"],
+  "success_rate": {"backend": "100% (22/22, 1 skipped)", "frontend": "100%"},
+  "seed_data_creation": "None. No data created or modified.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Wave 1 id 4cb608d2... paused (Universal Key limit). Item keys: bedside:1/bedside:23, bedspreads:bedspreads-1, bedrunners:bedrunners-1, benches:vv-bench-01, builtinbench:builtin-bench-1, dbench:1, beds:01. Route /library/item/<key>. Run pytest with -n 0 -k 'not real_retry'."
+}

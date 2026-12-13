@@ -21,7 +21,7 @@ def uid():
 async def sites(q: str = ""):
     f = fold(q)
     out = []
-    async for s in db.sites.find({}, {"_id": 0}).sort("name", 1):
+    async for s in db.sites.find({"archived": {"$ne": True}}, {"_id": 0}).sort("name", 1):
         if f and not any(f in fold(n) for n in [s["name"], *s.get("aliases", [])]):
             continue
         s["unit_count"] = await db.units.count_documents({"site_id": s["id"]})

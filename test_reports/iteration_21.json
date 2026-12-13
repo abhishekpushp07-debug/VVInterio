@@ -1,0 +1,41 @@
+{
+  "summary": "Cycle 9B verification (read-only; no waves created, no image generation, no approve/reject, Wave 1 left running). Backend: tests/test_vv_phase9b.py 9/9 pass (-n 0). Added tests/test_vv_phase9b_api.py (6 tests, all pass): check-fit bench note ('Measure on site', bench spec), bed large room Fits with bed sizing basis, validation 422 (<=0, >60, missing) and 401 unauth, concept items level-only across 3 levels for 6 families, /woa/items?level=royal 200 and royal-only concepts, /growth/waves + /growth/dashboard reports with all 6 fields, Wave 1 status running. Frontend: /studio/growth (owner) shows 5 wave rows with wave-report-<id>, growth-total=1,647, growth-images=268, growth-duplicates=10; no horizontal overflow at 360/768/1024. /library (consultant) shows 48 cards in ~1s; concept-a2a1805a4224 shows concept-level-note 'approved for Minimal only', no approvals (readiness-panel) widget; Check fit 12x10 -> 'Fits ... (concept indicative dimensions). Planning only.'; 0 and 'abc' show check-fit-error; no overflow at 360/768/1024. beds:01 Check fit uses bed sizing; benches:vv-bench-01 shows bench-spec note. One real logic bug found in check-fit bed detection.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/growth/check-fit", "issue": "Bed detection uses substring `'bed' in title.lower()`, so unrelated items get queen-bed sizing (172x213 cm) instead of their own dimensions: 'Charcoal Ribbed Fluted Nightstand' (bedside:23) -> 'Fits ... bed sizing'; concept 'Slide-Out Woven Daybed Lounge Duo' (concept-6afbb57b1207, balcony) ignores its concept indicative dimensions; bedspreads:bedspreads-1 and bedrunners:bedrunners-1 (textiles) also return bed-sizing footprint. Fix: detect by family == 'beds' only (or word-boundary regex `\\bbed\\b` and exclude textiles/bedside), and prefer concept dimensions_cm when present."},
+      {"endpoint": "POST /api/growth/check-fit", "issue": "Default bed size is 'queen' when the title has no size word, but bed items' own dimension_text says 'default king' (beds:01: 'Mattress 183 x 198 x 22 cm ... default king'). Check fit reports 172x213 (queen) - inconsistent with item spec."},
+      {"endpoint": "GET /api/growth/waves", "issue": "Kitchen fill waves report cap 1536 (shows '2/1536 generated') although they only planned 2 designs; cap should reflect the wave's plan size."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ItemDetail CheckFit visibility", "issue": "`/bed|bench/i.test(it.family)` shows Check fit on bedside, bedspreads, bedrunners families. For bedside:1 it errors 'No indicative dimensions for this item'; for textiles it shows a bed footprint. Restrict to beds/benches/builtinbench/dbench + concept.", "selector": "[data-testid='check-fit']", "priority": "MEDIUM"},
+      {"component": "Growth queue", "issue": "Concepts still in status 'generating' (no/partial images) are listed under 'All' with active Approve/Reject buttons - a designer could approve a half-generated concept. Hide or disable actions while generating.", "selector": "[data-testid^='concept-approve-']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "CheckFit", "issues": ["Error for 0 / non-numeric is generic 'Some fields are missing or invalid'; prefer 'Enter room length and width between 1 and 60 ft'."]},
+      {"screen": "Growth vs Item detail", "issues": ["Level label inconsistency: Growth uses 'Luxe' for royal, item detail/readiness panel shows 'Royal'."]},
+      {"screen": "Growth dashboard", "issues": ["Unnamed earlier wave shows as plain 'Wave'."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase9b.py", "/app/backend/tests/test_vv_phase9b_api.py", "/app/test_reports/pytest/p9b.xml", "/app/test_reports/pytest/p9b_api.xml"],
+  "action_items": [
+    "growth.py check_fit: replace `'bed' in title.lower()` with family-based bed detection (family == 'beds'), and use concept dimensions_cm first for concept items",
+    "check_fit: default bed size should follow item spec (king for beds:* per dimension_text) rather than hard-coded queen",
+    "ItemDetail.jsx: show CheckFit only for concept items and families beds/benches/builtinbench/dbench (not bedside/bedspreads/bedrunners)",
+    "Growth queue: disable Approve/Reject for status 'generating'",
+    "Wave report cap for kitchen fill waves should be its planned size"
+  ],
+  "critical_code_review_comments": [
+    "check_fit substring match on 'bed' is fragile (matches ribbed, daybed, bedspread, bedside)",
+    "growth.py is 576 lines - nearing split threshold"
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase9b_api.py"],
+  "success_rate": {"backend": "100% (15/15 tests); 1 logic bug found by exploratory checks", "frontend": "~92% (all requested flows pass; CheckFit shown on wrong families)"},
+  "seed_data_creation": "None. Read-only testing; no records created.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Wave 1 (id 4cb608d2...) running in background - don't touch. Run suites serially with -n 0. Repro for check-fit bug: POST /api/growth/check-fit {key:'bedside:23', room_l_ft:12, room_w_ft:10} -> basis 'bed sizing'. Library card selector: use a[data-testid^='item-card-'] (item-card-title also matches the prefix)."
+}

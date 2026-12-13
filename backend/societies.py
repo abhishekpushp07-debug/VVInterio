@@ -104,7 +104,7 @@ def short_code(s):
 @router.get("/societies", summary="Societies with block, flat-type and flat counts")
 async def societies():
     out = []
-    async for s in db.sites.find({"kind": "development"}, {"_id": 0}).sort("created_at", 1):
+    async for s in db.sites.find({"kind": "development", "archived": {"$ne": True}}, {"_id": 0}).sort("created_at", 1):
         flats = await db.units.count_documents({"site_id": s["id"]})
         out.append({**s, "blocks": await db.towers.count_documents({"site_id": s["id"]}), "flat_types": await db.layouts.count_documents({"site_id": s["id"], "variant_of": None}),
                     "flats": flats, "unmapped": await db.units.count_documents({"site_id": s["id"], "layout_id": None})})

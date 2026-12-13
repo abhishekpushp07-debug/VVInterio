@@ -1,0 +1,55 @@
+{
+  "summary": "Cycle 10.3 slice 1 tested (Step 0 + Move-in plan + Payment comfort + Why VV). The requested pytest suites pass 39/39. Extra API probes and Playwright UI checks pass for most features. Found 2 backend bugs (an invalid move-in month gives a 500; a half-filled comparison row counts as 'real'), plus minor UI points: the public nav wraps onto two lines at 1024 px, some tscheck user names still show in the Leads consultant filter, and the first edit typed on /studio/pitch and /studio/why-vv can be lost.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "PATCH /api/families/{fid} + GET /api/families/{fid}/move-in-plan", "issue": "FamilyPatch.move_in has no format check. PATCH with '2026-13', '2027-00' or 'abcd-ef' returns 200, and then move-in-plan returns 500: in pitch.py:84 only the length and the dash are checked, then calendar.monthrange / int() raises. The family profile then shows an error toast and the pitch tools break. Fix: check ^\\d{4}-(0[1-9]|1[0-2])$ in the PATCH (400), and in plan() wrap the parsing in try/except and return 400.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "PUT /api/why-vv", "issue": "comparison_edited uses is_real(' '.join(r.values())), so a row with only the aspect filled ({'aspect':'TEST Finish','factory':'','local':''}) counts as edited and is shown on public /why-vv with empty cells. The spec says 'once all its cells are real'. Fix: all(is_real(v) for v in r.values()) for each row."},
+      {"endpoint": "pitch.plan()", "issue": "When handover is already after the move-in month, book_by = max(today, latest) = today. The chip says 'Tight — book by <today> to make it' even though the plan cannot be met (over_by_days > 0). Consider saying it so (e.g. 'misses move-in by N days')."},
+      {"endpoint": "archive_residue.py", "issue": "Covers leads, families and visits only. There are 12 'tscheck-lock-*' users, and they still appear in the /leads 'Any consultant' filter dropdown (the page text contains tscheck)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PitchSettingsPage / WhyVVAdmin", "issue": "Each page fetches twice on load (two pitch-settings calls and two auth/me calls). If the user types within about 1–2 s, the second response's setS/setD overwrites the edit. In my run the first field typed was silently lost: milestone-0=20 was dropped and the save said 'Pitch settings saved'; the why-body-materials text and why-row-0-aspect were dropped too. With a 3 s wait everything works. Fix: guard with a loaded flag / AbortController, or do not overwrite once dirty.", "selector": "[data-testid=milestone-0], [data-testid=why-body-materials]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Public site header at 1024px", "issues": ["Nav items 'Why VV', 'Visit us' and 'Price calculator' wrap onto two lines (their tops are at 12px while the others are at 22px). There is no horizontal overflow, but the nav does not fit on one line as the spec asks. Fix: whitespace-nowrap, a smaller gap, or collapse into the menu below about 1100px."]},
+      {"screen": "Family profile brief", "issues": ["Move-in month uses the browser's native <input type=month> picker, not the shadcn component."]}
+    ]
+  },
+  "passed_checks": [
+    "pytest: test_vv_c10_3_step0/pitch/whyvv + phase20_leads + phase21_visits — 39 passed",
+    "Step 0a: POST /api/public/enquiry → immediate GET /api/leads/{id} returns 200 with source 'website'; lead_migrations count unchanged (calculator source is covered by pytest)",
+    "Step 0b: 137 enquiries, 182 families and 44 visits are archived:true and none deleted; /families and /visits/calendar show no tscheck rows; /leads rows show none (only the consultant dropdown does, see minor issue)",
+    "Step 0c: content.branches = VV Interio Studio, Baner, Pune while only the TEST branch exists; http:// map link rejected with toast 'Map links must start with https://'; https branch saved → public footer and /visit show name, 'Shop 9, TEST Road, Pune', 'Mon–Sat · 10:00–19:00', Open map; branch deleted afterwards",
+    "Move-in UI on both families: 2 months ahead → 'Tight — book by 13 Dec 2026 to make it'; 9 months ahead → 'On track for 2027-09'; restored to '' → 'Set the move-in month in the brief'",
+    "Payment comfort: toggle shows milestone-table with Booking/Design sign-off/Production/Handover at 10/40/40/10 of ₹23,49,000 (math checked), emi-6/12/24 (12% EMI math checked), emi-label 'Indicative — subject to lender approval'; Anita (no style) shows payment-no-amount; toggling hides it; Estimator gets 403 on payment-comfort and move-in-plan; /api/public/site has no payment data; PitchTools is only mounted in Families.jsx",
+    "/studio/pitch: nav-pitch-settings works; defaults 2/1/5/2/1, 10/40/40/10, 12%; a sum of 110 gives error toast 'Milestones must add up to 100 %'; edits save and were restored; consultant PUT gets 403",
+    "Why VV: all six blocks seeded 'Edit me'; public page empty state shown; Owner edit of materials → 'On public page'; public page shows only why-block-materials plus why-comparison once all cells are filled; 'Edit me' never shown publicly; consultant PUT /api/why-vv gets 403; Hindi toggle shows 'VV क्यों'",
+    "No horizontal overflow at 360/768/1024 on /why-vv, /studio/pitch and the family profile pitch-tools section"
+  ],
+  "test_report_links": ["/app/backend/tests/test_vv_c10_3_step0.py", "/app/backend/tests/test_vv_c10_3_pitch.py", "/app/backend/tests/test_vv_c10_3_whyvv.py", "/app/test_reports/pytest/c10_3.xml"],
+  "action_items": [
+    "Validate move_in as YYYY-MM (month 01–12) in FamilyPatch and make move-in-plan return 400, not 500, for bad stored values",
+    "Why VV comparison_edited: require every cell of every row to be real",
+    "Make the public nav fit on one line at 1024px (whitespace-nowrap, or collapse earlier)",
+    "Optionally archive or hide the tscheck-lock-* users from the consultant filters",
+    "Optionally stop the double-fetch from overwriting user edits on /studio/pitch and /studio/why-vv",
+    "Optionally make the 'Tight' message say the move-in will be missed when over_by_days > 0"
+  ],
+  "critical_code_review_comments": [
+    "pitch.py:84 format check is too weak (len==7 and '-'), so bad values cause a 500 in monthrange/int",
+    "whyvv.py:60 joins the row's cells before calling is_real, so one real cell passes the whole row",
+    "WhyVV.jsx uses key={r.aspect} on comparison rows; duplicate aspects give duplicate React keys",
+    "archive_residue visits clause {status:'Expired', name:''} archives every anonymous expired hold, not only tscheck ones (as intended per ledger, but broad)"
+  ],
+  "updated_files": ["/app/test_reports/iteration_29.json"],
+  "success_rate": {"backend": "95% (39/39 pytest; 2 bugs found in extra probes)", "frontend": "92%"},
+  "seed_data_creation": "None kept. Created and removed: 1 TEST website enquiry (deleted by id 21619ceb…), branch 'TEST C103 UI Branch' (deleted by name), why_vv doc (deleted; it re-seeded to placeholders on the next visit), pitch_settings restored to defaults, move_in restored to '' and payment_comfort unset on families 1a57fa1f02f2 and c2e14e50a00b. Family activity-log lines from the brief saves remain.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Sign in with page.request.post(BASE/api/auth/login). On staff editor pages, wait about 3 s after load before typing (double-fetch race). The public footer testid is site-footer and the language toggle is site-lang-toggle. Three leads ('Test Asha' ×2, 'Test Ravi', created 12 Dec 15:44 UTC) are left over from the main agent's tests, not from mine."
+}

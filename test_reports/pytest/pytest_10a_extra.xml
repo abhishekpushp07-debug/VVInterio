@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="219.606" timestamp="2026-12-13T02:18:09.072615+00:00" hostname="agent-env-b07e280a-10a1-4034-9fb3-5762411d716f"><testcase classname="tests.test_vv_phase10a_extra" name="test_all_active_looks_film_in_range" time="215.742"><failure message="AssertionError: [('449e6382b201', 500, None), ('437a39f09f6c', 500, None), ('bc56e72a1106', 500, None)]&#10;assert not [('449e6382b201', 500, None), ('437a39f09f6c', 500, None), ('bc56e72a1106', 500, None)]">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiJhYTc4OGZiMDIwMWM0NDcxOWUwMDI2NjI2MzQyMTgwMyIsImV4cCI6MTc5NzE3MTQ5MH0.b1KlgQfKM0s94Z05tsbgOmpopyAW-5DM6Lx7rdqR0BU'}
+
+    def test_all_active_looks_film_in_range(tok):
+        bad = []
+        pkgs = list(db.packages.find({"active_rev": {"$ne": None}}, {"_id": 0, "id": 1}))
+        for p in pkgs:
+            s, m = call("GET", f"/looks/{p['id']}/film", token=tok["consultant"])
+            if s != 200 or not (20 &lt;= m["total_s"] &lt;= 45):
+                bad.append((p["id"], s, m.get("total_s")))
+                continue
+            k = [x["kind"] for x in m["slides"]]
+            if k[0] != "title" or k[-2:] != ["palette", "end"] or PRICE.search(json.dumps(m, ensure_ascii=False)):
+                bad.append((p["id"], "order/price", k))
+        print("looks scanned", len(pkgs))
+&gt;       assert not bad, bad[:10]
+E       AssertionError: [('449e6382b201', 500, None), ('437a39f09f6c', 500, None), ('bc56e72a1106', 500, None)]
+E       assert not [('449e6382b201', 500, None), ('437a39f09f6c', 500, None), ('bc56e72a1106', 500, None)]
+
+tests/test_vv_phase10a_extra.py:31: AssertionError</failure></testcase><testcase classname="tests.test_vv_phase10a_extra" name="test_studio_film_perms" time="0.705" /><testcase classname="tests.test_vv_phase10a_extra" name="test_film_requires_auth" time="0.133" /><testcase classname="tests.test_vv_phase10a_extra" name="test_present_film_role_and_pos_bounds" time="0.442" /><testcase classname="tests.test_vv_phase10a_extra" name="test_rights_perms_and_validation" time="2.141" /><testcase classname="tests.test_vv_phase10a_extra" name="test_rights_filters" time="0.295" /></testsuite></testsuites>

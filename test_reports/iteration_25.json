@@ -1,0 +1,17 @@
+{
+  "summary": "Cycle 10b retest of the iteration_24 fixes. All fixed items pass. Backend (serial, -n 0): the requested regression of test_vv_phase10b_public.py and test_vv_c10b_step0_and_hygiene.py plus the new test_vv_c10b_iter25_fixes.py: 26/26 passed. (1) Public prices: for all 15 looks of Green Meadows C-1102 across the 3 levels, price_from equals round(staff /societies/{sid}/flats/{label} price.low / 100) and uses Indian grouping, e.g. 'from ₹8,96,000 · GST extra'. inr() unit check passed (₹8,96,000; ₹12,34,56,789; ₹500). The UI flat page shows the same 15 prices. (2) Rate limit: 11 flat-lookups with a random first XFF hop and a fixed last hop gave 10×200 then 429. /public/flats/* gave 30×200, the 31st returned 429 rate_limited, and a different last hop still got 200. (3) Public film: across 15 looks, 105 room slides (27 with an image, 78 without), there were 0 slides whose board-image caption names a different room, and every image returns 200 from /api/public/img. UI: FindFlat empty submit → find-error 'Choose your society and tower, then enter your flat number'. /no-such-page has the title 'Page not found · VV Interio'. enquiry-flat is prefilled with 'C-1102'. With prices off there are no look-price nodes. Caption stagger in the public film dialog: seeking every 0.05 s across 2 looks (620 samples each) gave 0 frames with 2 captions visible (539 frames with one, 81 with none during the stagger gap). Cleanup: show_on_website was set on for both societies via owner PATCH /api/site/projects/{id} and restored to false; public_prices was restored to false (both checked through GET /api/site/projects and the DB).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_vv_c10b_iter25_fixes.py", "/app/backend/tests/test_vv_phase10b_public.py", "/app/backend/tests/test_vv_c10b_step0_and_hygiene.py", "/app/test_reports/pytest/iter25.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "In public_film, only 27 of 105 room slides get an image after the private-image swap. This is correct (no wrong-room image), but many slides show text only. Approving more editorial room images with room captions would make public films richer.",
+    "client_ip trusts cf-connecting-ip / x-real-ip if present. That is fine behind the ingress, but if the backend port is ever exposed directly, those headers are also client-controlled."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_c10b_iter25_fixes.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. Only toggled show_on_website (Green Meadows, Aranya Heights) and public_prices; both were restored to false.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Societies are show_on_website=false by default. Turn them on through owner PATCH /api/site/projects/{id} before public UI checks, and restore them after. Use wait_until='domcontentloaded' in Playwright: networkidle never settles on public pages. Rate-limit tests must go to http://localhost:8001 with 'X-Forwarded-For: <spoof>, <real>' (the last hop is the key). Staff price for comparison: GET /api/societies/{sid}/flats/{unit.label}?theme=minimal|modern|royal → styles[].price.low (paise)."
+}

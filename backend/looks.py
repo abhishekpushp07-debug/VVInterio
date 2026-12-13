@@ -179,6 +179,9 @@ async def styles_of(theme=None):
 async def indesign_styles():
     th = [t async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
     st = await styles_of()
+    eds = {b["code"]: {"code": b["code"], "name": b["name"], "level": b.get("level")} async for b in db.boards.find({"type": "editorial"}, {"_id": 0, "code": 1, "name": 1, "level": 1})}
+    for s in st:
+        s["editorial_board"] = eds.get(s.get("editorial"))
     return {"categories": [{"code": t["code"], "label": t["label"], "styles": [s for s in st if s["theme"] == t["code"]]} for t in th], "count": len(st)}
 
 
@@ -658,7 +661,7 @@ async def style_columns(lay, lr, s, theme, unit=None, area=None):
     cols = []
     for st in await styles_of(theme):
         p = await db.packages.find_one({"layout_id": lay["id"], "theme": theme, "style_no": st["order"]}, {"_id": 0})
-        base = {"style_id": st["id"], "name": st["name"], "story": st.get("story", []), "anchor": st.get("anchor"), "palette": st.get("palette", [])}
+        base = {"style_id": st["id"], "name": st["name"], "story": st.get("story", []), "anchor": st.get("anchor"), "palette": st.get("palette", []), "editorial": st.get("editorial")}
         if not p or not p.get("active_rev"):
             cols.append({**base, "prepared": False, "message": PREPARING})
             continue

@@ -1,0 +1,26 @@
+{
+  "summary": "Retest of the iteration_29 fixes for VV Interio Cycle 10.3 slice 1. All 6 fixes and the smoke checks pass. Backend: the 4 requested suites pass (15/15), and a new retest file passes 11/11. Frontend: the header breakpoints, the type-right-after-load checks on the two editor pages, the leads consultant lists and the pitch-tools smoke all pass. No real_retry or x908 was run.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "verified": [
+    "PATCH /api/families/{fid} rejects move_in values 2026-13, 2027-00, abcd-ef, 2027-5 and 27-05 with 400/422. It accepts '' and 2027-05. A bad stored value (2026-13 written straight to the db) makes /move-in-plan return 400, not 500.",
+    "Why VV: a row that has only the aspect filled, or any cell still saying 'Edit me', sets comparison_edited=false and the public comparison list is []. Rows with every cell filled show publicly.",
+    "Public header: at 1024 px the menu button is shown, the desktop nav is hidden, the header is 69 px tall, nothing scrolls sideways and the mobile menu opens. At 1280 and 1440 px all 8 nav items (including Why VV) sit on one line, each 36 px tall and all at the same top. It still fits at 1280 when signed in, with 'Go to studio' showing.",
+    "/studio/pitch: typing weeks-design=3 and emi-rate=13 right after the inputs appeared was kept after 3.5 s and stayed after save and reload. Settings were set back to 2/1/5/2/1, 10/40/40/10 and 12%.",
+    "/studio/why-vv: text typed in why-row-0-aspect right after load was kept and stayed after save and reload. The db.why_vv doc was deleted afterwards.",
+    "Leads: filter-consultant lists Any consultant, Unassigned and Rohan Mehta. assign-select lists Unassigned and Rohan Mehta. No tscheck users appear in either, even though 12 active tscheck-lock users are still in the db.",
+    "Smoke: the family profile at /families/c2e14e50a00b shows move-in-plan and payment-comfort. The /why-vv public page and the /leads inbox render."
+  ],
+  "test_report_links": ["/app/backend/tests/test_vv_c10_3_retest_iter30.py", "/app/test_reports/pytest/iter30.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "leads.py hides tscheck users by matching their name with a regex, in two places (repeated code). It would be cleaner to archive or deactivate those test users, or to filter on a flag.",
+    "The move-in-plan tests (mine and test_vv_c10_3_pitch.py) PATCH the seeded family c2e14e50a00b, and each run adds 'Updated move-in month' entries to its timeline. The move_in value itself is restored, but the timeline keeps growing."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_c10_3_retest_iter30.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. Cleanup: family c2e14e50a00b move_in restored to ''; pitch_settings restored to the defaults; the db.why_vv doc was deleted (it gets re-seeded on the next read).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use wait_until='domcontentloaded' on page.goto, not networkidle: networkidle times out. The family profile route is /families/{id}, not /studio/families. Sign in with page.request.post(BASE/api/auth/login). The 3 leftover 'Test Asha' / 'Test Ravi' leads come from the main agent."
+}

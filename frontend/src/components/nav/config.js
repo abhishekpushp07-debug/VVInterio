@@ -1,0 +1,70 @@
+import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database } from "lucide-react";
+
+const DESK = ["Owner", "Consultant", "Front desk"];
+const FAM = ["Owner", "Consultant", "Front desk", "Designer"];
+
+// owner: Owner-only entry; roles: allowed roles; everyone: shown locked to non-owners
+export const GROUPS = [
+  { id: "today", label: "Today", items: [
+    { to: "/studio/home", label: "Studio home", icon: Home, end: true, id: "home" },
+    { to: "/visits/today", label: "Front desk · Today", icon: ConciergeBell, id: "front-desk", roles: DESK },
+    { to: "/visits/calendar", label: "Visit calendar", icon: CalendarDays, id: "visit-calendar", roles: DESK },
+    { to: "/leads?today=1", label: "Follow-ups", icon: BellRing, id: "follow-ups", roles: DESK },
+    { to: "/visits/utilisation", label: "Utilisation", icon: BarChart3, id: "utilisation", roles: ["Owner", "Front desk"] },
+  ] },
+  { id: "sell", label: "Sell", items: [
+    { to: "/leads", label: "Leads", icon: Inbox, id: "leads", roles: DESK },
+    { to: "/families", label: "Families", icon: HeartHandshake, id: "families", roles: FAM },
+    { to: "/projects", label: "Family selections", icon: FolderKanban, id: "projects", sub: true },
+    { to: "/families?present=1", label: "Present", icon: MonitorPlay, id: "present", roles: FAM, sub: true },
+    { to: "/estimates", label: "Estimates", icon: FileText, id: "estimates", roles: ["Owner", "Consultant", "Front desk", "Estimator"] },
+    { to: "/calculator", label: "Price calculator", icon: Calculator, id: "calculator" },
+    { to: "/enquiries", label: "Enquiries (classic)", icon: PhoneCall, id: "enquiries", roles: DESK },
+  ] },
+  { id: "design", label: "Design", items: [
+    { to: "/indesign", label: "InDesign styles", icon: Sparkles, id: "indesign" },
+    { to: "/woa", label: "World of Aesthetics", icon: Gem, id: "woa" },
+    { to: "/library", label: "Interior library", icon: LayoutGrid, id: "library" },
+    { to: "/boards", label: "Mood boards", icon: Palette, id: "boards" },
+    { to: "/studio/moodboards", label: "Mood board setup", icon: Palette, id: "moodboards-admin", roles: ["Owner", "Designer"], sub: true },
+    { to: "/studio/editorial", label: "Editorial boards", icon: Images, id: "editorial-admin", roles: ["Owner", "Designer"] },
+    { to: "/films", label: "Films", icon: Film, id: "films" },
+    { to: "/guides", label: "Guides & checklist", icon: Compass, id: "guides" },
+    { to: "/design-studio", label: "Design studio", icon: Shapes, id: "design-studio" },
+    { to: "/starter", label: "Free starter library", icon: Images, id: "starter" },
+    { to: "/packages", label: "Theme packages", icon: Package, id: "packages" },
+    { to: "/studio/design-kit", label: "Design kit", icon: Palette, id: "design-kit" },
+  ] },
+  { id: "societies", label: "Societies & flats", items: [
+    { to: "/masters", label: "Societies", icon: Building2, id: "masters", end: true },
+    { to: "/sites", label: "Towers & flats", icon: Layers, id: "sites" },
+    { to: "/layouts", label: "Flat types", icon: LayoutGrid, id: "layouts" },
+    { to: "/masters?find=1", label: "Flat search", icon: Search, id: "flat-search" },
+  ] },
+  { id: "setup", label: "Studio setup", items: [
+    { to: "/studio", label: "Studio profile", icon: Building2, id: "studio", end: true, owner: true },
+    { to: "/studio/brand", label: "Brand", icon: Gem, id: "brand", owner: true },
+    { to: "/studio/branches", label: "Branches & visits", icon: MapPin, id: "branches", owner: true },
+    { to: "/studio/why-vv", label: "Why VV", icon: Award, id: "why-vv", owner: true },
+    { to: "/studio/offers", label: "Offers", icon: Tag, id: "offers", owner: true },
+    { to: "/studio/testimonials", label: "Testimonials & referrals", icon: Quote, id: "testimonials", owner: true },
+    { to: "/studio/website", label: "Website", icon: Globe, id: "website", owner: true },
+    { to: "/rate-book", label: "Rate book", icon: BookOpen, id: "rate-book" },
+    { to: "/studio/bands", label: "Price bands", icon: Scale, id: "bands", roles: ["Owner", "Estimator"] },
+    { to: "/studio/pitch", label: "Move-in & payments", icon: Wallet, id: "pitch-settings", owner: true },
+    { to: "/people", label: "People", icon: Users, id: "people", everyone: true },
+    { to: "/studio/demo", label: "Demo data", icon: Database, id: "demo-data", owner: true },
+  ] },
+  { id: "data", label: "Data & growth", items: [
+    { to: "/import", label: "Import", icon: DownloadCloud, id: "import", owner: true },
+    { to: "/studio/source-usage", label: "Source data usage", icon: FileText, id: "source-usage", owner: true },
+    { to: "/studio/growth", label: "Growth engine", icon: Sparkles, id: "growth", roles: ["Owner", "Designer"] },
+    { to: "/studio/rights", label: "Image rights", icon: ShieldCheck, id: "rights", owner: true },
+    { to: "/ledger", label: "Pocket ledger", icon: ListChecks, id: "ledger", owner: true },
+    { to: "/outbox", label: "Test outbox", icon: Inbox, id: "outbox", owner: true },
+  ] },
+];
+
+export const allowed = (l, role) => (l.owner ? role === "Owner" : !l.roles || l.roles.includes(role));
+
+export const visibleGroups = (role) => GROUPS.map((g) => ({ ...g, items: g.items.filter((l) => allowed(l, role)) })).filter((g) => g.items.length);

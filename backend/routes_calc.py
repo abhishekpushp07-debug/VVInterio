@@ -214,7 +214,8 @@ def qty_str(x):
 async def estimate_pdf(token: str):
     e = public_estimate(await by_token(token))
     from pdf_estimate import build
-    data = build(e, inr, qty_str)
+    from fastapi.concurrency import run_in_threadpool
+    data = await run_in_threadpool(build, e, inr, qty_str)
     return Response(content=data, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{e["ref"]}.pdf"'})
 
@@ -239,6 +240,7 @@ class EnquiryIn(BaseModel):
     name: str = ""
     phone: str = ""
     city: str = ""
+    referral_code: str = Field(default="", max_length=20)
     estimate_token: Optional[str] = None
     note: str = ""
 
@@ -273,6 +275,10 @@ async def make_enquiry(b: EnquiryIn, estimate=None, source="website", user=None)
            "estimate_id": estimate["id"] if estimate else None, "estimate_ref": estimate["ref"] if estimate else None,
            "status": "New", "source": source, "created_at": now_iso(), "created_by": user["id"] if user else None}
     await db.enquiries.insert_one(dict(doc))
+    import leads
+    await leads.attach(doc["id"])
+    import proof
+    await proof.link_referral(doc["id"], b.referral_code)
     if estimate:
         await db.estimates.update_one({"id": estimate["id"]}, {"$set": {"enquiry_id": doc["id"]}})
     return doc, False
@@ -363,6 +369,7 @@ async def revoke(eid: str, user=Depends(roles(("Owner", "Consultant"), "Only own
 def enq_row(x, full=False):
     return {"id": x["id"], "name": x["name"], "phone": x["phone"] if full else mask(x["phone"]), "city": x["city"], "status": x["status"],
             "estimate_ref": x.get("estimate_ref"), "estimate_id": x.get("estimate_id"), "source": x.get("source"), "note": x.get("note", ""),
+            "society": x.get("society"), "flat": x.get("flat"), "visit_type": x.get("visit_type"), "channel": x.get("channel"),
             "created_label": ist_label(x["created_at"])}
 
 

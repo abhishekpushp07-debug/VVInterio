@@ -77,7 +77,7 @@ async def flat_brief(unit_id):
 def row(f):
     fam = f["family"]
     return {"id": f["id"], "ref": f["ref"], "name": f.get("name") or display_name(fam["name"]), "phone": mask(fam["mobile"]), "city": fam.get("city"), "status": f.get("status", "New"),
-            "flats": [x["label"] for x in f.get("flats", [])], "archived": f.get("archived", False), "updated_at": f.get("updated_at")}
+            "flats": [x["label"] for x in f.get("flats", [])], "archived": f.get("archived", False), "updated_at": f.get("updated_at"), "demo": bool(f.get("demo"))}
 
 
 @router.post("/families", summary="New family (Consultant / Front desk / Owner / Designer); duplicate mobile → open existing")
@@ -110,7 +110,9 @@ async def families(q: str = "", status: Optional[str] = None, archived: bool = F
     t = q.strip().lower()
     if t:
         rows = [r for r in rows if t in f"{r['ref']} {r['name']} {r['city']} {' '.join(r['flats'])}".lower() or (t.isdigit() and t in (r.get("phone") or ""))]
-    counts = {s: await db.projects.count_documents({"kind": "family", "archived": archived, "status": s}) for s in STATUSES}
+    import demo
+    real = await demo.real_filter()
+    counts = {s: await db.projects.count_documents({"kind": "family", "archived": archived, "status": s, **real}) for s in STATUSES}
     return {"families": rows, "counts": counts, "statuses": STATUSES}
 
 
@@ -153,7 +155,7 @@ class FamilyPatch(BaseModel):
     status: Optional[str] = None
     members: Optional[list[Member]] = None
     budget_band: Optional[str] = None
-    move_in: Optional[str] = None
+    move_in: Optional[str] = Field(default=None, pattern=r"^(\d{4}-(0[1-9]|1[0-2]))?$", description="YYYY-MM or empty")
     brief: Optional[str] = None
     language: Optional[str] = None
     source: Optional[str] = None
@@ -368,10 +370,10 @@ async def tv_extra(link, s, f):
             st = c["sel"].get("chosen") and await db.indesign_styles.find_one({"id": c["sel"]["chosen"]["style_id"]}, {"_id": 0, "name": 1})
             out["review"] = {"style": st and st["name"],
                              "total": e and e["total"], "label": "GST extra"}
-        return out
-    if s["chapter"] == "indesign":
+    elif s["chapter"] == "indesign":
         v = await indesign_view(c, focus.get("theme") or (c["sel"].get("chosen") or {}).get("theme") or "minimal", public=True, show_prices=s["show_prices"])
-        out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id")}}
+        from lookfilm import tv_film
+        out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "film": await tv_film(s)}}
     else:
         out = {"customise": {**await customise_view(c, public=True), "focus_room": focus.get("room_id"), "focus_item": focus.get("item_key")}}
     ids = set()

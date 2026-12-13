@@ -1,0 +1,39 @@
+{
+  "summary": "Cycle 8B retest after the iteration_17 fixes: every requested item PASSES. Logo: /api/public/brand/logo/light and /dark contain no <text>, <image> or <script>, and the wordmark is <path>. On the Brand page (light and dark previews) and on the /tv pairing logo, 'VV INTERIO' shows in full with letter spacing. Checking the geometry, every monogram vertex sits inside the inner ring (max radius 88.5 against 92), and the mark reads as VV. TV: with E11 Maroon & Gold Heritage focused in the Mood boards chapter, 10/10 collage images load on the paired TV, there are 0 mood words and no Swatches. Luxe E07: materials 4-6 are ivory #F1E9DC tiles with maroon #4A1420 serif text, so contrast is high. Minimal E01 title 'SCANDINAVIAN' at 360px: scrollWidth equals clientWidth (253), it sits inside the collage and the page does not overflow sideways. The editorial board detail has no swatches and no Request samples; the classic board M01 still shows Swatches with 4 Request samples buttons. Generate guard: the button is disabled and reads 'All generated'. POST /generate returns started=false, job_id=null and message 'Every image is already generated', and the editorial_jobs count stays the same. The ONE real retry, on E01 tile3, answered in 110 ms with queued=true and status 'generating'. The admin collage showed 'Generating…' (no Retry button), then polling brought in the new image (new asset edcad46d…, naturalWidth 640) with approved=null. I re-approved it through the UI approve button, which turned on. The forced-failure hook still answers synchronously with ok=false; state was restored. Print card E11: one A4 page; the mood words are in the maroon header (y<160); PIECES is in row 2, column 3 with 3 product images; no text overlaps the images. Regression: 8B + 8B-iter17 + 8A + 8A-iter16 + the new iter18 file give 39/39 passing serially (-n 0) after one outdated assertion was updated (see updated_files).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/editorial/{code}/images/{slot}/retry", "issue": "The retry task is held only in memory. If the backend restarts during a retry, the slot stays 'generating' and retry returns 409. It can be recovered with Generate, because counts treat 'generating' as pending and job_loop picks it up, but there is no automatic resume."},
+      {"endpoint": "editorial.run_one attempts counter", "issue": "Manual retries keep increasing attempts (E01 tile3 is now at 3). job_loop skips failed images with attempts>=3, so a later failure on this slot will never be picked up automatically, only by a manual Retry."},
+      {"endpoint": "GET /api/editorial/{code}/card.pdf", "issue": "A one-page card is 3.3 MB because the 'large' variants are embedded as quality-88 JPEGs. Consider downscaling to the print box size."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Editorial admin: approve inside the board view", "issue": "The Progress bar ('n approved') only refreshes on its 8 s poll. It showed 239 approved right after the image was approved, until the next poll.", "affected_selectors": ["[data-testid=editorial-count-approved]"]}
+    ],
+    "design_issues": [
+      {"screen": "Luxe collage on the TV", "issues": ["The ivory material tiles 4-6 are large empty squares holding only small text-sm labels in the bottom-left corner. Readable, but they look sparse at TV distance; consider a bigger serif."]},
+      {"screen": "Print board card", "issues": ["The square flat-lay image is letterboxed inside its 148 pt box, leaving uneven gaps. The PIECES thumbnails come out at different heights (the light fitting is taller than the two furniture images)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase8b_iter18.py", "/app/test_reports/pytest/iter18.xml", "/app/test_reports/pytest/iter18_regression.xml"],
+  "action_items": [
+    "Optional: on startup, reset any 'generating' slots that have no running task (or resume them)",
+    "Optional: reset or cap attempts on a manual retry so auto-resume still works",
+    "Optional: refresh the job counts after approve/reject in the editorial board view",
+    "Optional: downscale the card PDF images"
+  ],
+  "critical_code_review_comments": [
+    "editorial.retry: the fire-and-forget asyncio task is not persisted, so a restart leaves the slot 'generating'",
+    "run_one: the old asset is never deleted after a regenerate (orphaned storage objects)",
+    "test_vv_phase8a.test_interim_logo_is_vector asserted b'VV INTERIO' inside the SVG. That no longer holds now the text is outlined, so it was updated to check for no <text> and the aria-label"
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase8a.py (logo assertion updated for the outlined wordmark)", "/app/backend/tests/test_vv_phase8b_iter18.py (new)"],
+  "success_rate": {"backend": "100% (39/39 + 1 real retry verified by UI/API)", "frontend": "100% of requested checks"},
+  "seed_data_creation": "Temporary family 'TEST P8B iter18 TV' (id 191000c67ff2), its present session 2339c3f8a318 and its TV link were created and then deleted. The brand doc is still absent. All 240 editorial images are ready and approved. E01 tile3 now uses the new asset edcad46d-3d52-5a52-b0f4-15c84495e2d9 (approved by the designer); the original entry is saved in /tmp/iter18_E01_tile3.json. Exactly one paid generation was run. No new editorial_jobs record (still 1).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && pytest tests/test_vv_phase8b.py tests/test_vv_phase8b_iter17.py tests/test_vv_phase8a.py tests/test_vv_phase8a_iter16.py tests/test_vv_phase8b_iter18.py -k 'not real_retry' -n 0. test_real_retry_background does a PAID generation: deselect it unless a retry is explicitly allowed. In the UI, CSS uppercases eyebrow labels, so innerText reads 'SWATCHES', not 'Swatches'. The TV flow worked with a present session created by API (chapter=moodboards), then show-on-tv-btn, then typing the code into the 6 inputs of tv-code-input on /tv."
+}

@@ -80,7 +80,7 @@ async def public_media(asset_id: str, variant: str):
 
 @router.get("/{asset_id}/{variant}", summary="Private image derivative (session cookie required)")
 async def media(asset_id: str, variant: str, user=Depends(current_user)):
-    if variant not in ("thumb", "card", "large", "original"):
+    if variant not in ("thumb", "card", "large", "original", "print"):
         raise AppError(404, "Image size not found")
     data, mime = await _serve(asset_id, variant)
     return Response(content=data, media_type=mime,

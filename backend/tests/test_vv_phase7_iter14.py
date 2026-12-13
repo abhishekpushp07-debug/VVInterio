@@ -78,7 +78,7 @@ def test_board_flat_undo(tok, fam):
     before = {r: (x["state"], x["board"] and x["board"]["code"]) for r, x in rooms(t, fid).items()}
     code = boards(t)[3]
     op(t, fid, {"op": "board_flat", "value": code})
-    assert all(x["board"]["code"] == code and x["state"] == "Custom" for x in rooms(t, fid).values())
+    assert all(x["board"]["code"] == code and x["state"] == "Inherited" for x in rooms(t, fid).values())
     op(t, fid, {"op": "board_undo"})
     after = {r: (x["state"], x["board"] and x["board"]["code"]) for r, x in rooms(t, fid).items()}
     assert after == before

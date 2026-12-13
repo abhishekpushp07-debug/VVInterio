@@ -80,7 +80,7 @@ def test_flat_undo_restores_mixed_rooms(tok, fam):
     op(t, fid, {"op": "board_room", "room_id": rids[1], "value": cs[5]})
     before = state(t, fid)
     op(t, fid, {"op": "board_flat", "value": cs[6]})
-    assert all(v == ("Custom", cs[6]) for v in state(t, fid).values())
+    assert all(v == ("Inherited", cs[6]) for v in state(t, fid).values())
     op(t, fid, {"op": "board_undo"})
     assert state(t, fid) == before
     op(t, fid, {"op": "board_undo"})  # undoes rids[1] assignment

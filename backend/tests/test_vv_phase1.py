@@ -210,9 +210,12 @@ def test_consultant_cannot_import(consultant):
 def test_families_counts(owner):
     d = owner.get(f"{API}/library/families").json()
     by = {f["name"]: f["count"] for f in d["families"]}
-    assert by.get("Sofas & Sectionals") == 50
+    # Cycle 9B: approved AI concepts (source "concept") are published into their family; legacy counts exclude them
+    from p7_fixture import db
+    con = {f["key"]: db.items.count_documents({"family": f["key"], "source": "concept"}) for f in d["families"]}
+    assert by.get("Sofas & Sectionals") - con.get("sofas", 0) == 50
     # Phase 2: studio designs (family "studio") also live in items, so total >= legacy 1861
-    legacy = sum(f["count"] for f in d["families"] if f["key"] != "studio")
+    legacy = sum(f["count"] - con[f["key"]] for f in d["families"] if f["key"] != "studio")
     assert legacy == 1861 and d["total"] == sum(by.values())
 
 

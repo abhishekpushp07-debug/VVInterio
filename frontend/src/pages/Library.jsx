@@ -11,7 +11,7 @@ const THEMES = [
   { value: "all", label: "All" }, { value: "minimal", label: "Minimal" }, { value: "modern", label: "Modern" },
   { value: "royal", label: "Luxe" }, { value: "unassigned", label: "Unassigned" },
 ];
-const PAGE = 24;
+const PAGE = 48;
 
 function FamilyList({ families, total, active, onPick }) {
   const Row = ({ k, name, count }) => (

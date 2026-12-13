@@ -1,3 +1,4 @@
+import { BrandLogo } from "../../components/BrandLogo";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { BASE } from "../../lib/api";
@@ -38,7 +39,8 @@ export default function Tv() {
 
   if (!token || !s) return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-8 px-6 text-center" data-testid="tv-pairing">
-      <div className="eyebrow">VV Interio · Showroom</div>
+      <BrandLogo className="h-16" testid="tv-brand-logo" />
+      <div className="eyebrow">Showroom</div>
       <h1 className="font-serif text-5xl text-ink sm:text-6xl">Enter the code from your designer</h1>
       <CodeInput value={code} onChange={setCode} testid="tv-code-input" />
       {err && <p className="font-semibold text-red-700" role="alert" data-testid="tv-code-error">{err}</p>}

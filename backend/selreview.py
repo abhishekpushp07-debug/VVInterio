@@ -42,9 +42,11 @@ async def snapshot(c, user):
     for r in cz["rooms"]:
         b = boards.get(r["room_id"]) or {}
         pics = [x for x in dict.fromkeys((l["item"] or {}).get("hero_asset") for l in r["lines"] if not l["retained"]) if x][:2]
-        rooms.append({"room": r["name"], "size": f"{r['L']} × {r['W']} ft", "retained": r["retained"],
+        cards = [{"title": r["retained"] if l["retained"] else (l["item"] or {}).get("title"), "category": l.get("slot"), "asset": None if l["retained"] else (l["item"] or {}).get("hero_asset"),
+                  "retained": bool(l["retained"])} for l in r["lines"]] + [{"title": x["item"]["title"], "category": "Extra", "asset": x["item"].get("hero_asset"), "retained": False} for x in r["extras"] if x.get("item")]
+        rooms.append({"room": r["name"], "size": f"{r['L']} × {r['W']} ft", "retained": r["retained"], "cards": [c for c in cards if c["title"]],
                       "items": [(f"Yours (retained): {r['retained']}" if l["retained"] else (l["item"] or {}).get("title")) for l in r["lines"]] + [f"Extra: {x['item']['title']}" for x in r["extras"] if x.get("item")],
-                      "pictures": pics, "board": b.get("board") and {k: b["board"][k] for k in ("name", "roles", "material_direction", "collection")}, "board_state": b.get("state"),
+                      "pictures": pics, "board": b.get("board") and {k: b["board"].get(k) for k in ("code", "name", "roles", "material_direction", "collection")}, "board_state": b.get("state"), "board_from": b.get("inherits"),
                       "mood_words": b.get("mood_words", "")})
     cats = {k: [{"title": x["title"], "room": x["room"], "final": x["final"]} for x in rows] for k, rows in favs["by_category"].items()}
     return {"family": display_name(f["family"]["name"]), "family_ref": f["ref"], "consultant": user["name"], "city": f["family"].get("city") or "",
@@ -210,7 +212,7 @@ async def review(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
     if not sel.get("chosen"):
         return {"chosen": None, "message": "Choose an InDesign style first", "version": sel["version"]}
     s = await snapshot(c, user)
-    vers = [{k: x[k] for k in ("v", "ref", "at", "by", "pdf_hash")} | {"ist": ist(x["at"])} for x in sel["versions"]]
+    vers = [{k: x[k] for k in ("v", "ref", "at", "by", "pdf_hash")} | {"ist": ist(x["at"]), "template_version": x.get("template_version", "v1")} for x in sel["versions"]]
     return {**s, "version": sel["version"], "unit_id": c["u"]["id"], "versions": vers, "status": c["f"].get("status"), "next_step": NEXT if vers else None}
 
 
@@ -226,15 +228,16 @@ async def confirm(fid: str, request: Request, unit_id: Optional[str] = None, use
     s["date"] = ist(now_iso())
     appendix = diff(sel["versions"][-1]["snapshot"], s) if sel["versions"] else None
     origin = os.environ["PUBLIC_BASE_URL"].rstrip("/")
-    data = await build_pdf({**s, "rooms": [dict(r) for r in s["rooms"]]}, ref, f"{origin}/families/{fid}", appendix)
+    from selpdf_v2 import build_v2
+    data, tmeta = await build_v2({**s, "rooms": [dict(r) for r in s["rooms"]]}, ref, f"{origin}/families/{fid}", appendix)
     h = hashlib.sha256(data).hexdigest()
     path = f"selections/{fid}/{ref}.pdf"
     await run_in_threadpool(put_object, path, data, "application/pdf")
-    sel["versions"].append({"v": n, "ref": ref, "at": now_iso(), "by": user["name"], "snapshot": s, "pdf_path": path, "pdf_hash": h, "bytes": len(data), "appendix": appendix})
+    sel["versions"].append({"v": n, "ref": ref, "at": now_iso(), "by": user["name"], "snapshot": s, "pdf_path": path, "pdf_hash": h, "bytes": len(data), "appendix": appendix, "template_version": "v2", "template_meta": tmeta})
     await write(fid, c["u"]["id"], sel["version"], sel)
     await db.projects.update_one({"id": fid}, {"$set": {"status": "Confirmed"}})
     await log(fid, user["name"], f"Selection {ref} confirmed")
-    return {"ref": ref, "v": n, "pdf_hash": h, "status": "Confirmed", "next_step": NEXT, "appendix": appendix}
+    return {"ref": ref, "v": n, "pdf_hash": h, "template_version": "v2", "status": "Confirmed", "next_step": NEXT, "appendix": appendix}
 
 
 async def version_of(fid, ref, unit_id=None):
@@ -268,7 +271,8 @@ async def share(fid: str, ref: str, request: Request, unit_id: Optional[str] = N
     await db.sel_shares.insert_one({"token": tok, "family_id": fid, "unit_id": unit_id, "ref": ref, "expires_at": exp, "revoked": False, "by": user["name"], "at": now_iso()})
     origin = os.environ["PUBLIC_BASE_URL"].rstrip("/")
     url = f"{origin}/api/public/selection/{tok}"
-    text = f"Namaste {display_name(f['family']['name'])}! Your VV Interio selection {ref} is ready: {url} (link valid 7 days). Next step: book site measurement."
+    studio = (await db.brand.find_one({"id": "brand"}) or {}).get("studio_name") or "VV Interio"
+    text = f"Namaste {display_name(f['family']['name'])}! Your {studio} selection {ref} is ready: {url} (link valid 7 days). Next step: book site measurement."
     mob = re.sub(r"\D", "", f["family"].get("mobile", ""))[-10:]
     await db.outbox.insert_one({"id": uid_hex(), "channel": "whatsapp", "to": f"+91{mob}", "subject": f"Selection {ref}", "body": text, "status": "Not sent — test outbox", "created_at": now_iso()})
     return {"token": tok, "url": url, "expires_at": exp, "whatsapp_text": text}

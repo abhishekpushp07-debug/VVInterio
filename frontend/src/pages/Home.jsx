@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { api } from "../lib/api";
 import { Chip, Photo, PrimaryButton } from "../components/glass";
+import { StartHere } from "../components/nav/StartHere";
 
 const Tile = ({ to, title, note, id, testid }) => (
   <Link to={to} data-testid={testid}
@@ -50,6 +51,7 @@ export default function Home() {
           <Photo id={ref("R007")} variant="large" ratio="aspect-[4/3]" eager />
         </div>
       </section>
+      <StartHere />
       <section className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         <Tile to="/library?family=sofas" id={s.hero} title="Interior library" note={`${s.fam?.total ?? "—"} designs · photo-first`} testid="home-tile-library" />
         <Tile to="/starter" id={ref("R024")} title="Room references" note="96 illustrative CC0 rooms" testid="home-tile-starter" />

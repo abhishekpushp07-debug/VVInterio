@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
+import { PitchTools } from "../../components/PitchTools";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useSearchParams as useSP } from "react-router-dom";
+import { DemoChip } from "../../components/nav/DemoChip";
 import { toast } from "sonner";
 import { Archive, Plus, Presentation, Search } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
@@ -47,20 +50,22 @@ export function Families() {
   const [d, setD] = useState(null);
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
-  const [adding, setAdding] = useState(false);
+  const [sp] = useSP();
+  const [adding, setAdding] = useState(sp.get("new") === "1");
   const [archived, setArchived] = useState(false);
   const load = useCallback(() => api.get("/families", { params: { q, status: status || undefined, archived } }).then((r) => setD(r.data)), [q, status, archived]);
   useEffect(() => { load(); }, [load]);
   return (
     <div className="space-y-8 pb-24" data-testid="families-page">
-      <PageHead eyebrow="Interior work" title="Families" testid="families-title"><QuietButton onClick={() => setArchived(!archived)} data-testid="families-archived-toggle">{archived ? "Show active" : "Show archived"}</QuietButton><PrimaryButton onClick={() => setAdding(!adding)} data-testid="new-family-btn"><Plus className="h-4 w-4" />New family</PrimaryButton></PageHead>
+      <PageHead eyebrow="Sell" title="Families" testid="families-title"><QuietButton onClick={() => setArchived(!archived)} data-testid="families-archived-toggle">{archived ? "Show active" : "Show archived"}</QuietButton><PrimaryButton onClick={() => setAdding(!adding)} data-testid="new-family-btn"><Plus className="h-4 w-4" />New family</PrimaryButton></PageHead>
+      {sp.get("present") === "1" && <div className="rounded-2xl border border-[#9CCBE6] bg-[#EAF5FB] p-4 text-sm text-ink" data-testid="present-hint">Present mode runs inside a family: open a family below, then tap <b>Start presenting</b>.</div>}
       {adding && <NewFamily onDone={load} />}
       <div className="flex flex-wrap items-center gap-3">
         <div className="glass flex h-11 flex-1 items-center gap-2 rounded-full px-4"><Search className="h-4 w-4 text-ink/40" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, ref, flat, city" className="flex-1 bg-transparent text-sm outline-none" aria-label="Search families" data-testid="families-search" /></div>
         {d && <Segmented value={status} onChange={setStatus} testid="families-status" options={[{ value: "", label: "All" }, ...d.statuses.map((s) => ({ value: s, label: `${s} · ${d.counts[s]}` }))]} />}
       </div>
       <div className="space-y-2">{d?.families.map((f) => <Link key={f.id} to={`/families/${f.id}`} className="pearl flex flex-wrap items-center gap-4 rounded-full py-2.5 pl-5 pr-3 transition-transform hover:-translate-y-px" data-testid={`family-row-${f.ref}`}>
-        <span className="font-mono text-xs text-brass">{f.ref}</span><span className="font-serif text-xl text-ink">{f.name}</span><span className="text-xs text-ink/55">{f.phone} · {f.city || "—"} · {f.flats.join(", ") || "no flat yet"}</span>
+        <span className="font-mono text-xs text-brass">{f.ref}</span><span className="font-serif text-xl text-ink">{f.name}</span>{f.demo && <DemoChip testid={`demo-chip-${f.ref}`} />}<span className="text-xs text-ink/55">{f.phone} · {f.city || "—"} · {f.flats.join(", ") || "no flat yet"}</span>
         <StatusPill tone={TONE[f.status]} className="ml-auto" data-testid={`family-status-${f.ref}`}>{f.status}</StatusPill></Link>)}
         {d && !d.families.length && <p className="text-sm text-ink/55">No families yet.</p>}</div>
     </div>
@@ -92,11 +97,12 @@ export function FamilyProfile() {
   const members = f.family.members || [];
   return (
     <div className="space-y-8 pb-24" data-testid="family-profile">
-      <PageHead eyebrow={<Link to="/families" className="underline">Families · {f.ref}</Link>} title={f.name} testid="family-title">
+      <PageHead eyebrow={<span className="flex items-center gap-2"><Link to="/families" className="underline">Families · {f.ref}</Link>{f.demo && <DemoChip testid="family-demo-chip" />}</span>} title={f.name} testid="family-title">
         <PrimaryButton onClick={present} data-testid="start-present-btn"><Presentation className="h-4 w-4" />Start presenting</PrimaryButton>
         <QuietButton onClick={() => { openFamily.set({ id: f.id, name: f.name, unit_id: f.flats[0]?.unit_id }); nav("/woa"); }} data-testid="family-open-woa-btn">Open in World of Aesthetics</QuietButton>
         <QuietButton onClick={() => save({ archived: !f.archived }, f.archived ? "Restored" : "Archived")} data-testid="family-archive-btn"><Archive className="h-4 w-4" />{f.archived ? "Restore" : "Archive"}</QuietButton>
       </PageHead>
+      {new URLSearchParams(window.location.search).get("checkin") && <div className="rounded-2xl border border-sky/50 bg-sky-tint px-5 py-4 font-semibold text-ink" data-testid="checkin-banner">Checked in — {f.name} is here. Start presenting when you're ready.</div>}
       <div className="flex flex-wrap items-center gap-3"><Segmented value={f.status} onChange={(s) => save({ status: s }, `Status: ${s}`)} testid="family-status" options={f.statuses} />
         <Chip data-testid="family-phone">{f.family.mobile}</Chip><Chip>{f.family.city || "—"}</Chip><Chip>{f.family.language === "HI" ? "हिन्दी" : "English"}</Chip>
         <Chip tone={f.family.consent_at ? "ok" : "pink"} data-testid="family-consent-chip">{f.family.consent_at ? "Consent recorded" : "No consent yet"}</Chip></div>
@@ -117,6 +123,7 @@ export function FamilyProfile() {
             <td className="p-2.5"><select className="rounded-lg border border-sand bg-white px-2 py-1 text-xs" value={r.member} onChange={(e) => room(fl.unit_id, r.room_id, { member: e.target.value })} aria-label="Member" data-testid={`room-member-${r.room_id}`}><option value="">—</option>{members.map((m) => <option key={m.name}>{m.name}</option>)}</select></td></tr>)}</tbody></table></div></section>)}
       {addFlat ? <div className="glass rounded-[26px] p-5"><FlatQuickEntry testid="add-flat" onOpen={async (p) => { try { setF((await api.post(`/families/${id}/flats`, { unit_id: p.id })).data); setAddFlat(false); toast.success("Flat added"); } catch (e) { toast.error(errMsg(e)); } }} /></div>
         : <QuietButton onClick={() => setAddFlat(true)} data-testid="add-flat-btn">Add another flat</QuietButton>}
+      <PitchTools fid={f.id} moveIn={f.family.move_in} />
       {f.flats.length > 0 && <section className="glass rounded-[26px] p-5"><FamilyFavourites fid={f.id} /></section>}
       <section className="space-y-2" data-testid="family-timeline"><div className="eyebrow">Timeline</div>{[...(f.timeline || [])].reverse().map((t, i) => <div key={i} className="flex gap-3 text-sm"><span className="w-44 shrink-0 text-xs text-ink/50">{t.ist}</span><span className="text-ink/80"><b>{t.actor}</b> · {t.text}</span></div>)}</section>
     </div>
