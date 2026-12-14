@@ -17,6 +17,7 @@ from fastapi.concurrency import run_in_threadpool
 from PIL import Image
 from pydantic import BaseModel, Field
 
+import paid_ai
 from core import AppError, current_user, db, now_iso
 from routes_studio import roles_only
 
@@ -74,6 +75,7 @@ async def targets(user=Depends(current_user)):
 
 # ---------- specs (Claude Sonnet 5.5) ----------
 async def ask_claude(prompt, image_jpeg=None):
+    await paid_ai.require("growth")
     from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
     from helper import MODEL
     chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=uuid.uuid4().hex,
@@ -206,7 +208,8 @@ async def with_backoff(fn, force_balance=False):
 
 async def make_image(prompt, force_balance=False):
     from editorial import generate_bytes
-    return await with_backoff(lambda: generate_bytes(prompt), force_balance)
+    await paid_ai.require("growth")
+    return await with_backoff(lambda: generate_bytes(prompt, "growth"), force_balance)
 
 
 def jpeg_bytes(data, cap=1024):
@@ -219,6 +222,7 @@ def jpeg_bytes(data, cap=1024):
 
 async def room_edit(product, spec, force_balance=False):
     """In-room shot as an EDIT of the product shot (Gemini Nano Banana Pro with the product as reference image)."""
+    await paid_ai.require("growth")
     from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
     ref = await run_in_threadpool(jpeg_bytes, product)
     rooms = ", ".join(spec.get("rooms") or ["living room"])
@@ -237,6 +241,7 @@ async def room_edit(product, spec, force_balance=False):
 
 
 async def match_check(product, room, spec):
+    await paid_ai.require("growth")
     if await run_in_threadpool(collage_score, room) >= 0.95:
         return False, "Room shot is a collage / multi-panel image"
     from emergentintegrations.llm.chat import ImageContent
@@ -510,6 +515,8 @@ async def pause_auto(wid, kind, err):
 async def auto_tick():
     """Resume waves whose automatic retry time has come (honours caps: a wave that fails again simply re-pauses with backoff)."""
     out = []
+    if not await paid_ai.is_on("growth"):  # Owner pause: no automatic resume / retries
+        return out
     async for w in db.growth_waves.find({"status": "paused", "pause_kind": {"$ne": "owner"}, "auto_resume_at": {"$lte": now_iso()}}, {"_id": 0, "id": 1}):
         await db.growth_waves.update_one({"id": w["id"], "status": "paused"}, {"$set": {"status": "running", "message": None, "auto_resumed_at": now_iso()}, "$unset": {"auto_resume_at": ""}})
         start(w["id"])
@@ -572,7 +579,8 @@ def start(wid):
 async def resume_on_startup():
     await db.concepts.update_many({"status": "generating"}, {"$set": {"status": "interrupted", "archived": True, "interrupted_at": now_iso()}})
     async for w in db.growth_waves.find({"status": "running"}, {"_id": 0, "id": 1}):
-        start(w["id"])
+        if await paid_ai.is_on("growth"):
+            start(w["id"])
     TASKS["_auto"] = asyncio.create_task(auto_loop())
 
 
@@ -589,6 +597,7 @@ class WaveIn(BaseModel):
 async def new_wave(b: WaveIn, user=Depends(designer), x_vv_force_balance_exhausted: Optional[str] = Header(default=None)):
     if b.level not in LEVELS:
         raise AppError(400, "Level is minimal, modern or royal")
+    await paid_ai.require("growth")
     if not b.plan and not b.families:
         raise AppError(400, "Choose at least one family")
     known = {t["key"] async for t in db.research_topics.find({"kind": "source family"}, {"_id": 0, "key": 1})}
@@ -627,6 +636,7 @@ async def resume(wid: str, user=Depends(designer)):
         raise AppError(404, "Wave not found")
     if w.get("pause_kind") == "owner" and user["role"] != "Owner":
         raise AppError(403, "Only the owner can resume a wave the owner paused")
+    await paid_ai.require("growth")
     await db.growth_waves.update_one({"id": wid}, {"$set": {"status": "running", "message": None, "force_balance": False}, "$unset": {"auto_resume_at": "", "pause_kind": ""}})
     start(wid)
     return {"ok": True}

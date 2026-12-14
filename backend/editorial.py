@@ -13,6 +13,7 @@ from fastapi.responses import Response
 from PIL import Image
 from pydantic import BaseModel
 
+import paid_ai
 from core import AppError, current_user, db, now_iso
 from editorial_seed import B, STYLE_LINKS
 from media import make_asset
@@ -97,7 +98,8 @@ async def ensure_material_tiles():
 
 
 # ---------- generation ----------
-async def generate_bytes(prompt):
+async def generate_bytes(prompt, feature="image_generation"):
+    await paid_ai.require(feature)
     from emergentintegrations.llm.openai.image_generation import OpenAIImageGeneration
     gen = OpenAIImageGeneration(api_key=os.environ["EMERGENT_LLM_KEY"])
     # the library call is blocking (sync HTTP), so run it on a worker thread with its own loop
@@ -174,7 +176,7 @@ async def resume_on_startup():
             if i["status"] == "generating":
                 await set_img(b["code"], i["slot"], status="pending")
     j = await db.editorial_jobs.find_one({"status": "running"}, {"_id": 0}, sort=[("started_at", -1)])
-    if j:
+    if j and await paid_ai.is_on("image_generation"):
         start_job(j["id"])
 
 
@@ -193,6 +195,7 @@ async def counts():
 
 @router.post("/generate", summary="Start or resume the AI image job for every pending/failed editorial image (resumable)")
 async def generate(user=Depends(designer)):
+    await paid_ai.require("image_generation")
     j = await db.editorial_jobs.find_one({"status": "running"}, {"_id": 0})
     c = await counts()
     if not j and not (c["pending"] + c["failed"]):
@@ -226,6 +229,7 @@ async def retry(code: str, slot: str, user=Depends(designer), x_vv_force_gen_fai
     if x_vv_force_gen_failure:
         ok = await run_one(code, img, fail=True)
         return {"ok": ok, "image": (await board_img(code, slot))[1]}
+    await paid_ai.require("image_generation")
     await set_img(code, slot, status="generating", attempts=0)
     JOB.setdefault("retries", set()).add(asyncio.create_task(run_one(code, {**img, "attempts": 0})))
     JOB["retries"] = {t for t in JOB["retries"] if not t.done()}

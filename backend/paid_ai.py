@@ -1,0 +1,45 @@
+"""Owner switch for paid-AI features (Emergent LLM key). Paused features default OFF (no LLM call until the Owner turns them on); DEFAULT_ON features run unless switched off."""
+from typing import Dict
+
+from fastapi import APIRouter, Depends
+
+from core import AppError, db, now_iso
+from routes_studio import roles_only
+
+router = APIRouter(prefix="/api/paid-ai", tags=["Paid AI switch (Owner)"])
+owner = roles_only(["Owner"], "Only the owner can switch paid AI features")
+FEATURES = {"growth": "Growth concepts (AI specs, vision checks, images)", "price_narrative": "AI price explanation",
+            "image_generation": "AI editorial image generation", "pitch_coach": "Pitch coach", "room_visualisation": "Room visualisation", "vv_original": "Make a VV original"}
+DEFAULT_ON = {"price_narrative"}  # user-triggered Selection-flow feature: on unless the Owner turns it off
+
+
+def paused_message(feature):
+    return f"{FEATURES[feature]} is paused by the Owner — no AI call was made"
+
+
+async def switches():
+    s = await db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0}) or {}
+    return {k: bool(s.get(k, k in DEFAULT_ON)) for k in FEATURES}
+
+
+async def is_on(feature):
+    return (await switches())[feature]
+
+
+async def require(feature):
+    if not await is_on(feature):
+        raise AppError(423, paused_message(feature))
+
+
+@router.get("", summary="Owner: which paid-AI features are switched on (paused ones default off; price narrative defaults on)")
+async def get_switches(user=Depends(owner)):
+    return {"switches": await switches(), "labels": FEATURES}
+
+
+@router.patch("", summary="Owner: switch paid-AI features on or off, e.g. {\"growth\": true}")
+async def set_switches(b: Dict[str, bool], user=Depends(owner)):
+    bad = set(b) - set(FEATURES)
+    if bad:
+        raise AppError(400, "Unknown feature: " + ", ".join(sorted(bad)))
+    await db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {**b, "id": "owner", "updated_by": user["name"], "updated_at": now_iso()}}, upsert=True)
+    return {"switches": await switches(), "labels": FEATURES}

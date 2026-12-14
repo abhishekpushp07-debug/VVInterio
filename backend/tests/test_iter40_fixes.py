@@ -5,7 +5,7 @@ import pytest
 
 BASE = [l.split("=", 1)[1].strip() for l in open("/app/frontend/.env") if l.startswith("REACT_APP_BACKEND_URL")][0].rstrip("/") + "/api"
 FID = "1741ed7d2279"
-PW = "VVstudio#2026"
+PW = __import__("dotenv").dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]
 
 
 def login(email):

@@ -13,7 +13,7 @@ The next "Deploy" from preview to https://b2bpe.com must never fail on the local
 
 ## Functional requirements
 - REQ-702 [always] The system shall keep torch, torchvision, open_clip_torch, timm and transformers out of the main backend environment.
-- REQ-703 [always] The system shall run the local picture models (OpenCLIP / SigLIP) from a separate curation virtualenv outside `/app` that a script can recreate from `requirements-preview-curation.txt`. (interpreted)
+- REQ-703 [always] The system shall run the local picture models (OpenCLIP / SigLIP) from a separate curation virtualenv outside `/app` (`/root/vv-curation-venv`) that `backend/curation_env/make_env.sh` can recreate from `backend/curation_env/models.pip` (no second `requirements*.txt` anywhere in backend, so the deployer can never pick up torch). (interpreted)
 - REQ-704 [event] When picture curation or auto-approval runs, the system shall call the curation virtualenv as a separate process.
 - REQ-705 [unwanted] If the curation virtualenv is missing, then the system shall show "Picture models not installed on this server" on the curation screen while every other screen keeps working.
 - REQ-706 [always] The system shall boot the backend with no torch stack installed.

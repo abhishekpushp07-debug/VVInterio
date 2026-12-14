@@ -5,7 +5,7 @@ FID = "1741ed7d2279"
 
 
 def tok(email):
-    return requests.post(f"{B}/auth/login", json={"email": email, "password": "VVstudio#2026"}).json()["token"]
+    return requests.post(f"{B}/auth/login", json={"email": email, "password": __import__("dotenv").dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]}).json()["token"]
 
 
 def state(h, theme="minimal"):

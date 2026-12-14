@@ -1,7 +1,7 @@
 # T1 helper: JRN-474 boards, JRN-466 coverage, visits look field, Selection PDF list
 import json, requests
 B = [l.split("=", 1)[1].strip() for l in open("/app/frontend/.env") if l.startswith("REACT_APP_BACKEND_URL")][0].rstrip("/") + "/api"
-tk = lambda e: {"Authorization": "Bearer " + requests.post(f"{B}/auth/login", json={"email": e, "password": "VVstudio#2026"}).json()["token"]}
+tk = lambda e: {"Authorization": "Bearer " + requests.post(f"{B}/auth/login", json={"email": e, "password": __import__("dotenv").dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]}).json()["token"]}
 D = tk("designer@vvinterio.test")
 b = requests.get(f"{B}/posters/boards", headers=D).json()["boards"]
 import re

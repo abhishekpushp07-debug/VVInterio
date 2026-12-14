@@ -1,0 +1,17 @@
+{
+  "summary": "OPS1 deploy-safety independent verification (public URL). JRN-477 smoke: health 200, openapi 363 paths, consultant login, families list, InDesign 200 for a Confirmed family, review -> Selection PDF starts with %PDF, public /api/public/designs/minimal-06 200, UI /designs/minimal-06 renders 'Minimal 06' eyebrow (Chalk Linen) with 15 loaded images and 0 broken. UI sign-in at /signin -> /studio/home, Families and InDesign screens render with no page errors / 5xx. JRN-479: renamed venv -> /api/pictures/models {installed:false, message:'Picture models not installed on this server'}, /pictures/stats classifier=false, POST /api/pictures/batch {cap:5} -> 409 with the message; UI curation-models-missing banner and coverage-models-missing shown; studio home, families, public design still OK. Venv RESTORED (/root/vv-curation-venv present, .ops1-off absent), models installed:true, both banners gone, coverage shows 'classifier ready on this server'. Main env: import torch -> ModuleNotFoundError; pip check clean; pip freeze == requirements.txt (diff empty); single requirements.txt. Secrets: no .env tracked in git; .gitignore lists .env, *.env, .env.*; backend/.env and frontend/.env exist. Zero LLM endpoints called (network monitored for narrative/ai-lane/explain/growth/resume/batch: none besides the intended 409 API call via pytest).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_ops1_t1_public.py", "/app/test_reports/pytest/ops1_t1_missing.xml", "/app/test_reports/pytest/ops1_t1_installed.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "pictures_clip.available() hardcodes lib/python3.11/site-packages; if the curation venv is ever rebuilt with another Python minor version, the server will report 'not installed' even though it works. Consider globbing lib/python3.*/site-packages.",
+    "GET /api/pictures/models is a file-existence check only (verify() not used); a corrupt venv with torch/open_clip dirs present would report installed:true and the batch would fail inside the child process. Acceptable for speed, but job failure should surface in /jobs/{id}."
+  ],
+  "updated_files": ["/app/backend/tests/test_ops1_t1_public.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. No DB writes (batch returned 409 before any insert).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run OPS1_EXPECT=installed|missing pytest /app/backend/tests/test_ops1_t1_public.py -p no:xdist -o addopts=''. 'missing' mode requires mv /root/vv-curation-venv /root/vv-curation-venv.ops1-off first and ALWAYS restoring afterwards. Public design eyebrow is CSS-uppercased (inner_text shows 'MINIMAL 06'); use get_by_text('Minimal 06', exact=True)."
+}

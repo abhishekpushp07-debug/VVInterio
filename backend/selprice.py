@@ -11,6 +11,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Header
 from pydantic import BaseModel
 
+import paid_ai
 from core import AppError, db, now_iso
 from families import front, ist
 from routes_studio import roles_only
@@ -366,6 +367,8 @@ async def narrative(fid: str, unit_id: Optional[str] = None, user=Depends(front)
     cache = await db.narratives.find_one({"hash": h, "ok": True}, {"_id": 0})
     if cache and not x_vv_force_ai_failure and complete(cache["text"]):
         return {"text": cache["text"], "source": "ai", "cached": True, "summary": engine_summary(e)}
+    if not x_vv_force_ai_failure and not await paid_ai.is_on("price_narrative"):  # Owner pause: engine summary, no AI call
+        return {"text": None, "source": "engine", "message": UNAVAILABLE, "paused": paid_ai.paused_message("price_narrative"), "summary": engine_summary(e)}
     t = time.monotonic()
     try:
         ok, text = False, ""

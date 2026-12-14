@@ -42,6 +42,7 @@ import leads  # noqa: E402
 import visits  # noqa: E402
 import branches  # noqa: E402
 import pitch  # noqa: E402
+import paid_ai  # noqa: E402
 import whyvv  # noqa: E402
 import proof  # noqa: E402
 import offers  # noqa: E402
@@ -149,6 +150,7 @@ app.include_router(leads.router)
 app.include_router(visits.router)
 app.include_router(branches.router)
 app.include_router(pitch.router)
+app.include_router(paid_ai.router)
 app.include_router(whyvv.router)
 app.include_router(proof.router)
 app.include_router(offers.router)
