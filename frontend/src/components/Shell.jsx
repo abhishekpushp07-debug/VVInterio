@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, LogOut, Menu, Lock, Search } from "lucide-react";
+import { ChevronDown, KeyRound, LogOut, Menu, Lock, Search } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { Sheet, SheetContent, SheetTitle } from "./ui/sheet";
 import { cn } from "../lib/utils";
@@ -79,6 +79,10 @@ function NavBody({ onNavigate }) {
         <button type="button" onClick={end} data-testid="end-session-btn"
           className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-ink/10 bg-white/60 text-[13px] font-semibold text-ink transition-colors hover:bg-white">
           <LogOut className="h-4 w-4" /> End session
+        </button>
+        <button type="button" onClick={() => { nav("/account/password"); onNavigate?.(); }} data-testid="change-password-link"
+          className="mt-2 flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl text-[13px] font-semibold text-ink/70 transition-colors hover:bg-white/60 hover:text-ink">
+          <KeyRound className="h-4 w-4" /> Change password
         </button>
       </div>
     </div>

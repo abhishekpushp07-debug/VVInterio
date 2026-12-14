@@ -56,6 +56,26 @@ async def me(user=Depends(current_user)):
     return {"user": public_user(user), "studio": {"name": s["name"], "timezone": s["timezone"]}}
 
 
+class PasswordIn(BaseModel):
+    current_password: str = Field(max_length=200)
+    new_password: str = Field(max_length=200)
+    confirm_password: str = Field(max_length=200)
+
+
+@auth.post("/password", summary="Change my password; ends my other sessions")
+async def change_password(body: PasswordIn, request: Request, user=Depends(current_user)):
+    if not verify_pw(body.current_password, user["password_hash"]):
+        raise AppError(400, "Current password is incorrect", code="wrong_password")
+    if len(body.new_password) < 10:
+        raise AppError(400, "Use at least 10 characters", code="weak_password")
+    if body.new_password != body.confirm_password:
+        raise AppError(400, "Passwords do not match", code="mismatch")
+    await db.users.update_one({"id": user["id"]}, {"$set": {"password_hash": hash_pw(body.new_password), "pw_changed_at": now_iso()}})
+    r = await db.sessions.update_many({"user_id": user["id"], "revoked": False, "jti": {"$ne": request.state.session_jti}},
+                                      {"$set": {"revoked": True, "ended_at": now_iso(), "ended_by": "password_change"}})
+    return {"ok": True, "message": "Password changed", "other_sessions_ended": r.modified_count}
+
+
 class PersonIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     email: str = Field(min_length=3, max_length=200)
@@ -105,6 +125,19 @@ async def revoke(person_id: str, user=Depends(people_owner)):
         raise AppError(404, "Staff member not found")
     await db.sessions.update_many({"user_id": person_id}, {"$set": {"revoked": True}})
     return {"ok": True}
+
+
+@private.post("/people/{person_id}/reset-password", summary="Owner: set a new temporary password (shown once); ends their sessions")
+async def reset_password(person_id: str, user=Depends(owner_only("Only the Owner can reset passwords"))):
+    if person_id == user["id"]:
+        raise AppError(400, "Use Change password for your own account")
+    p = await db.users.find_one({"id": person_id, "active": True}, {"_id": 0})
+    if not p:
+        raise AppError(404, "Staff member not found")
+    temp = "VV-" + uuid.uuid4().hex[:10]
+    await db.users.update_one({"id": person_id}, {"$set": {"password_hash": hash_pw(temp), "pw_changed_at": now_iso(), "pw_reset_by": user["id"]}})
+    await db.sessions.update_many({"user_id": person_id, "revoked": False}, {"$set": {"revoked": True, "ended_at": now_iso(), "ended_by": "password_reset"}})
+    return {"person": public_user(p), "temporary_password": temp}
 
 
 class StudioIn(BaseModel):

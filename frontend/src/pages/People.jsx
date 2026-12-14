@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Lock, UserPlus } from "lucide-react";
+import { KeyRound, Lock, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../lib/api";
 import { useAuth } from "../lib/auth";
@@ -76,12 +76,18 @@ export default function People() {
   const [branches, setBranches] = useState([]);
   const [add, setAdd] = useState(false);
   const [revoke, setRevoke] = useState(null);
+  const [reset, setReset] = useState(null);
+  const [temp, setTemp] = useState(null);
   const load = useCallback(() => api.get("/people").then((r) => setD(r.data)).catch((e) => setDenied(errMsg(e))), []);
   useEffect(() => { load(); api.get("/studio").then((r) => setBranches(r.data.branches)).catch(() => {}); }, [load]);
   if (denied) return <><PageHead eyebrow="Owner" title="People" testid="people-title" /><Denied message={denied} testid="people-denied" /></>;
   const doRevoke = async () => {
     try { await api.post(`/people/${revoke.id}/revoke`); toast.success(`${revoke.name} can no longer sign in`); load(); } catch (e) { toast.error(errMsg(e)); }
     setRevoke(null);
+  };
+  const doReset = async () => {
+    try { const { data } = await api.post(`/people/${reset.id}/reset-password`); setTemp({ name: data.person.name, password: data.temporary_password }); } catch (e) { toast.error(errMsg(e)); }
+    setReset(null);
   };
   return (
     <div>
@@ -100,15 +106,34 @@ export default function People() {
               <Chip tone="soft" data-testid="person-branch">{p.branch}</Chip>
               {p.active ? <Chip tone="ok" data-testid="person-status">Active</Chip> : <Chip tone="danger" data-testid="person-status">Revoked</Chip>}
             </div>
-            <div className="md:w-28 md:text-right">
-              {p.active && p.id !== user.id && (
+            <div className="flex gap-1 md:w-64 md:justify-end">
+              {p.active && p.id !== user.id && (<>
+                <QuietButton onClick={() => setReset(p)} data-testid={`reset-password-btn-${p.email}`} className="whitespace-nowrap"><KeyRound className="h-4 w-4" /> Reset password</QuietButton>
                 <QuietButton onClick={() => setRevoke(p)} data-testid={`revoke-btn-${p.email}`} className="text-red-800">Revoke</QuietButton>
-              )}
+              </>)}
             </div>
           </div>
         ))}
       </div>
       {d && <AddPerson open={add} onOpenChange={setAdd} roles={d.roles} branches={branches} onAdded={load} />}
+      <AlertDialog open={!!reset} onOpenChange={(o) => !o && setReset(null)}>
+        <AlertDialogContent className="bg-paper" data-testid="reset-password-dialog">
+          <AlertDialogTitle className="display text-2xl">Reset {reset?.name}&apos;s password?</AlertDialogTitle>
+          <AlertDialogDescription>Their current password stops working and their open sessions end. A temporary password is shown once.</AlertDialogDescription>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="min-h-[44px] rounded-2xl" data-testid="reset-password-cancel-btn">Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={doReset} className="min-h-[44px] rounded-2xl" data-testid="reset-password-confirm-btn">Reset password</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <Dialog open={!!temp} onOpenChange={(o) => !o && setTemp(null)}>
+        <DialogContent className="max-w-md border-0 bg-paper p-7" data-testid="temp-password-dialog">
+          <DialogTitle className="display text-2xl">Temporary password for {temp?.name}</DialogTitle>
+          <div className="mt-3 select-all rounded-2xl border border-sand bg-white/70 px-4 py-3 font-mono text-lg text-ink" data-testid="temp-password-value">{temp?.password}</div>
+          <p className="mt-2 text-xs text-ink/55">Shown only once — share it in person. They can change it under Change password after signing in.</p>
+          <PrimaryButton onClick={() => setTemp(null)} className="mt-4 w-full" data-testid="temp-password-done-btn">Done</PrimaryButton>
+        </DialogContent>
+      </Dialog>
       <AlertDialog open={!!revoke} onOpenChange={(o) => !o && setRevoke(null)}>
         <AlertDialogContent className="bg-paper" data-testid="revoke-dialog">
           <AlertDialogTitle className="display text-2xl">Revoke {revoke?.name}?</AlertDialogTitle>

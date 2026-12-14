@@ -19,6 +19,7 @@ import Starter from "./pages/Starter";
 import Boards from "./pages/Boards";
 import Guides from "./pages/Guides";
 import People from "./pages/People";
+import ChangePassword from "./pages/ChangePassword";
 import Studio from "./pages/Studio";
 import Imports from "./pages/Imports";
 import Ledger from "./pages/Ledger";
@@ -93,6 +94,7 @@ export default function StaffRoutes() {
         <Route path="boards" element={<Boards />} />
         <Route path="guides" element={<Guides />} />
         <Route path="people" element={<People />} />
+        <Route path="account/password" element={<ChangePassword />} />
         <Route path="studio" element={<Studio />} />
         <Route path="import" element={<Imports />} />
         <Route path="ledger" element={<Ledger />} />
