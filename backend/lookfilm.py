@@ -356,7 +356,16 @@ async def film_status(pid, rev):
     await db.look_films.update_many({"package_id": pid, "status": "ready", "$or": [{"rev": {"$ne": rev}}, {"renderer": {"$ne": RENDERER}}]},
                                     {"$set": {"status": "outdated", "outdated_at": now_iso()}})
     j = await db.look_films.find_one({"id": f"{pid}:{rev}"}, {"_id": 0, "path": 0})
-    return j or {"id": f"{pid}:{rev}", "status": "not rendered", "progress": 0}
+    j = j or {"id": f"{pid}:{rev}", "status": "not rendered", "progress": 0}
+    if j["status"] != "ready":  # ID3.13: the previous MP4 stays downloadable until the new one is ready
+        prev = await previous_film(pid)
+        if prev:
+            j["previous"] = {"renderer": prev.get("renderer"), "rev": prev.get("rev"), "finished_at": prev.get("finished_at")}
+    return j
+
+
+async def previous_film(pid):
+    return await db.look_films.find_one({"package_id": pid, "path": {"$exists": True, "$ne": None}}, {"_id": 0}, sort=[("finished_at", -1)])
 
 
 # ---------- routes ----------
@@ -383,13 +392,14 @@ async def render(pid: str, user=Depends(current_user)):
 async def mp4(pid: str, user=Depends(current_user)):
     from storage import get_object
     p, _ = await look(pid)
-    j = await db.look_films.find_one({"id": f"{pid}:{p['active_rev']}", "status": "ready"}, {"_id": 0})
+    j = await db.look_films.find_one({"id": f"{pid}:{p['active_rev']}", "status": "ready"}, {"_id": 0}) or await previous_film(pid)
     if not j:
         raise AppError(409, "The film is being prepared — tap Download film again in a moment")
     data, _ = await run_in_threadpool(get_object, j["path"])
     st = await db.indesign_styles.find_one({"id": p["style_id"]}, {"_id": 0, "name": 1}) or {}
     name = re.sub(r"[^A-Za-z0-9]+", "-", f"VV-Interio-{st.get('name', 'look')}-{p['theme']}-r{p['active_rev']}").strip("-")
-    return Response(content=data, media_type="video/mp4", headers={"Content-Disposition": f'attachment; filename="{name}.mp4"', "X-Film-Sha256": j["sha256"]})
+    return Response(content=data, media_type="video/mp4", headers={"Content-Disposition": f'attachment; filename="{name}.mp4"', "X-Film-Sha256": j["sha256"],
+                                                                     "X-Film-Current": "1" if j.get("status") == "ready" and j.get("renderer") == RENDERER else "0"})
 
 
 class StudioFilmIn(BaseModel):

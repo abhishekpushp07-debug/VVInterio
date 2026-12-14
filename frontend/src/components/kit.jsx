@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { cn } from "../lib/utils";
+import { GlintRing, useLiquid } from "../lib/lg";
 
 export const GlassPanel = ({ className, children, ...p }) => <div className={cn("glass rounded-[28px] p-6", className)} {...p}>{children}</div>;
+export const LgSurface = ({ t = 2, solid, className, children, ...p }) => <div className={cn("lg-glass", `lg-t${t}`, solid && "lg-noblur", t === 1 ? "rounded-2xl" : t === 2 ? "rounded-[20px]" : "rounded-[28px]", className)} {...p}>{children}</div>;
+export const LgBubbles = ({ label = "Loading", testid = "lg-bubbles" }) => <span role="status" aria-label={label} className="lg-bubbles" data-testid={testid}><i /><i /><i /></span>;
+export const LgSkeleton = ({ className }) => <div aria-hidden className={cn("lg-skeleton", className)} />;
 export const GlassCard = ({ className, children, ...p }) => <div className={cn("glass rounded-[20px] p-4", className)} {...p}>{children}</div>;
 
 export const PillButton = ({ tone = "primary", className, children, ...p }) => (
@@ -20,12 +24,16 @@ export const StatusPill = ({ tone = "sky", children, className, ...p }) => {
   return <span {...p} className={cn("glass inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink", className)}><span className={cn("h-1.5 w-1.5 rounded-full", dot)} />{children}</span>;
 };
 
-export const Toggle = ({ checked, onChange, label, testid }) => (
-  <button type="button" role="switch" aria-checked={checked} aria-label={label} onClick={() => onChange(!checked)} data-testid={testid}
-    className={cn("relative h-8 w-14 rounded-full transition-colors duration-300", checked ? "droplet-sky" : "glass-well")}>
-    <span className={cn("pearl absolute top-1 h-6 w-6 rounded-full transition-[left] duration-300", checked ? "left-7" : "left-1")} style={{ transitionTimingFunction: "var(--vv-spring)" }} />
-  </button>
-);
+export function Toggle({ checked, onChange, label, testid }) {
+  const knob = useLiquid(checked, checked ? 1 : -1);
+  return (
+    <button type="button" role="switch" aria-checked={checked} aria-label={label} onClick={() => onChange(!checked)} data-testid={testid}
+      className="lg-track lg-glint relative h-8 w-14 rounded-full transition-[background] duration-300">
+      <GlintRing />
+      <span ref={knob} className={cn("lg-knob lg-refract absolute top-[3px] h-6 w-7 rounded-full transition-[left] duration-[380ms]", checked ? "left-[23px]" : "left-[3px]")} style={{ transitionTimingFunction: "var(--lg-spring)" }} />
+    </button>
+  );
+}
 
 export const Slider = ({ value, onChange, min = 0, max = 100, label, testid }) => {
   const pct = ((value - min) / (max - min)) * 100;

@@ -2,6 +2,7 @@ import "@/App.css";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "./components/ui/sonner";
+import { LgDefs } from "./lib/lg";
 import { AuthProvider, useAuth } from "./lib/auth";
 import SignIn from "./pages/SignIn";
 import SiteShell from "./site/SiteShell";
@@ -67,6 +68,7 @@ export default function App() {
           <AppRoutes />
         </ViewerProvider>
       </BrowserRouter>
+      <LgDefs />
       <Toaster position="bottom-center" toastOptions={{ className: "font-sans" }} />
     </AuthProvider>
   );

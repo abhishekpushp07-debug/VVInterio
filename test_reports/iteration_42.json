@@ -1,0 +1,31 @@
+{
+  "summary": "LG-A Liquid Lucidity kit, frontend only, tested on the public URL with Playwright. Passing: the Owner /studio/design-kit page renders lg-stage with 4 reference images (all loaded, 1802px wide). lg-toggle flips lg-toggle-state on/off/on. lg-tabs and lg-rooms change aria-selected. lg-open-dialog opens lg-dialog over a light scrim (rgba(246,241,232,.62)) and it closes with Esc and with X. lg-toast shows 'Saved' with an Undo button. The Consultant sees 'Only the owner can open the design kit.' and no lg-stage. ?lg=solid sets html.lg-solid and 0 of 3 .glass surfaces have backdrop blur (default is blur(20px)). ?lg=norefract leaves the html class empty (lg-refract removed). Regression checks pass: Studio home; Families (24 rows; the 'New' filter shows 6 rows, all New; a nonsense search gives 0 rows, clearing it gives 24); Present (show-prices and phone-only toggles flip and flip back, chapter tabs switch, End meeting shows the summary); Viewer on /studio/designs/MIN-06 (prev at x=218 and next at the right edge x=1654 of a 1500px viewer, close top-right, counter 1/7 -> 2/7 -> 1/7, image filter none, buttons have no backdrop blur); public /designs/minimal-06 (16 images, 0 broken, the blur on the hero is only a loading placeholder and is gone after load; site nav links present); Change password link goes to /account/password; Live Helper button visible. No paid AI was triggered. FAILED: (1) the lg-caps text is always one step behind the selected mode. (2) On a 390px phone the page itself does not scroll sideways (body overflow-x is clip), but the mode switcher (490px wide) and the caps line are cut off, so 'Reduced motion' cannot be reached.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LgKit mode switcher caps line (LgKit.jsx line 37-44)", "issue": "The lg-caps text is computed from document.documentElement.classList during render, but useMode changes the html classes later in useEffect, and nothing re-renders afterwards. So the text always shows the previous mode. Observed: No refraction shows 'refraction on' (html class empty); Reduced transparency shows 'glass' (html has lg-solid); Reduced motion shows 'solid · motion liquid' (html has lg-still); Auto shows 'motion instant'.", "selector": "[data-testid=lg-caps]", "priority": "HIGH"},
+      {"component": "LgKit header on phone (390px)", "issue": "The wrapper div 'flex flex-col items-end gap-1' has no width limit, so it grows to 507px. The Segmented (lg-mode, 490px) cannot scroll inside it and the body's overflow-x: clip cuts it off. The 'Reduced motion' button is off-screen and cannot be tapped, and lg-caps shows only 'refraction o'. The page does not scroll sideways (documentElement.scrollWidth = 390), but body.scrollWidth = 507. Fix: add 'min-w-0 max-w-full' to the wrapper div (and/or w-full on mobile) so the Segmented's overflow-x-auto works.", "selector": "[data-testid=lg-mode]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/studio/design-kit", "issues": ["The 4 reference images are tweet screenshots (avatar, 'Follow' button, tweet text) with dark backgrounds. The same tweet screenshot is reused as the 'Photo card'. They work as references, but the photo card would read better with a real interior photo, and cropping out the tweet chrome is worth considering."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "LgKit.jsx: make lg-caps re-render after the html classes change. For example, keep caps in state set inside the useMode effect after lgDetect()/class changes, or compute caps from `mode` plus lgDetect() output.",
+    "LgKit.jsx line 42: add min-w-0 max-w-full (or w-full sm:w-auto) to the mode/caps wrapper so the lg-mode Segmented scrolls on 390px phones and 'Reduced motion' can be reached."
+  ],
+  "critical_code_review_comments": [
+    "lgDetect() runs only once in index.js (and on LgKit mode changes). '?lg=solid' therefore applies on a hard load, but not after SPA navigation to a URL with ?lg=. This is acceptable as a proof override, but worth noting.",
+    "useMode cleanup calls lgDetect(), which re-reads ?lg from the URL. If a user picks 'Reduced transparency' and then leaves the page, the classes go back to the URL/auto state. That is good behaviour.",
+    "Console errors on these pages are only 401 /api/auth/me while signed out (on /signin and the public page before login), which already existed before LG-A. No page errors or 5xx."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped as requested)", "frontend": "92% (24/26 checks passed; 2 failures: lg-caps stale text, mobile mode switcher clipped)"},
+  "seed_data_creation": "Created TEST_LG Kit family (projects id d3e74dcd4c6b) and Present session ec0504db7e89 to test the Present toggles. Both were deleted by id afterwards.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Studio design page uses codes like MIN-06 (/studio/designs/MIN-06, design-hero opens the viewer); the public page is /designs/minimal-06. Present toggles need an open session: no open session has a live family, so create a TEST_ family via POST /api/families, then POST /api/families/{id}/present, and delete both by id afterwards. Segmented testids are `${testid}-${value}`. The lg-caps check: click lg-mode-<value>, then compare the lg-caps text with document.documentElement.className.",
+  "rca of the issue": "lg-caps: the value is derived during render, but the DOM class mutation happens in useEffect after commit, and nothing triggers a second render, so the text always shows the previous state. Mobile clip: a flex-col item with no min-w-0/max-w constraint takes its content width, so max-w-full on the Segmented resolves against an already-too-wide parent."
+}

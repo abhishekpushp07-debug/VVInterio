@@ -40,7 +40,7 @@ function useLookGallery() {
       const more = g.design_slug ? [{ label: `See ${g.design_label}`, to: `/designs/${g.design_slug}`, testid: "viewer-see-design" }] : [];
       const items = g.rooms.flatMap((r) => r.images.map((im) => ({ src: imgUrl(im.large), thumb: imgUrl(im.src), caption: im.caption || `${g.name} · ${r.room}`, label: g.label === "AI visualisation" ? AI_LABEL.concept : g.label || undefined, alt: im.alt || `${g.name} — ${r.room}`,
         credit: im.credit && (im.credit_url ? <a href={im.credit_url} target="_blank" rel="noopener noreferrer" className="underline" data-testid="viewer-pic-credit">{im.credit}</a> : im.credit),
-        actions: [{ label: "Book a visit", to: `/book-visit?look=${l.style_id}`, primary: true, testid: "viewer-get-book-visit" }, { label: "Get my estimate", to: "/price-calculator", testid: "viewer-get-estimate" }, ...more] })));
+        actions: [{ label: "Get this look", to: `/book-visit?look=${l.style_id}`, primary: true, testid: "viewer-get-book-visit" }, { label: "Get my estimate", to: "/price-calculator", testid: "viewer-get-estimate" }, ...more] })));
       if (items.length) open(items, 0); else toast(`${l.name}: room images coming soon`);
     } catch (e) { toast.error(e.message || "Could not open the look"); }
   };

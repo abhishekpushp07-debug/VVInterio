@@ -106,6 +106,8 @@ async def ensure_poster_boards():
 
 async def boot():
     import pictures_pack
+    await db.design_events.create_index("id", unique=True)  # ID3.22: one indexed upsert per event
+    await db.design_events.create_index("day")
     pack = await pictures_pack.import_designs()  # first: the pack's assigned designs win over the empty briefs
     note = await ensure_designs()
     await ensure_poster_boards()
@@ -133,8 +135,21 @@ VIEW_FIELDS = {"_id": 0, "id": 1, "source": 1, "asset_id": 1, "display": 1, "cre
                "bed_size": 1, "ai_label": 1, "title": 1, "palette": 1, "hotspots": 1}
 
 
-def alt_of(p, room=None):
-    """ID3.21: alt text from the picture's own description (Unsplash / Openverse titles, Pixabay tags, Wikimedia file names cleaned)."""
+def alt_of(p, room=None, design=None):
+    """ID3.21: alt text from the picture's metadata — own description, room, design number + style name (when shown for a design) and credit; ≤125 chars."""
+    desc = desc_of(p, room)
+    where = SLOT_LABEL.get(room) or (p.get("room_class") or "").replace("_", " ").capitalize()
+    tail = [x for x in (where if where and where.lower() not in desc.lower() else None,
+                        f"{label_of(design)} {design.get('name', '')}".strip() if design else None,
+                        f"photo {(p.get('credit') or {}).get('name')}" if (p.get("credit") or {}).get("name") else None) if x]
+    t = " · ".join([desc, *tail])
+    while len(t) > 125 and tail:
+        tail.pop()
+        t = " · ".join([desc, *tail])
+    return t if len(t) <= 125 else t[:t.rfind(" ", 0, 122)] + "…"
+
+
+def desc_of(p, room=None):
     import re
     t = (p.get("title") or "").strip()
     if p.get("source") == "wikimedia":
@@ -164,9 +179,10 @@ async def design_pictures(style_ids, area_types=None):
     pics = {k: view_pic(v) for k, v in pics.items()}
     out = {}
     for d in ds:
-        strip = [{"slot": s, "label": SLOT_LABEL[s], "picture": pics[x]} for s in SLOTS for x in (d.get("rooms") or {}).get(s, [])[:1]
+        strip = [{"slot": s, "label": SLOT_LABEL[s], "picture": {**pics[x], "alt": alt_of(pics[x], s, d)}} for s in SLOTS for x in (d.get("rooms") or {}).get(s, [])[:1]
                  if x in pics and (not want or s in want or s == "living" or (s in BEDROOMS and want & set(BEDROOMS)))]
-        out[d["id"]] = {"hero": pics.get(d.get("hero")), "strip": strip}
+        hero = pics.get(d.get("hero"))
+        out[d["id"]] = {"hero": hero and {**hero, "alt": alt_of(hero, "living", d)}, "strip": strip}
     return out
 
 
@@ -391,13 +407,13 @@ public_router = APIRouter(prefix="/api/public/designs", tags=["public designs (I
 PUB_LEVEL = {"minimal": "minimal", "modern": "modern", "luxe": "royal", "min": "minimal", "mod": "modern", "lux": "royal"}
 
 
-def pub_pic(p):
+def pub_pic(p, room=None, design=None):
     """Public picture: Unsplash hotlinked with credit; stored copies through the gated public picture route (assets stay Private)."""
     if p["source"] == "unsplash":
         src, thumb = (p.get("display") or {}).get("src"), (p.get("display") or {}).get("thumb")
     else:
         src, thumb = f"/api/public/designs/picture/{p['id']}/large", f"/api/public/designs/picture/{p['id']}/card"
-    return {k: p.get(k) for k in ("id", "source", "credit", "licence", "landing_url", "room_class", "ai_label")} | {"src": src, "thumb": thumb, "alt": alt_of(p),
+    return {k: p.get(k) for k in ("id", "source", "credit", "licence", "landing_url", "room_class", "ai_label")} | {"src": src, "thumb": thumb, "alt": alt_of(p, room, design),
                                                                                                                 "tone": ((p.get("palette") or [{}])[0] or {}).get("hex")}
 
 
@@ -432,10 +448,10 @@ async def public_design(code: str):
     if not d:
         raise AppError(404, "No such design")
     pics = await pic_map([x for v in (d.get("rooms") or {}).values() for x in v])
-    rooms = [{"slot": s, "label": SLOT_LABEL[s], "picture": pub_pic(pics[x])} for s in SLOTS for x in (d.get("rooms") or {}).get(s, [])[:1] if x in pics]
+    rooms = [{"slot": s, "label": SLOT_LABEL[s], "picture": pub_pic(pics[x], s, d)} for s in SLOTS for x in (d.get("rooms") or {}).get(s, [])[:1] if x in pics]
     others = [x async for x in db.indesign_styles.find({"theme": d["theme"], "status": "Live", "id": {"$ne": d["id"]}}, {"_id": 0, "theme": 1, "order": 1, "name": 1, "hero": 1}).sort("order", 1).limit(6)]
     hp = await pic_map([x.get("hero") for x in others])
-    same = [{"code": f"{LEVEL[x['theme']][1].lower()}-{x['order']:02d}", "label": label_of(x), "name": x["name"], "hero": pub_pic(hp[x["hero"]]) if x.get("hero") in hp else None} for x in others]
+    same = [{"code": f"{LEVEL[x['theme']][1].lower()}-{x['order']:02d}", "label": label_of(x), "name": x["name"], "hero": pub_pic(hp[x["hero"]], "living", x) if x.get("hero") in hp else None} for x in others]
     return {"code": d["code"], "slug": f"{LEVEL[d['theme']][1].lower()}-{d['order']:02d}", "label": label_of(d), "name": d["name"], "level": LEVEL[d["theme"]][1],
             "story": (d.get("story") or [""])[0], "palette": d.get("palette_named") or [], "materials": d.get("materials", []), "rooms": rooms, "more": same}
 

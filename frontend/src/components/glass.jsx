@@ -3,18 +3,24 @@ import { Search, X, Loader2 } from "lucide-react";
 import { media } from "../lib/api";
 import { cn } from "../lib/utils";
 import { ViewTrigger } from "./viewer/Viewer";
+import { GlintRing, liquidMove } from "../lib/lg";
 
 export function Segmented({ options, value, onChange, testid, className }) {
   const track = useRef(null);
   const [pill, setPill] = useState(null);
+  const pillEl = useRef(null);
+  const prev = useRef(null);
   useEffect(() => {
     const el = track.current?.querySelector('[aria-selected="true"]');
     if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth, top: el.offsetTop, height: el.offsetHeight });
+    if (prev.current !== null && el && prev.current !== el.offsetLeft) liquidMove(pillEl.current, el.offsetLeft > prev.current ? 1 : -1);
+    prev.current = el ? el.offsetLeft : null;
   }, [value, options.length]);
   return (
     <div role="tablist" data-testid={testid} ref={track}
-      className={cn("glass-well relative inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1 scrollbar-none", className)}>
-      {pill && <span aria-hidden className="droplet-pill seg-pill pointer-events-none absolute rounded-full" style={{ left: pill.left, width: pill.width, top: pill.top, height: pill.height }} />}
+      className={cn("glass-well lg-glint relative inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1 scrollbar-none", className)}>
+      <GlintRing />
+      {pill && <span ref={pillEl} aria-hidden className="droplet-pill seg-pill lg-refract pointer-events-none absolute rounded-full" style={{ left: pill.left, width: pill.width, top: pill.top, height: pill.height }} />}
       {options.map((o) => {
         const v = typeof o === "string" ? o : o.value;
         const label = typeof o === "string" ? o : o.label;
@@ -48,7 +54,8 @@ export const GlassSearch = ({ value, onChange, placeholder, testid = "glass-sear
 
 export const PrimaryButton = ({ children, loading, className, ...p }) => (
   <button {...p} disabled={p.disabled || loading}
-    className={cn("glow-primary ripple inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold tracking-wide", className)}>
+    className={cn("glow-primary ripple lg-glint inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold tracking-wide", className)}>
+    <GlintRing />
     {loading && <Loader2 className="h-4 w-4 animate-spin" />}
     {children}
   </button>

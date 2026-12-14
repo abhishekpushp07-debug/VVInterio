@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { LgKit } from "./LgKit";
+import { useAuth } from "../lib/auth";
 import { Heart, Plus, Search, Settings, Share2 } from "lucide-react";
 import { Chip, GlassSearch, PageHead, PrimaryButton, QuietButton, Segmented } from "../components/glass";
 import { CodeInput, EditorialSummary, FilterTokens, GlassCard, GlassPanel, IconAction, LiquidBlock, PillButton, PillRow, ProgressRing, Slider, StatusPill, Stepper, Toggle, WheelPicker } from "../components/kit";
@@ -19,8 +21,11 @@ export default function DesignKit() {
   const [fav, setFav] = useState(true);
   const [q, setQ] = useState("");
   const [hrs, setHrs] = useState(2);
+  const { user } = useAuth();
+  if (user && user.role !== "Owner") return <div className="glass rounded-2xl p-6 text-sm text-ink/75" data-testid="design-kit-owner-only">Only the owner can open the design kit.</div>;
   return (
     <div className="space-y-8" data-testid="design-kit">
+      <LgKit />
       <PageHead eyebrow="Studio · light mode" title="Design kit" testid="design-kit-title"><StatusPill tone="sky">v2 · Lucid · Pearl · Droplet</StatusPill></PageHead>
       <EditorialSummary strong="Lucid glass, pearl surfaces and water-droplet controls" rest="— one kit, used on every screen." />
       <div className="grid gap-6 lg:grid-cols-2">

@@ -1,0 +1,17 @@
+{
+ "passed": 7, "failed": 0, "retest_needed": false, "bugs": [],
+ "action_items": [
+  {"severity":"low","type":"note","detail":"First 24 InDesign cards were visible ~1.98 s after clicking the InDesign chapter. That time includes the dev-server API fetch, so it is not a reliable measure of the 1.5 s target (Q-450). Blur placeholders render first, as specified. Re-measure on a production build."},
+  {"severity":"low","type":"note","detail":"When a vv_session cookie is present, the API appears to use the cookie and ignore the Bearer header. A test that logs in as two users in one browser context got 403 on owner analytics because of this. Real users are not affected; this is only a scripting pitfall."},
+  {"severity":"info","type":"note","detail":"All fixtures are tscheck- families created on unit C-1102 (5c8e99951de3). The seeded TEST UI Rao family 1741ed7d2279 was only read, never changed, so its existing choice of Minimal 01 was not overwritten."}
+ ],
+ "checks": [
+  {"criterion":"Hearts, compare (5th refused), choose, public, analytics, look film (API)","name":"backend/e1_tests/test_tscheck_id3_pictures.py","lane":"backend","status":"passed","evidence":"6 passed: react_pic love->200, persists, null clears, invalid 400; GET /indesign/compare -> MIN-06/07/12; 5th compare 400 'Compare up to 4 designs'; choose 200; public minimal-06 200 with credits, no marks, minimal-99 404; analytics views+1 and picture_hearts+1, consultant 403; /looks/{pkg}/film 200"},
+  {"criterion":"JRN-459/467 + blur/alt","name":"present-indesign-heart-persists","lane":"browser","status":"passed","evidence":"24 cards, 'Minimal 06' badge, room strip, blur placeholders visible, alt <=125 chars including 06; viewer Heart -> PATCH 200; after reload the hearts badge shows and aria-pressed=true; toggled off -> false; public JSON has no marks"},
+  {"criterion":"JRN-460/461 viewer + compare","name":"present-viewer-compare-three","lane":"browser","status":"passed","evidence":"Caption 'Minimal 06 · Chalk Linen · Living'; next changes room; credit shown; compare-view shows room-picture images for minimal-6/7/12"},
+  {"criterion":"JRN-462 choose Minimal 06","name":"present-choose-minimal06-pdf","lane":"browser","status":"passed","evidence":"1 tap on style-choose-minimal-6 -> Chosen pill; API chosen=minimal-6; Customise shows the style; Review confirm -> version PDF 200 starting with %PDF"},
+  {"criterion":"JRN-463 TV follows viewer","name":"id3-tv-follows-viewer","lane":"browser","status":"passed","evidence":"TV paired by code; tv-viewer-image shows within 3 s with caption Minimal 06 Living; next room followed within 3.5 s; no budget, brief, phone, GST or ₹ in the TV HTML"},
+  {"criterion":"JRN-464 public pages","name":"id3-public-flat-and-design-galleries","lane":"browser","status":"passed","evidence":"/designs/minimal-06 room images plus hero credit; Get this look -> /book-visit?look=MIN-06; /homes/green-meadows/C/1102 gallery viewer with credit; 'Get this look' -> /book-visit?look="},
+  {"criterion":"JRN-465 staff matrix + analytics + look film","name":"id3-staff-matrix-thumbs-analytics","lane":"browser","status":"passed","evidence":"/studio/designs MIN-06 card has img thumbnails and a strip; Views & hearts row MIN-06 shows the new hearts count; views and picture_hearts each +1; film manifest 200; mp4 download 200"}
+ ]
+}

@@ -1,0 +1,100 @@
+/* LG — Liquid Lucidity kit (design_system v3). Light only, no green; glass/silk/glints on chrome only — never on photos. */
+:root {
+  --lg-champ: #D8C29A; --lg-champ-soft: #EFE4CF; --lg-pearl: #FBF8F3; --lg-solid: #F8F5F0;
+  --lg-rim: linear-gradient(140deg, #fff 0%, rgba(216,194,154,.75) 28%, #fff 52%, rgba(160,184,206,.55) 80%, #fff 100%);
+  --lg-bevel: inset 0 1px 0 rgba(255,255,255,.96), inset 0 0 0 1px rgba(255,255,255,.32), inset 0 -2px 6px rgba(120,96,60,.09);
+  --lg-drop-1: 0 1px 2px rgba(31,42,55,.05), 0 6px 16px -6px rgba(31,42,55,.16);
+  --lg-drop-2: 0 1px 2px rgba(31,42,55,.04), 0 14px 34px -10px rgba(31,42,55,.16);
+  --lg-drop-3: 0 2px 4px rgba(31,42,55,.04), 0 24px 60px -18px rgba(31,42,55,.2);
+  --lg-spec: radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.9), rgba(255,255,255,0) 56%);
+  --lg-spring: cubic-bezier(.3,1.45,.5,1); --lg-dur: 380ms;
+  --lg-area-tint: rgba(207,234,248,.0); /* LG-B sets one per area */
+}
+
+/* 02 satin silk — drawn in code (public/lg/silk.svg: SVG waves + brushed grain), static; slow light sweep on desktop only */
+body::before {
+  background: linear-gradient(var(--lg-area-tint), var(--lg-area-tint)), url("./lg/silk.svg") center / cover no-repeat, var(--lg-pearl) !important;
+}
+.lg-silk { background: linear-gradient(var(--lg-area-tint), var(--lg-area-tint)), url("./lg/silk.svg") center / cover no-repeat, var(--lg-pearl); }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.42) 50%, transparent 62%);
+    transform: translateX(-60%); animation: lg-sweep 26s ease-in-out infinite alternate;
+  }
+}
+@keyframes lg-sweep { to { transform: translateX(60%); } }
+
+/* 03 lucid glass material in 3 thicknesses: control (t1) · card (t2) · panel (t3) */
+.lg-glass {
+  isolation: isolate; border: 1px solid transparent;
+  background: var(--lg-spec) padding-box, linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.5)) padding-box, var(--lg-rim) border-box;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 16px)) saturate(150%); backdrop-filter: blur(var(--lg-blur, 16px)) saturate(150%);
+  box-shadow: var(--lg-bevel), var(--lg-drop-2);
+}
+.lg-t1 { --lg-blur: 10px; box-shadow: var(--lg-bevel), var(--lg-drop-1); }
+.lg-t2 { --lg-blur: 18px; }
+.lg-t3 { --lg-blur: 26px; box-shadow: var(--lg-bevel), inset 0 0 0 2px rgba(255,255,255,.22), var(--lg-drop-3); }
+/* over or next to photos: same rim + bevel, no backdrop blur (photos stay crisp) */
+.lg-noblur { -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background: var(--lg-spec) padding-box, linear-gradient(180deg, #fff, var(--lg-pearl)) padding-box, var(--lg-rim) border-box !important; }
+
+/* rim glint that travels when a control moves (class lg-glint-run, set by the motion engine) or on hover */
+:where(.lg-glint) { position: relative; }
+.lg-glint > .lg-glint-ring {
+  position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, transparent 30%, #fff 46%, var(--lg-champ) 52%, transparent 68%) 120% 0 / 260% 100% no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.lg-glint:hover > .lg-glint-ring, .lg-glint-run > .lg-glint-ring { animation: lg-glint .95s ease-out; }
+@keyframes lg-glint { 0% { opacity: 0; background-position: 120% 0; } 25% { opacity: 1; } 100% { opacity: 0; background-position: -30% 0; } }
+
+/* 04 refraction lens — only where html.lg-refract (Chromium, enough cores, transparency allowed) */
+html.lg-refract .lg-refract { -webkit-backdrop-filter: url(#lg-lens) blur(1.5px) saturate(165%) brightness(1.04); backdrop-filter: url(#lg-lens) blur(1.5px) saturate(165%) brightness(1.04); }
+
+/* 06 liquid toggle (reference control) */
+.lg-track {
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, rgba(31,42,55,.07), rgba(255,255,255,.35)) padding-box, var(--lg-rim) border-box;
+  box-shadow: inset 0 2px 5px rgba(31,42,55,.12), inset 0 -1px 0 rgba(255,255,255,.9), 0 1px 0 rgba(255,255,255,.8);
+}
+.lg-track[aria-checked="true"] { background: linear-gradient(180deg, rgba(58,154,214,.32), rgba(207,234,248,.55)) padding-box, var(--lg-rim) border-box; }
+.lg-knob {
+  border: 1px solid transparent;
+  background: radial-gradient(110% 80% at 32% 18%, #fff, rgba(255,255,255,0) 55%) padding-box, linear-gradient(180deg, #FDFBF7, #EEE6D8) padding-box,
+    linear-gradient(150deg, #fff, var(--lg-champ) 45%, #fff 70%, #C9B48C) border-box;
+  box-shadow: inset 0 -2px 3px rgba(150,120,70,.22), inset 0 1px 0 #fff, 0 3px 8px rgba(31,42,55,.2), 0 1px 1px rgba(31,42,55,.08);
+}
+
+/* 08 buttons: glass rim + glint, press sinks like liquid */
+.lg-press { transition: transform .16s var(--lg-spring), box-shadow .2s ease; }
+.lg-press:active:not(:disabled) { transform: translateY(1px) scale(.975); }
+
+/* 14 loaders */
+.lg-bubbles { display: inline-flex; gap: 6px; }
+.lg-bubbles > i { width: 10px; height: 10px; border-radius: 999px; display: block;
+  background: radial-gradient(circle at 32% 28%, #fff, var(--lg-champ-soft) 55%, var(--lg-champ)); box-shadow: inset 0 -1px 2px rgba(150,120,70,.3), 0 2px 5px rgba(31,42,55,.12);
+  animation: lg-bob 1.1s var(--lg-spring) infinite; }
+.lg-bubbles > i:nth-child(2) { animation-delay: .14s; } .lg-bubbles > i:nth-child(3) { animation-delay: .28s; }
+@keyframes lg-bob { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-6px) scale(1.08, .92); } }
+.lg-skeleton { border-radius: 14px; background: linear-gradient(100deg, rgba(255,255,255,.45) 30%, rgba(255,255,255,.95) 50%, rgba(255,255,255,.45) 70%) 0 0 / 300% 100%, rgba(31,42,55,.05);
+  animation: lg-shimmer 1.6s linear infinite; }
+@keyframes lg-shimmer { to { background-position: -300% 0; } }
+
+/* 05 fallbacks: reduced transparency / forced solid → frosted solid surfaces, same rim + contrast */
+@media (prefers-reduced-transparency: reduce) {
+  .lg-glass, .glass, .glass-chrome { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .lg-glass, .glass { background: var(--lg-spec) padding-box, linear-gradient(180deg, #fff, var(--lg-solid)) padding-box, var(--lg-rim) border-box !important; }
+  html .lg-refract { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+html.lg-solid .lg-glass, html.lg-solid .glass, html.lg-solid .glass-chrome, html.lg-solid .lg-refract { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lg-solid .lg-glass, html.lg-solid .glass { background: var(--lg-spec) padding-box, linear-gradient(180deg, #fff, var(--lg-solid)) padding-box, var(--lg-rim) border-box !important; }
+@media (prefers-reduced-motion: reduce) { body::after { display: none; } .lg-bubbles > i, .lg-skeleton { animation: none !important; } }
+html.lg-still body::after { display: none; }
+
+/* LG.12 — toasts (sonner) and dialog scrims: light, never a dark wash */
+html [data-sonner-toaster][data-theme] { --normal-bg: rgba(255,255,255,.66); --normal-border: rgba(255,255,255,.85); --normal-text: #1F2A37; }
+html [data-sonner-toaster] [data-sonner-toast][data-styled=true] { border-radius: 22px; -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  background: var(--lg-spec), rgba(255,255,255,.66); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(216,194,154,.22), 0 14px 36px rgba(31,42,55,.12); }
+html [data-sonner-toaster] [data-sonner-toast] [data-button][data-action] { border-radius: 999px; color: #fff; background: linear-gradient(180deg, var(--vv-sky-aa-1), var(--vv-sky-aa-2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+html.lg-solid [data-sonner-toaster] [data-sonner-toast][data-styled=true] { -webkit-backdrop-filter: none; backdrop-filter: none; background: #FBF8F3; }

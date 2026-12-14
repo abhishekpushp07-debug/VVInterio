@@ -604,3 +604,33 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - API: POST /api/auth/password {current_password,new_password,confirm_password} → "Password changed"; 400 "Current password is incorrect" / "Use at least 10 characters" / "Passwords do not match"; revokes the user's other sessions (sessions are stateful in db.sessions, checked on every request already). POST /api/people/{id}/reset-password (Owner only, 403 "Only the Owner can reset passwords") → one-time temporary_password, ends that person's sessions; no outbox copy.
 - UI: sidebar user card "Change password" (1 tap desktop, 2 on mobile menu) → /account/password; People row "Reset password" → confirm → temp shown once dialog.
 - Proof: backend/tests/sec1_prove.py ALL PASS (JRN-482..488, restores seed passwords at the end); screenshots test_reports/sec1_change_password.jpeg, sec1_reset_temp.jpeg.
+
+## CUR1 — CTO picture review (Dec 14 2026)
+- Tooling: backend/curation_env/cur1.py (snapshot, gates, sheets, decide, local_sheets/local_review, precision_sheets/precision, report; log in db.cur1_log, evidence in db.ops_evidence cur1_before/cur1_after/cur1_precision_r1/cur1_precision), cur1_source.py (3 free sourcing rounds, jobs cur1_src/2/3; v2 auto-apply + dedupe skipped).
+- Result: Candidate 1947 → 0; shown 910 → 1851 (Pre-approved 651 → 1592, Approved 259). 994 rejected by clear gates (local models), all approvals CTO-visual (local-agreement approvals failed audit r1 at 6.67% and were all re-checked visually). Precision r2: 2/150 = 1.33%.
+- Weak rooms after: pooja 9 (gap), utility 21, balcony 31, ceiling 50, TV 59, foyer 48. Styles: rajasthani 12, indo-boho 12; gaps kerala 5, chettinad 5, indian-traditional 7 (free libraries exhausted).
+- Safety: 72 Live, designs unchanged, 37 frozen PDFs byte-identical, REQ-723 rules 0 violations, 0 rights missing, 0 AI calls. Pack re-exported (1851 pictures) + scratch double-import idempotent.
+
+## ID3 finish (Dec 14 2026) — 9 open pockets builder-proved, ledger Verified (independent tester pending)
+- Most of ID3.09/.12/.14/.16/.18/.19/.22 was already built (Dec 13, unverified); this session proved them and closed gaps:
+  - ID3.13 lookfilm.py: previous MP4 stays downloadable while the new renderer-4 film renders (previous_film, X-Film-Current).
+  - ID3.21 designs.py alt_of: description + room + design number/name + photo credit (≤125 chars) wherever the design is known.
+  - ID3.22 designs.boot: indexes on design_events (id unique, day) so each event is one indexed upsert.
+  - ID3.14 site/Flat.jsx: look-gallery primary action renamed "Get this look" (same /book-visit link + testid).
+- Proof: test_id3b_finish/verify + public suites 43 passed; Q-450 0.61–0.72 s; smoke (login/families/InDesign/Selection PDF/public) pass; 37 frozen PDFs byte-identical; 72 Live; 0 AI calls.
+
+## LG-A — Liquid Lucidity shared kit (Dec 14 2026) — built, awaiting root review (LG-B not started)
+- New `frontend/src/lg.css` (tokens, 3 thicknesses lg-t1/2/3, silk stage, glints, loaders, toast/dialog light scrim, lg-solid / lg-still fallbacks) + `src/lg/silk.svg` (CSS/SVG satin silk, no AI images).
+- `src/lib/lg.js`: lgDetect (refraction only on Chromium with userAgentData; `?lg=solid|norefract|still` overrides; OS reduced transparency/motion), LgDefs SVG lens filter, liquid motion helper.
+- Shared primitives upgraded in place: kit Toggle (liquid knob), glass Segmented (morphing pill), .glass/.pearl/.glow-primary/.droplet-teal/.glass-chrome in index.css components layer, Viewer chrome buttons, dialog + alert-dialog scrims now light.
+- `/studio/design-kit`: Owner-only; new LgKit section with 4 references beside live components + mode switcher.
+- Proofs: frozen PDFs 38/38 byte-identical; 0 paid AI calls during LG (last ai_call 11:49, before LG); backend untouched; main JS +2.5 KB raw (+1.0 KB gz), CSS +9.2 KB raw (+2.0 KB gz), silk.svg 2.1 KB.
+- FCP avg before→after (ms, preview dev server): Today 653→584, Families 587→543, Public design 439→545 (+106; Plan target ≤50 missed, noisy dev server).
+- Testing agent iteration_42: 24/26 then both failures fixed (lg-caps stale text; phone mode switcher clipped) and re-verified.
+
+## LG-B — paused for Owner deploy (Dec 14 2026)
+- Root accepted LG-A. Decisions: fix public FCP (silk after first paint, ≤50 ms, measured on prod build); NO sun/moon glyphs; light dialog scrim OK.
+- LG-B status: NO area code changed yet. Only "before" screenshots captured: 70 files in /app/test_reports/lg/before_*.jpg (all 9 groups ×1440/390) via lg_shots.py; lg_smoke.py = deploy smoke.
+- Not started: LG.16 Today+Sell, LG.17 Design, LG.18 Societies/Setup/Data, LG.19 Present+TV, LG.20 Public, LG.21 tints, public FCP fix.
+- Deploy-safe check: yarn build OK, health/openapi 200, smoke (login, Families, Present→InDesign, Selection PDF hash, /designs/minimal-06) pass, frozen PDFs 38/38, 0 paid AI, pictures pack holds all 1851 Approved+Pre-approved.
+- Findings for LG-B: Shell.jsx (bg-paper) and SiteShell.jsx (bg-[#FCFBF8]) are opaque and hide the silk; per-area tint via --lg-area-tint keyed from nav GROUPS.

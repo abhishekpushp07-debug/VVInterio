@@ -71,7 +71,7 @@ function Stage({ items, i, setI, close }) {
         <div className="flex items-center gap-1">
           <button type="button" onClick={() => setZ((v) => Math.max(1, v - 0.5))} aria-label="Zoom out" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-paper-2" data-testid="viewer-zoom-out"><ZoomOut className="h-5 w-5" /></button>
           <button type="button" onClick={() => setZ((v) => Math.min(4, v + 0.5))} aria-label="Zoom in" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-paper-2" data-testid="viewer-zoom-in"><ZoomIn className="h-5 w-5" /></button>
-          <button type="button" onClick={close} aria-label="Close viewer" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-paper-2" data-testid="viewer-close"><X className="h-5 w-5" /></button>
+          <button type="button" onClick={close} aria-label="Close viewer" className="lg-glass lg-t1 lg-noblur lg-press flex h-11 w-11 items-center justify-center rounded-full" data-testid="viewer-close"><X className="h-5 w-5" /></button>
         </div>
       </div>
       <div className="relative min-h-0 flex-1 touch-none select-none overflow-hidden" {...handlers} onPointerUp={up} onPointerCancel={up} onDoubleClick={() => { setZ((v) => (v > 1 ? 1 : 2)); setOff({ x: 0, y: 0 }); }} data-testid="viewer-stage">
@@ -82,8 +82,8 @@ function Stage({ items, i, setI, close }) {
           style={{ transform: `translate(${off.x}px, ${off.y}px) scale(${z})`, width: "auto", height: "auto" }} />
         </div>
         {items.length > 1 && <>
-          <button type="button" onClick={() => go(-1)} aria-label="Previous image" className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-sand bg-white/90 shadow sm:flex" data-testid="viewer-prev"><ChevronLeft className="h-5 w-5" /></button>
-          <button type="button" onClick={() => go(1)} aria-label="Next image" className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-sand bg-white/90 shadow sm:flex" data-testid="viewer-next"><ChevronRight className="h-5 w-5" /></button>
+          <button type="button" onClick={() => go(-1)} aria-label="Previous image" className="lg-glass lg-t1 lg-noblur lg-press absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full sm:flex" data-testid="viewer-prev"><ChevronLeft className="h-5 w-5" /></button>
+          <button type="button" onClick={() => go(1)} aria-label="Next image" className="lg-glass lg-t1 lg-noblur lg-press absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full sm:flex" data-testid="viewer-next"><ChevronRight className="h-5 w-5" /></button>
         </>}
       </div>
       <div className="shrink-0 space-y-3 px-4 pb-4 pt-3 sm:px-6">
