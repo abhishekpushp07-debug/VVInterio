@@ -1,0 +1,38 @@
+{
+  "summary": "Cycle 9A + STEP 0 tested on backend and UI. Backend: test_vv_phase9a (11) + 9a_step0 (3) all passed. A new supplementary file test_vv_phase9a_iter20.py (7 tests) passed: usage report has exactly 24 rows matching the source JSON keys; blank-field and bad-URL errors on discovery import; reject-decision with 404/403; growth access rules; a fresh CC0 import from ambientCG (2 items, cc0, In review, Private) that was then deleted; the two-device stale version still returns 409. Regression run serially: phase5/6/7/8a/8b/8c/9a/9a_step0, 163 passed. I left out real_retry and a second paid x908 run. The frozen-PDF SHA test passed. e1_tests ratefreeze + p4b_masters (incl. ledger_v4): 10 passed. UI: as Owner, /studio/source-usage shows 24 rows, '0 blank', 23 used / 1 parked with a reason, and the tree summary 46+72/132. /studio/growth shows total 1,537, goal 15,360, images 4, duplicates 0, 1 wave, 2 concept cards (product + room images load, 'AI concept — VV Interio'), 46 family rows, and the Owner's pre-approval toggle. Designer sees a read-only state and no toggle. The Consultant nav has no Growth engine entry. No horizontal overflow at 360/768/1024 on either page or in Present moodboards. STEP 0b UI: 'Use for whole flat' made all 11 rooms Inherited (inherits=flat). Assigning one room made exactly that room Custom, and Undo restored it. STEP 0c UI: typing mood words then immediately assigning a room, and typing then clicking Undo, showed no stale banner. Both mood-word values were saved. STEP 0a: rendered a new v2 PDF. The Master bedroom and Bedroom 2 (Wabi-Sabi custom) room pages show the board's bedroom hero, with three material tiles stacked to the right and their names. Inherited rooms are labelled 'Whole-flat board'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/growth/waves (concept_images → count_image)", "issue": "count_image() increments the Owner daily image counter before make_image(). When make_image raises BalanceExhausted (real or forced by X-VV-Force-Balance-Exhausted), or any other generation error, the counter is never decremented. Verified: growth_usage.images went 6→7 after one forced wave with images=0. Each balance-exhausted attempt uses up daily image-cap quota for an image that was never made. Fix: decrement on exception, or count after a successful generate_bytes."},
+      {"endpoint": "GET /api/research/usage (moodBoards row)", "issue": "The row says 'Mood boards (60 classic)' with count 60 but used 64. The query counts type != editorial, which includes 4 leftover e1 test boards D01–D04 named 'tscheck-board-*'. Either filter to the source boards (M01–M60) or have e1_tests clean up their boards."},
+      {"endpoint": "tests/test_vv_phase9a.py::test_x917_cc0_official_api_only", "issue": "The test never deletes its imported asset or cc0_imports doc. Because of the landing_url dedupe, every later run imports 0 items and the per-item asserts check nothing. The iter20 test uses a fresh query and cleans up."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SourceUsage page as non-Owner", "issue": "If a Designer or Consultant opens /studio/source-usage directly, the API returns 403. The page shows an error toast but stays on the loading skeleton (usage-loading) forever, with no 'Owner only' message. The route has no role guard.", "selector": "[data-testid='usage-loading']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Growth queue load", "issue": "api.get('/growth/queue') has no .catch, so a failure gives no feedback (minor).", "affected_selectors": ["[data-testid='growth-queue']"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase9a.py", "/app/backend/tests/test_vv_phase9a_step0.py", "/app/backend/tests/test_vv_phase9a_iter20.py", "/app/backend/tests/setup_iter20_ui.py", "/app/backend/tests/iter20_pdf.py", "/app/test_reports/pytest/iter20_regress.xml"],
+  "action_items": [
+    "growth.concept_images: don't count a daily image before generation succeeds (or roll back on BalanceExhausted / exception).",
+    "research.usage_rows moodBoards: count only the source boards (code ^M\\d+$), or clean the tscheck D01–D04 boards out of e1_tests.",
+    "SourceUsage.jsx: handle 403 with an 'Owner only' state instead of an endless skeleton (and optionally guard the route by role).",
+    "test_vv_phase9a::test_x917: clean up the imported CC0 assets so the assertions don't pass with nothing checked."
+  ],
+  "critical_code_review_comments": [
+    "growth.review sets approval_label=None for Designer/Owner and keeps it otherwise. Only Designer/Owner can reach the route, so the else-branch is dead code.",
+    "research.cc0_import saves every image as image/png whatever the real type (Openverse thumbnails are often JPEG). make_asset probably re-encodes, but check.",
+    "research.discovery_import file size is checked only after reading the whole upload into memory."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase9a_iter20.py", "/app/backend/tests/setup_iter20_ui.py", "/app/backend/tests/iter20_pdf.py"],
+  "success_rate": {"backend": "100% (184/184 run; 3 minor issues)", "frontend": "95% (all requested flows pass; 1 low-priority UX gap)"},
+  "seed_data_creation": "Temporary TEST_P9 UI family (70c5962f1ebf) + its present session were created and deleted. The CC0 marble imports (2 assets + cc0_imports docs) and the discovery-import asset were deleted. Unmatched meta was restored. The forced-balance wave docs were deleted by the tests. growth_usage today was decremented by 2 to undo the two forced-wave increments. Paid calls: 1 Claude vision suggest (test_x908, first run). No real waves were run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Regression: cd /app/backend && pytest tests/test_vv_phase5*.py tests/test_vv_phase6*.py tests/test_vv_phase7*.py tests/test_vv_phase8a*.py tests/test_vv_phase8b*.py tests/test_vv_phase8c*.py tests/test_vv_phase9a.py tests/test_vv_phase9a_step0.py tests/test_vv_phase9a_iter20.py -n 0 --deselect tests/test_vv_phase8b_iter18.py::test_real_retry_background (also deselect test_x908 to avoid a paid suggest). Takes about 5 minutes, so run it in the background. For UI: python tests/setup_iter20_ui.py prints FID/SID; open /present/{SID} as the consultant to reach the moodboards chapter; clean up with 'python tests/setup_iter20_ui.py cleanup <FID>'. iter20_pdf.py <FID> confirms and saves the PDF to /tmp/i20.pdf. Each forced-balance wave increments growth_usage (bug above)."
+}

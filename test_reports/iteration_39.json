@@ -1,0 +1,43 @@
+{
+  "summary": "ID3 picture-first InDesign + OPS1 deploy-safety retest. Backend: re-ran test_ops1_deploy.py + test_id3b_finish.py + test_id3b_verify.py serially (-n 0): 26/26 pass. API spot checks: /pictures/models 401 unauth / 403 consultant / 200 installed:true owner+designer; posters/boards 57 design boards = 56 Ready + LUX-13 'Needs images' latest null; designs/coverage 72 Live 24/24/24; ConfirmIn has 'look'; 5th compare -> 400 'Compare up to 4 designs'; film manifest slides have stored picture_ids only, Unsplash only in slide.live; TV state JSON has no phone/budget/pic_reactions/brief (show_prices=false, only family display name); 2 existing frozen Selection PDFs download as application/pdf with identical sha256 on reopen. Frontend (Playwright, desktop 1920 + mobile 390): Present InDesign shows 24 cards with number badges + 6-item strips, cards render in ~0.8s, 178/183 PicImg data-loaded=1 after 3s, first 12 Studio design cards loaded within 1.5s, no broken images. Viewer caption 'Minimal 06 · Chalk Linen · Living' + credit; Heart/Maybe/No set via viewer, ArrowRight navigation works, marks persist after reload (aria-pressed=true), hearts badge '1', design-level Love toggles and persists. Compare: 4 allowed, 5th refused with toast and checkbox stays unticked, compare-view shows room-by-room real pictures. Choose Minimal 06 in 1 tap -> 'Chosen' + Undo toast. Film dialog plays (Unsplash hotlinked live slide). TV: code pairing in 2nd context, tv-screen, tv-viewer follows ArrowRight (caption + credit, image via /api/public/tv/media), no ₹/phone/member names. Public: /designs/minimal-06 hero + 6 rooms, 7 credits, stored images via /api/public/designs/picture/, 4 Unsplash hotlinks, zero /api/media/; Get this look -> /book-visit?look=MIN-06, Find my flat -> /homes?look=MIN-06; minimal-99 + garden-01 show 'Design not found' with Back to designs (/designs/minimal-01); luxe-07 is Live. Flat page /homes/green-meadows/C/1102: 72 look cards with look-number labels, no prices, gallery opens viewer with public-picture URLs only. Staff matrix /societies/dcd379aacebe/looks: 432 -picture cells. /studio/designs: room select + chips work; owner analytics totals/rows/most-loved pictures incl. the heart set in this run, include_demo checkbox re-queries with include_demo=true. OPS1 negative: moved venv -> models installed:false, POST /pictures/batch 409 'Picture models not installed on this server', curation-models-missing + coverage-models-missing banners shown, Families/InDesign still 200; venv RESTORED and installed:true confirmed, banners gone.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/families/{fid}/selection op=react_pic", "issue": "Picture marks are stored keyed only by picture id (sel.pic_reactions[target_id]); selection.py line ~112 then exposes them on EVERY design whose strip contains that picture. Marking Minimal 06's Dining 'Maybe' and Kitchen 'No' also showed those marks on Minimal 14 and Minimal 18 (shared pictures). Hearts badge on another design can count a heart the family gave a different design. Fix: filter by stored style_id (pic_reactions[pid].style_id == s.style_id) or key by style_id+pid."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "site/PublicDesign.jsx header grid", "issue": "On desktop the hero-credit <p> has lg:col-start-1, so it sits in row 2 and pushes the title/story/CTA block into row 2 col 2. Result: big empty area right of the hero, text starts below the hero, credit hangs ~280px below the image. Fix: give the text block lg:col-start-2 lg:row-start-1 lg:row-span-2 (or put credit inside the hero column).", "selector": "[data-testid='public-design-page'] header", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Flat page look gallery -> viewer 'Book a visit'", "issue": "site/Flat.jsx line 43 builds /book-visit?look=${l.style_id} (e.g. look=minimal-6). visits.py only matches design CODE (MIN-06) on Live designs, so 'Wants the look …' lead history / enquiry.look_code are silently dropped from this entry point. Use the design code (gallery returns design_label/design_slug; add code) instead of style_id.", "affected_selectors": ["viewer-get-book-visit"]}
+    ],
+    "design_issues": [
+      {"screen": "Present on mobile (390px)", "issues": ["Sticky Present header wraps to ~190px tall (chapters + toggles + Show on TV + End meeting) and covers the top of design cards (number badge hidden) while scrolling; consider a compact mobile header."]},
+      {"screen": "Book visit page with ?look=MIN-06", "issues": ["Page gives no visual confirmation of the chosen look (no 'Minimal 06 · Chalk Linen' chip) — visitor can't see the look is attached."]},
+      {"screen": "Compare view", "issues": ["Rooms with no design picture fall back to a product-grid Cover rather than 'Pictures coming'; Kids bedroom row repeats the Bedroom 2 picture for every design (no kids slot, coverage kids=0)."]},
+      {"screen": "/studio/designs", "issues": ["URL ?room=living is not read (room is local state only), so room-first browse links can't be deep-linked.", "Empty 'Pictures coming' state is practically unreachable: chips are built from the loaded designs so a chip always matches ≥1 and every room option returned 24 cards."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_ops1_deploy.py", "/app/backend/tests/test_id3b_finish.py", "/app/backend/tests/test_id3b_verify.py", "/app/backend/tests/t1_helpers.py", "/app/backend/tests/t1_models_check.py", "/app/backend/tests/t1_api_checks.py"],
+  "action_items": [
+    "Filter pic_reactions per design (style_id) when building s.pic_reactions in selection.py so marks/hearts don't leak onto other designs sharing a picture",
+    "Fix site/Flat.jsx viewer 'Book a visit' to pass the design code (MIN-06) not style_id (minimal-6)",
+    "Fix PublicDesign.jsx desktop header grid so title/CTA sit beside the hero (credit under hero)",
+    "Optional: compact Present header on mobile; show chosen look on /book-visit; honour ?room= on /studio/designs; 'Pictures coming' in compare cells without pictures"
+  ],
+  "critical_code_review_comments": [
+    "selection.py ~112: r['pic_reactions'] built from sel['pic_reactions'] by picture id without checking stored style_id -> cross-design leakage",
+    "Flat.jsx useLookGallery: look param uses style_id; backend ConfirmIn.look expects code (max_length 12)",
+    "Analytics.jsx: /designs/analytics fires twice on open (two identical include_demo=false requests) — harmless but wasteful",
+    "InDesignChapter compare checkbox is controlled and only flips after the PATCH+reload round-trip (~1s) — feels laggy; optimistic toggle would help"
+  ],
+  "updated_files": ["/app/backend/tests/t1_helpers.py", "/app/backend/tests/t1_models_check.py", "/app/backend/tests/t1_api_checks.py"],
+  "success_rate": {"backend": "100% (26/26 pytest + API spot checks)", "frontend": "~92% (all requested journeys pass; 1 layout bug, 1 look-param integration bug, 1 cross-design mark leak)"},
+  "seed_data_creation": "Created Present session 5f2d2eb4817b on family 1741ed7d2279 (left open, not ended to avoid family status side effects). All marks cleaned up: 3 picture reactions cleared, design Love on minimal-6 cleared, compare list emptied, choice undone (back to pre-existing Rice Paper / minimal-1). TV session ended. Analytics view/heart counters from this run remain (counters only). No confirmations/freezes, no visit booked, no AI calls.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Creds in /app/memory/test_credentials.md (VVstudio#2026). Present: POST /api/families/1741ed7d2279/present -> /present/{id}, tab present-chapters-indesign. Selection ops: PATCH /api/families/{fid}/selection {version, op, style_id, target_id, value} — helper /app/backend/tests/t1_helpers.py show|op. Compare checkboxes are controlled+async: use click() + wait, not check(). Public flat page testids look-gallery-<style_id> (button itself). Families/selections live in db.projects (sels.<unit_id>.versions). For OPS1 negative test never POST /pictures/batch while venv installed (it starts a real job).",
+  "rca of the issue": "Mark leak: react_pic saves {value, style_id} under sel.pic_reactions[picture_id]; the InDesign builder maps every strip picture id to that value regardless of style_id; pictures may be used in up to 2 designs (JRN-466 rule), so the mark appears on both. Look param: Flat.jsx passes l.style_id while PublicDesign passes d.code; visits.confirm looks up indesign_styles by code only."
+}

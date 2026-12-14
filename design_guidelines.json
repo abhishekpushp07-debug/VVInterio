@@ -1,0 +1,262 @@
+{
+  "brand_identity": {
+    "name": "VV Interio",
+    "description": "Premium private interior-design studio platform and ERP tailored for high-end architects, principal designers, and interior studio staff.",
+    "theme_summary": "Calm, spacious, editorial luxury with an organic architectural foundation. Grounded in deep forest green, warm paper parchment, and polished architectural brass with Apple-inspired Liquid Glass controls.",
+    "core_aesthetic": "Architectural Atelier Meets Liquid Glass Precision",
+    "emotional_archetype": "Architectural Luxury & Organic Precision (Refined, tranquil, authoritative, tactile)"
+  },
+  "typography": {
+    "fonts_source": "Google Fonts import via @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'); in index.css",
+    "hierarchy": {
+      "display_heading": {
+        "family": "Cormorant Garamond, serif",
+        "classes": "font-serif tracking-tight font-light",
+        "usage": "Room titles, collection hero titles, moodboard names, studio welcome banner",
+        "scale": {
+          "hero": "text-4xl sm:text-5xl lg:text-6xl leading-[1.08]",
+          "section": "text-2xl sm:text-3xl lg:text-4xl leading-tight",
+          "card_title": "text-xl sm:text-2xl leading-snug"
+        }
+      },
+      "controls_and_body": {
+        "family": "Manrope, sans-serif",
+        "classes": "font-sans tracking-normal",
+        "usage": "Navigation, segmented buttons, glass toggles, table rows, metadata chips, form labels",
+        "scale": {
+          "subheading": "text-base sm:text-lg font-medium text-stone-700",
+          "body": "text-sm sm:text-base leading-relaxed text-stone-600",
+          "control": "text-xs sm:text-sm font-semibold tracking-wide uppercase",
+          "caption": "text-xs tracking-wider uppercase text-stone-500 font-medium"
+        }
+      },
+      "monospaced_codes": {
+        "family": "JetBrains Mono, monospace",
+        "classes": "font-mono text-xs tracking-tight",
+        "usage": "Pocket ledger ID codes (e.g. VVI-L-0482), phase codes, dry-run row metrics, CC0 licensing chips"
+      }
+    }
+  },
+  "colors": {
+    "palette": {
+      "forest": {
+        "hex": "#163C33",
+        "tailwind": "bg-[#163C33] text-white border-[#163C33]/20",
+        "rgb": "22, 60, 51",
+        "description": "Deep forest anchor — used for primary sidebars, dominant studio headers, key action glow anchors, and active state highlights"
+      },
+      "forest_light": {
+        "hex": "#235448",
+        "tailwind": "bg-[#235448]",
+        "description": "Subtle hover tint on forest green surfaces"
+      },
+      "warm_paper": {
+        "hex": "#FBFAF6",
+        "tailwind": "bg-[#FBFAF6] text-[#163C33]",
+        "rgb": "251, 250, 246",
+        "description": "Warm tactile paper background — avoids sterile #FFFFFF, evokes heavyweight French vellum architectural stock"
+      },
+      "paper_surface": {
+        "hex": "#F4F1EA",
+        "tailwind": "bg-[#F4F1EA]",
+        "description": "Secondary card backing, nested table panels, and inactive control well"
+      },
+      "brass": {
+        "hex": "#8B5628",
+        "tailwind": "text-[#8B5628] border-[#8B5628] bg-[#8B5628]",
+        "rgb": "139, 86, 40",
+        "description": "Architectural brass accent — luxury status markers, joinery callouts, focus rings, subtle gold shimmer"
+      },
+      "brass_tint": {
+        "hex": "#FAF2EA",
+        "tailwind": "bg-[#FAF2EA] text-[#8B5628] border-[#8B5628]/25",
+        "description": "Soft badge and tag fill for 'CC0' and 'Illustrative reference' tags"
+      },
+      "charcoal_text": {
+        "hex": "#1C2421",
+        "tailwind": "text-[#1C2421]",
+        "description": "High-contrast legible body text against warm paper"
+      },
+      "sand_border": {
+        "hex": "#E5E0D5",
+        "tailwind": "border-[#E5E0D5]",
+        "description": "Hairline 1px dividers and subtle container outlines"
+      }
+    },
+    "mood_board_role_chips": {
+      "Base": { "bg": "#EFECE6", "text": "#3D3935", "border": "#D8D2C7" },
+      "Secondary": { "bg": "#E1D9CE", "text": "#4A4237", "border": "#C9BDAE" },
+      "Joinery": { "bg": "#8B5628", "text": "#FFFFFF", "border": "#6F431E" },
+      "Textile": { "bg": "#51655E", "text": "#FFFFFF", "border": "#394B45" },
+      "Accent": { "bg": "#163C33", "text": "#F3EFE6", "border": "#0D2620" }
+    }
+  },
+  "liquid_glass_recipes": {
+    "philosophy": "Apple-inspired Liquid Glass with physical frosted translucency, milled crystal edges, high backdrop saturation, and solitary glowing CTA hierarchy per screen.",
+    "recipes": {
+      "glass_segmented_control_well": "bg-[#163C33]/5 backdrop-blur-xl backdrop-saturate-150 p-1.5 rounded-2xl border border-white/60 shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] flex items-center gap-1",
+      "glass_segmented_item_active": "bg-white/85 text-[#163C33] shadow-[0_4px_16px_rgba(22,60,51,0.10),0_1px_2px_rgba(0,0,0,0.04)] border border-white/90 rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200 ease-out",
+      "glass_segmented_item_inactive": "text-[#163C33]/70 hover:text-[#163C33] hover:bg-white/40 px-4 py-2 text-xs font-medium transition-colors duration-150 rounded-xl",
+      "glass_search_bar": "bg-white/65 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 text-[#1C2421] placeholder:text-[#163C33]/45 shadow-[0_8px_24px_rgba(22,60,51,0.06)] focus-within:bg-white/90 focus-within:border-[#8B5628]/60 focus-within:shadow-[0_8px_30px_rgba(139,86,40,0.15)] rounded-2xl px-4 py-2.5 transition-all duration-200",
+      "glass_header_floating": "sticky top-0 z-40 bg-[#FBFAF6]/75 backdrop-blur-2xl backdrop-saturate-150 border-b border-[#E5E0D5]/70 shadow-[0_4px_24px_rgba(0,0,0,0.03)] px-6 py-4",
+      "solitary_glowing_primary_action": "relative group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#163C33] text-[#FBFAF6] font-medium text-sm tracking-wide shadow-[0_4px_20px_rgba(22,60,51,0.35)] hover:shadow-[0_6px_28px_rgba(22,60,51,0.48)] active:scale-[0.98] border border-white/20 transition-all duration-200 after:content-[''] after:absolute after:inset-0 after:rounded-2xl after:pointer-events-none after:bg-gradient-to-t after:from-transparent after:to-white/20",
+      "glass_card": "bg-white/60 backdrop-blur-xl backdrop-saturate-150 border border-white/80 rounded-2xl shadow-[0_8px_32px_rgba(22,60,51,0.04)] p-6 transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(22,60,51,0.08)]",
+      "glass_toggle": "relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-white/80 bg-stone-300/60 backdrop-blur-md transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5628] data-[state=checked]:bg-[#163C33]"
+    }
+  },
+  "layout_and_shell": {
+    "canvas_background": "min-h-screen bg-[#FBFAF6] text-[#1C2421] selection:bg-[#8B5628]/20 selection:text-[#163C33]",
+    "shell_structure": {
+      "sidebar_desktop": "fixed left-0 top-0 bottom-0 w-72 bg-[#163C33] text-white flex flex-col justify-between border-r border-[#163C33]/40 z-30 shadow-2xl",
+      "sidebar_brand": "px-8 pt-8 pb-6 border-b border-white/10 flex items-center justify-between",
+      "sidebar_nav_links": "px-4 py-6 space-y-1.5 overflow-y-auto",
+      "sidebar_user_tile": "p-4 mx-4 mb-6 bg-white/10 backdrop-blur-lg border border-white/15 rounded-2xl flex items-center gap-3",
+      "main_content_area": "lg:pl-72 flex-1 flex flex-col min-h-screen pb-16"
+    },
+    "responsive_breakpoints": {
+      "mobile_390": "Touch targets strictly >= 44px, bottom glass dock for navigation, single-column library cards, collapse multi-tier tables into card rows",
+      "tablet_768": "2-column photo grid, collapsible drawer navigation, side-by-side ledger summary and filter controls",
+      "laptop_1024": "Full static sidebar, 3-column photo grid, 2-column detail sheet modal with full viewport height",
+      "desktop_1440": "Generous 4-column photo grid, side panel inspection with sticky hero gallery and metadata column"
+    }
+  },
+  "screens_and_feature_specifications": {
+    "1_sign_in": {
+      "title": "Atelier Staff Access",
+      "layout": "Split architectural layout: Left half features rich architectural imagery with forest green overlay gradient; Right half features warm paper vellum panel with glass sign-in card",
+      "fields": ["Studio email", "Staff Passcode", "Branch Selector (Mayfair Studio, Bengaluru Atelier, Milan Annex)"],
+      "action": "Liquid Glass solitary glowing CTA 'Enter Studio Workspace'",
+      "test_id": "signin-submit-btn"
+    },
+    "2_studio_home": {
+      "greeting": "Welcome, Jacqueline (Principal Architect)",
+      "highlights": [
+        "Active Project Pinboards (4 live villa designs)",
+        "Daily Material Arrivals (6 swatches pending review)",
+        "Pocket Ledger quick pulse (32 phases, 94.2% healthy)"
+      ],
+      "actions": [
+        "Quick launch to Interior Library",
+        "New mood board staging",
+        "Ledger reconciliation check"
+      ]
+    },
+    "3_interior_library": {
+      "family_navigator": [
+        { "name": "Living Rooms", "count": 34 },
+        { "name": "Master Suites", "count": 28 },
+        { "name": "Culinary & Dining", "count": 22 },
+        { "name": "Bath & Wellness", "count": 16 },
+        { "name": "Verandahs & Patios", "count": 12 }
+      ],
+      "theme_segmented_control": ["All", "Minimal", "Modern", "Royal", "Unassigned"],
+      "filters": ["Room Type", "Material Focus", "Natural Light Level", "Architectural Scale"],
+      "photo_first_lazy_grid": "Fixed aspect ratio boxes: aspect-[4/3] or aspect-[16/10], strictly object-cover to prevent stretching",
+      "item_detail_modal": {
+        "elements": [
+          "Hero View with thumbnail carousel (3-4 architectural angles)",
+          "Enlarge Zoom Lightbox toggle",
+          "Source chip (e.g. 'Studio Archived Commission #2024-V3')",
+          "Status chips: 'Approved Spec', 'Concept Only', 'Archived'",
+          "Specs Drawer: Joinery, Stone source, Textile weight, Luminaires"
+        ]
+      }
+    },
+    "4_free_starter_library": {
+      "counts_and_content": {
+        "room_references": "96 curated room references each tagged with 'Illustrative reference' and 'CC0 Public Asset' brass chip",
+        "material_swatches": "42 high-definition swatches (Travertine, Fluted Oak, Burnished Brass, Bouclé, Raw Calacatta)",
+        "three_d_models": "16 spatial models rendered with subtle wireframe badge 'File not supplied — Geometry specification only'"
+      },
+      "tools": [
+        "Save idea note (Rich architectural text note + pin to active project)",
+        "My Ideas drawer with quick filter by tag"
+      ]
+    },
+    "5_mood_boards": {
+      "dataset_scope": "60 curated boards with collection filters (Nordic Calm, Milanese Brutalism, Heritage Royal, Kyoto Minimal, Coastal Warmth)",
+      "board_card_design": {
+        "hero_composition": "Collage of 3 synchronized swatches + ambient room photo",
+        "five_colour_role_chips": ["Base", "Secondary", "Joinery", "Textile", "Accent"],
+        "export_action": "Generate Client Palette Sheet"
+      }
+    },
+    "6_room_guides_and_planning_checklist": {
+      "room_guides": "18 comprehensive guides covering standard dimensioning, clearance envelopes, acoustic treatments, and electrical rough-in heights",
+      "planning_checklist": "14 structured groups with 50 specific interactive audit questions with pass/flag/notes states and completion % meter"
+    },
+    "7_owner_people_and_studio_profile": {
+      "people_management": "Staff table with Branch filter, Role badge (Principal, Interior Architect, FF&E Lead, Visualizer, Junior Drafter), Add staff modal, Revoke credentials trigger with confirmation",
+      "studio_profile": "Form with Atelier Legal Name, Tax ID, Currency (GBP / EUR / USD / INR), Address, Brand Signature mark, and Master Lead Designer sign-off"
+    },
+    "8_import_and_pocket_ledger": {
+      "import_screen": "Catalogue CSV/JSON batch intake: Drag & drop dropzone, real-time dry-run preview table with error validation flags, visual animated progress bar, and final reconciliation discrepancy report",
+      "pocket_ledger": "800 IDs categorized into 32 project phases (e.g. VVI-L-001 through VVI-L-800), phase status counters (In Spec, Procured, Delivered, Snagging, Settled), and inline Status Edit modal requiring mandatory 'Evidence / Justification note'"
+    }
+  },
+  "image_urls": [
+    {
+      "category": "Living Room & Salon",
+      "description": "Warm minimalist luxury living room with floor-to-ceiling garden view and custom low-slung seating",
+      "url": "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "aspect_ratio": "aspect-[16/10]",
+      "target_screen": "Interior Library / Studio Home"
+    },
+    {
+      "category": "Contemporary Lounge",
+      "description": "Modern architectural lounge featuring fluted timber feature wall and curated brass lighting",
+      "url": "https://images.unsplash.com/photo-1646987916641-1f3c8992daa2?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "aspect_ratio": "aspect-[4/3]",
+      "target_screen": "Mood Boards / Free Starter Library"
+    },
+    {
+      "category": "Minimalist Master Suite",
+      "description": "Architectural bedroom with recessed cove illumination, warm linen textures, and dark walnut joinery",
+      "url": "https://images.unsplash.com/photo-1696762932825-2737db830bbe?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "aspect_ratio": "aspect-[4/3]",
+      "target_screen": "Interior Library / Room Guides"
+    },
+    {
+      "category": "Boutique Bedroom Haven",
+      "description": "Warm paper and timber accents with floor-to-ceiling glass wardrobe detail",
+      "url": "https://images.unsplash.com/photo-1757344454333-cc666252e596?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "aspect_ratio": "aspect-[16/10]",
+      "target_screen": "Free Starter Library / Mood Boards"
+    },
+    {
+      "category": "Sculptural Culinary Kitchen",
+      "description": "Emerald quartzite and marble kitchen island with bronze accents and minimalist stool seating",
+      "url": "https://images.unsplash.com/photo-1738748444653-2fb1388aef1a?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "aspect_ratio": "aspect-[16/10]",
+      "target_screen": "Interior Library / Material Swatches"
+    },
+    {
+      "category": "Atmospheric Kitchen Gallery",
+      "description": "Deep charcoal cabinetry with honed white marble slabs and concealed LED reveals",
+      "url": "https://images.unsplash.com/photo-1765766601532-90e9b96320c8?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "aspect_ratio": "aspect-[4/3]",
+      "target_screen": "Starter Library & Mood Board Base"
+    }
+  ],
+  "accessibility_and_motion": {
+    "reduced_motion": "All transitions must strictly honor motion-safe: and motion-reduce: utilities. For reduced motion, opacity fades only (no scale or translate)",
+    "touch_targets": "All clickable elements, toggles, segmented tabs, and chips must have min-h-[44px] min-w-[44px] with appropriate optical padding",
+    "contrast_assurance": "Text over paper is minimum 7:1; text inside forest green is crisp white with font-medium; brass tags utilize high-contrast dark bronze text on pastel brass tint",
+    "image_aspect_rule": "Strict rule: NEVER allow stretched images. Wrap images in overflow-hidden containers with fixed aspect ratio (e.g. aspect-[16/10], aspect-[4/3]) and class object-cover w-full h-full"
+  },
+  "instructions_to_main_agent": [
+    "Build the platform as a modular, responsive React.js SPA inside /app/frontend.",
+    "Import Google Fonts 'Cormorant Garamond' and 'Manrope' in /app/frontend/src/index.css.",
+    "Implement the 'Liquid Glass' control style for search bars, segmented controls, modal sheets, and solitary glowing CTA buttons.",
+    "Provide high-fidelity state and data for all required screens: Sign-in, Studio Home, Interior Library (with detail modal), Free Starter Library, Mood Boards (with 5-color chips), Room Guides, Planning Checklist, People & Studio Profile, Catalogue Import, and Pocket Ledger (800 items / 32 phases with status editor).",
+    "Ensure every interactive element has a clear kebab-case data-testid attribute (e.g., data-testid='theme-filter-all', data-testid='glass-search-input', data-testid='pocket-ledger-edit-status-btn').",
+    "Ensure fixed aspect ratio boxes and object-fit: cover on all interior imagery."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Avoid AI slop: do not use flat uniform cards or default Bootstrap/Stripe layouts.",
+    "Respect the forest green #163C33, warm paper #FBFAF6, and brass #8B5628 palette strictly.",
+    "Only one glowing primary action button per screen to maintain serene luxury focus.",
+    "Use generous spacing: p-6, p-8, gap-6, gap-8. High-end studios require spacious visual breathing room.",
+    "All modals, dropdowns, and toast notifications should use Shadcn primitives and Sonner."
+  ]
+}

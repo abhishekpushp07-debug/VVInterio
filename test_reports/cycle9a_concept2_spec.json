@@ -1,0 +1,35 @@
+{
+ "name": "Tri-Track Sliding Mixed-Bay Wall with Open Niche Core",
+ "family": "wardrobes",
+ "level": "modern",
+ "form": "A full-wall wardrobe in a 3-bay rhythm: two flush sliding panel bays flank a fixed open central bay. The central bay is a 45 cm deep display and dressing niche with a backlit shelf, a mirror-backed valet rod and a closed drawer plinth. The sliding bays are 90 cm wide on a staggered 3-track system, so the doors stack in front of the fixed core and never cover it. Below the sliders, the fixed core flows into a continuous 40 cm bench-height drawer base. Above is a full-width 45 cm loft in the same sliding-door language, running to a 5 cm shadow gap at the ceiling.",
+ "mechanism": "Soft-close top-hung sliding system on a 3-track aluminium rail. Each door glides on its own track and can park in front of the open core, or in front of the other slider, to give different access combinations. The lower bench drawers are full-extension undermount soft-close runners. A floor guide-free, top-hung system keeps the base clear for robotic vacuum access. Before fabrication, the opening and wall survey checks the following: (1) the finished wall width at three heights (floor, mid, ceiling) to catch out-of-plumb walls, (2) the beam/slab soffit level for the top rail, (3) skirting, switch, AC pipe and curtain-box clashes, (4) the floor level difference across the span for the base plinth, and (5) the parapet or window-sill return if the wall is adjacent to a window.",
+ "materials": [
+  "18 mm BWP-grade marine plywood carcass with 1 mm laminate interior",
+  "Anodised aluminium 3-track top-hung sliding rail, matte black",
+  "Fluted oak veneer on 12 mm MDF for the sliding panel inserts",
+  "Toughened 6 mm grey-tinted glass inserts in slim aluminium frames for the alternate sliders",
+  "Mirror-backed 5 mm bronze-tint panel for the niche",
+  "Warm-white 2700K LED strip with an aluminium profile",
+  "Soft-close undermount drawer runners"
+ ],
+ "finish": "Matte anti-fingerprint laminate in warm greige, fluted natural oak veneer with PU matte lacquer, and bronze-tint mirror; matte black anodised rails and recessed finger-pull grooves.",
+ "dimensions_cm": {
+  "w": 330,
+  "d": 60,
+  "h": 270
+ },
+ "rooms": [
+  "Master bedroom",
+  "Guest bedroom",
+  "Dressing alcove"
+ ],
+ "status": "approved",
+ "vision": {
+  "pass": true,
+  "reason": "The image shows a full-wall wardrobe in a 3-bay layout. Fluted oak and grey glass sliders with black frames flank a fixed open central niche. The niche has a backlit shelf, a hanging rod and closed drawers. A continuous drawer base runs below, and a full-width fluted-oak loft sits above. The proportions look realistic and undistorted, with no text or watermark. The mirror-backed rod and the 5 cm ceiling shadow gap are not clearly visible, but these are minor."
+ },
+ "spec_seconds": 8.9,
+ "image_seconds": 25.1,
+ "label": "AI concept \u2014 VV Interio"
+}

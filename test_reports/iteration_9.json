@@ -1,0 +1,47 @@
+{
+  "summary": "Cycle 5 (phases 10-12) tested on both backend and UI. Backend: the existing test_vv_phase5.py passes 5 of 5. A new suite, test_vv_phase5_iter9.py, passes 11 of 11. It covers families create, validation, duplicates, roles, list search, chips and masking, profile edits, rooms, add flat, archive, present/TV pairing, privacy and ending, and films. The full suite passes 137 of 137 when run serially (-n 0). UI: everything in the brief works except re-pairing the same TV without a page reload, and one cosmetic heading bug.\n\nWhat works in the UI:\n- Invalid mobile shows 'Enter a valid 10-digit mobile number'.\n- Creating a family with Aranya Heights / Tower A / 502 opens the profile with ref FS-2026-00006.\n- A duplicate mobile shows 'Open existing family', which opens the right profile.\n- Search works and phones are masked (•••••• 8576). Status chips filter the list.\n- Members with the decision-maker toggle, budget, move-in, brief, retained furniture (saved on blur), member select and room scope all persist after a reload. Undo works.\n- Add flat B-502 works. Archive and restore work. Timeline rows show actor and IST.\n- Present mode is full screen with no shell. Next works. The last 4 chapters say 'Coming next'. Show prices shows 'GST extra'. Phone-only hides the decisions panel. Leaving and coming back resumes the last chapter. Decision scope changes show a toast with Undo, and Undo works.\n- TV pairing from a second context works. The TV followed the tablet in about 0.8 s. A reused or wrong code shows the expired message. The TV text has no budget, phone or brief.\n- End TV and End meeting both return the TV to pairing. The summary shows minutes and chapters, and the timeline gets a 'Meeting ended' entry.\n- Films: the youtu.be link gets its title. The invalid id shows the can't-be-played error. The iframe is youtube-nocookie. The play count increments. Feature and welcome film work, and the Welcome chapter shows the thumbnail and plays it. Archive moves the film to the archived view. The consultant sees no add form and no admin buttons. The Connect YouTube message shows.\n- At 360, 390 and 430 px there is no horizontal scroll on /library, /design-studio, /calculator, /masters, /indesign, /families, /films or a family profile. The drawer is light teal and scrollX stays 0 after closing it. The active pill is rgba(253,243,246,.9) and pill-shaped.\n- Regression pages render: /library, /projects, /masters, /indesign, /societies/5c38b20e89f9/looks.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/public/tv/claim", "issue": "Claiming a code is not atomic: find_one(token None), then update_one by id. Two TVs entering the same code at the same moment could both get a token. Use find_one_and_update with the filter {code, token: None, revoked: False, expires_at > now}."},
+      {"endpoint": "PATCH /api/families/{fid} and /rooms (timeline text)", "issue": "Timeline wording is internal. Archive and restore both log 'Updated archived'. Room changes log the room id ('BR02: scope → deferred') instead of the room name ('Bedroom 02: Later')."},
+      {"endpoint": "GET /api/families/{fid}", "issue": "Any signed-in staff role (e.g. Publisher, Estimator) can read the full profile, including the budget band and the unmasked mobile. Only writes are role-gated. Confirm whether this is intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Tv.jsx pairing / CodeInput", "issue": "After End TV session (or End meeting), the TV goes back to pairing but the 6 boxes still show the old code, because the code state is never cleared after a successful claim. The inputs have maxLength=1, so typing a new code does nothing and the TV cannot re-pair until the page is reloaded. Reproduced: re-pair without reload failed, re-pair after reload worked. Fix: setCode('') after the claim succeeds and when the token is cleared on 410/404.", "selector": "[data-testid='tv-code-input-0..5']", "priority": "HIGH"},
+      {"component": "Stage.jsx Reveal heading", "issue": "The spaces between words disappear: 'Welcome,Iyerfamily' and 'FlatA-502' on the tablet and the TV. Each word is an inline-block span with a trailing space inside it, and that space collapses. Fix: add margin-right:.25em to .reveal span, or render the space outside the span.", "selector": "[data-testid='chapter-welcome'] h1.reveal", "priority": "MEDIUM"},
+      {"component": "Present.jsx on an ended session", "issue": "Opening /present/:sid for an ended meeting (e.g. browser Back after the summary) shows an endless spinner and the toast 'This meeting has ended' twice. It should redirect to the family or show the summary.", "selector": "[data-testid='present-mode']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Family profile", "issues": ["Move-in month uses the browser's native <input type='month'> picker, not a shadcn-style picker.", "There is no way in the UI to list archived families. GET /families?archived=true exists, but there is no toggle.", "Language and source cannot be edited on the profile, although the backend allows it."]},
+      {"screen": "Present mode", "issues": ["The TV code card (fixed, top-right) covers the top of the decisions panel, hiding the Main bedroom / Bedroom 02 toggles.", "At 390 px, the rounded-full glass header wraps to 3 rows and looks like a lopsided blob. The chapters segmented control is cut off ('Custom…') but scrolls."]},
+      {"screen": "Films", "issues": ["Says '1 plays'; should handle singular and plural."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase5_iter9.py", "/app/backend/tests/test_vv_phase5.py", "/app/test_reports/pytest/iter9.xml", "/app/test_reports/pytest/iter9_full.xml"],
+  "action_items": [
+    "HIGH: Tv.jsx: clear the code state (setCode('')) after a successful claim and whenever the token is dropped, so a showroom TV can re-pair without a reload.",
+    "Fix the Reveal word spacing (.reveal span { margin-right: .25em } or put the space outside the inline-block span).",
+    "Present.jsx: when the session has ended, navigate to /families/:id (or show the summary) instead of the infinite spinner. Avoid the double toast.",
+    "Make tv_claim atomic with find_one_and_update.",
+    "Make the timeline text readable: Archived/Restored, room names, 'Later' rather than 'deferred'.",
+    "Optional: an archived-families toggle on /families, a nicer month picker, moving the TV code card so it does not cover the decisions panel, and '1 play'."
+  ],
+  "critical_code_review_comments": [
+    "families.tv_claim has a race (read, then write); see backend minor.",
+    "Present.jsx calls PATCH /present/{sid} with {} on mount just to read the session. This bumps seq on every load and fails with 409 on ended sessions. A GET /present/{sid} would be cleaner.",
+    "start_present uses update_one(..., {'$set': {}}) when the status is not New. This works on Mongo 7, but it is a no-op round trip and fails on Mongo < 5. Skip the call instead.",
+    "Tv.jsx compares state with JSON.stringify every 500 ms. That is fine, but a welcome-film change during a session is not detected because only seq and rooms are compared.",
+    "GET /families/{fid} is readable by every staff role, including the budget band; see backend minor."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase5_iter9.py"],
+  "success_rate": {"backend": "100% (137/137 serial; 16/16 Cycle 5)", "frontend": "~92% (all requested flows pass; TV re-pair without reload fails; heading spacing bug)"},
+  "seed_data_creation": "Created the TEST Verma family (pytest, auto-deleted with its sessions and tv_links), the TEST Iyer family FS-2026-00006 (id dcf19f4d2ee2, created in the UI; deleted by id with 3 sessions and 4 tv_links), and the dQw4w9WgXcQ film (deleted by id after the test). The jNQXAC9IVRw film from pytest was also deleted. Afterwards only Anita Kapoor FS-2026-00001 remains, untouched, and the films collection is empty. The family_ref counter has advanced (next ref is above 00006); this is expected.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && export REACT_APP_BACKEND_URL=$(grep REACT_APP_BACKEND_URL ../frontend/.env | cut -d= -f2) && pytest tests/test_vv_phase5_iter9.py -n 0. Aranya Heights id 5c38b20e89f9; unit A-502 3250fb62adaa, B-502 7f39a60bb18b. To retest the TV re-pair: pair, click end-tv-btn, then generate a new code and type it into the same /tv page without reloading; it should reach tv-screen. A second browser context via page.context.browser.new_context() works for the TV.",
+  "rca of the issue": "TV re-pair: Tv.jsx keeps `code` (6 digits) in state after a successful claim. On 410 it clears the token and s, but not code. CodeInput renders value[i] into maxLength=1 inputs, so the boxes stay full and keystrokes are rejected. The useEffect([code]) never fires again. Repro: pair, End TV session, type a new code, and nothing happens. Mitigation: setCode('') in the claim .then and in the 410 handler. Reveal spacing: `.reveal span{display:inline-block}` collapses the trailing whitespace inside each span."
+}

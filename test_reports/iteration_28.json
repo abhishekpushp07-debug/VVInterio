@@ -1,0 +1,39 @@
+{
+  "summary": "Retest of the 8 fixes from iteration_27 (Cycle 10.2 leads inbox and visits). Requested suite: 36 passed, 1 skipped. New regression file test_vv_c10_2_iter28.py: 6/6 passed. It covers a Sunday walk-in (Waiting, no consultant/room, 0 slot_claims), prefill masking, the merge guard, tick() telling the waitlist when a hold expires, GET /visits/{id} after reschedule/cancel, and utilisation 403 for consultants. UI checks by Playwright, all passing: DateField dd/mm/yyyy pick and clear for followup-input (saved to the API, cleared to null), call-followup, branch-holidays-date and avail-leave-from/to, with no native date inputs on /studio/branches. lost-save-btn is disabled until a reason is picked. Consultant sees utilisation-error. The calendar ?visit panel opens; after Reschedule it shows the new time; after Cancel it shows Cancelled with no Check in/No-show/Reschedule/Cancel; Today/prev/next close the panel and clear ?visit. book-for chip shows the full mobile to Owner and a masked one to Front desk. A front desk walk-in on Sunday is Waiting, and check-in opens the family. A leave-only day on /book-visit shows 'No availability — no visits this day' with no Join waitlist. Public video booking at 360px works end to end. No horizontal overflow at 360/768/1024 on /leads, /leads/:id, /book-visit, /visits/today, /visits/calendar, /visits/book, /studio/branches, /visits/utilisation.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/visits/{id}/reschedule", "issue": "The response and panel only show the time, not the date. The visit can move to another day or week while the panel stays open over a week grid that no longer has it (moving from 1 Jan to 14 Dec, the panel showed '10:30 AM–11:15 AM' over the 28 Dec–3 Jan grid)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "VisitPanel (calendar)", "issues": ["Header shows the time only. Add the date (e.g. 'Mon 14 Dec · 10:30 AM'), mainly after a reschedule to another day.", "A cancelled video visit still shows the editable video-link input and Save link button."]},
+      {"screen": "/book-visit SlotPicker", "issues": ["A 'No availability' day chip (e.g. Wed 16 Dec when everyone is on leave) is not dimmed like Closed Sundays. You only learn there is nothing after clicking it."]},
+      {"screen": "DateField followup-input", "issues": ["Past dates can be picked for the next follow-up. Consider disabling days before today."]},
+      {"screen": "/visits/calendar at 360px", "issues": ["The toolbar wraps so the next chevron sits alone on a second line (cosmetic only, no overflow)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_c10_2_iter28.py", "/app/backend/tests/test_vv_phase20_leads.py", "/app/backend/tests/test_vv_phase21_visits.py", "/app/backend/tests/test_vv_c10_2_edge_iter27.py", "/app/backend/tests/test_vv_c10_2_step0.py", "/app/test_reports/pytest/pytest_iter28.xml"],
+  "action_items": [
+    "Optional: show the visit date in the VisitPanel header (and/or move the calendar to the rescheduled week)",
+    "Optional: hide the video-link editor on Cancelled/No-show visits",
+    "Optional: dim 'No availability' day chips in SlotPicker the same way as Closed days",
+    "Optional: disable past dates in the follow-up DateField"
+  ],
+  "critical_code_review_comments": [
+    "slots.works() is reused correctly by engine() and walk_in(). The walk-in start is rounded down to a 15-minute block, so it can start up to 14 minutes in the past (fine).",
+    "engine() 'No availability' only checks that a weekly entry exists and the person is not on leave. If a consultant's weekly window does not overlap branch hours, the day shows full=true + Join waitlist instead of 'No availability' (edge case).",
+    "limit() prunes old keys only when RL has more than 5000 entries. That is acceptable, but it is per-process memory and resets on restart.",
+    "visits.py is 718 lines, just over the 700-line guideline. Consider splitting branches/availability routes into their own module.",
+    "merge guard (x.merged_into) and the lead_doc factory are confirmed. context() phone counts use $group aggregate."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_c10_2_iter28.py"],
+  "success_rate": {"backend": "100% (42 passed, 1 skipped)", "frontend": "100% of retested fixes"},
+  "seed_data_creation": "None kept. Everything created (TEST visits, leads, family, outbox, lead_audit, slot_claims, waitlist) was deleted by id. Rohan leave was set temporarily for 2026-12-16 and restored to []. TEST branch (no holidays, Sun closed, 2 rooms), durations 90/60/45 and Green Meadows show_on_website=false were checked as restored. Branch/leave DateFields were exercised without saving. 14 'TEST…' families from earlier runs still exist; they are not from this run and were not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Today is Sun 13 Dec 2026 IST (branch closed), so a walk-in is always Waiting. Only branch is 'branch-test'. Run test_vv_c10_2_iter28.py with the other cycle 10.2 files using -n 0. It uses localhost:8001 with a unique X-Forwarded-For for public endpoints. Sign in with page.request.post. DateField calendar cells: get_by_role('gridcell', name='<day>') inside [data-testid=<testid>-calendar]."
+}

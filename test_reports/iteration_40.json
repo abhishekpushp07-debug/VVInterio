@@ -1,0 +1,34 @@
+{
+  "summary": "Retest of the iteration_39 fixes for ID3 picture-first InDesign. All 5 fixes and the regression smoke checks pass. Backend: 36/36 tests pass in the 4 suites run serially (test_id3b_verify, test_id3b_finish, test_vv_phase6, test_vv_phase6_iter12), plus 4/4 in the new test_iter40_fixes.py. FIX1: on family 1741ed7d2279, picture b680cf7fe9c6 is in the strips of both minimal-6 and minimal-14. A Heart given in the Minimal 06 viewer shows only on minimal-6 (style-pic-hearts-minimal-6 = 1). minimal-14 has no badge and its viewer Heart is aria-pressed=false. The mark survives a reload, and Maybe/No switching and un-toggling work. Owner analytics counts the heart as MIN-06 picture_hearts +1 and MIN-14 +0 (API and UI table), and the picture tile shows MIN-06 with 1 heart. FIX2: a real far-future slot (Sat 02 Jan 2027) was held and confirmed with look=minimal-6. The DB enquiry has look_code=MIN-06 and the lead history reads 'Wants the look MIN-06 · Chalk Linen (public design page)'. The visit VIS-1D8994 was then cancelled (200). FIX3: on /designs/minimal-06 and /designs/luxe-21 at 1920px, the hero and its credit sit in the left column and the number/name/palette/CTAs in the right column, with no empty area. At 390px they stack cleanly with no horizontal scroll. FIX4: Compare of minimal-6 vs minimal-14 shows compare-pictures-coming-* for Utility/Puja/Foyer (both) and Balcony (minimal-6), while minimal-14's Balcony shows its real picture. FIX5: /studio/designs?level=modern&room=kitchen opens Modern with room select=kitchen and 24 room cards. Changing the select updates ?room= (living, or removed when cleared), and changing level updates ?level=royal. Regression: Present InDesign cards OK; TV follow OK (tv-viewer caption matches the phone viewer, no Heart/Maybe on the TV, closes when the phone viewer closes); /designs/minimal-99 shows 'Design not found'; /studio/pictures has no curation-models-missing banner.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/leads/{lid}", "issue": "look_code is stored on the enquiry (DB verified) but is not exposed in the lead detail response; only the history line shows it. Expose it if the lead UI should show a 'Wants look' chip."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/studio/designs Views & hearts", "issues": ["One 'Most-loved pictures' tile (3rd, MIN-06) showed a blank beige box at screenshot time. The image did not load, or this is a lazy-load or placeholder issue. Worth a quick look."]},
+      {"screen": "Present InDesign Compare (1920)", "issues": ["Cells are 4:3 at roughly 680px wide, so each room row is about 520px tall and comparing 12 rooms needs a lot of scrolling. Consider capping the cell height or using a smaller aspect ratio on desktop."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter40_fixes.py", "/app/test_reports/pytest/pytest_iter40.xml"],
+  "action_items": [
+    "Optional: expose look_code in GET /api/leads/{lid} (and show it in the lead UI)",
+    "Optional: check the blank tile in Most-loved pictures on the analytics panel",
+    "Optional: make compare cells more compact on desktop"
+  ],
+  "critical_code_review_comments": [
+    "selection.py react_pic: per-design key '<style_id>:<pid>', migration of the legacy picture-only key and validation that the picture belongs to the design all look correct. GET filtering of legacy keys by style_id is correct.",
+    "designs.analytics reads v['style_id'] directly. A legacy pic_reactions entry without style_id would raise KeyError. Use v.get('style_id') and skip entries without it.",
+    "visits.py ~254: the look lookup with $or code/id + status Live is correct. The look max_length=12 fits 'minimal-6' and 'MIN-06', but longer style ids like 'modern-24' (9 chars) are also fine."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter40_fixes.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created a public test booking: visit VIS-1D8994 (id 3fed7dbef99f48be9fa7419eae7bd987), now Cancelled with reason 'TEST_ automated retest cleanup', and its lead 'TEST_ Look Visitor' (enquiry id ae24caff948647688cf61ec1ff085e0e, phone 9000000417). The lead remains because there is no delete endpoint. Messages went to the outbox only. Picture marks and compare on 1741ed7d2279 were cleaned up (verified via API: no pic_reactions or compare in the minimal/modern/royal themes). minimal-1 'chosen' on 1741ed7d2279 was already set before this run and was left untouched. Present session 5f2d2eb4817b was reused and its TV session ended.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Shared picture on 1741ed7d2279 (minimal theme): b680cf7fe9c6, at strip index 1 in both minimal-6 and minimal-14. Viewer reaction testids: viewer-react-love|maybe|no (aria-pressed). Level codes: minimal, modern, royal (labelled Luxe). TV follow test: POST /api/present/{sid}/tv -> code -> POST /api/public/tv/claim -> set localStorage vv_tv_token -> /tv. Run backend suites with -n 0."
+}

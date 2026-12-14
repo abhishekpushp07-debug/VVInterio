@@ -1,0 +1,48 @@
+{
+  "summary": "Phase 1 end-to-end test of VV Interio (JRN-1..37, Q-5..Q-9). Backend: 19/19 pytest pass (auth, unauth sweep of every openapi route -> 401 + error.reference, private media 401, people add/duplicate/consultant 403/revoke kills live session + blocks sign-in, studio edit/validation/IST, whole-flat dry run 46/1536/3605 writes nothing, tampered /tmp copy -> 409 'Source file does not match the manifest' on dry-run and commit, path outside source dir -> 400, ceiling re-import 0 new + False ceiling 325, families 1861, sofas:1 detail, search accent-folding, theme/room filters, checklist 14/50 + front-door options/links, 18 guides + Foyer EXT001-004, 60 boards + M01 hexes, free pack 96/42/16, ideas, ledger 800/32 + validation + consultant 403, avg card 16.8KB, search p95 ~0.1s). Frontend (Playwright, 390/768/1024/1440): all listed journeys pass in UI — sign-in/wrong password, Welcome Meera/Owner, End session (desktop + mobile menu) + back button does not reopen data, People add/duplicate/revoke, consultant denial messages, Studio edit persists after refresh with IST labels and empty-name error, Import dry run table + commit with progress + reconciliation (0 new items/images, broken None, 80 orphaned with IMGn + entry id + reason), tampered path error, Ceiling/Free pack 'Import again' -> 0 new, library navigator/search/theme/room/empty state/clear filters, 12 cards load in ~1s, item detail fields + view swap + Enlarge, starter rooms/labels/Inspiration (R007/R024/R033)/Ceiling detail, Save idea disabled when empty -> saved -> My ideas after reload, swatches 42 + T001 caption, models 16 'File not supplied' + Poly Haven link, boards/Warm neutrals=10, guides, checklist links navigate to library family, ledger error messages; no horizontal scroll, no control <44px, no stretched images. Found 1 medium UI bug (zoom dialog overflows viewport, Close off-screen) and a few minor issues.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/people/{id}/revoke", "issue": "No way to delete staff; revoked TEST_ users accumulate (by design maybe, but test runs leave rows: test_asha.aea41f@, test_asha.ui5df70@ and one more from final pytest run, all Revoked)."},
+      {"endpoint": "POST /api/auth/login", "issue": "No rate limiting / lockout on repeated wrong passwords."},
+      {"endpoint": "POST /api/imports/wholeflat/dry-run|commit", "issue": "check_path accepts any *.html under /tmp/ (needed for the tampered-source journey) — owner-only, but it widens readable paths; consider restricting to a dedicated upload dir."},
+      {"endpoint": "GET /api/library/items/{key}", "issue": "status/theme returned lowercase ('unreviewed','unassigned'); UI capitalises. Fine, just note for API consumers."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ItemDetail zoom dialog", "issue": "At 1440x900 the Enlarge dialog is taller than the viewport (rect y=-91, h=1082); the Close button sits at y=-75 (off-screen) and is only 16x16px. Esc closes it, but mouse/touch users have no visible close. Constrain dialog to max-h-[90vh] with the image object-contain and a >=44px close button inside the visible area.", "selector": "[data-testid=item-zoom-dialog]", "priority": "MEDIUM"},
+      {"component": "Studio profile form", "issue": "Race: first edit of studio name typed right after page load was lost (saved/reloaded as the old name) while later fields saved. useEffect GET /studio runs twice (React StrictMode dev) and the second response calls setF() overwriting the user's edits. Guard with an 'already loaded'/abort flag or only setF when f is null.", "selector": "[data-testid=studio-name-input]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Shell", "issues": ["end-session-btn (and nav) rendered twice (desktop sidebar hidden + mobile drawer) -> duplicate data-testid; tests must use :visible."]},
+      {"screen": "Library 390px", "issues": ["Theme segmented control: last option 'Unassigned' is clipped at the right edge (no visual scroll hint)."]},
+      {"screen": "Import - Free starter library card", "issues": ["Stat label 'ROOM REFERENCES' overflows its stat tile at 1440px."]},
+      {"screen": "Studio profile", "issues": ["Uses native <input type=time> picker (browser default) rather than a styled time control.", "Clock 'Now 12 Dec 2026, 7:51 pm IST' (12h) inconsistent with 'Last saved ... 19:51 IST' (24h)."]},
+      {"screen": "Sign-in / forms", "issues": ["White inputs on paper background have very faint borders; low field affordance especially on mobile."]},
+      {"screen": "Item detail zoom", "issues": ["'large' derivative for beds:01 is only 754px wide, so Enlarge shows the same resolution as the hero (source limited)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase1.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix item zoom dialog sizing so it fits the viewport and the Close button is visible and >=44px",
+    "Prevent the Studio form from being overwritten by a late/duplicate GET /studio response",
+    "Optional: dedupe end-session-btn testid, show scroll affordance on 390px theme control, fix 'ROOM REFERENCES' stat overflow, unify IST time formats"
+  ],
+  "critical_code_review_comments": [
+    "Temporary passwords are stored in plain text in db.outbox (acceptable for the test outbox, but must not survive to production).",
+    "No login throttling.",
+    "legacy.check_path allows /tmp/*.html globally.",
+    "Studio.jsx useEffect without cancellation (see race above).",
+    "media.py in-memory LRU of 160MB per worker — fine for preview, watch memory with multiple workers."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase1.py"],
+  "success_rate": {"backend": "100% (19/19)", "frontend": "~95% (all journeys pass; 1 medium + 1 low UI bug)"},
+  "test_credentials": "From /app/memory/test_credentials.md: owner@vvinterio.test / consultant@vvinterio.test, password (see /app/memory/test_credentials.md)",
+  "seed_data_creation": "Created 3 TEST_Asha Rao users (all revoked; no delete endpoint exists). Studio: name restored to 'VV Interio Test Studio'; branch 'Gurugram showroom', hours 10:00-19:00 and issuer GSTIN 07AAACV1234F1Z5 remain from JRN-9 (as journey requires). Ideas created were deleted. No pocket changed (ledger still 800 Pending). /tmp/x.html and test tmp copies deleted; /opt/vv_source untouched. Import jobs were re-run (0 new).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_vv_phase1.py (uses pytest.ini -n 2). Needs User-Agent header (Cloudflare). Dialog status buttons in ledger are pocket-status-<lowercase status> inside [data-testid=pocket-dialog]; row chips are pocket-status-<pocketId>. Use '[data-testid=end-session-btn]:visible'. Whole-flat re-commit finishes in ~1s now (digest cached in-process).",
+  "rca of the issue": "Zoom dialog: dialog content height exceeds viewport with no max-height, pushing header/close above the top. Studio name loss: duplicated effect fetch resolving after user input overwrites form state via setF(r.data)."
+}

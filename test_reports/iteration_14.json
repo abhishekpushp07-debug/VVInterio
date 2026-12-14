@@ -1,0 +1,51 @@
+{
+  "summary": "Cycle 7 (phases 16-18) tested end to end: Mood boards, Review, price engine, AI banding and narrative, Confirm/PDF/share, and Designer and Estimator admin. Backend regression run serially (-n 0): phase4/5/6/7 suites 118/118 passed. e1_tests 65/65 passed. phase1/2/3/pricing 78/79 passed; the 1 failure was phase1 test_checklist_guides_boards (61 != 60), caused by my temporary TEST_ board. It passed again after I deleted that board. New file test_vv_phase7_iter14.py: 8/9 pass, and the 1 failure is a real bug (multi-step board undo). UI (Playwright) passes for JRN-256 to 286: 60 boards; Modern filter gives 50; Modern + Clay and sunlight gives 10; board detail shows 5 named colour roles with hex values and 4 swatches; Balcony is absent; Master bedroom changes to Custom; mood words persist after reload; whole-flat assign and undo work; history is listed; the 4th compare tick shows the 'Compare up to 3 boards' toast; the sample list shows both swatches; the paired TV shows tv-moodboards with the open board and no mood words; See products shows the customise-tones banner and Alternatives preselects the colour 'white'. Review: price-total with 'GST extra', by room, by category, change, rate-book and bands version; the consultant sees no breakdown or band columns. The real AI narrative named only items and amounts from the breakdown. The forced-failure header returns 'Detailed explanation unavailable — numbers are final'. 8 remarks lines show the error and disable Confirm; 6 lines including Hindi save and persist. Confirm creates SEL-2026-00268-v1, shows the next step, sets status Confirmed and adds a timeline entry. The PDF reopens 3 times with the same sha256 and has no budget, supplier, confidence or staff-note text. Hindi renders correctly; the QR code, disclaimer and signature lines are present. v2 has the 'Changes since the previous version' page and the v1 hash is unchanged. The share link opens the PDF logged out (200 application/pdf) and the WhatsApp entry is in the outbox. The empty-remarks family's PDF shows 7 ruled lines. Designer: adding a board with level Modern works (it shows under Modern only); hiding a board removes it from the gallery but keeps it on the family's room. Estimator: the 'Starter bands — not reviewed' pill shows; classifying 3 products reached 3/3 Finished and the unbanded count went from 2014 to 2011; the AI log shows the calls; setting a level from the queue locks it, removes it from the queue and adds it to the audit; the breakdown shows Band/Source/Conf. columns. At 768 and 360 px there is no horizontal overflow and no stretched images.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/families/{fid}/selection op=board_undo", "issue": "Multi-step undo is wrong. Steps: assign A, then B, then C to a room; undo restores B (correct); a second undo sets the room to 'Inherited' (style anchor) instead of A. Cause: op_board_undo appends an 'undo' history entry with prev=None, so the next undo reverses that entry instead of stepping back through the real assignments. Reproduced by tests/test_vv_phase7_iter14.py::test_board_multi_step_undo."},
+      {"endpoint": "PATCH /api/families/{fid}/selection op=board_flat", "issue": "A hidden board can still be applied to the whole flat (200 'Mood board ... → whole flat'), while board_room correctly rejects it with 400 'This board is hidden'. Also, when no rooms are in scope, sel['board_hist'][-1] raises IndexError (500)."},
+      {"endpoint": "POST /api/moodboards", "issue": "The new code is f'D{count+1}'. If any D board is ever deleted, the next one gets a duplicate code, and there is no unique index on boards.code."},
+      {"endpoint": "POST /api/bands/classify", "issue": "The job runs through asyncio.create_task with no reference kept and no stale-job timeout. If the backend restarts mid-job, the job stays 'Running' forever and every later classify call returns 409."},
+      {"endpoint": "GET /api/bands", "issue": "items_total counts products in retired categories, but classify skips them, so the unbanded count can never reach 0."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Bands.jsx Queue", "issue": "The review queue does not refresh when a classify job finishes. After 3 AI placements (2 of them below 0.6) the queue still showed 1 item until the page was reloaded; GET /api/bands/queue already returned 4. The job-finished handler calls load() for /bands only; the Queue component's own load is never called again.", "selector": "[data-testid=band-queue]", "priority": "MEDIUM"},
+      {"component": "Selection PDF — Mood boards page", "issue": "In a room row that has mood words, the room name wraps ('Master / bedroom') and the italic mood words are drawn over it. The td width:34% is not respected by the pymupdf Story table. Seen on page 8 of SEL-2026-00268-v1.", "selector": "selreview.render_pdf mood-board table", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Mood board → See products → Alternatives", "issue": "The banner lists 5 tones, but Alternatives preselects only tones[0] ('white'). The Master bedroom Dresser then shows 'No matching items'. Consider matching any of the board's tones, or choosing the first tone that has results.", "affected_selectors": ["customise-tones", "alt-colour", "alt-empty"]},
+      {"flow": "ReviewChapter confirm", "issue": "The Confirm handler runs `await saveRem(); confirm();`. If saving the remarks fails (for example a stale version), Confirm still freezes the PDF with the old remarks.", "affected_selectors": ["review-confirm-btn", "review-remarks"]}
+    ],
+    "design_issues": [
+      {"screen": "/studio/bands bands table", "issues": ["The Category column shows internal family slugs (appliance, bathvanity, bedrunners) instead of display names."]},
+      {"screen": "Review style pictures / PDF style pictures", "issues": ["Pictures come from the style cover, but the item list shows the swapped items. Example: the PDF shows the Emerald & Brass nightstand while the list says Modern Oak Two-Drawer Nightstand. Bedroom 2 and Kids bedroom repeat the same bed image."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase7_iter14.py", "/app/backend/tests/test_vv_phase7.py", "/app/test_reports/pytest/iter14_regress.xml"],
+  "action_items": [
+    "Fix op_board_undo so repeated undos step back through real assignments (or treat undo entries as non-undoable), and make test_board_multi_step_undo pass",
+    "Reject hidden boards in op_board_flat, and guard board_hist[-1] when no rooms are in scope",
+    "Bands.jsx: refresh the Queue when the classify job finishes (lift its load into the parent, or key the Queue on job status)",
+    "PDF mood-board table: give the room column a fixed width (or put the mood words on their own line) so the text does not overlap",
+    "Alternatives tone preselect: use all board tones, or fall back when the first tone has no results",
+    "ReviewChapter: only confirm after the remarks save succeeds",
+    "Optional: make board codes unique, add a stale-job timeout for band_jobs, show family display names in the bands table, and make items_total consistent with classify's filter"
+  ],
+  "critical_code_review_comments": [
+    "moods.op_board_undo: undo entries get prev=None, so a second undo reverts to the style anchor instead of the board before that",
+    "moods.op_board_flat: no hidden-board check (board_room has one); IndexError when there are no in-scope rooms",
+    "moods.add_board: count-based code generation can collide",
+    "selprice.classify: fire-and-forget task with no restart recovery leaves a permanent 409 lock",
+    "selprice.engine: swaps of unbanded items price at the same family×level band, so 'change vs style' is ₹0 for swaps until items are classified (by design with starter bands, but worth explaining to users)",
+    "tests/test_vv_phase1.py::test_checklist_guides_boards asserts exactly 60 boards, so it breaks whenever a Designer adds a board (brittle)"
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase7_iter14.py"],
+  "success_rate": {"backend": "99% (270/272: 1 real bug in the new undo test; 1 failure was my own test-data artefact and passed after cleanup)", "frontend": "95% (all requested journeys pass; 2 medium UI bugs: stale bands queue, PDF text overlap)"},
+  "seed_data_creation": "Created and then deleted: TEST P7 UI14 family (b0749d26a3e3), TEST P7 UI14 Empty family (1448b9e03bfe), TEST P7 It14 family (deleted by its pytest fixture), their present sessions, sel_shares, and the outbox entry for SEL-2026-00268, plus board D01 'TEST_It14 Board' (added, hidden, deleted). Left in place: the AI band placements for appliance:appliance-6/7/8 (appliance-7 overridden to minimal by the estimator in the UI), ai_calls log rows, and the stored PDF objects. Shares and outbox rows from the TEST P7 It14 pytest family also remain.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run backend tests with REACT_APP_BACKEND_URL exported and -n 0: tests/test_vv_phase4*,5*,6*,7*.py (118), tests/test_vv_phase7_iter14.py (9), e1_tests (65), phase1/2/3/pricing (79). Present needs a session: POST /api/families/{fid}/present returns id, then open /present/{id}. Build fixtures with tests/p7_fixture.fixture(tok,name,mobile). TV pairing: click 'Show on TV', read the 6-digit code from the page, then in a new context open /tv and fill tv-code-input-0..5. In BoardsAdmin, board-add-level-modern is checked by default, so do not click it. Queue level buttons use the testid queue-set-<item_key>-<level>, e.g. queue-set-appliance:appliance-7-minimal. If you add a board, delete it, otherwise phase1's exact-60 test fails."
+}

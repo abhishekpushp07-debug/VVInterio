@@ -1,0 +1,131 @@
+import os
+import re
+import unicodedata
+import uuid
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import bcrypt
+import jwt
+from fastapi import Depends, Request
+from motor.motor_asyncio import AsyncIOMotorClient
+
+client = AsyncIOMotorClient(os.environ["MONGO_URL"])
+db = client[os.environ["DB_NAME"]]
+
+JWT_SECRET = os.environ["JWT_SECRET"]
+COOKIE = "vv_session"
+SESSION_HOURS = 12
+IST = ZoneInfo("Asia/Kolkata")
+NS = uuid.UUID("5b1f0c7e-3a51-4f0e-9b7a-2f9e1d6c4a10")
+ROLES = ["Owner", "Consultant", "Designer", "Publisher", "Estimator", "Finance maker", "Finance checker", "Front desk"]
+
+
+class AppError(Exception):
+    def __init__(self, status: int, message: str, code: str = None, fields: list = None):
+        self.status, self.message, self.code, self.fields = status, message, code or _code(status), fields
+
+
+def _code(status):
+    return {400: "bad_request", 401: "unauthenticated", 403: "forbidden", 404: "not_found",
+            409: "conflict", 422: "invalid", 500: "server_error"}.get(status, "error")
+
+
+IN_REPO_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "source_data")
+SOURCE_DIR = os.environ.get("VV_SOURCE_DIR") or IN_REPO_SOURCE
+
+
+def source_path(name):
+    """First existing copy of a source file: VV_SOURCE_DIR, then the in-repo backend/source_data. None when absent (callers skip)."""
+    for d in dict.fromkeys((SOURCE_DIR, IN_REPO_SOURCE)):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def public_origin(request=None):
+    """Public site origin for share links / QR: the request's own host first (so production never reuses the preview URL), else PUBLIC_BASE_URL."""
+    if request is not None:
+        h = request.headers
+        host = (h.get("x-forwarded-host") or h.get("host") or "").split(",")[0].strip()
+        if host and not host.split(":")[0] in ("localhost", "127.0.0.1", "0.0.0.0"):
+            return f"{(h.get('x-forwarded-proto') or 'https').split(',')[0].strip()}://{host}"
+    return (os.environ.get("PUBLIC_BASE_URL") or "").rstrip("/")
+
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def ist_label(iso: str):
+    if not iso:
+        return None
+    return datetime.fromisoformat(iso).astimezone(IST).strftime("%d %b %Y, %H:%M IST")
+
+
+def stable_id(*parts) -> str:
+    return str(uuid.uuid5(NS, "|".join(str(p) for p in parts)))
+
+
+def fold(text: str) -> str:
+    t = unicodedata.normalize("NFKD", text or "")
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def hash_pw(pw: str) -> str:
+    return bcrypt.hashpw(pw.encode(), bcrypt.gensalt()).decode()
+
+
+def verify_pw(pw: str, hashed: str) -> bool:
+    try:
+        return bcrypt.checkpw(pw.encode(), hashed.encode())
+    except ValueError:
+        return False
+
+
+def public_user(u: dict) -> dict:
+    return {k: u.get(k) for k in ("id", "name", "first_name", "email", "role", "branch", "active", "created_at")}
+
+
+async def create_session(user: dict) -> str:
+    jti = uuid.uuid4().hex
+    exp = datetime.now(timezone.utc) + timedelta(hours=SESSION_HOURS)
+    await db.sessions.insert_one({"jti": jti, "user_id": user["id"], "revoked": False,
+                                  "created_at": now_iso(), "expires_at": exp.isoformat()})
+    return jwt.encode({"sub": user["id"], "jti": jti, "exp": exp}, JWT_SECRET, algorithm="HS256")
+
+
+def _token(request: Request):
+    tok = request.cookies.get(COOKIE)
+    if tok:
+        return tok
+    auth = request.headers.get("authorization") or ""
+    return auth[7:] if auth.lower().startswith("bearer ") else None
+
+
+async def current_user(request: Request) -> dict:
+    tok = _token(request)
+    if not tok:
+        raise AppError(401, "Sign in to continue")
+    try:
+        claims = jwt.decode(tok, JWT_SECRET, algorithms=["HS256"])
+    except jwt.PyJWTError:
+        raise AppError(401, "Your session has ended. Sign in again")
+    sess = await db.sessions.find_one({"jti": claims.get("jti"), "revoked": False}, {"_id": 0})
+    if not sess:
+        raise AppError(401, "Your session has ended. Sign in again")
+    user = await db.users.find_one({"id": claims.get("sub"), "active": True}, {"_id": 0})
+    if not user:
+        raise AppError(401, "Your access has been revoked")
+    request.state.session_jti = claims["jti"]
+    return user
+
+
+def owner_only(message: str):
+    async def dep(user=Depends(current_user)):
+        if user["role"] != "Owner":
+            raise AppError(403, message)
+        return user
+    return dep

@@ -1,0 +1,45 @@
+{
+  "summary": "Cycle 10a (Look films, Rights page, Growth auto-resume) tested on backend and frontend. The main agent's 14 tests passed. I added test_vv_phase10a_extra.py (6 tests). Its full scan of every active look found 3 looks whose film returned 500 (L05 layout looks 449e6382b201, 437a39f09f6c, bc56e72a1106). Their revision rooms have no area_type, so lookfilm.manifest raised KeyError 'area_type'. I fixed this with r.get('area_type'). After the fix, all active looks return a film of 20–45 s with slides in order title→rooms→palette→end and no prices. I also found that test_x1003 in test_vv_phase10a_films.py ended the live meeting 4faacf461691 (Anita Kapoor). POST /families/{id}/present returns the family's existing open meeting, and the test's finally block then ends it. I fixed the test so it only ends meetings it created. UI checks passed: Play film dialog (play advances time, pause, seek), tour-film at the top of the style tour, TV pairing with tv-film shown 0.78 s after Play, pause/seek and caption mirrored on TV, closing the dialog removes the film from the TV, Download film (14 s, 3.1 MB MP4, toast), reduced-motion still slideshow with Previous/Next and 'Still slideshow · N of 10', no horizontal overflow at 360/768/1024 on the film dialog and /studio/rights. Rights as owner: summary, filters, select 3, Mark Public, dialog states 3, confirm, toast and audit list, then reverted with Make private. Database shows all 3 Private again with 6 audit rows. Consultant: no nav item, API 403. Growth dashboard Wave 1 shows 'Paused — daily AI limit; auto-resumes · next retry 13 Dec, 02:51 am'.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/looks/{pid}/film (also film/render, TV state with film)", "issue": "500 KeyError 'area_type' for looks whose package_rev rooms have no area_type (3 L05 looks). FIXED by testing agent in lookfilm.py line 82 (r.get('area_type')).", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/rights/images", "issue": "Rows are item×image, so an asset linked to several items shows several times. Public: 35 assets but 47–50 tiles (12 duplicated assets). Totals in the grid do not match rights-summary (4,042 private tiles vs 4,127 private assets). Supplied assets not linked to any item never appear on the page. Consider grouping by asset_id."},
+      {"endpoint": "GET /api/public/tv/state (tv_film)", "issue": "tv_film calls manifest(), which raises 404 if the look loses its active_rev while a film is open. That would break the whole TV state response. Wrap it in try and return film=None."},
+      {"endpoint": "growth auto_loop", "issue": "Wave 1 is scheduled to auto-resume at 02:51 UTC and will try real AI calls while the Universal Key daily limit is reached. This is expected behaviour (it re-pauses with backoff), but note it."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Rights page route guard", "issue": "A consultant opening /studio/rights directly sees the page shell (heading, filters with family list) and an empty grid instead of an owner-only message or a redirect. The API correctly returns 403.", "selector": "[data-testid=rights-page]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Film title card (style tour / dialog)", "issues": ["When the board has no hero image, the title slide leaves about 65% of the stage blank. Centre the title or use a fallback image."]},
+      {"screen": "Film panel text during cross-fade", "issues": ["When paused or seeked inside a 0.8 s cross-fade, the titles and sizes of both slides overlap and are hard to read."]},
+      {"screen": "Film dialog at 360px", "issues": ["Panel sub-text (1.6cqw) is about 5px and unreadable on phones. Set a minimum font size."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase10a_films.py", "/app/backend/tests/test_vv_phase10a_rights.py", "/app/backend/tests/test_vv_phase10a_growth.py", "/app/backend/tests/test_vv_phase10a_extra.py", "/app/test_reports/pytest/pytest_10a.xml", "/app/test_reports/pytest/pytest_10a_extra.xml", "/app/test_reports/pytest/pytest_10a_rerun.xml"],
+  "action_items": [
+    "Review the lookfilm.py area_type fix (r.get). Also check other r[...] accesses on legacy package_revs.",
+    "Make tv_film safe when the look has no active revision (return None instead of raising).",
+    "Rights: remove duplicate asset tiles (group by asset_id) so the grid totals match the summary.",
+    "Guard /studio/rights in the frontend for non-owners.",
+    "Optional design: blank title card with no hero image; overlapping text when paused mid cross-fade; tiny panel sub-text at 360px."
+  ],
+  "critical_code_review_comments": [
+    "lookfilm.manifest uses direct dict indexing (r['area_type'], p['theme'], p['style_id']) on data whose schema has changed over time. Legacy revisions crashed. Use .get with fallbacks.",
+    "test_vv_phase10a_films.py::test_x1003 ended a real live meeting because POST /families/{id}/present reuses the open meeting (fixed).",
+    "About 40 present_sessions are left open (ended_at None) from earlier test runs. Check for leaks in test cleanup.",
+    "rights.bulk with a filter ignores 'q' from the UI (the UI does not send it, so this is consistent), and the 'Mark all matching Public' action ignores the audience filter (harmless)."
+  ],
+  "updated_files": ["/app/backend/lookfilm.py", "/app/backend/tests/test_vv_phase10a_films.py", "/app/backend/tests/test_vv_phase10a_extra.py"],
+  "success_rate": {"backend": "100% after fix (20/20 tests; 1 failed before the area_type fix)", "frontend": "100% of requested flows; 1 low-priority route-guard issue"},
+  "seed_data_creation": "Started present session fecb14e51c8b for Anita Kapoor (4faacf461691 had already been ended by test_x1003) and ended it at the end. Rendered and cached the MP4 for the minimal-2 look (normal cache entry). Rights: 3 ceiling assets (60b3cea5…, 1387644a…, 1bf42e20…) were marked Public and reverted to Private, leaving 6 rights_audit rows.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with -n 0. test_vv_phase10a_extra.py::test_all_active_looks_film_in_range scans every active look (~3.5 min). To get a live InDesign meeting: POST /api/families/c2e14e50a00b/present (consultant), which returns or creates a session in the indesign chapter. TV pairing: POST /api/present/{sid}/tv returns a code; type it into the first input of [data-testid=tv-pairing]. Do not call POST /api/growth/auto-resume/tick (it can start waves).",
+  "rca of the issue": "Film 500: the package_revs for layout L05 (f89bb95d1957) have rooms without area_type. manifest() matched board images with words(r['area_type']), which raised KeyError and returned 500 for those 3 looks. It was not caught because the main agent's test samples 25 random looks. Reproduce: GET /api/looks/449e6382b201/film. Fix: r.get('area_type'). Live meeting ended: test_x1003 selects the first non-TEST project (Anita Kapoor), POST present returns her open meeting 4faacf461691, and the finally block posted /end."
+}

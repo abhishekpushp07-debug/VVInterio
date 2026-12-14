@@ -1,0 +1,55 @@
+{
+  "summary": "Phase 2 (design studio + Live Helper + throttle + dialog a11y) tested end-to-end. Backend: new pytest /app/backend/tests/test_vv_phase2_studio.py (20 tests) ran 18/20 passing after 1 fix by me. Phase 1 regression test_vv_phase1.py ran 19/19 passing after 2 of its assertions were updated, because Phase 2 studio data now legitimately changes library totals and theme filters. Frontend: Playwright at 1920 and 390 widths as designer, publisher, owner and consultant. Working: tree, theme filter, Add category prefilled with Modern, breadcrumb, similar-name list, Draft + 'Add first design', client preview leaves out Draft, placement matrix, Add design dialog context with 'Theme: Modern · Room: Living' and capture=environment, batch tray (4 files / 3 designs, duplicate flag, failed row + Retry + CSV report), fields with version going up and 'Missing: Width' flags, editor validation 'Width must be at most 3000 mm', Measured chip, 'Sample not verified', focal point updating object-position to 20% 80%, Details dialog (file name, uploader, IST time, SHA-256, where-used), Replace -> pending -> Versions compare + crop previews + approve for selected placements, publisher approves Modern (shown in Modern preview, not in Royal), designer/consultant get 403, edit category, clone, merge (old URL resolves through the alias), retire impact list, publish tree version, keyboard reorder, Live Helper drawer (cards link to /library/item/..., history kept after reload and separate per user, clear, nonsense -> exact not-found text, error message shown when the route fails), login throttle 429 in API and UI, no Radix DialogTitle/Description warnings. 3 real bugs found, 1 fixed by me.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "PATCH /api/studio/assets/{id}", "issue": "FIXED BY TESTER. New uploads store audience 'private' in lower case (media.make_asset), but set_asset checks against ['Private','Showroom','Public']. The UI sends the current audience with every change, so choosing Rights = 'Own photo' always failed with 'Choose a valid rights source and audience'. Nobody could confirm rights, so no newly uploaded studio design could be approved ('Rights must be confirmed before release'). Fix: audience = (b.audience or a.get('audience') or 'Private').capitalize() in routes_studio.py. Main agent should also store 'Private' at upload time (media.py) so stored data is consistent.", "priority": "CRITICAL"},
+      {"endpoint": "POST /api/helper/ask (helper.search)", "issue": "The acceptance query 'walnut bed' returns 'I couldn't find a matching design in the catalogue' even though 69 items match both words (e.g. beds:01). Cause: (1) tokens match as substrings, so 'bed' matches 'Bedrooms', 'bedside' and other words, about 702 items; (2) the Mongo find is limited to 600 unsorted docs before scoring, so real walnut beds are dropped (813 docs match the $or); (3) the score ignores family/category, so walnut cabinets, media walls and mandirs fill the top 8 and the model correctly answers not-found. Fix: match whole words or a word prefix (regex \\bbed), weight family_name/category_name hits, score with an $and match or a text index without the 600 pre-limit. 'boucle armchair for a reading corner' works and gives valid cards sofas:1 and chair:7.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/studio/categories/{id}/clone", "issue": "The cloned branch shows state 'Active' (with_state counts copied draft designs), not the 'Draft copy' the spec asks for. Only the single category is cloned; child categories in the branch are not copied."},
+      {"endpoint": "POST /api/studio/tree/versions/{n}/restore", "issue": "NOT EXECUTED: does db.categories.delete_many({}) and re-inserts the snapshot, so it is a bulk delete and needs a manual check. Risks: designs or categories created after the snapshot are orphaned; legacy family categories are wiped if the snapshot is old; this is not atomic."},
+      {"endpoint": "GET /api/studio/categories/similar", "issue": "'Sofa' returns a long, noisy list (Blankets & Throws, Chairs, Coffee Tables, Ottomans...) because aliases are matched by substring. It does include the sofa categories."},
+      {"endpoint": "DELETE /api/studio/categories/{cid}/fields/{fid}, POST /retire", "issue": "No 404 check: an unknown cid gives a 500 (NoneType) on field delete; retire returns ok for any id."},
+      {"endpoint": "GET /api/library/families & /api/library/items", "issue": "Studio designs, including untitled drafts, now appear in the Interior Library grid and in the 'All families' total (family 'studio'). Confirm this is intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "UploadTray", "issue": "The design count and the 'Create N designs' button count the failed-only group. 4 files with FLI-03 failed shows '3 designs' / 'Create 3 designs', but only 2 are created. The file count also includes cancelled rows.", "selector": "[data-testid=tray-design-count], [data-testid=tray-create-btn]", "priority": "LOW"},
+      {"component": "CategoryPage field editor", "issue": "The 'Only when' condition list only offers choice fields, so a field cannot depend on a switch. Existing fields cannot be edited in the UI, only removed (the backend supports PUT).", "selector": "[data-testid=field-condition-select]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Image details rights/audience", "issue": "Rights select failed in the UI (backend case bug above). Fixed by tester and verified: Own photo -> Showroom saves.", "affected_selectors": ["asset-rights-select", "asset-audience-select", "asset-error"]},
+      {"flow": "Live Helper 'walnut bed'", "issue": "Shows the not-found text instead of bed cards (search ranking bug above).", "affected_selectors": ["helper-messages"]}
+    ],
+    "design_issues": [
+      {"screen": "/design-studio tree at 390px", "issues": ["Category names wrap one word per line ('Sofas / & / Sectionals') because the chip, count and arrow buttons squeeze the name column. Stack the meta row under the name on mobile."]},
+      {"screen": "Live Helper on mobile", "issues": ["The drawer is full width (390px) and covers the current screen. This is fine on mobile; on desktop it is 420px and leaves the screen visible as the spec asks."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase2_studio.py", "/app/backend/tests/test_vv_phase1.py", "/app/test_reports/pytest/pytest_results.xml", "/app/test_reports/pytest/phase2.xml"],
+  "action_items": [
+    "Fix helper.search ranking/recall so 'walnut bed' returns walnut beds: whole-word matching, weight for family/category, no 600-doc pre-limit before scoring",
+    "Store asset audience as 'Private' (capitalised) in media.make_asset; keep the tester's normalisation in set_asset",
+    "Make a cloned category start as Draft (or add an explicit draft flag) and decide whether clone should copy child categories",
+    "Make tree restore safe: no blanket delete_many({}); handle categories/designs created after the snapshot",
+    "UploadTray: leave failed/cancelled-only groups out of the design count and the Create button label",
+    "Add 404 checks to del_field/retire; consider whether Draft studio designs should appear in the Interior Library",
+    "Mobile tree row layout: stop names wrapping word by word"
+  ],
+  "critical_code_review_comments": [
+    "routes_studio.py is exactly 700 lines; split into categories/fields, assets/designs, approvals/preview modules",
+    "restore(): delete_many({}) on categories is destructive and not atomic",
+    "approve() does not check required-before-quote fields or the 'Not approved' reasons beyond form/title/rights; readiness and approve rules can drift apart",
+    "Field condition compares str(value), so Python True gives 'True' while JS true gives 'true'; switch conditions would never match if enabled",
+    "Helper initial_messages repeats the system prompt as a system message as well as system_message; harmless but redundant",
+    "There are no DELETE endpoints for categories or designs, so test data can only be retired"
+  ],
+  "updated_files": ["/app/backend/routes_studio.py (set_asset audience case normalisation)", "/app/backend/tests/test_vv_phase2_studio.py (new)", "/app/backend/tests/test_vv_phase1.py (families total + modern filter assertions adapted to Phase 2 data)"],
+  "success_rate": {"backend": "90% (18/20 phase2 after fix; phase1 19/19)", "frontend": "~92% (all listed flows work except helper 'walnut bed' and the tray count)"},
+  "seed_data_creation": "Created TEST_ categories (TEST_Panel <run>, TEST_Dup <run> merged, TEST_UI Niche 87203 id 2155893dbe6b plus its clone 1ee7e72e3986 merged into it); all retired because there is no delete API. Several studio:* draft/TEST designs and uploaded test assets remain (no delete API). Published 3-4 extra tree versions. sofas:1 was approved for Modern and then withdrawn: status/theme are back to unreviewed/unassigned, but approved_themes is now [] instead of null. Helper conversations cleared for designer, consultant and owner. Throttle used throwaway emails test_throttle_*@nowhere.test only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with -n 0 (pytest.ini forces xdist). The phase2 tests share module STATE, so run the file in order. Studio design used in UI: studio:3627115d (approved Modern by Arjun, rights Own photo/Showroom). The helper 'walnut bed' test fails until search is fixed. Tree restore was not run (destructive).",
+  "rca of the issue": "Rights select: make_asset writes audience='private'; set_asset checks against capitalised AUDIENCES; the UI sends the existing lower-case value with every patch, so every change is rejected. Helper walnut bed: substring token match ('bed' in 'bedrooms') plus find().limit(600) before scoring drops the real beds, and scoring ignores family, so non-bed walnut items take the top 8 and the LLM correctly says not-found."
+}

@@ -1,0 +1,26 @@
+{
+ "passed": 15, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [
+  {"type": "note", "severity": "low", "detail": "Re-import commit '0 new' (wholeflat + ceiling) was not re-executed to avoid mutating seeded import state; covered indirectly via dry-run (imported==source per family) and /api/imports latest jobs."},
+  {"type": "improvement", "severity": "low", "detail": "Radix warning: DialogContent without DialogTitle (zoom/ref dialogs) - accessibility."},
+  {"type": "note", "severity": "low", "detail": "8 criteria covered by 5 backend files (19 tests) + 10 browser checks. Studio PUT test re-saves existing values unchanged; digest-mismatch uses a byte-flipped copy at /tmp/tscheck-migration-copy.html."}
+ ],
+ "checks": [
+  {"criterion": "JRN-1..8", "name": "test_tscheck_auth_people.py", "lane": "backend", "status": "passed", "evidence": "login wrong pw 401 'Email or password is incorrect'; POST /people dup 409 'This email is already in the studio'; revoke -> /auth/me 401; consultant GET /people 403; /media/{id}/card no cookie 401 with VV- ref"},
+  {"criterion": "JRN-1..8", "name": "signin-owner-welcome", "lane": "browser", "status": "passed", "evidence": "wrong pw error shown; 'Welcome, Meera' + Owner; end session returns to sign-in"},
+  {"criterion": "JRN-1..8", "name": "consultant-people-denied", "lane": "browser", "status": "passed", "evidence": "people-denied: Only the owner can manage people"},
+  {"criterion": "JRN-1..8", "name": "people-add-duplicate", "lane": "browser", "status": "passed", "evidence": "tscheck-ui person row visible; duplicate shows 'This email is already in the studio'"},
+  {"criterion": "JRN-9,10", "name": "test_tscheck_studio.py", "lane": "backend", "status": "passed", "evidence": "PUT /studio 200 persisted; empty name 4xx 'Studio name is required'"},
+  {"criterion": "JRN-9,10", "name": "studio-name-required", "lane": "browser", "status": "passed", "evidence": "error shown; after reload name unchanged"},
+  {"criterion": "JRN-11..17", "name": "test_tscheck_migration.py", "lane": "backend", "status": "passed", "evidence": "dry-run 46/1536/3605 matches_manifest; changed copy 409 'Source file does not match the manifest'; sofas:1 unreviewed/unassigned/private; checklist 14/50; ceiling family present"},
+  {"criterion": "JRN-11..17", "name": "import-dry-run-report", "lane": "browser", "status": "passed", "evidence": "UI totals 46 / 1,536 / 3,605; reconciliation-report visible; mismatch error shown"},
+  {"criterion": "JRN-18..29", "name": "test_tscheck_library_free.py", "lane": "backend", "status": "passed", "evidence": "family counts sum; q=bouclé finds sofas:1; modern empty; 96 refs R001-R096; 42 swatches T001 White Oak Veneer; 16 models File not supplied; idea saved; 60 boards M01 #FAF6EC; 18 guides EXT001-004"},
+  {"criterion": "JRN-18..23", "name": "library-browse-search-detail", "lane": "browser", "status": "passed", "evidence": "sofas 12 cards <4s; no stretched imgs at 390/768/1024/1440; bouclé search; Modern empty + Clear filters; Drawing Room filter; detail 2 views + zoom Close"},
+  {"criterion": "JRN-24..29", "name": "starter-refs-ideas-swatches", "lane": "browser", "status": "passed", "evidence": "96 of 96; CC0 chip; R007 Illustrative/Inspiration; save disabled empty, idea persisted in My ideas; 42 swatches; 16 models"},
+  {"criterion": "JRN-30,31", "name": "boards-guides", "lane": "browser", "status": "passed", "evidence": "60 boards; M01 base FAF6EC; collection filter narrows; 18 guide questions; guide 0 EXT004"},
+  {"criterion": "JRN-32..37", "name": "test_tscheck_ledger.py", "lane": "backend", "status": "passed", "evidence": "32 phases/800 pockets; Verified w/o note 400; Blocked w/o reason 400 'Add the reason and missing input'; consultant PATCH 403; openapi 200"},
+  {"criterion": "JRN-32..35", "name": "ledger-validation", "lane": "browser", "status": "passed", "evidence": "'Evidence is required to verify a pocket' and 'Add the reason and missing input' shown; 32 phases"},
+  {"criterion": "JRN-36,37", "name": "phone-layout-390", "lane": "browser", "status": "passed", "evidence": "via preview URL at 390px: scrollWidth<=390, controls >=44px, segmented + search visible"}
+ ]
+}

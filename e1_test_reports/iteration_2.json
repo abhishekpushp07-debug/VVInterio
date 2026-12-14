@@ -1,0 +1,39 @@
+{
+  "iteration": 2,
+  "phase": "2",
+  "passed": 15,
+  "failed": 0,
+  "criteria_count": 8,
+  "bugs": [],
+  "improvements": [
+    {"severity": "low", "area": "JRN-80 accessible dialog titles", "evidence": "Radix console warning 'DialogContent requires a DialogTitle' when opening a reference on /starter: pages/Starter.jsx line 67 renders <DialogTitle> only after the reference data loads (inside {r && ...}), so the dialog has no title while it loads. Fix: always render a DialogTitle, e.g. a 'Loading reference' title or a VisuallyHidden one. Every other dialog checked (Image details, Photo versions, CategoryForm) has a title. The Live Helper is an <aside role=complementary aria-label='Live Helper'>, not a dialog."}
+  ],
+  "notes": [
+    "Phase-1 backend test test_modern_empty asserted that no item at all was approved for Modern. Phase 2 lets studio designs be approved for themes, so the assertion was out of date (a test artifact, not an app bug). It now checks only legacy items.",
+    "Tree-version restore was not run end to end. Restoring v1 retires every category created after v1, including other users' and real data, which breaks fixture discipline. Only the versions list was verified (GET /studio/tree/versions 200). A human should verify restore on a disposable database.",
+    "Batch upload of 12 files -> 4 designs x 3 views, and retrying only the failed file, were verified only at API level: one upload per file, the duplicate flag, rejection of an unreadable file, and image details. The multi-file tray UI was not driven.",
+    "In design-editor-validation-rights-details, the first runs failed because my script filled the Width field before the editor finished loading, so the load reset the value. Waiting for the loaded title fixed it. Diagnostic only, not an app bug.",
+    "All browser checks ran through the public preview URL (ingress path)."
+  ],
+  "action_items": [
+    {"type": "human_verification", "severity": "low", "item": "Tree version restore (JRN-52) and the batch-upload tray UI with 12 files and a failed-row retry (JRN-55..57): exercise on non-production data."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-38..43 categories/placements/home-office/matrix", "name": "test_tscheck_categories.py", "lane": "backend", "status": "passed", "evidence": "POST /studio/categories draft state=Draft design_count=0; similar name -> 409 'similar'; parents breadcrumb; client/preview: draft excluded, Office-only absent in Home, per-theme label 'tscheck-cat-*-M'; room Living excluded; consultant create -> 403"},
+    {"criterion": "JRN-38..43 categories/placements/home-office/matrix", "name": "studio-category-draft-matrix-field", "lane": "browser", "status": "passed", "evidence": "Tree (Modern) shows per-theme label, Draft chip, '0 designs', 'Add first design'; category page breadcrumb shows parent; matrix modern-living=empty, modern-kitchen=hidden, royal-living=hidden; Width field added with 'Required before firm quote'"},
+    {"criterion": "JRN-44..52 fields/supply/order/clone/merge/retire/versions", "name": "test_tscheck_fields_tree.py", "lane": "backend", "status": "passed", "evidence": "PATCH field_values Width=-50 -> 400 'Width must be at least 1 mm'; conditional Channel depth dropped when Profile=Flat, kept for Channel; missing_required lists Width; Fixed supply replace -> 400; order persisted; clone Draft keeps rights Licensed/Showroom; merged id resolves (resolved_from); impact lists children; versions list 200"},
+    {"criterion": "JRN-53..59 add design + uploads", "name": "test_tscheck_uploads.py", "lane": "backend", "status": "passed", "evidence": "portrait 30x60 kept height>width; second identical upload duplicate_message 'Same file already in library'; bad file -> 400 'not a readable'; untitled design status=draft and not in /library/items; asset details filename/uploader/sha256/uploaded_label"},
+    {"criterion": "JRN-60..67 rights/variants/replace/restore/hide", "name": "test_tscheck_rights_replace.py", "lane": "backend", "status": "passed", "evidence": "Unknown rights + Public -> 400 'Rights must be confirmed before release'; where_used lists both designs; sample verified=false; replacement approved for Modern only (Modern preview new asset, Royal old); restore-version both ways 200; hidden_public removes from preview, staff GET 200"},
+    {"criterion": "JRN-53..67 editor UI", "name": "design-editor-validation-rights-details", "lane": "browser", "status": "passed", "evidence": "Editor save Width -50 -> PATCH 400 and design-error 'Width must be at least 1 mm'; Image details dialog (accessible name) shows filename, uploader Meera, SHA-256; audience Public with Unknown rights -> 'Rights must be confirmed before release'"},
+    {"criterion": "JRN-68..73 theme approval", "name": "test_tscheck_approval.py", "lane": "backend", "status": "passed", "evidence": "publisher approve without form -> 400 'Add a form description first'; readiness reasons list it; designer approve -> 403; publisher Modern -> ['modern'], appears in Modern preview only; Royal independently -> ['modern','royal']; sofas:1 readiness 200"},
+    {"criterion": "JRN-68..73 theme approval", "name": "publisher-theme-approval-preview", "lane": "browser", "status": "passed", "evidence": "Publisher: readiness-modern lists 'Add a form description first'; approve -> approve-error same copy; after form, Approve for Modern -> Withdraw shown, Royal still approvable; Client preview Modern shows category label, Royal tab does not"},
+    {"criterion": "JRN-74..78 Live Helper", "name": "test_tscheck_helper.py", "lane": "backend", "status": "passed", "evidence": "nonsense -> done.text 'I couldn't find a matching design in the catalogue'; simulate_failure -> error 'Live Helper is unavailable right now — try again'; history persists via GET /helper/messages; false-ceiling request returns cards whose keys GET /library/items/{key} 200"},
+    {"criterion": "JRN-74..78 Live Helper", "name": "live-helper-cards-history", "lane": "browser", "status": "passed", "evidence": "Front desk opens Live Helper (complementary 'Live Helper'); real answer with helper-card; card key resolves 200; after close/reopen card still shown; card click navigates to /library/item/"},
+    {"criterion": "JRN-79,80 hardening", "name": "test_tscheck_hardening.py", "lane": "backend", "status": "passed", "evidence": "fresh tscheck-lock-* account: 5x 401 then POST /auth/login 429 'Too many attempts — try again in 15 minutes'"},
+    {"criterion": "JRN-79,80 hardening", "name": "signin-lockout-fresh-account", "lane": "browser", "status": "passed", "evidence": "UI sign-in with fresh tscheck account: 5x 'Email or password is incorrect' then signin-error 'Too many attempts — try again in 15 minutes'"},
+    {"criterion": "Regression Phase 1 smoke", "name": "phase1-backend-suite (auth_people, ledger, library_free, migration, studio)", "lane": "backend", "status": "passed", "evidence": "30 passed in 12.7s (whole e1_tests suite incl. updated test_modern_empty)"},
+    {"criterion": "Regression Phase 1 smoke", "name": "signin-owner-welcome + library-browse-search-detail", "lane": "browser", "status": "passed", "evidence": "Reran persisted: owner sign-in welcome/role, people nav, end session; library browse/search/detail/zoom pass"},
+    {"criterion": "Regression Phase 1 smoke", "name": "starter-refs-ideas-swatches + ledger-validation", "lane": "browser", "status": "passed", "evidence": "Reran persisted: 96 refs, idea saved, 42 swatches, 16 models; ledger validation rejection shown"}
+  ]
+}

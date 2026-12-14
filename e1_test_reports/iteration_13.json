@@ -1,0 +1,33 @@
+{
+  "iteration": 13,
+  "phase": "10",
+  "passed": 9,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "title": "Website enquiry society + flat are saved but never shown to staff",
+      "criterion": "Enquiry + abuse controls (JRN-343)",
+      "evidence": "POST /api/public/enquiry {name, phone 9876543210, society 'Green Meadows', flat 'C-1102'} -> 200 'Thank you — we'll call you within 1 working day', source='website'. GET /api/enquiries/{id} (owner) -> 200 {id,name,phone,city,status,estimate_ref,estimate_id,source:'website',note,created_label}: there are no society or flat keys. GET /api/enquiries (inbox) has none either. public_site.py stores doc.society/doc.flat, but routes_calc.enq_row() leaves them out. Failed the same way on rerun.",
+      "suggested_fix": "Add society, flat (and visit_type) to enq_row() and show them in the staff enquiry inbox/detail UI."
+    }
+  ],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Film title card flat_type reads '3 BHK · Type 3C', but the public flat page says '3 BHK Type C'. The wording is slightly different; this is not counted as a bug."},
+    {"type": "note", "severity": "low", "detail": "TV mirroring was checked for the film opening on play, room captions and a seek to the end card (end logo on the TV in 1.5 s or less). Pause has no visible control on the TV, so it was only checked on the tablet."},
+    {"type": "info", "detail": "Seeded state was restored after testing: Green Meadows Show on website = false, public_prices = false, supplied_public = 0, original headline back. The test-only look films and revision came from the new tscheck-p10film-* projects, and the films added were archived."}
+  ],
+  "checks": [
+    {"criterion": "Look films in Present + TV (JRN-330, 331, 335)", "name": "p10-present-film-tv", "lane": "browser", "status": "passed", "evidence": "768px tablet. InDesign 'Play film' on minimal-1: duration 20–45 s; caption count never above 1; room size caption shown; TV showed tv-film after Play and film-end-logo within 1.5 s of a seek to 28 s; no ₹. In a reducedMotion context the still slideshow showed '1 of N' -> Next -> '2 of N', with no play button."},
+    {"criterion": "Film download + revision cache + studio film (JRN-332, 333, 334)", "name": "test_tscheck_p10_public.py::test_film_manifest_mp4_cache_revision_studio", "lane": "backend", "status": "passed", "evidence": "On a test-only look: manifest goes title..room..palette..end; GET /looks/{pid}/film/mp4 200 video/mp4, about 2.6 MB; a second download had the same sha256; after a draft edit and publisher activation, mp4 status was not ready and the new render had a different sha256; PATCH studio-film -> manifest.studio_film is set."},
+    {"criterion": "Rights page (JRN-341)", "name": "test_tscheck_p10_public.py::test_rights_bulk_confirm_audit_restore", "lane": "backend", "status": "passed", "evidence": "Consultant GET /rights/images 403. Preview would_change=3; confirm_count=2 -> 409; confirm 3 -> changed=3, 3 audit rows in the batch; /public/img 404 -> 200 -> 404 after restore; supplied_public=0."},
+    {"criterion": "Rights page + content blocks (JRN-341, 350)", "name": "p10-owner-rights-website-admin", "lane": "browser", "status": "passed", "evidence": "Owner /studio/rights: selected 2 private images -> Mark Public; dialog '2 supplied catalogue images will become Public'; counter 0->2; audit shown; made private again -> 0. /studio/website: headline edit + Save -> /api/public/site headline updated, then restored; page-views panel visible."},
+    {"criterion": "Public Home + Find my flat + not found (JRN-336, 337, 338)", "name": "p10-public-home-find-flat", "lane": "browser", "status": "passed", "evidence": "Signed out '/': logo, headline, Find my flat, Get my estimate; no WhatsApp; no app cookies. C-9999 -> 'We couldn't find that flat' + 1–3 nearest; C-1102 -> '3 BHK Type C', 1450 sq ft, room sizes, Minimal/Modern/Luxe, no prices; public film dialog opens."},
+    {"criterion": "Find my flat + not found + prices (JRN-337, 338, 339)", "name": "test_tscheck_p10_public.py::test_find_flat_not_found_prices", "lane": "backend", "status": "passed", "evidence": "/public/societies lists green-meadows only when shown; aranya-heights 404; flat-lookup 9999 404 with 3 nearest; public_prices on -> 'from ₹… · GST extra', off by default."},
+    {"criterion": "Public privacy (JRN-340)", "name": "test_tscheck_p10_public.py::test_public_privacy_crawl", "lane": "backend", "status": "passed", "evidence": "No family/supplier/cost/sku/selection/draft keys in /public/site, societies, society page, flat page or public film; no /api/media URLs; every referenced public img id returns 200 (Public-eligible)."},
+    {"criterion": "Enquiry + abuse controls (JRN-342, 343, 344)", "name": "test_tscheck_p10_public.py::test_enquiry_validation_inbox_honeypot_ratelimit", "lane": "backend", "status": "failed", "evidence": "12345 -> 400 'Enter a 10-digit mobile number' OK; valid -> 200 thank-you, source 'website' OK; honeypot -> 200 with no id OK; 429 within the window OK. GET /api/enquiries/{id} has no society/flat -> AssertionError (failed again on rerun)."},
+    {"criterion": "Hindi, WhatsApp, enquiry UI, routing, 404, health, 360 px (JRN-342, 343, 345, 346, 349, 351)", "name": "p10-public-phone-hindi-enquiry-routing", "lane": "browser", "status": "passed", "evidence": "Via preview ingress URL at 360px: flat page and 404 have no horizontal overflow; enquiry 12345 -> error, valid -> success text; हिन्दी toggle shows Devanagari labels; /no-such-page -> page-404; /health 'All systems normal · API up · DB up'; signed-out /studio/home -> /signin."},
+    {"criterion": "SEO, WhatsApp, content blocks, counts (JRN-346, 347, 348, 350)", "name": "test_tscheck_p10_public.py::test_seo_content_counts_health", "lane": "backend", "status": "passed", "evidence": "sitemap.xml has urlset; robots disallows /studio and has Sitemap; /public/og has og:title and og:image; health 200; brand.whatsapp null; owner PUT content -> public headline updated (consultant 403), restored; pageview 200 with no Set-Cookie; /site/pageviews owner 200, consultant 403."}
+  ]
+}

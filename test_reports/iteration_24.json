@@ -1,0 +1,46 @@
+{
+  "summary": "Cycle 10b public website + Step 0 fixes. Backend: E1's test_vv_phase10b_public.py 10/10 passed (serial); my new tests/test_vv_c10b_step0_and_hygiene.py 10/10 passed (rights summary supplied_public=0, 35 rights_audit rows for batch c10b-cleanup, an old ready MP4 (renderer None) was marked outdated and re-rendered with renderer==2, public JSON has no family names or /api/media/ URLs, private asset /api/public/img → 404, bad variant → 404, owner-only endpoints locked). UI (Playwright): Step 0a caption stagger confirmed in the public film dialog. Seek sampling at +0.05..+0.75 s into a cross-fade showed the old caption fading 1→0.5→0.25 and then the new one 0.16→0.38→0.66, never both at once. Sampling every rAF frame for 14 s of playback found 0 frames with both captions visible. Signed-out: home headline, Find my flat → flat page (type/carpet/rooms/3 levels × 5 looks), form not-found with nearest 1604/1603/1602, direct not-found page with nearest buttons, enquiry phone validation and success messages, enquiry saved (source website, society/flat, outbox row 'Not sent (outbox only)'), EN/हिन्दी toggle (headline + nav, html lang=hi, kept after reload), 404 page, /health, /library and /families → /signin, /films → public Films page, all static pages have titles. Owner: '/' shows the site-go-to-studio pill → /studio/home; nav-home → /studio/home; /library, /families, /studio, /studio/growth, /films staff pages still work. /studio/website: headline en/hi edit and save show on the public site (restored afterwards); the public prices toggle shows 'from ₹… · GST extra' (restored off); the project toggle hides the society from /api/public/societies (re-enabled); page views listed. Consultant sees website-owner-only and no Masters toggle. /studio/rights shows 0 Public supplied. No horizontal overflow at 360/768/1024 on /, /homes, the society page, the flat page, /visit or 404, and the mobile nav works. One HIGH bug: public prices are 100× too high (paise shown as rupees).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/public/flats/{sl}/{tower}/{number} and /api/public/societies/{sl} (public_site.py looks_for line ~147)", "issue": "price_from uses st['price']['low'] as rupees, but the value is in paise. The staff UI (Looks.jsx) divides low by 1e7 to get lakh. So the public site shows 'from ₹89,600,000 · GST extra' (₹8.96 crore) for a look the staff side prices at about ₹8.96 lakh. Fix: divide by 100 and preferably use Indian grouping, e.g. ₹8,96,000 or '₹8.96 lakh'. E1's test x1013 only checks the format, so it did not catch this.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "public_site.client_ip / limit()", "issue": "The rate limit reads the first X-Forwarded-For entry, which the client controls. 11 lookups with XFF 10.77.0.1 → the 11th got 429, but changing the XFF value got 200 again, so anyone can bypass the 10/min limit on enquiry and flat lookup. Use the ingress-appended (last trusted) hop instead."},
+      {"endpoint": "GET /api/public/flats/{sl}/{tower}/{number}", "issue": "Not rate-limited, unlike /public/flat-lookup, so flats can be enumerated through it (12/12 requests returned 200)."},
+      {"endpoint": "GET /api/public/looks/{pid}/film", "issue": "When a slide's image is private it is swapped for the style's editorial images in round-robin order, so a caption can sit on the wrong room's image (seen: a 'Living' caption over a bedroom image). This is a content-accuracy problem; prefer a matching room kind or no image."},
+      {"endpoint": "POST /api/public/enquiry", "issue": "The flat is stored as 'CHAMPA 1102' (tower name uppercased) from the prefilled form. Cosmetic: the tower code is C, so 'C-1102' would read better."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FindFlat form", "issue": "Submitting with an empty society, tower or number shows the error text 'Choose…' (t('choose')), which is the dropdown placeholder, not a helpful message (e.g. 'Choose your society, tower and enter a flat number').", "selector": "[data-testid='find-error']", "priority": "LOW"},
+      {"component": "404 page title", "issue": "The document title for /no-such-page is 'VV Interio · VV Interio' (duplicated), while /homes/no-such-society correctly shows 'Page not found · VV Interio'.", "selector": "[data-testid='page-404']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Flat page public prices", "issue": "Prices shown 100× too high (see backend critical).", "affected_selectors": ["[data-testid^='look-price-']"]}
+    ],
+    "design_issues": [
+      {"screen": "Public header on 404 / not-found pages", "issues": ["The 'Homes' nav item stays highlighted as active on /no-such-page."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase10b_public.py", "/app/backend/tests/test_vv_c10b_step0_and_hygiene.py", "/app/test_reports/pytest/c10b_step0.xml"],
+  "action_items": [
+    "HIGH: public_site.looks_for: convert price low from paise to rupees (÷100) and format in Indian style; add a test comparing it with the staff price",
+    "Make client_ip trust the ingress hop (last XFF entry or X-Real-IP), not the client-supplied first entry",
+    "Rate-limit /api/public/flats/* like flat-lookup",
+    "FindFlat: replace the 'Choose…' validation text with a real message",
+    "Fix the duplicated 404 document title and the active 'Homes' nav on the 404 page",
+    "Optional: public film fallback images should match the room kind"
+  ],
+  "critical_code_review_comments": [
+    "FilmStage stagger maths is correct: the old caption's effective visibility is (1-2a)/(1-a)·(1-a) = 1-2a and the new caption is 0 until a=0.5. lookfilm.render_sync uses the same split (old caption a<0.5, new caption a≥0.5).",
+    "film_status marks outdated any ready film with renderer != 2 on every GET or POST. This is correct, but it runs an update_many on every manifest read (minor cost).",
+    "eligible_ids() is cached in-process for 60 s. After the Rights page changes an image to Private, /api/public/img can keep serving it for up to 60 s unless invalidate() is called from the rights routes. Check that rights.py calls invalidate()."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_c10b_step0_and_hygiene.py"],
+  "success_rate": {"backend": "95% (20/20 tests pass; 1 HIGH price-unit bug found by manual check)", "frontend": "93%"},
+  "seed_data_creation": "Created 1 enquiry 'TEST_UI Enquiry' plus its outbox row; both deleted by id. Temporarily changed headline, public_prices and the Green Meadows toggle; all restored. Green Meadows and Aranya Heights were ALREADY show_on_website=true when testing began; per the brief they are now set to false via the owner PATCH. The old renderer-1 MP4 for one package was re-rendered (renderer 2), which was expected by the brief.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Societies are now show_on_website=false; set them true before public UI tests. The public film dialog is reached from /homes/green-meadows/c/1102 → look-film-<style_id>. Use public-film-seek with integer-formatted values (Playwright fill('7.0') fails, use '7'). The direct not-found flat page testid is flat-page-not-found (the in-form one is flat-not-found). Present session fe060efd5da0 has ended and redirects to the family page, so the staff film was not re-checked separately (same FilmStage component)."
+}

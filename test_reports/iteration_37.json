@@ -1,0 +1,42 @@
+{
+  "summary": "Tested the ID2 design catalogue end to end through the public preview URL. Backend: the existing test_vv_id2_designs.py passes 9/9 run serially. A new public-URL file, test_id2_designs_public_api.py, passes 8/8 and covers: the designs list for owner, designer and consultant (72 designs, 24 Live per level); the ?level=royal filter; ?level=garden giving 400; no token giving 401; coverage (24/24 live_with_6, shared_heroes [], max_uses<=3, over_3=0); the MIN-06 page (label, named palette, materials, mood, signature, credited pictures, poster.board MIN-06, 12 prices in paise with low<=high, no tscheck societies); MIN-99 giving 404; the flat view showing only Live designs labelled 'Minimal NN'; and indicative-price for a MOD-14 look. 63 of 72 designs have a poster render. Frontend checked in the browser: the /studio/designs tabs each show '24 Live' and 24 cards; each card has its number badge, hero image, a 6-picture strip whose viewer caption reads 'Minimal 06 · Chalk Linen', a status chip and 5 swatches; all 168 grid images load with none broken. /studio/designs/LUX-01 shows every requested section (prices like ₹31.5–40.9 L, 10 room rows, credits, viewer caption 'Luxe 01 · Champagne Mist · Kitchen', back link). /studio/designs/MIN-99 shows 'No such design'. /indesign shows 72 style-number codes such as 'MIN-06 · LIVE'. The Design catalogue nav item shows for designer and consultant. No horizontal overflow at 360, 768 or 1024, and the light theme is used. One bug found and fixed: the Present InDesign chapter did not show the design numbers.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/families/{fid}/indesign (selection.indesign_view)", "issue": "FIXED by testing agent: the style rows left out 'label' and 'code', so the Present InDesign chapter cards never showed 'Minimal 06' (no style-number-<style_id> element appeared). Added label/code to the row in selection.py; the chapter now shows MINIMAL 01..24. This also changes the public view and compare, which use the same row builder."},
+      {"endpoint": "GET /api/designs/{code} prices", "issue": "The 12-price cap fills in package order, so LUX-01 shows 12 flat types all from Aranya Heights. MIN-06 shows 3 societies. Consider spreading the 12 across societies or flat types."},
+      {"endpoint": "GET /api/designs/{code} poster", "issue": "9 of 72 designs have no poster render yet (the UI shows 'Not rendered yet'). For the original designs, poster.board is the editorial code, so the UI label reads 'MB-E13', which mixes the MB- prefix with an E- code."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "InDesign.jsx header chip", "issue": "Hard-coded denominator: it shows '1440/300 recipes ready'. It should be 72 designs × 20 areas = 1440 (or come from the API).", "selector": "[data-testid='recipes-ready']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Present > InDesign compare / room covers", "issue": "Viewer captions in Compare (`${s.name} · ${name}`) and on tour covers (r.name) leave out the design number. Card headers now show it.", "affected_selectors": ["[data-testid='compare-view']"]}
+    ],
+    "design_issues": [
+      {"screen": "/studio/designs, /studio/designs/:code (desktop)", "issues": ["The floating 'Live Helper' button sits over the status chip of the bottom-right card and the right edge of the last price row."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_id2_designs_public_api.py", "/app/backend/tests/test_vv_id2_designs.py", "/app/test_reports/pytest/pytest_id2_public.xml"],
+  "action_items": [
+    "Review the label/code fix in selection.py indesign_view (testing agent edit) and keep it",
+    "Replace the hard-coded '/300' in InDesign.jsx recipes-ready chip with the real total (1440)",
+    "Optionally add the design number to Present compare and tour viewer captions",
+    "Optionally spread the design-page price list across societies; render the 9 missing posters when allowed; tidy the 'MB-E13' label for original designs",
+    "Nudge the Live Helper FAB so it does not cover card chips"
+  ],
+  "critical_code_review_comments": [
+    "designs.design_page runs 3 queries plus a look_price call for each package, up to 200 packages; it takes about 0.2s now but is N+1",
+    "list_designs runs 6 count_documents calls on every request; one aggregation would do",
+    "selection.indesign_view built its row by hand and dropped the new label field; other views (looks.style_columns, selreview, chosen) do include it, so check for other hand-built row dicts"
+  ],
+  "updated_files": ["/app/backend/selection.py", "/app/backend/tests/test_id2_designs_public_api.py"],
+  "success_rate": {"backend": "100% (17/17 after fix)", "frontend": "95% (one hard-coded count chip; chapter labels fixed)"},
+  "seed_data_creation": "No seed data. To test Present, 2 present sessions were started and ended through the API on test-residue family cd6f491ef67e ('tscheck-p5tv-97c3a5f6')",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run tests serially (-n 0). The Present InDesign chapter can be reached by POST /api/families/cd6f491ef67e/present, then PATCH /api/present/{sid} {chapter:'indesign'}, then /present/{sid}; end it afterwards with POST /api/present/{sid}/end. The test_vv_phase6.py regression still passes 7/7 after the selection.py edit. Not covered here: the TV tv-design-number element (needs a chosen style plus TV pairing), the selection PDF, and look-film captions.",
+  "rca of the issue": "Present InDesign chapter numbers were missing because selection.indesign_view builds an explicit row dict from looks.style_columns output and did not copy the new 'label' field. The chapter renders style-number-<id> only when s.label is set. Fix: add 'label': st.get('label'), 'code': st.get('code') to the row."
+}

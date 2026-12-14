@@ -1,0 +1,47 @@
+{
+  "summary": "Cycle 8B tested end to end (backend + UI). Backend: 11 new tests in test_vv_phase8b_iter17.py plus regression of 8B/8A/8A-iter16/7-iter15. 40/40 pass, run serially. BUG a is fixed: the brand doc is absent, the Brand page shows empty address/phone/email/GSTIN/signatory, the Selection PDF prints exactly 'For VV Interio' with no GSTIN or contact line. BUG b is partly fixed: logo SVGs are vector (2 polygons, no <image>/<script>), but the wordmark is clipped on screen (see issues). Editorial admin works: 240/240 generated and approved, level filter, E07 Luxe collage, approve/reject, Approve all, Print card. Reject, re-approve and consultant 403 work. Forced failure shows 'Pending generation' + Retry and the rest of the board renders; state was restored in Mongo. In the Mood boards chapter the Editorial filter shows 24 boards with hero thumbnails, the Luxury New Deco collage has every section, and the print card opens a PDF. Assigning to the whole flat and to a room, mood words, history and undo all work. Style links: 15 unique boards with anchors kept, shown on /indesign. Classic gallery is unchanged. No horizontal overflow at 360/768/1024. FOUND AND FIXED a CRITICAL bug: every editorial image on the TV was broken (404).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/public/tv/media/{asset_id}/{variant} (families.py tv_state builder)", "issue": "FIXED BY TESTER. For the moodboards/review chapters the builder returned early (`return out`) before the asset allowlist walk, so tv_links.assets never held editorial image ids. All 10 collage images on the TV returned 404 'Image not found' (naturalWidth 0). Fix: removed the early return and changed the next `if` to `elif` so the walk runs for every chapter. Verified in the UI (10/10 TV images load) and by test_tv_editorial_media_served.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/editorial/{code}/images/{slot}/retry", "issue": "Real generation runs inside the request (up to 300 s; the UI timeout is 300000 ms). Ingress or proxy timeouts (~60-100 s) may cut the request even though the server finishes. Consider a background task plus polling. Not exercised: it would be a paid generation."},
+      {"endpoint": "POST /api/editorial/generate", "issue": "The 'All generated' button stays enabled when nothing is pending. A click creates an empty running job record. Disable it when pending+failed == 0."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Interim logo SVG wordmark (brand_assets/logo_light.svg, logo_dark.svg)", "issue": "The wordmark is clipped to 'VV INTERI' (the final O is cut off) on the Brand page previews and the TV pairing logo. Cause: SVGs loaded through <img> cannot use page webfonts, so the fallback serif (Georgia/DejaVu) plus letter-spacing=14 runs past the viewBox right edge (~732). Fix: convert the text to paths in make_monogram.py, or add textLength + lengthAdjust='spacingAndGlyphs', or widen the viewBox.", "selector": "[data-testid=tv-brand-logo], Brand page logo previews", "priority": "HIGH"},
+      {"component": "Monogram", "issue": "Two Vs (one solid, one outlined) read as VV, but the serif bars and arm tips (solid V at x=13-43, outlined V at x=180-200, y≈45) sit outside the ring (the ring's x-span at y=45 is ~28-185). Strokes cross the circle, so the mark is not fully 'inside the circle'.", "selector": "logo_*.svg / monogram_*.svg", "priority": "MEDIUM"},
+      {"component": "Collage Minimal layout title at 360px", "issue": "Long uppercase titles (e.g. 'SCANDINAVIAN') are clipped by overflow-hidden at 360px. text-4xl with tracking-[0.12em] is too wide. Use a smaller mobile size or break-words.", "selector": "[data-testid=collage-minimal] h2", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Collage Luxe – Materials & finishes", "issues": ["Materials 4-6 are drawn as flat palette colour blocks that do not match the material ('Nero marquina' is beige, 'White marble inlay' is maroon)", "The third block uses dark text #1F1A1C on dark oxblood/taupe (i%2 logic), so 'Brass jaali' and 'Mirror inlay' have low contrast. Choose the text colour by luminance."]},
+      {"screen": "Board detail (editorial) – Swatches", "issues": ["Maroon & Gold Heritage shows grey plaster and oak veneer swatches unrelated to its maroon/gold palette"]},
+      {"screen": "Print board card PDF", "issues": ["The decor accents list ('Art books') nearly touches the bottom product image row. Longer lists may overlap the images."]},
+      {"screen": "Editorial admin list cards", "issues": ["'n/10 approved' counts visible ready images. It is accurate in practice but reads ambiguously next to failed and rejected images."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase8b_iter17.py", "/app/backend/tests/iter17_force.py", "/app/test_reports/pytest/iter17.xml"],
+  "action_items": [
+    "Fix the clipped 'VV INTERIO' wordmark in the interim logo SVGs (convert the text to paths, or use textLength/lengthAdjust) and regenerate the logo files",
+    "Keep the monogram serifs and arm tips inside the ring (scale the V group down or move the ring out)",
+    "Review the tester's fix in backend/families.py (TV asset allowlist now also covers the moodboards/review chapters)",
+    "Pick Luxe material-block text colour by luminance; consider not mapping material names onto unrelated palette colours",
+    "Fix the Minimal collage title clipping at 360px",
+    "Optional: move single-image retry to a background task; disable Generate when nothing is pending"
+  ],
+  "critical_code_review_comments": [
+    "families.py tv state: early return for moodboards/review skipped the asset allowlist (fixed)",
+    "editorial.retry awaits the full generation inside the request, risking a proxy timeout",
+    "make_monogram.py emits <text> with a webfont family. SVGs inside <img> or the PDF cannot rely on that font, so outline the text",
+    "Collage.jsx Luxe material blocks use a hardcoded colour alternation (i % 2) for text, so contrast is not guaranteed"
+  ],
+  "updated_files": ["/app/backend/families.py", "/app/backend/tests/test_vv_phase8b_iter17.py", "/app/backend/tests/iter17_force.py"],
+  "success_rate": {"backend": "100% (40/40 after the TV media fix)", "frontend": "~90% (TV collage images broken before the fix; logo wordmark clipping open)"},
+  "seed_data_creation": "None kept. TEST fixtures (TEST P8B Sig/Assign/TV, TEST P7 UI15) and their present sessions/TV links were deleted. The brand doc is still absent. All 240 editorial images remain ready+approved (E07 light1 and Industrial furn2 were restored from saved entries, Japandi room2 approval restored). No real image generation was triggered.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && pytest tests/test_vv_phase8b_iter17.py tests/test_vv_phase8b.py -n 0. To show a forced failure in the UI: python tests/iter17_force.py fail E07 light1, then 'restore E07 light1' (it saves and restores the images.$ entry). NEVER click collage-retry or editorial-generate-btn: both trigger paid generation. TV: Present → show-on-tv-btn → tv-code → /tv type the code into the tv-code-input inputs. The editorial filter is board-editorial-filter. The summary row for the master bedroom is board-room-MBR01. Retest: wordmark clipping on /tv (tv-brand-logo) and the Brand page."
+}

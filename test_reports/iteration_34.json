@@ -1,0 +1,43 @@
+{
+  "summary": "ID1 Picture foundation — FRONTEND ONLY testing via Playwright on preview URL. Designer curation queue (utility x Rajasthani Royal test cell only): 40 cards render with stored /api/media images, curation-total, curation-keys legend. Keyboard: ArrowRight/Down/Left/Up focus movement (5-col grid, Down jumps +5) OK; 'a' approve (40->39) OK; 'r' reject OK; 'u' undo restores (back to 40) OK; 'c'/'s' pickers open, Esc cancels, Enter applies; Space selects (ring-4 pink) and shows bulk bar; bulk-approve/bulk-reject (40->38, undo -> 40), bulk-room/bulk-style change labels and persist; Enter + focus-view open viewer (viewer-image, viewer-credit with correct 3/40 index). Credits verified: Unsplash 'Photo by Claus Grünstäudl on Unsplash' with utm_source=vv_interio&utm_medium=referral on both links; Pixabay author/site/licence links; Openverse CC0 + licence link; Wikimedia CC BY-SA 2.0 'via Wikimedia Commons'. focus-approve/focus-reject work; curation-session counts. Filters status/room/style/source/sort update the URL query and list; Rejected shows pic-card-N-reason. Coverage (designer+owner): stat-classified 2,170–2,199 (>=2000), 5 provider cards (Pexels Dormant), reject-reason chips, 343 cells; cell-utility-rajasthani links to filtered queue; batch controls present (batch-run NOT pressed). Upload: submit disabled until files + consent; photo kind shows 2 client-consent options, render shows 'VV render — own work'; uploaded a 1800x1200 TEST_ JPEG to utility/rajasthani -> 200, toast '1 uploaded — ranked first', renders via /api/media after reload (VV own chip); then rejected it in the test cell (uploads are auto-Approved). Owner: preapproval-switch OFF, ai-lane 'Off', '0' paid calls; ai-lane ON -> 'On (stub — no calls)', back OFF, persisted after reload. Vault: add link -> 'Private reference' item; Pinterest pin rendered via official widget (embed_pin spans) with NO import button and vault-pin-note; import dialog submit disabled until all fields (evidence>=10 chars + checkbox) -> server 400 'Could not read the image (HTTPError)' error toast; archive removes item. Consultant: curation/coverage/vault no-access panels, no Picture links in sidebar. Responsive 360/768/1024: documentElement scrollWidth == clientWidth on all 3 pages; coverage grid scrolls internally (3021 vs ~326-686).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "provider usage (GET /api/pictures/stats -> providers.unsplash)", "issue": "Unsplash card shows '73 / 50 per hour · 0 left this hour' — window_count exceeds the hourly limit, suggesting the limiter let calls through past the cap (or window counting is off). Verify the Unsplash rate gate."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Curation focus bar vs floating Live Helper button", "issue": "Fixed 'Live Helper' button (helper-open-btn) overlaps the right end of the sticky focus bar: at 1920 the 'View (Enter)' label is clipped ('View (Ente') and elementFromPoint at the button's right edge returns helper-open-btn; at 360 it covers most of focus-view. Center click still works.", "selector": "[data-testid=focus-view]", "priority": "MEDIUM"},
+      {"component": "Vault PinEmbed", "issue": "Flaky: on 1 of 2 page loads the Pinterest pin stayed as the raw 'Open on Pinterest' anchor after ~4 s while the board embed rendered; on the next load (8 s wait) the pin rendered fine. Pin info API returns success. Possibly a timing race in PinEmbed (build() is called once on script load). Consider calling PinUtils.build() again after mount/when the list changes.", "selector": "[data-testid^=pin-embed-]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Consultant opening denied pages", "issue": "Besides the no-access panel, an error toast 'Only the Owner or a Designer can curate pictures' pops, because Coverage/Vault fire /pictures/stats and /pictures/vault before the role check. Skip the fetch for non-Owner/Designer roles.", "affected_selectors": ["[data-testid=coverage-no-access]", "[data-testid=vault-no-access]"]}
+    ],
+    "design_issues": [
+      {"screen": "Coverage at 360px", "issues": ["batch-panel and upload-panel are 4px wider than the viewport (right edge 364). They are clipped so the page does not scroll, but the right padding looks uneven."]},
+      {"screen": "Curation at 360px", "issues": ["The sticky focus bar wraps onto 2 rows and, together with Live Helper, covers about 1/4 of the viewport over the grid."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Move or offset the floating Live Helper button (or add right padding/bottom offset to curation-focus-bar) so it does not overlap focus-view on desktop and mobile",
+    "Don't call /pictures/stats and /pictures/vault for roles without access, so no error toast shows next to the no-access panel",
+    "Look at the Unsplash limiter: window_count 73 is above the 50/hour limit",
+    "Optional: make PinEmbed re-run PinUtils.build() after mount so pins render reliably",
+    "Optional: fix the 4px overflow of the batch/upload panels at 360px"
+  ],
+  "critical_code_review_comments": [
+    "Curation.jsx: Undo does not decrement the session counter (curation-session), so the 'Reviewed N' / rate stays inflated after undo.",
+    "Curation.jsx: the undo restore picks its action from last[0].status only. A mixed-status bulk selection (e.g. Pre-approved + Candidate) is restored with one action for all items.",
+    "Curation.jsx: cards are clickable divs with no tabIndex/role, so they can only be focused with the mouse. Keyboard users can only move with the arrows after clicking.",
+    "Coverage.jsx OwnerSettings: the numeric inputs use defaultValue + onBlur save. Every blur PATCHes and shows a 'Saved' toast even when nothing changed.",
+    "Coverage.jsx Uploads: VV uploads go straight to 'Approved' (by design?). There is no UI way to delete a wrong upload, only reject it."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "~95% (all requested flows pass; minor overlap/toast/flaky-embed issues)"},
+  "seed_data_creation": "Created and cleaned up: two TEST_ vault links (example.com/TEST_room.jpg, TEST_room2.jpg), both archived. One VV upload 'TEST_vv_upload.jpg' (picture id 0e2681b158e8) in utility x rajasthani; it was auto-Approved and is now Rejected because the UI has no delete. Final state of the test cell: 40 Candidate, 0 Approved, 1 Rejected (the TEST upload). pre_approval=false, ai_lane.enabled=false (checked via API). Batch-run not pressed. No approvals outside the test cell; the room/style bulk changes were reverted to utility/rajasthani.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "ID1 test cell: /studio/pictures?status=Candidate&room=utility&style=rajasthani (40 pixabay test pictures, batch ta_id1). Grid is 5 columns at 1920. Uploads via upload panel are auto-Approved. A sourcing job by someone else was in 'running' state during the test (wikimedia). Pinterest pin vault item id 8ad620cf2512, board item b9d5d04dd3c8."
+}

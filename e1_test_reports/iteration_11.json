@@ -1,0 +1,13 @@
+{"passed":9,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","severity":"low","detail":"iteration_10 narrative failure was partly a test-regex artefact (captured trailing comma '14,04,000,'); regex fixed and 3-4 complete-sentence + identical-cached-text assertions added. Minor console noise: non-boolean attribute warning and clipboard writeText denied in headless (env)."}],
+"checks":[
+{"criterion":"AI narrative complete (JRN-271)","name":"test_tscheck_p7_narrative.py","lane":"backend","status":"passed","evidence":"POST /api/families/{fid}/price/narrative 200: 'Your estimate totals ₹7,78,000–₹14,04,000, with the Kitchen the biggest cost driver at ₹2,20,150–₹3,71,280. The Master bedroom comes next... and keep the style items already included instead.' 3 sentences, amounts all engine values; repeat call cached=true, identical text"},
+{"criterion":"AI failure fallback (JRN-272)","name":"test_tscheck_p7_narrative.py (forced failure)","lane":"backend","status":"passed","evidence":"X-VV-Force-AI-Failure:1 -> 200 'Detailed explanation unavailable — numbers are final'; GET /price total unchanged"},
+{"criterion":"Share link public origin (JRN-285)","name":"test_tscheck_p7_confirm_pdf.py","lane":"backend","status":"passed","evidence":"share url https://vv-interiors--7a7aqah4.preview.emergentagent.com/api/public/selection/kfvR...; logged-out curl via ingress 200 application/pdf; QR decoded -> https://vv-interiors--7a7aqah4.preview.emergentagent.com/families/43bb80eb7b93"},
+{"criterion":"Confirm single-click + share (JRN-279/285)","name":"p7-review-price-remarks-confirm-share","lane":"browser","status":"passed","evidence":"ref SEL-2026-00383-v1, share url on public preview origin"},
+{"criterion":"Regression: InDesign choose","name":"p6-indesign-tour-react-choose","lane":"browser","status":"passed","evidence":"passed"},
+{"criterion":"Regression: Customise swap","name":"p6-customise-swap-restore-stale","lane":"browser","status":"passed","evidence":"passed (409 is expected stale-conflict path)"},
+{"criterion":"Regression: Mood boards assign","name":"p7-moodboards-assign-undo-flat","lane":"browser","status":"passed","evidence":"collections 7, persisted after reload"},
+{"criterion":"Regression: Review price range responsive/ingress","name":"p7-review-responsive-ingress","lane":"browser","status":"passed","evidence":"no overflow at 360/768/1024; only 401 auth-probe console noise"},
+{"criterion":"Regression: backend p7 suite","name":"test_tscheck_p7_price/bands/moodboards.py","lane":"backend","status":"passed","evidence":"4 passed"}
+]}

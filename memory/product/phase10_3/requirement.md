@@ -1,0 +1,72 @@
+# Cycle 10.3 — Sales pitch boosters (F-60 – F-70)
+
+Version: cycle-10.3
+Overall product: `/app/memory/product/overview.md` (F-60–F-70). Builds on cycles 1–10.2 (Present mode, InDesign, World of Aesthetics, mood boards, price analysis, Selection PDF v2, look films, public website, leads, visits). Every earlier journey keeps passing. Light UI; PDF in maroon + gold; TV never shows private data. AI = Claude Sonnet 5.5 (text/vision) and GPT Image 2 / Gemini Nano Banana Pro (images) via Emergent Universal Key; all AI images labelled. No real sending: outbox only.
+
+## Goal
+Give consultants moments that win the meeting: a playful style quiz, the family's own room shown in their chosen look, proof that neighbours trust VV, a clear "Why VV" story, a move-in plan, payment comfort, time-bound offers, a private family page that keeps selling after the visit, 3D/AR, a private pitch coach, and testimonials + referrals.
+
+## Functional requirements
+
+### Style quiz (F-60)
+- REQ-580 [event] When the consultant starts the quiz in Present mode, the system shall show 6 picture pairs (approved Public-eligible images) for the family to pick between.
+- REQ-581 [event] When the quiz ends, the system shall recommend a level and one InDesign style for the family's flat type with a one-line reason, and save the result on the family.
+- REQ-582 [always] The system shall mirror the quiz on the paired TV without private data.
+
+### "Your room in this style" (F-61)
+- REQ-583 [event] When staff upload a photo of the family's actual room (empty or as-is), the system shall store it privately on that family.
+- REQ-584 [event] When "Show in this style" is tapped, the system shall generate an AI visualisation of that room in the chosen look's palette, materials and key items, labelled "AI visualisation — indicative".
+- REQ-585 [event] When "Evening light" is tapped, the system shall generate an evening-lit version of the same visualisation.
+- REQ-586 [unwanted] If generation fails or the AI limit is reached, then the system shall show "Visualisation unavailable right now" and keep the rest of Present mode working.
+- REQ-587 [optional] Where the family agrees, the system shall include visualisations in the Selection PDF with the "indicative" label.
+
+### Society proof (F-62)
+- REQ-588 [always] The system shall show privacy-safe counts for the family's society ("14 families in Green Meadows chose VV · 3 in Tower C") from confirmed selections and won leads, hidden when a count is below 3.
+- REQ-589 [always] The system shall show finished-work photos from the same society or flat type only when they are Owner-approved and Public-eligible.
+
+### Why VV (F-63)
+- REQ-590 [always] The system shall provide an Owner-editable "Why VV" chapter (materials, hardware brands, warranty cards, process steps, factory vs local carpentry comparison, sample kit) in Present mode, the public site and an optional PDF page.
+
+### Move-in plan (F-64)
+- REQ-591 [event] When the family's move-in month is set, the system shall show a timeline from today (design → measurement → production → installation → handover) using Owner-editable durations.
+- REQ-592 [unwanted] If the timeline ends after the move-in month, then the system shall show "Tight — book by <date> to make it".
+
+### Payment comfort (F-65)
+- REQ-593 [state] While the consultant has enabled payment comfort, the system shall show the milestone split and an indicative EMI table (6 / 12 / 24 months at an Owner-set indicative rate) labelled "Indicative — subject to lender approval".
+- REQ-594 [always] The system shall hide payment comfort from the TV and public pages unless shown by the consultant.
+
+### Offers (F-66)
+- REQ-595 [always] The system shall let the Owner create offers (title, terms, start, end, eligible societies/levels) and show active ones in Review, the family page and the PDF with a countdown.
+- REQ-596 [unwanted] If an offer has expired, then the system shall stop showing it and keep it on already frozen PDFs unchanged.
+
+### Family microsite (F-67)
+- REQ-597 [event] When the consultant shares the family page, the system shall create a private expiring link showing the family's chosen look film, boards, favourites, Selection PDF, visualisations (if agreed), active offer and "Book next step".
+- REQ-598 [event] When the family opens the page, the system shall record "Seen" with time and notify the consultant (in-app + outbox).
+- REQ-599 [always] The system shall create follow-up reminders for the consultant at 2 and 5 days after sharing if no next step is booked.
+
+### 3D & AR (F-68)
+- REQ-600 [always] The system shall show free-licence 3D models (CC0 glTF) in a 3D viewer on item pages and the family page, with "View in your room" AR on supported phones, credits shown where required.
+
+### Pitch coach (F-69)
+- REQ-601 [event] When a consultant opens Pitch coach for a family, the system shall show 5 talking points, 3 likely objections with answers and one closing line, generated by Claude Sonnet 5.5 from the brief, selection and price analysis (no supplier costs).
+- REQ-602 [always] The system shall never show Pitch coach on the TV, family page, PDF or public pages.
+
+### Testimonials & referrals (F-70)
+- REQ-603 [always] The system shall let the Owner add testimonials (text or YouTube link, society, consent flag) and show consented ones on the public site and society pages.
+- REQ-604 [event] When a family is confirmed, the system shall issue a referral code; leads using it are linked and the referrer's reward status tracked (Pending / Earned / Paid).
+
+## Quality requirements
+```
+Q-412  Tag: Privacy.TV            Scale: private data (budget, phone, notes, pitch coach, EMI when hidden) on TV/public/family page
+       Meter: API + page scans      Must: 0   Plan: 0
+Q-413  Tag: Proof.Threshold       Scale: society counts shown when below 3
+       Meter: API checks            Must: 0   Plan: 0
+Q-414  Tag: Visual.Label          Scale: AI visualisations shown without "indicative" label
+       Meter: UI + PDF scan         Must: 0   Plan: 0
+Q-415  Tag: Visual.Speed          Scale: s to show a room visualisation
+       Meter: 5 runs                Must: ≤60   Plan: ≤30
+Q-416  Tag: Quiz.Ease             Scale: taps to finish the quiz
+       Meter: e2e                   Must: ≤8    Plan: 6
+Q-417  Tag: PDF.Frozen            Scale: frozen PDFs changed by offers / visualisations
+       Meter: SHA-256               Must: 0   Plan: 0
+```

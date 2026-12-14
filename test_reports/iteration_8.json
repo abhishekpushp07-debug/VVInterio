@@ -1,0 +1,47 @@
+{
+  "summary": "Phase 4B rev 2 retest plus the new Lucid/Pearl/Droplet design. Backend: a new suite, test_vv_phase4b_iter8.py (11 tests, serial, -n 0), passed 10 of 11. Running it together with phase4b and iter7 passed 27 of 27 once, but the concurrency test for recipe apply fails in about 85% of repeat runs. Everything else in the brief works: copy-to targets only draft revisions and returns 409 on a stale pointer, slot or room writes on an active revision return 409, double and concurrent activate let exactly one call through, 8 concurrent new_draft calls leave a single draft with unique revs, tower regenerate lists Sold / area-override / flat-type-exception flats as conflicts and keeps them, the recipe 'Update available' content compare goes 0 → 3 → 0 after change and revert, the area compare returns 5 priced styles, and the CSV error says 'Unknown tower QQ'. The PDF download and core GETs return 200. UI: the design kit page shows every component in light mode only. Primary buttons are white text on #2A86C6→#1F74B3. The sidebar is light glass with a pink active item. Tower form steppers work (the preview gives 33 flats). The matrix ProgressRing shows 99% and prices use compact lakh. The flat view has the EditorialSummary and a light pearl header. The flat-type page has 3 rings. The /indesign FilterTokens add and remove rows. The starter filter shows 'Luxe'. Both ledger tabs work. The selected calculator tile is a pink droplet. On mobile, /masters cards are not covered by the Live Helper. A scan of 19 staff pages found no green in UI chrome and no dark surfaces except calculator photo-card overlays.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/room-recipes/{rid}/apply (looks.ensure_draft; also generate_look with new_revision=true)", "issue": "ensure_draft is not atomic. 6 concurrent applies on an active TEST look gave 1–3 HTTP 500s (pymongo DuplicateKeyError on package_revs(package_id, rev)) and left 2–3 open draft revisions (revs 2, 3, 4 all status=draft) while packages.draft_rev points at only one. Failed in 6 of 7 runs.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/package-revs/{rid}/activate", "issue": "A sequential second activate returns 409 with the generic LOCKED message from draft_only ('Active package revisions cannot be edited…'), not 'This revision was already activated'. Under concurrency, a late request with a stale read sometimes returns 400 'Nothing has changed since the active revision' (it compares against itself) instead of 409. No state corruption."},
+      {"endpoint": "POST /api/package-revs/{rid}/copy-to", "issue": "When the target has no draft, copy-to opens a new draft itself (new_draft) instead of refusing. The 409 'no open draft' only fires when the pointer is stale. This is safe, since the active revision stays untouched, but it differs from the brief's wording. Also, copying a minimal look to modern dropped every option (9 of 9 'options_not_copied'), which is expected because of theme approvals, but the result is an empty draft."},
+      {"endpoint": "POST /api/masters/projects/{sid}/towers", "issue": "Conflict reasons read awkwardly: 'Status Sold — kept — not removed', 'Flat-type exception — kept — not removed'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/societies/:id/looks InDesign matrix (1920px)", "issues": ["The matrix is 1640px wide inside a 1400px overflow-x container, so the last 1–2 Luxe styles are hidden until you scroll sideways, and the flat-type column is not sticky.", "Some Luxe mini-cell prices wrap onto 2 lines ('₹34.6–44.6 L', '₹49.0–65.4 L'), which makes the cards uneven. Style names are truncated ('Champagn…', 'Graphite Li…')."]},
+      {"screen": "/flat-types/:id", "issues": ["The ProgressRing is too small for its label: '100%' touches the ring edge. Use size ≥ 56 or a smaller font."]},
+      {"screen": "Masters → Towers form", "issues": ["The Stepper glass-well track stretches across the whole grid column while the −/value/+ controls sit on the left, leaving a long empty pill.", "Tower cards A/B (with the Top→PH chip) are taller than C/D, so title alignment differs across the row."]},
+      {"screen": "/starter", "issues": ["The filter says 'Luxe', but the reference card captions still say 'Royal' (e.g. 'R010 · Sofa sets · Royal')."]},
+      {"screen": "Calculator kitchen plan diagram", "issues": ["The wall blocks are solid ink #1F2A37, a heavy dark surface in the otherwise light UI. Consider a sky or pearl stroke."]},
+      {"screen": "Mobile drawer (390px)", "issues": ["The drawer backdrop is a grey/dark scrim rather than 'glass sheet over blurred content' as in design_system.md."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vv_phase4b_iter8.py", "/app/test_reports/pytest/iter8.xml", "/app/test_reports/pytest/iter8_full.xml"],
+  "action_items": [
+    "HIGH: make looks.ensure_draft atomic the same way new_draft is. Claim the pointer first with a conditional update (draft_rev unchanged → top+1), catch DuplicateKeyError and re-read the existing draft. Never insert a second draft for the same package. apply_style / generate_look(new_revision) must then use the claimed draft.",
+    "In activate, check for 'already active' before the 'nothing changed' comparison. Better: return 409 'This revision was already activated' when status != draft, and skip comparing a rev with itself.",
+    "Decide whether copy-to should refuse or auto-open a draft when the target has none, and make the behaviour match the documentation.",
+    "Matrix: add a sticky flat-type column or fit the 15 columns at 1920, and use nowrap or a smaller font for mini-cell prices.",
+    "Rename 'Royal' → 'Luxe' in the starter reference card captions. Enlarge the flat-type ProgressRing. Make the Stepper track hug its content. Clean up the conflict reason text."
+  ],
+  "critical_code_review_comments": [
+    "looks.ensure_draft: read top rev → insert top+1 → set pointer. This is not atomic, so it races. The unique index makes it raise a 500 instead of failing gracefully, and multiple drafts can still be created (top+1, then top+2 after the pointer moves).",
+    "packages.activate: draft_only(r) uses a read taken before the conditional update. Concurrent callers reach the 'act_rev rooms == r rooms' check against the just-activated rev and get 400.",
+    "packages.new_draft: if a DuplicateKeyError happens after the pointer was claimed, it silently passes. That is fine only if the existing rev n is a draft, which is not verified.",
+    "masters.tower_apply: orphan floors are removed only inside `if remove:`, so a regenerate that removes no flats never cleans up floors. Minor.",
+    "packages.py (687 lines) and looks.py (743 lines) are close to or over the 700-line guideline."
+  ],
+  "updated_files": ["/app/backend/tests/test_vv_phase4b_iter8.py"],
+  "success_rate": {"backend": "91% (10/11, concurrent apply fails ~85% of runs)", "frontend": "95% (all requested features present; minor design issues)"},
+  "seed_data_creation": "TEST flat type TQ8 (Green Meadows) with its 15 looks and revisions, plus TEST tower TQ (8 flats), were created and deleted by id in the module teardown. The royal-5:study recipe was snapshotted and restored. Tower TZ was only previewed, never confirmed. Verified afterwards: no leftovers, no package with draft_rev == active_rev, no package with more than one draft.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: export REACT_APP_BACKEND_URL=$(grep REACT_APP_BACKEND_URL frontend/.env | cut -d= -f2); pytest tests/test_vv_phase4b_iter8.py -n 0. The theme code for Luxe is 'royal' (recipe ids royal-N:area). test_concurrent_recipe_apply reproduces the ensure_draft race; run it 3–5 times after a fix. GM id dcd379aacebe; GM 2A flat type 5b6e25fa8507, 3C 47d49d021510. Prices are in paise.",
+  "rca of the issue": "Concurrent recipe apply: looks.ensure_draft (looks.py ~399) does find draft → find max rev → insert_one(rev=top+1) → update packages.draft_rev with no condition. Parallel requests that read the same state all insert top+1, so one wins and the others raise DuplicateKeyError (500). Requests that read after the pointer moved, but before the status was written, insert top+2, which creates extra drafts. Repro: activate a TEST look, then send 6 parallel POST /api/room-recipes/minimal-3:study/apply {package_ids:[pid]}. Mitigation: use the same pattern as packages.new_draft (conditional update of draft_rev from its old value, losers re-read), and wrap the insert in try/except DuplicateKeyError that returns the existing draft."
+}

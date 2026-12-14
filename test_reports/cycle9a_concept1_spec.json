@@ -1,0 +1,35 @@
+{
+ "name": "Modern Swing-Over Reversible Chaise Sofa",
+ "family": "sofas",
+ "level": "modern",
+ "form": "A compact 3-seater with a low track-style back and a separate chaise block on one end that can be placed on the left or right. The chaise is a standalone, armless, slightly shorter block set flush to the sofa seat line. It leaves a clear 60 cm open walking path between the chaise foot and the nearest wall or table, so it suits narrow Indian living rooms. Both sofa ends have identical slim 12 cm panel arms, so the sofa looks the same whichever side the chaise is on.",
+ "mechanism": "The chaise sits on a hidden steel sub-frame with two recessed locating pins and a flush bolt-down bracket. To change hands, lift the chaise off the pins, rotate it 180 degrees and re-seat it on the opposite end. The seat cushions are symmetric, and the sofa's connecting rail has matching sockets on both ends. A cam-lock tightens the join without tools. The chaise has a 55 cm wide lift-up lid with a gas strut, giving storage for bedding and dupattas. Check chaise hand and open path: confirm that left and right set-ups each leave at least 60 cm of clear path to the room door or balcony slider, and that the chaise lid opens fully without hitting the wall.",
+ "materials": [
+  "Kiln-dried sal wood frame",
+  "Plywood sub-frame with steel locating brackets",
+  "High-resilience foam (40 kg/m\u00b3) with a polyester-fibre wrap",
+  "Performance woven fabric (stain-resistant, Martindale 40,000+)",
+  "Powder-coated MS legs",
+  "Soft-close gas struts"
+ ],
+ "finish": "Warm greige woven fabric with matte black powder-coated tapered legs and a piped edge in a tonal colour",
+ "dimensions_cm": {
+  "w": 265,
+  "d": 160,
+  "h": 78
+ },
+ "rooms": [
+  "Living room",
+  "Compact apartment drawing room",
+  "Study or home office lounge",
+  "Master bedroom sitting corner"
+ ],
+ "status": "review",
+ "vision": {
+  "pass": false,
+  "reason": "The overall form fits: a greige 3-seater, a separate armless chaise with a lift-up lid and gas struts, a slim panel arm, and black tapered legs. Two details do not match. The piping is dark and contrasting, not tonal. The back is a taller one with three loose cushions, not a low track-style back."
+ },
+ "spec_seconds": 8.3,
+ "image_seconds": 22.1,
+ "label": "AI concept \u2014 VV Interio"
+}

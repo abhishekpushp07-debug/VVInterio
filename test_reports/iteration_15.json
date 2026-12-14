@@ -1,0 +1,60 @@
+{
+  "summary": "Retest of the iteration-14 fixes plus a light regression. Backend: the new tests/test_vv_phase7_iter15.py passes 8/8. The serial regression (-n 0) of phase5*, phase6*, phase7* and phase7_iter14 passes 93/93; test_board_multi_step_undo now passes. All the backend fixes are verified. (1) Undo: A,B,C on one room -> undo B -> undo A -> undo Inherited (style anchor) -> a 4th undo gives 400 'Nothing to undo'. A whole-flat assign over mixed per-room boards is restored in one undo, and the next undo steps back through the earlier per-room assigns. (2) board_flat rejects a hidden board with 400 'This board is hidden' (board_room does too). With every room deferred it returns 400 'No rooms are in scope', not 500. (3) Board codes use max+1: after creating X and Y and deleting X, the next board is Y+1 with no duplicate. (4) Classify: a fresh fake Running job still gives 409. A Running job older than 20 min is marked 'Stopped (timed out)' and the new job runs to Finished. (5) GET /bands: items_total equals the non-draft, non-retired item count, and unbanded equals that total minus banded. family_names covers every band key. (6) Alternatives take a comma colour list (any tone): the result count is at least the largest single-colour count, and every item matches one of the tones. (7) Review/PDF pictures equal the first 2 effective-item hero images per room, and the swapped items' images are present. UI (Playwright, 1920px): mood-board assign of M01, M02 and M03 then 3 undos goes Pale Travertine -> Milk Tea -> Rice Paper (Custom) -> Inherited. Whole-flat assign gives 11 Custom, and undo brings back 11 Inherited. See products -> Alternatives preselects 'Board tones' (value cream,natural,teak,beige,brown) and shows 3 items instead of 'No matching items'. Bands page: the category column shows display names. A classify of 2 reached 2/2 Finished, and the queue went from 4 to 5 with no reload. PDF mood-board page: every room is on its own line with its mood words inline, and the word-bbox overlap check finds 0 overlaps. The style-pictures page shows the swapped items. Review stale check: with remarks typed and the version bumped elsewhere, Confirm is blocked (0 versions, stale banner). A NEW BUG was found in the normal path, though: type remarks, then click Confirm once, and the selection is not confirmed (details below). A second click confirms SEL-2026-00320-v1 and the PDF opens.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "ReviewChapter Confirm (frontend/src/pages/p7/ReviewChapter.jsx line 51/73)",
+        "issue": "Clicking Confirm right after typing remarks sends 2 remarks PATCHes. First, the textarea onBlur saveRem sends PATCH 200 (version 19 -> 20). Then the click handler's saveRem runs with the stale closure: d.remarks is still '' and the version is old, so it sends a second PATCH, which returns 409 'Updated on another device — reload'. saveRem returns false, confirm() never runs, and the stale banner shows. The user must click Confirm a second time. The remarks were saved, so the 409 is a false conflict. Reproduced 2/2 in Playwright.",
+        "selector": "[data-testid=review-confirm-btn], [data-testid=review-remarks]",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "/studio/bands review queue",
+        "issues": [
+          "The AI level label is inconsistent: it shows 'AI: Luxe' but 'AI: modern' / 'AI: minimal' in lowercase, because only royal is mapped.",
+          "Some AI reasons look cut off mid-word, e.g. '...so Minimal or Luxe re'."
+        ]
+      },
+      {
+        "screen": "Selection PDF text layer",
+        "issues": [
+          "Extracted text turns font ligatures into wrong glyphs: 'ft' extracts as 'ʑ' (e.g. '16.5 × 14.0 ʑ') and 'cotton' as 'coon'. It looks correct visually, but copy/search and screen readers get the wrong text. Consider disabling ligatures in the Story CSS (font-variant-ligatures:none) or using a font with a proper ToUnicode map."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_vv_phase7_iter15.py",
+    "/app/backend/tests/setup_iter15_ui.py",
+    "/app/test_reports/pytest/iter15_regress.xml"
+  ],
+  "action_items": [
+    "ReviewChapter: make Confirm robust to the blur-save. Options: (a) keep a savingRef/lastSavedRef with the in-flight saveRem promise and have the click await it instead of PATCHing again; (b) compare rem against the last value saved, not against d.remarks from the closure; (c) skip the onBlur save when e.relatedTarget is the confirm button. Then one click should save the remarks and confirm, and a real stale version should still block.",
+    "Optional: map all levels in the queue label (Minimal/Modern/Luxe), and check whether AI reasons are being truncated.",
+    "Optional: fix ligature text extraction in the PDF."
+  ],
+  "critical_code_review_comments": [
+    "ReviewChapter.saveRem compares rem to d.remarks from the render closure, and the onBlur save and the click save race each other (this is the bug above).",
+    "selprice.classify: the stale cutoff is measured from the job's start time ('at'). A legitimately long job (limit up to 200 AI calls) running over 15 min would be marked 'Stopped (timed out)' while still running, and a second job could start alongside it. Consider a heartbeat field (updated_at on each $inc) and compare against that.",
+    "moods.add_board: max+1 is fine, but there is still no unique index on boards.code, so two concurrent adds could collide."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_vv_phase7_iter15.py",
+    "/app/backend/tests/setup_iter15_ui.py"
+  ],
+  "success_rate": {
+    "backend": "100% (101/101: iter15 8/8 + phase5/6/7/iter14 93/93)",
+    "frontend": "90% (all retested fixes pass; 1 new HIGH bug: a single Confirm click after typing remarks does not confirm)"
+  },
+  "seed_data_creation": "Created and deleted: TEST P7 It15 and TEST P7 It15 Empty families (pytest fixtures); TEST P7 UI15 family e5b975bdfcdc (present session 9bac41097b13) plus its sel_shares; TEST_It15 X/Y/Z boards; TEST_fresh/TEST_stale band_jobs. Board count is back to 60. Left in place: 3 AI band placements (1 from pytest, 2 from the UI classify) with their ai_calls rows, the new queue entry, the stored PDF object for SEL-2026-00320-v1, and the regression suites' own artefacts.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run backend tests with REACT_APP_BACKEND_URL exported and -n 0. For UI setup: python tests/setup_iter15_ui.py prints FID and SID; open /present/SID and switch chapters with present-chapters-moodboards/-review/-customise; clean up with 'python tests/setup_iter15_ui.py cleanup FID'. To retest the Confirm bug: fill review-remarks, click review-confirm-btn once, and expect review-next-step to appear (it currently does not; there is a PATCH 200 followed by a PATCH 409). M01 'Rice Paper' is the minimal-1 style anchor. Keep AI classify totals at 3 or fewer per run."
+}
