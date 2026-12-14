@@ -86,6 +86,7 @@ function Tour({ s, showPrices, onRoom, focusRoom }) {
     className={`glass grid gap-4 rounded-[26px] p-4 md:grid-cols-[1.4fr_1fr] ${focusRoom === r.room_id ? "ring-2 ring-blush-edge" : ""}`} data-testid={`tour-room-${r.room_id}`}>
     {r.picture ? <RoomPic r={r} s={s} className="aspect-[4/3] w-full rounded-2xl" /> : <Cover cover={r.cover} className="aspect-[4/3] w-full rounded-2xl" view={{ caption: r.name, testid: `cover-open-${r.name}` }} />}
     <div className="space-y-2"><div className="font-serif text-2xl text-ink">{r.name}</div><div className="text-sm text-ink/55" data-testid={`tour-size-${r.room_id}`}>{r.L} × {r.W} ft</div>
+      {r.designed_with_you && <div className="text-sm font-semibold text-ink/70" data-testid={`tour-with-you-${r.room_id}`}>{r.note || "Designed with you"}</div>}
       {r.retained && <div className="text-sm text-ink/80" data-testid={`tour-retained-${r.room_id}`}>Yours (retained): {r.retained}</div>}
       <ul className="space-y-1 text-sm text-ink/75">{r.items.map((i) => <li key={i.slot}>· {i.title} <span className="text-ink/45">({i.slot})</span></li>)}</ul>
       {showPrices && r.price && <div className="text-xs font-semibold text-ink/70">{fmt(r.price)} · GST extra</div>}</div></section>)}</div>;
@@ -123,6 +124,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
       <div className="flex flex-wrap items-center gap-3">
         <Segmented value={theme} onChange={(t) => { setTheme(t); setOpen(null); setRoom(null); }} testid="indesign-tabs" options={d.categories.map((c) => ({ value: c.code, label: c.label }))} />
         <span className="text-sm text-ink/60">{d.flat_type.name}</span>
+        {d.preparing_note && <span className="text-xs text-ink/50" data-testid="indesign-preparing-note">{d.preparing_note}</span>}
         {d.compare.length > 0 && <QuietButton onClick={() => setCmp(true)} data-testid="compare-open-btn"><Columns3 className="h-4 w-4" />Compare {d.compare.length}</QuietButton>}
       </div>
       {cmp ? <Compare fid={fid} unitId={unitId} close={() => setCmp(false)} /> : cur ? (

@@ -1,9 +1,12 @@
+import asyncio
 import copy
+import logging
 import time
 from typing import Optional
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
+from pymongo.errors import DuplicateKeyError, OperationFailure
 
 import pricing
 from core import AppError, current_user, db, now_iso, owner_only
@@ -17,6 +20,9 @@ from societies import area_map, society
 router = APIRouter(prefix="/api", tags=["room styles & society looks"], dependencies=[Depends(current_user)])
 PRICE_LABEL = "Indicative — GST extra — before site measurement"
 PREPARING = "This look is being prepared"
+WITH_YOU = "Designed with you"
+AUTO = "Auto-prepare"
+log = logging.getLogger("looks")
 F = {"type": "fixed"}
 
 
@@ -125,7 +131,7 @@ def reasons_of(rev, lrooms):
     out = []
     for room in rev["rooms"]:
         lr = lrooms.get(room["room_id"], {})
-        if not lr.get("in_scope_default", True):
+        if not lr.get("in_scope_default", True) or room.get("designed_with_you"):
             continue
         name = lr.get("display_name") or room["name"]
         miss = [s["name"] for s in room["slots"] if s.get("required") and not (s.get("included") or {}).get("item_key")]
@@ -393,6 +399,8 @@ def gen_room(lroom, st, label, area_name, heroes, old=None):
     room = {"room_id": lroom["id"], "name": lroom["name"], "area_type": lroom.get("area_type"), "style": {"id": st["id"], "version": st["version"]} if st else None,
             "scene_asset": old.get("scene_asset") if old and old.get("scene_asset") and kept_scene(old, new) else None, "angles": [],
             "rationale": f"{label} · {area_name}", "hotspots": [], "slots": new}
+    if not new:
+        room["designed_with_you"] = True  # HOT1 REQ-768: no recipe (or an empty one) for this area type → designed in the meeting, never blocks the look
     return dress(room, heroes)
 
 
@@ -567,6 +575,94 @@ async def activate_rev(r, by):
     return None
 
 
+# ---------- HOT1: every flat type gets its looks automatically (add-only, idempotent, safe on 2 servers) ----------
+async def prepare_flat_type(lay, by=AUTO, sts=None, ctx=None):
+    """Create + activate the missing looks (Live design × flat type) only; existing packages are never touched."""
+    lr = await db.layout_revs.find_one({"layout_id": lay["id"], "rev": lay.get("current_rev")}, {"_id": 0})
+    out = {"created": 0, "activated": 0, "held": []}
+    if not lr or not lr.get("rooms"):
+        return out
+    have = {(p["theme"], p["style_no"]) async for p in db.packages.find({"layout_id": lay["id"]}, {"_id": 0, "theme": 1, "style_no": 1})}
+    ctx = {} if ctx is None else ctx
+    for st in sts or await styles_of(live=True):
+        if (st["theme"], st["order"]) in have:
+            continue
+        if st["id"] not in ctx:
+            ctx[st["id"]] = await gen_context(st)
+        try:
+            res = await generate_look(lay, lr, st, by, ctx[st["id"]])
+        except (DuplicateKeyError, AppError):  # the other server made it first
+            continue
+        if res["result"] != "created":
+            continue
+        out["created"] += 1
+        if res["incomplete"]:
+            out["held"].append({"style": st["name"], "reasons": res["reasons"]})
+            continue
+        r = await db.package_revs.find_one({"package_id": res["package_id"], "rev": res["rev"]}, {"_id": 0})
+        if not await activate_rev(r, by):
+            out["activated"] += 1
+    return out
+
+
+async def missing_looks(layout_id, sts=None):
+    have = {(p["theme"], p["style_no"]) async for p in db.packages.find({"layout_id": layout_id}, {"_id": 0, "theme": 1, "style_no": 1})}
+    return any((s["theme"], s["order"]) not in have for s in sts or await styles_of(live=True))
+
+
+async def ensure_ready(layout_id, by=AUTO):
+    """Meeting open / family linked: prepare that flat type only, at once (cheap no-op when already prepared)."""
+    if not layout_id:
+        return None
+    sts = await styles_of(live=True)
+    if not await missing_looks(layout_id, sts):
+        return None
+    lay = await db.layouts.find_one({"id": layout_id}, {"_id": 0})
+    return lay and await prepare_flat_type(lay, by, sts)
+
+
+_tasks = set()
+
+
+def prepare_soon(layout_id, by=AUTO):
+    """Flat type created / new plan revision / variant: prepare in the background without slowing the screen."""
+    async def go():
+        try:
+            await ensure_ready(layout_id, by)
+        except Exception:
+            log.exception("Auto-prepare looks failed for %s", layout_id)
+    t = asyncio.create_task(go())
+    _tasks.add(t)
+    t.add_done_callback(_tasks.discard)
+
+
+async def ensure_index():
+    try:
+        await db.packages.create_index([("layout_id", 1), ("theme", 1), ("style_no", 1)], unique=True, name="one_look_per_flat_type_style")
+        return "unique index ok"
+    except OperationFailure as e:  # existing duplicates: keep running (find-before-insert still guards)
+        log.warning("packages unique index not created: %s", e)
+        return f"unique index skipped ({str(e)[:80]})"
+
+
+async def prepare_all(by=AUTO):
+    t0 = time.perf_counter()
+    note = await ensure_index()
+    sts = await styles_of(live=True)
+    ctx, made, act, held, n = {}, 0, 0, 0, 0
+    async for lay in db.layouts.find({}, {"_id": 0}):
+        if not await missing_looks(lay["id"], sts):
+            continue
+        n += 1
+        try:
+            r = await prepare_flat_type(lay, by, sts, ctx)
+        except Exception:
+            log.exception("Auto-prepare looks failed for %s", lay["id"])
+            continue
+        made, act, held = made + r["created"], act + r["activated"], held + len(r["held"])
+    return f"{note}; {n} flat types prepared: {made} looks created, {act} activated, {held} held · {round(time.perf_counter() - t0, 1)}s"
+
+
 @router.post("/societies/{sid}/looks/activate", summary="Publisher / Owner: bulk-activate ready draft looks; the rest are listed with reasons")
 async def bulk_activate(sid: str, user=Depends(approver)):
     await society(sid)
@@ -699,7 +795,8 @@ async def style_columns(lay, lr, s, theme, unit=None, area=None):
             cover = {"kind": "render", "asset_id": render} if render else {"kind": "board", "products": [i["hero_asset"] for i in items if i["hero_asset"]][:4], "palette": st.get("palette", []),
                                                                           "reference": ref and {**ref, "label": "Illustrative reference"}}
             pr = pricing.look_price(rb, priced_room(room, lx), theme, city)
-            rooms.append({"room_id": lx["id"], "cover": cover, "items": items, "price": money(pr["total"]) if pr["lines"] else None})
+            rooms.append({"room_id": lx["id"], "cover": cover, "items": items, "price": money(pr["total"]) if pr["lines"] else None,
+                          **({"designed_with_you": True, "note": WITH_YOU} if room.get("designed_with_you") else {})})
         scope = {x["id"] for x in order}
         total = pricing.look_price(rb, [q for room in r["rooms"] if room["room_id"] in scope and lrooms.get(room["room_id"], {}).get("in_scope_default", True)
                                         for q in priced_room(room, lrooms[room["room_id"]])], theme, city) if area else price_of(rb, r, lrooms, city)

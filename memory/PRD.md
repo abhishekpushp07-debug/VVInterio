@@ -634,3 +634,11 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Not started: LG.16 Today+Sell, LG.17 Design, LG.18 Societies/Setup/Data, LG.19 Present+TV, LG.20 Public, LG.21 tints, public FCP fix.
 - Deploy-safe check: yarn build OK, health/openapi 200, smoke (login, Families, Present→InDesign, Selection PDF hash, /designs/minimal-06) pass, frozen PDFs 38/38, 0 paid AI, pictures pack holds all 1851 Approved+Pre-approved.
 - Findings for LG-B: Shell.jsx (bg-paper) and SiteShell.jsx (bg-[#FCFBF8]) are opaque and hide the silk; per-area tint via --lg-area-tint keyed from nav GROUPS.
+
+## HOT1 — meeting never stuck + status sticks (Dec 14 2026) — built, awaiting root tester
+- Root cause confirmed: looks (packages with active rev) existed only for flat types someone ran "Create looks" on; `designs.ensure_looks` was not even wired to boot. 60/140 preview flat types had none.
+- looks.py: `prepare_flat_type` (add-only: creates + activates only missing Live-design looks via generate_look/activate_rev), `ensure_ready` (meeting open, family↔flat link, InDesign GET), `prepare_soon` (flat-type create / new plan revision / variant, background), `prepare_all` boot step (last step, background; unique index `one_look_per_flat_type_style` on packages {layout_id, theme, style_no}; DuplicateKey/409 = other server won).
+- REQ-768/769: rooms with no (or empty) recipe → `designed_with_you`, skipped by reasons_of; shown "Designed with you" in the tour.
+- REQ-770: indesign_view hides unprepared designs (meeting + TV + PDF context); staff get `preparing_note` "N designs are being prepared for this flat type"; reasons on flat-type readiness.
+- Status: PATCH status saved correctly in preview (not reproducible as a save bug); only writer of "In meeting" is meeting start. Now "New" ends the open meeting(s); End meeting already in the Present header keeps status.
+- Proofs in /app/test_reports/hot1/ (prove.json, hot1_check.py, hot1_double_boot.py, jrn524_indesign.jpg).

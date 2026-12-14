@@ -74,6 +74,13 @@ async def flat_brief(unit_id):
     return {"unit_id": u["id"], "label": u["label"], "project": s, "flat_type": lay and {"code": lay.get("code", lay["key"]), "name": lay["name"], "bhk": lay["bhk"], "carpet_sqft": lay.get("carpet_sqft")}}
 
 
+async def ready_unit(unit_id):
+    """HOT1 REQ-767: the flat's flat type gets its looks at once (no-op when already prepared)."""
+    from looks import ensure_ready
+    u = await db.units.find_one({"id": unit_id}, {"_id": 0, "layout_id": 1})
+    await ensure_ready((u or {}).get("layout_id"))
+
+
 def row(f):
     fam = f["family"]
     return {"id": f["id"], "ref": f["ref"], "name": f.get("name") or display_name(fam["name"]), "phone": mask(fam["mobile"]), "city": fam.get("city"), "status": f.get("status", "New"),
@@ -97,6 +104,8 @@ async def create_family(b: FamilyIn, user=Depends(front)):
                       "consent_at": at if b.consent else None},
            "flats": flats, "rooms": {}, "timeline": [], "created_by": user["name"], "created_at": at, "updated_at": at}
     await db.projects.insert_one(dict(doc))
+    if b.unit_id:
+        await ready_unit(b.unit_id)
     await log(doc["id"], user["name"], f"Family created ({doc['ref']})" + (f" for {flats[0]['label']}" if flats else ""))
     return await family(doc["id"], user)
 
@@ -193,6 +202,9 @@ async def patch_family(fid: str, b: FamilyPatch, user=Depends(front)):
                     ("Consent recorded" if v else "Consent withdrawn") if k == "consent" else {"budget_band": "budget band", "move_in": "move-in month", "estimate_ref": "linked estimate"}.get(k, k.replace("_", " ")))
     if upd:
         await db.projects.update_one({"id": f["id"]}, {"$set": upd})
+        if upd.get("status") == "New":  # HOT1 REQ-774: back to New ends the open meeting (status stays New)
+            async for s in db.present_sessions.find({"family_id": f["id"], "ended_at": None}, {"_id": 0, "id": 1}):
+                await end_present(s["id"], user)
         plain = [x for x in said if x[0].islower()]
         await log(f["id"], user["name"], " · ".join([x for x in said if not x[0].islower()] + (["Updated " + ", ".join(plain)] if plain else [])))
     return await family(fid, user)
@@ -233,6 +245,7 @@ async def add_flat(fid: str, b: FlatAdd, user=Depends(front)):
         raise AppError(409, "This flat is already on the family", fields=["unit_id"])
     fl = await flat_brief(b.unit_id)
     await db.projects.update_one({"id": fid}, {"$push": {"flats": fl}})
+    await ready_unit(b.unit_id)
     await log(fid, user["name"], f"Added flat {fl['label']}")
     return await family(fid, user)
 
@@ -257,6 +270,8 @@ async def session(sid):
 @router.post("/families/{fid}/present", summary="Start or resume Present mode for a family (resumes the last chapter)")
 async def start_present(fid: str, user=Depends(front)):
     f = await get_family(fid)
+    for fl in f.get("flats") or []:
+        await ready_unit(fl["unit_id"])
     s = await db.present_sessions.find_one({"family_id": fid, "ended_at": None}, {"_id": 0})
     if not s:
         last = await db.present_sessions.find_one({"family_id": fid}, {"_id": 0, "chapter": 1}, sort=[("started_at", -1)])

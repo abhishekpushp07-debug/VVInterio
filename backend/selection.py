@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from core import AppError, db, now_iso
 from designs import label_of
 from families import display_name, family, front, get_family, ist, log
-from looks import PRICE_LABEL, style_columns, styles_of
+from looks import PRICE_LABEL, ensure_ready, style_columns, styles_of
 from packages import compatible, count_label, item_brief, specs, uid
 
 router = APIRouter(prefix="/api", tags=["InDesign selection & customise (cycle 6)"])
@@ -85,7 +85,10 @@ async def indesign_view(c, theme, public=False, show_prices=True):
     cols = await style_columns(c["lay"], c["lr"], c["site"], theme, c["u"])
     names = {r["room_id"]: r for r in cols["rooms"]}
     out = []
+    preparing = sum(not st["prepared"] for st in cols["styles"])
     for st in cols["styles"]:
+        if not st["prepared"]:  # HOT1 REQ-770: a design that is not ready is hidden from the meeting and the TV
+            continue
         tour = []
         for r in st.get("rooms", []):
             fam = rooms.get(r["room_id"], {})
@@ -93,6 +96,7 @@ async def indesign_view(c, theme, public=False, show_prices=True):
                 continue
             tour.append({"room_id": r["room_id"], "name": fam.get("name") or names.get(r["room_id"], {}).get("name"), "L": fam.get("L"), "W": fam.get("W"),
                          "retained": fam.get("retained", ""), "cover": r["cover"], "items": [{k: i[k] for k in ("slot", "key", "title", "hero_asset")} for i in r["items"]],
+                         **({"designed_with_you": True, "note": r["note"]} if r.get("designed_with_you") else {}),
                          **({"price": r.get("price")} if show_prices else {})})
         row = {"style_id": st["style_id"], "name": st["name"], "label": st.get("label"), "code": st.get("code"), "story": st["story"], "palette": st["palette"], "prepared": st["prepared"],
                "message": st.get("message"), "rev": st.get("rev"), "rooms": tour, "chosen": (sel.get("chosen") or {}).get("style_id") == st["style_id"]}
@@ -118,12 +122,14 @@ async def indesign_view(c, theme, public=False, show_prices=True):
             room["picture"] = by_slot.get(AREA_SLOT.get(at)) or (by_slot.get("bedroom") or by_slot.get("master_bedroom") if AREA_SLOT.get(at) in ("master_bedroom", "bedroom", "kids") else None)
     cats = [{"code": t["code"], "label": t["label"]} async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
     return {"theme": theme, "theme_label": cols["theme_label"], "categories": cats, "styles": out, "price_label": PRICE_LABEL,
-            "flat_type": {"name": c["lay"]["name"], "code": c["lay"].get("code", c["lay"]["key"])}}
+            "flat_type": {"name": c["lay"]["name"], "code": c["lay"].get("code", c["lay"]["key"])},
+            **({} if public or not preparing else {"preparing": preparing, "preparing_note": f"{preparing} design{'s are' if preparing > 1 else ' is'} being prepared for this flat type"})}
 
 
 @router.get("/families/{fid}/indesign", summary="InDesign chapter: the 5 styles of a category for the family's own flat type, with tour (in-scope rooms, own sizes, retained), reactions, compare, staff notes, 'Why this style'")
 async def indesign(fid: str, theme: str = "minimal", unit_id: Optional[str] = None, user=Depends(front)):
     c = await context(fid, unit_id)
+    await ensure_ready(c["lay"]["id"])  # HOT1 REQ-767: a flat type without looks is prepared at once
     sel = c["sel"]
     v = await indesign_view(c, theme)
     hist = [{**h, "ist": ist(h["at"])} for h in sel["history"]]

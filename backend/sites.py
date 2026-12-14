@@ -346,6 +346,8 @@ async def new_rev(key: str, b: PlanIn, user=Depends(editor)):
            "plan": {"source": "Uploaded plan" if b.asset_id else "Generated plan", "asset_id": b.asset_id, "orientation": b.orientation}}
     await db.layout_revs.insert_one(dict(doc))
     await db.layouts.update_one({"id": lay["id"]}, {"$set": {"current_rev": n}})
+    from looks import prepare_soon
+    prepare_soon(lay["id"])  # HOT1 REQ-765 (add-only: existing looks untouched)
     async for u in db.units.find({"layout_id": lay["id"]}, {"id": 1}):
         await db.projects.update_many({"unit_id": u["id"]}, {"$push": {"flags": {"type": "mapping_changed", "message": f"Layout {lay['key']} has a new revision {n} — review (project stays on its pinned revision)", "at": now_iso()}}})
     return await layout(key, n)
@@ -366,6 +368,8 @@ async def variant(key: str, b: VariantIn, user=Depends(editor)):
     await db.layouts.insert_one({**lay, "id": nid, "key": vkey, "name": f"{lay['name']} — variant for {b.project_name or 'project'}", "variant_of": lay["id"],
                                  "current_rev": 1, "created_at": now_iso()})
     await db.layout_revs.insert_one({**r, "id": uid(), "layout_id": nid, "rev": 1, "parent": {"layout": lay["key"], "rev": r["rev"]}, "created_at": now_iso()})
+    from looks import prepare_soon
+    prepare_soon(nid)  # HOT1 REQ-765
     return await layout(vkey)
 
 

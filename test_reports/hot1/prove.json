@@ -1,0 +1,203 @@
+{
+ "Q-737_prep_speed": [
+  {
+   "run": 1,
+   "flat_type": "4-room",
+   "create_api_s": 0.22,
+   "all_choosable_s": 1.61
+  },
+  {
+   "run": 1,
+   "flat_type": "8-room",
+   "create_api_s": 0.19,
+   "all_choosable_s": 1.63
+  },
+  {
+   "run": 2,
+   "flat_type": "4-room",
+   "create_api_s": 0.34,
+   "all_choosable_s": 1.59
+  },
+  {
+   "run": 2,
+   "flat_type": "8-room",
+   "create_api_s": 0.19,
+   "all_choosable_s": 1.58
+  },
+  {
+   "run": 3,
+   "flat_type": "4-room",
+   "create_api_s": 0.23,
+   "all_choosable_s": 1.57
+  },
+  {
+   "run": 3,
+   "flat_type": "8-room",
+   "create_api_s": 0.55,
+   "all_choosable_s": 1.63
+  }
+ ],
+ "JRN-524": {
+  "tower": 2,
+  "flat": "S-101",
+  "seconds_create_to_indesign": 1.72,
+  "by_level": {
+   "Minimal": {
+    "designs": 24,
+    "prepared": 24,
+    "preparing_note": null
+   },
+   "Modern": {
+    "designs": 24,
+    "prepared": 24,
+    "preparing_note": null
+   },
+   "Luxe": {
+    "designs": 24,
+    "prepared": 24,
+    "preparing_note": null
+   }
+  },
+  "pooja": {
+   "designed_with_you": true,
+   "note": "Designed with you"
+  }
+ },
+ "Q-740_indesign_api_s": [
+  0.307,
+  0.694,
+  0.398,
+  0.509,
+  0.328
+ ],
+ "JRN-525_choose": {
+  "style": "Chalk Linen",
+  "code": "MIN-06",
+  "result": "Chose Chalk Linen (Minimal)"
+ },
+ "JRN-531": {
+  "meeting_designs": 23,
+  "held_hidden_in_meeting": true,
+  "staff_note": "1 design is being prepared for this flat type",
+  "held_on_tv": false,
+  "tv_designs": 23,
+  "tv_has_staff_note": false,
+  "readiness_status": "Draft",
+  "readiness_reasons": [
+   "Living has no included default (Sofa set)",
+   "Living has no scene image"
+  ]
+ },
+ "JRN-529_Q-741_status": {
+  "was": "Selected",
+  "changes": [
+   {
+    "set": "New",
+    "saved": "New",
+    "family_page": "New",
+    "families_list": "New",
+    "open_meetings": 0,
+    "meeting_started_now": false
+   },
+   {
+    "set": "In meeting",
+    "saved": "In meeting",
+    "family_page": "In meeting",
+    "families_list": "In meeting",
+    "open_meetings": 1,
+    "meeting_started_now": true
+   },
+   {
+    "set": "Selected",
+    "saved": "Selected",
+    "family_page": "Selected",
+    "families_list": "Selected",
+    "open_meetings": 1,
+    "meeting_started_now": false
+   },
+   {
+    "set": "New",
+    "saved": "New",
+    "family_page": "New",
+    "families_list": "New",
+    "open_meetings": 0,
+    "meeting_started_now": false
+   },
+   {
+    "set": "Confirmed",
+    "saved": "Confirmed",
+    "family_page": "Confirmed",
+    "families_list": "Confirmed",
+    "open_meetings": 0,
+    "meeting_started_now": false
+   },
+   {
+    "set": "In meeting",
+    "saved": "In meeting",
+    "family_page": "In meeting",
+    "families_list": "In meeting",
+    "open_meetings": 1,
+    "meeting_started_now": true
+   },
+   {
+    "set": "New",
+    "saved": "New",
+    "family_page": "New",
+    "families_list": "New",
+    "open_meetings": 0,
+    "meeting_started_now": false
+   },
+   {
+    "set": "Selected",
+    "saved": "Selected",
+    "family_page": "Selected",
+    "families_list": "Selected",
+    "open_meetings": 0,
+    "meeting_started_now": false
+   },
+   {
+    "set": "In meeting",
+    "saved": "In meeting",
+    "family_page": "In meeting",
+    "families_list": "In meeting",
+    "open_meetings": 1,
+    "meeting_started_now": true
+   },
+   {
+    "set": "New",
+    "saved": "New",
+    "family_page": "New",
+    "families_list": "New",
+    "open_meetings": 0,
+    "meeting_started_now": false
+   }
+  ],
+  "reverted": 0
+ },
+ "JRN-530": {
+  "meeting_ended": true,
+  "status_after_end": "Selected"
+ },
+ "Q-740_ui_tap_to_12_cards_s": [
+  0.59,
+  0.65,
+  0.66,
+  0.6,
+  0.6
+ ],
+ "JRN-532_ai_calls_added": 0,
+ "cleanup": {
+  "package_revs": 504,
+  "packages": 504,
+  "layout_revs": 7,
+  "layouts": 7,
+  "units": 2,
+  "floors": 2,
+  "towers": 1,
+  "project": 1,
+  "families": 1,
+  "sessions": 6,
+  "tv_links": 1,
+  "area_type": 1
+ }
+}

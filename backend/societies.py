@@ -196,6 +196,8 @@ async def create_flat_type_doc(s, code, name, bhk, carpet, super_, rooms, by, te
                                  "facing": facing, "ceiling_ft": ceiling_ft, "variant_of": None, "current_rev": 1, "test_only": test_only, "created_at": now_iso()})
     await db.layout_revs.insert_one({"id": uid(), "layout_id": lid, "rev": 1, "status": "Provisional", "rooms": plan_rooms(rooms), "walls": [], "measurements": [],
                                      "plan": {"source": "Generated plan", "asset_id": None, "orientation": "North up"}, "created_by": by, "created_at": now_iso()})
+    from looks import prepare_soon
+    prepare_soon(lid)  # HOT1 REQ-765: looks for every Live design, in the background
     return lid, key
 
 

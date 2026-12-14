@@ -1,0 +1,22 @@
+{
+  "phase": "hot1",
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-524 browser check builds the project, flat type, tower, flat and family through the API (page.request) after a UI sign-in. It does not click through the masters UI. The meeting part runs fully in the UI: InDesign, Choose, Customise, Review, Confirm and PDF."},
+    {"type": "note", "severity": "low", "detail": "Regression: Green Meadows C-1102 (family 1741ed7d2279) was checked read-only (GET family plus indesign, and the family profile page). No meeting was started, so the seeded status is not changed. The chosen design is minimal-1 and the status is Selected. Nothing recorded earlier gives the original choice to compare against."},
+    {"type": "note", "severity": "low", "detail": "Residue: one family named tscheck-hot1-st-* from the first, failed run of the status check. Its id was not captured, so it was left in place."},
+    {"type": "note", "severity": "low", "detail": "The JRN-531 backend test sets one of its own packages to draft directly in Mongo to simulate a design that is not ready. The same method is used in the builder's proof script."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-524/525 new flat type meeting-ready + full meeting + PDF", "name": "test_tscheck_hot1_meeting.py::test_jrn524_525_meeting_ready_and_pdf", "lane": "backend", "status": "passed", "evidence": "GET /families/{id}/indesign?theme=minimal|modern|royal: all styles prepared, no preparing_note; PATCH selection choose 200; GET customise 200; GET review 200; selection PDF starts with %PDF"},
+    {"criterion": "JRN-529/530 status sticks + End meeting", "name": "test_tscheck_hot1_meeting.py::test_jrn529_530_status_sticks_and_end", "lane": "backend", "status": "passed", "evidence": "PATCH /families/{id} status=New 200 -> GET status New, 0 open sessions; POST /present/{sid}/end 200 -> status stays Selected"},
+    {"criterion": "JRN-531 unready designs hidden", "name": "test_tscheck_hot1_meeting.py::test_jrn531_unready_hidden", "lane": "backend", "status": "passed", "evidence": "After one package is set to draft: indesign returns only prepared styles; preparing_note contains 'being prepared'"},
+    {"criterion": "JRN-524 + JRN-525 (UI) + JRN-531 (no Being prepared cards)", "name": "hot1-new-flat-meeting-ready", "lane": "browser", "status": "passed", "evidence": "Run on the preview (ingress) URL. New 6-room flat type, family and meeting created. Minimal/Modern/Luxe tabs: Choose enabled, 0 'Being prepared', no preparing note. Chose minimal-6, Customise and Review loaded, Confirm done, PDF SEL-2026-01784-v1 starts with %PDF"},
+    {"criterion": "JRN-529 + JRN-530 (UI)", "name": "hot1-status-sticks-end-meeting", "lane": "browser", "status": "passed", "evidence": "Family 'In meeting'. Tapped New, reloaded: New stays selected, session ended_at set. Started a new meeting, set Selected, End meeting button: ended_at set, status still Selected after reload"},
+    {"criterion": "Regression: Green Meadows C-1102 + /designs/minimal-06", "name": "hot1-regression-green-meadows-public-design", "lane": "browser", "status": "passed", "evidence": "/designs/minimal-06 renders (no 404). TEST UI Rao family: status Selected, chosen minimal-1, 24 minimal styles all prepared; profile page renders"},
+    {"criterion": "Ingress path", "name": "hot1-new-flat-meeting-ready (preview URL)", "lane": "browser", "status": "passed", "evidence": "All browser checks run on https://vv-interiors--7a7aqah4.preview.emergentagent.com. localhost:3000 has no /api proxy."}
+  ]
+}

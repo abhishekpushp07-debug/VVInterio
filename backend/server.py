@@ -177,7 +177,7 @@ async def startup():
                 ("phase 4 seeds", seed_p4.seed_phase4), ("phase 4B seeds", seed_p4b.seed_phase4b), ("v4 ledger", seed_plan_v4),
                 ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("designs catalogue (ID2)", designs.boot), ("resume editorial", editorial.resume_on_startup),
                 ("research topics", research.seed), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
-                ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe)])
+                ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe), ("InDesign looks for every flat type (HOT1)", looks.prepare_all)])
 
 
 @app.on_event("shutdown")
