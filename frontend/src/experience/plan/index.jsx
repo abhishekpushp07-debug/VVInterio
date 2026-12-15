@@ -146,8 +146,8 @@ export default function Plan({ edit, rooms, media, onEnter }) {
       </Suspense>
     );
 
-  const pdf = media(linked ? "Marine_360_Plan.pdf" : "Marine_Plan.pdf");
-  const img = furnished ? media("plan.jpg") : "/experience/plan/" + (measured ? "plan.svg" : "clean.svg");
+  const pdf = media(linked ? "marine-pdf-interactive-plan-pdf" : "marine-pdf-measured-plan-pdf");
+  const img = furnished ? media("marine-plan-furnished-furnished") : "/experience/plan/" + (measured ? "plan.svg" : "clean.svg");
   return (
     <div className="vx-pl-page" data-mode="view">
       <div className="vx-pl-toolbar">

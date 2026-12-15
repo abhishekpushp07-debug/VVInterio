@@ -1,5 +1,5 @@
 {
- "label": "PROVISIONAL v2 (derived from v1 manifest; real v2 + JSON Schema not supplied)",
+ "label": "REAL manifest /tmp/marine/v2/manifest.json (schemaVersion 2, revision 2)",
  "steps": [
   {
    "step": "empty fixture",
@@ -70,7 +70,7 @@
   {
    "step": "reject: conflicting revision (changed file, same version)",
    "rejected": [
-    "conflicting revision: marine-room-living-pano-night changed file with unchanged version 1"
+    "conflicting revision: marine-room-living-pano-night changed under revision 2 / version 1"
    ],
    "new": 0,
    "changed": 0,
@@ -86,6 +86,114 @@
    "pass": true
   },
   {
+   "step": "guest night \u2192 n3.v2.jpg (revision 3)",
+   "changed": [
+    {
+     "assetId": "marine-room-guest-pano",
+     "variants": [
+      "marine-room-guest-pano-night"
+     ]
+    }
+   ],
+   "unchanged": 40,
+   "new": 0,
+   "versions_retained": [
+    [
+     1,
+     "n3.jpg"
+    ],
+    [
+     2,
+     "n3.v2.jpg"
+    ]
+   ],
+   "assignments_after": [
+    {
+     "kind": "project",
+     "target": "fixture-P1",
+     "level": "minimal"
+    },
+    {
+     "kind": "flat",
+     "target": "fixture-F7",
+     "level": "minimal",
+     "hidden": true
+    }
+   ],
+   "links": {
+    "pagePath": "/experience/marine/rooms/guest",
+    "stableVariantId": "marine-room-guest-pano-night",
+    "variantPagePath": "/experience/marine/rooms/guest?light=night"
+   },
+   "replay_same_revision": {
+    "changed": 0,
+    "new": 0,
+    "rejected": []
+   },
+   "replay_revision_2": {
+    "changed": 0,
+    "stale_ignored": 41,
+    "rejected": []
+   },
+   "pass": true
+  },
+  {
+   "step": "guest night \u2192 n3.v3.jpg (revision 4)",
+   "changed": [
+    {
+     "assetId": "marine-room-guest-pano",
+     "variants": [
+      "marine-room-guest-pano-night"
+     ]
+    }
+   ],
+   "unchanged": 40,
+   "new": 0,
+   "versions_retained": [
+    [
+     1,
+     "n3.jpg"
+    ],
+    [
+     2,
+     "n3.v2.jpg"
+    ],
+    [
+     3,
+     "n3.v3.jpg"
+    ]
+   ],
+   "assignments_after": [
+    {
+     "kind": "project",
+     "target": "fixture-P1",
+     "level": "minimal"
+    },
+    {
+     "kind": "flat",
+     "target": "fixture-F7",
+     "level": "minimal",
+     "hidden": true
+    }
+   ],
+   "links": {
+    "pagePath": "/experience/marine/rooms/guest",
+    "stableVariantId": "marine-room-guest-pano-night",
+    "variantPagePath": "/experience/marine/rooms/guest?light=night"
+   },
+   "replay_same_revision": {
+    "changed": 0,
+    "new": 0,
+    "rejected": []
+   },
+   "replay_revision_2": {
+    "changed": 0,
+    "stale_ignored": 41,
+    "rejected": []
+   },
+   "pass": true
+  },
+  {
    "step": "omitted asset",
    "expect": "flagged for review, never deleted",
    "omitted_review": [
@@ -98,6 +206,15 @@
   "assets": 41,
   "variants": 61,
   "files": 61,
+  "supporting_files": 11,
+  "roles": {
+   "primary": 41,
+   "alternative": 9,
+   "supporting": 11
+  },
+  "film_cues": 26,
+  "rooms": 8,
+  "unique_page_paths": 77,
   "bytes": 184382924
  }
 }

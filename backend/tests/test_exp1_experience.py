@@ -64,7 +64,7 @@ class TestExperience:
 
     @pytest.mark.parametrize("mb", ["javascript:x", "http://media.example.com", "https://a b.com", "//evil.com/x", "/experience/media",
                                     "https://evil.com\"><script>", "data:text/html,x", "https://x.com/a?b=1", "https://x.com/a#f",
-                                    "https://user:pw@x.com/a", "https://x.com//a", "https:///x"])
+                                    "https://user:pw@x.com/a", "https://x.com//a", "https:///x", "https://media.example.com/v1/marine"])
     def test_invalid_media_base(self, owner, mb):
         r = patch(owner, {"experience_media_base": mb})
         assert 400 <= r.status_code < 500, (mb, r.status_code, r.text)

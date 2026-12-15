@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import {controller, poseFromLink} from "./camera";
 import {doorways} from "./marine";
-import {base, thumb, mediaReachable, mediaOn} from "../paths";
+import {base, thumb, mediaReachable, mediaOn, roomMedia} from "../paths";
 import "./room.css";
 
 const pad = num => String(num).padStart(2,"0");
@@ -51,7 +51,7 @@ function Details({detail,change,room,index,media}) {
   const isStorage = detail==="storage";
   const label = isStorage ? "Storage" : "False ceiling";
   const [missing,setMissing]=useState("");
-  const url=media((isStorage?"s":"c")+index+".jpg");
+  const url=media(roomMedia(room.slug,isStorage?"storage":"ceiling"));
   return (
     <div className="vx-pn-feature">
       {(!url || missing===url) ?
@@ -105,7 +105,7 @@ function Viewer({rooms,index,media,shareRef}) {
   const [initial]=useState(()=>poseFromLink(homes,params));
   const pins=useMemo(()=>doorways(index,rooms),[index,rooms]);
   const poster=thumb(index);
-  const src=media((night?"n":"d")+index+".jpg");
+  const src=media(roomMedia(room.slug,night?"night":"day"));
 
   useEffect(()=>{
     const stage=view.current;
@@ -176,7 +176,7 @@ function Viewer({rooms,index,media,shareRef}) {
         <div className="vx-pn-view" ref={view} role="group" tabIndex={0}
           aria-label={room.name+" panorama. Drag or use the arrow keys to look around. Pinch or use the plus and minus keys to zoom."}
           onPointerDown={()=>setHint(false)} onKeyDown={()=>setHint(false)}>
-          <img alt="" onError={e=>{e.currentTarget.style.visibility="hidden";}} src={phase==="failed" && mediaOn() ? media("poster"+index+".jpg") : poster}
+          <img alt="" onError={e=>{e.currentTarget.style.visibility="hidden";}} src={phase==="failed" && mediaOn() ? media(roomMedia(room.slug,"poster")) : poster}
             draggable="false" className="vx-pn-poster"/>
           <div ref={panel} className="vx-pn-surface" style={{opacity:phase==="failed" ? 0 : 1}}/>
           {pins.map(({destination:r})=>(

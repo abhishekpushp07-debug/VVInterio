@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {Play, Film, FileText, Download, BookOpen} from 'lucide-react';
 import files from './downloads.json';
-import {base, thumb, mediaReachable, mediaOn} from './paths';
+import {base, thumb, mediaReachable, mediaOn, roomMedia} from './paths';
 import './extras.css';
 
 function size(n){return n>1000000?(n/1000000).toFixed(1)+' MB':Math.ceil(n/1000)+' KB'}
@@ -38,7 +38,7 @@ export default function Downloads({media}){
       </section>
       <aside className="vx-film-card">
         <h2>The film</h2>
-        <Link to={base+'/film'} aria-label="Watch Marine film" className="vx-watch"><img src={off?thumb(0):media('gallery0.jpg')} alt="" onError={e=>{e.currentTarget.style.visibility='hidden';}}/><span><Play size={15} fill="currentColor"/>Play · 3:00</span></Link>
+        <Link to={base+'/film'} aria-label="Watch Marine film" className="vx-watch"><img src={off?thumb(0):media(roomMedia('living','gallery'))} alt="" onError={e=>{e.currentTarget.style.visibility='hidden';}}/><span><Play size={15} fill="currentColor"/>Play · 3:00</span></Link>
         {files.filter(f=>f.quality).map(f=><a className={'vx-doc'+(chosen===f?' vx-picked':'')} key={f.file} href={href(f.file)} aria-disabled={dis} download={f.file}>
           <Film size={21}/><div><strong>{f.title}</strong><small>MP4 &nbsp; · &nbsp; {f.quality}p &nbsp; · &nbsp; {size(f.bytes)}</small></div><span className="vx-round"><Download size={17}/></span></a>)}
         <p className="vx-caption">If your in-app browser plays the film instead, open this page in Chrome or Safari to save it.</p>

@@ -25,8 +25,9 @@ function Panel({ title, children, onClose }) {
   const dialog=useRef(null);
   useEffect(()=>{
     const node=dialog.current;
+    const opener=document.activeElement;
     node.showModal();
-    return ()=>node.close();
+    return ()=>{ node.close(); if(opener?.isConnected) opener.focus?.(); };
   },[]);
   return <dialog ref={dialog} aria-label={title} className="vx-panel" onCancel={(e)=>{e.preventDefault();onClose()}}
     onClick={e=>{if(e.target===dialog.current) onClose()}}>

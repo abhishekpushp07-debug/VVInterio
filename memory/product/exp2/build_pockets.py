@@ -5,7 +5,7 @@ import os
 
 P = json.load(open("/tmp/pockets.json")) if os.path.exists("/tmp/pockets.json") else json.load(open("/app/memory/product/exp2/register_source.json"))
 json.dump(P, open("/app/memory/product/exp2/register_source.json", "w"), indent=0)
-BUILD = "git 4c175c0+ (EXP2 working tree), yarn build Compiled successfully, main.js 457,233 B"
+BUILD = "EXP2 working tree on git d5656c3+ (see reply 002 §1), yarn build Compiled successfully, main.js 457,233 B"
 DEV = "Playwright Chromium (headless) desktop 1280-1440px; emulation only"
 E = {
  "001": "Workspace /app (Emergent preview pod), git branch main, checkpoints 0aec9a1 (pre-EXP1) · d9d187c (EXP1) · 95b7189 (EXP1 polish) · 4c175c0 (EXP2)",
@@ -32,17 +32,18 @@ E = {
  "025": "Commits d9d187c, 95b7189, 4c175c0 + file list in reply 002",
  "026": "Studio → Website → Experience Centre → 'Media library address' (site_content.settings.experience_media_base)",
  "027": "Preview runs with empty base; app starts, overview usable",
- "028": "paths.js media() = mediaBase + '/marine/' + file; old mount removed",
+ "028": "paths.js media(stableKey|original selector) = mediaBase + '/marine/' + CURRENT listed file; old mount removed; no viewer code builds filenames",
  "029": "No code reads manifest.readPath; manifest not bundled",
  "030": "Base is a library root; '/marine/' added once in media()",
  "031": "'https://cdn.example.com/x///' saved as 'https://cdn.example.com/x' (pytest)",
  "032": "'https://media.invalid/v1' kept; resolves …/v1/marine/d0.jpg",
  "033": "Base read at runtime from /api/public/site; no rebuild needed",
- "035": "PROVISIONAL v2: 41 asset IDs → 61 variant IDs → 61 exact filenames (import_rehearsal.json)",
+ "035": "Official v2 (rev 2): 41 assetIds → 61 stableVariantIds → 61 exact filenames; viewer index media.json built from it (61 keys)",
+ "036": "Official manifest.json validates against manifest.schema.json (jsonschema); schemaVersion 2, revision 2, 61 files, 184,382,924 B, roles 41/11/9, 26 cues, 8 rooms",
  "037": "rooms.json: 8 slugs; film timeline: 8 rooms × (room, storage, ceiling) + film + part=plan = 26 paths",
  "038": "Thumbs, fonts, plan SVGs are local /experience/* files, served with image/* types before the SPA fallback",
  "039": "0 requests to /api/experience* across 90 routes",
- "040": "In-memory rehearsal: replay 0 changes, one replacement 1 change, omitted asset → review list, nothing deleted",
+ "040": "In-memory rehearsal on the official v2: 41 new, replay 0, one replacement 1 change, guest-night chain 1 change per revision, omitted asset → review list, nothing deleted",
  "041": "v1/provisional v2 contain only public file metadata: no assignments, families, prices or credentials",
  "042": "No storage calls in experience code; no media copied to Emergent storage; public/experience = 256 KB thumbs/SVG only",
  "051": "Hero uses local thumbs/d{i}.jpg while media is pending (screenshot exp2_overview.jpeg)",
@@ -88,8 +89,7 @@ E = {
  "245": "Off hides Marine only; Families/Payments regression unchanged (pytest)",
  "246": "reply_002.md contains the ten-point report with open MEDIA tests listed",
 }
-BLOCKED = {"036": "Real v2 manifest + JSON Schema not supplied. v1 inventory: 61 files, 184,382,924 B (matches brief).",
-           "132": "Needs a reachable library to load the other walk files while route.json alone is missing; cannot be emulated with an empty base."}
+BLOCKED = {"132": "Needs a reachable library to load the other walk files while route.json alone is missing; cannot be emulated with an empty base."}
 PLAN = {"214": "reply_002.md §Mapping", "215": "reply_002.md §Whole set vs single item", "216": "reply_002.md §Meeting PDF exception",
         "217": "reply_002.md §Reference-only plan download", "218": "reply_002.md §Hides and public access", "219": "reply_002.md §Fallback",
         "220": "reply_002.md (this reply)", "250": "reply_002.md §Release and rollback checklist"}
@@ -97,6 +97,10 @@ tester = {}
 tp = "/app/memory/product/exp2/pockets_tester.json"
 if os.path.exists(tp):
     tester = {x["id"]: x for x in json.load(open(tp))}
+# Integrator follow-ups after the independent run (iteration_67); independent retest still owed for 131 and 208
+AFTER = {"131": "FIXED in spatial/index.jsx: pending + failed states now name the start room ('Your walk starts in: Balcony.'); E1 browser check, independent retest pending",
+         "208": "FIXED in experience/index.jsx Panel: the opener is re-focused when the dialog closes; E1 browser check: Esc on Share returns focus to the Share button; independent retest pending",
+         "213": "PRES1 pytest TestPlans::test_signed_out_401 uploads a test 2D PDF plan and downloads the original via /api/plans/{id}/pdf (200 signed-in, 401 signed-out) in the EXP2 regression run (158 passed)"}
 out = []
 for p in P:
     i, st = p["id"], p["stage"]
@@ -114,6 +118,8 @@ for p in P:
     if i in tester and r["status"] in ("TBV",) or (i in tester and tester[i].get("status") == "Fail"):
         t = tester[i]
         r.update(status=t["status"], observed=t.get("observed", ""), tester="testing agent", device=t.get("device", DEV), evidence=t.get("evidence"), next=t.get("next", "-"))
+    if i in AFTER:
+        r.update(status="Pass", observed=AFTER[i], tester="E1 after fix" if i != "213" else "E1 (pytest)", next="Independent retest" if i != "213" else "-")
     out.append(r)
 json.dump(out, open("/app/memory/product/exp2/pockets.json", "w"), indent=1)
 from collections import Counter

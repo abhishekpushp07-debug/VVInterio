@@ -1,0 +1,36 @@
+{
+  "summary": "EXP2 Marine rev 02 independent acceptance: frontend only, Playwright Chromium emulation, preview only. I checked all 76 TBV pockets and wrote the results to /app/memory/product/exp2/pockets_tester.json: 65 Pass, 2 Fail (131, 208), 9 Blocked (079, 080, 081, 084, 111, 128, 133, 134 need hosted model/walk/panorama assets; 213 has no active plan PDF in preview and uploads are off-limits). Emulation only; I make no claims about physical devices or hosted playback. With an empty base: overview, hero and room cards, gallery, 360 pending, plan toggles and pins, planner (36 pieces, 26 catalogue types, numeric/rotate/touch drag, duplicate/remove, undo/redo, reset, save/open JSON, malformed reject, 2600x2020 PNG), share (origin, allow-list, copy fallback), downloads ?file=, film 1080p/720p, mode off/all, phone 360-390 and 844x390, reduced motion, and cleanup after leaving all worked. With the invalid base https://media.invalid/v1 (restored afterwards): the failed-image state with one manual Retry and no auto-retry worked, as did delayed then failed model/walk states, cancelling a load, and stale base clearing. Staff: owner login, studio home, family Present -> /present, booking, and a payment shown live in the Timeline all passed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Panel dialog (Share sheet / Explore Marine menu)", "issue": "Pocket 208: closing the dialog (Esc or Close) leaves focus on <body> instead of the trigger. Panel calls node.close() in a passive effect cleanup, after React has removed the dialog, so the browser's native focus restore does not happen.", "selector": "frontend/src/experience/index.jsx:24-30", "priority": "MEDIUM"},
+      {"component": "Spatial pending/failed status", "issue": "Pocket 131: /walk?room=balcony (and /model?room=x) pending and failed states never name the intended start room. They show only 'Preparing your walk · Marine · Eight spaces' or 'This view is being prepared'.", "selector": "frontend/src/experience/spatial/index.jsx:236-258 (.vx-sp-status)", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Phone 360px plan/planner, gallery grid", "issues": ["Some touch targets are under 44px: plan Zoom in/out 31x33, planner Undo/Redo 29x36, gallery 'Tour <room>' 360° links 49x23, hero room-name link 76x21"]},
+      {"screen": "Spatial routing (code review)", "issues": ["index.jsx:92 onRoom navigates to /<mode>?room=id and drops auto=1, so choosing a room during a guided walk ends the guide (useEffect stopGuide). Confirm this is intended (pocket 128)."]}
+    ]
+  },
+  "test_report_links": ["/app/memory/product/exp2/pockets_tester.json", "/app/memory/product/exp2/proofs/tester/", "/tmp/cam/t.mjs (node unit check of poseFromLink/poseForLink)"],
+  "action_items": [
+    "Fix 208: in Panel (experience/index.jsx:24-30) save const prev=document.activeElement before showModal(), and in cleanup call node.close() and then prev?.focus?.() (or use useLayoutEffect).",
+    "Fix 131: render active.name (from the ?room= start) inside the vx-sp-status pending and failed blocks (spatial/index.jsx:236-258).",
+    "Optional: decide whether a room change on /walk?auto=1 should keep auto=1 (index.jsx:92).",
+    "Optional: enlarge sub-44px touch targets at 360px.",
+    "Blocked pockets 079/080/081/084/111/128/133/134 need hosted residence.glb/walk.glb/route.json/panoramas. 213 needs an active plan with an original PDF (none in preview; all 26 PDF plan_files are deleted)."
+  ],
+  "critical_code_review_comments": [
+    "experience/index.jsx Panel: dialog close happens in a passive cleanup after DOM removal, so focus is not restored (208).",
+    "spatial/index.jsx: with an empty base, status goes straight to 'error' and never shows the loading state. That is correct for zero requests, but the copy gives no room context.",
+    "Notice failure Retry uses window.location.reload(). It is a single manual action, not a loop, so acceptable.",
+    "Downloads.jsx guard: correct; an empty base shows the notice and makes no requests."
+  ],
+  "updated_files": ["/app/memory/product/exp2/pockets_tester.json", "/app/memory/product/exp2/proofs/tester/* (screenshots, Marine-Layout.json/png, bad.json, bad2.json)"],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "65/67 testable pockets passed (97%); 9 blocked"},
+  "seed_data_creation": "On the existing family tscheck-exp2-67481 inclusive family (decc4937cc4b): one Present meeting and one UPI payment were recorded; the family was archived afterwards via archive_tscheck.py --ns tscheck-exp2 (restorable). Booking VIS-A538CE (visit bd727c57...) was created and then cancelled via the API. Enquiry 1a094175835c47cc81d492a0cb997fe8 (name 'tscheck-exp2 TEST visitor') remains, because archive_tscheck does not cover enquiries.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Preview settings at the end: experience_mode=marine, experience_media_base='' (verified). Use domcontentloaded instead of networkidle on public site pages, which never go idle. Plan pins only respond to real pointer events (onClick handles keyboard only, event.detail===0). Planner localStorage key: vv.marine.furniture.v1 (clear it before tests). Retest 131 and 208 after the fixes; the Blocked pockets need hosted media.",
+  "rca of the issue": "208: Panel's useEffect cleanup runs node.close() after React has already removed the <dialog>. A disconnected dialog has no previously-focused element to restore, so focus lands on <body>. Repro: open Share, press Esc, then check document.activeElement (BODY). Fix: save and restore focus manually. 131: the vx-sp-status markup has static strings and no active room name."
+}

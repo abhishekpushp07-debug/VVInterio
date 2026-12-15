@@ -189,7 +189,7 @@ export default function Film({ rooms, media, shareRef }) {
           </div>
           <div className="vx-fl-screen">
             <video ref={player} controls playsInline preload="auto" muted={muted}
-              poster={media("poster0.jpg") || undefined} src={media(`Marine-${quality}.mp4`) || undefined}
+              poster={media("marine-room-living-pano-poster") || undefined} src={media(`marine-film-${quality}`) || undefined}
               aria-label="Marine walkthrough, three minutes"
               onLoadedMetadata={onMetadata} onLoadedData={onMetadata} onTimeUpdate={sync} onSeeking={sync} onSeeked={sync}
               onVolumeChange={e => setMuted(e.currentTarget.muted || e.currentTarget.volume === 0)}

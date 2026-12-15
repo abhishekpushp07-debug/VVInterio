@@ -91,10 +91,10 @@ export default function Spatial({
   const [guided, setGuided] = useState(false),
     [retry, setRetry] = useState(0),
     [software, setSoftware] = useState(false);
-  const model = media(orbit ? 'residence.glb' : 'walk.glb');
-  const sky = orbit ? '' : media('sky.jpg'),
-    mask = orbit ? '' : media('walkmap.png'),
-    course = orbit ? '' : media('route.json');
+  const model = media(orbit ? 'marine-model-cutaway-cutaway' : 'marine-walkthrough-scene');
+  const sky = orbit ? '' : media('marine-walkthrough-sky'),
+    mask = orbit ? '' : media('marine-walkthrough-mask'),
+    course = orbit ? '' : media('marine-walkthrough-route');
   useEffect(() => {
     const c = controller.current,
       old = initial.current;
@@ -239,17 +239,17 @@ export default function Spatial({
             <>
               <span className="vx-sp-loading" />
               <strong>{orbit ? 'Preparing your model' : 'Preparing your walk'}</strong>
-              <span>{orbit ? 'Marine · Furnished apartment' : 'Marine · Eight spaces'}</span>
+              <span>{orbit ? 'Marine · Furnished apartment' : 'Marine · Eight spaces'}{active?.name ? ` · Starts in ${active.name}` : ''}</span>
             </>
           ) : (
             <>
               <Compass />
               <strong>This view is being prepared</strong>
-              <span>Please check back soon.</span>
+              <span>Please check back soon.{active?.name ? ` ${orbit ? 'Selected room' : 'Your walk starts in'}: ${active.name}.` : ''}</span>
               <div className="vx-sp-error">
-                <button type="button" onClick={() => setRetry((x) => x + 1)}>
+                {mediaOn() && <button type="button" onClick={() => setRetry((x) => x + 1)}>
                   Try again
-                </button>
+                </button>}
                 <button type="button" onClick={onPlan}>
                   Floor plan
                 </button>

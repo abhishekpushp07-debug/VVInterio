@@ -520,6 +520,8 @@ async def put_settings(b: SettingsIn, user=Depends(owner)):
         mb = upd["experience_media_base"].strip().rstrip("/")
         if mb and not re.fullmatch(r"https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(:\d{1,5})?(/[A-Za-z0-9._~%-]+)*", mb):
             raise AppError(400, "Enter an https:// library address without query, # or login details", fields=["experience_media_base"])
+        if mb.lower().endswith("/marine"):
+            raise AppError(400, "Enter the library root only; /marine is added automatically", fields=["experience_media_base"])
         upd["experience_media_base"] = mb
     await db.site_content.update_one({"id": "settings"}, {"$set": {"id": "settings", **upd, "updated_by": user["name"], "updated_at": now_iso()}}, upsert=True)
     return await settings()

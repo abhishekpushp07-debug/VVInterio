@@ -1,0 +1,610 @@
+[
+ {
+  "id": "018",
+  "status": "Pass",
+  "observed": "With mode=off, direct /experience/marine/rooms/kitchen?light=night and a browser refresh both showed the public SiteShell 404 with noindex, and no viewer chunks or thumbs loaded.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/mode_off_direct_room.jpg",
+  "next": "none"
+ },
+ {
+  "id": "020",
+  "status": "Pass",
+  "observed": "With mode=all, /experience showed the Marine overview, /experience/marine/plan worked, and unknown /experience/coastal showed the public 404.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/mode_all_unknown_collection.jpg",
+  "next": "Mode was set back to marine"
+ },
+ {
+  "id": "023",
+  "status": "Pass",
+  "observed": "Owner login from /signin went to /studio/home and showed the full staff navigation (Studio home, Families, Present...).",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/studio_home.jpg",
+  "next": "none"
+ },
+ {
+  "id": "034",
+  "status": "Pass",
+  "observed": "The backend returned scope=live/mode off for www.vvinterio.com and for a spoofed *.preview.emergentagent.com.attacker.com host. In the SPA, changing the base from https://media.invalid/v1 to empty without a reload re-entered the gate with no stale media requests, and Retry was hidden.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "curl Host header check + in-SPA gate re-entry (tester run log)",
+  "next": "none"
+ },
+ {
+  "id": "052",
+  "status": "Pass",
+  "observed": "Next/prev stepped the hero through d0..d7 local thumbs. Each slide label, gallery link and 360 link matched its own room.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/overview_desktop.jpg",
+  "next": "none"
+ },
+ {
+  "id": "053",
+  "status": "Pass",
+  "observed": "With an empty base, every overview image (the hero plus 8 cards) loaded with naturalWidth>0, and no broken-image icon showed at first paint.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/overview_desktop.jpg",
+  "next": "none"
+ },
+ {
+  "id": "054",
+  "status": "Pass",
+  "observed": "While imagery was pending, gallery tiles kept the name and palette (e.g. Living room / Sage & oak), the 360 view kept the name and dimensions (Master bedroom 10′1″ × 12′5″ · 136.38 ft²), and the detail view kept the name, palette and description.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/gallery_grid_empty_base.jpg",
+  "next": "The gallery detail shows no dimensions (optional)"
+ },
+ {
+  "id": "055",
+  "status": "Pass",
+  "observed": "The 8 room cards appear in the order living, dining, kitchen, guest, balcony, master, ensuite, common, with matching names, sq ft and /rooms/<slug> links.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/overview_desktop.jpg",
+  "next": "none"
+ },
+ {
+  "id": "056",
+  "status": "Pass",
+  "observed": "In the hero, Next from Common bath wrapped to Living room and Prev from Living wrapped to Common bath. Gallery detail next/prev also wrapped common<->living.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (NEXT/PREV-wrap)",
+  "next": "none"
+ },
+ {
+  "id": "057",
+  "status": "Pass",
+  "observed": "Emulated touch: a 150px horizontal swipe changed the slide; a 200px vertical swipe did not change it and was not preventDefault-ed. The hero has touch-action:auto, so page scroll is not blocked.",
+  "device": "Playwright Chromium 1280x800 + synthetic TouchEvent/CDP touch emulation",
+  "evidence": "tester run log (SWIPE-*)",
+  "next": "A physical phone check is still recommended"
+ },
+ {
+  "id": "058",
+  "status": "Pass",
+  "observed": "From slide 3 the hero label opened /gallery/kitchen (h1 Kitchen). With ?slide=guest, Start 360 opened /rooms/guest.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (HERO->gallery / HERO->360)",
+  "next": "none"
+ },
+ {
+  "id": "060",
+  "status": "Pass",
+  "observed": "The gallery says \"These concept images show the intended finishes. Open the 360° tour for the modelled room layout.\" The detail caption reads \"Concept image · See 360° for the modelled layout.\"",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/gallery_detail_kitchen.jpg",
+  "next": "none"
+ },
+ {
+  "id": "061",
+  "status": "Pass",
+  "observed": "The hero alt is a full scene description. Filmstrip thumbs use room names as alt. Room-card images have alt=\"\" as decorative, next to an h3 room name.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (IMGS/DETAIL)",
+  "next": "none"
+ },
+ {
+  "id": "062",
+  "status": "Pass",
+  "observed": "In gallery detail, ArrowRight/Left changed rooms, Esc unzoomed and then returned to the grid, Tab reached all controls with a 3px focus outline, and an emulated swipe moved to the next room.",
+  "device": "Playwright Chromium 1280x800 + synthetic TouchEvent/CDP touch emulation",
+  "evidence": "tester run log (KEY/TABS/SWIPE detail)",
+  "next": "none"
+ },
+ {
+  "id": "063",
+  "status": "Pass",
+  "observed": "With base=https://media.invalid/v1, all 8 tiles showed the being-prepared notice with Retry. One manual Retry made exactly 1 request (gallery2.jpg), and nothing auto-retried in the next 5s.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/gallery_failed_retry_invalid_base.jpg",
+  "next": "Base was restored to empty"
+ },
+ {
+  "id": "064",
+  "status": "Pass",
+  "observed": "With thumbs delayed 2.5s, all 8 cards held 271x178 boxes and names before and after the images loaded (no layout shift).",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/overview_slow_thumbs.jpg",
+  "next": "none"
+ },
+ {
+  "id": "065",
+  "status": "Pass",
+  "observed": "Controls stay light (Start 360 #fffdf7 with dark text, outline Share, translucent slide arrows), and the room imagery keeps its design colours.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/overview_desktop.jpg",
+  "next": "none"
+ },
+ {
+  "id": "076",
+  "status": "Pass",
+  "observed": "The spatial chunk (src_experience_spatial_index_jsx.chunk.js) was fetched only after clicking 3D model on the overview.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (076 chunks on demand)",
+  "next": "none"
+ },
+ {
+  "id": "078",
+  "status": "Pass",
+  "observed": "The pending model screen offers Try again, Floor plan (->/plan) and the header back link (->/experience/marine).",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/model_pending_empty_base.jpg",
+  "next": "none"
+ },
+ {
+  "id": "079",
+  "status": "Blocked",
+  "observed": "The room selector stays in the hidden UI (hidden={!ready}) until residence.glb loads. ?room= works for all slugs without errors, but the selector cannot be used without model assets.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (model ?room=*)",
+  "next": "Retest with a hosted residence.glb"
+ },
+ {
+  "id": "080",
+  "status": "Blocked",
+  "observed": "The model room selection UI cannot be reached without assets. The code (index.jsx:92) navigates to /model?room=<id>, which would stay on the model route.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "code review spatial/index.jsx + index.jsx:92",
+  "next": "Retest with hosted media"
+ },
+ {
+  "id": "081",
+  "status": "Blocked",
+  "observed": "The Enter 360 button is inside the hidden ready UI and cannot be clicked while the model is absent.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "code review spatial/index.jsx:329-337",
+  "next": "Retest with hosted media"
+ },
+ {
+  "id": "082",
+  "status": "Pass",
+  "observed": "Before load, the Floor plan button on model and walk navigated to /experience/marine/plan, and Back returned to the model route. The ready-state 2D plan button needs assets.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (->plan, walk->plan)",
+  "next": "Recheck the ready-state 2D plan button with media"
+ },
+ {
+  "id": "083",
+  "status": "Pass",
+  "observed": "With an invalid base, the model went straight to the failed state. With media.invalid requests hung, the walk showed \"Preparing your walk\" at 1.5s, then the failed state after about 4s (probe timeout). No requests were made with an empty base.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/model_delayed_loading.jpg",
+  "next": "none"
+ },
+ {
+  "id": "084",
+  "status": "Blocked",
+  "observed": "The unsupported-graphics/software fallback only triggers on a WebGL context failure after the model boots, which needs real assets.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "code review spatial/index.jsx:136-141",
+  "next": "Retest on a device with hosted media"
+ },
+ {
+  "id": "085",
+  "status": "Pass",
+  "observed": "Leaving /model during \"Preparing your model\" (media hung) via Back opened a normal overview (title Marine | VV Interio, no spatial root left), even after waiting 5s.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (085 after cancel)",
+  "next": "none"
+ },
+ {
+  "id": "086",
+  "status": "Pass",
+  "observed": "After leaving /walk?auto=1 by SPA navigation to /, the requestAnimationFrame count did not increase over 2s, and no viewer keydown/fullscreen/wheel listeners remained.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (AFTER LEAVE raf delta 0)",
+  "next": "none"
+ },
+ {
+  "id": "101",
+  "status": "Pass",
+  "observed": "/experience/marine/rooms opened the Living room panorama view (aria-label \"Living room panorama...\") with the being-prepared chip.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (ROOMS)",
+  "next": "none"
+ },
+ {
+  "id": "105",
+  "status": "Pass",
+  "observed": "Without a loaded panorama, the header \"Back to Marine overview\" link points to /experience/marine and works.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (NAVBACK)",
+  "next": "none"
+ },
+ {
+  "id": "107",
+  "status": "Pass",
+  "observed": "Share links use the current origin https://vv-interiors--7a7aqah4.preview.emergentagent.com on the rooms, plan, planner, overview and downloads pages.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/share_sheet_copy_fallback.jpg",
+  "next": "none"
+ },
+ {
+  "id": "108",
+  "status": "Pass",
+  "observed": "Shared links kept only supported params: light/yaw/pitch/zoom on rooms, links/measure on plan, slide on overview, file on downloads.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (SHARE*)",
+  "next": "none"
+ },
+ {
+  "id": "109",
+  "status": "Pass",
+  "observed": "foo, token, family, utm_source, secret, evil and ref were all dropped from share addresses.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (SHARE1/SHARE-plan/SHARE-dl)",
+  "next": "none"
+ },
+ {
+  "id": "110",
+  "status": "Pass",
+  "observed": "light=night set Evening aria-pressed=true. yaw=45.5/pitch=10/zoom=1.4 round-tripped into the share link, and poseFromLink/poseForLink returned the same values in a node unit check.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "node /tmp/cam/t.mjs + tester run log",
+  "next": "The rendered camera pose needs hosted panoramas"
+ },
+ {
+  "id": "111",
+  "status": "Blocked",
+  "observed": "Clamping works (yaw 999->180, pitch -500->-89, zoom 99->2.5, NaN->home), but the Reset view button acts on a loaded camera, which needs a panorama.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "node /tmp/cam/t.mjs",
+  "next": "Retest reset with hosted panoramas"
+ },
+ {
+  "id": "112",
+  "status": "Pass",
+  "observed": "navigator.share is unavailable in Chromium headless. The sheet opened with a read-only address field and only Copy link, so the system Share button was correctly hidden.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/share_sheet_copy_fallback.jpg",
+  "next": "none"
+ },
+ {
+  "id": "113",
+  "status": "Pass",
+  "observed": "When clipboard.writeText rejected, the status read \"Press and hold the selected link to copy it.\" and the full link (0-133) was selected in the focused input.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/share_sheet_copy_fallback.jpg",
+  "next": "none"
+ },
+ {
+  "id": "126",
+  "status": "Pass",
+  "observed": "/walk shows \"Free walk\" and /walk?auto=1 shows \"Guided walk\" (title and selector), both with the pending notice and no heavy requests.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (WALK/WALKAUTO)",
+  "next": "none"
+ },
+ {
+  "id": "128",
+  "status": "Blocked",
+  "observed": "The walk room picker is hidden until walk assets load. The code navigates to /walk?room=<id> (it stays in walk mode) but drops auto=1, so a room change during a guided walk ends the guide (index.jsx:92).",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "code review index.jsx:92 + spatial/index.jsx:106",
+  "next": "Decide whether auto=1 should be kept on a room change; retest with media"
+ },
+ {
+  "id": "129",
+  "status": "Pass",
+  "observed": "Floor plan on the pending walk screen navigated to /experience/marine/plan.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/walk_pending_balcony.jpg",
+  "next": "none"
+ },
+ {
+  "id": "130",
+  "status": "Pass",
+  "observed": "Without assets the joystick is not visible, the Auto walk button is not rendered, and .vx-sp-ui is hidden.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (walk controls)",
+  "next": "none"
+ },
+ {
+  "id": "131",
+  "status": "Fail",
+  "observed": "For /walk?room=balcony, the pending state shows \"Preparing your walk · Marine · Eight spaces\" and the failed state shows only \"This view is being prepared\", with no start-room name.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/walk_pending_balcony.jpg",
+  "next": "Integrator: show active.name (e.g. Balcony) in the vx-sp-status block, spatial/index.jsx:236-258"
+ },
+ {
+  "id": "133",
+  "status": "Blocked",
+  "observed": "The movement vs looking help panel only renders in the ready UI. The text exists in code (\"Move the left joystick and drag anywhere else to look around...\") and in the surface aria-label.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "code review spatial/index.jsx:207,345-362",
+  "next": "Retest with walk assets"
+ },
+ {
+  "id": "134",
+  "status": "Blocked",
+  "observed": "A pending animation stopped on a route change (rAF count unchanged after leaving), but an active walk cannot be started without walk.glb/route.json.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (AFTER LEAVE)",
+  "next": "Retest with hosted walk assets"
+ },
+ {
+  "id": "156",
+  "status": "Pass",
+  "observed": "The film group \"Video quality\" offers 1080p (Full HD · 84 MB) and 720p (Compact · 22.8 MB) as aria-pressed toggles. Selecting 720p pressed it, and the pending notice showed with no video src.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/film_pending.jpg",
+  "next": "none"
+ },
+ {
+  "id": "159",
+  "status": "Pass",
+  "observed": "/downloads?file=Marine_Plan.pdf listed \"Measured floor plan\" first with the vx-picked highlight. Share kept only file=Marine_Plan.pdf.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/downloads_file_deeplink.jpg",
+  "next": "none"
+ },
+ {
+  "id": "177",
+  "status": "Pass",
+  "observed": "/experience/plan/plan.svg was served 200 image/svg+xml. Dimensions (2′9″, 9′4″, 74.81 ft²) were legible at 310% zoom, and the room list showed dims and areas.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/plan_measured.jpg",
+  "next": "none"
+ },
+ {
+  "id": "178",
+  "status": "Pass",
+  "observed": "The planner loaded /experience/plan/edit-plan.svg as 200 image/svg+xml.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (SVGREQ)",
+  "next": "none"
+ },
+ {
+  "id": "179",
+  "status": "Pass",
+  "observed": "The Measurements toggle swapped plan.svg/clean.svg (measure=0) while the 360 links stayed checked with 8 pins.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (S1)",
+  "next": "none"
+ },
+ {
+  "id": "180",
+  "status": "Pass",
+  "observed": "The 360 links toggle removed/restored the 8 pins (links=0) while the drawing (plan.svg) and the Drawing style stayed the same.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (S3/S4/links click)",
+  "next": "none"
+ },
+ {
+  "id": "181",
+  "status": "Pass",
+  "observed": "With both off (measure=0&links=0) the drawing was clean with 0 pins. Each one restored on its own (measure only -> plan.svg with 0 pins; then links -> 8 pins).",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (S2-S4)",
+  "next": "none"
+ },
+ {
+  "id": "182",
+  "status": "Pass",
+  "observed": "A mouse click on each of the 8 pins opened the matching /rooms/<slug> (living...common), and keyboard Enter on the ensuite pin opened ensuite.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (PINS mouse)",
+  "next": "none"
+ },
+ {
+  "id": "183",
+  "status": "Pass",
+  "observed": "Ensuite and common bath pins are 44px with centres 82px apart, and the room list buttons Tour Ensuite / Tour Common bath opened the correct rooms.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (BATH/LIST)",
+  "next": "none"
+ },
+ {
+  "id": "185",
+  "status": "Pass",
+  "observed": "A CDP two-finger pinch zoomed the plan from 100% to 310%. A one-finger drag after zoom did not trigger room navigation. The pan offset was checked only visually.",
+  "device": "Playwright Chromium 1280x800 + synthetic TouchEvent/CDP touch emulation",
+  "evidence": "tester run log (Zpinch/Zpan1finger)",
+  "next": "Physical touch device check recommended"
+ },
+ {
+  "id": "186",
+  "status": "Pass",
+  "observed": "plan?measure=0&links=0 -> Edit layout -> planner?measure=0&links=0 -> Done returned to plan?measure=0&links=0 with both switches still off.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (to planner/back)",
+  "next": "none"
+ },
+ {
+  "id": "189",
+  "status": "Pass",
+  "observed": "Numeric fields set W 1500, D clamped to 4500, angle 45, then Rotate made it 135. A CDP touch drag on piece 0 at 390px moved it (x=8514, y=5602 saved).",
+  "device": "Playwright Chromium 1280x800 + synthetic TouchEvent/CDP touch emulation",
+  "evidence": "/app/memory/product/exp2/proofs/tester/phone390_planner_touch.jpg",
+  "next": "none"
+ },
+ {
+  "id": "190",
+  "status": "Pass",
+  "observed": "Duplicating piece 3 (Coffee table) gave 37 pieces. Remove deleted only the duplicate (36), and piece 2/3 were unchanged.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (DUP/REM)",
+  "next": "none"
+ },
+ {
+  "id": "191",
+  "status": "Pass",
+  "observed": "After 3 undos the sofa was back at 45° with 36 pieces, 2 redos brought back the 37th piece, and Ctrl+Z undid again.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (UNDO3/REDO2/CTRLZ)",
+  "next": "none"
+ },
+ {
+  "id": "192",
+  "status": "Pass",
+  "observed": "Reset brought back 36 pieces with the sofa at 2082/825/0, and the option list matched the initial layout exactly. The message offers Undo.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (RESET)",
+  "next": "none"
+ },
+ {
+  "id": "193",
+  "status": "Pass",
+  "observed": "Save file downloaded Marine-Layout.json (plan marine-v1, mm). Reopening it after a reset restored the same 37-piece list, including the sofa at 1500/4500/135.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/Marine-Layout.json",
+  "next": "none"
+ },
+ {
+  "id": "194",
+  "status": "Pass",
+  "observed": "Truncated JSON and an invalid kind/width file each showed \"Choose a valid Marine layout JSON file\" and kept the 36-piece layout.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/bad.json",
+  "next": "none"
+ },
+ {
+  "id": "195",
+  "status": "Pass",
+  "observed": "Export PNG downloaded Marine-Layout.png at 2600x2020 RGBA, showing the rotated sofa and the added round table.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/Marine-Layout.png",
+  "next": "none"
+ },
+ {
+  "id": "197",
+  "status": "Pass",
+  "observed": "The planner note reads \"Edits stay on this device. The 3D tour stays as designed...\" and the status says \"Saved on this device\".",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/planner_desktop.jpg",
+  "next": "none"
+ },
+ {
+  "id": "198",
+  "status": "Pass",
+  "observed": "After editing, Share from the planner gave just .../experience/marine/planner, with no layout data and evil=1 dropped. The share sheet says furniture edits stay on the device.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (SHARE-planner)",
+  "next": "none"
+ },
+ {
+  "id": "201",
+  "status": "Pass",
+  "observed": "The public landing nav shows Experience Centre, and /experience/marine opened signed-out in 0.54s with the overview.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/overview_desktop.jpg",
+  "next": "none"
+ },
+ {
+  "id": "203",
+  "status": "Pass",
+  "observed": "The viewer header has only the brand, Overview/Rooms/Gallery/Floor plan/Downloads, Share and the menu. There are no staff/admin/login links on viewer pages.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (HDR stafflinks [])",
+  "next": "none"
+ },
+ {
+  "id": "204",
+  "status": "Pass",
+  "observed": "The wordmark reads \"VV Interio\" with \"Experience Centre\", the h1 is Marine, and titles use \"Marine | VV Interio\".",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/overview_desktop.jpg",
+  "next": "none"
+ },
+ {
+  "id": "206",
+  "status": "Pass",
+  "observed": "At 390/360px the menu navigated to Floor plan, Downloads and Gallery. The gallery, plan, planner and downloads pages had no horizontal overflow.",
+  "device": "Playwright Chromium phone emulation 390x844, 360x740, 844x390",
+  "evidence": "/app/memory/product/exp2/proofs/tester/phone390_overview.jpg",
+  "next": "none"
+ },
+ {
+  "id": "207",
+  "status": "Pass",
+  "observed": "The overview Book a visit link opened /book-visit. A showroom slot was booked (VIS-A538CE) and then cancelled via the API.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/book_visit.jpg",
+  "next": "The tscheck-exp2 enquiry record 1a094175... remains"
+ },
+ {
+  "id": "208",
+  "status": "Fail",
+  "observed": "After closing the Share sheet (Esc) or the Explore Marine menu (Close), document.activeElement was <body>, not the Share or view-selector trigger. The visitor context (URL) was kept.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (FOCUS after close)",
+  "next": "Integrator: index.jsx:24-30 Panel - save document.activeElement before showModal() and focus it in cleanup (close() runs after the dialog is removed, so native restore does not happen)"
+ },
+ {
+  "id": "209",
+  "status": "Pass",
+  "observed": "Across 10 viewer routes (42 unique refs), the only external hosts were Google Fonts. There were no old hosting addresses, /f/ family links or tokens.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (209)",
+  "next": "none"
+ },
+ {
+  "id": "213",
+  "status": "Blocked",
+  "observed": "The preview has no active 2D plan with an original PDF (all 26 PDF plan_files are deleted). GET /api/plans/{id}/pdf returned 401 signed-out and 404 for a deleted plan. Uploading is off-limits.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "curl /api/plans/373b4dddb8c8/pdf",
+  "next": "Retest after the owner seeds a plan PDF"
+ },
+ {
+  "id": "230",
+  "status": "Pass",
+  "observed": "At 390x844, 360x740 and 844x390, scrollWidth equalled the viewport on overview, gallery, detail, plan, planner and downloads. Some text links and 360 zoom buttons are under 44px (e.g. Zoom in 31x33, Undo 29x36 at 360).",
+  "device": "Playwright Chromium phone emulation 390x844, 360x740, 844x390",
+  "evidence": "/app/memory/product/exp2/proofs/tester/phone360x740_planner.jpg",
+  "next": "Minor: enlarge small touch targets"
+ },
+ {
+  "id": "231",
+  "status": "Pass",
+  "observed": "Tab order is logical with a 3px focus ring on every control. With reduced motion, no viewer element kept a transition or animation, and scroll-behavior was auto.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (RM/TABS)",
+  "next": "none"
+ },
+ {
+  "id": "233",
+  "status": "Pass",
+  "observed": "With an empty base, controls were usable 0.54s after DOMContentLoaded. The total transfer was 935 KB (mostly the JS bundle), with 8 local thumbs (~10-14 KB each) and 0 mp4/glb/pdf/gallery requests.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (PERF/T2C)",
+  "next": "none"
+ },
+ {
+  "id": "234",
+  "status": "Pass",
+  "observed": "After leaving Marine for /, the viewer root was gone, rAF calls did not increase, and the viewer document listeners had been removed.",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "tester run log (AFTER LEAVE)",
+  "next": "none"
+ },
+ {
+  "id": "235",
+  "status": "Pass",
+  "observed": "Owner staff entry works. The family profile Present button (family linked to flat C-1102) opened /present/<sid> with its chapters, and End meeting showed a summary. Recording a payment moved payments from 1 to 2 and put \"Payment recorded (UPI)\" at the top of the Timeline with no page navigation. Booking passed (see 207).",
+  "device": "Playwright Chromium 1280x800 emulation (headless)",
+  "evidence": "/app/memory/product/exp2/proofs/tester/payment_timeline_live.jpg",
+  "next": "The flat-page Start meeting dialog path was not exercised; the tscheck-exp2 data was archived"
+ }
+]

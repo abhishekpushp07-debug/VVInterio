@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
  "collection": "marine",
- "revision": 1,
+ "revision": 2,
  "provisional": true,
  "rooms": [
   "living",
@@ -53,7 +53,8 @@
      "sha256": "2392bbe0f4280e592f3e2eca82ce1c02687aa82a0410df63ced7181c494965e2",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/living"
+     "pagePath": "/experience/marine/rooms/living",
+     "support": true
     }
    ]
   },
@@ -165,7 +166,8 @@
      "sha256": "eafd0986158cb045838361c94514d595045019ac7aa83e28d019a37908341ce5",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/dining"
+     "pagePath": "/experience/marine/rooms/dining",
+     "support": true
     }
    ]
   },
@@ -277,7 +279,8 @@
      "sha256": "3d9d3643d186a3e2f51147e3ca570221b2583205980e35c1d098a09fe72eb802",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/kitchen"
+     "pagePath": "/experience/marine/rooms/kitchen",
+     "support": true
     }
    ]
   },
@@ -389,7 +392,8 @@
      "sha256": "09ba0c6e845e3c731b4c0cb92eb2bb6b0a7af8ec0385e4e8b10fcbb7ec4598b3",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/guest"
+     "pagePath": "/experience/marine/rooms/guest",
+     "support": true
     }
    ]
   },
@@ -501,7 +505,8 @@
      "sha256": "5dd4a7aa85b994d92b154da4c333766cb514469436607a76b56a7629632da413",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/balcony"
+     "pagePath": "/experience/marine/rooms/balcony",
+     "support": true
     }
    ]
   },
@@ -613,7 +618,8 @@
      "sha256": "de61a47655607b7059371b4ba6ba107be9da8311a809714824de36da71bdcc2c",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/master"
+     "pagePath": "/experience/marine/rooms/master",
+     "support": true
     }
    ]
   },
@@ -725,7 +731,8 @@
      "sha256": "5b36415baf0d78f4a1785f9d9d3a38fabc42625faa5388107e4594435416f839",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/ensuite"
+     "pagePath": "/experience/marine/rooms/ensuite",
+     "support": true
     }
    ]
   },
@@ -837,7 +844,8 @@
      "sha256": "d5298b3134b8debf7dd9c811194628dba6c7e7005123c64ad10ddb494c170aeb",
      "mime": "image/jpeg",
      "role": "poster",
-     "pagePath": "/experience/marine/rooms/common"
+     "pagePath": "/experience/marine/rooms/common",
+     "support": true
     }
    ]
   },
@@ -985,7 +993,8 @@
      "sha256": "5f21cc366b3cf54f6ae43852d2b7e6f31d75109d7243f4818b35e625de6b5ed9",
      "mime": "application/json",
      "role": "route",
-     "pagePath": "/experience/marine/walk?auto=1"
+     "pagePath": "/experience/marine/walk?auto=1",
+     "support": true
     },
     {
      "variantId": "marine-walkthrough-mask",
@@ -995,7 +1004,8 @@
      "sha256": "e475e9d8d32d92c3fa7367e44717c8b4234e8716a0c54eaa241afe316df7ae3d",
      "mime": "image/png",
      "role": "mask",
-     "pagePath": "/experience/marine/walk"
+     "pagePath": "/experience/marine/walk",
+     "support": true
     },
     {
      "variantId": "marine-walkthrough-sky",
@@ -1005,7 +1015,8 @@
      "sha256": "ef0a78846e6cad528dcbb4b932cbcec12d6852055101ac930c6a3a573cb7ed2a",
      "mime": "image/jpeg",
      "role": "sky",
-     "pagePath": "/experience/marine/walk"
+     "pagePath": "/experience/marine/walk",
+     "support": true
     }
    ]
   },
@@ -1159,6 +1170,112 @@
      "pagePath": "/experience/marine/downloads?file=Marine_Plan.pdf"
     }
    ]
+  }
+ ],
+ "filmCues": [
+  {
+   "path": "/experience/marine/film",
+   "t": 0
+  },
+  {
+   "path": "/experience/marine/film?room=living",
+   "t": 10
+  },
+  {
+   "path": "/experience/marine/film?room=living&part=s",
+   "t": 19
+  },
+  {
+   "path": "/experience/marine/film?room=living&part=c",
+   "t": 23
+  },
+  {
+   "path": "/experience/marine/film?room=dining",
+   "t": 30
+  },
+  {
+   "path": "/experience/marine/film?room=dining&part=s",
+   "t": 39
+  },
+  {
+   "path": "/experience/marine/film?room=dining&part=c",
+   "t": 43
+  },
+  {
+   "path": "/experience/marine/film?room=kitchen",
+   "t": 50
+  },
+  {
+   "path": "/experience/marine/film?room=kitchen&part=s",
+   "t": 59
+  },
+  {
+   "path": "/experience/marine/film?room=kitchen&part=c",
+   "t": 63
+  },
+  {
+   "path": "/experience/marine/film?room=guest",
+   "t": 70
+  },
+  {
+   "path": "/experience/marine/film?room=guest&part=s",
+   "t": 79
+  },
+  {
+   "path": "/experience/marine/film?room=guest&part=c",
+   "t": 83
+  },
+  {
+   "path": "/experience/marine/film?room=balcony",
+   "t": 90
+  },
+  {
+   "path": "/experience/marine/film?room=balcony&part=s",
+   "t": 99
+  },
+  {
+   "path": "/experience/marine/film?room=balcony&part=c",
+   "t": 103
+  },
+  {
+   "path": "/experience/marine/film?room=master",
+   "t": 110
+  },
+  {
+   "path": "/experience/marine/film?room=master&part=s",
+   "t": 119
+  },
+  {
+   "path": "/experience/marine/film?room=master&part=c",
+   "t": 123
+  },
+  {
+   "path": "/experience/marine/film?room=ensuite",
+   "t": 130
+  },
+  {
+   "path": "/experience/marine/film?room=ensuite&part=s",
+   "t": 139
+  },
+  {
+   "path": "/experience/marine/film?room=ensuite&part=c",
+   "t": 143
+  },
+  {
+   "path": "/experience/marine/film?room=common",
+   "t": 150
+  },
+  {
+   "path": "/experience/marine/film?room=common&part=s",
+   "t": 159
+  },
+  {
+   "path": "/experience/marine/film?room=common&part=c",
+   "t": 163
+  },
+  {
+   "path": "/experience/marine/film?part=plan",
+   "t": 170
   }
  ]
 }

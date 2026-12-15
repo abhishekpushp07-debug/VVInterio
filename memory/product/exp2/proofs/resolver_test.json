@@ -1,0 +1,144 @@
+[
+ {
+  "name": "empty base → no URL (zero requests)",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "empty base → probe makes no request",
+  "ok": true,
+  "got": 0
+ },
+ {
+  "name": "stable key → current file, /marine once, prefix kept",
+  "ok": true,
+  "got": "https://media.example.com/v1/marine/n3.jpg"
+ },
+ {
+  "name": "original selector (room + light) → same file",
+  "ok": true,
+  "got": "marine-room-guest-pano-night"
+ },
+ {
+  "name": "films, 3D, downloads by key",
+  "ok": true,
+  "got": [
+   "Marine-1080p.mp4",
+   "Marine-720p.mp4",
+   "residence.glb",
+   "Marine_Plan.pdf"
+  ]
+ },
+ {
+  "name": "unlisted name rejected",
+  "ok": true,
+  "got": "n9.jpg"
+ },
+ {
+  "name": "invalid base 'http://x.com' → treated as empty",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "invalid base 'https://u:p@x.com' → treated as empty",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "invalid base 'https://x.com/a?b=1' → treated as empty",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "invalid base 'https://x.com/#f' → treated as empty",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "invalid base '/relative' → treated as empty",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "invalid base 'https://x.com//a' → treated as empty",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "rev 2: stable key → n3.jpg",
+  "ok": true,
+  "got": "https://media.example.com/v1/marine/n3.jpg"
+ },
+ {
+  "name": "rev 2: old names - resolve to current",
+  "ok": true,
+  "got": []
+ },
+ {
+  "name": "rev 2: other 60 keys unchanged",
+  "ok": true,
+  "got": 60
+ },
+ {
+  "name": "rev 3: stable key → n3.v2.jpg",
+  "ok": true,
+  "got": "https://media.example.com/v1/marine/n3.v2.jpg"
+ },
+ {
+  "name": "rev 3: old names n3.jpg resolve to current",
+  "ok": true,
+  "got": [
+   "https://media.example.com/v1/marine/n3.v2.jpg"
+  ]
+ },
+ {
+  "name": "rev 3: other 60 keys unchanged",
+  "ok": true,
+  "got": 60
+ },
+ {
+  "name": "rev 4: stable key → n3.v3.jpg",
+  "ok": true,
+  "got": "https://media.example.com/v1/marine/n3.v3.jpg"
+ },
+ {
+  "name": "rev 4: old names n3.jpg,n3.v2.jpg resolve to current",
+  "ok": true,
+  "got": [
+   "https://media.example.com/v1/marine/n3.v3.jpg",
+   "https://media.example.com/v1/marine/n3.v3.jpg"
+  ]
+ },
+ {
+  "name": "rev 4: other 60 keys unchanged",
+  "ok": true,
+  "got": 60
+ },
+ {
+  "name": "switch: new URLs use the new root",
+  "ok": true,
+  "got": "https://new.example.com/v2/marine/n3.jpg"
+ },
+ {
+  "name": "new host failure reported",
+  "ok": true,
+  "got": false
+ },
+ {
+  "name": "late OLD success is ignored (resolves false, URLs stay on new root)",
+  "ok": true,
+  "got": "https://new.example.com/v2/marine/Marine-1080p.mp4"
+ },
+ {
+  "name": "new root re-probed (stale answer did not cache success)",
+  "ok": true,
+  "got": [
+   "https://new.example.com/v2/marine/poster0.jpg"
+  ]
+ },
+ {
+  "name": "new host success accepted",
+  "ok": true,
+  "got": true
+ }
+]
