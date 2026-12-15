@@ -20,7 +20,7 @@ export default function MoneySettings() {
   const sum = s.milestones.reduce((t, m) => t + (Number(m.pct) || 0), 0);
   const save = async () => {
     setBusy(true);
-    try { setS((await api.put("/cus2/settings", { legal_name: s.legal_name, address: s.address, gstin: s.gstin.trim().toUpperCase(), receipt_prefix: s.receipt_prefix, milestones: s.milestones.map((m) => ({ name: m.name, pct: Number(m.pct) || 0 })), terms: s.terms })).data); toast.success("Settings saved"); }
+    try { setS((await api.put("/cus2/settings", { legal_name: s.legal_name, address: s.address, gstin: s.gstin.trim().toUpperCase(), receipt_prefix: s.receipt_prefix, studio_phone: s.studio_phone || "", sign_off: s.sign_off || "", milestones: s.milestones.map((m) => ({ name: m.name, pct: Number(m.pct) || 0 })), terms: s.terms })).data); toast.success("Settings saved"); }
     catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
   return <div className="max-w-4xl space-y-6 pb-24" data-testid="money-settings">
@@ -29,6 +29,8 @@ export default function MoneySettings() {
       <label className="block text-sm font-semibold text-ink/70">Company legal name<input value={s.legal_name} onChange={(e) => set("legal_name", e.target.value)} className={inp} data-testid="ms-legal-name" /></label>
       <label className="block text-sm font-semibold text-ink/70">GSTIN (optional)<input value={s.gstin} onChange={(e) => set("gstin", e.target.value.toUpperCase())} placeholder="15 characters" className={inp} data-testid="ms-gstin" /></label>
       <label className="block text-sm font-semibold text-ink/70 md:col-span-2">Address<textarea value={s.address} onChange={(e) => set("address", e.target.value)} className="glass mt-1 min-h-[72px] w-full rounded-2xl p-3 text-sm" data-testid="ms-address" /></label>
+      <label className="block text-sm font-semibold text-ink/70">Studio phone for WhatsApp messages<input value={s.studio_phone || ""} onChange={(e) => set("studio_phone", e.target.value)} placeholder="10-digit number; brand phone is used if empty" className={inp} data-testid="ms-studio-phone" /></label>
+      <label className="block text-sm font-semibold text-ink/70">Sign-off line<input value={s.sign_off || ""} onChange={(e) => set("sign_off", e.target.value)} placeholder="e.g. Team VV Interio" className={inp} data-testid="ms-sign-off" /></label>
       <label className="block text-sm font-semibold text-ink/70">Receipt prefix<input value={s.receipt_prefix} onChange={(e) => set("receipt_prefix", e.target.value.toUpperCase())} className={inp} data-testid="ms-prefix" />
         <span className="mt-1 block text-xs font-normal text-ink/55">Receipts look like {s.receipt_prefix || "VV-R"}-{new Date().getFullYear()}-0001</span></label></section>
     <section className="glass space-y-3 rounded-[26px] p-5"><div className="eyebrow">Default payment plan</div>

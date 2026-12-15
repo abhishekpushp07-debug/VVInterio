@@ -5,7 +5,7 @@ import { api, errMsg } from "../../lib/api";
 import { GlassSearch, PageHead, Segmented, Stat } from "../../components/glass";
 import { inr } from "../../components/cus/Money";
 import { GstSummary } from "./GstSummary";
-import { WaReminder } from "../../components/cus/WhatsApp";
+import { PhoneHint, WaReminder } from "../../components/cus/WhatsApp";
 
 const FILTERS = [{ value: "all", label: "All" }, { value: "overdue", label: "Overdue" }, { value: "due_7", label: "Due in 7 days" }, { value: "fully_paid", label: "Fully paid" }];
 const SORTS = { balance: ["Balance (high first)", (a, b) => b.balance - a.balance], overdue: ["Overdue (high first)", (a, b) => b.overdue - a.overdue],
@@ -41,7 +41,7 @@ function Row({ r, open }) {
       </div>
       <ChevronRight className="hidden h-5 w-5 text-ink/40 lg:block" />
     </button>
-    {remind && <div className="shrink-0 lg:w-[190px]"><WaReminder fid={r.family_id} ok={r.mobile_ok} testid={`collections-wa-${r.ref || r.family_id}`} /></div>}
+    {remind && <div className="shrink-0 lg:w-[190px]"><WaReminder fid={r.family_id} ok={r.mobile_ok} last={r.last_reminded} testid={`collections-wa-${r.ref || r.family_id}`} /></div>}
     </div>
   );
 }
@@ -57,6 +57,7 @@ function CollectionsList({ data }) {
   }, [data, filter, q, sort]);
   return (
     <section className="mt-8 space-y-4" data-testid="collections-list">
+      <PhoneHint missing={data.phone_missing} />
       <div className="flex flex-wrap items-center gap-3">
         <Segmented options={FILTERS.map((f) => ({ ...f, label: `${f.label} (${data.counts[f.value]})` }))} value={filter} onChange={setFilter} testid="collections-filter" />
         <GlassSearch value={q} onChange={setQ} placeholder="Search name or reference" testid="collections-search" className="min-w-[220px] flex-1" />

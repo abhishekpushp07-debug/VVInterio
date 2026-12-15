@@ -17,6 +17,7 @@ NS = f"tscheck-cus3-{int(time.time()) % 100000}"
 TODAY = date.today()
 D = lambda n: (TODAY + timedelta(days=n)).isoformat()  # noqa: E731
 S = {}
+START = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
 
 
 def login(email):
@@ -51,13 +52,17 @@ def pay(s, fid, amount, **kw):
     return r.json()["id"]
 
 
-def payments_fingerprint():
+def payments_fingerprint(ids=None):
+    # parallel-safe: fingerprints the records that existed when the test started (other workers only ADD records)
     from dotenv import dotenv_values
     from pymongo import MongoClient
     e = dotenv_values("/app/backend/.env")
     dbx = MongoClient(e["MONGO_URL"])[e["DB_NAME"]]
-    docs = sorted((json.dumps(d, sort_keys=True, default=str) for d in dbx.payments.find({}, {"_id": 0})))
-    deals = sorted((json.dumps(d, sort_keys=True, default=str) for d in dbx.deals.find({}, {"_id": 0})))
+    if ids is None:  # records older than this test module (other workers only touch records they create)
+        old = list(dbx.payments.find({"created_at": {"$lt": START}}, {"id": 1, "family_id": 1}))
+        return [p["id"] for p in old], [d["family_id"] for d in dbx.deals.find({"family_id": {"$in": list({p["family_id"] for p in old})}}, {"family_id": 1})]
+    docs = sorted((json.dumps(d, sort_keys=True, default=str) for d in dbx.payments.find({"id": {"$in": ids[0]}}, {"_id": 0})))
+    deals = sorted((json.dumps(d, sort_keys=True, default=str) for d in dbx.deals.find({"family_id": {"$in": ids[1]}}, {"_id": 0})))
     return hashlib.sha256("".join(docs + deals).encode()).hexdigest()
 
 
@@ -113,7 +118,11 @@ class TestCUS3:
 
     def test_gst_summary_and_csv(self, owner):
         m = TODAY.isoformat()[:7]
-        g = owner.get(f"{API}/cus3/gst", params={"month": m}).json()
+        for _ in range(5):  # other workers add receipts meanwhile: keep a window where the summary did not move
+            g = owner.get(f"{API}/cus3/gst", params={"month": m}).json()
+            r = owner.get(f"{API}/cus3/gst.csv", params={"month": m})
+            if owner.get(f"{API}/cus3/gst", params={"month": m}).json() == g:
+                break
         mine = [x for x in g["receipts"] if x["family"].startswith(NS)]
         assert len(mine) == 3
         five = next(x for x in mine if x["amount"] == 500000)
@@ -124,7 +133,6 @@ class TestCUS3:
         s = g["summary"]
         assert s["receipts"] == len(ok) and s["received"] == sum(x["amount"] for x in ok)
         assert s["taxable"] == sum(x["taxable"] for x in withg) and s["gst"] == sum(x["gst"] for x in withg)
-        r = owner.get(f"{API}/cus3/gst.csv", params={"month": m})
         assert r.status_code == 200 and r.headers["content-type"].startswith("text/csv") and f"VV-GST-{m}.csv" in r.headers["content-disposition"]
         rows = list(csv.DictReader(io.StringIO(r.content.decode("utf-8-sig"))))
         rec = [x for x in rows if x["Status"] == "Received"]
@@ -146,12 +154,13 @@ class TestCUS3:
         assert (x["amount"], x["taxable"], x["gst"]) == (old["amount"], old["amount"], old["gst"]) and x["rule"].startswith("on top")
 
     def test_read_only(self, owner):
-        before = payments_fingerprint()
+        ids = payments_fingerprint()
+        before = payments_fingerprint(ids)
         for _ in range(2):
             owner.get(f"{API}/cus3/collections")
             owner.get(f"{API}/cus3/gst")
             owner.get(f"{API}/cus3/gst.csv", params={"month": TODAY.isoformat()[:7]})
-        assert payments_fingerprint() == before
+        assert payments_fingerprint(ids) == before
 
     @pytest.mark.parametrize("email", ["frontdesk@vvinterio.test", "designer@vvinterio.test", "estimator@vvinterio.test", "publisher@vvinterio.test"])
     def test_other_roles_403(self, email):

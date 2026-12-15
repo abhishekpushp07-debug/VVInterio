@@ -24,7 +24,7 @@ router = APIRouter(prefix="/api/cus2", tags=["CUS2 payments & agreement"])
 money = roles_only(["Owner", "Consultant"], "Only the owner or a consultant can see payments and the agreement")
 owner = roles_only(["Owner"], "Only the owner can change these settings")
 MODES = ["Cash", "UPI", "Bank transfer", "Cheque", "Card"]
-DEFAULTS = {"id": "cus2", "legal_name": "VV Interio", "address": "", "gstin": "", "receipt_prefix": "VV-R",
+DEFAULTS = {"id": "cus2", "legal_name": "VV Interio", "address": "", "gstin": "", "receipt_prefix": "VV-R", "studio_phone": "", "sign_off": "",
             "milestones": [{"name": "Booking", "pct": 10}, {"name": "Design sign-off", "pct": 40}, {"name": "Material at site", "pct": 40}, {"name": "Handover", "pct": 10}],
             "terms": "1. The scope is as listed in this agreement; changes are agreed in writing.\n2. Payments follow the plan above; work moves to the next stage once the milestone is paid.\n3. Timelines start after design sign-off and site readiness.\n4. Materials and finishes are as per the chosen design; equivalent substitutes need the family's approval.\n5. Warranty and service as per VV Interio's standard terms."}
 
@@ -133,6 +133,8 @@ class SettingsIn(BaseModel):
     receipt_prefix: str = Field(min_length=1, max_length=12, pattern=r"^[A-Za-z0-9-]+$")
     milestones: List[MileIn] = Field(min_length=1)
     terms: str = Field("", max_length=20000)
+    studio_phone: str = Field("", max_length=20, description="CUS5: phone shown in WhatsApp reminders / receipt messages (falls back to the brand phone)")
+    sign_off: str = Field("", max_length=200, description="CUS5: closing line for WhatsApp messages")
 
 
 @router.get("/settings", summary="Payments & agreement settings (company, GSTIN, receipt prefix, default milestones, terms)")
@@ -146,6 +148,10 @@ async def put_settings(b: SettingsIn, user=Depends(owner)):
     if b.gstin.strip() and not re.fullmatch(r"[0-9A-Z]{15}", b.gstin.strip().upper()):
         raise AppError(400, "GSTIN must be 15 letters or digits", fields=["gstin"])
     b.gstin = b.gstin.strip()
+    ph = re.sub(r"[\s-]", "", b.studio_phone or "")
+    if ph and not re.fullmatch(r"(\+?91)?[6-9]\d{9}|0\d{9,11}", ph):
+        raise AppError(400, "Enter a 10-digit phone number", fields=["studio_phone"])
+    b.studio_phone, b.sign_off = (b.studio_phone or "").strip(), (b.sign_off or "").strip()
     d = {"id": "cus2", **b.model_dump(), "gstin": b.gstin.upper(), "receipt_prefix": b.receipt_prefix.upper(), "updated_at": now_iso(), "updated_by": user["name"]}
     await db.settings.update_one({"id": "cus2"}, {"$set": d}, upsert=True)
     return await settings()

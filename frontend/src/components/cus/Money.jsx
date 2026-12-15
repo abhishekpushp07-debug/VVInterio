@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton } from "../glass";
 import { StatusPill } from "../kit";
-import { ShareReceipt, WaReminder } from "./WhatsApp";
+import { PhoneHint, ShareReceipt, ThankYouPrompt, WaReminder } from "./WhatsApp";
 
 const card = "glass rounded-[26px] p-5";
 const inp = "glass mt-1 block h-12 w-full rounded-2xl px-3 text-base text-ink";
@@ -124,9 +124,11 @@ export function useMoney(fid, onChange) {
 export function PaymentsSection({ money, homes, fid, me }) {
   const { v, setV } = money;
   const [mode, setMode] = useState(null);
-  const [wa, setWa] = useState({ ok: false });
-  useEffect(() => { api.get(`/cus4/families/${fid}/whatsapp`).then((r) => setWa(r.data)).catch(() => setWa({ ok: false })); }, [fid]);
-  const logged = () => money.load();
+  const [wa, setWa] = useState({ ok: false, reminders: {} });
+  const [thanks, setThanks] = useState(null);
+  const loadWa = useCallback(() => api.get(`/cus4/families/${fid}/whatsapp`).then((r) => setWa(r.data)).catch(() => setWa({ ok: false, reminders: {} })), [fid]);
+  useEffect(() => { loadWa(); }, [loadWa]);
+  const logged = () => { money.load(); loadWa(); };
   if (!v) return <div className="lg-skeleton h-32 rounded-3xl" />;
   if (v.error) return <p className="text-sm text-ink/60" data-testid="money-no-access">{v.error}</p>;
   const d = v.deal;
@@ -143,12 +145,14 @@ export function PaymentsSection({ money, homes, fid, me }) {
       <table className="w-full text-sm" data-testid="deal-plan"><thead className="text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="py-1">Milestone</th><th>Due date</th><th className="text-right">Amount</th><th className="text-right">Paid</th><th className="text-right">Due</th><th /></tr></thead>
         <tbody>{d.milestones.map((m) => <tr key={m.id} className="border-t border-white/70" data-testid={`plan-row-${m.name}`}><td className="py-2 font-semibold">{m.name}{m.pct != null ? <span className="font-normal text-ink/55"> · {m.pct}%</span> : ""}</td><td>{m.due || "—"}</td><td className="text-right">{inr(m.amount)}</td><td className="text-right">{inr(m.paid)}</td>
           <td className="text-right">{m.overdue ? <StatusPill tone="amber" data-testid={`plan-overdue-${m.name}`}>Overdue {inr(m.due_left)}</StatusPill> : inr(m.due_left)}</td>
-          <td className="pl-2 text-right">{m.due_left > 0 && <WaReminder fid={fid} milestoneId={m.id} ok={wa.ok} onLogged={logged} label="Remind" testid={`plan-wa-${m.name}`} />}</td></tr>)}</tbody></table>
+          <td className="pl-2 text-right">{m.due_left > 0 && <WaReminder fid={fid} milestoneId={m.id} ok={wa.ok} onLogged={logged} label="Remind" last={wa.reminders?.[m.id]} testid={`plan-wa-${m.name}`} />}</td></tr>)}</tbody></table>
       {d.plan_sum !== d.total && <p className="text-sm font-semibold text-amber-900" data-testid="deal-plan-mismatch-show">Plan adds up to {inr(d.plan_sum)} of {inr(d.total)}</p>}
       {d.history?.length > 0 && <details className="text-xs text-ink/60" data-testid="deal-history"><summary className="min-h-[44px] cursor-pointer py-3 font-semibold">Deal history ({d.history.length})</summary>
         {d.history.slice().reverse().map((h, i) => <p key={i}>{h.at.slice(0, 16).replace("T", " ")} · {h.by} · {h.changes.map((c) => { const f = (x) => (typeof x === "number" && !["gst_pct", "payment plan"].includes(c.field) ? inr(x) : x ?? "—"); return `${LABEL[c.field] || c.field}: ${f(c.old)} → ${f(c.new)}`; }).join(" · ")}</p>)}</details>}
     </div>
-    {mode === "pay" ? <PayForm fid={fid} v={v} me={me} onDone={(x) => { setV(x); setMode(null); }} onCancel={() => setMode(null)} />
+    {thanks && <ThankYouPrompt p={thanks} ok={wa.ok} onLogged={logged} onClose={() => setThanks(null)} />}
+    <PhoneHint missing={wa.ok && wa.phone_missing} />
+    {mode === "pay" ? <PayForm fid={fid} v={v} me={me} onDone={(x) => { setV(x); setMode(null); const p = (x.payments || []).find((q) => q.id === x.id); if (p && p.status === "Received") setThanks(p); }} onCancel={() => setMode(null)} />
       : <PrimaryButton onClick={() => setMode("pay")} data-testid="pay-add"><Plus className="h-4 w-4" />Record payment</PrimaryButton>}
     <div className="space-y-2" data-testid="payments-list">{v.payments.slice().reverse().map((p) => <div key={p.id} className={`glass flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 ${p.status === "Cancelled" ? "bg-white/40 text-ink/75" : ""}`} data-testid={`payment-${p.receipt_no}`}>
       <Receipt className="h-4 w-4 text-sky-700" /><span className="font-mono text-xs text-ink/70">{p.receipt_no}</span><span className={`font-semibold ${p.status === "Cancelled" ? "line-through" : ""}`}>{inr(p.amount)}</span>

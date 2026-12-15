@@ -1,0 +1,20 @@
+{
+ "iteration": 38, "phase": "cus4", "passed": 9, "failed": 0, "bugs": [],
+ "action_items": [
+  {"type": "note", "severity": "low", "detail": "JRN-723 UI: GST month selector only lists months that have receipts, so the disabled 'No receipts this month' state can't be reached from the UI with current data. The API returns 404 'No receipts this month' for an empty month (2001-01), and the disabled/label logic is in GstSummary.jsx."},
+  {"type": "note", "severity": "low", "detail": "JRN-726 'Add a mobile number first' was checked through the API only (GET /cus4/families/{fid}/whatsapp returns ok:false with that message; reminder and share return 400). Family creation requires a mobile, so the mobile was cleared directly in Mongo on a tscheck family. The disabled-button UI was code-reviewed in WhatsApp.jsx but not rendered in a browser check."},
+  {"type": "note", "severity": "low", "detail": "Share-link expiry was simulated by setting expires_at in the past on the test's own receipt_shares row."}
+ ],
+ "retest_needed": false,
+ "checks": [
+  {"criterion": "CUS3b India time + FIFO", "name": "test_tscheck_cus4.py::test_cus3b_fifo_ist", "lane": "backend", "status": "passed", "evidence": "POST payment 94400 with no milestone_id -> collections row overdue=2360000 (₹23,600); money shows paid 9440000"},
+  {"criterion": "JRN-722/723 Month pack", "name": "test_tscheck_cus4.py::test_month_pack", "lane": "backend", "status": "passed", "evidence": "GET /cus4/pack.zip?month=2026-12 200 VV-Accounts-2026-12.zip; receipts/<no>.pdf and cancelled/<no>.pdf byte-equal to receipt.pdf reprints; CSV header same as gst.csv; summary 'Receipts (received): N' = /cus3/gst; 2001-01 -> 404 'No receipts this month'"},
+  {"criterion": "JRN-724 WhatsApp reminder", "name": "test_tscheck_cus4.py::test_whatsapp_reminder", "lane": "backend", "status": "passed", "evidence": "POST reminder 200 url https://wa.me/91<mob>?text=… with name, Booking, ₹, IST due date, Hindi; Timeline has 'Reminder opened in WhatsApp'"},
+  {"criterion": "JRN-725 Receipt share link", "name": "test_tscheck_cus4.py::test_receipt_share_link", "lane": "backend", "status": "passed", "evidence": "share 200; signed-out GET /cus4/r/<tok> 200 PDF byte-equal; tampered/revoked/expired/cancelled -> 410; share on cancelled receipt 400; not in openapi or sitemap"},
+  {"criterion": "JRN-726/727 Mobile + access", "name": "test_tscheck_cus4.py::test_no_mobile_and_roles", "lane": "backend", "status": "passed", "evidence": "no mobile -> {ok:false,message:'Add a mobile number first'}, reminder/share 400; designer/estimator/frontdesk get 403 on all 5 cus4 APIs"},
+  {"criterion": "JRN-724/725 + CUS3b UI (family Payments)", "name": "cus4-family-payments-wa", "lane": "browser", "status": "passed", "evidence": "pay-date defaults to today (IST); after paying 94,400: Paid 94,400, Overdue 23,600; Remind opens wa.me/91<mob> with message; Share opens wa.me with /api/cus4/r/ link; revoking makes the link return 410; Timeline shows both log entries"},
+  {"criterion": "JRN-724/722 UI (Collections + GST)", "name": "cus4-collections-wa-month-pack", "lane": "browser", "status": "passed", "evidence": "Collections overdue row WhatsApp reminder opens wa.me with ₹59,000 Booking; GST summary 'Download month pack' downloads VV-Accounts-YYYY-MM.zip"},
+  {"criterion": "JRN-729 Regression (backend)", "name": "cus1/cus2*/cus2r/cus3 suites", "lane": "backend", "status": "passed", "evidence": "21 passed"},
+  {"criterion": "JRN-729 Regression + JRN-727 UI", "name": "cus3-designer-no-collections, cus2-designer-no-money, cus3-collections-gst-owner, sim2-present-from-flat, cus1-new-family-home-picker", "lane": "browser", "status": "passed", "evidence": "all 5 re-ran persisted and passed; designer gets 403 and sees no money UI"}
+ ]
+}

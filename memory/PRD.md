@@ -791,3 +791,6 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 
 ## CUS4 (16 Dec 2026)
 - Month pack ZIP (GST CSV + frozen receipt PDFs + summary.txt, cancelled/), staff-tapped WhatsApp reminders (EN+HI) and receipt share with private 7-day revocable link; Timeline logs taps. Payment form date = India today. backend/cus4.py, tests/test_cus4.py.
+
+## CUS5 (16 Dec 2026)
+- Reminder history (wa_reminders; "Reminded N days ago", <24h confirm), studio phone + sign-off settings, payment thank-you prompt (EN+HI + private link), GST picker offers last 12 months. tests/test_cus5.py; CUS1-5 suites 111 passed (parallel).

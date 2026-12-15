@@ -34,7 +34,7 @@ async def studio():
     from brand import brand
     b = await brand()
     s = await settings()
-    return s.get("legal_name") or b.get("studio_name") or "VV Interio", b.get("phone") or ""
+    return s.get("legal_name") or b.get("studio_name") or "VV Interio", s.get("studio_phone") or b.get("phone") or "", s.get("sign_off") or ""
 
 
 async def stored_pdf(p):
@@ -61,7 +61,7 @@ async def pack(month: str = Query(..., pattern=MONTH), user=Depends(money)):
                 return x, await stored_pdf(pays[x["id"]])
         for x, pdf in await asyncio.gather(*(one(x) for x in lines)):
             z.writestr(f"{'receipts' if x['status'] == 'Received' else 'cancelled'}/{x['receipt_no']}.pdf", pdf)
-        name, _ = await studio()
+        name, _, _ = await studio()
         z.writestr("summary.txt", "\n".join([
             f"{name} — accounts pack for {datetime.strptime(month, '%Y-%m').strftime('%B %Y')}",
             f"Prepared {today_ist().isoformat()} (India time) by {user['name']}", "",
@@ -85,7 +85,11 @@ class ReminderIn(BaseModel):
 async def wa_status(fid: str, user=Depends(money)):
     f = await get_family(fid)
     ok = bool(fam_mobile(f))
-    return {"ok": ok, "message": None if ok else NO_MOBILE}
+    _, phone, _ = await studio()
+    rem = {}
+    async for r in db.wa_reminders.find({"family_id": fid}, {"_id": 0, "milestone_id": 1, "at": 1}):
+        rem[r["milestone_id"]] = max(rem.get(r["milestone_id"], ""), r["at"])
+    return {"ok": ok, "message": None if ok else NO_MOBILE, "phone_missing": not phone, "reminders": rem, "last_at": max(rem.values(), default=None)}
 
 
 @router.post("/families/{fid}/whatsapp/reminder", summary="Build a wa.me reminder link for a staff tap and log it on the Timeline (nothing is sent)")
@@ -102,7 +106,7 @@ async def reminder(fid: str, b: ReminderIn, user=Depends(money)):
     m = next((x for x in ms if x["id"] == b.milestone_id), None) if b.milestone_id else (ms[0] if ms else None)
     if not m:
         raise AppError(400, "Nothing is due on this plan")
-    name, phone = await studio()
+    name, phone, sign = await studio()
     who = (f.get("family") or {}).get("name") or f.get("name")
     amt, due = inr(m["due_left"]), nice_date(m.get("due"))
     late = m["overdue"]
@@ -112,7 +116,8 @@ async def reminder(fid: str, b: ReminderIn, user=Depends(money)):
     hi = (f"नमस्ते {who}, {name} की ओर से एक विनम्र याद दिलाना: {m['name']} का भुगतान {amt} "
           + (f"{due} को देय था।" if late else f"{due} को देय है।") + " अगर भुगतान हो चुका है तो कृपया इस संदेश को अनदेखा करें। धन्यवाद!"
           + (f" कोई सवाल? हमें {phone} पर कॉल करें।" if phone else ""))
-    msg = f"{en}\n\n{hi}"
+    msg = f"{en}\n\n{hi}" + (f"\n\n{sign}" if sign else "")
+    await db.wa_reminders.insert_one({"family_id": fid, "milestone_id": m["id"], "at": datetime.now(timezone.utc).isoformat(), "by": user["name"]})
     await log(fid, user["name"], f"Reminder opened in WhatsApp ({m['name']}, {amt})")
     return {"url": f"https://wa.me/{num}?text={quote(msg)}", "message": msg, "milestone": m["name"]}
 
@@ -131,8 +136,7 @@ def share_out(s):
             "active": not s.get("revoked") and s["expires_at"] > nowz()}
 
 
-@router.post("/payments/{pid}/share", summary="Create a private 7-day link to this one receipt PDF and a wa.me message for a staff tap; logged on the Timeline")
-async def share(pid: str, user=Depends(money)):
+async def make_share(pid, user, thanks=False):
     p = await db.payments.find_one({"id": pid}, {"_id": 0})
     if not p:
         raise AppError(404, "Receipt not found")
@@ -144,17 +148,32 @@ async def share(pid: str, user=Depends(money)):
         raise AppError(400, "A cancelled receipt can't be shared")
     now = datetime.now(timezone.utc)
     s = {"id": secrets.token_hex(6), "token": secrets.token_urlsafe(24), "payment_id": pid, "family_id": p["family_id"], "by": user["name"],
-         "created_at": now.isoformat(), "expires_at": (now + timedelta(days=SHARE_DAYS)).isoformat(), "revoked": False}
+         "created_at": now.isoformat(), "expires_at": (now + timedelta(days=SHARE_DAYS)).isoformat(), "revoked": False, "kind": "thanks" if thanks else "share"}
     await db.receipt_shares.insert_one(dict(s))
     link = f"{public_base()}/api/cus4/r/{s['token']}"
-    name, _ = await studio()
+    name, phone, sign = await studio()
     who = (f.get("family") or {}).get("name") or f.get("name")
-    msg = (f"Namaste {who}, thank you for your payment. Receipt {p['receipt_no']} for {inr(p['amount'])} dated {nice_date(p['date'])} from {name}: {link}"
-           f"\n(This private link works for {SHARE_DAYS} days.)"
-           f"\n\nनमस्ते {who}, भुगतान के लिए धन्यवाद। {name} की रसीद {p['receipt_no']}, राशि {inr(p['amount'])}, दिनांक {nice_date(p['date'])}: {link}"
-           f"\n(यह निजी लिंक {SHARE_DAYS} दिन तक चलेगा।)")
-    await log(p["family_id"], user["name"], f"Receipt shared on WhatsApp ({p['receipt_no']})")
+    amt, on = inr(p["amount"]), nice_date(p["date"])
+    if thanks:
+        en = f"Namaste {who}, thank you! We have received your payment of {amt} on {on}. Your receipt {p['receipt_no']} from {name}: {link}"
+        hi = f"नमस्ते {who}, धन्यवाद! {on} को आपका {amt} का भुगतान हमें मिल गया है। {name} की रसीद {p['receipt_no']}: {link}"
+    else:
+        en = f"Namaste {who}, thank you for your payment. Receipt {p['receipt_no']} for {amt} dated {on} from {name}: {link}"
+        hi = f"नमस्ते {who}, भुगतान के लिए धन्यवाद। {name} की रसीद {p['receipt_no']}, राशि {amt}, दिनांक {on}: {link}"
+    msg = (f"{en}\n(This private link works for {SHARE_DAYS} days.)" + (f" Questions? Call us on {phone}." if phone else "")
+           + f"\n\n{hi}\n(यह निजी लिंक {SHARE_DAYS} दिन तक चलेगा।)" + (f" कोई सवाल? हमें {phone} पर कॉल करें।" if phone else "") + (f"\n\n{sign}" if sign else ""))
+    await log(p["family_id"], user["name"], f"{'Thank-you' if thanks else 'Receipt'} {'opened' if thanks else 'shared'} on WhatsApp ({p['receipt_no']})")
     return {"url": f"https://wa.me/{num}?text={quote(msg)}", "message": msg, "link": link, "share": share_out(s)}
+
+
+@router.post("/payments/{pid}/share", summary="Create a private 7-day link to this one receipt PDF and a wa.me message for a staff tap; logged on the Timeline")
+async def share(pid: str, user=Depends(money)):
+    return await make_share(pid, user)
+
+
+@router.post("/payments/{pid}/thanks", summary="CUS5: one-tap thank-you after a payment (EN + HI) with the private receipt link; logged; never automatic")
+async def thanks(pid: str, user=Depends(money)):
+    return await make_share(pid, user, thanks=True)
 
 
 @router.get("/payments/{pid}/shares", summary="Receipt links made for this receipt (active / expired / revoked)")

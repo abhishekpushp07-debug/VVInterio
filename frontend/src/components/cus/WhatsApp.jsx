@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link2, MessageCircle } from "lucide-react";
+import { Link2, MessageCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { QuietButton } from "../glass";
@@ -21,15 +21,34 @@ async function openWa(path, body, onLogged) {
   }
 }
 
-export function WaReminder({ fid, milestoneId, ok, onLogged, testid, label = "WhatsApp reminder" }) {
+const istDay = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+export function remindedText(iso) {
+  if (!iso) return "";
+  const days = Math.round((new Date(istDay(Date.now())) - new Date(istDay(iso))) / 864e5);
+  return days <= 0 ? "Reminded today" : days === 1 ? "Reminded yesterday" : `Reminded ${days} days ago`;
+}
+
+export const PhoneHint = ({ missing }) => (missing ? <p className="text-sm text-ink/60" data-testid="wa-phone-missing">Add studio phone in Settings (Payments &amp; agreement) so reminders carry a number to call.</p> : null);
+
+export function WaReminder({ fid, milestoneId, ok, onLogged, testid, label = "WhatsApp reminder", last }) {
   const [busy, setBusy] = useState(false);
-  const tap = async (e) => { e.stopPropagation(); setBusy(true); await openWa(`/cus4/families/${fid}/whatsapp/reminder`, { milestone_id: milestoneId || null }, onLogged); setBusy(false); };
+  const [mine, setMine] = useState(null);
+  const at = mine || last;
+  const tap = async (e) => {
+    e.stopPropagation();
+    if (at && Date.now() - new Date(at).getTime() < 864e5 && !window.confirm("Reminded today already — open WhatsApp again?")) return;
+    setBusy(true);
+    const d = await openWa(`/cus4/families/${fid}/whatsapp/reminder`, { milestone_id: milestoneId || null }, onLogged);
+    if (d) setMine(new Date().toISOString());
+    setBusy(false);
+  };
   return (
     <span className="inline-flex flex-col items-start">
       <QuietButton onClick={tap} disabled={!ok || busy} className="min-h-[44px]" data-testid={testid} title={ok ? "Opens WhatsApp with a polite message. Nothing is sent until you press send." : NO_MOBILE}>
         <MessageCircle className="h-4 w-4" />{label}
       </QuietButton>
       {!ok && <span className="mt-1 text-xs text-ink/55" data-testid={`${testid}-no-mobile`}>{NO_MOBILE}</span>}
+      {ok && at && <span className="mt-1 text-xs text-ink/55" data-testid={`${testid}-last`}>{remindedText(at)}</span>}
     </span>
   );
 }
@@ -57,5 +76,19 @@ export function ShareReceipt({ p, ok, onLogged }) {
           <QuietButton onClick={() => revoke(s.id)} className="min-h-[44px]" data-testid={`receipt-link-revoke-${s.id}`}>Revoke</QuietButton>
         </span>))}
     </span>
+  );
+}
+
+export function ThankYouPrompt({ p, ok, onLogged, onClose }) {
+  const send = async () => { const d = await openWa(`/cus4/payments/${p.id}/thanks`, {}, onLogged); if (d) onClose(); };
+  return (
+    <div className="glass mb-3 flex flex-wrap items-center gap-3 rounded-2xl p-4" data-testid="wa-thanks-prompt">
+      <span className="text-sm text-ink">Payment {p.receipt_no} recorded. Say thank you?</span>
+      <QuietButton onClick={send} disabled={!ok} className="min-h-[44px]" data-testid="wa-thanks-send" title={ok ? "Opens WhatsApp with a thank-you and the private receipt link" : NO_MOBILE}>
+        <MessageCircle className="h-4 w-4" />Send thank-you on WhatsApp
+      </QuietButton>
+      {!ok && <span className="text-xs text-ink/55">{NO_MOBILE}</span>}
+      <button type="button" onClick={onClose} className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full text-ink/60 hover:bg-white/60" aria-label="Dismiss" data-testid="wa-thanks-dismiss"><X className="h-4 w-4" /></button>
+    </div>
   );
 }

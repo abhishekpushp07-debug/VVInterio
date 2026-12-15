@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Query
 from fastapi.responses import Response
 
 from core import db
-from cus2 import allocate, inr, money, today_ist
+from cus2 import allocate, inr, money, settings, today_ist
 
 router = APIRouter(prefix="/api/cus3", tags=["CUS3 collections & GST summary"])
 MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
@@ -44,6 +44,7 @@ async def collections(user=Depends(money)):
     deals = [d async for d in db.deals.find({}, {"_id": 0, "family_id": 1, "total": 1, "milestones": 1})]
     fams = {f["id"]: f async for f in db.projects.find({"kind": "family", "id": {"$in": [d["family_id"] for d in deals]}},
                                                        {"_id": 0, "id": 1, "name": 1, "ref": 1, "mobile": 1, "family.name": 1, "family.mobile": 1})}
+    last = {x["_id"]: x["at"] async for x in db.wa_reminders.aggregate([{"$group": {"_id": "$family_id", "at": {"$max": "$at"}}}])}
     pays = {}
     month_in = 0
     async for p in db.payments.find({"status": "Received", "family_id": {"$in": list(fams)}}, {"_id": 0, "family_id": 1, "amount": 1, "milestone_id": 1, "date": 1}):
@@ -56,13 +57,15 @@ async def collections(user=Depends(money)):
             continue
         r = row_for(d, pays.get(d["family_id"], []), t)
         n = r["next"]
-        r.update(family_id=f["id"], name=f.get("name") or (f.get("family") or {}).get("name"), ref=f.get("ref"), mobile_ok=bool(fam_mobile(f)),
+        r.update(family_id=f["id"], name=f.get("name") or (f.get("family") or {}).get("name"), ref=f.get("ref"), mobile_ok=bool(fam_mobile(f)), last_reminded=last.get(f["id"]),
                  fully_paid=r["total"] > 0 and r["balance"] <= 0, due_7=bool(n and not n["overdue"] and n["due"] and t <= n["due"] <= week),
                  label={"total": inr(r["total"]), "paid": inr(r["paid"]), "balance": inr(r["balance"]), "overdue": inr(r["overdue"]), "next": n and inr(n["amount"])})
         rows.append(r)
     tot = {"deals": sum(r["total"] for r in rows), "collected": sum(r["paid"] for r in rows), "balance": sum(max(0, r["balance"]) for r in rows),
            "overdue": sum(r["overdue"] for r in rows), "month": month_in}
-    return {"today": t, "month": month, "totals": tot, "totals_label": {k: inr(v) for k, v in tot.items()}, "rows": rows,
+    from brand import brand
+    phone = (await settings()).get("studio_phone") or (await brand()).get("phone")
+    return {"today": t, "month": month, "phone_missing": not phone, "totals": tot, "totals_label": {k: inr(v) for k, v in tot.items()}, "rows": rows,
             "counts": {"all": len(rows), "overdue": sum(1 for r in rows if r["overdue"]), "due_7": sum(1 for r in rows if r["due_7"]), "fully_paid": sum(1 for r in rows if r["fully_paid"])}}
 
 
@@ -89,7 +92,9 @@ async def gst(month: str = Query(None, pattern=MONTH), user=Depends(money)):
     withg = [x for x in ok if x["gst"] is not None]
     s = {"receipts": len(ok), "received": sum(x["amount"] for x in ok), "with_gst": len(withg), "taxable": sum(x["taxable"] for x in withg),
          "gst": sum(x["gst"] for x in withg), "old_rule": sum(1 for x in withg if x["rule"].startswith("on top"))}
-    months = sorted({(p.get("date") or "")[:7] async for p in db.payments.find({}, {"_id": 0, "date": 1}) if p.get("date")} | {month}, reverse=True)
+    t = today_ist()
+    last12 = {f"{t.year - (t.month - 1 - i < 0)}-{(t.month - 1 - i) % 12 + 1:02d}" for i in range(12)}  # empty months stay pickable (CUS5)
+    months = sorted({d[:7] for d in await db.payments.distinct("date") if d} | {month} | last12, reverse=True)
     return {"month": month, "months": months, "summary": s, "summary_label": {k: inr(s[k]) for k in ("received", "taxable", "gst")},
             "receipts": ok, "cancelled": [x for x in lines if x["status"] != "Received"]}
 
