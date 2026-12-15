@@ -5,6 +5,7 @@ import { api, errMsg } from "../../lib/api";
 import { GlassSearch, PageHead, Segmented, Stat } from "../../components/glass";
 import { inr } from "../../components/cus/Money";
 import { GstSummary } from "./GstSummary";
+import { WaReminder } from "../../components/cus/WhatsApp";
 
 const FILTERS = [{ value: "all", label: "All" }, { value: "overdue", label: "Overdue" }, { value: "due_7", label: "Due in 7 days" }, { value: "fully_paid", label: "Fully paid" }];
 const SORTS = { balance: ["Balance (high first)", (a, b) => b.balance - a.balance], overdue: ["Overdue (high first)", (a, b) => b.overdue - a.overdue],
@@ -25,7 +26,9 @@ const Totals = ({ t }) => (
 const NextDue = ({ n }) => (n ? <span>{n.name} · {fmtDate(n.due)} · {inr(n.amount)}</span> : <span className="text-ink/50">Nothing due</span>);
 
 function Row({ r, open }) {
+  const remind = r.overdue > 0 || r.due_7;
   return (
+    <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
     <button type="button" onClick={open} data-testid={`collections-row-${r.ref || r.family_id}`}
       className="glass flex w-full min-h-[64px] flex-col gap-2 rounded-2xl px-4 py-3 text-left transition-colors hover:bg-white/70 lg:grid lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.8fr_auto] lg:items-center lg:gap-4">
       <div><div className="font-semibold text-ink">{r.name}</div><div className="text-xs text-ink/55">{r.ref}</div></div>
@@ -38,6 +41,8 @@ function Row({ r, open }) {
       </div>
       <ChevronRight className="hidden h-5 w-5 text-ink/40 lg:block" />
     </button>
+    {remind && <div className="shrink-0 lg:w-[190px]"><WaReminder fid={r.family_id} ok={r.mobile_ok} testid={`collections-wa-${r.ref || r.family_id}`} /></div>}
+    </div>
   );
 }
 

@@ -2,6 +2,7 @@
 payments and receipts with the same rules as the family Payments section (cus2.view); nothing is written."""
 import csv
 import io
+import re
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, Query
@@ -12,6 +13,16 @@ from cus2 import allocate, inr, money, today_ist
 
 router = APIRouter(prefix="/api/cus3", tags=["CUS3 collections & GST summary"])
 MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
+
+
+def wa_number(mobile):
+    d = re.sub(r"\D", "", mobile or "")
+    d = d[2:] if len(d) == 12 and d.startswith("91") else d[1:] if len(d) == 11 and d.startswith("0") else d
+    return "91" + d if re.fullmatch(r"[6-9]\d{9}", d) else None
+
+
+def fam_mobile(f):
+    return wa_number(f.get("mobile") or (f.get("family") or {}).get("mobile"))
 
 
 def row_for(d, live, today):
@@ -32,7 +43,7 @@ async def collections(user=Depends(money)):
     t, week, month = today.isoformat(), (today + timedelta(days=7)).isoformat(), today.isoformat()[:7]
     deals = [d async for d in db.deals.find({}, {"_id": 0, "family_id": 1, "total": 1, "milestones": 1})]
     fams = {f["id"]: f async for f in db.projects.find({"kind": "family", "id": {"$in": [d["family_id"] for d in deals]}},
-                                                       {"_id": 0, "id": 1, "name": 1, "ref": 1, "family.name": 1})}
+                                                       {"_id": 0, "id": 1, "name": 1, "ref": 1, "mobile": 1, "family.name": 1, "family.mobile": 1})}
     pays = {}
     month_in = 0
     async for p in db.payments.find({"status": "Received", "family_id": {"$in": list(fams)}}, {"_id": 0, "family_id": 1, "amount": 1, "milestone_id": 1, "date": 1}):
@@ -45,7 +56,7 @@ async def collections(user=Depends(money)):
             continue
         r = row_for(d, pays.get(d["family_id"], []), t)
         n = r["next"]
-        r.update(family_id=f["id"], name=f.get("name") or (f.get("family") or {}).get("name"), ref=f.get("ref"),
+        r.update(family_id=f["id"], name=f.get("name") or (f.get("family") or {}).get("name"), ref=f.get("ref"), mobile_ok=bool(fam_mobile(f)),
                  fully_paid=r["total"] > 0 and r["balance"] <= 0, due_7=bool(n and not n["overdue"] and n["due"] and t <= n["due"] <= week),
                  label={"total": inr(r["total"]), "paid": inr(r["paid"]), "balance": inr(r["balance"]), "overdue": inr(r["overdue"]), "next": n and inr(n["amount"])})
         rows.append(r)
@@ -87,13 +98,17 @@ def rupees(p):
     return "" if p is None else f"{p / 100:.2f}"
 
 
-@router.get("/gst.csv", summary="Download the month's receipt lines as CSV (Owner / Consultant)")
-async def gst_csv(month: str = Query(..., pattern=MONTH), user=Depends(money)):
+async def csv_text(month):
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["Receipt no.", "Date", "Family", "Amount (INR)", "Taxable (INR)", "GST %", "GST (INR)", "Mode", "Reference", "Status", "GST rule"])
     for x in await month_lines(month):
         w.writerow([x["receipt_no"], x["date"], x["family"], rupees(x["amount"]), rupees(x["taxable"]), "" if x["gst_pct"] is None else f"{x['gst_pct']:g}",
                     rupees(x["gst"]), x["mode"], x["reference"], x["status"], x["rule"]])
-    return Response("\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+    return "\ufeff" + buf.getvalue()
+
+
+@router.get("/gst.csv", summary="Download the month's receipt lines as CSV (Owner / Consultant)")
+async def gst_csv(month: str = Query(..., pattern=MONTH), user=Depends(money)):
+    return Response(await csv_text(month), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": f'attachment; filename="VV-GST-{month}.csv"', "Cache-Control": "no-store"})

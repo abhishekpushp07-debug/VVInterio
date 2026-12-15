@@ -788,3 +788,6 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - CUS3: /collections (Owner/Consultant) totals, filters, search, sort, row → family Payments; GST summary per month + CSV; backend cus3.py read-only; tests/test_cus3.py 14/14.
 - fm1_media test setup fixed (one class so xdist keeps order).
 - Backlog: IST dates for overdue/month in cus2+cus3 (owner decision).
+
+## CUS4 (16 Dec 2026)
+- Month pack ZIP (GST CSV + frozen receipt PDFs + summary.txt, cancelled/), staff-tapped WhatsApp reminders (EN+HI) and receipt share with private 7-day revocable link; Timeline logs taps. Payment form date = India today. backend/cus4.py, tests/test_cus4.py.

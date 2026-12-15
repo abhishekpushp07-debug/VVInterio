@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton } from "../glass";
 import { StatusPill } from "../kit";
+import { ShareReceipt, WaReminder } from "./WhatsApp";
 
 const card = "glass rounded-[26px] p-5";
 const inp = "glass mt-1 block h-12 w-full rounded-2xl px-3 text-base text-ink";
@@ -82,7 +83,7 @@ function DealForm({ fid, v, homes, onSaved, onCancel }) {
 
 function PayForm({ fid, v, me, onDone, onCancel }) {
   const open = v.deal.milestones.find((m) => m.due_left > 0);
-  const [p, setP] = useState({ date: new Date().toISOString().slice(0, 10), amount: open ? rs(open.due_left) : "", mode: "UPI", reference: "", received_by: me || "", milestone_id: open?.id || "", note: "" });
+  const [p, setP] = useState({ date: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }), amount: open ? rs(open.due_left) : "", mode: "UPI", reference: "", received_by: me || "", milestone_id: open?.id || "", note: "" });
   const gst = useGst(p.amount, null, true);
   const [ask, setAsk] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -123,6 +124,9 @@ export function useMoney(fid, onChange) {
 export function PaymentsSection({ money, homes, fid, me }) {
   const { v, setV } = money;
   const [mode, setMode] = useState(null);
+  const [wa, setWa] = useState({ ok: false });
+  useEffect(() => { api.get(`/cus4/families/${fid}/whatsapp`).then((r) => setWa(r.data)).catch(() => setWa({ ok: false })); }, [fid]);
+  const logged = () => money.load();
   if (!v) return <div className="lg-skeleton h-32 rounded-3xl" />;
   if (v.error) return <p className="text-sm text-ink/60" data-testid="money-no-access">{v.error}</p>;
   const d = v.deal;
@@ -136,9 +140,10 @@ export function PaymentsSection({ money, homes, fid, me }) {
         <D label="GST" value={d.gst != null ? `${inr(d.gst)}${d.gst_pct != null ? ` (${d.gst_pct}%)` : ""}` : "No GST"} testid="deal-gst-show" /><D label="Total" value={inr(d.total)} testid="deal-total" strong />
         <D label="Paid" value={inr(v.paid)} testid="deal-paid" strong /><D label="Balance due" value={inr(v.balance)} testid="deal-balance" strong /></div>
       {d.scope && <p className="whitespace-pre-line text-sm text-ink/70" data-testid="deal-scope-show">{d.scope}</p>}
-      <table className="w-full text-sm" data-testid="deal-plan"><thead className="text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="py-1">Milestone</th><th>Due date</th><th className="text-right">Amount</th><th className="text-right">Paid</th><th className="text-right">Due</th></tr></thead>
+      <table className="w-full text-sm" data-testid="deal-plan"><thead className="text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="py-1">Milestone</th><th>Due date</th><th className="text-right">Amount</th><th className="text-right">Paid</th><th className="text-right">Due</th><th /></tr></thead>
         <tbody>{d.milestones.map((m) => <tr key={m.id} className="border-t border-white/70" data-testid={`plan-row-${m.name}`}><td className="py-2 font-semibold">{m.name}{m.pct != null ? <span className="font-normal text-ink/55"> · {m.pct}%</span> : ""}</td><td>{m.due || "—"}</td><td className="text-right">{inr(m.amount)}</td><td className="text-right">{inr(m.paid)}</td>
-          <td className="text-right">{m.overdue ? <StatusPill tone="amber" data-testid={`plan-overdue-${m.name}`}>Overdue {inr(m.due_left)}</StatusPill> : inr(m.due_left)}</td></tr>)}</tbody></table>
+          <td className="text-right">{m.overdue ? <StatusPill tone="amber" data-testid={`plan-overdue-${m.name}`}>Overdue {inr(m.due_left)}</StatusPill> : inr(m.due_left)}</td>
+          <td className="pl-2 text-right">{m.due_left > 0 && <WaReminder fid={fid} milestoneId={m.id} ok={wa.ok} onLogged={logged} label="Remind" testid={`plan-wa-${m.name}`} />}</td></tr>)}</tbody></table>
       {d.plan_sum !== d.total && <p className="text-sm font-semibold text-amber-900" data-testid="deal-plan-mismatch-show">Plan adds up to {inr(d.plan_sum)} of {inr(d.total)}</p>}
       {d.history?.length > 0 && <details className="text-xs text-ink/60" data-testid="deal-history"><summary className="min-h-[44px] cursor-pointer py-3 font-semibold">Deal history ({d.history.length})</summary>
         {d.history.slice().reverse().map((h, i) => <p key={i}>{h.at.slice(0, 16).replace("T", " ")} · {h.by} · {h.changes.map((c) => { const f = (x) => (typeof x === "number" && !["gst_pct", "payment plan"].includes(c.field) ? inr(x) : x ?? "—"); return `${LABEL[c.field] || c.field}: ${f(c.old)} → ${f(c.new)}`; }).join(" · ")}</p>)}</details>}
@@ -149,7 +154,8 @@ export function PaymentsSection({ money, homes, fid, me }) {
       <Receipt className="h-4 w-4 text-sky-700" /><span className="font-mono text-xs text-ink/70">{p.receipt_no}</span><span className={`font-semibold ${p.status === "Cancelled" ? "line-through" : ""}`}>{inr(p.amount)}</span>
       <span className="text-xs text-ink/60">{p.date} · {p.mode}{p.reference ? ` · ${p.reference}` : ""}{p.milestone ? ` · ${p.milestone}` : ""}{p.gst != null ? ` · GST ${inr(p.gst)}${p.gst_rule === "inclusive" ? " included" : ""}` : ""}{p.extra ? " · advance / extra" : ""}</span>
       <StatusPill tone={p.status === "Cancelled" ? "neutral" : "sky"} data-testid={`payment-status-${p.receipt_no}`}>{p.status}</StatusPill>{p.cancel_reason && <span className="text-xs text-ink/55">({p.cancel_reason})</span>}
-      <div className="ml-auto flex gap-2"><QuietButton onClick={() => openPdf(`/cus2/payments/${p.id}/receipt.pdf`, `${p.receipt_no}.pdf`)} className="min-h-[44px]" data-testid={`receipt-pdf-${p.receipt_no}`}><Download className="h-4 w-4" />Receipt</QuietButton>
+      <div className="ml-auto flex flex-wrap gap-2"><QuietButton onClick={() => openPdf(`/cus2/payments/${p.id}/receipt.pdf`, `${p.receipt_no}.pdf`)} className="min-h-[44px]" data-testid={`receipt-pdf-${p.receipt_no}`}><Download className="h-4 w-4" />Receipt</QuietButton>
+        {p.status === "Received" && <ShareReceipt p={p} ok={wa.ok} onLogged={logged} />}
         {p.status === "Received" && <QuietButton onClick={() => cancel(p)} className="min-h-[44px]" data-testid={`payment-cancel-${p.receipt_no}`}><Ban className="h-4 w-4" />Cancel</QuietButton>}</div></div>)}
       {!v.payments.length && <p className="text-sm text-ink/55" data-testid="payments-empty">No payments yet.</p>}</div>
   </div>;

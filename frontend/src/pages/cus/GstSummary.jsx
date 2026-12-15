@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Download } from "lucide-react";
+import { Download, Package } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { QuietButton, Stat } from "../../components/glass";
@@ -33,6 +33,16 @@ export function GstSummary() {
   const [err, setErr] = useState("");
   const load = useCallback((m) => api.get("/cus3/gst", { params: m ? { month: m } : {} }).then((r) => { setD(r.data); setMonth(r.data.month); setErr(""); }).catch((e) => setErr(errMsg(e))), []);
   useEffect(() => { load(""); }, [load]);
+  const [packing, setPacking] = useState(false);
+  const any = !!d && d.receipts.length + d.cancelled.length > 0;
+  const pack = async () => {
+    setPacking(true);
+    try {
+      const r = await api.get("/cus4/pack.zip", { params: { month }, responseType: "blob" });
+      const u = URL.createObjectURL(r.data); const a = document.createElement("a"); a.href = u; a.download = `VV-Accounts-${month}.zip`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+    } catch (e) { toast.error(errMsg(e)); }
+    setPacking(false);
+  };
   const csv = async () => {
     try {
       const r = await api.get("/cus3/gst.csv", { params: { month }, responseType: "blob" });
@@ -51,6 +61,8 @@ export function GstSummary() {
           </select>
         </label>
         <QuietButton onClick={csv} data-testid="gst-csv-download"><Download className="h-4 w-4" />Download CSV</QuietButton>
+        <QuietButton onClick={pack} disabled={!any || packing} data-testid="gst-pack-download"><Package className="h-4 w-4" />{packing ? "Preparing pack…" : "Download month pack"}</QuietButton>
+        {!any && <span className="text-sm text-ink/60" data-testid="gst-pack-none">No receipts this month</span>}
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Receipts" value={s.receipts} testid="gst-receipts" />
