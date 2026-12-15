@@ -1,0 +1,1252 @@
+[
+{
+"id": "001",
+"stage": "NOW",
+"text": "Record the active workspace, branch and last local checkpoint."
+},
+{
+"id": "002",
+"stage": "NOW",
+"text": "List work present in preview but absent from the last saved revision."
+},
+{
+"id": "003",
+"stage": "NOW",
+"text": "Capture the pre-integration file list and existing customer changes."
+},
+{
+"id": "004",
+"stage": "NOW",
+"text": "Identify the last reversible point before Marine was added."
+},
+{
+"id": "005",
+"stage": "NOW",
+"text": "Record the approved ZIP hash or retain the original receipt if available."
+},
+{
+"id": "006",
+"stage": "NOW",
+"text": "Compare any installed Marine files with the ZIP before making edits."
+},
+{
+"id": "007",
+"stage": "NOW",
+"text": "Keep viewer files inside the two agreed experience folders."
+},
+{
+"id": "008",
+"stage": "NOW",
+"text": "Identify and explain every shared file that the integrator must change."
+},
+{
+"id": "009",
+"stage": "NOW",
+"text": "Verify the dependency list and lockfile remain unchanged."
+},
+{
+"id": "010",
+"stage": "NOW",
+"text": "Reuse the host router and Suspense boundary."
+},
+{
+"id": "011",
+"stage": "NOW",
+"text": "Mount the lazy entry as a sibling of the public shell."
+},
+{
+"id": "012",
+"stage": "NOW",
+"text": "Confirm the staff catch-all cannot intercept a published Marine link."
+},
+{
+"id": "013",
+"stage": "NOW",
+"text": "Keep the normal public unavailable screen for disabled routes."
+},
+{
+"id": "014",
+"stage": "NOW",
+"text": "Read the switch from an Owner-controlled source isolated to preview."
+},
+{
+"id": "015",
+"stage": "NOW",
+"text": "Normalize valid values and handle blank or invalid values as off."
+},
+{
+"id": "016",
+"stage": "NOW",
+"text": "Keep the module unmounted while the setting is loading."
+},
+{
+"id": "017",
+"stage": "NOW",
+"text": "Verify no live menu, robots or sitemap change is included."
+},
+{
+"id": "018",
+"stage": "NOW",
+"text": "Check off with a direct room URL and a browser refresh."
+},
+{
+"id": "019",
+"stage": "NOW",
+"text": "Enable Marine in preview and check the menu destination."
+},
+{
+"id": "020",
+"stage": "NOW",
+"text": "Exercise All in an isolated test with only Marine available."
+},
+{
+"id": "021",
+"stage": "NOW",
+"text": "Turn preview off again and verify prior navigation is restored."
+},
+{
+"id": "022",
+"stage": "NOW",
+"text": "Re-enable Marine for the owner\u2019s preview without affecting live."
+},
+{
+"id": "023",
+"stage": "NOW",
+"text": "Confirm staff home works. Keep the main repo public and untouched."
+},
+{
+"id": "024",
+"stage": "NOW",
+"text": "Measure whether non-experience pages fetch viewer code or assets."
+},
+{
+"id": "025",
+"stage": "NOW",
+"text": "Save the integration checkpoint and a scoped list of changed files."
+},
+{
+"id": "026",
+"stage": "NOW",
+"text": "Identify the single setting that controls mediaBase in preview."
+},
+{
+"id": "027",
+"stage": "NOW",
+"text": "Default the value to empty and check that startup still succeeds."
+},
+{
+"id": "028",
+"stage": "NOW",
+"text": "Retire the old mount in paths.js for every remote asset request."
+},
+{
+"id": "029",
+"stage": "NOW",
+"text": "Retire the old readPath and use only the v2 variant filenames."
+},
+{
+"id": "030",
+"stage": "NOW",
+"text": "Define the base as a library root and add the collection slug once."
+},
+{
+"id": "031",
+"stage": "NOW",
+"text": "Check that an optional trailing slash yields the same final address."
+},
+{
+"id": "032",
+"stage": "NOW",
+"text": "Keep a version prefix in the base when composing a file address."
+},
+{
+"id": "033",
+"stage": "NOW",
+"text": "Keep the root configurable without rebuilding the viewer."
+},
+{
+"id": "034",
+"stage": "NOW",
+"text": "Test a simulated host change and clear stale in-memory media state."
+},
+{
+"id": "035",
+"stage": "NOW",
+"text": "Match 41 stable asset IDs to 61 variant IDs with exact filenames."
+},
+{
+"id": "036",
+"stage": "NOW",
+"text": "Check schema v2 and confirm 61 files totalling 184,382,924 bytes."
+},
+{
+"id": "037",
+"stage": "NOW",
+"text": "Check eight stable room IDs and the 26 film chapter paths."
+},
+{
+"id": "038",
+"stage": "NOW",
+"text": "Keep local thumbnails, fonts and drawings independent of mediaBase."
+},
+{
+"id": "039",
+"stage": "NOW",
+"text": "Verify an empty host makes zero calls to the withdrawn proxy."
+},
+{
+"id": "040",
+"stage": "NOW",
+"text": "Rehearse repeat import, one replacement and no silent deletions."
+},
+{
+"id": "041",
+"stage": "NOW",
+"text": "Exclude assignments, private records and credentials from the manifest."
+},
+{
+"id": "042",
+"stage": "NOW",
+"text": "Confirm no extra video, PDF or GLB copy went into Emergent storage."
+},
+{
+"id": "043",
+"stage": "MEDIA",
+"text": "Match each object to its manifest byte count and content hash."
+},
+{
+"id": "044",
+"stage": "MEDIA",
+"text": "Check MIME types for photos, masks, JSON, GLBs, films and PDFs."
+},
+{
+"id": "045",
+"stage": "MEDIA",
+"text": "Verify anonymous media loading from the approved preview origin."
+},
+{
+"id": "046",
+"stage": "MEDIA",
+"text": "Check the configured origin policy for the eventual production host."
+},
+{
+"id": "047",
+"stage": "MEDIA",
+"text": "Confirm byte-range delivery from the library to the browser."
+},
+{
+"id": "048",
+"stage": "MEDIA",
+"text": "Simulate a version update without modifying the hosted originals."
+},
+{
+"id": "049",
+"stage": "MEDIA",
+"text": "Confirm the app server does not relay heavy response bodies."
+},
+{
+"id": "050",
+"stage": "MEDIA",
+"text": "Record the provider handoff, failed files and remediation owner."
+},
+{
+"id": "051",
+"stage": "NOW",
+"text": "Use the bundled living-room thumbnail as the initial fallback."
+},
+{
+"id": "052",
+"stage": "NOW",
+"text": "Show the correct local thumbnail when each hero slide changes."
+},
+{
+"id": "053",
+"stage": "NOW",
+"text": "Verify the first paint never shows a broken-image icon."
+},
+{
+"id": "054",
+"stage": "NOW",
+"text": "Retain the room name, palette and dimensions when imagery is pending."
+},
+{
+"id": "055",
+"stage": "NOW",
+"text": "Check all eight room cards for the expected room order and label."
+},
+{
+"id": "056",
+"stage": "NOW",
+"text": "Confirm next and previous controls wrap between the first and last room."
+},
+{
+"id": "057",
+"stage": "NOW",
+"text": "Confirm horizontal hero swipes do not block normal vertical scrolling."
+},
+{
+"id": "058",
+"stage": "NOW",
+"text": "Verify selecting a room from the hero keeps its correct identifier."
+},
+{
+"id": "059",
+"stage": "NOW",
+"text": "Keep gallery navigation available without mounting a missing full image."
+},
+{
+"id": "060",
+"stage": "NOW",
+"text": "Label concept imagery separately from the measured model."
+},
+{
+"id": "061",
+"stage": "NOW",
+"text": "Present a readable, useful alt description for each image."
+},
+{
+"id": "062",
+"stage": "NOW",
+"text": "Keep gallery controls accessible by touch and keyboard."
+},
+{
+"id": "063",
+"stage": "NOW",
+"text": "Test an isolated failed-image state and a single manual retry."
+},
+{
+"id": "064",
+"stage": "NOW",
+"text": "Check local room cards retain their dimensions during slow loading."
+},
+{
+"id": "065",
+"stage": "NOW",
+"text": "Confirm design colours remain in the imagery and controls stay light."
+},
+{
+"id": "066",
+"stage": "MEDIA",
+"text": "Compare all eight gallery files with their assigned room descriptions."
+},
+{
+"id": "067",
+"stage": "MEDIA",
+"text": "Inspect oak grain and stone detail on a large screen at native size."
+},
+{
+"id": "068",
+"stage": "MEDIA",
+"text": "Check that phone cropping keeps the intended furniture visible."
+},
+{
+"id": "069",
+"stage": "MEDIA",
+"text": "Verify every zoom control can return to the original image scale."
+},
+{
+"id": "070",
+"stage": "MEDIA",
+"text": "Compare rendered posters with the corresponding 360\u00b0 room."
+},
+{
+"id": "071",
+"stage": "MEDIA",
+"text": "Check eight ceiling views against the correct room labels."
+},
+{
+"id": "072",
+"stage": "MEDIA",
+"text": "Check eight storage views against the correct descriptions."
+},
+{
+"id": "073",
+"stage": "MEDIA",
+"text": "Confirm a single broken image leaves the rest of the gallery usable."
+},
+{
+"id": "074",
+"stage": "MEDIA",
+"text": "Test saving an image from a different media origin."
+},
+{
+"id": "075",
+"stage": "MEDIA",
+"text": "Record gallery loading bytes and any mismatched room or finish."
+},
+{
+"id": "076",
+"stage": "NOW",
+"text": "Confirm the model module loads on demand from the 3D action."
+},
+{
+"id": "077",
+"stage": "NOW",
+"text": "Keep the cutaway renderer unmounted without a media address."
+},
+{
+"id": "078",
+"stage": "NOW",
+"text": "Keep a way back to the plan or overview on the pending screen."
+},
+{
+"id": "079",
+"stage": "NOW",
+"text": "Test the room selector against all eight identifiers using fixtures."
+},
+{
+"id": "080",
+"stage": "NOW",
+"text": "Confirm model room selection stays on the model route."
+},
+{
+"id": "081",
+"stage": "NOW",
+"text": "Verify a selected room can open its matching panorama route."
+},
+{
+"id": "082",
+"stage": "NOW",
+"text": "Confirm the 2D plan shortcut preserves working navigation."
+},
+{
+"id": "083",
+"stage": "NOW",
+"text": "Check loading, delayed and failed states without live asset traffic."
+},
+{
+"id": "084",
+"stage": "NOW",
+"text": "Test the unsupported-graphics message and the available fallback."
+},
+{
+"id": "085",
+"stage": "NOW",
+"text": "Confirm cancelling a model load does not change the next page."
+},
+{
+"id": "086",
+"stage": "NOW",
+"text": "Review cleanup of listeners and animation frames after leaving."
+},
+{
+"id": "087",
+"stage": "MEDIA",
+"text": "Load residence.glb and confirm the full furnished cutaway appears."
+},
+{
+"id": "088",
+"stage": "MEDIA",
+"text": "Verify the balcony, two bedrooms and two baths are correctly located."
+},
+{
+"id": "089",
+"stage": "MEDIA",
+"text": "Compare furniture orientation with the furnished overhead plan."
+},
+{
+"id": "090",
+"stage": "MEDIA",
+"text": "Inspect open edges, floor surfaces and material alignment at close range."
+},
+{
+"id": "091",
+"stage": "MEDIA",
+"text": "Check that orbit drag follows the pointer in both directions."
+},
+{
+"id": "092",
+"stage": "MEDIA",
+"text": "Verify pinch zoom bounds leave an obvious route back to the model."
+},
+{
+"id": "093",
+"stage": "MEDIA",
+"text": "Check overhead view and reset from a rotated position."
+},
+{
+"id": "094",
+"stage": "MEDIA",
+"text": "Rotate the phone and check the home still fits the frame."
+},
+{
+"id": "095",
+"stage": "MEDIA",
+"text": "Confirm no clipping of controls at landscape phone height."
+},
+{
+"id": "096",
+"stage": "MEDIA",
+"text": "Compare the main and fallback renderers for missing objects."
+},
+{
+"id": "097",
+"stage": "MEDIA",
+"text": "Check recovery after a simulated graphics interruption."
+},
+{
+"id": "098",
+"stage": "MEDIA",
+"text": "Reopen the model repeatedly and inspect retained resources."
+},
+{
+"id": "099",
+"stage": "MEDIA",
+"text": "Measure time from the model tap to the first usable view."
+},
+{
+"id": "100",
+"stage": "MEDIA",
+"text": "Attach cutaway evidence and list any device-specific rendering issue."
+},
+{
+"id": "101",
+"stage": "NOW",
+"text": "Verify /rooms opens Marine\u2019s default living-room view."
+},
+{
+"id": "102",
+"stage": "NOW",
+"text": "Check all eight /rooms/{slug} routes with an empty media address."
+},
+{
+"id": "103",
+"stage": "NOW",
+"text": "Retain the requested room and night setting in the pending state."
+},
+{
+"id": "104",
+"stage": "NOW",
+"text": "Keep pending ceiling and storage links independently addressable."
+},
+{
+"id": "105",
+"stage": "NOW",
+"text": "Preserve navigation back to the overview without a loaded panorama."
+},
+{
+"id": "106",
+"stage": "NOW",
+"text": "Test that an unknown room shows an intentional unavailable state."
+},
+{
+"id": "107",
+"stage": "NOW",
+"text": "Confirm shared routes use the current public website origin."
+},
+{
+"id": "108",
+"stage": "NOW",
+"text": "Include only the supported public view parameters in shared links."
+},
+{
+"id": "109",
+"stage": "NOW",
+"text": "Remove unrelated query values from the outgoing share address."
+},
+{
+"id": "110",
+"stage": "NOW",
+"text": "Simulate light, yaw, pitch and zoom restoration with known values."
+},
+{
+"id": "111",
+"stage": "NOW",
+"text": "Test reset after an out-of-range camera value."
+},
+{
+"id": "112",
+"stage": "NOW",
+"text": "Check the share sheet when a system share dialog is unavailable."
+},
+{
+"id": "113",
+"stage": "NOW",
+"text": "Verify the copy-link alternative has a usable manual fallback."
+},
+{
+"id": "114",
+"stage": "MEDIA",
+"text": "Load eight daylight and eight evening panoramas and match their rooms."
+},
+{
+"id": "115",
+"stage": "MEDIA",
+"text": "Inspect the ceiling, floor and panorama seam in each room."
+},
+{
+"id": "116",
+"stage": "MEDIA",
+"text": "Toggle the lighting while holding the same camera direction."
+},
+{
+"id": "117",
+"stage": "MEDIA",
+"text": "Pan horizontally without switching rooms or activating a door."
+},
+{
+"id": "118",
+"stage": "MEDIA",
+"text": "Pinch and release without triggering a room change."
+},
+{
+"id": "119",
+"stage": "MEDIA",
+"text": "Tap a doorway and confirm the correct adjacent space opens."
+},
+{
+"id": "120",
+"stage": "MEDIA",
+"text": "Swipe only the room bar and verify one step per gesture."
+},
+{
+"id": "121",
+"stage": "MEDIA",
+"text": "Confirm thumbnail selection jumps directly from any room to another."
+},
+{
+"id": "122",
+"stage": "MEDIA",
+"text": "Open a ceiling or storage detail and return to the same room."
+},
+{
+"id": "123",
+"stage": "MEDIA",
+"text": "Reopen a copied night view on another device and compare angles."
+},
+{
+"id": "124",
+"stage": "MEDIA",
+"text": "Verify a room switch clears old image loads and camera listeners."
+},
+{
+"id": "125",
+"stage": "MEDIA",
+"text": "Attach a short recording of pan, zoom, swipe and shared-view recovery."
+},
+{
+"id": "126",
+"stage": "NOW",
+"text": "Check that /walk and /walk?auto=1 are distinct entry states."
+},
+{
+"id": "127",
+"stage": "NOW",
+"text": "Verify the eight direct walking links preserve their starting room."
+},
+{
+"id": "128",
+"stage": "NOW",
+"text": "Keep a room change inside walking mode until the visitor chooses 360\u00b0."
+},
+{
+"id": "129",
+"stage": "NOW",
+"text": "Confirm the floor-plan exit works before the walk has loaded."
+},
+{
+"id": "130",
+"stage": "NOW",
+"text": "Keep joystick and auto controls inactive while required assets are absent."
+},
+{
+"id": "131",
+"stage": "NOW",
+"text": "Show the intended start room in the pending view."
+},
+{
+"id": "132",
+"stage": "NOW",
+"text": "Simulate a missing route.json without disabling a viable manual walk."
+},
+{
+"id": "133",
+"stage": "NOW",
+"text": "Verify walking controls explain movement and looking separately."
+},
+{
+"id": "134",
+"stage": "NOW",
+"text": "Confirm a route change stops any active walk and pending animation."
+},
+{
+"id": "135",
+"stage": "MEDIA",
+"text": "Load walk.glb, sky.jpg, walkmap.png and route.json from one library."
+},
+{
+"id": "136",
+"stage": "MEDIA",
+"text": "Check the initial camera faces the intended interior at eye level."
+},
+{
+"id": "137",
+"stage": "MEDIA",
+"text": "Start walking from each room and confirm the correct label appears."
+},
+{
+"id": "138",
+"stage": "MEDIA",
+"text": "Test slow movement near the joystick centre and smooth acceleration."
+},
+{
+"id": "139",
+"stage": "MEDIA",
+"text": "Confirm joystick release immediately stops forward movement."
+},
+{
+"id": "140",
+"stage": "MEDIA",
+"text": "Move and look at the same time with two thumbs."
+},
+{
+"id": "141",
+"stage": "MEDIA",
+"text": "Release one pointer while the other is still active."
+},
+{
+"id": "142",
+"stage": "MEDIA",
+"text": "Verify navigation stops at walls and passes through open doorways."
+},
+{
+"id": "143",
+"stage": "MEDIA",
+"text": "Check the desk-to-balcony route and the two bathroom entrances."
+},
+{
+"id": "144",
+"stage": "MEDIA",
+"text": "Start the guided route and observe every intended room transition."
+},
+{
+"id": "145",
+"stage": "MEDIA",
+"text": "Confirm pause and resume retain the current camera position."
+},
+{
+"id": "146",
+"stage": "MEDIA",
+"text": "Confirm manual input takes control without a sudden jump."
+},
+{
+"id": "147",
+"stage": "MEDIA",
+"text": "Background the tab and return without a large position change."
+},
+{
+"id": "148",
+"stage": "MEDIA",
+"text": "Verify the guided route completes once in approximately 118 seconds."
+},
+{
+"id": "149",
+"stage": "MEDIA",
+"text": "Inspect the shared room URL after physically walking into a new space."
+},
+{
+"id": "150",
+"stage": "MEDIA",
+"text": "Record any camera obstruction, stutter, clipping or unresponsive control."
+},
+{
+"id": "151",
+"stage": "NOW",
+"text": "Verify the film route retains room and part while media is pending."
+},
+{
+"id": "152",
+"stage": "NOW",
+"text": "Do not mount an empty player, poster or video tag with a blank URL."
+},
+{
+"id": "153",
+"stage": "NOW",
+"text": "Check the 10 chapter labels against the 180-second edit."
+},
+{
+"id": "154",
+"stage": "NOW",
+"text": "Verify all 24 room, storage and ceiling timestamps with local fixtures."
+},
+{
+"id": "155",
+"stage": "NOW",
+"text": "Confirm the closing floor plan starts at 02:50."
+},
+{
+"id": "156",
+"stage": "NOW",
+"text": "Ensure the film controls identify manual 1080p and 720p selection."
+},
+{
+"id": "157",
+"stage": "NOW",
+"text": "Keep unavailable download actions visibly inactive and explained."
+},
+{
+"id": "158",
+"stage": "NOW",
+"text": "Preserve the five PDF titles and both film entries on the download page."
+},
+{
+"id": "159",
+"stage": "NOW",
+"text": "Preserve a permitted file selection from a PDF deep link."
+},
+{
+"id": "160",
+"stage": "NOW",
+"text": "Verify the overview makes no film request before the visitor opens Film."
+},
+{
+"id": "161",
+"stage": "MEDIA",
+"text": "Verify both files last 180 seconds and include audio."
+},
+{
+"id": "162",
+"stage": "MEDIA",
+"text": "Check an uncached film start on mobile data and Wi-Fi."
+},
+{
+"id": "163",
+"stage": "MEDIA",
+"text": "Confirm muted playback works or a visible Play action is offered."
+},
+{
+"id": "164",
+"stage": "MEDIA",
+"text": "Open master ceiling directly and verify the picture begins at 02:03."
+},
+{
+"id": "165",
+"stage": "MEDIA",
+"text": "Open kitchen storage directly and verify playback begins at 00:59."
+},
+{
+"id": "166",
+"stage": "MEDIA",
+"text": "Seek forward and backward on a fresh connection and record HTTP 206."
+},
+{
+"id": "167",
+"stage": "MEDIA",
+"text": "Switch quality while playing and check that the timestamp is retained."
+},
+{
+"id": "168",
+"stage": "MEDIA",
+"text": "Switch quality while paused and verify playback stays paused."
+},
+{
+"id": "169",
+"stage": "MEDIA",
+"text": "Check sound, volume controls and optional room captions."
+},
+{
+"id": "170",
+"stage": "MEDIA",
+"text": "Share a chapter after using the native scrubber and reopen the link."
+},
+{
+"id": "171",
+"stage": "MEDIA",
+"text": "Confirm Enter 360\u00b0 opens the room being watched."
+},
+{
+"id": "172",
+"stage": "MEDIA",
+"text": "Verify an unavailable quality offers a working retry or alternative."
+},
+{
+"id": "173",
+"stage": "MEDIA",
+"text": "Test real external file saving independently of inline viewing."
+},
+{
+"id": "174",
+"stage": "MEDIA",
+"text": "Compare both downloaded MP4 files to the original manifest hashes."
+},
+{
+"id": "175",
+"stage": "MEDIA",
+"text": "Confirm leaving Film stops audio and releases outstanding video work."
+},
+{
+"id": "176",
+"stage": "NOW",
+"text": "Open the clean drawing from /experience/plan/clean.svg."
+},
+{
+"id": "177",
+"stage": "NOW",
+"text": "Load plan.svg with measurements and confirm legible dimensions."
+},
+{
+"id": "178",
+"stage": "NOW",
+"text": "Load edit-plan.svg in the editor and confirm it is SVG data."
+},
+{
+"id": "179",
+"stage": "NOW",
+"text": "Toggle measurements without changing the state of the 360\u00b0 pins."
+},
+{
+"id": "180",
+"stage": "NOW",
+"text": "Toggle room pins without changing the selected drawing."
+},
+{
+"id": "181",
+"stage": "NOW",
+"text": "Check both options off together and restore them independently."
+},
+{
+"id": "182",
+"stage": "NOW",
+"text": "Verify each pin selects the correct one of eight destinations."
+},
+{
+"id": "183",
+"stage": "NOW",
+"text": "Check the room list as an alternative to tapping adjacent bath pins."
+},
+{
+"id": "184",
+"stage": "NOW",
+"text": "Verify 581.36 sq ft includes the 33.91 sq ft balcony."
+},
+{
+"id": "185",
+"stage": "NOW",
+"text": "Test two-finger plan zoom and one-finger movement after zoom."
+},
+{
+"id": "186",
+"stage": "NOW",
+"text": "Verify returning from the planner retains drawing options."
+},
+{
+"id": "187",
+"stage": "NOW",
+"text": "Confirm a fresh layout contains the 36 default furniture pieces."
+},
+{
+"id": "188",
+"stage": "NOW",
+"text": "Verify all 26 catalogue types appear in the add control."
+},
+{
+"id": "189",
+"stage": "NOW",
+"text": "Move, resize and rotate a piece using touch and numeric fields."
+},
+{
+"id": "190",
+"stage": "NOW",
+"text": "Duplicate and remove one item without affecting another."
+},
+{
+"id": "191",
+"stage": "NOW",
+"text": "Check undo and redo after multiple edits."
+},
+{
+"id": "192",
+"stage": "NOW",
+"text": "Reset the test layout and verify the original geometry returns."
+},
+{
+"id": "193",
+"stage": "NOW",
+"text": "Save a layout JSON, reopen it and compare dimensions and rotations."
+},
+{
+"id": "194",
+"stage": "NOW",
+"text": "Reject malformed layout imports without losing the working layout."
+},
+{
+"id": "195",
+"stage": "NOW",
+"text": "Export the edited plan to PNG and inspect the actual output."
+},
+{
+"id": "196",
+"stage": "NOW",
+"text": "Check behaviour if local browser storage is unavailable."
+},
+{
+"id": "197",
+"stage": "NOW",
+"text": "Explain that edits stay local and do not change the approved 3D model."
+},
+{
+"id": "198",
+"stage": "NOW",
+"text": "Confirm sharing a route never sends a saved furniture arrangement."
+},
+{
+"id": "199",
+"stage": "MEDIA",
+"text": "Load the furnished plan and verify alignment against the line drawing."
+},
+{
+"id": "200",
+"stage": "MEDIA",
+"text": "Check linked and unlinked plan PDF actions choose the correct documents."
+},
+{
+"id": "201",
+"stage": "NOW",
+"text": "Check the public landing page and the Marine collection route."
+},
+{
+"id": "202",
+"stage": "NOW",
+"text": "Verify a signed-out visitor needs no flat selection or family invitation."
+},
+{
+"id": "203",
+"stage": "NOW",
+"text": "Ensure there is no staff navigation inside the public viewer."
+},
+{
+"id": "204",
+"stage": "NOW",
+"text": "Check the wordmark, visible title and VV Interio spelling."
+},
+{
+"id": "205",
+"stage": "NOW",
+"text": "Confirm header and modal styles stay within the experience root."
+},
+{
+"id": "206",
+"stage": "NOW",
+"text": "Test gallery, plan and download navigation at phone width."
+},
+{
+"id": "207",
+"stage": "NOW",
+"text": "Confirm the existing Book a visit destination works with preview data."
+},
+{
+"id": "208",
+"stage": "NOW",
+"text": "Verify closing a dialog restores focus and visitor context."
+},
+{
+"id": "209",
+"stage": "NOW",
+"text": "Check public links never contain old hosting addresses or family tokens."
+},
+{
+"id": "210",
+"stage": "NOW",
+"text": "Confirm preview pages are excluded from public discovery."
+},
+{
+"id": "211",
+"stage": "NOW",
+"text": "Preserve staff Present and Pearl. Compare society and tower inheritance."
+},
+{
+"id": "212",
+"stage": "NOW",
+"text": "Check flat types, levels, additions and hides against page 5."
+},
+{
+"id": "213",
+"stage": "NOW",
+"text": "Check the original Present meeting plan can still be downloaded."
+},
+{
+"id": "214",
+"stage": "PLAN",
+"text": "Map existing VV keys to assetId, optional variant and pagePath."
+},
+{
+"id": "215",
+"stage": "PLAN",
+"text": "Specify whole-set and individual links using VV\u2019s existing library."
+},
+{
+"id": "216",
+"stage": "PLAN",
+"text": "Document the existing meeting PDF copy exception without changing it."
+},
+{
+"id": "217",
+"stage": "PLAN",
+"text": "Propose a reference-only plan download using the same approved object."
+},
+{
+"id": "218",
+"stage": "PLAN",
+"text": "Document flat-level hides inside a tour and public access limits."
+},
+{
+"id": "219",
+"stage": "PLAN",
+"text": "Define a fallback to the current Present flow if a viewer is disabled."
+},
+{
+"id": "220",
+"stage": "PLAN",
+"text": "Draft reply 002 using the private channel rules on page 6."
+},
+{
+"id": "221",
+"stage": "MEDIA",
+"text": "Match PDF page counts to downloads.json in order (1, 20, 10, 1, 1)."
+},
+{
+"id": "222",
+"stage": "MEDIA",
+"text": "Match the five PDFs to their published manifest versions."
+},
+{
+"id": "223",
+"stage": "MEDIA",
+"text": "Test representative QR links with preview substituted for the live origin."
+},
+{
+"id": "224",
+"stage": "MEDIA",
+"text": "Confirm share links open correct views in a second signed-out window."
+},
+{
+"id": "225",
+"stage": "MEDIA",
+"text": "Verify cross-origin downloads for both plans and both design guides."
+},
+{
+"id": "226",
+"stage": "NOW",
+"text": "Record the preview URL, build identifier, test date and tester."
+},
+{
+"id": "227",
+"stage": "NOW",
+"text": "Run the production-mode build in preview and retain its result."
+},
+{
+"id": "228",
+"stage": "NOW",
+"text": "Check 67 PDF paths and manifest targets. Count overlaps once."
+},
+{
+"id": "229",
+"stage": "NOW",
+"text": "Report the actual device and browser for each independent test."
+},
+{
+"id": "230",
+"stage": "NOW",
+"text": "Inspect a phone at 360\u2013390 px and a compact landscape viewport."
+},
+{
+"id": "231",
+"stage": "NOW",
+"text": "Check keyboard focus, readable controls and reduced-motion behaviour."
+},
+{
+"id": "232",
+"stage": "NOW",
+"text": "Compare main-site startup requests before and after integration."
+},
+{
+"id": "233",
+"stage": "NOW",
+"text": "Measure overview bytes and time to usable controls with media absent."
+},
+{
+"id": "234",
+"stage": "NOW",
+"text": "Confirm leaving Marine removes its handlers and scheduled frames."
+},
+{
+"id": "235",
+"stage": "NOW",
+"text": "Test original staff entry, booking and the flat-to-Present path."
+},
+{
+"id": "236",
+"stage": "NOW",
+"text": "Recheck Families, saved plans, documents and the agreement screen."
+},
+{
+"id": "237",
+"stage": "NOW",
+"text": "Use test data for a receipt of INR 94,400 inclusive at 18 percent."
+},
+{
+"id": "238",
+"stage": "NOW",
+"text": "Confirm the receipt shows INR 80,000 taxable and INR 14,400 GST."
+},
+{
+"id": "239",
+"stage": "NOW",
+"text": "Verify deal GST is still added after discount using a separate example."
+},
+{
+"id": "240",
+"stage": "NOW",
+"text": "Reprint an existing test receipt and compare its historical output."
+},
+{
+"id": "241",
+"stage": "NOW",
+"text": "Check two simultaneous test payments that together exceed the balance."
+},
+{
+"id": "242",
+"stage": "NOW",
+"text": "Verify the second payment still prompts the over-balance question."
+},
+{
+"id": "243",
+"stage": "NOW",
+"text": "Check the payment timeline updates immediately without a refresh."
+},
+{
+"id": "244",
+"stage": "NOW",
+"text": "Compare current results with the prior 8/8 and 11/11 reports."
+},
+{
+"id": "245",
+"stage": "NOW",
+"text": "Rehearse disabling only Marine while retaining current Families work."
+},
+{
+"id": "246",
+"stage": "NOW",
+"text": "Deliver the ten-point preview report with open media tests listed."
+},
+{
+"id": "247",
+"stage": "MEDIA",
+"text": "Compare cold and warm image, walk, model and film start times."
+},
+{
+"id": "248",
+"stage": "MEDIA",
+"text": "Repeat playback and navigation on an actual signed-out Android device."
+},
+{
+"id": "249",
+"stage": "MEDIA",
+"text": "Report download results, defects, remaining risks and release readiness."
+},
+{
+"id": "250",
+"stage": "PLAN",
+"text": "Prepare the owner\u2019s release and rollback checklist without deploying."
+}
+]

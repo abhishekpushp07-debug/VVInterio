@@ -1,0 +1,103 @@
+{
+ "label": "PROVISIONAL v2 (derived from v1 manifest; real v2 + JSON Schema not supplied)",
+ "steps": [
+  {
+   "step": "empty fixture",
+   "expect": "41 new",
+   "new": 41,
+   "changed": 0,
+   "rejected": [],
+   "pass": true
+  },
+  {
+   "step": "replay same revision",
+   "expect": "0 new, 0 changed",
+   "new": 0,
+   "changed": 0,
+   "unchanged": 41,
+   "pass": true
+  },
+  {
+   "step": "new version of one night variant",
+   "expect": "1 changed, assignments kept, old version retained",
+   "changed": [
+    {
+     "assetId": "marine-room-living-pano",
+     "variants": [
+      "marine-room-living-pano-night"
+     ]
+    }
+   ],
+   "new": 0,
+   "assignments_after": [
+    {
+     "kind": "tower",
+     "target": "fixture-T1",
+     "level": "minimal"
+    },
+    {
+     "kind": "flat",
+     "target": "fixture-F1",
+     "level": "minimal",
+     "hidden": true
+    }
+   ],
+   "night_versions_retained": [
+    1,
+    2
+   ],
+   "pass": true
+  },
+  {
+   "step": "reject: duplicate id",
+   "rejected": [
+    "duplicate assetId marine-room-living-ceiling",
+    "duplicate variantId marine-room-living-ceiling-original"
+   ],
+   "new": 0,
+   "changed": 0,
+   "pass": true
+  },
+  {
+   "step": "reject: checksum mismatch",
+   "rejected": [
+    "checksum mismatch marine-room-living-storage-original (s0.jpg)"
+   ],
+   "new": 0,
+   "changed": 0,
+   "pass": true
+  },
+  {
+   "step": "reject: conflicting revision (changed file, same version)",
+   "rejected": [
+    "conflicting revision: marine-room-living-pano-night changed file with unchanged version 1"
+   ],
+   "new": 0,
+   "changed": 0,
+   "pass": true
+  },
+  {
+   "step": "reject: missing roomId",
+   "rejected": [
+    "missing/unknown roomId on marine-room-living-gallery: None"
+   ],
+   "new": 0,
+   "changed": 0,
+   "pass": true
+  },
+  {
+   "step": "omitted asset",
+   "expect": "flagged for review, never deleted",
+   "omitted_review": [
+    "marine-room-living-pano"
+   ],
+   "pass": true
+  }
+ ],
+ "provisional_v2": {
+  "assets": 41,
+  "variants": 61,
+  "files": 61,
+  "bytes": 184382924
+ }
+}

@@ -1,0 +1,466 @@
+{
+ "fixture_db": "test_database_exp2_fixture_29b6cc",
+ "cases": [
+  {
+   "case": "5.1 [classic] society link: every P1 flat inherits, other project does not",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "b1": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "c1": []
+   },
+   "note": ""
+  },
+  {
+   "case": "5.1 [sim] society link: every P1 flat inherits, other project does not",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "b1": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "c1": []
+   },
+   "note": ""
+  },
+  {
+   "case": "5.1 [classic] tower link: tower A flats inherit, unrelated tower B / C do not",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "minimal",
+      "W",
+      "tower"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "W",
+      "tower"
+     ]
+    ],
+    "b1": [],
+    "c1": []
+   },
+   "note": ""
+  },
+  {
+   "case": "5.1 [sim] tower link: tower A flats inherit, unrelated tower B / C do not",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "minimal",
+      "W",
+      "tower"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "W",
+      "tower"
+     ]
+    ],
+    "b1": [],
+    "c1": []
+   },
+   "note": ""
+  },
+  {
+   "case": "5.1 [classic] flat-type LT1 link: eligible LT1 flats get it, LT2 only via its tower",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "minimal",
+      "W",
+      "flat type"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "W",
+      "tower"
+     ]
+    ],
+    "b1": [
+     [
+      "minimal",
+      "W",
+      "flat type"
+     ]
+    ],
+    "c1": [
+     [
+      "minimal",
+      "W",
+      "flat type"
+     ]
+    ]
+   },
+   "note": "A flat-type link reaches every flat of that type in EVERY project (c1 is in another society) \u2014 layouts are shared by id."
+  },
+  {
+   "case": "5.1 [sim] flat-type LT1 link: eligible LT1 flats get it, LT2 only via its tower",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "minimal",
+      "W",
+      "flat type"
+     ],
+     [
+      "minimal-2",
+      "W",
+      "tower"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "W",
+      "tower"
+     ]
+    ],
+    "b1": [
+     [
+      "minimal",
+      "W",
+      "flat type"
+     ]
+    ],
+    "c1": [
+     [
+      "minimal",
+      "W",
+      "flat type"
+     ]
+    ]
+   },
+   "note": "A flat-type link reaches every flat of that type in EVERY project (c1 is in another society) \u2014 layouts are shared by id."
+  },
+  {
+   "case": "5.1 [classic] dedup: two paths to one asset (tower + flat type, same level)",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "W",
+     "flat type"
+    ]
+   ],
+   "note": "Classic flats: one item per level, most specific link wins. SIM flats: inheritance ADDS \u2014 every path is listed (the same asset appears once per path)."
+  },
+  {
+   "case": "5.1 [sim] dedup: two paths to one asset (tower + flat type, same level)",
+   "result": "DIFFERS",
+   "observed": [
+    [
+     "minimal",
+     "W",
+     "flat type"
+    ],
+    [
+     "minimal-2",
+     "W",
+     "tower"
+    ]
+   ],
+   "note": "Classic flats: one item per level, most specific link wins. SIM flats: inheritance ADDS \u2014 every path is listed (the same asset appears once per path)."
+  },
+  {
+   "case": "5.2 [classic] add an item to one flat: neighbour unchanged",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ],
+     [
+      "modern",
+      "K",
+      "flat"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ]
+   },
+   "note": ""
+  },
+  {
+   "case": "5.2 [sim] add an item to one flat: neighbour unchanged",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "modern",
+      "K",
+      "flat"
+     ],
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ]
+   },
+   "note": ""
+  },
+  {
+   "case": "5.2 [classic] hide inherited item on a1: a1 loses it, sibling a2 and b1 keep it",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "modern",
+      "K",
+      "flat"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "b1": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ]
+   },
+   "note": ""
+  },
+  {
+   "case": "5.2 [classic] restore: inheritance returns",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "F",
+     "project"
+    ],
+    [
+     "modern",
+     "K",
+     "flat"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "case": "5.2 [sim] hide inherited item on a1: a1 loses it, sibling a2 and b1 keep it",
+   "result": "PASS",
+   "observed": {
+    "a1": [
+     [
+      "modern",
+      "K",
+      "flat"
+     ]
+    ],
+    "a2": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ],
+    "b1": [
+     [
+      "minimal",
+      "F",
+      "project"
+     ]
+    ]
+   },
+   "note": ""
+  },
+  {
+   "case": "5.2 [sim] restore: inheritance returns",
+   "result": "PASS",
+   "observed": [
+    [
+     "modern",
+     "K",
+     "flat"
+    ],
+    [
+     "minimal",
+     "F",
+     "project"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "case": "5.2 [classic] level isolation on b1 (tower B has one item per level)",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "L-minimal",
+     "tower"
+    ],
+    [
+     "modern",
+     "L-modern",
+     "tower"
+    ],
+    [
+     "royal",
+     "L-royal",
+     "tower"
+    ],
+    [
+     "general",
+     "L-general",
+     "tower"
+    ]
+   ],
+   "note": "General is its own level key \u2014 it is listed alongside the three design levels and never overrides them."
+  },
+  {
+   "case": "5.2 [sim] level isolation on b1 (tower B has one item per level)",
+   "result": "PASS",
+   "observed": [
+    [
+     "general",
+     "L-general",
+     "tower"
+    ],
+    [
+     "royal",
+     "L-royal",
+     "tower"
+    ],
+    [
+     "modern",
+     "L-modern",
+     "tower"
+    ],
+    [
+     "minimal",
+     "L-minimal",
+     "tower"
+    ],
+    [
+     "minimal-2",
+     "F",
+     "project"
+    ]
+   ],
+   "note": "General is its own level key \u2014 it is listed alongside the three design levels and never overrides them."
+  },
+  {
+   "case": "5.2 [classic] same level conflict (two tower links + society link at Minimal)",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "N",
+     "tower"
+    ]
+   ],
+   "note": "Classic: tower beats society, and the NEWEST tower link wins a tie. SIM: all are stacked (flat \u2192 tower \u2192 society), newest first within a kind."
+  },
+  {
+   "case": "5.2 [sim] same level conflict (two tower links + society link at Minimal)",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "N",
+     "tower"
+    ],
+    [
+     "minimal-2",
+     "L-minimal",
+     "tower"
+    ],
+    [
+     "minimal-3",
+     "F",
+     "project"
+    ]
+   ],
+   "note": "Classic: tower beats society, and the NEWEST tower link wins a tie. SIM: all are stacked (flat \u2192 tower \u2192 society), newest first within a kind."
+  },
+  {
+   "case": "5.3 [classic] whole collection (one walkthrough link \u2192 /experience/marine) + single item (\u2192 room page)",
+   "result": "DIFFERS",
+   "observed": [
+    [
+     "minimal",
+     "W",
+     "flat type"
+    ],
+    [
+     "modern",
+     "WS",
+     "flat"
+    ]
+   ],
+   "note": "Both are ordinary walkthrough links; the public viewer exposes every Marine page from either, so hiding a listing never makes a URL private."
+  }
+ ],
+ "fixture_dropped": true
+}
