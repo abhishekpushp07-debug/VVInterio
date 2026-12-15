@@ -18,6 +18,7 @@ const Totals = ({ t }) => (
     <Stat label="Balance due" value={inr(t.balance)} testid="collections-total-balance" />
     <Stat label="Overdue" value={inr(t.overdue)} tone={t.overdue ? "text-[#b3261e]" : undefined} testid="collections-total-overdue" />
     <Stat label="Collected this month" value={inr(t.month)} testid="collections-total-month" />
+    <p className="col-span-2 text-sm text-ink/60 lg:col-span-5" data-testid="collections-scope-note">These totals cover current families with a deal. The GST summary counts every receipt in the month, including archived families.</p>
   </div>
 );
 
@@ -73,16 +74,16 @@ export default function Collections() {
   const [tab, setTab] = useState("collections");
   const [data, setData] = useState(null);
   const [err, setErr] = useState("");
-  useEffect(() => { api.get("/cus3/collections").then((r) => setData(r.data)).catch((e) => setErr(errMsg(e))); }, []);
+  useEffect(() => { api.get("/cus3/collections").then((r) => setData(r.data)).catch((e) => setErr(e?.response?.status === 403 ? "Collections and the GST summary are for the owner and consultants." : errMsg(e))); }, []);
   return (
     <div className="mx-auto max-w-7xl" data-testid="collections-page">
       <PageHead eyebrow="Money" title="Collections" testid="collections-head">
-        <Segmented options={[{ value: "collections", label: "Collections" }, { value: "gst", label: "GST summary" }]} value={tab} onChange={setTab} testid="collections-tab" />
+        {!err && <Segmented options={[{ value: "collections", label: "Collections" }, { value: "gst", label: "GST summary" }]} value={tab} onChange={setTab} testid="collections-tab" />}
       </PageHead>
       {err && <p className="glass rounded-2xl p-5 text-[#b3261e]" data-testid="collections-error">{err}</p>}
       {tab === "collections" && data && <><Totals t={data.totals} /><CollectionsList data={data} /></>}
       {tab === "collections" && !data && !err && <p className="text-ink/60" data-testid="collections-loading">Loading collections…</p>}
-      {tab === "gst" && <GstSummary />}
+      {tab === "gst" && !err && <GstSummary />}
     </div>
   );
 }

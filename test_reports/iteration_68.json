@@ -1,0 +1,39 @@
+{
+  "summary": "CUS3 Collections + GST summary tested end-to-end. Backend: tests/test_cus3.py 14/14 pass (match with cus2 view for every family, fixtures A overdue/B fully paid/C due-7, totals, GST summary + CSV totals, old-rule receipts as stored, read-only DB fingerprint, 403 for Front desk/Designer/Estimator/Publisher, Consultant 200, 401 signed out, 422 bad month). Extra curls: /api/health and /api/openapi.json 200; /api/cus3/gst and gst.csv 401 signed out; empty month 2020-01 gives zero summary and CSV 200. UI (Owner, 1920): Collections nav link under Families; 5 totals correct (Rs 3,59,000 / 1,05,000 / 2,54,000 / 15,000 / 1,05,000 with only tscheck rows live); rows show total/paid/balance/next due (milestone · date · amount) and overdue/fully-paid pills; filters overdue/due-7/fully-paid/all give the right rows; search by name and by reference (case-insensitive) works; all 4 sorts work; empty state shows. Row click goes to /families/<id>#payments and scrolls #sec-payments to the top; the family Payments numbers match the row exactly (A: 2,00,000 / 5,000 / 1,95,000, Booking overdue 15,000). GST tab: month picker, 4 stats, 221 receipt lines, 33 cancelled listed separately, rules 'no GST' / 'inclusive' / 'on top (old receipt)', note about 3 older receipts; CSV download is VV-GST-2026-12.csv with the 11 columns asked for. Consultant can open Collections and GST. Front desk/Designer/Estimator/Publisher: no nav link, /collections shows collections-error. Phone 390 and tablet 768: no horizontal page scroll, totals in 2 columns, rows become cards, no visible control under 44px. Regression: recorded Rs 1,000 on tscheck family C from the Payments section; the receipt, Timeline entry and totals updated without a reload, and Collections showed it straight away; Present from the family opened /present/<id>. tscheck-cus3 data archived (3 families).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/cus3/collections vs /api/cus3/gst", "issue": "'Collected this month' only counts Received payments of live families that have a deal, but GST 'Amount received' counts every Received receipt in the month, including archived families and families with no deal. In preview the two show Rs 1,05,000 vs Rs 4,27,73,440. Either label the difference or document it."},
+      {"endpoint": "/api/cus3/collections (and cus2.view)", "issue": "'today' and 'this month' come from server date.today(), which is UTC. Between 00:00 and 05:30 IST, overdue, due-in-7-days and the month boundary are a day behind (seen during the test: the Timeline showed 16 Dec IST while today=2026-12-15). This is the same as cus2, so the two stay consistent, but it is worth using IST in both."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Collections page for forbidden roles", "issue": "The Collections/GST tabs still show to Front desk/Designer/Estimator/Publisher. Clicking GST summary shows 'Loading GST summary…' forever, plus an error toast. Hide the tabs (or render only the error) when the collections call returns 403, and give GstSummary an error state.", "selector": "[data-testid=collections-tab-gst], [data-testid=gst-loading]", "priority": "LOW"},
+      {"component": "Filter testids", "issue": "Segmented turns values into slugs, so the real testids are collections-filter-due-7 and collections-filter-fully-paid. The spec/review asked for collections-filter-due_7 and collections-filter-fully_paid.", "selector": "[data-testid=collections-filter-due-7]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Collections 403", "issues": ["The 403 text is the generic 'Only the owner or a consultant can see payments and the agreement'. A Collections-specific wording would be clearer."]},
+      {"screen": "Collections phone 390", "issues": ["The filter segmented control scrolls sideways inside itself, so 'Fully paid' is cut off at first. This is acceptable, but you could wrap it or shorten the labels."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_cus3.py", "/app/test_reports/pytest/cus3.xml"],
+  "action_items": [
+    "Hide the Collections/GST tabs, or stop the GST tab's endless loading, for roles that get 403 (LOW)",
+    "Align the filter testids with the spec (due_7/fully_paid) or update the spec (LOW)",
+    "Consider IST dates for overdue/month in cus2 and cus3, and explain why 'Collected this month' and GST 'Amount received' differ (LOW)"
+  ],
+  "critical_code_review_comments": [
+    "cus3.row_for matches the cus2.view rules (Received payments only, overdue = unpaid part of a milestone past its due date). Verified for every live family by test_collections_matches_family_payments_exactly.",
+    "gst(): the months list scans every payment doc on each call (fine now; use distinct/aggregate later).",
+    "Archived (deleted) families drop out of Collections because projects.find kind=family excludes kind=family_deleted, but their receipts stay in GST as 'Archived family'. This is right for tax reporting."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "test_credentials": "owner/consultant/frontdesk/designer/estimator/publisher @vvinterio.test / VVstudio#2026",
+  "seed_data_creation": "test_cus3.py seeded tscheck-cus3-71699 A/B/C, and I recorded one Rs 1,000 payment (VV-R-2026-0255) on C. All tscheck-cus3 families were archived with scripts/archive_tscheck.py --ns tscheck-cus3 (3 family_deleted). Their receipts still appear in the Dec 2026 GST view as 'Archived family'. Present was opened once on family C (session e50a0fab275b).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with plain -q (pytest.ini adds xdist; -p no:xdist breaks it). Live Collections is now empty in preview (0 rows) after archiving; run test_cus3.py to reseed. GST month 2026-12 has about 221 received and 33 cancelled receipts, mostly archived residue."
+}

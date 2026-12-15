@@ -782,3 +782,9 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Key-based resolver from official v2 (media.json), HTTPS-root mediaBase + /marine/ once, preview-scoped release (live always Off), zero media requests while empty, host-switch guard.
 - Proofs in memory/product/exp2/proofs (assignment fixture, import rehearsal on v2 + guest-night chain, resolver race test). Register: 148 Pass / 9 Blocked / 85 Pending / 8 Documented. Reply: memory/product/exp2/reply_002.md.
 - Next: CUS3 (queued); Report B after media host.
+
+## CUS3 + DEDUP1 (16 Dec 2026)
+- DEDUP1: SIM-flat media lists each asset once per level (most specific source), meetings.stacked().
+- CUS3: /collections (Owner/Consultant) totals, filters, search, sort, row → family Payments; GST summary per month + CSV; backend cus3.py read-only; tests/test_cus3.py 14/14.
+- fm1_media test setup fixed (one class so xdist keeps order).
+- Backlog: IST dates for overdue/month in cus2+cus3 (owner decision).

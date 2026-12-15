@@ -30,7 +30,8 @@ const Lines = ({ rows, testid, cancelled }) => (
 export function GstSummary() {
   const [month, setMonth] = useState("");
   const [d, setD] = useState(null);
-  const load = useCallback((m) => api.get("/cus3/gst", { params: m ? { month: m } : {} }).then((r) => { setD(r.data); setMonth(r.data.month); }).catch((e) => toast.error(errMsg(e))), []);
+  const [err, setErr] = useState("");
+  const load = useCallback((m) => api.get("/cus3/gst", { params: m ? { month: m } : {} }).then((r) => { setD(r.data); setMonth(r.data.month); setErr(""); }).catch((e) => setErr(errMsg(e))), []);
   useEffect(() => { load(""); }, [load]);
   const csv = async () => {
     try {
@@ -38,6 +39,7 @@ export function GstSummary() {
       const u = URL.createObjectURL(r.data); const a = document.createElement("a"); a.href = u; a.download = `VV-GST-${month}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
     } catch (e) { toast.error(errMsg(e)); }
   };
+  if (err && !d) return <p className="glass rounded-2xl p-5 text-[#b3261e]" data-testid="gst-error">{err}</p>;
   if (!d) return <p className="text-ink/60" data-testid="gst-loading">Loading GST summary…</p>;
   const s = d.summary;
   return (

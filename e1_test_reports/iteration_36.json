@@ -1,0 +1,17 @@
+{"passed": 10, "failed": 0, "retest_needed": false,
+"bugs": [],
+"action_items": [
+ {"type":"stale_artifacts","severity":"low","detail":"EXP1 artifacts test_tscheck_exp1_settings.py (sitemap on localhost=live scope now Off; old same-site/'/marine' media base now rejected per REQ-1074), exp-graceful-no-media (testid experience-prepared no longer present) and exp-marine-signed-out-390 (expects >0 media requests; empty base now makes 0 per REQ-1077) assert superseded EXP1 behaviour. They are replaced by test_tscheck_exp2_settings.py and exp2-* checks; not counted as bugs."},
+ {"type":"blocked_human","severity":"low","detail":"Real hosted media, physical phone, and the 9 register pockets remain unverified (spec_deviations)."}],
+"checks": [
+ {"criterion":"REQ-1074 mediaBase validation","name":"test_tscheck_exp2_settings.py::test_media_base_https_root_only","lane":"backend","status":"passed","evidence":"PATCH /api/site/settings: http, ?query, #frag, user:pass@, '//', //evil, /experience/media -> 400; https://media.example.com/lib/ -> 200 stored without trailing slash; restored ''"},
+ {"criterion":"REQ-1074 resolver","name":"exp2-resolver-test-root","lane":"browser","status":"passed","evidence":"With root https://tscheck-media.example.com/lib on preview host, requests: .../lib/marine/d0.jpg, .../lib/marine/poster0.jpg; no /marine/marine. Media base restored to '' after."},
+ {"criterion":"REQ-1075/1076 release switch","name":"test_tscheck_exp2_settings.py::test_live_host_always_off","lane":"backend","status":"passed","evidence":"x-forwarded-host vvinterio.com -> mode off, media_base ''; preview host -> marine; mode 'bogus' -> 400"},
+ {"criterion":"REQ-1075/1076 release switch","name":"exp-switch-off-404","lane":"browser","status":"passed","evidence":"Off -> /experience paths public 404, no menu link"},
+ {"criterion":"REQ-1077 empty mediaBase + builder fixes (focus return, pending names room)","name":"exp2-empty-media-focus-pending","lane":"browser","status":"passed","evidence":"390px deep link /experience/marine/rooms/guest?light=night preserved, 'This view is being prepared' shown; Share and view-menu Escape return focus to opener; walk shows 'Your walk starts in: <room>', model names room; plan ROOM SIZES, Measurements & 360 links toggles work; HEAVY media requests []"},
+ {"criterion":"REQ-1077 planner local export","name":"exp-planner-move-undo-export","lane":"browser","status":"passed","evidence":"Move/undo, Marine-Layout.png exported, WRITES []"},
+ {"criterion":"REQ-1078 static files","name":"curl static experience files","lane":"backend","status":"passed","evidence":"GET /experience/plan/plan.svg 200 image/svg+xml; /experience/thumbs/d0.jpg 200 image/jpeg"},
+ {"criterion":"Regression /api/experience 404","name":"test_tscheck_exp2_settings.py::test_no_experience_api","lane":"backend","status":"passed","evidence":"GET /api/experience 404"},
+ {"criterion":"Regression payments/booking","name":"cus2-deal-payment-receipt + test_tscheck_cus2_payments/deal","lane":"browser","status":"passed","evidence":"UI check passed; backend 4 passed (94,400 @18% -> 80,000 + 14,400)"},
+ {"criterion":"Regression flat -> Present","name":"sim2-flat-card-tap-present","lane":"browser","status":"passed","evidence":"Present dialog and flat opened"}
+]}
