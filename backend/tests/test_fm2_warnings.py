@@ -69,8 +69,8 @@ def test_dining_on_living_and_dining_no_warning_but_bedroom_warns(OH):
     assert all(room_w([c]) for c in lib(OH, option="own-bed1-beds-2", room="dining"))
 
 
-def test_curated_26_zero_warnings(OH):
-    assert len(CHOICES) == 26
+def test_curated_25_zero_warnings(OH):
+    assert len(CHOICES) == 25  # FM2 Owner review removed 4 curated choices (test_reports/fm2/curation_rejected_by_owner.json); kitchen-2 + bed1-beds-1 replaced, the 2 wooden-slat ceilings stay sketches → 25 choices / 53 pictures
     bad = []
     for x in CHOICES:
         found = None

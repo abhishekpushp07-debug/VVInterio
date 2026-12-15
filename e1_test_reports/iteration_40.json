@@ -1,0 +1,22 @@
+{
+  "phase": "fm2b-r",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "detail": "OWNER-3BHK currently returns no 'Similar look' options in /api/fit/layouts/34cc6ad467dd. The label and 'never under exact' assertions apply only when such an option is present, so for this flat type they passed without anything to check. The label text 'Similar look — sized for your room' is confirmed in the code (fit.jsx, Stage.jsx, FitViews.jsx). The UI did not show it on OWNER-3BHK."},
+    {"type": "note", "detail": "Known coverage gap (to-scale sketches in most slots) was treated as an accepted spec deviation."}
+  ],
+  "checks": [
+    {"criterion": "Meeting order + labels (OWNER-3BHK)", "name": "test_tscheck_fm2br.py::test_tier_order_in_meetings", "lane": "backend", "status": "passed", "evidence": "fit_rooms_view(meeting=True) for 34cc6ad467dd: picture options come before sketches; tiers sorted database<VV<shared<Similar look; every category has 10 options or fewer"},
+    {"criterion": "Only approved items", "name": "test_tscheck_fm2br.py::test_only_approved_items_shown", "lane": "backend", "status": "passed", "evidence": "GET /api/fit/layouts/34cc6ad467dd 200; every fm2b picture is in the approved set; no rejected picture appears"},
+    {"criterion": "Fit truth", "name": "test_tscheck_fm2br_fit_truth.py::test_fit_truth_owner3", "lane": "backend", "status": "passed", "evidence": "8′3″×8′11″ bedroom Beds options: none mention queen or king (e.g. '4-foot floating bed'); every category has 10 options or fewer; SIM2 tests (test_tscheck_sim2.py) passed"},
+    {"criterion": "Owner switch", "name": "test_tscheck_fm2br.py::test_switch_off_hides_free_tier_extras", "lane": "backend", "status": "passed", "evidence": "POST /api/fm2br/approved {on:false} 200 -> no Similar look or fm2b pictures in options; restored on -> approved_on true (DB confirms approved_on: True)"},
+    {"criterion": "Coverage page", "name": "test_tscheck_fm2br.py::test_coverage_owner_only", "lane": "backend", "status": "passed", "evidence": "Owner GET /api/fm2br/coverage 200, gap = target - pictures, targets Beds15/Wardrobes15/Study10...; consultant 403 on layouts, coverage and approved"},
+    {"criterion": "Coverage page", "name": "fm2br-coverage-page-owner", "lane": "browser", "status": "passed", "evidence": "Ran through the preview ingress URL. Page shows Similar look approved 20/38, VV pictures approved 17/20, Auto-fill pictures Off, Parked jobs 500, the per-flat-type table and gap text ('32 pictures · 148 short'); consultant gets 403 on /api/fm2br/layouts"},
+    {"criterion": "Paid generation hard off", "name": "test_tscheck_fm2br.py::test_paid_generation_stays_off + test_tscheck_fm2b_hard_off.py", "lane": "backend", "status": "passed", "evidence": "POST regenerate and generate-missing return 423 'Auto-fill pictures is off'; parked count unchanged; after the run ai_calls=1485, cost ₹1446.049, auto_fill False"},
+    {"criterion": "Regression", "name": "sim2-choose-items-summary-pdf + sim2-present-from-flat", "lane": "browser", "status": "passed", "evidence": "Persisted checks re-run: SIM2 choose items, summary and PDF pass; Present from flat shows designs in 1.8s (24 cards)"},
+    {"criterion": "Regression", "name": "cus4-family-payments-wa", "lane": "browser", "status": "passed", "evidence": "Family payments + WhatsApp share flow passes; console only shows dev websocket/401 noise"}
+  ]
+}

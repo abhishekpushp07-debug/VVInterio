@@ -228,7 +228,7 @@ class TestKitBulkVV:
     def test_coverage(self, OH):
         r = requests.get(f"{BASE}/fm2/coverage", headers=OH, timeout=120)
         ft = next(x for x in r.json()["flat_types"] if x["layout_id"] == L)
-        assert ft["options"] == 130 and ft["with_picture"] >= 54 and ft["pct"] >= 40, ft  # 26 real curation choices (round 2)
+        assert ft["options"] == 130 and ft["with_picture"] >= 53 and ft["pct"] >= 40, ft  # FM2 Owner review removed 4 curated choices (test_reports/fm2/curation_rejected_by_owner.json); kitchen-2 + bed1-beds-1 replaced, the 2 wooden-slat ceilings stay sketches → 25 choices / 53 pictures
         assert r.json()["projects"]
 
     def test_kit_bulk_approve_reject(self, OH, DH, SH):

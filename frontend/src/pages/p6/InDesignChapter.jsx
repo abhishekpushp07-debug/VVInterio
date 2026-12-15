@@ -66,6 +66,7 @@ export function Cover({ cover, tvToken, className = "", view }) {
 const REACT = [{ v: "love", icon: Heart, label: "Love" }, { v: "maybe", icon: HelpCircle, label: "Maybe" }, { v: "no", icon: ThumbsDown, label: "No" }];
 
 const SIM_MODES = [{ value: "all", label: "Designs" }, { value: "posters", label: "Inspiration" }];
+const ROOM_MODE = { value: "fit", label: "Room by room" };  // FM2b-R: the fitted options per room (exact fit → shared → Similar look → sketches)
 
 // SIM2: "Made for your flat" on top, then every design best-fit first; "Only what fits" hides designs that need changes
 function AllDesigns({ d, fit, onlyFits, card }) {
@@ -192,7 +193,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
       <StaleBanner stale={stale} reload={load} />
       {preparing && <p className="glass rounded-2xl px-4 py-3 text-sm font-semibold text-ink/70" data-testid="designs-preparing">Getting designs ready…</p>}
       {mode && <div className="flex flex-wrap items-center gap-3">
-        <Segmented value={mode === "all" ? "all" : "posters"} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={SIM_MODES} />
+        <Segmented value={mode === "all" || mode === "fit" ? mode : "posters"} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={fit?.has_sizes ? [...SIM_MODES, ROOM_MODE] : SIM_MODES} />
         {mode === "all" && fit?.has_sizes && <label className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink/70" data-testid="only-fits"><Toggle checked={onlyFits} onChange={setOnlyFits} label="Only what fits" testid="only-fits-toggle" />Only what fits</label>}
         {fit && !fit.has_sizes && fit.hint && <span className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</span>}
       </div>}

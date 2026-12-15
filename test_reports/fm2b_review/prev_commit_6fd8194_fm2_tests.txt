@@ -1,0 +1,7 @@
+# run on commit 6fd8194 (before f039c55), backend from git worktree on :8021, same DB
+E       AssertionError: assert 25 == 26
+E        +  where 25 = len([{'oid': 'own-master-beds-8', 'room': 'Master Bedroom', 'size': '14′9″ × 11′', 'category': 'Beds', ...}, {'oid': 'own-...fa', ...}, {'oid': 'own-master-beds-2', 'room': 'Master Bedroom', 'size': '14′9″ × 11′', 'category': 'Beds', ...}, ...])
+E       AssertionError: {'layout_id': '34cc6ad467dd', 'code': 'OWNER-3BHK', 'name': 'Owner 3BHK (plan Dec 14)', 'options': 130, ...}
+E       assert (130 == 130 and 53 >= 54)
+E       assert (40.8 >= 40 and 53 >= 54)
+3 failed in 8.47s

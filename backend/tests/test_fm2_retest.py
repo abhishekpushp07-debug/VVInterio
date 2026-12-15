@@ -200,7 +200,7 @@ class TestState:
     def test_coverage_owner_3bhk(self, OH):
         ft = next(x for x in requests.get(f"{BASE}/fm2/coverage", headers=OH).json()["flat_types"] if x["layout_id"] == L)
         print(ft)
-        assert ft["pct"] >= 40 and ft["with_picture"] >= 54 and ft["options"] == 130
+        assert ft["pct"] >= 40 and ft["with_picture"] >= 53 and ft["options"] == 130  # FM2 Owner review removed 4 curated choices (test_reports/fm2/curation_rejected_by_owner.json); kitchen-2 + bed1-beds-1 replaced, the 2 wooden-slat ceilings stay sketches → 25 choices / 53 pictures
 
     def test_no_tscheck_fm2_layouts_and_card_clean(self):
         assert DB.layouts.count_documents({"name": {"$regex": "^tscheck-fm2", "$options": "i"}}) == 0
