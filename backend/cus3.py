@@ -2,36 +2,33 @@
 payments and receipts with the same rules as the family Payments section (cus2.view); nothing is written."""
 import csv
 import io
-from datetime import date, timedelta
+from datetime import timedelta
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import Response
 
 from core import db
-from cus2 import inr, money
+from cus2 import allocate, inr, money, today_ist
 
 router = APIRouter(prefix="/api/cus3", tags=["CUS3 collections & GST summary"])
 MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
 
 
 def row_for(d, live, today):
-    """Mirrors cus2.view(): milestone paid = Received payments tagged to it; overdue = unpaid part past its due date."""
+    """Same figures as the family Payments section: cus2.allocate() with India-time today."""
     paid = sum(p["amount"] for p in live)
     overdue, nxt = 0, None
-    for m in d.get("milestones") or []:
-        got = sum(p["amount"] for p in live if p.get("milestone_id") == m["id"])
-        left = max(0, m["amount"] - got)
-        late = bool(left and m.get("due") and m["due"] < today)
-        overdue += left if late else 0
-        if left and nxt is None:
-            nxt = {"name": m["name"], "due": m.get("due"), "amount": left, "overdue": late}
+    for m in allocate(d.get("milestones") or [], live, today):
+        overdue += m["due_left"] if m["overdue"] else 0
+        if m["due_left"] and nxt is None:
+            nxt = {"name": m["name"], "due": m.get("due"), "amount": m["due_left"], "overdue": m["overdue"]}
     total = d.get("total", 0)
     return {"total": total, "paid": paid, "balance": total - paid, "overdue": overdue, "next": nxt}
 
 
 @router.get("/collections", summary="Collections: every family with a deal — total, paid, balance, next due, overdue (Owner / Consultant)")
 async def collections(user=Depends(money)):
-    today = date.today()
+    today = today_ist()
     t, week, month = today.isoformat(), (today + timedelta(days=7)).isoformat(), today.isoformat()[:7]
     deals = [d async for d in db.deals.find({}, {"_id": 0, "family_id": 1, "total": 1, "milestones": 1})]
     fams = {f["id"]: f async for f in db.projects.find({"kind": "family", "id": {"$in": [d["family_id"] for d in deals]}},
@@ -75,7 +72,7 @@ async def month_lines(month):
 
 @router.get("/gst", summary="GST summary for a month: receipts, received, taxable, GST collected; cancelled listed separately (Owner / Consultant)")
 async def gst(month: str = Query(None, pattern=MONTH), user=Depends(money)):
-    month = month or date.today().isoformat()[:7]
+    month = month or today_ist().isoformat()[:7]
     lines = await month_lines(month)
     ok = [x for x in lines if x["status"] == "Received"]
     withg = [x for x in ok if x["gst"] is not None]

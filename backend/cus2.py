@@ -3,6 +3,7 @@ Owner + Consultants (Sales Managers included) only. Money is integer paise; noth
 import hashlib
 import io
 from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 from decimal import ROUND_HALF_UP, Decimal
 from typing import List, Optional
 
@@ -213,18 +214,37 @@ async def put_deal(fid: str, b: DealIn, user=Depends(money)):
     return await view(fid)
 
 
+IST = ZoneInfo("Asia/Kolkata")
+
+
+def today_ist(now=None) -> date:
+    """CUS3b: 'today', overdue, due-soon and month boundaries are India time; stored timestamps are unchanged."""
+    return (now or datetime.now(timezone.utc)).astimezone(IST).date()
+
+
+def allocate(milestones, live, today):
+    """CUS3b (display only): payments tagged to a milestone stay on it; untagged ones fill the earliest-due unpaid
+    milestones first come, first served (no due date = last, plan order breaks ties). Records are never rewritten."""
+    ids = {m["id"] for m in milestones}
+    got = {m["id"]: sum(p["amount"] for p in live if p.get("milestone_id") == m["id"]) for m in milestones}
+    pool = sum(p["amount"] for p in live if p.get("milestone_id") not in ids)
+    for i, m in sorted(enumerate(milestones), key=lambda x: (x[1].get("due") is None, x[1].get("due") or "", x[0])):
+        take = min(max(0, m["amount"] - got[m["id"]]), pool)
+        got[m["id"]] += take
+        pool -= take
+    out = []
+    for m in milestones:
+        due = max(0, m["amount"] - got[m["id"]])
+        out.append({**m, "paid": got[m["id"]], "due_left": due, "overdue": bool(due and m.get("due") and m["due"] < today)})
+    return out
+
+
 async def view(fid):
     d = await db.deals.find_one({"family_id": fid}, {"_id": 0})
     pays = [p async for p in db.payments.find({"family_id": fid}, {"_id": 0, "pdf_path": 0}).sort("created_at", 1)]
     live = [p for p in pays if p["status"] == "Received"]
     paid = sum(p["amount"] for p in live)
-    today = date.today().isoformat()
-    ms = []
-    if d:
-        for m in d["milestones"]:
-            got = sum(p["amount"] for p in live if p.get("milestone_id") == m["id"])
-            due = max(0, m["amount"] - got)
-            ms.append({**m, "paid": got, "due_left": due, "overdue": bool(due and m.get("due") and m["due"] < today)})
+    ms = allocate(d["milestones"], live, today_ist().isoformat()) if d else []
     ags = [a async for a in db.agreements.find({"family_id": fid}, {"_id": 0, "pdf_path": 0}).sort("v", 1)]
     for a in ags:
         a["deal_changed"] = bool(d and a["status"] in ("Sent", "Signed") and d.get("updated_at", "") > (a.get("sent_at") or ""))

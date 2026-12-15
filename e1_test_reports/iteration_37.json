@@ -1,0 +1,22 @@
+{
+  "phase": "cus3",
+  "passed": 8,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "A payment recorded without milestone_id (₹94,400 against a ₹1,18,000 Booking milestone due 2026-12-01) leaves the milestone at paid 0, so the Collections row shows Overdue ₹1,18,000 even though total balance is ₹1,41,600. This is consistent with the CUS2 money endpoint (row equals the Payments section), but please confirm the overdue figure is meant to ignore unallocated payments."},
+    {"type": "note", "severity": "low", "detail": "test_tscheck_cus3.py::test_gst_summary_and_csv measures before/after GST deltas for the month. Under pytest.ini's default xdist (-n), other suites writing payments at the same time break the delta. Run it with `-n 0` (it passed 3/3 that way). Its first parallel run failed with receipts delta 3≠1; this was an isolation problem in the test, not an app bug."},
+    {"type": "note", "severity": "low", "detail": "Families created in the tscheck-cus3t-* namespace by tests and the UI check are left as residue. They were not archived because their ids were not kept. The one probe family (4245987d6a28) was archived by its id."}
+  ],
+  "checks": [
+    {"criterion": "JRN-714 Collections totals + rows", "name": "test_tscheck_cus3.py::test_collections_row_matches_payments", "lane": "backend", "status": "passed", "evidence": "GET /api/cus3/collections 200; row total/paid/balance == GET /cus2/families/{fid}/money (23600000/9440000/14160000); next due 2026-12-01 overdue; 100% paid family fully_paid=true"},
+    {"criterion": "JRN-717/718 GST summary + CSV", "name": "test_tscheck_cus3.py::test_gst_summary_and_csv", "lane": "backend", "status": "passed", "evidence": "GET /api/cus3/gst?month=2026-12: deltas receipts +1, received +9440000, taxable +8000000, gst +1440000; cancelled receipt excluded and listed separately; GET gst.csv 200, filename VV-GST-2026-12.csv, required columns present, CSV non-cancelled amount/GST sums == summary (passed with -n 0)"},
+    {"criterion": "JRN-719 Privacy", "name": "test_tscheck_cus3.py::test_privacy_roles", "lane": "backend", "status": "passed", "evidence": "designer/frontdesk/estimator -> 403 on collections, gst, gst.csv; no auth -> 401"},
+    {"criterion": "JRN-714/715/716/717/718 Owner UI flow", "name": "cus3-collections-gst-owner", "lane": "browser", "status": "passed", "evidence": "Menu link Collections works; five totals; search finds tscheck row; balance ₹1,41,600 and overdue badge; Fully paid filter hides it and Overdue shows it; sort works; tapping the row opens /families/{fid} with its receipt; GST tab line shows 80,000 / 14,400; GST collected matches API; CSV download VV-GST-YYYY-MM.csv"},
+    {"criterion": "JRN-719 Privacy UI", "name": "cus3-designer-no-collections", "lane": "browser", "status": "passed", "evidence": "Designer: no Collections link; /collections shows a plain error message and no totals (API 403)"},
+    {"criterion": "JRN-720 Devices (ingress)", "name": "cus3-owner-390-ingress", "lane": "browser", "status": "passed", "evidence": "Through the preview URL: Collections and GST at 390px and GST at 1024px have no horizontal overflow"},
+    {"criterion": "JRN-721 CUS2 payment flow still works", "name": "cus2-deal-payment-receipt", "lane": "browser", "status": "passed", "evidence": "Re-run of the persisted CUS2 check passed (deal, payment, receipt, cancel)"},
+    {"criterion": "JRN-721 CUS2 payments API regression", "name": "test_tscheck_cus2_payments.py", "lane": "backend", "status": "passed", "evidence": "2 tests passed (receipt/reprints, cancel numbering/overdue). CUS3 endpoints are GET-only, so they make no writes"}
+  ]
+}
