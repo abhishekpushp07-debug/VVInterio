@@ -94,6 +94,17 @@ async def main():
         case(f"5.1 [{tag}] dedup: two paths to one asset (tower + flat type, same level)", lambda g: len([x for x in g if x[1] == "W"]) == 1, got,
              "Classic flats: one item per level, most specific link wins. SIM flats: inheritance ADDS — every path is listed (the same asset appears once per path).")
 
+    # DEDUP1: one asset linked via society AND tower (same level) → SIM flat lists it once, labelled with the most specific source
+    tw = await link("film_links", "film_id", "F", "tower", "A")
+    for tag in ("classic", "sim"):
+        got = [x for x in await films(f"{tag}-a1") if x[1] == "F"]
+        case(f"DEDUP1 [{tag}] society + tower → listed once, via tower", lambda g: len(g) == 1 and g[0][2] == "tower", got)
+        await fx.units.update_one({"id": f"{tag}-a1"}, {"$addToSet": {"sim_hidden": f"film:{tw}"}})
+        got = [x for x in await films(f"{tag}-a1") if x[1] == "F"]
+        case(f"DEDUP1 [{tag}] hide the tower link → the society path still shows it once", lambda g: len(g) == 1 and g[0][2] == "project", got)
+        await fx.units.update_one({"id": f"{tag}-a1"}, {"$pull": {"sim_hidden": f"film:{tw}"}})
+    await fx.film_links.delete_one({"id": tw})
+
     # 5.2 additions, exclusions, restore
     await film("K", "flat-only addition")
     await link("film_links", "film_id", "K", "flat", "classic-a1", "modern")

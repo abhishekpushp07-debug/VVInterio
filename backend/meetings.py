@@ -259,8 +259,12 @@ async def via_names(u):
 
 async def stacked(u, ordered, body):
     """SIM1 inheritance: every item, flat → tower → society; the first of each level keeps the plain level key, the rest get their own key and say where they come from."""
-    names, seen, out = await via_names(u), {}, []
+    names, seen, out, once = await via_names(u), {}, [], set()
     for x in ordered:
+        asset = (x.get("film_id") or x.get("tour_id"), x["level"])  # DEDUP1: one entry per asset and level; `ordered` is most specific first
+        if asset in once:
+            continue
+        once.add(asset)
         n = seen.get(x["level"], 0)
         seen[x["level"]] = n + 1
         out.append({"level": x["level"] if not n else f"{x['level']}-{n + 1}", "label": LEVELS[x["level"]] if not n else f"{LEVELS[x['level']]} · {names[x['kind']]}",

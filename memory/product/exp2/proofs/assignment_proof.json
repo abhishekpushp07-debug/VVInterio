@@ -1,5 +1,5 @@
 {
- "fixture_db": "test_database_exp2_fixture_29b6cc",
+ "fixture_db": "test_database_exp2_fixture_054278",
  "cases": [
   {
    "case": "5.1 [classic] society link: every P1 flat inherits, other project does not",
@@ -149,11 +149,6 @@
       "minimal",
       "W",
       "flat type"
-     ],
-     [
-      "minimal-2",
-      "W",
-      "tower"
      ]
     ],
     "a2": [
@@ -194,20 +189,63 @@
   },
   {
    "case": "5.1 [sim] dedup: two paths to one asset (tower + flat type, same level)",
-   "result": "DIFFERS",
+   "result": "PASS",
    "observed": [
     [
      "minimal",
      "W",
      "flat type"
-    ],
-    [
-     "minimal-2",
-     "W",
-     "tower"
     ]
    ],
    "note": "Classic flats: one item per level, most specific link wins. SIM flats: inheritance ADDS \u2014 every path is listed (the same asset appears once per path)."
+  },
+  {
+   "case": "DEDUP1 [classic] society + tower \u2192 listed once, via tower",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "F",
+     "tower"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "case": "DEDUP1 [classic] hide the tower link \u2192 the society path still shows it once",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "F",
+     "project"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "case": "DEDUP1 [sim] society + tower \u2192 listed once, via tower",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "F",
+     "tower"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "case": "DEDUP1 [sim] hide the tower link \u2192 the society path still shows it once",
+   "result": "PASS",
+   "observed": [
+    [
+     "minimal",
+     "F",
+     "project"
+    ]
+   ],
+   "note": ""
   },
   {
    "case": "5.2 [classic] add an item to one flat: neighbour unchanged",

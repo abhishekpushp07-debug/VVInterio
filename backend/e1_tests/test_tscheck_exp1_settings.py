@@ -1,3 +1,10 @@
+# RETIRED (EXP2, 16 Dec 2026): EXP1 behaviour superseded by REQ-1074..1078 — sitemap never lists /experience, localhost is
+# live scope (always Off), same-site and '/marine'-suffixed media bases are rejected. Replaced by test_tscheck_exp2_settings.py
+# and backend/tests/test_exp1_experience.py (EXP2 rules).
+import pytest
+
+pytestmark = pytest.mark.skip(reason="superseded by EXP2 (test_tscheck_exp2_settings.py)")
+
 import subprocess, httpx, pytest
 
 B = "http://localhost:8001/api"

@@ -49,6 +49,10 @@ async def main():
     n["board"] = 0
     async for d in db.boards.find({"name": RX}, {"_id": 0}):
         n["board"] += await arc("board", "boards", d, d["name"], key="code")
+    eq = {"name": RX, "archived": {"$ne": True}}  # enquiries / leads: same soft archive the lead list uses (restorable)
+    n["enquiry"] = await db.enquiries.count_documents(eq)
+    if not DRY:
+        await db.enquiries.update_many(eq, {"$set": {"archived": True, "archived_at": now_iso(), "archived_reason": "test residue (tscheck)"}})
     q = {"name": RX, "active": {"$ne": False}}
     n["person_revoked"] = await db.users.count_documents(q)
     if not DRY:  # same as People › Revoke: sign-in blocked, restorable from Recently deleted

@@ -10,7 +10,7 @@
 | Context | Report A. It covers the isolated preview, the official v2 manifest (rev 2) rehearsal and the 001B addendum. Media is not connected (mediaBase is empty). |
 | Request | Review the preview, confirm the mediaBase contract, and supply an approved HTTPS library root when ready. |
 | Files touched by Emergent | Listed in §02. The Experience team's files touched: none. |
-| Decision needed | **Yes, three small owner decisions**, listed in §11. |
+| Decision needed | **One:** the approved HTTPS media root. The other two were settled by the VV CTO (§12). |
 | Owner approval scope | Isolated preview only. No live switch change, deployment, DNS/AWS, hosting purchase, media upload, `/api/experience` route, GitHub write or Present migration. Live stays Off. |
 
 ---
@@ -286,3 +286,10 @@ The EXP1 13/13 baseline is preserved, and all 85 MEDIA checks stay open until th
 1. **Approved HTTPS media root:** ChatGPT Sites pilot or AWS fallback. It must meet §07.
 2. **SIM flats list an asset once per inheritance path.** Keep this, or collapse duplicates by asset? I am not changing it without approval.
 3. **Flat-type links reach that flat type in every society.** Keep this, or scope it per society? I am not changing it without approval.
+
+### 12 · Owner decisions taken by the VV CTO (authorised by the owner, 16 Dec 2026)
+- **Decision 2:** collapse duplicates by asset. A flat shows each asset **once**, even when several inheritance paths lead to it. It is labelled with its most specific source and the existing precedence is kept. This is being built in VV preview as an isolated pocket (DEDUP1). Assignments are not changed.
+- **Decision 3:** keep it. Flat-type links stay cross-society, because VV's flat-type library is deliberately reusable across projects (MAS1). To scope an asset to one society, staff link it at the society or tower level.
+- **Specific link hides a society-wide whole-collection at the same level:** keep it. This is VV's existing specificity precedence (flat > flat type > tower > society); no new order is invented.
+- **Decision 1 stays with the owner and the Experience team:** the approved HTTPS media root.
+- **Independent retest:** EXP2 passed iteration_36, 10/10, no bugs (emulation only).
