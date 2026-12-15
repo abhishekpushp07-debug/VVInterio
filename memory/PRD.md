@@ -777,3 +777,8 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Owner setting Experience Centre Off/Marine/All (default Off) + external media base, in /api/site/settings, exposed in /api/public/site. Off: 404, no nav link, no sitemap.
 - No media in Emergent storage, no /api/experience routes. Required media: memory/product/exp1/media_files.md (61 files, 184.4 MB).
 - Backlog: host media externally (b2bpe), set media base, then test live 360/film/3D; calm notice for dead download links.
+
+## EXP2 — Marine rev 02 (16 Dec 2026, preview)
+- Key-based resolver from official v2 (media.json), HTTPS-root mediaBase + /marine/ once, preview-scoped release (live always Off), zero media requests while empty, host-switch guard.
+- Proofs in memory/product/exp2/proofs (assignment fixture, import rehearsal on v2 + guest-night chain, resolver race test). Register: 148 Pass / 9 Blocked / 85 Pending / 8 Documented. Reply: memory/product/exp2/reply_002.md.
+- Next: CUS3 (queued); Report B after media host.
