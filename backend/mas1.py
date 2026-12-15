@@ -266,6 +266,8 @@ async def families_on(unit_ids):
 async def in_use(kind, doc):
     """→ reason string when the record is still used somewhere, else None."""
     i = doc.get("id")
+    if doc.get("builtin"):
+        return "Beautiful personal homes is built in and can't be deleted"
     if kind == "project":
         n, t = await db.units.count_documents({"site_id": i}), await db.towers.count_documents({"site_id": i})
         return (n or t) and f"Has {t} towers and {n} flats — delete those first"

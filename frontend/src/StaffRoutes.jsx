@@ -44,6 +44,8 @@ import FitOptions from "./pages/FitOptions";
 import RenderSession from "./pages/fm2b/RenderSession";
 import FlatForm from "./pages/sim/FlatForm";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
+import FlatPlans from "./pages/cus/FlatPlans";
+import MoneySettings from "./pages/cus/MoneySettings";
 import FitSpend from "./pages/fm2b/Spend";
 import { Families, FamilyProfile } from "./pages/p5/Families";
 import Pricing from "./pages/p5/Pricing";
@@ -146,6 +148,8 @@ export default function StaffRoutes() {
         <Route path="studio/fit/:lid/session" element={<RenderSession />} />
         <Route path="studio/fit-spend" element={<FitSpend />} />
         <Route path="add/societies" element={<SimSocieties />} />
+        <Route path="add/plans" element={<FlatPlans />} />
+        <Route path="settings/payments" element={<MoneySettings />} />
         <Route path="add/societies/:sid" element={<SimSociety />} />
         <Route path="add/towers/:tid" element={<SimTower />} />
         <Route path="add/towers/:tid/flats/new" element={<FlatForm />} />

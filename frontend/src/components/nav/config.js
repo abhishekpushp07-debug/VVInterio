@@ -1,4 +1,4 @@
-import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Footprints, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database, Lock, Ruler } from "lucide-react";
+import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Footprints, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database, Lock, Ruler , IndianRupee } from "lucide-react";
 
 const DESK = ["Owner", "Consultant", "Front desk"];
 const FAM = ["Owner", "Consultant", "Front desk", "Designer"];
@@ -44,6 +44,7 @@ export const GROUPS = [
   ] },
   { id: "societies", label: "Societies & flats", items: [
     { to: "/add/societies", label: "Societies", icon: Building2, id: "sim-societies", roles: ADV },
+    { to: "/add/plans", label: "Flat plans", icon: LayoutGrid, id: "cus-plans", roles: ADV },
   ] },
   { id: "advanced", label: "Advanced", items: [  // SIM1: the detailed tools, Owner / Designer only
     { to: "/masters", label: "Masters", icon: Building2, id: "masters", end: true, roles: ADV },
@@ -65,6 +66,7 @@ export const GROUPS = [
     { to: "/studio/bands", label: "Price bands", icon: Scale, id: "bands", roles: ["Owner", "Estimator"] },
     { to: "/studio/pitch", label: "Move-in & payments", icon: Wallet, id: "pitch-settings", owner: true },
     { to: "/people", label: "People", icon: Users, id: "people", everyone: true },
+    { to: "/settings/payments", label: "Payments & agreement", icon: IndianRupee, id: "cus2-settings", roles: ["Owner"] },
     { to: "/studio/demo", label: "Demo data", icon: Database, id: "demo-data", owner: true },
   ] },
   { id: "data", label: "Data & growth", items: [

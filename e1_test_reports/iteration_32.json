@@ -1,0 +1,17 @@
+{
+ "phase": "cus1", "passed": 8, "failed": 0, "retest_needed": false, "bugs": [],
+ "action_items": [
+  {"type": "partial_coverage", "severity": "low", "detail": "Not exercised in browser: 'Also update the flat' Only/All/Cancel question, measurement form UI, Present from families-list card/tower list, 1024px layout, 5 existing families unchanged, frozen-PDF byte check and FM2b/paid-AI audit. The measurement family-copy-only rule was checked by API. SIM1/SIM2 regressions were checked by the backend suites plus 2 browser checks."},
+  {"type": "residue", "severity": "low", "detail": "tscheck-cus1-*, tscheck-cus1b..e-* societies, plans and families are left behind. Clean them with archive_tscheck.py --ns tscheck-cus1"}
+ ],
+ "checks": [
+  {"criterion": "JRN-660..679 flat plans, personal homes, picker, homes/main, notes, measurement, documents and privacy (API)", "name": "test_tscheck_cus1.py", "lane": "backend", "status": "passed", "evidence": "5/5 tests passed. Plan create, duplicate and edit all return 200; the edit message says 'keep their sizes' and flat 703's sizes are unchanged. Front desk POST /cus/plans returns 403. Personal homes: PATCH returns 403, adding a tower returns 400. Main home is set. Measurement dL is 1.5; after apply the master flat is unchanged. Documents: .exe gets 400 'isn't supported'; 30MB gets 413 'max 25 MB'; signed-out file request gets 401; estimator gets 403; rename, delete and restore all return 200."},
+  {"criterion": "JRN-683 regression SIM1/SIM2 (API)", "name": "test_tscheck_sim1.py + test_tscheck_sim2.py", "lane": "backend", "status": "passed", "evidence": "7 passed"},
+  {"criterion": "JRN-665..670 Their home picker", "name": "cus1-new-family-home-picker", "lane": "browser", "status": "passed", "evidence": "Society is empty at first and Tower is hidden. Choosing the society, then the tower, then searching '303' leaves 304 filtered out. The family was saved and the profile home line contains 303."},
+  {"criterion": "JRN-671..674/677 profile, docs upload, timeline", "name": "cus1-profile-sections-docs-timeline", "lane": "browser", "status": "passed", "evidence": "Header has the name and Present, with no 'HOME-' prefix. All 8 nav sections show. Payments says 'Coming in the next step'. The PDF upload is listed and the timeline note appears."},
+  {"criterion": "JRN-660..663 flat plans edit note", "name": "cus1-flat-plans-edit-keeps-note", "lane": "browser", "status": "passed", "evidence": "Editing a plan that already has flat 703 shows 'Flats already made from this plan keep their sizes'."},
+  {"criterion": "JRN-662/680/681/682 front desk roles + no home + 390px", "name": "cus1-frontdesk-roles-390", "lane": "browser", "status": "passed", "evidence": "Front desk: Flat plans shows no-access. The profile shows 'No home yet' and has no Payments or Agreement nav. At 390px there is no horizontal overflow and Present is at least 44px tall."},
+  {"criterion": "JRN-683 SIM1 regression", "name": "sim1-add-flat-room-tabs", "lane": "browser", "status": "passed", "evidence": "rerun passed, 9 taps"},
+  {"criterion": "JRN-683 SIM2 regression", "name": "sim2-present-from-flat", "lane": "browser", "status": "passed", "evidence": "rerun passed, designs show in 1.96s"}
+ ]
+}

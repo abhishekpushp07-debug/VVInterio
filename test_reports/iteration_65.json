@@ -1,0 +1,39 @@
+{
+  "summary": "CUS2 retest after the iteration_64 fixes. Backend: tests/test_cus2.py 28/28, tests/test_cus1.py + tests/test_sim2_present.py 27/27, and a new tests/test_cus2_retest.py 29/29 all passed. The new file covers money bounds (value, discount, GST, GST % and payment amount at 1e17, 1e30, NaN and Infinity all return 400 'Check this amount'), GST % kept on edit plus gst_mode, timeline text with no amounts, money events filtered for Designer and Front desk, money documents hidden (list, file, patch, delete, upload and re-categorise), milestone ids kept by name when milestones are reordered or removed, plan history as text, agreement v2 keeping the edited scope, v3 taking the new deal scope, the 409 'hasn't changed', and GSTIN upper-casing and the 400 for a bad GSTIN. cus2_leak_probe showed no money for Designer, Front desk, the meeting or the TV. Frontend (Owner, Designer and Front desk, all on Playwright): every retested item passed. GST amount and total follow the base after a GST % is typed, in both the deal form and the payment form. A typed GST amount stays fixed and its % is re-shown. Edit deal keeps 18% (10L→11L gives ₹1,98,000 (18%)). After the first deal save, 'Make agreement' appears with no reload. After Edit deal on a sent version, agreement-deal-changed and 'Make version 2' appear with no reload. After the signed upload, Documents refreshes and shows the file under Agreement. Cancelled payment rows have opacity 1 and are readable. BHK groups are normalised. Designer and Front desk see no ₹, receipt numbers, deal, payment or agreement events, and no Payments or Agreement section, and Agreement and Invoices & receipts are missing from their category list. Only minor issues remain.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "cus1.upload_doc log / GET /api/families/{fid}", "issue": "The timeline entry 'Document added: <file name> (Agreement)' (and the same for 'Invoices & receipts', plus 'Document <name>: category → ...' on patch) is still visible to Designer and Front desk. It holds no amount, but it shows that a signed agreement or receipt exists, and a file name like 'VV-R-2026-0012 receipt.pdf' would leak the receipt number. Add these to the MONEY_EVENTS filter, or skip logging money-category docs for restricted roles."},
+      {"endpoint": "PUT /api/cus2/families/{fid}/deal (timeline text)", "issue": "The Owner timeline shows raw keys: 'Deal changed (scope, value, gst_pct, gst, total, payment plan)'. Use the plain labels from Money.jsx LABEL (GST %, Deal value...)."},
+      {"endpoint": "PUT /api/cus2/families/{fid}/deal (history 'payment plan')", "issue": "When only the milestone amounts change (value 10L→11L with the % plan unchanged), the history line reads 'Payment plan: Booking 10% · … → Booking 10% · …', with the same text on both sides. Either leave out the plan line when the % plan is the same, or add the amounts."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PlanSelect (home-add-plan / sim-use-plan) search", "issue": "Grouping is normalised (only '1 BHK', '2 BHK', '3 BHK', '4 BHK' groups). But searching '3bhk' or '3BHK' finds only 1 plan, while '3 BHK' finds 7: the search does not ignore spaces, so plans named '3 BHK Type C' are missed. Compare with spaces removed on both sides.", "selector": "[data-testid='home-add-plan-search']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Profile timeline after money actions", "issue": "The Timeline section only loads with the page. After recording or cancelling a payment, or sending or signing an agreement, the new entries appear only after a reload (seen as Owner). Low priority.", "affected_selectors": ["[data-testid='profile-sec-timeline']"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_cus2_retest.py", "/app/backend/tests/test_cus2.py", "/app/backend/tests/cus2_leak_probe.py", "/app/test_reports/pytest/cus2_iter65.xml", "/app/test_reports/pytest/cus2_retest_iter65.xml"],
+  "action_items": [
+    "Minor: keep 'Document added/Document <name>: …' timeline entries for the Agreement and Invoices & receipts categories away from Designer and Front desk",
+    "Minor: use plain labels in the 'Deal changed (...)' timeline text",
+    "Minor: deal history 'Payment plan' line shows the same text on both sides when only the amounts changed",
+    "Minor: PlanSelect search should ignore spaces ('3bhk' should match '3 BHK')",
+    "Optional: refresh the profile Timeline after money actions"
+  ],
+  "critical_code_review_comments": [
+    "cus2.put_deal milestone id fallback: a renamed milestone keeps the old id when it stays in the same position. That is intended, but a payment then shows under the renamed milestone.",
+    "families.MONEY_EVENTS filters by text prefix, so any future log text starting with 'Payment ' or 'Deal ' from other modules is hidden too. A structured 'kind' field on timeline entries would be safer.",
+    "GET /families/{fid}?meeting=true for Owner still returns money events (no amounts) in the timeline. Present.jsx does not render the timeline, so nothing leaks today."
+  ],
+  "updated_files": ["/app/backend/tests/test_cus2_retest.py (new)"],
+  "success_rate": {"backend": "100% (84/84 across test_cus2, test_cus2_retest, test_cus1, test_sim2_present)", "frontend": "100% of the retested items; 1 minor search issue and 1 optional refresh issue"},
+  "seed_data_creation": "Families tscheck-cus2-t65a/t65b/t65ui (with deals, payments, receipts VV-R-2026-00xx and agreements) and the cus1/sim2 regression data (tscheck-cus1-62740, tscheck-sim2-ad4db) were archived with scripts/archive_tscheck.py --ns. The sim2 suite also made unprefixed 'Guest meeting' families (FS-2026-02410/02411), which were left in place. The receipt counter moved forward (numbers are never reused, by design). Owner settings were checked and restored: VV Interio / VV-R / empty GSTIN / 10-40-40-10. FM2b was not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && REACT_APP_BACKEND_URL=... CUS2_NS=tscheck-cus2-<id> python -m pytest tests/test_cus2.py tests/test_cus2_retest.py -n 0. The docs API is under /api/cus/... and profile sections use data-testid profile-sec-<id> (docs, payments, agreement, timeline). Upload the signed copy with set_input_files on [data-testid=agreement-signed-input] using a buffer. Not covered here: Selection PDF and public share pages for money (covered by grep in iteration_64)."
+}

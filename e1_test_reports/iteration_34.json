@@ -1,0 +1,26 @@
+{
+  "iteration": 34,
+  "mode": "retest",
+  "phase": "cus2",
+  "passed": 11,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "The fixture flat plan 'tscheck-cus2r-<suffix> Studio' (living room only, used to prove the 'Other' group) is still in the shared plan library. There is no delete endpoint for /cus/plans. All 6 tscheck families made in this round were archived through PATCH /families/{id}."},
+    {"type": "note", "severity": "info", "detail": "As the briefing asked, the cus1-profile-sections-docs-timeline check was updated. It now checks that the coming-* placeholders are gone and that agreement-need-deal shows. It then saves a deal of 800000 at 18% (preview shows 9,44,000), checks deal-card and agreement-make, records a payment of 94400 at 18% (split shows 80,000 + 14,400) and checks the timeline shows 'Payment recorded (UPI)' without a reload."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "Payment GST inclusive", "name": "test_tscheck_cus2r_gst_concurrency.py::test_gst_inclusive", "lane": "backend", "status": "passed", "evidence": "PUT /cus2/families/{fid}/deal value 800000 gst 18 -> total 94400000 paise. POST /payments amount 94400 gst_pct 18 -> 200, taxable 8000000, gst 1440000. Receipt PDF text has 'Taxable value' and 'GST @ 18% (included)'. Typed gst 1800 on amount 11800 -> taxable 1000000, gst 180000."},
+    {"criterion": "Payment GST inclusive (UI) + Live timeline + Regression profile sections", "name": "cus1-profile-sections-docs-timeline", "lane": "browser", "status": "passed", "evidence": "deal-total-preview shows 9,44,000. pay-gst-split shows 80,000 and 14,400. payments-list says 'included'. family-timeline shows 'Payment recorded (UPI)' with no reload. deal-form, deal-card, agreement-need-deal and agreement-make all present; coming-payments and coming-agreement count 0."},
+    {"criterion": "Old receipts frozen", "name": "test_tscheck_cus2r_gst_concurrency.py::test_receipt_reprint_identical", "lane": "backend", "status": "passed", "evidence": "3 reprints via GET /cus2/payments/{id}/receipt.pdf gave 1 sha256. Read-only pass over storage: 122/122 payments without gst_rule 'inclusive' match their stored pdf_hash. Those are archived test families, so the API returns 404 for them, which is why the check read storage directly."},
+    {"criterion": "Concurrent over-balance", "name": "test_tscheck_cus2r_gst_concurrency.py::test_concurrent_over_balance_and_cancel", "lane": "backend", "status": "passed", "evidence": "5 parallel POSTs of 60000 against a 100000 deal -> status codes [200,409,409,409,409]; paid 6000000. Cancelling the saved payment -> paid 0, balance 10000000; a new 60000 payment -> 200."},
+    {"criterion": "Plan groups", "name": "cus2r-plan-groups", "lane": "browser", "status": "passed", "evidence": "home-add-plan has an optgroup 'Other' that holds the bedroom-less tscheck plan, and no '0 BHK' optgroup. Searching for the namespace leaves 1 option and hides '2 BHK Type A'."},
+    {"criterion": "Regression cus2 backend", "name": "e1_tests -k cus2 (deal/payments/agreement/privacy)", "lane": "backend", "status": "passed", "evidence": "10 passed in 7.4s, including money privacy 403 for Designer / Front desk / Estimator."},
+    {"criterion": "Regression", "name": "cus2-deal-payment-receipt", "lane": "browser", "status": "passed", "evidence": "Re-run by name: passed."},
+    {"criterion": "Regression", "name": "cus2-agreement-sent-signed-v2", "lane": "browser", "status": "passed", "evidence": "Re-run by name: passed."},
+    {"criterion": "Regression (money privacy)", "name": "cus2-designer-no-money", "lane": "browser", "status": "passed", "evidence": "Re-run by name: passed; the 403s seen are the expected rejections."},
+    {"criterion": "Regression", "name": "cus2-devices-390-settings", "lane": "browser", "status": "passed", "evidence": "Re-run by name: passed."},
+    {"criterion": "Regression", "name": "cus2-cus1-gaps-measure-shared-plans-present", "lane": "browser", "status": "passed", "evidence": "Re-run by name: passed."}
+  ]
+}

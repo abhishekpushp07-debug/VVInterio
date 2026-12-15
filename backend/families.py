@@ -73,7 +73,9 @@ async def flat_brief(unit_id):
         raise AppError(404, "Flat not found", fields=["unit_id"])
     s = await db.sites.find_one({"id": u["site_id"]}, {"_id": 0, "name": 1, "id": 1})
     lay = await db.layouts.find_one({"id": u.get("layout_id")}, {"_id": 0, "code": 1, "key": 1, "name": 1, "bhk": 1, "carpet_sqft": 1}) if u.get("layout_id") else None
-    return {"unit_id": u["id"], "label": u["label"], "project": s, "flat_type": lay and {"code": lay.get("code", lay["key"]), "name": lay["name"], "bhk": lay["bhk"], "carpet_sqft": lay.get("carpet_sqft")}}
+    t = u.get("tower_id") and await db.towers.find_one({"id": u["tower_id"]}, {"_id": 0, "hidden": 1})
+    label = u["label"].split("-", 1)[-1] if t and t.get("hidden") else u["label"]  # CUS1: a personal home shows its own name
+    return {"unit_id": u["id"], "label": label, "project": s, "flat_type": lay and {"code": lay.get("code", lay["key"]), "name": lay["name"], "bhk": lay["bhk"], "carpet_sqft": lay.get("carpet_sqft")}}
 
 
 async def ready_unit(unit_id):
@@ -86,7 +88,7 @@ async def ready_unit(unit_id):
 def row(f):
     fam = f["family"]
     return {"id": f["id"], "ref": f["ref"], "name": f.get("name") or display_name(fam["name"]), "phone": mask(fam["mobile"]), "city": fam.get("city"), "status": f.get("status", "New"),
-            "flats": [x["label"] for x in f.get("flats", [])], "archived": f.get("archived", False), "updated_at": f.get("updated_at"), "demo": bool(f.get("demo"))}
+            "flats": [x["label"] for x in f.get("flats", [])], "home": f["flats"][0] and {"label": f["flats"][0]["label"], "society": (f["flats"][0].get("project") or {}).get("name"), "unit_id": f["flats"][0]["unit_id"]} if f.get("flats") else None, "archived": f.get("archived", False), "updated_at": f.get("updated_at"), "demo": bool(f.get("demo"))}
 
 
 @router.post("/families", summary="New family (Consultant / Front desk / Owner / Designer); duplicate mobile → open existing")
@@ -163,9 +165,14 @@ async def get_family(fid):
     return f
 
 
+MONEY_EVENTS = ("Payment ", "A payment was cancelled", "Deal saved", "Deal changed", "Agreement version", "Private document")
+
+
 @router.get("/families/{fid}", summary="Family profile (Owner / Consultant / Front desk / Designer): members, flats with rooms, brief, private budget band, timeline")
 async def family_route(fid: str, meeting: bool = False, user=Depends(front)):
     f = await family(fid, user)
+    if user.get("role") not in ("Owner", "Consultant"):  # CUS2 REQ-1049: deal / payment / agreement events only for Owner + Consultants
+        f["timeline"] = [t for t in f.get("timeline") or [] if not t["text"].startswith(MONEY_EVENTS)]
     if meeting:  # PRES4: the meeting screen never carries the private budget band
         f["family"] = {k: v for k, v in f["family"].items() if k != "budget_band"}
     return f

@@ -33,7 +33,8 @@ async def main():
     sids = [s["id"] async for s in db.sites.find({"name": RX}, {"id": 1})]
     for kind, coll, label in (("flat", "units", "label"), ("floor", "floors", "label"), ("tower", "towers", "code")):
         n[kind] = 0
-        async for d in db[coll].find({"site_id": {"$in": sids}}, {"_id": 0}):
+        q = {"$or": [{"site_id": {"$in": sids}}, {"label": {"$regex": f"^HOME-{re.escape(NS)}", "$options": "i"}}]} if kind == "flat" else {"site_id": {"$in": sids}}  # CUS1 personal homes
+        async for d in db[coll].find(q, {"_id": 0}):
             n[kind] += await arc(kind, coll, d, f"{NOUN.get(kind, '')}{d.get(label)}")
     n["flat_type"] = 0
     async for d in db.layouts.find({"$or": [{"site_id": {"$in": sids}}, {"name": RX}, {"code": RX}]}, {"_id": 0}):

@@ -762,3 +762,12 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 ## SIM2: Simple Present (Dec 15 2026). BUILT, tester iteration_61/62 + self probe
 - Present on SIM flats (New/Choose family), meetings/start new_family. Chapters: Welcome · Your home · Designs · Colours · Choose items · Summary. Designs and Inspiration tabs. Fit badges and plain lines. Only what fits switch. Background prep shows "Getting designs ready…". TV shows best-fit order and badges. Q-976 picture covers on SIM flats.
 - Open: staff "⋯" menu with ≤3 main buttons per chapter. Phone chapter bar scrolls. Report: /app/test_reports/sim2_REPORT.md
+
+## CUS1: Families: flat plans, home picker, profile, measurement, documents (Dec 15 2026). BUILT, tester iteration_63 + fixes
+- /api/cus/*: plans (MAS1 library), places picker, homes (personal homes built in), main home, notes, measurements (family copy / SIM1 shared edit), docs (Object Storage, 25 MB, staff only).
+- FE: /add/plans, HomePicker, families cards with Present, one-page profile with sections (Payments/Agreement placeholders for CUS2).
+- Next: CUS2 (deal, payments with optional GST, receipts, agreement).
+
+## CUS2: Deal, payments (manual, optional GST), receipts, agreement (Dec 15 2026). BUILT, tester iteration_64/65
+- /api/cus2/*: settings (Owner), deal + plan + history, payments + atomic receipt numbers + frozen receipt PDFs, cancel, agreement draft/sent/signed/versions, families summary. Owner + Consultants only; money hidden from other roles and from meeting/TV/public pages.
+- FE: profile Payments + Agreement sections (shared state), /settings/payments, "Paid ₹X of ₹Y" on family cards.

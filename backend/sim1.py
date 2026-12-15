@@ -138,8 +138,8 @@ class SocietyIn(BaseModel):
 @router.get("/societies", summary="Societies (cards) with towers and flats counts")
 async def societies(q: str = "", user=Depends(editor)):
     out = []
-    async for s in db.sites.find({**LIVE, "name": {"$regex": re.escape(q), "$options": "i"}}, {"_id": 0, "id": 1, "name": 1, "city": 1, "address": 1, "cover_asset": 1}).sort("name", 1):
-        out.append({**s, "towers": await db.towers.count_documents({"site_id": s["id"], **LIVE}), "flats": await db.units.count_documents({"site_id": s["id"], **LIVE})})
+    async for s in db.sites.find({**LIVE, "name": {"$regex": re.escape(q), "$options": "i"}}, {"_id": 0, "id": 1, "name": 1, "city": 1, "address": 1, "cover_asset": 1, "builtin": 1}).sort("name", 1):
+        out.append({**s, "towers": await db.towers.count_documents({"site_id": s["id"], "hidden": {"$ne": True}, **LIVE}), "flats": await db.units.count_documents({"site_id": s["id"], **LIVE})})
     return {"societies": out}
 
 
@@ -154,7 +154,8 @@ async def add_society(b: SocietyIn, user=Depends(editor)):
 
 @router.patch("/societies/{sid}", summary="Rename a society / change its area")
 async def edit_society(sid: str, b: SocietyIn, user=Depends(editor)):
-    await society(sid)
+    if (await society(sid)).get("builtin"):
+        raise AppError(403, "Beautiful personal homes is built in — it can't be renamed")
     await db.sites.update_one({"id": sid}, {"$set": {"name": b.name.strip(), "city": b.city.strip()}})
     return await society(sid)
 
@@ -163,7 +164,7 @@ async def edit_society(sid: str, b: SocietyIn, user=Depends(editor)):
 async def society_page(sid: str, user=Depends(editor)):
     s = await society(sid)
     towers = []
-    async for t in db.towers.find({"site_id": sid, **LIVE}, {"_id": 0, "id": 1, "code": 1, "name": 1}).sort("code", 1):
+    async for t in db.towers.find({"site_id": sid, **LIVE}, {"_id": 0, "id": 1, "code": 1, "name": 1, "hidden": 1}).sort("code", 1):
         towers.append({**t, "flats": await db.units.count_documents({"tower_id": t["id"], **LIVE})})
     return {"society": s, "towers": towers, "uploads": await media("project", sid)}
 
@@ -174,7 +175,8 @@ class TowersIn(BaseModel):
 
 @router.post("/societies/{sid}/towers", summary="+ Add tower: one name or a range ('T1–T6' → 6 towers)")
 async def add_towers(sid: str, b: TowersIn, user=Depends(editor)):
-    await society(sid)
+    if (await society(sid)).get("builtin"):
+        raise AppError(400, "Beautiful personal homes has no towers — add the home directly")
     names = expand(b.names)
     have = {t["code"].upper() async for t in db.towers.find({"site_id": sid, **LIVE}, {"_id": 0, "code": 1})}
     new = [n for n in names if n not in have]
@@ -187,6 +189,8 @@ async def add_towers(sid: str, b: TowersIn, user=Depends(editor)):
 @router.patch("/towers/{tid}", summary="Rename a tower")
 async def edit_tower(tid: str, b: TowersIn, user=Depends(editor)):
     t = await tower(tid)
+    if t.get("hidden"):
+        raise AppError(403, "This is the built-in list of homes — it can't be renamed")
     code = b.names.strip().upper()
     if not code:
         raise AppError(400, "Enter the tower name", fields=["names"])
@@ -201,11 +205,11 @@ async def tower_page(tid: str, user=Depends(editor)):
     t = await tower(tid)
     s = await society(t["site_id"])
     flats = []
-    async for u in db.units.find({"tower_id": tid, **LIVE}, {"_id": 0, "id": 1, "number": 1, "label": 1, "floor": 1, "layout_id": 1}):
+    async for u in db.units.find({"tower_id": tid, **LIVE}, {"_id": 0, "id": 1, "number": 1, "label": 1, "floor": 1, "layout_id": 1, "plan_name": 1}):
         rooms = await rooms_of(u["layout_id"]) if u.get("layout_id") else []
         own = await db.film_links.count_documents({"kind": "flat", "target_id": u["id"]}) + await db.tour_links.count_documents({"kind": "flat", "target_id": u["id"]}) \
             + await db.plan_files.count_documents({"scope": "unit", "unit_id": u["id"], "deleted_at": None})
-        flats.append({"id": u["id"], "code": code_of(u, t), "floor": u.get("floor"), "rooms": summary(rooms), "uploads": own})
+        flats.append({"id": u["id"], "code": code_of(u, t), "floor": u.get("floor"), "rooms": summary(rooms), "uploads": own, "plan_name": u.get("plan_name")})
     flats.sort(key=lambda f: (f["floor"] if f["floor"] is not None else floor_of(f["code"]), int(re.sub(r"\D", "", f["code"]) or 0), f["code"]))
     return {"tower": t, "society": {"id": s["id"], "name": s["name"]}, "flats": flats, "uploads": await media("tower", tid)}
 
@@ -217,10 +221,12 @@ def code_of(u, t):
 
 # ---------- flats ----------
 class FlatIn(BaseModel):
-    code: str = Field(min_length=1, max_length=12)
+    code: str = Field(min_length=1, max_length=40)
     floor: Optional[int] = Field(None, ge=-3, le=200)
     rooms: List[RoomIn] = Field(min_length=1)
     scope: Optional[str] = None  # "only" | "all" when the details are shared
+    plan_id: Optional[str] = Field(None, description="CUS1: rooms came from this saved flat plan (shown as '303 · 3 BHK Type 1')")
+    save_plan: Optional[str] = Field(None, max_length=60, description="CUS1: also save these rooms as a new flat plan with this name")
 
 
 async def floor_doc(t, floor, by):
@@ -239,19 +245,30 @@ async def new_unit(t, code, floor, lid, by):
 
 
 async def taken(t, codes):
+    if t.get("hidden"):  # CUS1: house names are unique ignoring case
+        rx = "|".join(re.escape(f"{t['code']}-{c}") for c in codes)
+        return {x["label"].split("-", 1)[-1] async for x in db.units.find({"tower_id": t["id"], "label": {"$regex": f"^({rx})$", "$options": "i"}, **LIVE}, {"_id": 0, "label": 1})}
     return {x["label"].split("-", 1)[-1] async for x in db.units.find({"site_id": t["site_id"], "label": {"$in": [f"{t['code']}-{c}" for c in codes]}, **LIVE}, {"_id": 0, "label": 1})}
 
 
 @router.post("/towers/{tid}/flats", summary="+ Add flat: code (floor from the code), rooms with sizes; ready to present after Save")
 async def add_flat(tid: str, b: FlatIn, user=Depends(editor)):
-    t = await tower(tid)
-    code = b.code.strip().upper()
+    return await make_flat(await tower(tid), b, user)
+
+
+async def make_flat(t, b, user):
+    code = " ".join(b.code.split()) if t.get("hidden") else b.code.strip().upper()  # CUS1: a house name keeps its own spelling
     if await taken(t, [code]):
-        raise AppError(409, f"Flat {code} is already in Tower {t['code']}", fields=["code"])
-    lid = await details_for(await society(t["site_id"]), room_docs(b.rooms), user["name"])
-    u = await new_unit(t, code, floor_of(code) if b.floor is None else b.floor, lid, user["name"])
+        raise AppError(409, f"{code} is already here" if t.get("hidden") else f"Flat {code} is already in Tower {t['code']}", fields=["code"])
+    rooms = room_docs(b.rooms)
+    lid = await details_for(await society(t["site_id"]), rooms, user["name"])
+    u = await new_unit(t, code, 0 if t.get("hidden") and b.floor is None else floor_of(code) if b.floor is None else b.floor, lid, user["name"])
+    import cus1
+    plan = await cus1.plan_for_flat(b, rooms, user)
+    if plan:
+        u.update(plan_id=plan["id"], plan_name=plan["name"])
     await db.units.insert_one(dict(u))
-    return {"id": u["id"], "code": code, "message": f"Flat {code} saved — getting ready to present"}
+    return {"id": u["id"], "code": code, "label": code if t.get("hidden") else u["label"], "plan": plan, "message": f"{'Home' if t.get('hidden') else 'Flat'} {code} saved — getting ready to present"}
 
 
 @router.get("/flats/{fid}", summary="A flat: code, floor, rooms, uploads inherited from the tower / society (with hide switches) and its own")

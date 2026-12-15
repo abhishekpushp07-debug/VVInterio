@@ -1,0 +1,30 @@
+# CUS1 — Families (Dec 15 2026)
+- Flat plans (/add/plans, Owner/Designer): add, edit, duplicate, delete (archive + Undo). They are stored in the MAS1 flat-type library (layouts + layout_revs, flagged cus_plan), not a second copy.
+  - Editing a plan says "Flats already made from this plan keep their sizes".
+  - A classic type used directly by flats can't be edited (409, "duplicate it").
+- SIM1 add flat: "Use a flat plan" sits next to "Same as flat". "Save as a flat plan" makes a new plan. The tower list shows "303 · <plan>" (unit.plan_name).
+- Beautiful personal homes: built in (id personal-homes) with a hidden list of homes; created add-only at boot. Its card counts homes.
+  - It can't be renamed (403), deleted (409), or given towers (400).
+  - House names keep their case and are unique ignoring case.
+- Their home picker (New family + profile): Society (with "Not applicable") → Tower (only after a society; "Not applicable" when it has none) → flat list with search. Nothing is pre-selected.
+  - "+ Add their home" and "+ Add flat here" open inline room tabs or a flat plan, using POST /api/cus/homes.
+  - Saving with no home says "No home yet — add it any time".
+- Families list: cards with home summary, status filter, search, and Present on each card.
+- Profile: header (name, phone, home, status, big Present) with section nav: Overview · Home & rooms · Designs & choices · Measurement · Documents · Payments · Agreement · Timeline.
+  - Payments and Agreement say "Coming in the next step" and show only for Owner and Consultant (Sales Manager is a Consultant).
+  - Home & rooms: home cards (rooms, plan, inherited media, Make main) plus the existing scope tables. Add another home links it.
+  - Designs & choices: chosen design, loved designs, hearted pictures and frozen PDFs to download.
+  - Timeline: notes can be added.
+- Measurement: date, measured by, L × W (× H) in ft / in, notes and photos (stored as Photos documents). History shows the difference from the plan.
+  - "Use these sizes" changes the family's copy only; the master flat is unchanged.
+  - "Also update the flat" (Owner/Designer, SIM flats) asks the SIM1 shared question in the page: Only / All / Cancel.
+- Documents: Emergent Object Storage under vv-interio/family-docs/<fid>/; 0 docs with bytes in Mongo.
+  - Categories: Plans · Photos · ID / KYC · Agreement · Invoices & receipts · Other.
+  - Files over 25 MB get 413 "Too large (max 25 MB)"; other file types get 400 "This file type isn't supported".
+  - Staff only (401 without sign-in); no public, TV or share route.
+  - View, download, rename, re-categorise, delete with Undo.
+- No /experience routes or APIs. Global CSS unchanged. App.js public routes unchanged; only staff routes /add/plans and its nav link were added.
+- Tests: tester iteration_63 — backend 13/13 CUS1 and 32/32 SIM1/SIM2 regressions; frontend about 93%.
+  - All issues found are fixed: plans screen gated in the UI, no "HOME-" label prefix, blank document name gets 400, measurement limits match SIM1 (60 ft), room names filled, house names unique ignoring case, phone header stacks, plain wording on the personal-homes card, in-page shared question.
+  - After the fixes tests/test_cus1.py passes 13/13.
+- Safety: frozen PDFs 98/98 byte-identical · double boot made no changes and no duplicates · health and openapi return 200 · FM2b auto_fill False with 0 jobs · 0 paid AI calls · test data archived; leftover societies from earlier runs (iteration_31) also archived (0 live tscheck societies).

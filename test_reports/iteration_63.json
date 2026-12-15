@@ -1,0 +1,50 @@
+{
+  "summary": "CUS1 Families tested end-to-end (backend pytest + Playwright UI as Owner, plus Consultant/Designer/Front desk role checks, desktop and 390px mobile). Everything core works: Flat plans add/edit/duplicate/delete+Undo, the 'keeps their sizes' note, the 409 for classic-used plans, SIM1 'Use a flat plan', 'Save as a flat plan' and 'Same as flat', tower list '303 · <plan>', the Beautiful personal homes built-in guards (403/409/400) and redirect, the Their home picker (nothing pre-selected, tower only after society, search, Add flat here, Not applicable → Add their home, no-home toast), family cards (home summary, status filter, Present → /present/:sid), the profile (header, nav scroll, Payments/Agreement gating, home cards, Make main, add-home picker, scope tables, Designs & choices, Timeline note), Measurement (diff, Use these sizes = family-only copy with the master flat unchanged, Also update the flat with the SIM1 shared question, 'only this flat' verified), and Documents (upload, 400 for .exe, 413 for >25 MB, 401 without sign-in, view, download, rename, re-categorise, delete/Undo). Regressions: test_sim2_present + test_sim1_simple_add pass 32/32, all 24 existing families open (profile/homes/measurements/docs all 200), health/openapi 200. Found 1 role-gating UI issue and a few minor bugs (below).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/cus/docs/{id}", "issue": "A whitespace-only name ('   ') passes min_length and is then stripped, so the document is saved with an empty name (200). Reproduced: the doc name became ''. Check the name after strip() and return 400."},
+      {"endpoint": "POST /api/cus/families/{fid}/measurements vs PUT /api/sim/flats/{id}", "issue": "MRoom accepts L/W up to 80 ft but sim1.RoomIn allows only up to 60. A 70 ft measurement saves, but 'Also update the flat' then fails with 422 'Some fields are missing or invalid'. Use the same limits in both."},
+      {"endpoint": "POST /api/cus/families/{fid}/measurements", "issue": "The room name is optional and isn't filled in from the home's rooms, so API callers that leave it out get a blank Room column in the history, and 'Also update the flat' can't match that room because the UI matches by name."},
+      {"endpoint": "POST /api/cus/homes (personal homes)", "issue": "House names keep their case, but the duplicate check is case-sensitive: 'X Rose Villa' and 'x rose villa' are both created in Beautiful personal homes."},
+      {"endpoint": "cus1.is_plan", "issue": "re.match(r'(tscheck|tsck|TEST_)', f'{code}{name}') runs on code+name, and the code is always 'P00n', so test-named plans are never filtered out. Harmless for testing, but the filter does nothing."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FlatPlans page /add/plans", "issue": "Front desk (and Consultant) can open Flat plans and see Add flat plan / Edit / Duplicate / Delete. The backend correctly returns 403 for all of these (verified), but the page should be Owner/Designer only, or hide the actions and show plans-no-access.", "selector": "[data-testid=plan-add], [data-testid^=plan-edit-]", "priority": "MEDIUM"},
+      {"component": "Personal home labels", "issue": "The internal 'HOME-' label prefix shows up to users: the New family chosen chip ('HOME-tscheck… Rose Villa'), the families list card home summary (family-home-<ref>), the room-scope table heading on the profile and the Measurement 'Home' select. The profile header and the home card show it correctly without the prefix.", "selector": "[data-testid=family-flat-chosen], [data-testid^=family-home-], [data-testid=measure-home]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Profile header on mobile (390px)", "issues": ["The big Present button sits beside the title, so the family name wraps one word per line in a narrow column and the home line wraps 3 lines. Stack Present below the title on phones."]},
+      {"screen": "Societies list / Beautiful personal homes", "issues": ["The personal homes card says '1 tower · 1 flat' and its page says 'Uses the tower uploads' / 'Applies to all flats in this tower'. The tower is hidden, so this should say 'N homes' and avoid tower wording."]},
+      {"screen": "Measurement form", "issues": ["measure-date uses the browser's native <input type=date> picker rather than the kit calendar."]},
+      {"screen": "Also update the flat", "issues": ["The shared question is a window.confirm where OK = all and Cancel = only this flat, so the user can't back out. Use the in-page sim-shared-ask style dialog with Only / All / Cancel."]},
+      {"screen": "Use a flat plan select", "issues": ["Lists about 67 plans (classic library included) in one native select. Consider search or grouping."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_cus1.py", "/app/test_reports/pytest/cus1.xml"],
+  "action_items": [
+    "Gate /add/plans actions to Owner/Designer in the UI (Front desk/Consultant currently see buttons that 403)",
+    "Remove the 'HOME-' prefix from personal-home labels in the chosen chip, family card summary, scope-table heading and measure-home select (use the code for personal homes, as the homes endpoint already does)",
+    "Reject a blank-after-strip document name in PATCH /api/cus/docs/{id}",
+    "Use the same L/W limits for measurements (80) and SIM1 RoomIn (60), or clamp them, so 'Also update the flat' can't 422",
+    "Make the personal-home duplicate check case-insensitive",
+    "Mobile profile header: stack the Present button under the name",
+    "Personal homes society card/page: say 'homes' and drop the tower wording"
+  ],
+  "critical_code_review_comments": [
+    "cus1.apply/add_measurement/docs use get_family (no per-user scoping); fine if all front staff may see every family, but it's inconsistent with homes() which uses family(fid, user)",
+    "upload_doc reads up to 25 MB into memory per request. That's acceptable at this size; streaming would scale better",
+    "Measurements 'Also update the flat' matches rooms by lowercased name, so two rooms with the same name (e.g. two 'Bedroom') collide. Match by room_id/tab",
+    "is_plan regex is ineffective (see backend minor)"
+  ],
+  "updated_files": ["/app/backend/tests/test_cus1.py"],
+  "success_rate": {"backend": "100% (13/13 CUS1 + 32/32 SIM1/SIM2 regression); 5 minor validation bugs", "frontend": "~93%: all flows work; 1 role-gating issue and 1 label leak"},
+  "seed_data_creation": "Namespaces tscheck-cus1-r63 (API) and tscheck-cus1-u63 (UI): 1 society, 1 tower, 8+2 flats/homes, plans, 5 families, docs and measurements. All archived with scripts/archive_tscheck.py (r63: 8 flats, 7 flat types, 1 project, 2 families; u63: 2 flats, 3 flat types, 3 families). The one Present session started was ended.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with CUS1_NS=tscheck-cus1-<id> pytest tests/test_cus1.py -n 0. Profile nav keys are overview/home/designs/measure/docs/payments/agreement/timeline (not 'documents'). New family form has no consent chip testid. Doc View opens a blob: tab (works). Classic plan 3c6a7e1e528c ('2 BHK Type A', 48 flats) gives the 409 edit case, and the 409 fires before any change.",
+  "test_credentials": "owner@/designer@/consultant@/frontdesk@vvinterio.test / VVstudio#2026 (worked)"
+}

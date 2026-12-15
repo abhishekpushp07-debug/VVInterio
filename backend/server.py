@@ -67,6 +67,8 @@ import fm1  # noqa: E402
 import fm2  # noqa: E402
 import fm2b  # noqa: E402
 import sim1  # noqa: E402
+import cus1  # noqa: E402
+import cus2  # noqa: E402
 import designs  # noqa: E402
 import routes_owner  # noqa: E402
 import routes_staff  # noqa: E402
@@ -189,6 +191,8 @@ app.include_router(fm2.router)
 app.include_router(fm2b.router)
 app.include_router(fm2b.pub)
 app.include_router(sim1.router)
+app.include_router(cus1.router)
+app.include_router(cus2.router)
 app.include_router(designs.router)
 app.include_router(designs.public_router)
 
@@ -203,7 +207,7 @@ async def startup():
     boot.start([("seed bundle (empty DB only)", boot.import_bundle), ("pictures content pack (insert by id)", pictures_pack.import_pack), ("production pack: fit cards + Owner flat type (insert by id)", prod_pack.import_pack), ("picture jobs after restart", pictures.reset_stale_jobs), ("poster render queue after restart", posters.requeue_after_restart), ("accounts, boards, guides, ledger", seed), ("rate book", routes_calc.ensure_rate_book),
                 ("phase 4 seeds", seed_p4.seed_phase4), ("phase 4B seeds", seed_p4b.seed_phase4b), ("v4 ledger", seed_plan_v4),
                 ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("designs catalogue (ID2)", designs.boot), ("resume editorial", editorial.resume_on_startup),
-                ("research topics", research.seed), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
+                ("research topics", research.seed), ("Beautiful personal homes (CUS1)", cus1.boot), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
                 ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe), ("InDesign looks for every flat type (HOT1)", looks.prepare_all), ("Fitted options for every flat type (FIT1)", fit.build_all), ("picture queue worker (FM2b)", fm2b.start_worker)])
 
 
