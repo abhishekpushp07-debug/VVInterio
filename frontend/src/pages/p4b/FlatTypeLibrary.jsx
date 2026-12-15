@@ -6,6 +6,8 @@ import { PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { StatusPill } from "../../components/kit";
 import { TrashButton, canEdit, plural } from "../../components/TrashButton";
 import { useAuth } from "../../lib/auth";
+import { MediaPanel } from "../../components/fm1/MediaPanel";
+import { PlanManager, PlanPicker, plansNote, uploadPlans } from "../../components/meeting/PlanManager";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../../components/ui/sheet";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
 
@@ -42,6 +44,8 @@ function Detail({ id, onChanged, close }) {
       <input className={`${inp} w-full`} value={dup.code} onChange={(e) => setDup({ ...dup, code: e.target.value })} aria-label="New code" data-testid="dup-code" />
       <input className={`${inp} w-full`} value={dup.name} onChange={(e) => setDup({ ...dup, name: e.target.value })} aria-label="New name" data-testid="dup-name" />
       <PrimaryButton onClick={copy} data-testid="dup-save">Create copy</PrimaryButton></div>}
+    {may && <PlanManager layoutId={d.id} testid="flat-type-plans" />}
+    {may && <MediaPanel kind="flat_type" targetId={d.id} hint="Ticked items play in meetings for every flat of this type, in every project (a single flat can override)." testid="flat-type-media" />}
     <AlertDialog open={!!warn} onOpenChange={(o) => !o && setWarn(null)}><AlertDialogContent data-testid="flat-type-warning"><AlertDialogHeader><AlertDialogTitle>{warn}</AlertDialogTitle>
       <AlertDialogDescription>The change is saved as a new plan revision. Flats keep their current revision and chosen designs are not touched; new flats and fitted options use the new sizes.</AlertDialogDescription></AlertDialogHeader>
       <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={save} data-testid="flat-type-warning-confirm">Save new revision</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
@@ -53,7 +57,16 @@ function NewType({ onDone }) {
   const [f, setF] = useState({ code: "", name: "", bhk: "2 BHK", carpet_sqft: 750, rooms: [{ name: "", area_type: "living", L: 14, W: 11 }] });
   useEffect(() => { api.get("/area-types").then((r) => setAreas(r.data.area_types)); }, []);
   const room = (i, k, v) => setF({ ...f, rooms: f.rooms.map((r, j) => (j === i ? { ...r, [k]: k === "L" || k === "W" ? Number(v) : v } : r)) });
-  const save = async () => { try { const r = await api.post("/flat-type-library", f); toast.success(`${r.data.code} added to the library`); onDone(); } catch (e) { toast.error(errMsg(e)); } };
+  const [pl, setPl] = useState(null);
+  const save = async () => {
+    try {
+      const r = await api.post("/flat-type-library", f);
+      const res = pl ? await uploadPlans({ layoutId: r.data.id, ...pl }) : { n: 0, failed: [] };
+      if (res.failed.length) toast.warning(`${r.data.code} added to the library · ${plansNote(res)}`, { duration: 9000 });
+      else toast.success(`${r.data.code} added to the library${plansNote(res)}`);
+      onDone();
+    } catch (e) { toast.error(errMsg(e)); }
+  };
   return <div className="glass grid gap-2 rounded-[26px] p-5 sm:grid-cols-4" data-testid="new-flat-type-form">
     <input className={inp} value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} placeholder="Code, e.g. 3BHK-L" aria-label="Code" data-testid="nft-code" />
     <input className={inp} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Name" aria-label="Name" data-testid="nft-name" />
@@ -64,6 +77,7 @@ function NewType({ onDone }) {
       <input className={inp} value={r.name} onChange={(e) => room(i, "name", e.target.value)} placeholder="Room name (optional)" aria-label="Room name" data-testid={`nft-room-name-${i}`} />
       <input type="number" className={inp} value={r.L} onChange={(e) => room(i, "L", e.target.value)} aria-label="Length ft" data-testid={`nft-room-L-${i}`} />
       <input type="number" className={inp} value={r.W} onChange={(e) => room(i, "W", e.target.value)} aria-label="Width ft" data-testid={`nft-room-W-${i}`} /></div>)}
+    <PlanPicker value={pl} onChange={setPl} testid="nft-plans" />
     <div className="col-span-full flex gap-2"><button type="button" onClick={() => setF({ ...f, rooms: [...f.rooms, { name: "", area_type: "bedroom", L: 11, W: 10 }] })} data-testid="nft-add-room"
         className="flex items-center gap-1.5 rounded-full border border-ink/25 bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"><Plus className="h-4 w-4" />Add room</button>
       <PrimaryButton onClick={save} data-testid="nft-save">Add to library</PrimaryButton></div>

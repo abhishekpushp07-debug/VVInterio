@@ -1,4 +1,4 @@
-import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database, Lock, Ruler } from "lucide-react";
+import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Footprints, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database, Lock, Ruler } from "lucide-react";
 
 const DESK = ["Owner", "Consultant", "Front desk"];
 const FAM = ["Owner", "Consultant", "Front desk", "Designer"];
@@ -34,6 +34,7 @@ export const GROUPS = [
     { to: "/studio/posters", label: "Poster studio", icon: Images, id: "posters", roles: ["Owner", "Designer"] },
     { to: "/studio/designs", label: "Design catalogue", icon: Images, id: "designs", roles: ["Owner", "Designer", "Consultant", "Publisher"] },
     { to: "/films", label: "Films", icon: Film, id: "films" },
+    { to: "/films-walkthroughs", label: "Films & walkthroughs", icon: Footprints, id: "films-walkthroughs" },
     { to: "/guides", label: "Guides & checklist", icon: Compass, id: "guides" },
     { to: "/design-studio", label: "Design studio", icon: Shapes, id: "design-studio" },
     { to: "/starter", label: "Free starter library", icon: Images, id: "starter" },

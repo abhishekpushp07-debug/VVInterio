@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PlanPicker, plansNote, uploadPlans } from "../../components/meeting/PlanManager";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
@@ -12,7 +13,8 @@ export function NewFlatType({ s, areas, onDone }) {
   const blank = { name: "", area_type: "living", L: 14, W: 12 };
   const [v, setV] = useState({ code: "", name: "", bhk: "3 BHK", carpet_sqft: 1400, super_sqft: "", rooms: [{ ...blank }] });
   const setRoom = (i, k, x) => setV({ ...v, rooms: v.rooms.map((r, j) => (j === i ? { ...r, [k]: x } : r)) });
-  const save = () => run(() => api.post(`/societies/${s.id}/flat-types`, { ...v, carpet_sqft: Number(v.carpet_sqft), super_sqft: v.super_sqft ? Number(v.super_sqft) : null, rooms: v.rooms.map((r) => ({ ...r, name: r.name || areas.find((a) => a.code === r.area_type)?.name, L: Number(r.L), W: Number(r.W) })) }), "Flat type created").then((r) => r && onDone(r.data));
+  const [pl, setPl] = useState(null);
+  const save = () => run(() => api.post(`/societies/${s.id}/flat-types`, { ...v, carpet_sqft: Number(v.carpet_sqft), super_sqft: v.super_sqft ? Number(v.super_sqft) : null, rooms: v.rooms.map((r) => ({ ...r, name: r.name || areas.find((a) => a.code === r.area_type)?.name, L: Number(r.L), W: Number(r.W) })) }), "Flat type created").then(async (r) => { if (!r) return; if (pl && (pl.plan2d || pl.views3d.length)) { const res = await uploadPlans({ layoutId: r.data.id, ...pl }); if (res.failed.length) toast.warning(plansNote(res), { duration: 9000 }); } onDone(r.data); });
   return <div className="glass space-y-3 rounded-[26px] p-5" data-testid="new-flat-type-form">
     <div className="eyebrow">New flat type in {s.name}</div>
     <div className="grid gap-2 sm:grid-cols-6">
@@ -28,6 +30,7 @@ export function NewFlatType({ s, areas, onDone }) {
       <input type="number" className={inp} value={r.L} onChange={(e) => setRoom(i, "L", e.target.value)} aria-label="Length ft" data-testid={`ft-room-l-${i}`} />
       <input type="number" className={inp} value={r.W} onChange={(e) => setRoom(i, "W", e.target.value)} aria-label="Width ft" data-testid={`ft-room-w-${i}`} />
       <QuietButton onClick={() => setV({ ...v, rooms: v.rooms.filter((_, j) => j !== i) })} disabled={v.rooms.length < 2} data-testid={`ft-room-remove-${i}`}>Remove</QuietButton></div>)}</div>
+    <PlanPicker value={pl} onChange={setPl} testid="ft-plans" />
     <div className="flex gap-2"><QuietButton onClick={() => setV({ ...v, rooms: [...v.rooms, { ...blank, area_type: "bedroom", L: 12, W: 11 }] })} data-testid="ft-add-room-btn">Add room</QuietButton><PrimaryButton onClick={save} disabled={!v.code || !v.name} data-testid="ft-save-btn">Create flat type</PrimaryButton></div>
   </div>;
 }

@@ -1,0 +1,26 @@
+{
+  "summary": "Narrow FM2 retest of the 3 minor issues from iteration_55. ALL PASS. (1) Undo restores shared_from: test_fm2_retest.py::test_twin_own_choice_then_undo_then_null now PASSES on own-living-storage-4 (twins fr-living-d-210x150-storage-4 and fr-living-212x150-storage-4). After the twin's own undo it is back to shared_from=own-living-storage-4. A later null on the source clears both twins, also_used goes back to base 1 (it was 2), and the source's undo re-shares to both. (2) REQ-915 room warning now fires: GET /library?option=own-bed1-beds-2&room=kitchen gives 'Picture is of a Kitchen, this option is for a bedroom' on every card. No room warning in these cases: ceiling close-ups on own-bed1/living/master falseceiling-1; tv_wall and wardrobe_wall on own-living-storage-4 and own-bed1-storage-1; dining cards on own-living-sofa-1 (Living and Dining); bedroom and master_bedroom cards on a bedroom. The warning still fires for ceiling and dining cards on a Beds option. New file test_fm2_warnings.py: 7/7 pass. (3) All 26 curated choices in curation_choices.json show zero warnings (each card was found in /library with its option and room). OWNER-3BHK coverage is 41.5% (54/130). (4) Rotation: fit.inches() returns (max, min), and both group_for paths store a_in/b_in through inches(). In the DB, 0 of 95 fit_rooms have a_in < b_in, so share_choice's a-to-a / b-to-b match already covers rotated rooms. (5) UI: in the Choose dialog on Bedroom1 Beds 2, /library answers were held back 4 s with page.route. 150 ms after changing room to Kitchen, the grid was gone and the skeleton was showing. The new grid then showed only Kitchen cards (24), with the amber room warnings. Changing size to S also cleared the grid at once, then showed 12 'Kitchen · size S · modern' cards. Regression: test_fm2_curation + test_fm2_retest (BulkDrop skipped, not in scope) + test_fm2_warnings gave 27/27 passed. State afterwards: own-living-storage-4 and both twins have pic None and shared_from None (as before), there is no shared_from residue, 0 un-archived tscheck bulk-drop pictures, and 0 tscheck-fm2 layouts.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/fm2/options/{twin}/undo", "issue": "Code-review edge case, not reproduced at runtime. Undo puts back pic = last.old (the picture shared at that time) and shared_from = S. If S changed its picture while the twin had its own choice, the twin then follows S but shows an old picture. It stays out of date until S changes again. Steps: S chooses p1 (shared), the twin chooses p2, S chooses p3 (the twin is skipped), then undo on the twin gives pic p1 with shared_from S, while S has p3. Fix: when old_shared is set, copy the source's current pic from fit_cur[old_shared] (or clear it if the source no longer has a picture) instead of last.old."},
+      {"endpoint": "fm2.warnings", "issue": "Possible noise: a 'kids' room card on a bedroom option warns 'Picture is of a Kids...'. Product decision whether kids should count as a bedroom."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Choose dialog (kitchen filter on a Beds option)", "issues": ["Data noise, not caused by this fix: many kitchen cards have bed_type values (daybed, platform bed, storage bed), so they show a 'Picture shows a daybed...' type warning as well as the room warning.", "Card images were still blank when the screenshot was taken just after the grid rendered (probably still loading, not checked further)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fm2_warnings.py", "/app/backend/tests/test_fm2_retest.py", "/app/backend/tests/test_fm2_curation.py", "/app/test_reports/pytest/pytest_fm2_iter56.xml"],
+  "action_items": ["Optional: in undo, when old_shared is set, take the source option's current pic instead of last.old so the twin cannot be out of date"],
+  "critical_code_review_comments": ["fm2.undo: a restored shared picture can be out of date when the source changed in between (see minor issue)", "share_choice relies on a_in >= b_in, which inches() guarantees; any future direct fit_rooms insert must also go through inches()"],
+  "updated_files": ["/app/backend/tests/test_fm2_warnings.py (new)"],
+  "success_rate": {"backend": "100% (27/27)", "frontend": "100%"},
+  "seed_data_creation": "None. The share tests changed only own-living-storage-4 and its 2 twins and restored them. Pre-existing residue found that was not created by FM2 and was not touched: 10 'Aranya 5 BHK — L05 — variant for tscheck-p4lay-*' layouts and 2 'tscheck-fm1b-*' layouts.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Export REACT_APP_BACKEND_URL and use -n 0. test_fm2_warnings.py is read-only. own-living-storage-4 is the safe share-test option (twins fr-living-d-210x150-storage-4 and fr-living-212x150-storage-4). FM2 UI: /studio/fit/34cc6ad467dd, button fm2-choose-own-bed1-beds-2; the skeleton is '.lg-skeleton' inside fm2-choose-dialog."
+}

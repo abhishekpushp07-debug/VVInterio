@@ -10,7 +10,7 @@ import { FlatProfile, FlatQuickEntry } from "../../components/FlatQuickEntry";
 import { FlatTypes, inp, run } from "./Societies";
 import { Stepper } from "../../components/kit";
 import { TrashButton, canEdit } from "../../components/TrashButton";
-import { AddFlatsFromMaster, TowerFloors } from "./MastersAdd";
+import { AddFlatsFromMaster, TowerFloors, FlatMediaButton } from "./MastersAdd";
 
 const F = ({ label, children }) => <label className="grid gap-1 text-xs font-semibold text-ink/60">{label}{children}</label>;
 const blankP = { name: "", city: "", developer: "", address: "", pin: "", aliases: [], possession: { status: "", date: "" }, status: "Active" };
@@ -144,7 +144,7 @@ function Flats({ s, tower = "" }) {
       <tbody>{d?.flats.map((u) => <tr key={u.id} className="border-t border-sand" data-testid={`flat-row-${u.label}`}><td className="p-2.5 font-semibold text-forest">{u.label}</td><td className="p-2.5">{u.floor ?? "—"}</td><td className="p-2.5">{u.flat_type || <Chip tone="line">Unmapped</Chip>}</td>
         <td className="p-2.5 text-xs">{[u.type_override && `type → ${u.type_override}`, u.mirrored && "mirrored", u.altered && "altered", u.has_overrides && "sizes differ"].filter(Boolean).join(" · ")}</td>
         <td className="p-2.5"><select className="rounded-lg glass px-2 py-1 text-xs" value={u.status} onChange={(e) => setStatus(u.id, e.target.value)} aria-label={`Status of ${u.label}`} data-testid={`flat-status-${u.label}`}>{d.statuses.map((x) => <option key={x}>{x}</option>)}</select></td>
-        <td className="p-1.5"><TrashButton kind="flat" id={u.id} label={u.label} onDone={load} compact testid={`flat-delete-${u.label}`} /></td></tr>)}</tbody></table></div>
+        <td className="flex items-center p-1.5"><FlatMediaButton u={u} /><TrashButton kind="flat" id={u.id} label={u.label} onDone={load} compact testid={`flat-delete-${u.label}`} /></td></tr>)}</tbody></table></div>
     <div className="glass space-y-2 rounded-[26px] p-5"><div className="eyebrow">CSV import — columns: tower, floor, number, flat_type, status</div>
       <textarea className="glass min-h-[110px] w-full rounded-xl p-3 font-mono text-xs" value={csv} onChange={(e) => { setCsv(e.target.value); setImp(null); }} placeholder={"tower,floor,number,flat_type,status\nC,2,201,3C,Available"} aria-label="CSV" data-testid="csv-input" />
       <div className="flex gap-2"><QuietButton onClick={() => doImp(false)} disabled={!csv.trim()} data-testid="csv-preview-btn">Preview</QuietButton>{imp && !imp.imported && imp.valid.length > 0 && <PrimaryButton onClick={() => doImp(true)} data-testid="csv-confirm-btn">Import {imp.valid.length} valid rows</PrimaryButton>}</div>

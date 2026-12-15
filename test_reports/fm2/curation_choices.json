@@ -1,0 +1,452 @@
+[
+ {
+  "oid": "own-master-beds-8",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "Beds",
+  "type": "panelled bed",
+  "level": "Modern",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · king bed · 2′6″ walkway",
+  "picture_id": "699ade9b572d",
+  "card": {
+   "room": "bedroom",
+   "size": "S",
+   "type": "panelled bed",
+   "level": "modern"
+  },
+  "score": 0.94,
+  "also_used": 1
+ },
+ {
+  "oid": "own-kitchen-kitchen-7",
+  "room": "Kitchen",
+  "size": "8′3″ × 5′11″",
+  "category": "Kitchen",
+  "type": "L-shaped",
+  "level": "Minimal",
+  "caption": "Fits your 8′3″ × 5′11″ kitchen · L-shaped kitchen · 3′11″ walkway",
+  "picture_id": "391030dcd770",
+  "card": {
+   "room": "kitchen_l",
+   "size": "S",
+   "type": "L-shaped",
+   "level": "minimal"
+  },
+  "score": 0.93,
+  "also_used": 1
+ },
+ {
+  "oid": "own-master-storage-10",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "Storage",
+  "type": "open + closed wardrobe",
+  "level": "Minimal",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · open + closed wardrobe · 2′9″ walkway",
+  "picture_id": "c7b9f7e7839e",
+  "card": {
+   "room": "wardrobe_wall",
+   "size": "S",
+   "type": "open + closed wardrobe",
+   "level": "minimal"
+  },
+  "score": 0.85,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed1-storage-10",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "Storage",
+  "type": "open + closed wardrobe",
+  "level": "Minimal",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · open + closed wardrobe · 2′6″ walkway",
+  "picture_id": "f8ed2260ac54",
+  "card": {
+   "room": "wardrobe_wall",
+   "size": "S",
+   "type": "open + closed wardrobe",
+   "level": "minimal"
+  },
+  "score": 0.81,
+  "also_used": 1
+ },
+ {
+  "oid": "own-living-sofa-1",
+  "room": "Living and Dining",
+  "size": "17′8″ × 12′6″",
+  "category": "Sofa",
+  "type": "3-seater + 2 armchairs",
+  "level": "Minimal",
+  "caption": "Fits your 17′8″ × 12′6″ living and dining · 3-seater + 2 armchairs · 2′7″ walkway",
+  "picture_id": "15799a297ed9",
+  "card": {
+   "room": "living",
+   "size": "M",
+   "type": "3-seater + 2 armchairs",
+   "level": "minimal"
+  },
+  "score": 0.75,
+  "also_used": 1
+ },
+ {
+  "oid": "own-master-beds-2",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "Beds",
+  "type": "upholstered bed",
+  "level": "Modern",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · king bed · 2′6″ walkway",
+  "picture_id": "2e8739ddc32b",
+  "card": {
+   "room": "bedroom",
+   "size": "S",
+   "type": "upholstered bed",
+   "level": "modern"
+  },
+  "score": 0.72,
+  "also_used": 1
+ },
+ {
+  "oid": "own-master-falseceiling-3",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "False ceiling",
+  "type": "tray with crown moulding",
+  "level": "Luxe",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · tray with crown moulding",
+  "picture_id": "5a51e2b23977",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "tray with crown moulding",
+   "level": "royal"
+  },
+  "score": 0.7,
+  "also_used": 1
+ },
+ {
+  "oid": "own-living-falseceiling-6",
+  "room": "Living and Dining",
+  "size": "17′8″ × 12′6″",
+  "category": "False ceiling",
+  "type": "double-layer stepped",
+  "level": "Luxe",
+  "caption": "Fits your 17′8″ × 12′6″ living and dining · double-layer stepped",
+  "picture_id": "8ee50aaa5e63",
+  "card": {
+   "room": "ceiling",
+   "size": "L",
+   "type": "double-layer stepped",
+   "level": "royal"
+  },
+  "score": 0.69,
+  "also_used": 2
+ },
+ {
+  "oid": "own-living-sofa-7",
+  "room": "Living and Dining",
+  "size": "17′8″ × 12′6″",
+  "category": "Sofa",
+  "type": "3-seater + 2 armchairs",
+  "level": "Minimal",
+  "caption": "Fits your 17′8″ × 12′6″ living and dining · 3-seater + 2 armchairs · 2′7″ walkway",
+  "picture_id": "263d1e91890a",
+  "card": {
+   "room": "living",
+   "size": "L",
+   "type": "3-seater + 2 armchairs",
+   "level": "minimal"
+  },
+  "score": 0.68,
+  "also_used": 1
+ },
+ {
+  "oid": "own-master-beds-3",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "Beds",
+  "type": "panelled bed",
+  "level": "Luxe",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · king bed · 2′6″ walkway",
+  "picture_id": "vv-f12a5865-31a",
+  "card": {
+   "room": "master_bedroom",
+   "size": "M",
+   "type": "panelled bed",
+   "level": "royal"
+  },
+  "score": 0.66,
+  "also_used": 1
+ },
+ {
+  "oid": "own-living-falseceiling-7",
+  "room": "Living and Dining",
+  "size": "17′8″ × 12′6″",
+  "category": "False ceiling",
+  "type": "plain with track lights",
+  "level": "Minimal",
+  "caption": "Fits your 17′8″ × 12′6″ living and dining · plain with track lights",
+  "picture_id": "b0811af58f6e",
+  "card": {
+   "room": "dining",
+   "size": "M",
+   "type": "plain with track lights",
+   "level": "minimal"
+  },
+  "score": 0.65,
+  "also_used": 2
+ },
+ {
+  "oid": "own-living-falseceiling-3",
+  "room": "Living and Dining",
+  "size": "17′8″ × 12′6″",
+  "category": "False ceiling",
+  "type": "coffered grid",
+  "level": "Luxe",
+  "caption": "Fits your 17′8″ × 12′6″ living and dining · coffered grid",
+  "picture_id": "478ef07166f5",
+  "card": {
+   "room": "ceiling",
+   "size": "L",
+   "type": "coffered grid",
+   "level": "royal"
+  },
+  "score": 0.6,
+  "also_used": 2
+ },
+ {
+  "oid": "own-living-falseceiling-2",
+  "room": "Living and Dining",
+  "size": "17′8″ × 12′6″",
+  "category": "False ceiling",
+  "type": "central raft with cove",
+  "level": "Modern",
+  "caption": "Fits your 17′8″ × 12′6″ living and dining · central raft with cove",
+  "picture_id": "dcc55966ed1d",
+  "card": {
+   "room": "ceiling",
+   "size": "M",
+   "type": "central raft with cove",
+   "level": "modern"
+  },
+  "score": 0.6,
+  "also_used": 2
+ },
+ {
+  "oid": "own-bed1-beds-5",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "Beds",
+  "type": "storage bed",
+  "level": "Modern",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · queen bed · 2′6″ walkway",
+  "picture_id": "b1b123d3d3c0",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "storage bed",
+   "level": "modern"
+  },
+  "score": 0.59,
+  "also_used": 1
+ },
+ {
+  "oid": "own-master-beds-1",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "Beds",
+  "type": "platform bed",
+  "level": "Minimal",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · king bed · 2′6″ walkway",
+  "picture_id": "14c9b0ac1186",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "platform bed",
+   "level": "minimal"
+  },
+  "score": 0.51,
+  "also_used": 1
+ },
+ {
+  "oid": "own-master-beds-5",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "Beds",
+  "type": "storage bed",
+  "level": "Modern",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · king bed · 2′6″ walkway",
+  "picture_id": "486300ca23a9",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "storage bed",
+   "level": "modern"
+  },
+  "score": 0.49,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed1-falseceiling-2",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "False ceiling",
+  "type": "central raft with cove",
+  "level": "Modern",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · central raft with cove",
+  "picture_id": "a7844be9c05f",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "central raft with cove",
+   "level": "modern"
+  },
+  "score": 0.47,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed-small-falseceiling-5",
+  "room": "Bedroom",
+  "size": "8′3″ × 8′11″",
+  "category": "False ceiling",
+  "type": "peripheral cove",
+  "level": "Modern",
+  "caption": "Fits your 8′3″ × 8′11″ bedroom · peripheral cove",
+  "picture_id": "a29767952fe8",
+  "card": {
+   "room": "bedroom",
+   "size": "S",
+   "type": "peripheral cove",
+   "level": "modern"
+  },
+  "score": 0.47,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed1-storage-2",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "Storage",
+  "type": "hinged wardrobe",
+  "level": "Modern",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · hinged wardrobe · 2′2″ walkway",
+  "picture_id": "665bae0665e3",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "hinged wardrobe",
+   "level": "modern"
+  },
+  "score": 0.43,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed-small-falseceiling-2",
+  "room": "Bedroom",
+  "size": "8′3″ × 8′11″",
+  "category": "False ceiling",
+  "type": "peripheral cove",
+  "level": "Modern",
+  "caption": "Fits your 8′3″ × 8′11″ bedroom · peripheral cove",
+  "picture_id": "b7d6a44c5463",
+  "card": {
+   "room": "ceiling",
+   "size": "S",
+   "type": "peripheral cove",
+   "level": "modern"
+  },
+  "score": 0.4,
+  "also_used": 1
+ },
+ {
+  "oid": "own-master-storage-8",
+  "room": "Master Bedroom",
+  "size": "14′9″ × 11′",
+  "category": "Storage",
+  "type": "mirror-front wardrobe",
+  "level": "Modern",
+  "caption": "Fits your 14′9″ × 11′ master bedroom · mirror-front wardrobe · 2′9″ walkway",
+  "picture_id": "b5ad5e33a4aa",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "mirror-front wardrobe",
+   "level": "modern"
+  },
+  "score": 0.39,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed1-falseceiling-6",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "False ceiling",
+  "type": "central raft with cove",
+  "level": "Luxe",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · central raft with cove",
+  "picture_id": "7a6025b9acbc",
+  "card": {
+   "room": "ceiling",
+   "size": "M",
+   "type": "central raft with cove",
+   "level": "royal"
+  },
+  "score": 0.33,
+  "also_used": 1
+ },
+ {
+  "oid": "own-kitchen-kitchen-2",
+  "room": "Kitchen",
+  "size": "8′3″ × 5′11″",
+  "category": "Kitchen",
+  "type": "L-shaped",
+  "level": "Modern",
+  "caption": "Fits your 8′3″ × 5′11″ kitchen · L-shaped kitchen · 3′11″ walkway",
+  "picture_id": "4c73d20949cd",
+  "card": {
+   "room": "kitchen_l",
+   "size": "S",
+   "type": "L-shaped",
+   "level": "modern"
+  },
+  "score": 1.0,
+  "also_used": 1
+ },
+ {
+  "oid": "own-kitchen-kitchen-5",
+  "room": "Kitchen",
+  "size": "8′3″ × 5′11″",
+  "category": "Kitchen",
+  "type": "U-shaped",
+  "level": "Modern",
+  "caption": "Fits your 8′3″ × 5′11″ kitchen · U-shaped kitchen · 3′11″ walkway",
+  "picture_id": "16bd9913217b",
+  "card": {
+   "room": "kitchen_u",
+   "size": "S",
+   "type": "U-shaped",
+   "level": "modern"
+  },
+  "score": 0.95,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed1-beds-1",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "Beds",
+  "type": "platform bed",
+  "level": "Minimal",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · queen bed · 2′6″ walkway",
+  "picture_id": "2eda854b9dd2",
+  "card": {
+   "room": "bedroom",
+   "size": "S",
+   "type": "platform bed",
+   "level": "minimal"
+  },
+  "score": 0.45,
+  "also_used": 1
+ }
+]

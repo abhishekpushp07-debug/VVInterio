@@ -328,6 +328,8 @@ async def delete(kind: str, rid: str, user=Depends(current_user)):
     if why:
         raise AppError(409, f"Can't delete — {why}")
     extra = {c: [x async for x in db[c].find({"layout_id": rid}, {"_id": 0})] for c in TYPE_DOCS} if kind == "flat_type" else {}  # its revisions, looks, fit and plans go with it
+    if kind == "flat":  # FM1b: the flat's own plans (and their history) go with it and come back on Undo
+        extra = {"plan_files": [x async for x in db.plan_files.find({"unit_id": rid, "scope": "unit"}, {"_id": 0})]}
     t = await archive(kind, coll, rid, f"{NOUN.get(kind, '')}{doc.get(label) or rid}", doc, extra, user)
     return {"ok": True, "trash_id": t["id"], "message": f"{t['label']} deleted", "label": t["label"]}
 
@@ -347,7 +349,7 @@ async def archive(kind, coll, rid, label, doc, extra, user):
     await db.trash.insert_one(dict(t))
     await db[coll].delete_one({ID.get(kind, "id"): rid})
     for c in extra:
-        await db[c].delete_many({"layout_id": rid})
+        await db[c].delete_many({"unit_id": rid, "scope": "unit"} if kind == "flat" else {"layout_id": rid})
     return t
 
 
@@ -371,7 +373,7 @@ async def restore(tid: str, user=Depends(current_user)):
     if t["kind"] == "flat" and await db.units.find_one({"site_id": d["site_id"], "label": d["label"]}, {"_id": 1}):
         raise AppError(409, f"Flat {d['label']} exists again — nothing restored")
     for c in (t.get("extra") or {}):
-        await db[c].delete_many({"layout_id": t["record_id"]})  # looks / fit rebuilt meanwhile are replaced by the archived ones
+        await db[c].delete_many({"unit_id": t["record_id"], "scope": "unit"} if t["kind"] == "flat" else {"layout_id": t["record_id"]})  # rebuilt meanwhile → replaced by the archived ones
     await db[t["collection"]].insert_one(dict(t["doc"]))
     for c, rows in (t.get("extra") or {}).items():
         if rows:

@@ -63,6 +63,8 @@ import pictures_pack  # noqa: E402
 import prod_pack  # noqa: E402
 import posters  # noqa: E402
 import mb23  # noqa: E402
+import fm1  # noqa: E402
+import fm2  # noqa: E402
 import designs  # noqa: E402
 import routes_owner  # noqa: E402
 import routes_staff  # noqa: E402
@@ -180,6 +182,8 @@ app.include_router(pictures.router)
 app.include_router(posters.router)
 app.include_router(posters.static_router)
 app.include_router(mb23.router)
+app.include_router(fm1.router)
+app.include_router(fm2.router)
 app.include_router(designs.router)
 app.include_router(designs.public_router)
 

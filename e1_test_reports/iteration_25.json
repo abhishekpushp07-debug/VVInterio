@@ -1,0 +1,30 @@
+{
+  "phase": "fm1",
+  "passed": 13,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "notes": [
+    "The fixture tower is 'tscheck-fm1-tower' (code TS1, id 2a94f379da4c), created in project 'MAS1 Proof — Second project'. Checks add tscheck flats/families to it each run; this residue is in the tscheck namespace.",
+    "The tscheck tour in fm1-flat-type-panel-paste-tick was ticked on the seeded flat type OWNER-3BHK and then unticked in the same run, so the link state is back to how it was. Meeting sessions opened on the seeded P-101 and C-1102 families were ended. No seeded rows were edited or deleted.",
+    "All tscheck tours were archived after use.",
+    "When 'Back to meeting' is pressed, the page returns to the scroll position it had when Full screen was pressed (1577 -> 1577). My first attempt measured the position before Playwright auto-scrolled to the button, which was a test error, not an app bug.",
+    "Clicking the PDF link inside the tour's 2D Plan is blocked by the sandbox, as the spec deviation says. The console logged 'Blocked opening ... in a new window because ... allow-popups permission is not set'. No new page opened."
+  ],
+  "checks": [
+    {"criterion": "JRN-598/599 link while creating", "name": "test_tscheck_fm1_link.py", "lane": "backend", "status": "passed", "evidence": "POST /fm1/tours 200 provider chatgpt.site embed 'Plays inside VV'; POST /fm1/panel/flat_type/34cc6ad467dd/toggle minimal on -> plays_for changes; finance.maker GET /fm1/library 403"},
+    {"criterion": "JRN-598/599 link while creating", "name": "fm1-flat-type-panel-paste-tick", "lane": "browser", "status": "passed", "evidence": "Flat-type library -> OWNER-3BHK panel lists the library; paste+Save (3 actions) -> toast 'Added and linked', row shows chatgpt.site, Minimal ticked, 'Plays for 6 flats'; untick -> 'Plays for 0 flats'"},
+    {"criterion": "JRN-600 add-flats step + per-flat override", "name": "fm1-add-flats-per-flat-override", "lane": "browser", "status": "passed", "evidence": "Masters > Towers > add flats on tscheck tower TS1 with OWNER-3BHK -> afm-media panel shown; added flat TS1-5201 -> its own pasted walkthrough 'Plays for 1 flat'; your-flat API tours=[general, via 'flat', the new tour id] (wins over the flat type's)"},
+    {"criterion": "JRN-601/602 plays inside meeting", "name": "test_tscheck_fm1_meeting.py", "lane": "backend", "status": "passed", "evidence": "GET /families/64591245f038/your-flat?unit_id=P101 -> owner tour with 13 rooms Living..Bath 3, Kitchen src ?room=6; C-1102 tours empty"},
+    {"criterion": "JRN-601/602 plays inside meeting", "name": "fm1-meeting-walkthrough-rooms", "lane": "browser", "status": "passed", "evidence": "'Walk through your home' with chatgpt.site iframe; first frame at 1319 ms; chips Start|Living|...|Bath 3 (13 rooms); Kitchen -> iframe src ends ?room=6; 0 popups, URL unchanged"},
+    {"criterion": "JRN-603/604 full screen + TV", "name": "fm1-fullscreen-back-and-tv", "lane": "browser", "status": "passed", "evidence": "Run via the preview ingress URL. Full screen frame fills the 1280x720 viewport and shows the full-screen bar; Back to meeting restores scroll 1577->1577; Show on TV -> note 'TV shows its own copy — move it there', the paired TV shows tv-tour 'VV Interio - Pearl' with a chatgpt.site iframe; Take off TV removes it"},
+    {"criterion": "JRN-605/606 fallback + none", "name": "test_tscheck_fm1_broken.py", "lane": "backend", "status": "passed", "evidence": "POST /fm1/tours httpbin 404 -> health ok=false status 404, listed in GET /fm1/broken; github.com -> embed ok=false 'it will open full screen'"},
+    {"criterion": "JRN-605/606 fallback + none", "name": "fm1-fallback-broken-none", "lane": "browser", "status": "passed", "evidence": "tscheck flat with a blocked github tour -> glass walkthrough-fallback card 'Open full screen' -> blocked-full card in full screen; Broken links tab shows the 404 tscheck row; C-1102 meeting shows home-films and no home-walkthrough"},
+    {"criterion": "JRN-607 privacy + sandbox", "name": "fm1-privacy-sandbox-no-popups", "lane": "browser", "status": "passed", "evidence": "sandbox='allow-scripts allow-same-origin', referrerpolicy=no-referrer; 36 external requests, 0 contain the family id, name or session id; tour 2D Plan > PDF clicked -> Chromium blocked the popup, 0 new pages, URL unchanged"},
+    {"criterion": "JRN-608 regression", "name": "test_tscheck_fm1_analytics.py", "lane": "backend", "status": "passed", "evidence": "POST /fm1/media/tour/{id}/open 200 + watch 30s 200 -> GET /fm1/analytics row opens=1 minutes=0.5; fm1.py has no paid-AI imports"},
+    {"criterion": "JRN-608 regression", "name": "test_tscheck_pres1.py", "lane": "backend", "status": "passed", "evidence": "existing PRES1 films suite re-run: all passed"},
+    {"criterion": "JRN-608 regression", "name": "pres1-your-flat-plans-films-levels", "lane": "browser", "status": "passed", "evidence": "re-run: P-101 plan, P-102 mirror, C-1102 film level tabs (Modern -> JP Nagar) unchanged"},
+    {"criterion": "JRN-608 regression", "name": "pres1-start-meeting-guest-known-welcome-film", "lane": "browser", "status": "passed", "evidence": "re-run: guest and known-family welcome films unchanged"}
+  ]
+}

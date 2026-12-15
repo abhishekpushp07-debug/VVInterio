@@ -1,0 +1,37 @@
+{
+  "summary": "FM2 round-2 retest. Both round-1 failures are fixed, and the 26 real curation choices are intact. (1) Bulk drop: 20 tscheck_<KIT>.jpg files (1600x1200) were all placed in 2.9 s, with missed [] and cards_total 20. GET /bulk-drop/{job} went from done 0 to 2/20 after 30 s, and an unknown job gives 404. Other APIs stayed usable while cards were built (coverage answered in 3.2 s). UI: the fm2-bulk-progress line showed 'Placing 3 · cards 0/3' and then 1/3. (2) Choose dialog filter race: the first answers were held back 4 s with page.route, and the filters were changed quickly. The quick changes were merged into 3 requests, and the final grid showed only 'Kitchen · size S' cards (24). No older results appeared. (3) REQ-918 on own-living-storage-4: choosing shares the picture to both fr-living twins (shared_from set). also_used was 2 (base 1), and history also_used matches. Choosing again re-shares, undo re-shares the old picture, choosing null un-shares and also_used goes back to base, and a twin's own choice is not overwritten. 1 bug: undoing a twin's own choice keeps it as an own choice (see below). (4) False ceiling: Choose from library opens with room = Any and kind = ceiling (24 cards). (5) No tscheck-fm2 flat types, and card 0b7666601fca has no tag_fixes. (6) Coverage for OWNER-3BHK is 41.5% (54/130), and curation_sheet.jpg exists. Regression: test_fm2_curation, test_fit1, test_fm1b_plans and test_fm1_media gave 66/68 passed. One failure is test_coverage, which still expected the old 28/130; I changed that test to >=54. The other is test_fm1_media TestTv embed_ok, which depends on an outside test site being reachable (fm1 probe), not on FM2. Pin/hide/order/undo, captions and notes (never in the meeting fit or TV), VV approve/reject, needed and the kit zip all pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/fm2/options/{oid}/undo (picture) on an option that held a shared picture", "issue": "REQ-918 edge case. Twin T has a picture shared from S. Someone chooses an own picture on T, then presses Undo. Undo puts back pic = the shared picture but leaves shared_from None, so T now counts as its own choice. Later choices or a null on S never update T, and S's also_used no longer counts it. Reproduced in test_twin_own_choice_then_undo_then_null (twin fr-living-d-210x150-storage-4 kept the old picture after S was set to null). Fix: put shared_from in the history entry (or in old) and restore it on undo; or on undo call share_choice from the source when old came from a share."},
+      {"endpoint": "fm2.warnings (GET /api/fm2/library?option=..., POST choose)", "issue": "REQ-915: the room warning ('Picture is of a kitchen, this option is for a bedroom') never fires. option_ctx reads fit_rooms.room_def, which has no 'kind' (kind is a top-level field of fit_rooms), and c.room_def has no kind either, so kind == '' and the check is skipped. Reproduced: a kitchen card on own-bed1-beds-2 shows only the type and size warnings. Fix: project 'kind' in option_ctx and use g['kind']."},
+      {"endpoint": "fm2.share_choice", "issue": "The page says 'length and width may swap', but share_choice only compares a_in with a_in and b_in with b_in. A rotated room (a and b swapped) would not get the share. This does not affect the current data (no swapped matches for OWNER-3BHK)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Choose dialog", "issues": ["During the 300 ms debounce after a filter change, the old grid stays visible (cards are cleared only when the new load starts). This is harmless and short. Clear it on filter change if you want it stricter."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fm2_retest.py", "/app/backend/tests/test_fm2_curation.py", "/app/test_reports/pytest/pytest_fm2_retest.xml", "/app/test_reports/pytest/pytest_fm2_regress.xml"],
+  "action_items": [
+    "Undo of a picture choice should restore shared_from when the old picture was a share, so the twin keeps following its source.",
+    "Fix the room-kind warning: read kind from the fit_rooms doc (top level) in option_ctx/warnings.",
+    "Optional: match rotated rooms (swapped a_in and b_in) in share_choice, as the page text promises."
+  ],
+  "critical_code_review_comments": [
+    "undo() sets only pic and not shared_from, so a share turns into an own choice.",
+    "warnings() reads rd.kind, which is never set, so the room warning is dead code.",
+    "bulk_drop runs AI.jpeg (Pillow resize) on the event loop for each file. It is fast enough (2.9 s for 20 files), but asyncio.to_thread would keep the loop free for very large drops.",
+    "fm2_jobs docs are never pruned (small)."
+  ],
+  "updated_files": ["/app/backend/tests/test_fm2_retest.py (new)", "/app/backend/tests/test_fm2_curation.py (test_coverage now expects >=54/130 after the real curation)"],
+  "success_rate": {"backend": "93% (round-2 items all pass; 1 REQ-918 undo edge case and 1 warning bug found)", "frontend": "100% of the tested flows (bulk progress, filter race, false-ceiling defaults)"},
+  "seed_data_creation": "None kept. 23 tscheck bulk-drop pictures (20 from the API and 3 from the UI) set to archived:true, test_only:true. fit_cur changes on own-living-storage-4 and its twins were undone. The twin left behind by the undo bug was restored from a snapshot, and the test prints what it restored. The 26 curated choices were checked unchanged, the 28 shared docs are unchanged, and coverage is still 54/130.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with REACT_APP_BACKEND_URL exported and -n 0: tests/test_fm2_retest.py, test_fm2_curation.py, test_fit1.py, test_fm1b_plans.py, test_fm1_media.py. test_twin_own_choice_then_undo_then_null is expected to fail until the undo/shared_from fix. own-living-storage-4 is a safe non-curated option with 2 fr-living twins. own-bed-small-beds-6 has no twins. test_fm1_media TestTv embed_ok depends on the outside tour site being reachable.",
+  "rca of the issue": "Undo edge case: choose() stores hist.old = cur.pic (the shared picture) but not cur.shared_from. undo() $sets pic = old and leaves shared_from None, and share_choice then skips that twin because it has a picture and shared_from != src. Warning: option_ctx projects only room_def from fit_rooms, and kind lives at the top level of the fit_rooms doc."
+}

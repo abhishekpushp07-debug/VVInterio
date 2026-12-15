@@ -82,7 +82,7 @@ async def run(steps):
             log.exception("Startup step %s failed", name)
             STATE["steps"].append({"step": name, "ok": False, "note": f"{type(e).__name__}: {str(e)[:300]}", "seconds": round(time.perf_counter() - t, 2)})
     STATE.update(state="done" if all(s["ok"] for s in STATE["steps"]) else "done with warnings", finished_at=now_iso())
-    await db.boot_meta.update_one({"id": "last_boot"}, {"$set": {"id": "last_boot", **STATE}}, upsert=True)
+    await db.boot_meta.update_one({"id": "last_boot"}, {"$set": {"id": "last_boot", **{k: v for k, v in STATE.items() if k != "task"}}}, upsert=True)  # the asyncio task is not storable
     log.info("Startup bootstrap %s", STATE["state"])
 
 

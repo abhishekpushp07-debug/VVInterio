@@ -6,7 +6,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-001-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-002",
@@ -14,7 +16,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-002-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-003",
@@ -22,7 +26,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-003-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-004",
@@ -30,7 +36,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-004-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-005",
@@ -38,7 +46,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-005-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-006",
@@ -46,7 +56,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-006-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-007",
@@ -54,7 +66,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-007-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-008",
@@ -62,7 +76,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-008-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-009",
@@ -70,7 +86,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-009-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-010",
@@ -78,7 +96,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-010-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-011",
@@ -86,7 +106,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-011-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-012",
@@ -94,7 +116,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-012-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-013",
@@ -102,7 +126,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-013-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-014",
@@ -110,7 +136,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-014-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-015",
@@ -118,7 +146,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-015-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-016",
@@ -126,7 +156,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-016-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-017",
@@ -135,7 +167,7 @@
    "level": "minimal",
    "render": "MB-017-v1-flatlay",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -144,7 +176,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-018-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-019",
@@ -152,7 +186,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-019-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-020",
@@ -160,7 +196,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-020-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-021",
@@ -168,7 +206,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-021-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-022",
@@ -176,7 +216,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-022-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-023",
@@ -184,7 +226,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-023-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-024",
@@ -192,7 +236,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-024-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-025",
@@ -200,7 +246,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-025-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-026",
@@ -208,7 +256,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-026-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-027",
@@ -217,7 +267,7 @@
    "level": "minimal",
    "render": "MB-027-v1-flatlay",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -226,7 +276,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-028-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-029",
@@ -234,7 +286,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-029-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-030",
@@ -242,7 +296,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-030-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-031",
@@ -250,7 +306,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-031-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-032",
@@ -258,7 +316,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-032-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-033",
@@ -266,7 +326,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-033-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-034",
@@ -274,7 +336,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-034-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-035",
@@ -282,7 +346,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-035-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-036",
@@ -290,7 +356,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-036-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-037",
@@ -299,7 +367,7 @@
    "level": "minimal",
    "render": "MB-037-v1-flatlay",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -308,7 +376,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-038-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-039",
@@ -316,7 +386,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-039-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-040",
@@ -324,7 +396,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-040-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-041",
@@ -332,7 +406,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-041-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-042",
@@ -340,7 +416,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-042-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-043",
@@ -348,7 +426,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-043-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-044",
@@ -356,7 +436,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-044-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-045",
@@ -364,7 +446,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-045-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-046",
@@ -372,7 +456,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-046-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-047",
@@ -380,7 +466,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-047-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-048",
@@ -388,7 +476,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-048-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-049",
@@ -396,7 +486,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-049-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-050",
@@ -404,7 +496,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-050-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-051",
@@ -412,7 +506,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-051-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-052",
@@ -420,7 +516,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-052-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-053",
@@ -428,7 +526,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-053-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-054",
@@ -436,7 +536,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-054-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-055",
@@ -445,7 +547,7 @@
    "level": "modern",
    "render": "MB-055-v1-flatlay",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -454,7 +556,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-056-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-057",
@@ -462,7 +566,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-057-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-058",
@@ -470,7 +576,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-058-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-059",
@@ -478,7 +586,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-059-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-060",
@@ -486,7 +596,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-060-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-061",
@@ -494,7 +606,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-061-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-062",
@@ -502,7 +616,9 @@
    "focus": "Kids room",
    "level": "royal",
    "render": "MB-062-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-063",
@@ -510,7 +626,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-063-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-064",
@@ -518,7 +636,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-064-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-065",
@@ -526,7 +646,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-065-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-066",
@@ -534,7 +656,9 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-066-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-067",
@@ -542,7 +666,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-067-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-068",
@@ -550,7 +676,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-068-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-069",
@@ -558,7 +686,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-069-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-070",
@@ -566,7 +696,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-070-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-071",
@@ -574,7 +706,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-071-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-072",
@@ -582,7 +716,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-072-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-073",
@@ -590,7 +726,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-073-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-074",
@@ -598,7 +736,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-074-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-075",
@@ -606,7 +746,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-075-v3-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-076",
@@ -614,7 +756,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-076-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-077",
@@ -622,7 +766,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-077-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-078",
@@ -630,7 +776,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-078-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-079",
@@ -638,7 +786,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-079-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-080",
@@ -646,7 +796,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-080-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-081",
@@ -654,7 +806,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-081-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-082",
@@ -662,7 +816,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-082-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-083",
@@ -671,7 +827,7 @@
    "level": "modern",
    "render": "MB-083-v1-flatlay",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -680,7 +836,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-084-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-085",
@@ -688,7 +846,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-085-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-086",
@@ -696,7 +856,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-086-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-087",
@@ -704,7 +866,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-087-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-088",
@@ -712,7 +876,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-088-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-089",
@@ -720,7 +886,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-089-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-090",
@@ -728,7 +896,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-090-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-091",
@@ -736,7 +906,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-091-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-092",
@@ -744,7 +916,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-092-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-093",
@@ -752,7 +926,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-093-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-094",
@@ -780,7 +956,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-096-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-097",
@@ -788,7 +966,9 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-097-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-098",
@@ -796,7 +976,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-098-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-099",
@@ -804,7 +986,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-099-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-100",
@@ -812,7 +996,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-100-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-101",
@@ -820,7 +1006,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-101-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-102",
@@ -828,7 +1016,9 @@
    "focus": "Kids room",
    "level": "royal",
    "render": "MB-102-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-103",
@@ -836,7 +1026,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-103-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-104",
@@ -844,7 +1036,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-104-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-105",
@@ -852,7 +1046,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-105-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-106",
@@ -860,7 +1056,10 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-106-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room",
+    "not rendered"
+   ]
   },
   {
    "code": "MB-107",
@@ -868,7 +1067,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-107-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-108",
@@ -876,7 +1077,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-108-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-109",
@@ -884,7 +1087,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-109-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-110",
@@ -892,7 +1097,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-110-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-111",
@@ -900,7 +1107,9 @@
    "focus": "Kids room",
    "level": "royal",
    "render": "MB-111-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-112",
@@ -908,7 +1117,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-112-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-113",
@@ -916,7 +1127,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-113-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-114",
@@ -925,7 +1138,7 @@
    "level": "royal",
    "render": "MB-114-v1-flatlay",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -934,7 +1147,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-115-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-116",
@@ -942,7 +1157,9 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-116-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-117",
@@ -950,7 +1167,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-117-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-118",
@@ -958,7 +1177,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-118-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-119",
@@ -966,7 +1187,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-119-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-120",
@@ -974,7 +1197,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-120-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-121",
@@ -982,7 +1207,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-121-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-122",
@@ -1000,7 +1227,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-123-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-124",
@@ -1008,7 +1237,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-124-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-125",
@@ -1016,7 +1247,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-125-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-126",
@@ -1024,7 +1257,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-126-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-127",
@@ -1032,7 +1267,9 @@
    "focus": "Kids room",
    "level": "royal",
    "render": "MB-127-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-128",
@@ -1040,7 +1277,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-128-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-129",
@@ -1048,7 +1287,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-129-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-130",
@@ -1056,7 +1297,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-130-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-131",
@@ -1064,7 +1307,9 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-131-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-132",
@@ -1072,7 +1317,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-132-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-133",
@@ -1080,7 +1327,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-133-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-134",
@@ -1088,7 +1337,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-134-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-135",
@@ -1096,7 +1347,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-135-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-136",
@@ -1104,7 +1357,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-136-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-137",
@@ -1112,7 +1367,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-137-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-138",
@@ -1120,7 +1377,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-138-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-139",
@@ -1129,7 +1388,7 @@
    "level": "modern",
    "render": "MB-139-v1-flatlay",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -1138,7 +1397,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-140-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-141",
@@ -1146,7 +1407,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-141-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-142",
@@ -1154,7 +1417,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-142-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-143",
@@ -1162,7 +1427,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-143-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-144",
@@ -1170,7 +1437,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-144-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-145",
@@ -1178,7 +1447,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-145-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-146",
@@ -1186,7 +1457,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-146-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-147",
@@ -1194,7 +1467,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-147-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-148",
@@ -1202,7 +1477,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-148-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-149",
@@ -1210,7 +1487,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-149-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-150",
@@ -1218,7 +1497,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-150-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-151",
@@ -1226,7 +1507,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-151-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-152",
@@ -1234,7 +1517,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-152-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-153",
@@ -1242,7 +1527,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-153-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-154",
@@ -1250,7 +1537,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-154-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-155",
@@ -1258,7 +1547,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-155-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-156",
@@ -1266,7 +1557,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-156-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-157",
@@ -1274,7 +1567,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-157-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-158",
@@ -1282,7 +1577,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-158-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-159",
@@ -1290,7 +1587,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-159-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-160",
@@ -1298,7 +1597,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-160-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-161",
@@ -1306,7 +1607,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-161-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-162",
@@ -1314,7 +1617,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-162-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-163",
@@ -1322,7 +1627,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-163-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-164",
@@ -1330,7 +1637,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-164-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-165",
@@ -1338,7 +1647,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-165-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-166",
@@ -1346,7 +1657,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-166-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-167",
@@ -1354,7 +1667,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-167-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-168",
@@ -1362,7 +1677,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-168-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-169",
@@ -1378,7 +1695,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-170-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-171",
@@ -1386,7 +1705,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-171-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-172",
@@ -1394,7 +1715,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-172-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-173",
@@ -1402,7 +1725,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-173-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-174",
@@ -1410,7 +1735,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-174-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-175",
@@ -1418,7 +1745,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-175-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-176",
@@ -1426,7 +1755,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-176-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-177",
@@ -1434,7 +1765,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-177-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-178",
@@ -1442,7 +1775,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-178-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-179",
@@ -1450,7 +1785,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-179-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-180",
@@ -1458,7 +1795,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-180-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-181",
@@ -1466,7 +1805,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-181-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-182",
@@ -1474,7 +1815,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-182-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-183",
@@ -1482,7 +1825,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-183-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-184",
@@ -1490,7 +1835,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-184-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-185",
@@ -1498,7 +1845,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-185-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-186",
@@ -1506,7 +1855,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-186-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-187",
@@ -1514,7 +1865,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-187-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-188",
@@ -1522,7 +1875,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-188-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-189",
@@ -1530,7 +1885,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-189-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-190",
@@ -1538,7 +1895,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-190-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-191",
@@ -1546,7 +1905,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-191-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-192",
@@ -1554,7 +1915,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-192-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-193",
@@ -1562,7 +1925,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-193-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-194",
@@ -1570,7 +1935,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-194-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-195",
@@ -1578,7 +1945,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-195-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-196",
@@ -1586,7 +1955,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-196-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-197",
@@ -1594,7 +1965,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-197-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-198",
@@ -1602,7 +1975,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-198-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-199",
@@ -1610,7 +1985,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-199-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-200",
@@ -1618,7 +1995,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-200-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-201",
@@ -1626,7 +2005,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-201-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-202",
@@ -1634,7 +2015,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-202-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-203",
@@ -1642,7 +2025,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-203-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-204",
@@ -1650,7 +2035,10 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-204-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room",
+    "not rendered"
+   ]
   },
   {
    "code": "MB-205",
@@ -1658,7 +2046,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-205-v3-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-206",
@@ -1666,7 +2056,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-206-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-207",
@@ -1674,7 +2066,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-207-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-208",
@@ -1682,7 +2076,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-208-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-209",
@@ -1690,7 +2086,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-209-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-210",
@@ -1698,7 +2096,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-210-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-211",
@@ -1706,7 +2106,9 @@
    "focus": "Kids room",
    "level": "royal",
    "render": "MB-211-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-212",
@@ -1714,7 +2116,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-212-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-213",
@@ -1722,7 +2126,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-213-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-214",
@@ -1730,7 +2136,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-214-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-215",
@@ -1738,7 +2146,9 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-215-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-216",
@@ -1746,7 +2156,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-216-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-217",
@@ -1754,7 +2166,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-217-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-218",
@@ -1762,7 +2176,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-218-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-219",
@@ -1770,7 +2186,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-219-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-220",
@@ -1778,7 +2196,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-220-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-221",
@@ -1786,7 +2206,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-221-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-222",
@@ -1794,7 +2216,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-222-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-223",
@@ -1802,7 +2226,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-223-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-224",
@@ -1810,7 +2236,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-224-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-225",
@@ -1818,7 +2246,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-225-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-226",
@@ -1826,7 +2256,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-226-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-227",
@@ -1834,7 +2266,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-227-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-228",
@@ -1842,7 +2276,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-228-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-229",
@@ -1850,7 +2286,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-229-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-230",
@@ -1858,7 +2296,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-230-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-231",
@@ -1866,7 +2306,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-231-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-232",
@@ -1874,7 +2316,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-232-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-233",
@@ -1882,7 +2326,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-233-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-234",
@@ -1890,7 +2336,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-234-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-235",
@@ -1898,7 +2346,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-235-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-236",
@@ -1906,7 +2356,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-236-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-237",
@@ -1914,7 +2366,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-237-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-238",
@@ -1922,7 +2376,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-238-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-239",
@@ -1930,7 +2386,10 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-239-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room",
+    "not rendered"
+   ]
   },
   {
    "code": "MB-240",
@@ -1938,7 +2397,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-240-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-241",
@@ -1946,7 +2407,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-241-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-242",
@@ -1954,7 +2417,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-242-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-243",
@@ -1962,7 +2427,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-243-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-244",
@@ -1970,7 +2437,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-244-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-245",
@@ -1978,7 +2447,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-245-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-246",
@@ -1986,7 +2457,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-246-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-247",
@@ -1994,7 +2467,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-247-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-248",
@@ -2002,7 +2477,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-248-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-249",
@@ -2010,7 +2487,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-249-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-250",
@@ -2018,7 +2497,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-250-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-251",
@@ -2026,7 +2507,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-251-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-252",
@@ -2035,7 +2518,7 @@
    "level": "modern",
    "render": "MB-252-v1-washi",
    "flaws": [
-    "no on-style hero left"
+    "not enough distinct on-style photos of this room"
    ]
   },
   {
@@ -2044,7 +2527,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-253-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-254",
@@ -2052,7 +2537,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-254-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-255",
@@ -2060,7 +2547,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-255-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-256",
@@ -2068,7 +2557,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-256-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-257",
@@ -2076,7 +2567,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-257-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-258",
@@ -2084,7 +2577,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-258-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-259",
@@ -2092,7 +2587,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-259-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-260",
@@ -2100,7 +2597,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-260-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-261",
@@ -2108,7 +2607,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-261-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-262",
@@ -2116,7 +2617,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-262-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-263",
@@ -2124,7 +2627,9 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-263-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-264",
@@ -2132,7 +2637,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-264-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-265",
@@ -2140,7 +2647,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-265-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-266",
@@ -2148,7 +2657,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-266-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-267",
@@ -2156,7 +2667,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-267-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-268",
@@ -2164,7 +2677,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-268-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-269",
@@ -2172,7 +2687,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-269-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-270",
@@ -2180,7 +2697,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-270-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-271",
@@ -2188,7 +2707,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-271-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-272",
@@ -2196,7 +2717,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-272-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-273",
@@ -2204,7 +2727,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-273-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-274",
@@ -2212,7 +2737,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-274-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-275",
@@ -2220,7 +2747,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-275-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-276",
@@ -2228,7 +2757,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-276-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-277",
@@ -2236,7 +2767,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-277-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-278",
@@ -2244,7 +2777,10 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-278-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room",
+    "not rendered"
+   ]
   },
   {
    "code": "MB-279",
@@ -2252,7 +2788,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-279-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-280",
@@ -2260,7 +2798,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-280-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-281",
@@ -2268,7 +2808,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-281-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-282",
@@ -2276,7 +2818,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-282-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-283",
@@ -2284,7 +2828,9 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-283-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-284",
@@ -2292,7 +2838,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-284-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-285",
@@ -2300,7 +2848,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-285-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-286",
@@ -2308,7 +2858,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-286-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-287",
@@ -2316,7 +2868,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-287-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-288",
@@ -2324,7 +2878,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-288-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-289",
@@ -2332,7 +2888,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-289-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-290",
@@ -2340,7 +2898,9 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-290-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-291",
@@ -2348,7 +2908,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-291-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-292",
@@ -2356,7 +2918,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-292-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-293",
@@ -2364,7 +2928,9 @@
    "focus": "Balcony",
    "level": "minimal",
    "render": "MB-293-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-294",
@@ -2372,7 +2938,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-294-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-295",
@@ -2380,7 +2948,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-295-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-296",
@@ -2388,7 +2958,9 @@
    "focus": "Dining",
    "level": "royal",
    "render": "MB-296-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-297",
@@ -2396,7 +2968,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-297-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-298",
@@ -2404,7 +2978,9 @@
    "focus": "Kids room",
    "level": "royal",
    "render": "MB-298-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-299",
@@ -2412,7 +2988,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-299-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-300",
@@ -2420,7 +2998,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-300-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-301",
@@ -2428,7 +3008,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-301-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-302",
@@ -2436,7 +3018,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-302-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-303",
@@ -2444,7 +3028,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-303-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-304",
@@ -2452,7 +3038,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-304-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-305",
@@ -2460,7 +3048,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-305-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-306",
@@ -2468,7 +3058,9 @@
    "focus": "Kids room",
    "level": "modern",
    "render": "MB-306-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-307",
@@ -2476,7 +3068,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-307-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-308",
@@ -2484,7 +3078,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-308-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-309",
@@ -2492,7 +3088,9 @@
    "focus": "Balcony",
    "level": "modern",
    "render": "MB-309-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-310",
@@ -2500,7 +3098,9 @@
    "focus": "Living room",
    "level": "modern",
    "render": "MB-310-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-311",
@@ -2508,7 +3108,9 @@
    "focus": "Master bedroom",
    "level": "modern",
    "render": "MB-311-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-312",
@@ -2516,7 +3118,9 @@
    "focus": "Dining",
    "level": "modern",
    "render": "MB-312-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-313",
@@ -2524,7 +3128,9 @@
    "focus": "Kitchen",
    "level": "modern",
    "render": "MB-313-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-314",
@@ -2532,7 +3138,10 @@
    "focus": "Study",
    "level": "modern",
    "render": "MB-314-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room",
+    "not rendered"
+   ]
   },
   {
    "code": "MB-315",
@@ -2540,7 +3149,9 @@
    "focus": "Foyer",
    "level": "modern",
    "render": "MB-315-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-316",
@@ -2548,7 +3159,9 @@
    "focus": "Bath",
    "level": "modern",
    "render": "MB-316-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-317",
@@ -2556,7 +3169,9 @@
    "focus": "Living room",
    "level": "minimal",
    "render": "MB-317-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-318",
@@ -2564,7 +3179,9 @@
    "focus": "Master bedroom",
    "level": "minimal",
    "render": "MB-318-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-319",
@@ -2572,7 +3189,9 @@
    "focus": "Dining",
    "level": "minimal",
    "render": "MB-319-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-320",
@@ -2580,7 +3199,9 @@
    "focus": "Kitchen",
    "level": "minimal",
    "render": "MB-320-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-321",
@@ -2588,7 +3209,9 @@
    "focus": "Kids room",
    "level": "minimal",
    "render": "MB-321-v3-flatlay",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-322",
@@ -2596,7 +3219,10 @@
    "focus": "Study",
    "level": "minimal",
    "render": "MB-322-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room",
+    "not rendered"
+   ]
   },
   {
    "code": "MB-323",
@@ -2604,7 +3230,9 @@
    "focus": "Foyer",
    "level": "minimal",
    "render": "MB-323-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-324",
@@ -2612,7 +3240,9 @@
    "focus": "Bath",
    "level": "minimal",
    "render": "MB-324-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-325",
@@ -2621,7 +3251,7 @@
    "level": "minimal",
    "render": "MB-325-v2-washi",
    "flaws": [
-    "no on-style hero left",
+    "not enough distinct on-style photos of this room",
     "same picture twice"
    ]
   },
@@ -2631,7 +3261,9 @@
    "focus": "Living room",
    "level": "royal",
    "render": "MB-326-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-327",
@@ -2639,7 +3271,9 @@
    "focus": "Master bedroom",
    "level": "royal",
    "render": "MB-327-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-328",
@@ -2647,7 +3281,9 @@
    "focus": "Kitchen",
    "level": "royal",
    "render": "MB-328-v2-scrapbook",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-329",
@@ -2655,7 +3291,9 @@
    "focus": "Study",
    "level": "royal",
    "render": "MB-329-v2-washi",
-   "flaws": []
+   "flaws": [
+    "not enough distinct on-style photos of this room"
+   ]
   },
   {
    "code": "MB-330",
@@ -2663,7 +3301,9 @@
    "focus": "Foyer",
    "level": "royal",
    "render": "MB-330-v2-flatlay",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-331",
@@ -2671,7 +3311,9 @@
    "focus": "Bath",
    "level": "royal",
    "render": "MB-331-v2-arch_grid",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   },
   {
    "code": "MB-332",
@@ -2679,169 +3321,171 @@
    "focus": "Balcony",
    "level": "royal",
    "render": "MB-332-v3-washi",
-   "flaws": []
+   "flaws": [
+    "not rendered"
+   ]
   }
  ],
- "hero_max_reuse": 3,
+ "hero_max_reuse": 1,
  "coverage": {
   "Scandinavian": {
-   "rooms": 75,
+   "rooms": 90,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Japandi": {
-   "rooms": 100,
+   "rooms": 109,
    "cutouts": 10,
    "materials": 8,
    "foci": 10
   },
   "Wabi-Sabi": {
-   "rooms": 85,
+   "rooms": 100,
    "cutouts": 12,
    "materials": 8,
    "foci": 10
   },
   "Neutral Minimalism": {
-   "rooms": 94,
+   "rooms": 100,
    "cutouts": 12,
    "materials": 8,
    "foci": 10
   },
   "Warm Neutral": {
-   "rooms": 71,
+   "rooms": 82,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
   "Sage & Stone": {
-   "rooms": 77,
+   "rooms": 99,
    "cutouts": 12,
    "materials": 8,
    "foci": 10
   },
   "Luxury New Deco": {
-   "rooms": 76,
+   "rooms": 93,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Industrial": {
-   "rooms": 98,
+   "rooms": 96,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Modern Monochrome": {
-   "rooms": 95,
+   "rooms": 102,
    "cutouts": 11,
    "materials": 8,
    "foci": 10
   },
   "Contemporary Indian": {
-   "rooms": 27,
+   "rooms": 30,
    "cutouts": 8,
    "materials": 8,
    "foci": 4
   },
   "Maroon & Gold Heritage": {
-   "rooms": 55,
+   "rooms": 76,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
   "Ivory Neo-classical": {
-   "rooms": 72,
+   "rooms": 88,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Champagne Luxe": {
-   "rooms": 84,
+   "rooms": 93,
    "cutouts": 8,
    "materials": 8,
    "foci": 10
   },
   "Sapphire Hall": {
-   "rooms": 54,
+   "rooms": 59,
    "cutouts": 8,
    "materials": 8,
    "foci": 6
   },
   "Plum Library": {
-   "rooms": 64,
+   "rooms": 88,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Warm Walnut Modern": {
-   "rooms": 75,
+   "rooms": 95,
    "cutouts": 11,
    "materials": 8,
    "foci": 10
   },
   "Mid-century Teak": {
-   "rooms": 32,
+   "rooms": 39,
    "cutouts": 8,
    "materials": 8,
    "foci": 5
   },
   "Terracotta Earth": {
-   "rooms": 65,
+   "rooms": 75,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
   "Coastal Calm": {
-   "rooms": 79,
+   "rooms": 93,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Soft Pastel Modern": {
-   "rooms": 84,
+   "rooms": 71,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
   "Rattan Boho": {
-   "rooms": 78,
+   "rooms": 85,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
   "Concrete Calm": {
-   "rooms": 97,
+   "rooms": 99,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Rice Paper Minimal": {
-   "rooms": 84,
+   "rooms": 93,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Cinnamon Oak": {
-   "rooms": 64,
+   "rooms": 87,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Jaipur Pink City": {
-   "rooms": 68,
+   "rooms": 89,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Kerala Teak Courtyard": {
-   "rooms": 72,
+   "rooms": 94,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Chettinad Heritage": {
-   "rooms": 58,
+   "rooms": 64,
    "cutouts": 8,
    "materials": 8,
    "foci": 7
@@ -2853,73 +3497,73 @@
    "foci": 8
   },
   "Goan Coastal Porch": {
-   "rooms": 66,
+   "rooms": 82,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
   "Rajasthani Desert Sand": {
-   "rooms": 67,
+   "rooms": 84,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
   "Banarasi Silk Luxe": {
-   "rooms": 51,
-   "cutouts": 8,
-   "materials": 8,
-   "foci": 8
-  },
-  "Konkan Monsoon": {
-   "rooms": 100,
-   "cutouts": 8,
-   "materials": 8,
-   "foci": 9
-  },
-  "Bengal Terracotta": {
-   "rooms": 70,
-   "cutouts": 8,
-   "materials": 8,
-   "foci": 7
-  },
-  "Himalayan Cedar Lodge": {
-   "rooms": 54,
-   "cutouts": 8,
-   "materials": 8,
-   "foci": 6
-  },
-  "Pondicherry French Quarter": {
-   "rooms": 99,
-   "cutouts": 8,
-   "materials": 8,
-   "foci": 8
-  },
-  "Mysore Sandalwood": {
-   "rooms": 79,
-   "cutouts": 8,
-   "materials": 8,
-   "foci": 8
-  },
-  "Mumbai Art Deco": {
    "rooms": 72,
    "cutouts": 8,
    "materials": 8,
    "foci": 8
   },
+  "Konkan Monsoon": {
+   "rooms": 89,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Bengal Terracotta": {
+   "rooms": 75,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 7
+  },
+  "Himalayan Cedar Lodge": {
+   "rooms": 56,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 6
+  },
+  "Pondicherry French Quarter": {
+   "rooms": 81,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Mysore Sandalwood": {
+   "rooms": 83,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Mumbai Art Deco": {
+   "rooms": 76,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
   "Kutch Mirror Craft": {
-   "rooms": 91,
+   "rooms": 79,
    "cutouts": 8,
    "materials": 8,
    "foci": 7
   },
   "Ladakh Stone & Wool": {
-   "rooms": 98,
+   "rooms": 97,
    "cutouts": 8,
    "materials": 8,
    "foci": 9
   },
   "Hyderabadi Nizam Pearl": {
-   "rooms": 73,
+   "rooms": 80,
    "cutouts": 8,
    "materials": 8,
    "foci": 7

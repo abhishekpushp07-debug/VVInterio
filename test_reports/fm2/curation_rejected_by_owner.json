@@ -1,0 +1,74 @@
+[
+ {
+  "oid": "own-kitchen-kitchen-2",
+  "room": "Kitchen",
+  "size": "8′3″ × 5′11″",
+  "category": "Kitchen",
+  "type": "L-shaped",
+  "level": "Modern",
+  "caption": "Fits your 8′3″ × 5′11″ kitchen · L-shaped kitchen · 3′11″ walkway",
+  "picture_id": "e749449cdf28",
+  "card": {
+   "room": "kitchen_l",
+   "size": "S",
+   "type": "L-shaped",
+   "level": "modern"
+  },
+  "score": 1.0,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed1-falseceiling-4",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "False ceiling",
+  "type": "wooden slat strip",
+  "level": "Minimal",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · wooden slat strip",
+  "picture_id": "be366cbe25de",
+  "card": {
+   "room": "master_bedroom",
+   "size": "S",
+   "type": "wooden slat strip",
+   "level": "minimal"
+  },
+  "score": 0.6,
+  "also_used": 1
+ },
+ {
+  "oid": "own-bed1-beds-1",
+  "room": "Bedroom1",
+  "size": "10′4″ × 13′4″",
+  "category": "Beds",
+  "type": "platform bed",
+  "level": "Minimal",
+  "caption": "Fits your 10′4″ × 13′4″ bedroom1 · queen bed · 2′6″ walkway",
+  "picture_id": "03bd9ea1f044",
+  "card": {
+   "room": "bedroom",
+   "size": "M",
+   "type": "platform bed",
+   "level": "minimal"
+  },
+  "score": 0.6,
+  "also_used": 1
+ },
+ {
+  "oid": "own-living-falseceiling-4",
+  "room": "Living and Dining",
+  "size": "17′8″ × 12′6″",
+  "category": "False ceiling",
+  "type": "wooden slat strip",
+  "level": "Minimal",
+  "caption": "Fits your 17′8″ × 12′6″ living and dining · wooden slat strip",
+  "picture_id": "4eab8dff7727",
+  "card": {
+   "room": "living",
+   "size": "S",
+   "type": "wooden slat strip",
+   "level": "minimal"
+  },
+  "score": 0.29,
+  "also_used": 2
+ }
+]

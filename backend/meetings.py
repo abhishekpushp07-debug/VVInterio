@@ -251,7 +251,8 @@ async def store_plan(data, name, mime):
         pdf_path = (await run_in_threadpool(put_object, f"{APP_NAME}/plans/{uid()}.pdf", data, mime))["path"]
         data, mime = png, "image/png"
     try:
-        a = await run_in_threadpool(make_asset, "plans", name, data, mime, {"plan": True})
+        import hashlib  # source_key is unique per content: the same filename with new bytes is a new asset, not a clash
+        a = await run_in_threadpool(make_asset, "plans", f"plan-{hashlib.sha256(data).hexdigest()[:16]}-{name}", data, mime, {"plan": True})
     except Exception:
         raise AppError(400, PLAN_MSG, fields=["file"])
     await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
@@ -299,12 +300,46 @@ async def upload_plan(kind: str = Form(...), layout_id: Optional[str] = Form(Non
         scope = {"scope": "layout", "layout_id": layout_id}
     else:
         raise AppError(400, "Choose the flat type, flat or family for this plan")
-    asset_id, pdf_path = await store_plan(data, file.filename, mime)
-    doc = {"id": uid(), **scope, "kind": kind, "asset_id": asset_id, "pdf_path": pdf_path, "name": file.filename, "bytes": len(data), "by": user["name"], "created_at": now_iso()}
-    if kind == "2d":  # one 2D plan per scope: the new one replaces the old
-        await db.plan_files.update_many({**scope, "kind": "2d", "deleted_at": None}, {"$set": {"deleted_at": now_iso()}})
+    return await save_plan(scope, kind, data, file.filename, mime, user)
+
+
+async def save_plan(scope, kind, data, name, mime, user, source=None):
+    asset_id, pdf_path = await store_plan(data, name, mime)
+    doc = {"id": uid(), **scope, "kind": kind, "asset_id": asset_id, "pdf_path": pdf_path, "name": name, "bytes": len(data), "by": user["name"], "created_at": now_iso(),
+           **({"source": source} if source else {})}
+    if kind == "2d":  # one 2D plan per scope: the new one replaces the old, which stays in the history (FM1b REQ-910)
+        await db.plan_files.update_many({**scope, "kind": "2d", "deleted_at": None}, {"$set": {"deleted_at": now_iso(), "replaced_by": user["name"]}})
     await db.plan_files.insert_one({**doc, "deleted_at": None})
     return {k: v for k, v in doc.items() if k != "pdf_path"} | {"pdf": bool(pdf_path)}
+
+
+def plan_scope_q(layout_id, unit_id):
+    return {"unit_id": unit_id, "scope": "unit"} if unit_id else {"layout_id": layout_id, "scope": "layout"}
+
+
+@router.get("/plans/history", summary="Plan history of a flat type or single flat: every 2D plan and 3D view with date + who added / replaced / removed it")
+async def plan_history(layout_id: Optional[str] = None, unit_id: Optional[str] = None, user=Depends(front)):
+    if not (layout_id or unit_id):
+        raise AppError(400, "Choose the flat type or flat")
+    rows = [p async for p in db.plan_files.find(plan_scope_q(layout_id, unit_id), {"_id": 0}).sort("created_at", -1)]
+    return {"history": [{**{k: p.get(k) for k in ("id", "kind", "name", "asset_id", "by", "created_at", "deleted_at", "deleted_by", "replaced_by", "restored_by", "restored_at", "source")},
+                         "pdf": bool(p.get("pdf_path")), "current": p.get("deleted_at") is None} for p in rows]}
+
+
+@router.post("/plans/{pid}/restore", summary="Restore a replaced or removed plan (a 2D plan replaces today's one, which moves into the history)")
+async def restore_plan(pid: str, user=Depends(front)):
+    p = await db.plan_files.find_one({"id": pid, "scope": {"$in": ["layout", "unit"]}}, {"_id": 0})
+    if not p:
+        raise AppError(404, "Plan not found")
+    if p["scope"] == "layout" and user.get("role") not in ("Owner", "Designer"):
+        raise AppError(403, "Only the owner or a designer can change a flat type's plans")
+    if p.get("deleted_at") is None:
+        return {"ok": True}
+    scope = plan_scope_q(p.get("layout_id"), p.get("unit_id") if p["scope"] == "unit" else None)
+    if p["kind"] == "2d":
+        await db.plan_files.update_many({**scope, "kind": "2d", "deleted_at": None}, {"$set": {"deleted_at": now_iso(), "replaced_by": user["name"]}})
+    await db.plan_files.update_one({"id": pid}, {"$set": {"deleted_at": None, "restored_by": user["name"], "restored_at": now_iso()}})
+    return {"ok": True}
 
 
 @router.get("/plans", summary="Plans uploaded on a flat type, flat or family")
@@ -360,8 +395,12 @@ async def plans_for(fid, unit_id):
 @router.get("/families/{fid}/your-flat", summary="Your flat: home films per level (only levels that exist) and plans (only when uploaded)")
 async def your_flat(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
     f = await FAM.get_family(fid)
-    unit_id = unit_id or (f.get("flats") or [{}])[0].get("unit_id")
-    return {"films": await films_for_unit(unit_id), "plans": await plans_for(fid, unit_id), "unit_id": unit_id}
+    mine = [x.get("unit_id") for x in f.get("flats") or [] if x.get("unit_id")]
+    if unit_id and unit_id not in mine and not await db.present_sessions.find_one({"family_id": fid, "unit_id": unit_id}, {"_id": 1}):
+        raise AppError(404, "That flat is not one of this family's flats")  # FM1b: no peeking at another flat's plans through a family
+    unit_id = unit_id or (mine or [None])[0]
+    import fm1
+    return {"films": await films_for_unit(unit_id), "plans": await plans_for(fid, unit_id), "unit_id": unit_id, "tours": await fm1.tours_for_unit(unit_id)}
 
 
 class FlatEdit(BaseModel):

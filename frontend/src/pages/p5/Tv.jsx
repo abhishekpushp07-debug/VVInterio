@@ -5,6 +5,7 @@ import { BASE } from "../../lib/api";
 import { CodeInput } from "../../components/kit";
 import { useArea } from "../../lib/lg";
 import { Stage } from "./Stage";
+import { TvTour } from "../../components/fm1/Walkthrough";
 
 const tv = axios.create({ baseURL: `${BASE}/api` });
 const KEY = "vv_tv_token";
@@ -55,6 +56,7 @@ export default function Tv() {
     <div className="min-h-screen px-[5vw] py-[5vh]" data-testid="tv-screen">
       {offline && <div className="glass fixed right-6 top-6 rounded-full px-4 py-1.5 text-xs font-semibold text-ink/60" data-testid="tv-offline">Reconnecting…</div>}
       <Stage s={s} tvToken={token} />
+      <TvTour tour={s.tour} />
       {(s.viewer?.asset_id || s.viewer?.src) && <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#FBF8F3] p-[4vh]" data-testid="tv-viewer">
         <img src={s.viewer.src || `${BASE}/api/public/tv/media/${s.viewer.asset_id}/large?token=${token}`} alt={s.viewer.caption} className="max-h-[82vh] max-w-full rounded-3xl object-contain shadow-[0_30px_80px_rgba(31,42,55,0.18)]" data-testid="tv-viewer-image" />
         <div className="text-center">{s.viewer.label && <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#17628D]">{s.viewer.label}</div>}<div className="font-serif text-4xl text-ink" data-testid="tv-viewer-caption">{s.viewer.caption}</div>

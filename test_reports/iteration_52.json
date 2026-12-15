@@ -1,0 +1,41 @@
+{
+  "summary": "FM1 Films & walkthroughs hub tested end-to-end (backend + frontend). Backend: new suite tests/test_fm1_media.py 18/18 pass (library, panel paste/toggle/reuse, YouTube->PRES1 film, most-specific-wins flat>flat type incl. sibling flat + general level, no-link flat tours:[], github blocked embed message, httpbin 404 -> health.ok false + listed in /broken, /broken/check, rooms '?room=1'/'room=2' normalised to full https + src, open/watch -> analytics opens+0.5 min, watch>120 rejected, TV tour set/clear via PATCH /present + public tv state). Regression tests/test_pres1.py 23/23 pass. Frontend (1440 + 390): flat-type library panel (paste+level+save in 3-4 taps, toast 'Added and linked — plays inside VV', ticks toggle instantly), Masters Towers 'Add flats from the flat-type library' (afm-media after picking type, afm-added-P-9801 chip opens afm-flat-media), Flats table clapperboard flat-media-P-102 sheet with flat-media-panel, Meeting Your flat: home-walkthrough in glass frame, level segmented (Minimal/General), blocked tour shows walkthrough-fallback + Open full screen -> blocked-full card + Back to meeting, embeddable tour iframe with sandbox 'allow-scripts allow-same-origin' and exact allow list, room chips switch iframe src (?room=3), full screen bar 'Back to meeting' returns with src kept, Show on TV -> note 'TV shows its own copy — move it there' and button 'Take off TV'; /tv renders tv-tour with title '· Living' and iframe src ?room=1; guest meeting on flat A102 (no links) renders no home-walkthrough while home-films still renders. Hub /films-walkthroughs: library items, embed chips, room editor save, Check link, Broken links tab (last check + Check all now), Opens & minutes table. /films PRES1 page unchanged. No page errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/fm1/media/{media}/{mid}/open|watch", "issue": "Returns 200 for unknown ids and any 'media' value (anything not 'tour' is treated as film); no 404/400 validation."},
+      {"endpoint": "inspect() in fm1.py", "issue": "Server-side fetch follows redirects to any https host pasted by Owner/Designer (SSRF surface, e.g. internal hosts). Low risk (staff-only) but consider blocking private IP ranges."},
+      {"endpoint": "inspect() BUSTING regex", "issue": "Heuristic 'top !== self' match anywhere in the HTML may false-flag embeddable sites that just include analytics/widget scripts -> they'd show 'opens full screen' wrongly."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MediaHub Rooms editor", "issue": "After 'Save room links' the inputs keep showing the raw '?room=1' while the server stored the full https URL (Rooms local state initialised once from t.rooms, never re-synced from onSaved). Harmless but inconsistent with what's stored.", "selector": "[data-testid^='hub-room-url-']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Library / panels / analytics", "issues": ["Walkthroughs pasted from the same chatgpt.site host all get the identical title 'VV Interio - Pearl' (og:title) — in panels/analytics multiple rows look the same; consider appending room / query or prompting to rename (title is PATCHable but no hub UI to edit title)."]},
+      {"screen": "Walkthrough full screen (390px)", "issues": ["'Back to meeting' button wraps onto 2 lines on mobile; brand logo in full-screen bar is pale gold on cream (low contrast)."]},
+      {"screen": "Present > Your flat", "issues": ["Sticky present header overlaps the 'Walk through your home' heading when scrolled to the section (add scroll-margin-top)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fm1_media.py", "/app/test_reports/pytest/pytest_fm1.xml"],
+  "action_items": [
+    "Optional: validate media in /fm1/media/{media}/{mid}/open|watch (400 for unknown media, 404 for unknown id)",
+    "Optional: re-sync Rooms editor rows after save (show stored URLs)",
+    "Optional: let staff edit tour title in hub (PATCH supports it) to disambiguate same-site tours",
+    "Optional: mobile 'Back to meeting' no-wrap; scroll-margin for home-walkthrough heading"
+  ],
+  "critical_code_review_comments": [
+    "fm1.py create_tour dedups only on exact URL among non-archived tours — re-pasting an archived link creates a new record (fine) but '?room=2' vs '?room=2&x' are separate tours.",
+    "panel_out/library_rows call plays_for per item (N+1 count queries) — OK at current size, may slow with large libraries.",
+    "Walkthrough Player counts an 'open' every time a Player mounts (switching level segmented remounts) — opens may be inflated.",
+    "stale_check spawns check_all from GET /library and /broken once per 24h — runs over all tours + YouTube oEmbed sequentially inside the web worker; fine for now."
+  ],
+  "updated_files": ["/app/backend/tests/test_fm1_media.py"],
+  "success_rate": {"backend": "100% (18/18 FM1 + 23/23 PRES1 regression)", "frontend": "100% of requested flows; minor UI/design notes only"},
+  "seed_data_creation": "Created and cleaned: TEST tours (279f6da59e88, 5329df6f4159, b69e68671421 github, f38b29fa688f 404, b8cebbb09eb2 UI paste, ae99d3efe8b8 blocked) all archived; all their links removed (only Owner tour ffe76585146a general link on OWNER-3BHK remains, plays for 6). Guest meetings from tests ended + families archived. Test flat P-9801 (ac7a35d8726c) added via UI then moved to Trash (Recently deleted, trash_id b267b3ec17fa). Running meeting 866437014b72: chapter set to 'flat' (Your flat) and its tour (TV) cleared back to null.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run FM1 suite serially: pytest tests/test_fm1_media.py -n 0 (classes share module state). Uses OWNER_FAM 64591245f038 your-flat with unit_id param (P101 fa5413d7c1a2, P102 5e1b33b4d903, C1102 5c8e99951de3 has no tours). Owner tour ffe76585146a must stay linked General to layout 34cc6ad467dd. Masters project for OWNER-3BHK = /masters/1ce1c00ed372, tower id 5f7aa06154fb (Tower P). Sheet slide animation needs ~1s wait before screenshots."
+}

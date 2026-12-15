@@ -315,6 +315,7 @@ class PresentPatch(BaseModel):
     unit_id: Optional[str] = None
     focus: Optional[dict] = Field(default=None, description="What the tablet is looking at: theme, style_id, room_id, item_key (TV follows)")
     viewer: Optional[dict] = Field(default=None, description="Shared image viewer on the tablet: {asset_id, caption, label} mirrored on the TV; {} closes it")
+    tour: Optional[dict] = Field(default=None, description="FM1 Show on TV: {tour_id, room} opens that walkthrough full screen on the TV; {} closes it")
 
 
 async def session(sid):
@@ -362,6 +363,9 @@ async def patch_present(sid: str, b: PresentPatch, user=Depends(front)):
         lab = v.get("label") if v.get("label") in ("AI concept — VV Interio", "AI visualisation") else None
         upd["viewer"] = {"asset_id": str(v.get("asset_id"))[:64], "caption": str(v.get("caption") or "")[:140], "label": lab} if v.get("asset_id") else \
             {"picture_id": str(v.get("picture_id"))[:64], "caption": str(v.get("caption") or "")[:140], "label": lab} if v.get("picture_id") else None  # ID3.12: a design picture
+    if "tour" in upd:  # FM1: only a library walkthrough id + room name; the TV builds the address itself (no family data)
+        v = upd["tour"] or {}
+        upd["tour"] = {"tour_id": str(v.get("tour_id"))[:64], "room": str(v.get("room") or "")[:40]} if v.get("tour_id") else None
     if upd.get("chapter") and upd["chapter"] not in CHAPTERS:
         raise AppError(400, "Unknown chapter", fields=["chapter"])
     await db.present_sessions.update_one({"id": sid}, {"$set": {**upd, "updated_at": now_iso()}, "$inc": {"seq": 1},
@@ -444,6 +448,12 @@ async def tv_state(token: str):
 
 async def tv_extra(link, s, f):
     out = await tv_chapter(link, s, f)
+    tv_t = s.get("tour") and await db.tours.find_one({"id": s["tour"]["tour_id"], "archived": False}, {"_id": 0})
+    if tv_t:
+        import fm1
+        t = fm1.tour_out(tv_t)
+        room = next((r for r in t["rooms"] if r["name"] == s["tour"].get("room")), None)
+        out["tour"] = {"title": t["title"], "room": room and room["name"], "src": (room or t)["src"], "embed_ok": t["embed"].get("ok", False)}
     v = s.get("viewer") or {}
     if v.get("asset_id") and await db.assets.find_one({"id": v["asset_id"]}, {"_id": 1}):
         out["viewer"] = v

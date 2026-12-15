@@ -1,0 +1,23 @@
+{
+  "phase": "fm1b",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "partial_coverage", "severity": "low", "detail": "JRN-613: the remove-hides-Plans part is verified (UI + API). Two parts are NOT verified by this tester: the new Selection PDF using the normal cover, and the older frozen PDF staying byte-identical. Only the builder's report covers them (12/12 byte-identical). A human or a follow-up check should confirm them."},
+    {"type": "harness_note", "severity": "low", "detail": "The older check pres1-films-admin-links fails at line 1, logging in via relative /api/auth/login against localhost:3000, so the session isn't set and /films shows sign-in. This is a check-harness problem, not an app regression. PRES1 films were covered by the backend suites test_tscheck_pres1.py and test_tscheck_p5_films.py, which pass."},
+    {"type": "note", "severity": "low", "detail": "A Consultant can POST /api/plans with unit_id (per-flat plan) and gets 200. For layout_id (flat-type plan) a Consultant gets 403. The spec doesn't say whether this is intended; please confirm."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-609..613 API", "name": "test_tscheck_fm1b.py", "lane": "backend", "status": "passed", "evidence": "5/5 passed: GET /fm1/tours/{t}/files/{f} 200 %PDF with attachment; use-as-plan 200 for Owner, 403 for Consultant, restore 200 brings back d9f3d4ec1a1c; plan on a tscheck library type; unit replace/history (by Meera Kapoor)/restore; DELETE gives empty plans and history shows deleted_by"},
+    {"criterion": "JRN-609 download inside meeting", "name": "fm1b-meeting-download-pearl-plan", "lane": "browser", "status": "passed", "evidence": "1440 only: 'Download Pearl Plan' gives download VV_Interio_Pearl_Plan.pdf, URL unchanged, 0 popups; same from full screen. 390 not run by this check (builder screenshot meeting_download_390.jpg exists)."},
+    {"criterion": "JRN-610 Use as 2D plan", "name": "fm1b-hub-use-as-2d-plan", "lane": "browser", "status": "passed", "evidence": "Hub 'Use as 2D plan · OWNER-3BHK' POST 200 + toast; old plan current=false, replaced_by Meera Kapoor; restored, current 2D plan = [d9f3d4ec1a1c] owner_plan_3bhk.jpg"},
+    {"criterion": "JRN-611 plan while creating", "name": "fm1b-library-create-with-plans", "lane": "browser", "status": "passed", "evidence": "New flat type form: 2D + 3D files picked, then 'Add to library' (plan in 2 taps); 2 plans in the API; sheet Plans section shows 2 plan-file cards; type trashed afterwards. The first run failed on a wrong selector in the check (testid flat-type-plans); fixed and reran."},
+    {"criterion": "JRN-612 per-flat override + history", "name": "fm1b-flat-override-history-restore", "lane": "browser", "status": "passed", "evidence": "Add-flats 'Just added' chip opens the flat-only PlanManager; upload A then replace with B; History row A shows Meera Kapoor; Restore A makes A current (API [A]); tscheck flat trashed"},
+    {"criterion": "JRN-613 remove + PDFs", "name": "fm1b-flat-override-history-restore", "lane": "browser", "status": "passed", "evidence": "Remove takes the plan off the card list and GET /plans?unit_id returns []. The PDF cover and frozen-PDF parts were not verified (see action_items)."},
+    {"criterion": "Regression FM1 tour/sandbox", "name": "fm1-meeting-walkthrough-rooms", "lane": "browser", "status": "passed", "evidence": "14 tabs (Start + 13 rooms Living..Bath 3), kitchen ?room=6, 0 popups"},
+    {"criterion": "Regression FM1 sandbox", "name": "fm1b-meeting-download-pearl-plan", "lane": "browser", "status": "passed", "evidence": "sandbox='allow-scripts allow-same-origin allow-downloads' (no allow-popups or allow-top-navigation)"},
+    {"criterion": "Regression PRES1 films", "name": "test_tscheck_pres1.py + test_tscheck_p5_films.py", "lane": "backend", "status": "passed", "evidence": "all passed (12 total with fm1b)"}
+  ]
+}

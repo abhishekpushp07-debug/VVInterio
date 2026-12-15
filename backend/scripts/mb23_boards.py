@@ -34,7 +34,7 @@ NEW = [  # name, level, palette (5 × name/hex), mood words, story, materials, f
 ]
 FOCI = [("Living room", ["living", "tv_wall"]), ("Master bedroom", ["master_bedroom", "bedroom"]), ("Dining", ["dining"]),
         ("Kitchen", ["kitchen_l", "kitchen_u", "kitchen_parallel", "kitchen_straight", "kitchen_island"]), ("Kids room", ["kids"]), ("Study", ["study"]),
-        ("Foyer", ["foyer"]), ("Pooja", ["pooja"]), ("Bath", ["bath"]), ("Balcony", ["balcony"])]
+        ("Foyer", ["foyer"]), ("Pooja", ["pooja", "foyer"]), ("Bath", ["bath"]), ("Balcony", ["balcony"])]
 TOUCH = {"Living room": "Brass diya on the console", "Master bedroom": "Block-print bedcover", "Dining": "Brass thali set", "Kitchen": "Copper-and-brass utensil rail",
          "Kids room": "Hand-painted Warli motif", "Study": "Handloom desk runner", "Foyer": "Marigold toran and an urli", "Pooja": "Brass bells and a carved mandir",
          "Bath": "Copper lota and a cotton gamcha", "Balcony": "Tulsi planter in terracotta"}
@@ -249,3 +249,119 @@ async def v3():
 
 if __name__ == "__main__" and sys.argv[1] in ("cands", "v3"):
     asyncio.run({"cands": cands, "v3": v3}[sys.argv[1]]())
+
+
+RICH = ["Living room", "Master bedroom", "Bath", "Kitchen", "Dining"]
+
+
+async def variants():
+    """FM3: a second look per style for the rooms with deep photo supply (different template + story), numbered after MB-332; stays draft until QA."""
+    import posters_templates as PT
+    n = await db.boards.count_documents({"mb23": True})
+    firsts = [b async for b in db.boards.find({"mb23": True, "variant": {"$exists": False}, "hero_room": {"$in": RICH}}, {"_id": 0}).sort("code", 1)]
+    have = {(b["style"], b["hero_room"]) async for b in db.boards.find({"mb23": True, "variant": 2}, {"_id": 0, "style": 1, "hero_room": 1})}
+    k = 0
+    for b in firsts:
+        if (b["style"], b["hero_room"]) in have:
+            continue
+        k += 1
+        code = f"MB-{n + k:03d}"
+        t = [x for x in PT.TEMPLATE_IDS if x != b["poster"]["template"]][(n + k) % (len(PT.TEMPLATE_IDS) - 1)]
+        await db.boards.insert_one({**b, "id": f"mb23-{code}", "code": code, "variant": 2, "story": b["story"].replace("Shown for the", "A second look for the"),
+                                    "poster": {"template": t, "version": 1, "room_focus": b["hero_room"]}, "mb23_status": "draft", "hidden": True,
+                                    "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    print("variants added", k)
+
+
+def lum(pal):
+    tot = sum(c.get("share", 0) for c in pal) or 1
+    return sum((0.299 * int(c["hex"][1:3], 16) + 0.587 * int(c["hex"][3:5], 16) + 0.114 * int(c["hex"][5:7], 16)) * c.get("share", 0) for c in pal) / tot
+
+
+async def v4():
+    """FM3 composer — fixes the causes of the round-1/2 flaws, not single boards:
+    duplicate look → a hero leads one board only (Pooja / Kids: ≤2, other template), any two boards share ≤1 photo, a photo sits on ≤3 boards;
+    off-style hero → hero within 0.04 of the board's best CLIP style score and never of the opposite level (minimal ↔ royal);
+    dark / murky hero → palette lightness ≥ 95; scarce rooms → templates with the fewest photo slots; primary looks before second looks."""
+    import posters
+    import posters_templates as PT
+    S = json.load(open("/tmp/mb23_scores.json"))
+    block = set(json.load(open("/app/test_reports/mb23/blocked_pictures.json"))) | set(json.load(open("/app/test_reports/mb23/blocked_heroes.json")))
+    nroom = {t: sum(1 for s in PT.spec(t) if s["kind"] in ("room", "flatlay")) for t in PT.TEMPLATE_IDS}
+    lvl = {c["id"]: c.get("level_clip") or {} async for c in db.fit_cards.find({"kind": "db"}, {"_id": 0, "id": 1, "level_clip": 1})}
+    pal, rc = {}, {}
+    async for p in db.pictures.find({"palette": {"$exists": True}}, {"_id": 0, "id": 1, "palette": 1, "room_class": 1}):
+        pal[p["id"]], rc[p["id"]] = p.get("palette") or [], p.get("room_class")
+    opp = {"minimal": "royal", "royal": "minimal"}
+
+    def level_ok(pid, lv):
+        x = lvl.get(pid) or {}
+        return not (opp.get(lv) and x.get("v") == opp[lv] and x.get("p", 0) >= 0.75)
+    boards = [b async for b in db.boards.find({"mb23": True}, {"_id": 0})]
+    scarce = lambda b: b["hero_room"] in ("Pooja", "Kids room", "Balcony", "Foyer", "Study")  # noqa: E731
+    boards.sort(key=lambda b: (b.get("variant", 1), not scarce(b), len(S.get(b["code"], {})), b["code"]))
+    hero, hero_t, anyu, sets, ok, held = {}, {}, {}, [], 0, []
+    per_style = {}
+    first, second = [b for b in boards if b.get("variant", 1) == 1], [b for b in boards if b.get("variant", 1) == 2]
+    while first or second:
+        if first:
+            b = first.pop(0)
+        else:  # second looks go to the styles with the fewest boards first (every style ≥5)
+            second.sort(key=lambda x: (per_style.get(x["style"], 0), len(S.get(x["code"], {}))))
+            b = second.pop(0)
+        sc = {k: v for k, v in S.get(b["code"], {}).items() if k not in block and level_ok(k, b["level"])}
+        order = sorted(sc, key=lambda k: -sc[k])
+        if not order:
+            held.append(b["code"])
+            await db.boards.update_one({"code": b["code"]}, {"$set": {"mb23_hold": "no on-style photos of this room"}})
+            continue
+        top = sc[order[0]]
+        hmax = 2 if b["hero_room"] in ("Pooja", "Kids room") else 1
+        light = 60 if b["hero_room"] == "Pooja" else 85  # a lamp-lit mandir is meant to glow
+        heroes = [k for k in order if (b["hero_room"] == "Pooja" or sc[k] >= top - 0.06) and lum(pal.get(k, [])) >= light and hero.get(k, 0) < hmax
+                  and (b["hero_room"] != "Pooja" or rc.get(k) == "pooja")]
+        tpls = sorted(PT.TEMPLATE_IDS, key=lambda t: (nroom[t], t != b["poster"]["template"])) if scarce(b) else [b["poster"]["template"]] + [t for t in PT.TEMPLATE_IDS if t != b["poster"]["template"]]
+        done = None
+        for h in heroes[:6]:
+            for t in tpls[:5]:
+                if t in hero_t.get(h, set()):
+                    continue
+                pool = [h] + [k for k in order if k != h and anyu.get(k, 0) < 3 and hero.get(k, 0) == 0][:nroom[t] + 8]
+                for _ in range(10):
+                    d = {**b, "poster_pool": pool, "poster": {**b["poster"], "template": t, "slots": {"hero": f"picture:{h}"}}}
+                    _, got, miss = await posters.assign(d, posters.poster_of(d))
+                    if miss or got.get("hero", {}).get("picture_id") != h:
+                        break
+                    pics = {s: g["picture_id"] for s, g in got.items() if g.get("picture_id")}
+                    ov = next((x for x in sets if len(x & set(pics.values())) > 1), None)
+                    if not ov:
+                        done = (d, pics, t)
+                        break
+                    drop = next((p for p in pics.values() if p in ov and p != h), None)
+                    if not drop:
+                        break
+                    pool = [k for k in pool if k != drop] + [k for k in order if k not in pool and k != drop and anyu.get(k, 0) < 3 and hero.get(k, 0) == 0][:1]
+                if done:
+                    break
+            if done:
+                break
+        if not done:
+            held.append(b["code"])
+            await db.boards.update_one({"code": b["code"]}, {"$set": {"mb23_hold": "not enough distinct on-style photos of this room"}})
+            continue
+        d, pics, t = done
+        per_style[b["style"]] = per_style.get(b["style"], 0) + 1
+        hero[pics["hero"]] = hero.get(pics["hero"], 0) + 1
+        hero_t.setdefault(pics["hero"], set()).add(t)
+        for p in pics.values():
+            anyu[p] = anyu.get(p, 0) + 1
+        sets.append(set(pics.values()))
+        ok += 1
+        same = d["poster_pool"] == b.get("poster_pool") and t == b["poster"]["template"] and d["poster"]["slots"] == b["poster"].get("slots") and not b.get("mb23_hold")
+        await db.boards.update_one({"code": b["code"]}, {"$unset": {"mb23_hold": 1}, **({} if same else {"$set": {
+            "poster_pool": d["poster_pool"], "poster": {**d["poster"], "version": b["poster"].get("version", 1) + 1}}})})
+    print("filled", ok, "held", len(held))
+
+
+if __name__ == "__main__" and sys.argv[1] in ("variants", "v4"):
+    asyncio.run({"variants": variants, "v4": v4}[sys.argv[1]]())

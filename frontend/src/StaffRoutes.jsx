@@ -48,6 +48,7 @@ import RecentlyDeleted from "./pages/p4b/RecentlyDeleted";
 import Present from "./pages/p5/Present";
 import Tv from "./pages/p5/Tv";
 import Films from "./pages/p5/Films";
+import MediaHub from "./pages/fm1/MediaHub";
 import { WoaHome, WoaItem, WoaReport } from "./pages/p6/Woa";
 import { Favourites, SharedFavourites } from "./pages/p6/Favourites";
 import Bands from "./pages/p7/Bands";
@@ -151,6 +152,7 @@ export default function StaffRoutes() {
         <Route path="families/:id" element={<FamilyProfile />} />
         <Route path="families/:id/pricing" element={<Pricing />} />
         <Route path="films" element={<Films />} />
+        <Route path="films-walkthroughs" element={<MediaHub />} />
         <Route path="woa" element={<WoaHome by="rooms" />} />
         <Route path="woa/rooms/:code" element={<WoaHome by="rooms" />} />
         <Route path="woa/categories" element={<WoaHome by="categories" />} />

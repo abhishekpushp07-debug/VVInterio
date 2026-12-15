@@ -22,7 +22,7 @@ export function FitView({ fit, styles, renderCard, onOption }) {
     <section className="space-y-3" data-testid="fit-made-for-flat">
       <div className="eyebrow">Made for your flat</div>
       {made.length ? <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{made.map(({ m, s }) => <div key={s.style_id} className="min-w-0 space-y-1.5" data-testid={`fit-made-${s.style_id}`}>
-        {renderCard(s)}<p className="px-2 text-xs text-ink/60" data-testid={`fit-made-note-${s.style_id}`}>Fits {m.ok} of {m.total} pieces in your rooms{m.misses[0] ? ` · ${m.misses[0]}` : ""}</p></div>)}</div>
+        {renderCard(m.cover ? { ...s, hero: m.cover } : s)}<p className="px-2 text-xs text-ink/60" data-testid={`fit-made-note-${s.style_id}`}>{m.total ? `Fits ${m.ok} of ${m.total} pieces in your rooms${m.misses?.[0] ? ` · ${m.misses[0]}` : ""}` : "Chosen for your flat by your designer"}</p></div>)}</div>
         : <p className="text-sm text-ink/60">The designs for this flat type are being prepared.</p>}
     </section>
     {fit.rooms.map((r) => <section key={r.room_id} className="space-y-3" data-testid={`fit-room-${r.room_id}`}>

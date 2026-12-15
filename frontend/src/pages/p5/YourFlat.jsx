@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { WalkthroughSection } from "../../components/fm1/Walkthrough";
 import { toast } from "sonner";
 import { api, errMsg, media } from "../../lib/api";
 import { QuietButton, Segmented } from "../../components/glass";
@@ -160,6 +161,7 @@ export default function YourFlat({ f, flat, sid, setF, reload, focus }) {
     <div className="space-y-2"><Reveal text={flat ? `Flat ${flat.label}` : "Your flat"} className="text-5xl xl:text-6xl" />
       {flat && <p className="text-lg text-ink/60" data-testid="flat-line">{[flat.project?.name, ft?.name, ft?.bhk, ft?.carpet_sqft && `${Number(ft.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}</div>
     {d && <FilmsSection films={d.films} level={level} setLevel={(x) => { setLevel(x); setPlaying(false); }} playing={false} onPlay={() => setPlaying(true)} />}
+    {d && <WalkthroughSection tours={d.tours} sid={sid} />}
     {d && <PlansSection plans={d.plans} />}
     <Details f={f} flat={flat} saver={saver} />
     <Rooms f={f} flat={flat} saver={saver} />

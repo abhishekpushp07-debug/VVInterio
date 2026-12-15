@@ -1,0 +1,43 @@
+{
+  "summary": "FM1b tested end to end (backend + UI). Tour files work: check/re-check finds both Pearl PDFs with no duplicates; the download comes back as an attachment (404/401 handled); your-flat returns tour.files without storage paths; Use as 2D plan + history + restore work. In the meeting at 1440 and 390, both Download buttons, normal and full screen, download with 1 page and the same URL. The sandbox is 'allow-scripts allow-same-origin allow-downloads'. The hub file card, library and project create-form plan pickers, PlanManager Replace/Remove/History/Restore, per-flat plans in add-flats and the flat sheet all work. Frozen Selection PDFs SEL-2026-00201-v1..v3 are byte-identical (sha256 = stored). ONE HIGH BUG: uploading a plan whose filename was already used for a different file returns 500. In the UI the library form silently dropped the 2D PDF while the toast said 'added with 2 plan files'.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/plans (also save_plan via use-as-plan)", "issue": "Returns 500 DuplicateKeyError E11000 assets.source_key when a DIFFERENT file with an already-used filename is uploaded (e.g. a second 'TEST_plan.pdf' or 'plan.png' on any flat type, flat or family). RCA: meetings.store_plan calls make_asset('plans', name, ...). source_key = filename, id = stable_id(source_key, sha). The assets collection has a unique index on source_key, so the same name with new content gets a new id but hits the same source_key. Repro: tests/test_fm1b_plans.py::test_same_filename_different_content (fails). Fix: make the source_key unique per content/upload, e.g. f\"plan-{sha256[:16]}-{name}\" or f\"plan-{uid()}-{name}\" (also check other make_asset callers that pass user filenames).", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/families/{fid}/your-flat?unit_id=", "issue": "unit_id is not checked against the family's flats. Any staff member can read the plans and films of any unit through any family (handy for tests, but loose)."},
+      {"endpoint": "POST /api/trash/delete/flat/{id}", "issue": "Archiving a flat leaves its unit-scope plan_files behind (TYPE_DOCS only carries plan files for flat_type). The plans are orphaned and will not come back on Undo."},
+      {"endpoint": "tests/test_fm1_media.py", "issue": "3 tests (test_rooms_relative, test_open_watch_analytics, test_tv_tour_state) fail under the default xdist '-n --dist loadscope' because a module fixture is split across workers. All 18 pass with -n 0. This is a test-design flake, not a product bug."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FlatTypeLibrary NewType / Societies NewFlatType + uploadPlans", "issue": "When one plan upload fails (e.g. the 500 above), the success toast still reads 'added to the library with N plan files' and the form closes. The error toast is easy to miss, so the user believes the 2D plan was saved. Show which files failed and keep the user on a page where they can retry.", "selector": "[data-testid='nft-save']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Meeting full screen 390", "issues": ["The '... downloaded' toast sits over the second 'Download Pearl 360 Plan' button for a few seconds (bottom-center toast vs the bottom download row)."]},
+      {"screen": "PlanPicker", "issues": ["There is no way to clear a picked 2D plan or 3D views before saving. Minor."]},
+      {"screen": "Hub Use as 2D plan", "issues": ["One tap replaces the flat type's plan with no confirm or Undo in the toast. It can be restored from history, but an inline 'Undo' would be safer."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fm1b_plans.py", "/app/test_reports/pytest/fm1b_plans.xml", "/app/test_reports/pytest/fm1b_regress.xml"],
+  "action_items": [
+    "HIGH: fix the store_plan/make_asset source_key collision (same filename + different content → 500). Re-run tests/test_fm1b_plans.py::test_same_filename_different_content.",
+    "Make the create-form plan upload report partial failure honestly (no 'added with N plan files' when one failed; offer retry).",
+    "Optional: validate unit_id belongs to the family in your-flat; carry unit plan_files when archiving a flat; move the meeting toast off the download row on small full screen."
+  ],
+  "critical_code_review_comments": [
+    "meetings.store_plan: assets.source_key = user filename while id = hash(name, sha). Same name with different bytes collides with the unique index → 500. Same name with same bytes silently reuses the asset (fine).",
+    "fm1.detect_files: the public_host check runs only on the tour URL. File fetches follow redirects (follow_redirects=True) without re-checking the host, so a same-host link that redirects to an internal address is fetched (SSRF edge). Re-check the final URL host.",
+    "fm1.check_tour: files are only re-detected when health is ok and are never pruned when the tour stops linking them. Acceptable, but stale files stay downloadable.",
+    "restore_plan leaves deleted_by/replaced_by on the restored row. The UI hides them for current rows, so this is harmless."
+  ],
+  "updated_files": ["/app/backend/tests/test_fm1b_plans.py"],
+  "success_rate": {"backend": "93% (13/14 in test_fm1b_plans; FM1 18/18 serial; PRES1 23/23)", "frontend": "95% (all listed flows pass; library form lost the 2D PDF because of the backend 500)"},
+  "seed_data_creation": "Temporary only, all archived by id: TEST_FM1B<stamp> library type + 2 flats on Aranya tower A floor 99 (pytest fixture); TEST_NFT29633 (b9389b2c121f) and TEST_PFT29743 (e65f24d10a0e) flat types; flats A-9871/A-9872 (floor 98). OWNER-3BHK 2D plan was changed during the use-as-plan tests and restored to d9f3d4ec1a1c owner_plan_3bhk.jpg (verified current). History now holds the extra replaced VV_Interio_Pearl_Plan.pdf rows (expected).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with -n 0 for fm1 files. Meeting 866437014b72 = family 5e1f9f58459d, unit P-102 5e1b33b4d903 (mirrored); open 'Your flat' via [data-testid=present-chapters] text 'Your flat'. Tour ffe76585146a files eb9ee61f843b (Pearl Plan) / c2beda7588c8 (360 Plan). Use unique filenames for plan uploads until the source_key bug is fixed. Frozen PDFs are on family a0780b1361d8 (SEL-2026-00201-v1..v3); compare against review.versions[].pdf_hash.",
+  "rca of the issue": "Library 'New flat type' with a 2D PDF named TEST_plan.pdf: POST /api/flat-type-library 200, then POST /api/plans 500 (E11000 assets source_key 'TEST_plan.pdf', which an earlier PRES1 test had already used for a different PDF), then both 3D uploads 200. Toast: 'added with 2 plan files'. Mitigation: unique source_key per plan upload."
+}

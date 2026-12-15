@@ -6,6 +6,8 @@ import { api, errMsg } from "../lib/api";
 import { LgBubbles, StatusPill } from "../components/kit";
 import { PageHead, PrimaryButton, QuietButton } from "../components/glass";
 import { FitOptionCard } from "../components/fit";
+import { OptionTools, useFlat } from "../components/fm2/Curate";
+import { CurateBar } from "../components/fm2/CurateBar";
 
 function copy(text) {
   navigator.clipboard?.writeText(text).then(() => toast.success("Prompt copied"), () => toast.error("Copy failed"));
@@ -51,6 +53,7 @@ function Detail({ lid }) {
   const [d, setD] = useState(null);
   const [err, setErr] = useState("");
   const load = useCallback(() => api.get(`/fit/layouts/${lid}`).then((r) => setD(r.data)).catch((e) => setErr(errMsg(e))), [lid]);
+  const [flat, setFlat] = useFlat(lid);
   useEffect(() => { load(); }, [load]);
   if (err) return <p className="p-8 text-ink/70" data-testid="fit-error">{err}</p>;
   if (!d) return <div className="p-8"><LgBubbles label="Loading fitted options" /></div>;
@@ -62,6 +65,7 @@ function Detail({ lid }) {
           <PrimaryButton onClick={rebuild} data-testid="fit-rebuild-btn"><RefreshCw className="h-4 w-4" />Rebuild options</PrimaryButton></div>
       </PageHead>
       <p className="-mt-6 text-xs text-ink/55" data-testid="fit-like-rule">{d.like_rule}. Built {d.built_at?.slice(0, 16).replace("T", " ")} UTC in {d.seconds}s.</p>
+      <CurateBar lid={lid} code={d.flat_type.code} flat={flat} setFlat={setFlat} onDone={load} />
       <Ranking ranking={d.ranking} />
       {d.rooms.map((r) => <section key={r.room_id} className="space-y-4" data-testid={`fit-room-${r.room_id}`}>
         <div className="flex flex-wrap items-baseline gap-3"><h2 className="font-serif text-3xl text-ink">{r.name}</h2><span className="text-sm text-ink/60">{r.size}</span>
@@ -69,6 +73,7 @@ function Detail({ lid }) {
         {r.categories.map((c) => <div key={c.category} className="space-y-2" data-testid={`fit-cat-${r.room_id}-${c.category.replace(/\s/g, "-").toLowerCase()}`}>
           <div className="text-sm font-semibold text-ink/70">{c.category} · {c.options.length} options · {c.options.filter((o) => o.picture).length} with pictures</div>
           <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2">{c.options.map((o) => <FitOptionCard key={o.id} o={o} staff testid={`fit-opt-${o.id}`} onOpen={() => window.open(`${process.env.REACT_APP_BACKEND_URL}${o.sketch}`, "_blank")}>
+            {flat && <OptionTools o={o} room={r} cat={c} flat={flat} setFlat={setFlat} onDone={load} />}
             {!o.picture && o.kit && <Kit o={o} onDone={load} />}</FitOptionCard>)}</div>
         </div>)}
       </section>)}

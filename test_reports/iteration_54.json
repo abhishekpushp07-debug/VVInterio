@@ -1,0 +1,52 @@
+{
+  "summary": "I tested FM2 curation on the backend and in the UI. New file tests/test_fm2_curation.py has 15 tests and all pass with -n 0. Most features work: library search with warnings (warn, never block); choose → the meeting shows the picture with source 'database' → undo; VV approve/reject (Sales gets 403, Designer is allowed); after approval the meeting shows 'VV visualisation', and a rejected picture is not shown; choosing a VV picture needs an approved one first (404 otherwise); caption shows in the meeting fit and on the TV, and the note is never in the meeting fit or TV state JSON; history and undo work, and undo with nothing to undo gives 409; pin, hide, order, made_for and covers work, with layout undo; tag fix works and an invalid field gives 400; needed list is ranked; kit ZIP has README plus prompt/sketch/greybox per option; bulk drop places files by kit code and lists files without codes; coverage for OWNER-3BHK is 21.5% (28/130); FM1b: archive then undo brings the flat's own plan back, and your-flat returns 404 for a foreign unit. In the UI all fm2 testids work: bar, coverage, needed dialog, kit download (render-kit-OWNER-3BHK.zip), bulk drop result, Made-for selects and cover, choose dialog filters, warnings, tag fix and pick, pin, hide, up/down, edit dialog (caption, note, also-used, history, undo) and Approve. The meeting InDesign 'Fits my rooms' shows the Owner's cover, no prices and no staff notes. The Hub 'Use as 2D plan' toast has Undo, and it brought back d9f3d4ec1a1c. Frozen PDFs SEL-2026-00201-v1..v3 are hash-identical. The 22 manually approved VV pictures are intact. Regression: test_fit1 + test_fm1b_plans + test_fm1_media + test_fm2_curation = 68 tests, all pass with -n 0 after a test-only fix to test_fm1_media.py: 3 TestMostSpecific tests read P102 / C1102 through a family that does not own them, which the new your-flat family check now correctly answers with 404. I found 3 real bugs, listed in action_items. Everything I changed on OWNER-3BHK was undone. Test VV pictures were rejected or undone and then archived.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/fm2/bulk-drop", "issue": "Kit-code regex \\bK([A-Z0-9]{6})\\b (case-insensitive) matches the first 7-letter word starting with K. A file named the way the README suggests, e.g. 'kitchen_K5C1A6E_v1.jpg', is reported as 'unknown kit code KITCHEN' and is not placed. Reproduced live. Fix: use re.finditer and take the first code found in fit_kits, or match the code case-sensitively in upper case.", "priority": "HIGH"},
+      {"endpoint": "PATCH /api/fm2/options/{oid} + POST /undo", "issue": "History is written for every field sent, even when the value did not change. The UI EditDialog always sends both caption and note, so saving only a caption adds 2 entries (note None→None, caption). One 'Undo last change' then undoes the empty note entry and the caption stays. Reproduced: after a caption-only save and one undo, the caption was still TEST_noise. Fix: skip history when old == new, and have the UI send only changed fields.", "priority": "MEDIUM"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/eng0/pic/{pid}.jpg", "issue": "Owner only, so the Designer gets 403. The Designer can approve or reject in the UI, but the review thumbnails are broken images, so they approve without seeing the picture. Serve the thumbnail to editors, e.g. through /api/fit/vv/{pid}.jpg."},
+      {"endpoint": "GET /api/fm2/library", "issue": "The level filter also matches card.levels, but the card shows level_clip, so a 'Luxe' filter lists cards labelled modern or minimal. The q filter runs after the 24-card page cut, so pages can come back short."},
+      {"endpoint": "GET /api/fm2/needed", "issue": "flat_types repeats codes (e.g. '2A, 3D, 2A, 3D, 3D, 3D, 2A'): one entry per layout, with no project name. Dedupe it or add the project."},
+      {"endpoint": "fm2.warnings", "issue": "Grammar: 'Picture shows a upholstered bed' (should be 'an')."},
+      {"endpoint": "POST /api/fm2/bulk-drop", "issue": "Reads MAX_DROP+1 bytes but never checks the size. An oversized file is cut short and reported as 'not a picture' instead of 'too large'."},
+      {"endpoint": "POST /api/fm2/options/{oid}/undo (vv)", "issue": "fm2_reviewed:true stays on the picture after an undo."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "OptionTools review rows", "issue": "When signed in as Designer, the review thumbnails are broken (403 from /api/eng0/pic).", "selector": "[data-testid^=fm2-review-] img", "priority": "MEDIUM"},
+      {"component": "EditDialog", "issue": "Undo after a caption-only save does not revert the caption (see the backend issue).", "selector": "[data-testid=fm2-undo]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "VV verdict", "issue": "After Approve or Reject the review row disappears (judge.manual), so the verdict can only be reversed through Undo in the edit dialog. There is also no UI to choose a VV original (vv_id) as the option's picture, only library pictures.", "affected_selectors": ["fm2-approve-*", "fm2-reject-*"]},
+      {"flow": "Layout curation undo", "issue": "POST /api/fm2/layouts/{lid}/undo has no button in the UI, so pin, hide, order, made-for and cover changes cannot be undone from the page.", "affected_selectors": ["fm2-made-for", "fm2-pin-*", "fm2-hide-*"]},
+      {"flow": "Choose dialog", "issue": "Only the first 24 cards show and there is no 'more' button, even though the backend supports page.", "affected_selectors": ["fm2-choose-grid"]}
+    ],
+    "design_issues": [
+      {"screen": "/studio/fit", "issues": ["Wrong plurals: '1 meetings' (needed list), 'Also used in 1 rooms like this'.", "Made-for selects show style ids (minimal-13) rather than design names.", "Picture cards and the library grid show beige placeholders for several seconds while images load. They do load (24/24 checked)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fm2_curation.py", "/app/backend/tests/test_fm1_media.py", "/app/test_reports/pytest/pytest_fm2.xml"],
+  "action_items": [
+    "Fix bulk-drop kit-code parsing so room-prefixed names like kitchen_KXXXXXX_v1.jpg are placed (finditer + first known code).",
+    "Skip option history entries when the value is unchanged; have EditDialog send only changed fields, so Undo reverts the real change.",
+    "Let Designers see the VV review thumbnails (serve them to editors).",
+    "Optional: add a layout-level Undo button, a way to re-review approved or rejected VV pictures, choosing a VV original from the UI, library paging, a deduped needed flat_types list, and plural and grammar fixes."
+  ],
+  "critical_code_review_comments": [
+    "fm2.CODE_RX matches any K+6 alphanumeric word, so ordinary words collide with kit codes.",
+    "patch_option writes history for unchanged fields.",
+    "library applies q after skip/limit.",
+    "bulk_drop has no explicit size error.",
+    "The fm2 library level filter ($or on level/levels/level_clip.v) does not match the level label shown on the card."
+  ],
+  "updated_files": ["/app/backend/tests/test_fm2_curation.py (new)", "/app/backend/tests/test_fm1_media.py (TestMostSpecific reads each unit through its owning family: RAO 5e1f9f58459d for P102, 1741ed7d2279 for C1102)"],
+  "success_rate": {"backend": "90% (all 15 new tests pass; 1 high and 1 medium bug found by extra probes)", "frontend": "90%"},
+  "seed_data_creation": "None kept. TEST flat type TEST_FM2xxxxx and its flat were created, then archived to Recently deleted. Bulk-dropped test VV pictures (c83365464b57, bfa4fcb87de5 and one more from the kitchen probe, which was not placed) were rejected or undone and then set archived:true. All OWNER-3BHK fit_cur and fit_flat changes were undone (hist empty; pins/hidden/order/made_for/covers None). Rao session 866437014b72 chapter/focus restored to 'flat'.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest -n 0 for tests/test_fit1.py, test_fm1b_plans.py, test_fm1_media.py and test_fm2_curation.py (68 tests pass). test_fm2_curation undoes every curation change and archives the VV pictures it drops (direct Mongo, by id). Empty example options: own-bed-small-beds-6, own-master-beds-1, own-kitchen-kitchen-2. Kit codes are 'K'+sha1(oid)[:6].upper() and need a kit.zip download first so they are registered in fit_kits. To check the TV, PATCH /present/{sid} with chapter 'indesign' and focus {fit_mode:'fit', fit_option}, then claim a code and read /public/tv/state.",
+  "rca of the issue": "Bulk-drop: in fm2.py the CODE_RX.search(...) takes the first match. 'kitchen' is K + 6 letters, so it wins over the real code → fit_kits lookup fails → missed. Undo: patch_option loops over every field in model_dump(exclude_none=True). The UI sends note '' → stripped to None → history entry note None→None. Undo pops that entry first."
+}

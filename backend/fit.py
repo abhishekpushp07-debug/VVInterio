@@ -426,6 +426,16 @@ def made_for(rank, theme, n=3):
     return [x for x in (rank or {}).get(theme, [])[:n]]
 
 
+async def made_for_cur(lid, rank, theme):
+    """FM2 REQ-923: the Owner's own 'Made for your flat' picks + cover per design for this flat type; else the fit ranking."""
+    flat = await db.fit_flat.find_one({"layout_id": lid}, {"_id": 0, "made_for": 1, "covers": 1}) or {}
+    picks = (flat.get("made_for") or {}).get(theme)
+    rows = [next((x for x in (rank or {}).get(theme, []) if x["style_id"] == s), {"style_id": s, "style_no": None, "score": None, "misses": []}) for s in picks] if picks else made_for(rank, theme)
+    covers = flat.get("covers") or {}
+    pics = await pictures_of({v for v in covers.values() if v})
+    return [{**x, **({"cover": pics[covers[x["style_id"]]]} if covers.get(x["style_id"]) in pics else {})} for x in rows]
+
+
 # ---------- views ----------
 def caption(r, c, o):
     gaps = [m["gap"] for m in o.get("mins", []) if m.get("gap") is not None]
@@ -434,37 +444,58 @@ def caption(r, c, o):
     return f"Fits your {ft(r['L'])} × {ft(r['W'])} {r['name'].lower()} · {what}{walk}"
 
 
-async def fit_rooms_view(d, theme=None, staff=True, used=None):
-    """Per room → category → 10 options with fit caption, picture (database first, VV visualisation second) or the to-scale sketch."""
+async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, meeting=False):
+    """Per room → category → 10 options with fit caption, picture (FM2 designer choice first, then database, then VV visualisation) or the to-scale sketch."""
     used = set() if used is None else used
     cards = await all_cards()
+    flat = await db.fit_flat.find_one({"layout_id": layout_id or d.get("layout_id")}, {"_id": 0}) or {}
+    pins, hidden, order = flat.get("pins") or [], set(flat.get("hidden") or []), flat.get("order") or {}
     out = []
     for r in d["rooms"]:
         cells = await group_cells(r["group_id"])
         fill = await group_fill(r["group_id"], cards)
         oids = [o["id"] for c in cells for o in c["options"]]
         vv = await vv_for(oids)
-        pics = await pictures_of({f["picture_id"] for f in fill.values()})
+        cur = {x["oid"]: x async for x in db.fit_cur.find({"oid": {"$in": oids}}, {"_id": 0, "hist": 0})}
+        chosen = {x["pic"]["id"] for x in cur.values() if (x.get("pic") or {}).get("kind") == "picture"}
+        pics = await pictures_of({f["picture_id"] for f in fill.values()} | chosen)
         cats = []
         for c in cells:
             opts = []
             for o in c["options"]:
                 f = fill.get(o["id"])
                 pic, src = None, None
-                if f and f["picture_id"] in pics and f["picture_id"] not in used:
+                cu = cur.get(o["id"]) or {}
+                ch = cu.get("pic") or {}
+                okvv = [p for p in vv.get(o["id"], []) if (p.get("judge") or {}).get("pass")]
+                if ch.get("kind") == "picture" and ch["id"] in pics:
+                    pic, src = pics[ch["id"]], "database"
+                    used.add(ch["id"])
+                elif ch.get("kind") == "vv" and any(p["id"] == ch["id"] for p in okvv):
+                    pic, src = vv_pic(next(p for p in okvv if p["id"] == ch["id"])), VV_LABEL
+                elif f and f["picture_id"] in pics and f["picture_id"] not in used and f["picture_id"] not in chosen:
                     pic, src = pics[f["picture_id"]], "database"
                     used.add(f["picture_id"])
                 else:
                     ok = [p for p in vv.get(o["id"], []) if (p.get("judge") or {}).get("pass")]
                     if ok:
                         pic, src = vv_pic(ok[0]), VV_LABEL
-                row = {"id": o["id"], "n": o["n"], "level": o["level"], "level_label": F.LEVEL_LABEL[o["level"]], "type": base_type(o), "caption": caption(r, c, o),
+                row = {"id": o["id"], "n": o["n"], "level": o["level"], "level_label": F.LEVEL_LABEL[o["level"]], "type": base_type(o), "caption": cu.get("caption") or caption(r, c, o),
                        "picture": pic, "source": src, "sketch": f"/api/fit/sketch/{o['id']}.png"}
-                if staff:
-                    row.update(spec=o["spec"], reason=f and f.get("reason") if src == "database" else None)
+                if staff and not meeting:  # staff notes and curation flags never reach the meeting, the family view or the TV
+                    row.update(spec=o["spec"], reason=f and f.get("reason") if src == "database" and not ch else None, note=cu.get("note"), chosen=bool(ch),
+                               pinned=o["id"] in pins, hidden=o["id"] in hidden, auto_caption=caption(r, c, o))
+                elif staff:
+                    row.update(spec=o["spec"], reason=f and f.get("reason") if src == "database" and not ch else None)
+                if o["id"] in hidden and (meeting or not staff):
+                    continue
                 opts.append(row)
             if theme:
                 opts.sort(key=lambda x: (x["level"] != theme, x["n"]))
+            key = f"{r['group_id']}:{c['category']}"
+            if key in order or pins:
+                pos = {oid: i for i, oid in enumerate(order.get(key, []))}
+                opts.sort(key=lambda x: (x["id"] not in pins, pos.get(x["id"], 10_000)))
             cats.append({"category": c["category"], "options": opts})
         out.append({"room_id": r["room_id"], "name": r["name"], "kind": r["kind"], "size": f"{ft(r['L'])} × {ft(r['W'])}", "assumed": r["assumed"], "group_id": r["group_id"], "categories": cats})
     return out
@@ -522,7 +553,7 @@ async def layout_page(lid: str, user=Depends(editor)):
     if not lay:
         raise AppError(404, "No such flat type")
     d = await fit_of(lid)
-    rooms = await fit_rooms_view(d)
+    rooms = await fit_rooms_view(d, layout_id=lid)
     from eng0 import kit_prompt
     for r in rooms:
         cells = await group_cells(r["group_id"])
@@ -586,7 +617,7 @@ async def family_fit(fid, unit_id, theme, staff=True):
     if not d or not d.get("has_sizes"):
         return {"has_sizes": False, "mode": "all", **({"hint": "Add room sizes to see what fits"} if staff else {})}
     d = {**d, "rooms": [r for r in d["rooms"] if in_scope is None or r["room_id"] in in_scope]}
-    return {"has_sizes": True, "mode": "fit", "made_for_flat": made_for(d.get("ranking"), theme), "rooms": await fit_rooms_view(d, theme, staff),
+    return {"has_sizes": True, "mode": "fit", "made_for_flat": await made_for_cur(c["lay"]["id"], d.get("ranking"), theme), "rooms": await fit_rooms_view(d, theme, staff, meeting=True),
             "theme": theme, "flat_type": {"name": c["lay"]["name"]}}
 
 
