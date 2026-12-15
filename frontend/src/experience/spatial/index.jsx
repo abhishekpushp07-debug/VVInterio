@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { mediaReachable } from '../paths';
+import { mediaReachable, mediaOn } from '../paths';
 import {
   ChevronDown,
   Compass,
@@ -118,6 +118,7 @@ export default function Spatial({
     const abort = new AbortController(),
       signal = abort.signal;
     let scene, controls, hintTimer;
+    if (!mediaOn()) { setStatus('error'); return () => abort.abort(); }
     setStatus('loading');
     setHint(true);
     setPlayback('idle');

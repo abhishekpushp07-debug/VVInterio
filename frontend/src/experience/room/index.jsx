@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import {controller, poseFromLink} from "./camera";
 import {doorways} from "./marine";
-import {base, thumb, mediaReachable} from "../paths";
+import {base, thumb, mediaReachable, mediaOn} from "../paths";
 import "./room.css";
 
 const pad = num => String(num).padStart(2,"0");
@@ -54,8 +54,8 @@ function Details({detail,change,room,index,media}) {
   const url=media((isStorage?"s":"c")+index+".jpg");
   return (
     <div className="vx-pn-feature">
-      {missing===url ?
-        <p role="status">This view is being prepared — please check back soon. <button type="button" onClick={()=>setMissing("")}>Retry</button></p> :
+      {(!url || missing===url) ?
+        <p role="status">This view is being prepared. Please check back soon. {url && <button type="button" onClick={()=>setMissing("")}>Retry</button>}</p> :
         <img key={url} alt={room.name+" · "+label} src={url} onError={()=>setMissing(url)} />}
       <div className="vx-pn-caption">
         <div>
@@ -129,6 +129,7 @@ function Viewer({rooms,index,media,shareRef}) {
 
   useEffect(()=>{
     if (!camera.current) return;
+    if (!src) { setPhase("failed"); return undefined; }
     setPhase("loading");
     camera.current.show(src,()=>setPhase("ready"));
     let live=true;
@@ -175,7 +176,7 @@ function Viewer({rooms,index,media,shareRef}) {
         <div className="vx-pn-view" ref={view} role="group" tabIndex={0}
           aria-label={room.name+" panorama. Drag or use the arrow keys to look around. Pinch or use the plus and minus keys to zoom."}
           onPointerDown={()=>setHint(false)} onKeyDown={()=>setHint(false)}>
-          <img alt="" onError={e=>{e.currentTarget.style.visibility="hidden";}} src={phase==="failed" ? media("poster"+index+".jpg") : poster}
+          <img alt="" onError={e=>{e.currentTarget.style.visibility="hidden";}} src={phase==="failed" && mediaOn() ? media("poster"+index+".jpg") : poster}
             draggable="false" className="vx-pn-poster"/>
           <div ref={panel} className="vx-pn-surface" style={{opacity:phase==="failed" ? 0 : 1}}/>
           {pins.map(({destination:r})=>(
@@ -199,8 +200,8 @@ function Viewer({rooms,index,media,shareRef}) {
 
         {phase==="failed" ? (
           <div className="vx-pn-pill vx-pn-error" role="status">
-            <span>This view is being prepared — please check back soon.</span>
-            <button type="button" onClick={()=>retry(n=>n+1)}><RotateCcw/>Retry</button>
+            <span>This view is being prepared. Please check back soon.</span>
+            {mediaOn() && <button type="button" onClick={()=>retry(n=>n+1)}><RotateCcw/>Retry</button>}
           </div>
         ) : (
           <>

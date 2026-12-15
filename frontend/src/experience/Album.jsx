@@ -1,13 +1,14 @@
 import React,{useRef,useState,useEffect} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Scan, ChevronLeft, ChevronRight, Grid2X2, Download, ZoomIn, ZoomOut } from 'lucide-react';
-import {base,thumb} from './paths';
+import {base,thumb,mediaOn} from './paths';
 import './extras.css';
 
 function Concept({r,media,full=false}){
   const [failed,setFailed]=useState(false);
-  if(failed)return <div className="vx-alt">This view is being prepared — please check back soon. <button onClick={()=>setFailed(false)}>Retry</button></div>;
-  return <img loading={full?'eager':'lazy'} src={media('gallery'+r.index+'.jpg')} alt={r.description} onError={()=>setFailed(true)}/>;
+  const src=media('gallery'+r.index+'.jpg');
+  if(failed||!src)return <div className="vx-alt" role="status">This view is being prepared. Please check back soon. {src&&<button onClick={()=>setFailed(false)}>Retry</button>}</div>;
+  return <img loading={full?'eager':'lazy'} src={src} alt={r.description} onError={()=>setFailed(true)}/>;
 }
 
 export default function Album({media,rooms,selected}){
@@ -60,7 +61,7 @@ export default function Album({media,rooms,selected}){
       <div aria-live="polite"><h1>{r.name}</h1><span className="vx-kicker">{r.palette}</span>
       <p className="vx-small">{r.description}</p></div>
       <div className="vx-buttons"><Link to={base+'/rooms/'+r.slug} className="vx-solid"><Scan size={17}/>Enter 360°</Link>
-      <a className="vx-round" href={media('gallery'+idx+'.jpg')} download={'Marine-'+r.slug+'.jpg'} aria-label="Download room image"><Download size={18}/></a></div>
+      {mediaOn()?<a className="vx-round" href={media('gallery'+idx+'.jpg')} download={'Marine-'+r.slug+'.jpg'} aria-label="Download room image"><Download size={18}/></a>:<span className="vx-round" aria-disabled="true" title="This view is being prepared. Please check back soon." aria-label="Download available soon"><Download size={18}/></span>}</div>
       <div className="vx-filmstrip">{rooms.map(o=><Link replace to={path+'/'+o.slug} key={o.slug} aria-current={o===r?'page':undefined}><img src={thumb(o.index)} alt={o.name}/></Link>)}</div>
       <span className="vx-caption">Concept image · See 360° for the modelled layout.</span>
     </div>

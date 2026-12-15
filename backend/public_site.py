@@ -1,6 +1,7 @@
 """Cycle 10b — Public website & society showcase (REQ-529–547 except 545).
 Whitelisted public API under /api/public (no family data, no drafts, no supplier/internal fields, no private image URLs),
 Owner content/settings under /api/site."""
+import os
 import re
 import time
 import uuid
@@ -109,6 +110,19 @@ async def settings():
     s = await db.site_content.find_one({"id": "settings"}, {"_id": 0}) or {}
     mode = s.get("experience_mode") if s.get("experience_mode") in EXP_MODES else "off"  # EXP1: Experience Centre default Off
     return {"public_prices": bool(s.get("public_prices")), "experience_mode": mode, "experience_media_base": s.get("experience_media_base") or ""}
+
+
+def exp_scope(req: Request) -> str:
+    # EXP2: stored Experience settings are PREVIEW-scoped; any other host (live) is always Off with no media base
+    sfx = (os.environ.get("EXPERIENCE_PREVIEW_HOST_SUFFIX") or "").strip().lower()
+    host = (req.headers.get("x-forwarded-host") or req.headers.get("host") or "").split(",")[0].strip().lower().split(":")[0]
+    return "preview" if sfx and host.endswith(sfx) else "live"
+
+
+def exp_public(st: dict, scope: str) -> dict:
+    if scope != "preview" or st["experience_mode"] == "off":
+        return {"mode": "off", "media_base": "", "scope": scope}
+    return {"mode": st["experience_mode"], "media_base": st["experience_media_base"], "scope": scope}
 
 
 async def content():
@@ -237,7 +251,7 @@ async def public_branches():
 
 
 @router.get("/public/site", summary="Public: brand, content blocks (en / hi), hero imagery, inspiration, films, testimonials, societies")
-async def site(lang: str = "en"):
+async def site(req: Request, lang: str = "en"):
     lang = "hi" if lang == "hi" else "en"
     from brand import brand
     b = await brand()
@@ -254,7 +268,7 @@ async def site(lang: str = "en"):
     socs = [{"slug": slug(s["name"]), "name": s["name"], "city": s.get("city")} for s in await shown_sites()]
     st = await settings()
     phone = re.sub(r"\D", "", b.get("phone") or "")
-    return {"experience": {"mode": st["experience_mode"], "media_base": st["experience_media_base"] if st["experience_mode"] != "off" else ""},
+    return {"experience": exp_public(st, exp_scope(req)),
             "brand": {"name": b.get("studio_name"), "tagline": b.get("tagline"), "logo": "/api/public/brand/logo/light", "phone": b.get("phone") or None,
                       "whatsapp": f"https://wa.me/{phone if len(phone) > 10 else '91' + phone}" if len(phone) >= 10 else None},
             "content": {**c, "branches": await public_branches() or c.get("branches", []), "testimonials": await owner_testimonials() or c.get("testimonials", [])}, "hero": [i["image"] for i in insp[:4]], "inspiration": insp, "films": films, "societies": socs, "public_prices": (await settings())["public_prices"]}
@@ -494,7 +508,7 @@ async def put_content(b: ContentIn, user=Depends(owner)):
 class SettingsIn(BaseModel):
     public_prices: Optional[bool] = None
     experience_mode: Optional[str] = Field(None, description="EXP1 Experience Centre: off | marine | all (default off)")
-    experience_media_base: Optional[str] = Field(None, max_length=300, description="EXP1: external media base URL (https://… or /path); files are <base>/<file>")
+    experience_media_base: Optional[str] = Field(None, max_length=300, description="EXP2: HTTPS media library root (no query, fragment or credentials); files are <base>/marine/<file>")
 
 
 @router.patch("/site/settings", summary="Owner: public prices on / off (default off)")
@@ -504,8 +518,8 @@ async def put_settings(b: SettingsIn, user=Depends(owner)):
         raise AppError(400, "Choose Off, Marine or All", fields=["experience_mode"])
     if "experience_media_base" in upd:
         mb = upd["experience_media_base"].strip().rstrip("/")
-        if mb and ("//" in mb.replace("https://", "", 1) or not re.fullmatch(r"(https://[A-Za-z0-9.-]+(:\d+)?)?(/[A-Za-z0-9._~%-][A-Za-z0-9._~%/-]*)?", mb)):
-            raise AppError(400, "Enter an https:// address (or a /path on this site) without spaces", fields=["experience_media_base"])
+        if mb and not re.fullmatch(r"https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(:\d{1,5})?(/[A-Za-z0-9._~%-]+)*", mb):
+            raise AppError(400, "Enter an https:// library address without query, # or login details", fields=["experience_media_base"])
         upd["experience_media_base"] = mb
     await db.site_content.update_one({"id": "settings"}, {"$set": {"id": "settings", **upd, "updated_by": user["name"], "updated_at": now_iso()}}, upsert=True)
     return await settings()
@@ -548,8 +562,6 @@ async def sitemap(req: Request):
     async for b in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0, "name": 1, "images": 1}):
         if any(i.get("slot") == "hero" and i.get("asset_id") in ok for i in b.get("images", [])):
             urls.append(f"/inspiration/{slug(b['name'])}")
-    if (await settings())["experience_mode"] != "off":  # EXP1: only enabled pages
-        urls += ["/experience", "/experience/marine"]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
           "".join(f"  <url><loc>{escape(o + u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     return Response(content=xml, media_type="application/xml")

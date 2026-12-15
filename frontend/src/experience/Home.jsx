@@ -31,7 +31,7 @@ function Hero({rooms,media,shareRef}){
   return <section id="vx-intro" className="vx-hero" aria-label="Marine interiors"
      onTouchStart={e=>{touch.current=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null}}
      onTouchEnd={swipe}>
-    <img className="vx-hero-img" src={failed?thumb(index):media('gallery'+index+'.jpg')}
+    <img className="vx-hero-img" src={failed||!media('gallery'+index+'.jpg')?thumb(index):media('gallery'+index+'.jpg')}
        alt={photo.description} fetchPriority="high" onError={()=>setFailed(true)} />
     <div className="vx-hero-text">
       <span className="vx-overline">Residence &nbsp; 01</span>

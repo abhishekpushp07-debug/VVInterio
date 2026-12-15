@@ -146,6 +146,7 @@ export default function Plan({ edit, rooms, media, onEnter }) {
       </Suspense>
     );
 
+  const pdf = media(linked ? "Marine_360_Plan.pdf" : "Marine_Plan.pdf");
   const img = furnished ? media("plan.jpg") : "/experience/plan/" + (measured ? "plan.svg" : "clean.svg");
   return (
     <div className="vx-pl-page" data-mode="view">
@@ -174,7 +175,9 @@ export default function Plan({ edit, rooms, media, onEnter }) {
         </div>
         <a
           className="vx-pl-pdf"
-          href={media(linked ? "Marine_360_Plan.pdf" : "Marine_Plan.pdf")}
+          href={pdf || undefined}
+          aria-disabled={pdf ? undefined : "true"}
+          onClick={e => { if (!pdf) e.preventDefault(); }}
           target="_blank"
           rel="noopener noreferrer"
           title={linked ? "Measured PDF with room links" : "Measured PDF without room links"}

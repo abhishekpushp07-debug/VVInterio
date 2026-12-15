@@ -5,7 +5,7 @@ import {
   LoaderCircle, PanelsTopLeft, Play, RotateCcw, Volume2, VolumeX
 } from "lucide-react";
 import { at, captionsFor, edit, parts, queryFor, readCue, sceneAt, start } from "./timeline";
-import { base, thumb, mediaReachable } from "../paths";
+import { base, thumb, mediaReachable, mediaOn } from "../paths";
 import "./film.css";
 
 const icons = [Armchair, Box, LampCeiling];
@@ -65,7 +65,7 @@ export default function Film({ rooms, media, shareRef }) {
   const [quality, setQuality] = useState("1080p");
   const [muted, setMuted] = useState(true);
   const [cue, setCue] = useState(requested);
-  const [status, setStatus] = useState("loading");
+  const [status, setStatus] = useState(() => mediaOn() ? "loading" : "failed");
   useEffect(() => {
     let live = true;
     if (status === "loading") mediaReachable().then(ok => { if (!ok && live) setStatus("failed"); });
@@ -189,7 +189,7 @@ export default function Film({ rooms, media, shareRef }) {
           </div>
           <div className="vx-fl-screen">
             <video ref={player} controls playsInline preload="auto" muted={muted}
-              poster={media("poster0.jpg")} src={media(`Marine-${quality}.mp4`)}
+              poster={media("poster0.jpg") || undefined} src={media(`Marine-${quality}.mp4`) || undefined}
               aria-label="Marine walkthrough, three minutes"
               onLoadedMetadata={onMetadata} onLoadedData={onMetadata} onTimeUpdate={sync} onSeeking={sync} onSeeked={sync}
               onVolumeChange={e => setMuted(e.currentTarget.muted || e.currentTarget.volume === 0)}
@@ -200,10 +200,10 @@ export default function Film({ rooms, media, shareRef }) {
             {status === "loading" && <span className="vx-fl-busy" role="status" aria-label="Loading film">
               <LoaderCircle size={23} aria-hidden="true" /></span>}
             {error && <div role="alert" className="vx-fl-error">
-              <span>This view is being prepared — please check back soon.</span>
-              <button type="button" onClick={() => selectSource(quality)}><RotateCcw size={15} aria-hidden="true"/>Retry</button>
+              <span>This view is being prepared. Please check back soon.</span>
+              {mediaOn() && <><button type="button" onClick={() => selectSource(quality)}><RotateCcw size={15} aria-hidden="true"/>Retry</button>
               <button type="button" onClick={() => selectSource(quality === "1080p" ? "720p" : "1080p")}>
-                Try {quality === "1080p" ? "720p" : "1080p"}</button>
+                Try {quality === "1080p" ? "720p" : "1080p"}</button></>}
             </div>}
           </div>
           <div className="vx-fl-summary">

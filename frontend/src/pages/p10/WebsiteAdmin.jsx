@@ -64,12 +64,13 @@ function ExperienceSetting({ settings, onSaved }) {
   const mode = settings.experience_mode || "off";
   return <section className="glass space-y-3 rounded-2xl p-4" data-testid="web-experience">
     <h2 className="font-serif text-xl">Experience Centre</h2>
+    <p className="text-sm text-ink/70" data-testid="web-exp-scope">Preview only. The live site always stays Off until the owner approves a release.</p>
     <div className="flex flex-wrap gap-2">{[["off", "Off"], ["marine", "Marine"], ["all", "All"]].map(([v, l]) => <button key={v} type="button" onClick={() => save({ experience_mode: v }, `Experience Centre: ${l}`)} aria-pressed={mode === v}
       className={`min-h-[44px] rounded-full px-5 text-sm font-semibold ${mode === v ? "bg-[#1C6E9E] text-white" : "bg-white/70 text-ink"}`} data-testid={`web-exp-${v}`}>{l}</button>)}</div>
     <p className="text-xs text-ink/60">Off hides every /experience page, its menu link and its sitemap entries.</p>
-    <div className="flex flex-wrap items-end gap-2"><label className="block min-w-[280px] flex-1 text-sm font-semibold text-ink/70">Media address (where the Experience Centre files are hosted)
-      <input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://media.example.com/experience/marine" className="mt-1 block h-12 w-full rounded-2xl border border-white/70 bg-white/70 px-3 text-sm" data-testid="web-exp-media-base" /></label>
+    <div className="flex flex-wrap items-end gap-2"><label className="block min-w-[280px] flex-1 text-sm font-semibold text-ink/70">Media library address (HTTPS root; files open from …/marine/&lt;file&gt;)
+      <input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://media.example.com/v1" className="mt-1 block h-12 w-full rounded-2xl border border-white/70 bg-white/70 px-3 text-sm" data-testid="web-exp-media-base" /></label>
       <button type="button" onClick={() => save({ experience_media_base: base.trim() }, "Media address saved")} className="min-h-[44px] rounded-full bg-white/80 px-5 text-sm font-semibold" data-testid="web-exp-media-save">Save address</button></div>
-    {!settings.experience_media_base && mode !== "off" && <p className="text-sm text-amber-900" data-testid="web-exp-no-media">No media address yet — visitors see "This view is being prepared".</p>}
+    {!settings.experience_media_base && mode !== "off" && <p className="text-sm text-amber-900" data-testid="web-exp-no-media">No media address yet. The overview, rooms, drawings and planner work; media views say "This view is being prepared".</p>}
   </section>;
 }

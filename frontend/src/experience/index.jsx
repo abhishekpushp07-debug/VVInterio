@@ -176,7 +176,7 @@ function Page({mode}){
   </div>;
 }
 
-export function ExperienceRoutes({availability="marine",unavailable=null}){
+export function ExperienceRoutes({availability="off",unavailable=null}){
   if(!['marine','all'].includes(availability)) return unavailable;
   return <Routes>
     <Route index element={<Page mode="overview"/>}/>

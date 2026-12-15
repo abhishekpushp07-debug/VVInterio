@@ -55,3 +55,5 @@
 .vx-root .vx-doc>svg{display:none}
 .vx-root .vx-doc .vx-round{flex-shrink:0}
 }
+
+.vx-root [aria-disabled="true"] { opacity: .45; cursor: not-allowed; }

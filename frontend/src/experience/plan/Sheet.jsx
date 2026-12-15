@@ -171,9 +171,9 @@ export default function Sheet({ label, source, tools, children, controls, keyboa
           />
           {typeof children === "function" ? children(unit) : children}
         </svg>
-        {broken === source && (
+        {(!source || broken === source) && (
           <div className="vx-pl-failure" role="alert">
-            This view is being prepared — please check back soon.
+            This view is being prepared. Please check back soon.
           </div>
         )}
       </div>
