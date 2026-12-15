@@ -46,6 +46,7 @@ import FlatForm from "./pages/sim/FlatForm";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
 import FlatPlans from "./pages/cus/FlatPlans";
 import MoneySettings from "./pages/cus/MoneySettings";
+import Collections from "./pages/cus/Collections";
 import FitSpend from "./pages/fm2b/Spend";
 import { Families, FamilyProfile } from "./pages/p5/Families";
 import Pricing from "./pages/p5/Pricing";
@@ -165,6 +166,7 @@ export default function StaffRoutes() {
         <Route path="indesign" element={<InDesign />} />
         <Route path="families" element={<Families />} />
         <Route path="families/:id" element={<FamilyProfile />} />
+        <Route path="collections" element={<Collections />} />
         <Route path="families/:id/pricing" element={<Pricing />} />
         <Route path="films" element={<Films />} />
         <Route path="films-walkthroughs" element={<MediaHub />} />

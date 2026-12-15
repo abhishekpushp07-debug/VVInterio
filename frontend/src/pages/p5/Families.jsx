@@ -151,6 +151,8 @@ export function FamilyProfile() {
   const loadHomes = useCallback(() => api.get(`/cus/families/${id}/homes`).then((r) => setHomes(r.data.homes)).catch(() => {}), [id]);
   const reload = useCallback(() => { load(); loadHomes(); }, [load, loadHomes]);
   useEffect(() => { reload(); }, [reload]);
+  const ready = !!f;
+  useEffect(() => { if (ready && window.location.hash === "#payments") setTimeout(() => document.getElementById("sec-payments")?.scrollIntoView({ behavior: "smooth", block: "start" }), 400); }, [ready]);
   const save = async (body, msg = "Saved") => { try { setF((await api.patch(`/families/${id}`, body)).data); toast.success(msg); } catch (e) { toast.error(errMsg(e)); } };
   const room = async (unit_id, room_id, body, undo) => { try { setF((await api.patch(`/families/${id}/rooms`, { unit_id, room_id, ...body })).data); loadHomes(); toast.success("Room updated", undo && { action: { label: "Undo", onClick: () => room(unit_id, room_id, undo) } }); } catch (e) { toast.error(errMsg(e)); } };
   const linkHome = async (u) => {

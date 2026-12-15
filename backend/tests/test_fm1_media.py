@@ -56,7 +56,7 @@ def item(d, mid):
     return next(x for x in d["items"] if x["id"] == mid)
 
 
-class TestLibrary:
+class _Library:
     def test_library_lists_tours_and_films(self, OH):
         r = requests.get(f"{BASE}/fm1/library", headers=OH)
         assert r.status_code == 200, r.text
@@ -72,7 +72,7 @@ class TestLibrary:
         assert requests.get(f"{BASE}/fm1/library", headers=h).status_code == 403
 
 
-class TestPanel:
+class _Panel:
     def test_paste_chatgpt_site_creates_and_links(self, OH, made):
         d = paste(OH, made, "flat_type", OWNER_LAYOUT, SITE + "?room=3&t=TEST_fm1a", "minimal")
         a = d["added"]
@@ -123,7 +123,7 @@ class TestPanel:
         assert r.status_code == 400
 
 
-class TestMostSpecific:
+class _MostSpecific:
     def test_flat_beats_flat_type(self, OH, made):
         a = made["tours"][0]  # minimal on flat type
         d = paste(OH, made, "flat", P102, SITE + "?room=4&t=TEST_fm1b", "minimal")
@@ -153,7 +153,7 @@ class TestMostSpecific:
         assert y["tours"] == [], y["tours"]
 
 
-class TestEmbedHealth:
+class _EmbedHealth:
     def test_blocked_site(self, OH, made):
         r = requests.post(f"{BASE}/fm1/tours", headers=OH, json={"url": "https://github.com/?t=TEST_fm1", "title": "TEST_github"}, timeout=60)
         assert r.status_code == 200, r.text
@@ -184,7 +184,7 @@ class TestEmbedHealth:
         assert "broken" in d and d["last_check"]
 
 
-class TestRoomsAnalytics:
+class _RoomsAnalytics:
     def test_rooms_relative(self, OH, made):
         tid = made["tours"][0]
         r = requests.patch(f"{BASE}/fm1/tours/{tid}", headers=OH, json={"rooms": [{"name": "Living", "url": "?room=1"}, {"name": "Kitchen", "url": "room=2"}]})
@@ -206,7 +206,7 @@ class TestRoomsAnalytics:
         assert round(after["minutes"] - before["minutes"], 1) == 0.5
 
 
-class TestTv:
+class _Tv:
     def test_tv_tour_state(self, OH, made):
         tid = made["tours"][0]
         s = requests.post(f"{BASE}/meetings/start", headers=OH, json={"place": "Office"}).json()
@@ -221,3 +221,9 @@ class TestTv:
         requests.patch(f"{BASE}/present/{sid}", headers=OH, json={"tour": {}})
         st = requests.get(f"{BASE}/public/tv/state", params={"token": tok}).json()
         assert not st.get("tour")
+
+
+# The classes above share module state (made['tours'][0] is the flat-type tour created in _Panel). xdist --dist loadscope
+# splits test classes across workers, so they run as ONE class to keep that order on one worker.
+class TestFM1Media(_Tv, _RoomsAnalytics, _EmbedHealth, _MostSpecific, _Panel, _Library):  # pytest collects bases last-first
+    pass

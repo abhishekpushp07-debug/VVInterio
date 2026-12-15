@@ -18,6 +18,7 @@ export const GROUPS = [
     { to: "/families", label: "Families", icon: HeartHandshake, id: "families", roles: FAM },
     { to: "/projects", label: "Family selections", icon: FolderKanban, id: "projects", sub: true },
     { to: "/families?present=1", label: "Present", icon: MonitorPlay, id: "present", roles: FAM, sub: true },
+    { to: "/collections", label: "Collections", icon: Wallet, id: "collections", roles: ["Owner", "Consultant"], sub: true },
     { to: "/estimates", label: "Estimates", icon: FileText, id: "estimates", roles: ["Owner", "Consultant", "Front desk", "Estimator"] },
     { to: "/calculator", label: "Price calculator", icon: Calculator, id: "calculator" },
     { to: "/enquiries", label: "Enquiries (classic)", icon: PhoneCall, id: "enquiries", roles: DESK },
