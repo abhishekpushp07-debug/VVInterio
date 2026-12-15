@@ -1,8 +1,8 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {Play, Film, FileText, Download, BookOpen} from 'lucide-react';
 import files from './downloads.json';
-import {base} from './paths';
+import {base, mediaReachable} from './paths';
 import './extras.css';
 
 function size(n){return n>1000000?(n/1000000).toFixed(1)+' MB':Math.ceil(n/1000)+' KB'}
@@ -10,8 +10,18 @@ export default function Downloads({media}){
   const pick=new URLSearchParams(useLocation().search).get('file');
   const chosen=files.find(f=>f.file===pick);
   const list=chosen?[chosen,...files.filter(f=>f!==chosen)]:files;
-  return <div className="vx-scroll vx-extras">
+  const [ok,setOk]=useState();
+  const [note,setNote]=useState(false);
+  useEffect(()=>{let live=true; mediaReachable().then(v=>live&&setOk(v)); return ()=>{live=false};},[]);
+  const guard=e=>{
+    const a=e.target.closest('a[download],a[target="_blank"]');
+    if(!a||ok)return;
+    e.preventDefault();
+    mediaReachable().then(v=>{setOk(v); if(v) window.open(a.href,'_blank','noopener'); else setNote(true);});
+  };
+  return <div className="vx-scroll vx-extras" onClickCapture={guard}>
     <span className="vx-kicker">VV Interio &nbsp; / &nbsp; Marine</span><h1>Downloads</h1>
+    {note&&<p role="status" className="vx-caption" data-testid="experience-download-notice">This view is being prepared — please check back soon.</p>}
     <div className="vx-download-layout">
       <section className="vx-document-list">
         <h2>Plans & guides</h2>

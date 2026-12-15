@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import {controller, poseFromLink} from "./camera";
 import {doorways} from "./marine";
-import {base, thumb} from "../paths";
+import {base, thumb, mediaReachable} from "../paths";
 import "./room.css";
 
 const pad = num => String(num).padStart(2,"0");
@@ -131,6 +131,9 @@ function Viewer({rooms,index,media,shareRef}) {
     if (!camera.current) return;
     setPhase("loading");
     camera.current.show(src,()=>setPhase("ready"));
+    let live=true;
+    mediaReachable().then(ok=>{ if(!ok&&live) setPhase("failed"); });
+    return ()=>{ live=false; };
   },[src,version,homes,pins,shareRef]);
 
   useEffect(()=>{

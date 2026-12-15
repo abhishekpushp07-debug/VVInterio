@@ -5,7 +5,7 @@ import {
   LoaderCircle, PanelsTopLeft, Play, RotateCcw, Volume2, VolumeX
 } from "lucide-react";
 import { at, captionsFor, edit, parts, queryFor, readCue, sceneAt, start } from "./timeline";
-import { base, thumb } from "../paths";
+import { base, thumb, mediaReachable } from "../paths";
 import "./film.css";
 
 const icons = [Armchair, Box, LampCeiling];
@@ -66,6 +66,11 @@ export default function Film({ rooms, media, shareRef }) {
   const [muted, setMuted] = useState(true);
   const [cue, setCue] = useState(requested);
   const [status, setStatus] = useState("loading");
+  useEffect(() => {
+    let live = true;
+    if (status === "loading") mediaReachable().then(ok => { if (!ok && live) setStatus("failed"); });
+    return () => { live = false; };
+  }, [status]);
   const track = useMemo(() => captionsFor(rooms), [rooms]);
   const chapter = Math.floor((cue + 10) / 20);
   const current = chapter > 0 && chapter < 9;

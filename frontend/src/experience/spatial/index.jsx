@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { mediaReachable } from '../paths';
 import {
   ChevronDown,
   Compass,
@@ -137,6 +138,7 @@ export default function Spatial({
         else setSoftware(true);
       }
     };
+    mediaReachable().then(ok => { if (!ok && !signal.aborted) fault(); });
     const interact = () => {
       setHint(false);
       setHelp(false);
