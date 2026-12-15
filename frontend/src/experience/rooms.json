@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Living room",
+    "short": "Living",
+    "dims": "12′0″ × 11′6″",
+    "area": "131.00",
+    "detail": "Entry 3′10″ · Corner pier",
+    "xy": [
+      913,
+      602,
+      48
+    ],
+    "pos": [
+      757.595,
+      515.824,
+      1.403
+    ],
+    "yaw": 1.0325655389826316,
+    "lat": -0.089802696273156,
+    "palette": "Sage & oak",
+    "description": "A curved ivory sofa faces a pale oak media wall, with a low travertine table and a moss green stool softening the seating group.",
+    "notes": [
+      "A recessed perimeter cove surrounds an asymmetric cluster of three ivory pendant shades over the coffee table.",
+      "Four reeded sage drawers float beneath the screen, with a separate three-door shoe cabinet and a mirror along the entry wall."
+    ],
+    "slug": "living",
+    "index": 0
+  },
+  {
+    "name": "Dining area",
+    "short": "Dining",
+    "dims": "8′7″ × 9′4″",
+    "area": "74.81",
+    "detail": "Window 3′10″ · Kitchen opening 3′3″",
+    "xy": [
+      682,
+      370,
+      46
+    ],
+    "pos": [
+      810.458,
+      556.928,
+      1.309
+    ],
+    "yaw": -2.084219354189616,
+    "lat": -0.06888634317788996,
+    "palette": "Clay & cane",
+    "description": "Four cane chairs gather around an ivory oval table below the window, beside a clay-toned crockery niche.",
+    "notes": [
+      "An opal light hangs over the table from a shallow ceiling tray, with four downlights near the perimeter.",
+      "A pair of oak doors and three recessed shelves keep everyday tableware within reach of the kitchen."
+    ],
+    "slug": "dining",
+    "index": 1
+  },
+  {
+    "name": "Kitchen",
+    "short": "Kitchen",
+    "dims": "8′0″ × 6′0″",
+    "area": "45.53",
+    "detail": "Window 2′2″ · Corner pier",
+    "xy": [
+      970,
+      345,
+      44
+    ],
+    "pos": [
+      861.685,
+      454.986,
+      1.422
+    ],
+    "yaw": -0.45174613388180673,
+    "lat": -0.034786111608632375,
+    "palette": "Apricot & stone",
+    "description": "Soft apricot cabinets wrap around an ivory marble counter, with a window above the sink and a flush hob on the return.",
+    "notes": [
+      "A warm ceiling recess follows the corner column, with six inset spots over the work area.",
+      "A panelled fridge, deep drawers and tall cupboards leave two lit oak displays for cups and pantry jars."
+    ],
+    "slug": "kitchen",
+    "index": 2
+  },
+  {
+    "name": "Guest bedroom",
+    "short": "Guest",
+    "dims": "10′2″ × 10′5″",
+    "area": "106.02",
+    "detail": "Bedroom 2 · Study and balcony access",
+    "xy": [
+      391,
+      250,
+      48
+    ],
+    "pos": [
+      311.174,
+      436.274,
+      1.363
+    ],
+    "yaw": -0.730496494846009,
+    "lat": -0.08198442794202644,
+    "palette": "Chalk & graphite",
+    "description": "A whitewashed brick wall softens the charcoal writing nook, with powder-grey layers on the double bed and a glazed opening to the balcony.",
+    "notes": [
+      "A fine gypsum recess traces the room, framing a short charcoal track and a ribbed bedside lantern.",
+      "Twin wardrobe sliders conceal hanging space and shelves, with overhead cupboards, two desk drawers and a floating bedside drawer."
+    ],
+    "slug": "guest",
+    "index": 3
+  },
+  {
+    "name": "Balcony",
+    "short": "Balcony",
+    "dims": "3′3″ × 10′5″",
+    "area": "33.91",
+    "detail": "Opens from the guest bedroom",
+    "xy": [
+      176,
+      288,
+      40
+    ],
+    "pos": [
+      148.802,
+      185.661,
+      1.322
+    ],
+    "yaw": 1.265618840510872,
+    "lat": -0.11872558733966533,
+    "palette": "Teak & leaves",
+    "description": "A slim olive bench sits against warm timber slats with a stone café table, small pots and an opal reading light.",
+    "notes": [
+      "An oak toned aluminium soffit follows the long axis with two spots and a slim concealed line of light.",
+      "Lift the removable seat cushion to reach a lined, vented deck box sized for garden tools and loose seat pads."
+    ],
+    "slug": "balcony",
+    "index": 4
+  },
+  {
+    "name": "Master bedroom",
+    "short": "Master",
+    "dims": "10′1″ × 12′5″",
+    "area": "136.38",
+    "detail": "Plus entry recess · Ensuite access",
+    "xy": [
+      285,
+      608,
+      48
+    ],
+    "pos": [
+      388.168,
+      780.548,
+      1.307
+    ],
+    "yaw": -2.100926083615779,
+    "lat": -0.07288023193548794,
+    "palette": "Jute & linen",
+    "description": "A wide sepia landscape sits above the ivory upholstered bed. Jute, pale oak and two stoneware lamps bring warmth to the room.",
+    "notes": [
+      "An inset gypsum tray frames the flax drum light, with warm edge lighting and a separate recessed spot over the entrance.",
+      "A four-panel oak wardrobe uses sliding doors opposite the bed, with separate loft doors and a pair of two-drawer bedside chests."
+    ],
+    "slug": "master",
+    "index": 5
+  },
+  {
+    "name": "Ensuite",
+    "short": "Ensuite",
+    "dims": "3′10″ × 7′0″",
+    "area": "26.91",
+    "detail": "From master bedroom · Door 2′4″",
+    "xy": [
+      517,
+      715,
+      40
+    ],
+    "pos": [
+      466.184,
+      615.006,
+      1.392
+    ],
+    "yaw": 0.8232538241472209,
+    "lat": -0.24565050450686277,
+    "palette": "Sand & oak",
+    "description": "Pale limestone, warm brass and a tall capsule mirror bring a spa-like calm to the compact ensuite.",
+    "notes": [
+      "A narrow wash of light grazes the vanity wall, while three sealed spots sit flush with the moisture-resistant ceiling.",
+      "The floating vanity pairs two oak drawers with a slim stone ledge and an illuminated shower shelf."
+    ],
+    "slug": "ensuite",
+    "index": 6
+  },
+  {
+    "name": "Common bath",
+    "short": "Common",
+    "dims": "3′10″ × 7′0″",
+    "area": "26.80",
+    "detail": "From living room · Door 2′4″",
+    "xy": [
+      653,
+      715,
+      40
+    ],
+    "pos": [
+      703.812,
+      615.006,
+      1.392
+    ],
+    "yaw": 2.318338829442572,
+    "lat": -0.24565050450686277,
+    "palette": "Mist & slate",
+    "description": "Sage stone, a rounded rectangular mirror and graphite fittings frame the compact basin beside a clear glass shower.",
+    "notes": [
+      "A narrow wash of light grazes the vanity wall, while three sealed spots sit flush with the moisture-resistant ceiling.",
+      "Two ribbed oak drawers hold daily essentials, with a towel ledge and a separate shower shelf."
+    ],
+    "slug": "common",
+    "index": 7
+  }
+]

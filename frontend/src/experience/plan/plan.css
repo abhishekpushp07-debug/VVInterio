@@ -1,0 +1,575 @@
+/* Marine / 2D drawing & furniture editor. Every rule is local to this route. */
+.vx-root .vx-pl-page,
+.vx-root .vx-pl-loading {
+  --pl-ink: #282321;
+  --pl-faint: #70665d;
+  --pl-copper: #965b38;
+  --pl-canvas: #faf8f3;
+  --pl-line: #e5dfd6;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--pl-ink);
+  background: var(--pl-canvas);
+  font-family: var(--vx-sans, system-ui, sans-serif);
+  line-height: 1.4;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  container: vx-pl / size;
+}
+.vx-root .vx-pl-loading {
+  align-items: center;
+  justify-content: center;
+}
+.vx-root .vx-pl-page :where(button, a, select, input, .vx-pl-add) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  border: 0;
+  border-radius: 8px;
+  min-height: 42px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: 0;
+  white-space: nowrap;
+  background: none;
+  padding: 0 12px;
+  margin: 0;
+  line-height: 1.22;
+  text-transform: none;
+}
+.vx-root .vx-pl-page :is(button, a, label) > svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+  flex: none;
+}
+.vx-root .vx-pl-page :is(button, input, select):disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+.vx-root .vx-pl-page :is(button, a, select, input, svg):focus-visible,
+.vx-root .vx-pl-page .vx-pl-add:focus-within {
+  outline-offset: 1px;
+  outline: 2px solid var(--pl-copper);
+}
+.vx-root .vx-pl-toolbar,
+.vx-root .vx-pl-toggles,
+.vx-root .vx-pl-under,
+.vx-root .vx-pl-segment {
+  display: flex;
+  align-items: center;
+}
+.vx-root .vx-pl-toolbar {
+  padding: 12px clamp(14px, 3vw, 54px);
+  border-bottom: 1px solid var(--pl-line);
+  gap: 12px;
+  background: #fffefa;
+  flex-wrap: wrap;
+}
+.vx-root .vx-pl-toolbar .vx-pl-segment,
+.vx-root .vx-pl-segment {
+  background: #f1ede6;
+  border-radius: 12px;
+  padding: 3px;
+}
+.vx-root .vx-pl-segment button {
+  min-height: 37px;
+}
+.vx-root .vx-pl-segment button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 2px 6px #50311914;
+}
+.vx-root .vx-pl-toggles {
+  margin-right: auto;
+}
+.vx-root .vx-pl-switch > span {
+  padding: 3px;
+  width: 30px;
+  border-radius: 15px;
+  background-color: #807970;
+}
+.vx-root .vx-pl-switch > span::before {
+  display: block;
+  content: "";
+  background: white;
+  width: 13px;
+  height: 13px;
+  border-radius: 100%;
+}
+.vx-root .vx-pl-switch[aria-checked="true"] > span {
+  background: var(--pl-copper);
+}
+.vx-root .vx-pl-switch[aria-checked="true"] > span::before {
+  transform: translateX(11px);
+}
+.vx-root .vx-pl-toolbar .vx-pl-cta {
+  background: var(--pl-ink);
+  color: white;
+  padding-inline: 17px;
+  border-radius: 11px;
+}
+.vx-root .vx-pl-toolbar .vx-pl-message {
+  margin-left: auto;
+  color: var(--pl-faint);
+  font-size: 13px;
+}
+.vx-root .vx-pl-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 395px);
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.vx-root .vx-pl-page[data-mode="edit"] .vx-pl-content {
+  grid-template-columns: minmax(0, 1fr) clamp(348px, 30vw, 395px);
+}
+.vx-root .vx-pl-rooms,
+.vx-root .vx-pl-bench {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--pl-line);
+  background: #fffefa;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.vx-root .vx-pl-label {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--pl-copper);
+  padding: 21px 19px 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.vx-root .vx-pl-label b {
+  letter-spacing: 0;
+  color: var(--pl-faint);
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 400;
+}
+.vx-root .vx-pl-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.vx-root .vx-pl-page .vx-pl-row {
+  border-radius: 0;
+  border-top: 1px solid var(--pl-line);
+  display: flex;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 10px 18px;
+  width: 100%;
+  text-align: left;
+  flex: 1 0 auto;
+  align-items: center;
+  min-height: 49px;
+  max-height: 82px;
+}
+.vx-root .vx-pl-list .vx-pl-row:last-child {
+  border-bottom: 1px solid var(--pl-line);
+}
+.vx-root .vx-pl-list .vx-pl-row:focus-visible {
+  outline-offset: -3px;
+}
+.vx-root .vx-pl-numeral {
+  font-size: 11px;
+  color: var(--pl-copper);
+}
+.vx-root .vx-pl-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  gap: 3px;
+}
+.vx-root .vx-pl-detail strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.vx-root .vx-pl-detail small,
+.vx-root .vx-pl-area {
+  font-size: 12px;
+  color: var(--pl-faint);
+  font-weight: 400;
+}
+.vx-root .vx-pl-area {
+  font-variant-numeric: tabular-nums;
+}
+.vx-root .vx-pl-note {
+  color: var(--pl-faint);
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0;
+  padding: 16px 18px;
+}
+.vx-root .vx-pl-drawing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.vx-root .vx-pl-under {
+  padding: 7px 16px;
+  padding-bottom: max(7px, env(safe-area-inset-bottom));
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--pl-faint);
+  flex-wrap: wrap;
+}
+.vx-root .vx-pl-segment.vx-pl-zoom {
+  background: #fffefa;
+  border: 1px solid var(--pl-line);
+  color: var(--pl-ink);
+}
+.vx-root .vx-pl-zoom button {
+  min-width: 39px;
+  padding-inline: 9px;
+  min-height: 36px;
+}
+.vx-root .vx-pl-surface {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+.vx-root .vx-pl-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.vx-root .vx-pl-art:active {
+  cursor: grabbing;
+}
+.vx-root .vx-pl-art [data-vx-piece] {
+  cursor: move;
+}
+.vx-root .vx-pl-art .vx-pl-hotspot {
+  cursor: pointer;
+}
+.vx-root .vx-pl-hotspot .vx-pl-node {
+  fill: var(--pl-copper);
+  stroke: #fffdf8;
+}
+.vx-root .vx-pl-hotspot:focus .vx-pl-node,
+.vx-root .vx-pl-hotspot:hover .vx-pl-node {
+  fill: #282321;
+  stroke: #d6ae8f;
+}
+.vx-root .vx-pl-failure {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--pl-canvas);
+  padding: 18px;
+}
+.vx-root .vx-pl-controls {
+  display: grid;
+  gap: 14px;
+  padding: 5px 16px 16px;
+}
+.vx-root .vx-pl-controls .vx-pl-note {
+  padding: 0;
+}
+.vx-root .vx-pl-pickers {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.vx-root .vx-pl-fields,
+.vx-root .vx-pl-actions,
+.vx-root .vx-pl-files {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.vx-root .vx-pl-fields label {
+  color: var(--pl-faint);
+  font-size: 12px;
+}
+.vx-root .vx-pl-fields input,
+.vx-root .vx-pl-controls select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #d8cfc3;
+  padding-inline: 9px;
+  text-overflow: ellipsis;
+  background: #fff;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--pl-ink);
+}
+.vx-root .vx-pl-fields input {
+  margin-top: 4px;
+  cursor: text;
+}
+.vx-root .vx-pl-pickers .vx-pl-add {
+  position: relative;
+  color: white;
+  background: #89512f;
+}
+.vx-root .vx-pl-add select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  height: 100%;
+}
+.vx-root .vx-pl-actions button,
+.vx-root .vx-pl-files button {
+  flex-direction: column;
+  padding: 8px 1px;
+  gap: 4px;
+  font-size: 12px;
+  border: 1px solid var(--pl-line);
+}
+.vx-root .vx-pl-files button {
+  background: #f7f3ed;
+}
+.vx-root .vx-pl-check {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  min-height: 25px;
+  color: var(--pl-faint);
+  gap: 6px;
+}
+.vx-root .vx-pl-check[data-warning="true"] {
+  color: #a13823;
+}
+.vx-root .vx-pl-check > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) {
+  .vx-root .vx-pl-page button:not(:disabled):hover,
+  .vx-root .vx-pl-page a:not(.vx-pl-cta):hover {
+    background: #f2e7db;
+    color: #743d1d;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-cta:hover,
+  .vx-root .vx-pl-pickers .vx-pl-add:hover {
+    background: #75472d;
+  }
+}
+@container vx-pl (max-width: 965px) {
+  .vx-root .vx-pl-toolbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .vx-root .vx-pl-toolbar :is(button, a) {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-cta {
+    padding-inline: 13px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-switch {
+    padding-inline: 6px;
+  }
+  .vx-root .vx-pl-content {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+  .vx-root .vx-pl-page .vx-pl-row {
+    padding: 9px 12px;
+    gap: 7px;
+  }
+  .vx-root .vx-pl-under {
+    padding: 4px 8px;
+  }
+  .vx-root .vx-pl-controls {
+    padding-inline: 11px;
+    gap: 8px;
+  }
+}
+@container vx-pl (max-width: 770px) {
+  .vx-root .vx-pl-toolbar {
+    justify-content: space-between;
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-toggles {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+    margin-inline: 4px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-switch {
+    min-height: 35px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-message {
+    order: 4;
+    width: 100%;
+    font-size: 11px;
+    padding-left: 4px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-segment > button {
+    min-height: 36px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-pdf {
+    padding-inline: 4px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-cta {
+    min-height: 39px;
+    padding-inline: 11px;
+    gap: 4px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-segment > button > svg {
+    display: none;
+  }
+  .vx-root .vx-pl-page[data-mode="edit"] .vx-pl-toolbar .vx-pl-segment > button > svg {
+    display: inline;
+  }
+  .vx-root .vx-pl-page[data-mode="edit"] .vx-pl-content {
+    grid-template-columns: minmax(0, 1fr) 292px;
+  }
+}
+@container vx-pl (max-width: 770px) and (min-height: 435px) {
+  .vx-root .vx-pl-page[data-mode="edit"] .vx-pl-content,
+  .vx-root .vx-pl-page[data-mode="view"] .vx-pl-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(131px, 35%);
+  }
+  .vx-root .vx-pl-page[data-mode="edit"] .vx-pl-content {
+    grid-template-rows: minmax(0, 1fr) minmax(150px, 42%);
+  }
+  .vx-root .vx-pl-rooms,
+  .vx-root .vx-pl-bench {
+    border-left: none;
+    border-top: 1px solid var(--pl-line);
+  }
+  .vx-root .vx-pl-label {
+    padding: 10px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fffefa;
+  }
+  .vx-root .vx-pl-bench .vx-pl-label {
+    display: none;
+  }
+  .vx-root .vx-pl-controls {
+    padding-top: 10px;
+  }
+  .vx-root .vx-pl-fields input,
+  .vx-root .vx-pl-controls select {
+    font-size: 16px;
+  }
+  .vx-root .vx-pl-list .vx-pl-row {
+    min-height: 54px;
+    padding: 8px 14px;
+    gap: 14px;
+  }
+  .vx-root .vx-pl-zoom button {
+    min-height: 33px;
+    min-width: 35px;
+    font-size: 12px;
+  }
+  .vx-root .vx-pl-zoom button > svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@container vx-pl (max-height: 434px) {
+  .vx-root .vx-pl-toolbar {
+    padding: 3px 9px;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-toggles {
+    width: auto;
+    order: 0;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-segment > button > svg,
+  .vx-root .vx-pl-toolbar .vx-pl-switch > span,
+  .vx-root .vx-pl-toolbar .vx-pl-cta > svg {
+    display: none;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-switch[aria-checked="true"] {
+    color: #7d3d18;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-message {
+    width: auto;
+    margin-left: auto;
+  }
+  .vx-root .vx-pl-toolbar :is(button, a),
+  .vx-root .vx-pl-toolbar .vx-pl-segment > button {
+    min-height: 32px;
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .vx-root .vx-pl-under {
+    padding: 2px;
+    justify-content: center;
+  }
+  .vx-root .vx-pl-zoom button {
+    min-height: 27px;
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .vx-root .vx-pl-label {
+    padding: 10px 11px;
+  }
+  .vx-root .vx-pl-hint {
+    display: none;
+  }
+}
+@container vx-pl (max-width: 385px) {
+  .vx-root .vx-pl-toolbar .vx-pl-cta > svg,
+  .vx-root .vx-pl-toolbar .vx-pl-segment > button > span {
+    display: none;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-segment > button {
+    padding-inline: 6px;
+  }
+  .vx-root .vx-pl-hint {
+    font-size: 11px;
+  }
+  .vx-root .vx-pl-zoom {
+    padding: 2px;
+  }
+  .vx-root .vx-pl-zoom button {
+    padding-inline: 5px;
+    min-width: 31px;
+  }
+}
+
+@container vx-pl (max-height: 434px) and (max-width: 530px) {
+  .vx-root .vx-pl-content,
+  .vx-root .vx-pl-page[data-mode="edit"] .vx-pl-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(150px, 1fr) minmax(120px, 45%);
+    overflow-y: auto;
+  }
+  .vx-root .vx-pl-toolbar .vx-pl-message,
+  .vx-root .vx-pl-label {
+    display: none;
+  }
+}
+.vx-root .vx-pl-files input[hidden] { display: none; }

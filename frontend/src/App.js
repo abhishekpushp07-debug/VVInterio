@@ -27,6 +27,7 @@ const PublicFilms = page("PublicFilms");
 const Privacy = page("Privacy");
 const Terms = page("Terms");
 const Health = page("Health");
+const ExperienceGate = lazy(() => import("./site/ExperienceGate"));  // EXP1: Marine Experience Centre (Owner setting; default Off)
 const Wait = () => <div className="min-h-[50vh]" aria-busy="true" />;
 
 function AppRoutes() {
@@ -35,6 +36,7 @@ function AppRoutes() {
     <Suspense fallback={<Wait />}>
       <Routes>
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/experience/*" element={<ExperienceGate />} />
         <Route element={<SiteShell />}>
           <Route index element={<SiteHome />} />
           <Route path="homes" element={<Homes />} />

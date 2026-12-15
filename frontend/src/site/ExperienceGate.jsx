@@ -1,0 +1,39 @@
+import { Component, useEffect, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import ExperienceRoutes from "../experience";
+import { hasMedia, setMediaBase } from "../experience/paths";
+import SiteShell from "./SiteShell";
+import { NotFound } from "./Pages";
+
+const API = process.env.REACT_APP_BACKEND_URL;
+
+// EXP1: calm branded fallback — never a broken player or a blank screen
+export const Prepared = () => <div className="vx-root" data-testid="experience-prepared" style={{ display: "grid", placeItems: "center", textAlign: "center", padding: 32 }}>
+  <div style={{ maxWidth: 520 }}><p style={{ letterSpacing: "0.3em", fontSize: 12, textTransform: "uppercase", color: "#955a37", margin: 0 }}>VV Interio · Experience Centre</p>
+    <h1 style={{ fontFamily: "var(--vx-serif)", fontWeight: 400, fontSize: 40, margin: "16px 0 8px", color: "#282321" }}>This view is being prepared</h1>
+    <p style={{ color: "#5c524b", margin: 0 }}>Please check back soon.</p>
+    <a href="/" style={{ display: "inline-flex", minHeight: 44, alignItems: "center", marginTop: 24, color: "#955a37", fontWeight: 600 }} data-testid="experience-prepared-home">Back to VV Interio</a></div></div>;
+
+class Guard extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <Prepared /> : this.props.children; }
+}
+
+const Missing = () => <Routes><Route element={<SiteShell />}><Route path="*" element={<NotFound />} /></Route></Routes>;
+
+// /experience/* — unavailable until the Owner setting resolves; Off → the normal public 404
+export default function ExperienceGate() {
+  const [x, setX] = useState(null);
+  useEffect(() => {
+    fetch(`${API}/api/public/site?lang=en`).then((r) => (r.ok ? r.json() : {})).then((d) => {
+      const e = d.experience || {};
+      setMediaBase(e.media_base);
+      setX({ mode: ["marine", "all"].includes(e.mode) ? e.mode : "off" });
+    }).catch(() => setX({ mode: "off" }));
+  }, []);
+  if (!x) return <div className="min-h-screen" aria-busy="true" data-testid="experience-wait" />;
+  if (x.mode === "off") return <Missing />;
+  if (!hasMedia()) return <Prepared />;
+  return <Guard><ExperienceRoutes availability={x.mode} unavailable={<Missing />} /></Guard>;
+}

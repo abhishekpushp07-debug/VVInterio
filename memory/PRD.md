@@ -771,3 +771,9 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 ## CUS2: Deal, payments (manual, optional GST), receipts, agreement (Dec 15 2026). BUILT, tester iteration_64/65
 - /api/cus2/*: settings (Owner), deal + plan + history, payments + atomic receipt numbers + frozen receipt PDFs, cancel, agreement draft/sent/signed/versions, families summary. Owner + Consultants only; money hidden from other roles and from meeting/TV/public pages.
 - FE: profile Payments + Agreement sections (shared state), /settings/payments, "Paid ₹X of ₹Y" on family cards.
+
+## EXP1 — Marine Experience Centre (Dec 2026, preview)
+- Copied frontend/src/experience/** + frontend/public/experience/** (thumbs only, 256 KB). Lazy /experience/* gate (site/ExperienceGate.jsx) outside SiteShell.
+- Owner setting Experience Centre Off/Marine/All (default Off) + external media base, in /api/site/settings, exposed in /api/public/site. Off: 404, no nav link, no sitemap.
+- No media in Emergent storage, no /api/experience routes. Required media: memory/product/exp1/media_files.md (61 files, 184.4 MB).
+- Backlog: host media externally (b2bpe), set media base, then test live 360/film/3D; calm notice for dead download links.

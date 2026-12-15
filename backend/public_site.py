@@ -102,9 +102,13 @@ def img(aid):
     return aid and {"id": aid, "src": f"/api/public/img/{aid}/card", "large": f"/api/public/img/{aid}/large"}
 
 
+EXP_MODES = ("off", "marine", "all")
+
+
 async def settings():
     s = await db.site_content.find_one({"id": "settings"}, {"_id": 0}) or {}
-    return {"public_prices": bool(s.get("public_prices"))}
+    mode = s.get("experience_mode") if s.get("experience_mode") in EXP_MODES else "off"  # EXP1: Experience Centre default Off
+    return {"public_prices": bool(s.get("public_prices")), "experience_mode": mode, "experience_media_base": s.get("experience_media_base") or ""}
 
 
 async def content():
@@ -248,8 +252,10 @@ async def site(lang: str = "en"):
     films = [{"video_id": f["video_id"], "title": f["title"]} async for f in db.films.find({"featured": True, "archived": {"$ne": True}, "test_only": {"$ne": True},
                                                                                         "tags.category": {"$not": re.compile("^(tscheck|test)", re.I)}}, {"_id": 0, "video_id": 1, "title": 1}).limit(6)]
     socs = [{"slug": slug(s["name"]), "name": s["name"], "city": s.get("city")} for s in await shown_sites()]
+    st = await settings()
     phone = re.sub(r"\D", "", b.get("phone") or "")
-    return {"brand": {"name": b.get("studio_name"), "tagline": b.get("tagline"), "logo": "/api/public/brand/logo/light", "phone": b.get("phone") or None,
+    return {"experience": {"mode": st["experience_mode"], "media_base": st["experience_media_base"] if st["experience_mode"] != "off" else ""},
+            "brand": {"name": b.get("studio_name"), "tagline": b.get("tagline"), "logo": "/api/public/brand/logo/light", "phone": b.get("phone") or None,
                       "whatsapp": f"https://wa.me/{phone if len(phone) > 10 else '91' + phone}" if len(phone) >= 10 else None},
             "content": {**c, "branches": await public_branches() or c.get("branches", []), "testimonials": await owner_testimonials() or c.get("testimonials", [])}, "hero": [i["image"] for i in insp[:4]], "inspiration": insp, "films": films, "societies": socs, "public_prices": (await settings())["public_prices"]}
 
@@ -486,12 +492,22 @@ async def put_content(b: ContentIn, user=Depends(owner)):
 
 
 class SettingsIn(BaseModel):
-    public_prices: bool
+    public_prices: Optional[bool] = None
+    experience_mode: Optional[str] = Field(None, description="EXP1 Experience Centre: off | marine | all (default off)")
+    experience_media_base: Optional[str] = Field(None, max_length=300, description="EXP1: external media base URL (https://… or /path); files are <base>/<file>")
 
 
 @router.patch("/site/settings", summary="Owner: public prices on / off (default off)")
 async def put_settings(b: SettingsIn, user=Depends(owner)):
-    await db.site_content.update_one({"id": "settings"}, {"$set": {"id": "settings", "public_prices": b.public_prices, "updated_by": user["name"], "updated_at": now_iso()}}, upsert=True)
+    upd = b.model_dump(exclude_none=True)
+    if "experience_mode" in upd and upd["experience_mode"] not in EXP_MODES:
+        raise AppError(400, "Choose Off, Marine or All", fields=["experience_mode"])
+    if "experience_media_base" in upd:
+        mb = upd["experience_media_base"].strip().rstrip("/")
+        if mb and ("//" in mb.replace("https://", "", 1) or not re.fullmatch(r"(https://[A-Za-z0-9.-]+(:\d+)?)?(/[A-Za-z0-9._~%-][A-Za-z0-9._~%/-]*)?", mb)):
+            raise AppError(400, "Enter an https:// address (or a /path on this site) without spaces", fields=["experience_media_base"])
+        upd["experience_media_base"] = mb
+    await db.site_content.update_one({"id": "settings"}, {"$set": {"id": "settings", **upd, "updated_by": user["name"], "updated_at": now_iso()}}, upsert=True)
     return await settings()
 
 
@@ -532,6 +548,8 @@ async def sitemap(req: Request):
     async for b in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0, "name": 1, "images": 1}):
         if any(i.get("slot") == "hero" and i.get("asset_id") in ok for i in b.get("images", [])):
             urls.append(f"/inspiration/{slug(b['name'])}")
+    if (await settings())["experience_mode"] != "off":  # EXP1: only enabled pages
+        urls += ["/experience", "/experience/marine"]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
           "".join(f"  <url><loc>{escape(o + u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     return Response(content=xml, media_type="application/xml")

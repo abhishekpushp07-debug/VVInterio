@@ -1,0 +1,49 @@
+[
+  {
+    "file": "Marine_Start_Here.pdf",
+    "title": "Tour directory",
+    "pages": 1,
+    "description": "Quick links to the rooms, drawings and film.",
+    "bytes": 953507
+  },
+  {
+    "file": "VV_Interio_Marine_Interiors.pdf",
+    "title": "Interiors book",
+    "pages": 20,
+    "description": "Room concepts, finishes and furnished views.",
+    "bytes": 12344765
+  },
+  {
+    "file": "VV_Interio_Marine_Details.pdf",
+    "title": "Ceilings & storage",
+    "pages": 10,
+    "description": "Built-in storage, lighting and overhead details.",
+    "bytes": 7745190
+  },
+  {
+    "file": "Marine_360_Plan.pdf",
+    "title": "Interactive floor plan",
+    "pages": 1,
+    "description": "An A3 drawing with room links and dimensions.",
+    "bytes": 296819
+  },
+  {
+    "file": "Marine_Plan.pdf",
+    "title": "Measured floor plan",
+    "pages": 1,
+    "description": "A clean A3 drawing in feet and metres.",
+    "bytes": 290878
+  },
+  {
+    "file": "Marine-1080p.mp4",
+    "title": "Full HD film",
+    "quality": 1080,
+    "bytes": 83956951
+  },
+  {
+    "file": "Marine-720p.mp4",
+    "title": "Mobile film",
+    "quality": 720,
+    "bytes": 22821470
+  }
+]

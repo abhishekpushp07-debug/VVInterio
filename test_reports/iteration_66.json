@@ -1,0 +1,41 @@
+{
+  "summary": "EXP1 Marine Experience Centre (preview). Backend 30/31 pytest passed (tests/test_exp1_experience.py). Frontend: every mode/state was checked in the browser. Off: all /experience paths show the SiteShell 404, the nav link is hidden and the sitemap has no /experience entries. Marine: the nav link shows, SPA navigation and back work, and public and staff styles are unchanged. Empty base: the branded experience-prepared page shows. Unreachable base: 360, walk, 3D, film and gallery all show calm 'being prepared' notices. The Owner admin control works and its changes persist. There were no uncaught page errors on any route. Two real defects: (1) the API accepts a protocol-relative media base '//evil.com/x'; (2) the Downloads page shows a broken-image glyph for the film poster, and its download links point to the dead media host with no fallback. Smoke tests passed for homepage, Find my flat, staff login and studio, Families, family profile Payments section and Present entry. Setting restored to marine + '' at the end.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/site/settings", "issue": "experience_media_base accepts the protocol-relative URL '//evil.com/x' (200, saved as-is). The regex's '(/[A-Za-z0-9._~%/-]*)?' branch matches a leading '//', so this skips the https:// rule and the page loads media from any host (scheme of the page). Fix: reject values starting with '//', e.g. require the path branch to be '/(?!/)...'. Owner-only, so the risk is moderate."},
+      {"endpoint": "GET /api/site/settings", "issue": "There is no GET route (it returns 405), although the review brief expects one. Settings can be read through GET /api/site/content -> settings{public_prices, experience_mode, experience_media_base}. The UI works; this is only a mismatch between the brief and the API."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "experience/Downloads.jsx film card", "issue": "When the media host is unreachable, <img src={media('gallery0.jpg')}> has no onError or fallback. A broken-image glyph and an empty grey box show under 'The film'. This breaks the 'no broken image glyphs' rule.", "selector": ".vx-film-card .vx-watch img", "priority": "MEDIUM"},
+      {"component": "experience/Downloads.jsx document and film links", "issue": "The PDF and MP4 download links (href=media(file)) point straight at the unreachable host. Clicking one opens a browser DNS error tab or a failed download instead of the calm 'being prepared' message. Consider a reachability check (HEAD) or a calm notice.", "selector": ".vx-doc a[href*='media.invalid']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Experience pages", "issues": ["None of the experience components have data-testid attributes (copied code, add-only rule), so tests use roles and text. Only the gate (experience-prepared, experience-prepared-home, experience-wait) has testids."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_exp1_experience.py", "/app/test_reports/pytest/exp1.xml"],
+  "action_items": [
+    "public_site.py put_settings: reject a protocol-relative experience_media_base ('//host/...'). Only allow https://host[/path] or a single-slash /path.",
+    "Downloads.jsx: add an onError fallback (hide the img, or show the calm 'being prepared' notice) for the film poster.",
+    "Optional: send failed downloads to the calm 'being prepared' notice instead of a dead host."
+  ],
+  "critical_code_review_comments": [
+    "paths.js setMediaBase ignores empty values (if(value)). If REACT_APP_EXPERIENCE_MEDIA_BASE is ever set, the Owner cannot blank it to force 'being prepared'. Within one SPA session, a base set earlier also stays after the Owner clears it (only until reload). Acceptable, but worth documenting.",
+    "With mode on and an empty base, every /experience/* path (including unknown ones like /experience/xyz) shows the Prepared page, not a 404. This is minor.",
+    "WebsiteAdmin ExperienceSetting: the base input state is set from props only at mount and does not resync after an external change. After a failed save, the invalid text stays in the input; the error toast shows correctly.",
+    "The brief's testids are exp-mode-* and exp-media-base, but the real ones are web-exp-off/marine/all, web-exp-media-base, web-exp-media-save and web-exp-no-media.",
+    "CSS scoping passes: a parser over all six experience CSS files found 0 selectors not rooted at .vx* (only @font-face VXBook/VXText, which are namespaced). index.css and App.css are untouched, and no static imports of experience code exist outside the lazy ExperienceGate.",
+    "Main bundle: frontend/build main.js grew by 1,969 bytes raw (+684 gzip) against the pre-EXP1 checkpoint build. This is within the 5KB limit, assuming the committed build is current."
+  ],
+  "updated_files": ["/app/backend/tests/test_exp1_experience.py"],
+  "success_rate": {"backend": "97% (30/31)", "frontend": "~92% (all gate/mode/admin/regression flows pass; Downloads poster broken glyph)"},
+  "seed_data_creation": "None. Only the site settings were toggled; they were restored to experience_mode=marine and experience_media_base='' (public_prices left false). archive_tscheck --ns tscheck-exp1 ran and archived 0 records.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the pytest with -n 0 (tests share the global settings doc). The fixture restores marine + ''. Owner settings are read via GET /api/site/content. Admin UI is at /studio/website. Current preview state after this run: mode=marine, media_base=''.",
+  "rca of the issue": "Protocol-relative base: regex fullmatch '(https://host(:port)?|)(/[A-Za-z0-9._~%/-]*)?' allows an empty host group followed by a path that begins with '//'. Broken glyph: Downloads.jsx renders <img src=media('gallery0.jpg')> without the error handling the other components (Gallery, Room, Film) use."
+}

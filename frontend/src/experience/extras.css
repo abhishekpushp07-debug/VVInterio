@@ -1,0 +1,57 @@
+.vx-root .vx-extras{padding:clamp(32px,4.6vw,78px) var(--vx-pad) 70px}
+.vx-root .vx-extras h1{font-size:clamp(49px,5.2vw,78px);margin:7px 0 17px;letter-spacing:-.05em}
+.vx-root .vx-album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 26px;margin-top:32px}
+.vx-root .vx-photo{display:block;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/2;background:#d6cec2}
+.vx-root .vx-photo img{object-fit:cover;width:100%;height:100%;transition:transform .5s}
+.vx-root .vx-photo:hover img{transform:scale(1.035)}
+.vx-root .vx-photo span{position:absolute;inset:auto 0 0;padding:60px 6% 5%;color:#fff;font:400 clamp(30px,3vw,49px)/1 var(--vx-serif);letter-spacing:-.04em;background:linear-gradient(transparent,#2b1c10b0)}
+.vx-root .vx-album .vx-row{margin:11px 0;font-size:15px}
+.vx-root .vx-photo-view{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,29vw,500px);background:#fffdf9}
+.vx-root .vx-image-wrap{position:relative;background:#ebe6df;min-width:0;min-height:0}
+.vx-root .vx-photo-focus{position:absolute;inset:0;display:flex;overflow:auto;touch-action:pan-y}
+.vx-root .vx-photo-focus img{object-fit:contain;width:100%;height:100%}
+.vx-root .vx-photo-larger{touch-action:pan-x pan-y}
+.vx-root .vx-photo-larger img{min-width:max(165%,850px);height:auto;object-fit:cover;max-width:none;align-self:flex-start}
+.vx-root .vx-image-wrap .vx-round{position:absolute;top:50%;transform:translateY(-50%);background:#fffcf5eb;border:none;box-shadow:0 2px 14px #2b150b14}
+.vx-root .vx-image-wrap .vx-zoom-photo{top:14px;right:14px;transform:none}
+.vx-root .vx-prev-photo{left:14px}
+.vx-root .vx-next-photo{right:14px}
+.vx-root .vx-legend{overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:clamp(23px,4vh,51px);padding:clamp(20px,3vw,48px)}
+.vx-root .vx-legend h1{font-size:clamp(41px,3.85vw,68px);margin-bottom:12px}
+.vx-root .vx-legend .vx-small{margin-top:15px}
+.vx-root .vx-legend .vx-caption{margin:0}
+.vx-root .vx-legend .vx-row span{font-size:13px;letter-spacing:.1em}
+.vx-root .vx-filmstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.vx-root .vx-filmstrip img{width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:4px}
+.vx-root .vx-filmstrip a[aria-current]{outline:2px solid var(--vx-bronze);outline-offset:1px;border-radius:4px}
+.vx-root .vx-download-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:8%;margin-top:35px}
+.vx-root .vx-download-layout h2{font-size:32px;margin-bottom:14px}
+.vx-root .vx-doc{display:flex;align-items:center;gap:17px;border-top:1px solid var(--vx-line);min-height:86px;padding:18px 0}
+.vx-root .vx-doc.vx-picked{background:#efe6d7;border-radius:8px;padding:18px 10px;border-top-color:transparent}
+.vx-root .vx-doc .vx-round{margin-left:auto}
+.vx-root .vx-doc>svg{color:var(--vx-bronze);stroke-width:1.45}
+.vx-root .vx-doc strong,.vx-root .vx-doc a span,.vx-root .vx-doc small{display:block}
+.vx-root .vx-doc a span{margin:4px 0;color:#655e56;font-size:14px}
+.vx-root .vx-doc small{font-size:12px;color:#76624b;margin-top:4px}
+.vx-root .vx-doc a:hover strong{color:var(--vx-bronze)}
+.vx-root .vx-watch{display:block;position:relative;margin-bottom:15px}
+.vx-root .vx-watch img{width:100%;aspect-ratio:1.88;object-fit:cover;border-radius:6px}
+.vx-root .vx-watch span{position:absolute;bottom:16px;left:16px;display:flex;gap:9px;align-items:center;background:#fffdf5;padding:12px 18px;font-size:14px;border-radius:24px}
+.vx-root .vx-alt{margin:auto;padding:25px}
+.vx-root .vx-alt button{text-decoration:underline}
+@media(max-width:760px) and (orientation:portrait){
+.vx-root .vx-photo-view{display:flex;flex-direction:column;overflow:auto}
+.vx-root .vx-image-wrap{height:min(45svh,78vw);flex:none}
+.vx-root .vx-legend{overflow:visible;gap:18px;padding:24px 20px 44px}
+.vx-root .vx-legend h1{margin-bottom:6px}
+.vx-root .vx-filmstrip{grid-template-columns:repeat(8,1fr);gap:5px}
+.vx-root .vx-filmstrip img{min-height:42px}
+}
+@media(max-width:760px){
+.vx-root .vx-download-layout,.vx-root .vx-album{grid-template-columns:1fr;gap:25px}
+.vx-root .vx-doc{gap:12px}
+.vx-root .vx-doc a span{font-size:13px}
+.vx-root .vx-doc strong{font-size:15px}
+.vx-root .vx-doc>svg{display:none}
+.vx-root .vx-doc .vx-round{flex-shrink:0}
+}

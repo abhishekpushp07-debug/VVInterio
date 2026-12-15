@@ -43,6 +43,7 @@ export default function WebsiteAdmin() {
     <PageHead eyebrow="Owner · public website" title="Website" testid="website-head">Edit what visitors see on the public site. Changes appear immediately.</PageHead>
     <section className="glass flex flex-wrap items-center gap-6 rounded-2xl p-4"><label className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={c.settings.public_prices} onChange={(e) => prices(e.target.checked)} className="h-5 w-5 accent-[#1C6E9E]" data-testid="web-public-prices" />Show public prices ("from ₹… · GST extra")</label>
       <a href="/" target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#17628D]" data-testid="web-open-site">Open public site</a></section>
+    <ExperienceSetting settings={c.settings} onSaved={(x) => setC({ ...c, settings: x })} />
     <section className="glass space-y-1 rounded-2xl p-4" data-testid="web-projects"><h2 className="font-serif text-xl">Projects on the website</h2>{projects.map((p) => <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/60 py-1 text-sm"><span>{p.name} · {p.city}</span><ShowOnWebsite id={p.id} value={p.show_on_website} /></div>)}</section>
     <section className="glass space-y-3 rounded-2xl p-4"><Bi label="Headline" v={c.headline} set={up("headline")} id="headline" /><Bi label="Sub-headline" v={c.subheadline} set={up("subheadline")} area id="subheadline" /></section>
     <List title="Process steps" id="process" rows={c.process} set={up("process")} blank={() => ({ title: { en: "", hi: "" }, body: { en: "", hi: "" } })} render={(r, s, i) => <><Bi label={`Step ${i + 1} title`} v={r.title} set={(v) => s({ ...r, title: v })} id={`process-${i}-title`} /><Bi label="Text" v={r.body} set={(v) => s({ ...r, body: v })} id={`process-${i}-body`} /></>} />
@@ -54,4 +55,21 @@ export default function WebsiteAdmin() {
       <div className="mt-2 grid gap-4 sm:grid-cols-2"><ul className="text-sm">{views.days.map((d) => <li key={d.day} className="flex justify-between border-b border-white/60 py-1"><span>{d.day}</span><b>{d.views}</b></li>)}</ul>
         <ul className="text-sm">{views.top.map((d) => <li key={d.path} className="flex justify-between gap-2 border-b border-white/60 py-1"><span className="break-all">{d.path}</span><b>{d.views}</b></li>)}</ul></div></section>}
   </div>;
+}
+
+// EXP1: Experience Centre — Off / Marine / All (default Off) + where its media is hosted
+function ExperienceSetting({ settings, onSaved }) {
+  const [base, setBase] = useState(settings.experience_media_base || "");
+  const save = (body, msg) => api.patch("/site/settings", body).then((r) => { onSaved(r.data); toast.success(msg); }).catch((e) => toast.error(errMsg(e)));
+  const mode = settings.experience_mode || "off";
+  return <section className="glass space-y-3 rounded-2xl p-4" data-testid="web-experience">
+    <h2 className="font-serif text-xl">Experience Centre</h2>
+    <div className="flex flex-wrap gap-2">{[["off", "Off"], ["marine", "Marine"], ["all", "All"]].map(([v, l]) => <button key={v} type="button" onClick={() => save({ experience_mode: v }, `Experience Centre: ${l}`)} aria-pressed={mode === v}
+      className={`min-h-[44px] rounded-full px-5 text-sm font-semibold ${mode === v ? "bg-[#1C6E9E] text-white" : "bg-white/70 text-ink"}`} data-testid={`web-exp-${v}`}>{l}</button>)}</div>
+    <p className="text-xs text-ink/60">Off hides every /experience page, its menu link and its sitemap entries.</p>
+    <div className="flex flex-wrap items-end gap-2"><label className="block min-w-[280px] flex-1 text-sm font-semibold text-ink/70">Media address (where the Experience Centre files are hosted)
+      <input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://media.example.com/experience/marine" className="mt-1 block h-12 w-full rounded-2xl border border-white/70 bg-white/70 px-3 text-sm" data-testid="web-exp-media-base" /></label>
+      <button type="button" onClick={() => save({ experience_media_base: base.trim() }, "Media address saved")} className="min-h-[44px] rounded-full bg-white/80 px-5 text-sm font-semibold" data-testid="web-exp-media-save">Save address</button></div>
+    {!settings.experience_media_base && mode !== "off" && <p className="text-sm text-amber-900" data-testid="web-exp-no-media">No media address yet — visitors see "This view is being prepared".</p>}
+  </section>;
 }

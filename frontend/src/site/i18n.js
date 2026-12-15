@@ -13,7 +13,7 @@ export const T = {
     privacy_title: "Privacy", terms_title: "Terms", loading: "Loading…", error: "Something went wrong — please try again.",
     book_title: "Book a visit", book_sub: "Pick a visit type and a time that suits you — we hold it for 10 minutes while you add your details.", pick_type: "1 · Visit type", pick_time: "2 · Day and time",
     your_details: "3 · Your details", held: "held for you", confirm_visit: "Confirm visit", booked: "Visit booked", booked_ref: "Booking reference", booked_note: "We've noted it in our studio diary. A confirmation message is on its way.",
-    minutes: "min", full_day: "Fully booked", join_waitlist: "Join waitlist", tz: "All times in IST (India Standard Time)", name_needed: "Enter your name", nav_why: "Why VV", proof_families: "families have chosen VV Interio in", watch_video: "Watch the video on YouTube", why_soon: "Our story is being written — visit the studio to see our work.", why_factory: "Factory-made", why_local: "Local carpentry",
+    minutes: "min", full_day: "Fully booked", join_waitlist: "Join waitlist", tz: "All times in IST (India Standard Time)", name_needed: "Enter your name", nav_experience: "Experience Centre", nav_why: "Why VV", proof_families: "families have chosen VV Interio in", watch_video: "Watch the video on YouTube", why_soon: "Our story is being written — visit the studio to see our work.", why_factory: "Factory-made", why_local: "Local carpentry",
   },
   hi: {
     nav_homes: "घर", nav_portfolio: "पोर्टफ़ोलियो", nav_process: "प्रक्रिया", nav_inspiration: "प्रेरणा", nav_films: "फ़िल्में", nav_visit: "हमसे मिलें", nav_price: "कीमत कैलकुलेटर",
@@ -29,6 +29,6 @@ export const T = {
     privacy_title: "गोपनीयता", terms_title: "शर्तें", loading: "लोड हो रहा है…", error: "कुछ गलत हो गया — कृपया फिर से कोशिश करें।",
     book_title: "विज़िट बुक करें", book_sub: "विज़िट का प्रकार और अपना समय चुनें — आपकी जानकारी भरने तक हम इसे 10 मिनट रोक कर रखते हैं।", pick_type: "1 · विज़िट का प्रकार", pick_time: "2 · दिन और समय",
     your_details: "3 · आपकी जानकारी", held: "आपके लिए रोका गया", confirm_visit: "विज़िट पक्की करें", booked: "विज़िट बुक हो गई", booked_ref: "बुकिंग संदर्भ", booked_note: "हमने इसे स्टूडियो डायरी में दर्ज कर लिया है। पुष्टि संदेश आ रहा है।",
-    minutes: "मिनट", full_day: "पूरा बुक", join_waitlist: "प्रतीक्षा सूची में जुड़ें", tz: "सभी समय IST (भारतीय मानक समय) में", name_needed: "अपना नाम लिखें", nav_why: "VV क्यों", proof_families: "परिवारों ने VV Interio चुना —", watch_video: "YouTube पर वीडियो देखें", why_soon: "हमारी कहानी लिखी जा रही है — हमारा काम देखने स्टूडियो आइए।", why_factory: "फ़ैक्टरी में बना", why_local: "स्थानीय बढ़ईगिरी",
+    minutes: "मिनट", full_day: "पूरा बुक", join_waitlist: "प्रतीक्षा सूची में जुड़ें", tz: "सभी समय IST (भारतीय मानक समय) में", name_needed: "अपना नाम लिखें", nav_experience: "एक्सपीरियंस सेंटर", nav_why: "VV क्यों", proof_families: "परिवारों ने VV Interio चुना —", watch_video: "YouTube पर वीडियो देखें", why_soon: "हमारी कहानी लिखी जा रही है — हमारा काम देखने स्टूडियो आइए।", why_factory: "फ़ैक्टरी में बना", why_local: "स्थानीय बढ़ईगिरी",
   },
 };

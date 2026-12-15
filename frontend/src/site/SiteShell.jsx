@@ -44,11 +44,13 @@ function Header({ t, lang, setLang, user }) {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
+  const { site } = useSite() || {};
+  const nav = site?.experience?.mode && site.experience.mode !== "off" ? [...NAV, ["/experience/marine", "nav_experience"]] : NAV;  // EXP1: link only when the Owner turned it on
   const link = ({ isActive }) => `rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-white/70 ${isActive ? "text-[#6B1F2A]" : "text-ink/75"}`;
   return <header className="sticky top-0 z-40 border-b border-white/60 bg-[#FCFBF8]/80 backdrop-blur-xl" data-testid="site-header">
     <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
       <Link to="/" className="shrink-0" aria-label="VV Interio home" data-testid="site-logo"><BrandLogo className="h-9 w-auto sm:h-10" testid="site-brand-logo" /></Link>
-      <nav className="ml-4 hidden flex-1 items-center gap-1 whitespace-nowrap xl:flex" aria-label="Main">{NAV.map(([to, k]) => <NavLink key={to} to={to} className={link} data-testid={`site-nav-${to.slice(1)}`}>{t(k)}</NavLink>)}
+      <nav className="ml-4 hidden flex-1 items-center gap-1 whitespace-nowrap xl:flex" aria-label="Main">{nav.map(([to, k]) => <NavLink key={to} to={to} className={link} data-testid={`site-nav-${to.slice(1)}`}>{t(k)}</NavLink>)}
         <Link to="/price-calculator" className="rounded-full px-3 py-2 text-sm font-medium text-ink/75 hover:bg-white/70" data-testid="site-nav-price-calculator">{t("nav_price")}</Link></nav>
       <div className="ml-auto flex items-center gap-2">
         <button type="button" onClick={() => setLang(lang === "en" ? "hi" : "en")} className="min-h-[44px] rounded-full border border-[#B08D57]/40 bg-white/70 px-3 text-sm font-semibold text-[#6B1F2A]" aria-label="Change language" data-testid="site-lang-toggle">{lang === "en" ? "हिन्दी" : "English"}</button>
@@ -56,7 +58,7 @@ function Header({ t, lang, setLang, user }) {
         <button type="button" onClick={() => setOpen(!open)} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/70 xl:hidden" aria-label="Menu" aria-expanded={open} data-testid="site-menu-btn">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </div>
     </div>
-    {open && <nav className="grid gap-1 border-t border-white/60 px-4 pb-4 pt-2 xl:hidden" aria-label="Mobile" data-testid="site-mobile-nav">{NAV.map(([to, k]) => <NavLink key={to} to={to} className={link}>{t(k)}</NavLink>)}
+    {open && <nav className="grid gap-1 border-t border-white/60 px-4 pb-4 pt-2 xl:hidden" aria-label="Mobile" data-testid="site-mobile-nav">{nav.map(([to, k]) => <NavLink key={to} to={to} className={link}>{t(k)}</NavLink>)}
       <Link to="/price-calculator" className="rounded-full px-3 py-2 text-sm font-medium text-ink/75">{t("nav_price")}</Link>{user && <Link to="/studio/home" className="rounded-full px-3 py-2 text-sm font-semibold text-[#17628D]">{t("go_studio")}</Link>}</nav>}
   </header>;
 }
