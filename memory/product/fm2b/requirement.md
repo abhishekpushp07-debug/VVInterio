@@ -42,6 +42,10 @@ Q-812  Tag: Cost.Cap       Scale: ₹ spent per month vs cap   Meter: spend page
 Q-813  Tag: Once           Scale: duplicate generations with 2 servers   Meter: double-boot + queue test   Must: 0   Plan: 0
 Q-814  Tag: Safety         Scale: changed frozen PDFs / chosen designs / active looks; FIT1 / FM2 regressions   Meter: diff + tests   Must: 0   Plan: 0
 ```
+### One-tap generation (Owner, Dec 15: "ek jagah honi chahiye — regenerate image — tab na AI kaam karega")
+- REQ-947 [event] When Owner / Designer press "Regenerate image" on any option, the system shall make a new picture for it automatically (ENG0 best method), judge it, and put it on the option when it passes — no download or upload by hand; the previous picture stays in the option's history.
+- REQ-948 [event] When Owner / Designer press "Generate missing" on a flat type, the system shall queue every empty option up to the minimums, within the monthly cap.
+- REQ-949 [always] The system shall let the Owner pick the picture model: "Universal Key · gpt-image-2" (default, works today) or "Own OpenAI key · gpt-image-2.6" (ChatGPT Images 2.6, used when OPENAI_API_KEY is saved), and shall compare both on 10 options side by side before switching. (Astra 6.3 is OpenAI's text model; in ChatGPT the pictures come from Images 2.6.)
 
 ## Journeys
 - id: JRN-621

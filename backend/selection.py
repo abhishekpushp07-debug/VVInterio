@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from core import AppError, db, now_iso
 from designs import label_of
 from families import display_name, family, front, get_family, ist, log
-from looks import PRICE_LABEL, ensure_ready, style_columns, styles_of
+from looks import PRICE_LABEL, style_columns
 from packages import count_label, item_brief, uid
 
 router = APIRouter(prefix="/api", tags=["InDesign selection & customise (cycle 6)"])
@@ -84,6 +84,7 @@ async def indesign_view(c, theme, public=False, show_prices=False):
     sel, rooms = c["sel"], c["rooms"]
     cols = await style_columns(c["lay"], c["lr"], c["site"], theme, c["u"])
     names = {r["room_id"]: r for r in cols["rooms"]}
+    sim = bool(c.get("u", {}).get("sim"))
     out = []
     preparing = sum(not st["prepared"] for st in cols["styles"])
     for st in cols["styles"]:
@@ -120,21 +121,44 @@ async def indesign_view(c, theme, public=False, show_prices=False):
         for room in r.get("rooms") or []:  # ID3.17: room cover = the design's picture of that room
             at = (names.get(room.get("room_id")) or {}).get("area_type") or room.get("area_type")
             room["picture"] = by_slot.get(AREA_SLOT.get(at)) or (by_slot.get("bedroom") or by_slot.get("master_bedroom") if AREA_SLOT.get(at) in ("master_bedroom", "bedroom", "kids") else None)
+            if sim and room["picture"] and (room.get("cover") or {}).get("kind") == "board":  # SIM2 Q-976: a strong approved picture instead of a pale product board
+                room["cover"] = {"kind": "picture", "picture": room["picture"]}
     cats = [{"code": t["code"], "label": t["label"]} async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
     return {"theme": theme, "theme_label": cols["theme_label"], "categories": cats, "styles": out, **({"price_label": PRICE_LABEL} if show_prices else {}),
             "flat_type": {"name": c["lay"]["name"], "code": c["lay"].get("code", c["lay"]["key"])},
-            **({} if public or not preparing else {"preparing": preparing, "preparing_note": f"{preparing} design{'s are' if preparing > 1 else ' is'} being prepared for this flat type"})}
+            **({} if public or not preparing else {"preparing": preparing, "preparing_note": "Getting designs ready…"})}
 
 
 @router.get("/families/{fid}/indesign", summary="InDesign chapter: the 5 styles of a category for the family's own flat type, with tour (in-scope rooms, own sizes, retained), reactions, compare, staff notes, 'Why this style'")
 async def indesign(fid: str, theme: str = "minimal", unit_id: Optional[str] = None, prices: bool = False, user=Depends(front)):
     import pres4
     c = await context(fid, unit_id)
-    await ensure_ready(c["lay"]["id"])  # HOT1 REQ-767: a flat type without looks is prepared at once
+    from looks import ready_soon
+    await ready_soon(c["lay"]["id"])  # SIM2: prepared in the background; the meeting shows "Getting designs ready…"
     sel = c["sel"]
     v = await indesign_view(c, theme, show_prices=prices and await pres4.can_show(user))  # PRES4: prices only when the Owner allows them
     hist = [{**h, "ist": ist(h["at"])} for h in sel["history"]]
+    await fit_badges(c["lay"]["id"], theme, v)
     return {**v, "unit_id": c["u"]["id"], "version": sel["version"], "chosen": sel["chosen"], "history": hist, "compare": sel["compare"]}
+
+
+async def fit_badges(lid, theme, v):
+    """SIM2: every design gets "Fits your home" / "Changes needed in <room>" from the FIT1 ranking, plain lines per room; best fit first."""
+    import fit as FIT
+    d = await db.fit_layouts.find_one({"layout_id": lid}, {"_id": 0, "ranking": 1, "rank_v": 1}) or {}
+    if d and d.get("rank_v") != FIT.RANK_V and lid not in FIT._reranking:  # older ranking without named replacements: re-rank in the background
+        FIT._reranking.add(lid)
+        FIT.build_soon(lid, done=lambda: FIT._reranking.discard(lid))
+    rank = {x["style_id"]: (i, x) for i, x in enumerate((d.get("ranking") or {}).get(theme, []))}
+    for s in v.get("styles", []):
+        i, x = rank.get(s["style_id"], (999, None))
+        s["fit_rank"] = i
+        if not x:
+            continue
+        rooms = list(dict.fromkeys(m.split(":")[0] for m in x["misses"]))
+        s["fit"] = {"fits": not x["misses"], "badge": "Fits your home" if not x["misses"] else f"Changes needed in {', '.join(rooms[:2])}{' +' if len(rooms) > 2 else ''}",
+                    "lines": [FIT.plain_miss(m) for m in x["misses"]], "at": x.get("misses_at") or []}
+    v.get("styles", []).sort(key=lambda s: s["fit_rank"])
 
 
 @router.get("/families/{fid}/indesign/compare", summary="Compare 2–4 ticked designs side by side, room by room (ID3 REQ-697)")

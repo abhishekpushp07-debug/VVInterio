@@ -601,7 +601,7 @@ async def prepare_flat_type(lay, by=AUTO, sts=None, ctx=None):
             out["held"].append({"style": st["name"], "reasons": res["reasons"]})
             continue
         r = await db.package_revs.find_one({"package_id": res["package_id"], "rev": res["rev"]}, {"_id": 0})
-        if not await activate_rev(r, by):
+        if r and not await activate_rev(r, by):  # the flat type / rev may vanish mid-prepare
             out["activated"] += 1
     return out
 
@@ -623,6 +623,14 @@ async def ensure_ready(layout_id, by=AUTO):
 
 
 _tasks = set()
+_busy = {}
+
+
+async def ready_soon(layout_id):
+    """SIM2: open the meeting at once; missing designs are prepared in the background and fill in."""
+    if layout_id and not (_busy.get(layout_id) and not _busy[layout_id].done()) and await missing_looks(layout_id, await styles_of(live=True)):
+        prepare_soon(layout_id)
+    return bool(layout_id and _busy.get(layout_id) and not _busy[layout_id].done())
 
 
 def prepare_soon(layout_id, by=AUTO):
@@ -632,6 +640,8 @@ def prepare_soon(layout_id, by=AUTO):
             await ensure_ready(layout_id, by)
         except Exception:
             log.exception("Auto-prepare looks failed for %s", layout_id)
+        import fit as _fit
+        _fit.build_soon(layout_id)  # rank "Made for your flat" once the designs are committed
         from mas1 import drop_orphans
         await drop_orphans(layout_id)
     import fit
@@ -639,6 +649,9 @@ def prepare_soon(layout_id, by=AUTO):
     t = asyncio.create_task(go())
     _tasks.add(t)
     t.add_done_callback(_tasks.discard)
+    if layout_id:
+        _busy[layout_id] = t
+        t.add_done_callback(lambda _t: _busy.get(layout_id) is _t and _busy.pop(layout_id, None))
 
 
 async def ensure_index():

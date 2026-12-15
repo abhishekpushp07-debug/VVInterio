@@ -1,0 +1,39 @@
+{
+  "summary": "Retest of the SIM1 fixes from iteration_57. Backend: the regression suite test_sim1_simple_add.py passes 18/18. The new test_sim1_fixes.py passes 7/8. 403 copy, tower rename 409/400, hide 404/400, unlink 404/400, flat sort (G01,101,102,201,1001; legacy floor=None sorts by code), legacy floor=None unchanged after a plain PUT, expand ('T1–T3' = 'T1-T3' = 'T1 to T3'; 'T1oT6' is one name), and society delete archiving sim_sig layouts (archived:true, archived_with=trash id) all verified. One gap: archived layouts still appear in GET /api/flat-type-library. Frontend: Save flat is bottom-left, and elementFromPoint at its left, centre and right returns the button at 1920, 768 and 390 on both /flats/new and /add/flats/:fid. A real mouse tap saves. Nav 'Societies' is hidden for Consultant and Front desk and shown for Owner and Designer. Undo after deleting flat 404 or tower T5 reloads the landing page, and the restored card appears. Toasts read '1 tower added', '1 tower added · T6 is already there', 'T6 is already there', '2 towers added'. Cards read '1 tower · 2 flats', '0 towers · 1 flat'. 11.99 ft shows ft=12 with the inch box empty, and 8.5 shows 8 ft 6 in.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/flat-type-library (mas1.library)", "issue": "Does not filter archived layouts. After a society delete, its sim_sig layouts are correctly archived:true with archived_with=trash id, but they are still listed (e.g. 'S01') in the Masters flat-type library (/masters/flat-types) and the MastersAdd search. Add 'archived': {'$ne': True} to both finds. Advanced → Flat types (/layouts) only shows the default site, so it is not affected in practice, but GET /api/layouts does not filter archived either."},
+      {"endpoint": "POST /api/trash/restore/{tid} (kind=project)", "issue": "Restoring a society does not un-archive the layouts with archived_with == that trash id, so the hidden flat details stay archived after Undo / Recently deleted restore. details_for will then make new S0x types instead of reusing them."},
+      {"endpoint": "GET /api/sim/towers/{tid} summary()", "issue": "Plural bug in the rooms summary: '0 bedrooms · 1 rooms'. Room count is not singularised."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FlatForm sticky Save vs sonner toasts (390px)", "issue": "The Live Helper no longer covers Save. But at 390 the bottom-centre sonner toast ('Flat 303 saved…', 'Enter the flat number') sits over Save while it shows (elementFromPoint returns the toast at all 3 points). If the pointer stays over it, sonner pauses the timer and the toast stays. Consider toast position top-center on mobile, or give Save more bottom offset.", "selector": "[data-testid='sim-flat-save']", "priority": "LOW"},
+      {"component": "/add/societies direct URL for non-editor roles", "issue": "The nav item is now hidden. But a Consultant or Front desk user who opens /add/societies directly still gets two duplicate 403 toasts and an endless 'Loading societies' spinner. The route is not guarded and there is no empty or error state.", "selector": "[data-testid='sim-societies-page']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "FlatForm room row", "issues": ["A whole-number size shows an empty inch box (11.99 → '12' ft, '' in) rather than '0'. This matches 'never 12 in', but the spec text says '12 ft 0 in'. Confirm that blank is intended."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_sim1_simple_add.py", "/app/backend/tests/test_sim1_fixes.py", "/app/test_reports/pytest/pytest_sim1_iter58.xml"],
+  "action_items": [
+    "Filter archived:true layouts out of /api/flat-type-library (and /api/layouts)",
+    "On restore of a project from trash, un-archive layouts with archived_with == trash id",
+    "Fix '1 rooms' plural in sim1.summary()",
+    "Optional: guard /add/* routes for non-ADV roles, de-duplicate the 403 toast, and keep sonner toasts off the sticky Save on phones"
+  ],
+  "critical_code_review_comments": [
+    "Uploads.archive Undo: there is no try/catch around restore. If restore fails (e.g. 409 'Restore its tower first'), no toast is shown and window.location.reload() still runs.",
+    "mas1.delete project hook archives sim layouts only after archive() has removed the site. That is fine, but restore() has no matching reverse step.",
+    "edit_flat floor logic is correct for legacy flats (verified: floor None stays None, and number / label / floor_id are unchanged)."
+  ],
+  "updated_files": ["/app/backend/tests/test_sim1_fixes.py"],
+  "success_rate": {"backend": "96% (25/26)", "frontend": "100% of the requested fixes verified"},
+  "seed_data_creation": "All test data was tscheck-fix-* / tscheck-ui-* societies, archived afterwards via trash delete. A pre-existing 'tscheck-sim Vinayak' society (6 towers, 13 flats) was not created by this run and was left untouched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest tests/test_sim1_simple_add.py tests/test_sim1_fixes.py. test_sim1_fixes::test_99 fails only on the /flat-type-library archived leak. Sonner toasts: do not remove their DOM nodes in Playwright (it causes a React insertBefore crash); read them with all_inner_texts. Save hit-test: elementFromPoint at the sim-flat-save left, centre and right."
+}

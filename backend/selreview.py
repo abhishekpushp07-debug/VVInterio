@@ -66,7 +66,7 @@ async def snapshot(c, user):
             "flat": {"project": (fl.get("project") or {}).get("name"), "label": fl["label"], "flat_type": (fl.get("flat_type") or {}).get("name"),
                      "bhk": (fl.get("flat_type") or {}).get("bhk"), "carpet": (fl.get("flat_type") or {}).get("carpet_sqft")},
             "style": {"name": st.get("name"), "label": label_of(st), "category": LABEL.get(sel["chosen"]["theme"]), "story": st.get("story", []), "palette": st.get("palette", []), "rev": sel["chosen"]["rev"]},
-            "rooms": rooms, "favourites": cats, "remarks": sel["remarks"],
+            "rooms": rooms, "favourites": cats, "remarks": sel["remarks"], **(await loved_and_hearts(sel)),
             "lines": [{k: x[k] for k in ("room", "slot", "item")} for x in (e or {}).get("lines", [])],  # PRES4 REQ-850: no price in a new Selection
             "plan2d": plan and {k: plan[k] for k in ("asset_id", "mirrored", "label", "from")}}
 
@@ -307,3 +307,15 @@ async def public_pdf(token: str):
     if not s or s["revoked"] or s["expires_at"] < datetime.now(timezone.utc).isoformat():
         raise AppError(410, SHARE_EXPIRED)
     return pdf_response(await pdf_bytes(await version_of(s["family_id"], s["ref"], s.get("unit_id"))), s["ref"])
+
+
+async def loved_and_hearts(sel):
+    """SIM2 REQ-984: Summary keeps the designs the family loved and the pictures / posters they hearted."""
+    ids = [k for k, v in (sel.get("reactions") or {}).items() if v == "love"]
+    ds = {d["id"]: d async for d in db.indesign_styles.find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "name": 1, "theme": 1, "code": 1})}
+    loved = [{"style_id": i, "name": ds[i]["name"], "category": LABEL.get(ds[i].get("theme"), "")} for i in ids if i in ds]
+    hearts = [{"kind": v.get("kind"), "title": v.get("title") or "Inspiration", "asset_id": v.get("asset_id"), "picture_id": v.get("picture_id")} for v in (sel.get("insp_hearts") or {}).values()]
+    pics = [v for v in (sel.get("pic_reactions") or {}).values() if v.get("value") == "love"]
+    names = {d["id"]: d["name"] async for d in db.indesign_styles.find({"id": {"$in": [p.get("style_id") for p in pics]}}, {"_id": 0, "id": 1, "name": 1})}
+    hearts += [{"kind": "design picture", "title": f"{names.get(p.get('style_id'), 'Design')} · {p.get('room') or 'picture'}", "asset_id": p.get("asset_id"), "picture_id": p.get("picture_id")} for p in pics]
+    return {"loved_designs": loved, "hearts": hearts}

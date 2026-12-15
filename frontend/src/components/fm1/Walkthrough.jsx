@@ -69,7 +69,7 @@ function Player({ t, sid }) {
     if (!full && keep.current) [0, 120, 400].forEach((ms) => setTimeout(() => window.scrollTo({ top: keep.current, behavior: "instant" }), ms)); // "Back to meeting" returns to the same place
     return () => { document.documentElement.style.overflow = ""; };
   }, [full]);
-  const blocked = !t.embed?.ok;
+  const blocked = false;  // never hide a walkthrough because of a stored check: always try the frame, the 12 s fallback covers a site that won't play
   const showTv = () => { api.patch(`/present/${sid}`, { tour: tvMsg ? {} : { tour_id: t.id, room } }).then(() => setTvMsg(!tvMsg)).catch(() => {}); };
   useEffect(() => { if (tvMsg) api.patch(`/present/${sid}`, { tour: { tour_id: t.id, room } }).catch(() => {}); }, [room]); // eslint-disable-line react-hooks/exhaustive-deps
   const chips = t.rooms.length > 0 && <Segmented testid="walkthrough-rooms" value={room} onChange={setRoom} options={[{ value: "", label: "Start" }, ...t.rooms.map((r) => ({ value: r.name, label: r.name }))]} />;
@@ -118,8 +118,7 @@ export function TvTour({ tour }) {
   return <div className="fixed inset-0 z-[60] flex flex-col bg-[#FBF8F3]" data-testid="tv-tour">
     <div className="flex items-center justify-between px-[3vw] py-[2vh]"><div className="font-serif text-4xl text-ink" data-testid="tv-tour-title">{tour.title}{tour.room ? ` · ${tour.room}` : ""}</div><BrandLogo className="h-12" testid="tv-tour-brand" /></div>
     <div className="relative flex-1 px-[2vw] pb-[2vh]">
-      {tour.embed_ok ? <TourFrame src={tour.src} title={tour.title} className="rounded-[28px]" testid="tv-tour-iframe" />
-        : <div className="flex h-full items-center justify-center text-center font-serif text-4xl text-ink/70" data-testid="tv-tour-blocked">This tour plays on your designer's screen</div>}
+      <TourFrame src={tour.src} title={tour.title} className="rounded-[28px]" testid="tv-tour-iframe" />
     </div>
   </div>;
 }

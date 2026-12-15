@@ -5,10 +5,12 @@ import { PicImg } from "../pages/id1/common";
 export const absPic = (p) => (p && p.vv ? { ...p, display: Object.fromEntries(Object.entries(p.display).map(([k, v]) => [k, `${BASE}${v}`])) } : p);
 export const sketchUrl = (o, tvToken) => `${BASE}${o.sketch}${tvToken ? `?t=${tvToken}` : ""}`;
 
+export const LABELLED = ["VV visualisation", "Similar look"];  // FM2b REQ-935: labelled in the meeting and on the TV
+
 export function FitVisual({ o, className = "", testid }) {
   if (o.picture) return <span className={`relative block ${className}`} data-testid={testid}>
     <PicImg p={absPic(o.picture)} className="h-full w-full" alt={o.caption} />
-    {o.source === "VV visualisation" && <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink" data-testid={`${testid}-vv`}>VV visualisation</span>}
+    {LABELLED.includes(o.source) && <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink" data-testid={o.source === "Similar look" ? `${testid}-similar` : `${testid}-vv`}>{o.source}</span>}
   </span>;
   return <span className={`relative flex items-center justify-center bg-[#FBF8F3] ${className}`} data-testid={testid} data-kind="sketch">
     <img src={sketchUrl(o)} alt={`To-scale sketch: ${o.caption}`} loading="lazy" className="h-full w-full object-contain p-2" />

@@ -60,7 +60,7 @@ async def library(q: str = "", bhk: str = ""):
     names = {x["id"]: x["name"] async for x in db.layouts.find({"variant_of": None}, {"id": 1, "name": 1})}
     rows = []
     rx = q.strip().lower().replace(" ", "")
-    async for x in db.layouts.find({"variant_of": None}, {"_id": 0, "id": 1, "key": 1, "code": 1, "name": 1, "bhk": 1, "carpet_sqft": 1, "site_id": 1, "current_rev": 1, "created_at": 1, "duplicated_from": 1, "test_only": 1}).sort("code", 1):
+    async for x in db.layouts.find({"variant_of": None, "archived": {"$ne": True}}, {"_id": 0, "id": 1, "key": 1, "code": 1, "name": 1, "bhk": 1, "carpet_sqft": 1, "site_id": 1, "current_rev": 1, "created_at": 1, "duplicated_from": 1, "test_only": 1}).sort("code", 1):
         x["bhk"] = norm_bhk(x.get("bhk"))
         if bhk and x["bhk"] != norm_bhk(bhk):
             continue
@@ -230,7 +230,7 @@ async def add_flats(tid: str, b: AddFlats, user=Depends(editor)):
 @router.get("/towers/{tid}/floors", summary="MAS1: floors of a tower with flat counts (for edit / delete)")
 async def tower_floors(tid: str):
     n = {r["_id"]: r["n"] async for r in db.units.aggregate([{"$match": {"tower_id": tid}}, {"$group": {"_id": "$floor_id", "n": {"$sum": 1}}}])}
-    return {"floors": [{**f, "flats": n.get(f["id"], 0)} async for f in db.floors.find({"tower_id": tid}, {"_id": 0}).sort("seq", 1)]}
+    return {"floors": [{**f, "flats": n.get(f["id"], 0)} async for f in db.floors.find({"tower_id": tid}, {"_id": 0}).sort("seq", 1) if not f.get("sim") or n.get(f["id"])]}
 
 
 class FloorIn(BaseModel):
@@ -260,7 +260,7 @@ TYPE_DOCS = ("layout_revs", "packages", "package_revs", "fit_layouts", "plan_fil
 
 
 async def families_on(unit_ids):
-    return [f["name"] async for f in db.projects.find({"kind": "family", "flats.unit_id": {"$in": unit_ids}}, {"name": 1}).limit(5)]
+    return [f["name"] async for f in db.projects.find({"kind": "family", "flats.unit_id": {"$in": unit_ids}, "archived": {"$ne": True}}, {"name": 1}).limit(5)]
 
 
 async def in_use(kind, doc):
@@ -331,6 +331,8 @@ async def delete(kind: str, rid: str, user=Depends(current_user)):
     if kind == "flat":  # FM1b: the flat's own plans (and their history) go with it and come back on Undo
         extra = {"plan_files": [x async for x in db.plan_files.find({"unit_id": rid, "scope": "unit"}, {"_id": 0})]}
     t = await archive(kind, coll, rid, f"{NOUN.get(kind, '')}{doc.get(label) or rid}", doc, extra, user)
+    if kind == "project":  # SIM1: the society's hidden flat details (no flats left — delete is refused otherwise) go with it
+        await db.layouts.update_many({"site_id": rid, "sim_sig": {"$exists": True}, "archived": {"$ne": True}}, {"$set": {"archived": True, "archived_with": t["id"]}})
     return {"ok": True, "trash_id": t["id"], "message": f"{t['label']} deleted", "label": t["label"]}
 
 
@@ -378,6 +380,8 @@ async def restore(tid: str, user=Depends(current_user)):
     for c, rows in (t.get("extra") or {}).items():
         if rows:
             await db[c].insert_many([dict(r) for r in rows])
+    if t["kind"] == "project":  # SIM1: its hidden flat details come back with it
+        await db.layouts.update_many({"archived_with": tid}, {"$set": {"archived": False}, "$unset": {"archived_with": 1}})
     await db.trash.update_one({"id": tid}, {"$set": {"restored_at": now_iso(), "restored_by": user["name"]}})
     return {"ok": True, "message": f"{t['label']} restored", "kind": t["kind"], "record_id": t["record_id"]}
 

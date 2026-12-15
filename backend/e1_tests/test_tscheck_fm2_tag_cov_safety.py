@@ -9,7 +9,7 @@ def test_coverage(owner):
     r = owner.get("/fm2/coverage", timeout=120)
     assert r.status_code == 200, r.text
     ft = next(x for x in r.json()["flat_types"] if x["layout_id"] == OWNER_L)
-    assert ft["options"] == 130 and ft["with_picture"] == 28 and ft["pct"] == 21.5, ft
+    assert ft["options"] == 130 and ft["with_picture"] >= 52 and ft["pct"] >= 40, ft  # FM2 curation round (Owner-reviewed): 21.5% → 40.8%
     assert r.json()["projects"] and all("pct" in p for p in r.json()["projects"])
 
 

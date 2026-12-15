@@ -59,14 +59,15 @@ def b64(b):
 
 
 # ---------- text / vision (judge + prompt writer) ----------
-async def claude(system, text, images=(), max_tokens=900, kind="eng0_text"):
+async def claude(system, text, images=(), max_tokens=900, kind="eng0_text", guard_fn=None, models=None):
+    """guard_fn / models: FM2b passes its own monthly-cap guard and Claude Opus 5.5 only."""
     from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
-    order = [_state["judge"]] if _state["judge"] else JUDGES
+    order = models or ([_state["judge"]] if _state["judge"] else JUDGES)
     last = None
     for model in order:
         pin, pout = PRICE[model]
         est = ((len(system) + len(text)) / 4 + 1200 * len(images)) * pin / 1e6 * USD_INR + max_tokens * pout / 1e6 * USD_INR
-        await guard(est)
+        await (guard_fn or guard)(est)
         t = time.time()
         try:
             chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=uuid.uuid4().hex, system_message=system).with_model("anthropic", model).with_params(max_tokens=max_tokens)
@@ -82,7 +83,8 @@ async def claude(system, text, images=(), max_tokens=900, kind="eng0_text"):
             raise AppError(502, f"{model} returned an empty answer")
         inr = ((len(system) + len(text)) / 4 + 1200 * len(images)) * pin / 1e6 * USD_INR + (len(out) / 4) * pout / 1e6 * USD_INR
         await log(kind, model, True, inr, int(1000 * (time.time() - t)))
-        _state["judge"] = model
+        if not models:
+            _state["judge"] = model
         return out, model
     raise AppError(502, f"No judge model available: {last}")
 
@@ -103,9 +105,11 @@ JUDGE_SYS = ("You are a strict senior interior designer judging a room picture f
              '{"scores":{...6 keys...},"reasons":["short reason", ...]}')
 
 
-async def judge(pic, sketch, ctx):
+async def judge(pic, sketch, ctx, **kw):
     txt = f"Room: {ctx['room']} {ctx['size']}. Category: {ctx['category']}. Level: {ctx['level']}. Fit spec: {ctx['spec']}. Image 1 = the picture to judge; image 2 = the top-view sketch to scale."
-    out, model = await claude(JUDGE_SYS, txt, [pic, sketch], 1200, "eng0_judge")
+    if ctx.get("view"):  # FM2b: how the sketch's walls map to the camera at the doorway, so placement is checked on the right walls
+        txt += f" Camera at the doorway; {ctx['view']}. Judge the subject category; other furniture only needs to be plausible and not contradict the sketch."
+    out, model = await claude(JUDGE_SYS, txt, [pic, sketch], 1200, kw.pop("kind", "eng0_judge"), **kw)
     j = parse_json(out)
     if not isinstance(j, dict) or not j.get("scores"):  # loose read: inch marks inside the reasons often break strict JSON
         sc = {k: int(m.group(1)) for k in RUBRIC for m in [re.search(rf'"{k}"\s*:\s*(\d+)', out)] if m}
@@ -123,9 +127,9 @@ PROMPT_SYS = ("You write image-generation prompts for photoreal interior renders
               "from the window named in the layout, keep every piece of furniture on exactly the wall named in 'Seen from the doorway', realistic Indian apartment details (plain plastered walls, vitrified floor, switchboards), no people, no text. Reply JSON list of strings only, same order.")
 
 
-async def write_prompts(slots):
+async def write_prompts(slots, **kw):
     lines = "\n".join(f"{i + 1}. {s['room']} {s['size']} · {s['category']} · {s['level']} · {s['spec']}" + (f" · {s['view']}" if s.get("view") else "") for i, s in enumerate(slots))
-    out, model = await claude(PROMPT_SYS, lines, (), max(2500, 450 * len(slots)), "eng0_prompts")
+    out, model = await claude(PROMPT_SYS, lines, (), max(2500, 450 * len(slots)), kw.pop("kind", "eng0_prompts"), **kw)
     arr = parse_json(out)
     if isinstance(arr, dict):  # {"prompts": [...]} or similar
         arr = next((v for v in arr.values() if isinstance(v, list)), None)

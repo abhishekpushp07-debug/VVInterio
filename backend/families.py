@@ -78,9 +78,9 @@ async def flat_brief(unit_id):
 
 async def ready_unit(unit_id):
     """HOT1 REQ-767: the flat's flat type gets its looks at once (no-op when already prepared)."""
-    from looks import ensure_ready
+    from looks import ready_soon
     u = await db.units.find_one({"id": unit_id}, {"_id": 0, "layout_id": 1})
-    await ensure_ready((u or {}).get("layout_id"))
+    await ready_soon((u or {}).get("layout_id"))
 
 
 def row(f):
@@ -494,7 +494,10 @@ async def tv_chapter(link, s, f):
             st = c["sel"].get("chosen") and await db.indesign_styles.find_one({"id": c["sel"]["chosen"]["style_id"]}, {"_id": 0, "name": 1})
             out["review"] = {"style": st and st["name"], **({"total": e["total"], "label": "GST extra"} if e else {})}
     elif s["chapter"] == "indesign":
-        v = await indesign_view(c, focus.get("theme") or (c["sel"].get("chosen") or {}).get("theme") or "minimal", public=True, show_prices=s["show_prices"])
+        th = focus.get("theme") or (c["sel"].get("chosen") or {}).get("theme") or "minimal"
+        v = await indesign_view(c, th, public=True, show_prices=s["show_prices"])
+        from selection import fit_badges
+        await fit_badges(c["lay"]["id"], th, v)
         from lookfilm import tv_film
         import fit
         out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "film": await tv_film(s),

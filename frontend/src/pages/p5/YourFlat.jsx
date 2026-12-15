@@ -69,10 +69,10 @@ export function FilmsSection({ films, level, setLevel, playing, onPlay, tv }) {
 
 export function PlansSection({ plans, src = (id) => media(id, "large"), tv }) {
   const { open } = useViewer();
-  if (!plans) return null;  // REQ-760: nothing uploaded → nothing rendered
+  if (!plans || (!plans.plan2d && !(plans.views3d || []).length)) return null;  // REQ-760: nothing uploaded → nothing rendered
   const p2 = plans.plan2d;
   const v3 = plans.views3d || [];
-  const all = [...(p2 ? [{ asset_id: p2.asset_id, caption: p2.label || "2D plan" }] : []), ...v3.map((v, i) => ({ asset_id: v.asset_id, caption: `3D view ${i + 1}` }))];
+  const all = [...(p2 ? [{ asset_id: p2.asset_id, caption: p2.label || "2D plan" }] : []), ...v3.map((v, i) => ({ asset_id: v.asset_id, caption: v.caption || `3D view ${i + 1}` }))];
   const view = (i) => !tv && open(all.map((x) => ({ asset_id: x.asset_id, src: src(x.asset_id), caption: x.caption })), i);
   return <section className="space-y-4" data-testid="home-plans">
     <h2 className={`font-serif text-ink ${tv ? "text-4xl" : "text-3xl"}`}>Plans</h2>
@@ -82,7 +82,7 @@ export function PlansSection({ plans, src = (id) => media(id, "large"), tv }) {
         <figcaption className="flex items-center justify-between gap-3 px-2 pt-2 text-sm text-ink/65"><span data-testid="plan-2d-label">{p2.label || "2D plan"}{p2.mirrored && <span className="ml-2 text-xs text-ink/45">(labels on the drawing read mirrored)</span>}</span>
           {p2.pdf && !tv && <a href={`${process.env.REACT_APP_BACKEND_URL}/api/plans/${p2.id}/pdf`} target="_blank" rel="noreferrer" className="font-semibold underline" data-testid="plan-2d-pdf">Open PDF</a>}</figcaption></figure>}
       {v3.length > 0 && <div className={`grid gap-3 ${p2 ? "content-start" : "sm:grid-cols-2 lg:grid-cols-3"}`} data-testid="plan-3d">{v3.map((v, i) => <button key={v.asset_id} type="button" onClick={() => view(p2 ? i + 1 : i)}
-        className="glass overflow-hidden rounded-[24px] p-2" data-testid={`plan-3d-${i}`}><img src={src(v.asset_id)} alt={`3D view ${i + 1}`} className="aspect-[4/3] w-full rounded-[18px] object-cover" /></button>)}</div>}
+        className="glass overflow-hidden rounded-[24px] p-2" data-testid={`plan-3d-${i}`}><img src={src(v.asset_id)} alt={v.caption || `3D view ${i + 1}`} className="aspect-[4/3] w-full rounded-[18px] object-cover" />{v.caption && <span className="block px-1 pt-1 text-left text-xs text-ink/60">{v.caption}</span>}</button>)}</div>}
     </div>
   </section>;
 }
@@ -92,7 +92,7 @@ function PlanUpload({ fid, unitId, onDone }) {
   const [mine, setMine] = useState([]);
   const list = useCallback(() => api.get("/plans", { params: { family_id: fid } }).then((r) => setMine(r.data.plans.filter((p) => p.unit_id === unitId))), [fid, unitId]);
   useEffect(() => { list(); }, [list]);
-  const del = async (p) => { try { await api.delete(`/plans/${p.id}`); toast.success("Removed. The flat type's plan shows again"); list(); onDone(); } catch (e) { toast.error(errMsg(e)); } };
+  const del = async (p) => { try { await api.delete(`/plans/${p.id}`); toast.success("Removed. The usual plan shows again"); list(); onDone(); } catch (e) { toast.error(errMsg(e)); } };
   const send = async (file) => {
     if (!file) return;
     const fd = new FormData(); fd.append("kind", kind); fd.append("family_id", fid); fd.append("unit_id", unitId); fd.append("file", file);
@@ -159,7 +159,7 @@ export default function YourFlat({ f, flat, sid, setF, reload, focus }) {
   const ft = flat?.flat_type;
   return <div className="space-y-10" data-testid="chapter-flat-live">
     <div className="space-y-2"><Reveal text={flat ? `Flat ${flat.label}` : "Your flat"} className="text-5xl xl:text-6xl" />
-      {flat && <p className="text-lg text-ink/60" data-testid="flat-line">{[flat.project?.name, ft?.name, ft?.bhk, ft?.carpet_sqft && `${Number(ft.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}</div>
+      {flat && <p className="text-lg text-ink/60" data-testid="flat-line">{[flat.project?.name, ft?.bhk, ft?.carpet_sqft && `${Number(ft.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}</div>
     {d && <FilmsSection films={d.films} level={level} setLevel={(x) => { setLevel(x); setPlaying(false); }} playing={false} onPlay={() => setPlaying(true)} />}
     {d && <WalkthroughSection tours={d.tours} sid={sid} />}
     {d && <PlansSection plans={d.plans} />}
@@ -167,7 +167,7 @@ export default function YourFlat({ f, flat, sid, setF, reload, focus }) {
     <Rooms f={f} flat={flat} saver={saver} />
     <div className="grid gap-4 lg:grid-cols-2">
       <LinkFlat sid={sid} hasFlat={!!flat} onLinked={() => { reload(); }} />
-      {flat && <section className="glass space-y-2 rounded-[26px] p-4"><div className="text-sm font-semibold text-ink">Plans for this family's flat</div><p className="text-xs text-ink/55">Overrides the flat type's plans for this family only.</p><PlanUpload fid={f.id} unitId={flat.unit_id} onDone={load} /></section>}
+      {flat && <section className="glass space-y-2 rounded-[26px] p-4"><div className="text-sm font-semibold text-ink">Plans for this family's flat</div><p className="text-xs text-ink/55">Overrides the usual plans for this family only.</p><PlanUpload fid={f.id} unitId={flat.unit_id} onDone={load} /></section>}
     </div>
   </div>;
 }

@@ -1,0 +1,133 @@
+{
+ "iteration": 31,
+ "passed": 17,
+ "failed": 0,
+ "bugs": [],
+ "notes": [
+  "B1: replacement line names the piece kind ('a 3-seater') rather than a product name; meets 'no smaller piece' wording \u2014 confirm if a product name was intended.",
+  "sim1-add-flat-room-tabs logs 'flat type' term on flat form (staff screen; unchanged from earlier iterations)."
+ ],
+ "action_items": [],
+ "retest_needed": false,
+ "checks": [
+  {
+   "criterion": "Backend SIM2/SIM1 suite",
+   "name": "backend/e1_tests/test_tscheck_sim2.py + test_tscheck_sim1*.py",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "8 passed in 7.7s (incl. guest no-sizes: has_sizes False + hint 'Add room sizes to see what fits')"
+  },
+  {
+   "criterion": "SIM2-B1 design detail fit lines",
+   "name": "sim2-designs-best-fit",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Living detail: fitting pieces listed first, then 'L-shaped sectional doesn't fit your Living \u2014 we use a 3-seater'; no 'a smaller piece'"
+  },
+  {
+   "criterion": "SIM2-B2 Summary favourites",
+   "name": "sim2-inspiration-hearts-colours",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Loved Silver Birch, Terracotta Hush shown as review-loved-*; 'Designs you loved' + 'Pictures you hearted' with 1 review-heart (assertions added this iteration)"
+  },
+  {
+   "criterion": "SIM2-B3 flat card tap",
+   "name": "sim2-flat-card-tap-present",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Present on tscheck flat 701 opens sim-present-dialog; tapping card body navigates to /add/flats/<id>, no dialog"
+  },
+  {
+   "criterion": "SIM2-B4 film poster wording",
+   "name": "sim2-presenter-no-internal-words",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Presenter Designs text: no 'InDesign' / S\\d\\d matches. Code: lookfilm.py eyebrow 'VV Interio \u00b7 {level} look', sub '{level} \u00b7 {bhk} \u00b7 {society}' for sim flats (no paid film rendered)"
+  },
+  {
+   "criterion": "Guest meetings (JRN-656)",
+   "name": "sim2-guest-start-devices-plain-words",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "no-flat msg shown; plain-word hits []; backend test asserts no-sizes hint"
+  },
+  {
+   "criterion": "Regression",
+   "name": "sim2-present-from-flat",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "24 cards in 1.2s"
+  },
+  {
+   "criterion": "Regression",
+   "name": "sim2-your-home-family-copy",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "family copy edit ok"
+  },
+  {
+   "criterion": "Regression",
+   "name": "sim2-choose-items-summary-pdf",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "SEL-2026-02351-v1"
+  },
+  {
+   "criterion": "Regression",
+   "name": "sim2-staff-menu-tv",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "presenter bad words []"
+  },
+  {
+   "criterion": "Regression",
+   "name": "sim1-society-towers",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "5 taps"
+  },
+  {
+   "criterion": "Regression",
+   "name": "sim1-add-flat-room-tabs",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "6 rooms saved"
+  },
+  {
+   "criterion": "Regression",
+   "name": "sim1-phone-390-plain-words",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "FOUND []"
+  },
+  {
+   "criterion": "Regression SIM2-B3",
+   "name": "sim1-copy-shared-edit",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "PUT 200 confirm 13 flats"
+  },
+  {
+   "criterion": "Regression SIM2-B3",
+   "name": "sim1-tower-uploads-inherit-hide",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "inherit + hide ok"
+  },
+  {
+   "criterion": "Regression SIM2-B3",
+   "name": "sim1-existing-advanced-delete",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "delete refused 409 as designed"
+  },
+  {
+   "criterion": "Regression (updated to SIM2 Designs view)",
+   "name": "sim1-new-flat-meeting-ready",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "fit-view assertion replaced by style-fit-* badges: 24 badges at 2.7s"
+  }
+ ]
+}

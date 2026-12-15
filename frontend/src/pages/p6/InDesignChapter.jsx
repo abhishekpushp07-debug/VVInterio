@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
-import { Check, Columns3, ThumbsDown, Heart, HelpCircle, Clapperboard } from "lucide-react";
+import { Check, Columns3, ThumbsDown, Heart, HelpCircle, Clapperboard, MoreHorizontal } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "../../components/ui/dialog";
 import { LookFilmLoader } from "../../components/LookFilm";
 import { toast } from "sonner";
 import { api } from "../../lib/api";
 import { range } from "../../lib/calc";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
-import { StatusPill } from "../../components/kit";
+import { StatusPill, Toggle } from "../../components/kit";
 import { media } from "../../lib/api";
 import { ProductImg, StaleBanner, useSelection } from "./common";
 import { useViewer } from "../../components/viewer/Viewer";
 import { Credit, PicImg, picSrc } from "../id1/common";
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../../components/ui/dropdown-menu";
+import { absPic } from "../../components/fit";
 import { FitView, MODES, PostersView, WoaView } from "./FitViews";
 
 const REACT_PIC = [{ value: "love", label: "Heart" }, { value: "maybe", label: "Maybe" }, { value: "no", label: "No" }];
@@ -55,6 +57,7 @@ export const Palette = ({ colors = [] }) => <div className="flex gap-1">{colors.
 export function Cover({ cover, tvToken, className = "", view }) {
   if (!cover) return <div className={`bg-paper-2 ${className}`} />;
   if (cover.kind === "render") return <ProductImg id={cover.asset_id} variant="large" tvToken={tvToken} className={className} view={view && { ...view, label: "AI visualisation" }} />;
+  if (cover.kind === "picture") return <PicImg p={absPic(cover.picture)} size="large" className={className} imgClass="h-full w-full object-cover" testid="design-cover-picture" />;
   const ps = cover.products || [];
   return <div className={`grid grid-cols-2 gap-0.5 bg-white ${className}`}>{ps.slice(0, 4).map((p, n) => <ProductImg key={p} id={p} tvToken={tvToken} className="aspect-[4/3]" view={view && { ...view, testid: `${view.testid || "cover-open"}-${n}`, index: n, items: ps.map((x) => ({ asset_id: x, src: media(x, "large"), thumb: media(x, "thumb"), caption: view.caption })) }} />)}
     {!ps.length && <div className="col-span-2 flex items-center justify-center p-4"><Palette colors={cover.palette} /></div>}</div>;
@@ -62,24 +65,65 @@ export function Cover({ cover, tvToken, className = "", view }) {
 
 const REACT = [{ v: "love", icon: Heart, label: "Love" }, { v: "maybe", icon: HelpCircle, label: "Maybe" }, { v: "no", icon: ThumbsDown, label: "No" }];
 
+const SIM_MODES = [{ value: "all", label: "Designs" }, { value: "posters", label: "Inspiration" }];
+
+// SIM2: "Made for your flat" on top, then every design best-fit first; "Only what fits" hides designs that need changes
+function AllDesigns({ d, fit, onlyFits, card }) {
+  const made = new Set((fit?.made_for_flat || []).map((m) => m.style_id));
+  const list = d.styles.filter((s) => !onlyFits || !s.fit || s.fit.fits);
+  const top = list.filter((s) => made.has(s.style_id));
+  return <div className="space-y-6" data-testid="all-designs">
+    {top.length > 0 && <section data-testid="made-for-flat"><div className="eyebrow mb-3">{top.some((s) => s.fit?.fits) ? "Made for your flat" : "Closest to your flat"}</div><div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{top.map(card)}</div></section>}
+    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">{list.filter((s) => !made.has(s.style_id)).map(card)}</div>
+    {!list.length && <p className="text-sm text-ink/60" data-testid="only-fits-empty">No design fits as it is — switch off "Only what fits" to see them all with the changes.</p>}
+  </div>;
+}
+
+// SIM2 REQ-987: film + compare sit behind the card's "⋯" so each card keeps 3 main controls (look · hearts · choose)
+function CardMore({ s, film, op }) {
+  return <DropdownMenu modal={false}>
+    <DropdownMenuTrigger asChild><button type="button" aria-label={`More for ${s.name}`} className="glass inline-flex h-11 w-11 items-center justify-center rounded-full text-ink" data-testid={`style-more-${s.style_id}`}><MoreHorizontal className="h-5 w-5" /></button></DropdownMenuTrigger>
+    <DropdownMenuContent align="end" className="z-50 w-56 rounded-2xl border border-white/70 bg-white/95 text-ink shadow-xl backdrop-blur-xl">
+      {s.package_id && <DropdownMenuItem className="min-h-[44px] cursor-pointer gap-2" onSelect={() => film(s)} data-testid={`style-film-${s.style_id}`}><Clapperboard className="h-4 w-4" />Play film</DropdownMenuItem>}
+      <DropdownMenuCheckboxItem className="min-h-[44px] cursor-pointer" checked={!!s.compare} onCheckedChange={(x) => op({ op: "compare", style_id: s.style_id, value: x ? "on" : "off" })} data-testid={`style-compare-${s.style_id}`}>Compare</DropdownMenuCheckboxItem>
+    </DropdownMenuContent>
+  </DropdownMenu>;
+}
+
 function StyleCard({ s, showPrices, open, op, film, fid }) {
   return <div className={`glass flex flex-col overflow-hidden rounded-[26px] ${s.chosen ? "ring-2 ring-blush-edge" : ""}`} data-testid={`style-card-${s.style_id}`}>
     <DesignHero s={s} open={open} op={op} fid={fid} />
     <div className="flex flex-1 flex-col gap-2 p-4">
       <div className="flex items-start justify-between gap-2"><div>{s.label && !s.hero && <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass" data-testid={`style-number-${s.style_id}`}>{s.label}</div>}<div className="font-serif text-2xl leading-tight text-ink">{s.name}</div></div>{s.chosen && <StatusPill tone="pink" data-testid={`style-chosen-${s.style_id}`}>Chosen</StatusPill>}</div>
       <p className="line-clamp-1 text-sm text-ink/65">{s.story[0]}</p>
+      {s.fit && <div data-testid={`style-fit-${s.style_id}`}><span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${s.fit.fits ? "bg-sky-100 text-ink" : "bg-amber-100 text-ink"}`}>{s.fit.badge}</span>
+        {s.fit.lines.slice(0, 2).map((l) => <p key={l} className="mt-1 text-xs text-ink/60">{l}</p>)}</div>}
       {s.prepared && <QuietButton onClick={() => open(s)} data-testid={`style-look-${s.style_id}`}>See the look for my flat</QuietButton>}
       <div className="flex items-center justify-between gap-2"><Palette colors={s.palette} />
-        {s.prepared && s.package_id && <button type="button" onClick={() => film(s)} className="glass inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold" data-testid={`style-film-${s.style_id}`}><Clapperboard className="h-3.5 w-3.5" />Play film</button>}</div>
+        {s.prepared && <CardMore s={s} film={film} op={op} />}</div>
       {showPrices && s.price && <div className="text-sm font-semibold text-ink" data-testid={`style-price-${s.style_id}`}>{fmt(s.price)} <span className="text-xs font-normal text-ink/55">GST extra</span></div>}
       {!s.prepared ? <StatusPill tone="amber" data-testid={`style-preparing-${s.style_id}`}>Being prepared</StatusPill> : <>
         <div className="flex flex-wrap items-center gap-1.5">{REACT.map(({ v, icon: I, label }) => <button key={v} type="button" aria-pressed={s.reaction === v} onClick={() => op({ op: "react", style_id: s.style_id, value: s.reaction === v ? null : v })}
-          className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${s.reaction === v ? "droplet-pill" : "glass"}`} data-testid={`style-react-${v}-${s.style_id}`}><I className="h-3.5 w-3.5" />{label}</button>)}
-          <label className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-ink/70"><input type="checkbox" checked={s.compare} onChange={(e) => op({ op: "compare", style_id: s.style_id, value: e.target.checked ? "on" : "off" })} data-testid={`style-compare-${s.style_id}`} />Compare</label></div>
+          className={`flex min-h-[44px] items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${s.reaction === v ? "droplet-pill" : "glass"}`} data-testid={`style-react-${v}-${s.style_id}`}><I className="h-3.5 w-3.5" />{label}</button>)}
+          {s.compare && <span className="ml-auto text-xs font-semibold text-ink/60" data-testid={`style-compare-on-${s.style_id}`}>In compare</span>}</div>
       </>}
       <PrimaryButton className="mt-auto" disabled={!s.prepared || s.chosen} onClick={() => op({ op: "choose", style_id: s.style_id }, { undo: () => op({ op: "undo_choose" }) })} data-testid={`style-choose-${s.style_id}`}>
         <Check className="h-4 w-4" />{s.chosen ? "Chosen" : "Choose this style"}</PrimaryButton>
     </div></div>;
+}
+
+// SIM2 REQ-980: room by room, the pieces that fit first; a piece that doesn't fit is marked with the plain line naming what we use instead
+function TourItems({ r, at, lines }) {
+  const byKey = Object.fromEntries(at.filter((x) => x.key).map((x) => [x.key, x.line]));
+  const bySlot = Object.fromEntries(at.map((x) => [x.slot, x.line]));
+  const miss = Object.fromEntries(r.items.map((i) => [i.slot, byKey[i.key] || bySlot[i.slot]]).filter(([, l]) => l));
+  const shown = new Set(Object.values(miss));
+  const roomLines = at.length ? at.map((x) => x.line).filter((l) => !shown.has(l)) : lines.filter((l) => l.includes(`your ${r.name} —`));
+  const items = [...r.items].sort((a, b) => (miss[a.slot] ? 1 : 0) - (miss[b.slot] ? 1 : 0));
+  return <div className="space-y-1.5"><ul className="space-y-1 text-sm text-ink/75">{items.map((i) => miss[i.slot]
+    ? <li key={i.slot} className="rounded-xl bg-amber-50/80 px-2 py-1" data-testid={`tour-miss-${r.room_id}-${i.slot}`}><span className="text-ink/45 line-through">{i.title}</span><div className="text-xs font-semibold text-amber-900">{miss[i.slot]}</div></li>
+    : <li key={i.slot} data-testid={`tour-fits-${r.room_id}-${i.slot}`}>· {i.title} <span className="text-ink/45">({i.slot})</span></li>)}</ul>
+    {roomLines.map((l) => <p key={l} className="text-xs font-semibold text-amber-900" data-testid={`tour-line-${r.room_id}`}>{l}</p>)}</div>;
 }
 
 function Tour({ s, showPrices, onRoom, focusRoom }) {
@@ -89,7 +133,7 @@ function Tour({ s, showPrices, onRoom, focusRoom }) {
     <div className="space-y-2"><div className="font-serif text-2xl text-ink">{r.name}</div><div className="text-sm text-ink/55" data-testid={`tour-size-${r.room_id}`}>{r.L} × {r.W} ft</div>
       {r.designed_with_you && <div className="text-sm font-semibold text-ink/70" data-testid={`tour-with-you-${r.room_id}`}>{r.note || "Designed with you"}</div>}
       {r.retained && <div className="text-sm text-ink/80" data-testid={`tour-retained-${r.room_id}`}>Yours (retained): {r.retained}</div>}
-      <ul className="space-y-1 text-sm text-ink/75">{r.items.map((i) => <li key={i.slot}>· {i.title} <span className="text-ink/45">({i.slot})</span></li>)}</ul>
+      <TourItems r={r} at={(s.fit?.at || []).filter((x) => x.room_id === r.room_id)} lines={s.fit?.lines || []} />
       {showPrices && r.price && <div className="text-xs font-semibold text-ink/70">{fmt(r.price)} · GST extra</div>}</div></section>)}</div>;
 }
 
@@ -114,7 +158,10 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [room, setRoom] = useState(null);
   const [cmp, setCmp] = useState(false);
   const [note, setNote] = useState("");
-  const [mode, setMode] = useState(null);  // FIT1 REQ-808: Fits my rooms (default) · World of Aesthetics · Show all
+  const [mode, setMode] = useState(null);  // SIM2 (supersedes the FIT1 3-way toggle): Designs (all, best fit first) · Inspiration (Mood posters + World of Aesthetics)
+  const [onlyFits, setOnlyFits] = useState(false);
+  const preparing = !!d && (!d.styles?.length || !!d.preparing);
+  useEffect(() => { if (!preparing) return undefined; const t = setInterval(load, 5000); return () => clearInterval(t); }, [preparing, load]);  // SIM2: designs fill in without a reload
   const [fit, setFit] = useState(null);
   const [woa, setWoa] = useState(null);
   const [fitOpt, setFitOpt] = useState(null);
@@ -124,7 +171,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [pf, setPf] = useState({});
   useEffect(() => { api.get(`/families/${fid}/posters`, { params: { unit_id: unitId } }).then((r) => { setPosters(r.data); setHearts(new Set(r.data.hearts)); }).catch(() => {}); }, [fid, unitId]);
   useEffect(() => {
-    api.get(`/families/${fid}/fit`, { params: { theme, unit_id: unitId } }).then((r) => { setFit(r.data); setMode((m) => m || (r.data.has_sizes ? "fit" : "all")); }).catch(() => { setFit({ has_sizes: false }); setMode((m) => m || "all"); });
+    api.get(`/families/${fid}/fit`, { params: { theme, unit_id: unitId } }).then((r) => { setFit(r.data); setMode((m) => m || "all"); }).catch(() => { setFit({ has_sizes: false }); setMode((m) => m || "all"); });
     api.get(`/families/${fid}/inspiration`, { params: { theme } }).then((r) => setWoa(r.data)).catch(() => {});
   }, [fid, unitId, theme]);
   const cur = open && d?.styles.find((s) => s.style_id === open);
@@ -135,7 +182,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const seeLook = (x) => { setMode("all"); setTheme(x.theme); setRoom(null); setOpen(x.style_id); };
   const doOp = async (body, o) => { if (body.op === "compare" && body.value === "on" && (d?.compare.length || 0) >= 4) { toast.error("Compare up to 4 designs"); return; } return op(body, o); };
   if (!d && fit?.message) return <div className="space-y-4" data-testid="chapter-indesign">
-    <Segmented value={["woa", "posters"].includes(mode) ? mode : "all"} onChange={setMode} testid="indesign-mode" options={MODES.filter((m) => m.value !== "fit")} />
+    <Segmented value={mode === "all" ? "all" : "posters"} onChange={setMode} testid="indesign-mode" options={SIM_MODES} />
     <p className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</p>
     {mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
       : mode === "posters" ? <PostersView data={posters} theme={theme} onSee={() => {}} onFocus={(x) => setPf((p) => ({ ...p, ...x }))} /> : <p className="pearl rounded-2xl p-4 text-sm text-ink/75" data-testid="indesign-no-flat">{fit.message}</p>}</div>;
@@ -143,13 +190,15 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   return (
     <div className="space-y-5" data-testid="chapter-indesign">
       <StaleBanner stale={stale} reload={load} />
+      {preparing && <p className="glass rounded-2xl px-4 py-3 text-sm font-semibold text-ink/70" data-testid="designs-preparing">Getting designs ready…</p>}
       {mode && <div className="flex flex-wrap items-center gap-3">
-        <Segmented value={mode} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={MODES} />
+        <Segmented value={mode === "all" ? "all" : "posters"} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={SIM_MODES} />
+        {mode === "all" && fit?.has_sizes && <label className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink/70" data-testid="only-fits"><Toggle checked={onlyFits} onChange={setOnlyFits} label="Only what fits" testid="only-fits-toggle" />Only what fits</label>}
         {fit && !fit.has_sizes && fit.hint && <span className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</span>}
       </div>}
       <div className="flex flex-wrap items-center gap-3">
         <Segmented value={theme} onChange={(t) => { setTheme(t); setOpen(null); setRoom(null); }} testid="indesign-tabs" options={d.categories.map((c) => ({ value: c.code, label: c.label }))} />
-        <span className="text-sm text-ink/60">{d.flat_type.name}</span>
+        <span className="text-sm text-ink/60">{d.flat_type.bhk}</span>
         {d.preparing_note && <span className="text-xs text-ink/50" data-testid="indesign-preparing-note">{d.preparing_note}</span>}
         {d.compare.length > 0 && <QuietButton onClick={() => setCmp(true)} data-testid="compare-open-btn"><Columns3 className="h-4 w-4" />Compare {d.compare.length}</QuietButton>}
       </div>
@@ -167,8 +216,9 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
       ) : mode === "fit" && fit?.has_sizes ? <FitView fit={fit} styles={d.styles} onOption={setFitOpt}
           renderCard={(s) => <StyleCard s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />
         : mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
-        : mode === "posters" ? <PostersView data={posters} theme={theme} hearts={hearts} onHeart={onHeart} onSee={seeLook} onFocus={(x) => setPf((p) => ({ ...p, ...x }))} />
-        : <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">{d.styles.map((s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />)}</div>}
+        : mode === "posters" ? <div className="space-y-8" data-testid="inspiration-tab"><PostersView data={posters} theme={theme} hearts={hearts} onHeart={onHeart} onSee={seeLook} onFocus={(x) => setPf((p) => ({ ...p, ...x }))} />
+          <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} /></div>
+        : <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />}
       <Dialog open={!!film} onOpenChange={(o) => !o && closeFilm()}>
         <DialogContent className="max-w-5xl bg-[#FBF7F0] p-4 sm:p-6" data-testid="film-dialog">
           <DialogTitle className="font-serif text-2xl text-ink">{film?.name} · film</DialogTitle>

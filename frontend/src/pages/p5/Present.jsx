@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { Monitor, Smartphone, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useArea } from "../../lib/lg";
 import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
-import { Toggle } from "../../components/kit";
+import { ChapterBar } from "../../components/meeting/ChapterBar";
+import { StaffMenu } from "../../components/meeting/StaffMenu";
 import { CHAPTERS, Stage } from "./Stage";
 import { useViewer } from "../../components/viewer/Viewer";
 import InDesignChapter from "../p6/InDesignChapter";
@@ -29,7 +30,6 @@ export default function Present() {
   const { user } = useAuth();
   const famId = useRef(null);
   const [compact, setCompact] = useState(false);
-  const [more, setMore] = useState(false);
   useEffect(() => {  // PRES1: on phones the header folds to the chapter bar while scrolling, so the cards stay visible
     const on = () => setCompact(window.innerWidth < 768 && window.scrollY > 60);
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
@@ -64,14 +64,10 @@ export default function Present() {
   return (
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
-      <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact && !more ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact && !more ? "true" : "false"}>
-        <Segmented value={s.chapter} onChange={(c) => patch({ chapter: c })} testid="present-chapters" options={CHAPTERS.map((c) => ({ value: c.key, label: c.title }))} className={compact && !more ? "min-w-0 flex-1" : ""} />
-        {compact && <button type="button" onClick={() => setMore(!more)} className="pearl shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold text-ink" data-testid="present-header-more">{more ? "Less" : "More"}</button>}
-        {(!compact || more) && <>
-        {s.prices_control && <span className="flex items-center gap-2 text-xs font-semibold text-ink/70"><Toggle checked={!!s.show_prices} onChange={(x) => patch({ show_prices: x })} label="Show prices" testid="present-show-prices" />Show prices</span>}
-        <span className="ml-auto flex items-center gap-2 text-xs font-semibold text-ink/70"><Toggle checked={s.phone_only} onChange={(x) => patch({ phone_only: x })} label="Phone only" testid="present-phone-only" /><Smartphone className="h-4 w-4" /></span>
-        <QuietButton onClick={showTv} data-testid="show-on-tv-btn"><Monitor className="h-4 w-4" />Show on TV</QuietButton>
-        <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></>}
+      <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
+        <ChapterBar value={s.chapter} onChange={(c) => patch({ chapter: c })} chapters={CHAPTERS} className="min-w-0 flex-1" />
+        <span className="ml-auto flex items-center gap-2"><StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
+        <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
       {tv?.paired && <div className="pearl fixed bottom-6 left-6 z-30 flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold" data-testid="tv-connected-pill">TV connected
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn-pill">End TV session</QuietButton></div>}

@@ -58,7 +58,8 @@ async def site(sid: str):
         raise AppError(404, "Site not found")
     towers = [t async for t in db.towers.find({"site_id": sid}, {"_id": 0}).sort("code", 1)]
     for t in towers:
-        t["floors"] = [f async for f in db.floors.find({"tower_id": t["id"]}, {"_id": 0}).sort("seq", 1)]
+        live = set(await db.units.distinct("floor_id", {"tower_id": t["id"], "archived": {"$ne": True}}))
+        t["floors"] = [f async for f in db.floors.find({"tower_id": t["id"]}, {"_id": 0}).sort("seq", 1) if not f.get("sim") or f["id"] in live]  # SIM1: an emptied simple-add floor is not shown
     total = await db.units.count_documents({"site_id": sid})
     mapped = await db.units.count_documents({"site_id": sid, "layout_id": {"$ne": None}})
     units = [u async for u in db.units.find({"site_id": sid, "tower_id": None}, {"_id": 0})]
@@ -176,7 +177,7 @@ async def coverage(lay_id, rev):
 @router.get("/layouts", summary="Flat types (layouts) of one society grouped by BHK; default = the first society")
 async def layouts(site_id: Optional[str] = None):
     out = {}
-    async for lay in db.layouts.find({"variant_of": None, "site_id": site_id or await default_site()}, {"_id": 0}).sort("key", 1):
+    async for lay in db.layouts.find({"variant_of": None, "site_id": site_id or await default_site(), "archived": {"$ne": True}}, {"_id": 0}).sort("key", 1):
         lay["coverage"] = await coverage(lay["id"], lay["current_rev"])
         out.setdefault(lay["bhk"], []).append(lay)
     return {"groups": [{"bhk": k, "layouts": v} for k, v in sorted(out.items())]}
@@ -404,7 +405,7 @@ async def grid(site_id: Optional[str] = None):
     th = [t async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
     pk = {(p["layout_id"], p["theme"]): p async for p in db.packages.find({"style_no": 1}, {"_id": 0})}
     rows = []
-    async for lay in db.layouts.find({"variant_of": None, "site_id": site_id or await default_site()}, {"_id": 0}).sort("key", 1):
+    async for lay in db.layouts.find({"variant_of": None, "site_id": site_id or await default_site(), "archived": {"$ne": True}}, {"_id": 0}).sort("key", 1):
         r = await db.layout_revs.find_one({"layout_id": lay["id"], "rev": lay["current_rev"]}, {"rooms.id": 1})
         n = len(r["rooms"])
         cells = []

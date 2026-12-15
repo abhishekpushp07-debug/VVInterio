@@ -16,6 +16,7 @@ import meetings as M
 from core import AppError, db, now_iso
 from sites import uid
 
+_bg = set()
 router = APIRouter(prefix="/api/fm1", tags=["FM1 films & walkthroughs"])
 UA = {"User-Agent": "Mozilla/5.0 (VV Interio link check)"}
 PROVIDERS = [("YouTube", r"(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$"), ("Vimeo", r"(^|\.)vimeo\.com$"), ("chatgpt.site", r"\.chatgpt\.site$"),
@@ -157,6 +158,17 @@ async def detect_files(url, skip=()):
 
 
 async def inspect(url):
+    """3 tries with backoff before a link counts as unreachable / broken (a site that blinks once is not broken)."""
+    for wait in (1, 3, 0):
+        out = await inspect_once(url)
+        if out["status"] and out["status"] < 500:
+            return out
+        if wait:
+            await asyncio.sleep(wait)
+    return out
+
+
+async def inspect_once(url):
     """Title + cover from the page, link health, and whether the site lets other apps frame it (headers + frame-busting code)."""
     out = {"status": 0, "title": "", "cover": "", "embed": {"ok": False, "message": BLOCKS, "reason": "not reachable"}}
     if not await public_host(urlparse(url).hostname):
@@ -472,16 +484,26 @@ async def paste(kind: str, tid: str, b: Paste, user=Depends(FAM.film_admin)):
 # ---------- meeting (REQ-894..900) ----------
 async def tours_for_unit(unit_id):
     """Per level the most specific link wins: single flat → flat type → tower → project (PRES1 REQ-750 applied to walkthroughs)."""
-    u = unit_id and await db.units.find_one({"id": unit_id}, {"_id": 0, "id": 1, "layout_id": 1, "tower_id": 1, "site_id": 1})
+    u = unit_id and await db.units.find_one({"id": unit_id}, {"_id": 0, "id": 1, "layout_id": 1, "tower_id": 1, "site_id": 1, "sim_hidden": 1, "sim": 1})
     if not u:
         return []
     ors = [{"kind": "flat", "target_id": u["id"]}, {"kind": "project", "target_id": u["site_id"]}]
     ors += [{"kind": "flat_type", "target_id": u["layout_id"]}] if u.get("layout_id") else []
     ors += [{"kind": "tower", "target_id": u["tower_id"]}] if u.get("tower_id") else []
-    links = [x async for x in db.tour_links.find({"$or": ors}, {"_id": 0})]
+    hide = set(u.get("sim_hidden") or [])  # SIM1 per-flat hide of an inherited walkthrough
+    links = [x async for x in db.tour_links.find({"$or": ors}, {"_id": 0}) if f"tour:{x['id']}" not in hide]
     tours = {t["id"]: t async for t in db.tours.find({"id": {"$in": [x["tour_id"] for x in links]}, "archived": False}, {"_id": 0})}
     best = {}
-    for x in sorted(sorted((x for x in links if x["tour_id"] in tours), key=lambda x: x["created_at"], reverse=True), key=lambda x: M.KINDS[x["kind"]]):
+    ordered = sorted(sorted((x for x in links if x["tour_id"] in tours), key=lambda x: x["created_at"], reverse=True), key=lambda x: M.KINDS[x["kind"]])
+    for t in tours.values():  # re-check on every open; a stored result never hides a walkthrough (it only feeds the staff Broken links list)
+        last = (t.get("health") or {}).get("checked_at") or (t.get("embed") or {}).get("checked_at") or ""
+        if (not (t.get("embed") or {}).get("ok") or not (t.get("health") or {}).get("ok", True)) and last < (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat():
+            task = asyncio.create_task(check_tour(t))
+            _bg.add(task)
+            task.add_done_callback(_bg.discard)
+    if u.get("sim"):  # SIM1: inheritance adds — the flat's own, then the tower's, then the society's
+        return await M.stacked(u, ordered, lambda x: {"tour": {k: v for k, v in tour_out(tours[x["tour_id"]]).items() if k in ("id", "title", "type", "provider", "src", "rooms", "embed", "cover", "files")}})
+    for x in sorted(ordered, key=lambda x: M.KINDS[x["kind"]]):
         t = tours[x["tour_id"]]
         best.setdefault(x["level"], {"level": x["level"], "label": M.LEVELS[x["level"]], "via": x["kind"].replace("_", " "),
                                      "tour": {k: v for k, v in tour_out(t).items() if k in ("id", "title", "type", "provider", "src", "rooms", "embed", "cover", "files")}})

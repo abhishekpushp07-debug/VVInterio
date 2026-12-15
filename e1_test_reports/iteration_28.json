@@ -1,0 +1,24 @@
+{
+ "iteration": 28, "mode": "retest", "phase": "sim1",
+ "passed": 9, "failed": 1,
+ "checks": [
+  {"criterion":"Regression: SIM1 backend","name":"backend/e1_tests/test_tscheck_sim1.py","lane":"backend","status":"passed","evidence":"3 passed in 11.7s"},
+  {"criterion":"FM2b paid generation hard-stopped","name":"backend/e1_tests/test_tscheck_fm2b_hard_off.py","lane":"backend","status":"passed","evidence":"GET /api/fm2b/settings auto_fill=false; POST /api/fm2b/options/{oid}/regenerate -> 423 'Auto-fill pictures is off…'; POST /api/fm2b/layouts/{lid}/generate-missing -> 423; no new fm2b_jobs row (latest job still 13:12:19Z). Switch not touched."},
+  {"criterion":"JRN-634/635 copy + shared edit on saved flat","name":"sim1-copy-shared-edit","lane":"browser","status":"passed","evidence":"PUT carries new values {code 503, Kitchen 10x8, Master 14x12, Bedroom 2 13x11}; PUT 200 {confirm:true,count:13,message:'Change only 503, or all 13 flats with the same details?'}; copy 1.3s; status pill 'Ready to present' on open (no form reset)"},
+  {"criterion":"Uploads add up flat -> tower -> society","name":"sim1-tower-uploads-inherit-hide","lane":"browser","status":"passed","evidence":"Tower uploads film/tour/plan; flat 303 shows 2 films (own + tower) with tower walkthrough hidden; flat 403 1 film 1 tour inherited"},
+  {"criterion":"fm1-meeting-walkthrough-rooms (previously blocked)","name":"fm1-meeting-walkthrough-rooms","lane":"browser","status":"passed","evidence":"Pearl tour iframe first frame 855ms; room chips Start|Living|Dining|…|Bath 3"},
+  {"criterion":"Flat form early-typing race + 'Same as flat' reselect","name":"sim1-add-flat-room-tabs","lane":"browser","status":"passed","evidence":"Rooms Living and Dining|Kitchen|Master bedroom|Bedroom 2|Bedroom 3|Pooja kept; saved -> ready. Typing-race also exercised in sim1-copy-shared-edit (values posted intact). Note: 'flat type' plain word detected on page (informational)."},
+  {"criterion":"Regression: sim1-society-towers","name":"sim1-society-towers","lane":"browser","status":"passed","evidence":"6 towers T1–T6, duplicate skipped"},
+  {"criterion":"Regression: sim1-phone-390-plain-words","name":"sim1-phone-390-plain-words","lane":"browser","status":"passed","evidence":"FOUND [] banned words at 390"},
+  {"criterion":"Regression: sim1-existing-advanced-delete","name":"sim1-existing-advanced-delete","lane":"browser","status":"passed","evidence":"Green Meadows 8/512, Aranya 3/528 intact; delete refused (409) with reason"},
+  {"criterion":"Regression: sim1-new-flat-meeting-ready","name":"sim1-new-flat-meeting-ready","lane":"browser","status":"failed","evidence":"Failed twice: meeting InDesign 'Made for your flat' shows 'The designs for this flat type are being prepared.' forever; no style-choose-* buttons (fitted room options DO render). DB: fit_layouts.ranking = {} for every new SIM flat type built since ~14:31Z (e.g. 4736bfc90bd8, ab3c8791beb0, 9921a20e7a53); fit built 8ms after first package created. iter27 layout 32d0607aa4cf: fit built 7s after packages, ranking populated (1164 chars). GET /api/families/{fid}/indesign shows styles prepared=true, so the backend has designs but ranking is empty."}
+ ],
+ "bugs": [
+  {"severity":"high","title":"New SIM flat: 'Made for your flat' empty in meeting — fit ranking built before the 72 designs exist and never rebuilt","check":"sim1-new-flat-meeting-ready","evidence":"fit_layouts for new layouts have ranking={} with built_at ≈ packages.created_at+8ms (4736bfc90bd8: pkgs 14:34:16.172, fit 14:34:16.180). rank_designs() reads packages with active_rev; stale() only compares rev/sig so it never rebuilds after packages land. UI screenshot: 'The designs for this flat type are being prepared.' with no choose buttons, while /api/families/{fid}/indesign lists minimal-1..3 prepared=true. Likely regression from this round's 'ready' timing change (fit now built in the same pass as package creation)."}
+ ],
+ "action_items": [
+  {"type":"note","detail":"Full e1_tests suite: 19 failed/149 passed — failures are in older phase tests (fm2_vv_review, p4_sites, p5_films, p7_confirm_pdf …), not SIM1 criteria; not triaged this round."},
+  {"type":"residue","detail":"tscheck-sim1-diag-* society/flat/family created for diagnosis (own namespace)."}
+ ],
+ "retest_needed": true
+}

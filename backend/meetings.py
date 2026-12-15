@@ -4,7 +4,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
 from fastapi.responses import Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 import families as FAM
@@ -73,6 +73,8 @@ class StartIn(BaseModel):
     family_id: Optional[str] = None
     unit_id: Optional[str] = None
     place: str = "Home"
+    new_family: bool = False  # SIM2 "Present" → New family (name optional)
+    name: Optional[str] = Field(None, max_length=80)
 
 
 async def guest_family(user, place, unit_id=None):
@@ -91,6 +93,16 @@ async def start(b: StartIn, user=Depends(front)):
     if b.place not in ("Home", "Office"):
         raise AppError(400, "Choose Home or Office", fields=["place"])
     fid = b.family_id
+    if b.new_family:
+        fid = await guest_family(user, b.place, b.unit_id)
+        if (b.name or "").strip():
+            await db.projects.update_one({"id": fid}, {"$set": {"name": b.name.strip(), "guest": False, "family.name": b.name.strip()}})
+    elif fid and b.unit_id:  # SIM2 "Present" → Choose family: the flat joins that family (its other flats and choices stay)
+        fam = await db.projects.find_one({"id": fid, "kind": "family", "archived": {"$ne": True}}, {"_id": 0, "flats": 1})
+        if not fam:
+            raise AppError(404, "Family not found")
+        if not any(x.get("unit_id") == b.unit_id for x in fam.get("flats") or []):
+            await db.projects.update_one({"id": fid}, {"$push": {"flats": await FAM.flat_brief(b.unit_id)}, "$set": {"updated_at": now_iso()}})
     if not fid and b.unit_id:
         f = await db.projects.find_one({"kind": "family", "archived": {"$ne": True}, "flats.unit_id": b.unit_id}, {"_id": 0, "id": 1}, sort=[("updated_at", -1)])
         fid = f["id"] if f else await guest_family(user, b.place, b.unit_id)
@@ -221,19 +233,42 @@ async def del_link(lid: str, user=Depends(film_admin)):
 
 async def films_for_unit(unit_id):
     """Per level the most specific link wins: single flat → flat type → tower → project (REQ-750); newest link breaks a tie."""
-    u = unit_id and await db.units.find_one({"id": unit_id}, {"_id": 0, "id": 1, "layout_id": 1, "tower_id": 1, "site_id": 1})
+    u = unit_id and await db.units.find_one({"id": unit_id}, {"_id": 0, "id": 1, "layout_id": 1, "tower_id": 1, "site_id": 1, "sim_hidden": 1, "sim": 1})
     if not u:
         return []
     ors = [{"kind": "flat", "target_id": u["id"]}, {"kind": "project", "target_id": u["site_id"]}]
     ors += [{"kind": "flat_type", "target_id": u["layout_id"]}] if u.get("layout_id") else []
     ors += [{"kind": "tower", "target_id": u["tower_id"]}] if u.get("tower_id") else []
-    links = [x async for x in db.film_links.find({"$or": ors}, {"_id": 0})]
+    hide = set(u.get("sim_hidden") or [])  # SIM1: a flat can hide an upload it inherits from its tower / society
+    links = [x async for x in db.film_links.find({"$or": ors}, {"_id": 0}) if f"film:{x['id']}" not in hide]
     films = {f["id"]: f async for f in db.films.find({"id": {"$in": [x["film_id"] for x in links]}, "archived": False}, {"_id": 0, "id": 1, "video_id": 1, "title": 1, "thumbnail": 1})}
     best = {}
     newest = sorted((x for x in links if x["film_id"] in films), key=lambda x: x["created_at"], reverse=True)
+    if u.get("sim"):  # SIM1: the flat's own first, then its tower's, then its society's — inheritance adds, nothing replaces
+        return await stacked(u, sorted(newest, key=lambda x: KINDS[x["kind"]]), lambda x: {"film": films[x["film_id"]]})
     for x in sorted(newest, key=lambda x: KINDS[x["kind"]]):
         best.setdefault(x["level"], {"level": x["level"], "label": LEVELS[x["level"]], "via": x["kind"].replace("_", " "), "film": films[x["film_id"]]})
     return [best[k] for k in LEVELS if k in best]
+
+
+async def via_names(u):
+    t = u.get("tower_id") and await db.towers.find_one({"id": u["tower_id"]}, {"_id": 0, "code": 1})
+    s = await db.sites.find_one({"id": u.get("site_id")}, {"_id": 0, "name": 1})
+    return {"flat": "this flat", "flat_type": "this flat", "tower": f"Tower {(t or {}).get('code', '')}".strip(), "project": (s or {}).get("name") or "the society"}
+
+
+async def stacked(u, ordered, body):
+    """SIM1 inheritance: every item, flat → tower → society; the first of each level keeps the plain level key, the rest get their own key and say where they come from."""
+    names, seen, out = await via_names(u), {}, []
+    for x in ordered:
+        n = seen.get(x["level"], 0)
+        seen[x["level"]] = n + 1
+        out.append({"level": x["level"] if not n else f"{x['level']}-{n + 1}", "label": LEVELS[x["level"]] if not n else f"{LEVELS[x['level']]} · {names[x['kind']]}",
+                    "via": x["kind"].replace("_", " "), "from": names[x["kind"]], **body(x)})
+    if len(out) > 1:
+        for o in out:
+            o["label"] = f"{LEVELS[o['level'].split('-')[0]]} · {o['from']}"
+    return out
 
 
 # ---------- 2D / 3D plans (REQ-757..763) ----------
@@ -273,7 +308,7 @@ def sniff(data, name):
 
 @router.post("/plans", summary="Upload a 2D plan (JPG / PNG / WebP / PDF) or a 3D view (JPG / PNG / WebP) on a flat type, a single flat or a family's flat — private files")
 async def upload_plan(kind: str = Form(...), layout_id: Optional[str] = Form(None), unit_id: Optional[str] = Form(None), family_id: Optional[str] = Form(None),
-                      file: UploadFile = File(...), user=Depends(front)):
+                      tower_id: Optional[str] = Form(None), site_id: Optional[str] = Form(None), file: UploadFile = File(...), user=Depends(front)):
     if kind not in ("2d", "3d"):
         raise AppError(400, "Choose 2D plan or 3D view", fields=["kind"])
     data = await file.read(PLAN_MAX + 1)
@@ -292,6 +327,10 @@ async def upload_plan(kind: str = Form(...), layout_id: Optional[str] = Form(Non
         if not await db.units.find_one({"id": unit_id}, {"_id": 1}):
             raise AppError(404, "Flat not found", fields=["unit_id"])
         scope = {"scope": "unit", "unit_id": unit_id}
+    elif tower_id or site_id:  # SIM1: "applies to all flats in this tower / society"
+        if not await (db.towers if tower_id else db.sites).find_one({"id": tower_id or site_id}, {"_id": 1}):
+            raise AppError(404, "Tower or society not found")
+        scope = {"scope": "tower", "tower_id": tower_id} if tower_id else {"scope": "project", "site_id": site_id}
     elif layout_id:
         if user.get("role") not in ("Owner", "Designer"):
             raise AppError(403, "Only the owner or a designer can change a flat type's plans")
@@ -371,21 +410,30 @@ async def plan_pdf(pid: str, user=Depends(front)):
 
 async def plans_for(fid, unit_id):
     """Family's flat > single flat > flat type; a mirrored flat shows the flat type's plan mirrored (REQ-758 / 761)."""
-    u = unit_id and await db.units.find_one({"id": unit_id}, {"_id": 0, "id": 1, "layout_id": 1, "mirrored": 1})
+    u = unit_id and await db.units.find_one({"id": unit_id}, {"_id": 0, "id": 1, "layout_id": 1, "mirrored": 1, "tower_id": 1, "site_id": 1, "sim_hidden": 1, "sim": 1})
     if not u:
         return None
+    hide = set(u.get("sim_hidden") or [])
     lay = u.get("layout_id") and await db.layouts.find_one({"id": u["layout_id"]}, {"_id": 0, "name": 1, "code": 1, "key": 1})
     scopes = [("family", {"scope": "family", "family_id": fid, "unit_id": u["id"]}), ("flat", {"scope": "unit", "unit_id": u["id"]})]
     scopes += [("flat type", {"scope": "layout", "layout_id": u["layout_id"]})] if u.get("layout_id") else []
+    scopes += [("tower", {"scope": "tower", "tower_id": u.get("tower_id")}), ("society", {"scope": "project", "site_id": u.get("site_id")})]  # SIM1: flat → tower → society
     out = {}
     for name, q in scopes:
-        ps = [p async for p in db.plan_files.find({**q, "deleted_at": None}, {"_id": 0, "id": 1, "kind": 1, "asset_id": 1, "pdf_path": 1, "name": 1}).sort("created_at", 1)]
+        ps = [p async for p in db.plan_files.find({**q, "deleted_at": None}, {"_id": 0, "id": 1, "kind": 1, "asset_id": 1, "pdf_path": 1, "name": 1}).sort("created_at", 1)
+              if f"plan:{p['id']}" not in hide]
         p2 = [p for p in ps if p["kind"] == "2d"]
         if p2 and "plan2d" not in out:
             m = name == "flat type" and bool(u.get("mirrored"))
             out["plan2d"] = {"id": p2[-1]["id"], "asset_id": p2[-1]["asset_id"], "pdf": bool(p2[-1].get("pdf_path")), "from": name, "mirrored": m,
                              "label": f"Mirror of {(lay or {}).get('name') or 'the flat type'}" if m else None}
         v3 = [{"id": p["id"], "asset_id": p["asset_id"]} for p in ps if p["kind"] == "3d"]
+        if u.get("sim"):  # SIM1: plans add up flat → tower → society; extra 2D plans show next to the 3D views with where they come from
+            names = {"flat": "this flat", "tower": "the tower", "society": "the society"}
+            if p2 and out.get("plan2d") and out["plan2d"]["id"] != p2[-1]["id"]:
+                out["views3d"] = out.get("views3d", []) + [{"id": p2[-1]["id"], "asset_id": p2[-1]["asset_id"], "caption": f"2D plan · {names.get(name, name)}"}]
+            out.setdefault("views3d", []).extend({**v, "caption": f"3D view · {names.get(name, name)}"} for v in v3)
+            continue
         if v3 and "views3d" not in out:
             out["views3d"] = v3
     return out or None

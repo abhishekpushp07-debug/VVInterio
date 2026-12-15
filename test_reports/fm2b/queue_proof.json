@@ -1,0 +1,19 @@
+{
+ "jobs": 40,
+ "claimed_once": 40,
+ "claimed_twice_or_more": 0,
+ "unclaimed": 0,
+ "workers": [
+  "618ea3c9",
+  "97db16b7"
+ ],
+ "per_worker": {
+  "618ea3c9": 20,
+  "97db16b7": 20
+ },
+ "statuses": [
+  "failed"
+ ],
+ "paid_calls": 0,
+ "seconds": 57
+}

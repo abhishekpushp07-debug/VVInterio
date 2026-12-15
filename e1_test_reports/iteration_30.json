@@ -1,0 +1,70 @@
+{
+  "iteration": 30,
+  "phase": "sim2",
+  "mode": "generate",
+  "passed": 11,
+  "failed": 6,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "id": "SIM2-B1",
+      "severity": "medium",
+      "criterion": "JRN-646/647/648 Designs best-fit",
+      "title": "Design detail (See the look) does not show the 'doesn't fit your <room> — we use <smaller piece>' line and does not list fitting pieces first",
+      "evidence": "Check sim2-designs-best-fit: the card badges are correct and match the API (16 'Fits your home', then 8 'Changes needed in Living'). But after you open a Changes-needed design, style-tour shows only 'Living 16 × 12 ft · Modern Italian Low-Back L-Sectional (Sofa set) · ...' with no fit line. The API for the same kind of flat (GET /api/families/{fid}/indesign) returns fit.lines=[\"L-shaped sectional doesn't fit your Living — we use a smaller piece\"] for Concrete Calm, and the detail still lists the L-sectional. Tour() in InDesignChapter.jsx renders r.items only and never uses s.fit. Side note: the line says 'a smaller piece', not the name of the replacement piece."
+    },
+    {
+      "id": "SIM2-B2",
+      "severity": "medium",
+      "criterion": "JRN-649/650/651 Inspiration, hearts, colours",
+      "title": "Loved designs are saved but never shown in Summary",
+      "evidence": "Check sim2-inspiration-hearts-colours: Love was tapped on 'Silver Birch' and 'Terracotta Hush' (PATCH /selection 200). GET /api/families/c37057cd344b/indesign returns reaction='love' for both. But GET /api/families/c37057cd344b/review returns 200 without either name. The Summary shows 'FAVOURITES BY CATEGORY — No favourites saved.' A heart on an Inspiration poster saved ('Saved to the family's hearts') and was not shown in Summary either. Journey: 'Heart two designs → Summary: hearts kept and shown.'"
+    },
+    {
+      "id": "SIM2-B3",
+      "severity": "medium",
+      "criterion": "JRN-659 Safety + regression",
+      "title": "The new Present button covers the middle of each flat card. Tapping the card opens the Present dialog instead of the flat, and 3 SIM1 checks fail",
+      "evidence": "sim1-copy-shared-edit, sim1-tower-uploads-inherit-hide and sim1-existing-advanced-delete click sim-flat-<code> and then wait for sim-flat-head, sim-flat-page or sim-delete-flat. The failure screenshots show the 'Present flat 503' and 'Present flat 303' dialogs open instead. The backend is healthy: the SIM1 backend tests pass (39 passed, 1 skipped). Either move the Present button so the card body still opens the flat, or update these SIM1 checks to click the flat title."
+    },
+    {
+      "id": "SIM2-B4",
+      "severity": "low",
+      "criterion": "JRN-656/657/658 plain words",
+      "title": "Design film poster in the meeting shows 'VV Interio · InDesign look' and an internal flat-type subtitle",
+      "evidence": "Check sim2-staff-menu-tv (presenter body scan): the visible line is 'VV INTERIO · INDESIGN LOOK', and the subtitle is 'Minimal · tscheck-sim2-tv-zghw2 · 2 BHK · S01'. The source is backend/lookfilm.py:96, which sets eyebrow 'VV Interio · InDesign look' and sub f'{level} · {flat_type}'. 'InDesign' and internal S01 names are banned in the meeting."
+    }
+  ],
+  "notes": [
+    "Guest meeting (no flat) Designs chapter shows 'Staff only: Add room sizes to see what fits' and 'Add the family's flat first' with no design cards. The criterion says 'no sizes → all designs'. That likely applies to a flat with no sizes; a guest with no flat cannot be ranked. Treated as ambiguous, not a bug.",
+    "Show prices is missing from the ⋯ menu because the PRES4 'meeting prices' setting is off (pres4.session_out adds prices_control only when allowed). This is by design; the other 4 items are present.",
+    "sim1-new-flat-meeting-ready fails only on fit-view, which is the FIT1 3-way toggle superseded by SIM2 (JRN-549/550). Designs loaded fine. The check is obsolete; it is not counted as a bug.",
+    "Your home: the 'own videos before tower videos' order was not proven, because the seeded P-101 flat had no tower video to compare against.",
+    "'Getting designs ready…' was not seen. Designs showed 1.3 s after Start presenting on a brand-new flat (24 cards, no reload), which the spec deviation allows.",
+    "Fixture note: Your home, Inspiration and Choose checks link new tscheck-sim2-* families to the seeded P-101 unit fa5413d7c1a2 (read-only use; the master flat was confirmed unchanged at LIV01 L=17.67). Unnamed guest families made by meetings/start {place:Office} are residue without the tscheck prefix."
+  ],
+  "action_items": [
+    "Update or retire sim1-new-flat-meeting-ready (fit-view is superseded by SIM2).",
+    "After deciding on SIM2-B3, either fix the card hit area or update the 3 SIM1 checks to click the flat title instead of the card centre.",
+    "Residue: tscheck-sim2-{ui,fit,tv,probe}-* societies and tscheck-sim2-* families can be archived with scripts/archive_tscheck.py --ns tscheck-sim2-"
+  ],
+  "checks": [
+    {"criterion": "JRN-641..659 API: meetings/start new & choose family, family-only size edit, best-fit badges vs fit API + TV order/no ₹, guest hint, FM2b off", "name": "backend/e1_tests/test_tscheck_sim2.py", "lane": "backend", "status": "passed", "evidence": "4 passed in 7.6s. POST /meetings/start 200 in <6s, new_family name='' gives a new family; family_id+unit_id adds the flat (both units on the family); unknown family gives 404. PATCH /families/{fid}/rooms L=17.5 returns 200; /sim/flats master L stays 16. indesign fits sorted True-first; Changes-needed lines contain \"doesn't fit your\"/'we use'; TV state 200 with chapter indesign, same style order, no ₹. Guest /fit has hint 'Add room sizes to see what fits'. fm2b auto_fill False."},
+    {"criterion": "JRN-659 regression backend (SIM1, PRES1-4, FM2b, PDF rate freeze)", "name": "backend/e1_tests/{sim1,sim1_archived_family_delete,pres1..4,pres4_jrn580,fm2b_hard_off,pdf_ratefreeze}", "lane": "backend", "status": "passed", "evidence": "39 passed, 1 skipped in 28.4s"},
+    {"criterion": "JRN-641/642/643 Present from a flat", "name": "sim2-present-from-flat", "lane": "browser", "status": "passed", "evidence": "Path: Societies search, society, Tower A, Present on flat 701, New family (no name), Start presenting, Designs: 5 taps. Designs visible 1.335 s after start, 24 cards, no reload."},
+    {"criterion": "JRN-644/645 Your home", "name": "sim2-your-home-family-copy", "lane": "browser", "status": "passed", "evidence": "P-101 meeting: flat-rooms, home-plans and home-walkthrough visible; Download plan keeps the meeting URL. In-meeting edit of LIV01 L to 18.5 is saved to the family copy; a fresh family on the same unit still has L=17.67."},
+    {"criterion": "JRN-646/647/648 Designs best-fit", "name": "sim2-designs-best-fit", "lane": "browser", "status": "failed", "evidence": "Passed: made-for-flat on top; 24 badges = API (16 Fits, then 8 'Changes needed in Living', none above a Fits card); 'Only what fits' starts aria-checked=false, filters to 16, restores 24. Failed: the style-tour of a Changes-needed design has no \"doesn't fit your … we use\" line (SIM2-B1)."},
+    {"criterion": "JRN-649/650/651 Inspiration, hearts, colours", "name": "sim2-inspiration-hearts-colours", "lane": "browser", "status": "failed", "evidence": "Passed: the Inspiration tab shows Mood posters + woa-view labelled 'inspiration'; a poster heart saves with data-on=true; Colours shows 8 rooms and 104 boards. Failed: 2 loved designs are not shown in Summary ('No favourites saved.') (SIM2-B2)."},
+    {"criterion": "JRN-652/653 Choose items + Summary PDF", "name": "sim2-choose-items-summary-pdf", "lane": "browser", "status": "passed", "evidence": "Chose a design in the UI; turned LIV01:sofa off and added 'Fluted White Oak Oven & Coffee Tower' to KIT01. Summary shows both. Confirm gives SEL-2026-02320-v1; PDF 200 %PDF 3.5MB. pdftotext: no ₹, no 'InDesign', has the extra item and 'not taking'. No ₹ in the meeting UI."},
+    {"criterion": "JRN-654/655 Staff menu + TV", "name": "sim2-staff-menu-tv", "lane": "browser", "status": "passed", "evidence": "Header has the chapter bar, ⋯ and End meeting. The ⋯ menu has Show on TV, Phone only, Family notes and Flat setup (Show prices is gated by the PRES4 setting, count 0). The paired 1920 TV shows the fit badges, then the opened design's name; no ₹, and the staff note does not appear on the TV."},
+    {"criterion": "JRN-656/657/658 Start meeting, guest, devices, plain words", "name": "sim2-guest-start-devices-plain-words", "lane": "browser", "status": "passed", "evidence": "Studio home: Start meeting, Start guest meeting; all 6 chapter tabs present; staff hint 'Add room sizes to see what fits'. At 390 px: 3×2 grid, button heights 44–45, scrollWidth 390. 1024 and 1920 have no horizontal overflow. No banned words in the guest meeting. A separate scan found 'InDesign look' on the film poster of a flat meeting (SIM2-B4)."},
+    {"criterion": "JRN-659 regression: sim1-society-towers", "name": "sim1-society-towers", "lane": "browser", "status": "passed", "evidence": "TAPS 5"},
+    {"criterion": "JRN-659 regression: sim1-add-flat-room-tabs", "name": "sim1-add-flat-room-tabs", "lane": "browser", "status": "passed", "evidence": "6 rooms saved, ready"},
+    {"criterion": "JRN-659 regression: sim1-phone-390-plain-words", "name": "sim1-phone-390-plain-words", "lane": "browser", "status": "passed", "evidence": "FOUND []"},
+    {"criterion": "JRN-659 regression: sim1-copy-shared-edit", "name": "sim1-copy-shared-edit", "lane": "browser", "status": "failed", "evidence": "Clicking sim-flat-503 opened the 'Present flat 503' dialog; sim-flat-head was not found (SIM2-B3)."},
+    {"criterion": "JRN-659 regression: sim1-tower-uploads-inherit-hide", "name": "sim1-tower-uploads-inherit-hide", "lane": "browser", "status": "failed", "evidence": "Clicking sim-flat-303 opened the 'Present flat 303' dialog; sim-flat-page was not found (SIM2-B3)."},
+    {"criterion": "JRN-659 regression: sim1-existing-advanced-delete", "name": "sim1-existing-advanced-delete", "lane": "browser", "status": "failed", "evidence": "Waited for sim-delete-flat; the flat page never opened from the card click (same cause as SIM2-B3)."},
+    {"criterion": "JRN-659 regression: sim1-new-flat-meeting-ready (FIT1 fit-view, superseded)", "name": "sim1-new-flat-meeting-ready", "lane": "browser", "status": "failed", "evidence": "Designs enabled, but getByTestId('fit-view') was not found. The FIT1 3-way toggle was superseded by SIM2 (JRN-549/550). The check is obsolete; see action_items."},
+    {"criterion": "JRN-659 regression: PRES checks", "name": "pres3-toggle-off-review + meeting-no-prices", "lane": "browser", "status": "passed", "evidence": "pres3-toggle-off-review passed; meeting-no-prices hits {}"}
+  ]
+}

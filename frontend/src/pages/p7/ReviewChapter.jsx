@@ -48,7 +48,7 @@ export default function ReviewChapter({ fid, unitId, showPrices, isOwner }) {
   const pending = useRef(null);
   useEffect(() => { if (d && rem === null) { setRem(d.remarks || ""); saved.current = d.remarks || ""; } }, [d, rem]);
   if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
-  if (!d.chosen && !d.style) return <div className="py-16" data-testid="review-no-style"><h2 className="font-serif text-5xl text-ink">Choose an InDesign style first</h2></div>;
+  if (!d.chosen && !d.style) return <div className="py-16" data-testid="review-no-style"><h2 className="font-serif text-5xl text-ink">Choose a design first</h2></div>;
   const lines = (rem || "").split("\n").length;
   const tooMany = lines > 7;
   const saveRem = async () => {
@@ -68,7 +68,7 @@ export default function ReviewChapter({ fid, unitId, showPrices, isOwner }) {
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <div className="min-w-0 space-y-6">
           <section data-testid="review-flat"><div className="eyebrow">Your flat</div><h2 className="font-serif text-4xl text-ink">{d.flat.label} · {d.flat.flat_type}</h2><p className="text-sm text-ink/60">{d.flat.project} · {d.flat.bhk} · {d.flat.carpet?.toLocaleString("en-IN")} sq ft carpet</p></section>
-          <section className="space-y-3" data-testid="review-style"><div className="eyebrow">InDesign style</div><h3 className="font-serif text-3xl">{d.style.name} <span className="text-base text-ink/55">· {d.style.category}</span></h3>
+          <section className="space-y-3" data-testid="review-style"><div className="eyebrow">Your design</div><h3 className="font-serif text-3xl">{d.style.name} <span className="text-base text-ink/55">· {d.style.category}</span></h3>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{d.rooms.map((r) => <div key={r.room} className="glass overflow-hidden rounded-2xl" data-testid={`review-room-${r.room}`}><ProductImg id={r.pictures[0]} variant="card" alt={r.room} className="aspect-[4/3] w-full" view={{ caption: `${r.room} · ${d.style.name}`, testid: `review-room-open-${r.room}`, items: r.pictures.filter(Boolean).map((p) => ({ asset_id: p, src: media(p, "large"), thumb: media(p, "thumb"), caption: `${r.room} · ${d.style.name}` })) }} />
               <div className="space-y-1 p-3"><div className="text-sm font-semibold">{r.room} <span className="text-xs font-normal text-ink/50">{r.size}</span></div>
                 {r.palette && <div className="space-y-1" data-testid={`review-colours-${r.room_id || r.room}`}><div className="flex h-5 overflow-hidden rounded-full">{r.palette.colours.map((x) => <span key={x.hex} className="flex-1" style={{ background: x.hex }} title={x.name} />)}</div>
@@ -76,7 +76,8 @@ export default function ReviewChapter({ fid, unitId, showPrices, isOwner }) {
                 {r.board && <div className="flex items-center gap-2 text-xs"><span className="flex h-3 w-12 overflow-hidden rounded-full">{r.board.roles.map((x) => <span key={x.role} className="flex-1" style={{ background: x.hex }} />)}</span>{r.board.name}</div>}
                 {r.mood_words && <div className="font-serif text-sm italic text-ink/75">“{r.mood_words}”</div>}</div></div>)}</div></section>
           <ReviewItems d={d} op={op} />
-          <section data-testid="review-favourites"><div className="eyebrow">Favourites by category</div>{Object.keys(d.favourites).length ? Object.entries(d.favourites).map(([k, rows]) => <div key={k} className="mt-2 text-sm"><b>{k}:</b> {rows.map((x) => `${x.title}${x.final ? " (final)" : ""} — ${x.room}`).join(" · ")}</div>) : <p className="text-sm text-ink/55">No favourites saved.</p>}</section>
+          <LovedAndHearts d={d} />
+          <section data-testid="review-favourites"><div className="eyebrow">Favourites by category</div>{Object.keys(d.favourites).length ? Object.entries(d.favourites).map(([k, rows]) => <div key={k} className="mt-2 text-sm"><b>{k}:</b> {rows.map((x) => `${x.title}${x.final ? " (final)" : ""} — ${x.room}`).join(" · ")}</div>) : <p className="text-sm text-ink/55">{d.loved_designs?.length || d.hearts?.length ? "No pieces hearted yet." : "No favourites saved."}</p>}</section>
           {showPrices && <PriceAnalysis key={d.version} fid={fid} unitId={unitId} detail={isOwner} />}
         </div>
         <aside className="glass h-fit space-y-4 rounded-[28px] p-5" data-testid="review-side">
@@ -93,4 +94,15 @@ export default function ReviewChapter({ fid, unitId, showPrices, isOwner }) {
       </div>
     </div>
   );
+}
+
+// SIM2 REQ-984: loved designs + hearted pictures / posters stay in the Summary
+function LovedAndHearts({ d }) {
+  if (!d.loved_designs?.length && !d.hearts?.length) return null;
+  return <section className="space-y-3" data-testid="review-loved">
+    {!!d.loved_designs?.length && <div><div className="eyebrow">Designs you loved</div><div className="mt-2 flex flex-wrap gap-2">{d.loved_designs.map((x) => <span key={x.style_id} className="glass rounded-full px-3 py-1.5 text-sm font-semibold text-ink" data-testid={`review-loved-${x.style_id}`}>{x.name}{x.category ? ` · ${x.category}` : ""}</span>)}</div></div>}
+    {!!d.hearts?.length && <div><div className="eyebrow">Pictures you hearted</div><div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5" data-testid="review-hearts">{d.hearts.map((h, i) => <figure key={i} className="glass overflow-hidden rounded-2xl" data-testid={`review-heart-${i}`}>
+      {h.asset_id ? <img src={media(h.asset_id, "card")} alt={h.title} className="aspect-[4/3] w-full object-cover" loading="lazy" /> : <div className="aspect-[4/3] w-full bg-white/50" />}
+      <figcaption className="truncate px-2 py-1 text-xs text-ink/70">{h.title}</figcaption></figure>)}</div></div>}
+  </section>;
 }

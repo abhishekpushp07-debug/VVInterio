@@ -442,16 +442,118 @@ def dining_storage_options(room):
     return out
 
 
-CATS = {"bedroom": [("Beds", beds_options), ("Storage", storage_options), ("False ceiling", ceiling_options)],
-        "living": [("Sofa", sofa_options), ("Storage", living_storage_options), ("False ceiling", ceiling_options)], "kitchen": [("Kitchen", kitchen_options)],
-        "dining": [("Storage", dining_storage_options), ("False ceiling", ceiling_options)]}
+def place_table(room, name, tw, td, needs, base=()):
+    """Centred-first position for a free-standing table with chair pull-out on the needed sides, walkways kept."""
+    z = zones(room) + list(base)
+    xs = sorted([i * 0.25 for i in range(int((room["L"] - tw) / 0.25) + 1)], key=lambda x: abs(x - (room["L"] - tw) / 2))
+    ys = sorted([j * 0.25 for j in range(int((room["W"] - td) / 0.25) + 1)], key=lambda y: abs(y - (room["W"] - td) / 2))
+    for x in xs:
+        for y in ys:
+            t = box(name, x, y, tw, td, 2.5, "table", needs)
+            if not walkways(room, z + [t])[0]:
+                return t, z
+    return None, z
+
+
+DINING = [("rectangular dining table", 6.0, 3.0), ("round dining table", 4.0, 4.0), ("bench + chairs dining", 6.0, 3.0), ("extendable dining table", 5.0, 3.0),
+          ("oval dining table", 6.0, 3.5), ("square dining table", 3.5, 3.5), ("marble-top dining table", 6.0, 3.25), ("glass-top dining table", 4.5, 3.0),
+          ("banquette corner dining", 5.0, 3.0), ("drop-leaf dining table", 4.0, 2.5), ("wall-side dining table", 4.0, 2.5), ("compact 2-seater table", 2.5, 2.5)]
+
+
+def dining_options(room):
+    out = []
+    for i in range(15):
+        name, w, d = DINING[i % len(DINING)]
+        lvl = LEVELS[i % 3]
+        t = None
+        for k in (0, 1, 2):
+            tw, td = max(w - k, 2.5), max(d - (0.5 * k if d > 3 else 0), 2.5)
+            needs = {"S": FRONT, "N": FRONT} if "wall-side" not in name and "banquette" not in name else {"S": FRONT}
+            if "round" in name or "square" in name:
+                needs = {"W": FRONT, "E": FRONT, "S": FRONT, "N": FRONT} if tw >= 3.5 else {"S": FRONT, "N": FRONT}
+            seats = 6 if tw >= 6 else 4 if tw >= 3.5 else 2
+            t, z = place_table(room, f"{seats}-seater {name} {ft(tw)}×{ft(td)}", tw, td, needs)
+            if t:
+                break
+        if not t:
+            continue
+        fin = FINISH[lvl][(i + 3) % 4]
+        out.append(finish_opt(room, {"type": name, "level": lvl, "size": f"{seats}-seater", "stepped_from": f"{ft(w)} wide" if tw != w else None, "finish": fin, "relaxed": False,
+                                     "hero": t["name"], "spec": f"{seats}-seater {name} {ft(tw)} × {ft(td)} · {ft(FRONT)} chair pull-out and walkway kept · {fin}"}, [t] + z))
+    return out
+
+
+STUDY = [("wall desk + open shelves", 4.0, 2.0), ("floating desk", 3.5, 1.75), ("desk + bookshelf", 5.0, 2.0), ("corner L-desk", 4.0, 2.0), ("window desk", 4.0, 2.0),
+         ("fold-down wall desk", 3.0, 1.5), ("desk + overhead cabinets", 4.0, 2.0), ("study nook with pinboard", 3.5, 2.0)]
+
+
+def study_options(room):
+    """Bedroom study: a desk on a free wall with 2′6″ chair space while a bed and all walkways still fit (REQ-930: only when a desk fits)."""
+    out = []
+    for i in range(12):
+        name, w, d = STUDY[i % len(STUDY)]
+        lvl = LEVELS[i % 3]
+        got = None
+        for size in ("queen", "4-foot", "single"):
+            for ww in (w, w - 0.5, 3.0):
+                got, z = search(room, [(f"{size} bed", BEDS[size][0] + 0.33, BEDS[size][1] + 0.33, 1.5, "bed", bed_needs(True)), (f"{name} {ft(ww)}", ww, d, 2.5, "storage", front)])
+                if got:
+                    break
+            if got:
+                break
+        if not got:
+            continue
+        fin = FINISH[lvl][(i + 1) % 4]
+        out.append(finish_opt(room, {"type": name, "level": lvl, "size": ft(ww), "stepped_from": f"{ft(w)} wide" if ww != w else None, "finish": fin, "relaxed": True, "hero": got[1]["name"],
+                                     "spec": f"{name} {ft(ww)} × {ft(d)} deep · {ft(FRONT)} chair space · {size} bed stays · {fin}"}, got + z))
+    return out
+
+
+POOJA = [("wall-mounted pooja unit", 2.5, 1.25, 4.0), ("pooja niche with jaali doors", 3.0, 1.5, 7.0), ("floor mandir with bells", 3.0, 1.5, 6.0), ("corner pooja unit", 2.5, 2.5, 6.0),
+         ("floating ledge + backlit panel", 3.0, 1.0, 3.0), ("pooja cabinet with drawers", 3.0, 1.5, 6.5), ("carved wood mandir", 3.0, 1.75, 6.5), ("marble pooja shelf", 2.5, 1.0, 3.0)]
+
+
+def pooja_options(room):
+    out = []
+    for i in range(12):
+        name, w, d, h = POOJA[i % len(POOJA)]
+        lvl = LEVELS[i % 3]
+        got = None
+        for ww in (w, w - 0.5):
+            got, z = search(room, [(f"{name} {ft(ww)}", ww, d, h, "storage", front)])
+            if got:
+                break
+        if not got:
+            continue
+        fin = FINISH[lvl][(i + 2) % 4]
+        out.append(finish_opt(room, {"type": name, "level": lvl, "size": ft(ww), "stepped_from": None, "finish": fin, "relaxed": False, "hero": got[0]["name"],
+                                     "spec": f"{name} {ft(ww)} × {ft(d)} deep on a free wall · {ft(FRONT)} clear in front to sit · {fin}"}, got + z))
+    return out
+
+
+CATS = {"bedroom": [("Beds", beds_options), ("Storage", storage_options), ("False ceiling", ceiling_options), ("Study", study_options)],
+        "living": [("Sofa", sofa_options), ("Storage", living_storage_options), ("False ceiling", ceiling_options), ("Pooja", pooja_options), ("Dining", dining_options),
+                   ("Crockery / bar", dining_storage_options)], "kitchen": [("Kitchen", kitchen_options)],
+        "dining": [("Storage", dining_storage_options), ("False ceiling", ceiling_options), ("Dining", dining_options)], "pooja": [("Pooja", pooja_options)]}
+LIVING_DINING_ONLY = {"Dining", "Crockery / bar"}  # a living room without dining gets no table
+FIT1_CATS = {"Beds", "Storage", "False ceiling", "Sofa", "Kitchen"}  # FM2b keeps their first 10 options exactly as FIT1 built them
+LABEL = {("bedroom", "Storage"): "Wardrobes", ("living", "Storage"): "TV unit", ("dining", "Storage"): "Crockery / bar"}
+MINS = {"Beds": 15, "Sofa": 15, "Kitchen": 15, ("bedroom", "Storage"): 15}  # Owner, Dec 15: 15 · 15 · 10 · 10
+
+
+def label(kind, cat):
+    return LABEL.get((kind, cat), cat)
+
+
+def minimum(kind, cat):
+    return MINS.get(cat) or MINS.get((kind, cat)) or 10
 
 
 def room_kind(area_type):
     return "bedroom" if "bedroom" in (area_type or "") else "living" if area_type in ("living", "living_dining") else area_type if area_type in CATS else None  # dining = its own room
 
 
-def pick10(opts):
+def pick10(opts, n=10):
     seen, uniq = set(), []
     for o in opts:
         k = (o["type"], o["level"], o["size"], o["finish"])
@@ -459,9 +561,9 @@ def pick10(opts):
             seen.add(k)
             uniq.append(o)
     out, by = [], {lv: [o for o in uniq if o["level"] == lv] for lv in LEVELS}
-    while len(out) < 10 and any(by.values()):
+    while len(out) < n and any(by.values()):
         for lv in LEVELS:
-            if by[lv] and len(out) < 10:
+            if by[lv] and len(out) < n:
                 types = {o["type"] for o in out}
                 nxt = next((o for o in by[lv] if o["type"] not in types), by[lv][0])
                 by[lv].remove(nxt)
@@ -469,11 +571,11 @@ def pick10(opts):
     return out
 
 
-def fill10(opts):
+def fill10(opts, n=10):
     """Small rooms: when fewer than 10 different layouts fit, add finish / headboard variants on the SAME proven footprint (marked as variants)."""
     heads = ["cane headboard panel", "fluted wall panel", "fabric wall panel", "painted arch niche", "wallpaper accent wall", "slatted wood panel"]
     base, i = list(opts), 0
-    while base and len(opts) < 10 and i < 40:
+    while base and len(opts) < n and i < 40 + 4 * n:
         b = base[i % len(base)]
         lvl = LEVELS[(len(opts)) % 3]
         v = {**b, "level": lvl, "finish": FINISH[lvl][i % 4], "type": f"{b['type']} · {heads[i % len(heads)]}", "variant_of": b["type"],
@@ -490,7 +592,16 @@ def plan(rooms):
         if not k:
             continue
         for cat, fn in CATS[k]:
+            if cat in LIVING_DINING_ONLY and r["area_type"] != "living_dining" and "dining" not in (r.get("name") or "").lower():
+                continue
             opts = pick10(fill10(fn(r)))
+            need = minimum(k, cat)
+            if need > 10 and opts:  # FM2b: 11..15 continue after the unchanged FIT1 first ten
+                key = lambda o: (o["type"], o["level"], o["size"], o["finish"])  # noqa: E731
+                have = {key(o) for o in opts}
+                opts += [o for o in pick10(fill10(fn(r), need + 10), need + 10) if key(o) not in have][:need - len(opts)]
+            if not opts:
+                continue
             for i, o in enumerate(opts):
                 o["n"], o["id"] = i + 1, f"{r['id']}-{''.join(ch for ch in cat.lower() if ch.isalpha())}-{i + 1}"
             cells.append({"room_id": r["id"], "room": r["name"], "area_type": r["area_type"], "kind": k, "L": r["L"], "W": r["W"], "room_def": r, "category": cat, "options": opts})

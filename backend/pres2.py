@@ -19,7 +19,7 @@ PIC_ROOM = {"living": "Living", "tv_wall": "Living", "drawing": "Living", "dinin
 REF_ROOM = {"Living": "Living", "Kitchen": "Kitchen", "Bedrooms": "Bedroom", "Bath": "Bath", "Kids": "Kids", "Study": "Study", "Ceilings": "Living", "Balcony": "Balcony",
             "Dining": "Dining", "Puja": "Pooja", "Foyer": "Foyer"}  # product areas (Sofa sets, Lighting, Wardrobes) and office scenes are left out: cut-outs, not homes
 SCENE = re.compile(r"room|living|bedroom|kitchen|wall|corner|space|nook|suite|bath|balcony|dining|foyer|study|view|home|apartment|interior|lounge|window|loft|terrace|niche|alcove|area|shower|vanity|bed\b", re.I)  # a starter ref must describe a room, not one object
-LABEL = "Colours for your home — the design comes from InDesign, the colours from these boards"
+LABEL = "Colours for your home — your design sets the pieces, these boards set the colours"
 INSPIRATION = "Inspiration — sized for your rooms by our designer"
 _cache = {}
 

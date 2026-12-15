@@ -1,0 +1,51 @@
+{
+  "summary": "SIM1 Simple Add (Society → Tower → Flat) tested end-to-end. Backend: 17/18 pytest pass (new file test_sim1_simple_add.py). Frontend: all four screens work on desktop, tablet and 390px phone with no horizontal overflow. Society add/search, tower range T1–T6 with duplicates skipped, floor auto-fill (303→3, 1704→17, G01→0), room tabs and auto names (Bedroom 2/3 after Master), ft/in inputs, remove, validation toasts, duplicate number refused, Save → 'Ready to present' in a few seconds, Same as flat, Copy to flats ('403, 503–1503 step 100, 303' → 12 created, 303 skipped), shared-edit ask (Only 303 / All 13 flats), only and all scopes, tower/society uploads inherited with 'from Tower T1' and a per-flat hide, Delete with Undo, and refusals (tower has flats, society has towers, flat linked to a family → 'Linked to families: Anita Kapoor family'). A hidden tower plan drops out of that flat's meeting plans_for and stays for the other flats; a society 3D view is inherited. Word scan of <main> on all /add/* pages found none of the banned words (the 'Flat types' item in the Advanced sidebar is the only hit, which is expected). Regression: /masters, the old /societies/:id and existing Aranya flats all load. Issues found: (1) the Live Helper button covers the sticky 'Save flat' on phone, tablet and desktop; (2) the 'Societies & flats → Societies' nav shows for Consultant and Front desk, but the API returns 403, so the page spins forever with a wrong toast; (3) Undo after delete does not refresh the page you land on; (4) a tower can be renamed to a name another tower already has; (5) hidden details (flat types) are left behind after a society is deleted.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/sim/towers/{tid}", "issue": "No duplicate check. Renaming T7A→T1 (or T1→T2 in the UI) returns 200, so a society ends up with two towers that have the same code, and their flat labels (T1-303) collide. It should return 409 like add_towers / add_society. Empty or whitespace names are not checked either."},
+      {"endpoint": "DELETE /api/trash/delete/project (via sim-delete-society)", "issue": "The hidden flat types made by details_for (sim_sig layouts 'Society · 2 BHK · S01') are left behind after their flats, towers and society are deleted. They still show in Advanced → Flat types. Their names also keep the old society name after a rename. I deleted 6 of my own by hand."},
+      {"endpoint": "POST /api/sim/flats/{fid}/hide", "issue": "Does not check that the flat exists or that the key belongs to an upload it inherits. Any string matching the pattern is added to sim_hidden, and an unknown fid still returns 200."},
+      {"endpoint": "DELETE /api/sim/links/{media}/{lid}", "issue": "Deletes any film or tour link by id with no check on target kind or scope, and returns ok even when nothing was deleted (no 404)."},
+      {"endpoint": "POST /api/trash/delete/flat", "issue": "Only the plan_files go into the trash 'extra'. A flat's own film_links / tour_links (kind=flat) are left orphaned on delete and are not restored on Undo."},
+      {"endpoint": "GET /api/sim/towers/{tid}", "issue": "68 legacy units have floor=None. They sort as 999 and then by string code, so 1001 comes before 101 for old towers."},
+      {"endpoint": "Error copy", "issue": "When a Consultant or Front desk user calls /api/sim, the 403 message is 'Only the owner or a designer can edit the design studio', which is the wrong context."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FlatForm sticky Save", "issue": "The floating Live Helper button (helper-open-btn) sits on top of the sticky 'Save flat' button. At 390px, elementFromPoint on the left, centre and right of Save all return helper-open-btn, so Save cannot be tapped on a phone. At 768px it covers about 2/3 of the button, and at 1920 the right edge. Move Save left or above the helper, or hide or offset the helper on /add/* pages.", "selector": "[data-testid='sim-flat-save'] vs [data-testid='helper-open-btn']", "priority": "HIGH"},
+      {"component": "Nav config 'Societies & flats'", "issue": "The 'Societies' item has no roles, so Consultant and Front desk see it. Clicking it gives an endless loading spinner, two 403 toasts, and an 'Add society' button that cannot work. Add roles: ADV, or open read access in the backend if those roles are meant to use it.", "selector": "[data-testid='nav-sim-societies']", "priority": "MEDIUM"},
+      {"component": "Uploads.archive Undo", "issue": "After delete the app navigates to the parent page (tower or society list). Undo then calls onDone() on the unmounted page, so the restored flat or tower does not appear until a manual reload. Seen with flat 403 and tower T6. The fix is to refresh the destination page, e.g. navigate to the restored record or pass a reload callback.", "selector": "[data-testid='sim-delete-flat'], [data-testid='sim-delete-tower']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Societies list", "issues": ["Plurals are wrong: '1 towers', '0 towers · 1 flats'"]},
+      {"screen": "Society page toast", "issues": ["Wording '0 tower(s) added · already there: T6'. Better: 'T6 is already there'"]},
+      {"screen": "FlatForm RoomRow", "issue_note": "split() can produce '11 ft 12 in' for values like 11.99 ft because Math.round(frac*12) can reach 12", "issues": ["inch rounding edge case"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_sim1_simple_add.py", "/app/backend/tests/sim1_media_probe.py", "/app/test_reports/pytest/sim1_results.xml"],
+  "action_items": [
+    "HIGH: Move or offset the Live Helper button on /add/* pages (or move sticky Save left / raise its z-index) so 'Save flat' can be tapped on a phone",
+    "Hide nav 'Societies & flats → Societies' from Consultant and Front desk (roles: ADV), or allow read access",
+    "Undo toast after delete should refresh or show the restored record on the page the user lands on",
+    "PATCH /api/sim/towers/{tid}: return 409 when the new code already exists in the society; reject blank names",
+    "When a society (or the last flat) is deleted, archive its orphan hidden sim_sig layouts, or at least keep them out of the Advanced Flat types list",
+    "Minor: validate flat existence in /sim/flats/{fid}/hide; return 404 in /sim/links delete; fix the plurals in the societies cards"
+  ],
+  "critical_code_review_comments": [
+    "sim1.edit_flat rewrites number=code.zfill(4), stack, floor and floor_id on every Save, even when nothing changed. Legacy flats with floor=None (68 units) get a floor set, and a 'UG' flat would be moved to a new 'G' floor because floor_of(UG)=0. Only write these fields when the code or floor actually changed, so existing data stays as it is.",
+    "sim1.details_for counts layouts with sim_sig to number codes. Deleted ones are excluded only through the while loop. That works, but codes are not stable, and names freeze the society name at creation.",
+    "sim1.expand: the separator class [-–—to]+ also matches strings of letters t/o, e.g. 'T1oT6' or 'T1ttT6'. Use an alternation (?:-|–|—|to) instead.",
+    "The tower delete in_use check counts only units. Floors made by floor_doc stay in place after a tower is deleted (orphan floors)."
+  ],
+  "updated_files": ["/app/backend/tests/test_sim1_simple_add.py", "/app/backend/tests/sim1_media_probe.py"],
+  "success_rate": {"backend": "94% (17/18)", "frontend": "~85% (all flows work; Save covered by the helper, the nav role leak and the Undo refresh fail)"},
+  "test_credentials": "owner@vvinterio.test / designer / consultant / frontdesk, password VVstudio#2026 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Created and then archived via trash: tscheck-T1 <run> society (pytest) and the 'tscheck-UI 42240' society (renamed '... R') with towers T1–T6, 13 flats, a tower 2D plan, a society 3D plan, and 6 hidden sim flat types. All are archived in Recently deleted. The agent's own 'tscheck-sim Vinayak' was left untouched. Real data was not changed: the trash delete of the Anita Kapoor family flat A-502 was refused, as expected.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_sim1_simple_add.py -n 0 -v. test_04 (duplicate tower rename) fails until fixed. Note that test_99 cleanup does not archive the sim_sig layouts, so after a run delete them via /api/trash/delete/flat_type/{id} for layouts with site_id of the deleted tscheck society. sim1_media_probe.py prints plans_for / films / tours for unit ids (read-only). The UI login submit is '[data-testid=signin-form] button[type=submit]'. Check overlap with elementFromPoint on sim-flat-save vs helper-open-btn.",
+  "rca of the issue": "Save overlap: FlatForm puts the Save button in 'sticky bottom-3 flex justify-end' (bottom-right), the same corner as the global fixed Live Helper button (helper-open-btn), which has a higher stacking order. Nav leak: config.js group 'societies' item has no roles while /api/sim uses the routes_studio.editor (Owner/Designer) dependency. Undo: archive(kind,id,label,onDone) calls onDone(true) → navigate away, and the Undo handler later calls onDone() on the unmounted page, so the new page never reloads."
+}

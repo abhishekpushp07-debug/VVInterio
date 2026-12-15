@@ -17,6 +17,8 @@ from routes_studio import editor
 router = APIRouter(prefix="/api", tags=["FIT1 fits my rooms"])
 pub = APIRouter(prefix="/api/fit", tags=["FIT1 fits my rooms"])
 log = logging.getLogger("fit")
+PLAN_V = "fm2b-1"  # bump when the option planner changes (groups rebuild lazily, first ten options stay as built)
+_bg = set()
 LIKE = 4  # inches: rooms within ±4″ on each side (length / width may swap) share options and pictures
 STD_NOTE = "Door and window positions assumed (standard): the flat type has none. "
 OWNER_CODE = "OWNER-3BHK"
@@ -45,7 +47,7 @@ def std_room(cid, kind, L, W, dining_room):
            "dining": [{"wall": "W", "at": round(max(b / 2 - 2, 0.5), 2), "width": 4.0, "kind": "opening", "name": "opening to living"},
                       {"wall": "N", "at": round((a - min(4.0, a * 0.35)) / 2, 2), "width": round(min(4.0, a * 0.35), 2), "kind": "window", "name": "window"}],
            "kitchen": [{"wall": "S", "at": 0.5, "width": 3.0, "kind": "opening", "name": "door"},
-                       {"wall": "N", "at": round((a - 3.0) / 2, 2), "width": 3.0, "kind": "window", "name": "window"}]}[kind]
+                       {"wall": "N", "at": round((a - 3.0) / 2, 2), "width": 3.0, "kind": "window", "name": "window"}]}.get(kind, [{"wall": "S", "at": 0.5, "width": 2.5, "kind": "door", "swing": "in", "name": "door"}])
     return {"id": cid, "name": {"bedroom": "Bedroom", "living": "Living", "dining": "Dining", "kitchen": "Kitchen"}[kind], "area_type": kind, "L": round(a, 3), "W": round(b, 3),
             "voids": [], "openings": ops, "dining_room": dining_room, "assumed": True, "source_note": STD_NOTE,
             "unclear": f"Drawn {ft(LIKE / 12)} smaller each way so every room within ±4″ of {ft(max(L, W))} × {ft(min(L, W))} fits."}
@@ -99,12 +101,12 @@ async def build_group(gid, force=False):
     lock = _locks.setdefault(gid, asyncio.Lock())
     async with lock:
         g = await db.fit_rooms.find_one({"id": gid}, {"_id": 0})
-        if g.get("cells") is not None and not force:
+        if g.get("cells") is not None and not force and g.get("plan_v") == PLAN_V:
             return g
         t0 = time.perf_counter()
         cells = await asyncio.to_thread(_plan, g["room_def"])
         sec = round(time.perf_counter() - t0, 2)
-        await db.fit_rooms.update_one({"id": gid}, {"$set": {"cells": slim(cells), "built_at": now_iso(), "seconds": sec,
+        await db.fit_rooms.update_one({"id": gid}, {"$set": {"cells": slim(cells), "built_at": now_iso(), "seconds": sec, "plan_v": PLAN_V,
                                                              "breaks": sum(len(o["walkway_violations"]) for c in cells for o in c["options"])}})
         _cells.pop(gid, None)
         return await db.fit_rooms.find_one({"id": gid}, {"_id": 0})
@@ -118,6 +120,10 @@ async def group_cells(gid):
         g = await db.fit_rooms.find_one({"id": gid}, {"_id": 0})
         if not g or g.get("cells") is None:
             g = await build_group(gid)
+        elif g.get("plan_v") != PLAN_V:  # FM2b minimums: serve the stored options now, rebuild in the background (never block a meeting)
+            t = asyncio.create_task(build_group(gid))
+            _bg.add(t)
+            t.add_done_callback(_bg.discard)
         rd = {**g["room_def"], "voids": [tuple(v) for v in g["room_def"].get("voids", [])]}
         _cells[k] = [{**c, "room": rd["name"], "area_type": rd["area_type"], "room_def": rd} for c in g["cells"]]
     return _cells[k]
@@ -151,10 +157,21 @@ async def current_sig(layout_id):
     return lay and lay.get("current_rev"), rooms_sig(lr)
 
 
+RANK_V = 3  # SIM2: misses name the replacement + misses_at per room/slot
+
+
 async def stale(layout_id, d=None):
-    d = d if d is not None else await db.fit_layouts.find_one({"layout_id": layout_id}, {"_id": 0, "rev": 1, "sig": 1})
+    d = d if d is not None else await db.fit_layouts.find_one({"layout_id": layout_id}, {"_id": 0, "rev": 1, "sig": 1, "ranking": 1, "rank_v": 1})
     rev, sig = await current_sig(layout_id)
-    return not d or d.get("rev") != rev or d.get("sig") != sig
+    if not d or d.get("rev") != rev or d.get("sig") != sig:
+        return True
+    # built before (all) its designs were committed: "Made for your flat" would be empty / partial — rebuild when the set changes
+    if "ranking" not in d:
+        return False
+    if d.get("rank_v") != RANK_V:
+        return True
+    ranked = sum(len(v) for v in (d["ranking"] or {}).values())
+    return ranked != await db.packages.count_documents({"layout_id": layout_id, "active_rev": {"$ne": None}})
 
 
 async def build_layout(layout_id, force=False):
@@ -167,10 +184,12 @@ async def build_layout(layout_id, force=False):
     for gid in dict.fromkeys(r["group_id"] for r in rooms):
         await build_group(gid, force)
     rank = await rank_designs(lay, lr, rooms)
-    doc = {"layout_id": layout_id, "rev": lay.get("current_rev"), "sig": rooms_sig(lr), "rooms": rooms, "ranking": rank, "built_at": now_iso(), "seconds": round(time.perf_counter() - t0, 2),
+    doc = {"layout_id": layout_id, "rev": lay.get("current_rev"), "sig": rooms_sig(lr), "rooms": rooms, "ranking": rank, "rank_v": RANK_V, "built_at": now_iso(), "seconds": round(time.perf_counter() - t0, 2),
            "has_sizes": bool(rooms)}
     await db.fit_layouts.replace_one({"layout_id": layout_id}, doc, upsert=True)
     await prune()
+    import fm2b
+    await fm2b.on_layout_built(layout_id)
     return doc
 
 
@@ -187,12 +206,20 @@ async def prune():
 async def fit_of(layout_id):
     """The flat type's fitted options; built (once) when missing or when the rooms changed."""
     d = await db.fit_layouts.find_one({"layout_id": layout_id}, {"_id": 0})
+    if d and not await stale(layout_id, {k: d[k] for k in ("rev", "sig") if k in d}) and await stale(layout_id, d):
+        if layout_id not in _reranking:
+            _reranking.add(layout_id)
+            build_soon(layout_id, done=lambda: _reranking.discard(layout_id))  # only the design ranking is behind (designs still being committed): serve now, re-rank in the background
+        return d
     if await stale(layout_id, d):
         d = await build_layout(layout_id)
     return d
 
 
-def build_soon(layout_id, force=False):
+_reranking = set()
+
+
+def build_soon(layout_id, force=False, done=None):
     """REQ-803: flat type created / rooms changed → (re)build in the background, free; looks and chosen designs untouched."""
     async def go():
         try:
@@ -200,6 +227,8 @@ def build_soon(layout_id, force=False):
                 await build_layout(layout_id, force)
         except Exception:
             log.exception("Fit build failed for %s", layout_id)
+        if done:
+            done()
         from mas1 import drop_orphans
         await drop_orphans(layout_id)
     t = asyncio.create_task(go())
@@ -242,7 +271,7 @@ RULES = {"Beds": ("bed_type", 0.6, 0.25, "bed", 0.85), "Sofa": ("sofa_type", 0.5
 WANT = {"3+2 set": "3-seater + 2 armchairs", "storage bed": None, "2-seater + 2 armchairs": None, "loft storage": None, "bed-bridge loft": None, "loft over the door": None,
         "TV wall unit with closed storage": "TV wall unit", "floor-to-ceiling TV wall": None, "floating TV console + wall shelves": None,
         "low credenza + panel": "sideboard", "shoe + console by the door": None, "wall-hung crockery + sideboard": "sideboard", "bar + crockery unit": "crockery unit"}
-MATCH_V = "m5"  # bump when the matching rules change (cached fills are rebuilt)
+MATCH_V = "m6"  # bump when the matching rules change (cached fills are rebuilt)
 ROOMS_OK = {"bedroom": {"bedroom"}, "living": {"living"}, "dining": {"dining"}, "kitchen": {"kitchen"}}
 
 
@@ -281,8 +310,10 @@ async def all_cards():
 def fill_group(cells, cards, L, W):
     """Best picture per option, each picture used once per group; an empty slot beats a wrong picture."""
     out, used = {}, set()
-    for c in cells:
-        for o in c["options"]:
+    order = [(c, o) for c in cells for o in c["options"]]
+    order.sort(key=lambda co: not (co[0]["category"] in F.FIT1_CATS and co[1]["n"] <= 10))  # stable: FIT1 options keep their pictures
+    for c, o in order:
+        if True:
             best = None
             for cd in cards:
                 if cd["id"] in used:
@@ -299,7 +330,7 @@ def fill_group(cells, cards, L, W):
 async def vv_for(option_ids):
     """Judge-passed VV originals (ENG0 / uploads) for these options (REQ-814)."""
     out = {}
-    async for p in db.eng0_pictures.find({"slot_id": {"$in": list(option_ids)}, "archived": {"$exists": False}}, {"_id": 0, "id": 1, "slot_id": 1, "judge": 1, "model": 1, "source": 1}):
+    async for p in db.eng0_pictures.find({"slot_id": {"$in": list(option_ids)}, "archived": {"$exists": False}}, {"_id": 0, "id": 1, "slot_id": 1, "judge": 1, "model": 1, "source": 1, "fm2b": 1}):
         out.setdefault(p["slot_id"], []).append(p)
     return out
 
@@ -384,7 +415,7 @@ async def rank_designs(lay, lr, rooms):
     items = {i["key"]: i async for i in db.items.find({"key": {"$in": [k for k in keys if k]}}, {"_id": 0, "key": 1, "title": 1, "form": 1, "dimension_text": 1})}
     out = {}
     for p in pk:
-        ok, total, misses = 0, 0, []
+        ok, total, misses, at = 0, 0, [], []
         for rm in (revs.get(p["id"]) or {}).get("rooms", []):
             r, cap = by_room.get(rm["room_id"]), caps.get(rm["room_id"], {})
             if not r:
@@ -398,28 +429,49 @@ async def rank_designs(lay, lr, rooms):
                     if cap["bed"] >= BED_ORDER.index(want):
                         ok += 1
                     else:
-                        misses.append(f"{r['name']}: {want} bed does not fit — we fit a {BED_ORDER[cap['bed']] if cap['bed'] >= 0 else 'smaller'} bed")
+                        misses.append(f"{r['name']}: {want} bed does not fit — " + (f"we fit a {BED_ORDER[cap['bed']]} bed" if cap["bed"] >= 0 else "no bed in this room"))
                 elif sid == "sofa" and "sofa" in cap:
                     want = sofa_kind(it)
                     total += 1
                     if want in cap["sofa"]:
                         ok += 1
                     else:
-                        misses.append(f"{r['name']}: {want} does not fit")
+                        alt = swap_sofa(cap["sofa"])
+                        misses.append(f"{r['name']}: {want} does not fit — " + (f"we fit a {alt}" if alt else "no sofa in this room"))
                 elif sid == "kitchen" and "kitchen" in cap and kitchen_kind(it):
                     total += 1
                     if kitchen_kind(it) in cap["kitchen"]:
                         ok += 1
                     else:
-                        misses.append(f"{r['name']}: {kitchen_kind(it)} kitchen does not fit")
+                        alt = sorted(cap["kitchen"])[0] if cap["kitchen"] else None
+                        misses.append(f"{r['name']}: {kitchen_kind(it)} kitchen does not fit — " + (f"we fit a {alt} kitchen" if alt else "no kitchen units in this room"))
                 elif sid == "wardrobe" and "wardrobe" in cap:
                     total += 1
                     if cap["wardrobe"]:
                         ok += 1
                     else:
                         misses.append(f"{r['name']}: no floor wardrobe fits — loft storage instead")
-        out.setdefault(p["theme"], []).append({"style_id": p["style_id"], "style_no": p["style_no"], "ok": ok, "total": total, "score": round(ok / total, 3) if total else 0, "misses": misses})
+                if len(misses) > len(at):
+                    at.append({"room_id": rm["room_id"], "slot": s.get("name") or s["id"], "key": (s.get("included") or {}).get("item_key"), "line": plain_miss(misses[-1])})
+        out.setdefault(p["theme"], []).append({"style_id": p["style_id"], "style_no": p["style_no"], "ok": ok, "total": total, "score": round(ok / total, 3) if total else 0, "misses": misses, "misses_at": at})
     return {lv: sorted(v, key=lambda x: (-x["score"], x["style_no"])) for lv, v in out.items()}
+
+
+def plain_miss(m):
+    """'Master Bedroom: king bed does not fit — we fit a queen bed' → 'Doesn't fit your Master Bedroom — we use a queen bed'."""
+    room, _, rest = m.partition(": ")
+    what, _, instead = rest.partition(" — ")
+    if what.startswith("no ") and what.endswith(" fits"):
+        what = what[3:-5]
+    instead = instead.replace("we fit ", "we use ").replace(" instead", "")
+    return f"{what.replace(' does not fit', '').capitalize()} doesn't fit your {room}" + (f" — {instead}" if instead else " — we use a smaller piece")
+
+
+def swap_sofa(kinds):
+    """SIM2 REQ-980: name the piece we use instead — the roomiest sofa that still fits."""
+    order = ["L-shaped sectional", "3-seater", "2-seater", "loveseat", "accent chair"]
+    ks = sorted(kinds or [], key=lambda k: next((i for i, o in enumerate(order) if o.lower() in k.lower()), 99))
+    return ks[0] if ks else None
 
 
 def made_for(rank, theme, n=3):
@@ -444,32 +496,84 @@ def caption(r, c, o):
     return f"Fits your {ft(r['L'])} × {ft(r['W'])} {r['name'].lower()} · {what}{walk}"
 
 
+SIMILAR = "Similar look"
+SING = {"Beds": "bed", "Wardrobes": "wardrobe", "TV unit": "TV unit", "Crockery / bar": "crockery / bar"}
+SIM_TOL = 0.12  # Owner, Dec 15: "12% plus minus chalega"
+SRC_ORDER = {"database": 0, VV_LABEL: 1, "shared": 2, SIMILAR: 3, None: 4}
+
+
+async def similar_pool():
+    """Passing VV pictures with the room they were made for: kind, category, level and room area (REQ-934)."""
+    out = []
+    async for p in db.eng0_pictures.find({"archived": {"$exists": False}, "judge.pass": True}, {"_id": 0, "id": 1, "slot_id": 1, "category": 1, "level": 1, "judge": 1, "model": 1, "source": 1,
+                                                                                          "room_kind": 1, "room_area": 1}):
+        if not p.get("room_area"):
+            try:
+                g = await db.fit_rooms.find_one({"id": group_of_option(p["slot_id"])}, {"_id": 0, "kind": 1, "room_def.L": 1, "room_def.W": 1})
+            except AppError:
+                g = None
+            if not g:
+                continue
+            p["room_kind"], p["room_area"] = g["kind"], g["room_def"]["L"] * g["room_def"]["W"]
+        out.append(p)
+    return out
+
+
+def similar_for(pool, kind, cat, o, area, gid, used):
+    for p in pool:
+        if p["id"] in used or p["category"] != cat or p["level"] != o["level"] or p["room_kind"] != kind or abs(p["room_area"] - area) > SIM_TOL * area:
+            continue
+        if p["slot_id"] == o["id"]:
+            continue
+        try:
+            if group_of_option(p["slot_id"]) == gid:
+                continue  # same room — that is the VV tier, not a similar look
+        except AppError:
+            continue
+        return p
+    return None
+
+
 async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, meeting=False):
     """Per room → category → 10 options with fit caption, picture (FM2 designer choice first, then database, then VV visualisation) or the to-scale sketch."""
     used = set() if used is None else used
     cards = await all_cards()
     flat = await db.fit_flat.find_one({"layout_id": layout_id or d.get("layout_id")}, {"_id": 0}) or {}
     pins, hidden, order = flat.get("pins") or [], set(flat.get("hidden") or []), flat.get("order") or {}
+    fam = meeting or not staff
+    live = bool((await db.fm2b_settings.find_one({"id": "main"}, {"_id": 0, "meeting_on": 1}) or {}).get("meeting_on"))  # FM2b parked: studio, meetings and TV show FIT1 exactly until switched on
+    pool = await similar_pool() if live else []
+    has_pooja = any(r["kind"] == "pooja" for r in d["rooms"])
     out = []
     for r in d["rooms"]:
         cells = await group_cells(r["group_id"])
         fill = await group_fill(r["group_id"], cards)
         oids = [o["id"] for c in cells for o in c["options"]]
         vv = await vv_for(oids)
+        if not live:  # FM2b generated pictures wait for the Owner's review before meetings / TV
+            vv = {k: [p for p in v if not p.get("fm2b")] for k, v in vv.items()}
         cur = {x["oid"]: x async for x in db.fit_cur.find({"oid": {"$in": oids}}, {"_id": 0, "hist": 0})}
         chosen = {x["pic"]["id"] for x in cur.values() if (x.get("pic") or {}).get("kind") == "picture"}
         pics = await pictures_of({f["picture_id"] for f in fill.values()} | chosen)
         cats = []
+        grow = await db.fit_rooms.find_one({"id": r["group_id"]}, {"_id": 0, "kind": 1, "room_def.L": 1, "room_def.W": 1}) or {}
+        area = (grow.get("room_def") or {}).get("L", r["L"]) * (grow.get("room_def") or {}).get("W", r["W"])
         for c in cells:
+            if c["category"] == "Pooja" and r["kind"] != "pooja" and has_pooja:
+                continue  # the flat has its own pooja room
+            if not live and c["category"] not in F.FIT1_CATS:
+                continue
             opts = []
             for o in c["options"]:
+                if not live and o["n"] > 10:
+                    continue
                 f = fill.get(o["id"])
                 pic, src = None, None
                 cu = cur.get(o["id"]) or {}
                 ch = cu.get("pic") or {}
                 okvv = [p for p in vv.get(o["id"], []) if (p.get("judge") or {}).get("pass")]
                 if ch.get("kind") == "picture" and ch["id"] in pics:
-                    pic, src = pics[ch["id"]], "database"
+                    pic, src = pics[ch["id"]], "shared" if cu.get("shared_from") else "database"
                     used.add(ch["id"])
                 elif ch.get("kind") == "vv" and any(p["id"] == ch["id"] for p in okvv):
                     pic, src = vv_pic(next(p for p in okvv if p["id"] == ch["id"])), VV_LABEL
@@ -479,9 +583,15 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
                 else:
                     ok = [p for p in vv.get(o["id"], []) if (p.get("judge") or {}).get("pass")]
                     if ok:
-                        pic, src = vv_pic(ok[0]), VV_LABEL
+                        pic, src = vv_pic(ok[-1]), VV_LABEL  # newest pass (Regenerate puts the new one on top)
+                    else:
+                        sim = similar_for(pool, grow.get("kind") or r["kind"], c["category"], o, area, r["group_id"], used)
+                        if sim:
+                            pic, src = vv_pic(sim), SIMILAR
+                            used.add(sim["id"])
                 row = {"id": o["id"], "n": o["n"], "level": o["level"], "level_label": F.LEVEL_LABEL[o["level"]], "type": base_type(o), "caption": cu.get("caption") or caption(r, c, o),
-                       "picture": pic, "source": src, "sketch": f"/api/fit/sketch/{o['id']}.png"}
+                       "picture": pic, "source": src, "label": {"shared": "Also in rooms like this", SIMILAR: SIMILAR}.get(src, VV_LABEL if src == VV_LABEL else None),
+                       "sketch": f"/api/fit/sketch/{o['id']}.png"}
                 if staff and not meeting:  # staff notes and curation flags never reach the meeting, the family view or the TV
                     row.update(spec=o["spec"], reason=f and f.get("reason") if src == "database" and not ch else None, note=cu.get("note"), chosen=bool(ch),
                                pinned=o["id"] in pins, hidden=o["id"] in hidden, auto_caption=caption(r, c, o))
@@ -492,11 +602,16 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
                 opts.append(row)
             if theme:
                 opts.sort(key=lambda x: (x["level"] != theme, x["n"]))
+            if live and fam:  # REQ-945: exact, VV, shared, Similar look; sketches last
+                opts.sort(key=lambda x: SRC_ORDER.get(x["source"], 4))
             key = f"{r['group_id']}:{c['category']}"
             if key in order or pins:
                 pos = {oid: i for i, oid in enumerate(order.get(key, []))}
                 opts.sort(key=lambda x: (x["id"] not in pins, pos.get(x["id"], 10_000)))
-            cats.append({"category": c["category"], "options": opts})
+            need, n = (F.minimum(c["kind"], c["category"]) if live else None), len([o for o in c["options"] if live or o["n"] <= 10])
+            lab = F.label(c["kind"], c["category"])
+            cats.append({"category": c["category"], "label": lab, "options": opts, "minimum": need, "count": n, "pictures": sum(1 for x in opts if x["picture"]),
+                         "why": None if need is None or n >= need else f"Only {n} {SING.get(lab, lab.lower())} options fit a {ft(r['L'])} × {ft(r['W'])} room with the walkways kept"})
         out.append({"room_id": r["room_id"], "name": r["name"], "kind": r["kind"], "size": f"{ft(r['L'])} × {ft(r['W'])}", "assumed": r["assumed"], "group_id": r["group_id"], "categories": cats})
     return out
 
@@ -510,7 +625,7 @@ def find_option(cells, oid):
 
 
 def group_of_option(oid):
-    m = re.match(r"^(.*)-(beds|storage|sofa|falseceiling|kitchen)-\d+$", oid)
+    m = re.match(r"^(.*)-(beds|storage|sofa|falseceiling|kitchen|study|pooja|dining|crockerybar)-\d+$", oid)
     if not m:
         raise AppError(404, "No such option")
     g = m.group(1)
@@ -539,11 +654,17 @@ async def vv(pid: str):
 async def layouts(user=Depends(editor)):
     sites = {s["id"]: s.get("name") async for s in db.sites.find({}, {"_id": 0, "id": 1, "name": 1})}
     fits = {d["layout_id"]: d async for d in db.fit_layouts.find({}, {"_id": 0, "layout_id": 1, "rooms": 1, "built_at": 1, "seconds": 1, "rev": 1})}
+    on = bool((await db.fm2b_settings.find_one({"id": "main"}, {"_id": 0, "meeting_on": 1}) or {}).get("meeting_on"))
+    sizes = {g["_id"]: g["cells"] async for g in db.fit_rooms.aggregate([{"$match": {"cells": {"$ne": None}}}, {"$project": {"cells": {"$map": {
+        "input": "$cells", "as": "c", "in": {"cat": "$$c.category", "kind": "$$c.kind", "n": {"$size": "$$c.options"}}}}, "_id": "$id"}}])}
     out = []
     async for lay in db.layouts.find({}, {"_id": 0, "id": 1, "name": 1, "code": 1, "key": 1, "site_id": 1, "current_rev": 1}).sort("key", 1):
         d = fits.get(lay["id"]) or {}
+        cells = [c for r in d.get("rooms") or [] for c in sizes.get(r.get("group_id"), [])]
+        below = [f"{F.label(c['kind'], c['cat'])} {c['n']} / {F.minimum(c['kind'], c['cat'])}" for c in cells if c["n"] < F.minimum(c["kind"], c["cat"])]
         out.append({"id": lay["id"], "name": lay["name"], "code": lay.get("code") or lay.get("key"), "project": sites.get(lay.get("site_id")), "rooms": len(d.get("rooms") or []),
-                    "built_at": d.get("built_at"), "seconds": d.get("seconds"), "current": bool(d) and d.get("rev") == lay.get("current_rev")})
+                    "built_at": d.get("built_at"), "seconds": d.get("seconds"), "current": bool(d) and d.get("rev") == lay.get("current_rev"),
+                    "minimums": {"cells": len(cells), "full": len(cells) - len(below), "below": below[:4]} if on else None})
     return {"layouts": out, "groups": await db.fit_rooms.count_documents({"unused": {"$ne": True}})}
 
 
@@ -554,6 +675,7 @@ async def layout_page(lid: str, user=Depends(editor)):
         raise AppError(404, "No such flat type")
     d = await fit_of(lid)
     rooms = await fit_rooms_view(d, layout_id=lid)
+    on = bool((await db.fm2b_settings.find_one({"id": "main"}, {"_id": 0, "meeting_on": 1}) or {}).get("meeting_on"))
     from eng0 import kit_prompt
     for r in rooms:
         cells = await group_cells(r["group_id"])
@@ -562,7 +684,7 @@ async def layout_page(lid: str, user=Depends(editor)):
                 if not o["picture"]:
                     c, oo = find_option(cells, o["id"])
                     o["kit"] = {"prompt": kit_prompt({**c, "room": r["name"], "L": c["room_def"]["L"], "W": c["room_def"]["W"]}, oo)}
-                o["made"] = [{"id": p["id"], "source": p["source"], "judge": p.get("judge")} for p in (await vv_for([o["id"]])).get(o["id"], [])]
+                o["made"] = [{"id": p["id"], "source": p["source"], "judge": p.get("judge")} for p in (await vv_for([o["id"]])).get(o["id"], []) if not p.get("fm2b") or on]
     return {"flat_type": {"id": lid, "name": lay["name"], "code": lay.get("code") or lay.get("key")}, "built_at": d.get("built_at"), "seconds": d.get("seconds"),
             "rooms": rooms, "ranking": d.get("ranking"), "like_rule": "Rooms within ±4″ each side (length and width may swap) share options and pictures"}
 

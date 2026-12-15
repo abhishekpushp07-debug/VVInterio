@@ -43,8 +43,8 @@ export default function CustomiseChapter({ fid, unitId, onFocus, goInDesign, onI
   const room = d?.rooms?.find((r) => r.room_id === roomId) || d?.rooms?.[0];
   useEffect(() => { onFocus({ room_id: room?.room_id, item_key: line?.item?.key }); }, [room?.room_id, line?.key]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
-  if (!d.chosen) return <div className="flex min-h-[40vh] flex-col items-start justify-center gap-4" data-testid="customise-no-style"><h2 className="font-serif text-5xl text-ink">Choose an InDesign style first</h2>
-    <PrimaryButton onClick={goInDesign} data-testid="customise-go-indesign">Go to InDesign</PrimaryButton></div>;
+  if (!d.chosen) return <div className="flex min-h-[40vh] flex-col items-start justify-center gap-4" data-testid="customise-no-style"><h2 className="font-serif text-5xl text-ink">Choose a design first</h2>
+    <PrimaryButton onClick={goInDesign} data-testid="customise-go-indesign">Go to Designs</PrimaryButton></div>;
   const cur = line && room?.lines.find((x) => x.key === line.key);
   return (
     <div className="space-y-5" data-testid="chapter-customise">

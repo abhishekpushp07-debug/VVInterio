@@ -85,6 +85,9 @@ async def manifest(pid):
 
     level = LEVEL.get(p.get("theme"), (p.get("theme") or "").title())
     flat_type = flat_type_label(lay)
+    if lay.get("sim_sig"):  # SIM2 REQ-990: plain words on new films — "Minimal · 2 BHK · <society>"
+        site = await db.sites.find_one({"id": lay.get("site_id")}, {"_id": 0, "name": 1}) or {}
+        flat_type = " · ".join(x for x in (lay.get("bhk"), site.get("name")) if x)
     want = {AREA_SLOT.get(a) for a in areas.values()}
     t_shot = None
     for sl in ("foyer", "dining", "tv_wall", "balcony", "study", "living"):  # title card: a picture of the design no room slide will need
@@ -93,7 +96,7 @@ async def manifest(pid):
             if t_shot:
                 break
     slides = [{"kind": "title", "image": (t_shot or {}).get("image") or (await dims(take(lambda i: i["slot"] == "hero") or "") if bimgs else None),
-               "title": display_name(st), "sub": f"{level} · {flat_type}", "eyebrow": "VV Interio · InDesign look", **{k: v for k, v in (t_shot or {}).items() if k != "image"}}]
+               "title": display_name(st), "sub": f"{level} · {flat_type}", "eyebrow": f"VV Interio · {level} look", **{k: v for k, v in (t_shot or {}).items() if k != "image"}}]
     for r in rev["rooms"][:MAX_ROOMS]:
         shot = await real_shot(real, AREA_SLOT.get(areas.get(r.get("room_id")) or r.get("area_type") or ""), used)  # ID3.13: the design's real picture of this room
         if shot and shot.get("image"):

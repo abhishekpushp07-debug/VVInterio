@@ -8,6 +8,7 @@ import { PageHead, PrimaryButton, QuietButton } from "../components/glass";
 import { FitOptionCard } from "../components/fit";
 import { OptionTools, useFlat } from "../components/fm2/Curate";
 import { CurateBar } from "../components/fm2/CurateBar";
+import { MinProgress, MissingBar, RegenerateButton } from "../components/fm2b/Fm2b";
 
 function copy(text) {
   navigator.clipboard?.writeText(text).then(() => toast.success("Prompt copied"), () => toast.error("Copy failed"));
@@ -66,14 +67,16 @@ function Detail({ lid }) {
       </PageHead>
       <p className="-mt-6 text-xs text-ink/55" data-testid="fit-like-rule">{d.like_rule}. Built {d.built_at?.slice(0, 16).replace("T", " ")} UTC in {d.seconds}s.</p>
       <CurateBar lid={lid} code={d.flat_type.code} flat={flat} setFlat={setFlat} onDone={load} />
+      <MissingBar lid={lid} onDone={load} />
       <Ranking ranking={d.ranking} />
       {d.rooms.map((r) => <section key={r.room_id} className="space-y-4" data-testid={`fit-room-${r.room_id}`}>
         <div className="flex flex-wrap items-baseline gap-3"><h2 className="font-serif text-3xl text-ink">{r.name}</h2><span className="text-sm text-ink/60">{r.size}</span>
           {r.assumed ? <StatusPill tone="amber" data-testid={`fit-assumed-${r.room_id}`}>Door / window positions assumed</StatusPill> : <StatusPill tone="sky">Doors / windows from the plan</StatusPill>}</div>
         {r.categories.map((c) => <div key={c.category} className="space-y-2" data-testid={`fit-cat-${r.room_id}-${c.category.replace(/\s/g, "-").toLowerCase()}`}>
-          <div className="text-sm font-semibold text-ink/70">{c.category} · {c.options.length} options · {c.options.filter((o) => o.picture).length} with pictures</div>
+          <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-ink/70"><span>{c.label || c.category}</span><MinProgress c={c} testid={`fm2b-progress-${r.room_id}-${c.category.replace(/[^a-z]/gi, "").toLowerCase()}`} /></div>
           <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2">{c.options.map((o) => <FitOptionCard key={o.id} o={o} staff testid={`fit-opt-${o.id}`} onOpen={() => window.open(`${process.env.REACT_APP_BACKEND_URL}${o.sketch}`, "_blank")}>
             {flat && <OptionTools o={o} room={r} cat={c} flat={flat} setFlat={setFlat} onDone={load} />}
+            <RegenerateButton o={o} lid={lid} onDone={load} />
             {!o.picture && o.kit && <Kit o={o} onDone={load} />}</FitOptionCard>)}</div>
         </div>)}
       </section>)}
@@ -96,7 +99,8 @@ function List() {
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search project, code or name" className="glass w-full max-w-md rounded-full px-4 py-2.5 text-sm" data-testid="fit-search" />
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rows.map((l) => <Link key={l.id} to={`/studio/fit/${l.id}`} className="glass block rounded-[22px] p-4 transition-transform duration-200 hover:-translate-y-0.5" data-testid={`fit-layout-${l.id}`}>
         <div className="text-xs text-ink/50">{l.project}</div><div className="font-serif text-xl text-ink">{l.code}</div><div className="text-sm text-ink/65">{l.name}</div>
-        <div className="mt-2 text-xs text-ink/55">{l.rooms} rooms fitted · {l.current ? `built in ${l.seconds}s` : "waiting to build"}</div></Link>)}</div>
+        <div className="mt-2 text-xs text-ink/55">{l.rooms} rooms fitted · {l.current ? `built in ${l.seconds}s` : "waiting to build"}</div>
+        {l.minimums?.cells > 0 && <div className="mt-1 text-xs text-ink/60" data-testid={`fit-layout-min-${l.id}`}>Minimums {l.minimums.full} / {l.minimums.cells}{l.minimums.below.length ? ` · ${l.minimums.below.join(" · ")}` : " · all met"}</div>}</Link>)}</div>
     </div>
   );
 }

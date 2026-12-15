@@ -16,19 +16,19 @@ export function FitView({ fit, styles, renderCard, onOption }) {
   const made = (fit.made_for_flat || []).map((m) => ({ m, s: styles.find((x) => x.style_id === m.style_id) })).filter((x) => x.s);
   const openOpt = (o, list) => {
     onOption(o.id);
-    view(list.map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, label: x.source === "VV visualisation" ? "VV visualisation" : undefined })), list.indexOf(o));
+    view(list.map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, label: ["VV visualisation", "Similar look"].includes(x.source) ? x.source : undefined })), list.indexOf(o));
   };
   return <div className="space-y-8" data-testid="fit-view">
     <section className="space-y-3" data-testid="fit-made-for-flat">
       <div className="eyebrow">Made for your flat</div>
       {made.length ? <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{made.map(({ m, s }) => <div key={s.style_id} className="min-w-0 space-y-1.5" data-testid={`fit-made-${s.style_id}`}>
         {renderCard(m.cover ? { ...s, hero: m.cover } : s)}<p className="px-2 text-xs text-ink/60" data-testid={`fit-made-note-${s.style_id}`}>{m.total ? `Fits ${m.ok} of ${m.total} pieces in your rooms${m.misses?.[0] ? ` · ${m.misses[0]}` : ""}` : "Chosen for your flat by your designer"}</p></div>)}</div>
-        : <p className="text-sm text-ink/60">The designs for this flat type are being prepared.</p>}
+        : <p className="text-sm text-ink/60">Getting designs ready…</p>}
     </section>
     {fit.rooms.map((r) => <section key={r.room_id} className="space-y-3" data-testid={`fit-room-${r.room_id}`}>
       <div className="flex flex-wrap items-baseline gap-3"><h3 className="font-serif text-3xl text-ink">{r.name}</h3><span className="text-sm text-ink/55">{r.size}</span></div>
       {r.categories.map((c) => <div key={c.category} className="space-y-2">
-        <div className="text-sm font-semibold text-ink/70">{c.category}</div>
+        <div className="text-sm font-semibold text-ink/70">{c.label || c.category}</div>
         <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2" data-testid={`fit-row-${r.room_id}-${c.category.replace(/\s/g, "-").toLowerCase()}`}>
           {c.options.map((o) => <FitOptionCard key={o.id} o={o} testid={`fit-opt-${o.id}`} onOpen={() => openOpt(o, c.options)} />)}</div>
       </div>)}
@@ -56,12 +56,12 @@ export function WoaView({ fid, theme, first, onPage, hearts, onHeart, onFilter }
     <p className="pearl inline-block rounded-full px-4 py-1.5 text-sm font-semibold text-ink" data-testid="woa-label">{last.label}</p>
     <div className="flex flex-wrap gap-1.5" data-testid="woa-rooms">{[chip(!room, "All rooms", () => filt("", lvl), "woa-room-all"), ...(last.rooms || []).map((r) => chip(room === r, r, () => filt(r, lvl), `woa-room-${r}`))]}</div>
     <div className="flex flex-wrap gap-1.5" data-testid="woa-levels">{[["all", "All levels"], ["minimal", "Minimal"], ["modern", "Modern"], ["royal", "Luxe"]].map(([v, l]) => chip((lvl || "all") === v, l, () => filt(room, v), `woa-level-${v}`))}</div>
-    <p className="text-xs text-ink/55" data-testid="woa-counts">{last.total} room scenes · {Object.entries(last.counts).map(([k, v]) => `${k} ${v}`).join(" · ")}</p>
+    <p className="text-xs text-ink/55" data-testid="woa-counts">{last.total} room scenes</p>
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">{cards.map((c, i) => <div key={`${c.kind}-${c.id}`} className="relative"><button type="button"
-      onClick={() => view(cards.map((x) => ({ src: inspSrc(x, "large"), alt: x.title, caption: `${x.title || ""} · ${x.source} · inspiration` })), i)}
+      onClick={() => view(cards.map((x) => ({ src: inspSrc(x, "large"), alt: x.title, caption: [x.title, x.room, "inspiration"].filter(Boolean).join(" · ") })), i)}
       className="glass group block w-full overflow-hidden rounded-[20px] text-left" data-testid={`woa-card-${i}`}>
       <span className="block aspect-[4/3] overflow-hidden bg-paper-2"><img src={inspSrc(c)} alt={c.title || c.source} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /></span>
-      <span className="block p-3"><span className="line-clamp-1 text-sm font-semibold text-ink">{c.title || "Inspiration"}</span><span className="text-xs text-ink/55">{c.source} · {c.room} · inspiration</span></span></button>
+      <span className="block p-3"><span className="line-clamp-1 text-sm font-semibold text-ink">{c.title || "Inspiration"}</span><span className="text-xs text-ink/55">{c.room ? `${c.room} · inspiration` : "Inspiration"}</span></span></button>
       <HeartBtn card={{ kind: c.kind, id: c.id, title: c.title, asset_id: c.asset_id, picture_id: c.picture?.id }} hearts={hearts} onHeart={onHeart} testid={`woa-heart-${i}`} /></div>)}</div>
     {cards.length < last.total && <QuietButton onClick={more} data-testid="woa-more">Show more inspiration</QuietButton>}
   </div>;

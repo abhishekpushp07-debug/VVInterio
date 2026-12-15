@@ -14,7 +14,7 @@ PW = ENV["SEED_STAFF_PASSWORD"]
 DB = MongoClient(ENV["MONGO_URL"])[ENV["DB_NAME"]]
 DEMO, RAO = "64591245f038", "5e1f9f58459d"
 C1102 = "5c8e99951de3"  # Green Meadows C-1102 (test_only unit)
-LABEL = "Colours for your home — the design comes from InDesign, the colours from these boards"
+LABEL = "Colours for your home — your design sets the pieces, these boards set the colours"  # SIM2 REQ-990 plain words (supersedes the PRES2 wording)
 
 
 def login(email):

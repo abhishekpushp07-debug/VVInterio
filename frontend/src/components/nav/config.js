@@ -2,6 +2,7 @@ import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shape
 
 const DESK = ["Owner", "Consultant", "Front desk"];
 const FAM = ["Owner", "Consultant", "Front desk", "Designer"];
+const ADV = ["Owner", "Designer"];
 
 // owner: Owner-only entry; roles: allowed roles; everyone: shown locked to non-owners
 export const GROUPS = [
@@ -40,14 +41,17 @@ export const GROUPS = [
     { to: "/starter", label: "Free starter library", icon: Images, id: "starter" },
     { to: "/packages", label: "Theme packages", icon: Package, id: "packages" },
     { to: "/studio/design-kit", label: "Design kit", icon: Palette, id: "design-kit" },
-    { to: "/studio/fit", label: "Fitted options", icon: Ruler, id: "fit-options", roles: ["Owner", "Designer"] },
-    { to: "/studio/eng0", label: "Fit proof (ENG0)", icon: Ruler, id: "eng0-proof", owner: true, sub: true },
   ] },
   { id: "societies", label: "Societies & flats", items: [
-    { to: "/masters", label: "Societies", icon: Building2, id: "masters", end: true },
-    { to: "/sites", label: "Towers & flats", icon: Layers, id: "sites" },
-    { to: "/layouts", label: "Flat types", icon: LayoutGrid, id: "layouts" },
-    { to: "/masters?find=1", label: "Flat search", icon: Search, id: "flat-search" },
+    { to: "/add/societies", label: "Societies", icon: Building2, id: "sim-societies", roles: ADV },
+  ] },
+  { id: "advanced", label: "Advanced", items: [  // SIM1: the detailed tools, Owner / Designer only
+    { to: "/masters", label: "Masters", icon: Building2, id: "masters", end: true, roles: ADV },
+    { to: "/sites", label: "Towers & flats (classic)", icon: Layers, id: "sites", roles: ADV },
+    { to: "/layouts", label: "Room plans (classic)", icon: LayoutGrid, id: "layouts", roles: ADV },
+    { to: "/masters?find=1", label: "Flat search", icon: Search, id: "flat-search", roles: ADV },
+    { to: "/studio/fit", label: "Fitted options", icon: Ruler, id: "fit-options", roles: ADV },
+    { to: "/studio/eng0", label: "Fit proof (ENG0)", icon: Ruler, id: "eng0-proof", owner: true, sub: true },
   ] },
   { id: "setup", label: "Studio setup", items: [
     { to: "/studio", label: "Studio profile", icon: Building2, id: "studio", end: true, owner: true },

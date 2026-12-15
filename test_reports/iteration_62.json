@@ -1,0 +1,43 @@
+{
+  "summary": "Retest of SIM2 after iteration_61. Backend: tests/test_sim2_present.py now has 14 tests, all pass (new: start timing for a brand-new flat, TV indesign order + fit badges, Consultant 403 on SIM, archive family_deleted count). UI tested at desktop and phone. Fixed: (1) tower page Present dialog: the tabs, the search box, the name box, Start presenting and the family row all work, the URL stays on /add/towers/:tid until /present/:sid opens (desktop as Owner, phone as Designer). (2) POST /meetings/start for a brand-new flat takes about 1.1–1.4 s now (was about 9 s). (3) TV /public/tv/state indesign order is the same as the presenter's, and each style has a fit badge. (4) welcome-flat-line reads 'Society · Flat A-803 · 2 BHK'. No 'flat type' and no S01 code in Welcome, Your home, Designs or on the TV. (5) The heading says 'Closest to your flat' when nothing fits, and 'Made for your flat' on C-1102. (6) Love/Maybe/No, Play film and Compare are all 44px high. (7) Consultant and Front desk see sim-no-access on the tower, society and flat pages. (8) indesign-mode shows only Designs and Inspiration, also for a guest with no flat. (9) archive_tscheck --ns soft-deleted 8 families (family_deleted: 8), and a second dry run shows 0. Regressions pass: home Start meeting guest, C-1102 meeting (new TEST family), health/openapi 200, no fm2b nodes, no ₹ in the meeting or on the TV. STILL OPEN: 'Getting designs ready…' never shows. The wait has only moved from /meetings/start to GET /families/:fid/indesign, which takes about 11–14 s, so the Designs chapter shows blank skeleton cards for about 14 s.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/families/{fid}/indesign", "issue": "selection.py:136 awaits ensure_ready(layout) inline. For a brand-new flat type this call blocks about 11 s (probe: create flat → start 1.3 s → first indesign GET 11.2 s, preparing=None, 24 styles). So 'preparing' is never returned while the work runs, and the 5 s poll and the designs-preparing banner in InDesignChapter never happen. In the UI the Designs chapter showed 3 blank skeleton cards for about 14 s, and designs-preparing was never seen (2 runs). Fix: start ensure_ready in the background (or skip it when a prep task for the layout is already running, e.g. a per-layout task map in looks.py) and return at once with preparing=N. There is also no per-layout lock, so the flat-creation prepare_soon, the start_present background task and the indesign call can prepare the same layout at the same time. No duplicate packages were found (72/72 unique), but the work is repeated."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TV Designs screen (Stage.jsx tv indesign)", "issue": "The API now sends fit badges, but the TV screen does not show them: 0 'Changes needed'/'Fits your home' on the TV, while the presenter shows them. The order is correct.", "selector": "[data-testid=tv-screen]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Present → New family on a brand-new flat → Designs", "issue": "designs-preparing never shows (see the backend minor issue). The user sees about 14 s of skeleton cards.", "affected_selectors": ["designs-preparing", "made-for-flat"]}
+    ],
+    "design_issues": [
+      {"screen": "Meeting · Designs › Inspiration (World of Aesthetics)", "issues": ["The card captions are fixed ('Living · inspiration'), but the woa-counts line (FitViews.jsx:59) still shows the source labels to the family: '103 room scenes · Poster Studio 27 · Approved pictures 48 · Free starter library 28'."]},
+      {"screen": "Meeting · Your home", "issues": ["The 'Plans' heading shows with nothing under it when the flat has no 2D plan or 3D views (PlansSection renders when plans is {} without plan2d/views3d; the REQ-760 comment says nothing should render).", "The toast after removing a family plan still says 'The flat type's plan shows again' (YourFlat.jsx:95)."]},
+      {"screen": "SIM no-access", "issues": ["Run-on text: 'Only the owner or a designer can add societies and flats Ask the Owner or a Designer.' A full stop is missing between the backend message and the suffix."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_sim2_present.py", "/app/backend/tests/sim2_prepare_race.py", "/app/backend/tests/sim2_new_flat.py", "/app/test_reports/pytest/sim2_results.xml"],
+  "action_items": [
+    "Make GET /families/{fid}/indesign non-blocking for unprepared layouts: background ensure_ready plus a per-layout in-flight guard, and return preparing=N so the 'Getting designs ready…' banner and the 5 s poll work",
+    "Remove the source names from the woa-counts line in FitViews.jsx:59 (or show only the total)",
+    "Show fit badges on the TV Designs screen (the data is in /public/tv/state)",
+    "Hide PlansSection when there is no plan2d and no views3d; reword the 'flat type's plan' toast",
+    "Add a full stop between the backend message and 'Ask the Owner or a Designer.' in NoAccess and FlatForm"
+  ],
+  "critical_code_review_comments": [
+    "selection.py indesign(): ensure_ready is awaited inside the request, which cancels out the start_present background change. The same blocking pattern is in meetings.link_flat (FAM.ready_unit awaited) and families.create_family / line 309.",
+    "families.start_present: background tasks are created per request with no de-duplication per layout. Repeated opens queue more prepare runs.",
+    "Present sessions of the archived TEST families stay open (ended_at None). The archive script could also end the sessions of the families it deletes."
+  ],
+  "updated_files": ["/app/backend/tests/test_sim2_present.py", "/app/backend/tests/sim2_prepare_race.py", "/app/backend/tests/sim2_new_flat.py"],
+  "success_rate": {"backend": "100% (14/14 pytest; indesign blocking found by probe)", "frontend": "~90% (10/11 retest items pass; designs-preparing still not reachable)"},
+  "test_credentials": "owner/designer/consultant/frontdesk @vvinterio.test, VVstudio#2026 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Namespace tscheck-sim2-r62298: 1 society, tower A, flats 801–805, 8 families (one was a guest family renamed with the namespace so it could be archived). All were archived with scripts/archive_tscheck.py --ns tscheck-sim2-r62298 (the dry run afterwards shows all 0). No seeded or real data was changed. The C-1102 meeting used new_family with a TEST name, so the real family of C-1102 was not touched.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && SIM2_RUN=<id> REACT_APP_BACKEND_URL=... python -m pytest tests/test_sim2_present.py -n 0 -s (state in /tmp/sim2_state.json). To check 'Getting designs ready…': NS=tscheck-sim2-<id> python tests/sim2_prepare_race.py (creates a new flat, starts at once and times the indesign polls; the first poll must return fast with preparing>0). TV code entry is an OTP widget: click '[data-testid=tv-code-input] input' first, then keyboard.type. The chapter key for Your home is 'flat' (present-chapters-flat). Archive with scripts/archive_tscheck.py --ns <ns>; rename guest families (family.name) to the namespace first. Known gaps not retested: the staff '⋯' menu / ≤3 buttons per chapter; the phone chapter bar scrolls sideways.",
+  "rca of the issue": "designs-preparing not shown: iteration_61 moved FAM.ready_unit out of /meetings/start into background tasks (families.py:333-338), but GET /families/{fid}/indesign (selection.py:136) still awaits ensure_ready → prepare_flat_type in the request. The first Designs load waits about 11 s until all 72 packages exist, and then answers with preparing=0. Repro: tests/sim2_prepare_race.py. Mitigation: start the work in the background and return preparing at once."
+}

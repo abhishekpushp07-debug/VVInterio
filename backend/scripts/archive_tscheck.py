@@ -1,4 +1,4 @@
-"""Archive tester residue named tscheck-* into Recently deleted (restorable; nothing hard-deleted). python archive_tscheck.py [--dry]"""
+"""Archive tester residue of ONE run namespace into Recently deleted (restorable; nothing hard-deleted). python archive_tscheck.py --ns tscheck-<run> [--dry]"""
 import asyncio
 import os
 import sys
@@ -11,7 +11,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from core import db, now_iso  # noqa: E402
 from mas1 import NOUN, TYPE_DOCS, archive  # noqa: E402
 
-RX = {"$regex": "^tscheck", "$options": "i"}
+import re  # noqa: E402
+
+# Only the calling run's own namespace (e.g. --ns tscheck-sim2-ab12), so parallel runs never archive each other's data; --all = every tscheck-* (manual only)
+NS = sys.argv[sys.argv.index("--ns") + 1] if "--ns" in sys.argv else ("tscheck" if "--all" in sys.argv else None)
+if not NS or not NS.lower().startswith("tscheck"):
+    sys.exit("usage: archive_tscheck.py --ns tscheck-<run-id> [--dry]   (or --all for every tscheck-* record)")
+RX = {"$regex": f"^{re.escape(NS)}", "$options": "i"}
 WHO = {"name": "Tester cleanup (LG-C)", "role": "Owner"}
 DRY = "--dry" in sys.argv
 
@@ -48,7 +54,10 @@ async def main():
         ids = [u["id"] async for u in db.users.find(q, {"id": 1})]
         await db.users.update_many({"id": {"$in": ids}}, {"$set": {"active": False, "revoked_at": now_iso(), "revoked_by": WHO["name"]}})
         await db.sessions.update_many({"user_id": {"$in": ids}}, {"$set": {"revoked": True}})
-    n["family_live"] = await db.projects.count_documents({"kind": "family", "name": RX, "archived": {"$ne": True}, "deleted_at": None})
+    fq = {"kind": "family", "$or": [{"name": RX}, {"family.name": RX}]}
+    n["family_deleted"] = await db.projects.count_documents(fq)
+    if not DRY:  # same as Families › Delete: restorable from Recently deleted
+        await db.projects.update_many(fq, {"$set": {"kind": "family_deleted", "deleted": {"at": now_iso(), "by": WHO["name"]}}})
     print(("DRY " if DRY else "") + str(n))
 
 

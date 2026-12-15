@@ -41,6 +41,10 @@ import { InDesign, RecipeEditor } from "./pages/p4b/InDesign";
 import DesignKit from "./pages/DesignKit";
 import Eng0Proof from "./pages/Eng0Proof";
 import FitOptions from "./pages/FitOptions";
+import RenderSession from "./pages/fm2b/RenderSession";
+import FlatForm from "./pages/sim/FlatForm";
+import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
+import FitSpend from "./pages/fm2b/Spend";
 import { Families, FamilyProfile } from "./pages/p5/Families";
 import Pricing from "./pages/p5/Pricing";
 import FlatTypeLibrary from "./pages/p4b/FlatTypeLibrary";
@@ -139,6 +143,13 @@ export default function StaffRoutes() {
         <Route path="studio/eng0" element={<Eng0Proof />} />
         <Route path="studio/fit" element={<FitOptions />} />
         <Route path="studio/fit/:lid" element={<FitOptions />} />
+        <Route path="studio/fit/:lid/session" element={<RenderSession />} />
+        <Route path="studio/fit-spend" element={<FitSpend />} />
+        <Route path="add/societies" element={<SimSocieties />} />
+        <Route path="add/societies/:sid" element={<SimSociety />} />
+        <Route path="add/towers/:tid" element={<SimTower />} />
+        <Route path="add/towers/:tid/flats/new" element={<FlatForm />} />
+        <Route path="add/flats/:fid" element={<FlatForm />} />
         <Route path="masters" element={<MastersHome />} />
         <Route path="masters/flat-types" element={<FlatTypeLibrary />} />
         <Route path="recently-deleted" element={<RecentlyDeleted />} />

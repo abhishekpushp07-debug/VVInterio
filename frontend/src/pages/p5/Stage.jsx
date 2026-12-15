@@ -39,7 +39,7 @@ function TvFit({ f, v, t }) {
       <div className="p-3 text-sm text-ink/65">{c.source} · inspiration</div></div>)}</div></div>;
   if (f.option) return <div className="grid gap-8 xl:grid-cols-[2fr_1fr]" data-testid="tv-fit-option"><TvFitVisual o={f.option} t={t} className="aspect-[16/10] w-full rounded-[32px]" />
     <div className="space-y-3"><div className="font-serif text-4xl text-ink">{f.option.room} · {f.option.category}</div><p className="text-2xl text-ink/80" data-testid="tv-fit-caption">{f.option.caption}</p>
-      {f.option.source === "VV visualisation" && <p className="text-lg font-semibold text-ink/60">VV visualisation</p>}</div></div>;
+      {["VV visualisation", "Similar look"].includes(f.option.source) && <p className="text-lg font-semibold text-ink/60" data-testid="tv-fit-label">{f.option.source}</p>}</div></div>;
   const made = f.made_for_flat.map((id) => v.styles.find((x) => x.style_id === id)).filter(Boolean);  // keep the fit-rank order the tablet shows
   const r = f.room;
   return <div className="space-y-6" data-testid="tv-fit"><Reveal text="Made for your flat" className="text-5xl xl:text-6xl" />
@@ -53,11 +53,11 @@ function TvFit({ f, v, t }) {
 
 export const CHAPTERS = [
   { key: "welcome", title: "Welcome" },
-  { key: "flat", title: "Your flat" },
-  { key: "indesign", title: "InDesign" },
-  { key: "customise", title: "Customise" },
-  { key: "moodboards", title: "Mood boards" },
-  { key: "review", title: "Review" },
+  { key: "flat", title: "Your home" },  // SIM2: one plain chapter bar (keys unchanged so the TV and saved sessions follow)
+  { key: "indesign", title: "Designs" },
+  { key: "moodboards", title: "Colours" },
+  { key: "customise", title: "Choose items" },
+  { key: "review", title: "Summary" },
 ];
 
 export const Reveal = ({ text, className }) => <h1 className={`reveal font-serif font-medium tracking-tight text-ink ${className || ""}`} aria-label={text}>
@@ -83,7 +83,7 @@ function TvInDesign({ v, t }) {
       {x.hero ? <div className="relative aspect-[4/3] w-full overflow-hidden" data-testid={`tv-style-hero-${x.style_id}`}><img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${process.env.REACT_APP_BACKEND_URL}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="h-full w-full object-cover" />
         {x.label && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-forest">{x.label}</span>}</div>
         : <Cover cover={x.rooms[0]?.cover} tvToken={t} className="aspect-[4/3] w-full" />}
-      <div className="space-y-2 p-4"><div className="font-serif text-2xl text-ink">{x.name}</div><p className="text-sm text-ink/60">{x.story.join(" ")}</p><Palette colors={x.palette} />
+      <div className="space-y-2 p-4"><div className="font-serif text-2xl text-ink">{x.name}</div>{x.fit?.badge && <span className={`inline-block rounded-full px-3 py-1 text-sm font-semibold ${x.fit.fits ? "bg-sky-100 text-sky-900" : "bg-amber-100 text-amber-900"}`} data-testid={`tv-style-fit-${x.style_id}`}>{x.fit.badge}</span>}<p className="text-sm text-ink/60">{x.story.join(" ")}</p><Palette colors={x.palette} />
         {!x.prepared && <div className="text-sm font-semibold text-brass">Being prepared</div>}{x.chosen && <div className="text-sm font-semibold text-ink">Chosen</div>}
         {x.price && <div className="text-sm font-semibold text-ink" data-testid={`tv-price-${x.style_id}`}>{range(x.price)} · GST extra</div>}</div></div>)}</div></div>;
 }
@@ -106,7 +106,7 @@ function TvBoards({ v, review }) {
   const b = v.board;
   return <div className="space-y-6" data-testid="tv-moodboards">
     {b?.type === "editorial" ? <EditorialCollage b={b} tvToken={v.tvToken} showMood={false} /> : b ? <><Reveal text={b.name} className="text-5xl xl:text-6xl" /><div className="flex overflow-hidden rounded-[32px]">{b.roles.map((r) => <div key={r.role} className="flex-1"><div style={{ background: r.hex }} className="h-[38vh]" /><div className="bg-white/80 p-4"><div className="text-xl font-semibold text-ink">{r.name}</div><div className="text-ink/55">{r.role} · {r.hex}</div></div></div>)}</div>
-      <p className="text-xl text-ink/70">{b.material_direction}</p></> : <Reveal text={review ? "Your selection" : "Mood boards"} className="text-5xl xl:text-6xl" />}
+      <p className="text-xl text-ink/70">{b.material_direction}</p></> : <Reveal text={review ? "Your selection" : "Colours"} className="text-5xl xl:text-6xl" />}
     {review?.total && <div className="font-serif text-5xl text-ink" data-testid="tv-review-total">{range(review.total)} <span className="text-xl text-ink/55">GST extra</span></div>}
     <div className="grid grid-cols-4 gap-4">{v.rooms.map((r) => <div key={r.room_id} className="glass rounded-[22px] p-4" data-testid={`tv-board-room-${r.room_id}`}><div className="font-serif text-2xl text-ink">{r.room}</div>
       <div className="mt-2 flex h-4 overflow-hidden rounded-full">{r.board?.roles.map((x) => <span key={x.role} className="flex-1" style={{ background: x.hex }} />)}</div><div className="mt-1 text-sm text-ink/60">{r.board?.name} · {r.state}</div></div>)}</div></div>;
@@ -119,13 +119,13 @@ export function Stage({ s, onPlay, tvToken }) {
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} />;
   if (ch.key === "customise" && s.customise) return <TvCustomise v={s.customise} t={tvToken} />;
   if (ch.key === "welcome") return <div key="welcome" className="space-y-8" data-testid="chapter-welcome"><BrandLogo className="h-14 sm:h-16" testid="welcome-brand-logo" /><Reveal text={s.guest ? "Welcome" : `Welcome, ${s.family}`} className="text-5xl sm:text-6xl xl:text-7xl" />
-    {s.flat && <p className="text-lg text-ink/60" data-testid="welcome-flat-line">{[s.flat.project, s.flat.label, s.flat.flat_type?.name].filter(Boolean).join(" · ")}</p>}
+    {s.flat && <p className="text-lg text-ink/60" data-testid="welcome-flat-line">{[s.flat.project, s.flat.label && `Flat ${s.flat.label}`, s.flat.flat_type?.bhk].filter(Boolean).join(" · ")}</p>}
     {s.welcome_film ? <CinemaPlayer film={s.welcome_film} onPlay={onPlay} playing={!!s.play?.welcome_playing} tv={!!tvToken} testid="welcome-film" /> : <WelcomeTableau tv={!!tvToken} />}</div>;
   if (ch.key === "flat") {
     const total = s.rooms.reduce((a, r) => a + (r.L || 0) * (r.W || 0), 0) || 1;
     const yf = s.your_flat || {};
     return <div key="flat" className="space-y-8" data-testid="chapter-flat"><Reveal text={s.flat ? `Flat ${s.flat.label}` : "Your flat"} className="text-5xl xl:text-6xl" />
-      {s.flat?.flat_type && <p className="text-lg text-ink/60">{[s.flat.flat_type.name, s.flat.flat_type.bhk, s.flat.flat_type.carpet_sqft && `${Number(s.flat.flat_type.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}
+      {s.flat?.flat_type && <p className="text-lg text-ink/60">{[s.flat.flat_type.bhk, s.flat.flat_type.carpet_sqft && `${Number(s.flat.flat_type.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}
       <FilmsSection films={yf.films} level={s.play?.film_level} playing={!!s.play?.film_playing} tv />
       <PlansSection plans={yf.plans} src={(id) => tvMedia(id, tvToken, "large")} tv />
       <div className="flex flex-wrap gap-3">{s.rooms.map((r, i) => <div key={r.name} style={{ flexGrow: Math.max(1, Math.round(((r.L * r.W) / total) * 40)), animationDelay: `${i * 50}ms` }}

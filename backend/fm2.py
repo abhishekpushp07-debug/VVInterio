@@ -409,7 +409,7 @@ async def bulk_progress(job: str, user=Depends(editor)):
 async def coverage(user=Depends(editor)):
     per, sites = [], {}
     async for d in db.fit_layouts.find({}, {"_id": 0, "layout_id": 1}):
-        lay = await db.layouts.find_one({"id": d["layout_id"]}, {"_id": 0, "code": 1, "key": 1, "name": 1, "site_id": 1})
+        lay = await db.layouts.find_one({"id": d["layout_id"], "archived": {"$ne": True}}, {"_id": 0, "code": 1, "key": 1, "name": 1, "site_id": 1})
         if not lay:
             continue
         rooms = await FIT.fit_rooms_view(await FIT.fit_of(d["layout_id"]), layout_id=d["layout_id"])

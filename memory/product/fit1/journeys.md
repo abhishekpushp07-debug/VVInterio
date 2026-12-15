@@ -14,10 +14,10 @@ Requirement: [requirement.md](requirement.md).
 - id: JRN-548
   steps: Change a room size of a flat type; wait.
   expected: Options rebuild in the background within 60 s; looks and chosen designs unchanged.
-- id: JRN-549
+- id: JRN-549  — SUPERSEDED by SIM2 (Dec 15): Designs (all, best fit first, 'Made for your flat' on top, fit badges) · Inspiration (Mood posters + World of Aesthetics) + one 'Only what fits' switch (off by default).
   steps: Start a meeting for the OWNER-3BHK flat → InDesign.
   expected: "Fits my rooms" is on by default; 3 "Made for your flat" designs per level first; then per room the fitted options with fit captions; the small bedroom shows only 4′ bed / loft options.
-- id: JRN-550
+- id: JRN-550  — SUPERSEDED by SIM2 (Dec 15): Designs (all, best fit first, 'Made for your flat' on top, fit badges) · Inspiration (Mood posters + World of Aesthetics) + one 'Only what fits' switch (off by default).
   steps: Switch to "World of Aesthetics", then "Show all", then back.
   expected: World of Aesthetics shows Poster Studio, Interior Library, free starter library and approved pictures labelled as inspiration; Show all shows the full collection; each switch shows 12 cards in ≤1.5 s.
 - id: JRN-551

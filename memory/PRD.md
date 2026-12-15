@@ -756,3 +756,9 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 
 - Dec 15 (pre-deploy pause): Owner rejected 4 FM2 choices; I unset them and added 3 true replacements. OWNER-3BHK is at 40.8% (53/130). Owner curation rule: reject attic or sloped ceilings, staircases or duplexes, log cabins, islands in small kitchens, and rooms much bigger than ours. I archived the tscheck-p4lay and tscheck-fm1b flat types and re-exported the pack (fit_cur 32, boards 0). Double boot is clean and 68/68 frozen PDFs are identical.
 - FM3 (MB23 finish) is in progress and paused: v4 composer added to scripts/mb23_boards.py, plus 197 second-look draft boards (529 drafts total, all hidden, none approved). Next: re-run v4 (scores already recomputed), render, QA, run review rounds of 60, then approve.
+- Dec 15: FM2b PARKED (meeting flag off, auto-fill off, ₹674 preview spend, 491 jobs parked). SIM1 Simple Add built: /add/societies → society → tower → flat. Backend sim1.py (/api/sim). Shared hidden flat types via layouts.sim_sig. Tower and society uploads plus per-flat hide (units.sim_hidden). Report: test_reports/sim1/REPORT.md
+- Dec 15 SIM1 fix round: edits sent (poll refresh-only), SIM inheritance adds (flat→tower→society), walkthrough always renders + 3× retry + re-check on open, FM2b hard-off (423).
+
+## SIM2: Simple Present (Dec 15 2026). BUILT, tester iteration_61/62 + self probe
+- Present on SIM flats (New/Choose family), meetings/start new_family. Chapters: Welcome · Your home · Designs · Colours · Choose items · Summary. Designs and Inspiration tabs. Fit badges and plain lines. Only what fits switch. Background prep shows "Getting designs ready…". TV shows best-fit order and badges. Q-976 picture covers on SIM flats.
+- Open: staff "⋯" menu with ≤3 main buttons per chapter. Phone chapter bar scrolls. Report: /app/test_reports/sim2_REPORT.md
