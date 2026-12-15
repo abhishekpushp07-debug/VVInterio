@@ -1,0 +1,19 @@
+{
+ "ai_calls_total": 1485,
+ "ai_cost_inr_total": 1446.049,
+ "fm2b_jobs": {
+  "failed": 16,
+  "passed": 28,
+  "parked": 500,
+  "expired": 3,
+  "stopped": 3
+ },
+ "settings": {
+  "id": "main",
+  "budget_hit": "2026-12-15T13:27:23.470356+00:00",
+  "cap_preview": 674.09,
+  "auto_fill": false,
+  "meeting_on": false,
+  "approved_on": true
+ }
+}

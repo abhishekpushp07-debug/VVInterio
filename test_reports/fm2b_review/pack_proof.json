@@ -1,0 +1,41 @@
+{
+ "fresh_first": "production pack v3: +1 assets, +1 layouts, +1 layout_revs, +1 plan_files, +43 eng0_pictures, +1873 fit_cards, +39 fit_cur, +1 fit_flat, +58 fm2b_review (insert by id only)",
+ "fresh_second": "production pack v3: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)",
+ "fresh_double_concurrent": [
+  "production pack v3: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)",
+  "production pack v3: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)"
+ ],
+ "upgrade_v2": "production pack v2: +1 assets, +1 layouts, +1 layout_revs, +1 plan_files, +22 eng0_pictures, +1873 fit_cards, +32 fit_cur, +1 fit_flat, +0 fm2b_review (insert by id only)",
+ "upgrade_v3": "production pack v3: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +21 eng0_pictures, +0 fit_cards, +7 fit_cur, +0 fit_flat, +58 fm2b_review (insert by id only)",
+ "upgrade_existing_changed": 0,
+ "upgrade_existing_missing": 0,
+ "upgrade_added": 86,
+ "upgrade_prod_edit_kept": 1,
+ "upgrade_again": "production pack v3: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)",
+ "review_docs": 58,
+ "approved_ai_in_db": 21,
+ "fm2b_not_approved_in_db_from_v3": 0,
+ "rejected_ai_ids": 3,
+ "fresh_dup_ids": {
+  "assets": 0,
+  "layouts": 0,
+  "layout_revs": 0,
+  "plan_files": 0,
+  "eng0_pictures": 0,
+  "fit_cards": 0,
+  "fit_cur": 0,
+  "fit_flat": 0,
+  "fm2b_review": 0
+ },
+ "upgrade_dup_ids": {
+  "assets": 0,
+  "layouts": 0,
+  "layout_revs": 0,
+  "plan_files": 0,
+  "eng0_pictures": 0,
+  "fit_cards": 0,
+  "fit_cur": 0,
+  "fit_flat": 0,
+  "fm2b_review": 0
+ }
+}

@@ -519,8 +519,24 @@ async def similar_pool():
     return out
 
 
-def similar_for(pool, kind, cat, o, area, gid, used):
+async def approved_review():
+    """FM2b-R: Owner-side visual review. ai = approved generated picture ids; sim = {picture_id: {option types}} approved as Similar look."""
+    st = await db.fm2b_settings.find_one({"id": "main"}, {"_id": 0, "approved_on": 1}) or {}
+    if not st.get("approved_on", True):  # unset (fresh production) = on; the Owner can switch it off
+        return None
+    ai, sim = set(), {}
+    async for x in db.fm2b_review.find({"verdict": "approved"}, {"_id": 0, "kind": 1, "picture_id": 1, "option_type": 1}):
+        if x["kind"] == "ai":
+            ai.add(x["picture_id"])
+        else:
+            sim.setdefault(x["picture_id"], set()).add(x["option_type"])
+    return {"ai": ai, "sim": sim}
+
+
+def similar_for(pool, kind, cat, o, area, gid, used, allow=None):
     for p in pool:
+        if allow is not None and base_type(o) not in allow.get(p["id"], ()):
+            continue  # FM2b-R: only pictures approved for this option type
         if p["id"] in used or p["category"] != cat or p["level"] != o["level"] or p["room_kind"] != kind or abs(p["room_area"] - area) > SIM_TOL * area:
             continue
         if p["slot_id"] == o["id"]:
@@ -542,7 +558,10 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
     pins, hidden, order = flat.get("pins") or [], set(flat.get("hidden") or []), flat.get("order") or {}
     fam = meeting or not staff
     live = bool((await db.fm2b_settings.find_one({"id": "main"}, {"_id": 0, "meeting_on": 1}) or {}).get("meeting_on"))  # FM2b parked: studio, meetings and TV show FIT1 exactly until switched on
-    pool = await similar_pool() if live else []
+    rev = None if live or not fam else await approved_review()  # FM2b-R: meetings / TV only; the studio pages keep FIT1 as it is
+    allow = rev["sim"] if rev else None
+    pool = await similar_pool() if live else [p for p in await similar_pool() if p["id"] in allow] if rev else []
+    on = live or bool(rev)
     has_pooja = any(r["kind"] == "pooja" for r in d["rooms"])
     out = []
     for r in d["rooms"]:
@@ -550,8 +569,8 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
         fill = await group_fill(r["group_id"], cards)
         oids = [o["id"] for c in cells for o in c["options"]]
         vv = await vv_for(oids)
-        if not live:  # FM2b generated pictures wait for the Owner's review before meetings / TV
-            vv = {k: [p for p in v if not p.get("fm2b")] for k, v in vv.items()}
+        if not live:  # FM2b generated pictures wait for the Owner's review before meetings / TV (FM2b-R: approved ones only)
+            vv = {k: [p for p in v if not p.get("fm2b") or (rev and p["id"] in rev["ai"])] for k, v in vv.items()}
         cur = {x["oid"]: x async for x in db.fit_cur.find({"oid": {"$in": oids}}, {"_id": 0, "hist": 0})}
         chosen = {x["pic"]["id"] for x in cur.values() if (x.get("pic") or {}).get("kind") == "picture"}
         pics = await pictures_of({f["picture_id"] for f in fill.values()} | chosen)
@@ -561,7 +580,8 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
         for c in cells:
             if c["category"] == "Pooja" and r["kind"] != "pooja" and has_pooja:
                 continue  # the flat has its own pooja room
-            if not live and c["category"] not in F.FIT1_CATS:
+            extra = not live and c["category"] not in F.FIT1_CATS  # FM2b-R: shown only when it has an approved picture
+            if extra and not on:
                 continue
             opts = []
             for o in c["options"]:
@@ -585,12 +605,12 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
                     if ok:
                         pic, src = vv_pic(ok[-1]), VV_LABEL  # newest pass (Regenerate puts the new one on top)
                     else:
-                        sim = similar_for(pool, grow.get("kind") or r["kind"], c["category"], o, area, r["group_id"], used)
+                        sim = similar_for(pool, grow.get("kind") or r["kind"], c["category"], o, area, r["group_id"], used, allow)
                         if sim:
                             pic, src = vv_pic(sim), SIMILAR
                             used.add(sim["id"])
                 row = {"id": o["id"], "n": o["n"], "level": o["level"], "level_label": F.LEVEL_LABEL[o["level"]], "type": base_type(o), "caption": cu.get("caption") or caption(r, c, o),
-                       "picture": pic, "source": src, "label": {"shared": "Also in rooms like this", SIMILAR: SIMILAR}.get(src, VV_LABEL if src == VV_LABEL else None),
+                       "picture": pic, "source": src, "label": {"shared": "Also in rooms like this", SIMILAR: "Similar look — sized for your room"}.get(src, VV_LABEL if src == VV_LABEL else None),
                        "sketch": f"/api/fit/sketch/{o['id']}.png"}
                 if staff and not meeting:  # staff notes and curation flags never reach the meeting, the family view or the TV
                     row.update(spec=o["spec"], reason=f and f.get("reason") if src == "database" and not ch else None, note=cu.get("note"), chosen=bool(ch),
@@ -602,13 +622,15 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
                 opts.append(row)
             if theme:
                 opts.sort(key=lambda x: (x["level"] != theme, x["n"]))
-            if live and fam:  # REQ-945: exact, VV, shared, Similar look; sketches last
+            if on and fam:  # REQ-945: exact, VV, shared, Similar look; sketches last
                 opts.sort(key=lambda x: SRC_ORDER.get(x["source"], 4))
+            if extra and not any(x["picture"] for x in opts):
+                continue
             key = f"{r['group_id']}:{c['category']}"
             if key in order or pins:
                 pos = {oid: i for i, oid in enumerate(order.get(key, []))}
                 opts.sort(key=lambda x: (x["id"] not in pins, pos.get(x["id"], 10_000)))
-            need, n = (F.minimum(c["kind"], c["category"]) if live else None), len([o for o in c["options"] if live or o["n"] <= 10])
+            need, n = (F.minimum(c["kind"], c["category"]) if on else None), len([o for o in c["options"] if live or o["n"] <= 10])
             lab = F.label(c["kind"], c["category"])
             cats.append({"category": c["category"], "label": lab, "options": opts, "minimum": need, "count": n, "pictures": sum(1 for x in opts if x["picture"]),
                          "why": None if need is None or n >= need else f"Only {n} {SING.get(lab, lab.lower())} options fit a {ft(r['L'])} × {ft(r['W'])} room with the walkways kept"})

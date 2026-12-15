@@ -71,6 +71,8 @@ def test_month_pack(owner):
     p = owner.post(f"/cus2/families/{fid}/payments", json=dict(PAY, amount=1180, date="2026-12-10")).json()
     c = owner.post(f"/cus2/families/{fid}/payments", json=dict(PAY, amount=500, date="2026-12-10")).json()
     assert owner.post(f"/cus2/payments/{c['id']}/cancel", json={"reason": "tscheck"}).status_code == 200
+    g0 = owner.get(f"/cus3/gst?month={month}").json()  # snapshot of receipt numbers before the pack (others may add more meanwhile)
+    before = {x["receipt_no"] for x in g0["receipts"]} | {x["receipt_no"] for x in g0["cancelled"]}
     r = owner.get(f"/cus4/pack.zip?month={month}", timeout=600)
     assert r.status_code == 200, r.text[:200]
     assert f"VV-Accounts-{month}.zip" in r.headers["content-disposition"]
@@ -88,9 +90,11 @@ def test_month_pack(owner):
     assert zc.splitlines()[0] == dc.splitlines()[0]
     assert p["receipt_no"] in zc
     summ = z.read("summary.txt").decode()
-    g = owner.get(f"/cus3/gst?month={month}").json()["summary"]
-    assert f"Receipts (received): {g['receipts']}" in summ, (summ, g)
-    assert "Cancelled receipts" in summ
+    inzip = {n.split("/")[1][:-4] for n in names if n.startswith(("receipts/", "cancelled/"))}
+    assert before <= inzip, sorted(before - inzip)[:5]  # every receipt that existed before is in the pack
+    got = [n for n in names if n.startswith("receipts/")]
+    assert f"Receipts (received): {len(got)}" in summ, summ  # summary counts exactly the pack's own snapshot
+    assert f"see cancelled/): {len([n for n in names if n.startswith('cancelled/')])}" in summ
     e = owner.get("/cus4/pack.zip?month=2001-01")
     assert e.status_code == 404 and "No receipts this month" in e.text
 

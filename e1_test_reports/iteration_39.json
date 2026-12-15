@@ -1,0 +1,25 @@
+{
+  "phase": "cus5",
+  "passed": 11,
+  "failed": 0,
+  "flaky_count": 1,
+  "retest_needed": true,
+  "bugs": [],
+  "action_items": [
+    {"type": "flaky", "severity": "low", "item": "test_tscheck_cus4.py::test_month_pack failed once. The 2026-12 month pack summary.txt receipt count did not match /cus3/gst, which reported 690 receipts while the pack was being built. Most likely another process was adding receipts to the same month at the same time. It passed on rerun. Shared month data, not an app bug."},
+    {"type": "note", "severity": "low", "item": "cus5-empty-states uses a fixed fixture family 02716a5eaeab (tscheck-cus5t-nomob-ui). I made it over the API, then set its own mobile to '123' in Mongo, because the API refuses invalid mobiles. It is now archived. If it is rerun later, the archived row may need un-archiving."}
+  ],
+  "checks": [
+    {"criterion": "Reminder history", "name": "test_tscheck_cus5.py::test_reminder_history", "lane": "backend", "status": "passed", "evidence": "GET /cus4/families/{fid}/whatsapp reminders={} then, after POST reminder, 200 with 1 reminder and last_at set"},
+    {"criterion": "Reminder history", "name": "cus5-reminder-history", "lane": "browser", "status": "passed", "evidence": "Collections first tap gives no confirm and opens wa.me; row shows 'Reminded today'; second tap asks 'Reminded today already — open WhatsApp again?'; cancelling it on Collections and family Payments (plan-wa-Booking-last='Reminded today') opened no WhatsApp tab and logged no new reminder"},
+    {"criterion": "Studio WhatsApp details", "name": "test_tscheck_cus5.py::test_studio_phone_signoff", "lane": "backend", "status": "passed", "evidence": "PUT /cus2/settings studio_phone=12345 rejected with 'Enter a 10-digit phone number'; valid phone and sign-off appear in the reminder message; phone_missing=false; settings restored to original values (both empty)"},
+    {"criterion": "Studio WhatsApp details", "name": "cus5-studio-whatsapp-settings", "lane": "browser", "status": "passed", "evidence": "Both fields visible at /settings/payments; invalid phone shows 'Enter a 10-digit phone number' and is not saved; valid phone and sign-off saved and both appear in the family Payments reminder wa.me text; hint hidden while a phone is set; restored in finally (diff of settings = identical)"},
+    {"criterion": "Payment thank-you", "name": "test_tscheck_cus5.py::test_thanks", "lane": "backend", "status": "passed", "evidence": "POST /cus4/payments/{pid}/thanks 200: wa.me/91<mob>, EN 'thank you' + HI 'धन्यवाद', private link, '7 days'; link serves the same PDF bytes; Timeline shows 'Thank-you opened on WhatsApp'; revoke gives 410; receipt bytes unchanged; designer/estimator/frontdesk get 403"},
+    {"criterion": "Payment thank-you", "name": "cus5-payment-thankyou", "lane": "browser", "status": "passed", "evidence": "After recording a payment the thank-you card appears; dismiss closes it with nothing sent; second payment, tap 'Send thank-you on WhatsApp' opens wa.me with family number, ₹2,000, receipt link, EN+HI; Timeline logged; no wa.me request before the tap. 'Add studio phone in Settings' shown (phone empty)"},
+    {"criterion": "Empty states in browser", "name": "cus5-empty-states", "lane": "browser", "status": "passed", "evidence": "GST month picker has 12 options starting with the current IST month; an empty month shows gst-pack-download disabled and 'No receipts this month'; invalid-mobile family shows Remind and Share disabled with 'Add a mobile number first'"},
+    {"criterion": "Access + regression", "name": "test_tscheck_cus4.py (5 tests)", "lane": "backend", "status": "flaky", "evidence": "4 of 5 passed first run (incl. test_cus3b_fifo_ist overdue 2360000 paise = ₹23,600, roles 403 for designer/estimator/frontdesk, pack receipt bytes == receipt.pdf). test_month_pack failed once on the summary count from concurrent data and passed on rerun"},
+    {"criterion": "Access + regression", "name": "cus3-designer-no-collections", "lane": "browser", "status": "passed", "evidence": "rerun of persisted check: designer denied, 403 on money APIs"},
+    {"criterion": "Access + regression", "name": "cus4-family-payments-wa", "lane": "browser", "status": "passed", "evidence": "rerun of persisted check: ₹94,400 paid, Booking overdue ₹23,600, reminder and share work, revoke gives 410"},
+    {"criterion": "Access + regression", "name": "test_tscheck_cus5.py role asserts (in test_thanks)", "lane": "backend", "status": "passed", "evidence": "thanks + whatsapp status return 403 for Designer, Estimator, Front desk"}
+  ]
+}

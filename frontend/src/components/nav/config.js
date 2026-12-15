@@ -68,6 +68,7 @@ export const GROUPS = [
     { to: "/studio/pitch", label: "Move-in & payments", icon: Wallet, id: "pitch-settings", owner: true },
     { to: "/people", label: "People", icon: Users, id: "people", everyone: true },
     { to: "/settings/payments", label: "Payments & agreement", icon: IndianRupee, id: "cus2-settings", roles: ["Owner"] },
+    { to: "/settings/picture-coverage", label: "Picture coverage", icon: Wallet, id: "picture-coverage", owner: true },
     { to: "/studio/demo", label: "Demo data", icon: Database, id: "demo-data", owner: true },
   ] },
   { id: "data", label: "Data & growth", items: [

@@ -7,9 +7,9 @@ import os
 from bson import json_util
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_data", "production_pack.json.gz")
-VERSION = 2  # v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
+VERSION = 3  # v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
 OWNER_CODE = "OWNER-3BHK"
-ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat")  # MB23 adds its 4 collections here only when the pack is re-exported after QA
+ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review")  # MB23 adds its 4 collections here only when the pack is re-exported after QA
 
 
 def read_pack(path=PACK):
@@ -67,7 +67,10 @@ def export(path=PACK):
     revs = list(d.layout_revs.find({"layout_id": lid}, {"_id": 0}))
     plans = list(d.plan_files.find({"layout_id": lid, "kind": "2d", "deleted_at": None}, {"_id": 0}))
     assets = list(d.assets.find({"id": {"$in": [x["asset_id"] for x in plans]}}, {"_id": 0}))
-    vv = list(d.eng0_pictures.find({"judge.pass": True, "archived": {"$exists": False}, "slot_id": {"$regex": "^own-"}}, {"_id": 0}))
+    review = list(d.fm2b_review.find({}, {"_id": 0}))
+    ok = {x["picture_id"] for x in review if x["verdict"] == "approved"}
+    vv = [x for x in d.eng0_pictures.find({"judge.pass": True, "archived": {"$exists": False}, "$or": [{"slot_id": {"$regex": "^own-"}}, {"id": {"$in": list(ok)}}]}, {"_id": 0})
+          if not x.get("fm2b") or x["id"] in ok]  # FM2b generated pictures travel only when visually approved
     pack_pics = {x["id"] for x in pictures_pack.read_pack()["collections"]["pictures"]}
     cards = [x for x in d.fit_cards.find({"kind": "db"}, {"_id": 0}) if x["id"] in pack_pics]
     cards += list(d.fit_cards.find({"kind": "vv", "id": {"$in": [x["id"] for x in vv]}}, {"_id": 0}))
@@ -80,7 +83,7 @@ def export(path=PACK):
     mats = list(d.board_materials.find({"asset_id": {"$in": list(used)}}, {"_id": 0}))
     assets += list(d.assets.find({"id": {"$in": list(used) + [r["asset_id"] for r in rend]}}, {"_id": 0}))
     b = {"version": VERSION, "exported_at": datetime.now(timezone.utc).isoformat(),
-         "collections": {"assets": assets, "layouts": [lay], "layout_revs": revs, "plan_files": plans, "eng0_pictures": vv, "fit_cards": cards, "fit_cur": cur, "fit_flat": flat,
+         "collections": {"assets": assets, "layouts": [lay], "layout_revs": revs, "plan_files": plans, "eng0_pictures": vv, "fit_cards": cards, "fit_cur": cur, "fit_flat": flat, "fm2b_review": review,
                                                                              "board_cutouts": cuts, "board_materials": mats, "boards": mb, "poster_renders": rend}}
     with gzip.open(path, "wt", encoding="utf-8") as f:
         f.write(json_util.dumps(b))

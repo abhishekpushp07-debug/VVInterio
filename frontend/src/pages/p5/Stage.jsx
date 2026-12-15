@@ -39,7 +39,7 @@ function TvFit({ f, v, t }) {
       <div className="p-3 text-sm text-ink/65">{c.source} · inspiration</div></div>)}</div></div>;
   if (f.option) return <div className="grid gap-8 xl:grid-cols-[2fr_1fr]" data-testid="tv-fit-option"><TvFitVisual o={f.option} t={t} className="aspect-[16/10] w-full rounded-[32px]" />
     <div className="space-y-3"><div className="font-serif text-4xl text-ink">{f.option.room} · {f.option.category}</div><p className="text-2xl text-ink/80" data-testid="tv-fit-caption">{f.option.caption}</p>
-      {["VV visualisation", "Similar look"].includes(f.option.source) && <p className="text-lg font-semibold text-ink/60" data-testid="tv-fit-label">{f.option.source}</p>}</div></div>;
+      {["VV visualisation", "Similar look"].includes(f.option.source) && <p className="text-lg font-semibold text-ink/60" data-testid="tv-fit-label">{f.option.source === "Similar look" ? "Similar look — sized for your room" : f.option.source}</p>}</div></div>;
   const made = f.made_for_flat.map((id) => v.styles.find((x) => x.style_id === id)).filter(Boolean);  // keep the fit-rank order the tablet shows
   const r = f.room;
   return <div className="space-y-6" data-testid="tv-fit"><Reveal text="Made for your flat" className="text-5xl xl:text-6xl" />

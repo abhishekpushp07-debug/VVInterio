@@ -1,0 +1,757 @@
+[
+ {
+  "id": "a67ccae22143",
+  "slot_id": "own-living-dining-1",
+  "room": "Living and Dining",
+  "category": "Dining",
+  "level": "minimal",
+  "tags": {
+   "room": "Living and Dining",
+   "room_kind": "living",
+   "size": "17′8″ × 12′6″",
+   "category": "Dining",
+   "type": "rectangular dining table",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 6,
+    "furniture_matches": 6,
+    "right_size": 7,
+    "level_match": 8,
+    "india_fit": 9,
+    "no_ai_flaws": 6
+   },
+   "mean": 7.0,
+   "pass": true,
+   "reasons": [
+    "Reads as a dining space, but no part of the living zone is visible, so it does not convincingly show a combined Living and Dining room; it looks more like an empty passage with a table.",
+    "The 6′×3′ rectangular table in light ash with rattan-back chairs matches the material spec.",
+    "Chair layout is muddled: two chairs crowd the left end and the other four are scattered unevenly, instead of a clear 3+3 or 2+2+1+1 arrangement.",
+    "The table sits fairly central with clearance around it, roughly matching the sketch's 4′3″ and 2′7″ walkways."
+   ],
+   "at": "2026-12-15T13:08:04.337063+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "34cc6ad467dd"
+ },
+ {
+  "id": "1ef424ba188b",
+  "slot_id": "own-bed-small-beds-6",
+  "room": "Bedroom",
+  "category": "Beds",
+  "level": "royal",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "8′3″ × 8′11″",
+   "category": "Beds",
+   "type": "floating bed",
+   "level": "royal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 10,
+    "furniture_matches": 8,
+    "right_size": 9,
+    "level_match": 8,
+    "india_fit": 9,
+    "no_ai_flaws": 9
+   },
+   "mean": 8.8,
+   "pass": true,
+   "reasons": [
+    "Clearly a compact bedroom, with the bed against the headboard wall as in the sketch.",
+    "The 4-foot floating bed has an ash frame, linen bedding and a velvet headboard with brass trim. All match the spec.",
+    "Loft storage sits above the bed and there is no floor wardrobe, which respects the fit constraint.",
+    "The textured wallpaper accent wall is present."
+   ],
+   "at": "2026-12-15T13:10:04.904007+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "34cc6ad467dd"
+ },
+ {
+  "id": "805ba4a95bf9",
+  "slot_id": "own-bed1-beds-9",
+  "room": "Bedroom1",
+  "category": "Beds",
+  "level": "royal",
+  "tags": {
+   "room": "Bedroom1",
+   "room_kind": "bedroom",
+   "size": "10′4″ × 13′4″",
+   "category": "Beds",
+   "type": "wingback bed",
+   "level": "royal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 7,
+    "right_size": 8,
+    "level_match": 7,
+    "india_fit": 8,
+    "no_ai_flaws": 6
+   },
+   "mean": 7.5,
+   "pass": true,
+   "reasons": [
+    "Clearly a bedroom with a queen wingback bed as the subject; the headboard sits on the left wall as seen from the doorway, matching the sketch.",
+    "The 2-door sliding wardrobe in smoky mirror with a dark oak frame sits on the back wall as specified. It looks close to 4′ wide.",
+    "Opening placement contradicts the sketch. A tall window appears on the far wall beside the headboard. The sketch has the window on the door-side wall and a balcony door on the wardrobe wall near the bed, and the balcony door is missing.",
+    "Proportions read as a compact 10′4″×13′4″ room. The clearance between the bed foot and the wardrobe looks tight but plausible."
+   ],
+   "at": "2026-12-15T13:13:11.506093+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "34cc6ad467dd"
+ },
+ {
+  "id": "2b26c4baeed0",
+  "slot_id": "own-living-falseceiling-2",
+  "room": "Living and Dining",
+  "category": "False ceiling",
+  "level": "modern",
+  "tags": {
+   "room": "Living and Dining",
+   "room_kind": "living",
+   "size": "17′8″ × 12′6″",
+   "category": "False ceiling",
+   "type": "central raft with cove",
+   "level": "modern",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 6,
+    "right_size": 7,
+    "level_match": 8,
+    "india_fit": 9,
+    "no_ai_flaws": 7
+   },
+   "mean": 7.7,
+   "pass": true,
+   "reasons": [],
+   "at": "2026-12-15T13:13:12.727268+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "34cc6ad467dd"
+ },
+ {
+  "id": "f0a2f8c00a8e",
+  "slot_id": "own-living-dining-2",
+  "room": "Living and Dining",
+  "category": "Dining",
+  "level": "modern",
+  "tags": {
+   "room": "Living and Dining",
+   "room_kind": "living",
+   "size": "17′8″ × 12′6″",
+   "category": "Dining",
+   "type": "round dining table",
+   "level": "modern",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 8,
+    "furniture_matches": 7,
+    "right_size": 6,
+    "level_match": 8,
+    "india_fit": 8,
+    "no_ai_flaws": 7
+   },
+   "mean": 7.3,
+   "pass": true,
+   "reasons": [
+    "Clearly reads as one living-and-dining space: the dining set is in the foreground and the sofa and TV unit sit beyond, under a beam.",
+    "The 4-seater round walnut table and the fluted-glass pendant match the spec, and the table sits centrally as the sketch shows.",
+    "The right-wall window is correctly a narrow 1′ slit.",
+    "The left-wall window looks much narrower than the specified 5′8″."
+   ],
+   "at": "2026-12-15T13:14:01.293815+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "34cc6ad467dd"
+ },
+ {
+  "id": "13a206d28a2d",
+  "slot_id": "own-bed1-study-1",
+  "room": "Bedroom1",
+  "category": "Study",
+  "level": "minimal",
+  "tags": {
+   "room": "Bedroom1",
+   "room_kind": "bedroom",
+   "size": "10′4″ × 13′4″",
+   "category": "Study",
+   "type": "wall desk + open shelves",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 7,
+    "right_size": 8,
+    "level_match": 9,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.3,
+   "pass": true,
+   "reasons": [
+    "Clearly reads as a bedroom with a study corner: the bed sits in the foreground and the desk is the subject on the back wall.",
+    "The wall desk is about 4′ wide with drawers, and open ash shelves are mounted above it. A clear chair zone of roughly 2′6″ sits in front, matching the spec.",
+    "The balcony door on the back-left and the desk on the back-right line up with the sketch layout.",
+    "The bed runs parallel to the line of sight with its pillows near the camera. The sketch has the headboard against the left wall, so the bed orientation is off."
+   ],
+   "at": "2026-12-15T13:15:26.735172+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "34cc6ad467dd"
+ },
+ {
+  "id": "6c62d1e5623e",
+  "slot_id": "fr-bedroom-192x162-falseceiling-1",
+  "room": "Bedroom",
+  "category": "False ceiling",
+  "level": "minimal",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "15′8″ × 13′2″",
+   "category": "False ceiling",
+   "type": "peripheral cove",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 6,
+    "right_size": 6,
+    "level_match": 8,
+    "india_fit": 8,
+    "no_ai_flaws": 7
+   },
+   "mean": 7.3,
+   "pass": true,
+   "reasons": [
+    "Clearly a bedroom: a bed against the window wall, two nightstands and a door at the entry.",
+    "The ceiling is a recessed field with warm cove lighting, which fits a peripheral cove. But only the far and right edges of the cove are visible, so the full 1′6″ band and its proportions cannot be checked.",
+    "The camera barely tilts up. The ceiling is not the main subject as the spec asks; the bed dominates the frame.",
+    "The back wall with the window should be the 15′8″ long side, but it reads as only about 10–11′. The 5′ window fills about half of it, so the room looks narrow and deep rather than wider than it is deep."
+   ],
+   "at": "2026-12-15T13:19:28.205917+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "0e635d8d7a59",
+  "slot_id": "fr-bedroom-192x162-study-1",
+  "room": "Bedroom",
+  "category": "Study",
+  "level": "minimal",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "15′8″ × 13′2″",
+   "category": "Study",
+   "type": "wall desk + open shelves",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 8,
+    "right_size": 7,
+    "level_match": 9,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.3,
+   "pass": true,
+   "reasons": [
+    "Clearly a bedroom: the queen bed sits under the window on the back wall and the study corner is the clear subject.",
+    "Wall desk with two open shelves sits left of the bed on the back wall, matching the sketch. Chair space in front looks adequate.",
+    "The desk looks slightly shallow, closer to 1′8″ than 2′. Its right side panel butts directly into the bed frame.",
+    "Room reads somewhat narrower than 15′8″. The space right of the bed shows only about a 2′ walkway, with little of the extra width the sketch shows beyond it."
+   ],
+   "at": "2026-12-15T13:19:31.277030+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "74f2ff1e3e33",
+  "slot_id": "fr-bedroom-192x162-storage-1",
+  "room": "Bedroom",
+  "category": "Storage",
+  "level": "minimal",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "15′8″ × 13′2″",
+   "category": "Wardrobes",
+   "type": "sliding wardrobe",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 7,
+    "right_size": 6,
+    "level_match": 9,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.0,
+   "pass": true,
+   "reasons": [
+    "Clearly a bedroom: queen bed on the back wall under the window, switch plates beside the bed, vitrified tile floor and skirting.",
+    "The 3-door sliding wardrobe sits on the left wall in an ash-tone laminate, with slim vertical pulls and roughly 8′ of run. This matches the spec.",
+    "The wardrobe runs almost into the back-wall corner. The sketch starts it about 2′ in from the back wall.",
+    "The bed is centred in a narrow room. The sketch offsets it left with about 5′1″ clear on the right; the image shows only about 3′."
+   ],
+   "at": "2026-12-15T13:19:31.637602+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "fa26ee83c24e",
+  "slot_id": "fr-bedroom-162x144-falseceiling-1",
+  "room": "Bedroom",
+  "category": "False ceiling",
+  "level": "minimal",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "13′2″ × 11′8″",
+   "category": "False ceiling",
+   "type": "peripheral cove",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 6,
+    "right_size": 7,
+    "level_match": 8,
+    "india_fit": 8,
+    "no_ai_flaws": 7
+   },
+   "mean": 7.5,
+   "pass": true,
+   "reasons": [
+    "Clearly reads as a bedroom: double bed, side tables, window on the back wall, and the camera sits at the doorway on the left as in the sketch.",
+    "A peripheral cove with a lit recessed field is present and is the subject, matching the Minimal peripheral-cove spec.",
+    "The band is uneven. It looks wider at the front and right, while the left edge nearly runs into the wall, which contradicts a uniform 1′6″ band around a 10′2″×8′8″ field.",
+    "No white oak accent appears on the ceiling itself. The oak is only on the bed and side tables."
+   ],
+   "at": "2026-12-15T13:20:18.050936+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "abeb21563801",
+  "slot_id": "fr-bedroom-162x144-study-1",
+  "room": "Bedroom",
+  "category": "Study",
+  "level": "minimal",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "13′2″ × 11′8″",
+   "category": "Study",
+   "type": "wall desk + open shelves",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 8,
+    "right_size": 8,
+    "level_match": 9,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.5,
+   "pass": true,
+   "reasons": [
+    "Clearly reads as a bedroom: the queen bed sits under the window on the back wall and the study corner sits beside it.",
+    "The wall desk with open shelves above is in the back-left corner beside the bed, which matches the sketch, and the chair has room to pull out.",
+    "The desk looks slightly under 4′ wide and the shelves are a bit small. The bed takes up most of the frame, so the desk does not fully read as the subject.",
+    "The walkway on the right of the bed looks narrower than the 3′10″ in the sketch, but the overall room proportions feel like a compact 13′×11′ bedroom, not oversized."
+   ],
+   "at": "2026-12-15T13:20:20.568410+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "707c517bb67a",
+  "slot_id": "fr-bedroom-162x144-beds-5",
+  "room": "Bedroom",
+  "category": "Beds",
+  "level": "modern",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "13′2″ × 11′8″",
+   "category": "Beds",
+   "type": "storage bed",
+   "level": "modern",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 6,
+    "right_size": 6,
+    "level_match": 8,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 7.7,
+   "pass": true,
+   "reasons": [
+    "Clearly a bedroom: the bed sits centred on the back wall under the window, as the sketch shows.",
+    "The bed reads as queen rather than a 6′4″ king. The headboard is barely wider than the 5′ window, when it should be about 1′4″ wider.",
+    "There is a floating nightstand on the left but none on the right. The right-side clearance looks tighter than the 3′4″ in the sketch.",
+    "The room looks narrower than 13′2″, with the walls close to the bed on both sides. It does not look bigger than stated, but the proportions are off."
+   ],
+   "at": "2026-12-15T13:20:42.150486+00:00"
+  },
+  "attempt": 3,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "363e11493dc7",
+  "slot_id": "fr-living-d-216x162-sofa-1",
+  "room": "Living",
+  "category": "Sofa",
+  "level": "minimal",
+  "tags": {
+   "room": "Living",
+   "room_kind": "living",
+   "size": "17′8″ × 13′2″",
+   "category": "Sofa",
+   "type": "L-shaped sectional",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 6,
+    "right_size": 7,
+    "level_match": 8,
+    "india_fit": 9,
+    "no_ai_flaws": 7
+   },
+   "mean": 7.7,
+   "pass": true,
+   "reasons": [
+    "Clearly a living room: TV unit and window on the left, L-sectional on the right, coffee table in the middle, matching the doorway view in the sketch.",
+    "The sectional is not armless as specified. The near end has a visible padded arm and the back corner has a raised end.",
+    "The L-shape reads close to 8′6″×5′6″. The chaise return points toward the TV zone, which is plausible against the sketch.",
+    "The TV unit looks like it has drawers and an open shelf, roughly 6′ wide. The viewing distance looks close to 7′."
+   ],
+   "at": "2026-12-15T13:21:03.715924+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "ef738b41c2c3",
+  "slot_id": "fr-living-d-216x162-falseceiling-1",
+  "room": "Living",
+  "category": "False ceiling",
+  "level": "minimal",
+  "tags": {
+   "room": "Living",
+   "room_kind": "living",
+   "size": "17′8″ × 13′2″",
+   "category": "False ceiling",
+   "type": "peripheral cove",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 7,
+    "furniture_matches": 6,
+    "right_size": 7,
+    "level_match": 8,
+    "india_fit": 8,
+    "no_ai_flaws": 7
+   },
+   "mean": 7.2,
+   "pass": true,
+   "reasons": [
+    "Reads as a living room, but it is very sparse: only a sofa, coffee table and side table, with no TV unit or rug.",
+    "The orientation matches the sketch. Seen from the main entrance, the window is on the left wall and the passage door sits at the right end of the far wall.",
+    "A peripheral cove with warm LED and an oak-trimmed field is present and fits a Minimal level.",
+    "The camera is not tilted up enough. The ceiling is cropped at the top and near edge, so the whole ceiling design is not the subject as the spec asks."
+   ],
+   "at": "2026-12-15T13:21:33.968090+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "18e61f5daed2",
+  "slot_id": "fr-living-d-216x162-pooja-1",
+  "room": "Living",
+  "category": "Pooja",
+  "level": "minimal",
+  "tags": {
+   "room": "Living",
+   "room_kind": "living",
+   "size": "17′8″ × 13′2″",
+   "category": "Pooja",
+   "type": "wall-mounted pooja unit",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 6,
+    "right_size": 8,
+    "level_match": 9,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.2,
+   "pass": true,
+   "reasons": [
+    "Reads clearly as a living room: sofa, TV unit, coffee table and rug, with the pooja unit as a sharp, well-lit subject.",
+    "The pooja unit is wall-mounted in a light lime-washed oak look, with jali side panels, an idol, a drawer and warm lighting. It reads as about 2′6″ wide and 1′3″ deep, with clear floor in front to sit.",
+    "The order on the left wall is reversed against the sketch. From the doorway the pooja should be nearest the camera with the window beyond it; the render shows the window first and the pooja after it.",
+    "A door on the far wall does not match the sketch, which has the passage on the right wall. The sofa also crowds the right side, where the passage clearance is drawn."
+   ],
+   "at": "2026-12-15T13:21:55.013960+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "0cee765b48ac",
+  "slot_id": "fr-dining-132x114-storage-1",
+  "room": "Dining",
+  "category": "Storage",
+  "level": "minimal",
+  "tags": {
+   "room": "Dining",
+   "room_kind": "dining",
+   "size": "10′8″ × 9′2″",
+   "category": "Crockery / bar",
+   "type": "crockery unit",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 7,
+    "right_size": 8,
+    "level_match": 9,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.3,
+   "pass": true,
+   "reasons": [
+    "Clearly a dining room. The crockery / bar unit is the subject on the back wall, the window is on the left wall and the 4-seater sits in the middle, as the sketch and camera note require.",
+    "The unit reads as about 5′ wide in light ash with linen-texture shutters and an open bar niche holding bottles and glasses, which matches the spec.",
+    "The table sits too close to the unit. The far chair nearly touches the lower shutters, so the 2′6″ clear zone in front of the unit and the chair pull-out are not respected.",
+    "The room reads compact and believable for 10′8″ × 9′2″, not inflated, though it looks slightly narrow and corridor-like."
+   ],
+   "at": "2026-12-15T13:22:10.402254+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "f026dde9c2ee",
+  "slot_id": "fr-dining-132x114-falseceiling-1",
+  "room": "Dining",
+  "category": "False ceiling",
+  "level": "minimal",
+  "tags": {
+   "room": "Dining",
+   "room_kind": "dining",
+   "size": "10′8″ × 9′2″",
+   "category": "False ceiling",
+   "type": "peripheral cove",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 7,
+    "right_size": 7,
+    "level_match": 9,
+    "india_fit": 8,
+    "no_ai_flaws": 7
+   },
+   "mean": 7.8,
+   "pass": true,
+   "reasons": [
+    "Reads clearly as a dining room: a table with six chairs is centred under the ceiling feature.",
+    "A peripheral cove with a recessed lit field is present and is the main subject, matching the Minimal brief.",
+    "The cove band looks uneven. The right-side band reads wider than the left, so the 1′6″ even band is not convincingly shown.",
+    "White oak accents appear only on the furniture and door. The ceiling itself has no oak detail, which is a weak read of the spec."
+   ],
+   "at": "2026-12-15T13:22:23.251581+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "4eaf6f8910f6",
+  "slot_id": "fr-dining-132x114-dining-1",
+  "room": "Dining",
+  "category": "Dining",
+  "level": "minimal",
+  "tags": {
+   "room": "Dining",
+   "room_kind": "dining",
+   "size": "10′8″ × 9′2″",
+   "category": "Dining",
+   "type": "rectangular dining table",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 9,
+    "furniture_matches": 8,
+    "right_size": 8,
+    "level_match": 9,
+    "india_fit": 8,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.3,
+   "pass": true,
+   "reasons": [
+    "Clearly reads as a dining room. The table and chairs are the clear subject, with a pendant centred over the table.",
+    "A 6-seater rectangular table with three rattan-back chairs per side, in ash wood with cane, matches the fit spec.",
+    "The table's long axis runs away from the doorway with the window on the left wall, which agrees with the sketch's orientation.",
+    "Walkway clearance on both sides looks plausible, close to the 3′ and 3′2″ shown in the sketch."
+   ],
+   "at": "2026-12-15T13:22:42.053395+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "5b6e25fa8507"
+ },
+ {
+  "id": "c36b2e54972f",
+  "slot_id": "own-living-sofa-2",
+  "room": "Living and Dining",
+  "category": "Sofa",
+  "level": "modern",
+  "tags": {
+   "room": "Living and Dining",
+   "room_kind": "living",
+   "size": "17′8″ × 12′6″",
+   "category": "Sofa",
+   "type": "2-seater + 2 armchairs",
+   "level": "modern",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 8,
+    "furniture_matches": 6,
+    "right_size": 7,
+    "level_match": 8,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 7.7,
+   "pass": true,
+   "reasons": [
+    "Clearly a living room. The TV wall faces the doorway and the dining area sits behind the camera, which fits the stated layout.",
+    "The 2-seater is track-arm in terracotta, and the 6′ TV unit is ribbed oak, both as specified.",
+    "The armchairs are pulled forward and spread toward the TV instead of sitting in the compact 3′×5′6″ seating block shown in the sketch. The seating group looks wider and deeper than specified.",
+    "The large window on the left wall, the small window on the right wall, the bedroom door and the doors near the TV wall broadly agree with the sketch."
+   ],
+   "at": "2026-12-15T13:23:00.157958+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "34cc6ad467dd"
+ },
+ {
+  "id": "8520e953326a",
+  "slot_id": "fr-bedroom-198x168-beds-1",
+  "room": "Bedroom",
+  "category": "Beds",
+  "level": "minimal",
+  "tags": {
+   "room": "Bedroom",
+   "room_kind": "bedroom",
+   "size": "16′2″ × 13′8″",
+   "category": "Beds",
+   "type": "platform bed",
+   "level": "minimal",
+   "from": "own prompt (no local models)"
+  },
+  "judge": {
+   "model": "claude-opus-5-5",
+   "scores": {
+    "right_room": 10,
+    "furniture_matches": 7,
+    "right_size": 7,
+    "level_match": 9,
+    "india_fit": 9,
+    "no_ai_flaws": 8
+   },
+   "mean": 8.3,
+   "pass": true,
+   "reasons": [
+    "Clearly a bedroom. The bed is on the back wall, centred under the window, and the sliding wardrobe is on the left wall, matching the sketch.",
+    "The bed reads closer to a queen than a 6′4″ king frame. Its width relative to the window and wardrobe looks undersized.",
+    "The right-side clearance looks about 2–2′6″, against 4′10″ in the sketch. The room reads narrower than 16′2″, but it does not look oversized.",
+    "The wardrobe is a plausible 3-door sliding unit in lime-washed oak, but it looks shorter than 8′ in run."
+   ],
+   "at": "2026-12-15T13:23:08.604118+00:00"
+  },
+  "attempt": 1,
+  "layout_id": "47d49d021510"
+ }
+]

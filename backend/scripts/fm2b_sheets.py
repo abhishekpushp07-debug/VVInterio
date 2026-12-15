@@ -14,7 +14,7 @@ BASE = dotenv_values("/app/frontend/.env")["REACT_APP_BACKEND_URL"]
 H = {"Authorization": "Bearer " + requests.post(f"{BASE}/api/auth/login", json={"email": "designer@vvinterio.test", "password": E["SEED_STAFF_PASSWORD"]}).json()["token"]}
 F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
 FB = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
-OUT = "/app/test_reports/fm2b"
+OUT = "/app/test_reports/fm2b_review"
 LV = {"minimal": "Minimal", "modern": "Modern", "royal": "Luxe"}
 
 
@@ -76,7 +76,7 @@ if __name__ == "__main__":
             if by[k] and len(pick) < 50:
                 pick.append(by[k].pop(0))
     ok = sum(1 for r in pick if r["room_ok"] and r["level_ok"] and r["size_ok"])
-    json.dump({"total_similar": len(rows), "checked": len(pick), "auto_ok": ok, "rows": [{k: v for k, v in r.items() if k != "picture"} for r in pick]},
+    json.dump({"total_similar": len(rows), "checked": len(pick), "auto_ok": ok, "rows": [{**{k: v for k, v in r.items() if k != "picture"}, "picture_id": r["picture"]["id"]} for r in pick]},
               open(f"{OUT}/similar_check.json", "w"), indent=1, ensure_ascii=False)
     sheet(pick, f"FM2b · {len(pick)} Similar-look placements · room / level / size ±12% auto-check {ok}/{len(pick)} — option (top) ← picture made for (bottom)",
           f"{OUT}/similar_sheet.jpg", lambda i, r: [f"{i + 1}. {r['flat']} · {r['room']} {r['size']} · {r['category']}", f"option: {r['type']} · {LV[r['level']]} · {r['area']} sq ft",

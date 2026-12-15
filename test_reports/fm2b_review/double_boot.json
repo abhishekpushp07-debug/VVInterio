@@ -1,0 +1,30 @@
+{
+ "boot1_health_s": {
+  "8031": 1.0,
+  "8032": 1.1
+ },
+ "boot1_tracebacks": 0,
+ "duplicates": {},
+ "counts": {
+  "layouts": 42,
+  "layout_revs": 43,
+  "plan_files": 1,
+  "eng0_pictures": 43,
+  "fit_cards": 1873,
+  "fit_cur": 39,
+  "fit_flat": 1,
+  "pictures": 1851,
+  "packages": 3024,
+  "fit_layouts": 42,
+  "fit_rooms": 75,
+  "users": 1,
+  "boards": 141,
+  "assets": 6266
+ },
+ "boot2_health_s": {
+  "8033": 1.0
+ },
+ "boot2_tracebacks": 0,
+ "boot2_changed": {},
+ "boot2_duplicates": {}
+}

@@ -47,6 +47,7 @@ import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } f
 import FlatPlans from "./pages/cus/FlatPlans";
 import MoneySettings from "./pages/cus/MoneySettings";
 import Collections from "./pages/cus/Collections";
+import PictureCoverage from "./pages/cus/PictureCoverage";
 import FitSpend from "./pages/fm2b/Spend";
 import { Families, FamilyProfile } from "./pages/p5/Families";
 import Pricing from "./pages/p5/Pricing";
@@ -167,6 +168,7 @@ export default function StaffRoutes() {
         <Route path="families" element={<Families />} />
         <Route path="families/:id" element={<FamilyProfile />} />
         <Route path="collections" element={<Collections />} />
+        <Route path="settings/picture-coverage" element={<PictureCoverage />} />
         <Route path="families/:id/pricing" element={<Pricing />} />
         <Route path="films" element={<Films />} />
         <Route path="films-walkthroughs" element={<MediaHub />} />
