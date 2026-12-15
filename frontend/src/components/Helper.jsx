@@ -68,7 +68,7 @@ export default function Helper() {
     <>
       {!open && (
         <button type="button" onClick={() => setOpen(true)} data-testid="helper-open-btn"
-          className="glass fixed bottom-5 right-5 z-40 flex min-h-[52px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-forest shadow-[0_12px_32px_rgba(31,42,55,0.18)]">
+          className="glass lg-noblur fixed bottom-5 right-5 z-40 flex min-h-[52px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-forest shadow-[0_12px_32px_rgba(31,42,55,0.18)]">
           <Sparkles className="h-4 w-4 text-brass" /> Live Helper
         </button>
       )}

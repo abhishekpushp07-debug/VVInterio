@@ -130,7 +130,7 @@ export function LeadsInbox() {
     catch (e) { toast.error("Export failed"); }
   };
   if (error) return <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800" data-testid="leads-error">{error}</div>;
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-6" data-testid="leads-inbox">
       <PageHead eyebrow="Sales" title="Leads" testid="leads-title">
@@ -141,7 +141,7 @@ export function LeadsInbox() {
       <Tiles t={d.tiles} />
       <Filters d={d} f={f} set={setF} />
       {owner && <BulkBar ids={picked} consultants={d.consultants} done={() => { setPicked([]); load(); }} />}
-      <div className="overflow-x-auto rounded-3xl border border-sand bg-white/70">
+      <div className="overflow-x-auto rounded-3xl glass">
         <table className="w-full min-w-[980px] text-sm" data-testid="leads-table">
           <thead className="bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr>{owner && <th className={td}><span className="sr-only">Select</span></th>}<th className={td}>Lead</th><th className={td}>Mobile</th><th className={td}>Society · flat · visit</th><th className={td}>Stage</th><th className={td}>Owner</th><th className={td}>Follow-up</th><th className={td}>Score</th><th className={td}>Created (IST)</th></tr></thead>
           <tbody>{d.leads.map((x) => <LeadRow key={x.id} x={x} picked={picked.includes(x.id)} pick={owner ? () => setPicked(picked.includes(x.id) ? picked.filter((i) => i !== x.id) : [...picked, x.id]) : null} />)}</tbody>
@@ -264,7 +264,7 @@ export function LeadDetail() {
   const patch = async (b) => { try { setX((await api.patch(`/leads/${id}`, b)).data); toast.success("Saved"); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   const post = async (path, b, ok = "Saved") => { try { await api.post(`/leads/${id}/${path}`, b); setX((await api.get(`/leads/${id}`)).data); toast.success(ok); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   if (error) return <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800" data-testid="lead-error">{error}</div>;
-  if (!x) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!x) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8" data-testid="lead-detail">
       <PageHead eyebrow={<span className="flex items-center gap-2">{`Lead ${x.ref} · ${x.source_label}`}{x.demo && <DemoChip testid="lead-demo-chip" />}</span>} title={x.name} testid="lead-name">

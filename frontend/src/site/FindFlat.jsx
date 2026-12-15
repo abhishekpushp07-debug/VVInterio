@@ -34,8 +34,8 @@ export function FindFlat({ society: fixed }) {
       <input className={sel} inputMode="numeric" value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} placeholder="1102" maxLength={10} data-testid="find-number-input" /></label>
     <button type="submit" disabled={busy} className="droplet-pill min-h-[48px] self-end rounded-full px-6 text-sm font-semibold disabled:opacity-60" data-testid="find-submit-btn">{t("find")}</button>
     {miss && <div className="rounded-2xl bg-[#FCE8EE]/70 p-4 text-sm md:col-span-4" role="alert" data-testid="flat-not-found"><p className="font-semibold text-[#6B1F2A]">{t("not_found_flat")}</p>
-      {miss.length > 0 && <p className="mt-2 flex flex-wrap items-center gap-2">{t("nearest")}: {miss.map((n) => <button key={n} type="button" onClick={(e) => { setF({ ...f, number: n }); go(e, n); }} className="min-h-[40px] rounded-full bg-white px-4 font-semibold text-[#1C6E9E]" data-testid={`nearest-${n}`}>{n}</button>)}</p>}</div>}
+      {miss.length > 0 && <p className="mt-2 flex flex-wrap items-center gap-2">{t("nearest")}: {miss.map((n) => <button key={n} type="button" onClick={(e) => { setF({ ...f, number: n }); go(e, n); }} className="min-h-[40px] rounded-full bg-white px-4 font-semibold text-[#17628D]" data-testid={`nearest-${n}`}>{n}</button>)}</p>}</div>}
     {err && <p className="text-sm text-red-700 md:col-span-4" role="alert" data-testid="find-error">{err}</p>}
-    {!fixed && socs.length > 0 && <p className="text-sm text-ink/60 md:col-span-4">{socs.map((x, i) => <span key={x.slug}>{i > 0 && " · "}<Link to={`/homes/${x.slug}`} className="font-semibold text-[#1C6E9E] underline-offset-4 hover:underline" data-testid={`society-link-${x.slug}`}>{x.name}</Link></span>)}</p>}
+    {!fixed && socs.length > 0 && <p className="text-sm text-ink/60 md:col-span-4">{socs.map((x, i) => <span key={x.slug}>{i > 0 && " · "}<Link to={`/homes/${x.slug}`} className="font-semibold text-[#17628D] underline-offset-4 hover:underline" data-testid={`society-link-${x.slug}`}>{x.name}</Link></span>)}</p>}
   </form>;
 }

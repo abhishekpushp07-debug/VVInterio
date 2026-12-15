@@ -92,7 +92,7 @@ export default function DesignEditor() {
   const canEdit = isEditor(user);
   const load = useCallback(() => api.get(`/studio/designs/${encodeURIComponent(key)}`).then((r) => { setD(r.data); setF(r.data); }).catch((e) => setError(errMsg(e))), [key]);
   useEffect(() => { load(); }, [load]);
-  if (!f) return error ? <div className="text-red-800">{error}</div> : <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!f) return error ? <div className="text-red-800">{error}</div> : <div className="h-96 lg-skeleton rounded-3xl" />;
   const fields = d.category.fields || [];
   const vals = f.field_values || {};
   const visible = (x) => { if (!x.condition_field) return true; const cf = fields.find((y) => y.id === x.condition_field); const v = cf?.type === "switch" ? !!vals[x.condition_field] : vals[x.condition_field] ?? ""; return String(v).toLowerCase() === String(x.condition_value ?? "").toLowerCase(); };
@@ -179,7 +179,7 @@ export default function DesignEditor() {
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="views-grid">
           {shown.map(({ im, i }) => (
-            <div key={im.view_id} className="rounded-3xl border border-sand bg-white/60 p-3" data-testid={`view-${i}`}>
+            <div key={im.view_id} className="rounded-3xl glass p-3" data-testid={`view-${i}`}>
               <button type="button" className="block w-full cursor-crosshair" aria-label="Set focal point" data-testid={`focal-${i}`}
                 onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setImg(i, { focal: { x: Math.round(((e.clientX - r.left) / r.width) * 100), y: Math.round(((e.clientY - r.top) / r.height) * 100) } }); }}>
                 <div className="relative"><Photo id={im.asset_id} ratio="aspect-[4/3]" fit="natural" className="rounded-2xl bg-white" />

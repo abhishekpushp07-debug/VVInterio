@@ -8,7 +8,7 @@ import { Denied, inputCls } from "./People";
 const n = (x) => (x ?? 0).toLocaleString("en-IN");
 
 const FamilyTable = ({ rows, mode, testid }) => (
-  <div className="overflow-x-auto rounded-2xl border border-sand bg-white/60" data-testid={testid}>
+  <div className="overflow-x-auto rounded-2xl glass" data-testid={testid}>
     <table className="w-full min-w-[620px] text-sm">
       <thead className="bg-paper-2 text-left text-[11px] uppercase tracking-[0.12em] text-forest/60">
         <tr><th className="px-4 py-3">Family</th><th className="px-4 py-3 text-right">Source items</th><th className="px-4 py-3 text-right">Source images</th>
@@ -29,7 +29,7 @@ const FamilyTable = ({ rows, mode, testid }) => (
 );
 
 const IssueList = ({ title, rows, testid }) => (
-  <div className="rounded-2xl border border-sand bg-white/60 p-5" data-testid={testid}>
+  <div className="rounded-2xl glass p-5" data-testid={testid}>
     <div className="flex items-center justify-between"><div className="font-semibold text-forest">{title}</div><Chip tone={rows.length ? "brass" : "ok"}>{rows.length}</Chip></div>
     {rows.length === 0 ? <div className="mt-2 text-sm text-ink/60" data-testid={`${testid}-none`}>None</div> : (
       <div className="mt-3 max-h-72 space-y-1.5 overflow-y-auto pr-1">
@@ -171,7 +171,7 @@ export default function Imports() {
   const load = useCallback(() => api.get("/imports").then((r) => setD(r.data)).catch((e) => setDenied(errMsg(e))), []);
   useEffect(() => { load(); }, [load]);
   if (denied) return <><PageHead eyebrow="Owner" title="Import" /><Denied message={denied} testid="import-denied" /></>;
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8">
       <PageHead eyebrow="Owner · catalogue migration" title="Import" testid="import-title" />

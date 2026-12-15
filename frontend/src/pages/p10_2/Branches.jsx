@@ -71,7 +71,7 @@ function Person({ p, branches, done }) {
   const [x, setX] = useState({ branch_id: p.branch_id || branches[0]?.id, weekly: p.weekly, leave: p.leave });
   const save = async () => { try { await api.put(`/availability/${p.user_id}`, x); toast.success(`${p.name}: availability saved`); done(); } catch (e) { toast.error(errMsg(e)); } };
   return (
-    <div className="space-y-3 rounded-3xl border border-sand bg-white/60 p-4" data-testid={`avail-${p.user_id}`}>
+    <div className="space-y-3 rounded-3xl glass p-4" data-testid={`avail-${p.user_id}`}>
       <div className="flex flex-wrap items-center gap-2"><b>{p.name}</b><Chip tone="soft">{p.role}</Chip>{p.test && <Chip tone="brass">TEST</Chip>}
         <select value={x.branch_id} onChange={(e) => setX({ ...x, branch_id: e.target.value })} className={field} aria-label="Branch" data-testid={`avail-branch-${p.user_id}`}>{branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></div>
       <Hours hours={x.weekly} set={(weekly) => setX({ ...x, weekly })} a="from" z="to" testid={`avail-week-${p.user_id}`} />
@@ -87,7 +87,7 @@ export default function Branches() {
   const [people, setPeople] = useState([]);
   const load = useCallback(() => { api.get("/branches").then((r) => { setBr(r.data.branches); setSel((s) => s ?? r.data.branches[0]?.id ?? "new"); }); api.get("/availability").then((r) => setPeople(r.data.people)); }, []);
   useEffect(() => { load(); }, [load]);
-  if (!br) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!br) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const b = sel === "new" ? BLANK : br.find((x) => x.id === sel) || BLANK;
   return (
     <div className="space-y-8" data-testid="branches-page">

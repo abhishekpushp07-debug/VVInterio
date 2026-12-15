@@ -21,7 +21,7 @@ function LevelCard({ col, picked, onPick, readOnly }) {
         {(col.photos || []).slice(0, 3).map((p, i) => (
           <figure key={i} className={cn("relative overflow-hidden rounded-[22px] bg-paper-2", i === 0 ? "col-span-3 aspect-[16/10]" : "col-span-1 aspect-square", i === 2 && "col-span-2 aspect-[2/1]")} data-testid={`level-photo-${col.key}-${i}`}>
             <img src={publicImg(p.url)} alt={p.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-            <figcaption className="absolute left-2 right-2 top-2"><span className="inline-block max-w-full truncate rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-semibold text-forest backdrop-blur" data-testid={`photo-label-${col.key}-${i}`}>{p.label}</span></figcaption>
+            <figcaption className="absolute left-2 right-2 top-2"><span className="inline-block max-w-full truncate rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-forest" data-testid={`photo-label-${col.key}-${i}`}>{p.label}</span></figcaption>
           </figure>))}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
@@ -45,7 +45,7 @@ function Breakdown({ result }) {
   return (
     <div className="space-y-4" data-testid="breakdown">
       <Segmented options={cols.map((c) => ({ value: c.key, label: c.label }))} value={col.key} onChange={setLvl} testid="breakdown-level" />
-      <div className="overflow-x-auto rounded-3xl border border-sand bg-white/70">
+      <div className="overflow-x-auto rounded-3xl glass">
         <table className="w-full min-w-[640px] text-sm">
           <thead className="bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="p-3">Item</th><th className="p-3">Quantity</th><th className="p-3">Rate</th><th className="p-3 text-right">Amount</th></tr></thead>
           <tbody>{col.lines.map((x, i) => (

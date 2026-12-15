@@ -1,0 +1,35 @@
+{
+ "duplicates": 0,
+ "unchanged": {
+  "family": true,
+  "unit": true,
+  "flat_type": true,
+  "flat_type_rev": true,
+  "project": true,
+  "staff_user": true
+ },
+ "frozen_pdf_identical": true,
+ "staff_new_password_ok": true,
+ "staff_old_password_refused": true,
+ "new_flat_type": {
+  "looks": 72,
+  "looks_before": 72,
+  "fitted": 1,
+  "fitted_before": 0
+ },
+ "pictures": 1851,
+ "owner_3bhk_in_library": true,
+ "boot_8101": {
+  "state": "done",
+  "failed": []
+ },
+ "boot_8102": {
+  "state": "done",
+  "failed": []
+ },
+ "meeting": {
+  "present_started": true,
+  "fits_my_rooms_options": 100,
+  "price_words_in_meeting": 0
+ }
+}

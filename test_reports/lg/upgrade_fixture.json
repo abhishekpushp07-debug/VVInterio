@@ -1,0 +1,19 @@
+{
+ "sid": "0949ea4463a4",
+ "lid": "f8b0cdcb0c4f",
+ "unit": "cf4cd70f15f6",
+ "fid": "6127dda635dd",
+ "ref": "SEL-2026-00001-v1",
+ "pdf_sha": "b9eda17894b9bf38094808272ed1b987f617aea491fbacb73cef5d7395d92cc8",
+ "pdf_bytes": 4623728,
+ "snap": {
+  "family": "5ecf5e1c0f8c208a",
+  "unit": "b203bcdb5649d9dd",
+  "flat_type": "b39e01931f2b9819",
+  "flat_type_rev": "31fe901f0a4456b5",
+  "project": "6f629d759ecff63c",
+  "staff_user": "3303ec0732df6250"
+ },
+ "looks_before": 72,
+ "fit_before": 0
+}

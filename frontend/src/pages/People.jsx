@@ -9,7 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 
 export const Denied = ({ message, testid }) => (
-  <div className="flex max-w-xl items-start gap-4 rounded-3xl border border-sand bg-white/60 p-8" data-testid={testid}>
+  <div className="flex max-w-xl items-start gap-4 rounded-3xl glass p-8" data-testid={testid}>
     <Lock className="mt-1 h-5 w-5 shrink-0 text-brass" />
     <div>
       <div className="display text-2xl" data-testid={`${testid}-message`}>{message}</div>
@@ -94,7 +94,7 @@ export default function People() {
       <PageHead eyebrow="Owner · staff access" title="People" testid="people-title">
         <PrimaryButton onClick={() => setAdd(true)} data-testid="add-person-btn"><UserPlus className="h-4 w-4" /> Add employee</PrimaryButton>
       </PageHead>
-      <div className="overflow-hidden rounded-3xl border border-sand bg-white/55" data-testid="people-list">
+      <div className="overflow-hidden rounded-3xl glass" data-testid="people-list">
         {d?.people.map((p) => (
           <div key={p.id} className="flex flex-col gap-3 border-b border-sand px-5 py-4 last:border-0 md:flex-row md:items-center md:gap-6" data-testid={`person-row-${p.email}`}>
             <div className="min-w-0 flex-1">
@@ -102,12 +102,14 @@ export default function People() {
               <div className="truncate text-sm text-ink/55">{p.email}</div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Chip tone="line" data-testid="person-role">{p.role}</Chip>
+              <Chip tone="line" data-testid="person-role">{p.role_label || p.role}</Chip>
               <Chip tone="soft" data-testid="person-branch">{p.branch}</Chip>
               {p.active ? <Chip tone="ok" data-testid="person-status">Active</Chip> : <Chip tone="danger" data-testid="person-status">Revoked</Chip>}
             </div>
-            <div className="flex gap-1 md:w-64 md:justify-end">
+            <div className="flex flex-wrap gap-1 md:justify-end">
               {p.active && p.id !== user.id && (<>
+                {p.role === "Consultant" && <QuietButton onClick={() => api.post(`/people/${p.id}/sales-manager`, { on: !p.sales_manager }).then(() => { toast.success(p.sales_manager ? `${p.name} is a Consultant` : `${p.name} is now a Sales Manager`); load(); }).catch((e) => toast.error(errMsg(e)))}
+                  data-testid={`sales-manager-btn-${p.email}`} className="whitespace-nowrap">{p.sales_manager ? "Make Consultant" : "Make Sales Manager"}</QuietButton>}
                 <QuietButton onClick={() => setReset(p)} data-testid={`reset-password-btn-${p.email}`} className="whitespace-nowrap"><KeyRound className="h-4 w-4" /> Reset password</QuietButton>
                 <QuietButton onClick={() => setRevoke(p)} data-testid={`revoke-btn-${p.email}`} className="text-red-800">Revoke</QuietButton>
               </>)}
@@ -129,7 +131,7 @@ export default function People() {
       <Dialog open={!!temp} onOpenChange={(o) => !o && setTemp(null)}>
         <DialogContent className="max-w-md border-0 bg-paper p-7" data-testid="temp-password-dialog">
           <DialogTitle className="display text-2xl">Temporary password for {temp?.name}</DialogTitle>
-          <div className="mt-3 select-all rounded-2xl border border-sand bg-white/70 px-4 py-3 font-mono text-lg text-ink" data-testid="temp-password-value">{temp?.password}</div>
+          <div className="mt-3 select-all rounded-2xl glass px-4 py-3 font-mono text-lg text-ink" data-testid="temp-password-value">{temp?.password}</div>
           <p className="mt-2 text-xs text-ink/55">Shown only once — share it in person. They can change it under Change password after signing in.</p>
           <PrimaryButton onClick={() => setTemp(null)} className="mt-4 w-full" data-testid="temp-password-done-btn">Done</PrimaryButton>
         </DialogContent>

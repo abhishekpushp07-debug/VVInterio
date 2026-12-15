@@ -31,7 +31,7 @@ export function LayoutDetail() {
   const [assign, setAssign] = useState(null);
   const load = useCallback((rev) => api.get(`/layouts/${key}`, { params: { rev } }).then((r) => setL(r.data)), [key]);
   useEffect(() => { load(); }, [load]);
-  if (!l) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!l) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const r = l.revision;
   const base = `/layouts/${key}/revisions/${r.rev}`;
   const room = r.rooms.find((x) => x.id === sel);
@@ -71,7 +71,7 @@ export function LayoutDetail() {
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3" data-testid="walls-section"><h2 className="display text-3xl">Shared walls</h2>
-          {r.walls.map((w) => <div key={w.id} className="rounded-2xl border border-sand bg-white/70 p-3 text-sm" data-testid={`wall-${w.id}`}><b>{w.id}</b> {w.label} · rooms {w.rooms.join(" + ")}
+          {r.walls.map((w) => <div key={w.id} className="rounded-2xl glass p-3 text-sm" data-testid={`wall-${w.id}`}><b>{w.id}</b> {w.label} · rooms {w.rooms.join(" + ")}
             {w.variances.map((v, i) => <div key={i} className="text-xs text-brass" data-testid={`variance-${w.id}-${i}`}>{v.mm > 0 ? "+" : ""}{v.mm} mm {v.note} — {v.author}</div>)}
             <div className="mt-2 flex gap-2"><input type="number" className={`${inp} w-28`} placeholder="± mm" value={f[`v-${w.id}`] ?? ""} onChange={(e) => setF({ ...f, [`v-${w.id}`]: e.target.value })} data-testid={`variance-input-${w.id}`} aria-label="Variance in mm" />
               <QuietButton onClick={() => run(() => api.post(`${base}/walls/${w.id}/variances`, { mm: Number(f[`v-${w.id}`]), note: "site difference" }), "Variance recorded").then(() => { setF({ ...f, [`v-${w.id}`]: "" }); load(r.rev); })} data-testid={`variance-add-${w.id}`}>Record variance</QuietButton></div></div>)}
@@ -79,7 +79,7 @@ export function LayoutDetail() {
             <QuietButton onClick={() => run(() => api.post(`${base}/walls`, { label: "Shared wall", rooms: (f.wallRooms || "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean) }), "Wall added").then(() => load(r.rev))} data-testid="wall-add-btn">Add shared wall</QuietButton></div>
         </section>
         <section className="space-y-3" data-testid="measurements-section"><h2 className="display text-3xl">Measurements</h2>
-          {r.measurements.map((m) => <div key={m.id} className="flex flex-wrap items-center gap-2 rounded-2xl border border-sand bg-white/70 p-3 text-sm" data-testid={`measure-${m.id}`}>
+          {r.measurements.map((m) => <div key={m.id} className="flex flex-wrap items-center gap-2 rounded-2xl glass p-3 text-sm" data-testid={`measure-${m.id}`}>
             <b>{m.target}</b> {m.label} {m.value} {m.unit} <Chip tone={m.status === "Measured" ? "forest" : "brass"} data-testid={`measure-status-${m.id}`}>{m.status}</Chip><span className="text-xs text-ink/50">{m.author}{m.confirmed_by ? ` · confirmed by ${m.confirmed_by}` : ""}</span>
             {m.status !== "Measured" && <QuietButton onClick={() => run(() => api.post(`${base}/measurements/${m.id}/confirm`), "Confirmed as measured").then(() => load(r.rev))} data-testid={`confirm-measure-${m.id}`}>Confirm as measured</QuietButton>}</div>)}
           <div className="flex flex-wrap gap-2"><input className={`${inp} w-24`} placeholder="Room/wall" value={f.mt ?? ""} onChange={(e) => setF({ ...f, mt: e.target.value })} data-testid="measure-target-input" aria-label="Measured room or wall" />

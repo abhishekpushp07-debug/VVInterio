@@ -37,8 +37,8 @@ const Card = ({ it, i }) => (
       <Photo id={it.hero_asset} alt={it.title} ratio="aspect-[4/5]" eager={i < 12} focal={it.images?.[0]?.focal}
         imgClass="transition-transform duration-700 group-hover:scale-[1.03]" />
       <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
-        <Chip tone="line" className="backdrop-blur-md">{it.status === "unreviewed" ? "Unreviewed" : it.status}</Chip>
-        {it.image_count > 1 && <Chip tone="line" className="backdrop-blur-md">{it.image_count} views</Chip>}
+        <Chip tone="line" className="bg-white">{it.status === "unreviewed" ? "Unreviewed" : it.status}</Chip>
+        {it.image_count > 1 && <Chip tone="line" className="bg-white">{it.image_count} views</Chip>}
       </div>
     </div>
     <div className="px-1 pt-4">

@@ -14,7 +14,7 @@ function PublicFilm({ pid, onClose }) {
   const { t } = useSite();
   const [m, setM] = useState(null);
   useEffect(() => { pget(`/public/looks/${pid}/film`).then(setM).catch(() => setM(false)); }, [pid]);
-  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2A37]/40 p-3 backdrop-blur-sm" role="dialog" aria-modal="true" data-testid="public-film-dialog">
+  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(246,241,232,.62)] p-3" role="dialog" aria-modal="true" data-testid="public-film-dialog">
     <div className="w-full max-w-5xl rounded-[26px] bg-[#FCFBF8] p-3 sm:p-5">
       <div className="mb-3 flex items-center justify-between"><p className="font-serif text-2xl text-[#6B1F2A]">{m ? `${m.style} · ${m.level}` : t("loading")}</p>
         <button type="button" onClick={onClose} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white" aria-label={t("close")} data-testid="public-film-close"><X className="h-5 w-5" /></button></div>
@@ -52,7 +52,7 @@ export function LookCard({ l, onFilm }) {
   return <article className="glass overflow-hidden rounded-2xl" data-testid={`look-${l.style_id}`}>
     <button type="button" onClick={() => gallery(l)} className="group block w-full cursor-zoom-in overflow-hidden" aria-label={`Open the ${l.name} look gallery`} data-testid={`look-gallery-${l.style_id}`}>
       <Img im={l.image} alt={l.name} sizes="(max-width: 640px) 100vw, 33vw" className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-[1.03]" /></button>
-    <div className="space-y-2 p-4">{l.label && <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]" data-testid={`look-number-${l.style_id}`}>{l.label}</div>}<h3 className="font-serif text-2xl text-[#6B1F2A]">{l.name}</h3>
+    <div className="space-y-2 p-4">{l.label && <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#86693C]" data-testid={`look-number-${l.style_id}`}>{l.label}</div>}<h3 className="font-serif text-2xl text-[#6B1F2A]">{l.name}</h3>
       <div className="flex gap-1.5" aria-label="Palette">{l.palette.slice(0, 5).map((c) => <span key={c} className="h-5 w-5 rounded-full border border-[#E6DED2]" style={{ background: c }} />)}</div>
       {l.price_from && <p className="text-sm font-semibold text-ink" data-testid={`look-price-${l.style_id}`}>{l.price_from}</p>}
       <button type="button" onClick={() => onFilm(l.package_id)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B08D57]/50 bg-white/80 px-4 text-sm font-semibold text-[#6B1F2A]" data-testid={`look-film-${l.style_id}`}><Play className="h-4 w-4" />{t("play_film")}</button></div>
@@ -72,8 +72,8 @@ export default function FlatPage() {
   useEffect(() => { setD(null); pget(`/public/flats/${society}/${tower}/${number}`).then(setD).catch((e) => setD({ error: e })); }, [society, tower, number]);
   if (!d) return <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6"><div className="h-12 w-2/3 animate-pulse rounded-full bg-white" /></div>;
   if (d.error) return <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6" data-testid="flat-page-not-found"><H1>{t("not_found_flat")}</H1>
-    {(d.error.body?.error?.fields || []).length > 0 && <p className="mt-4 flex flex-wrap items-center gap-2 text-sm">{t("nearest")}: {d.error.body.error.fields.map((n) => <Link key={n} to={`/homes/${society}/${tower}/${n.toLowerCase()}`} className="min-h-[40px] rounded-full bg-white px-4 py-2 font-semibold text-[#1C6E9E]">{n}</Link>)}</p>}
-    <Link to="/homes" className="mt-6 inline-flex font-semibold text-[#1C6E9E]">{t("find_flat")}</Link></div>;
+    {(d.error.body?.error?.fields || []).length > 0 && <p className="mt-4 flex flex-wrap items-center gap-2 text-sm">{t("nearest")}: {d.error.body.error.fields.map((n) => <Link key={n} to={`/homes/${society}/${tower}/${n.toLowerCase()}`} className="min-h-[40px] rounded-full bg-white px-4 py-2 font-semibold text-[#17628D]">{n}</Link>)}</p>}
+    <Link to="/homes" className="mt-6 inline-flex font-semibold text-[#17628D]">{t("find_flat")}</Link></div>;
   return <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6" data-testid="flat-page">
     <Eyebrow><Link to={`/homes/${d.society.slug}`} className="hover:underline">{d.society.name}</Link> · {d.tower} · {t("flat")} {d.number}</Eyebrow>
     <div className="mt-3 flex flex-wrap items-end justify-between gap-4"><H1 testid="flat-type">{d.flat_type}</H1>

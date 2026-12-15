@@ -5,6 +5,19 @@ import { api, errMsg } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { PageHead, PrimaryButton, QuietButton } from "../components/glass";
 import { Denied, Label, inputCls } from "./People";
+import { Toggle } from "../components/kit";
+
+function MeetingPrices() {
+  const [on, setOn] = useState(null);
+  useEffect(() => { api.get("/settings/meeting-prices").then((r) => setOn(r.data.allowed)).catch(() => {}); }, []);
+  const set = async (v) => { try { const r = await api.patch("/settings/meeting-prices", { allowed: v }); setOn(r.data.allowed); toast.success(r.data.message); } catch (e) { toast.error(errMsg(e)); } };
+  if (on === null) return null;
+  return <section className="glass flex flex-wrap items-center gap-4 rounded-[22px] p-5" data-testid="meeting-prices-setting">
+    <Toggle checked={on} onChange={set} label="Allow prices in meetings" testid="meeting-prices-toggle" />
+    <div className="min-w-0 flex-1"><div className="font-semibold">Allow prices in meetings</div>
+      <p className="text-sm text-ink/60">Off: no price, range or price explanation anywhere in a meeting or on the TV. On: the Owner and Sales Managers get the “Show prices” switch, off at the start of every meeting. Prices always stay on each family’s private Pricing page; new Selection PDFs never carry prices.</p></div>
+  </section>;
+}
 
 const ISSUER = [["legal_name", "Legal name"], ["gstin", "GSTIN"], ["address", "Registered address"], ["email", "Billing email"], ["phone", "Phone"]];
 
@@ -25,7 +38,7 @@ export default function Studio() {
   const clock = useIstClock();
   useEffect(() => { api.get("/studio").then((r) => { setS(r.data); setF((cur) => cur || r.data); }).catch((e) => setError(errMsg(e))); }, []);
   if (user.role !== "Owner") return <><PageHead eyebrow="Owner" title="Studio profile" /><Denied message="Only the owner can edit the studio profile" testid="studio-denied" /></>;
-  if (!f) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!f) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const addBranch = () => { if (branch.trim()) { setF({ ...f, branches: [...f.branches, branch.trim()] }); setBranch(""); } };
   const save = async (e) => {
     e.preventDefault();
@@ -45,6 +58,7 @@ export default function Studio() {
         </div>
       </PageHead>
       <div className="space-y-10">
+        <MeetingPrices />
         <section>
           <Label htmlFor="studio-name">Studio name</Label>
           <input id="studio-name" className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} data-testid="studio-name-input" />

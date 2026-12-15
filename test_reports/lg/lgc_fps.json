@@ -1,0 +1,76 @@
+{
+ "no-preference": {
+  "families tabs": {
+   "fps": 47,
+   "worst_frame_ms": 66.6
+  },
+  "library theme tabs": {
+   "fps": 56.9,
+   "worst_frame_ms": 50
+  },
+  "masters tabs": {
+   "fps": 59.8,
+   "worst_frame_ms": 33.3
+  },
+  "visits tabs": {
+   "error": "Page.evaluate: TypeError: Cannot read properties of null (reading 'dispatchEvent')\n    at eval (eval"
+  },
+  "new family dialog": {
+   "fps": 24.2,
+   "worst_frame_ms": 132.9
+  },
+  "design-kit toggle": {
+   "fps": 27,
+   "worst_frame_ms": 63
+  },
+  "design-kit tabs": {
+   "fps": 28.5,
+   "worst_frame_ms": 83.3
+  },
+  "design-kit dialog": {
+   "fps": 5.7,
+   "worst_frame_ms": 471
+  }
+ },
+ "reduce": {
+  "families tabs": {
+   "fps": 52.7,
+   "worst_frame_ms": 83.3,
+   "running_animations": 0
+  },
+  "library theme tabs": {
+   "fps": 59.6,
+   "worst_frame_ms": 33.4,
+   "running_animations": 0
+  },
+  "masters tabs": {
+   "fps": 59.8,
+   "worst_frame_ms": 33.3,
+   "running_animations": 0
+  },
+  "visits tabs": {
+   "error": "Page.evaluate: TypeError: Cannot read properties of null (reading 'dispatchEvent')\n    at eval (eval",
+   "running_animations": 0
+  },
+  "new family dialog": {
+   "fps": 34.2,
+   "worst_frame_ms": 144.8,
+   "running_animations": 0
+  },
+  "design-kit toggle": {
+   "fps": 57,
+   "worst_frame_ms": 49.9,
+   "running_animations": 0
+  },
+  "design-kit tabs": {
+   "fps": 55.6,
+   "worst_frame_ms": 50,
+   "running_animations": 0
+  },
+  "design-kit dialog": {
+   "fps": 14.1,
+   "worst_frame_ms": 551.1,
+   "running_animations": 0
+  }
+ }
+}

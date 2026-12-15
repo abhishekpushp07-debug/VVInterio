@@ -1,0 +1,35 @@
+{
+  "summary": "First ENG0 (Fit & Render proof) test. Backend: 18/18 pytest pass (tests/test_eng0_proof.py). GET /api/eng0/sheet (Owner) returns flat OWNER-3BHK, totals slots 130, cells 13/13 with 10, DB filled 38 (29.2%), AI made 88 / passed 22, ₹764.47 spent, 0 walkway breaks, switch_on false. All 130 sketch + 130 grey-box PNGs return 200 image/png; depth grey-box OK; unknown slot 404; proof pics /api/eng0/pic/{id}.jpg return JPEG; DB fill images load. .docx drop -> 415; POST /api/eng0/run -> 423 (switch off); Consultant/Designer/Publisher/Estimator/Front desk get 403 on sheet, sketch and run; anonymous gets 401. Public /api/public/designs/minimal-06 returns 200 with no eng0 refs; the public /designs/minimal-06 page makes no eng0 requests; no other backend module reads the eng0 collections. The eng0 ai_calls count stayed at 224, so the tests made no paid calls. Frontend (/studio/eng0): Owner sheet loads in ~1.7s with correct totals tiles, a by-model breakdown, the switch pill showing OFF and no Run button. All 13 cells show 10 slots each. After scrolling, all 297 images loaded with none broken (130 sketches, 129 proof pics, 38 DB fills). 'Show all 6 pictures' toggle on eng0-more-own-living-sofa-3 expands 1->6 and collapses back to 1. Try in ChatGPT lists 10 prompts; Copy prompt copies the text to the clipboard and shows a 'Prompt copied' toast; the slot Copy prompt also works. The slot dialog shows the sketch (946px) and grey-box (1024px) plus card tags. Designer sees 'Only the owner can open this page.' The page is light mode and has no horizontal overflow at 390px mobile width.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/eng0/sheet, /sketch, /greybox", "issue": "eng0.flat() does an upsert write to db.eng0_plan plus 2 finds on EVERY call. Every sketch request goes through cells() -> flat(), so one page load causes ~130+ DB writes on read paths. Cache the layout lookup and drop the upsert from the read path."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "ENG0 slot dialog card tags", "issues": ["Tags list every card field, including ones that don't apply: a sofa picture shows 'bed type: floating bed 36%' and 'kitchen shape: none 97%', plus raw 'quality: 1279.6' and 'dated: 0'. Consider filtering tags to the cell's category."]},
+      {"screen": "ENG0 totals", "issues": ["'Paid calls 224' next to 'AI made 88' can confuse, because it counts prompt-writer and judge calls too. Consider labelling it 'Paid calls (gen + judge + prompts)'."]},
+      {"screen": "Navigation", "issues": ["There is no sidebar link to /studio/eng0, so the page can only be reached by URL. Fine if this is intended."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_eng0_proof.py", "/app/test_reports/pytest/eng0_results.xml"],
+  "action_items": [
+    "Optional: drop the eng0_plan upsert from the read path in eng0.flat() / cache the layout lookup",
+    "Optional: filter dialog card tags to the fields that matter for the category",
+    "Optional review of DB fill quality: Living Sofa #5 'Modern' is filled with a vintage black-and-white Unsplash photo (model 91%, visible 70%)"
+  ],
+  "critical_code_review_comments": [
+    "eng0.flat() writes on every GET (see backend minor).",
+    "With the switch off, a valid image drop still stores the picture and runs local_card in a subprocess (up to 300s timeout). run_judge then returns 'pending' without a paid call, so drops make no paid calls while the switch is off. This was checked by reading the code; no valid image was uploaded.",
+    "Isolation confirmed by grep: eng0_pictures, eng0_cards and eng0_runs are only referenced in eng0.py and curation_env/eng0_cards.py."
+  ],
+  "updated_files": ["/app/backend/tests/test_eng0_proof.py"],
+  "success_rate": {"backend": "100% (18/18)", "frontend": "100% of requested flows"},
+  "seed_data_creation": "None. No records created; the .docx drop was rejected before storage.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "ENG0 page route is /studio/eng0 (Owner only). Run with: REACT_APP_BACKEND_URL=... pytest tests/test_eng0_proof.py. Totals assertions are pinned to ai_made 88 / passed 22 / ₹700-830; update them if new runs happen. Never enable the eng0_proof switch or upload valid images. Present pages were not opened in the UI; their isolation from ENG0 was checked by code grep only."
+}

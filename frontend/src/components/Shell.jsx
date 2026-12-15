@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, KeyRound, LogOut, Menu, Lock, Search } from "lucide-react";
+import { useArea } from "../lib/lg";
+import { areaFor } from "./nav/area";
 import { useAuth } from "../lib/auth";
 import { Sheet, SheetContent, SheetTitle } from "./ui/sheet";
 import { cn } from "../lib/utils";
@@ -63,7 +65,7 @@ function NavBody({ onNavigate }) {
     <div className="flex h-full flex-col">
       <div className="px-7 pb-4 pt-8">
         <div className="font-serif text-[28px] font-medium leading-none tracking-tight text-ink">VV Interio</div>
-        <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300" data-testid="sidebar-studio-name">{studio?.name}</div>
+        <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass" data-testid="sidebar-studio-name">{studio?.name}</div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-4 pb-6" data-testid="sidebar-nav">
         {visibleGroups(user?.role).map((g) => <Group key={g.id} g={g} onNavigate={onNavigate} owner={owner} loc={loc} open={open} toggle={toggle} />)}
@@ -108,6 +110,7 @@ const SearchBtn = ({ onClick, compact }) => (
 
 export default function Shell() {
   usePearlDrift();
+  useArea(areaFor(useLocation().pathname));
   const [open, setOpen] = useState(false);
   const [find, setFind] = useState(false);
   useEffect(() => {

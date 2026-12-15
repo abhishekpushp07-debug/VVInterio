@@ -1,0 +1,47 @@
+{
+  "summary": "PRES1 (Start meeting · Welcome · Your flat) tested end to end. Backend: new tests/test_pres1.py has 23 tests. 22 pass and 1 fails (a minor validation gap). The FIT1/ENG0 regression (test_fit1.py, test_fit1_retest.py, test_eng0_proof.py) passes 55/55. UI was checked at 1920, 1024 and 390, plus the TV. All of these work. (1) Guest meeting in 2 taps: Office is saved, the title is 'Welcome' with no family name, and every chapter opens with no page errors. InDesign shows World of Aesthetics/Show all plus the staff hint. Customise, Mood boards and Review show chapter-*-no-flat with link-flat. (2) Known meeting: search 'P-10' lists the families (phone masked) and P-101/P-102. Project → Tower → Flat works. Picking P-102 opens the Rao meeting. (3) Link flat later: the name, place (Office) and budget typed before linking are kept, and linking the same flat twice does not duplicate it. (4) Welcome film plays on the tablet. The paired TV shows the same film and title and opens welcome-film-iframe. On Your flat the TV follows the chosen level (Luxe) and shows the plans. (5) Films: 'Plays for N flats' updates at once when a link is added (project), its level changed or it is removed. Wrong kind/level gives 400, a duplicate gives 409, and a Consultant gets 403. (6) Most specific link wins: P-101 and P-102 show Minimal/Modern/Luxe; Green Meadows C-1102 shows Minimal + Modern = its single-flat film 6904be7b3dcf; a flat with a single link shows no tabs (level shown as 'General'); a flat with no links has no home-films element. (7) Edits saved to this family only: name, phone, place, BHK, carpet, room L/W, scope (Later) and kept items all survive a reload. The Master hash for units, layouts and layout_revs is the same before and after the meeting edits. (8) Offline: an edit shows 'Not saved — tap to retry' and keeps the typed value 1333. Back online it saves automatically and survives a reload. (9) Plans: plan-manager on OWNER-3BHK shows the Owner's 2D plan. A 3D view uploaded on the flat type shows for the family. A family override wins for that family only. P-102 shows 'Mirror of Owner 3BHK (plan Dec 14)' with scaleX(-1). A flat with no plans and a guest meeting show no home-plans. .docx, >25 MB, fake PNG and a PDF sent as a 3D view all give 400 'Upload a JPG, PNG, WebP or PDF up to 25 MB' (toast shown in the UI). (10) Signed out, /api/plans/{id}/pdf and /api/media/{asset}/large give 401. The TV payload on Your flat has films and plans but no mobile, phone, budget, notes or prices. (11) On 390 the header collapses on scroll (data-compact=true, height 176→68), More/Less toggles it, and there is no horizontal overflow. FIT1 InDesign still defaults to 'Fits my rooms' for 64591245f038. Paid AI: ai_calls = 1222 (unchanged).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/plans (family_id + unit_id)", "issue": "There is no check that unit_id is one of the family's flats. Uploading for family 5e1f9f58459d (on P-102) with unit P-101 returns 200 and stores an orphan family-scope plan. It should return 400/404 'This flat is not on the family', like PATCH /families/{fid}/flats/{unit_id}. Test: test_pres1.py::TestPlans::test_family_plan_rejects_flat_not_on_family (failing)."},
+      {"endpoint": "plays_for (GET /api/films/{id}/links, /api/films)", "issue": "test_only units are counted. For film c86b67b77343 'Plays for 128 flats' is 126 test-only units + 2 real ones. Start meeting's flat_rows hides test_only units, so the two counts disagree. Consider adding test_only != true to the count. Note: it was 127 at demo time and is now 128 because another test unit was added."},
+      {"endpoint": "POST /api/meetings/start (unit_id of a flat with several families)", "issue": "When a flat has several families, the most recently updated one is picked without asking (P-101 has the FIT1 Owner family and a tscheck family). The finder row also shows just one family. A stray edit on another family on the same flat changes which family the meeting opens for."},
+      {"endpoint": "DELETE /api/plans/{pid}, POST /api/plans (layout scope)", "issue": "Any front-role user (Consultant, Front desk) can replace or delete the flat-type 2D plan that applies to every flat of the type. Consider limiting layout-scope plans to Owner/Designer (like film links)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Start meeting for a known family", "issue": "It resumes the family's open session at its last chapter (Rao opened on 'Flat P-102', not Welcome). This may be intended (resume), but JRN-508 reads as starting a meeting. Decide whether 'Start meeting' should land on Welcome.", "affected_selectors": ["start-meeting-go"]},
+      {"flow": "Guest meeting → InDesign", "issue": "An error toast 'Add the family's flat first' fires on top of the inline message, and InDesign has no link-flat button (Customise, Mood boards and Review do).", "affected_selectors": ["indesign-mode"]},
+      {"flow": "Your flat → family plan override", "issue": "A family's own 2D/3D upload cannot be removed from Your flat (no delete control), so a wrong override cannot be undone in the meeting.", "affected_selectors": ["family-plan-upload"]}
+    ],
+    "design_issues": [
+      {"screen": "Your flat – mirrored plan (P-102)", "issues": ["scaleX(-1) also mirrors the room names and dimensions, so they read backwards. Consider a caption or overlay, or accept this as a known limit."]},
+      {"screen": "Start meeting / Films links", "issues": ["Project/Tower/Flat type pickers are native <select> elements (finder-project, finder-tower, film-link-project/target, film-link-level), not the LG kit's glass dropdowns.", "In known mode the Home/Office choice is hidden, so a flat without a family always starts as a Home guest meeting."]},
+      {"screen": "Films page", "issues": ["The 'TEST 10A studio film' card has a broken thumbnail (old test data)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pres1.py", "/app/test_reports/pytest/pres1_results.xml", "/app/test_reports/pytest/pres1_regress.xml"],
+  "action_items": [
+    "POST /api/plans: when family_id is given, check that unit_id is one of the family's flats (400/404)",
+    "Decide whether plays_for should leave out test_only units (it currently counts 126 test units for the demo films)",
+    "Optional: limit layout-scope plan upload/delete to Owner/Designer; add a remove control for family plan overrides; no error toast on the guest InDesign; let staff choose the family when a flat has several; decide Welcome vs resume on Start meeting"
+  ],
+  "critical_code_review_comments": [
+    "meetings.upload_plan: the family scope never checks that unit_id is in f['flats'] (see the failing test)",
+    "meetings.plays_for → db.units.count_documents(q) has no test_only filter, but flat_rows has one, so the numbers do not match",
+    "meetings.start / flat_rows: several families on one flat → silent pick by updated_at",
+    "meetings.del_plan / upload_plan use Depends(front) for layout-scope (all flats) plans",
+    "Every guest 'Start meeting' adds a new 'Guest meeting' family with no cleanup or merge. Guest families will pile up in the Families list over time",
+    "YourFlat.jsx: label={i === 0 ? 'They keep' : 'They keep'} has the same text in both branches (harmless)"
+  ],
+  "updated_files": ["/app/backend/tests/test_pres1.py"],
+  "success_rate": {"backend": "96% (22/23 PRES1 tests) + regression 55/55", "frontend": "100% of the PRES1 flows tested"},
+  "test_credentials": "consultant@vvinterio.test and owner@vvinterio.test / VVstudio#2026 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "None left behind. TEST guest families created by pytest and the UI (incl. e4b18e391c80 'TEST_Guest UI family' on Palm Grove C-1102) were ended and archived. Temporary film links (471a9ae7df4c, 602c6b17e07d, pytest ones) were removed; film_links is back to 6. TEST plan files were deleted; only owner_plan_3bhk.jpg is live. Owner session 08ee07b37075 was restored to chapter flat with focus minimal and its TV session ended. Rao session 866437014b72 was restored to welcome (it now has focus {minimal, not playing}).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: export $(grep REACT_APP_BACKEND_URL /app/frontend/.env); cd /app/backend && pytest tests/test_pres1.py -n 0. The test cleans up after itself (archives the families it creates, deletes the plans and links it adds). The Green Meadows C-1102 (5c8e99951de3) and A-102 (8c9b45b32bb3) units are test_only, so they do not appear in the Start meeting finder. Use Palm Grove C-1102 28ca4e43409d as the plain 'no films/no plans' flat. TV code input: fill tv-code-input-0 and type the 6 digits. Mouse wheel does not trigger the scroll listener headless; use window.scrollTo. layout_revs hash changes when test_fit1 resize runs (updated_at on GM-2A rev). That is not caused by the meeting edits, so take the master_hash baseline after the regression run.",
+  "rca of the issue": "Orphan family plan: upload_plan checks the family exists (FAM.get_family) and that unit_id is given, but never checks that unit_id is in family.flats. Fix: if not any(x['unit_id']==unit_id for x in f['flats']): raise AppError(404,'This flat is not on the family')."
+}

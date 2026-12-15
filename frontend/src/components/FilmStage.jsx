@@ -15,7 +15,7 @@ function Panel({ s, full, pref }) {
     <BrandLogo className="h-[13cqw] w-auto" testid="film-end-logo" /><span className="h-px w-[5cqw] bg-[#B08D57]" /><p className="font-sans text-[max(10px,1.7cqw)] text-[#6E6058]" data-testid="film-end-sub">{s.sub}</p></div>;
   return <div ref={pref} style={{ willChange: "opacity" }} className={`absolute right-0 top-0 flex h-full flex-col justify-center gap-[0.8cqw] ${full ? "w-full items-center px-[8cqw] text-center" : "w-[30%] pr-[3cqw]"}`}>
     <span className="h-[2px] w-[4cqw] bg-[#B08D57]" />
-    {s.eyebrow && <p className="font-sans text-[max(9px,1.15cqw)] font-semibold uppercase tracking-[0.18em] text-[#B08D57]">{s.eyebrow}</p>}
+    {s.eyebrow && <p className="font-sans text-[max(9px,1.15cqw)] font-semibold uppercase tracking-[0.18em] text-[#86693C]">{s.eyebrow}</p>}
     <h3 className="font-serif text-[4.6cqw] leading-[1.02] text-[#6B1F2A]" data-testid={`film-title-${s.kind}`}>{s.title}</h3>
     {s.kind === "room" && s.caption?.includes("·") && <p className="font-sans text-[max(11px,2cqw)] font-semibold text-ink" data-testid="film-room-size">{s.caption.split("·")[1].trim()}</p>}
     {s.kind === "palette" && <div className="mt-[1cqw] grid w-fit grid-cols-3 gap-[1.2cqw]" data-testid="film-palette">{s.colors.map((c) => <span key={c} className="h-[5.2cqw] w-[5.2cqw] rounded-full border-[3px] border-[#E6DED2]" style={{ background: c }} />)}</div>}

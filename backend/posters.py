@@ -92,7 +92,7 @@ async def candidates(b, live):
         a = assets.get(i["asset_id"])
         if a and i.get("kind") in out:
             out[i["kind"]].append({"ref": f"asset:{a['id']}", "asset_id": a["id"], "w": a["width"], "h": a["height"], "caption": i.get("caption") or "", "fx": None, "fy": None,
-                                   "credit": "Concept imagery: VV Interio (AI)", "source": "vv"})
+                                   "credit": i.get("credit") or "Concept imagery: VV Interio (AI)", "source": i.get("source") or "vv"})
     q = {"status": {"$in": ["Approved", "Pre-approved"]}, "style": {"$in": STYLE_FAMILY.get(b["name"], [])}, "test_only": {"$ne": True}, "reported": {"$ne": True}}
     if b.get("poster_pool") is not None:  # ID2: style-matched pool precomputed in the studio workspace (designs_assign.py pools)
         q = {"id": {"$in": b["poster_pool"]}, "status": {"$in": ["Approved", "Pre-approved"]}, "reported": {"$ne": True}}
@@ -104,7 +104,7 @@ async def candidates(b, live):
         q = {"id": {"$in": ids}, "status": {"$in": ["Approved", "Pre-approved"]}, "reported": {"$ne": True}}
     if not live:
         q["asset_id"] = {"$exists": True}
-    if b.get("type") != "design":
+    if b.get("type") not in ("design", "library"):  # MB23 library boards have a room focus (Pooja, Bath, Balcony… included)
         q["room_class"] = {"$nin": ["bath", "utility", "ceiling", "balcony", "pooja"]}
     import pictures_quality as Q
     hexes = [r["hex"] for r in _list(b.get("roles")) if isinstance(r, dict) and r.get("hex")]
@@ -134,8 +134,9 @@ async def assign(b, p, live=False):
     cands = await candidates(b, live)
     by_ref = {c["ref"]: c for k in cands.values() for c in k}
     used, got, missing = set(), {}, []
-    tol = 0.8 if b.get("type") == "design" else 1.0
-    for s in sorted(slots, key=lambda s: -(s["w"] * s["h"])):
+    tol = 0.8 if b.get("type") in ("design", "library") else 1.0
+    lib = b.get("type") == "library"  # MB23: the chosen hero is placed first so no larger slot takes the same picture
+    for s in sorted(slots, key=lambda s: (not (lib and s["id"] in p["slots"]), -(s["w"] * s["h"]))):
         pick = None
         o = p["slots"].get(s["id"])
         if o:
@@ -144,7 +145,7 @@ async def assign(b, p, live=False):
                 pick = c
         if not pick:
             pool = cands[KIND_OF[s["kind"]]] + {"flatlay": cands["room"], "tile": cands["flatlay"]}.get(s["kind"], [])
-            if s["id"] == "hero" and b.get("type") != "design":
+            if s["id"] == "hero" and b.get("type") not in ("design", "library"):  # MB23: hero comes from the board's own QA'd pool
                 pool = [c for c in pool if c["source"] in ("vv", "vv_upload")]  # the hero is always our own imagery
             pick = next((c for c in pool if c["ref"] not in used and fits(c, s, tol)), None)
             if not pick and s["id"] == "hero":  # our own hero may be upscaled ≤25 % rather than leave the poster unrendered (same rule as design posters)
@@ -181,7 +182,7 @@ def content_hash(p, got):
 
 
 async def editorial_board(code):
-    b = await db.boards.find_one({"code": code, "type": {"$in": ["editorial", "design"]}}, {"_id": 0})
+    b = await db.boards.find_one({"code": code, "type": {"$in": ["editorial", "design", "library"]}}, {"_id": 0})
     if not b:
         raise AppError(404, "No such board")
     return b
@@ -229,13 +230,13 @@ async def summary(b):
 
 @router.get("/boards", summary="Editorial boards with poster status, latest render and Needs images")
 async def boards(user=Depends(studio)):
-    return {"boards": [await summary(b) async for b in db.boards.find({"type": {"$in": ["editorial", "design"]}}, {"_id": 0}).sort("code", 1)], "renderer": renderer_available()}
+    return {"boards": [await summary(b) async for b in db.boards.find({"type": {"$in": ["editorial", "design", "library"]}}, {"_id": 0}).sort("code", 1)], "renderer": renderer_available()}
 
 
 @router.get("/needs-images", summary="Boards whose current template has slots with no suitable picture (REQ-669)")
 async def needs_images(user=Depends(studio)):
     out = []
-    async for b in db.boards.find({"type": {"$in": ["editorial", "design"]}}, {"_id": 0}).sort("code", 1):
+    async for b in db.boards.find({"type": {"$in": ["editorial", "design", "library"]}}, {"_id": 0}).sort("code", 1):
         _, _, missing = await assign(b, poster_of(b))
         if missing:
             out.append({"code": b["code"], "name": b["name"], "template": poster_of(b)["template"], "missing": missing})
@@ -327,7 +328,7 @@ async def update(code: str, body: PosterIn, user=Depends(studio)):
         if any(k not in ids or not isinstance(v, str) or not v.startswith(("asset:", "picture:")) for k, v in ch["slots"].items()):
             raise AppError(400, "Slots map slot ids to asset:<id> or picture:<id>")
     new = {**p, **ch, "version": p["version"] + 1, "updated_at": now_iso(), "updated_by": user["name"]}
-    await db.boards.update_one({"code": code, "type": {"$in": ["editorial", "design"]}}, {"$set": {"poster": {k: new[k] for k in ("template", "title", "subtitle", "palette", "mood_words", "slots", "version", "updated_at", "updated_by", "room_focus")}}})
+    await db.boards.update_one({"code": code, "type": {"$in": ["editorial", "design", "library"]}}, {"$set": {"poster": {k: new[k] for k in ("template", "title", "subtitle", "palette", "mood_words", "slots", "version", "updated_at", "updated_by", "room_focus")}}})
     _, _, missing = await assign(b, new)
     job = None if missing or not renderer_available() else await enqueue(b, new, user["name"])
     return {"version": new["version"], "missing": missing, "job": job, "renderer": renderer_available()}

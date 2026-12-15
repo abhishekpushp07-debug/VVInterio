@@ -81,7 +81,7 @@ export default function Designs() {
         {chips.map((c) => <button key={c} type="button" onClick={() => setChip(chip === c ? "" : c)} data-testid={`designs-chip-${c.replace(/\s+/g, "-")}`}
           className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${chip === c ? "bg-brass text-white" : "bg-white/70 text-ink/75 hover:bg-white"}`}>{c}</button>)}
       </div>
-      {!data ? <div className="h-96 animate-pulse rounded-3xl bg-paper-2" /> : shown.length === 0 ? <p className="glass rounded-3xl p-8 text-ink/70" data-testid="designs-empty">Pictures coming</p> : room ? (
+      {!data ? <div className="h-96 lg-skeleton rounded-3xl" /> : shown.length === 0 ? <p className="glass rounded-3xl p-8 text-ink/70" data-testid="designs-empty">Pictures coming</p> : room ? (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4" data-testid="designs-room-grid">{shown.map((d) => <RoomCard key={d.code} d={d} onView={viewRoom} />)}</div>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" data-testid="designs-grid">{shown.map((d) => <DesignCard key={d.code} d={d} onView={view} />)}</div>

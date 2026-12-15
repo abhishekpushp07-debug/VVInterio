@@ -114,7 +114,8 @@ async def societies():
 @router.get("/societies/{sid}", summary="Society: blocks (flats and flat types per block), flat types (BHK, areas, flat counts), unmapped count")
 async def society_detail(sid: str):
     s = await society(sid)
-    lays = [x async for x in db.layouts.find({"site_id": sid, "variant_of": None}, {"_id": 0}).sort("code", 1)]
+    from mas1 import used_type_ids
+    lays = [{**x, "from_library": x.get("site_id") != sid} async for x in db.layouts.find({"id": {"$in": list(await used_type_ids(sid))}, "variant_of": None}, {"_id": 0}).sort("code", 1)]  # MAS1: master types this project's flats use
     by_id = {x["id"]: x for x in lays}
     agg = db.units.aggregate([{"$match": {"site_id": sid}}, {"$group": {"_id": {"t": "$tower_id", "l": "$layout_id"}, "n": {"$sum": 1}}}])
     counts = [x async for x in agg]
@@ -131,7 +132,7 @@ async def society_detail(sid: str):
         r = await db.layout_revs.find_one({"layout_id": x["id"], "rev": x["current_rev"]}, {"rooms.id": 1})
         fts.append({"id": x["id"], "key": x["key"], "code": x.get("code", x["key"]), "name": x["name"], "bhk": x["bhk"], "carpet_sqft": x.get("carpet_sqft"),
                     "super_sqft": x.get("super_sqft"), "current_rev": x["current_rev"], "rooms": len(r["rooms"]) if r else 0, "flat_count": sum(c["n"] for c in mine),
-                    "blocks": sorted({codes[c["_id"]["t"]] for c in mine if c["_id"]["t"] in codes})})
+                    "blocks": sorted({codes[c["_id"]["t"]] for c in mine if c["_id"]["t"] in codes}), "from_library": x["from_library"]})
     total = sum(c["n"] for c in counts)
     unmapped = sum(c["n"] for c in counts if not c["_id"]["l"])
     rules = [r async for r in db.mapping_rules.find({"site_id": sid}, {"_id": 0}).sort("at", -1).limit(20)]

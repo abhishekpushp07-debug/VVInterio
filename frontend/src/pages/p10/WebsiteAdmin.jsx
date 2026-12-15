@@ -5,7 +5,7 @@ import { api, errMsg } from "../../lib/api";
 import { PageHead } from "../../components/glass";
 import { useAuth } from "../../lib/auth";
 
-const inp = "w-full min-w-0 rounded-xl border border-sand bg-white/80 px-3 py-2 text-sm";
+const inp = "w-full min-w-0 rounded-xl glass px-3 py-2 text-sm";
 const Bi = ({ label, v, set, area, id }) => <div className="grid gap-2 sm:grid-cols-2">{["en", "hi"].map((l) => <label key={l} className="grid gap-1 text-xs font-semibold text-ink/60">{label} · {l === "en" ? "English" : "हिन्दी"}
   {area ? <textarea className={`${inp} h-24`} value={v?.[l] || ""} onChange={(e) => set({ ...v, [l]: e.target.value })} data-testid={`web-${id}-${l}`} />
     : <input className={inp} value={v?.[l] || ""} onChange={(e) => set({ ...v, [l]: e.target.value })} data-testid={`web-${id}-${l}`} />}</label>)}</div>;
@@ -42,7 +42,7 @@ export default function WebsiteAdmin() {
   return <div className="space-y-6" data-testid="website-admin">
     <PageHead eyebrow="Owner · public website" title="Website" testid="website-head">Edit what visitors see on the public site. Changes appear immediately.</PageHead>
     <section className="glass flex flex-wrap items-center gap-6 rounded-2xl p-4"><label className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={c.settings.public_prices} onChange={(e) => prices(e.target.checked)} className="h-5 w-5 accent-[#1C6E9E]" data-testid="web-public-prices" />Show public prices ("from ₹… · GST extra")</label>
-      <a href="/" target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#1C6E9E]" data-testid="web-open-site">Open public site</a></section>
+      <a href="/" target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#17628D]" data-testid="web-open-site">Open public site</a></section>
     <section className="glass space-y-1 rounded-2xl p-4" data-testid="web-projects"><h2 className="font-serif text-xl">Projects on the website</h2>{projects.map((p) => <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/60 py-1 text-sm"><span>{p.name} · {p.city}</span><ShowOnWebsite id={p.id} value={p.show_on_website} /></div>)}</section>
     <section className="glass space-y-3 rounded-2xl p-4"><Bi label="Headline" v={c.headline} set={up("headline")} id="headline" /><Bi label="Sub-headline" v={c.subheadline} set={up("subheadline")} area id="subheadline" /></section>
     <List title="Process steps" id="process" rows={c.process} set={up("process")} blank={() => ({ title: { en: "", hi: "" }, body: { en: "", hi: "" } })} render={(r, s, i) => <><Bi label={`Step ${i + 1} title`} v={r.title} set={(v) => s({ ...r, title: v })} id={`process-${i}-title`} /><Bi label="Text" v={r.body} set={(v) => s({ ...r, body: v })} id={`process-${i}-body`} /></>} />

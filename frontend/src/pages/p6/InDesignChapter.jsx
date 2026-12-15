@@ -11,6 +11,7 @@ import { media } from "../../lib/api";
 import { ProductImg, StaleBanner, useSelection } from "./common";
 import { useViewer } from "../../components/viewer/Viewer";
 import { Credit, PicImg, picSrc } from "../id1/common";
+import { FitView, MODES, PostersView, WoaView } from "./FitViews";
 
 const REACT_PIC = [{ value: "love", label: "Heart" }, { value: "maybe", label: "Maybe" }, { value: "no", label: "No" }];
 // ID3.04/09/12/21: rooms as chapters, Heart / Maybe / No per picture, picture_id mirrored on the TV, alt from the picture's own description
@@ -43,8 +44,8 @@ function DesignHero({ s, open, op, fid }) {
     {hearts > 0 && <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#9B2C4B]" data-testid={`style-pic-hearts-${s.style_id}`}><Heart className="h-3.5 w-3.5 fill-current" />{hearts}</span>}
     {s.label && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest" data-testid={`style-hero-number-${s.style_id}`}>{s.label}</span>}
     <div className="flex snap-x gap-1 overflow-x-auto bg-white/50 p-1" data-testid={`style-strip-${s.style_id}`}>{items.map((it, i) => (
-      <button key={i} type="button" onClick={() => view(items, i)} className="relative h-16 w-20 shrink-0 snap-start overflow-hidden rounded-lg" aria-label={it.caption} data-testid={`style-strip-${s.style_id}-${i}`}>
-        <PicImg p={s.strip[i].picture} size="thumb" alt={it.alt} className="h-full w-full" /><span className="absolute inset-x-0 bottom-0 bg-black/45 px-1 text-[10px] font-semibold text-white">{s.strip[i].label}</span></button>))}</div>
+      <button key={i} type="button" onClick={() => view(items, i)} className="relative flex h-16 w-20 shrink-0 snap-start flex-col overflow-hidden rounded-lg bg-white" aria-label={it.caption} data-testid={`style-strip-${s.style_id}-${i}`}>
+        <span className="block min-h-0 flex-1 overflow-hidden"><PicImg p={s.strip[i].picture} size="thumb" alt={it.alt} className="h-full w-full" /></span><span className="block truncate px-1 text-[10px] font-semibold leading-4 text-ink/75">{s.strip[i].label}</span></button>))}</div>
   </div>;
 }
 
@@ -95,7 +96,7 @@ function Tour({ s, showPrices, onRoom, focusRoom }) {
 function Compare({ fid, unitId, close }) {
   const [d, setD] = useState(null);
   useEffect(() => { api.get(`/families/${fid}/indesign/compare`, { params: { unit_id: unitId } }).then((r) => setD(r.data)); }, [fid, unitId]);
-  if (!d) return <div className="h-64 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-64 lg-skeleton rounded-3xl" />;
   return <div className="space-y-3" data-testid="compare-view"><div className="flex items-center justify-between"><div className="eyebrow">Compare · room by room</div><QuietButton onClick={close} data-testid="compare-close-btn">Close compare</QuietButton></div>
     <div className="overflow-x-auto"><div className="grid min-w-[640px] gap-3" style={{ gridTemplateColumns: `140px repeat(${d.styles.length}, minmax(0,1fr))` }}>
       <div />{d.styles.map((s) => <div key={s.style_id} className="font-serif text-xl text-ink">{s.label ? `${s.label} · ` : ""}{s.name}</div>)}
@@ -108,19 +109,44 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [film, setFilm] = useState(null);
   const closeFilm = () => { setFilm(null); onFilm && onFilm({ package_id: null, playing: false, pos: 0 }); };
   const [theme, setTheme] = useState("minimal");
-  const { data: d, op, stale, load } = useSelection(fid, unitId, `indesign?theme=${theme}`);
+  const { data: d, op, stale, load } = useSelection(fid, unitId, unitId ? `indesign?theme=${theme}${showPrices ? "&prices=true" : ""}` : null);
   const [open, setOpen] = useState(null);
   const [room, setRoom] = useState(null);
   const [cmp, setCmp] = useState(false);
   const [note, setNote] = useState("");
+  const [mode, setMode] = useState(null);  // FIT1 REQ-808: Fits my rooms (default) · World of Aesthetics · Show all
+  const [fit, setFit] = useState(null);
+  const [woa, setWoa] = useState(null);
+  const [fitOpt, setFitOpt] = useState(null);
+  const [woaPage, setWoaPage] = useState(0);
+  const [posters, setPosters] = useState(null);  // PRES2: Mood posters + hearts on posters / inspiration
+  const [hearts, setHearts] = useState(new Set());
+  const [pf, setPf] = useState({});
+  useEffect(() => { api.get(`/families/${fid}/posters`, { params: { unit_id: unitId } }).then((r) => { setPosters(r.data); setHearts(new Set(r.data.hearts)); }).catch(() => {}); }, [fid, unitId]);
+  useEffect(() => {
+    api.get(`/families/${fid}/fit`, { params: { theme, unit_id: unitId } }).then((r) => { setFit(r.data); setMode((m) => m || (r.data.has_sizes ? "fit" : "all")); }).catch(() => { setFit({ has_sizes: false }); setMode((m) => m || "all"); });
+    api.get(`/families/${fid}/inspiration`, { params: { theme } }).then((r) => setWoa(r.data)).catch(() => {});
+  }, [fid, unitId, theme]);
   const cur = open && d?.styles.find((s) => s.style_id === open);
-  useEffect(() => { onFocus({ theme, style_id: open, room_id: room }); }, [theme, open, room]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onFocus({ theme, style_id: open, room_id: room, fit_mode: mode, fit_option: mode === "fit" ? fitOpt : null, woa_page: woaPage, woa_room: pf.woa_room, woa_level: pf.woa_level, poster: mode === "posters" ? pf.poster : null, poster_level: pf.poster_level }); }, [theme, open, room, mode, fitOpt, woaPage, pf]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setNote(cur?.note || ""); }, [cur?.style_id, cur?.note]);
+  const onHeart = unitId ? (c, on) => { const k = `${c.kind}:${c.id}`; setHearts((h) => { const n = new Set(h); if (on) n.add(k); else n.delete(k); return n; });
+    op({ op: "insp_heart", value: JSON.stringify(c), note: on ? undefined : "off" }, { ok: on ? "Saved to the family's hearts" : "Heart removed" }); } : null;
+  const seeLook = (x) => { setMode("all"); setTheme(x.theme); setRoom(null); setOpen(x.style_id); };
   const doOp = async (body, o) => { if (body.op === "compare" && body.value === "on" && (d?.compare.length || 0) >= 4) { toast.error("Compare up to 4 designs"); return; } return op(body, o); };
-  if (!d) return <div className="grid gap-4 md:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-[26px] bg-paper-2" />)}</div>;
+  if (!d && fit?.message) return <div className="space-y-4" data-testid="chapter-indesign">
+    <Segmented value={["woa", "posters"].includes(mode) ? mode : "all"} onChange={setMode} testid="indesign-mode" options={MODES.filter((m) => m.value !== "fit")} />
+    <p className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</p>
+    {mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
+      : mode === "posters" ? <PostersView data={posters} theme={theme} onSee={() => {}} onFocus={(x) => setPf((p) => ({ ...p, ...x }))} /> : <p className="pearl rounded-2xl p-4 text-sm text-ink/75" data-testid="indesign-no-flat">{fit.message}</p>}</div>;
+  if (!d) return <div className="grid gap-4 md:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="aspect-[3/4] lg-skeleton rounded-[26px]" />)}</div>;
   return (
     <div className="space-y-5" data-testid="chapter-indesign">
       <StaleBanner stale={stale} reload={load} />
+      {mode && <div className="flex flex-wrap items-center gap-3">
+        <Segmented value={mode} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={MODES} />
+        {fit && !fit.has_sizes && fit.hint && <span className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</span>}
+      </div>}
       <div className="flex flex-wrap items-center gap-3">
         <Segmented value={theme} onChange={(t) => { setTheme(t); setOpen(null); setRoom(null); }} testid="indesign-tabs" options={d.categories.map((c) => ({ value: c.code, label: c.label }))} />
         <span className="text-sm text-ink/60">{d.flat_type.name}</span>
@@ -138,7 +164,11 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
             <PrimaryButton disabled={cur.chosen} onClick={() => op({ op: "choose", style_id: cur.style_id }, { undo: () => op({ op: "undo_choose" }) })} data-testid="tour-choose-btn"><Check className="h-4 w-4" />{cur.chosen ? "Chosen" : "Choose this style"}</PrimaryButton>
           </aside>
         </div>
-      ) : <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">{d.styles.map((s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />)}</div>}
+      ) : mode === "fit" && fit?.has_sizes ? <FitView fit={fit} styles={d.styles} onOption={setFitOpt}
+          renderCard={(s) => <StyleCard s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />
+        : mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
+        : mode === "posters" ? <PostersView data={posters} theme={theme} hearts={hearts} onHeart={onHeart} onSee={seeLook} onFocus={(x) => setPf((p) => ({ ...p, ...x }))} />
+        : <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">{d.styles.map((s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />)}</div>}
       <Dialog open={!!film} onOpenChange={(o) => !o && closeFilm()}>
         <DialogContent className="max-w-5xl bg-[#FBF7F0] p-4 sm:p-6" data-testid="film-dialog">
           <DialogTitle className="font-serif text-2xl text-ink">{film?.name} · film</DialogTitle>

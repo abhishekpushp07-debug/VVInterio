@@ -1,0 +1,37 @@
+{
+  "summary": "MAS1 retest of the fixes from iteration_50. All the HIGH fixes are verified. (1) Tower B regenerate preview (confirm=false only, never confirmed): remove:0, add:1, with conflicts for B-501/502/504 ('Added from the flat-type library — not removed') and B-503 ('Has a family selection — not removed'). The UI tower-diff shows the same. Removals now go through mas1.archive (code review). (2) Add flats with '911, 911' creates 1 flat and '912-914, 913' creates 3. The UI shows 4 afm-mirror boxes for '501-504, 503' with no duplicate-key warnings, and the button reads 'Add 4 flats' / 'Add 1 flat'. (3) No orphans: I created a type, saved a room edit (rev 2), deleted it at once and waited 45s, leaving 0 packages / package_revs / fit_layouts. The global scan finds 0 orphan layout_ids in packages, package_revs or fit_layouts. (4) Restore is refused with 409 for: a flat whose floor is deleted ('Restore its floor first'), a flat whose flat type is deleted ('flat type first'), a floor whose tower is deleted, a tower whose project is deleted, and a flat type whose code was taken again ('Code TSCHK-RC is used by another flat type now'). Restore works once the code is free. (5) in_use: a type with a film link gets 409 'Has 1 film linked'. A picture used in design MIN-01 is refused, and the hearted picture c14681e03202 is refused ('hearted by …'); I checked both pictures read-only through mas1.in_use. (6) Duplicate as new type gives site_id None and 'Duplicated from …', and a library code clash gets 409. (7) Searching 'MAS1 Proof' finds OWNER-3BHK. BHK is normalised: no '3BHK' in bhks, and the filters '3BHK' and '3 BHK' give the same count. UI: the breadcrumb reads 'Masters > Flat-type library'. ftl-row-<id> is unique (99/99) with data-code. ftl-show-tests is off by default (99 rows; 130 when checked). Plurals are right ('1 project'). 'Add room' is dark on white and adds a row. At 390px the table wrapper has overflow-x:auto (640 vs 356 px) and the page doesn't overflow. Floor rename is inline (input/save/cancel, no window.prompt), and a rename clash shows the toast 'Floor 5 already exists in this tower'. The delete dialog reads 'Delete Floor 6A of Tower B?' and the toast 'Floor 6A deleted' has Undo. Role gating: Consultant, Publisher and Estimator see no new-flat-type-btn, save sizes, duplicate, delete, AFM panel, floor-edit, floor/flat/tower delete or Restore buttons (room inputs are disabled). Designer sees all of them except family/person restore. Regression: test_mas1 + pres1-4 + fit1 gave 87 passed and 1 skipped. test_mas1_t1 passed 12/12 after I updated its plural strings. My new test_mas1_retest.py passed 13/13. In reuse_check.py all 'same' flags are true and B-503 is mirrored. data_diff: missing {}; the only change is the known layout_rev 5651302acae9 updated_at.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/towers/{tid}/flats", "issue": "The response message still uses the old plural: '1 flats added to Tower B · OWNER-3BHK' (mas1.py line 224, f\"{len(docs)} flats added\"). Use plural(len(docs), 'flat')."},
+      {"endpoint": "tests/test_mas1.py (main agent's suite)", "issue": "Leaves an empty floor '9' (created_by Meera Kapoor) in Tower B 40e77bd3a924 after the 971/970 dedupe test. It was later removed by test_mas1_t1's cleanup. Delete the floor at the end of that test."},
+      {"endpoint": "mas1.drop_orphans / restore", "issue": "Edge case: if a type is deleted and then restored while its background looks / fit job is still running, drop_orphans doesn't fire (the layout exists again), and the job's inserts sit next to the restored snapshot. That can duplicate looks. It's unlikely, but restore could wait for or ignore jobs in flight, or the jobs could upsert by key."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Masters > Towers (TowerForm)", "issue": "Consultant, Publisher and Estimator still see the Regenerate / Add tower form and the Preview button (tower-preview-btn). The API returns 403 for them. Hide the form with canEdit, as the AFM panel and floor chips already do.", "selector": "[data-testid=tower-preview-btn]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/masters/flat-types", "issues": ["'Show test types' unchecked still lists 86 tscheck test types (e.g. '2A · tscheck 2A' in tscheck-p4b-* projects), because those layouts have test_only:false. Consider also hiding types whose project is test_only or whose name starts with tscheck, or flag them."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_mas1_retest.py", "/app/backend/tests/test_mas1_t1.py", "/app/backend/tests/test_mas1.py", "/app/test_reports/pytest/mas1_retest.xml", "/app/test_reports/pytest/mas1_regression_i51.xml"],
+  "action_items": [
+    "Use plural() in the add_flats response message ('1 flat added')",
+    "Hide TowerForm / tower-preview-btn for roles other than Owner / Designer",
+    "Optional: clean up the empty floor 9 left by tests/test_mas1.py; hide or flag the legacy tscheck types that aren't marked test_only"
+  ],
+  "critical_code_review_comments": [
+    "masters.tower_apply: the guard now unions projects.unit_id with flats.unit_id, and removals go through mas1.archive. Good. The preview still shows 'Confirm — apply changes' when there are conflicts. That's fine, because conflicting flats are kept.",
+    "mas1.restore: deletes the rebuilt extra rows before inserting the snapshot (no duplicates), and runs the parent and code checks before any write. Good.",
+    "mas1.in_use picture: scans every indesign_style and every family selection on each delete. Fine at the current size."
+  ],
+  "updated_files": ["/app/backend/tests/test_mas1_retest.py (new)", "/app/backend/tests/test_mas1_t1.py (plural strings '1 project' updated to match the fix)"],
+  "success_rate": {"backend": "100% (13/13 retest, 12/12 t1, 87 passed + 1 skipped regression)", "frontend": "97% (all listed fixes verified; TowerForm is still shown to read-only roles)"},
+  "seed_data_creation": "All archived to Recently deleted (via /api/trash/delete): types TSCHK-DD1/DD3, TSCHK-RP, TSCHK-RC (×2), TSCHK-ORF, TSCHK-O3R, TSCHK-FL; flats B-911..914, B-921, B-6801; floors 9 and 6A in Tower B; project TEST_tscheck-rp-project with Tower Z and flat Z-101. I removed my own film link (film 06ee8eeb9193 → TSCHK-FL) directly in film_links. I never confirmed a tower regenerate. B-501..504 are untouched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: export REACT_APP_BACKEND_URL=...; pytest tests/test_mas1_retest.py -p no:xdist -o addopts='' (~65s, includes a 45s orphan wait). The picture / film in_use tests call mas1.in_use directly (read-only) so they never delete real pictures. Tower B regenerate preview: remove 0, 4 conflicts. Never confirm it."
+}

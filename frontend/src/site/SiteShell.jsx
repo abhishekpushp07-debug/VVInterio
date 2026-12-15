@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { MessageCircle, Menu, X } from "lucide-react";
+import { useArea } from "../lib/lg";
 import { BrandLogo } from "../components/BrandLogo";
 import { useAuth } from "../lib/auth";
 import { T } from "./i18n";
@@ -17,7 +18,7 @@ export const useSite = () => useContext(Ctx);
 export function Img({ im, alt, eager, className = "", sizes = "(max-width: 768px) 100vw, 50vw" }) {
   if (!im) return <div className={`bg-[#EFE7DA] ${className}`} aria-hidden="true" />;
   return <img src={imgUrl(im.src)} srcSet={`${imgUrl(im.src)} 640w, ${imgUrl(im.large)} 1400w`} sizes={sizes} alt={alt} loading={eager ? "eager" : "lazy"}
-    fetchpriority={eager ? "high" : "auto"} decoding="async" className={`bg-[#EFE7DA] object-cover ${className}`} />;
+    fetchPriority={eager ? "high" : "auto"} decoding="async" className={`bg-[#EFE7DA] object-cover ${className}`} />;
 }
 
 function useSeo(path) {
@@ -56,7 +57,7 @@ function Header({ t, lang, setLang, user }) {
       </div>
     </div>
     {open && <nav className="grid gap-1 border-t border-white/60 px-4 pb-4 pt-2 xl:hidden" aria-label="Mobile" data-testid="site-mobile-nav">{NAV.map(([to, k]) => <NavLink key={to} to={to} className={link}>{t(k)}</NavLink>)}
-      <Link to="/price-calculator" className="rounded-full px-3 py-2 text-sm font-medium text-ink/75">{t("nav_price")}</Link>{user && <Link to="/studio/home" className="rounded-full px-3 py-2 text-sm font-semibold text-[#1C6E9E]">{t("go_studio")}</Link>}</nav>}
+      <Link to="/price-calculator" className="rounded-full px-3 py-2 text-sm font-medium text-ink/75">{t("nav_price")}</Link>{user && <Link to="/studio/home" className="rounded-full px-3 py-2 text-sm font-semibold text-[#17628D]">{t("go_studio")}</Link>}</nav>}
   </header>;
 }
 
@@ -66,7 +67,7 @@ function Footer({ t, site }) {
     <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
       <div><BrandLogo className="h-10 w-auto" testid="site-footer-logo" /><p className="mt-3 max-w-xs text-sm text-ink/70">{site?.brand?.tagline}</p></div>
       <div className="space-y-3" data-testid="site-branches">{br.map((b) => <div key={b.name} className="text-sm"><div className="font-semibold text-ink">{b.name}</div><div className="text-ink/70">{b.address}</div><div className="text-ink/70">{b.hours}</div>
-        {b.map_url && <a href={b.map_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1C6E9E] underline-offset-4 hover:underline">{t("map")}</a>}</div>)}</div>
+        {b.map_url && <a href={b.map_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#17628D] underline-offset-4 hover:underline">{t("map")}</a>}</div>)}</div>
       <div className="flex flex-col gap-2 text-sm"><Link to="/privacy" className="text-ink/75 hover:text-ink" data-testid="site-privacy-link">{t("privacy")}</Link><Link to="/terms" className="text-ink/75 hover:text-ink" data-testid="site-terms-link">{t("terms")}</Link>
         <Link to="/signin" className="text-ink/50 hover:text-ink" data-testid="site-staff-signin">{t("staff_signin")}</Link></div>
     </div>
@@ -74,6 +75,7 @@ function Footer({ t, site }) {
 }
 
 export function SiteFrame({ children }) {
+  useArea("public");
   const { user } = useAuth() || {};
   const loc = useLocation();
   const [lang, setLangS] = useState(() => (typeof localStorage !== "undefined" && localStorage.getItem("vv_lang")) || "en");
@@ -84,12 +86,12 @@ export function SiteFrame({ children }) {
   useSeo(loc.pathname);
   const t = (k) => T[lang][k] ?? T.en[k] ?? k;
   return <Ctx.Provider value={{ lang, t, site }}>
-    <div className="min-h-screen overflow-x-hidden bg-[#FCFBF8] font-sans text-ink" data-testid="public-site">
+    <div className="min-h-screen overflow-x-hidden bg-transparent font-sans text-ink" data-testid="public-site">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">{t("skip")}</a>
       <Header t={t} lang={lang} setLang={setLang} user={user} />
       <main id="main">{children}</main>
       <Footer t={t} site={site} />
-      {site?.brand?.whatsapp && <a href={site.brand.whatsapp} target="_blank" rel="noopener noreferrer" className="fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#1C6E9E] shadow-[0_10px_30px_rgba(28,110,158,0.25)]" data-testid="site-whatsapp-btn"><MessageCircle className="h-5 w-5" />{t("whatsapp")}</a>}
+      {site?.brand?.whatsapp && <a href={site.brand.whatsapp} target="_blank" rel="noopener noreferrer" className="fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#17628D] shadow-[0_10px_30px_rgba(28,110,158,0.25)]" data-testid="site-whatsapp-btn"><MessageCircle className="h-5 w-5" />{t("whatsapp")}</a>}
     </div>
   </Ctx.Provider>;
 }

@@ -77,7 +77,7 @@ export function Grid({ params, roomCode, testid = "woa-grid" }) {
       <select value={colour} onChange={(e) => setColour(e.target.value)} className="glass h-10 rounded-full px-3 text-sm" aria-label="Colour" data-testid="woa-colour"><option value="">Any colour</option>{["white", "ivory", "cream", "beige", "grey", "black", "walnut", "oak", "teak", "brass", "gold", "blue", "pink", "cognac", "brown", "natural", "charcoal"].map((c) => <option key={c}>{c}</option>)}</select>
       <select value={material} onChange={(e) => setMaterial(e.target.value)} className="glass h-10 rounded-full px-3 text-sm" aria-label="Material" data-testid="woa-material"><option value="">Any material</option>{["leather", "linen", "velvet", "cotton", "boucle", "wool", "oak", "walnut", "teak", "marble", "glass", "brass", "metal", "cane", "rattan", "laminate", "veneer", "lacquer", "stone", "fabric", "wood"].map((c) => <option key={c}>{c}</option>)}</select>
     </div>
-    {!d ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{[...Array(8)].map((_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-[22px] bg-paper-2" />)}</div>
+    {!d ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{[...Array(8)].map((_, i) => <div key={i} className="aspect-[4/5] lg-skeleton rounded-[22px]" />)}</div>
       : !d.items.length ? <p className="text-sm text-ink/55" data-testid="woa-empty">{ps ? "No matching items with Public rights yet." : "No matching items"}</p>
         : <><div className="text-xs text-ink/55" data-testid="woa-count">{d.count} items</div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{d.items.map((i) => <ItemCard key={i.key} i={i} fam={fam} roomCode={roomCode} onHeart={(k, on) => setD({ ...d, items: d.items.map((x) => (x.key === k ? { ...x, favourite: on } : x)) })} />)}</div>
@@ -109,7 +109,7 @@ export function WoaItem() {
   const [img, setImg] = useState(0);
   const [hearted, setHearted] = useState(false);
   useEffect(() => { setD(null); setImg(0); api.get(`/woa/items/${key}`, { params: { public_safe: ps, family_id: fam?.id } }).then((r) => { setD(r.data); setHearted(r.data.favourite); return api.get("/woa/recent"); }).then((r) => setRecent(r.data.items.filter((x) => x.key !== key))).catch((e) => setD({ error: errMsg(e) })); }, [key, ps, fam?.id]);
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   if (d.error) return <div className="space-y-4"><WoaNav /><p className="text-ink/60" data-testid="woa-item-error">{d.error}</p></div>;
   const cur = d.images[img] || d.images[0];
   return <div className="space-y-6 pb-24" data-testid="woa-item-page">
@@ -134,7 +134,7 @@ export function WoaReport() {
   const [d, setD] = useState(null);
   useEffect(() => { api.get("/woa/report/most-favourited").then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })); }, []);
   return <div className="space-y-6 pb-24" data-testid="woa-report"><PageHead eyebrow="World of Aesthetics" title="Most favourited" testid="woa-report-title" /><WoaNav />
-    {d?.error ? <p data-testid="woa-report-denied">{d.error}</p> : !d ? <div className="h-40 animate-pulse rounded-3xl bg-paper-2" /> :
+    {d?.error ? <p data-testid="woa-report-denied">{d.error}</p> : !d ? <div className="h-40 lg-skeleton rounded-3xl" /> :
       <ol className="space-y-2">{d.items.map((x, i) => <li key={x.key} className="pearl flex items-center gap-3 rounded-full py-1.5 pl-2 pr-5" data-testid={`report-row-${i}`}><span className="w-8 text-center font-serif text-xl">{i + 1}</span><ProductImg id={x.hero_asset} variant="thumb" className="h-10 w-12 rounded-lg" />
         <span className="flex-1 text-sm font-semibold">{x.title}</span><span className="text-xs text-ink/60">{x.families} families · {x.guest} guest</span></li>)}{!d.items.length && <p className="text-sm text-ink/55">No favourites yet.</p>}</ol>}</div>;
 }

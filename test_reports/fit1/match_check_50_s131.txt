@@ -1,0 +1,50 @@
+#1	54c36c08a7e9	Kitchen	Kitchen	parallel	Modern	3b234a7110e5	kitchen picture · parallel (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room M
+#2	64811b9977cf	Kitchen	Kitchen	straight	Minimal	2915c7fbbdfd	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Minimal · size band M ≤ room M
+#3	8ab89f167e6c	Living	Sofa	3-seater + chaise	Modern	73847d69ddce	living picture · 3-seater + chaise (model 69%, next L-shaped sectional 12%, visible 90%) · Modern · size band L ≤ room L
+#4	11933e852f0b	Living	Storage	TV wall unit with closed storage	Modern	d1f73824f336	living picture · TV wall unit (model 100%, next sideboard 0%, visible 96%) · Modern · size band L ≤ room L
+#5	733f47b0d62d	Main bedroom	Beds	panelled bed	Modern	35dc4669441b	bedroom picture · panelled bed (model 86%, next none 5%, visible 95%) · Modern · size band S ≤ room L
+#6	54c36c08a7e9	Main bedroom	False ceiling	peripheral cove	Modern	0b7666601fca	ceiling picture · peripheral cove (model 81%, next double-layer stepped 11%, visible 100%) · Modern · size band S ≤ room L
+#7	09a822314614	Children	Beds	panelled bed	Luxe	89164d12901d	bedroom picture · panelled bed (model 74%, next upholstered bed 20%, visible 98%) · Luxe · size band M ≤ room M
+#8	733f47b0d62d	Main bedroom	Beds	panelled bed	Luxe	9bfb41aca166	bedroom picture · panelled bed (model 99%, next wingback bed 0%, visible 97%) · Luxe · size band L ≤ room L
+#9	2c0e9b47a1f3	Main bedroom	False ceiling	peripheral cove	Modern	0b7666601fca	ceiling picture · peripheral cove (model 81%, next double-layer stepped 11%, visible 100%) · Modern · size band S ≤ room L
+#10	64811b9977cf	Living	Sofa	3-seater + chaise	Modern	73847d69ddce	living picture · 3-seater + chaise (model 69%, next L-shaped sectional 12%, visible 90%) · Modern · size band L ≤ room L
+#11	8f9d73e17725	Living	Sofa	3-seater + chaise	Modern	73847d69ddce	living picture · 3-seater + chaise (model 69%, next L-shaped sectional 12%, visible 90%) · Modern · size band L ≤ room L
+#12	8f9d73e17725	Kitchen	Kitchen	straight	Modern	06e58234e820	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room M
+#13	11933e852f0b	Kitchen	Kitchen	straight	Minimal	2915c7fbbdfd	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Minimal · size band M ≤ room M
+#14	309ff16b0b0a	Main bedroom	Beds	panelled bed	Luxe	9bfb41aca166	bedroom picture · panelled bed (model 99%, next wingback bed 0%, visible 97%) · Luxe · size band L ≤ room L
+#15	438753dd658a	Main bedroom	Beds	upholstered bed	Modern	5808405ad608	bedroom picture · upholstered bed (model 70%, next panelled bed 8%, visible 95%) · Modern · size band M ≤ room L
+#16	8f9d73e17725	Main bedroom	Beds	panelled bed	Modern	35dc4669441b	bedroom picture · panelled bed (model 86%, next none 5%, visible 95%) · Modern · size band S ≤ room L
+#17	77b626c5d814	Main bedroom	Beds	panelled bed	Luxe	9bfb41aca166	bedroom picture · panelled bed (model 99%, next wingback bed 0%, visible 97%) · Luxe · size band L ≤ room L
+#18	77b626c5d814	Kitchen	Kitchen	straight	Modern	06e58234e820	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room M
+#19	309ff16b0b0a	Kitchen	Kitchen	U-shaped	Minimal	45ab6c5d0419	kitchen picture · U-shaped (model 100%, next None 0%, visible 100%) · Minimal · size band S ≤ room M
+#20	438753dd658a	Main bedroom	Beds	panelled bed	Luxe	9bfb41aca166	bedroom picture · panelled bed (model 99%, next wingback bed 0%, visible 97%) · Luxe · size band L ≤ room L
+#21	8f9d73e17725	Main bedroom	Beds	upholstered bed	Modern	5808405ad608	bedroom picture · upholstered bed (model 70%, next panelled bed 8%, visible 95%) · Modern · size band M ≤ room L
+#22	09a822314614	Kitchen	Kitchen	straight	Modern	06e58234e820	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room M
+#23	309ff16b0b0a	Main bedroom	Beds	upholstered bed	Modern	5808405ad608	bedroom picture · upholstered bed (model 70%, next panelled bed 8%, visible 95%) · Modern · size band M ≤ room L
+#24	77b626c5d814	Main bedroom	False ceiling	peripheral cove	Modern	0b7666601fca	ceiling picture · peripheral cove (model 81%, next double-layer stepped 11%, visible 100%) · Modern · size band S ≤ room L
+#25	8f9d73e17725	Kitchen	Kitchen	U-shaped	Modern	0b88da142cdb	kitchen picture · U-shaped (model 100%, next None 0%, visible 100%) · Modern · size band M ≤ room M
+#26	309ff16b0b0a	Kitchen	Kitchen	parallel	Modern	3b234a7110e5	kitchen picture · parallel (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room M
+#27	733f47b0d62d	Kitchen	Kitchen	straight	Modern	06e58234e820	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room M
+#28	11933e852f0b	Main bedroom	Beds	panelled bed	Modern	35dc4669441b	bedroom picture · panelled bed (model 86%, next none 5%, visible 95%) · Modern · size band S ≤ room L
+#29	09a822314614	Main bedroom	Beds	panelled bed	Modern	35dc4669441b	bedroom picture · panelled bed (model 86%, next none 5%, visible 95%) · Modern · size band S ≤ room L
+#30	8ab89f167e6c	Main bedroom	Beds	panelled bed	Luxe	9bfb41aca166	bedroom picture · panelled bed (model 99%, next wingback bed 0%, visible 97%) · Luxe · size band L ≤ room L
+#31	438753dd658a	Kitchen	Kitchen	straight	Minimal	2915c7fbbdfd	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Minimal · size band M ≤ room M
+#32	34cc6ad467dd	Living and Dining	Sofa	3-seater + 2 armchairs	Modern	f112e71d16a8	living picture · 3-seater + 2 armchairs (model 78%, next none 13%, visible 87%) · Modern · size band L ≤ room L
+#33	34cc6ad467dd	Kitchen	Kitchen	straight	Modern	06e58234e820	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room S
+#34	2c0e9b47a1f3	Kitchen	Kitchen	straight	Minimal	2915c7fbbdfd	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Minimal · size band M ≤ room M
+#35	9aedda8d4e3b	Main bedroom	Beds	panelled bed	Luxe	9bfb41aca166	bedroom picture · panelled bed (model 99%, next wingback bed 0%, visible 97%) · Luxe · size band L ≤ room L
+#36	9aedda8d4e3b	Main bedroom	False ceiling	peripheral cove	Modern	0b7666601fca	ceiling picture · peripheral cove (model 81%, next double-layer stepped 11%, visible 100%) · Modern · size band S ≤ room L
+#37	11933e852f0b	Kitchen	Kitchen	U-shaped	Minimal	45ab6c5d0419	kitchen picture · U-shaped (model 100%, next None 0%, visible 100%) · Minimal · size band S ≤ room M
+#38	34cc6ad467dd	Bedroom1	Beds	panelled bed	Luxe	89164d12901d	bedroom picture · panelled bed (model 74%, next upholstered bed 20%, visible 98%) · Luxe · size band M ≤ room M
+#39	34cc6ad467dd	Living and Dining	Sofa	3-seater + 2 armchairs	Luxe	885047a0447d	living picture · 3-seater + 2 armchairs (model 65%, next 3-seater + chaise 20%, visible 87%) · Luxe · size band L ≤ room L
+#40	8ab89f167e6c	Kitchen	Kitchen	straight	Modern	06e58234e820	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Modern · size band S ≤ room M
+#41	64811b9977cf	Kitchen	Kitchen	U-shaped	Modern	0b88da142cdb	kitchen picture · U-shaped (model 100%, next None 0%, visible 100%) · Modern · size band M ≤ room M
+#42	9aedda8d4e3b	Main bedroom	Beds	upholstered bed	Modern	5808405ad608	bedroom picture · upholstered bed (model 70%, next panelled bed 8%, visible 95%) · Modern · size band M ≤ room L
+#43	2c0e9b47a1f3	Kitchen	Kitchen	U-shaped	Modern	0b88da142cdb	kitchen picture · U-shaped (model 100%, next None 0%, visible 100%) · Modern · size band M ≤ room M
+#44	8ab89f167e6c	Main bedroom	Beds	upholstered bed	Modern	5808405ad608	bedroom picture · upholstered bed (model 70%, next panelled bed 8%, visible 95%) · Modern · size band M ≤ room L
+#45	64811b9977cf	Main bedroom	Beds	panelled bed	Modern	35dc4669441b	bedroom picture · panelled bed (model 86%, next none 5%, visible 95%) · Modern · size band S ≤ room L
+#46	09a822314614	Living	Sofa	3-seater + 2 armchairs	Luxe	885047a0447d	living picture · 3-seater + 2 armchairs (model 65%, next 3-seater + chaise 20%, visible 87%) · Luxe · size band L ≤ room L
+#47	9aedda8d4e3b	Kitchen	Kitchen	U-shaped	Modern	0b88da142cdb	kitchen picture · U-shaped (model 100%, next None 0%, visible 100%) · Modern · size band M ≤ room M
+#48	77b626c5d814	Children	Beds	panelled bed	Luxe	89164d12901d	bedroom picture · panelled bed (model 74%, next upholstered bed 20%, visible 98%) · Luxe · size band M ≤ room M
+#49	54c36c08a7e9	Main bedroom	Beds	panelled bed	Modern	35dc4669441b	bedroom picture · panelled bed (model 86%, next none 5%, visible 95%) · Modern · size band S ≤ room L
+#50	8f9d73e17725	Kitchen	Kitchen	straight	Minimal	2915c7fbbdfd	kitchen picture · straight (model 100%, next None 0%, visible 100%) · Minimal · size band M ≤ room M

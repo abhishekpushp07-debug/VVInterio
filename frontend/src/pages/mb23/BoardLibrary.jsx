@@ -1,0 +1,132 @@
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { api, errMsg } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
+import { Chip, PageHead, Segmented } from "../../components/glass";
+import { imgUrl } from "../../components/viewer/Viewer";
+
+const FOCI = ["Living room", "Master bedroom", "Dining", "Kitchen", "Kids room", "Study", "Foyer", "Pooja", "Bath", "Balcony"];
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+const Stat = ({ label, value, testid }) => (
+  <div className="glass rounded-3xl px-5 py-4" data-testid={testid}><div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/60">{label}</div><div className="mt-1 font-serif text-3xl">{value}</div></div>
+);
+
+function Coverage({ d, onStyle }) {
+  const n = d.need;
+  const cell = (v, need) => <td className={`px-3 py-2 text-right tabular-nums ${v < need ? "text-red-700" : ""}`}>{v}</td>;
+  return (
+    <div className="space-y-6">
+      <div className="grid gap-3 sm:grid-cols-4">
+        <Stat label="Approved boards" value={d.approved} testid="mb23-approved-count" />
+        <Stat label="All library boards" value={d.boards} testid="mb23-board-count" />
+        <Stat label={`Styles meeting ${n.rooms} / ${n.cutouts} / ${n.materials}`} value={`${d.meeting} of ${d.styles.length}`} testid="mb23-styles-meeting" />
+        <Stat label="Most uses of one hero" value={d.hero_max} testid="mb23-hero-max" />
+      </div>
+      <div className="glass overflow-x-auto rounded-3xl" data-testid="mb23-coverage-table">
+        <table className="w-full min-w-[760px] text-sm">
+          <thead><tr className="text-left text-[11px] uppercase tracking-[0.14em] text-ink/60">
+            <th className="px-3 py-3">Style</th><th className="px-3">Level</th><th className="px-3 text-right">Room photos</th><th className="px-3 text-right">Cut-outs</th>
+            <th className="px-3 text-right">Materials</th><th className="px-3 text-right">Boards</th><th className="px-3 text-right">Approved</th><th className="px-3">Supply</th></tr></thead>
+          <tbody>
+            {d.styles.map((r) => (
+              <tr key={r.style} className="border-t border-ink/5" data-testid={`mb23-style-row-${slug(r.style)}`}>
+                <td className="px-3 py-2"><button type="button" className="font-semibold underline-offset-4 hover:underline" onClick={() => onStyle(r.style)} data-testid={`mb23-style-open-${slug(r.style)}`}>{r.style}</button></td>
+                <td className="px-3 capitalize">{r.level}</td>{cell(r.rooms, n.rooms)}{cell(r.cutouts, n.cutouts)}{cell(r.materials, n.materials)}
+                <td className="px-3 text-right tabular-nums">{r.boards}</td><td className="px-3 text-right tabular-nums">{r.approved}</td>
+                <td className="px-3">{r.meets ? <Chip tone="ok">Meets</Chip> : <Chip tone="pink">Short</Chip>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="glass rounded-3xl p-5" data-testid="mb23-needs-images">
+        <h2 className="font-serif text-lg">Needs images <span className="text-sm text-ink/60">({d.needs_images.length})</span></h2>
+        <p className="mt-1 text-sm text-ink/70">Style × room pairs with too few on-palette stored photos for a board. Add approved pictures of these rooms to fill them.</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {d.needs_images.map((x) => (
+            <li key={`${x.style}-${x.focus}`} className="rounded-2xl bg-white/60 px-3 py-2 text-sm" data-testid={`mb23-need-${slug(x.style)}-${slug(x.focus)}`}>
+              <b>{x.style}</b> · {x.focus}<div className="text-xs text-ink/60">{x.why || `${x.pictures} stored photos of this room`}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function Supply({ kind }) {
+  const [items, setItems] = useState(null);
+  useEffect(() => { setItems(null); api.get("/mb23/supply", { params: { kind } }).then((r) => setItems(r.data.items)).catch((e) => toast.error(errMsg(e))); }, [kind]);
+  if (!items) return <div className="h-64 lg-skeleton rounded-3xl" />;
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6" data-testid={`mb23-supply-${kind}`}>
+      {items.map((x) => (
+        <figure key={x.id} className="glass overflow-hidden rounded-3xl" data-testid={`mb23-${kind}-item-${slug(x.id)}`}>
+          <div className={`aspect-square ${kind === "cutouts" ? "mb23-checker p-3" : ""}`}>
+            <img src={imgUrl(x.asset_id, "thumb")} alt={x.title || x.name} loading="lazy" className={`h-full w-full ${kind === "cutouts" ? "object-contain" : "object-cover"}`} />
+          </div>
+          <figcaption className="space-y-1 p-3 text-xs">
+            <div className="font-semibold text-ink">{x.title || x.name}</div>
+            <div className="text-ink/70">{x.category}</div>
+            <div className="text-ink/60" data-testid={`mb23-${kind}-licence-${slug(x.id)}`}>{x.licence} · {x.credit}</div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function Boards({ style, setStyle, styles }) {
+  const [focus, setFocus] = useState("");
+  const [rows, setRows] = useState(null);
+  useEffect(() => { setRows(null); api.get("/mb23/boards", { params: { style: style || undefined, focus: focus || undefined } }).then((r) => setRows(r.data.boards)).catch((e) => toast.error(errMsg(e))); }, [style, focus]);
+  const sel = "glass-well min-h-[44px] rounded-full px-4 text-sm";
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-3">
+        <select value={style} onChange={(e) => setStyle(e.target.value)} className={sel} data-testid="mb23-filter-style"><option value="">All 40 styles</option>{styles.map((s) => <option key={s}>{s}</option>)}</select>
+        <select value={focus} onChange={(e) => setFocus(e.target.value)} className={sel} data-testid="mb23-filter-focus"><option value="">All room focuses</option>{FOCI.map((s) => <option key={s}>{s}</option>)}</select>
+        {rows && <span className="self-center text-sm text-ink/60" data-testid="mb23-board-results">{rows.length} boards</span>}
+      </div>
+      {!rows ? <div className="h-64 lg-skeleton rounded-3xl" /> : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {rows.map((b) => (
+            <article key={b.code} className="glass overflow-hidden rounded-3xl" data-testid={`mb23-board-${b.code}`}>
+              {b.render_asset && <img src={imgUrl(b.render_asset, "medium")} alt={`${b.code} ${b.name}`} loading="lazy" className="aspect-[4/5] w-full object-cover" />}
+              <div className="space-y-2 p-4 text-sm">
+                <div className="flex items-center justify-between gap-2"><b>{b.code} · {b.name}</b><Chip tone={b.mb23_status === "approved" ? "ok" : "soft"} data-testid={`mb23-board-status-${b.code}`}>{b.mb23_status === "approved" ? "Approved" : "Draft"}</Chip></div>
+                <div className="text-ink/70"><span className="capitalize">{b.level}</span> · {b.hero_room}{b.collection ? ` · ${b.collection}` : ""}</div>
+                <div className="flex flex-wrap gap-1">{(b.roles || []).map((r) => <span key={r.name} className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px]"><i className="h-3 w-3 rounded-full border border-ink/10" style={{ background: r.hex }} />{r.name}</span>)}</div>
+                <div className="text-xs italic text-ink/70">{(b.mood_words || []).join(" · ")}</div>
+                <p className="text-ink/80">{b.story}</p>
+                <div className="text-xs text-ink/60">Indian touch: {b.indian_touch} · Linked designs: {(b.linked_designs || []).join(", ")}</div>
+                {b.mb23_hold && <div className="text-xs text-red-700">{b.mb23_hold}</div>}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function BoardLibrary() {
+  const { user } = useAuth();
+  const can = ["Owner", "Designer"].includes(user?.role);
+  const [tab, setTab] = useState("coverage");
+  const [d, setD] = useState(null);
+  const [style, setStyle] = useState("");
+  useEffect(() => { if (can) api.get("/mb23/coverage").then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e))); }, [can]);
+  if (!can) return <div className="glass rounded-[26px] p-8" data-testid="mb23-no-access"><h1 className="font-serif text-3xl">Board library</h1><p className="mt-2 text-sm text-ink/70">Only the Owner or a Designer can open the board library.</p></div>;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
+  return (
+    <div className="space-y-6" data-testid="mb23-board-library">
+      <PageHead eyebrow="Design · boards" title="Board library" testid="mb23-title" />
+      <Segmented testid="mb23-tabs" value={tab} onChange={setTab} options={[{ value: "coverage", label: "Coverage" }, { value: "boards", label: "Boards" }, { value: "cutouts", label: "Cut-outs" }, { value: "materials", label: "Materials" }]} />
+      {tab === "coverage" && <Coverage d={d} onStyle={(s) => { setStyle(s); setTab("boards"); }} />}
+      {tab === "boards" && <Boards style={style} setStyle={setStyle} styles={d.styles.map((r) => r.style)} />}
+      {(tab === "cutouts" || tab === "materials") && <Supply kind={tab} />}
+    </div>
+  );
+}

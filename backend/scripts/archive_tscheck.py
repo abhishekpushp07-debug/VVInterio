@@ -1,0 +1,55 @@
+"""Archive tester residue named tscheck-* into Recently deleted (restorable; nothing hard-deleted). python archive_tscheck.py [--dry]"""
+import asyncio
+import os
+import sys
+
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from core import db, now_iso  # noqa: E402
+from mas1 import NOUN, TYPE_DOCS, archive  # noqa: E402
+
+RX = {"$regex": "^tscheck", "$options": "i"}
+WHO = {"name": "Tester cleanup (LG-C)", "role": "Owner"}
+DRY = "--dry" in sys.argv
+
+
+async def arc(kind, coll, doc, label, extra=None, key="id"):
+    if not DRY:
+        await archive(kind, coll, doc[key], label, doc, extra or {}, WHO)
+    return 1
+
+
+async def main():
+    n = {}
+    sids = [s["id"] async for s in db.sites.find({"name": RX}, {"id": 1})]
+    for kind, coll, label in (("flat", "units", "label"), ("floor", "floors", "label"), ("tower", "towers", "code")):
+        n[kind] = 0
+        async for d in db[coll].find({"site_id": {"$in": sids}}, {"_id": 0}):
+            n[kind] += await arc(kind, coll, d, f"{NOUN.get(kind, '')}{d.get(label)}")
+    n["flat_type"] = 0
+    async for d in db.layouts.find({"$or": [{"site_id": {"$in": sids}}, {"name": RX}, {"code": RX}]}, {"_id": 0}):
+        extra = {c: [x async for x in db[c].find({"layout_id": d["id"]}, {"_id": 0})] for c in TYPE_DOCS}
+        n["flat_type"] += await arc("flat_type", "layouts", d, f"Flat type {d.get('name')}", extra)
+    n["project"] = 0
+    async for d in db.sites.find({"id": {"$in": sids}}, {"_id": 0}):
+        n["project"] += await arc("project", "sites", d, d["name"])
+    n["item"] = 0
+    async for d in db.items.find({"title": RX}, {"_id": 0}):
+        n["item"] += await arc("item", "items", d, d["title"], key="key")
+    n["board"] = 0
+    async for d in db.boards.find({"name": RX}, {"_id": 0}):
+        n["board"] += await arc("board", "boards", d, d["name"], key="code")
+    q = {"name": RX, "active": {"$ne": False}}
+    n["person_revoked"] = await db.users.count_documents(q)
+    if not DRY:  # same as People › Revoke: sign-in blocked, restorable from Recently deleted
+        ids = [u["id"] async for u in db.users.find(q, {"id": 1})]
+        await db.users.update_many({"id": {"$in": ids}}, {"$set": {"active": False, "revoked_at": now_iso(), "revoked_by": WHO["name"]}})
+        await db.sessions.update_many({"user_id": {"$in": ids}}, {"$set": {"revoked": True}})
+    n["family_live"] = await db.projects.count_documents({"kind": "family", "name": RX, "archived": {"$ne": True}, "deleted_at": None})
+    print(("DRY " if DRY else "") + str(n))
+
+
+asyncio.run(main())

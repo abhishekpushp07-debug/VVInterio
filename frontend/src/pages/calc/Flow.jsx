@@ -28,7 +28,7 @@ function Summary({ q, flow, staff }) {
           {r.mix && <div className="flex justify-between gap-3 text-sm font-semibold text-brass" data-testid="summary-mix"><span>Your mix</span><span className="font-mono text-[13px]">{range(r.mix.total)}</span></div>}</div>
         {quants.length > 0 && <dl className="grid grid-cols-2 gap-3 border-t border-sand pt-4">{quants.map(([k, val]) => (
           <div key={k} data-testid={`summary-q-${k}`}><dt className="text-[11px] uppercase tracking-[0.14em] text-ink/45">{QLABEL[k][0]}</dt><dd className="font-serif text-xl text-forest">{qty(val)} {QLABEL[k][1]}</dd></div>))}</dl>}
-      </> : <div className="h-24 animate-pulse rounded-2xl bg-paper-2" />}
+      </> : <div className="h-24 lg-skeleton rounded-2xl" />}
       <p className="text-[11px] leading-relaxed text-ink/45">Indicative estimate — not a quotation. Final price after site measurement.{staff ? "" : " No phone number needed to see it."}</p>
     </aside>
   );
@@ -87,7 +87,7 @@ export default function Flow({ staff = false }) {
           <Adjust inp={inp} set={set} cities={cities} />
           {q.error ? <div className="rounded-2xl bg-red-50 px-4 py-3 text-red-800" data-testid="result-error">{q.error}</div>
             : q.result && q.for === inp ? <><ResultView result={q.result} onPick={(k) => set({ level: k, core: "", finish: "" })} />
-              <Actions flow={flow} inputs={inp} result={q.result} staff={staff} cities={cities} revise={revise} /></> : <div className="h-96 animate-pulse rounded-[30px] bg-paper-2" />}
+              <Actions flow={flow} inputs={inp} result={q.result} staff={staff} cities={cities} revise={revise} /></> : <div className="h-96 lg-skeleton rounded-[30px]" />}
           <QuietButton onClick={() => setStep(step - 1)} data-testid="edit-inputs-btn"><ArrowLeft className="h-4 w-4" /> Change my inputs</QuietButton>
         </div>
       )}

@@ -61,7 +61,7 @@ export default function Ledger() {
       .filter((ph) => ph.shown.length);
   }, [d, filter, q]);
   if (denied) return <><PageHead eyebrow="Owner" title="Pocket ledger" /><Denied message={denied} testid="ledger-denied" /></>;
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div>
       <PageHead eyebrow={`Owner · ${d.total} pockets · ${d.phases.length} phases`} title="Pocket ledger" testid="ledger-title" />
@@ -75,7 +75,7 @@ export default function Ledger() {
       </div>
       <Accordion type="multiple" defaultValue={["P01"]} className="space-y-3" data-testid="ledger-phases">
         {phases.map((ph) => (
-          <AccordionItem key={ph.code} value={ph.code} className="rounded-2xl border border-sand bg-white/55 px-5" data-testid={`ledger-phase-${ph.code}`}>
+          <AccordionItem key={ph.code} value={ph.code} className="rounded-2xl glass px-5" data-testid={`ledger-phase-${ph.code}`}>
             <AccordionTrigger className="min-h-[60px] hover:no-underline">
               <div className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-left">
                 <span className="font-mono text-xs text-brass">{ph.code}</span>

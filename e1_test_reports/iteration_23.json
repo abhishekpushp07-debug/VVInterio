@@ -1,0 +1,26 @@
+{
+  "phase": "mas1",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "notes": [
+    {"severity": "low", "type": "improvement", "detail": "FlatTypeLibrary list load() has no stale-response guard. Right after 'Add to library', the onDone reload uses the old query and can land after a newer search, so the list briefly shows results for the wrong query. Seen once while the test typed very fast, and it does not happen at normal speed. Suggestion: ignore out-of-order responses."},
+    {"type": "note", "detail": "JRN-585: not all of it was checked in the UI. Checked: the meeting for a new mirrored OWNER-3BHK flat in Tower B of the second project has In-design styles with Choose enabled, no 'preparing' note and no ₹ prices, and the backend reports readiness Active. Not checked visually: the mirrored 2D plan, flat-type films, and Fits my rooms for that flat."},
+    {"type": "note", "detail": "Tower rebuild keeping library-added flats was not exercised in this iteration, because a rebuild of a seeded tower would change seed data. Covered by the builder's tests only."},
+    {"type": "note", "detail": "Known spec deviations listed in the briefing (tower card 'floors 1–1'; delete+restore during look prep) were not re-tested."}
+  ],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-582/583/584/586/587/589/590 + roles (API)", "name": "backend/e1_tests/test_tscheck_mas1.py", "lane": "backend", "status": "passed", "evidence": "3 passed. GET /flat-type-library?q=OWNER-3BHK|Owner 3BHK|3 BHK|716 returned 200 in under 1.5s, with usage >=6 flats/2 projects. POST /flat-type-library (no project) 200, consultant 403. Duplicate 200 with duplicated_from set, same rooms, 0 flats. PATCH rooms confirm gives rev+1, and without confirm gives 'This changes N flats in M projects'. POST /towers/{B}/flats with OWNER-3BHK and a mirror: usage +2. Deleting OWNER-3BHK gives 409 'Used by'. Delete, then trash list, then restore 200. Consultant delete 403."},
+    {"criterion": "JRN-582/583 library + JRN-586 edit warning (UI)", "name": "mas1-library-search-create-warn", "lane": "browser", "status": "passed", "evidence": "The OWNER-3BHK row shows 'VV Proof — Owner plan Dec 14' and '6 flats · 2 projects', and searching code or '716' finds it. Editing a size shows the dialog 'This changes 6 flats in 2 projects' (cancelled, nothing saved). The new type TSCHECK-UI* was created without a project and appears in the list."},
+    {"criterion": "JRN-589/590 delete safety (UI)", "name": "mas1-delete-undo-restore", "lane": "browser", "status": "passed", "evidence": "Deleted my own tscheck type, and the toast Undo restored it (GET 200). Deleted it again, then Restore on /recently-deleted brought it back. Deleting OWNER-3BHK showed \"Can't delete — Used by 6 flats in 2 projects\"."},
+    {"criterion": "JRN-588 CRUD hidden for Consultant", "name": "mas1-consultant-no-crud", "lane": "browser", "status": "passed", "evidence": "As consultant, the library and detail sheet have no New flat type, Delete, Duplicate or Save room sizes controls. The API also returns 403 (backend test)."},
+    {"criterion": "JRN-584/585 reuse + meeting on reused type (via ingress)", "name": "mas1-reused-type-meeting-ready", "lane": "browser", "status": "passed", "evidence": "Ran on the preview URL. Added a mirrored flat B-<fl>01 to Tower B with OWNER-3BHK, created a tscheck family on it, and its present session has In-design Choose enabled with no ₹. Deleting that flat was refused with 409 'Linked to families: tscheck-mas1-..'."},
+    {"criterion": "Regression: no prices in meeting", "name": "meeting-no-prices", "lane": "browser", "status": "passed", "evidence": "Re-run of the existing check passed with hits {}."},
+    {"criterion": "Regression: FIT1 Fits my rooms", "name": "fit1-meeting-fit-toggles", "lane": "browser", "status": "passed", "evidence": "Re-run passed, broken=[]."},
+    {"criterion": "Regression: PRES2 mood colours", "name": "pres2-palettes-pick-edit-tv", "lane": "browser", "status": "passed", "evidence": "Re-run passed."},
+    {"criterion": "Regression: HOT1/FIT1/PRES1-4 API", "name": "backend/e1_tests/test_tscheck_{pres1..4,fit1,hot1_meeting}.py", "lane": "backend", "status": "passed", "evidence": "31 passed, 1 skipped."}
+  ],
+  "fixture_residue": "Created by these tests, nothing seeded was touched: tscheck flat types (archived), the TSCHECK-UI* library type, mirrored flats B-<fl>01 on new floors of Tower B in the second project, and tscheck-mas1-* families linked to those flats. Note that these flats also raise the OWNER-3BHK usage count (6 flats becomes more)."
+}

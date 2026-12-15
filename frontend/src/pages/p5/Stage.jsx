@@ -1,12 +1,55 @@
 import { EditorialCollage } from "../p8/Collage";
 import { BrandLogo } from "../../components/BrandLogo";
-import { Fragment, useState } from "react";
-import { Play } from "lucide-react";
+import { Fragment } from "react";
 import { Cover, Palette } from "../p6/InDesignChapter";
 import { ProductImg } from "../p6/common";
 import { range } from "../../lib/calc";
 import LookFilm from "../../components/LookFilm";
 import { tvMedia } from "../p6/common";
+import { sketchUrl } from "../../components/fit";
+import { tvPic } from "../p6/FitViews";
+import { CinemaPlayer } from "../../components/meeting/Cinema";
+import { FilmsSection, PlansSection } from "./YourFlat";
+import { WelcomeTableau } from "../../components/meeting/WelcomeTableau";
+
+// FIT1 REQ-815: the TV follows Fits my rooms / World of Aesthetics: pictures and fit captions only (no specs, prices or staff notes)
+const TvFitVisual = ({ o, t, className }) => (o.picture ? <img src={tvPic(o.picture, t)} alt={o.caption} className={`object-cover ${className}`} />
+  : <img src={sketchUrl(o)} alt={`To-scale sketch: ${o.caption}`} className={`bg-[#FBF8F3] object-contain p-4 ${className}`} />);
+
+// PRES2 REQ-830: the TV follows the tapped board and each room's swatches
+function TvColours({ v, t }) {
+  const sw = (c, big) => <div key={c.hex} className="flex-1"><div style={{ background: c.hex }} className={big ? "h-40" : "h-16"} />{big && <div className="bg-white/85 px-3 py-2 text-lg"><b>{c.name}</b></div>}</div>;
+  const fr = v.rooms.find((r) => r.room_id === v.focus_room);
+  return <div className="space-y-8" data-testid="tv-colours"><Reveal text="Colours for your home" className="text-5xl xl:text-6xl" /><p className="text-xl text-ink/65">{v.label}</p>
+    {v.board && <div className="grid gap-8 xl:grid-cols-[1fr_2fr]" data-testid="tv-colours-board"><img src={tvMedia(v.board.asset_id, t, "large")} alt={v.board.name} className="w-full rounded-[32px] object-cover" />
+      <div className="space-y-4"><div className="font-serif text-4xl text-ink">{fr ? `${fr.room} · ` : ""}{v.board.name}</div>
+        <div className="flex overflow-hidden rounded-[28px]">{((fr?.palette?.board === v.board.code && fr.palette.colours) || v.board.colours).map((c) => sw(c, true))}</div></div></div>}
+    <div className="grid grid-cols-2 gap-5 xl:grid-cols-3">{v.rooms.filter((r) => r.palette).map((r) => <div key={r.room_id} className="glass rounded-[26px] p-4" data-testid={`tv-colours-room-${r.room_id}`}>
+      <div className="mb-2 font-serif text-2xl text-ink">{r.room}</div><div className="flex overflow-hidden rounded-2xl">{r.palette.colours.map((c) => sw(c))}</div>
+      <div className="mt-2 text-sm text-ink/60">{r.palette.colours.map((c) => c.name).join(" · ")}</div></div>)}</div></div>;
+}
+
+function TvFit({ f, v, t }) {
+  if (f.mode === "posters") return f.poster ? <div className="grid gap-8 xl:grid-cols-[3fr_2fr]" data-testid="tv-poster"><img src={tvMedia(f.poster.asset_id, t, "large")} alt={f.poster.name} className="max-h-[85vh] w-full rounded-[32px] object-contain" />
+    <div className="space-y-4 self-center"><div className="font-serif text-5xl text-ink">{f.poster.name}</div><div className="flex overflow-hidden rounded-[24px]">{f.poster.colours.map((c) => <div key={c.hex} className="flex-1"><div style={{ background: c.hex }} className="h-28" /><div className="bg-white/85 px-3 py-2 text-base"><b>{c.name}</b></div></div>)}</div>
+      {f.poster.designs[0] && <p className="text-2xl text-ink/70">Part of the design {f.poster.designs[0].name}</p>}</div></div>
+    : <div className="space-y-6" data-testid="tv-posters"><Reveal text="Mood posters" className="text-5xl xl:text-6xl" /><div className="grid grid-cols-6 gap-4">{f.cards.map((c) => <img key={c.code} src={tvMedia(c.asset_id, t, "card")} alt={c.name} className="aspect-[3/4] w-full rounded-[22px] object-cover" />)}</div></div>;
+  if (f.mode === "woa") return <div className="space-y-6" data-testid="tv-woa"><Reveal text="World of Aesthetics" className="text-5xl xl:text-6xl" /><p className="text-xl text-ink/70" data-testid="tv-woa-label">{f.label}</p>
+    <div className="grid grid-cols-4 gap-5">{f.cards.map((c) => <div key={`${c.kind}-${c.id}`} className="glass overflow-hidden rounded-[26px]"><img src={c.picture ? tvPic(c.picture, t) : tvMedia(c.asset_id, t, "large")} alt={c.title || c.source} className="aspect-[4/3] w-full object-cover" />
+      <div className="p-3 text-sm text-ink/65">{c.source} · inspiration</div></div>)}</div></div>;
+  if (f.option) return <div className="grid gap-8 xl:grid-cols-[2fr_1fr]" data-testid="tv-fit-option"><TvFitVisual o={f.option} t={t} className="aspect-[16/10] w-full rounded-[32px]" />
+    <div className="space-y-3"><div className="font-serif text-4xl text-ink">{f.option.room} · {f.option.category}</div><p className="text-2xl text-ink/80" data-testid="tv-fit-caption">{f.option.caption}</p>
+      {f.option.source === "VV visualisation" && <p className="text-lg font-semibold text-ink/60">VV visualisation</p>}</div></div>;
+  const made = f.made_for_flat.map((id) => v.styles.find((x) => x.style_id === id)).filter(Boolean);  // keep the fit-rank order the tablet shows
+  const r = f.room;
+  return <div className="space-y-6" data-testid="tv-fit"><Reveal text="Made for your flat" className="text-5xl xl:text-6xl" />
+    <div className="grid grid-cols-3 gap-5">{made.map((x) => <div key={x.style_id} className="glass overflow-hidden rounded-[26px]" data-testid={`tv-fit-style-${x.style_id}`}>
+      {x.hero ? <img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${process.env.REACT_APP_BACKEND_URL}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="aspect-[4/3] w-full object-cover" /> : <Cover cover={x.rooms[0]?.cover} tvToken={t} className="aspect-[4/3] w-full" />}
+      <div className="p-4 font-serif text-2xl text-ink">{x.label ? `${x.label} · ` : ""}{x.name}</div></div>)}</div>
+    {r && <div className="space-y-3"><div className="font-serif text-3xl text-ink">{r.name} · {r.size}</div>
+      <div className="grid grid-cols-4 gap-4">{r.categories[0].options.slice(0, 4).map((o) => <div key={o.id} className="glass overflow-hidden rounded-[22px]"><TvFitVisual o={o} t={t} className="aspect-[4/3] w-full" /><p className="p-3 text-sm text-ink/75">{o.caption}</p></div>)}</div></div>}
+  </div>;
+}
 
 export const CHAPTERS = [
   { key: "welcome", title: "Welcome" },
@@ -20,17 +63,11 @@ export const CHAPTERS = [
 export const Reveal = ({ text, className }) => <h1 className={`reveal font-serif font-medium tracking-tight text-ink ${className || ""}`} aria-label={text}>
   {text.split(" ").map((w, i) => <Fragment key={`${w}-${i}`}>{i > 0 && " "}<span aria-hidden style={{ animationDelay: `${i * 90}ms` }}>{w}</span></Fragment>)}</h1>;
 
-function Film({ film, onPlay }) {
-  const [on, setOn] = useState(false);
-  if (!film) return <div className="pearl flex aspect-video w-full items-center justify-center rounded-[32px] text-center" data-testid="welcome-film-placeholder"><div><div className="font-serif text-3xl text-ink/70">A short film will play here</div><p className="mt-2 text-sm text-ink/50">The studio's welcome film appears once it is chosen in Films.</p></div></div>;
-  if (on) return <iframe title={film.title} src={`https://www.youtube-nocookie.com/embed/${film.video_id}?autoplay=1&rel=0`} className="aspect-video w-full rounded-[32px]" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen data-testid="welcome-film-iframe" />;
-  return <button type="button" onClick={() => { setOn(true); onPlay?.(); }} className="group relative block aspect-video w-full overflow-hidden rounded-[32px]" data-testid="welcome-film-play">
-    <img src={film.thumbnail} alt={film.title} className="h-full w-full object-cover" /><span className="absolute inset-0 flex items-center justify-center"><span className="glow-primary flex h-20 w-20 items-center justify-center rounded-full"><Play className="h-8 w-8" /></span></span></button>;
-}
 
 function TvInDesign({ v, t }) {
   if (v.film) return <div className="mx-auto max-w-[1500px]" data-testid="tv-film"><LookFilm m={v.film.manifest} tv sync={{ playing: v.film.playing, pos: v.film.pos }} src={(id) => tvMedia(id, t, "large")} /></div>;
   const st = v.styles.find((x) => x.style_id === v.focus_style);
+  if (!st && v.fit) return <TvFit f={v.fit} v={v} t={t} />;
   if (st) {
     const rooms = v.focus_room ? [...st.rooms.filter((r) => r.room_id === v.focus_room), ...st.rooms.filter((r) => r.room_id !== v.focus_room)] : st.rooms;
     const r = rooms[0];
@@ -56,11 +93,13 @@ function TvCustomise({ v, t }) {
   const r = v.rooms.find((x) => x.room_id === v.focus_room) || v.rooms[0];
   if (!r) return null;
   return <div className="space-y-6" data-testid="tv-customise"><p className="text-lg text-ink/55" data-testid="tv-design-number">{v.chosen.label ? `${v.chosen.label} · ` : ""}{v.chosen.name}</p><Reveal text={r.name} className="text-5xl xl:text-6xl" />
-    <div className="grid grid-cols-4 gap-5">{[...r.lines, ...r.extras.map((e) => ({ key: e.id, slot: "Extra", item: e.item, extra: true }))].map((l) => <div key={l.key}
-      className={`glass overflow-hidden rounded-[26px] ${v.focus_item && l.item?.key === v.focus_item ? "ring-2 ring-blush-edge" : ""}`} data-testid={`tv-line-${l.key}`}>
+    <div className="grid grid-cols-4 gap-5">{[...r.lines, ...r.extras.map((e) => ({ key: e.id, slot: e.source === "add" ? "Added" : "Extra", item: e.item, off: e.off })),
+      ...(r.touches || []).map((x) => ({ key: x.key, slot: x.group, item: x.item, off: x.off })), ...(r.custom || []).map((x) => ({ key: x.id, slot: "Custom item", item: { title: x.name, hero_asset: x.asset_id }, remarks: x.remarks, off: x.off }))].map((l) => <div key={l.key}
+      className={`glass overflow-hidden rounded-[26px] transition-opacity ${l.off ? "opacity-40 grayscale" : ""} ${v.focus_item && l.item?.key === v.focus_item ? "ring-2 ring-blush-edge" : ""}`} data-testid={`tv-line-${l.key}`} data-off={l.off ? "true" : "false"}>
       <ProductImg id={l.item?.hero_asset} tvToken={t} className="aspect-[4/3] w-full" />
       <div className="p-4"><div className="text-xs uppercase tracking-[0.14em] text-ink/50">{l.slot}</div><div className="text-lg font-semibold text-ink">{l.retained ? `Yours (retained): ${r.retained}` : l.item?.title}</div>
-        {l.changed && <div className="text-sm font-semibold text-rose-500">Changed</div>}</div></div>)}</div></div>;
+        {l.remarks && <div className="text-sm text-ink/60">{l.remarks}</div>}
+        {l.off ? <div className="text-sm font-semibold text-ink/60">Not taking</div> : l.changed && <div className="text-sm font-semibold text-rose-500">Changed</div>}</div></div>)}</div></div>;
 }
 
 function TvBoards({ v, review }) {
@@ -75,15 +114,20 @@ function TvBoards({ v, review }) {
 
 export function Stage({ s, onPlay, tvToken }) {
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || CHAPTERS[0];
+  if (ch.key === "moodboards" && s.colours) return <TvColours v={s.colours} t={tvToken} />;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} />;
   if (ch.key === "customise" && s.customise) return <TvCustomise v={s.customise} t={tvToken} />;
-  if (ch.key === "welcome") return <div key="welcome" className="space-y-8" data-testid="chapter-welcome"><BrandLogo className="h-14 sm:h-16" testid="welcome-brand-logo" /><Reveal text={`Welcome, ${s.family}`} className="text-5xl sm:text-6xl xl:text-7xl" />
-    {s.flat && <p className="text-lg text-ink/60" data-testid="welcome-flat-line">{[s.flat.project, s.flat.label, s.flat.flat_type?.name].filter(Boolean).join(" · ")}</p>}<Film film={s.welcome_film} onPlay={onPlay} /></div>;
+  if (ch.key === "welcome") return <div key="welcome" className="space-y-8" data-testid="chapter-welcome"><BrandLogo className="h-14 sm:h-16" testid="welcome-brand-logo" /><Reveal text={s.guest ? "Welcome" : `Welcome, ${s.family}`} className="text-5xl sm:text-6xl xl:text-7xl" />
+    {s.flat && <p className="text-lg text-ink/60" data-testid="welcome-flat-line">{[s.flat.project, s.flat.label, s.flat.flat_type?.name].filter(Boolean).join(" · ")}</p>}
+    {s.welcome_film ? <CinemaPlayer film={s.welcome_film} onPlay={onPlay} playing={!!s.play?.welcome_playing} tv={!!tvToken} testid="welcome-film" /> : <WelcomeTableau tv={!!tvToken} />}</div>;
   if (ch.key === "flat") {
     const total = s.rooms.reduce((a, r) => a + (r.L || 0) * (r.W || 0), 0) || 1;
-    return <div key="flat" className="space-y-6" data-testid="chapter-flat"><Reveal text={s.flat ? `Flat ${s.flat.label}` : "Your flat"} className="text-5xl xl:text-6xl" />
-      {s.flat?.flat_type && <p className="text-lg text-ink/60">{s.flat.flat_type.name} · {s.flat.flat_type.bhk} · {Number(s.flat.flat_type.carpet_sqft).toLocaleString("en-IN")} sq ft carpet</p>}
+    const yf = s.your_flat || {};
+    return <div key="flat" className="space-y-8" data-testid="chapter-flat"><Reveal text={s.flat ? `Flat ${s.flat.label}` : "Your flat"} className="text-5xl xl:text-6xl" />
+      {s.flat?.flat_type && <p className="text-lg text-ink/60">{[s.flat.flat_type.name, s.flat.flat_type.bhk, s.flat.flat_type.carpet_sqft && `${Number(s.flat.flat_type.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}
+      <FilmsSection films={yf.films} level={s.play?.film_level} playing={!!s.play?.film_playing} tv />
+      <PlansSection plans={yf.plans} src={(id) => tvMedia(id, tvToken, "large")} tv />
       <div className="flex flex-wrap gap-3">{s.rooms.map((r, i) => <div key={r.name} style={{ flexGrow: Math.max(1, Math.round(((r.L * r.W) / total) * 40)), animationDelay: `${i * 50}ms` }}
         className={`animate-rise min-w-[150px] rounded-[26px] p-5 ${r.scope === "deferred" ? "glass border-2 border-dashed !border-ink/25" : "pearl"}`} data-testid={`stage-room-${i}`}>
         <div className="flex items-start justify-between gap-2"><div className={`font-serif text-2xl ${r.scope === "deferred" ? "text-ink/60" : "text-ink"}`}>{r.name}</div>{r.scope === "deferred" && <span className="droplet-teal rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em]" data-testid={`stage-room-later-${i}`}>Later</span>}</div>

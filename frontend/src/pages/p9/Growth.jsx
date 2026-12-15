@@ -35,7 +35,7 @@ export default function Growth() {
   const review = async (c, approved) => { try { await api.patch(`/growth/concepts/${c.id}`, { level: c.level, approved }); toast.success(approved ? "Approved for this level" : "Rejected"); load(); } catch (e) { toast.error(errMsg(e)); } };
   const waveAct = async (w, act) => { try { await api.post(`/growth/waves/${w.id}/${act}`); toast.success(act === "resume" ? "Wave resumed" : "Paused by Owner — resume anytime"); load(); } catch (e) { toast.error(errMsg(e)); } };
   const toggle = async () => { try { await api.patch("/growth/settings", { preapproval: !d.settings.preapproval }); load(); } catch (e) { toast.error(errMsg(e)); } };
-  if (!d) return <div className="h-96 animate-pulse rounded-[30px] bg-paper-2" data-testid="growth-loading" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-[30px]" data-testid="growth-loading" />;
   const pct = (100 * d.total_unique) / d.goal10x;
   return <div className="space-y-6" data-testid="growth-page">
     <PageHead eyebrow="Design growth engine" title="Growth dashboard" testid="growth-head">Unique approved designs, counted once per form or mechanism within a family.</PageHead>

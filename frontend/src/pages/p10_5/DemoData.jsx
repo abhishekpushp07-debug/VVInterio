@@ -24,7 +24,7 @@ function DemoDataOwner() {
   const load = useCallback(() => api.get("/demo").then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e))), []);
   useEffect(() => { load(); }, [load]);
   useEffect(() => { if (d?.job?.state !== "running") return undefined; const t = setInterval(load, 1500); return () => clearInterval(t); }, [d?.job?.state, load]);
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const live = d.counts.live;
   const total = ARCH.reduce((a, k) => a + live[k], 0);
   const running = d.job.state === "running";
@@ -39,18 +39,18 @@ function DemoDataOwner() {
       </PageHead>
       <p className="max-w-2xl text-sm leading-relaxed text-ink/70">4 DEMO societies (2 Pune, 2 Mumbai) with towers, flats, flat types and active InDesign looks; 12 families across stages with 4 confirmed v2 Selection PDFs; 20 leads; 15 visits; 2 offers; 4 testimonials and referral links. Every record carries a DEMO chip, never sends real messages (test outbox only) and is left out of Owner reports unless “Include demo” is on. Remove archives — nothing is deleted; Load restores without duplicates.</p>
       <section className="glass flex flex-wrap items-center justify-between gap-4 rounded-[26px] p-5" data-testid="demo-state">
-        <div className="flex items-center gap-3"><Database className="h-5 w-5 text-[#1C6E9E]" /><span className="text-sm">State: <b data-testid="demo-state-label">{running ? `Loading — ${d.job.step}` : total ? "Loaded" : d.state === "archived" ? "Archived" : "Not loaded"}</b></span>
+        <div className="flex items-center gap-3"><Database className="h-5 w-5 text-[#17628D]" /><span className="text-sm">State: <b data-testid="demo-state-label">{running ? `Loading — ${d.job.step}` : total ? "Loaded" : d.state === "archived" ? "Archived" : "Not loaded"}</b></span>
           {d.job.state === "done" && d.job.seconds != null && <Chip tone="soft">last run {d.job.seconds}s</Chip>}{d.job.state === "failed" && <Chip tone="line" data-testid="demo-failed">{d.job.step}</Chip>}</div>
         <label className="flex items-center gap-3 text-sm font-semibold text-ink"><Switch checked={!!d.include_demo} onCheckedChange={include} data-testid="demo-include-switch" />Include demo in Owner reports and counts</label>
       </section>
-      {boot && <section className="rounded-2xl border border-sand bg-white/70 p-4 text-sm" data-testid="boot-status">
+      {boot && <section className="rounded-2xl glass p-4 text-sm" data-testid="boot-status">
         <b>Startup seeding:</b> <span data-testid="boot-state">{boot.state}</span>{boot.bundle && <span className="text-ink/60"> · seed bundle v{boot.bundle.version} imported {boot.bundle.imported_at?.slice(0, 10)}</span>}
         {boot.steps.filter((x) => !x.ok).map((x) => <div key={x.step} className="mt-1 text-xs text-[#8A2C44]" data-testid="boot-warning">{x.step}: {x.note}</div>)}
         {boot.steps.filter((x) => x.ok && x.note).map((x) => <div key={x.step} className="mt-1 text-xs text-ink/60">{x.step}: {x.note}</div>)}
       </section>}
       {!!d.job.errors?.length && <div className="rounded-2xl border border-blush-edge bg-blush p-4 text-xs" data-testid="demo-errors">{d.job.errors.map((e) => <div key={e}>{e}</div>)}</div>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid="demo-counts">
-        {Object.keys(LABEL).map((k) => <div key={k} className="rounded-2xl border border-sand bg-white/70 p-4" data-testid={`demo-count-${k}`}>
+        {Object.keys(LABEL).map((k) => <div key={k} className="rounded-2xl glass p-4" data-testid={`demo-count-${k}`}>
           <div className="font-serif text-3xl text-forest">{(live[k] ?? 0).toLocaleString("en-IN")}</div><div className="text-xs text-ink/60">{LABEL[k]}{ARCH.includes(k) && d.counts.archived[k] ? ` · ${d.counts.archived[k]} archived` : ""}</div></div>)}
       </div>
       <AlertDialog open={ask} onOpenChange={setAsk}>

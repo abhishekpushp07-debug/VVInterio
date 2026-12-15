@@ -80,7 +80,7 @@ def board_out(b, detail=False, all_images=False):
     o = {k: b.get(k) for k in ("code", "name", "collection", "material_direction", "approved_levels", "hidden")}
     o["roles"] = [{**r, "name": r.get("name") if b.get("type") == "editorial" and r.get("name") else nearest(r["hex"], NAMED)} for r in b["roles"]]
     o["tones"] = tones(b)
-    o["rooms"] = ROOMS_FOR.get(b["collection"], [])
+    o["rooms"] = b.get("rooms") or ROOMS_FOR.get(b["collection"], [])  # MB23 library boards carry their own room focus
     if b.get("type") == "editorial":
         o.update({k: b.get(k) for k in ED_FIELDS})
         o["images"] = [ed_image(i, all_images) for i in b.get("images", [])]

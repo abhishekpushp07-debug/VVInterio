@@ -1,0 +1,104 @@
+[
+ {
+  "where": "sidebar (today)",
+  "before": [
+   218,
+   242,
+   239
+  ],
+  "before_hue": 173,
+  "after": [
+   218,
+   237,
+   243
+  ],
+  "after_hue": 194,
+  "after_sat": 0.51,
+  "green_after": false
+ },
+ {
+  "where": "sidebar (societies)",
+  "before": [
+   218,
+   242,
+   239
+  ],
+  "before_hue": 173,
+  "after": [
+   218,
+   237,
+   243
+  ],
+  "after_hue": 194,
+  "after_sat": 0.51,
+  "green_after": false
+ },
+ {
+  "where": "page silk behind header (today)",
+  "before": [
+   252,
+   251,
+   249
+  ],
+  "before_hue": 40,
+  "after": [
+   252,
+   251,
+   249
+  ],
+  "after_hue": 40,
+  "after_sat": 0.33,
+  "green_after": false
+ },
+ {
+  "where": "page silk (societies)",
+  "before": [
+   252,
+   251,
+   249
+  ],
+  "before_hue": 40,
+  "after": [
+   252,
+   251,
+   249
+  ],
+  "after_hue": 40,
+  "after_sat": 0.33,
+  "green_after": false
+ },
+ {
+  "where": "page silk (setup)",
+  "before": [
+   252,
+   251,
+   249
+  ],
+  "before_hue": 40,
+  "after": [
+   252,
+   251,
+   249
+  ],
+  "after_hue": 40,
+  "after_sat": 0.33,
+  "green_after": false
+ },
+ {
+  "where": "page silk (data)",
+  "before": [
+   252,
+   251,
+   249
+  ],
+  "before_hue": 40,
+  "after": [
+   252,
+   251,
+   249
+  ],
+  "after_hue": 40,
+  "after_sat": 0.33,
+  "green_after": false
+ }
+]

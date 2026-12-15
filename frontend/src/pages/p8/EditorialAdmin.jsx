@@ -22,7 +22,7 @@ function Board({ code, back, onChanged }) {
   useEffect(() => { load(); }, [load]);
   const busy = b?.images?.some((x) => x.status === "generating");
   useEffect(() => { if (!busy) return undefined; const t = setInterval(load, 6000); return () => clearInterval(t); }, [busy, load]);
-  if (!b) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!b) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const act = async (fn, ok) => { try { await fn(); toast.success(ok); load(); onChanged(); } catch (e) { toast.error(errMsg(e)); } };
   const review = (im) => <div className="absolute right-1.5 top-1.5 flex gap-1">
     <button type="button" aria-label="Approve" onClick={() => act(() => api.patch(`/editorial/${code}/images/${im.slot}`, { approved: true }), "Image approved")} className={`flex h-7 w-7 items-center justify-center rounded-full ${im.approved === true ? "bg-sky text-white" : "bg-white/90 text-ink"}`} data-testid={`img-approve-${im.slot}`}><Check className="h-4 w-4" /></button>
@@ -43,7 +43,7 @@ export default function EditorialAdmin() {
   const load = useCallback(() => { api.get("/editorial/job").then((r) => setJ(r.data)); api.get("/moodboards", { params: { type: "editorial", level: lv || undefined } }).then((r) => setG(r.data)); }, [lv]);
   useEffect(() => { load(); const t = setInterval(() => api.get("/editorial/job").then((r) => setJ(r.data)), 8000); return () => clearInterval(t); }, [load]);
   const run = async () => { try { await api.post("/editorial/generate"); toast.success("Image job started"); load(); } catch (e) { toast.error(errMsg(e)); } };
-  if (!j || !g) return <div className="h-96 animate-pulse rounded-[30px] bg-paper-2" />;
+  if (!j || !g) return <div className="h-96 lg-skeleton rounded-[30px]" />;
   return <div className="space-y-6" data-testid="editorial-admin">
     <PageHead eyebrow="Designer · AI concept imagery" title="Editorial boards" testid="editorial-head">24 editorial boards. Every image is labelled “AI concept — VV Interio” and stays private until a designer approves it.</PageHead>
     <Progress j={j} onRun={run} />

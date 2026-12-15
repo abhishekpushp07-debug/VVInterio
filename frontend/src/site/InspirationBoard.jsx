@@ -19,15 +19,15 @@ export default function InspirationBoard() {
   const [b, setB] = useState(null);
   const [err, setErr] = useState("");
   useEffect(() => { setB(null); setErr(""); pget(`/public/inspiration/${slug}`).then(setB).catch((e) => setErr(e.message || "Not found")); }, [slug]);
-  if (err) return <div className="mx-auto max-w-3xl px-4 py-20 text-center" data-testid="inspiration-board-missing"><h1 className="font-serif text-4xl">This board isn’t on the website</h1><Link to="/inspiration" className="mt-6 inline-flex min-h-[44px] items-center font-semibold text-[#1C6E9E] underline">See all inspiration</Link></div>;
+  if (err) return <div className="mx-auto max-w-3xl px-4 py-20 text-center" data-testid="inspiration-board-missing"><h1 className="font-serif text-4xl">This board isn’t on the website</h1><Link to="/inspiration" className="mt-6 inline-flex min-h-[44px] items-center font-semibold text-[#17628D] underline">See all inspiration</Link></div>;
   if (!b) return <div className="mx-auto h-[70vh] max-w-7xl animate-pulse rounded-3xl bg-[#EFE7DA]/60" aria-busy="true" />;
   const items = boardViewerItems(b);
   const rooms = b.rooms.filter(Boolean);
   return (
     <article className="mx-auto max-w-7xl px-4 py-10 sm:px-6" data-testid="inspiration-board">
-      <Link to="/inspiration" className="text-sm font-semibold text-[#1C6E9E] underline" data-testid="inspiration-back">Inspiration</Link>
+      <Link to="/inspiration" className="text-sm font-semibold text-[#17628D] underline" data-testid="inspiration-back">Inspiration</Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-        <div><div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B08D57]" data-testid="inspiration-level">{b.level}</div>
+        <div><div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#86693C]" data-testid="inspiration-level">{b.level}</div>
           <h1 className="mt-2 font-serif text-4xl leading-tight text-[#6B1F2A] sm:text-5xl lg:text-6xl" data-testid="inspiration-title">{b.name}</h1>
           {b.subtitle && <p className="mt-2 text-base text-ink/70 md:text-lg">{b.subtitle}</p>}</div>
         <p className="text-sm leading-relaxed text-ink/75 md:text-base" data-testid="inspiration-story">{b.story}</p>
@@ -44,7 +44,7 @@ export default function InspirationBoard() {
         <section className="glass rounded-[24px] p-6" data-testid="inspiration-palette"><h2 className="font-serif text-2xl">Palette</h2>
           <ul className="mt-4 space-y-2">{b.palette.map((p) => <li key={`${p.role}-${p.hex}`} className="flex items-center gap-3 text-sm"><span className="h-8 w-8 rounded-full border border-sand" style={{ background: p.hex }} aria-hidden="true" /><span><b>{p.name}</b> <span className="text-ink/55">· {p.role}</span></span></li>)}</ul></section>
         <section className="glass rounded-[24px] p-6" data-testid="inspiration-materials"><h2 className="font-serif text-2xl">Materials</h2>
-          <ul className="mt-4 flex flex-wrap gap-2">{b.materials.map((m) => <li key={m} className="rounded-full border border-sand bg-white/80 px-3 py-1 text-sm">{m}</li>)}</ul>
+          <ul className="mt-4 flex flex-wrap gap-2">{b.materials.map((m) => <li key={m} className="rounded-full glass px-3 py-1 text-sm">{m}</li>)}</ul>
           {!!b.mood_words?.length && <p className="mt-4 font-serif text-lg italic text-ink/70">{b.mood_words.join(" · ")}</p>}</section>
         <section className="glass rounded-[24px] p-6" data-testid="inspiration-rooms"><h2 className="font-serif text-2xl">Rooms</h2>
           <ul className="mt-4 space-y-1.5 text-sm">{rooms.map((r) => <li key={r}>{r}</li>)}</ul></section>

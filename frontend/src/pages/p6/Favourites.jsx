@@ -16,7 +16,7 @@ function GuestBoard() {
   const load = () => api.get("/woa/guest").then((r) => setD(r.data));
   useEffect(() => { load(); api.get("/families").then((r) => setFams(r.data.families)).catch(() => {}); }, []);
   const attach = async () => { try { const r = await api.post("/woa/guest/attach", { family_id: to }); toast.success(`Moved ${r.data.moved} favourites to ${r.data.family}`); const f = fams.find((x) => x.id === to); openFamily.set({ id: to, name: f?.name }); } catch (e) { toast.error(errMsg(e)); } };
-  if (!d) return <div className="h-40 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-40 lg-skeleton rounded-3xl" />;
   return <div className="space-y-4" data-testid="guest-board"><div className="eyebrow">Guest board · {d.items.length}</div>
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{d.items.map((i) => <Link key={i.item_key} to={`/woa/item/${encodeURIComponent(i.item_key)}`} className="glass overflow-hidden rounded-2xl" data-testid={`guest-item-${i.item_key}`}><ProductImg id={i.hero_asset} className="aspect-[4/3] w-full" /><div className="p-2 text-xs font-semibold">{i.title}</div></Link>)}</div>
     {!d.items.length && <p className="text-sm text-ink/55">Heart items while no family is open — they collect here.</p>}
@@ -34,7 +34,7 @@ export function FamilyFavourites({ fid: given }) {
   useEffect(() => { load().catch((e) => toast.error(errMsg(e))); }, [load]);
   const op = async (body, ok) => { try { await api.patch(`/families/${fid}/selection`, { unit_id: d.unit_id, version: d.version, ...body }); toast.success(ok); load(); } catch (e) { toast.error(errMsg(e)); load(); } };
   const share = async () => { try { const r = await api.post(`/families/${fid}/favourites/share`, null, { params: { unit_id: d.unit_id } }); setLink(r.data); navigator.clipboard?.writeText(window.location.origin + r.data.path); toast.success("Share link copied (valid 7 days)"); } catch (e) { toast.error(errMsg(e)); } };
-  if (!d) return <div className="h-40 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-40 lg-skeleton rounded-3xl" />;
   const groups = by === "room" ? d.by_room : d.by_category;
   return <div className="space-y-4" data-testid="family-favourites">
     <div className="flex flex-wrap items-center gap-3"><div className="font-serif text-2xl text-ink">{d.family} · {d.count} favourites</div>
@@ -46,7 +46,7 @@ export function FamilyFavourites({ fid: given }) {
       {rows.map((r) => <div key={r.id} className="glass flex flex-wrap items-center gap-3 rounded-2xl p-2.5" data-testid={`fav-${r.id}`}><ProductImg id={r.hero_asset} variant="thumb" className="h-14 w-16 rounded-xl" />
         <Link to={`/woa/item/${encodeURIComponent(r.item_key)}`} className="flex-1 text-sm font-semibold hover:underline">{r.title}<div className="text-xs font-normal text-ink/55">{by === "room" ? r.category : r.room}</div></Link>
         {r.final && <StatusPill tone="sky">Final pick</StatusPill>}
-        <select value={r.room_id || ""} onChange={(e) => op({ op: "fav_move", target_id: r.id, room_id: e.target.value || null }, "Moved")} className="rounded-lg border border-sand bg-white px-2 py-1 text-xs" aria-label="Room" data-testid={`fav-move-${r.id}`}>
+        <select value={r.room_id || ""} onChange={(e) => op({ op: "fav_move", target_id: r.id, room_id: e.target.value || null }, "Moved")} className="rounded-lg glass px-2 py-1 text-xs" aria-label="Room" data-testid={`fav-move-${r.id}`}>
           <option value="">Any room</option>{d.rooms.map((x) => <option key={x.room_id} value={x.room_id}>{x.name}</option>)}</select>
         <QuietButton onClick={() => op({ op: "fav_remove", target_id: r.id }, "Removed")} data-testid={`fav-remove-${r.id}`}><Trash2 className="h-4 w-4" /></QuietButton></div>)}</section>)}
     {!d.count && <p className="text-sm text-ink/55" data-testid="favs-empty">No favourites yet — heart items in World of Aesthetics or Customise.</p>}
@@ -66,7 +66,7 @@ export function SharedFavourites() {
   return <div className="mx-auto max-w-4xl space-y-6 px-5 py-10" data-testid="shared-favourites">
     <BrandLogo className="h-12" testid="shared-fav-brand-logo" />
     <div className="eyebrow">Favourites</div>
-    {!d ? <div className="h-40 animate-pulse rounded-3xl bg-paper-2" /> : d.error ? <h1 className="font-serif text-4xl text-ink" data-testid="shared-expired">{d.error}</h1> : <>
+    {!d ? <div className="h-40 lg-skeleton rounded-3xl" /> : d.error ? <h1 className="font-serif text-4xl text-ink" data-testid="shared-expired">{d.error}</h1> : <>
       <h1 className="font-serif text-5xl text-ink">{d.family}</h1><p className="text-sm text-ink/60">{d.count} favourites · read-only</p>
       {Object.entries(d.by_room).map(([room, rows]) => <section key={room} className="space-y-2"><div className="eyebrow">{room}</div>
         {rows.map((r, i) => <div key={i} className="glass flex items-center gap-3 rounded-2xl p-3"><div className="flex-1"><div className="font-semibold">{r.title}</div><div className="text-xs text-ink/55">{r.category}</div></div>{r.final && <StatusPill tone="sky">Final pick</StatusPill>}</div>)}</section>)}</>}

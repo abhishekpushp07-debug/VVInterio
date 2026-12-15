@@ -38,7 +38,7 @@ export function Sites() {
 function UnitCard({ u, onChange }) {
   const flag = async (body) => { try { await api.patch(`/units/${u.id}`, body); onChange?.(); toast.success("Unit updated"); } catch (e) { toast.error(errMsg(e)); } };
   return (
-    <div className="rounded-2xl border border-sand bg-white/70 p-4" data-testid={`unit-card-${u.label}`}>
+    <div className="rounded-2xl glass p-4" data-testid={`unit-card-${u.label}`}>
       <div className="flex flex-wrap items-center gap-2"><span className="font-serif text-xl text-forest">{u.label}</span><span className="font-mono text-xs" data-testid={`unit-number-${u.label}`}>{u.number ?? "no flat number"}</span>
         {u.layout_key ? <Link to={`/layouts/${u.layout_key}`}><Chip tone="forest">{u.layout_key} rev {u.layout_rev}</Chip></Link> : <Chip tone="line">Unmapped</Chip>}
         {u.needs_verification && <Chip tone="danger" data-testid={`unit-needs-verify-${u.label}`}>Mirrored/altered — packages unavailable until verified</Chip>}</div>
@@ -59,7 +59,7 @@ export function SiteDetail() {
   const load = useCallback(() => api.get(`/sites/${id}`).then((r) => { setS(r.data); setTower((t) => t || r.data.towers[0]?.id); }), [id]);
   useEffect(() => { load(); }, [load]);
   const openFloor = useCallback((f) => { setFloor(f); api.get(`/floors/${f}/units`).then((r) => setUnits(r.data.units)); }, []);
-  if (!s) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!s) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const t = s.towers.find((x) => x.id === tower);
   return (
     <div className="space-y-8" data-testid="site-detail">

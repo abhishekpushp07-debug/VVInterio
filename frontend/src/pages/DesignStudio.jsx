@@ -80,7 +80,7 @@ function Versions({ canEdit }) {
       {canEdit && <QuietButton onClick={publish} data-testid="publish-tree-btn">Publish tree as new version</QuietButton>}
       <div className="mt-6 space-y-2">
         {d?.versions.map((v) => (
-          <div key={v.number} className="flex flex-wrap items-center gap-3 rounded-2xl border border-sand bg-white/55 px-5 py-3" data-testid={`tree-version-${v.number}`}>
+          <div key={v.number} className="flex flex-wrap items-center gap-3 rounded-2xl glass px-5 py-3" data-testid={`tree-version-${v.number}`}>
             <span className="font-serif text-2xl text-forest">v{v.number}</span>
             <span className="flex-1 text-sm text-ink/60">{v.count} categories · {v.by} · {v.label}</span>
             {d.current_version === v.number ? <Chip tone="ok" data-testid={`tree-version-current-${v.number}`}>Current</Chip>
@@ -132,7 +132,7 @@ export default function DesignStudio() {
         {view === "tree" && <Segmented options={THEMES} value={theme} onChange={(v) => set("theme", v)} testid="studio-theme" />}
       </div>
       {view === "tree" && (
-        <div className="rounded-3xl border border-sand bg-white/50 px-5" data-testid="category-tree">
+        <div className="rounded-3xl glass px-5" data-testid="category-tree">
           {roots.length ? roots.map((c) => <div key={c.id}><Row c={c} depth={0} theme={theme} siblings={roots} onMove={onMove} drag={drag} canEdit={canEdit} />{render(c.id, 1)}</div>)
             : <div className="py-10 text-center text-ink/60">No categories placed in this theme yet.</div>}
         </div>

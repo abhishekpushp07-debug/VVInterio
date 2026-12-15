@@ -13,7 +13,7 @@ export default function SourceUsage() {
     api.get("/research/tree").then((r) => setT(r.data)).catch(() => {});
   }, []);
   if (denied) return <div className="glass rounded-[26px] p-8 text-ink/70" data-testid="usage-owner-only">The source data usage report is for the owner only.</div>;
-  if (!d) return <div className="h-96 animate-pulse rounded-[30px] bg-paper-2" data-testid="usage-loading" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-[30px]" data-testid="usage-loading" />;
   return <div className="space-y-6" data-testid="source-usage-page">
     <PageHead eyebrow="Owner · Build data" title="Source data usage" testid="usage-head">Every top-level section of the owner's build data — where it is used, or why it is parked.</PageHead>
     <div className="flex flex-wrap gap-2 text-sm"><StatusPill tone="sky" data-testid="usage-used-count">{d.used} used</StatusPill><StatusPill tone="pink" data-testid="usage-parked-count">{d.parked} parked</StatusPill>

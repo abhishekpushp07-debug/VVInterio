@@ -35,7 +35,7 @@ export function NewFlatType({ s, areas, onDone }) {
 export function FlatTypes({ s, areas, onDone }) {
   const [open, setOpen] = useState(false);
   return <div className="space-y-4">
-    <div className="overflow-x-auto rounded-3xl border border-sand bg-white/70"><table className="w-full min-w-[720px] text-sm" data-testid="flat-type-table">
+    <div className="overflow-x-auto rounded-3xl glass"><table className="w-full min-w-[720px] text-sm" data-testid="flat-type-table">
       <thead className="bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="p-3">Code</th><th className="p-3">Name</th><th className="p-3">BHK</th><th className="p-3">Carpet</th><th className="p-3">Super built-up</th><th className="p-3">Rooms</th><th className="p-3">Flats</th><th className="p-3">Blocks</th></tr></thead>
       <tbody>{s.flat_types.map((f) => <tr key={f.id} className="border-t border-sand" data-testid={`ft-row-${f.code}`}><td className="p-3"><Link to={`/flat-types/${f.id}`} className="font-mono font-semibold text-forest underline" data-testid={`ft-link-${f.code}`}>{f.code}</Link></td>
         <td className="p-3">{f.name}</td><td className="p-3">{f.bhk}</td><td className="p-3">{sqft(f.carpet_sqft)}</td><td className="p-3">{sqft(f.super_sqft)}</td><td className="p-3">{f.rooms}</td><td className="p-3 font-semibold" data-testid={`ft-count-${f.code}`}>{f.flat_count}</td><td className="p-3 text-xs">{f.blocks.join(" ")}</td></tr>)}</tbody>

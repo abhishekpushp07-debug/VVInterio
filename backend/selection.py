@@ -9,7 +9,7 @@ from core import AppError, db, now_iso
 from designs import label_of
 from families import display_name, family, front, get_family, ist, log
 from looks import PRICE_LABEL, ensure_ready, style_columns, styles_of
-from packages import compatible, count_label, item_brief, specs, uid
+from packages import count_label, item_brief, uid
 
 router = APIRouter(prefix="/api", tags=["InDesign selection & customise (cycle 6)"])
 STALE = "Updated on another device — reload"
@@ -80,7 +80,7 @@ async def chosen_rev(sel):
 
 
 # ---------- InDesign chapter ----------
-async def indesign_view(c, theme, public=False, show_prices=True):
+async def indesign_view(c, theme, public=False, show_prices=False):
     sel, rooms = c["sel"], c["rooms"]
     cols = await style_columns(c["lay"], c["lr"], c["site"], theme, c["u"])
     names = {r["room_id"]: r for r in cols["rooms"]}
@@ -121,28 +121,31 @@ async def indesign_view(c, theme, public=False, show_prices=True):
             at = (names.get(room.get("room_id")) or {}).get("area_type") or room.get("area_type")
             room["picture"] = by_slot.get(AREA_SLOT.get(at)) or (by_slot.get("bedroom") or by_slot.get("master_bedroom") if AREA_SLOT.get(at) in ("master_bedroom", "bedroom", "kids") else None)
     cats = [{"code": t["code"], "label": t["label"]} async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
-    return {"theme": theme, "theme_label": cols["theme_label"], "categories": cats, "styles": out, "price_label": PRICE_LABEL,
+    return {"theme": theme, "theme_label": cols["theme_label"], "categories": cats, "styles": out, **({"price_label": PRICE_LABEL} if show_prices else {}),
             "flat_type": {"name": c["lay"]["name"], "code": c["lay"].get("code", c["lay"]["key"])},
             **({} if public or not preparing else {"preparing": preparing, "preparing_note": f"{preparing} design{'s are' if preparing > 1 else ' is'} being prepared for this flat type"})}
 
 
 @router.get("/families/{fid}/indesign", summary="InDesign chapter: the 5 styles of a category for the family's own flat type, with tour (in-scope rooms, own sizes, retained), reactions, compare, staff notes, 'Why this style'")
-async def indesign(fid: str, theme: str = "minimal", unit_id: Optional[str] = None, user=Depends(front)):
+async def indesign(fid: str, theme: str = "minimal", unit_id: Optional[str] = None, prices: bool = False, user=Depends(front)):
+    import pres4
     c = await context(fid, unit_id)
     await ensure_ready(c["lay"]["id"])  # HOT1 REQ-767: a flat type without looks is prepared at once
     sel = c["sel"]
-    v = await indesign_view(c, theme)
+    v = await indesign_view(c, theme, show_prices=prices and await pres4.can_show(user))  # PRES4: prices only when the Owner allows them
     hist = [{**h, "ist": ist(h["at"])} for h in sel["history"]]
     return {**v, "unit_id": c["u"]["id"], "version": sel["version"], "chosen": sel["chosen"], "history": hist, "compare": sel["compare"]}
 
 
 @router.get("/families/{fid}/indesign/compare", summary="Compare 2–4 ticked designs side by side, room by room (ID3 REQ-697)")
-async def compare(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
+async def compare(fid: str, unit_id: Optional[str] = None, prices: bool = False, user=Depends(front)):
+    import pres4
     c = await context(fid, unit_id)
     out = []
+    show = prices and await pres4.can_show(user)
     for sid in c["sel"]["compare"]:
         theme = sid.rsplit("-", 1)[0]
-        v = await indesign_view(c, theme)
+        v = await indesign_view(c, theme, show_prices=show)
         out += [s for s in v["styles"] if s["style_id"] == sid]
     rooms = list(dict.fromkeys(r["name"] for s in out for r in s["rooms"]))
     return {"styles": out, "rooms": rooms}
@@ -156,8 +159,11 @@ async def customise_view(c, public=False):
         return {"chosen": None, "message": "Choose an InDesign style first", "version": sel["version"], "unit_id": c["u"]["id"]}
     keys = {(s.get("included") or {}).get("item_key") for r in rev["rooms"] for s in r["slots"]} | {x["item_key"] for x in sel["swaps"].values()}
     keys |= {e["item_key"] for ex in sel["extras"].values() for e in ex} | {x["item_key"] for x in sel["favourites"]}
-    b = {i["key"]: i async for i in db.items.find({"key": {"$in": [k for k in keys if k]}}, ITEM_FIELDS)}
-    brief = lambda k: k and b.get(k) and {x: b[k].get(x) for x in ("key", "title", "hero_asset", "family", "family_name")}  # noqa: E731
+    import pres3
+    b = await pres3.lib_items(keys)
+    brief = lambda k: k and b.get(k) and {x: b[k].get(x) for x in ("key", "title", "hero_asset", "family", "family_name", "reference")}  # noqa: E731
+    off = sel.get("off") or {}
+    touches = await pres3.all_touches(c, rev)
     out = []
     for r in sorted(rev["rooms"], key=lambda x: list(rooms).index(x["room_id"]) if x["room_id"] in rooms else 99):
         fam = rooms.get(r["room_id"])
@@ -171,13 +177,20 @@ async def customise_view(c, public=False):
                 continue
             sw = sel["swaps"].get(k)
             line = {"key": k, "slot_id": s["id"], "slot": s["name"], "families": s.get("families", []), "count_label": count_label(s),
-                    "included": brief(inc), "item": brief(sw["item_key"]) if sw else brief(inc), "changed": bool(sw), "retained": retained_match(fam, s)}
+                    "included": brief(inc), "item": brief(sw["item_key"]) if sw else brief(inc), "changed": bool(sw), "retained": retained_match(fam, s), "off": k in off,
+                    "group": pres3.group_of((s.get("families") or ["?"])[0])}
             if not public:
                 line.update({"note": sel["item_notes"].get(k, ""), "favourites": [x for x in sel["favourites"] if x.get("slot_key") == k]})
             lines.append(line)
-        extras = [{**e, "item": brief(e["item_key"]), **({} if public else {"note": sel["item_notes"].get(e["id"], "")})} for e in sel["extras"].get(r["room_id"], [])]
+        if not public:
+            await pres3.mark_fit(c, rev, r["room_id"], lines)
+        extras = [{**e, "item": brief(e["item_key"]), "off": e["id"] in off, "group": pres3.group_of((b.get(e["item_key"]) or {}).get("family")),
+                   **({} if public else {"note": sel["item_notes"].get(e["id"], "")})} for e in sel["extras"].get(r["room_id"], [])]
+        tch = [{**t, "off": t["key"] in off} for t in touches.get(r["room_id"], [])]
+        cus = [{**x, "off": x["id"] in off} for x in (sel.get("custom") or {}).get(r["room_id"], [])]
         room = {"room_id": r["room_id"], "name": fam["name"], "area_type": fam.get("area_type"), "L": fam["L"], "W": fam["W"], "retained": fam["retained"],
-                "lines": lines, "extras": extras, "changes": sum(1 for x in lines if x["changed"]) + len(extras)}
+                "lines": lines, "extras": extras, "touches": tch, "custom": cus, "changes": sum(1 for x in lines if x["changed"]) + len(extras),
+                "taking": sum(not x["off"] for x in lines + extras + tch + cus), "not_taking": sum(x["off"] for x in lines + extras + tch + cus)}
         if not public:
             room["favourites"] = [{**x, "item": brief(x["item_key"])} for x in sel["favourites"] if x.get("room_id") == r["room_id"]]
         out.append(room)
@@ -202,27 +215,10 @@ def find_slot(rev, room_id, slot_id):
 
 
 async def alternatives(c, rev, room_id, slot_id, q="", colour="", material=""):
-    s = find_slot(rev, room_id, slot_id)
-    fam = c["rooms"].get(room_id) or {}
-    query = {"family": {"$in": s.get("families", [])}, "approved_themes": rev["theme"], "status": {"$ne": "draft"}, "category_retired": {"$ne": True}}
-    items = [i async for i in db.items.find(query, ITEM_FIELDS).sort("key", 1)]
-    sp = await specs(i["key"] for i in items)
-    wall = max(fam.get("L") or 0, fam.get("W") or 0) * 304.8
-    favs = {x["item_key"] for x in c["sel"]["favourites"] if x.get("room_id") == room_id}
-    out = []
-    for i in items:
-        t = tag_item(i, sp.get(i["key"]))
-        if q and q.lower() not in (i["title"] + " " + (i.get("finish") or "")).lower():
-            continue
-        if (colour and not set(colour.split(",")) & set(t["colours"])) or (material and material not in t["materials"]):
-            continue
-        w = (sp.get(i["key"]) or {}).get("width_mm")
-        why = compatible(s, sp.get(i["key"]))
-        fit = "width" in why or bool(w and wall and w > wall)
-        out.append({**{k: t.get(k) for k in ("key", "title", "hero_asset", "family_name", "finish", "colours", "materials")}, "width_mm": w,
-                    "check_fit": fit, "fit_reasons": why, "favourite": i["key"] in favs})
-    out.sort(key=lambda x: (not x["favourite"], x["check_fit"], x["key"]))
-    return s, out
+    """PRES3: every product source that fits the room ('Matches this design' then 'More from our library')."""
+    import pres3
+    s, matches, more, _ = await pres3.options(c, rev, room_id, slot_id, q, "", colour, material)
+    return s, matches + more
 
 
 @router.get("/families/{fid}/customise/alternatives", summary="Compatible alternatives for a slot: approved for the category AND the look's level; 'Check fit' when wider than the wall; favourites first; search + colour / material filters")

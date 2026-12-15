@@ -53,7 +53,7 @@ export default function LookFilm({ m: m0, src, onState, sync, tv = false }) {
     <button type="button" onClick={() => setStudio(false)} className={`${btn} glass`} data-testid="film-auto-btn"><Film className="h-4 w-4" />Auto film</button></div>;
   return <div className="space-y-3" data-testid={`look-film-${m.package_id}`}>
     <div className="relative"><FilmStage m={m} src={src} t={still ? starts[i] : t} still={still} />
-      {tv && !playing && t > 0 && t < m.total_s && <div className="pointer-events-none absolute right-[2%] top-[3%] z-50 inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-2 text-sm font-semibold text-[#6B1F2A] shadow-sm backdrop-blur" role="status" data-testid="tv-film-paused"><Pause className="h-4 w-4" />Paused</div>}</div>
+      {tv && !playing && t > 0 && t < m.total_s && <div className="pointer-events-none absolute right-[2%] top-[3%] z-50 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#6B1F2A] shadow-sm" role="status" data-testid="tv-film-paused"><Pause className="h-4 w-4" />Paused</div>}</div>
     {!tv && <div className="flex flex-wrap items-center gap-2">
       {still ? <>
         <button type="button" onClick={() => jump(i - 1)} disabled={i === 0} className={`${btn} glass`} data-testid="film-prev-btn"><SkipBack className="h-4 w-4" />Previous</button>

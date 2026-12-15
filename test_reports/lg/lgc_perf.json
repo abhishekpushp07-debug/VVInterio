@@ -1,0 +1,87 @@
+{
+ "bundle": {
+  "pre_lg": {
+   "js": {
+    "main_gz_kb": 137.7,
+    "all_gz_kb": 380.9,
+    "files": 11
+   },
+   "css": {
+    "main_gz_kb": 19.8,
+    "all_gz_kb": 19.8,
+    "files": 1
+   },
+   "media_kb": 0.0
+  },
+  "now": {
+   "js": {
+    "main_gz_kb": 139.1,
+    "all_gz_kb": 411.5,
+    "files": 11
+   },
+   "css": {
+    "main_gz_kb": 22.5,
+    "all_gz_kb": 22.5,
+    "files": 1
+   },
+   "media_kb": 2.1
+  }
+ },
+ "fcp": {
+  "/|desktop": {
+   "pre_lg_ms": 224.8,
+   "now_ms": 228.5,
+   "added_ms": 3.7
+  },
+  "/|mobile": {
+   "pre_lg_ms": 466.6,
+   "now_ms": 433.4,
+   "added_ms": -33.2
+  },
+  "/designs/minimal-06|desktop": {
+   "pre_lg_ms": 333.1,
+   "now_ms": 307.3,
+   "added_ms": -25.8
+  },
+  "/designs/minimal-06|mobile": {
+   "pre_lg_ms": 548.6,
+   "now_ms": 565.1,
+   "added_ms": 16.5
+  },
+  "/homes|desktop": {
+   "pre_lg_ms": 326.9,
+   "now_ms": 307.6,
+   "added_ms": -19.3
+  },
+  "/homes|mobile": {
+   "pre_lg_ms": 533.8,
+   "now_ms": 467,
+   "added_ms": -66.8
+  },
+  "/price-calculator|desktop": {
+   "pre_lg_ms": 327.8,
+   "now_ms": 270.5,
+   "added_ms": -57.3
+  },
+  "/price-calculator|mobile": {
+   "pre_lg_ms": 519.2,
+   "now_ms": 489.8,
+   "added_ms": -29.4
+  },
+  "/book-visit|desktop": {
+   "pre_lg_ms": 368.2,
+   "now_ms": 291.5,
+   "added_ms": -76.7
+  },
+  "/book-visit|mobile": {
+   "pre_lg_ms": 522.8,
+   "now_ms": 512.5,
+   "added_ms": -10.3
+  }
+ },
+ "max_added_ms": 16.5,
+ "budget": {
+  "must_ms": 150,
+  "plan_ms": 50
+ }
+}

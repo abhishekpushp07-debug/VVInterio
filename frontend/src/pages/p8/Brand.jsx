@@ -38,7 +38,7 @@ export default function Brand() {
   const load = (d) => { setB(d); setForm(Object.fromEntries(FIELDS.map(([k]) => [k, d[k] || ""]))); resetBrandCache(); };
   useEffect(() => { api.get("/brand").then((r) => load(r.data)).catch((e) => toast.error(errMsg(e))); }, []);
   const save = async () => { try { load((await api.patch("/brand", form)).data); toast.success("Brand saved"); } catch (e) { toast.error(errMsg(e)); } };
-  if (!b) return <div className="h-96 animate-pulse rounded-[30px] bg-paper-2" data-testid="brand-loading" />;
+  if (!b) return <div className="h-96 lg-skeleton rounded-[30px]" data-testid="brand-loading" />;
   return <div className="space-y-8" data-testid="brand-page">
     <PageHead eyebrow="Owner · Brand kit" title="Brand" testid="brand-head">Shown on selection PDFs, estimate PDFs, Present welcome, the showroom TV and shared pages.</PageHead>
     <div className="grid gap-5 md:grid-cols-2"><LogoSlot variant="light" b={b} onDone={load} /><LogoSlot variant="dark" b={b} onDone={load} /></div>

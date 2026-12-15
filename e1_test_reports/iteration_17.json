@@ -1,0 +1,29 @@
+{
+  "iteration": 17,
+  "phase": "fit1",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "improvements": [
+    {"severity": "low", "title": "Studio fit page 'Rebuild options' only reloads once after 4s; OWNER-3BHK rebuild takes ~17s, so the 'Built …' line stays stale until manual refresh", "evidence": "First run of fit1-studio-fit-designer-page: fit-like-rule still 'Built 2026-12-14 21:22 UTC in 17.27s' after 90s, while GET /api/fit/layouts showed built_at 21:24:45 (seconds 17.19). Backend rebuild works; check now reloads the page and passes."}
+  ],
+  "action_items": [],
+  "notes": [
+    "Toggle timings: WoA 143ms, Show all 298ms, Fits my rooms 444ms (12 cards each, ≤1.5s).",
+    "Images in fit/WoA cards are lazy-loaded; they show a blank placeholder briefly and then load (naturalWidth>0 confirmed). No broken images.",
+    "Test data created (tscheck namespace, cannot be deleted - no family delete API): tscheck-fit1-* families incl. 42e91962d2c5 (on P-101, confirmed SEL-2026-01791-v1), a guest family, a GM C-1102 family; their present sessions were ended. FIT1 demo family 64591245f038 left unchanged (Selected, no chosen, 0 versions). Rao family chosen minimal-1 and status unchanged.",
+    "OWNER-3BHK fitted options were rebuilt twice (API test + UI check), as JRN-547 asks. No paid AI was triggered."
+  ],
+  "checks": [
+    {"criterion": "JRN-547/549/552 fit API", "name": "e1_tests/test_tscheck_fit1.py", "lane": "backend", "status": "passed", "evidence": "5 passed: GET /families/64591245f038/fit 200 has_sizes=true mode=fit, 3 made_for_flat, BED01 captions 'Fits your 8′3″ × 8′11″…', no queen/king; guest family fit has_sizes=false mode=all; GET/POST /fit/layouts/34cc6ad467dd(/rebuild) 200; sketch PNG; consultant GET /eng0/sheet 403"},
+    {"criterion": "JRN-549 Fits my rooms default", "name": "fit1-meeting-fit-toggles", "lane": "browser", "status": "passed", "evidence": "fit-view on load, 3 Made-for-flat notes, BED01 shows 'Fits your 8′3″ × 8′11″ bedroom · 4-foot bed', no queen/king"},
+    {"criterion": "JRN-550 toggles", "name": "fit1-meeting-fit-toggles", "lane": "browser", "status": "passed", "evidence": "WoA label 'Inspiration — sized for your rooms by our designer'; switch times {woa:143, all:298, fit:444} ms"},
+    {"criterion": "JRN-551 no empty boxes", "name": "fit1-pictures-load", "lane": "browser", "status": "passed", "evidence": "sketch cards (data-kind=sketch) present; VV and WoA images load (naturalWidth>0); 0 broken images"},
+    {"criterion": "JRN-552 guest / no sizes", "name": "fit1-guest-no-sizes-show-all", "lane": "browser", "status": "passed", "evidence": "only 'Show all' mode; 'Staff only: Add room sizes to see what fits'; no fit-view"},
+    {"criterion": "JRN-553 TV mirrors", "name": "fit1-tv-mirrors-fit", "lane": "browser", "status": "passed", "evidence": "tv-fit shown, opened bed option → tv-fit-option caption '4-foot bed'; WoA → tv-woa; Show all clears; no ₹/GST/Staff/spec/Copy prompt on TV"},
+    {"criterion": "JRN-554 flow unchanged", "name": "fit1-made-for-flat-choose-pdf", "lane": "browser", "status": "passed", "evidence": "Chose minimal-13 from Made for your flat → Customise → Review confirm → SEL-2026-01791-v1 PDF 200 starts %PDF (on tscheck family on P-101)"},
+    {"criterion": "JRN-547 designer fitted-options page", "name": "fit1-studio-fit-designer-page", "lane": "browser", "status": "passed", "evidence": "Designer: BED01 first category 10 captions/visuals/sources; Copy prompt + Drop present; Rebuild updated built_at (after reload); consultant /studio/eng0 shows no eng0-head and no 'Fit proof (ENG0)' nav"},
+    {"criterion": "Regression: Green Meadows C-1102 + public /designs/minimal-06", "name": "fit1-regression-gm-c1102-public", "lane": "browser", "status": "passed", "evidence": "public page loads; C-1102 meeting InDesign fit-view + Show all style cards; Rao chosen minimal-1 and status unchanged before/after"}
+  ]
+}

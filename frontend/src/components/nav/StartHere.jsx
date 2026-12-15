@@ -25,7 +25,7 @@ export function StartHere() {
       </div>
       <ol className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{STEPS.map(([t, s, to], i) => (
         <li key={t}><Link to={to} data-testid={`start-step-${i + 1}`} className="group flex h-full gap-3 rounded-2xl border border-sand bg-white/70 p-4 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#9CCBE6]">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF5FB] font-serif text-lg text-[#1C6E9E]">{i + 1}</span>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF5FB] font-serif text-lg text-[#17628D]">{i + 1}</span>
           <span className="min-w-0"><span className="block text-sm font-semibold text-ink">{t}</span><span className="block text-xs text-ink/60">{s}</span></span></Link></li>))}</ol>
     </section>
   );

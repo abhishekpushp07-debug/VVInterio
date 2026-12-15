@@ -102,7 +102,8 @@ def card_grid(cards, w=104):
         else:
             pic = f'<div style="background-color:#EFE7DA;padding:30pt 6pt;text-align:center"><span class="small" style="color:{MAROON}">{esc(c["title"])}</span></div>'
         tag = "Yours (retained)" if c.get("retained") else esc(c.get("category") or "")
-        cells.append(f'<td style="width:25%;border:none;padding:3pt;vertical-align:top">{pic}<p class="small" style="margin:2pt 0 0 0"><b>{esc(c["title"])}</b><br/><span class="muted">{tag}</span></p></td>')
+        rem = f'<br/><i>{esc(c["remarks"])}</i>' if c.get("remarks") else ""
+        cells.append(f'<td style="width:25%;border:none;padding:3pt;vertical-align:top">{pic}<p class="small" style="margin:2pt 0 0 0"><b>{esc(c["title"])}</b><br/><span class="muted">{tag}</span>{rem}</p></td>')
     rows = ["".join(cells[i:i + 4]) + '<td style="border:none"></td>' * (4 - len(cells[i:i + 4])) for i in range(0, len(cells), 4)]
     return "".join(f"<table><tr>{r}</tr></table>" for r in rows)
 
@@ -119,7 +120,19 @@ def room_block(r, b, own, strip, accent, compact=False):
             + (f'<p class="small muted" style="margin:1pt 0 0 0">Materials: {" · ".join(esc(n) for _, n in tiles)}</p>' if tiles and not r.get("_hero") else "")
             + (f'<p style="margin:5pt 0 0 0"><span class="eyebrow">MOOD WORDS</span> &#160; <i style="font-family:Serif;font-size:13pt;color:{MAROON}">{esc(r["mood_words"])}</i></p>' if r["mood_words"] else "")
             + (f'<p class="small" style="margin:3pt 0 0 0"><b>Yours (retained):</b> {esc(r["retained"])}</p>' if r.get("retained") else "")
-            + f'<p style="height:6pt"></p>{card_grid(r["_cards"], 90 if compact else 104)}')
+            + f'<p style="height:6pt"></p>{grouped(r, 90 if compact else 104)}')
+
+
+def grouped(r, w):
+    """PRES3 REQ-844: Furniture · Storage · Finishing touches · Custom items (older snapshots have no groups: one grid, so frozen PDFs stay identical)."""
+    cards = r["_cards"]
+    if not any(c.get("group") for c in cards):
+        return card_grid(cards, w)
+    out = "".join(f'<p class="eyebrow" style="margin:6pt 0 2pt 0">{esc(g.upper())} · {n}</p>{card_grid(sub, w)}'
+                  for g in ("Furniture", "Storage", "Finishing touches", "Custom items") for sub in [[c for c in cards if c.get("group") == g]] for n in [len(sub)] if sub)
+    if r.get("not_taking"):
+        out += f'<p class="small muted" style="margin:4pt 0 0 0"><b>Not taking:</b> {" · ".join(esc(x) for x in r["not_taking"])}</p>'
+    return out
 
 
 def short(r):

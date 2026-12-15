@@ -65,7 +65,7 @@ async def main(phase, area):
                 for name, path in AREAS[a]:
                     if path in ("PRESENT", "TV"):
                         if not fam:
-                            fam = api("POST", "/families", {"name": "TEST_LG Shots", "mobile": "9" + "876501234"}, tok)["id"]
+                            fam = api("POST", "/families", {"name": "TEST_LG Shots", "mobile": "9" + "876509911"}, tok)["id"]
                             sid = api("POST", f"/families/{fam}/present", {}, tok)["id"]
                         if path == "PRESENT":
                             await page.goto(BASE + f"/present/{sid}")

@@ -1,0 +1,21 @@
+{
+ "passed": 10, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [
+  {"type": "note", "severity": "low", "detail": "Public pages log 2x 401 from the anonymous session probe (expected for guests), plus a React dev warning: 'fetchpriority' should be 'fetchPriority'. No page errors."},
+  {"type": "note", "severity": "low", "detail": "On /designs/minimal-06 the hero and gallery photos show a blurred low-res placeholder (aria-hidden, blur-xl) until the full image loads. On first paint the hero looked fully blurred in the screenshot. This is intended blur-up loading, not a tinted photo. Human check: confirm the full image replaces it quickly on real networks."},
+  {"type": "note", "severity": "low", "detail": "Smoothness (fps) and 'first paint not noticeably slower' are subjective; FCP measured 728-924 ms on /designs/minimal-06 via ingress. No pre-LG baseline is available to compare against."}
+ ],
+ "checks": [
+  {"criterion": "Glass look across areas", "name": "lg-glass-look-areas", "lane": "browser", "status": "passed", "evidence": "/, /families, /library, /masters/flat-types, /designs/minimal-06 at 1440: 0 dark panels, 0 green (80-170 deg) backgrounds, 0 blurred real photos; sidebar gradient rgba(221,238,245)->(207,232,242) blue-aqua"},
+  {"criterion": "Liquid toggle + controls", "name": "lg-controls-dialog-reduced-motion", "lane": "browser", "status": "passed", "evidence": "reducedMotion=reduce: 0 infinite running animations; segmented filter clicks; New menu opens and closes on Esc; consent switch flips aria-checked both ways; Quick finder dialog opens and closes on Esc"},
+  {"criterion": "Readability", "name": "lg-readability-charcoal", "lane": "browser", "status": "passed", "evidence": "/designs/minimal-06 at 1440: 0 text elements below 3:1 against a solid background (gradient buttons excluded); 'Charcoal' chip height 26px (one row)"},
+  {"criterion": "Phones 390px", "name": "lg-phone-390-usable", "lane": "browser", "status": "passed", "evidence": "/, /families, /designs/minimal-06, Present: scrollWidth=390, no controls cut off; present-header data-compact=true after scrolling"},
+  {"criterion": "TV", "name": "lg-tv-pairing-glass-no-prices", "lane": "browser", "status": "passed", "evidence": "/tv pairing = glass card on champagne background (screenshot); after pairing, TV fonts max 105px / median 63px; no rupee symbol on TV"},
+  {"criterion": "No behaviour change", "name": "lg-meeting-flow-no-behaviour-change", "lane": "browser", "status": "passed", "evidence": "new tscheck family: Start meeting -> Your flat (plan img 1, films 1) -> InDesign made-for-flat chosen -> Mood board picked -> Customise toggle off + Add present -> Review confirm -> SEL-2026-02031-v1 PDF 200 %PDF"},
+  {"criterion": "No behaviour change", "name": "pres4-pricing-consultant-copy", "lane": "browser", "status": "passed", "evidence": "Consultant Pricing page on P-101 (read only): custom/off/in states shown, copied text has rupee range"},
+  {"criterion": "No behaviour change", "name": "mas1-delete-undo-restore", "lane": "browser", "status": "passed", "evidence": "Flat-type library: tscheck type delete -> Undo restored (GET 200) -> delete again; deleting in-use OWNER-3BHK refused with 409"},
+  {"criterion": "No behaviour change", "name": "test_tscheck_lg_pdf.py", "lane": "backend", "status": "passed", "evidence": "POST /families/{id}/confirm 200 -> GET /selections/{ref}/pdf 200, starts with %PDF; extracted text has no rupee symbol and no 'Rs <n>'"},
+  {"criterion": "Public speed", "name": "lg-public-speed-console", "lane": "browser", "status": "passed", "evidence": "/designs/minimal-06 via ingress: FCP 848 ms, DCL 668 ms; 0 pageerrors on the design page and Homes"}
+ ]
+}

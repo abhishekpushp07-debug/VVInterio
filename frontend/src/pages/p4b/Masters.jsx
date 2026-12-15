@@ -9,6 +9,8 @@ import { Chip, PageHead, PrimaryButton, QuietButton, Segmented, Stat } from "../
 import { FlatProfile, FlatQuickEntry } from "../../components/FlatQuickEntry";
 import { FlatTypes, inp, run } from "./Societies";
 import { Stepper } from "../../components/kit";
+import { TrashButton, canEdit } from "../../components/TrashButton";
+import { AddFlatsFromMaster, TowerFloors } from "./MastersAdd";
 
 const F = ({ label, children }) => <label className="grid gap-1 text-xs font-semibold text-ink/60">{label}{children}</label>;
 const blankP = { name: "", city: "", developer: "", address: "", pin: "", aliases: [], possession: { status: "", date: "" }, status: "Active" };
@@ -43,17 +45,18 @@ export function MastersHome() {
   useEffect(() => { load(); }, []);
   const search = (e) => { e.preventDefault(); run(() => api.get("/masters/search", { params: { q } })).then((r) => r && setHits(r.data)); };
   const add = (v) => run(() => api.post("/masters/projects", v), "Society created").then((r) => r && nav(`/masters/${r.data.id}`));
-  if (!rows) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!rows) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8 pb-24">
-      <PageHead eyebrow="Societies & flats" title="Societies" testid="masters-title"><QuietButton onClick={() => setAdding(!adding)} data-testid="new-project-btn">New society</QuietButton></PageHead>
+      <PageHead eyebrow="Societies & flats" title="Societies" testid="masters-title"><QuietButton onClick={() => setAdding(!adding)} data-testid="new-project-btn">New society</QuietButton>
+        <Link to="/masters/flat-types"><QuietButton data-testid="open-flat-type-library">Flat-type library</QuietButton></Link><Link to="/recently-deleted"><QuietButton data-testid="open-recently-deleted">Recently deleted</QuietButton></Link></PageHead>
       {adding && <ProjectForm onSave={add} testid="new-project" />}
       <section className="glass space-y-4 rounded-[28px] p-6"><div className="eyebrow">Open a flat</div>
         <FlatQuickEntry onOpen={setProf} />
-        <form onSubmit={search} className="flex items-center gap-2 rounded-xl border border-sand bg-white/70 px-3"><Search className="h-4 w-4 text-ink/40" />
+        <form onSubmit={search} className="flex items-center gap-2 rounded-xl glass px-3"><Search className="h-4 w-4 text-ink/40" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Or search: C-1102 · 1102 C · Green Meadows 1102" autoFocus={sp.get("find") === "1"} className="h-11 flex-1 bg-transparent text-sm outline-none" aria-label="Smart flat search" data-testid="smart-search-input" />
           <button type="submit" className="text-sm font-semibold text-brass" data-testid="smart-search-btn">Search</button></form>
-        {hits && <div className="flex flex-wrap gap-2" data-testid="smart-search-results">{hits.flats.length ? hits.flats.map((h) => <button type="button" key={h.id} onClick={() => api.get(`/masters/flats/${h.id}/profile`).then((r) => setProf(r.data))} className="rounded-xl border border-sand bg-white px-3 py-2 text-left text-xs hover:border-blush-edge" data-testid={`search-hit-${h.project.split(" ")[0].toLowerCase()}-${h.label}`}><b className="text-forest">{h.label}</b> · {h.project} · {h.flat_type || "unmapped"}</button>) : <span className="text-sm text-ink/60">No flat matches “{hits.query}”.</span>}</div>}
+        {hits && <div className="flex flex-wrap gap-2" data-testid="smart-search-results">{hits.flats.length ? hits.flats.map((h) => <button type="button" key={h.id} onClick={() => api.get(`/masters/flats/${h.id}/profile`).then((r) => setProf(r.data))} className="rounded-xl glass px-3 py-2 text-left text-xs hover:border-blush-edge" data-testid={`search-hit-${h.project.split(" ")[0].toLowerCase()}-${h.label}`}><b className="text-forest">{h.label}</b> · {h.project} · {h.flat_type || "unmapped"}</button>) : <span className="text-sm text-ink/60">No flat matches “{hits.query}”.</span>}</div>}
         {prof && <div className="rounded-3xl bg-white/70 p-5"><FlatProfile p={prof} onChange={setProf} />
           {prof.flat_type && <Link to={`/societies/${prof.project.id}/flats/${prof.label}`} className="mt-4 inline-block text-sm font-semibold text-brass underline" data-testid="profile-open-looks">See InDesign looks for {prof.label}</Link>}</div>}
       </section>
@@ -89,11 +92,11 @@ function TowerForm({ s, init, onDone }) {
     </div>
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={v.ground} onChange={set("ground")} data-testid="tower-ground" />Ground floor “G” has flats</label>
     <div className="space-y-2"><div className="text-xs font-semibold text-ink/60">Stack map — which flat type sits in each stack</div>
-      <div className="flex flex-wrap gap-2">{stacks.map((k) => <label key={k} className="flex items-center gap-1 rounded-xl border border-sand bg-white px-2 py-1 text-xs">Stack {k}
+      <div className="flex flex-wrap gap-2">{stacks.map((k) => <label key={k} className="flex items-center gap-1 rounded-xl glass px-2 py-1 text-xs">Stack {k}
         <select className="bg-transparent font-semibold" value={v.stacks[k] || ""} onChange={(e) => { setV({ ...v, stacks: { ...v.stacks, [k]: e.target.value } }); setPv(null); }} data-testid={`tower-stack-${k}`}><option value="">—</option>{s.flat_types.map((f) => <option key={f.id} value={f.code}>{f.code}</option>)}</select></label>)}
         <label className="flex items-center gap-1 rounded-xl border border-blush-edge bg-blush px-2 py-1 text-xs">Top floor →<select className="bg-transparent font-semibold" value={v.top_floor_type} onChange={set("top_floor_type")} data-testid="tower-top-type"><option value="">same as stacks</option>{s.flat_types.map((f) => <option key={f.id} value={f.code}>{f.code}</option>)}</select></label></div></div>
     <div className="flex flex-wrap gap-2"><QuietButton onClick={() => go(false)} disabled={!v.code || !v.name} data-testid="tower-preview-btn">Preview</QuietButton>{pv && !pv.applied && <PrimaryButton onClick={() => go(true)} data-testid="tower-confirm-btn">Confirm — {init ? "apply changes" : `create ${pv.total} flats`}</PrimaryButton>}</div>
-    {pv && <div className="rounded-2xl border border-sand bg-white p-4 text-sm" data-testid="tower-preview"><b data-testid="tower-preview-message">{pv.message}</b>
+    {pv && <div className="rounded-2xl glass p-4 text-sm" data-testid="tower-preview"><b data-testid="tower-preview-message">{pv.message}</b>
       <div className="mt-1 text-xs text-ink/60">Floors: {pv.floors.join(" · ")}</div>
       {pv.diff && <div className="mt-2 text-xs" data-testid="tower-diff">+{pv.diff.add} new · {pv.diff.retype} change type · −{pv.diff.remove} removed · {pv.diff.unchanged} unchanged · {pv.diff.conflicts.length} conflicts
         {pv.diff.conflicts.map((c) => <div key={c.label} className="text-red-800" data-testid={`tower-conflict-${c.label}`}>{c.label} — {c.reason}</div>)}</div>}</div>}
@@ -103,16 +106,20 @@ function TowerForm({ s, init, onDone }) {
 function Towers({ s, onDone }) {
   const [rows, setRows] = useState([]);
   const [edit, setEdit] = useState(null);
+  const { user } = useAuth();
   const load = useCallback(() => api.get(`/masters/projects/${s.id}/towers`).then((r) => setRows(r.data.towers)), [s.id]);
   useEffect(() => { load(); }, [load]);
   const done = () => { load(); onDone(); setEdit(null); };
   return <div className="space-y-4">
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{rows.map((t) => <button type="button" key={t.id} onClick={() => setEdit(t)} className={`flex h-full flex-col rounded-2xl border p-4 text-left ${edit?.id === t.id ? "border-blush-edge bg-blush" : "border-sand bg-white/70"}`} data-testid={`tower-card-${t.code}`}>
       <div className="flex items-start justify-between gap-2"><span className="font-serif text-3xl leading-none text-forest">Tower {t.code}</span><span className="text-xs text-ink/55">{t.name}</span></div>
-      <div className="mt-1 text-xs text-ink/60">{t.flats} flats{t.master ? ` · floors ${t.master.ground ? "G, " : ""}${t.master.floor_from}–${t.master.floor_to}` : ""}{t.master?.inferred ? " · inferred" : ""}</div>
+      <div className="mt-1 text-xs text-ink/60">{t.flats} flats{t.floor_range ? ` · floors ${t.floor_range}` : t.master ? ` · floors ${t.master.ground ? "G, " : ""}${t.master.floor_from}–${t.master.floor_to}` : ""}{t.master?.inferred ? " · inferred" : ""}</div>
       {t.master && <div className="mt-2 flex flex-wrap gap-1">{Object.entries(t.master.stacks).map(([k, x]) => <Chip key={k} tone="soft">{k}→{x}</Chip>)}{t.master.top_floor_type && <Chip tone="pink">Top→{t.master.top_floor_type}</Chip>}</div>}</button>)}</div>
-    <TowerForm key={edit?.id || "new"} s={s} init={edit} onDone={done} />
-    {edit && <button type="button" onClick={() => setEdit(null)} className="text-xs font-semibold text-brass underline">Add a new tower instead</button>}
+    {canEdit(user) && <TowerForm key={edit?.id || "new"} s={s} init={edit} onDone={done} />}
+    {edit && <div className="flex flex-wrap items-center gap-3"><TrashButton kind="tower" id={edit.id} label={`Tower ${edit.code}`} onDone={done} testid="tower-delete-btn" />
+      <button type="button" onClick={() => setEdit(null)} className="text-xs font-semibold text-brass underline">Add a new tower instead</button></div>}
+    {edit && <TowerFloors tower={edit} />}
+    <AddFlatsFromMaster s={s} towers={rows} onDone={done} />
   </div>;
 }
 
@@ -133,10 +140,11 @@ function Flats({ s, tower = "" }) {
       <input className={inp} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="Label contains…" aria-label="Search flats" data-testid="flats-q" />
     </div>
     {d && <div className="text-xs text-ink/60" data-testid="flats-total">{d.total} {d.total === 1 ? "flat" : "flats"}{d.total > d.flats.length ? ` · showing ${d.flats.length}` : ""} · <a href={`${process.env.REACT_APP_BACKEND_URL}/api/masters/projects/${s.id}/flats.csv`} className="font-semibold text-brass underline" data-testid="flats-export">Export CSV</a></div>}
-    <div className="max-h-[420px] overflow-auto rounded-3xl border border-sand bg-white/80"><table className="w-full text-sm"><thead className="sticky top-0 bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="p-2.5">Flat</th><th className="p-2.5">Floor</th><th className="p-2.5">Flat type</th><th className="p-2.5">Exceptions</th><th className="p-2.5">Status</th></tr></thead>
+    <div className="max-h-[420px] overflow-auto rounded-3xl glass"><table className="w-full text-sm"><thead className="sticky top-0 bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="p-2.5">Flat</th><th className="p-2.5">Floor</th><th className="p-2.5">Flat type</th><th className="p-2.5">Exceptions</th><th className="p-2.5">Status</th><th className="p-2.5"><span className="sr-only">Delete</span></th></tr></thead>
       <tbody>{d?.flats.map((u) => <tr key={u.id} className="border-t border-sand" data-testid={`flat-row-${u.label}`}><td className="p-2.5 font-semibold text-forest">{u.label}</td><td className="p-2.5">{u.floor ?? "—"}</td><td className="p-2.5">{u.flat_type || <Chip tone="line">Unmapped</Chip>}</td>
         <td className="p-2.5 text-xs">{[u.type_override && `type → ${u.type_override}`, u.mirrored && "mirrored", u.altered && "altered", u.has_overrides && "sizes differ"].filter(Boolean).join(" · ")}</td>
-        <td className="p-2.5"><select className="rounded-lg border border-sand bg-white px-2 py-1 text-xs" value={u.status} onChange={(e) => setStatus(u.id, e.target.value)} aria-label={`Status of ${u.label}`} data-testid={`flat-status-${u.label}`}>{d.statuses.map((x) => <option key={x}>{x}</option>)}</select></td></tr>)}</tbody></table></div>
+        <td className="p-2.5"><select className="rounded-lg glass px-2 py-1 text-xs" value={u.status} onChange={(e) => setStatus(u.id, e.target.value)} aria-label={`Status of ${u.label}`} data-testid={`flat-status-${u.label}`}>{d.statuses.map((x) => <option key={x}>{x}</option>)}</select></td>
+        <td className="p-1.5"><TrashButton kind="flat" id={u.id} label={u.label} onDone={load} compact testid={`flat-delete-${u.label}`} /></td></tr>)}</tbody></table></div>
     <div className="glass space-y-2 rounded-[26px] p-5"><div className="eyebrow">CSV import — columns: tower, floor, number, flat_type, status</div>
       <textarea className="glass min-h-[110px] w-full rounded-xl p-3 font-mono text-xs" value={csv} onChange={(e) => { setCsv(e.target.value); setImp(null); }} placeholder={"tower,floor,number,flat_type,status\nC,2,201,3C,Available"} aria-label="CSV" data-testid="csv-input" />
       <div className="flex gap-2"><QuietButton onClick={() => doImp(false)} disabled={!csv.trim()} data-testid="csv-preview-btn">Preview</QuietButton>{imp && !imp.imported && imp.valid.length > 0 && <PrimaryButton onClick={() => doImp(true)} data-testid="csv-confirm-btn">Import {imp.valid.length} valid rows</PrimaryButton>}</div>
@@ -145,7 +153,7 @@ function Flats({ s, tower = "" }) {
 }
 
 function ActionBar({ s, owner, go }) {
-  const b = "flex min-h-[44px] items-center rounded-full border border-sand bg-white/80 px-4 text-sm font-semibold text-ink transition-colors hover:border-[#9CCBE6] hover:bg-white";
+  const b = "flex min-h-[44px] items-center rounded-full glass px-4 text-sm font-semibold text-ink transition-colors hover:border-[#9CCBE6] hover:bg-white";
   return <div className="flex flex-wrap items-center gap-2" data-testid="society-actions">
     <button type="button" className={b} onClick={() => go("towers", "tower-code")} data-testid="action-add-tower">Add tower</button>
     <button type="button" className={b} onClick={() => go("towers", "tower-preview-btn")} data-testid="action-generate-flats">Generate flats</button>
@@ -166,7 +174,7 @@ export function ProjectMaster() {
   const [areas, setAreas] = useState([]);
   const load = useCallback(() => api.get(`/societies/${id}`).then((r) => setS(r.data)), [id]);
   useEffect(() => { load(); api.get("/area-types").then((r) => setAreas(r.data.area_types)); }, [load]);
-  if (!s) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!s) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const pub = ["Owner", "Publisher"].includes(user?.role);
   const gen = () => run(() => api.post(`/societies/${id}/looks`), (r) => `${r.data.created} created · ${r.data.skipped} skipped · ${r.data.incomplete} incomplete`).then((r) => r && setRep({ kind: "gen", ...r.data }));
   const act = () => run(() => api.post(`/societies/${id}/looks/activate`), (r) => r.data.message).then((r) => r && setRep({ kind: "act", ...r.data }));
@@ -186,7 +194,7 @@ export function ProjectMaster() {
         <button type="button" onClick={() => setRep(null)} className="mt-1 text-xs font-semibold text-brass underline">Dismiss</button></div>}
       <ActionBar s={s} owner={user?.role === "Owner"} go={jump} />
       <Segmented value={tab} onChange={setTab} testid="project-tabs" options={[{ value: "details", label: "Society details" }, { value: "towers", label: "Towers" }, { value: "flats", label: "Flats" }, { value: "types", label: "Flat types" }]} />
-      {tab === "details" && <ProjectForm init={s} onSave={save} testid="edit-project" />}
+      {tab === "details" && <><ProjectForm init={s} onSave={save} testid="edit-project" /><TrashButton kind="project" id={s.id} label={s.name} onDone={() => window.location.assign("/masters")} testid="project-delete-btn" /></>}
       {tab === "towers" && <Towers s={s} onDone={load} />}
       {tab === "flats" && <Flats key={`${s.id}-${sp.get("tower") || ""}`} s={s} tower={sp.get("tower") || ""} />}
       {tab === "types" && <FlatTypes s={s} areas={areas} onDone={load} />}

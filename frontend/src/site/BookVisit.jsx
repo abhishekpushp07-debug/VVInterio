@@ -23,13 +23,13 @@ function useCountdown(until) {
 function Done({ d, t }) {
   return (
     <div className="glass rounded-[28px] p-6 sm:p-8" role="status" data-testid="booking-confirmation">
-      <CalendarCheck2 className="h-8 w-8 text-[#1C6E9E]" />
+      <CalendarCheck2 className="h-8 w-8 text-[#17628D]" />
       <p className="mt-3 font-serif text-3xl text-[#6B1F2A] sm:text-4xl" data-testid="booking-confirmed-title">{t("booked")}</p>
       <p className="mt-3 text-lg font-semibold" data-testid="booking-time">{d.start_label}</p>
       <p className="mt-1 text-ink/75" data-testid="booking-type">{d.type_label} · {d.minutes} {t("minutes")} · {d.branch.name}</p>
       <p className="mt-4 text-sm text-ink/65">{t("booked_ref")}: <b className="font-mono" data-testid="booking-ref">{d.ref}</b></p>
       <p className="mt-2 text-sm text-ink/65">{t("booked_note")}</p>
-      <Link to="/" className="mt-6 inline-flex min-h-[44px] items-center font-semibold text-[#1C6E9E]">{t("home")}</Link>
+      <Link to="/" className="mt-6 inline-flex min-h-[44px] items-center font-semibold text-[#17628D]">{t("home")}</Link>
     </div>
   );
 }
@@ -87,7 +87,7 @@ export default function BookVisit() {
       </section>}
       {(hold || wait) && <form onSubmit={confirm} className="glass grid gap-4 rounded-[28px] p-5 sm:grid-cols-2 sm:p-8" noValidate data-testid="book-step-details">
         <div className="sm:col-span-2"><H2>{t("your_details")}</H2>
-          {hold && <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#EAF5FB] px-4 py-2 text-sm font-semibold text-[#1C6E9E]" data-testid="hold-banner"><Clock3 className="h-4 w-4" />{hold.start_label} · {t("held")} {left}</p>}</div>
+          {hold && <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#EAF5FB] px-4 py-2 text-sm font-semibold text-[#17628D]" data-testid="hold-banner"><Clock3 className="h-4 w-4" />{hold.start_label} · {t("held")} {left}</p>}</div>
         <label className="grid gap-1 text-sm font-medium text-ink/75">{t("name")}<input className={inp} value={f.name} onChange={on("name")} autoComplete="name" data-testid="book-name" /></label>
         <label className="grid gap-1 text-sm font-medium text-ink/75">{t("phone")}<input className={inp} value={f.phone} onChange={on("phone")} inputMode="tel" autoComplete="tel" data-testid="book-phone" /></label>
         <label className="grid gap-1 text-sm font-medium text-ink/75">{t("society")}<input className={inp} value={f.society} onChange={on("society")} data-testid="book-society" /></label>

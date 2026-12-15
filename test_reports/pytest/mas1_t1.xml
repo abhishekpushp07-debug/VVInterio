@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="12" time="37.994" timestamp="2026-12-15T01:05:43.123422+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_mas1_t1" name="test_library_search_variants" time="1.479" /><testcase classname="tests.test_mas1_t1" name="test_library_detail_usage" time="0.265" /><testcase classname="tests.test_mas1_t1" name="test_create_validation" time="0.282" /><testcase classname="tests.test_mas1_t1" name="test_created_type_is_library" time="0.498" /><testcase classname="tests.test_mas1_t1" name="test_duplicate_copy_and_conflict" time="3.148" /><testcase classname="tests.test_mas1_t1" name="test_duplicate_owner3_keeps_original" time="0.622" /><testcase classname="tests.test_mas1_t1" name="test_edit_validation_and_confirm" time="0.930" /><testcase classname="tests.test_mas1_t1" name="test_add_flats_edit_pin_and_delete_chain" time="6.847" /><testcase classname="tests.test_mas1_t1" name="test_duplicate_numbers_in_one_request" time="0.686"><failure message="AssertionError: duplicate flats created: ['B-911', 'B-911']&#10;assert (200 == 400 or 2 == 1)&#10; +  where 200 = &lt;Response [200]&gt;.status_code&#10; +  and   2 = len(['B-911', 'B-911'])">O = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiI1Y2E5MDVkNGRiMTU0MzZjOTgzMWI5YzY5MzNmNmQ3NSIsImV4cCI6MTc5NzMzOTk0M30.yyPMGoxhv-Sni7yOXZ3ZEt4meoMTW_KGczUqPhmawT0'}
+libtype = {'id': 'b0d8ebbf93a1', 'key': 'LIB-TSCHK-MAS1', 'code': 'TSCHK-MAS1', 'site_id': None, ...}
+tower = {'id': '40e77bd3a924', 'site_id': 'd119cef38f72', 'code': 'B', 'name': 'Tower B', ...}
+
+    def test_duplicate_numbers_in_one_request(O, libtype, tower):
+        r = requests.post(f"{BASE}/towers/{tower['id']}/flats", headers=O, json={"layout_id": libtype["id"], "floor": "9", "numbers": "911, 911"})
+        labels = [f["label"] for f in r.json().get("flats", [])] if r.status_code == 200 else []
+        print("dup-numbers:", r.status_code, labels)
+        # cleanup what got created
+        for f in r.json().get("flats", []) if r.status_code == 200 else []:
+            requests.post(f"{BASE}/trash/delete/flat/{f['id']}", headers=O)
+        fl = next((f for f in requests.get(f"{BASE}/towers/{tower['id']}/floors", headers=O).json()["floors"] if f["label"] == "9"), None)
+        if fl and fl["flats"] == 0:
+            requests.post(f"{BASE}/trash/delete/floor/{fl['id']}", headers=O)
+&gt;       assert r.status_code == 400 or len(labels) == 1, f"duplicate flats created: {labels}"
+E       AssertionError: duplicate flats created: ['B-911', 'B-911']
+E       assert (200 == 400 or 2 == 1)
+E        +  where 200 = &lt;Response [200]&gt;.status_code
+E        +  and   2 = len(['B-911', 'B-911'])
+
+tests/test_mas1_t1.py:170: AssertionError</failure></testcase><testcase classname="tests.test_mas1_t1" name="test_project_delete_restore" time="0.885" /><testcase classname="tests.test_mas1_t1" name="test_trash_roles" time="1.956" /><testcase classname="tests.test_mas1_t1" name="test_item_board_in_use" time="20.304" /></testsuite></testsuites>

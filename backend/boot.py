@@ -4,8 +4,10 @@ import gzip
 import logging
 import os
 import time
+from datetime import datetime, timedelta, timezone
 
 from bson import json_util
+from pymongo.errors import BulkWriteError, DuplicateKeyError
 from fastapi import APIRouter, Depends
 
 from core import db, now_iso
@@ -21,6 +23,16 @@ async def import_bundle():
     """Empty DB only: insert the verified master data from seed_data/; never touches a collection that already has documents."""
     if await db.items.count_documents({}, limit=1) or await db.boot_meta.find_one({"id": "bundle"}):
         return "skipped — database already has data"
+    try:  # two replicas booting together: only the one that claims the lock imports (a stale claim > 15 min may be retaken)
+        await db.boot_meta.insert_one({"_id": "bundle_lock", "at": now_iso(), "pid": os.getpid()})
+    except DuplicateKeyError:
+        lock = await db.boot_meta.find_one({"_id": "bundle_lock"}) or {}
+        if lock.get("at", "") > (datetime.now(timezone.utc) - timedelta(minutes=15)).isoformat():
+            t = time.perf_counter()  # wait, so this replica's later steps never run on a half-imported database
+            while time.perf_counter() - t < 600 and not await db.boot_meta.find_one({"id": "bundle"}, {"_id": 1}):
+                await asyncio.sleep(2)
+            return f"skipped — another instance imported the bundle (waited {round(time.perf_counter() - t)} s)"
+        await db.boot_meta.update_one({"_id": "bundle_lock"}, {"$set": {"at": now_iso(), "pid": os.getpid()}})
     if not os.path.exists(BUNDLE):
         log.warning("Seed bundle %s missing — starting with an empty studio", BUNDLE)
         return "skipped — bundle file missing"
@@ -32,10 +44,18 @@ async def import_bundle():
     b = await run_in_threadpool(read)
     done = {}
     for name, docs in b["collections"].items():
-        if not docs or await db[name].count_documents({}, limit=1):
+        if not docs or ("id" not in docs[0] and await db[name].count_documents({}, limit=1)):
             continue
+        if "id" in docs[0]:  # by id: a collection a content pack already started on still gets every bundle document
+            try:
+                await db[name].create_index("id", unique=True)
+            except Exception:  # index may exist under another name — inserts below stay ordered=False
+                pass
         for i in range(0, len(docs), 500):
-            await db[name].insert_many(docs[i:i + 500], ordered=False)
+            try:
+                await db[name].insert_many(docs[i:i + 500], ordered=False)
+            except BulkWriteError:  # a document already there (unique id) is kept as it is
+                pass
         done[name] = len(docs)
     await db.boot_meta.update_one({"id": "bundle"}, {"$set": {"id": "bundle", "version": b["version"], "exported_at": b["exported_at"], "imported_at": now_iso(), "counts": done}}, upsert=True)
     return f"imported bundle v{b['version']}: {sum(done.values())} documents in {len(done)} collections"

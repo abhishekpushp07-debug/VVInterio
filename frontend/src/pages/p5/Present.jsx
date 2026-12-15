@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Monitor, Smartphone, X } from "lucide-react";
+import { useArea } from "../../lib/lg";
 import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 import { Toggle } from "../../components/kit";
@@ -10,11 +11,13 @@ import { useViewer } from "../../components/viewer/Viewer";
 import InDesignChapter from "../p6/InDesignChapter";
 import CustomiseChapter from "../p6/CustomiseChapter";
 import { openFamily } from "../p6/common";
-import MoodboardsChapter from "../p7/MoodboardsChapter";
+import ColoursChapter from "../p7/ColoursChapter";
 import ReviewChapter from "../p7/ReviewChapter";
 import { useAuth } from "../../lib/auth";
+import YourFlat, { LinkFlat } from "./YourFlat";
 
 export default function Present() {
+  useArea("present");
   const { sid } = useParams();
   const nav = useNavigate();
   const [s, setS] = useState(null);
@@ -25,7 +28,14 @@ export default function Present() {
   const [tones, setTones] = useState(null);
   const { user } = useAuth();
   const famId = useRef(null);
-  const loadFam = useCallback((id) => api.get(`/families/${id}`).then((r) => { setF(r.data); openFamily.set({ id: r.data.id, name: r.data.name, unit_id: r.data.flats[0]?.unit_id }); }), []);
+  const [compact, setCompact] = useState(false);
+  const [more, setMore] = useState(false);
+  useEffect(() => {  // PRES1: on phones the header folds to the chapter bar while scrolling, so the cards stay visible
+    const on = () => setCompact(window.innerWidth < 768 && window.scrollY > 60);
+    window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, []);
+  const loadFam = useCallback((id) => api.get(`/families/${id}`, { params: { meeting: true } }).then((r) => { setF(r.data); openFamily.set({ id: r.data.id, name: r.data.name, unit_id: r.data.flats[0]?.unit_id }); }), []);
   useEffect(() => {
     api.get(`/present/${sid}`).then((r) => { if (r.data.ended_at) { toast.message("This meeting has ended", { id: "meeting-ended" }); nav(`/families/${r.data.family_id}`, { replace: true }); return; } setS(r.data); famId.current = r.data.family_id; loadFam(r.data.family_id); }).catch((e) => toast.error(errMsg(e)));
     api.get("/films").then((r) => setFilm(r.data.films.find((x) => x.welcome) || null));
@@ -42,7 +52,8 @@ export default function Present() {
   const patch = async (body) => { try { setS((await api.patch(`/present/${sid}`, body)).data); } catch (e) { toast.error(errMsg(e)); } };
   if (!s || !f || film === undefined) return <div className="flex min-h-screen items-center justify-center"><div className="pearl h-16 w-16 animate-pulse rounded-full" /></div>;
   const flat = f.flats.find((x) => x.unit_id === s.unit_id) || f.flats[0];
-  const state = { chapter: s.chapter, family: f.name, welcome_film: film,
+  const reloadAll = () => { loadFam(f.id); api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); };
+  const state = { chapter: s.chapter, family: f.name, guest: !!f.guest, welcome_film: film,
     flat: flat && { label: flat.label, project: flat.project?.name, flat_type: flat.flat_type }, rooms: (flat?.rooms || []).filter((r) => r.scope !== "out") };
   const idx = CHAPTERS.findIndex((c) => c.key === s.chapter);
   const room = async (r, scope) => { try { const before = r.scope; setF((await api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope })).data);
@@ -53,12 +64,14 @@ export default function Present() {
   return (
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
-      <header className="glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 lg:rounded-full">
-        <Segmented value={s.chapter} onChange={(c) => patch({ chapter: c })} testid="present-chapters" options={CHAPTERS.map((c) => ({ value: c.key, label: c.title }))} />
-        <span className="ml-auto flex items-center gap-2 text-xs font-semibold text-ink/70"><Toggle checked={s.show_prices} onChange={(x) => patch({ show_prices: x })} label="Show prices" testid="present-show-prices" />Show prices</span>
-        <span className="flex items-center gap-2 text-xs font-semibold text-ink/70"><Toggle checked={s.phone_only} onChange={(x) => patch({ phone_only: x })} label="Phone only" testid="present-phone-only" /><Smartphone className="h-4 w-4" /></span>
+      <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact && !more ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact && !more ? "true" : "false"}>
+        <Segmented value={s.chapter} onChange={(c) => patch({ chapter: c })} testid="present-chapters" options={CHAPTERS.map((c) => ({ value: c.key, label: c.title }))} className={compact && !more ? "min-w-0 flex-1" : ""} />
+        {compact && <button type="button" onClick={() => setMore(!more)} className="pearl shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold text-ink" data-testid="present-header-more">{more ? "Less" : "More"}</button>}
+        {(!compact || more) && <>
+        {s.prices_control && <span className="flex items-center gap-2 text-xs font-semibold text-ink/70"><Toggle checked={!!s.show_prices} onChange={(x) => patch({ show_prices: x })} label="Show prices" testid="present-show-prices" />Show prices</span>}
+        <span className="ml-auto flex items-center gap-2 text-xs font-semibold text-ink/70"><Toggle checked={s.phone_only} onChange={(x) => patch({ phone_only: x })} label="Phone only" testid="present-phone-only" /><Smartphone className="h-4 w-4" /></span>
         <QuietButton onClick={showTv} data-testid="show-on-tv-btn"><Monitor className="h-4 w-4" />Show on TV</QuietButton>
-        <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton>
+        <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></>}
       </header>
       {tv?.paired && <div className="pearl fixed bottom-6 left-6 z-30 flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold" data-testid="tv-connected-pill">TV connected
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn-pill">End TV session</QuietButton></div>}
@@ -66,19 +79,24 @@ export default function Present() {
         <div className="font-serif text-5xl tracking-[0.2em] text-ink" data-testid="tv-code">{tv.code}</div><p className="text-xs text-ink/55">Valid for {tv.minutes} minutes.</p>
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn">End TV session</QuietButton></div>}
       {s.chapter === "indesign" && <main className="mt-8"><InDesignChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} onFocus={focus} onFilm={(st) => api.post(`/present/${sid}/film`, st).catch(() => {})} /></main>}
-      {s.chapter === "customise" && <main className="mt-8"><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
-      {s.chapter === "moodboards" && <main className="mt-8"><MoodboardsChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} onSee={(t) => { setTones(t); patch({ chapter: "customise" }); }} /></main>}
-      {s.chapter === "review" && <main className="mt-8"><ReviewChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} isOwner={["Owner", "Estimator"].includes(user?.role)} /></main>}
-      {!["indesign", "customise", "moodboards", "review"].includes(s.chapter) && <main className={`mt-8 grid gap-8 ${s.phone_only ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
-        <section className="min-w-0"><Stage s={state} onPlay={() => film && api.post(`/films/${film.id}/play`)} /></section>
-        {!s.phone_only && <aside className="glass h-fit space-y-4 rounded-[28px] p-5" data-testid="present-decisions"><div className="eyebrow">Decisions</div>
+      {!flat && ["customise", "moodboards", "review"].includes(s.chapter) && <main className="mx-auto mt-10 max-w-2xl space-y-4" data-testid={`chapter-${s.chapter}-no-flat`}>
+        <h1 className="font-serif text-5xl text-ink">{CHAPTERS.find((c) => c.key === s.chapter)?.title}</h1>
+        <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
+        <LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></main>}
+      {flat && s.chapter === "customise" && <main className="mt-8"><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
+      {flat && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
+      {flat && s.chapter === "review" && <main className="mt-8"><ReviewChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} isOwner={["Owner", "Estimator"].includes(user?.role)} /></main>}
+      {s.chapter === "flat" && <main className="mt-8"><YourFlat f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
+      {!["indesign", "customise", "moodboards", "review", "flat"].includes(s.chapter) && <main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
+        <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>
+        {!s.phone_only && <aside className={`glass h-fit space-y-4 rounded-[28px] p-5 ${s.chapter === "welcome" ? "mx-auto w-full max-w-[1200px]" : ""}`} data-testid="present-decisions"><div className="eyebrow">Decisions</div>
           {s.chapter === "flat" ? (flat?.rooms || []).filter((r) => r.scope !== "out").map((r) => <div key={r.room_id} className="flex items-center justify-between gap-2 text-sm" data-testid={`decide-room-${r.room_id}`}><span className="font-semibold text-ink">{r.name}</span>
             <Segmented value={r.scope} onChange={(x) => room(r, x)} testid={`decide-scope-${r.room_id}`} options={[{ value: "in", label: "Now" }, { value: "deferred", label: "Later" }]} /></div>)
             : <p className="text-sm text-ink/60">{s.chapter === "welcome" ? "Introduce the studio, then open “Your flat”." : "Decisions for this chapter arrive in the next cycle."}</p>}
           {s.show_prices && <p className="text-xs text-ink/55" data-testid="present-price-note">Prices shown on this chapter · GST extra</p>}
           {next && <QuietButton onClick={() => patch({ chapter: next.key })} data-testid="present-next-btn">Next: {next.title}</QuietButton>}</aside>}
       </main>}
-      {end && <div className="fixed inset-0 z-40 flex items-center justify-center bg-white/40 p-6 backdrop-blur-md"><div className="pearl w-full max-w-md space-y-3 rounded-[30px] p-7" data-testid="meeting-summary" role="dialog" aria-label="Meeting summary">
+      {end && <div className="fixed inset-0 z-40 flex items-center justify-center bg-[rgba(246,241,232,.62)] p-6"><div className="pearl w-full max-w-md space-y-3 rounded-[30px] p-7" data-testid="meeting-summary" role="dialog" aria-label="Meeting summary">
         <div className="eyebrow">Meeting summary</div><div className="font-serif text-4xl text-ink">{end.minutes} min</div><p className="text-sm text-ink/70">Chapters: {end.visited.map((k) => CHAPTERS.find((c) => c.key === k)?.title).join(" · ")}</p>
         <p className="text-xs text-ink/55">Saved to the family timeline. The TV has returned to its pairing screen.</p><PrimaryButton onClick={() => nav(`/families/${end.family_id}`)} data-testid="summary-done-btn">Back to the family</PrimaryButton></div></div>}
     </div>

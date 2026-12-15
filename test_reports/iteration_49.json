@@ -1,0 +1,40 @@
+{
+  "summary": "PRES4 tested on backend and frontend. Backend: the regression suite (test_pres4, test_fit1, test_pres1*, test_pres2, test_pres3*) gave 92 passed and 1 skipped. The new tests/test_pres4_iter49.py gave 9 of 9 passed. leak_scan.py checked 237 payloads with 0 hits and got 403 on show_prices for all roles. safety_check.py found 42 of 42 frozen PDFs identical. pdf_check.py found no price text in the new PDFs and REMARKS present; the covers show the P-101 plan, the mirrored P-102 plan with the 'Mirror of Owner 3BHK (plan Dec 14)' label, and C-1102 keeps the original cover. Frontend: as Sales Manager with the setting OFF, a meeting for P-101 went through all 6 chapters with a paired TV. Tablet and TV showed no price words, no present-show-prices toggle, no hint and no /pricing links. The Pricing page works for the Consultant: 51 'in', 4 'off' and 2 'custom' rows; custom rows say 'Rate to be added'; Copy puts the exact message on the clipboard and shows a toast; the Explain button is present. Designer and Estimator see pricing-denied with 'Only sales staff can see prices'. The Owner setting toggle works. With it ON, the Owner gets the toggle OFF at the start; turning it on shows prices in InDesign and the Review PriceAnalysis; a plain Consultant gets no toggle. After switching OFF, nobody gets the toggle. People shows 'Sales Manager' and offers it as a role option. One HIGH issue: Designer and Front desk can read full prices through POST /price/narrative.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/families/{fid}/price/narrative", "issue": "Uses Depends(front) (Owner, Consultant, Front desk, Designer). Designer and Front desk get 200 with the AI or engine text full of prices ('Your estimate totals ₹9,62,000–₹17,84,000, Kitchen ₹3,47,250…'). They can also trigger a paid AI call when there is no cache. This breaks REQ-855 / Q-776 (non-sales roles must see 0 prices). Fix: use the same roles as /pricing (Owner, Consultant) or the /price set (Owner, Consultant, Estimator). If the meeting with the setting ON still needs it, also check pres4.can_show.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/families/{fid}/pricing message", "issue": "The greeting uses the first word of the family display name: 'Namaste FIT1!' for 'FIT1 Proof — Owner plan family'. Real families named '<Surname> family' get 'Namaste Rao!'. Better: the primary member's first name, or 'Namaste <Surname> family'."},
+      {"endpoint": "GET /api/families/{fid}/pricing message", "issue": "The flat text joins site and flat with only a space: 'VV Proof — Owner plan Dec 14 P-101'. A ' · ' separator is missing."},
+      {"endpoint": "POST /api/people/{id}/sales-manager", "issue": "Works as an API (Owner-only; 400 for non-Consultants; 403 for others), but the People page has no control to make an existing Consultant a Sales Manager. It can only be chosen when adding a new person."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Selection PDF cover (mirrored P-102)", "issues": ["The mirrored 2D plan image also mirrors its room-name text, so labels read backwards. This is acceptable for an image mirror; the label line explains it."]},
+      {"screen": "Pricing page", "issues": ["The BY ROOM column is much shorter than BY CATEGORY, which leaves a large empty block on the left of the PriceAnalysis section at 1920px. Cosmetic."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pres4.py", "/app/backend/tests/test_pres4_iter49.py", "/app/test_reports/pytest/pres4_regression.xml", "/app/test_reports/pres4/leak_scan.py", "/app/test_reports/pres4/safety_check.py", "/app/test_reports/pres4/pdf_check.py"],
+  "action_items": [
+    "HIGH: restrict POST /api/families/{fid}/price/narrative to sales roles. Designer and Front desk currently get price text (and may trigger paid AI).",
+    "Minor: in the price_message greeting, use the primary member's first name instead of the first word of the family name, and add ' · ' between site and flat.",
+    "Minor (optional): add a People UI control for POST /people/{id}/sales-manager on existing Consultants."
+  ],
+  "critical_code_review_comments": [
+    "selprice.narrative uses Depends(front) while /price uses the pricing roles. This is the one leak path left for non-sales roles.",
+    "When the setting is ON and the Owner or Sales Manager turns Show prices on, a plain Consultant who resumes the same open session sees no flag (session_out hides it), but the TV still shows prices (effective_show). This is consistent with the design, but the Consultant cannot see or turn off the state from the UI.",
+    "POST /families/{fid}/present resumes an open session without resetting show_prices; only /meetings/start resets it. This is fine for 'start of every meeting' as long as the setting toggle clears it, which it does.",
+    "pres4.SALES excludes the Estimator from /pricing but selprice.pricing includes the Estimator for /price. This is intentional per the brief."
+  ],
+  "updated_files": ["/app/backend/tests/test_pres4_iter49.py"],
+  "success_rate": {"backend": "99% (all tests pass; 1 HIGH access leak found by a targeted probe)", "frontend": "100% of tested flows"},
+  "test_credentials": "From /app/memory/test_credentials.md, all with password VVstudio#2026.",
+  "seed_data_creation": "None. No PDFs confirmed, and no families or people created. I opened and resumed present sessions on P-101 and C-1102 and paired and ended TV sessions. The sales-manager flag was set on:true for sales.manager (already true, no change). 'Allow prices in meetings' was left OFF (verified).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Export REACT_APP_BACKEND_URL before running pytest (it is not in the shell env). The PRES4 tests change the global 'Allow prices in meetings' setting; the fixture turns it back OFF. Under xdist, tests in different files may race on this setting. Retest: Designer and Front desk calling POST /families/64591245f038/price/narrative should get 403."
+}

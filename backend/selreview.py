@@ -38,33 +38,45 @@ async def snapshot(c, user):
     boards = {r["room_id"]: r for r in (await rooms_view(c))["rooms"]}
     favs = await favourites_of(f["id"], c["u"]["id"], public=True)
     e = public_view(await engine(c))
+    import meetings
+    plan = ((await meetings.plans_for(f["id"], c["u"]["id"])) or {}).get("plan2d")
     fl = c["flat"]
     rooms = []
     for r in cz["rooms"]:
         b = boards.get(r["room_id"]) or {}
-        pics = [x for x in dict.fromkeys((l["item"] or {}).get("hero_asset") for l in r["lines"] if not l["retained"]) if x][:2]
-        cards = [{"title": r["retained"] if l["retained"] else (l["item"] or {}).get("title"), "category": l.get("slot"), "asset": None if l["retained"] else (l["item"] or {}).get("hero_asset"),
-                  "retained": bool(l["retained"])} for l in r["lines"]] + [{"title": x["item"]["title"], "category": "Extra", "asset": x["item"].get("hero_asset"), "retained": False} for x in r["extras"] if x.get("item")]
-        rooms.append({"room": r["name"], "size": f"{r['L']} × {r['W']} ft", "retained": r["retained"], "cards": [c for c in cards if c["title"]],
-                      "items": [(f"Yours (retained): {r['retained']}" if l["retained"] else (l["item"] or {}).get("title")) for l in r["lines"]] + [f"Extra: {x['item']['title']}" for x in r["extras"] if x.get("item")],
+        pics = [x for x in dict.fromkeys((l["item"] or {}).get("hero_asset") for l in r["lines"] if not l["retained"] and not l.get("off")) if x][:2]
+        rows = ([{"key": l["key"], "title": r["retained"] if l["retained"] else (l["item"] or {}).get("title"), "category": l.get("slot"), "group": l["group"],
+                  "asset": None if l["retained"] else (l["item"] or {}).get("hero_asset"), "retained": bool(l["retained"]), "off": l["off"]} for l in r["lines"]]
+                + [{"key": x["id"], "title": x["item"]["title"], "category": f"Added · {x['item'].get('family_name')}" if x.get("source") == "add" else "Extra", "group": x["group"],
+                    "asset": x["item"].get("hero_asset"), "retained": False, "off": x["off"]} for x in r["extras"] if x.get("item")]
+                + [{"key": t["key"], "title": t["item"]["title"], "category": t["group"], "group": "Finishing touches", "asset": t["item"].get("hero_asset"), "retained": False, "off": t["off"]}
+                   for t in r.get("touches", [])]
+                + [{"key": x["id"], "title": x["name"], "category": "Custom item", "group": "Custom items", "asset": x.get("asset_id"), "remarks": x.get("remarks"), "retained": False,
+                    "custom": True, "off": x["off"]} for x in r.get("custom", [])])
+        rows = [x for x in rows if x["title"]]
+        cards = [{k: v for k, v in x.items() if k not in ("key", "off")} for x in rows if not x["off"]]  # PRES3 REQ-838/845: switched-off items stay out of the new PDF
+        groups = [{"group": g, "items": [x for x in rows if x["group"] == g]} for g in ("Furniture", "Storage", "Finishing touches", "Custom items")]
+        rooms.append({"room": r["name"], "size": f"{r['L']} × {r['W']} ft", "retained": r["retained"], "cards": cards,
+                      "groups": [g for g in groups if g["items"]], "not_taking": [x["title"] for x in rows if x["off"]],
+                      "items": [(f"Yours (retained): {x['title']}" if x["retained"] else x["title"] if x["group"] != "Custom items" else f"Custom: {x['title']}") for x in rows if not x["off"]],
                       "pictures": pics, "board": b.get("board") and {k: b["board"].get(k) for k in ("code", "name", "roles", "material_direction", "collection")}, "board_state": b.get("state"), "board_from": b.get("inherits"),
-                      "mood_words": b.get("mood_words", "")})
+                      "mood_words": b.get("mood_words", ""), "palette": (sel.get("palettes") or {}).get(r["room_id"]), "room_id": r["room_id"]})
     cats = {k: [{"title": x["title"], "room": x["room"], "final": x["final"]} for x in rows] for k, rows in favs["by_category"].items()}
     return {"family": display_name(f["family"]["name"]), "family_ref": f["ref"], "consultant": user["name"], "city": f["family"].get("city") or "",
             "flat": {"project": (fl.get("project") or {}).get("name"), "label": fl["label"], "flat_type": (fl.get("flat_type") or {}).get("name"),
                      "bhk": (fl.get("flat_type") or {}).get("bhk"), "carpet": (fl.get("flat_type") or {}).get("carpet_sqft")},
             "style": {"name": st.get("name"), "label": label_of(st), "category": LABEL.get(sel["chosen"]["theme"]), "story": st.get("story", []), "palette": st.get("palette", []), "rev": sel["chosen"]["rev"]},
             "rooms": rooms, "favourites": cats, "remarks": sel["remarks"],
-            "price": e and {"total": e["total"], "by_room": e["by_room"], "change": e["change"], "label": e["label"], "rate_book_version": e["rate_book_version"], "bands_version": e["bands_version"],
-                            "lines": [{k: x[k] for k in ("room", "slot", "item", "kind", "amount")} for x in e["lines"]]}}
+            "lines": [{k: x[k] for k in ("room", "slot", "item")} for x in (e or {}).get("lines", [])],  # PRES4 REQ-850: no price in a new Selection
+            "plan2d": plan and {k: plan[k] for k in ("asset_id", "mirrored", "label", "from")}}
 
 
 def diff(old, new):
     out = []
     if old["style"]["name"] != new["style"]["name"]:
         out.append(f"Style: {old['style']['name']} → {new['style']['name']}")
-    o = {(x["room"], x["slot"]): x["item"] for x in (old.get("price") or {}).get("lines", [])}
-    n = {(x["room"], x["slot"]): x["item"] for x in (new.get("price") or {}).get("lines", [])}
+    o = {(x["room"], x["slot"]): x["item"] for x in old.get("lines") or (old.get("price") or {}).get("lines", [])}
+    n = {(x["room"], x["slot"]): x["item"] for x in new.get("lines") or (new.get("price") or {}).get("lines", [])}
     for k in sorted(set(o) | set(n)):
         if o.get(k) != n.get(k):
             out.append(f"{k[0]} · {k[1]}: {o.get(k) or '—'} → {n.get(k) or '—'}")
@@ -72,10 +84,13 @@ def diff(old, new):
     for r in new["rooms"]:
         if ob.get(r["room"]) != (r["board"] or {}).get("name"):
             out.append(f"{r['room']} mood board: {ob.get(r['room']) or '—'} → {(r['board'] or {}).get('name')}")
+    op_ = {r["room"]: [x["name"] for x in (r.get("palette") or {}).get("colours", [])] for r in old["rooms"]}
+    for r in new["rooms"]:
+        np_ = [x["name"] for x in (r.get("palette") or {}).get("colours", [])]
+        if op_.get(r["room"], []) != np_:
+            out.append(f"{r['room']} colours: {', '.join(op_.get(r['room']) or []) or '—'} → {', '.join(np_) or '—'}")
     if old["remarks"] != new["remarks"]:
         out.append("Remarks updated")
-    if old.get("price") and new.get("price") and old["price"]["total"] != new["price"]["total"]:
-        out.append(f"Price range: {rupees(old['price']['total']['low'])}–{rupees(old['price']['total']['high'])} → {rupees(new['price']['total']['low'])}–{rupees(new['price']['total']['high'])}")
     return out or ["No changes to items, boards or remarks"]
 
 
@@ -112,7 +127,7 @@ def render_pdf(s, ref, images, qr_png, appendix=None):
     arch = pymupdf.Archive(FONTS)
     for name, data in images.items():
         arch.add((data, name))
-    fl, st, p = s["flat"], s["style"], s["price"] or {}
+    fl, st, p = s["flat"], s["style"], s.get("price") or {}
     secs = []
     secs.append(f"""<p class="eyebrow">VV Interio · Selection</p><p style="height:110pt"></p><h1>{esc(s['family'])}</h1>
       <p class="muted" style="font-size:12pt">{esc(fl['project'])} · {esc(fl['label'])} · {esc(fl['flat_type'])}</p><p style="height:20pt"></p>
@@ -122,13 +137,16 @@ def render_pdf(s, ref, images, qr_png, appendix=None):
       <p style="height:30pt"></p><p class="eyebrow">Reference</p><p style="font-size:13pt"><b>{esc(ref)}</b></p>
       <p class="muted">Prepared by {esc(s['consultant'])} · {esc(s['date'])}</p>""")
     rows = "".join(f"<tr><td>{esc(r['room'])}</td><td>{esc(r['size'])}</td><td>{esc((r['board'] or {}).get('name'))}</td><td>{esc(r['retained'] or '—')}</td></tr>" for r in s["rooms"])
+    pal = [r for r in s["rooms"] if r.get("palette")]  # PRES2 REQ-829: a colours line per room (older snapshots have none)
+    if pal:
+        rows += "".join(f"<tr><td colspan='4' class='small'><b>Colours · {esc(r['room'])}:</b> {esc(', '.join(x['name'] for x in r['palette']['colours']))} <span class='muted'>({esc(r['palette']['board_name'])})</span></td></tr>" for r in pal)
     secs.append(f"""<p class="eyebrow">Your flat</p><h2>{esc(fl['label'])} · {esc(fl['flat_type'])}</h2>
       <p class="muted">{esc(fl['project'])} · {esc(fl.get('bhk'))} · {esc(f"{fl['carpet']:,}" if fl.get('carpet') else '—')} sq ft carpet · {esc(s['city'])}</p>
       <table><tr><th>Room</th><th>Size</th><th>Mood board</th><th>Keeping</th></tr>{rows}</table>""")
     pics = []
     for r in s["rooms"]:
         imgs = "".join(f'<img src="{n}" width="{w}"/> ' for n, w in r["_imgs"])
-        pics.append(f"""<h3>{esc(r['room'])} <span class="muted small">{esc(r['size'])}</span></h3>{imgs}
+        pics.append(f"""<h3>{esc(r['room'])} <span class="muted small">{esc(r['size'])}</span></h3>{swatch_row(r['palette']['colours']) if r.get('palette') else ''}{imgs}
           <p class="small muted">{esc(' · '.join(i for i in r['items'] if i))}</p>""")
     secs.append(f'<p class="eyebrow">Style pictures</p><h2>{esc(st["name"])}, room by room</h2>' + "".join(pics))
     fav = "".join(f"<h3>{esc(cat)}</h3><table>" + "".join(f"<tr><td>{esc(x['title'])}</td><td class='muted'>{esc(x['room'])}</td><td>{'Final pick' if x['final'] else ''}</td></tr>" for x in rows) + "</table>"

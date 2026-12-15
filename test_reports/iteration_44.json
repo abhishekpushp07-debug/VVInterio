@@ -1,0 +1,49 @@
+{
+  "summary": "FIT1 ('Fits my rooms') tested end-to-end. Backend: 20/20 pytest pass (/app/backend/tests/test_fit1.py). Results: fit/layouts lists 141 flat types and all are current. Owner/Designer can use it; Consultant, Estimator and Front desk get 403. OWNER-3BHK has 5 rooms, every category has 10 options with a caption, sketch and kit.prompt for empty slots, and the small 8'3\"x8'11\" Bedroom only offers 4-foot beds. The sketch PNG is public. vv/{pid} serves only judge-passed pictures (404 otherwise). Rebuild returns ok. Dropping a .docx gives 415. A room resize on GM-2A BED01 (10x9) rebuilt the options within ~1 s and was reverted to 13.5x12.0. Meeting fit, the no-flat case and inspiration (24 cards per page, label and 4 sources) all match the spec. fit_checks.py: 141/141 flat types covered, 0 walkway breaks, 0 rooms outside ±4\", build takes 16.9 s. Meeting UI: 'Fits my rooms' is selected by default, Made for your flat shows 3 cards with notes, 5 rooms, 130 option visuals (98 sketches, 17 'VV visualisation' badges, 0 empty), and the viewer opens. World of Aesthetics: label shown, 12 cards in 0.21 s, 'Show more' goes 24→48. Show all shows 24 style cards. Theme tabs work in all modes. No horizontal overflow at 390px. JRN-554: choosing minimal-13 from Made for your flat → Customise → Review works. The Selection PDF builds fine (13 pages, built in-process without saving). The choice was then UNDONE, so chosen is None again. TV: tv-fit, tv-fit-option with caption, tv-woa; no prices or notes on the TV. Designer pages: /studio/fit list, search, layout page, ranking, copy prompt and rebuild all work. Consultant is blocked. Sidebar links are correct for Designer and Owner. /studio/eng0 works for Owner; eng0/run returns 423. /designs/minimal-06 is unchanged. Paid AI: eng0 ai_calls stayed at 224, total at 1222 (zero new calls).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/families/{fid}/fit", "issue": "Too-loose role check (security). It uses Depends(current_user), but /families/{fid}/indesign uses Depends(front). Finance maker and Estimator get 200 with the family's fit data while /indesign gives them 403. Use the same dependency as indesign (front)."},
+      {"endpoint": "GET /api/families/{fid}/fit", "issue": "family_fit() catches every AppError from context(), including 'Family not found'. A family id that does not exist (e.g. 'zzzz_nonexistent') returns 200 {has_sizes:false, hint:'Add room sizes...'} instead of 404. Only treat the no-flat / no-flat-type case as 'no sizes'. Note: the briefing's sample '886fda5afaee' is NOT a family. It is a project (kind!='family', name tscheck-p4dig-...), and GET /api/families/886fda5afaee returns 404, so that test passes only because of this swallow."},
+      {"endpoint": "GET /api/families/{fid}/inspiration", "issue": "fid is never checked: any id (e.g. BOGUS) returns 200, and Finance or Estimator can call it. There is no family scoping or role check."},
+      {"endpoint": "fit_rooms collection", "issue": "Old 'rooms like yours' groups are left behind after a room size changes back. fr-bedroom-120x108 (from this test's GM-2A resize and revert) and fr-bedroom-132x114 are no longer used by any flat type but are still stored. They inflate the 'groups' count (82) on /api/fit/layouts and in the Designer list header. Prune unused groups after a build."},
+      {"endpoint": "Matching (Q-751 ≥90% correct, prefer empty over wrong)", "issue": "Across 2030 unique options, 293 have a picture. In 22 Sofa options the option is '2-seater + 2 armchairs' but the picture's own card says '3-seater + 2 armchairs' (example: own-living-sofa-2 / fr-living-d-216x162-sofa-5, picture f112e71d16a8 'Living_Room_in_Walnut_Street', reason 'living picture · 3-seater + 2 armchairs (model 78%...)'). That picture also looks traditional rather than Modern. Another 66 Storage options match a coarser 'TV wall unit' card to a specific subtype (floor-to-ceiling TV wall / floating console / closed storage). Seat count should be a hard filter for sofas."},
+      {"endpoint": "POST /api/fit/options/{oid}/drop", "issue": "Reads whole uploads into memory with no size limit (code review). Not exercised with real images, as instructed."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TvFit (pages/p5/Stage.jsx)", "issue": "FIXED by testing agent. The TV's 'Made for your flat' listed designs in catalogue order (06, 13, 14) instead of the fit-rank order the tablet shows (13, 14, 06), because it filtered v.styles. It now maps f.made_for_flat in order. Checked again: tablet and TV order match.", "selector": "[data-testid^=tv-fit-style-]", "priority": "LOW"},
+      {"component": "InDesignChapter for a family with no flat", "issue": "For a real family with no flat (TEST family 4e2f976ca48a), /families/{fid}/indesign returns 400 'Add the family's flat first'. The chapter then shows 3 skeleton cards forever. The mode toggle and the staff hint 'Add room sizes to see what fits' never appear, and there is no error message. So the 'no sizes → Show all + staff-only hint' rule only works in the UI when the flat exists but its flat type has no room sizes, and every flat type has sizes today (141/141), so that path cannot be checked in the UI right now.", "selector": "[data-testid=chapter-indesign], [data-testid=fit-staff-hint]", "priority": "MEDIUM"},
+      {"component": "/studio/fit for Consultant", "issue": "Shows the 403 toast 'Only the owner or a designer can edit the design studio', but the page stays on loading dots forever with no in-page message.", "selector": "[data-testid=fit-list-page]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Meeting InDesign at 390px", "issues": ["The sticky chapter header plus prices/TV/End meeting rows take about 200px of the 844px screen height and cover the option cards while scrolling"]},
+      {"screen": "World of Aesthetics", "issues": ["Every 'Approved pictures' card has the generic title 'Inspiration'", "The Interior Library feed shows single products (e.g. folding 'Natural Teak Slatted Square Table') next to room inspiration, which weakens the 'sized for your rooms' story"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fit1.py", "/app/test_reports/pytest/fit1.xml", "/app/test_reports/fit1/fit_checks.py"],
+  "action_items": [
+    "Change GET /api/families/{fid}/fit (and /inspiration) to Depends(front), like /indesign. Finance and Estimator can currently read them.",
+    "Make family_fit return 404 for a family that does not exist. Only treat 'no flat' / 'no flat type' as has_sizes:false.",
+    "In the InDesign chapter, handle the 400 'Add the family's flat first': show the message and/or the Show all mode with the staff hint instead of skeletons forever.",
+    "Make the sofa seat count (2-seater vs 3-seater) a hard rule when matching pictures, so a wrong picture is never shown (22 options affected).",
+    "Prune fit_rooms groups that no flat type uses any more after a build.",
+    "Optional: add an in-page error state on /studio/fit when the user gets 403; give Approved pictures cards a real title in World of Aesthetics."
+  ],
+  "critical_code_review_comments": [
+    "fit.py meeting_fit/meeting_inspiration use current_user, not front: the role check is looser than the rest of the meeting API.",
+    "family_fit's broad 'except AppError' hides 404/403 errors from context().",
+    "Stage.jsx TvFit 'made' ordering fixed (see ui_bugs).",
+    "fit_checks.py says 'Read-only' but runs build_layout(force=True) 3 times. It is free, but it is not read-only.",
+    "drop(): reads uploads with no size limit; the 415 extension check works."
+  ],
+  "updated_files": ["/app/backend/tests/test_fit1.py", "/app/frontend/src/pages/p5/Stage.jsx"],
+  "success_rate": {"backend": "100% of 20 pytest pass (6 minor issues found outside the tests)", "frontend": "~92% (all requested flows pass; 1 LOW bug fixed; no-flat family InDesign stuck on skeletons)"},
+  "seed_data_creation": "None. Side effects, all restored: GM-2A rev1 BED01 changed to 10x9 and back to 13.5x12.0 (rebuilt, group fr-bedroom-162x144). On family 64591245f038, minimal-13 was chosen and then undone (chosen=None, version 2, 2 history entries). Present sessions were created for 64591245f038 and TEST family 4e2f976ca48a. TV links were paired and ended. No Selection was confirmed (that would freeze a version and set status Confirmed). The PDF was built in-process without saving instead.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && export $(grep REACT_APP_BACKEND_URL /app/frontend/.env) && python -m pytest tests/test_fit1.py -v. The resize test restores GM-2A BED01 to 13.5x12.0. Baseline paid calls: ai_calls eng0=224, total=1222. eng0_proof switch is OFF and eng0/run returns 423. Undo a choice with PATCH /api/families/{fid}/selection {op:'undo_choose', version:<current>} (version is required). '886fda5afaee' is not a family. Use TEST family 4e2f976ca48a for the no-flat case. Not tested: real image drop (on purpose) and confirming a Selection (a frozen version cannot be undone).",
+  "rca of the issue": "TV order: Stage.jsx filtered v.styles (catalogue order) instead of mapping the ranked id list. Non-existent family gives 200: family_fit wraps context() in 'except AppError' to cover the guest/no-flat case, which also catches 'Family not found'. No-flat skeleton: InDesignChapter only renders when the /indesign data (d) is loaded; /indesign returns 400 for a family with no flat, and the loading state has no error branch."
+}

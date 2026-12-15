@@ -426,7 +426,7 @@ async def generate_look(lay, lr, sty, by, ctx=None, new_revision=False):
         why = []
         if not p.get("active_rev"):
             d = await db.package_revs.find_one({"package_id": p["id"], "rev": p["draft_rev"]}, {"_id": 0})
-            why = reasons_of(d, {x["id"]: x for x in lr["rooms"]})
+            why = reasons_of(d, {x["id"]: x for x in lr["rooms"]}) if d else ["Being prepared by another instance"]  # two replicas booting together
         return {**base, "result": "skipped", "package_id": p["id"], "message": "A look already exists for this flat type and style", "incomplete": bool(why), "reasons": why}
     if p:
         r = await ensure_draft(p, by)
@@ -471,7 +471,8 @@ async def create_society_looks(sid: str, user=Depends(editor)):
     sts = await styles_of(live=True)
     ctx = {s["id"]: await gen_context(s) for s in sts}
     res = []
-    async for lay in db.layouts.find({"site_id": sid, "variant_of": None}, {"_id": 0}).sort("key", 1):
+    from mas1 import used_type_ids
+    async for lay in db.layouts.find({"id": {"$in": list(await used_type_ids(sid))}, "variant_of": None}, {"_id": 0}).sort("key", 1):  # MAS1: incl. master types used here
         lr = await db.layout_revs.find_one({"layout_id": lay["id"], "rev": lay["current_rev"]}, {"_id": 0})
         for s in sts:
             res.append({"flat_type": lay.get("code", lay["key"]), **await generate_look(lay, lr, s, user["name"], ctx[s["id"]])})
@@ -631,6 +632,10 @@ def prepare_soon(layout_id, by=AUTO):
             await ensure_ready(layout_id, by)
         except Exception:
             log.exception("Auto-prepare looks failed for %s", layout_id)
+        from mas1 import drop_orphans
+        await drop_orphans(layout_id)
+    import fit
+    fit.build_soon(layout_id)  # FIT1 REQ-803: fitted options rebuild in the background too (free)
     t = asyncio.create_task(go())
     _tasks.add(t)
     t.add_done_callback(_tasks.discard)
@@ -667,7 +672,8 @@ async def prepare_all(by=AUTO):
 async def bulk_activate(sid: str, user=Depends(approver)):
     await society(sid)
     done, held = [], []
-    async for lay in db.layouts.find({"site_id": sid, "variant_of": None}, {"_id": 0}).sort("key", 1):
+    from mas1 import used_type_ids
+    async for lay in db.layouts.find({"id": {"$in": list(await used_type_ids(sid))}, "variant_of": None}, {"_id": 0}).sort("key", 1):  # MAS1: incl. master types used here
         lr = await db.layout_revs.find_one({"layout_id": lay["id"], "rev": lay["current_rev"]}, {"_id": 0})
         lrooms = {x["id"]: x for x in lr["rooms"]}
         async for p in db.packages.find({"layout_id": lay["id"], "draft_rev": {"$ne": None}}, {"_id": 0}):
@@ -713,7 +719,8 @@ async def matrix(sid: str, block: Optional[str] = None):
     agg = {}
     async for c in db.units.aggregate([{"$match": {"site_id": sid, "layout_id": {"$ne": None}}}, {"$group": {"_id": {"l": "$layout_id", "t": "$tower_id"}, "n": {"$sum": 1}}}]):
         agg.setdefault(c["_id"]["l"], {})[towers.get(c["_id"]["t"])] = c["n"]
-    lays = [x async for x in db.layouts.find({"site_id": sid, "variant_of": None}, {"_id": 0}).sort("code", 1)]
+    from mas1 import used_type_ids
+    lays = [x async for x in db.layouts.find({"id": {"$in": list(await used_type_ids(sid))}, "variant_of": None}, {"_id": 0}).sort("code", 1)]
     if block:
         lays = [x for x in lays if block.upper() in agg.get(x["id"], {})]
     ids = [x["id"] for x in lays]

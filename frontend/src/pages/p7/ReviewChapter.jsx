@@ -7,10 +7,11 @@ import { Chip, PrimaryButton, QuietButton } from "../../components/glass";
 import { StatusPill } from "../../components/kit";
 import { ProductImg, StaleBanner, useSelection } from "../p6/common";
 import { Roles } from "./MoodboardsChapter";
+import { ReviewItems } from "./ReviewItems";
 
 const rng = (t) => `${inr(t.low)} – ${inr(t.high)}`;
 
-export function PriceAnalysis({ fid, unitId, detail }) {
+export function PriceAnalysis({ fid, unitId, detail, canExplain = true }) {
   const [p, setP] = useState(null);
   const [n, setN] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -25,7 +26,7 @@ export function PriceAnalysis({ fid, unitId, detail }) {
       <span className="text-xs text-ink/45" data-testid="price-rate-book">Rate book v{p.rate_book_version} · bands v{p.bands_version}{p.bands_reviewed ? "" : " (starter, not reviewed)"}</span></div>
     <div className="grid gap-4 md:grid-cols-2"><div data-testid="price-by-room"><div className="eyebrow">By room</div>{rows(p.by_room)}</div><div data-testid="price-by-category"><div className="eyebrow">By category</div>{rows(p.by_category)}</div></div>
     <div className="pearl space-y-2 rounded-2xl p-4" data-testid="price-narrative"><div className="flex items-center justify-between"><div className="eyebrow">What drives the cost</div>
-      <QuietButton onClick={explain} loading={busy} data-testid="price-explain-btn"><Sparkles className="h-4 w-4" />Explain</QuietButton></div>
+      {canExplain && <QuietButton onClick={explain} loading={busy} data-testid="price-explain-btn"><Sparkles className="h-4 w-4" />Explain</QuietButton>}</div>
       {n ? <><p className="text-sm text-ink/80" data-testid="price-narrative-text">{n.text || n.summary}</p>{!n.text && <p className="text-xs font-semibold text-ink/60" data-testid="price-narrative-message">{n.message}</p>}</> : <p className="text-xs text-ink/55">AI explains the engine's numbers; it never changes them.</p>}</div>
     {detail && <details className="text-xs" data-testid="price-breakdown"><summary className="cursor-pointer font-semibold">Full breakdown ({p.lines.length} lines)</summary><div className="mt-2 overflow-x-auto"><table className="w-full min-w-[720px]"><thead className="text-left text-ink/50"><tr><th>Room</th><th>Slot</th><th>Item</th><th>Kind</th><th>Qty×size</th>{p.lines[0]?.band_meta && <><th>Band</th><th>Source</th><th>Conf.</th></>}<th className="text-right">Amount</th></tr></thead>
       <tbody>{p.lines.map((x, i) => <tr key={i} className="border-t border-sand"><td>{x.room}</td><td>{x.slot}</td><td>{x.item}{x.kind === "swap" && <span className="text-ink/45"> (was {x.style_item})</span>}</td><td>{x.kind}</td><td>{x.qty}×{x.factor}</td>
@@ -70,10 +71,13 @@ export default function ReviewChapter({ fid, unitId, showPrices, isOwner }) {
           <section className="space-y-3" data-testid="review-style"><div className="eyebrow">InDesign style</div><h3 className="font-serif text-3xl">{d.style.name} <span className="text-base text-ink/55">· {d.style.category}</span></h3>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{d.rooms.map((r) => <div key={r.room} className="glass overflow-hidden rounded-2xl" data-testid={`review-room-${r.room}`}><ProductImg id={r.pictures[0]} variant="card" alt={r.room} className="aspect-[4/3] w-full" view={{ caption: `${r.room} · ${d.style.name}`, testid: `review-room-open-${r.room}`, items: r.pictures.filter(Boolean).map((p) => ({ asset_id: p, src: media(p, "large"), thumb: media(p, "thumb"), caption: `${r.room} · ${d.style.name}` })) }} />
               <div className="space-y-1 p-3"><div className="text-sm font-semibold">{r.room} <span className="text-xs font-normal text-ink/50">{r.size}</span></div>
+                {r.palette && <div className="space-y-1" data-testid={`review-colours-${r.room_id || r.room}`}><div className="flex h-5 overflow-hidden rounded-full">{r.palette.colours.map((x) => <span key={x.hex} className="flex-1" style={{ background: x.hex }} title={x.name} />)}</div>
+                  <div className="text-[11px] text-ink/60">Colours: {r.palette.colours.map((x) => x.name).join(", ")}</div></div>}
                 {r.board && <div className="flex items-center gap-2 text-xs"><span className="flex h-3 w-12 overflow-hidden rounded-full">{r.board.roles.map((x) => <span key={x.role} className="flex-1" style={{ background: x.hex }} />)}</span>{r.board.name}</div>}
                 {r.mood_words && <div className="font-serif text-sm italic text-ink/75">“{r.mood_words}”</div>}</div></div>)}</div></section>
+          <ReviewItems d={d} op={op} />
           <section data-testid="review-favourites"><div className="eyebrow">Favourites by category</div>{Object.keys(d.favourites).length ? Object.entries(d.favourites).map(([k, rows]) => <div key={k} className="mt-2 text-sm"><b>{k}:</b> {rows.map((x) => `${x.title}${x.final ? " (final)" : ""} — ${x.room}`).join(" · ")}</div>) : <p className="text-sm text-ink/55">No favourites saved.</p>}</section>
-          {showPrices ? <PriceAnalysis fid={fid} unitId={unitId} detail={isOwner} /> : <p className="text-sm text-ink/55" data-testid="review-prices-hidden">Turn on “Show prices” to see the price analysis.</p>}
+          {showPrices && <PriceAnalysis key={d.version} fid={fid} unitId={unitId} detail={isOwner} />}
         </div>
         <aside className="glass h-fit space-y-4 rounded-[28px] p-5" data-testid="review-side">
           <label className="grid gap-1 text-xs font-semibold text-ink/60">Remarks (5–7 lines · English or हिन्दी)

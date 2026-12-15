@@ -229,7 +229,9 @@ def test_jrn372_walkin_checkin_opens_family(tok):
 
 
 def test_jrn373_no_show_and_utilisation(tok):
-    v = book(tok, at(workday(13), "10:00")).json()
+    r = book(tok, at(workday(16), "11:30"))  # a slot no other test in this module books
+    assert r.status_code == 200, r.text
+    v = r.json()
     assert call("POST", f"/visits/{v['id']}/no-show", token=tok["frontdesk"])[0] == 400
     now = datetime.now(timezone.utc)
     st = (now - timedelta(hours=1)).isoformat()

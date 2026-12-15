@@ -89,7 +89,7 @@ function Stage({ items, i, setI, close }) {
       <div className="shrink-0 space-y-3 px-4 pb-4 pt-3 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            {it.label && <span className="mb-1 inline-block rounded-full bg-[#EAF5FB] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1C6E9E]" data-testid="viewer-ai-label">{it.label}</span>}
+            {it.label && <span className="mb-1 inline-block rounded-full bg-[#EAF5FB] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#17628D]" data-testid="viewer-ai-label">{it.label}</span>}
             <div className="font-serif text-2xl leading-tight text-ink" data-testid="viewer-caption">{it.caption}</div>
             {it.credit && <div className="text-xs text-ink/55" data-testid="viewer-credit">{it.credit}</div>}
           </div>

@@ -10,6 +10,16 @@ VERSION = 3  # v2: + MB1 poster renders; v3: + ID2 designs, design recipes, desi
 SHOWN = ["Approved", "Pre-approved"]
 
 
+async def insert_new(coll, docs):
+    """Insert by id; a duplicate-id error (the other replica booting at the same moment inserted it) is not a failure."""
+    from pymongo.errors import BulkWriteError
+    try:
+        await coll.insert_many(docs, ordered=False)
+    except BulkWriteError as e:
+        if any(w.get("code") != 11000 for w in e.details.get("writeErrors", [])):
+            raise
+
+
 def read_pack(path=PACK):
     with gzip.open(path, "rt", encoding="utf-8") as f:
         return json_util.loads(f.read())
@@ -37,7 +47,7 @@ async def import_pack(target=None, path=PACK):
             have |= {x["id"] async for x in d[name].find({"id": {"$in": ids[i:i + 1000]}}, {"_id": 0, "id": 1})}
         new = [x for x in docs if x["id"] not in have]
         for i in range(0, len(new), 500):
-            await d[name].insert_many([dict(x) for x in new[i:i + 500]], ordered=False)
+            await insert_new(d[name], [dict(x) for x in new[i:i + 500]])
         added[name] = len(new)
     await d.boot_meta.update_one({"id": "pictures_pack"}, {"$set": {"id": "pictures_pack", "version": p["version"], "exported_at": p["exported_at"], "last_import_at": now_iso(), "last_added": added},
                                                            "$inc": {"imports": 1}}, upsert=True)
@@ -59,7 +69,7 @@ async def import_designs(target=None, path=PACK):
         have = {x["id"] async for x in d[name].find({"id": {"$in": [x["id"] for x in docs]}}, {"_id": 0, "id": 1})}
         new = [dict(x) for x in docs if x["id"] not in have]
         if new:
-            await d[name].insert_many(new, ordered=False)
+            await insert_new(d[name], new)
         added[name] = len(new)
     n = 0
     for f in c.get("design_fields") or []:

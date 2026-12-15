@@ -16,7 +16,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 def tok():
     snap = db.projects.find_one({"id": FID}, {"_id": 0, "family.move_in": 1, "payment_comfort": 1, "timeline": 1})
     ps = db.pitch_settings.find_one({"id": "default"}, {"_id": 0})
-    yield {r: login(f"{r}@vvinterio.test") for r in ("owner", "consultant", "estimator")}
+    yield {r: login(f"{r}@vvinterio.test") for r in ("owner", "consultant", "estimator", "designer", "frontdesk")}
     db.projects.update_one({"id": FID}, {"$set": {"family.move_in": snap["family"]["move_in"], "timeline": snap.get("timeline", [])}, **({"$unset": {"payment_comfort": 1}} if "payment_comfort" not in snap else {})})
     db.pitch_settings.delete_many({}) if ps is None else db.pitch_settings.replace_one({"id": "default"}, ps)
 
@@ -81,3 +81,11 @@ def test_bad_move_in_month_rejected(tok):
     db.projects.update_one({"id": FID}, {"$set": {"family.move_in": "2026-13"}})
     assert call("GET", f"/families/{FID}/move-in-plan", token=tok["consultant"])[0] == 400
     db.projects.update_one({"id": FID}, {"$set": {"family.move_in": ""}})
+
+
+def test_pres4_payment_comfort_is_sales_only(tok):
+    """PRES4 rule (replaces the old 'all studio staff' expectation): Designers and Front desk no longer see payment comfort."""
+    for k in ("designer", "frontdesk"):
+        if k in tok:
+            assert call("GET", f"/families/{FID}/payment-comfort", token=tok[k])[0] == 403
+            assert call("PUT", f"/families/{FID}/payment-comfort", {"enabled": True}, tok[k])[0] == 403

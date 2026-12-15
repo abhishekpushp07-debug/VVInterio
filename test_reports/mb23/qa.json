@@ -1,0 +1,2929 @@
+{
+ "boards": [
+  {
+   "code": "MB-001",
+   "style": "Scandinavian",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-001-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-002",
+   "style": "Scandinavian",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-002-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-003",
+   "style": "Scandinavian",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-003-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-004",
+   "style": "Scandinavian",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-004-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-005",
+   "style": "Scandinavian",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-005-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-006",
+   "style": "Scandinavian",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-006-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-007",
+   "style": "Scandinavian",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-007-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-008",
+   "style": "Scandinavian",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-008-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-009",
+   "style": "Scandinavian",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-009-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-010",
+   "style": "Japandi",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-010-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-011",
+   "style": "Japandi",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-011-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-012",
+   "style": "Japandi",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-012-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-013",
+   "style": "Japandi",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-013-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-014",
+   "style": "Japandi",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-014-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-015",
+   "style": "Japandi",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-015-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-016",
+   "style": "Japandi",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-016-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-017",
+   "style": "Japandi",
+   "focus": "Pooja",
+   "level": "minimal",
+   "render": "MB-017-v1-flatlay",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-018",
+   "style": "Japandi",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-018-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-019",
+   "style": "Japandi",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-019-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-020",
+   "style": "Wabi-Sabi",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-020-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-021",
+   "style": "Wabi-Sabi",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-021-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-022",
+   "style": "Wabi-Sabi",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-022-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-023",
+   "style": "Wabi-Sabi",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-023-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-024",
+   "style": "Wabi-Sabi",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-024-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-025",
+   "style": "Wabi-Sabi",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-025-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-026",
+   "style": "Wabi-Sabi",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-026-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-027",
+   "style": "Wabi-Sabi",
+   "focus": "Pooja",
+   "level": "minimal",
+   "render": "MB-027-v1-flatlay",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-028",
+   "style": "Wabi-Sabi",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-028-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-029",
+   "style": "Wabi-Sabi",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-029-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-030",
+   "style": "Neutral Minimalism",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-030-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-031",
+   "style": "Neutral Minimalism",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-031-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-032",
+   "style": "Neutral Minimalism",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-032-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-033",
+   "style": "Neutral Minimalism",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-033-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-034",
+   "style": "Neutral Minimalism",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-034-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-035",
+   "style": "Neutral Minimalism",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-035-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-036",
+   "style": "Neutral Minimalism",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-036-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-037",
+   "style": "Neutral Minimalism",
+   "focus": "Pooja",
+   "level": "minimal",
+   "render": "MB-037-v1-flatlay",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-038",
+   "style": "Neutral Minimalism",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-038-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-039",
+   "style": "Neutral Minimalism",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-039-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-040",
+   "style": "Warm Neutral",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-040-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-041",
+   "style": "Warm Neutral",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-041-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-042",
+   "style": "Warm Neutral",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-042-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-043",
+   "style": "Warm Neutral",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-043-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-044",
+   "style": "Warm Neutral",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-044-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-045",
+   "style": "Warm Neutral",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-045-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-046",
+   "style": "Warm Neutral",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-046-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-047",
+   "style": "Warm Neutral",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-047-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-048",
+   "style": "Sage & Stone",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-048-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-049",
+   "style": "Sage & Stone",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-049-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-050",
+   "style": "Sage & Stone",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-050-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-051",
+   "style": "Sage & Stone",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-051-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-052",
+   "style": "Sage & Stone",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-052-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-053",
+   "style": "Sage & Stone",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-053-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-054",
+   "style": "Sage & Stone",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-054-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-055",
+   "style": "Sage & Stone",
+   "focus": "Pooja",
+   "level": "modern",
+   "render": "MB-055-v1-flatlay",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-056",
+   "style": "Sage & Stone",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-056-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-057",
+   "style": "Sage & Stone",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-057-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-058",
+   "style": "Luxury New Deco",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-058-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-059",
+   "style": "Luxury New Deco",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-059-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-060",
+   "style": "Luxury New Deco",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-060-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-061",
+   "style": "Luxury New Deco",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-061-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-062",
+   "style": "Luxury New Deco",
+   "focus": "Kids room",
+   "level": "royal",
+   "render": "MB-062-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-063",
+   "style": "Luxury New Deco",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-063-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-064",
+   "style": "Luxury New Deco",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-064-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-065",
+   "style": "Luxury New Deco",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-065-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-066",
+   "style": "Luxury New Deco",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-066-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-067",
+   "style": "Industrial",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-067-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-068",
+   "style": "Industrial",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-068-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-069",
+   "style": "Industrial",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-069-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-070",
+   "style": "Industrial",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-070-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-071",
+   "style": "Industrial",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-071-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-072",
+   "style": "Industrial",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-072-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-073",
+   "style": "Industrial",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-073-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-074",
+   "style": "Industrial",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-074-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-075",
+   "style": "Industrial",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-075-v3-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-076",
+   "style": "Modern Monochrome",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-076-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-077",
+   "style": "Modern Monochrome",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-077-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-078",
+   "style": "Modern Monochrome",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-078-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-079",
+   "style": "Modern Monochrome",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-079-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-080",
+   "style": "Modern Monochrome",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-080-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-081",
+   "style": "Modern Monochrome",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-081-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-082",
+   "style": "Modern Monochrome",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-082-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-083",
+   "style": "Modern Monochrome",
+   "focus": "Pooja",
+   "level": "modern",
+   "render": "MB-083-v1-flatlay",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-084",
+   "style": "Modern Monochrome",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-084-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-085",
+   "style": "Modern Monochrome",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-085-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-086",
+   "style": "Contemporary Indian",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-086-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-087",
+   "style": "Contemporary Indian",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-087-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-088",
+   "style": "Contemporary Indian",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-088-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-089",
+   "style": "Contemporary Indian",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-089-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-090",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-090-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-091",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-091-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-092",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-092-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-093",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-093-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-094",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Study",
+   "level": "royal",
+   "render": null,
+   "flaws": [
+    "not rendered"
+   ]
+  },
+  {
+   "code": "MB-095",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": null,
+   "flaws": [
+    "not rendered"
+   ]
+  },
+  {
+   "code": "MB-096",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-096-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-097",
+   "style": "Maroon & Gold Heritage",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-097-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-098",
+   "style": "Ivory Neo-classical",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-098-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-099",
+   "style": "Ivory Neo-classical",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-099-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-100",
+   "style": "Ivory Neo-classical",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-100-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-101",
+   "style": "Ivory Neo-classical",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-101-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-102",
+   "style": "Ivory Neo-classical",
+   "focus": "Kids room",
+   "level": "royal",
+   "render": "MB-102-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-103",
+   "style": "Ivory Neo-classical",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-103-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-104",
+   "style": "Ivory Neo-classical",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-104-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-105",
+   "style": "Ivory Neo-classical",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-105-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-106",
+   "style": "Ivory Neo-classical",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-106-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-107",
+   "style": "Champagne Luxe",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-107-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-108",
+   "style": "Champagne Luxe",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-108-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-109",
+   "style": "Champagne Luxe",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-109-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-110",
+   "style": "Champagne Luxe",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-110-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-111",
+   "style": "Champagne Luxe",
+   "focus": "Kids room",
+   "level": "royal",
+   "render": "MB-111-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-112",
+   "style": "Champagne Luxe",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-112-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-113",
+   "style": "Champagne Luxe",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-113-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-114",
+   "style": "Champagne Luxe",
+   "focus": "Pooja",
+   "level": "royal",
+   "render": "MB-114-v1-flatlay",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-115",
+   "style": "Champagne Luxe",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-115-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-116",
+   "style": "Champagne Luxe",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-116-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-117",
+   "style": "Sapphire Hall",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-117-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-118",
+   "style": "Sapphire Hall",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-118-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-119",
+   "style": "Sapphire Hall",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-119-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-120",
+   "style": "Sapphire Hall",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-120-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-121",
+   "style": "Sapphire Hall",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-121-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-122",
+   "style": "Sapphire Hall",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-122-v1-washi",
+   "flaws": [
+    "not rendered"
+   ]
+  },
+  {
+   "code": "MB-123",
+   "style": "Plum Library",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-123-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-124",
+   "style": "Plum Library",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-124-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-125",
+   "style": "Plum Library",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-125-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-126",
+   "style": "Plum Library",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-126-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-127",
+   "style": "Plum Library",
+   "focus": "Kids room",
+   "level": "royal",
+   "render": "MB-127-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-128",
+   "style": "Plum Library",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-128-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-129",
+   "style": "Plum Library",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-129-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-130",
+   "style": "Plum Library",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-130-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-131",
+   "style": "Plum Library",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-131-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-132",
+   "style": "Warm Walnut Modern",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-132-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-133",
+   "style": "Warm Walnut Modern",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-133-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-134",
+   "style": "Warm Walnut Modern",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-134-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-135",
+   "style": "Warm Walnut Modern",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-135-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-136",
+   "style": "Warm Walnut Modern",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-136-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-137",
+   "style": "Warm Walnut Modern",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-137-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-138",
+   "style": "Warm Walnut Modern",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-138-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-139",
+   "style": "Warm Walnut Modern",
+   "focus": "Pooja",
+   "level": "modern",
+   "render": "MB-139-v1-flatlay",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-140",
+   "style": "Warm Walnut Modern",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-140-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-141",
+   "style": "Warm Walnut Modern",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-141-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-142",
+   "style": "Mid-century Teak",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-142-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-143",
+   "style": "Mid-century Teak",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-143-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-144",
+   "style": "Mid-century Teak",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-144-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-145",
+   "style": "Mid-century Teak",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-145-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-146",
+   "style": "Mid-century Teak",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-146-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-147",
+   "style": "Terracotta Earth",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-147-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-148",
+   "style": "Terracotta Earth",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-148-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-149",
+   "style": "Terracotta Earth",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-149-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-150",
+   "style": "Terracotta Earth",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-150-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-151",
+   "style": "Terracotta Earth",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-151-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-152",
+   "style": "Terracotta Earth",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-152-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-153",
+   "style": "Terracotta Earth",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-153-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-154",
+   "style": "Terracotta Earth",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-154-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-155",
+   "style": "Coastal Calm",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-155-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-156",
+   "style": "Coastal Calm",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-156-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-157",
+   "style": "Coastal Calm",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-157-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-158",
+   "style": "Coastal Calm",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-158-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-159",
+   "style": "Coastal Calm",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-159-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-160",
+   "style": "Coastal Calm",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-160-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-161",
+   "style": "Coastal Calm",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-161-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-162",
+   "style": "Coastal Calm",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-162-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-163",
+   "style": "Coastal Calm",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-163-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-164",
+   "style": "Soft Pastel Modern",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-164-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-165",
+   "style": "Soft Pastel Modern",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-165-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-166",
+   "style": "Soft Pastel Modern",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-166-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-167",
+   "style": "Soft Pastel Modern",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-167-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-168",
+   "style": "Soft Pastel Modern",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-168-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-169",
+   "style": "Soft Pastel Modern",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-169-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-170",
+   "style": "Soft Pastel Modern",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-170-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-171",
+   "style": "Soft Pastel Modern",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-171-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-172",
+   "style": "Rattan Boho",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-172-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-173",
+   "style": "Rattan Boho",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-173-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-174",
+   "style": "Rattan Boho",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-174-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-175",
+   "style": "Rattan Boho",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-175-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-176",
+   "style": "Rattan Boho",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-176-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-177",
+   "style": "Rattan Boho",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-177-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-178",
+   "style": "Rattan Boho",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-178-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-179",
+   "style": "Rattan Boho",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-179-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-180",
+   "style": "Concrete Calm",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-180-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-181",
+   "style": "Concrete Calm",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-181-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-182",
+   "style": "Concrete Calm",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-182-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-183",
+   "style": "Concrete Calm",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-183-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-184",
+   "style": "Concrete Calm",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-184-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-185",
+   "style": "Concrete Calm",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-185-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-186",
+   "style": "Concrete Calm",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-186-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-187",
+   "style": "Concrete Calm",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-187-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-188",
+   "style": "Concrete Calm",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-188-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-189",
+   "style": "Rice Paper Minimal",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-189-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-190",
+   "style": "Rice Paper Minimal",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-190-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-191",
+   "style": "Rice Paper Minimal",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-191-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-192",
+   "style": "Rice Paper Minimal",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-192-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-193",
+   "style": "Rice Paper Minimal",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-193-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-194",
+   "style": "Rice Paper Minimal",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-194-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-195",
+   "style": "Rice Paper Minimal",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-195-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-196",
+   "style": "Rice Paper Minimal",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-196-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-197",
+   "style": "Rice Paper Minimal",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-197-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-198",
+   "style": "Cinnamon Oak",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-198-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-199",
+   "style": "Cinnamon Oak",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-199-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-200",
+   "style": "Cinnamon Oak",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-200-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-201",
+   "style": "Cinnamon Oak",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-201-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-202",
+   "style": "Cinnamon Oak",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-202-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-203",
+   "style": "Cinnamon Oak",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-203-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-204",
+   "style": "Cinnamon Oak",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-204-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-205",
+   "style": "Cinnamon Oak",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-205-v3-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-206",
+   "style": "Cinnamon Oak",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-206-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-207",
+   "style": "Jaipur Pink City",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-207-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-208",
+   "style": "Jaipur Pink City",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-208-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-209",
+   "style": "Jaipur Pink City",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-209-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-210",
+   "style": "Jaipur Pink City",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-210-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-211",
+   "style": "Jaipur Pink City",
+   "focus": "Kids room",
+   "level": "royal",
+   "render": "MB-211-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-212",
+   "style": "Jaipur Pink City",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-212-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-213",
+   "style": "Jaipur Pink City",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-213-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-214",
+   "style": "Jaipur Pink City",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-214-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-215",
+   "style": "Jaipur Pink City",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-215-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-216",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-216-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-217",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-217-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-218",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-218-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-219",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-219-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-220",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-220-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-221",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-221-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-222",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-222-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-223",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-223-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-224",
+   "style": "Kerala Teak Courtyard",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-224-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-225",
+   "style": "Chettinad Heritage",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-225-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-226",
+   "style": "Chettinad Heritage",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-226-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-227",
+   "style": "Chettinad Heritage",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-227-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-228",
+   "style": "Chettinad Heritage",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-228-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-229",
+   "style": "Chettinad Heritage",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-229-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-230",
+   "style": "Chettinad Heritage",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-230-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-231",
+   "style": "Chettinad Heritage",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-231-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-232",
+   "style": "Mughal Garden",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-232-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-233",
+   "style": "Mughal Garden",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-233-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-234",
+   "style": "Mughal Garden",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-234-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-235",
+   "style": "Mughal Garden",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-235-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-236",
+   "style": "Mughal Garden",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-236-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-237",
+   "style": "Mughal Garden",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-237-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-238",
+   "style": "Mughal Garden",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-238-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-239",
+   "style": "Mughal Garden",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-239-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-240",
+   "style": "Goan Coastal Porch",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-240-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-241",
+   "style": "Goan Coastal Porch",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-241-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-242",
+   "style": "Goan Coastal Porch",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-242-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-243",
+   "style": "Goan Coastal Porch",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-243-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-244",
+   "style": "Goan Coastal Porch",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-244-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-245",
+   "style": "Goan Coastal Porch",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-245-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-246",
+   "style": "Goan Coastal Porch",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-246-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-247",
+   "style": "Goan Coastal Porch",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-247-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-248",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-248-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-249",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-249-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-250",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-250-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-251",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-251-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-252",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-252-v1-washi",
+   "flaws": [
+    "no on-style hero left"
+   ]
+  },
+  {
+   "code": "MB-253",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-253-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-254",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-254-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-255",
+   "style": "Rajasthani Desert Sand",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-255-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-256",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-256-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-257",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-257-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-258",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-258-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-259",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-259-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-260",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-260-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-261",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-261-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-262",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-262-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-263",
+   "style": "Banarasi Silk Luxe",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-263-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-264",
+   "style": "Konkan Monsoon",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-264-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-265",
+   "style": "Konkan Monsoon",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-265-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-266",
+   "style": "Konkan Monsoon",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-266-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-267",
+   "style": "Konkan Monsoon",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-267-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-268",
+   "style": "Konkan Monsoon",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-268-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-269",
+   "style": "Konkan Monsoon",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-269-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-270",
+   "style": "Konkan Monsoon",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-270-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-271",
+   "style": "Konkan Monsoon",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-271-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-272",
+   "style": "Konkan Monsoon",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-272-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-273",
+   "style": "Bengal Terracotta",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-273-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-274",
+   "style": "Bengal Terracotta",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-274-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-275",
+   "style": "Bengal Terracotta",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-275-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-276",
+   "style": "Bengal Terracotta",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-276-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-277",
+   "style": "Bengal Terracotta",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-277-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-278",
+   "style": "Bengal Terracotta",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-278-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-279",
+   "style": "Bengal Terracotta",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-279-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-280",
+   "style": "Himalayan Cedar Lodge",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-280-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-281",
+   "style": "Himalayan Cedar Lodge",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-281-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-282",
+   "style": "Himalayan Cedar Lodge",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-282-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-283",
+   "style": "Himalayan Cedar Lodge",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-283-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-284",
+   "style": "Himalayan Cedar Lodge",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-284-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-285",
+   "style": "Himalayan Cedar Lodge",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-285-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-286",
+   "style": "Pondicherry French Quarter",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-286-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-287",
+   "style": "Pondicherry French Quarter",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-287-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-288",
+   "style": "Pondicherry French Quarter",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-288-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-289",
+   "style": "Pondicherry French Quarter",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-289-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-290",
+   "style": "Pondicherry French Quarter",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-290-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-291",
+   "style": "Pondicherry French Quarter",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-291-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-292",
+   "style": "Pondicherry French Quarter",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-292-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-293",
+   "style": "Pondicherry French Quarter",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-293-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-294",
+   "style": "Mysore Sandalwood",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-294-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-295",
+   "style": "Mysore Sandalwood",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-295-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-296",
+   "style": "Mysore Sandalwood",
+   "focus": "Dining",
+   "level": "royal",
+   "render": "MB-296-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-297",
+   "style": "Mysore Sandalwood",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-297-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-298",
+   "style": "Mysore Sandalwood",
+   "focus": "Kids room",
+   "level": "royal",
+   "render": "MB-298-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-299",
+   "style": "Mysore Sandalwood",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-299-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-300",
+   "style": "Mysore Sandalwood",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-300-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-301",
+   "style": "Mysore Sandalwood",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-301-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-302",
+   "style": "Mumbai Art Deco",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-302-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-303",
+   "style": "Mumbai Art Deco",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-303-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-304",
+   "style": "Mumbai Art Deco",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-304-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-305",
+   "style": "Mumbai Art Deco",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-305-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-306",
+   "style": "Mumbai Art Deco",
+   "focus": "Kids room",
+   "level": "modern",
+   "render": "MB-306-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-307",
+   "style": "Mumbai Art Deco",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-307-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-308",
+   "style": "Mumbai Art Deco",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-308-v3-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-309",
+   "style": "Mumbai Art Deco",
+   "focus": "Balcony",
+   "level": "modern",
+   "render": "MB-309-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-310",
+   "style": "Kutch Mirror Craft",
+   "focus": "Living room",
+   "level": "modern",
+   "render": "MB-310-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-311",
+   "style": "Kutch Mirror Craft",
+   "focus": "Master bedroom",
+   "level": "modern",
+   "render": "MB-311-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-312",
+   "style": "Kutch Mirror Craft",
+   "focus": "Dining",
+   "level": "modern",
+   "render": "MB-312-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-313",
+   "style": "Kutch Mirror Craft",
+   "focus": "Kitchen",
+   "level": "modern",
+   "render": "MB-313-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-314",
+   "style": "Kutch Mirror Craft",
+   "focus": "Study",
+   "level": "modern",
+   "render": "MB-314-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-315",
+   "style": "Kutch Mirror Craft",
+   "focus": "Foyer",
+   "level": "modern",
+   "render": "MB-315-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-316",
+   "style": "Kutch Mirror Craft",
+   "focus": "Bath",
+   "level": "modern",
+   "render": "MB-316-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-317",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Living room",
+   "level": "minimal",
+   "render": "MB-317-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-318",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Master bedroom",
+   "level": "minimal",
+   "render": "MB-318-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-319",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Dining",
+   "level": "minimal",
+   "render": "MB-319-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-320",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Kitchen",
+   "level": "minimal",
+   "render": "MB-320-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-321",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Kids room",
+   "level": "minimal",
+   "render": "MB-321-v3-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-322",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Study",
+   "level": "minimal",
+   "render": "MB-322-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-323",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Foyer",
+   "level": "minimal",
+   "render": "MB-323-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-324",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Bath",
+   "level": "minimal",
+   "render": "MB-324-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-325",
+   "style": "Ladakh Stone & Wool",
+   "focus": "Balcony",
+   "level": "minimal",
+   "render": "MB-325-v2-washi",
+   "flaws": [
+    "no on-style hero left",
+    "same picture twice"
+   ]
+  },
+  {
+   "code": "MB-326",
+   "style": "Hyderabadi Nizam Pearl",
+   "focus": "Living room",
+   "level": "royal",
+   "render": "MB-326-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-327",
+   "style": "Hyderabadi Nizam Pearl",
+   "focus": "Master bedroom",
+   "level": "royal",
+   "render": "MB-327-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-328",
+   "style": "Hyderabadi Nizam Pearl",
+   "focus": "Kitchen",
+   "level": "royal",
+   "render": "MB-328-v2-scrapbook",
+   "flaws": []
+  },
+  {
+   "code": "MB-329",
+   "style": "Hyderabadi Nizam Pearl",
+   "focus": "Study",
+   "level": "royal",
+   "render": "MB-329-v2-washi",
+   "flaws": []
+  },
+  {
+   "code": "MB-330",
+   "style": "Hyderabadi Nizam Pearl",
+   "focus": "Foyer",
+   "level": "royal",
+   "render": "MB-330-v2-flatlay",
+   "flaws": []
+  },
+  {
+   "code": "MB-331",
+   "style": "Hyderabadi Nizam Pearl",
+   "focus": "Bath",
+   "level": "royal",
+   "render": "MB-331-v2-arch_grid",
+   "flaws": []
+  },
+  {
+   "code": "MB-332",
+   "style": "Hyderabadi Nizam Pearl",
+   "focus": "Balcony",
+   "level": "royal",
+   "render": "MB-332-v3-washi",
+   "flaws": []
+  }
+ ],
+ "hero_max_reuse": 3,
+ "coverage": {
+  "Scandinavian": {
+   "rooms": 75,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Japandi": {
+   "rooms": 100,
+   "cutouts": 10,
+   "materials": 8,
+   "foci": 10
+  },
+  "Wabi-Sabi": {
+   "rooms": 85,
+   "cutouts": 12,
+   "materials": 8,
+   "foci": 10
+  },
+  "Neutral Minimalism": {
+   "rooms": 94,
+   "cutouts": 12,
+   "materials": 8,
+   "foci": 10
+  },
+  "Warm Neutral": {
+   "rooms": 71,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Sage & Stone": {
+   "rooms": 77,
+   "cutouts": 12,
+   "materials": 8,
+   "foci": 10
+  },
+  "Luxury New Deco": {
+   "rooms": 76,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Industrial": {
+   "rooms": 98,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Modern Monochrome": {
+   "rooms": 95,
+   "cutouts": 11,
+   "materials": 8,
+   "foci": 10
+  },
+  "Contemporary Indian": {
+   "rooms": 27,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 4
+  },
+  "Maroon & Gold Heritage": {
+   "rooms": 55,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Ivory Neo-classical": {
+   "rooms": 72,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Champagne Luxe": {
+   "rooms": 84,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 10
+  },
+  "Sapphire Hall": {
+   "rooms": 54,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 6
+  },
+  "Plum Library": {
+   "rooms": 64,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Warm Walnut Modern": {
+   "rooms": 75,
+   "cutouts": 11,
+   "materials": 8,
+   "foci": 10
+  },
+  "Mid-century Teak": {
+   "rooms": 32,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 5
+  },
+  "Terracotta Earth": {
+   "rooms": 65,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Coastal Calm": {
+   "rooms": 79,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Soft Pastel Modern": {
+   "rooms": 84,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Rattan Boho": {
+   "rooms": 78,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Concrete Calm": {
+   "rooms": 97,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Rice Paper Minimal": {
+   "rooms": 84,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Cinnamon Oak": {
+   "rooms": 64,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Jaipur Pink City": {
+   "rooms": 68,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Kerala Teak Courtyard": {
+   "rooms": 72,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Chettinad Heritage": {
+   "rooms": 58,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 7
+  },
+  "Mughal Garden": {
+   "rooms": 81,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Goan Coastal Porch": {
+   "rooms": 66,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Rajasthani Desert Sand": {
+   "rooms": 67,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Banarasi Silk Luxe": {
+   "rooms": 51,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Konkan Monsoon": {
+   "rooms": 100,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Bengal Terracotta": {
+   "rooms": 70,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 7
+  },
+  "Himalayan Cedar Lodge": {
+   "rooms": 54,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 6
+  },
+  "Pondicherry French Quarter": {
+   "rooms": 99,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Mysore Sandalwood": {
+   "rooms": 79,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Mumbai Art Deco": {
+   "rooms": 72,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 8
+  },
+  "Kutch Mirror Craft": {
+   "rooms": 91,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 7
+  },
+  "Ladakh Stone & Wool": {
+   "rooms": 98,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 9
+  },
+  "Hyderabadi Nizam Pearl": {
+   "rooms": 73,
+   "cutouts": 8,
+   "materials": 8,
+   "foci": 7
+  }
+ },
+ "coverage_short": {}
+}

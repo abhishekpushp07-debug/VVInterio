@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
-from core import AppError, current_user, db, now_iso
+from core import AppError, current_user, db, now_iso, owner_only
 from routes_calc import mask
 from routes_studio import roles_only
 from sites import uid
@@ -56,7 +56,9 @@ class FamilyIn(BaseModel):
 
 
 def display_name(name):
-    n = " ".join(name.split())
+    n = " ".join((name or "").split())
+    if not n:
+        return "Guest meeting"
     return n if n.split()[-1].lower() == "family" else f"{n} family"
 
 
@@ -125,6 +127,35 @@ async def families(q: str = "", status: Optional[str] = None, archived: bool = F
     return {"families": rows, "counts": counts, "statuses": STATUSES}
 
 
+@router.post("/families/{fid}/delete", summary="Owner: delete a family (soft — hidden everywhere, undo with /restore). Blocked once it has a confirmed Selection")
+async def delete_family(fid: str, user=Depends(owner_only("Only the owner can delete a family"))):
+    f = await get_family(fid)
+    if any((s or {}).get("versions") for s in (f.get("sels") or {}).values()):
+        raise AppError(400, "This family has a confirmed Selection — it can't be deleted (archive it instead)")
+    await db.projects.update_one({"id": fid}, {"$set": {"kind": "family_deleted", "deleted": {"at": now_iso(), "by": user["name"]}}})
+    await log(fid, user["name"], "Family deleted (soft — the owner can restore it)")
+    return {"ok": True, "id": fid, "name": f.get("name"), "message": f"{f.get('name') or 'Family'} deleted"}
+
+
+@router.post("/families/{fid}/restore", summary="Owner: undo a family delete")
+async def restore_family(fid: str, user=Depends(owner_only("Only the owner can restore a family"))):
+    f = await db.projects.find_one({"id": fid, "kind": "family_deleted"}, {"_id": 0, "family.mobile": 1, "name": 1})
+    if not f:
+        raise AppError(404, "Deleted family not found")
+    mob = (f.get("family") or {}).get("mobile")
+    if mob and await db.projects.find_one({"kind": "family", "family.mobile": mob}, {"_id": 1}):
+        raise AppError(409, "Another family now uses this mobile number")
+    await db.projects.update_one({"id": fid}, {"$set": {"kind": "family"}, "$unset": {"deleted": ""}})
+    await log(fid, user["name"], "Family restored after delete")
+    return {"ok": True, "id": fid, "message": f"{f.get('name') or 'Family'} restored"}
+
+
+@router.get("/families-deleted", summary="Owner: recently deleted families (for undo)")
+async def deleted_families(user=Depends(owner_only("Only the owner can see deleted families"))):
+    rows = [x async for x in db.projects.find({"kind": "family_deleted"}, {"_id": 0, "id": 1, "ref": 1, "name": 1, "deleted": 1}).sort("deleted.at", -1).limit(100)]
+    return {"families": rows}
+
+
 async def get_family(fid):
     f = await db.projects.find_one({"id": fid, "kind": "family"}, {"_id": 0})
     if not f:
@@ -133,8 +164,11 @@ async def get_family(fid):
 
 
 @router.get("/families/{fid}", summary="Family profile (Owner / Consultant / Front desk / Designer): members, flats with rooms, brief, private budget band, timeline")
-async def family_route(fid: str, user=Depends(front)):
-    return await family(fid, user)
+async def family_route(fid: str, meeting: bool = False, user=Depends(front)):
+    f = await family(fid, user)
+    if meeting:  # PRES4: the meeting screen never carries the private budget band
+        f["family"] = {k: v for k, v in f["family"].items() if k != "budget_band"}
+    return f
 
 
 async def get_full(fid):
@@ -152,15 +186,19 @@ async def family(fid: str, user=None):
             lr = await db.layout_revs.find_one({"layout_id": u["layout_id"], "rev": u.get("layout_rev") or lay["current_rev"]}, {"_id": 0, "rooms": 1})
             ov = u.get("area_overrides") or {}
             for x in sorted(lr["rooms"], key=lambda x: x["tour_order"]):
-                sz = ov.get(x["id"]) or x.get("size") or {}
                 st = (f.get("rooms") or {}).get(f"{u['id']}:{x['id']}", {})
+                sz = {**(ov.get(x["id"]) or x.get("size") or {}), **{k: st[k] for k in ("L", "W") if st.get(k)}}
                 rooms.append({"room_id": x["id"], "name": x.get("display_name") or x["name"], "area_type": x.get("area_type"), "L": sz.get("L"), "W": sz.get("W"),
                               "scope": st.get("scope", "in" if x.get("in_scope_default", True) else "out"), "retained": st.get("retained", ""), "member": st.get("member", "")})
-        flats.append({**fl, "rooms": rooms})
+        o = fl.get("overrides") or {}
+        flats.append({**fl, "rooms": rooms, **({"flat_type": {**(fl.get("flat_type") or {}), **o}} if o and fl.get("flat_type") else {})})
     return {**{k: v for k, v in f.items() if k != "family"}, "family": f["family"], "flats": flats, "statuses": STATUSES}
 
 
 class FamilyPatch(BaseModel):
+    name: Optional[str] = None
+    mobile: Optional[str] = None
+    place: Optional[str] = None
     status: Optional[str] = None
     members: Optional[list[Member]] = None
     budget_band: Optional[str] = None
@@ -190,6 +228,22 @@ async def patch_family(fid: str, b: FamilyPatch, user=Depends(front)):
             upd["archived"] = v
         elif k == "consent":
             upd["family.consent_at"] = now_iso() if v else None
+        elif k == "name":  # PRES1 REQ-754: meeting edit, this family only
+            if not v.strip():
+                raise AppError(400, "Enter the family name", fields=["name"])
+            upd.update({"family.name": " ".join(v.split()), "name": display_name(v), "guest": False})
+        elif k == "mobile":
+            mob = re.sub(r"\D", "", v)[-10:]
+            if not re.fullmatch(r"[6-9]\d{9}", mob):
+                raise AppError(400, "Enter a valid 10-digit mobile number", fields=["mobile"])
+            dup = await db.projects.find_one({"kind": "family", "family.mobile": mob, "id": {"$ne": f["id"]}}, {"_id": 0, "ref": 1})
+            if dup:
+                raise AppError(409, f"This mobile is already registered ({dup['ref']})", fields=["mobile"])
+            upd["family.mobile"] = mob
+        elif k == "place":
+            if v not in ("Home", "Office"):
+                raise AppError(400, "Choose Home or Office", fields=["place"])
+            upd["family.place"] = v
         elif k == "language" and v not in ("EN", "HI"):
             raise AppError(400, "Language is EN or HI", fields=["language"])
         elif k == "estimate_ref":
@@ -216,6 +270,8 @@ class RoomIn(BaseModel):
     scope: Optional[str] = None
     retained: Optional[str] = None
     member: Optional[str] = None
+    L: Optional[float] = Field(default=None, ge=2, le=80, description="PRES1: this family's room length (ft); the Master flat is untouched")
+    W: Optional[float] = Field(default=None, ge=2, le=80)
 
 
 @router.patch("/families/{fid}/rooms", summary="Per-room scope (in / deferred / out), retained furniture and member → room")
@@ -229,7 +285,8 @@ async def patch_room(fid: str, b: RoomIn, user=Depends(front)):
     out = await family(fid, user)
     name = next((r["name"] for fl in out["flats"] if fl["unit_id"] == b.unit_id for r in fl["rooms"] if r["room_id"] == b.room_id), b.room_id)
     words = {"scope": {"in": "In scope", "deferred": "Later", "out": "Out of scope"}}
-    bits = [words.get(k.split(".")[-1], {}).get(v) or (f"retained: {v or '—'}" if k.endswith("retained") else f"used by {v or '—'}") for k, v in upd.items()]
+    bits = [words.get(k.split(".")[-1], {}).get(v) or (f"retained: {v or '—'}" if k.endswith("retained") else f"{k[-1]} {v} ft" if k[-2:] in (".L", ".W") else f"used by {v or '—'}")
+            for k, v in upd.items()]
     await log(fid, user["name"], f"{name}: " + ", ".join(bits))
     return await get_full(fid)
 
@@ -281,12 +338,14 @@ async def start_present(fid: str, user=Depends(front)):
         if f.get("status") == "New":
             await db.projects.update_one({"id": fid}, {"$set": {"status": "In meeting"}})
         await log(fid, user["name"], "Meeting started (Present mode)")
-    return s
+    import pres4
+    return await pres4.session_out(s, user)
 
 
 @router.get("/present/{sid}", summary="Read a presentation (to resume it, or to see that it has ended)")
 async def get_present(sid: str, user=Depends(front)):
-    return await session(sid)
+    import pres4
+    return await pres4.session_out(await session(sid), user)
 
 
 @router.patch("/present/{sid}", summary="Move to a chapter / toggle Show prices / phone-only (TV follows)")
@@ -295,6 +354,9 @@ async def patch_present(sid: str, b: PresentPatch, user=Depends(front)):
     if s.get("ended_at"):
         raise AppError(409, "This meeting has ended")
     upd = b.model_dump(exclude_none=True)
+    import pres4
+    if upd.get("show_prices") and not await pres4.can_show(user):  # PRES4 REQ-848/849 (switching it off is always allowed)
+        raise AppError(403, "Prices are not shown in meetings")
     if "viewer" in upd:  # mirror only an image id, a caption and an AI label — never prices, notes or contact details
         v = upd["viewer"] or {}
         lab = v.get("label") if v.get("label") in ("AI concept — VV Interio", "AI visualisation") else None
@@ -304,21 +366,22 @@ async def patch_present(sid: str, b: PresentPatch, user=Depends(front)):
         raise AppError(400, "Unknown chapter", fields=["chapter"])
     await db.present_sessions.update_one({"id": sid}, {"$set": {**upd, "updated_at": now_iso()}, "$inc": {"seq": 1},
                                                      **({"$addToSet": {"visited": upd["chapter"]}} if upd.get("chapter") else {})})
-    return await session(sid)
+    return await pres4.session_out(await session(sid), user)
 
 
 @router.post("/present/{sid}/end", summary="End the meeting: duration + chapters to the family timeline; TV unpaired")
 async def end_present(sid: str, user=Depends(front)):
     s = await session(sid)
+    import pres4
     if s.get("ended_at"):
-        return s
+        return await pres4.session_out(s, user)
     end = now_iso()
     mins = max(1, round((datetime.fromisoformat(end) - datetime.fromisoformat(s["started_at"])).total_seconds() / 60))
     seen = list(dict.fromkeys(["welcome", *s.get("visited", []), s["chapter"]]))
     await db.present_sessions.update_one({"id": sid}, {"$set": {"ended_at": end, "minutes": mins, "visited": seen}})
     await db.tv_links.update_many({"session_id": sid}, {"$set": {"revoked": True}})
     await log(s["family_id"], user["name"], f"Meeting ended — {mins} min · chapters: {', '.join(seen)}")
-    return await session(sid)
+    return await pres4.session_out(await session(sid), user)
 
 
 @router.post("/present/{sid}/tv", summary="Show on TV: a 6-digit code valid for 10 minutes")
@@ -361,6 +424,8 @@ async def tv_state(token: str):
     s = await session(link["session_id"])
     if s.get("ended_at"):
         raise AppError(410, "This TV session has ended")
+    import pres4
+    s["show_prices"] = await pres4.effective_show(s)  # PRES4: never on the TV unless the Owner allows prices in meetings
     f = await get_family(s["family_id"])
     flat = next((x for x in f.get("flats", []) if x["unit_id"] == s.get("unit_id")), (f.get("flats") or [None])[0])
     rooms = []
@@ -368,8 +433,11 @@ async def tv_state(token: str):
         full = await family(f["id"], None)
         fl = next(x for x in full["flats"] if x["unit_id"] == flat["unit_id"])
         rooms = [{"name": r["name"], "L": r["L"], "W": r["W"], "scope": r["scope"], "retained": r["retained"]} for r in fl["rooms"] if r["scope"] != "out"]
+        flat = {**flat, "flat_type": fl.get("flat_type")}  # PRES1: this family's BHK / carpet edits
     film = await db.films.find_one({"welcome": True, "archived": False}, {"_id": 0, "video_id": 1, "title": 1, "thumbnail": 1})
-    return {"seq": s["seq"], "chapter": s["chapter"], "show_prices": s["show_prices"], "family": display_name(f["family"]["name"]),
+    fo = s.get("focus") or {}
+    return {"seq": s["seq"], "chapter": s["chapter"], **({"show_prices": True} if s["show_prices"] else {}), "family": display_name(f["family"]["name"]), "guest": bool(f.get("guest")),
+            "play": {k: fo.get(k) for k in ("welcome_playing", "film_level", "film_playing")},
             "flat": flat and {"label": flat["label"], "project": (flat.get("project") or {}).get("name"), "flat_type": flat.get("flat_type") and {k: flat["flat_type"][k] for k in ("name", "bhk", "carpet_sqft")}},
             "rooms": rooms, "welcome_film": film, **await tv_extra(link, s, f)}
 
@@ -393,6 +461,13 @@ async def tv_extra(link, s, f):
 
 async def tv_chapter(link, s, f):
     from selection import context, customise_view, indesign_view
+    if s["chapter"] == "flat":  # PRES1: home films + plans (plan images via the TV allow-list)
+        import meetings
+        yf = await meetings.tv_your_flat(f, s)
+        p = yf.get("plans") or {}
+        ids = {x["asset_id"] for x in ([p["plan2d"]] if p.get("plan2d") else []) + (p.get("views3d") or [])}
+        await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(ids | set(link.get("assets") or []))}})
+        return {"your_flat": yf}
     if s["chapter"] not in ("indesign", "customise", "moodboards", "review") or not f.get("flats"):
         return {}
     c = await context(f["id"], s.get("unit_id"))
@@ -402,16 +477,18 @@ async def tv_chapter(link, s, f):
         from selprice import engine, public_view
         rv = await rooms_view(c, public=True)
         b = focus.get("board") and await db.boards.find_one({"code": focus["board"]}, {"_id": 0})
-        out = {"moodboards": {**rv, "board": b and board_out(b), "focus_room": focus.get("room_id")}}
+        import pres2
+        out = {"moodboards": {**rv, "board": b and board_out(b), "focus_room": focus.get("room_id")}, "colours": await pres2.tv_colours(c, focus)}
         if s["chapter"] == "review":
             e = public_view(await engine(c)) if s["show_prices"] else None
             st = c["sel"].get("chosen") and await db.indesign_styles.find_one({"id": c["sel"]["chosen"]["style_id"]}, {"_id": 0, "name": 1})
-            out["review"] = {"style": st and st["name"],
-                             "total": e and e["total"], "label": "GST extra"}
+            out["review"] = {"style": st and st["name"], **({"total": e["total"], "label": "GST extra"} if e else {})}
     elif s["chapter"] == "indesign":
         v = await indesign_view(c, focus.get("theme") or (c["sel"].get("chosen") or {}).get("theme") or "minimal", public=True, show_prices=s["show_prices"])
         from lookfilm import tv_film
-        out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "film": await tv_film(s)}}
+        import fit
+        out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "film": await tv_film(s),
+                            "fit": await fit.tv_fit(f, s, focus, focus.get("theme") or "minimal")}}
     else:
         out = {"customise": {**await customise_view(c, public=True), "focus_room": focus.get("room_id"), "focus_item": focus.get("item_key")}}
     ids = set()
@@ -492,7 +569,8 @@ async def film_out(f):
         used.append(f"Style {s['name'] if s else t['style_id']}")
     used += [f"Area {t['area_type'].replace('_', ' ')}"] if t.get("area_type") else []
     used += [f"Category {t['category']}"] if t.get("category") else []
-    return {**f, "where_used": used, "embed": f"https://www.youtube-nocookie.com/embed/{f['video_id']}?autoplay=1&rel=0"}
+    import meetings
+    return {**f, "where_used": used, "plays_for": await meetings.plays_for(f["id"]), "embed": f"https://www.youtube-nocookie.com/embed/{f['video_id']}?autoplay=1&rel=0"}
 
 
 @router.post("/films", summary="Owner / Designer: add a film by YouTube link (oEmbed title + thumbnail, no API key)")

@@ -21,7 +21,7 @@ export function Enquiry({ society = "", flat = "" }) {
     catch (x) { setErr({ [(x.body?.error?.fields || ["form"])[0]]: x.message }); }
     finally { setBusy(false); }
   };
-  if (done) return <div className="glass flex items-start gap-3 rounded-[28px] p-6 sm:p-8" role="status" data-testid="enquiry-success"><CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-[#1C6E9E]" /><p className="font-serif text-2xl text-[#6B1F2A]">{done}</p></div>;
+  if (done) return <div className="glass flex items-start gap-3 rounded-[28px] p-6 sm:p-8" role="status" data-testid="enquiry-success"><CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-[#17628D]" /><p className="font-serif text-2xl text-[#6B1F2A]">{done}</p></div>;
   return <form onSubmit={send} className="glass grid gap-4 rounded-[28px] p-5 sm:grid-cols-2 sm:p-8" noValidate data-testid="enquiry-form">
     <div className="sm:col-span-2"><H2>{t("enquiry")}</H2></div>
     <label className="grid gap-1 text-sm font-medium text-ink/75">{t("name")}<input className={inp} value={f.name} onChange={on("name")} autoComplete="name" required data-testid="enquiry-name" />{err.name && <span className="text-red-700" data-testid="enquiry-name-error">{err.name}</span>}</label>

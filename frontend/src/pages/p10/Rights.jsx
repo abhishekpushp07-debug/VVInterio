@@ -8,7 +8,7 @@ import { StatusPill } from "../../components/kit";
 import { ViewTrigger } from "../../components/viewer/Viewer";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle } from "../../components/ui/alert-dialog";
 
-const sel = "h-11 min-w-0 rounded-full border border-sand bg-white/80 px-3 text-sm";
+const sel = "h-11 min-w-0 rounded-full glass px-3 text-sm";
 const THEMES = [["", "All themes"], ["minimal", "Minimal"], ["modern", "Modern"], ["royal", "Luxe"]];
 
 function Filters({ f, setF, fams, rooms }) {

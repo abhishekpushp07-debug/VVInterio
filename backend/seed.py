@@ -2,6 +2,8 @@ import csv
 import os
 import uuid
 
+from pymongo.errors import DuplicateKeyError
+
 import logging
 
 from core import ROLES, db, hash_pw, now_iso, source_path, stable_id
@@ -13,6 +15,7 @@ STUDIO_ID = "studio"
 SEED_USERS = [
     ("Meera Kapoor", "owner@vvinterio.test", "Owner"),
     ("Rohan Mehta", "consultant@vvinterio.test", "Consultant"),
+    ("Ananya Rao", "sales.manager@vvinterio.test", "Consultant"),
     ("Kavya Iyer", "designer@vvinterio.test", "Designer"),
     ("Arjun Nair", "publisher@vvinterio.test", "Publisher"),
     ("Sneha Pillai", "estimator@vvinterio.test", "Estimator"),
@@ -54,9 +57,13 @@ async def seed():
         if role != "Owner" and not test_accounts:
             continue
         if not await db.users.find_one({"email": email}):
-            await db.users.insert_one({"id": str(uuid.uuid4()), "name": name, "first_name": name.split()[0], "email": email,
-                                       "role": role, "branch": "Main showroom", "active": True, "test_only": True,
-                                       "password_hash": hash_pw(pw), "created_at": now_iso()})
+            # upsert on the unique email: two replicas booting together create the account once
+            try:
+                await db.users.update_one({"email": email}, {"$setOnInsert": {"id": str(uuid.uuid4()), "name": name, "first_name": name.split()[0], "email": email,
+                                       "role": role, "branch": "Main showroom", "active": True, "test_only": True, "sales_manager": email.startswith("sales.manager@"),
+                                       "password_hash": hash_pw(pw), "created_at": now_iso()}}, upsert=True)
+            except DuplicateKeyError:
+                pass
     await db.studio.update_one({"id": STUDIO_ID}, {"$setOnInsert": {
         "id": STUDIO_ID, "name": "VV Interio Test Studio", "test_only": True, "timezone": "Asia/Kolkata",
         "branches": ["Main showroom"], "business_hours": {"open": "10:00", "close": "19:00", "days": "Monday to Saturday"},
@@ -84,7 +91,7 @@ async def seed():
                 "depends_on": [], "excludes": [], "placements": [], "order": f.get("order", 0), "fields": [], "fields_version": 1,
                 "field_history": [], "legacy_family": f["key"], "merged_into": None, "alias_ids": [], "retired": False, "created_at": now_iso()}}, upsert=True)
         if await db.categories.count_documents({"legacy_family": {"$ne": None}}) >= 47:
-            await db.tree_meta.insert_one({"id": "legacy_seeded"})
+            await db.tree_meta.update_one({"id": "legacy_seeded"}, {"$setOnInsert": {"id": "legacy_seeded"}}, upsert=True)
     ledger = source_path("pocket_ledger_800.csv")
     if await db.pockets.count_documents({}) < 800 and ledger:
         phases = {p["code"]: p for p in b.get("pocketPlan", [])}

@@ -1,0 +1,23 @@
+{
+ "phase": "pres2",
+ "passed": 11, "failed": 0,
+ "bugs": [],
+ "action_items": [
+  {"type": "note", "severity": "low", "detail": "React DOM nesting warning in Present: <button> nested inside <button> (console 'cannot be a descendant of'). Not functional; likely the heart/swatch button inside a card button."},
+  {"type": "note", "severity": "low", "detail": "No family-delete API: tscheck-pres2-* families (and a tscheck guest meeting family + confirmed SEL-2026-01863-v1 on tscheck family 8b6f1b229316) remain as residue in the tscheck namespace. No seeded rows were modified (P-101/C-1102 only viewed; sessions started there for viewing chapters)."}
+ ],
+ "retest_needed": false,
+ "checks": [
+  {"criterion": "JRN-556..563 API (posters 27/29/24, WoA scenes+filters, colours label P-101/C-1102, heart persist, pick/remove/add, choose, review, PDF colours lines)", "name": "backend/e1_tests/test_tscheck_pres2.py", "lane": "backend", "status": "passed", "evidence": "4 passed; GET /families/64591245f038/posters total=80 levels {minimal:27,modern:29,royal:24}; unauth 401; PATCH /selection palette_edit add #123456 -> 400; POST /confirm 200, PDF %PDF with >=4 'Colours ·' lines"},
+  {"criterion": "Regression FIT1/PRES1 API", "name": "backend/e1_tests/test_tscheck_fit1.py + test_tscheck_pres1.py", "lane": "backend", "status": "passed", "evidence": "11 passed"},
+  {"criterion": "JRN-556 Mood posters in InDesign", "name": "pres2-mood-posters-p101", "lane": "browser", "status": "passed", "evidence": "P-101: Fits my rooms default; Mood posters count 27 Minimal / 29 Modern / 24 Luxe; Whole home group; MIN-06 opens full screen 'Chalk Linen' with Chalk/Linen/Flax/Driftwood/Charcoal, 'Part of the design Chalk Linen', See the look -> style-tour"},
+  {"criterion": "JRN-557 WoA scenes only + filters", "name": "pres2-woa-scenes-hearts-persist", "lane": "browser", "status": "passed", "evidence": "woa-counts has no Interior Library; Bedroom chip + Luxe chip one tap each; response cards all kind poster/picture/starter with Bedroom+royal"},
+  {"criterion": "JRN-558 hearts persist", "name": "pres2-woa-scenes-hearts-persist", "lane": "browser", "status": "passed", "evidence": "Poster MIN-06 heart + WoA card heart PATCH 200; after reload both data-on=true; API hearts>=2; poster full-screen image naturalWidth>0"},
+  {"criterion": "JRN-559 Mood boards visible", "name": "pres2-moodboards-visible-three-meetings", "lane": "browser", "status": "passed", "evidence": "P-101, C-1102 and guest meeting (linked flat) all show exact label and board tiles"},
+  {"criterion": "JRN-560/561 palettes", "name": "pres2-palettes-pick-edit-tv", "lane": "browser", "status": "passed", "evidence": "No design: 'Staff only' hint shown; Living board tap -> 4-6 named swatches; Kitchen different board; remove swatch count n-1, add back n"},
+  {"criterion": "JRN-562 TV", "name": "pres2-palettes-pick-edit-tv", "lane": "browser", "status": "passed", "evidence": "Paired /tv shows tv-colours, tv-colours-board with tapped Kitchen board name, living room swatches, no 'Staff only'"},
+  {"criterion": "JRN-563 Review + PDF", "name": "pres2-review-colours-pdf", "lane": "browser", "status": "passed", "evidence": "Design minimal-1 chosen, 4 rooms picked, review-colours-<room> visible x4, confirm -> SEL-2026-01863-v1 %PDF; pymupdf: 'Colours · Master bedroom/Bedroom 2/Kids bedroom/Living: ...' (tscheck family, no seeded data)"},
+  {"criterion": "Regression FIT1 toggles", "name": "fit1-meeting-fit-toggles", "lane": "browser", "status": "passed", "evidence": "rerun persisted, broken=[]"},
+  {"criterion": "Regression PRES1 + public /designs/minimal-06", "name": "pres1-start-meeting-guest-known-welcome-film, pres1-your-flat-plans-films-levels, fit1-regression-gm-c1102-public", "lane": "browser", "status": "passed", "evidence": "all 3 reruns passed"}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "calls": 237,
+ "hits": 0,
+ "by": {
+  "owner \u00b7 P-101": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "owner \u00b7 P-102": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "owner \u00b7 C-1102": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "sales.manager \u00b7 P-101": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "sales.manager \u00b7 P-102": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "sales.manager \u00b7 C-1102": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "consultant \u00b7 P-101": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "consultant \u00b7 P-102": {
+   "hits": [],
+   "show_prices_patch": 403
+  },
+  "consultant \u00b7 C-1102": {
+   "hits": [],
+   "show_prices_patch": 403
+  }
+ }
+}

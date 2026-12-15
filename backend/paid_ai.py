@@ -9,7 +9,8 @@ from routes_studio import roles_only
 router = APIRouter(prefix="/api/paid-ai", tags=["Paid AI switch (Owner)"])
 owner = roles_only(["Owner"], "Only the owner can switch paid AI features")
 FEATURES = {"growth": "Growth concepts (AI specs, vision checks, images)", "price_narrative": "AI price explanation",
-            "image_generation": "AI editorial image generation", "pitch_coach": "Pitch coach", "room_visualisation": "Room visualisation", "vv_original": "Make a VV original"}
+            "image_generation": "AI editorial image generation", "pitch_coach": "Pitch coach", "room_visualisation": "Room visualisation", "vv_original": "Make a VV original",
+            "eng0_proof": "ENG0 proof — fit & render engine sample (capped ₹1,500)"}
 DEFAULT_ON = {"price_narrative"}  # user-triggered Selection-flow feature: on unless the Owner turns it off
 
 

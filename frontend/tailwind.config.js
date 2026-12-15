@@ -20,11 +20,11 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
-        forest: { DEFAULT: '#1F2A37', 600: '#2E3D50', 50: '#E6F6F5' },
-        paper: { DEFAULT: '#FCFBF8', 2: '#E6F6F5', 3: '#D3EEEC' },
-        brass: { DEFAULT: '#1C6E9E', tint: '#CFEAF8', 300: '#5AB4E5' },
+        forest: { DEFAULT: '#1F2A37', 600: '#2E3D50', 50: '#E6F2F7' },
+        paper: { DEFAULT: '#FCFBF8', 2: '#E6F2F7', 3: '#D3E7F0' },
+        brass: { DEFAULT: '#17628D', tint: '#CFEAF8', 300: '#5AB4E5' },
         sky: { DEFAULT: '#5AB4E5', tint: '#CFEAF8', deep: '#1C6E9E' },
-        teal: { DEFAULT: '#E6F6F5' },
+        teal: { DEFAULT: '#E6F2F7' },
         blush: { DEFAULT: '#FDF3F6', edge: '#F2D3DD' },
         ink: '#1F2A37',
         sand: '#D4E5EA',

@@ -1,0 +1,677 @@
+{
+ "/studio/home@1440": {
+  "checked": 124,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/visits/today@1440": {
+  "checked": 109,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/families@1440": {
+  "checked": 225,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/families/c2e14e50a00b@1440": {
+  "checked": 726,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/leads@1440": {
+  "checked": 446,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/estimates@1440": {
+  "checked": 655,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/indesign@1440": {
+  "checked": 648,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/library@1440": {
+  "checked": 474,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/boards@1440": {
+  "checked": 2016,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "#9AA58E",
+    "ratio": 3.97,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Textile",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#C08A64",
+    "ratio": 2.39,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Accent",
+    "ratio": 2.81,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#B89068",
+    "ratio": 2.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A8998A",
+    "ratio": 3.77,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Textile",
+    "ratio": 3.82,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#8A7E72",
+    "ratio": 3.06,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A39C93",
+    "ratio": 3.82,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Textile",
+    "ratio": 3.58,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A87C52",
+    "ratio": 2.88,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Accent",
+    "ratio": 2.83,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#B8913F",
+    "ratio": 2.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A3B09A",
+    "ratio": 4.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Joinery",
+    "ratio": 3.94,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#6F8370",
+    "ratio": 3.14,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Accent",
+    "ratio": 4.17,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A36E44",
+    "ratio": 3.28,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A99A86",
+    "ratio": 3.8,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#7C6A5A",
+    "ratio": 3.86,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/studio/designs/MIN-06@1440": {
+  "checked": 239,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/studio/fit@1440": {
+  "checked": 939,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/masters/dcd379aacebe@1440": {
+  "checked": 370,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/masters/flat-types@1440": {
+  "checked": 198,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/people@1440": {
+  "checked": 604,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/rate-book@1440": {
+  "checked": 692,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/import@1440": {
+  "checked": 816,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/ledger@1440": {
+  "checked": 381,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 4.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 111, 168)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/@1440": {
+  "checked": 95,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   }
+  ]
+ },
+ "/designs/minimal-06@1440": {
+  "checked": 83,
+  "fails": []
+ },
+ "/homes/green-meadows/C/1102@1440": {
+  "checked": 294,
+  "fails": [
+   {
+    "text": "Green Meadows",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "hover:underline",
+    "tag": "A"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "Minimal 01",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 02",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 03",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 04",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 05",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 06",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/price-calculator@1440": {
+  "checked": 24,
+  "fails": []
+ },
+ "/book-visit@1440": {
+  "checked": 30,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   }
+  ]
+ },
+ "/tv@1440": {
+  "checked": 3,
+  "fails": []
+ },
+ "/studio/home@390": {
+  "checked": 124,
+  "fails": []
+ },
+ "/visits/today@390": {
+  "checked": 109,
+  "fails": []
+ },
+ "/families@390": {
+  "checked": 225,
+  "fails": []
+ },
+ "/families/c2e14e50a00b@390": {
+  "checked": 726,
+  "fails": []
+ },
+ "/leads@390": {
+  "checked": 446,
+  "fails": []
+ },
+ "/estimates@390": {
+  "checked": 655,
+  "fails": []
+ },
+ "/indesign@390": {
+  "checked": 648,
+  "fails": []
+ },
+ "/library@390": {
+  "checked": 474,
+  "fails": []
+ },
+ "/boards@390": {
+  "checked": 2016,
+  "fails": []
+ },
+ "/studio/designs/MIN-06@390": {
+  "checked": 239,
+  "fails": []
+ },
+ "/studio/fit@390": {
+  "checked": 939,
+  "fails": []
+ },
+ "/masters/dcd379aacebe@390": {
+  "checked": 370,
+  "fails": []
+ },
+ "/masters/flat-types@390": {
+  "checked": 198,
+  "fails": []
+ },
+ "/people@390": {
+  "checked": 604,
+  "fails": []
+ },
+ "/rate-book@390": {
+  "checked": 692,
+  "fails": []
+ },
+ "/import@390": {
+  "checked": 816,
+  "fails": []
+ },
+ "/ledger@390": {
+  "checked": 381,
+  "fails": []
+ },
+ "/@390": {
+  "checked": 95,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   }
+  ]
+ },
+ "/designs/minimal-06@390": {
+  "checked": 83,
+  "fails": []
+ },
+ "/homes/green-meadows/C/1102@390": {
+  "checked": 294,
+  "fails": [
+   {
+    "text": "Green Meadows",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "hover:underline",
+    "tag": "A"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "Minimal 01",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/price-calculator@390": {
+  "checked": 24,
+  "fails": []
+ },
+ "/book-visit@390": {
+  "checked": 30,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   }
+  ]
+ },
+ "/tv@390": {
+  "checked": 3,
+  "fails": []
+ }
+}

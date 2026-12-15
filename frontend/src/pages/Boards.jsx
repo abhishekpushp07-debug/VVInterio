@@ -2,14 +2,8 @@ import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { PageHead, Segmented } from "../components/glass";
 
-const ink = (hex) => {
-  const n = parseInt(hex.slice(1), 16);
-  const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-  return l > 0.6 ? "#1F2A37" : "#FCFBF8";
-};
-
 const Board = ({ b, i }) => (
-  <article className="animate-rise overflow-hidden rounded-[24px] border border-sand bg-white/60" style={{ animationDelay: `${(i % 12) * 30}ms` }} data-testid={`board-${b.code}`}>
+  <article className="animate-rise overflow-hidden rounded-[24px] glass" style={{ animationDelay: `${(i % 12) * 30}ms` }} data-testid={`board-${b.code}`}>
     <div className="flex h-28">
       {b.roles.map((r, k) => <div key={r.role} style={{ background: r.hex, flex: k === 0 ? 2.2 : 1 }} />)}
     </div>
@@ -23,9 +17,8 @@ const Board = ({ b, i }) => (
       <div className="mt-4 flex flex-wrap gap-1.5">
         {b.roles.map((r) => (
           <span key={r.role} data-testid={`board-chip-${b.code}-${r.role.toLowerCase()}`}
-            className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 text-[11px] font-semibold"
-            style={{ background: r.hex, color: ink(r.hex) }}>
-            {r.role} <span className="font-mono font-normal opacity-80">{r.hex}</span>
+            className="glass inline-flex min-h-[30px] items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-[11px] font-semibold text-ink">
+            <span aria-hidden className="h-5 w-5 rounded-full ring-1 ring-black/10" style={{ background: r.hex }} />{r.role} <span className="font-mono font-normal text-ink/70">{r.hex}</span>
           </span>
         ))}
       </div>

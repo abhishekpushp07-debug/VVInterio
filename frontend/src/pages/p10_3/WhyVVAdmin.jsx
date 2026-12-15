@@ -9,7 +9,7 @@ const field = "glass w-full rounded-xl px-3 py-2 text-sm";
 export default function WhyVVAdmin() {
   const [d, setD] = useState(null);
   useEffect(() => { api.get("/why-vv").then((r) => setD((cur) => cur || r.data)).catch((e) => toast.error(errMsg(e))); }, []);
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const setB = (i, k, v) => setD({ ...d, blocks: d.blocks.map((b, j) => (j === i ? { ...b, [k]: v } : b)) });
   const setR = (i, k, v) => setD({ ...d, comparison: d.comparison.map((r, j) => (j === i ? { ...r, [k]: v } : r)) });
   const save = async () => { try { setD((await api.put("/why-vv", { blocks: d.blocks.map(({ key, title, body, items }) => ({ key, title, body, items })), comparison: d.comparison })).data); toast.success("Why VV saved"); } catch (e) { toast.error(errMsg(e)); } };

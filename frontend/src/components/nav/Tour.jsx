@@ -47,14 +47,14 @@ export function TourPanel() {
   return (
     <div className="fixed bottom-4 left-4 right-4 z-[60] mx-auto max-w-md rounded-[24px] border border-sand bg-white/95 p-4 shadow-[0_24px_60px_rgba(31,42,55,0.18)] backdrop-blur-xl sm:left-auto sm:right-6 sm:mx-0 sm:bottom-24" data-testid="tour-panel">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0"><div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C6E9E]" data-testid="tour-progress-label">Demo tour · step {t.i + 1} of {t.steps.length}</div>
+        <div className="min-w-0"><div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#17628D]" data-testid="tour-progress-label">Demo tour · step {t.i + 1} of {t.steps.length}</div>
           <div className="mt-1 font-serif text-2xl leading-tight text-ink" data-testid="tour-step-title">{s.title}</div>
           <p className="mt-1 text-sm text-ink/70" data-testid="tour-step-text">{s.text}</p></div>
         <button type="button" onClick={() => write(null)} aria-label="End tour" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-paper" data-testid="tour-close"><X className="h-4 w-4" /></button>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-2" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} data-testid="tour-progress">
         <div className="h-full rounded-full bg-[#1C6E9E] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div>
-      {s.pdf && <a href={`${process.env.REACT_APP_BACKEND_URL}${s.pdf}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1C6E9E] underline" data-testid="tour-open-pdf"><FileText className="h-4 w-4" />Open the Selection PDF</a>}
+      {s.pdf && <a href={`${process.env.REACT_APP_BACKEND_URL}${s.pdf}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#17628D] underline" data-testid="tour-open-pdf"><FileText className="h-4 w-4" />Open the Selection PDF</a>}
       <div className="mt-3 flex items-center justify-between gap-2">
         <button type="button" disabled={busy || t.i === 0} onClick={() => move(-1)} className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-sand px-4 text-sm font-semibold text-ink disabled:opacity-40" data-testid="tour-back"><ArrowLeft className="h-4 w-4" />Back</button>
         {t.i < t.steps.length - 1

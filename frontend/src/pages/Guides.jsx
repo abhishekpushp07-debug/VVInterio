@@ -7,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 const TABS = [{ value: "guides", label: "Room guides" }, { value: "checklist", label: "Planning checklist" }, { value: "proposed", label: "Proposed families" }];
 
 const Guide = ({ g }) => (
-  <article className="rounded-[24px] border border-sand bg-white/60 p-6 md:p-8" data-testid={`guide-${g.order}`}>
+  <article className="rounded-[24px] glass p-6 md:p-8" data-testid={`guide-${g.order}`}>
     <div className="eyebrow">Room guide {String(g.order + 1).padStart(2, "0")}</div>
     <h3 className="display mt-2 text-3xl" data-testid={`guide-area-${g.order}`}>{g.area}</h3>
     <blockquote className="mt-4 border-l-2 border-brass pl-4 font-serif text-xl italic leading-snug text-forest/90" data-testid={`guide-question-${g.order}`}>{g.question}</blockquote>
@@ -26,7 +26,7 @@ function Checklist({ data }) {
       <div className="mb-6 text-sm text-ink/60" data-testid="checklist-counts">{data.groups.length} groups · {data.questions} questions</div>
       <Accordion type="multiple" defaultValue={["g0"]} className="space-y-3">
         {data.groups.map((g) => (
-          <AccordionItem key={g.order} value={`g${g.order}`} className="rounded-2xl border border-sand bg-white/60 px-5" data-testid={`checklist-group-${g.order}`}>
+          <AccordionItem key={g.order} value={`g${g.order}`} className="rounded-2xl glass px-5" data-testid={`checklist-group-${g.order}`}>
             <AccordionTrigger className="min-h-[56px] font-serif text-2xl text-forest hover:no-underline">
               <span>{g.group} <span className="ml-2 font-sans text-xs font-semibold text-ink/45">{g.lines.length}</span></span>
             </AccordionTrigger>
@@ -77,7 +77,7 @@ export default function Guides() {
       {tab === "proposed" && (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="proposed-list">
           {prop.map((p) => (
-            <div key={p.code} className="rounded-2xl border border-sand bg-white/55 p-5" data-testid={`proposed-${p.code}`}>
+            <div key={p.code} className="rounded-2xl glass p-5" data-testid={`proposed-${p.code}`}>
               <div className="flex items-center justify-between"><span className="font-mono text-xs text-brass">{p.code}</span><Chip tone="soft">{p.state}</Chip></div>
               <div className="mt-2 font-serif text-xl text-forest">{p.name}</div>
               <div className="text-xs uppercase tracking-[0.1em] text-ink/50">{p.area}</div>

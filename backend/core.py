@@ -86,7 +86,10 @@ def verify_pw(pw: str, hashed: str) -> bool:
 
 
 def public_user(u: dict) -> dict:
-    return {k: u.get(k) for k in ("id", "name", "first_name", "email", "role", "branch", "active", "created_at")}
+    out = {k: u.get(k) for k in ("id", "name", "first_name", "email", "role", "branch", "active", "created_at")}
+    out["sales_manager"] = bool(u.get("sales_manager"))  # PRES4: a Consultant who leads sales (sees Show prices when the Owner allows it)
+    out["role_label"] = "Sales Manager" if out["sales_manager"] else u.get("role")
+    return out
 
 
 async def create_session(user: dict) -> str:

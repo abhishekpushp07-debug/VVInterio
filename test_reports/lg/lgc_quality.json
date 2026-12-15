@@ -1,0 +1,125 @@
+{
+ "motion_no-preference_cpu4x": {
+  "toggle": {
+   "fps": 29.9,
+   "worst_frame_ms": 50.1
+  },
+  "tabs": {
+   "fps": 29.9,
+   "worst_frame_ms": 33.4
+  },
+  "rooms": {
+   "fps": 29.8,
+   "worst_frame_ms": 66.7
+  },
+  "dialog": {
+   "fps": 4.3,
+   "worst_frame_ms": 500
+  }
+ },
+ "motion_reduce_cpu4x": {
+  "toggle": {
+   "fps": 57,
+   "worst_frame_ms": 50,
+   "running_animations_after_80ms": 0
+  },
+  "tabs": {
+   "fps": 55.5,
+   "worst_frame_ms": 33.4,
+   "running_animations_after_80ms": 0
+  },
+  "rooms": {
+   "fps": 55.5,
+   "worst_frame_ms": 36.8,
+   "running_animations_after_80ms": 0
+  },
+  "dialog": {
+   "fps": 12.8,
+   "worst_frame_ms": 564.6,
+   "running_animations_after_80ms": 0
+  }
+ },
+ "reduced_transparency": {
+  "/studio/home": {
+   "glass_with_blur": 0,
+   "solid_class": true
+  },
+  "/families": {
+   "glass_with_blur": 0,
+   "solid_class": true
+  },
+  "/studio/design-kit": {
+   "glass_with_blur": 0,
+   "solid_class": true
+  },
+  "/masters/dcd379aacebe": {
+   "glass_with_blur": 0,
+   "solid_class": true
+  }
+ },
+ "phone_390_overflow_px": "none",
+ "tv_heading_lines_390": 2,
+ "palette_rows_1440": 1,
+ "tv_pairing_min_text": {
+  "min_px": 22.4,
+  "text": "Showroom"
+ },
+ "tv_stage_min_text": {
+  "min_px": 126,
+  "text": "Welcome,"
+ },
+ "webkit": {
+  "/": {
+   "refract_class": false,
+   "area": "public"
+  },
+  "/designs/minimal-06": {
+   "refract_class": false,
+   "area": "public"
+  },
+  "/tv": {
+   "refract_class": false,
+   "area": "present"
+  },
+  "/families": {
+   "refract_class": false
+  },
+  "page_errors": [
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/health?client=1 due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/health?client=1 due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/health?client=1 due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/health?client=1 due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/health?client=1 due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/health?client=1 due to access control checks.",
+   "/vv-interiors--7a7aqah4.preview.emergentagent.com/__emergent_overlay__/report due to access control checks.",
+   "Loading chunk vendors-node_modules_lucide-react_dist_esm_icons_archive_js-node_modules_lucide-react_dist_es-c10488 failed.\n(error: https://v"
+  ]
+ },
+ "firefox": {
+  "/": {
+   "refract_class": false,
+   "area": "public"
+  },
+  "/designs/minimal-06": {
+   "refract_class": false,
+   "area": "public"
+  },
+  "/tv": {
+   "refract_class": false,
+   "area": "present"
+  },
+  "/families": {
+   "refract_class": false
+  },
+  "page_errors": [
+   "Loading chunk vendors-node_modules_lucide-react_dist_esm_icons_archive_js-node_modules_lucide-react_dist_es-c10488 failed.\n(error: https://v"
+  ]
+ }
+}

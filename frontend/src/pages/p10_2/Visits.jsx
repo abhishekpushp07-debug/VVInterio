@@ -59,7 +59,7 @@ export function StaffBook() {
       </div>
       {b.type === "site" && <label className="block text-xs font-semibold text-ink/60">Site address (from the flat profile)<input value={b.address} onChange={set("address")} className={`${field} mt-1 w-full`} data-testid="staff-book-address" /></label>}
       {b.type === "video" && <label className="block text-xs font-semibold text-ink/60">Video-call link (paste from Meet / Zoom — optional now)<input value={b.video_link} onChange={set("video_link")} placeholder="https://" className={`${field} mt-1 w-full`} data-testid="staff-book-video-link" /></label>}
-      {slots ? <SlotPicker days={slots.days} value={b.start} onPick={(s) => setB({ ...b, start: s.start })} testid="staff-slot-picker" /> : <div className="h-40 animate-pulse rounded-2xl bg-paper-2" />}
+      {slots ? <SlotPicker days={slots.days} value={b.start} onPick={(s) => setB({ ...b, start: s.start })} testid="staff-slot-picker" /> : <div className="h-40 lg-skeleton rounded-2xl" />}
       {slots && <p className="text-xs text-ink/45" data-testid="slot-ms">Free slots for 21 days computed in {slots.ms} ms</p>}
       {err && <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800" data-testid="staff-book-error">{err}</div>}
       <PrimaryButton onClick={book} loading={busy} disabled={!b.start} data-testid="staff-book-confirm">Book visit</PrimaryButton>
@@ -82,8 +82,8 @@ function Reschedule({ v, done }) {
   const [slots] = useSlots({ type: v.type, consultant_id: v.consultant_id || undefined });
   const go = async (reason) => { try { await api.post(`/visits/${v.id}/reschedule`, { reason, start }); toast.success("Rescheduled — old slot freed"); done(); } catch (e) { toast.error(errMsg(e)); } };
   return (
-    <div className="space-y-3 rounded-2xl border border-sand bg-white/60 p-3" data-testid="reschedule-panel">
-      {slots ? <SlotPicker days={slots.days} value={start} onPick={(s) => setStart(s.start)} testid="reschedule-picker" /> : <div className="h-24 animate-pulse rounded-xl bg-paper-2" />}
+    <div className="space-y-3 rounded-2xl glass p-3" data-testid="reschedule-panel">
+      {slots ? <SlotPicker days={slots.days} value={start} onPick={(s) => setStart(s.start)} testid="reschedule-picker" /> : <div className="h-24 lg-skeleton rounded-xl" />}
       <Reason label="Reschedule" onSubmit={go} testid="reschedule" />
     </div>
   );
@@ -135,7 +135,7 @@ export function FrontDesk() {
   const [d, setD] = useState(null);
   const load = useCallback(() => api.get("/visits-today", { params: { branch_id: branch || undefined } }).then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e))), [branch]);
   useEffect(() => { load(); }, [load]);
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-6" data-testid="front-desk-today">
       <PageHead eyebrow={`Front desk · ${d.label}`} title="Today" testid="front-desk-title">
@@ -154,9 +154,9 @@ function Grid({ d, onOpen }) {
   const H = 48;
   const hours = Array.from({ length: d.hours.to - d.hours.from }, (_, i) => d.hours.from + i);
   return (
-    <div className="overflow-x-auto rounded-3xl border border-sand bg-white/70" data-testid="calendar-grid">
+    <div className="overflow-x-auto rounded-3xl glass" data-testid="calendar-grid">
       <div className="grid" style={{ gridTemplateColumns: `56px repeat(${d.days.length}, minmax(${d.days.length > 1 ? 120 : 240}px, 1fr))`, minWidth: d.days.length > 1 ? 900 : 300 }}>
-        <div />{d.days.map((x) => <div key={x.date} className={`border-b border-sand p-2 text-center text-xs font-semibold ${x.date === istDate() ? "text-[#1C6E9E]" : "text-ink/60"}`} data-testid={`cal-day-${x.date}`}>{x.label}</div>)}
+        <div />{d.days.map((x) => <div key={x.date} className={`border-b border-sand p-2 text-center text-xs font-semibold ${x.date === istDate() ? "text-[#17628D]" : "text-ink/60"}`} data-testid={`cal-day-${x.date}`}>{x.label}</div>)}
         <div className="relative" style={{ height: hours.length * H }}>{hours.map((h, i) => <div key={h} className="absolute right-2 text-[10px] text-ink/45" style={{ top: i * H }}>{h > 12 ? h - 12 : h} {h >= 12 ? "PM" : "AM"}</div>)}</div>
         {d.days.map((x) => (
           <div key={x.date} className="relative border-l border-sand" style={{ height: hours.length * H }}>
@@ -197,7 +197,7 @@ export function VisitCalendar() {
         <QuietButton onClick={() => go(shift(start, step))} aria-label="Next" data-testid="calendar-next"><ChevronRight className="h-4 w-4" /></QuietButton>
         {d && !d.mine && <select value={cid} onChange={(e) => setCid(e.target.value)} className={field} aria-label="Consultant" data-testid="calendar-consultant"><option value="">All consultants</option>{d.consultants.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}
       </div>
-      {d ? <Grid d={d} onOpen={setOpen} /> : <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />}
+      {d ? <Grid d={d} onOpen={setOpen} /> : <div className="h-96 lg-skeleton rounded-3xl" />}
       {open && <VisitPanel key={`${open.id}-${open.status}-${open.start}`} v={open} reload={refresh} />}
     </div>
   );
@@ -208,9 +208,9 @@ export function Utilisation() {
   const [error, setError] = useState("");
   useEffect(() => { api.get("/visits-utilisation").then((r) => setD(r.data)).catch((e) => setError(errMsg(e))); }, []);
   if (error) return <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800" data-testid="utilisation-error">{error}</div>;
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const table = (rows, testid) => (
-    <div className="overflow-x-auto rounded-3xl border border-sand bg-white/70"><table className="w-full min-w-[640px] text-sm" data-testid={testid}>
+    <div className="overflow-x-auto rounded-3xl glass"><table className="w-full min-w-[640px] text-sm" data-testid={testid}>
       <thead className="bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr>{["Name", "Branch", "Available h", "Booked h", "Utilisation", "Visits", "No-show rate"].map((h) => <th key={h} className="p-3">{h}</th>)}</tr></thead>
       <tbody>{rows.map((r) => <tr key={r.id} className="border-t border-sand" data-testid={`${testid}-${r.id}`}><td className="p-3 font-semibold">{r.name}</td><td className="p-3">{r.branch}</td><td className="p-3">{r.available_hours}</td><td className="p-3">{r.booked_hours}</td><td className="p-3">{r.utilisation_pct}%</td><td className="p-3">{r.visits}</td><td className="p-3">{r.no_show_rate_pct}%</td></tr>)}</tbody>
     </table></div>

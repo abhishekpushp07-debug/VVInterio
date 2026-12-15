@@ -1,0 +1,7951 @@
+{
+ "/studio/home@1440": {
+  "checked": 124,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Societies \u2192 tower \u2192 flat",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Brief, members, flats",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Front desk \u00b7 Today",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Start Present from the family",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Minimal \u00b7 Modern \u00b7 Luxe per flat type",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "World of Aesthetics, swaps",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Flat and room boards",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Frozen Selection PDF from the family",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "2024 designs \u00b7 photo-first",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-sm text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "96 illustrative CC0 rooms",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-sm text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "146 palettes in five roles",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-sm text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "18 guides \u00b7 planning checklist",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-sm text-ink/60",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/visits/today@1440": {
+  "checked": 109,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Booked",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Checked in",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "No-show",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Waiting",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/families@1440": {
+  "checked": 225,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/families/c2e14e50a00b@1440": {
+  "checked": 726,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Budget band (private \u2014 never shown to TV",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Move-in month",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Linked calculator estimate",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Source",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Language",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Brief",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Room",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Size",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Scope",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Retained furniture",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Who uses it",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/leads@1440": {
+  "checked": 446,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "New",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Overdue",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today's follow-ups",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Visits this week",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Won this month",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Lead",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Mobile",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Society \u00b7 flat \u00b7 visit",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Stage",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Owner",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Follow-up",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Score",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Created (IST)",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Website",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Calculator",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.44,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Walk-in",
+    "ratio": 3.44,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.63,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Walk-in",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.44,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Website",
+    "ratio": 3.44,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.63,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Walk-in",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Calculator",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Website",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/estimates@1440": {
+  "checked": 655,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Reference",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Calculator",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Pick",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Total",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Revisions",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Rate book",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Created (IST)",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/indesign@1440": {
+  "checked": 648,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "MIN-01",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-02",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-03",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-04",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-05",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-06",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-07",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-08",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-09",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-10",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-11",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-12",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-13",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-14",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-15",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-16",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-17",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-18",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-19",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-20",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-21",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-22",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-23",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-24",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-01",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-02",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-03",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-04",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-05",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-06",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-07",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-08",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-09",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MOD-10",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/library@1440": {
+  "checked": 474,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "2024",
+    "ratio": 2.98,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "53",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "58",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "41",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "42",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "54",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "54",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "24",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "67",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "196",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "66",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "49",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "48",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "48",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "48",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "48",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "54",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "80",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "54",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "30",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "40",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "55",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "52",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "50",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "47",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "18",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "25",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "50",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "12",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "font-mono text-[11px] text-forest/50",
+    "tag": "SPAN"
+   },
+   {
+    "text": "2,024 designs",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/boards@1440": {
+  "checked": 2016,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "boards",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Editorial",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Editorial",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "#9AA58E",
+    "ratio": 3.97,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Textile",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#C08A64",
+    "ratio": 2.39,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Accent",
+    "ratio": 2.81,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#B89068",
+    "ratio": 2.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Editorial",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "#A8998A",
+    "ratio": 3.77,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Textile",
+    "ratio": 3.82,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#8A7E72",
+    "ratio": 3.06,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Editorial",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "#A39C93",
+    "ratio": 3.82,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Editorial",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Textile",
+    "ratio": 3.58,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A87C52",
+    "ratio": 2.88,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Accent",
+    "ratio": 2.83,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#B8913F",
+    "ratio": 2.36,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Editorial",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "#A3B09A",
+    "ratio": 4.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Joinery",
+    "ratio": 3.94,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#6F8370",
+    "ratio": 3.14,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Accent",
+    "ratio": 4.17,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-black/5 px-2.5 te",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#A36E44",
+    "ratio": 3.28,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Editorial",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "#A99A86",
+    "ratio": 3.8,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(31, 42, 55)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   },
+   {
+    "text": "#7C6A5A",
+    "ratio": 3.86,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(252, 251, 248)",
+    "cls": "font-mono font-normal opacity-80",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/studio/designs/MIN-06@1440": {
+  "checked": 239,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Materials",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Mood",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Signature elements",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Anchor poster",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "From the price engine \u00b7 GST extra \u00b7 roun",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-xs text-ink/60",
+    "tag": "P"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-xs text-ink/60",
+    "tag": "P"
+   },
+   {
+    "text": "\u00b7 fit",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "ml-1 text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-xs text-ink/60",
+    "tag": "P"
+   }
+  ]
+ },
+ "/studio/fit@1440": {
+  "checked": 939,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/masters/dcd379aacebe@1440": {
+  "checked": 370,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Towers",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Flat types",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Flats",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Unmapped",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Amaltas",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Bakul",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Champa",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Dahlia",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Erica",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Freesia",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Gulmohar",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Hibiscus",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Code",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Display name",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "From floor",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "To floor",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Skip floors",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Special floors",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Flats / floor",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Number pattern",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Stack map \u2014 which flat type sits in each",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-xs font-semibold text-ink/60",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/masters/flat-types@1440": {
+  "checked": 198,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "13 flat types",
+    "ratio": 3.46,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Show test types",
+    "ratio": 3.46,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "flex items-center gap-1.5",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Code \u00b7 name",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "BHK",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "Carpet",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "First used in",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "Used by",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/people@1440": {
+  "checked": 604,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "owner@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "consultant@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "designer@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "publisher@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "estimator@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "finance.maker@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "finance.checker@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "frontdesk@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "tscheck-people-7f56af9c@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "tscheck-ui-1797085961251@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "test_asha.540cab@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "test_asha.7214a0@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "test_asha.a6f0c2@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "test_asha.5ddf6c@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "test_asha.9d88e8@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "tscheck-people-3adcc41a@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "tscheck-lock-56992872@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "tscheck-people-782ffb3e@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "tscheck-lock-c7d0c52e@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/rate-book@1440": {
+  "checked": 692,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Starter rates \u2014 review before sharing wi",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 16,
+    "color": "rgb(28, 110, 158)",
+    "cls": "rounded-2xl border border-brass/30 bg-brass-tint px-5 py-4 font-semibold text-brass",
+    "tag": "DIV"
+   },
+   {
+    "text": "All amounts in \u20b9 per unit, before GST. S",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "P"
+   },
+   {
+    "text": "Item",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Low",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "High",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/import@1440": {
+  "checked": 816,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Started",
+    "ratio": 3.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Items",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Images stored",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Linked images",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Derivatives",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "New items",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "New images",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Checklist",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Proposed",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Family",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3",
+    "tag": "TH"
+   },
+   {
+    "text": "Source items",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Source images",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Imported items",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Imported images",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Match",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3",
+    "tag": "TH"
+   },
+   {
+    "text": "sofas",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "coffee",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "beds",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "bedside",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "dining",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "chair",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "desk",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "studychair",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "balcony",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "crockery",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "shoe",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "media",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "display",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "mandir",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "builtinbench",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "consoles",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "headboard",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "bframe",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "dresser",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "benches",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "dbench",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "ottoman",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "trolley",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "banquette",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/ledger@1440": {
+  "checked": 381,
+  "fails": [
+   {
+    "text": "VV Interio Test Studio",
+    "ratio": 1.87,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(90, 180, 229)",
+    "cls": "mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass-300",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sell",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Design",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Societies & flats",
+    "ratio": 2.87,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.76,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "truncate text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Search",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "flex-1 text-left",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Ctrl K",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "rounded-md border border-sand px-1.5 text-[11px]",
+    "tag": "KBD"
+   },
+   {
+    "text": "Pending",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Active",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Blocked",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Verified",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Reopened",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Match the manifest byte count and digest",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Each path has a baseline response",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Legacy CSV and leaflet samples reopen",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Each shows its viewport and state",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Existing failures have evidence and sepa",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Production credentials are absent",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "A staging write never appears publicly",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Sign-in identifies the test studio",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Messages appear only in a test inbox",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Off returns the original entry page",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Each has a distinct response model",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "A fresh database reaches the expected ve",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned staff receive no details",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Failures contain a correlation reference",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "A committed test change emits one durabl",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Identical room types retain separate IDs",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Preview leaves both bedrooms intact",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/@1440": {
+  "checked": 95,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/designs/minimal-06@1440": {
+  "checked": 83,
+  "fails": [
+   {
+    "text": "Photo by",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Spacejoy",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "underline decoration-ink/30 underline-offset-2 hover:text-[#1F74B3]",
+    "tag": "A"
+   },
+   {
+    "text": "Unsplash",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "underline decoration-ink/30 underline-offset-2 hover:text-[#1F74B3]",
+    "tag": "A"
+   },
+   {
+    "text": "Minimal 01",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 02",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 03",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 04",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 05",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 07",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/homes/green-meadows/C/1102@1440": {
+  "checked": 294,
+  "fails": [
+   {
+    "text": "Green Meadows",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "hover:underline",
+    "tag": "A"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "looks",
+    "ratio": 3.46,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-sm text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Minimal 01",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 02",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 03",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 04",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 05",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   },
+   {
+    "text": "Minimal 06",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/price-calculator@1440": {
+  "checked": 24,
+  "fails": [
+   {
+    "text": "Indicative estimate \u2014 not a quotation. F",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgb(28, 110, 158)",
+    "cls": "rounded-2xl border border-brass/25 bg-brass-tint px-4 py-3 text-sm font-semibold text-bras",
+    "tag": "P"
+   },
+   {
+    "text": "VV Interio \u00b7 Interior design studio \u00b7 In",
+    "ratio": 2.64,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "border-t border-sand/70 py-10 text-center text-xs text-ink/45",
+    "tag": "FOOTER"
+   }
+  ]
+ },
+ "/book-visit@1440": {
+  "checked": 30,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "90",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "60",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "45",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Staff sign-in",
+    "ratio": 3.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-ink/50 hover:text-ink",
+    "tag": "A"
+   }
+  ]
+ },
+ "/tv@1440": {
+  "checked": 3,
+  "fails": []
+ },
+ "/studio/home@390": {
+  "checked": 124,
+  "fails": [
+   {
+    "text": "Societies \u2192 tower \u2192 flat",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Brief, members, flats",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Front desk \u00b7 Today",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Start Present from the family",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Minimal \u00b7 Modern \u00b7 Luxe per flat type",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "World of Aesthetics, swaps",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Flat and room boards",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Frozen Selection PDF from the family",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "block text-xs text-ink/60",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/visits/today@390": {
+  "checked": 109,
+  "fails": [
+   {
+    "text": "Booked",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Checked in",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "No-show",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Waiting",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/families@390": {
+  "checked": 225,
+  "fails": [
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.33,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/families/c2e14e50a00b@390": {
+  "checked": 726,
+  "fails": [
+   {
+    "text": "Budget band (private \u2014 never shown to TV",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Move-in month",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Linked calculator estimate",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Source",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Language",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Brief",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "grid gap-1 text-xs font-semibold text-ink/60",
+    "tag": "LABEL"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Room",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Size",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Scope",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Retained furniture",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   },
+   {
+    "text": "Who uses it",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-2.5",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/leads@390": {
+  "checked": 446,
+  "fails": [
+   {
+    "text": "New",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Overdue",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Today's follow-ups",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Visits this week",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Won this month",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Lead",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Mobile",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Society \u00b7 flat \u00b7 visit",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Stage",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Owner",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Follow-up",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Score",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Created (IST)",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Website",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Phone",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(28, 110, 158)",
+    "cls": "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11p",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Calculator",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.44,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Walk-in",
+    "ratio": 3.44,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Unassigned",
+    "ratio": 2.63,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "text-ink/45",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/estimates@390": {
+  "checked": 655,
+  "fails": [
+   {
+    "text": "Reference",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Calculator",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Pick",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Total",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Revisions",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Rate book",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Created (IST)",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/indesign@390": {
+  "checked": 648,
+  "fails": [
+   {
+    "text": "MIN-01",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-02",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-03",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-04",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-05",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-06",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-07",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-08",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "MIN-09",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 10,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/library@390": {
+  "checked": 474,
+  "fails": [
+   {
+    "text": "2,024 designs",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 3.01,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/boards@390": {
+  "checked": 2016,
+  "fails": [
+   {
+    "text": "boards",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Warm neutrals",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-ink/50",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/studio/designs/MIN-06@390": {
+  "checked": 239,
+  "fails": [
+   {
+    "text": "Materials",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Mood",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Signature elements",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Anchor poster",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "From the price engine \u00b7 GST extra \u00b7 roun",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-xs text-ink/60",
+    "tag": "P"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-ink/60",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/studio/fit@390": {
+  "checked": 939,
+  "fails": [
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Green Meadows",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "rooms fitted \u00b7",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "mt-2 text-xs text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Aranya Heights",
+    "ratio": 3.04,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/masters/dcd379aacebe@390": {
+  "checked": 370,
+  "fails": [
+   {
+    "text": "Towers",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Flat types",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Flats",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Unmapped",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Amaltas",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Bakul",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Champa",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Dahlia",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Erica",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   },
+   {
+    "text": "Freesia",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-xs text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "flats",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "mt-1 text-xs text-ink/60",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/masters/flat-types@390": {
+  "checked": 198,
+  "fails": [
+   {
+    "text": "13 flat types",
+    "ratio": 3.46,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Show test types",
+    "ratio": 3.46,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "flex items-center gap-1.5",
+    "tag": "LABEL"
+   },
+   {
+    "text": "Code \u00b7 name",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "BHK",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "Carpet",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "First used in",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   },
+   {
+    "text": "Used by",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/people@390": {
+  "checked": 604,
+  "fails": [
+   {
+    "text": "owner@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "consultant@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "designer@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "publisher@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "estimator@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "finance.maker@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "finance.checker@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "frontdesk@vvinterio.test",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "truncate text-sm text-ink/55",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/rate-book@390": {
+  "checked": 692,
+  "fails": [
+   {
+    "text": "Starter rates \u2014 review before sharing wi",
+    "ratio": 4.45,
+    "need": 4.5,
+    "px": 16,
+    "color": "rgb(28, 110, 158)",
+    "cls": "rounded-2xl border border-brass/30 bg-brass-tint px-5 py-4 font-semibold text-brass",
+    "tag": "DIV"
+   },
+   {
+    "text": "All amounts in \u20b9 per unit, before GST. S",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "P"
+   },
+   {
+    "text": "Item",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "Low",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   },
+   {
+    "text": "High",
+    "ratio": 3.35,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "p-3 align-top",
+    "tag": "TH"
+   }
+  ]
+ },
+ "/import@390": {
+  "checked": 816,
+  "fails": [
+   {
+    "text": "Started",
+    "ratio": 3.03,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-xs text-ink/50",
+    "tag": "DIV"
+   },
+   {
+    "text": "Items",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Images stored",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Linked images",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Derivatives",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "New items",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "New images",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Checklist",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Proposed",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Family",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3",
+    "tag": "TH"
+   },
+   {
+    "text": "Source items",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Source images",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Imported items",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Imported images",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3 text-right",
+    "tag": "TH"
+   },
+   {
+    "text": "Match",
+    "ratio": 3.85,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "px-4 py-3",
+    "tag": "TH"
+   },
+   {
+    "text": "sofas",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "coffee",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "beds",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "bedside",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "dining",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "chair",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "desk",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   },
+   {
+    "text": "studychair",
+    "ratio": 2.34,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.4)",
+    "cls": "font-mono text-[11px] text-ink/40",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/ledger@390": {
+  "checked": 381,
+  "fails": [
+   {
+    "text": "Pending",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Active",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Blocked",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Verified",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Reopened",
+    "ratio": 3.48,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "break-words text-[11px] font-semibold uppercase tracking-[0.1em] text-forest/55",
+    "tag": "DIV"
+   },
+   {
+    "text": "Match the manifest byte count and digest",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Each path has a baseline response",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Legacy CSV and leaflet samples reopen",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Each shows its viewport and state",
+    "ratio": 3.49,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "col-start-2 text-xs text-ink/55 md:col-start-auto",
+    "tag": "SPAN"
+   },
+   {
+    "text": "p.",
+    "ratio": 2.66,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgba(31, 42, 55, 0.45)",
+    "cls": "col-start-2 font-mono text-[11px] text-ink/45 md:col-start-auto",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/@390": {
+  "checked": 95,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 4.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   }
+  ]
+ },
+ "/designs/minimal-06@390": {
+  "checked": 83,
+  "fails": [
+   {
+    "text": "Photo by",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Spacejoy",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "underline decoration-ink/30 underline-offset-2 hover:text-[#1F74B3]",
+    "tag": "A"
+   },
+   {
+    "text": "Unsplash",
+    "ratio": 3.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "underline decoration-ink/30 underline-offset-2 hover:text-[#1F74B3]",
+    "tag": "A"
+   }
+  ]
+ },
+ "/homes/green-meadows/C/1102@390": {
+  "checked": 294,
+  "fails": [
+   {
+    "text": "Green Meadows",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "hover:underline",
+    "tag": "A"
+   },
+   {
+    "text": "\u00b7",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "looks",
+    "ratio": 3.46,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.55)",
+    "cls": "text-sm text-ink/55",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Minimal 01",
+    "ratio": 3.08,
+    "need": 4.5,
+    "px": 11,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B08D57]",
+    "tag": "DIV"
+   }
+  ]
+ },
+ "/price-calculator@390": {
+  "checked": 24,
+  "fails": []
+ },
+ "/book-visit@390": {
+  "checked": 30,
+  "fails": [
+   {
+    "text": "VV Interio",
+    "ratio": 2.99,
+    "need": 4.5,
+    "px": 12,
+    "color": "rgb(176, 141, 87)",
+    "cls": "text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D57]",
+    "tag": "P"
+   },
+   {
+    "text": "90",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "60",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "45",
+    "ratio": 4.02,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.6)",
+    "cls": "text-sm text-ink/60",
+    "tag": "SPAN"
+   },
+   {
+    "text": "Staff sign-in",
+    "ratio": 3.03,
+    "need": 4.5,
+    "px": 14,
+    "color": "rgba(31, 42, 55, 0.5)",
+    "cls": "text-ink/50 hover:text-ink",
+    "tag": "A"
+   }
+  ]
+ },
+ "/tv@390": {
+  "checked": 3,
+  "fails": []
+ }
+}

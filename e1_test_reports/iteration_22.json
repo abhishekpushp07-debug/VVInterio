@@ -1,0 +1,16 @@
+{
+ "passed": 8, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [],
+ "notes": ["Every narrative probe used the free X-VV-Force-AI-Failure:1 test hook, so no paid AI calls were made. The skipped test (test_tscheck_pres4.py::test_pricing_access_denied) is held back on purpose by the conftest paid-AI guard. The new file test_tscheck_pres4_jrn580.py covers the same rules. The bug from iteration 21 (Estimator could call the narrative endpoint) is fixed: it now returns 403."],
+ "checks": [
+  {"criterion":"JRN-580 access (retest)","name":"test_tscheck_pres4_jrn580.py","lane":"backend","status":"passed","evidence":"POST /families/64591245f038/price/narrative and GET /payment-comfort return 403 'Only sales staff can see prices' for estimator, designer, frontdesk and publisher. GET /payment-comfort returns 200 for owner, sales.manager and consultant. Narrative returns 200 for owner, consultant and sales.manager (test hook). Estimator: GET /price 200, GET /pricing 403. 9/9 passed."},
+  {"criterion":"JRN-580 access (retest)","name":"pres4-estimator-bands-no-explain","lane":"browser","status":"passed","evidence":"Estimator on /studio/bands: picking family P101 shows the price total, and price-explain-btn is not on the page."},
+  {"criterion":"JRN-580 access (retest)","name":"pres4-pricing-designer-denied","lane":"browser","status":"passed","evidence":"Re-run: the Designer's Pricing page shows 'Only sales staff can see prices' and no ₹."},
+  {"criterion":"Family profile for Designer","name":"pres4-designer-family-no-comfort","lane":"browser","status":"passed","evidence":"Designer opens /families/64591245f038: payment-comfort returns 403, there is no payment-comfort panel, no toast and no error text. Front desk is covered by the backend 403 plus the same quiet 403 handling in PitchTools."},
+  {"criterion":"Regression quick","name":"meeting-no-prices","lane":"browser","status":"passed","evidence":"Re-run: no price hits on any meeting screen (hits {})."},
+  {"criterion":"Regression quick","name":"fit1-meeting-fit-toggles","lane":"browser","status":"passed","evidence":"Re-run passed, broken=[]."},
+  {"criterion":"Regression quick","name":"pres3-toggle-off-review","lane":"browser","status":"passed","evidence":"Re-run passed."},
+  {"criterion":"Regression quick","name":"backend fit1/pres1/pres2/pres3/pres4 suites","lane":"backend","status":"passed","evidence":"37 passed, 1 skipped (paid-AI guard). Includes JRN-574 meeting payloads with no prices and JRN-576 PDF covers with no price text."}
+ ]
+}

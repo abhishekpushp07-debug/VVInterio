@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { FileText, Image as ImageIcon, Play, Save } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
@@ -7,7 +8,7 @@ import { Chip, PageHead, PrimaryButton, QuietButton } from "../../components/gla
 import { imgUrl, useViewer } from "../../components/viewer/Viewer";
 
 const BASE = process.env.REACT_APP_BACKEND_URL;
-const field = "h-10 w-full rounded-full border border-sand bg-white/80 px-4 text-sm";
+const field = "h-10 w-full rounded-full glass px-4 text-sm";
 const tone = (s) => (s === "Ready" || s === "done" ? "ok" : s === "Needs images" || s === "failed" || s === "blocked" ? "pink" : "soft");
 
 function Preview({ code, template, stamp }) {
@@ -19,7 +20,7 @@ function Preview({ code, template, stamp }) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={box} className="relative w-full overflow-hidden rounded-[18px] border border-sand bg-white shadow-sm" style={{ aspectRatio: "4 / 5" }} data-testid="poster-preview">
+    <div ref={box} className="relative w-full overflow-hidden rounded-[18px] glass shadow-sm" style={{ aspectRatio: "4 / 5" }} data-testid="poster-preview">
       <iframe key={`${code}-${template}-${stamp}`} title="Poster preview" src={`${BASE}/api/posters/boards/${code}/preview?template=${template}`} data-testid="poster-preview-frame"
         style={{ width: 1080, height: 1350, transform: `scale(${scale})`, transformOrigin: "0 0", border: 0, position: "absolute", left: 0, top: 0 }} />
     </div>
@@ -33,7 +34,7 @@ function Versions({ d }) {
   return (
     <div className="space-y-2" data-testid="poster-versions">
       {d.renders.map((r, i) => (
-        <div key={r.id} className="flex items-center gap-3 rounded-2xl border border-sand bg-white/70 p-2 text-sm" data-testid={`poster-version-${r.version}`}>
+        <div key={r.id} className="flex items-center gap-3 rounded-2xl glass p-2 text-sm" data-testid={`poster-version-${r.version}`}>
           <button type="button" onClick={() => open(items, i)} className="h-16 w-[52px] shrink-0 overflow-hidden rounded-lg border border-sand" data-testid={`poster-version-open-${r.version}`}>
             <img src={imgUrl(r.asset_id, "thumb")} alt={`Version ${r.version}`} className="h-full w-full object-cover" loading="lazy" />
           </button>
@@ -82,7 +83,7 @@ function Editor({ code, templates, onSaved, onReady }) {
     setBusy(true);
     try { const r = (await api.post(`/posters/boards/${code}/render`)).data; setNote("Render queued"); poll(r.job); } catch (e) { setBusy(false); setNote(errMsg(e)); }
   };
-  if (!d || !t) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d || !t) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]" data-testid="poster-editor">
       <div className="space-y-3">
@@ -132,10 +133,10 @@ export default function PosterStudio() {
   const load = useCallback(() => (can ? api.get("/posters/boards").then((r) => { setList(r.data.boards); setCode((c) => c || "E02"); }).catch((e) => toast.error(errMsg(e))) : null), [can]);
   useEffect(() => { load(); if (can) api.get("/posters/templates").then((r) => setTpls(r.data.templates)); }, [load, can]);
   if (!can) return <div className="glass rounded-[26px] p-8" data-testid="poster-no-access"><h1 className="font-serif text-3xl">Poster studio</h1><p className="mt-2 text-sm text-ink/70">Only the Owner or a Designer can use the poster studio.</p></div>;
-  if (!list || !tpls.length) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!list || !tpls.length) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-6" data-testid="poster-studio">
-      <PageHead eyebrow="Design · boards" title="Poster studio" testid="poster-studio-title" />
+      <PageHead eyebrow="Design · boards" title="Poster studio" testid="poster-studio-title"><Link to="/studio/board-library" data-testid="poster-open-board-library"><QuietButton>Board library</QuietButton></Link></PageHead>
       <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
         <nav className="max-h-[70vh] space-y-1 overflow-y-auto pr-1" data-testid="poster-board-list">
           {list.map((b) => (

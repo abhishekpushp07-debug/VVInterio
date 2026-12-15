@@ -3,12 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { api } from "../lib/api";
-import { Chip, Photo, PrimaryButton } from "../components/glass";
+import { Chip, Photo, PrimaryButton, QuietButton } from "../components/glass";
+import { StartMeeting } from "../components/meeting/StartMeeting";
 import { StartHere } from "../components/nav/StartHere";
 
 const Tile = ({ to, title, note, id, testid }) => (
   <Link to={to} data-testid={testid}
-    className="group relative flex flex-col overflow-hidden rounded-3xl border border-sand bg-white/55 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_rgba(31,42,55,0.10)]">
+    className="group relative flex flex-col overflow-hidden rounded-3xl glass transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_rgba(31,42,55,0.10)]">
     <Photo id={id} ratio="aspect-[16/10]" variant="card" />
     <div className="flex items-end justify-between gap-3 p-5">
       <div>
@@ -45,7 +46,9 @@ export default function Home() {
             The interior library holds {s.fam?.total?.toLocaleString("en-IN") ?? "—"} migrated designs across {s.fam?.families?.length ?? "—"} families,
             every one still private and unreviewed. Browse by family, room or finish; nothing here is visible to clients yet.
           </p>
-          <PrimaryButton className="mt-8" onClick={() => nav("/library")} data-testid="home-open-library-btn">Open the interior library</PrimaryButton>
+          {["Owner", "Consultant", "Front desk", "Designer"].includes(user?.role)
+            ? <div className="mt-8 flex flex-wrap items-center gap-3"><StartMeeting /><QuietButton onClick={() => nav("/library")} data-testid="home-open-library-btn">Open the interior library</QuietButton></div>
+            : <PrimaryButton className="mt-8" onClick={() => nav("/library")} data-testid="home-open-library-btn">Open the interior library</PrimaryButton>}
         </div>
         <div className="overflow-hidden rounded-[28px] border border-sand shadow-[0_24px_60px_rgba(31,42,55,0.10)]">
           <Photo id={ref("R007")} variant="large" ratio="aspect-[4/3]" eager />

@@ -16,12 +16,12 @@ export function PackageGrid() {
   const load = () => { api.get("/layout-grid").then((r) => setG(r.data)); api.get("/themes").then((r) => setTh(r.data.themes)); };
   useEffect(() => { load(); }, []);
   const create = (layout, theme) => run(() => api.post("/packages", { layout_key: layout, theme }), "Package created").then((r) => r && window.location.assign(`/packages/${r.data.id}`));
-  if (!g) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!g) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8">
       <PageHead eyebrow="Projects" title="Theme packages" testid="packages-title"><Chip tone="forest" data-testid="grid-cell-count">{g.cell_count} layout × theme cells</Chip></PageHead>
       <div className="flex flex-wrap gap-3" data-testid="theme-labels">{th.map((t) => <ThemeLabel key={t.code} t={t} onSaved={load} />)}</div>
-      <div className="overflow-x-auto rounded-3xl border border-sand bg-white/70">
+      <div className="overflow-x-auto rounded-3xl glass">
         <table className="w-full min-w-[760px] text-sm" data-testid="layout-grid">
           <thead className="bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="p-3">Layout</th>{th.map((t) => <th key={t.code} className="p-3">{t.label}</th>)}</tr></thead>
           <tbody>{g.rows.map((r) => <tr key={r.layout} className="border-t border-sand"><td className="p-3"><Link to={`/layouts/${r.layout}`} className="font-mono font-semibold text-forest underline">{r.layout}</Link> <span className="text-xs text-ink/50">{r.bhk}</span></td>
@@ -48,7 +48,7 @@ function Slot({ s, rev, roomId, draft, onChanged }) {
   const choose = (key) => run(() => api.post(`/package-revs/${rev.id}/rooms/${roomId}/slots`, { ...s, included: { item_key: key, variant_id: null } }), "Default set").then(() => { setAlt(null); onChanged(); });
   const c = s.constraints || {};
   return (
-    <div className="rounded-2xl border border-sand bg-white/70 p-3" data-testid={`slot-${roomId}-${s.id}`}>
+    <div className="rounded-2xl glass p-3" data-testid={`slot-${roomId}-${s.id}`}>
       <div className="flex gap-3">
         <div className="w-20 shrink-0"><Photo id={s.included_item?.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-xl" view={s.included_item && { caption: s.included_item.title, actions: [{ label: "Open item", href: `/library/item/${s.included_item.key}` }] }} /></div>
         <div className="min-w-0 flex-1 space-y-1 text-sm">
@@ -62,7 +62,7 @@ function Slot({ s, rev, roomId, draft, onChanged }) {
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-0 bg-paper p-6" data-testid="eligible-dialog">
           <DialogTitle className="display text-3xl">{s.name} — compatible designs</DialogTitle>
           <DialogDescription>{alt?.eligible_count} eligible · excluded by width {alt?.excluded.width}, hand {alt?.excluded.hand}, material {alt?.excluded.material}</DialogDescription>
-          <div className="grid gap-2 sm:grid-cols-2">{alt?.items.map((i) => <div key={i.key} className="flex gap-2 rounded-xl border border-sand bg-white p-2" data-testid={`eligible-${i.key}`}>
+          <div className="grid gap-2 sm:grid-cols-2">{alt?.items.map((i) => <div key={i.key} className="flex gap-2 rounded-xl glass p-2" data-testid={`eligible-${i.key}`}>
             <div className="w-16 shrink-0"><Photo id={i.hero_asset} variant="thumb" ratio="aspect-square" className="rounded-lg" view={{ caption: i.title, actions: [{ label: "Open item", href: `/library/item/${i.key}` }] }} /></div>
             <div className="min-w-0 text-xs"><div className="truncate font-semibold text-forest">{i.title}</div><div className="text-ink/55">{i.spec?.width_mm} mm · {i.spec?.hand} · {i.spec?.material}</div>
               {draft && <button type="button" onClick={() => choose(i.key)} className="mt-1 min-h-[32px] font-semibold text-brass underline" data-testid={`choose-default-${i.key}`}>Make default</button>}</div></div>)}</div>
@@ -99,7 +99,7 @@ export function PackageEditor() {
   const [spot, setSpot] = useState(null);
   const load = useCallback(() => api.get(`/packages/${id}`, { params: { rev } }).then((r) => { setP(r.data); setRoom((x) => x || r.data.revision.rooms[0]?.room_id); }), [id, rev]);
   useEffect(() => { load(); }, [load]);
-  if (!p) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!p) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const r = p.revision;
   const draft = r.status === "draft";
   const rm = r.rooms.find((x) => x.room_id === room) || r.rooms[0];
@@ -137,7 +137,7 @@ export function PackageEditor() {
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto border-0 bg-paper p-6" data-testid="preview-dialog">
           <DialogTitle className="display text-3xl">Preview · {prev?.unit} · {prev?.theme_label}</DialogTitle>
           <DialogDescription>Every room's included default, resolved in {prev?.ms} ms{prev?.reason ? ` — ${prev.reason}` : ""}.</DialogDescription>
-          <div className="space-y-2">{prev?.rooms.map((x) => <div key={x.room_id} className="rounded-xl border border-sand bg-white p-3 text-sm" data-testid={`preview-room-${x.room_id}`}><b>{x.room_id} · {x.name}</b>
+          <div className="space-y-2">{prev?.rooms.map((x) => <div key={x.room_id} className="rounded-xl glass p-3 text-sm" data-testid={`preview-room-${x.room_id}`}><b>{x.room_id} · {x.name}</b>
             {x.lines.map((l) => <div key={l.key} className="flex justify-between gap-2 text-xs"><span>{l.slot}: {l.item?.title || "—"}</span><span className="text-ink/55">{l.status}</span></div>)}</div>)}</div>
         </DialogContent>
       </Dialog>

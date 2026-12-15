@@ -8,13 +8,13 @@ import { Chip, PageHead, PrimaryButton, QuietButton, Stat } from "../../componen
 import { Switch } from "../../components/ui/switch";
 import { SOURCE_LABEL, useTaxonomy } from "./common";
 
-const field = "h-10 max-w-full rounded-full border border-sand bg-white/80 px-3 text-sm";
+const field = "h-10 max-w-full rounded-full glass px-3 text-sm";
 
 function Providers({ s }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" data-testid="provider-usage">
       {s.providers.map((p) => (
-        <div key={p.id} className="rounded-2xl border border-sand bg-white/70 p-4 text-sm" data-testid={`provider-${p.id}`}>
+        <div key={p.id} className="rounded-2xl glass p-4 text-sm" data-testid={`provider-${p.id}`}>
           <div className="flex items-center justify-between"><b>{SOURCE_LABEL[p.id]}</b><Chip tone={p.enabled ? "ok" : "soft"}>{p.enabled ? "On" : "Dormant"}</Chip></div>
           <div className="mt-2 font-serif text-2xl text-ink" data-testid={`provider-${p.id}-window`}>{p.window_count}<span className="text-sm text-ink/50"> / {p.limit} per {p.per}</span></div>
           <div className="text-xs text-ink/60">{p.remaining != null ? `${p.remaining} left this ${p.per} · ` : ""}{p.total_calls} calls{p.pings ? ` · ${p.pings} download pings` : ""}</div>
@@ -28,7 +28,7 @@ function Providers({ s }) {
 function Grid({ s, t }) {
   const used = t.styles.filter((st) => t.rooms.some((r) => s.cells[`${r.id}|${st.id}`]));
   return (
-    <div className="max-w-full overflow-x-auto rounded-[22px] border border-sand bg-white/70" data-testid="coverage-grid">
+    <div className="max-w-full overflow-x-auto rounded-[22px] glass" data-testid="coverage-grid">
       <table className="min-w-max border-collapse text-xs">
         <thead><tr><th className="sticky left-0 z-10 bg-white p-2 text-left font-semibold">Room class</th>{used.map((st) => <th key={st.id} className="p-2 text-left font-semibold"><div className="w-20 truncate" title={st.label}>{st.label}</div></th>)}</tr></thead>
         <tbody>{t.rooms.map((r) => (
@@ -142,7 +142,7 @@ export default function Coverage() {
   const load = useCallback(() => (can ? api.get("/pictures/stats").then((r) => setS(r.data)).catch((e) => toast.error(errMsg(e))) : null), [can]);
   useEffect(() => { load(); }, [load]);
   if (t?.denied || !["Owner", "Designer"].includes(user?.role)) return <div className="glass rounded-[26px] p-8" data-testid="coverage-no-access"><h1 className="font-serif text-3xl">Picture coverage</h1><p className="mt-2 text-sm text-ink/70">Only the Owner or a Designer can see picture coverage.</p></div>;
-  if (!t || !s) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!t || !s) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const tot = (st) => Object.values(s.by_source).reduce((a, x) => a + (x[st] || 0), 0);
   return (
     <div className="space-y-8" data-testid="coverage-page">

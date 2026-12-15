@@ -15,7 +15,7 @@ const TABS = [
 
 const RefCard = ({ r, onOpen }) => (
   <button type="button" onClick={() => onOpen(r.code)} data-testid={`ref-card-${r.code}`} className="group block text-left">
-    <div className="overflow-hidden rounded-[20px] border border-sand bg-white transition-[box-shadow,transform] duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_16px_36px_rgba(31,42,55,0.12)]">
+    <div className="overflow-hidden rounded-[20px] glass transition-[box-shadow,transform] duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_16px_36px_rgba(31,42,55,0.12)]">
       <Photo id={r.asset_id} ratio="aspect-[3/2]" alt={r.name} />
     </div>
     <div className="px-1 pt-3">
@@ -146,7 +146,7 @@ export default function Starter() {
         </div>
       )}
       {tab === "models" && (
-        <div className="overflow-hidden rounded-3xl border border-sand bg-white/50" data-testid="model-list">
+        <div className="overflow-hidden rounded-3xl glass" data-testid="model-list">
           {models.map((m) => (
             <div key={m.code} className="flex flex-col gap-2 border-b border-sand px-5 py-4 last:border-0 md:flex-row md:items-center md:gap-6" data-testid={`model-row-${m.code}`}>
               <div className="w-20 font-mono text-xs text-brass">{m.code}</div>
@@ -164,7 +164,7 @@ export default function Starter() {
       {tab === "ideas" && (ideas?.length ? (
         <div className="grid gap-5 md:grid-cols-2" data-testid="ideas-list">
           {ideas.map((i) => (
-            <div key={i.id} className="flex gap-4 rounded-3xl border border-sand bg-white/60 p-4" data-testid={`idea-${i.code}`}>
+            <div key={i.id} className="flex gap-4 rounded-3xl glass p-4" data-testid={`idea-${i.code}`}>
               <button type="button" className="w-32 shrink-0 overflow-hidden rounded-2xl" onClick={() => setParam({ ref: i.code })}>
                 <Photo id={i.ref?.asset_id} variant="thumb" ratio="aspect-square" />
               </button>

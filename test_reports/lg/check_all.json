@@ -1,0 +1,942 @@
+{
+ "today/home/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 102,
+  "errors": []
+ },
+ "today/frontdesk/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 110,
+  "errors": []
+ },
+ "today/calendar/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 114,
+  "errors": []
+ },
+ "sell/families/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 144,
+  "errors": []
+ },
+ "sell/family/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 215,
+  "errors": []
+ },
+ "sell/leads/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 393,
+  "errors": []
+ },
+ "sell/estimates/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 229,
+  "errors": []
+ },
+ "sell/calculator/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 96,
+  "errors": []
+ },
+ "design/indesign/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 848,
+  "errors": []
+ },
+ "design/library/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 291,
+  "errors": []
+ },
+ "design/boards/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 1119,
+  "errors": []
+ },
+ "design/catalogue/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 256,
+  "errors": []
+ },
+ "design/design/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 144,
+  "errors": []
+ },
+ "design/pictures/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 97,
+  "errors": []
+ },
+ "design/studio/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 384,
+  "errors": []
+ },
+ "societies/societies/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 108,
+  "errors": []
+ },
+ "societies/society/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 178,
+  "errors": []
+ },
+ "societies/towers/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 100,
+  "errors": []
+ },
+ "setup/studio/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 108,
+  "errors": []
+ },
+ "setup/people/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 611,
+  "errors": []
+ },
+ "setup/ratebook/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 262,
+  "errors": []
+ },
+ "data/import/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 168,
+  "errors": []
+ },
+ "data/ledger/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 185,
+  "errors": []
+ },
+ "data/rights/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 294,
+  "errors": []
+ },
+ "present/present/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "present",
+  "testids": 19,
+  "errors": []
+ },
+ "public/home/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 55,
+  "errors": []
+ },
+ "public/design/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 68,
+  "errors": []
+ },
+ "public/flat/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 330,
+  "errors": []
+ },
+ "public/calculator/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 15,
+  "errors": []
+ },
+ "public/book/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 27,
+  "errors": []
+ },
+ "public/inspiration/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 47,
+  "errors": []
+ },
+ "public/homes/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 39,
+  "errors": []
+ },
+ "kit/designkit/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 163,
+  "errors": []
+ },
+ "design+/fit/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 230,
+  "errors": []
+ },
+ "design+/woa/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 126,
+  "errors": []
+ },
+ "design+/posters/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 199,
+  "errors": []
+ },
+ "design+/films/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 142,
+  "errors": []
+ },
+ "design+/moodadmin/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 522,
+  "errors": []
+ },
+ "design+/item/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 121,
+  "errors": []
+ },
+ "design+/starter/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 387,
+  "errors": []
+ },
+ "sell+/pricing/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 92,
+  "errors": []
+ },
+ "sell+/utilisation/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 91,
+  "errors": []
+ },
+ "societies+/library/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 107,
+  "errors": []
+ },
+ "societies+/deleted/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 603,
+  "errors": []
+ },
+ "societies+/project2/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 171,
+  "errors": []
+ },
+ "setup+/brand/1440": {
+  "green": [],
+  "dark": [
+   "rgb(74, 20, 32) DIV 484x144"
+  ],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 107,
+  "errors": []
+ },
+ "setup+/website/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 150,
+  "errors": []
+ },
+ "setup+/bands/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 163,
+  "errors": []
+ },
+ "setup+/pitch/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 96,
+  "errors": []
+ },
+ "data+/growth/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 1359,
+  "errors": []
+ },
+ "data+/source/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 115,
+  "errors": []
+ },
+ "data+/outbox/1440": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 287,
+  "errors": []
+ },
+ "today/home/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 102,
+  "errors": []
+ },
+ "today/frontdesk/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 110,
+  "errors": []
+ },
+ "today/calendar/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 114,
+  "errors": []
+ },
+ "sell/families/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 146,
+  "errors": []
+ },
+ "sell/family/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 215,
+  "errors": []
+ },
+ "sell/leads/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 393,
+  "errors": []
+ },
+ "sell/estimates/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 229,
+  "errors": []
+ },
+ "sell/calculator/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 96,
+  "errors": []
+ },
+ "design/indesign/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 848,
+  "errors": []
+ },
+ "design/library/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 291,
+  "errors": []
+ },
+ "design/boards/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 1119,
+  "errors": []
+ },
+ "design/catalogue/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 256,
+  "errors": []
+ },
+ "design/design/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 144,
+  "errors": []
+ },
+ "design/pictures/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 97,
+  "errors": []
+ },
+ "design/studio/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 384,
+  "errors": []
+ },
+ "societies/societies/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 108,
+  "errors": []
+ },
+ "societies/society/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 178,
+  "errors": []
+ },
+ "societies/towers/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 100,
+  "errors": []
+ },
+ "setup/studio/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 108,
+  "errors": []
+ },
+ "setup/people/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 611,
+  "errors": []
+ },
+ "setup/ratebook/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 262,
+  "errors": []
+ },
+ "data/import/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 168,
+  "errors": []
+ },
+ "data/ledger/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 185,
+  "errors": []
+ },
+ "data/rights/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 294,
+  "errors": []
+ },
+ "present/present/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "present",
+  "testids": 19,
+  "errors": []
+ },
+ "public/home/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 55,
+  "errors": []
+ },
+ "public/design/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 68,
+  "errors": []
+ },
+ "public/flat/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 330,
+  "errors": []
+ },
+ "public/calculator/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 15,
+  "errors": []
+ },
+ "public/book/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 27,
+  "errors": []
+ },
+ "public/inspiration/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 47,
+  "errors": []
+ },
+ "public/homes/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "public",
+  "testids": 39,
+  "errors": []
+ },
+ "kit/designkit/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 163,
+  "errors": []
+ },
+ "design+/fit/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 230,
+  "errors": []
+ },
+ "design+/woa/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 126,
+  "errors": []
+ },
+ "design+/posters/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 199,
+  "errors": []
+ },
+ "design+/films/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 142,
+  "errors": []
+ },
+ "design+/moodadmin/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 522,
+  "errors": []
+ },
+ "design+/item/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 121,
+  "errors": []
+ },
+ "design+/starter/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "design",
+  "testids": 387,
+  "errors": []
+ },
+ "sell+/pricing/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "sell",
+  "testids": 92,
+  "errors": []
+ },
+ "sell+/utilisation/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "today",
+  "testids": 91,
+  "errors": []
+ },
+ "societies+/library/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 107,
+  "errors": []
+ },
+ "societies+/deleted/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 603,
+  "errors": []
+ },
+ "societies+/project2/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "societies",
+  "testids": 171,
+  "errors": []
+ },
+ "setup+/brand/390": {
+  "green": [],
+  "dark": [
+   "rgb(74, 20, 32) DIV 316x144"
+  ],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 107,
+  "errors": []
+ },
+ "setup+/website/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 150,
+  "errors": []
+ },
+ "setup+/bands/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 163,
+  "errors": []
+ },
+ "setup+/pitch/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "setup",
+  "testids": 96,
+  "errors": []
+ },
+ "data+/growth/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 1359,
+  "errors": []
+ },
+ "data+/source/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 115,
+  "errors": []
+ },
+ "data+/outbox/390": {
+  "green": [],
+  "dark": [],
+  "cover": [],
+  "imgFilter": [],
+  "area": "data",
+  "testids": 287,
+  "errors": []
+ }
+}

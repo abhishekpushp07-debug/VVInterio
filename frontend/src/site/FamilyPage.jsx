@@ -24,7 +24,7 @@ export default function FamilyPage() {
       <OfferCountdown offer={d.offer} testid="family-page-offer" />
       <div className="grid gap-4 sm:grid-cols-2">
         {d.film_pid && <button type="button" onClick={() => setFilm(true)} className="glass flex min-h-[72px] items-center gap-3 rounded-[24px] p-5 text-left font-semibold" data-testid="family-page-film"><PlayCircle className="h-6 w-6 text-[#6B1F2A]" />Watch your look film</button>}
-        {d.selection_ref && <a href={`${BASE}/api/public/microsite/${token}/pdf`} target="_blank" rel="noopener noreferrer" className="glass flex min-h-[72px] items-center gap-3 rounded-[24px] p-5 font-semibold" data-testid="family-page-pdf"><FileText className="h-6 w-6 text-[#1C6E9E]" />Selection {d.selection_ref} (PDF)</a>}
+        {d.selection_ref && <a href={`${BASE}/api/public/microsite/${token}/pdf`} target="_blank" rel="noopener noreferrer" className="glass flex min-h-[72px] items-center gap-3 rounded-[24px] p-5 font-semibold" data-testid="family-page-pdf"><FileText className="h-6 w-6 text-[#17628D]" />Selection {d.selection_ref} (PDF)</a>}
         <Link to={d.book_url} className="flex min-h-[72px] items-center gap-3 rounded-[24px] bg-[#6B1F2A] p-5 font-semibold text-white" data-testid="family-page-book"><CalendarCheck2 className="h-6 w-6" />Book your next step</Link>
       </div>
       {!!d.favourites.length && <section data-testid="family-page-favourites"><H2>Your favourites</H2>

@@ -4,6 +4,7 @@ import { api, errMsg } from "../../lib/api";
 import { PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { StatusPill } from "../../components/kit";
 import { Roles } from "./MoodboardsChapter";
+import { TrashButton } from "../../components/TrashButton";
 
 const LV = [["minimal", "Minimal"], ["modern", "Modern"], ["royal", "Luxe"]];
 const inp = "glass h-10 rounded-xl px-3 text-sm";
@@ -17,7 +18,7 @@ export default function BoardsAdmin() {
   useEffect(() => { api.get("/library/boards").then((r) => setAll(r.data.boards.filter((b) => b.hidden))); }, [g]);
   const patch = async (code, body, ok) => { try { await api.patch(`/moodboards/${code}`, body); toast.success(ok); load(); } catch (e) { toast.error(errMsg(e)); } };
   const add = async () => { try { const r = await api.post("/moodboards", { name: v.name, collection: v.collection, material_direction: v.material_direction, roles: v.hexes.map((hex) => ({ hex })), approved_levels: v.levels }); toast.success(`Board ${r.data.name} added`); setV({ ...v, name: "" }); load(); } catch (e) { toast.error(errMsg(e)); } };
-  if (!g) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!g) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8 pb-24" data-testid="boards-admin">
       <PageHead eyebrow="Studio" title="Mood boards" testid="boards-admin-title" />
@@ -31,7 +32,8 @@ export default function BoardsAdmin() {
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{g.boards.map((b) => <div key={b.code} className="glass space-y-2 rounded-2xl p-3" data-testid={`admin-board-${b.code}`}>
         <Roles roles={b.roles} /><div className="flex items-center justify-between"><div className="font-serif text-xl">{b.name}</div><span className="text-xs text-ink/50">{b.code}</span></div>
         <div className="flex flex-wrap items-center gap-2 text-xs">{LV.map(([k, l]) => <label key={k} className="flex items-center gap-1"><input type="checkbox" checked={b.approved_levels.includes(k)} onChange={(e) => patch(b.code, { approved_levels: e.target.checked ? [...b.approved_levels, k] : b.approved_levels.filter((x) => x !== k) }, "Approval updated")} data-testid={`admin-level-${b.code}-${k}`} />{l}</label>)}
-          <QuietButton onClick={() => patch(b.code, { hidden: true }, "Board hidden — still kept on selections using it")} data-testid={`admin-hide-${b.code}`}>Hide</QuietButton></div></div>)}</div>
+          <QuietButton onClick={() => patch(b.code, { hidden: true }, "Board hidden — still kept on selections using it")} data-testid={`admin-hide-${b.code}`}>Hide</QuietButton>
+          <TrashButton kind="board" id={b.code} label={b.name} onDone={load} compact testid={`admin-delete-${b.code}`} /></div></div>)}</div>
       {all.length > 0 && <section className="space-y-2" data-testid="hidden-boards"><div className="eyebrow">Hidden</div>{all.map((b) => <div key={b.code} className="flex items-center gap-3 text-sm"><StatusPill tone="amber">{b.code}</StatusPill>{b.name}<QuietButton onClick={() => patch(b.code, { hidden: false }, "Board shown again")} data-testid={`admin-unhide-${b.code}`}>Show again</QuietButton></div>)}</section>}
     </div>
   );

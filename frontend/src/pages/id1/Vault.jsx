@@ -7,7 +7,7 @@ import { Chip, PageHead, PrimaryButton, QuietButton } from "../../components/gla
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../../components/ui/dialog";
 import { useTaxonomy } from "./common";
 
-const field = "h-10 w-full rounded-full border border-sand bg-white/80 px-3 text-sm";
+const field = "h-10 w-full rounded-full glass px-3 text-sm";
 const KIND = { pinterest_pin: "Pinterest pin", pinterest_board: "Pinterest board", pinterest_profile: "Pinterest profile", google_images: "Google Images", livspace: "Livspace", image_link: "Image link", web_page: "Web page" };
 const LIC = [["cc0", "CC0"], ["pdm", "Public domain"], ["by", "CC BY"], ["by-sa", "CC BY-SA"], ["permission", "Written permission"]];
 
@@ -50,7 +50,7 @@ function ImportDialog({ v, onClose, done }) {
           <input className={field} placeholder="Source page URL" value={e.source_page_url} onChange={set("source_page_url")} data-testid="import-source-page" />
           <input className={field} placeholder="Direct image URL" value={e.image_url} onChange={set("image_url")} data-testid="import-image-url" />
           <input className={field} placeholder="Creator / photographer" value={e.creator} onChange={set("creator")} data-testid="import-creator" />
-          <textarea className="w-full rounded-2xl border border-sand bg-white/80 p-3 text-sm" rows={2} placeholder="Evidence: where the licence is stated on the page" value={e.evidence_note} onChange={set("evidence_note")} data-testid="import-evidence" />
+          <textarea className="w-full rounded-2xl glass p-3 text-sm" rows={2} placeholder="Evidence: where the licence is stated on the page" value={e.evidence_note} onChange={set("evidence_note")} data-testid="import-evidence" />
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={e.checked} onChange={(ev) => setE({ ...e, checked: ev.target.checked })} data-testid="import-checked" />I checked the licence on the source page myself</label>
         </div>
         <div className="flex justify-end gap-2"><QuietButton onClick={onClose} data-testid="import-cancel">Cancel</QuietButton><PrimaryButton onClick={go} disabled={!ok} data-testid="import-submit"><ShieldCheck className="h-4 w-4" />Import</PrimaryButton></div>
@@ -88,7 +88,7 @@ export default function Vault() {
   const load = useCallback(() => (can ? api.get("/pictures/vault").then((r) => setItems(r.data.items)).catch((e) => toast.error(errMsg(e))) : null), [can]);
   useEffect(() => { load(); }, [load]);
   if (t?.denied || !["Owner", "Designer"].includes(user?.role)) return <div className="glass rounded-[26px] p-8" data-testid="vault-no-access"><h1 className="font-serif text-3xl">Inspiration vault</h1><p className="mt-2 text-sm text-ink/70">Only the Owner or a Designer can use the inspiration vault.</p></div>;
-  if (!t || !items) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!t || !items) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const add = async () => { try { await api.post("/pictures/vault", { ...f, room_class: f.room_class || null, style: f.style || null }); setF({ url: "", note: "", room_class: "", style: "" }); toast.success("Saved to the private vault"); load(); } catch (e) { toast.error(errMsg(e)); } };
   return (
     <div className="space-y-6" data-testid="vault-page">
@@ -101,7 +101,7 @@ export default function Vault() {
         <select className={field} value={f.style} onChange={(e) => setF({ ...f, style: e.target.value })} data-testid="vault-style"><option value="">Style</option>{t.styles.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
         <PrimaryButton onClick={add} disabled={f.url.length < 8} data-testid="vault-add-btn">Save</PrimaryButton>
       </section>
-      {!items.length ? <div className="rounded-[26px] border border-sand bg-white/60 p-10 text-center text-sm text-ink/60" data-testid="vault-empty">No references yet.</div>
+      {!items.length ? <div className="rounded-[26px] glass p-10 text-center text-sm text-ink/60" data-testid="vault-empty">No references yet.</div>
         : <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="vault-list">{items.map((v) => <Row key={v.id} v={v} t={t} reload={load} onImport={setImp} />)}</div>}
       {imp && <ImportDialog v={imp} onClose={() => setImp(null)} done={() => { setImp(null); load(); }} />}
     </div>

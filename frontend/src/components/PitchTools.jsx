@@ -28,7 +28,7 @@ function MoveInPlan({ fid, moveIn }) {
 
 function PaymentComfort({ fid }) {
   const [c, setC] = useState(null);
-  const load = useCallback(() => api.get(`/families/${fid}/payment-comfort`).then((r) => setC(r.data)).catch((e) => toast.error(errMsg(e))), [fid]);
+  const load = useCallback(() => api.get(`/families/${fid}/payment-comfort`).then((r) => setC(r.data)).catch((e) => e.response?.status !== 403 && toast.error(errMsg(e))), [fid]);
   useEffect(() => { load(); }, [load]);
   if (!c) return null;
   const toggle = async () => { try { setC((await api.put(`/families/${fid}/payment-comfort`, { enabled: !c.enabled })).data); } catch (e) { toast.error(errMsg(e)); } };

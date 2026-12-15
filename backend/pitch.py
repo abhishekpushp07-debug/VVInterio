@@ -11,6 +11,7 @@ from core import IST, AppError, current_user, db, now_iso
 from routes_studio import roles_only
 
 router = APIRouter(prefix="/api", tags=["pitch boosters"])
+from pres4 import sales  # noqa: E402
 STAFF = roles_only(["Owner", "Consultant", "Designer", "Front desk"], "Only studio staff can open pitch tools")
 OWNER = roles_only(["Owner"], "Only the owner can change pitch settings")
 PHASES = [("design", "Design"), ("measurement", "Measurement"), ("production", "Production"), ("installation", "Installation"), ("handover", "Handover")]
@@ -100,14 +101,14 @@ class ComfortIn(BaseModel):
 
 
 @router.put("/families/{fid}/payment-comfort", summary="Consultant toggle: show payment comfort for this family (optional amount override)")
-async def toggle(fid: str, b: ComfortIn, user=Depends(STAFF)):
+async def toggle(fid: str, b: ComfortIn, user=Depends(sales)):
     await family(fid)
     await db.projects.update_one({"id": fid}, {"$set": {"payment_comfort": {"enabled": b.enabled, "amount_paise": b.amount_paise, "by": user["name"], "at": now_iso()}}})
     return await comfort(fid, user)
 
 
 @router.get("/families/{fid}/payment-comfort", summary="Milestone split + indicative EMI 6 / 12 / 24 months on the top of the engine price range (staff only)")
-async def comfort(fid: str, user=Depends(STAFF)):
+async def comfort(fid: str, user=Depends(sales)):  # PRES4: amounts come from the engine price → sales staff only
     f = await family(fid)
     pc = f.get("payment_comfort") or {"enabled": False}
     s = await settings()

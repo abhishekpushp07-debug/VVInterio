@@ -7,6 +7,7 @@ import { PageHead, PrimaryButton, QuietButton, Segmented } from "../../component
 import { StatusPill } from "../../components/kit";
 import { ProductImg } from "../p6/common";
 import { PriceAnalysis } from "./ReviewChapter";
+import { useAuth } from "../../lib/auth";
 
 const LV = [{ value: "minimal", label: "Minimal" }, { value: "modern", label: "Modern" }, { value: "royal", label: "Luxe" }];
 
@@ -28,6 +29,7 @@ export default function Bands() {
   const [job, setJob] = useState(null);
   const [fams, setFams] = useState([]);
   const [fid, setFid] = useState("");
+  const { user } = useAuth();
   const [n, setN] = useState(10);
   const load = useCallback(() => api.get("/bands").then((r) => { setD(r.data); if (r.data.job?.status === "Running") setJob(r.data.job); }).catch((e) => toast.error(errMsg(e))), []);
   useEffect(() => { load(); api.get("/bands/families").then((r) => setFams(r.data.families)).catch(() => {}); }, [load]);
@@ -37,7 +39,7 @@ export default function Bands() {
     return () => clearInterval(t);
   }, [job, load]);
   const start = async () => { try { const r = await api.post("/bands/classify", { limit: n }); setJob({ ...r.data, done: 0, failed: 0, status: "Running" }); } catch (e) { toast.error(errMsg(e)); } };
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8 pb-24" data-testid="bands-page">
       <PageHead eyebrow="Estimating" title="Price bands" testid="bands-title" />
@@ -51,8 +53,8 @@ export default function Bands() {
       <Queue key={`${job?.id || ""}-${job?.status || ""}`} reload={load} />
       <section className="space-y-2" data-testid="family-breakdown"><div className="eyebrow">Family breakdown (bands, confidence, source)</div>
         <select value={fid} onChange={(e) => setFid(e.target.value)} className="glass h-10 rounded-full px-3 text-sm" aria-label="Family" data-testid="breakdown-family"><option value="">Choose a family…</option>{fams.map((f) => <option key={f.id} value={f.id}>{f.name} · {f.ref}</option>)}</select>
-        {fid && <PriceAnalysis key={fid} fid={fid} detail />}</section>
-      <section className="space-y-2"><div className="eyebrow">Bands per category × level</div><div className="overflow-x-auto rounded-3xl border border-sand bg-white/80"><table className="w-full min-w-[640px] text-sm" data-testid="bands-table">
+        {fid && <PriceAnalysis key={fid} fid={fid} detail canExplain={user?.role !== "Estimator"} />}</section>
+      <section className="space-y-2"><div className="eyebrow">Bands per category × level</div><div className="overflow-x-auto rounded-3xl glass"><table className="w-full min-w-[640px] text-sm" data-testid="bands-table">
         <thead className="bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="p-2">Category</th>{LV.map((l) => <th key={l.value} className="p-2">{l.label}</th>)}</tr></thead>
         <tbody>{Object.entries(d.bands).map(([k, v]) => <tr key={k} className="border-t border-sand"><td className="p-2 font-semibold">{d.family_names?.[k] || k}</td>{LV.map((l) => <td key={l.value} className="p-2 tabular-nums">{inr(v[l.value].low)} – {inr(v[l.value].high)}</td>)}</tr>)}</tbody></table></div></section>
       <section className="grid gap-4 md:grid-cols-2"><div data-testid="ai-log"><div className="eyebrow">AI calls</div>{d.ai_calls.map((x) => <div key={x.id} className="border-t border-sand py-1 text-xs"><span className="text-ink/45">{x.ist}</span> · {x.kind} · {x.ref} · {x.ok ? "ok" : "failed"} · {x.ms} ms · {x.actor} {x.detail && <span className="text-ink/50">· {String(x.detail).slice(0, 80)}</span>}</div>)}</div>

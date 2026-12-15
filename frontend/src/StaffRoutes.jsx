@@ -5,6 +5,7 @@ import Curation from "./pages/id1/Curation";
 import Coverage from "./pages/id1/Coverage";
 import Vault from "./pages/id1/Vault";
 import PosterStudio from "./pages/mb1/PosterStudio";
+import BoardLibrary from "./pages/mb23/BoardLibrary";
 import Designs from "./pages/id2/Designs";
 import DesignPage from "./pages/id2/DesignPage";
 import { SiteFrame } from "./site/SiteShell";
@@ -38,7 +39,12 @@ import { MastersHome, ProjectMaster } from "./pages/p4b/Masters";
 import { FlatLooks, FlatTypePage, SocietyMatrix } from "./pages/p4b/Looks";
 import { InDesign, RecipeEditor } from "./pages/p4b/InDesign";
 import DesignKit from "./pages/DesignKit";
+import Eng0Proof from "./pages/Eng0Proof";
+import FitOptions from "./pages/FitOptions";
 import { Families, FamilyProfile } from "./pages/p5/Families";
+import Pricing from "./pages/p5/Pricing";
+import FlatTypeLibrary from "./pages/p4b/FlatTypeLibrary";
+import RecentlyDeleted from "./pages/p4b/RecentlyDeleted";
 import Present from "./pages/p5/Present";
 import Tv from "./pages/p5/Tv";
 import Films from "./pages/p5/Films";
@@ -129,7 +135,12 @@ export default function StaffRoutes() {
         <Route path="projects" element={<NewProject />} />
         <Route path="projects/:id" element={<ProjectPage />} />
         <Route path="studio/design-kit" element={<DesignKit />} />
+        <Route path="studio/eng0" element={<Eng0Proof />} />
+        <Route path="studio/fit" element={<FitOptions />} />
+        <Route path="studio/fit/:lid" element={<FitOptions />} />
         <Route path="masters" element={<MastersHome />} />
+        <Route path="masters/flat-types" element={<FlatTypeLibrary />} />
+        <Route path="recently-deleted" element={<RecentlyDeleted />} />
         <Route path="masters/:id" element={<ProjectMaster />} />
         <Route path="societies/:id" element={<ProjectMaster />} />
         <Route path="societies/:id/looks" element={<SocietyMatrix />} />
@@ -138,6 +149,7 @@ export default function StaffRoutes() {
         <Route path="indesign" element={<InDesign />} />
         <Route path="families" element={<Families />} />
         <Route path="families/:id" element={<FamilyProfile />} />
+        <Route path="families/:id/pricing" element={<Pricing />} />
         <Route path="films" element={<Films />} />
         <Route path="woa" element={<WoaHome by="rooms" />} />
         <Route path="woa/rooms/:code" element={<WoaHome by="rooms" />} />
@@ -159,6 +171,7 @@ export default function StaffRoutes() {
         <Route path="studio/pictures/coverage" element={<Coverage />} />
         <Route path="studio/pictures/vault" element={<Vault />} />
         <Route path="studio/posters" element={<PosterStudio />} />
+        <Route path="studio/board-library" element={<BoardLibrary />} />
         <Route path="studio/designs" element={<Designs />} />
         <Route path="studio/designs/:code" element={<DesignPage />} />
         <Route path="indesign/recipes/:id" element={<RecipeEditor />} />

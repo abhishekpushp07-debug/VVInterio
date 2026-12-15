@@ -1,0 +1,40 @@
+{
+  "summary": "PRES3 tested on backend and frontend. Backend: the existing tests/test_pres3.py passed 6/6; a new file tests/test_pres3_iter48.py passed 18/18; the regression files test_pres2, test_fit1 and test_pres1* all passed (1 expected skip). Also checked: carry_check.py --check gives wrong: [] (58 review items, 4 not taking, 20 PDF pages), and safety_check shows 41/41 frozen PDFs identical. UI checked in Present (1920 and 390): Options sheet, + Add with fridge search, custom item with photo/edit/remove, the extra-note save on blur, on/off toggles, Review 'Everything in your flat' with toggle and re-fetch, Catalogue gaps, TV mirror, and Owner Delete family with dialog, Undo toast, Recently deleted and Restore. One real logic bug: a finishing touch can be the same item the family already added as an extra, so it is shown and priced twice. Two small layout issues as well.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "pres3.touches_for (GET /families/{fid}/customise, /price, /review)", "issue": "Finishing touches only skip families that are already in the room's slots. They do not skip extras the family added. On P-101 LIV01 the added extra 'Tambour Roll-Top Soft Drum' (concept-4ed21b4474b0) is also picked as the 'ottoman' finishing touch, so the same item is shown twice and priced twice in the totals, Review and PDF."},
+      {"endpoint": "POST /api/families/{fid}/delete", "issue": "Delete does not write a timeline/audit log entry, but restore does ('Family restored after delete'). The 'deleted' field stores only at/by, so the delete is not shown in the family timeline."},
+      {"endpoint": "POST /api/families/{fid}/custom-photo", "issue": "An uploaded photo that is never saved to a custom item, or whose item is later removed, stays as an orphan private asset. No cleanup exists. Two TEST photos from this run are now orphaned on P-101."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Options sheet filters (Pres3.jsx Filters)", "issue": "At 1920px the grid sm:grid-cols-[1fr_auto_auto_auto] pushes the material select past the sheet edge (right edge 1923 > 1920). 'Any material' is cut off and the close X at the top right is partly clipped. Fix: use minmax(0,1fr) and min-w-0 on the selects, or wrap the filters onto a second row.", "selector": "[data-testid=alt-material]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Customise BED01", "issues": ["The slot label still reads 'Bed (Queen)' in an 8.25×8.92 ft room that only fits up to a 4-foot bed. The label is the design's slot name, and next to the amber fit pill it can confuse staff."]},
+      {"screen": "+ Add sheet", "issues": ["Category chip counts are raw library counts (e.g. 'Beds · 41'), not counts that fit the room. Items too big are only hidden after the chip is opened."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pres3_iter48.py", "/app/backend/tests/test_pres3.py", "/app/test_reports/pytest/pres3_iter48.xml"],
+  "action_items": [
+    "In pres3.touches_for, also skip families/item keys already in sel.extras[room_id] (and custom items if relevant), so the LIV01 ottoman is not shown and priced twice. Then re-run carry_check.py and safety_check.py.",
+    "Fix the Options sheet filter row overflow at desktop width (alt-material and the close X are clipped).",
+    "Optional: log the family delete in the family timeline; clean up custom-photo assets that are orphaned or removed."
+  ],
+  "critical_code_review_comments": [
+    "pres3.touches_for: `have` is built only from slot families. Extras and custom items are ignored, which causes the duplicate pricing above.",
+    "pres3.gaps uses `if got:` with the cache. That is fine, but the 'staff-only' gap list relies on the `front` dependency, which allows Front desk (200) and blocks Estimator (403). Confirm this is the intended role set.",
+    "families.delete_family blocks only when a Selection has `versions`. Active present sessions or TV pairings for the deleted family are left in place (GET/present return 404 afterwards, which is acceptable).",
+    "Files are all under 700 lines (pres3.py 425, selection.py 468)."
+  ],
+  "updated_files": ["/app/backend/tests/test_pres3_iter48.py"],
+  "success_rate": {"backend": "100% (24/24 PRES3 tests and the regression suites pass; 1 logic bug found by inspection: duplicate touch/extra)", "frontend": "95% (all flows work; minor overflow at 1920 in the Options filters)"},
+  "seed_data_creation": "Created 2 families, tscheck-pres3-NNNN (pytest) and tscheck-pres3-ui-8545 (FS-2026-01879). Both were left soft-deleted as requested. On P-101 every toggle, add and custom item was reverted: Review is still 58 items / 4 not taking and the price total is unchanged (967L–1796L). The P-101 change log now has extra add/remove entries, and 2 TEST custom-photo assets are orphaned. No Selection was confirmed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use present session c9fbb986c438 (P-101, family 64591245f038). The chapter is stored per session, so click present-chapters 'Customise' before waiting for chapter-customise. The TV code comes from POST /api/present/{sid}/tv. The coffee table line key is LIV01:coffee (not coffee-table). CONFIRMED_FID 55d45fdef2f2 (an archived tscheck family) is used to check that delete is blocked. Do not click 'Confirm selection' in Review on P-101.",
+  "rca of the issue": "Duplicate item: touches_for(c, rev, room_id, idx) computes have = families of rev slots only. The carry-check added an ottoman as an extra in LIV01, and the touch pool for 'ottoman' sorts by theme and key, so it deterministically picks the same item (concept-4ed21b4474b0). Reproduce: GET /api/families/64591245f038/customise. LIV01.extras[0].item_key == LIV01.touches[3].item_key. Mitigation: add the families and keys of the room's extras to `have`/`used`, and remember the all_touches cache key needs the extras too."
+}

@@ -16,7 +16,7 @@ export default function Outbox() {
       {d && !d.messages.length && <Empty title="No messages yet" testid="outbox-empty" />}
       <div className="space-y-3" data-testid="outbox-list">
         {d?.messages.map((m) => (
-          <div key={m.id} className="rounded-2xl border border-sand bg-white/55 p-5" data-testid={`outbox-msg-${m.id}`}>
+          <div key={m.id} className="rounded-2xl glass p-5" data-testid={`outbox-msg-${m.id}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-semibold text-forest">{m.subject}</div>
               <div className="text-xs text-ink/50">{m.created_label}</div>

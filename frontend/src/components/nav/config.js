@@ -1,4 +1,4 @@
-import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database, Lock } from "lucide-react";
+import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shapes, Home, LayoutGrid, Images, Palette, Compass, Users, Building2, DownloadCloud, ListChecks, Inbox, Sparkles, HeartHandshake, Film, Gem, Scale, ShieldCheck, Globe, CalendarDays, ConciergeBell, BarChart3, MapPin, Wallet, Award, Quote, Tag, BellRing, MonitorPlay, Search, Layers, Database, Lock, Ruler } from "lucide-react";
 
 const DESK = ["Owner", "Consultant", "Front desk"];
 const FAM = ["Owner", "Consultant", "Front desk", "Designer"];
@@ -39,6 +39,8 @@ export const GROUPS = [
     { to: "/starter", label: "Free starter library", icon: Images, id: "starter" },
     { to: "/packages", label: "Theme packages", icon: Package, id: "packages" },
     { to: "/studio/design-kit", label: "Design kit", icon: Palette, id: "design-kit" },
+    { to: "/studio/fit", label: "Fitted options", icon: Ruler, id: "fit-options", roles: ["Owner", "Designer"] },
+    { to: "/studio/eng0", label: "Fit proof (ENG0)", icon: Ruler, id: "eng0-proof", owner: true, sub: true },
   ] },
   { id: "societies", label: "Societies & flats", items: [
     { to: "/masters", label: "Societies", icon: Building2, id: "masters", end: true },

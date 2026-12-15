@@ -30,7 +30,7 @@ export default function TestimonialsAdmin() {
   const put = async (x, patch) => { try { setTs((await api.put(`/testimonials/${x.id}`, { ...x, ...patch })).data.testimonials); } catch (e) { toast.error(errMsg(e)); } };
   const del = async (x) => { setTs((await api.delete(`/testimonials/${x.id}`)).data.testimonials); };
   const paid = async (r) => { try { setRefs((await api.patch(`/referrals/${r.id}`, { status: "Paid" })).data.referrals); toast.success("Reward marked paid"); } catch (e) { toast.error(errMsg(e)); } };
-  if (!ts) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!ts) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8" data-testid="testimonials-admin">
       <PageHead eyebrow="Studio" title="Testimonials & referrals" testid="testimonials-title" />
@@ -45,7 +45,7 @@ export default function TestimonialsAdmin() {
         </div>))}</div>
       <section className="space-y-3" data-testid="referral-list"><h2 className="display text-2xl">Referrals</h2>
         {!refs.length && <p className="text-sm text-ink/55">No referrals yet.</p>}
-        {refs.map((r) => <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-sand bg-white/60 px-4 py-3 text-sm" data-testid={`referral-row-${r.id}`}>
+        {refs.map((r) => <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-2xl glass px-4 py-3 text-sm" data-testid={`referral-row-${r.id}`}>
           <Gift className="h-4 w-4 text-brass" /><b>{r.family_name}</b> referred <b>{r.lead_name}</b> · {r.code} · {r.at_label}<Chip tone={TONE[r.status]} data-testid={`referral-status-${r.id}`}>{r.status}</Chip>
           {r.status === "Earned" && <QuietButton onClick={() => paid(r)} data-testid={`referral-paid-${r.id}`}>Mark paid</QuietButton>}</div>)}
       </section>

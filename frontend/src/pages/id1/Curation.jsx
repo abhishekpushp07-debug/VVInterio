@@ -7,6 +7,7 @@ import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { useViewer } from "../../components/viewer/Viewer";
 import { label, picSrc, picViewItem, SOURCE_LABEL, useTaxonomy } from "./common";
+import { TrashButton } from "../../components/TrashButton";
 
 const STATUSES = ["Candidate", "Unsure", "Pre-approved", "Approved", "Rejected"];
 const KEYS = [["A", "approve"], ["R", "reject"], ["C", "room class"], ["S", "style"], ["H", "hero angle"], ["Space", "select"], ["⇧A / ⇧R", "bulk"], ["Enter", "viewer"], ["U", "undo"], ["← → ↑ ↓", "move"]];
@@ -14,14 +15,14 @@ const KEYS = [["A", "approve"], ["R", "reject"], ["C", "room class"], ["S", "sty
 function Sel({ value, onChange, options, testid, all = "All" }) {
   return (
     <select value={value || ""} onChange={(e) => onChange(e.target.value || null)} data-testid={testid}
-      className="h-10 rounded-full border border-sand bg-white/80 px-3 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1F74B3]">
+      className="h-10 rounded-full glass px-3 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1F74B3]">
       {all && <option value="">{all}</option>}
       {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
     </select>
   );
 }
 
-function Card({ p, t, focused, selected, onFocus, testid }) {
+function Card({ p, t, focused, selected, onFocus, testid, onDeleted }) {
   return (
     <div onClick={onFocus} onFocus={onFocus} tabIndex={0} role="button" aria-pressed={selected} aria-label={`${label(t.rooms, p.room_class)} · ${label(t.styles, p.style)}`} data-testid={testid} data-focused={focused ? "true" : undefined}
       className={`relative cursor-pointer overflow-hidden rounded-[20px] border bg-white/70 transition-[box-shadow,transform] duration-150 ${focused ? "border-[#1F74B3] shadow-[0_0_0_3px_rgba(58,154,214,0.35)]" : "border-sand"} ${selected ? "ring-4 ring-[#E8A9BC]" : ""}`}>
@@ -41,6 +42,7 @@ function Card({ p, t, focused, selected, onFocus, testid }) {
         {p.auto_approved && p.status === "Pre-approved" && <Chip tone="ok" data-testid={`${testid}-auto`}>Auto-approved by studio</Chip>}
         {p.unsure && p.status === "Candidate" && <Chip tone="soft" data-testid={`${testid}-unsure`} title={(p.unsure_reasons || []).join(", ")}>Unsure</Chip>}
         {p.reported && <Chip tone="pink" data-testid={`${testid}-reported`}>Reported wrong</Chip>}
+        {onDeleted && <div className="flex justify-end"><TrashButton kind="picture" id={p.id} label={["this picture", p.room, p.source].filter(Boolean).join(" · ")} onDone={onDeleted} compact testid={`${testid}-delete`} /></div>}
       </div>
     </div>
   );
@@ -49,7 +51,7 @@ function Card({ p, t, focused, selected, onFocus, testid }) {
 export default function Curation() {
   const { user } = useAuth();
   const t = useTaxonomy();
-  if (!t) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!t) return <div className="h-96 lg-skeleton rounded-3xl" />;
   if (!["Owner", "Designer"].includes(user?.role) || t.denied) return <div className="glass rounded-[26px] p-8" data-testid="curation-no-access"><h1 className="font-serif text-3xl">Picture queue</h1><p className="mt-2 text-sm text-ink/70">Only the Owner or a Designer can curate pictures.</p></div>;
   return <Queue t={t} />;
 }
@@ -143,8 +145,8 @@ function Queue({ t }) {
         <span className="ml-auto text-sm text-ink/70" data-testid="curation-total">{data.total.toLocaleString("en-IN")} {f.status.toLowerCase()}</span>
         <Chip tone="ok" data-testid="curation-session">Reviewed {session.n}{rate ? ` · ${rate}/min` : ""}</Chip>
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-sand bg-white/60 px-4 py-2 text-xs text-ink/70" data-testid="curation-keys">
-        <Keyboard className="h-4 w-4" />{KEYS.map(([k, l]) => <span key={k}><kbd className="rounded-md border border-sand bg-white px-1.5 py-0.5 font-mono text-[11px] text-ink">{k}</kbd> {l}</span>)}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl glass px-4 py-2 text-xs text-ink/70" data-testid="curation-keys">
+        <Keyboard className="h-4 w-4" />{KEYS.map(([k, l]) => <span key={k}><kbd className="rounded-md glass px-1.5 py-0.5 font-mono text-[11px] text-ink">{k}</kbd> {l}</span>)}
       </div>
       {sel.size > 0 && <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-blush-edge bg-blush px-4 py-2 text-sm" data-testid="curation-bulk-bar">
         <b>{sel.size} selected</b>
@@ -155,7 +157,7 @@ function Queue({ t }) {
         <QuietButton onClick={() => setSel(new Set(items.map((p) => p.id)))} data-testid="bulk-select-all">Select all {items.length}</QuietButton>
         <QuietButton onClick={() => setSel(new Set())} data-testid="bulk-clear">Clear</QuietButton>
       </div>}
-      {picker && cur && <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-sand bg-white/80 p-3 text-sm" data-testid="curation-picker">
+      {picker && cur && <div className="flex flex-wrap items-center gap-2 rounded-2xl glass p-3 text-sm" data-testid="curation-picker">
         <b>{picker === "room" ? "Room class" : "Style"} for {targets().length} picture{targets().length > 1 ? "s" : ""}:</b>
         <select autoFocus size={1} defaultValue={picker === "room" ? cur.room_class : cur.style} data-testid="picker-select"
           onKeyDown={(e) => { if (e.key === "Escape") setPicker(null); if (e.key === "Enter") { const v = e.currentTarget.value; act(targets(), picker, picker === "room" ? { room_class: v } : { style: v }); setPicker(null); } }}
@@ -165,11 +167,11 @@ function Queue({ t }) {
         <PrimaryButton onClick={(e) => { const v = e.currentTarget.parentElement.querySelector("select").value; act(targets(), picker, picker === "room" ? { room_class: v } : { style: v }); setPicker(null); }} data-testid="picker-apply">Apply (Enter)</PrimaryButton>
         <QuietButton onClick={() => setPicker(null)} data-testid="picker-cancel">Cancel (Esc)</QuietButton>
       </div>}
-      {!items.length ? <div className="rounded-[26px] border border-sand bg-white/60 p-10 text-center text-sm text-ink/60" data-testid="curation-empty">Nothing here — run a sourcing batch from Picture coverage.</div>
+      {!items.length ? <div className="rounded-[26px] glass p-10 text-center text-sm text-ink/60" data-testid="curation-empty">Nothing here — run a sourcing batch from Picture coverage.</div>
         : <div ref={grid} className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5" data-testid="curation-grid">
-          {items.map((p, i) => <Card key={p.id} p={p} t={t} focused={i === idx} selected={sel.has(p.id)} onFocus={() => setIdx(i)} testid={`pic-card-${i}`} />)}
+          {items.map((p, i) => <Card key={p.id} p={p} t={t} focused={i === idx} selected={sel.has(p.id)} onFocus={() => setIdx(i)} testid={`pic-card-${i}`} onDeleted={load} />)}
         </div>}
-      {cur && <div className="sticky bottom-20 z-10 flex flex-wrap items-center gap-2 rounded-2xl border border-sand bg-white/90 p-3 text-sm shadow-lg backdrop-blur sm:bottom-3 sm:pr-48" data-testid="curation-focus-bar">
+      {cur && <div className="sticky bottom-20 z-10 flex flex-wrap items-center gap-2 rounded-2xl lg-glass lg-noblur p-3 text-sm sm:bottom-3 sm:pr-48" data-testid="curation-focus-bar">
         <span className="min-w-0 flex-1 truncate"><b>{label(t.rooms, cur.room_class)}</b> · {label(t.styles, cur.style)} · {cur.width}×{cur.height} · Indian fit {Math.round((cur.indian_fit || 0) * 100)}%</span>
         <PrimaryButton onClick={() => act(targets(), "approve")} data-testid="focus-approve"><Check className="h-4 w-4" />Approve (A)</PrimaryButton>
         <QuietButton onClick={() => act(targets(), "reject")} data-testid="focus-reject"><X className="h-4 w-4" />Reject (R)</QuietButton>

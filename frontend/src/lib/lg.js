@@ -58,3 +58,23 @@ export const LgDefs = () => (
 );
 
 export const lgGlass = (t = 2, className) => cn("lg-glass", `lg-t${t}`, className);
+
+// LG.23 smoothness: pause the background light sweep during any interaction (it would re-blur every glass layer each frame)
+export function lgBusyWhileInteracting() {
+  let t;
+  const busy = () => { root().classList.add("lg-busy"); clearTimeout(t); t = setTimeout(() => root().classList.remove("lg-busy"), 1800); };
+  ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.addEventListener(e, busy, { passive: true, capture: true }));
+}
+
+// LG.21 per-area silk tint: <html data-area="…"> drives --lg-area-tint (lg.css)
+export function useArea(area) {
+  useEffect(() => { if (area) root().dataset.area = area; }, [area]);
+}
+
+// public-page speed: the silk picture loads after first paint (FCP is the pearl + tint gradient only)
+export function lgSilkAfterPaint(src) {
+  const go = () => { const i = new Image(); i.onload = () => { root().style.setProperty("--lg-silk", `url("${src}")`); root().classList.add("lg-silk-on"); }; i.src = src; };
+  const idle = () => ("requestIdleCallback" in window ? window.requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200));
+  if (document.readyState === "complete") requestAnimationFrame(idle);
+  else window.addEventListener("load", () => requestAnimationFrame(idle), { once: true });
+}

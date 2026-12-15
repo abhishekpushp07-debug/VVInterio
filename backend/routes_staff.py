@@ -89,7 +89,7 @@ async def list_people(user=Depends(people_owner)):
     rows = [public_user(u) async for u in db.users.find({}, {"_id": 0}).sort("created_at", 1)]
     for r in rows:
         r["created_label"] = ist_label(r["created_at"])
-    return {"people": rows, "roles": ROLES}
+    return {"people": rows, "roles": ROLES[:2] + ["Sales Manager"] + ROLES[2:]}
 
 
 @private.post("/people", summary="Add an employee (owner only)")
@@ -97,7 +97,8 @@ async def add_person(body: PersonIn, user=Depends(people_owner)):
     email = body.email.strip().lower()
     if "@" not in email or "." not in email.split("@")[-1]:
         raise AppError(400, "Enter a valid email address")
-    if body.role not in ROLES:
+    sm = body.role == "Sales Manager"  # PRES4: stored as a Consultant with the sales_manager flag
+    if body.role not in ROLES and not sm:
         raise AppError(400, "Choose one of the studio roles")
     studio = await studio_doc()
     if body.branch not in studio["branches"]:
@@ -106,7 +107,7 @@ async def add_person(body: PersonIn, user=Depends(people_owner)):
         raise AppError(409, "This email is already in the studio", code="duplicate_email")
     temp = body.password or ("VV-" + uuid.uuid4().hex[:8])
     name = body.name.strip()
-    doc = {"id": str(uuid.uuid4()), "name": name, "first_name": name.split()[0], "email": email, "role": body.role,
+    doc = {"id": str(uuid.uuid4()), "name": name, "first_name": name.split()[0], "email": email, "role": "Consultant" if sm else body.role, "sales_manager": sm,
            "branch": body.branch, "active": True, "password_hash": hash_pw(temp), "created_at": now_iso(), "created_by": user["id"]}
     await db.users.insert_one(dict(doc))
     await db.outbox.insert_one({"id": uuid.uuid4().hex, "channel": "email", "to": email, "subject": "Your VV Interio studio access",
@@ -114,6 +115,21 @@ async def add_person(body: PersonIn, user=Depends(people_owner)):
                                         f"Your temporary password is {temp}.", "status": "Not sent — outbound disabled",
                                 "created_at": now_iso()})
     return {"person": public_user(doc), "temporary_password": temp}
+
+
+class SalesManagerIn(BaseModel):
+    on: bool
+
+
+@private.post("/people/{person_id}/sales-manager", summary="Owner: make a Consultant a Sales Manager (or back)")
+async def set_sales_manager(person_id: str, body: SalesManagerIn, user=Depends(people_owner)):
+    p = await db.users.find_one({"id": person_id, "active": True}, {"_id": 0})
+    if not p:
+        raise AppError(404, "Staff member not found")
+    if p["role"] != "Consultant":
+        raise AppError(400, "Only a Consultant can be a Sales Manager")
+    await db.users.update_one({"id": person_id}, {"$set": {"sales_manager": body.on}})
+    return {"person": public_user({**p, "sales_manager": body.on})}
 
 
 @private.post("/people/{person_id}/revoke", summary="Revoke an employee (owner only)")
@@ -124,7 +140,16 @@ async def revoke(person_id: str, user=Depends(people_owner)):
     if not r.matched_count:
         raise AppError(404, "Staff member not found")
     await db.sessions.update_many({"user_id": person_id}, {"$set": {"revoked": True}})
+    await db.users.update_one({"id": person_id}, {"$set": {"revoked_by": user["name"]}})
     return {"ok": True}
+
+
+@private.post("/people/{person_id}/restore", summary="MAS1 Owner: give a revoked person access again (Recently deleted → Restore); they sign in with their old password")
+async def restore_person(person_id: str, user=Depends(people_owner)):
+    r = await db.users.update_one({"id": person_id, "active": False}, {"$set": {"active": True}, "$unset": {"revoked_at": "", "revoked_by": ""}})
+    if not r.matched_count:
+        raise AppError(404, "Revoked staff member not found")
+    return {"ok": True, "message": "Access restored"}
 
 
 @private.post("/people/{person_id}/reset-password", summary="Owner: set a new temporary password (shown once); ends their sessions")

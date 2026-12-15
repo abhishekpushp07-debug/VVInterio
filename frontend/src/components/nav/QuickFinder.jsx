@@ -49,7 +49,7 @@ export function QuickFinder({ open, onOpenChange }) {
           {rows.map((r, n) => { const I = ICON[r.kind]; return (
             <button type="button" key={`${r.kind}-${r.id}`} onMouseEnter={() => setI(n)} onClick={() => go(r)} role="option" aria-selected={n === i}
               className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left ${n === i ? "bg-[#EAF5FB]" : "hover:bg-white"}`} data-testid={`finder-result-${r.kind}-${r.id}`}>
-              <I className="h-4 w-4 shrink-0 text-[#1C6E9E]" />
+              <I className="h-4 w-4 shrink-0 text-[#17628D]" />
               <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-ink">{r.title}</span><span className="block truncate text-xs text-ink/55">{r.sub}</span></span>
               {r.demo && <DemoChip />}
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/40">{KIND[r.kind]}</span>

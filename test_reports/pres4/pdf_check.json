@@ -1,0 +1,33 @@
+{
+ "P-101": {
+  "pages": 20,
+  "cover_plan": true,
+  "plan": {
+   "asset_id": "dd835fb0-724e-55d1-9ee1-aa1ad31c1598",
+   "mirrored": false,
+   "label": null,
+   "from": "flat type"
+  },
+  "price_hits": [],
+  "snapshot_price_keys": []
+ },
+ "P-102 (mirrored)": {
+  "pages": 19,
+  "cover_plan": true,
+  "plan": {
+   "asset_id": "dd835fb0-724e-55d1-9ee1-aa1ad31c1598",
+   "mirrored": true,
+   "label": "Mirror of Owner 3BHK (plan Dec 14)",
+   "from": "flat type"
+  },
+  "price_hits": [],
+  "snapshot_price_keys": []
+ },
+ "C-1102": {
+  "pages": 25,
+  "cover_plan": false,
+  "plan": null,
+  "price_hits": [],
+  "snapshot_price_keys": []
+ }
+}

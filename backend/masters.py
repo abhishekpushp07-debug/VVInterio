@@ -106,10 +106,20 @@ def plan(spec, types):
     return floors, flats
 
 
+async def floor_range(tid):
+    """Real floors that hold flats (incl. ones added from the flat-type library), e.g. 'G, 1–9'."""
+    used = set(await db.units.distinct("floor_id", {"tower_id": tid}))
+    labels = [f["label"] async for f in db.floors.find({"tower_id": tid, "id": {"$in": list(used)}}, {"label": 1})]
+    nums = sorted(int(x) for x in labels if str(x).isdigit())
+    other = sorted(str(x) for x in labels if not str(x).isdigit())
+    return ", ".join(other + ([f"{nums[0]}–{nums[-1]}" if nums[0] != nums[-1] else str(nums[0])] if nums else []))
+
+
 @router.get("/projects/{sid}/towers", summary="Tower masters of a project")
 async def towers(sid: str):
     await society(sid)
-    return {"towers": [{**t, "flats": await db.units.count_documents({"tower_id": t["id"]})} async for t in db.towers.find({"site_id": sid}, {"_id": 0}).sort("code", 1)]}
+    return {"towers": [{**t, "flats": await db.units.count_documents({"tower_id": t["id"]}), "floor_range": await floor_range(t["id"])}
+                       async for t in db.towers.find({"site_id": sid}, {"_id": 0}).sort("code", 1)]}
 
 
 @router.post("/projects/{sid}/towers", summary="Tower master: preview flats (counts per flat type, diff when regenerating), then confirm to create exactly the previewed flats")
@@ -120,6 +130,8 @@ async def tower(sid: str, b: TowerIn, user=Depends(editor)):
 def guard(u, with_project):
     if u["id"] in with_project:
         return "Has a family selection — kept unchanged"
+    if u.get("added_from_library"):
+        return "Added from the flat-type library — kept"
     if u.get("type_override"):
         return "Flat-type exception — kept"
     if u.get("area_overrides"):
@@ -142,7 +154,8 @@ async def tower_apply(s, spec, by):
     floors, flats = plan(spec, types)
     t = await db.towers.find_one({"site_id": s["id"], "code": spec["code"]}, {"_id": 0})
     have = {u["number"]: u async for u in db.units.find({"tower_id": t["id"]}, {"_id": 0})} if t else {}
-    with_project = set(await db.projects.distinct("unit_id", {"unit_id": {"$in": [u["id"] for u in have.values()]}})) if have else set()
+    ids = [u["id"] for u in have.values()]
+    with_project = (set(await db.projects.distinct("unit_id", {"unit_id": {"$in": ids}})) | set(await db.projects.distinct("flats.unit_id", {"flats.unit_id": {"$in": ids}}))) if have else set()  # MAS1: families link via flats.unit_id
     plan_by = {f["number"]: f for f in flats}
     add = [f for n, f in plan_by.items() if n not in have]
     retype, keep, conflicts, same = [], [], [], 0
@@ -189,8 +202,10 @@ async def tower_apply(s, spec, by):
                                      "verified": True, "test_only": bool(s.get("test_only"))} for f in add])
     for f in retype:
         await db.units.update_one({"tower_id": t["id"], "number": f["number"]}, {"$set": {"layout_id": f["layout_id"], "layout_rev": rev.get(f["type"]), "mapping_changed_at": now_iso()}})
-    if remove:
-        await db.units.delete_many({"id": {"$in": [u["id"] for u in remove]}})
+    if remove:  # MAS1: removed flats go to Recently deleted (restorable), never a hard delete
+        from mas1 import archive
+        for u in remove:
+            await archive("flat", "units", u["id"], f"Flat {u['label']} (tower regenerated)", u, {}, {"name": by, "role": "tower regenerate"})
     if have:
         used = set(await db.units.distinct("floor_id", {"tower_id": t["id"]}))
         await db.floors.delete_many({"tower_id": t["id"], "kind": {"$ne": "special"}, "id": {"$nin": list(used)}, "label": {"$nin": [f["label"] for f in floors]}})
@@ -208,7 +223,8 @@ async def flat_row(u, codes=None, towers=None):
 async def flats(sid: str, tower: Optional[str] = None, status: Optional[str] = None, flat_type: Optional[str] = None, q: str = "", limit: int = 300):
     await society(sid)
     towers = {t["id"]: t["code"] async for t in db.towers.find({"site_id": sid}, {"id": 1, "code": 1})}
-    codes = {x["id"]: x.get("code", x["key"]) async for x in db.layouts.find({"site_id": sid}, {"id": 1, "code": 1, "key": 1})}
+    from mas1 import used_type_ids
+    codes = {x["id"]: x.get("code", x["key"]) async for x in db.layouts.find({"$or": [{"site_id": sid}, {"id": {"$in": list(await used_type_ids(sid))}}]}, {"id": 1, "code": 1, "key": 1})}
     f = {"site_id": sid}
     if tower:
         f["tower_id"] = {"$in": [k for k, v in towers.items() if v == tower.upper()]}

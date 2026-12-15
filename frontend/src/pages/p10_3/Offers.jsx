@@ -49,7 +49,7 @@ export default function OffersAdmin() {
     try { setD((edit ? await api.put(`/offers/${edit}`, body) : await api.post("/offers", body)).data.offers); setB(BLANK); setEdit(null); toast.success("Offer saved"); } catch (e) { toast.error(errMsg(e)); }
   };
   const tog = (k, v) => setB({ ...b, [k]: b[k].includes(v) ? b[k].filter((x) => x !== v) : [...b[k], v] });
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-8" data-testid="offers-admin">
       <PageHead eyebrow="Studio" title="Offers" testid="offers-title" />

@@ -3,9 +3,12 @@ import ReactDOM from "react-dom/client";
 import "@/index.css";
 import "@/lg.css";
 import App from "@/App";
-import { lgDetect } from "@/lib/lg";
+import { lgBusyWhileInteracting, lgDetect, lgSilkAfterPaint } from "@/lib/lg";
+import silk from "@/lg/silk.svg";
 
 lgDetect();
+lgSilkAfterPaint(silk);
+lgBusyWhileInteracting();
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

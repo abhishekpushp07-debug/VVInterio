@@ -1,0 +1,19 @@
+{
+  "summary": "FIT1 retest of the iteration_44 fixes. All fixes are confirmed. Backend: test_fit1.py + test_eng0_proof.py 38/38 pass, and the new test_fit1_retest.py 17/17 pass. Role check on /families/{fid}/fit, /inspiration and /indesign: Owner, Consultant, Front desk and Designer get 200; Finance maker and Estimator get 403. A missing family gives 404 on both /fit and /inspiration. The no-flat family 4e2f976ca48a returns has_sizes false, mode all, the hint and 'Add the family's flat first'. In the meeting UI that family shows the Show all toggle, the staff hint and the message, with 0 skeletons. Matching: no Sofa '2-seater + 2 armchairs' or Storage 'floor-to-ceiling TV wall' / 'floating TV console + wall shelves' option gets a database picture on 5 flat types (34cc6ad467dd, 5b6e25fa8507, 1f9fa8e7eea2, b1e51c7c82e4, 93fc0288eab9). Empty ones have a sketch and kit.prompt. Pruning: right after the regression run there were 81 groups because of one young group (<10 min) made by the resize test. After waiting past 10 minutes and rebuilding 5b6e25fa8507, groups = 80 = the distinct group_ids in use. Consultant on /studio/fit and /studio/fit/34cc6ad467dd sees fit-error 'Only the owner or a designer can edit the design studio'. TV 'Made for your flat' order matches the tablet (minimal-13, minimal-14, minimal-6). WoA Approved pictures cards have room titles (e.g. 'Wardrobe idea', 'Living room idea') and none says 'Inspiration'. Drop: .docx gives 415, 41 MB gives 413. Paid AI: eng0 ai_calls = 224, total = 1222 (unchanged).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "fit_rooms.fill cache", "issue": "Not user-visible. About 41 groups still hold old 'm3' fills that include now-forbidden matches, e.g. fr-living-d-204x150-sofa-5. group_fill rebuilds them when they are next read, so every API, meeting and TV view is correct. Raw DB checks will show stale data until each group is next read."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_fit1_retest.py", "/app/backend/tests/test_fit1.py", "/app/backend/tests/test_eng0_proof.py", "/app/test_reports/pytest/fit1_retest.xml", "/app/test_reports/pytest/fit1_retest2.xml"],
+  "action_items": ["Optional: after a MATCH_V bump, re-run group_fill for all groups (e.g. in build_all at startup) so the stored fills are not stale."],
+  "critical_code_review_comments": ["prune() only deletes groups older than 10 minutes, so a group made by a resize or revert stays for up to 10 minutes. It is cleaned up on the next build after that (checked).", "drop() reads up to 40 MB + 1 byte per file into memory before it rejects the file. That is acceptable, but a Content-Length pre-check would avoid the buffering."],
+  "updated_files": ["/app/backend/tests/test_fit1_retest.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. Present sessions for 64591245f038 and the TEST family 4e2f976ca48a were resumed (they already existed) and left on the InDesign chapter as before. The demo family focus was reset to fit_mode 'fit'. The TV session was started and ended. Nothing was chosen. The 41 MB drop was rejected, so nothing was stored.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run: cd /app/backend && export $(grep REACT_APP_BACKEND_URL /app/frontend/.env) && python -m pytest tests/test_fit1.py tests/test_eng0_proof.py tests/test_fit1_retest.py -q. Use -n 0 for single-file runs with -k. The prune test allows <=81 groups because test_fit1's resize test makes a young group that is pruned only after 10 minutes. Baseline: ai_calls kind eng0 = 224, total = 1222. Present sessions: demo family 8b80df5ef8bf, no-flat family db213738c8f2."
+}

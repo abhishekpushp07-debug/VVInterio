@@ -32,7 +32,7 @@ export default function DesignPage() {
   const { open } = useViewer();
   useEffect(() => { setD(null); api.get(`/designs/${code}`).then((r) => setD(r.data)).catch((e) => setErr(errMsg(e))); }, [code]);
   if (err) return <div className="glass rounded-3xl p-8" data-testid="design-error">{err}</div>;
-  if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!d) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const rooms = d.room_pictures.filter((r) => r.pictures.length);
   const all = rooms.flatMap((r) => r.pictures.map((p) => ({ p, r })));
   const view = (p) => open(all.map(({ p: x, r }) => ({ ...picViewItem(x, t), caption: `${d.label} · ${d.name} · ${r.label}` })), Math.max(0, all.findIndex((x) => x.p.id === p.id)));

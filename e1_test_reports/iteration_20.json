@@ -1,0 +1,30 @@
+{
+  "phase": "pres3",
+  "passed": 14,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [],
+  "notes": [
+    "The browser checks have to run against the preview URL. On localhost:3000, /api/auth/login does not succeed.",
+    "Small Bedroom (BED01) bed slot: 22 options fit and 73 are hidden as too big. The 'dozens' target applies to Sofa (35 fit, 28 hidden), TV and Wardrobe, and those pass the >=24 check. P-101 has no Dining slot (the living room slots are sofa, coffee, tv and ceiling), so Dining was not checked.",
+    "Improvement: in the option sheet at 1280px, the filter row is clipped on the right (the 'Any colour' select is cut off) and the option card images were still blank when the screenshot was taken.",
+    "Every mutation ran on tscheck-pres3-* families on unit P-101 (fa5413d7c1a2). The P-101 demo family 64591245f038 is untouched (version still 137). Each test family was deleted with the new Delete family, except tscheck-pres3-pdf b2b863a880db: it has a confirmed Selection, so deleting it was correctly refused (400) and it stays as residue."
+  ],
+  "checks": [
+    {"criterion": "JRN-565/566 + JRN-567 + JRN-568/569 + JRN-570 + JRN-572 (API)", "name": "backend/e1_tests/test_tscheck_pres3.py", "lane": "backend", "status": "passed", "evidence": "6 passed: GET /customise/options sofa/tv/wardrobe >=24, BED01 hides king/queen beds (hidden>0) and none are offered; PATCH /selection item_off changes the price total and toggling back restores it; lib_add and custom_add/custom_edit return 200; GET /review has >=40 items with Furniture/Storage/Finishing touches/Custom items; GET /customise/gaps all <30; consultant delete 403, owner delete 200 then GET 404, restore 200; confirmed family delete 400"},
+    {"criterion": "JRN-565/566 more choice that fits", "name": "pres3-options-fit-filters", "lane": "browser", "status": "passed", "evidence": "Bedroom bed sheet: Matches this design 5 + More from our library; '22 options fit Bedroom · 73 hidden — too big'; search 'platform' gives 3; material filter gives 1; Sofa: 35 fit"},
+    {"criterion": "JRN-567 on/off toggle", "name": "pres3-toggle-off-review", "lane": "browser", "status": "passed", "evidence": "1 tap on off-LIV01:coffee sets data-off=true, shows 'Not taking' and the line goes to opacity-50; Review shows '1 not taking'; toggling back removes it"},
+    {"criterion": "JRN-568 + Add from library", "name": "pres3-add-from-library-kitchen", "lane": "browser", "status": "passed", "evidence": "Kitchen: + Add, chip 'Appliance Niches & Towers', Add (3 taps) puts extra appliance:appliance-1 in the room; search 'fridge' gives '1 fit Kitchen · 2 too big'"},
+    {"criterion": "JRN-569 custom item", "name": "pres3-custom-item-jhula", "lane": "browser", "status": "passed", "evidence": "'Swing jhula' search is empty, then Add as custom item; name, remarks and photo upload give a 'Custom item' row; editing remarks updates the row and Remove deletes it"},
+    {"criterion": "JRN-570 Review depth", "name": "pres3-review-everything-grouped", "lane": "browser", "status": "passed", "evidence": "Review 'Everything in your flat': 55 items over 8 rooms; LIV01 has Furniture, Storage, Finishing touches and Custom items groups"},
+    {"criterion": "JRN-571 carry to new PDF", "name": "pres3-pdf-carries-changes", "lane": "browser", "status": "passed", "evidence": "Confirm gives SEL-2026-01893-v1 PDF 200 starting %PDF; pdftotext shows 'tscheck Swing jhula', 'tscheck remarks teak', 'Not taking: Green Verde Alpi Marble Round Table', matching Review"},
+    {"criterion": "JRN-572 gap list + Delete family", "name": "pres3-gaps-delete-family-undo-restore", "lane": "browser", "status": "passed", "evidence": "Catalogue gaps sheet lists more than 5 gap rows; Delete family goes to /families, toast Undo restores it (GET 200); delete again, then Recently deleted row and Restore removes the row (GET 200). Confirmed-selection block: POST /families/b2b863a880db/delete returns 400 'has a confirmed Selection'"},
+    {"criterion": "Regression FIT1 fits-my-rooms", "name": "fit1-meeting-fit-toggles", "lane": "browser", "status": "passed", "evidence": "re-run passed, broken=[]"},
+    {"criterion": "Regression PRES1 start meeting", "name": "pres1-start-meeting-guest-known-welcome-film", "lane": "browser", "status": "passed", "evidence": "re-run passed"},
+    {"criterion": "Regression PRES1 your flat plans/films", "name": "pres1-your-flat-plans-films-levels", "lane": "browser", "status": "passed", "evidence": "re-run passed"},
+    {"criterion": "Regression PRES2 mood boards colours", "name": "pres2-moodboards-visible-three-meetings", "lane": "browser", "status": "passed", "evidence": "re-run passed; console only had 401 preflight; no validateDOMNesting warnings"},
+    {"criterion": "Regression public /designs/minimal-06", "name": "hot1-regression-green-meadows-public-design", "lane": "browser", "status": "passed", "evidence": "re-run passed; C-1102 Rao family read-only"},
+    {"criterion": "Regression no button-in-button warnings in Present", "name": "pres3-toggle-off-review (console)", "lane": "browser", "status": "passed", "evidence": "No validateDOMNesting console errors in any PRES3 Present check run (only 401 resource errors before login)"}
+  ]
+}

@@ -642,3 +642,108 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - REQ-770: indesign_view hides unprepared designs (meeting + TV + PDF context); staff get `preparing_note` "N designs are being prepared for this flat type"; reasons on flat-type readiness.
 - Status: PATCH status saved correctly in preview (not reproducible as a save bug); only writer of "In meeting" is meeting start. Now "New" ends the open meeting(s); End meeting already in the Present header keeps status.
 - Proofs in /app/test_reports/hot1/ (prove.json, hot1_check.py, hot1_double_boot.py, jrn524_indesign.jpg).
+
+## ENG0 — Fit & Render engine proof on the Owner's 3BHK plan (Dec 14 2026) — ACCEPTED by root
+- Owner's plan stored as preview demo project "VV Proof — Owner plan Dec 14" / OWNER-3BHK (one flat). Geometry and openings are in backend/eng0_owner_plan.py and mirrored to db.eng0_plan.
+- eng0_fit.py: a pure-geometry engine (no AI). It covers 13 room/category cells × 10 options = 130 slots and has 0 walkway breaks. It draws the top-view sketch, a grey-box view from the doorway (labelled grey-box mode) and a wall-by-wall layout text.
+- Kitchen fix found in manual review: parallel runs had ignored each other and wall combos were not limited. Kitchen shapes must now meet minimum useful counter lengths. 5 kitchen pictures made against the old options were archived.
+- Picture DB fill used the local model only: 38/130 slots (29%). A manual check of 30 found about 2/3 correct.
+- AI: 100-image cap and ₹1,500 cap. Used 100 images and ₹764 in total. Best method: gpt-image-2 with the labelled grey-box and wall-by-wall text, 38% judged pass. Flux depth passed 0%. 22 passing AI pictures. The judge is claude-opus-5-5 (fable not available).
+- The eng0_proof switch is OFF (run returns 423). Proof pictures are only in eng0_* collections, never in meeting/TV/public. The Owner page is at /studio/eng0.
+- Evidence: /app/test_reports/eng0/. Tests: backend/tests/test_eng0_proof.py (18 pass), iteration_43.
+- Next: pick the fill strategy for the remaining 75 empty slots (≈₹1,700 per flat type at the current pass rate), better DB tag accuracy, then the fit track proper.
+
+## FIT1 — "Fits my rooms" (Dec 15 2026) — ACCEPTED by root (independent tester 9/9)
+- Menu: Design → "Fitted options" (Owner + Designer) and "Fit proof (ENG0)" (Owner only). Plan reading notes: memory/product/eng0/plan_corrections.md.
+- FIT1-A: cards from local models only, in db.fit_cards (fit_cards.py): 1,851 approved pictures + 91 VV originals, with top-2 tags, a level check and the picture's shape. Matching (fit.match) is strict:
+  - room, category, furniture type and a single curated level must all agree, with a clear margin;
+  - landscape pictures only; kitchens need the curated shape and the model to agree; ceilings come only from ceiling pictures;
+  - storage beds, 2-seater + 2 armchairs and specific TV-wall subtypes are never matched (empty beats wrong).
+  - Hand-check: 92% correct on 50 random fills (match_check_50_s177). Only 16 distinct pictures fill 292 of 2,030 options, so coverage is low.
+- Rooms like yours: db.fit_rooms groups. A room joins the closest group within ±4″ on each side (L/W may swap). Options are drawn 4″ smaller, so every member fits. Plan rooms (OWNER-3BHK) keep real doors in their own groups. Unused groups are pruned after 10 minutes.
+- FIT1-B (fit.py): every flat type is fitted (141/141, 80 groups, 0 walkway / door-swing breaks). Options rebuild in the background when a flat type is created, gets a new revision or a room changes (save_rev hook), about 2 s. Boot runs build_all.
+  - The 72 designs are ranked per flat type by bed size, sofa, kitchen shape and wardrobe fit. The top 3 per level are "Made for your flat".
+  - Designer page /studio/fit/:lid has sketches, specs, sources, render kit (Copy prompt + Drop; the judge waits, no paid AI) and Rebuild.
+- FIT1-C: the InDesign mode toggle (Fits my rooms default / World of Aesthetics / Show all), FitViews.jsx and the TV mirror (Stage.jsx TvFit).
+  - With no sizes or no flat, the meeting opens on Show all with a staff hint. The choose → Customise → Review → PDF flow is unchanged.
+- Safety: 0 paid AI calls (eng0 224, total 1,222). Frozen PDFs, chosen designs and active looks are unchanged. Demo family "FIT1 Proof — Owner plan family" (64591245f038) is on P-101.
+- Tests: iteration_44 / 45; tests/test_fit1.py, test_fit1_retest.py. Evidence: /app/test_reports/fit1/.
+- Backlog:
+  - More true database pictures, or Owner ChatGPT drops on empty slots, to raise coverage.
+  - Paid judge for dropped pictures when allowed.
+  - World of Aesthetics: filter Interior Library to room scenes.
+  - Present header height on phones.
+
+## PRES1 — Start meeting · Welcome · Your flat (Dec 15 2026) — built, awaiting root tester
+- backend/meetings.py:
+  - Start meeting: /meetings/find, a projects → towers → flats cascade and /meetings/start. Guest families are named "Guest meeting" (guest flag, place Home/Office). Start always lands on Welcome. /present/{sid}/link-flat keeps every choice.
+  - Film links (db.film_links): one film links to projects, towers, flat types or single flats at a level (Minimal / Modern / Luxe / General). "Plays for N flats" counts real flats (test_only left out). films_for_unit picks the most specific link per level.
+  - Plans (db.plan_files → private assets; a PDF is rendered to PNG and the original kept): scopes are flat type (Owner / Designer only), flat, and family+flat. Precedence is family > flat > flat type. A mirrored unit shows the flat type's plan mirrored as "Mirror of <type>". Anything else is rejected with "Upload a JPG, PNG, WebP or PDF up to 25 MB".
+  - /families/{fid}/your-flat; PATCH /families/{fid}/flats/{unit} (BHK / carpet overrides for this family only).
+- families.py: FamilyPatch gained name / mobile / place; RoomIn gained L / W (family-level room sizes). family() merges the family's overrides. The TV gets your_flat (films + plans via the allow-list) and play state, with no phone, notes, budget or prices.
+- Frontend:
+  - components/meeting: StartMeeting, FlatFinder, Cinema (framed player), PlanManager (on the flat type page).
+  - p5/YourFlat.jsx: films tabs, Plans, live edits with "Not saved — tap to retry" (pending edits kept in localStorage), link flat, family plan override with remove.
+  - Present: Welcome is full-width cinematic; the phone header collapses on scroll. Stage shows the TV Welcome and Your flat.
+- Demo data:
+  - 5 YouTube films; the Assetz Marq film is the welcome film.
+  - 6 links: Minimal + Modern on OWNER-3BHK and Green Meadows 3C, Luxe on the VV Proof project, Modern on C-1102.
+  - The Owner's plan is the OWNER-3BHK 2D plan. Mirrored demo unit P-102 has "Rao PRES1 demo family".
+- Tests: iteration_46; backend/tests/test_pres1.py (23 pass). Evidence: /app/test_reports/pres1/.
+- Backlog:
+  - Guest-family clean-up / merge.
+  - Glass dropdowns instead of native selects.
+  - Flat-level (all families) plan upload UI.
+  - Choosing between several families on one flat.
+  - Mirror the plan's labels correctly.
+
+## PRES2 — InDesign with Poster Studio · Mood boards = colours per room (Dec 15 2026) — built, awaiting root tester
+- Backend `pres2.py`: /families/{fid}/posters (80 finished boards, linked designs, hearts), /inspiration (room scenes only, room + level filters, level=all), /colours. Selection ops: palette_pick, palette_edit, insp_heart.
+- Frontend: InDesign 4th mode "Mood posters" (PostersView + full-screen viewer, "See the look for my flat"); WoA room/level chips and hearts; new p7/ColoursChapter replaces MoodboardsChapter; colours shown in Review; TV mirrors everything.
+- New Selection PDFs (selpdf_v2) print a colours line for each room. The 38 frozen PDFs are hash-identical. Zero paid AI.
+- Evidence and report: /app/test_reports/pres2/REPORT.md. Tests: backend/tests/test_pres2.py.
+- Next: Owner tester review of PRES2. Deferred: tag design boards with rooms, decide on green palettes in board content.
+
+## PRES3 — Customise with every library · on/off · + Add · Review depth (Dec 15 2026) — built, awaiting root tester
+- PRES2 accepted (tester 11/11). This round also fixed the nested-button warning in Mood boards, added an Owner-only soft "Delete family" (undo / Recently deleted / restore; blocked when a Selection is confirmed), and cleaned up the tscheck residue.
+- Backend `pres3.py`: /customise/options (every source, FIT1 fit, filters), /catalogue (+ Add), /custom-photo (Object Storage), /customise/gaps. Selection ops: item_off, lib_add, custom_add, custom_edit, custom_remove. Finishing touches per room. selection.alternatives now delegates to pres3. The engine skips off items and prices touches. The snapshot groups items. selpdf_8c.grouped() handles new PDFs.
+- Frontend: p6/Pres3.jsx (OffToggle, Options, AddSheet, CustomRow, TouchRow, GapList), Customise, Review "Everything in your flat" (p7/ReviewItems.jsx), TV customise.
+- Evidence: /app/test_reports/pres3/REPORT.md. Tests: tests/test_pres3.py and test_pres3_iter48.py.
+- Gaps: no decor or fridge items in the libraries; lighting is only 5 references. Unused custom photos are not cleaned up yet.
+
+## PRES4 — Prices out of the meeting · price-free PDF with 2D cover · private Pricing (Dec 15 2026) — ACCEPTED (retest 8/8)
+- PRES3 accepted (8/8).
+- Backend `pres4.py`: Owner setting /settings/meeting-prices (default OFF), can_show (Owner or Sales Manager, only when ON), session_out, effective_show for the TV, and /families/{fid}/pricing with the copy message.
+- Meeting payloads carry no prices: sessions, family?meeting, indesign, compare, review (lines only), TV state. /price and /price/narrative are limited to Owner, Consultant and Estimator.
+- PDF v2: no price section; the cover shows the 2D plan (family plan, else flat type plan, mirrored when the flat is mirrored). Frozen PDFs are untouched.
+- Sales Manager = Consultant + sales_manager flag (People: role choice + Make Sales Manager). Test account sales.manager@vvinterio.test.
+- Frontend: p5/Pricing.jsx (route /families/:id/pricing, button on the family profile), Studio "Allow prices in meetings" toggle, Present toggle only when allowed.
+- Evidence: /app/test_reports/pres4/REPORT.md. Tests: tests/test_pres4.py and test_pres4_iter49.py.
+
+
+## MAS1 — Flat-type master library + Add/Edit/Delete at every entry point (Dec 15 2026) — ACCEPTED (tester 9/9)
+- Library at /masters/flat-types: project-independent; site_id = "first used in"; live usage (N flats · M projects); search by code/name/BHK/area/any project; library-level create; Duplicate as new type
+- Add flats to any tower from the library (ranges, mirror flags) — OWNER-3BHK reused in "MAS1 Proof — Second project" (B-501..504); looks / fit / films / plan carry through
+- Edit of a used type warns "This changes N flats in M projects" → new plan revision (flats keep their revision)
+- Delete = archive (backend/mas1.py /api/trash/*), Undo toast, /recently-deleted with Restore; refused while in use (says where); restore checks parents / codes; tower rebuild never hard-deletes
+- Add-only (no migration); evidence + report in /app/test_reports/mas1/ (REPORT.md); tester iteration_50 → fixes → iteration_51 verified
+- Backlog: tower card floors summary after library adds; library content gaps (from PRES3)
+
+## LG-B — Liquid Lucidity rollout, area by area (Dec 15 2026) — ACCEPTED (root review)
+- Kit classes swapped in for hand-made surfaces in about 80 files (styling only); blur/tint removed from every photo surface; TV pre-pairing screen is a glass panel on champagne silk
+- Per-area silk tints via <html data-area> (useArea + nav/area.js); silk loads after first paint (FCP +0 ms vs no-silk on a production build; eager silk was +51 ms)
+- MAS1 follow-up: tower card shows the real floor range (masters.floor_range)
+- Report: /app/test_reports/lg/LG_B_REPORT.md · next: LG-C (contrast, speed, devices, full regression)
+
+## LG-C quality pass + deploy readiness (Dec 15 2026): ACCEPTED (tester 10/10)
+- Mint removed (sidebar, paper tokens, societies tint now at hue 191–199). Contrast failures 858 → 0 (AA). Tabs 47–60 fps at 4× CPU (light sweep pauses during interaction). TV scaled 175% at 1280 px and wider. 0 broken layouts in the 144-load matrix (360–1440 px; Chromium, WebKit, Firefox). FCP at most +16.5 ms over the pre-LG build.
+- Deploy: requirements litellm fix (clean fresh install); boot bundle lock so 2 replicas booting on an empty DB make no duplicates; FIT1 prune now add-only. Ships / doesn't-ship list is in /app/test_reports/lg/LG_C_DEPLOY_REPORT.md
+
+## Production content (Dec 15 2026): ACCEPTED
+- New add-only pack production_pack.json.gz (prod_pack.py): FIT1 picture cards (1,873) + OWNER-3BHK in the library with its plan and 22 VV pictures. No staff-made studio items qualified (all test).
+- Welcome with no film shows the studio's photos + 3 steps; fetchPriority fix; tscheck residue archived (restorable)
+- Fixed two more double-boot races (lock loser now waits; Owner account upsert; packs ignore duplicate ids). Empty-DB proof: 0 missing, 0 duplicates, health 2 s. Report: /app/test_reports/lg/PROD_CONTENT_REPORT.md
+
+## Upgrade proof, live 8f89de7 → today (Dec 15 2026): PASS (/app/test_reports/lg/UPGRADE_PROOF.md)
+## MB23: board picture supply + 300 posters (next)
+- Read REQ-873..885, Q-784..790, JRN-592..597. Checked so far: ambientCG and Poly Haven APIs reachable (200); onnxruntime 1.32 present; rembg not yet installed; 141 boards and 325 poster renders today.

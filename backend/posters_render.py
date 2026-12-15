@@ -34,10 +34,19 @@ def mem_ok(need=900_000_000):
 def crop_to(data, slot, fx, fy, tol=1.0):
     """Largest box of the slot's aspect around the focal point, then an exact resize to slot × DPR. Refuses to upscale (design posters: ≤ 25 %, tol 0.8)."""
     import pictures_quality as Q
-    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
-    W, H = im.size
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
     tw, th = slot["w"] * P.DPR, slot["h"] * P.DPR
     a = tw / th
+    if im.mode in ("RGBA", "LA", "P") and im.convert("RGBA").getextrema()[3][0] < 255:  # MB23 cut-out: whole product on warm paper, never cropped or on black
+        im = im.convert("RGBA")
+        cw, ch = (max(im.width, round(im.height * a)), max(im.height, round(im.width / a)))
+        cw, ch = round(cw * 1.12), round(ch * 1.12)
+        bg = Image.new("RGBA", (cw, ch), (246, 242, 234, 255))
+        bg.alpha_composite(im, ((cw - im.width) // 2, (ch - im.height) // 2))
+        im = bg
+        fx = fy = 0.5
+    im = im.convert("RGB")
+    W, H = im.size
     cw = min(W, H * a)
     ch = cw / a
     if cw < tw * tol - 0.5 or ch < th * tol - 0.5:
@@ -73,7 +82,7 @@ async def render_one(browser, j, tmp):
     from storage import put_object
     from starlette.concurrency import run_in_threadpool
     t0 = time.time()
-    b = await db.boards.find_one({"code": j["board_code"], "type": {"$in": ["editorial", "design"]}}, {"_id": 0})
+    b = await db.boards.find_one({"code": j["board_code"], "type": {"$in": ["editorial", "design", "library"]}}, {"_id": 0})
     p = P.poster_of(b)
     p["template"] = j["template"]
     _, got, missing = await P.assign(b, p)
@@ -83,7 +92,7 @@ async def render_one(browser, j, tmp):
     for k, g in got.items():
         data = await run_in_threadpool(fetch_original, g["asset_id"])
         path = os.path.join(tmp, f"{k}.jpg")
-        open(path, "wb").write(await run_in_threadpool(crop_to, data, g["slot"], g["fx"], g["fy"], 0.8 if b.get("type") == "design" or k == "hero" else 1.0))
+        open(path, "wb").write(await run_in_threadpool(crop_to, data, g["slot"], g["fx"], g["fy"], 0.8 if b.get("type") in ("design", "library") or k == "hero" else 1.0))
         assets[k] = {"src": f"file://{path}", "fx": None, "caption": g["caption"]}
     t1 = time.time()
     data = {**P.board_data(b, p), "credit_line": P.credit_line(got, p["template"])}

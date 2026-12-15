@@ -206,6 +206,8 @@ async def layout(key: str, rev: Optional[int] = None):
 
 async def save_rev(r, **extra):
     await db.layout_revs.update_one({"id": r["id"]}, {"$set": {"rooms": r["rooms"], "walls": r["walls"], "measurements": r["measurements"], **extra, "updated_at": now_iso()}})
+    import fit
+    fit.build_soon(r["layout_id"])  # FIT1 REQ-803: a room size changed → fitted options rebuild in the background (skipped when the rooms are unchanged)
 
 
 class RoomIn(BaseModel):

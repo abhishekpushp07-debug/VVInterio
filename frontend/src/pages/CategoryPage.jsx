@@ -21,7 +21,7 @@ function Matrix({ c, meta }) {
   };
   const tone = { visible: "bg-forest text-paper", hidden: "bg-paper-2 text-ink/40", empty: "bg-brass-tint text-brass" };
   return (
-    <div className="overflow-x-auto rounded-2xl border border-sand bg-white/60" data-testid="placement-matrix">
+    <div className="overflow-x-auto rounded-2xl glass" data-testid="placement-matrix">
       <table className="w-full min-w-[760px] text-xs">
         <thead><tr><th className="p-2 text-left">Theme</th>{meta.rooms.map((r) => <th key={r} className="p-2">{r}</th>)}</tr></thead>
         <tbody>{meta.themes.map((t) => (
@@ -47,7 +47,7 @@ function Fields({ c, onSaved, canEdit }) {
     <section className="space-y-4" data-testid="fields-editor">
       <div className="flex items-center gap-3"><h2 className="display text-3xl">Design form fields</h2><Chip tone="soft">version {c.fields_version}</Chip></div>
       <div className="space-y-2">{c.fields.map((x) => (
-        <div key={x.id} className="flex flex-wrap items-center gap-2 rounded-2xl border border-sand bg-white/60 px-4 py-3" data-testid={`field-row-${x.key}`}>
+        <div key={x.id} className="flex flex-wrap items-center gap-2 rounded-2xl glass px-4 py-3" data-testid={`field-row-${x.key}`}>
           <span className="font-semibold text-forest">{x.label}</span><Chip tone="soft">{x.type}{x.unit ? ` · ${x.unit}` : ""}{x.min != null ? ` · min ${x.min}` : ""}{x.max != null ? ` · max ${x.max}` : ""}</Chip>
           {x.condition_field && <Chip tone="line">when {c.fields.find((y) => y.id === x.condition_field)?.label} = {x.condition_value}</Chip>}
           {x.internal && <Chip tone="danger">Internal</Chip>}{x.required_quote && <Chip tone="brass">Required before firm quote</Chip>}
@@ -96,7 +96,7 @@ export default function CategoryPage() {
   useEffect(() => { load(); api.get("/studio/meta").then((r) => setMeta(r.data)); api.get("/studio/categories").then((r) => setCats(r.data.categories)); }, [load]);
   useEffect(() => { if (sp.get("add") === "1") { setDlg("add"); setSp({}, { replace: true }); } }, [sp, setSp]);
   if (error) return <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">{error}</div>;
-  if (!c || !meta) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
+  if (!c || !meta) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const p0 = c.placements[0];
   const ctx = `Theme: ${p0 ? cap(p0.theme) : "—"} · Room: ${p0?.rooms_include?.[0] || "—"}`;
   const act = async (fn, msg) => { try { await fn(); toast.success(msg); } catch (e) { toast.error(errMsg(e)); } };

@@ -19,7 +19,8 @@ from selection import chosen_rev, context, retained_match, uid
 
 router = APIRouter(prefix="/api", tags=["Price bands & AI price analysis (cycle 7)"])
 estimator = roles_only(["Owner", "Estimator"], "Only the owner or an estimator can manage price bands")
-pricing = roles_only(["Owner", "Consultant", "Front desk", "Designer", "Estimator"], "Only studio staff on the family can see its price analysis")
+from pres4 import sales  # noqa: E402  PRES4: Owner / Sales Manager / Consultant only
+pricing = roles_only(["Owner", "Consultant", "Estimator"], "Only sales staff can see prices")  # PRES4 REQ-855 (Estimator keeps the Price bands tool)
 MODEL = ("anthropic", "claude-sonnet-5-5")
 LEVELS = ("minimal", "modern", "royal")
 LABEL = {"minimal": "Minimal", "modern": "Modern", "royal": "Luxe"}
@@ -234,7 +235,11 @@ async def engine(c):
     bd = await bands_doc()
     keys = {(s.get("included") or {}).get("item_key") for r in rev["rooms"] for s in r["slots"]} | {x["item_key"] for x in sel["swaps"].values()}
     keys |= {e["item_key"] for ex in sel["extras"].values() for e in ex}
-    items = {i["key"]: i async for i in db.items.find({"key": {"$in": [k for k in keys if k]}}, {"_id": 0, "key": 1, "title": 1, "family": 1, "family_name": 1})}
+    import pres3
+    off = sel.get("off") or {}  # PRES3 REQ-838: items switched off are left out of the totals
+    touches = await pres3.all_touches(c, rev)
+    keys |= {t["item_key"] for ts in touches.values() for t in ts}
+    items = await pres3.lib_items(keys, {"_id": 0, "key": 1, "title": 1, "family": 1, "family_name": 1})
     ib = {x["item_key"]: x async for x in db.item_bands.find({"item_key": {"$in": list(items)}}, {"_id": 0})}
 
     def band_of(key):
@@ -252,7 +257,7 @@ async def engine(c):
         f = size_factor(room, defaults)
         for s in r["slots"]:
             inc = (s.get("included") or {}).get("item_key")
-            if not inc or s.get("empty_extra") or inc not in items:
+            if not inc or s.get("empty_extra") or inc not in items or f"{r['room_id']}:{s['id']}" in off:
                 continue
             qty = Decimal(s.get("count") or 1)
             fac = f if (set(s.get("families", [])) & SCALED) else Decimal("1.00")
@@ -267,14 +272,19 @@ async def engine(c):
                           "style_item": items[inc]["title"], "qty": int(qty), "factor": str(fac), "kind": "retained" if retained else "swap" if cur != inc else "style",
                           "band": b1, "band_meta": m1, "base": base_amt, "amount": amt, "change": add(amt, base_amt, -1)})
             base_total, total = add(base_total, base_amt), add(total, amt)
-        for e in sel["extras"].get(r["room_id"], []):
-            if e["item_key"] not in items:
+        adds = [(e["item_key"], "Extra", "extra") for e in sel["extras"].get(r["room_id"], []) if e["id"] not in off]
+        adds += [(t["item_key"], f"Finishing touch · {t['item']['family_name']}", "touch") for t in touches.get(r["room_id"], []) if t["key"] not in off]
+        for key, slot, kind in adds:
+            if key not in items:
                 continue
-            b1, m1 = band_of(e["item_key"])
+            b1, m1 = band_of(key)
             amt = money(b1, Decimal(1), Decimal("1.00"))
-            lines.append({"room_id": r["room_id"], "room": room["name"], "slot": "Extra", "category": items[e["item_key"]]["family_name"], "item": items[e["item_key"]]["title"],
-                          "style_item": None, "qty": 1, "factor": "1.00", "kind": "extra", "band": b1, "band_meta": m1, "base": dict(ZERO), "amount": amt, "change": amt})
+            lines.append({"room_id": r["room_id"], "room": room["name"], "slot": slot, "category": items[key]["family_name"], "item": items[key]["title"],
+                          "style_item": None, "qty": 1, "factor": "1.00", "kind": kind, "band": b1, "band_meta": m1, "base": amt if kind == "touch" else dict(ZERO),
+                          "amount": amt, "change": dict(ZERO) if kind == "touch" else amt})
             total = add(total, amt)
+            if kind == "touch":  # finishing touches are part of the design's proposal, not a change
+                base_total = add(base_total, amt)
     rb = await db.rate_books.find_one({"version": await rb_version()}, {"_id": 0, "data.round_to_paise": 1})
     step = Decimal((rb or {}).get("data", {}).get("round_to_paise", 100000))
     rnd = lambda v: {k: int((Decimal(v[k]) / step).quantize(Decimal("1"), rounding=ROUND_HALF_UP) * step) for k in ("low", "high")}  # noqa: E731
@@ -357,7 +367,7 @@ async def validate(text, e, amounts):
 
 
 @router.post("/families/{fid}/price/narrative", summary="Short AI narrative of cost drivers and savings ideas from engine numbers only; validated; 20 s timeout → engine-only summary. Header X-VV-Force-AI-Failure: 1 = test hook")
-async def narrative(fid: str, unit_id: Optional[str] = None, user=Depends(front), x_vv_force_ai_failure: Optional[str] = Header(default=None)):
+async def narrative(fid: str, unit_id: Optional[str] = None, user=Depends(sales), x_vv_force_ai_failure: Optional[str] = Header(default=None)):
     c = await context(fid, unit_id)
     e = await engine(c)
     if not e:

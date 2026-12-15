@@ -1,0 +1,1064 @@
+{
+ "flats": {
+  "P-101 Owner 3BHK": {
+   "slots": 25,
+   "median_key_slots": 62.0,
+   "rows": [
+    {
+     "room": "Living and Dining",
+     "slot": "Sofa set",
+     "slot_id": "sofa",
+     "matches": 6,
+     "more": 29,
+     "hidden": 28,
+     "tbc": 8,
+     "sources": [
+      "Free starter library",
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Living and Dining",
+     "slot": "Coffee table",
+     "slot_id": "coffee",
+     "matches": 14,
+     "more": 44,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Living and Dining",
+     "slot": "TV & media wall",
+     "slot_id": "tv",
+     "matches": 6,
+     "more": 42,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Living and Dining",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Kitchen",
+     "slot": "Kitchen run",
+     "slot_id": "kitchen",
+     "matches": 5,
+     "more": 8,
+     "hidden": 5,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Kitchen",
+     "slot": "Tall pantry",
+     "slot_id": "pantry",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom",
+     "slot": "Bed (Queen)",
+     "slot_id": "bed",
+     "matches": 5,
+     "more": 17,
+     "hidden": 73,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Bedroom",
+     "slot": "Bedside tables",
+     "slot_id": "side-tables",
+     "matches": 6,
+     "more": 36,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom",
+     "slot": "Wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Bedroom1",
+     "slot": "Bed (Queen)",
+     "slot_id": "bed",
+     "matches": 10,
+     "more": 50,
+     "hidden": 35,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Bedroom1",
+     "slot": "Bedside tables",
+     "slot_id": "side-tables",
+     "matches": 6,
+     "more": 36,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom1",
+     "slot": "Wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom1",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Master Bedroom",
+     "slot": "Bed (King)",
+     "slot_id": "bed",
+     "matches": 16,
+     "more": 79,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Master Bedroom",
+     "slot": "Bedside tables",
+     "slot_id": "side-tables",
+     "matches": 6,
+     "more": 36,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master Bedroom",
+     "slot": "Full-wall wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master Bedroom",
+     "slot": "Dresser",
+     "slot_id": "dresser",
+     "matches": 6,
+     "more": 24,
+     "hidden": 0,
+     "tbc": 30,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master Bedroom",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Master Bedroom",
+     "slot": "Headboard panel",
+     "slot_id": "headboard",
+     "matches": 13,
+     "more": 67,
+     "hidden": 0,
+     "tbc": 80,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Balcony 1",
+     "slot": "Balcony seating & deck",
+     "slot_id": "balcony",
+     "matches": 42,
+     "more": 154,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Com Toilet",
+     "slot": "Vanity",
+     "slot_id": "vanity",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Com Toilet",
+     "slot": "Mirror cabinet",
+     "slot_id": "mirror",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Toilet",
+     "slot": "Vanity",
+     "slot_id": "vanity",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Toilet",
+     "slot": "Mirror cabinet",
+     "slot_id": "mirror",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    }
+   ]
+  },
+  "C-1102 3 BHK Type C": {
+   "slots": 31,
+   "median_key_slots": 64,
+   "rows": [
+    {
+     "room": "Master bedroom",
+     "slot": "Bed (King)",
+     "slot_id": "bed",
+     "matches": 16,
+     "more": 79,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Bedside tables",
+     "slot_id": "side-tables",
+     "matches": 6,
+     "more": 36,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Full-wall wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Dresser",
+     "slot_id": "dresser",
+     "matches": 6,
+     "more": 24,
+     "hidden": 0,
+     "tbc": 30,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Headboard panel",
+     "slot_id": "headboard",
+     "matches": 13,
+     "more": 67,
+     "hidden": 0,
+     "tbc": 80,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "Bed (Queen)",
+     "slot_id": "bed",
+     "matches": 16,
+     "more": 79,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "Bedside tables",
+     "slot_id": "side-tables",
+     "matches": 6,
+     "more": 36,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "Wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Kids bedroom",
+     "slot": "Bed (Single)",
+     "slot_id": "bed",
+     "matches": 16,
+     "more": 79,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Kids bedroom",
+     "slot": "Wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Kids bedroom",
+     "slot": "Study desk",
+     "slot_id": "desk",
+     "matches": 6,
+     "more": 18,
+     "hidden": 0,
+     "tbc": 24,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Living",
+     "slot": "Sofa set",
+     "slot_id": "sofa",
+     "matches": 10,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 8,
+     "sources": [
+      "Free starter library",
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Living",
+     "slot": "Coffee table",
+     "slot_id": "coffee",
+     "matches": 14,
+     "more": 44,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Living",
+     "slot": "TV & media wall",
+     "slot_id": "tv",
+     "matches": 6,
+     "more": 42,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Living",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Dining",
+     "slot": "Dining set",
+     "slot_id": "dining",
+     "matches": 10,
+     "more": 44,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Dining",
+     "slot": "Crockery unit",
+     "slot_id": "crockery",
+     "matches": 16,
+     "more": 50,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Dining",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Kitchen",
+     "slot": "Kitchen run",
+     "slot_id": "kitchen",
+     "matches": 6,
+     "more": 12,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Kitchen",
+     "slot": "Tall pantry",
+     "slot_id": "pantry",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Utility",
+     "slot": "Utility cabinet",
+     "slot_id": "utility",
+     "matches": 4,
+     "more": 6,
+     "hidden": 2,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master washroom",
+     "slot": "Vanity",
+     "slot_id": "vanity",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master washroom",
+     "slot": "Mirror cabinet",
+     "slot_id": "mirror",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Common washroom",
+     "slot": "Vanity",
+     "slot_id": "vanity",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Common washroom",
+     "slot": "Mirror cabinet",
+     "slot_id": "mirror",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Puja",
+     "slot": "Mandir",
+     "slot_id": "mandir",
+     "matches": 4,
+     "more": 32,
+     "hidden": 14,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Balcony",
+     "slot": "Balcony seating & deck",
+     "slot_id": "balcony",
+     "matches": 42,
+     "more": 154,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Foyer",
+     "slot": "Shoe cabinet",
+     "slot_id": "shoe",
+     "matches": 7,
+     "more": 42,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Foyer",
+     "slot": "Accent bench",
+     "slot_id": "bench",
+     "matches": 6,
+     "more": 34,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    }
+   ]
+  },
+  "A-1001 2 BHK Type B": {
+   "slots": 26,
+   "median_key_slots": 64.0,
+   "rows": [
+    {
+     "room": "Master bedroom",
+     "slot": "Bed (King)",
+     "slot_id": "bed",
+     "matches": 16,
+     "more": 79,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Bedside tables",
+     "slot_id": "side-tables",
+     "matches": 6,
+     "more": 36,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Full-wall wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Dresser",
+     "slot_id": "dresser",
+     "matches": 6,
+     "more": 24,
+     "hidden": 0,
+     "tbc": 30,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Master bedroom",
+     "slot": "Headboard panel",
+     "slot_id": "headboard",
+     "matches": 13,
+     "more": 67,
+     "hidden": 0,
+     "tbc": 80,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "Bed (Queen)",
+     "slot_id": "bed",
+     "matches": 16,
+     "more": 79,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "Bedside tables",
+     "slot_id": "side-tables",
+     "matches": 6,
+     "more": 36,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "Wardrobe",
+     "slot_id": "wardrobe",
+     "matches": 11,
+     "more": 53,
+     "hidden": 0,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Bedroom 2",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Living",
+     "slot": "Coffee table",
+     "slot_id": "coffee",
+     "matches": 14,
+     "more": 44,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Living",
+     "slot": "TV & media wall",
+     "slot_id": "tv",
+     "matches": 6,
+     "more": 42,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Living",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Dining",
+     "slot": "Dining set",
+     "slot_id": "dining",
+     "matches": 10,
+     "more": 44,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Dining",
+     "slot": "Crockery unit",
+     "slot_id": "crockery",
+     "matches": 16,
+     "more": 50,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Dining",
+     "slot": "False ceiling",
+     "slot_id": "ceiling",
+     "matches": 6,
+     "more": 323,
+     "hidden": 0,
+     "tbc": 329,
+     "sources": [
+      "Ceiling library",
+      "Free starter library"
+     ]
+    },
+    {
+     "room": "Kitchen",
+     "slot": "Kitchen run",
+     "slot_id": "kitchen",
+     "matches": 6,
+     "more": 11,
+     "hidden": 1,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Kitchen",
+     "slot": "Tall pantry",
+     "slot_id": "pantry",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master washroom",
+     "slot": "Vanity",
+     "slot_id": "vanity",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Master washroom",
+     "slot": "Mirror cabinet",
+     "slot_id": "mirror",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Common washroom",
+     "slot": "Vanity",
+     "slot_id": "vanity",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Common washroom",
+     "slot": "Mirror cabinet",
+     "slot_id": "mirror",
+     "matches": 4,
+     "more": 8,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Balcony",
+     "slot": "Balcony seating & deck",
+     "slot_id": "balcony",
+     "matches": 42,
+     "more": 154,
+     "hidden": 0,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Foyer",
+     "slot": "Shoe cabinet",
+     "slot_id": "shoe",
+     "matches": 7,
+     "more": 35,
+     "hidden": 7,
+     "tbc": 0,
+     "sources": [
+      "Interior Library",
+      "VV concept design"
+     ]
+    },
+    {
+     "room": "Foyer",
+     "slot": "Accent bench",
+     "slot_id": "bench",
+     "matches": 5,
+     "more": 30,
+     "hidden": 5,
+     "tbc": 0,
+     "sources": [
+      "Interior Library"
+     ]
+    },
+    {
+     "room": "Puja",
+     "slot": "Mandir",
+     "slot_id": "mandir",
+     "matches": 4,
+     "more": 32,
+     "hidden": 14,
+     "tbc": 2,
+     "sources": [
+      "Free starter library",
+      "Interior Library"
+     ]
+    }
+   ]
+  }
+ },
+ "fit_breaks": [],
+ "open_s": {
+  "median": 0.155,
+  "max": 0.393,
+  "runs": 82
+ }
+}

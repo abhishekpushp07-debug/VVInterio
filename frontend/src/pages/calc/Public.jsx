@@ -2,14 +2,16 @@ import { BrandLogo } from "../../components/BrandLogo";
 import { useEffect, useState } from "react";
 import { Link, Outlet, useParams } from "react-router-dom";
 import { ArrowUpRight, Download } from "lucide-react";
+import { useArea } from "../../lib/lg";
 import { api, BASE, errMsg } from "../../lib/api";
 import { FLOWS, publicImg } from "../../lib/calc";
 import { ResultView } from "../../components/calc/Results";
 import { Chip, QuietButton } from "../../components/glass";
 
 export function PublicShell() {
+  useArea("public");
   return (
-    <div className="min-h-screen bg-paper text-ink" data-testid="public-shell">
+    <div className="min-h-screen bg-transparent text-ink" data-testid="public-shell">
       <header className="sticky top-0 z-30 border-b border-sand/70 bg-paper/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-5 sm:px-8">
           <Link to="/price-calculator" className="font-serif text-[26px] font-medium tracking-tight text-forest" data-testid="public-wordmark">VV Interio</Link>
@@ -40,13 +42,13 @@ export function Hub({ staff = false }) {
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-6">
         {(hub?.flows || Object.keys(FLOWS).map((f) => ({ flow: f, name: FLOWS[f].name }))).map((x, i) => (
           <Link key={x.flow} to={`${base}/${FLOWS[x.flow].path}`} data-testid={`hub-card-${x.flow}`}
-            className={`group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[32px] bg-forest text-paper shadow-[0_18px_50px_rgba(31,42,55,0.18)] transition-transform duration-300 hover:-translate-y-1 ${i < 2 ? "xl:col-span-3 xl:min-h-[420px]" : "xl:col-span-2"}`}>
-            {x.photo && <img src={publicImg(x.photo.url)} alt={x.photo.alt} className="absolute inset-0 h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-700 group-hover:scale-[1.03] group-hover:opacity-90" loading={i < 2 ? "eager" : "lazy"} />}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#17202B] via-[#17202B]/40 to-transparent" />
-            {x.photo && <span className="absolute left-4 top-4 rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-semibold text-forest backdrop-blur" data-testid={`hub-photo-label-${x.flow}`}>{x.photo.label}</span>}
+            className={`lg-glass lg-noblur group relative flex min-h-[320px] flex-col overflow-hidden rounded-[32px] text-ink transition-transform duration-300 hover:-translate-y-1 ${i < 2 ? "xl:col-span-3 xl:min-h-[420px]" : "xl:col-span-2"}`}>
+            <div className="relative min-h-[190px] flex-1 overflow-hidden rounded-t-[31px] bg-paper-2">
+              {x.photo && <img src={publicImg(x.photo.url)} alt={x.photo.alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading={i < 2 ? "eager" : "lazy"} />}
+              {x.photo && <span className="absolute left-4 top-4 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-forest shadow-sm" data-testid={`hub-photo-label-${x.flow}`}>{x.photo.label}</span>}</div>
             <div className="relative space-y-2 p-7">
               <div className="flex items-center justify-between"><h2 className="font-serif text-3xl sm:text-4xl">{x.name}</h2><ArrowUpRight className="h-6 w-6 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></div>
-              <p className="max-w-sm text-sm text-paper/75">{FLOWS[x.flow].blurb}</p>
+              <p className="max-w-sm text-sm text-ink/65">{FLOWS[x.flow].blurb}</p>
             </div>
           </Link>))}
       </div>
@@ -63,7 +65,7 @@ export function SharedEstimate() {
   const [error, setError] = useState("");
   useEffect(() => { api.get(`/public/estimates/${token}`, { withCredentials: false }).then((r) => setE(r.data)).catch((x) => setError(errMsg(x, "This estimate link is not available"))); }, [token]);
   if (error) return <div className="mx-auto max-w-xl py-24 text-center" data-testid="estimate-unavailable"><h1 className="font-serif text-4xl text-forest">{error}</h1><Link to="/price-calculator" className="mt-6 inline-block font-semibold text-brass underline">Start a new estimate</Link></div>;
-  if (!e) return <div className="h-96 animate-pulse rounded-[30px] bg-paper-2" />;
+  if (!e) return <div className="h-96 lg-skeleton rounded-[30px]" />;
   return (
     <div className="space-y-10" data-testid="shared-estimate">
       <BrandLogo className="h-12" testid="shared-estimate-brand-logo" />

@@ -1,0 +1,33 @@
+{
+  "phase": "pres4",
+  "passed": 11,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-580 access",
+      "title": "Estimator can still call the AI price explanation endpoint",
+      "evidence": "POST /api/families/64591245f038/price/narrative as estimator@vvinterio.test -> 200. Designer, Front desk and Publisher -> 403. GET /pricing for the Estimator correctly returns 403 'Only sales staff can see prices'. The criterion says the Estimator must be denied, including the AI price explanation endpoint. The builder kept /price and /price/narrative open to the Estimator so the Price bands tool keeps working, but the listed spec deviation only covers Price bands. Possible fix: let the Estimator keep GET /price for Price bands and return 403 on /price/narrative. Note: this one probe as Estimator may have made one paid AI call."
+    }
+  ],
+  "action_items": [
+    {"type": "note", "detail": "TV payload/DOM not separately browser-tested this iteration. Tablet meeting DOM (all 6 chapters) and the session, indesign, review and family?meeting payloads are clean. TV state relies on the builder's leak_scan."},
+    {"type": "note", "detail": "The PDF cover label is upper-case and letter-spaced ('MIRROR OF OWNER 3BHK (PLAN DEC 14)'). Text extraction finds it."},
+    {"type": "residue", "detail": "Three tscheck-pres4-* families on P-101, P-102 and C-1102 Palm Grove (unit 28ca4e43409d) each have a confirmed Selection. Delete was called on each, but a confirmed family may only be archived. The meeting-prices setting is back to OFF. No seeded rows were changed."}
+  ],
+  "checks": [
+    {"criterion": "JRN-574 no prices in meeting/TV", "name": "test_tscheck_pres4.py::test_meeting_tv_payloads_price_free", "lane": "backend", "status": "passed", "evidence": "POST /families/P101/present: no show_prices or prices_control keys. PATCH show_prices:true -> 403. Family?meeting, indesign?prices=true, review and session payloads have no price, amount, total, range or budget keys and no ₹."},
+    {"criterion": "JRN-574 no prices in meeting/TV", "name": "meeting-no-prices", "lane": "browser", "status": "passed", "evidence": "Owner meeting for P-101, chapters Welcome to Review: no ₹, 'Show prices', GST extra, budget or Pricing text, no /pricing links, no present-show-prices toggle."},
+    {"criterion": "JRN-575 Owner setting", "name": "test_tscheck_pres4.py::test_owner_setting", "lane": "backend", "status": "passed", "evidence": "Default allowed:false. Consultant PATCH -> 403. When ON: Owner and Sales Manager get prices_control:true with show_prices off; plain Consultant gets no control and PATCH -> 403. OFF again: Sales Manager PATCH -> 403."},
+    {"criterion": "JRN-575 Owner setting", "name": "pres4-owner-meeting-prices-setting", "lane": "browser", "status": "passed", "evidence": "Studio toggle starts OFF. Turned ON, the meeting shows the 'Show prices' switch with aria-checked=false. Setting restored to OFF (API confirms allowed:false)."},
+    {"criterion": "JRN-576 new PDF covers", "name": "test_tscheck_pres4.py::test_new_pdf_cover[x3]", "lane": "backend", "status": "passed", "evidence": "Confirmed tscheck families. P-101 cover has 'YOUR FLAT · 2D PLAN'. P-102 cover has '2D PLAN · MIRROR OF OWNER 3BHK'. C-1102 Palm Grove cover has no plan block. No ₹, Rs, lakh, price or budget text in any PDF."},
+    {"criterion": "JRN-577 frozen PDFs", "name": "test_tscheck_pres4.py::test_frozen_pdf_identical", "lane": "backend", "status": "passed", "evidence": "Every version of a0780b1361d8 downloads with sha256 equal to its stored pdf_hash."},
+    {"criterion": "JRN-578/579 Pricing page", "name": "test_tscheck_pres4.py::test_pricing_page_data", "lane": "backend", "status": "passed", "evidence": "Consultant GET /pricing 200. Item states include in, off and custom. The message contains ₹ and 'GST extra'. The total equals the /price total."},
+    {"criterion": "JRN-578/579 Pricing page", "name": "pres4-pricing-consultant-copy", "lane": "browser", "status": "passed", "evidence": "Family profile -> Pricing shows 'Rate to be added', 'Not taking · not in total' and ₹ room ranges. The clipboard reads 'Namaste FIT1 Proof… ₹9,62,000 – ₹17,84,000 (GST extra…'."},
+    {"criterion": "JRN-580 access", "name": "test_tscheck_pres4.py::test_pricing_access_denied", "lane": "backend", "status": "passed", "evidence": "/pricing returns 403 'Only sales staff can see prices' for designer, publisher, frontdesk and estimator. /price returns 403 for designer, publisher and frontdesk. The narrative part of this test is skipped by the conftest paid-AI guard. A separate curl gave narrative 403 for designer, frontdesk and publisher, but 200 for estimator (see bug)."},
+    {"criterion": "JRN-580 access", "name": "estimator-narrative-curl", "lane": "backend", "status": "failed", "evidence": "POST /api/families/64591245f038/price/narrative as estimator -> 200 (expected 403)."},
+    {"criterion": "JRN-580 access", "name": "pres4-pricing-designer-denied", "lane": "browser", "status": "passed", "evidence": "The Designer on /families/P101/pricing sees pricing-denied 'Only sales staff can see prices' and no ₹."},
+    {"criterion": "JRN-581 regression", "name": "fit1-meeting-fit-toggles + pres1-your-flat-plans-films-levels + pres2-palettes-pick-edit-tv + pres3-toggle-off-review + backend pres1/2/3/fit1 (21 passed)", "lane": "browser", "status": "passed", "evidence": "All re-ran green. meeting-no-prices confirms there is no /pricing link in the meeting."}
+  ]
+}

@@ -3,12 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { BASE } from "../../lib/api";
 import { CodeInput } from "../../components/kit";
+import { useArea } from "../../lib/lg";
 import { Stage } from "./Stage";
 
 const tv = axios.create({ baseURL: `${BASE}/api` });
 const KEY = "vv_tv_token";
 
 export default function Tv() {
+  useArea("present");
+  useEffect(() => { document.documentElement.classList.add("lg-tv"); return () => document.documentElement.classList.remove("lg-tv"); }, []);
   const [token, setToken] = useState(() => localStorage.getItem(KEY));
   const [code, setCode] = useState("");
   const [err, setErr] = useState("");
@@ -38,12 +41,14 @@ export default function Tv() {
   }, [token]);
 
   if (!token || !s) return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-8 px-6 text-center" data-testid="tv-pairing">
-      <BrandLogo className="h-16" testid="tv-brand-logo" />
-      <div className="eyebrow">Showroom</div>
-      <h1 className="font-serif text-5xl text-ink sm:text-6xl">Enter the code from your designer</h1>
-      <CodeInput value={code} onChange={setCode} testid="tv-code-input" />
-      {err && <p className="font-semibold text-red-700" role="alert" data-testid="tv-code-error">{err}</p>}
+    <div className="flex min-h-screen items-center justify-center px-6 py-10 text-center" data-testid="tv-pairing">
+      <div className="lg-glass lg-t3 lg-glint flex w-full max-w-5xl flex-col items-center gap-8 rounded-[44px] px-3 py-12 sm:px-16 sm:py-14"><i className="lg-glint-ring" aria-hidden />
+        <BrandLogo className="h-16" testid="tv-brand-logo" />
+        <div className="eyebrow !text-[0.8rem]">Showroom</div>
+        <h1 className="font-serif text-[clamp(1.9rem,8.2vw,3.75rem)] leading-[1.12] text-ink [text-wrap:balance] sm:text-6xl">Enter the code from your designer</h1>
+        <CodeInput value={code} onChange={setCode} testid="tv-code-input" />
+        {err && <p className="font-semibold text-red-700" role="alert" data-testid="tv-code-error">{err}</p>}
+      </div>
     </div>
   );
   return (
@@ -52,7 +57,7 @@ export default function Tv() {
       <Stage s={s} tvToken={token} />
       {(s.viewer?.asset_id || s.viewer?.src) && <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#FBF8F3] p-[4vh]" data-testid="tv-viewer">
         <img src={s.viewer.src || `${BASE}/api/public/tv/media/${s.viewer.asset_id}/large?token=${token}`} alt={s.viewer.caption} className="max-h-[82vh] max-w-full rounded-3xl object-contain shadow-[0_30px_80px_rgba(31,42,55,0.18)]" data-testid="tv-viewer-image" />
-        <div className="text-center">{s.viewer.label && <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1C6E9E]">{s.viewer.label}</div>}<div className="font-serif text-4xl text-ink" data-testid="tv-viewer-caption">{s.viewer.caption}</div>
+        <div className="text-center">{s.viewer.label && <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#17628D]">{s.viewer.label}</div>}<div className="font-serif text-4xl text-ink" data-testid="tv-viewer-caption">{s.viewer.caption}</div>
           {s.viewer.credit && <div className="mt-1 text-sm text-ink/55" data-testid="tv-viewer-credit">{s.viewer.credit}</div>}</div>
       </div>}
     </div>
