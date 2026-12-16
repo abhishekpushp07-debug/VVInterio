@@ -70,7 +70,7 @@ Before S1.1, two small pockets:
 | Pocket | Scope | Accept | Status | Commit | Evidence |
 |---|---|---|---|---|---|
 | A1.13 | "Use for this room" label tells the truth. It applies to every room of that size (FM2 sharing), so the label says "Use for all rooms this size (N flats)" with the count. Undo is unchanged. No behaviour change. | The label and count match the affected rooms | Done (builder) | 23e2f43 | asset1/a113_label.jpeg ("Use for all rooms this size (258 flats)", GM C-1102 master bedroom); test_a113_use_label_counts_flats_reached; retired_checks.md + residue archived (a43b934) |
-| H1 | Owner-only "Handoff downloads" in Studio. One ZIP of the current Experience-team handoff bundle: reply_005.md, vv_option_types.json, vv_clearance_rules.json, asset_card.schema.json, measure_sheet.schema.json, schema_diff.md, sample_room_master.json, plus SHA256SUMS. Auth-protected, not public, not in the sitemap. | Owner downloads it; other roles 403; signed-out 401 |
+| H1 | Owner-only "Handoff downloads" in Studio. One ZIP of the current Experience-team handoff bundle: reply_005.md, vv_option_types.json, vv_clearance_rules.json, asset_card.schema.json, measure_sheet.schema.json, schema_diff.md, sample_room_master.json, plus SHA256SUMS. Auth-protected, not public, not in the sitemap. | Owner downloads it; other roles 403; signed-out 401 | Done (builder) | 79184e2 | asset1/h1_handoff.jpeg; e1_tests/test_tscheck_asset1.py::test_h1_handoff_zip_owner_only (7 files + SHA256SUMS verified; designer/consultant 403; signed-out 401) |
 | Pocket | Scope | Accept |
 |---|---|---|
 | S1.1 | "Product sizes" toggle on Room by room sketches: footprint, W×D×H in ft-in and mm | Sizes match the fit engine |
