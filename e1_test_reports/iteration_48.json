@@ -1,0 +1,26 @@
+{
+  "phase": "fm5",
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "notes": [
+    "JRN-F1 wording: the briefing expects 'Your designs are ready', but the app shows 'Designs are ready for this flat. Show them'. This matches requirement.md/journeys.md ('Designs are ready'), so it is not a bug. Verified with network interception, because the test flat's designs are already prepared.",
+    "A blank meeting note returns 422 (request validation), not 400. It is still rejected, and the Save button is disabled in the UI while the note is blank.",
+    "The old regression check pres2-mood-posters-p101 is stale: SIM2 replaced the default mode tab it asserts. MB posters in Colours were verified with the newer check sim2-inspiration-hearts-colours instead.",
+    "All share links created by tests were revoked (no Active links left on family 1741ed7d2279). New Present session(s) were created via POST /families/{fid}/present for the F1 check."
+  ],
+  "action_items": [
+    {"item": "Retire or update the stale browser check pres2-mood-posters-p101 (asserts the old indesign-mode-fit default)", "severity": "low"}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-F2/F3/F5 share API (7-day expiry, no prices, X-Robots-Tag noindex, media scoped 404, unknown 410, expired 410, revoke 410, 401 signed-out, timeline entries)", "name": "test_tscheck_fm5.py", "lane": "backend", "status": "passed", "evidence": "2 passed: POST /families/1741ed7d2279/shares 200, GET /public/share/{tok} 200 + x-robots-tag noindex, foreign media 404, bad token 410, signed-out POST 401; note POST 200 'Saved to Timeline'"},
+    {"criterion": "JRN-F2/F4/F5 gaps: robots.txt Disallow /s/, blank note rejected, signed-out revoke 401, Designer/Front desk denied family money", "name": "test_tscheck_fm5_gaps.py", "lane": "backend", "status": "passed", "evidence": "2 passed: robots.txt contains 'Disallow: /s/'; blank note 422; signed-out revoke 401; GET /cus2/families/{fid}/money denied for designer and frontdesk"},
+    {"criterion": "JRN-F1 Designs ready note", "name": "fm5-designs-ready-note", "lane": "browser", "status": "passed", "evidence": "first indesign responses intercepted with preparing=true; ~5s poll (3rd call) shows designs-ready-note 'Designs are ready for this flat. Show them' with no reload; Show them hides it"},
+    {"criterion": "JRN-F2 Create share + WhatsApp + JRN-F2 public page + JRN-F3 revoke", "name": "fm5-share-whatsapp-public-revoke", "lane": "browser", "status": "passed", "evidence": "share-url made; wa.me/?text= contains URL; row Active with 7-day expiry; signed-out /s/<tok> shows 'FOR THE RAO FAMILY', 'Green Meadows · C-1102', loved design Rice Paper; no ₹/Price/Qty/staff names; meta robots noindex; Revoke -> 'This link is no longer active', API 410"},
+    {"criterion": "JRN-F4 Quick note", "name": "fm5-meeting-note-timeline", "lane": "browser", "status": "passed", "evidence": "Save disabled while blank; toast 'Saved to Timeline'; URL unchanged; family Timeline shows 'Meeting note: tscheck-ui note …'"},
+    {"criterion": "JRN-F6 Regression: Room by room Product sizes/Spacing toggles", "name": "space1-present-sizes-spacing", "lane": "browser", "status": "passed", "evidence": "sizes and spacing layers shown; no ₹ in Present"},
+    {"criterion": "JRN-F6 Regression: six chapters + MB posters in Colours", "name": "sim2-inspiration-hearts-colours", "lane": "browser", "status": "passed", "evidence": "nav shows Welcome/Your home/Designs/Colours/Choose items/Summary; Colours: 8 rooms, 104 boards; mood posters in Inspiration"},
+    {"criterion": "JRN-F5 Rights (browser lane covered by backend)", "name": "test_tscheck_fm5_gaps.py::rights", "lane": "backend", "status": "passed", "evidence": "signed-out create share/note 401 (test_tscheck_fm5.py); designer/frontdesk money endpoint denied"}
+  ]
+}
