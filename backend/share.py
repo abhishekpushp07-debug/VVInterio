@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 import selection as SEL
 from core import AppError, db, now_iso
@@ -22,6 +22,11 @@ def digest(token):
 
 
 class NewShare(BaseModel):
+    unit_id: Optional[str] = None
+
+
+class Note(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
     unit_id: Optional[str] = None
 
 
@@ -121,3 +126,12 @@ async def share_media(token: str, asset_id: str):
     data, mime = await _serve(asset_id, "card")
     return Response(content=data, media_type=mime, headers={"Cache-Control": "private, max-age=600", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff"})
 
+
+@router.post("/families/{fid}/notes", summary="Staff-only meeting note; saved to the family Timeline (never on the TV, the share page or a PDF)")
+async def add_note(fid: str, b: Note, user=Depends(front)):
+    await get_family(fid)
+    text = b.text.strip()
+    if not text:
+        raise AppError(400, "Write a note first", fields=["text"])
+    await log(fid, user["name"], f"Meeting note: {text}")
+    return {"ok": True, "message": "Saved to Timeline"}

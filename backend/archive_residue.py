@@ -27,6 +27,13 @@ def run(db=None, before=None):
     out["flat_types"] = db.layouts.update_many({"$and": [{"name": RX, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
     test_fams = [x["id"] for x in db.projects.find({"kind": "family", "$or": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"family.name": RX}]}, {"id": 1})]
     out["share_links"] = db.share_links.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": {"$ne": True}}, old]}, {"$set": tag, "$min": {"revoked_at": at}}).modified_count
+    notes = 0  # tscheck meeting notes leave the Timeline but are kept in timeline_archived
+    for p in db.projects.find({"timeline.text": RX}, {"id": 1, "timeline": 1}):
+        moved = [e for e in p["timeline"] if "tscheck" in (e.get("text") or "").lower() and (not before or (e.get("at") or "") < before)]
+        if moved:
+            db.projects.update_one({"id": p["id"]}, {"$push": {"timeline_archived": {"$each": moved}}, "$pull": {"timeline": {"$or": [{"id": e["id"]} if e.get("id") else {"text": e["text"], "at": e.get("at")} for e in moved]}}})
+            notes += len(moved)
+    out["notes"] = notes
     return out
 
 

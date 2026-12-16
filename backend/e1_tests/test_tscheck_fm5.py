@@ -64,3 +64,14 @@ def test_share_link_private_no_prices_expires_revokes(mdb, owner):
     tl = json.dumps(d.projects.find_one({"id": FID}, {"timeline": {"$slice": -10}})["timeline"])
     assert "Shared a private summary link" in tl and "Revoked the shared summary link" in tl
 
+
+def test_note_staff_only_to_timeline(mdb, owner):
+    d, _ = mdb
+    assert httpx.post(f"{BASE}/families/{FID}/notes", json={"text": NOTE}, timeout=30).status_code == 401
+    assert owner.post(f"/families/{FID}/notes", json={"text": "   "}).status_code in (400, 422)
+    r = owner.post(f"/families/{FID}/notes", json={"text": NOTE})
+    assert r.status_code == 200 and r.json()["message"] == "Saved to Timeline"
+    assert any(NOTE in (e.get("text") or "") for e in d.projects.find_one({"id": FID}, {"timeline": {"$slice": -5}})["timeline"])
+    s = owner.post(f"/families/{FID}/shares", json={}).json()
+    _[0:0] = [s["id"]]
+    assert NOTE not in json.dumps(httpx.get(f"{BASE}/public/share/{s['token']}", timeout=60).json())  # never on the share page

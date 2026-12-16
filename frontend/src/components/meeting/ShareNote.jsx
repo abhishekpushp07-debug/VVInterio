@@ -38,3 +38,14 @@ export function ShareDialog({ open, onOpenChange, fid, unitId }) {
 }
 
 // FM5 F5.3: staff-only meeting note → family Timeline (never on the TV, share page or PDF)
+export function NoteDialog({ open, onOpenChange, fid, unitId }) {
+  const [text, setText] = useState("");
+  const save = () => api.post(`/families/${fid}/notes`, { text, unit_id: unitId || null }).then((r) => { toast.success(r.data.message); setText(""); onOpenChange(false); }).catch((e) => toast.error(errMsg(e)));
+  return <Dialog open={open} onOpenChange={onOpenChange}>
+    <DialogContent className="max-w-lg rounded-3xl" data-testid="note-dialog">
+      <DialogHeader><DialogTitle>Meeting note</DialogTitle><DialogDescription>Only staff see this. It is saved to the family's Timeline.</DialogDescription></DialogHeader>
+      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={5} maxLength={2000} className="w-full rounded-xl border border-ink/15 bg-white px-3 py-2 text-sm" placeholder="e.g. Wants more storage in the kids' room" data-testid="note-text" />
+      <PrimaryButton onClick={save} disabled={!text.trim()} className="min-h-[44px]" data-testid="note-save">Save to Timeline</PrimaryButton>
+    </DialogContent>
+  </Dialog>;
+}
