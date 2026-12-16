@@ -812,3 +812,8 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - **Backlog:** a Comfortable / Tight band in the engine; drawer and hinged-swing rules; FM1 film/walkthrough assign from Suggested; Pooja photos from VV's own projects; health/openapi stall under the full parallel suite (investigate long sync work on the event loop).
 - **A1.12 (16 Dec):** picture-card completeness — local-model fills (quality on all 2,479; materials, colours, level / style / angle / India fit), blanks flagged "needs review" (155 cards), 0 placements changed; library shows complete / needs-review. `memory/product/asset1/a112_report.md`.
 - **QA1 closed by builder (16 Dec):** e1_tests green runs 17+18, tests/ green 18+19, ai_calls 1488 / ₹1446.05 unchanged. Register: `memory/product/plan_master.md`.
+- **16 Dec (later):** root independently passed QA1 + ASSET1 (iteration_45, 12/12) and EXP4 (iteration_44, 9/9). Done since then:
+  - A1.13: the label now reads "Use for all rooms this size (N flats)".
+  - H1: Owner-only handoff ZIP with SHA256SUMS.
+  - SPACE1 S1.1–S1.5: Present Room-by-room Product sizes / Spacing layers, Comfortable/Tight/Not workable status, room summary, and private quantities (Owner and Consultant only).
+  - S1.6 is root's E2E. Next: P5 MB23R.
