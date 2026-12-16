@@ -82,7 +82,7 @@ async def decide(path):
     codes, rejects = rnd["codes"], rnd["rejects"]
     for c in codes:
         rej = rejects.get(c)
-        rev = {"decision": "rejected" if rej else "approved", "reason": rej, "round": rnd["round"], "by": "builder visual review", "at": now_iso()}
+        rev = {"decision": "rejected" if rej else "approved", "reason": rej, "round": rnd["round"], "by": "builder visual review", "at": now_iso(), **({"phase": rnd["phase"]} if rnd.get("phase") else {})}
         await db.boards.update_one({"code": c, "mb23": True}, {"$set": {"mb23_review": rev, "mb23_status": rev["decision"], "hidden": bool(rej)}})
     print("approved", len(codes) - len(rejects), "rejected", len(rejects))
 

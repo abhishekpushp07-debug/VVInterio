@@ -7,5 +7,6 @@
  "rejects": {
   "MB-046": "spot-check: hero reads as a wardrobe, not a foyer",
   "MB-419": "spot-check: a cluttered party-table photo in a side slot"
- }
+ },
+ "phase": "MBR2"
 }

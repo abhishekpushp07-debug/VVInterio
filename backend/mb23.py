@@ -105,18 +105,19 @@ class Review(BaseModel):
     reason: Optional[str] = None
 
 
-@router.get("/review", summary="MB23R review: rounds of 60 with each board's current poster, decision and reason")
-async def review(round: Optional[int] = None, user=Depends(studio)):
+@router.get("/review", summary="MB23R review: rounds of 60 with each board's current poster, decision and reason (phase=MBR2 for the held-boards rescue rounds)")
+async def review(round: Optional[int] = None, phase: Literal["MB23R", "MBR2"] = "MB23R", user=Depends(studio)):
+    ph = {"mb23_review.phase": "MBR2"} if phase == "MBR2" else {"mb23_review.phase": {"$exists": False}}
     rounds = {}
-    async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}, "archived": {"$ne": True}, "code": {"$not": {"$regex": "^tscheck"}}}, {"_id": 0, "mb23_review": 1}):
+    async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}, "archived": {"$ne": True}, "code": {"$not": {"$regex": "^tscheck"}}, **ph}, {"_id": 0, "mb23_review": 1}):
         r = rounds.setdefault(b["mb23_review"]["round"], {"round": b["mb23_review"]["round"], "approved": 0, "rejected": 0})
         r[b["mb23_review"]["decision"]] += 1
     rows = []
     if round is not None:
-        async for b in db.boards.find({"mb23": True, "mb23_review.round": round, "archived": {"$ne": True}}, {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "mb23_review": 1}).sort("code", 1):
+        async for b in db.boards.find({"mb23": True, "mb23_review.round": round, "archived": {"$ne": True}, **ph}, {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "mb23_review": 1}).sort("code", 1):
             r = await db.poster_renders.find_one({"board_code": b["code"], "outdated": {"$ne": True}}, {"_id": 0, "asset_id": 1}, sort=[("rendered_at", -1)])
             rows.append({**{k: b[k] for k in ("code", "style", "hero_room", "level")}, **b["mb23_review"], "asset_id": (r or {}).get("asset_id")})
-    return {"rounds": sorted(rounds.values(), key=lambda r: r["round"]), "boards": rows,
+    return {"rounds": sorted(rounds.values(), key=lambda r: r["round"]), "boards": rows, "phase": phase,
             "unreviewed": await db.boards.count_documents({"mb23": True, "mb23_review": {"$exists": False}})}
 
 

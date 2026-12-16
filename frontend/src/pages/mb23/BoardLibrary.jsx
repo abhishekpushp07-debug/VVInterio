@@ -115,8 +115,9 @@ function Boards({ style, setStyle, styles }) {
 function Review({ owner }) {
   const [d, setD] = useState(null);
   const [rnd, setRnd] = useState(null);
-  const load = (r) => api.get("/mb23/review", { params: { round: r ?? undefined } }).then((x) => { setD(x.data); if (r == null && x.data.rounds.length) setRnd(x.data.rounds[0].round); }).catch((e) => toast.error(errMsg(e)));
-  useEffect(() => { load(rnd); }, [rnd]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [phase, setPhase] = useState("MB23R");
+  const load = (r) => api.get("/mb23/review", { params: { round: r ?? undefined, phase } }).then((x) => { setD(x.data); if (r == null && x.data.rounds.length) setRnd(x.data.rounds[0].round); }).catch((e) => toast.error(errMsg(e)));
+  useEffect(() => { load(rnd); }, [rnd, phase]); // eslint-disable-line react-hooks/exhaustive-deps
   const decide = (b, decision) => {
     const reason = decision === "rejected" ? window.prompt(`Reason to reject ${b.code}`, b.reason || "") : null;
     if (decision === "rejected" && !reason) return;
@@ -124,6 +125,7 @@ function Review({ owner }) {
   };
   if (!d) return <div className="h-64 lg-skeleton rounded-3xl" />;
   return <div className="space-y-4" data-testid="mb23-review">
+    <Segmented testid="mb23-review-phase" value={phase} onChange={(v) => { setRnd(null); setD(null); setPhase(v); }} options={[{ value: "MB23R", label: "MB23R review" }, { value: "MBR2", label: "Held rescue (MBR2)" }]} />
     <div className="flex flex-wrap items-center gap-2">{d.rounds.map((r) => <button type="button" key={r.round} onClick={() => setRnd(r.round)} className={`min-h-[36px] rounded-full px-3 text-xs font-semibold ${r.round === rnd ? "bg-ink text-white" : "bg-white/70 text-ink/70"}`} data-testid={`mb23-round-${r.round}`}>Round {r.round} · {r.approved} approved · {r.rejected} rejected</button>)}
       <span className="text-sm text-ink/60" data-testid="mb23-unreviewed">{d.unreviewed} not reviewed (never shown)</span></div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-6">{d.boards.map((b) => <figure key={b.code} className="glass rounded-2xl p-2" data-testid={`mb23-review-${b.code}`}>

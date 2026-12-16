@@ -12,7 +12,7 @@ REP = "/app/test_reports/fm4b"
 
 def test_pack_v5_only_approved_fm4b():
     p = pictures_pack.read_pack()
-    assert p["version"] == 5 == pictures_pack.VERSION == prod_pack.VERSION
+    assert p["version"] == 5 == pictures_pack.VERSION and prod_pack.VERSION >= 5  # the production pack moved on (v6 MB23R, v7 TOUR1, v8 MBR2); pictures pack stays v5
     b = [x for x in p["collections"]["pictures"] if (x.get("fm4a") or {}).get("phase") == "FM4-B"]
     assert len(b) == 233
     assert all(x["fm4a"]["verdict"] == "approved" and x["status"] == "Pre-approved" and x.get("credit") and x.get("licence") for x in b)

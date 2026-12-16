@@ -77,3 +77,26 @@ def test_approved_rights_and_hero_reuse(mdb):
             assert c.get("name") and c.get("source") and c.get("licence"), (b["code"], c.get("slot"))
             assert not re.search(r"pinterest|google", json.dumps(c), re.I), b["code"]
     assert max(hero.values()) <= 3
+
+
+def test_pack_v8_add_only_approved(mdb):
+    sys.path.insert(0, "/app/backend")
+    import prod_pack
+    p = prod_pack.read_pack(prod_pack.PACK)
+    assert p["version"] == 8
+    boards = p["collections"]["boards"]
+    assert boards and all(b.get("mb23_status") == "approved" for b in boards)
+    toggled = {b["code"] for b in mdb.boards.find({"mb23_review.reason": {"$regex": "^tscheck"}}, {"code": 1})}  # a parallel test may briefly un-approve one
+    assert {b["code"] for b in boards} - toggled == {b["code"] for b in mdb.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1})} - toggled
+    assert {r["id"] for r in p["collections"]["poster_renders"]} == {b["mb23_credit_render"] for b in boards}
+    proof = json.load(open("/app/memory/product/mbr2/pack_proof.json"))
+    assert proof["upgrade_existing_changed"] == 0 and proof["upgrade_existing_missing"] == 0 and proof["fresh_dup_ids"] == 0 == proof["upgrade_dup_ids"]
+    assert set(proof["pack_diff_v7_v8"]) <= {"boards", "poster_renders", "assets"} and all(v["removed"] == 0 == v["changed"] for v in proof["pack_diff_v7_v8"].values())
+
+
+def test_review_phases_kept_apart(owner):
+    m = owner.get("/mb23/review").json()
+    r = owner.get("/mb23/review", params={"phase": "MBR2"}).json()
+    assert 209 <= sum(x["approved"] for x in m["rounds"]) <= 210  # 209 while a parallel test briefly un-approves MB-001
+    assert r["phase"] == "MBR2" and sum(x["approved"] for x in r["rounds"]) >= 1
+    assert all(b.get("phase") == "MBR2" for b in owner.get("/mb23/review", params={"phase": "MBR2", "round": 1}).json()["boards"])

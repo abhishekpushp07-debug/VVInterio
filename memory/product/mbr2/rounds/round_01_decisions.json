@@ -75,5 +75,6 @@
   "MB-114": "hero is a heritage hall, not a pooja room",
   "MB-124": "hero does not read as a bedroom",
   "MB-139": "hero is a bedroom, not a pooja room"
- }
+ },
+ "phase": "MBR2"
 }

@@ -19,7 +19,7 @@ LAY, UNIT = "tscheck-tour1-type", "tscheck-tour1-flat"
 def mdb():
     load_dotenv("/app/backend/.env")
     d = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
-    site = d.units.find_one({"test_only": True, "site_id": {"$ne": None}}, {"site_id": 1})["site_id"]
+    site = "tscheck-tour1-site"  # its own site id, so no real or seeded site's flat count moves
     d.layouts.replace_one({"id": LAY}, {"id": LAY, "name": "tscheck-tour1 2 BHK", "code": "TS1", "site_id": site, "test_only": True}, upsert=True)
     d.units.replace_one({"id": UNIT}, {"id": UNIT, "label": "tscheck-T1", "layout_id": LAY, "site_id": site, "test_only": True}, upsert=True)
     yield d

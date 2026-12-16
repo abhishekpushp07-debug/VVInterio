@@ -56,5 +56,6 @@
   "MB-475": "hero does not read as a kitchen",
   "MB-476": "hero is an empty dark room",
   "MB-486": "hero is too dark"
- }
+ },
+ "phase": "MBR2"
 }
