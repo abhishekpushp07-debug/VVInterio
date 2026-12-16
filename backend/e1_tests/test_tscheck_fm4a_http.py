@@ -46,7 +46,7 @@ def test_fit_no_rejected_and_size(owner):
 
 
 def test_coverage_matches_after(owner):
-    after = json.load(open(f"{REP}/coverage_after.json"))
+    after = json.load(open("/app/test_reports/fm4b/coverage_after.json"))  # latest snapshot: FM4-B added pictures on top of FM4-A
     for cat in ("False ceiling", "Crockery / bar"):
         assert after["per_category"][cat]["pictures"] > 50
     lays = owner.get("/fm2br/layouts").json()["layouts"]

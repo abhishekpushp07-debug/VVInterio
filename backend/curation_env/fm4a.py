@@ -132,8 +132,14 @@ QUERIES_B5 = {
 }
 
 
+QUERIES_B7 = {"POO": ["pooja room home", "mandir cabinet home", "wooden mandir living room", "pooja unit apartment", "home mandir design wooden", "pooja corner home interior"]}
+
+
 def sourceb(cat, n, providers, tag=""):
-    if tag == "b6":
+    if tag == "b7":
+        QUERIES_B[cat] = QUERIES_B7[cat]
+        providers_id = f"{providers}_{tag}"
+    elif tag == "b6":
         QUERIES_B[cat] = QUERIES_B5[cat]
         providers_id = f"{providers}_{tag}"
     elif tag == "b5":

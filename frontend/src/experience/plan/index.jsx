@@ -180,17 +180,21 @@ export default function Plan({ edit, rooms, media, onEnter }) {
             onChange={() => option("links", linked ? "0" : null)}
           />
         </div>
-        <a
-          className="vx-pl-pdf"
-          href={pdf || undefined}
-          aria-disabled={pdf ? undefined : "true"}
-          onClick={e => { if (!pdf) e.preventDefault(); }}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={linked ? "Measured PDF with room links" : "Measured PDF without room links"}
-        >
-          <FileDown /> PDF
-        </a>
+        {pdf ? (
+          <a
+            className="vx-pl-pdf"
+            href={pdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={linked ? "Measured PDF with room links" : "Measured PDF without room links"}
+          >
+            <FileDown /> PDF
+          </a>
+        ) : (
+          <button type="button" className="vx-pl-pdf" disabled aria-disabled="true" title="The measured PDF is being prepared">
+            <FileDown /> PDF
+          </button>
+        )}
         <Link className="vx-pl-cta" to={home + "/planner" + query}>
           <PencilRuler /> Edit layout
         </Link>

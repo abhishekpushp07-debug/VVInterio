@@ -27,7 +27,7 @@
 ### 2 · Pin transitions (Back after each)
 | Run | Drawing | Furnished | Score |
 |---|---|---|---|
-| Signed-out desktop 1440×900 | 8/8 (Living, Dining, Kitchen, Guest, Balcony, Master, Ensuite, Common bath → `/rooms/<id>`, Back → `/plan`) | 0/8 by pin: with mediaBase empty the furnished picture shows "This view is being prepared", so there is nothing to tap. The 8 room-list rows open all 8 rooms (8/8) and Back returns to `/plan?style=furnished`. | **8/16 by pin** (8 Furnished pin taps pending hosted media, Report B) |
+| Signed-out desktop 1440×900 | 8/8 (Living, Dining, Kitchen, Guest, Balcony, Master, Ensuite, Common bath → `/rooms/<id>`, Back → `/plan`) | 0/8 by pin: with mediaBase empty the furnished picture shows "This view is being prepared", so there is nothing to tap. The 8 room-list rows open all 8 rooms (8/8) and Back returns to `/plan?style=furnished`. | **Drawing 8/8 pass; Furnished 8 pending** (needs the hosted furnished image; Report B). 0 failures. |
 | **Emulated** phone 390×844 (Chromium viewport, not a device) | 8/8 | not testable for the same reason | 8/8 drawing |
 | Physical Android | pending (no device) | pending | pending |
 
@@ -54,7 +54,14 @@ pytest, isolated `tscheck` data, no messages, no real charges: **140 passed, 3 s
 Test data archived afterwards. Frontend build compiles.
 
 ### 5 · Totals, evidence, blockers, preview-setting restore
-- **Totals as given in m003:** 147 accepted + 182 retest + 9 awaiting hosting + 85 media + 8 proposals + 125 portability (theirs). **Flag:** these add up to 556, not 375. Please confirm which figure is meant. No pocket was re-counted for 003.
+- **Totals (375):**
+  - 147 accepted
+  - 1 retest (pocket 182, the Dining-pin error): its fix is now integrated. Drawing pin Dining passes on signed-out desktop and in emulation, with no `getBoundingClientRect` error. The Furnished-view half stays pending with hosted media.
+  - 9 awaiting hosting
+  - 85 media checks
+  - 8 proposals
+  - 125 portability checks (Experience team, locally verified)
+  - Total: 147 + 1 + 9 + 85 + 8 + 125 = 375.
 - **003 adds:** the 001D guard and the touch targets (accepted on preview), and both optional changes (adopted). There are 8 Furnished pin taps and the physical Android run left to test.
 - **Evidence:** `memory/product/exp3/desktop_plan.jpeg`, `landscape_plan.jpeg`, `phone_emulated_plan.jpeg`. Logs are in the integrator workspace.
 - **Blockers:** hosted media (Report B). Without it, Furnished pins and media can't be tested. Also a physical Android device.
@@ -63,3 +70,7 @@ Test data archived afterwards. Frontend build compiles.
 ### Rollback
 - **Instant:** set Experience Centre to Off (live is already Off).
 - **Code:** `git revert 0e84bde`, or reset the three files above to `exp3-checkpoint-pre`.
+
+### Independent retest
+- iteration_43: 6/6 passed, 0 failed (emulation only). The 8 Drawing pins work with zoom, quick tap and rotate, with no page errors. Touch targets are ≥44 px with no overlap in portrait and landscape. The Furnished view shows a calm pending notice. Release and media rules are unchanged.
+- Low, cosmetic: an empty PDF href warning appears while media is pending; queued for a fix.

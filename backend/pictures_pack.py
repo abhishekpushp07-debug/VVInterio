@@ -6,7 +6,7 @@ import os
 from bson import json_util
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_data", "pictures_pack.json.gz")
-VERSION = 4  # v4: + FM4-A visually reviewed free pictures; v2: + MB1 poster renders; v3: + ID2 designs, design recipes, design poster boards, design fields of the 15 original styles
+VERSION = 5  # v5: + FM4-B visually reviewed free pictures; v4: + FM4-A visually reviewed free pictures; v2: + MB1 poster renders; v3: + ID2 designs, design recipes, design poster boards, design fields of the 15 original styles
 SHOWN = ["Approved", "Pre-approved"]
 
 

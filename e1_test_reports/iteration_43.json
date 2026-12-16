@@ -1,0 +1,21 @@
+{
+  "iteration": 43,
+  "phase": "exp3",
+  "mode": "retest",
+  "passed": 6,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Only emulation was used, with no physical Android device. The physical device result stays 'pending (no device)'. Furnished pins need hosted media, which is also pending."},
+    {"type": "improvement", "severity": "low", "detail": "React warns that an empty string is passed to href on the plan page (the PDF link when there is no media). This is cosmetic and causes no page error."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "REQ-1089 plan exit guard (pocket 182)", "name": "exp3-plan-exit-guard-8-pins", "lane": "browser", "status": "passed", "evidence": "Signed out, Drawing view, 390 viewport. For each pin: zoomed in (button and wheel), tapped the pin, resized the viewport to 844x390 or 390x844 during the transition, then pressed Back. All 8 pins opened the right room: living, dining, kitchen, guest, balcony, master, ensuite, common. Back returned to /plan each time. pageerrors=[] (no getBoundingClientRect null error)."},
+    {"criterion": "Furnished view with empty media", "name": "exp3-plan-exit-guard-8-pins (furnished part) + screenshot", "lane": "browser", "status": "passed", "evidence": "/plan?style=furnished shows 'This view is being prepared. Please check back soon.' All 8 room list rows opened their rooms, and Back returned to plan?style=furnished each time. 0 heavy-media requests."},
+    {"criterion": "REQ-1090 touch targets", "name": "exp3-touch-targets-44", "lane": "browser", "status": "passed", "evidence": "At 390x844 and 844x390: all 8 pins are 44x44 with 0 overlapping pairs. All 17 visible plan controls are at least 44x44. Desktop layout was not measured here; the existing ingress desktop check was not re-run."},
+    {"criterion": "REQ-1091 unchanged rules (empty media)", "name": "exp2-empty-media-focus-pending", "lane": "browser", "status": "passed", "evidence": "Re-run of the existing check: HEAVY [] (zero heavy-media requests), pending notices shown, plan toggles work."},
+    {"criterion": "REQ-1091 unchanged rules (switch Off 404)", "name": "exp-switch-off-404", "lane": "browser", "status": "passed", "evidence": "Re-run of the existing check: with the switch Off, the experience routes give 404. Marine was restored afterwards; the settings tests pass after the restore."},
+    {"criterion": "REQ-1091 settings / no /api/experience", "name": "test_tscheck_exp2_settings.py + test_tscheck_exp1_settings.py", "lane": "backend", "status": "passed", "evidence": "3 passed, 3 skipped (exp1 skips carried over from before). GET /api/experience -> 404. The settings tests passed again after the Off/restore."}
+  ]
+}
