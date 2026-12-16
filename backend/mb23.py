@@ -64,12 +64,12 @@ class Review(BaseModel):
 @router.get("/review", summary="MB23R review: rounds of 60 with each board's current poster, decision and reason")
 async def review(round: Optional[int] = None, user=Depends(studio)):
     rounds = {}
-    async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}}, {"_id": 0, "mb23_review": 1}):
+    async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}, "archived": {"$ne": True}}, {"_id": 0, "mb23_review": 1}):
         r = rounds.setdefault(b["mb23_review"]["round"], {"round": b["mb23_review"]["round"], "approved": 0, "rejected": 0})
         r[b["mb23_review"]["decision"]] += 1
     rows = []
     if round is not None:
-        async for b in db.boards.find({"mb23": True, "mb23_review.round": round}, {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "mb23_review": 1}).sort("code", 1):
+        async for b in db.boards.find({"mb23": True, "mb23_review.round": round, "archived": {"$ne": True}}, {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "mb23_review": 1}).sort("code", 1):
             r = await db.poster_renders.find_one({"board_code": b["code"], "outdated": {"$ne": True}}, {"_id": 0, "asset_id": 1}, sort=[("rendered_at", -1)])
             rows.append({**{k: b[k] for k in ("code", "style", "hero_room", "level")}, **b["mb23_review"], "asset_id": (r or {}).get("asset_id")})
     return {"rounds": sorted(rounds.values(), key=lambda r: r["round"]), "boards": rows,

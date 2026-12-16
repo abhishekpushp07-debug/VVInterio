@@ -127,7 +127,7 @@ function Review({ owner }) {
     <div className="flex flex-wrap items-center gap-2">{d.rounds.map((r) => <button type="button" key={r.round} onClick={() => setRnd(r.round)} className={`min-h-[36px] rounded-full px-3 text-xs font-semibold ${r.round === rnd ? "bg-ink text-white" : "bg-white/70 text-ink/70"}`} data-testid={`mb23-round-${r.round}`}>Round {r.round} · {r.approved} approved · {r.rejected} rejected</button>)}
       <span className="text-sm text-ink/60" data-testid="mb23-unreviewed">{d.unreviewed} not reviewed (never shown)</span></div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-6">{d.boards.map((b) => <figure key={b.code} className="glass rounded-2xl p-2" data-testid={`mb23-review-${b.code}`}>
-      {b.asset_id && <img src={media(b.asset_id, "medium")} alt={`${b.code} ${b.style}`} loading="lazy" className="aspect-[4/5] w-full rounded-xl object-cover" />}
+      {b.asset_id && <img src={media(b.asset_id, "card")} alt={`${b.code} ${b.style}`} loading="lazy" className="aspect-[4/5] w-full rounded-xl object-cover" />}
       <figcaption className="mt-1.5 space-y-1 text-[11px] text-ink/70"><div className="font-semibold text-ink">{b.code} · {b.style}</div><div>{b.hero_room} · {b.level}</div>
         <div className={b.decision === "approved" ? "text-[#1F4E86]" : "text-[#9B2C22]"} data-testid={`mb23-decision-${b.code}`}>{b.decision}{b.reason ? ` — ${b.reason}` : ""}</div>
         {owner && <div className="flex gap-2"><button type="button" className="min-h-[32px] font-semibold text-[#1F4E86]" onClick={() => decide(b, "approved")} data-testid={`mb23-approve-${b.code}`}>Approve</button>

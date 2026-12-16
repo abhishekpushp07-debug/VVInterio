@@ -1,0 +1,8 @@
+{
+ "original_boards": 163,
+ "sha256": "7dd0cdfcbec4ed1321ec34a60037bbce137e3f2b0d40f82c7125444720ef6b37",
+ "latest_board_change": "2026-12-16T16:52:05.727921+00:00",
+ "renders": 375,
+ "latest_render": "2026-12-16T17:22:44.078560+00:00",
+ "mb23r_writes_filter": "every MB23R write matches {mb23: True} (scripts/mb23r_review.py decide/credits, POST /api/mb23/boards/{code}/review)"
+}
