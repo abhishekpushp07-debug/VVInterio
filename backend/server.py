@@ -74,6 +74,7 @@ import cus4  # noqa: E402
 import fm2br  # noqa: E402
 import asset1  # noqa: E402
 import share  # noqa: E402
+import quotes  # noqa: E402
 import designs  # noqa: E402
 import routes_owner  # noqa: E402
 import routes_staff  # noqa: E402
@@ -203,6 +204,7 @@ app.include_router(cus4.router)
 app.include_router(fm2br.router)
 app.include_router(asset1.router)
 app.include_router(share.router)
+app.include_router(quotes.router)
 app.include_router(designs.router)
 app.include_router(designs.public_router)
 
