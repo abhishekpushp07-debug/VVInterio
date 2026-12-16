@@ -135,8 +135,17 @@ Uses the S1.5 quantities and the rate book; pricing stays private. → [cost1/re
 | C1.6 | Privacy sweep: Designer / Front desk / signed-out; Present / TV / share clean | JRN-782–784 | Done (builder) | 592e59a | Designer / Front desk 403 on list, make, open, edit, PDF; signed-out 401; Estimator + Consultant 200; the profile hides the Quotation section for other roles; share page, customise, posters, InDesign payloads carry no quotation number or the word; only quotes.py (+ archive_residue) read db.quotations — Present / TV / share / selection PDFs never do; Timeline quotation lines are money-only (MONEY_EVENTS); tscheck families' quotations archived by archive_residue; test 11 pass |
 | C1.7 | Independent e2e | Pass (root) | Done (root, independent) | — | e1_test_reports/iteration_51.json (11/11). Housekeeping: tester families 2fd161634fec, f6b3f6d4f890 archived (+ their 2 quotations) via archive_residue; fm2_reuse parallel-safe (dc2eb8d: shared fm2 lock + re-sign-in) → full e1 281 pass, 9 skip, 0 fail |
 
+### P11 · POL1 — quotation compare + WhatsApp link, picture-card review queue → [pol1/requirement.md](pol1/requirement.md)
+| Pocket | Scope | Status | Commit | Evidence |
+|---|---|---|---|---|
+| P1.1 | Quotation version compare | Done (builder) | (this commit) | GET /quotations/{id}/compare/{other} (money roles; same number only, order-free): lines matched by line id → added / removed / changed (qty and/or rate, old → new, ₹ diff, rate reason) + subtotal / discount / taxable / GST / total old → new (diff). Additive: POST /quotations/{id}/lines (add by hand) and DELETE /quotations/{id}/lines/{lid}?reason= (Owner / Estimator, reason required, Consultant 403; a sent version saves as the next version; removed lines kept on the version; Timeline). PDF escapes hand-typed text. UI: Quotation → Add a line, Remove, Compare versions (memory/product/pol1/p11_compare.jpeg: 1 added · 1 quantity, total +₹73,868). e1_tests/test_tscheck_pol1.py 5 pass; COST1 suites 12 pass |
+| P1.2 | Quotation private link + WhatsApp (receipt-link pattern) | Open | | |
+| P1.3 | Needs-review queue for the flagged picture cards | Open | | |
+| P1.4 | Independent e2e | Root | | |
+
 ### P10 · APP1 — VV Studio staff mobile app (Expo, mirrors web; e1_expo_frontend_dev) → [app1/requirement.md](app1/requirement.md)
 Built in /app/mobile/ against the existing /api, with no backend changes. Client app comes later. Independent e2e runs on the Expo web preview; the physical phone check is human.
+**Status: Done (root, independent)** — e1_test_reports/iteration_52.json 11/12; the 12th was a one-off sign-in timeout that passed on rerun.
 
 ### Blocked (external)
 - **HOST1 / Report B:** 85 media checks, 9 blocked pockets, Furnished pins, both films, downloads. Waits on the approved HTTPS media root from the Experience team.

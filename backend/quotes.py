@@ -210,6 +210,81 @@ async def edit_line(qid: str, lid: str, b: LineIn, user=Depends(quoters)):
     return await save(q)
 
 
+class AddIn(BaseModel):
+    room: str = Field(min_length=1, max_length=80)
+    item: str = Field(min_length=1, max_length=120)
+    basis: str = Field("nos", pattern="^(sqft|rft|nos)$")
+    qty: float = Field(gt=0, le=100000)
+    rate: float = Field(ge=0, le=10000000, description="₹ per unit")
+    reason: str = Field("", max_length=300)
+
+
+def need_reason(user, reason):
+    if user["role"] not in raters:
+        raise AppError(403, "Only the owner or an estimator can add or remove lines")
+    if not reason.strip():
+        raise AppError(400, "Give a reason (kept with the quotation)", fields=["reason"])
+    return reason.strip()
+
+
+@router.post("/quotations/{qid}/lines", summary="POL1: add a line by hand (Owner / Estimator, with a reason); a sent version saves as the next version")
+async def add_line(qid: str, b: AddIn, user=Depends(quoters)):
+    why = need_reason(user, b.reason)
+    q = await editable(await get_q(qid), user)
+    room = next((x for x in q["lines"] if x["room"] == b.room.strip()), None)
+    rate = P(Decimal(str(b.rate)) * 100)
+    q["lines"].append({"id": uid()[:10], "room_id": room and room["room_id"], "room": b.room.strip(), "slot": None, "item": b.item.strip(), "category": "Added by hand",
+                       "kind": "added", "basis": b.basis, "qty": round(b.qty, 2), "spec": "", "rate": rate, "rate_default": None, "measured": True, "note": "",
+                       "rate_reason": why, "edits": [{"field": "added", "new": rate, "reason": why, "by": user["name"], "at": now_iso()}]})
+    await log(q["family_id"], user["name"], f"Quotation {q['number']} v{q['version']}: line added ({b.item.strip()})")
+    return await save(q)
+
+
+@router.delete("/quotations/{qid}/lines/{lid}", summary="POL1: remove a line (Owner / Estimator, with a reason); a sent version saves as the next version")
+async def remove_line(qid: str, lid: str, reason: str = "", user=Depends(quoters)):
+    why = need_reason(user, reason)
+    q = await editable(await get_q(qid), user)
+    x = next((x for x in q["lines"] if x["id"] == lid), None)
+    if not x:
+        raise AppError(404, "Line not found")
+    q["lines"].remove(x)
+    await db.quotations.update_one({"id": q["id"]}, {"$push": {"removed": {**x, "removed_by": user["name"], "removed_at": now_iso(), "removed_reason": why}}})
+    await log(q["family_id"], user["name"], f"Quotation {q['number']} v{q['version']}: line removed ({x['item']})")
+    return await save(q)
+
+
+def side(q):
+    return {k: q.get(k) for k in ("id", "number", "version", "status", "subtotal", "discount", "taxable", "gst", "total")}
+
+
+@router.get("/quotations/{qid}/compare/{other}", summary="POL1: line-by-line differences between two versions of one quotation (added, removed, quantity, rate, totals)")
+async def compare(qid: str, other: str, user=Depends(quoters)):
+    a, b = await get_q(qid), await get_q(other)
+    if a["number"] != b["number"]:
+        raise AppError(400, "Pick two versions of the same quotation")
+    if a["version"] > b["version"]:
+        a, b = b, a
+    old, new = {x["id"]: x for x in a["lines"]}, {x["id"]: x for x in b["lines"]}
+    rows = []
+    for x in b["lines"]:
+        o = old.get(x["id"])
+        base = {"id": x["id"], "room": x["room"], "item": x["item"], "basis": x["basis"]}
+        if not o:
+            rows.append({**base, "change": "added", "qty_new": x["qty"], "rate_new": x["rate"], "amount_new": x["amount"], "diff": x["amount"]})
+            continue
+        ch = [k for k in ("qty", "rate") if o[k] != x[k]]
+        if ch:
+            rows.append({**base, "change": "changed", "fields": ch, "qty_old": o["qty"], "qty_new": x["qty"], "rate_old": o["rate"], "rate_new": x["rate"],
+                         "amount_old": o["amount"], "amount_new": x["amount"], "diff": x["amount"] - o["amount"], "reason": x.get("rate_reason") if "rate" in ch else None})
+    rows += [{"id": o["id"], "room": o["room"], "item": o["item"], "basis": o["basis"], "change": "removed", "qty_old": o["qty"], "rate_old": o["rate"],
+              "amount_old": o["amount"], "diff": -o["amount"]} for o in a["lines"] if o["id"] not in new]
+    tot = {k: {"old": a[k] or 0, "new": b[k] or 0, "diff": (b[k] or 0) - (a[k] or 0)} for k in ("subtotal", "discount", "taxable", "gst", "total")}
+    count = lambda f: sum(1 for r in rows if f(r))  # noqa: E731
+    return {"from": side(a), "to": side(b), "lines": rows, "totals": tot, "same": sum(1 for x in b["lines"] if x["id"] in old) - count(lambda r: r["change"] == "changed"),
+            "summary": {"added": count(lambda r: r["change"] == "added"), "removed": count(lambda r: r["change"] == "removed"),
+                        "qty_changed": count(lambda r: "qty" in r.get("fields", [])), "rate_changed": count(lambda r: "rate" in r.get("fields", []))}}
+
+
 class DiscountIn(BaseModel):
     discount: float = Field(ge=0, le=1000000000, description="₹")
 
