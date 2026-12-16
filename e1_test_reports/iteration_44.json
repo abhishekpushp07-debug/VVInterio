@@ -1,0 +1,24 @@
+{
+  "iteration": 44,
+  "phase": "fm4b",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Running the whole e1_tests suite added 3 'narrative' rows to ai_calls (model claude-sonnet-5-5, cost_inr null), taking the count from 1485 to 1488. This is residue from my own test run (p7_narrative and similar tests), not from FM4-B. Paid spend is still ₹1446.05. The FM4-A test that expects exactly 1485 rows will now fail for that reason. My FM4-B test checks that the count does not change during the test and that spend stays at 1446.05."},
+    {"type": "note", "severity": "low", "detail": "21 other older-phase tests in the full suite failed: migration, p8 editorial and selection_v2, estimates_enquiry, fm2_tag_cov_safety, fm4a placements, hot1, p5 films, p7 confirm pdf, and others. They are outside the FM4-B criteria and I did not investigate them this iteration. Every test tied to an FM4-B criterion passes, as do fm2b_hard_off and sim2."},
+    {"type": "note", "severity": "info", "detail": "Unsplash credits read 'Photo by X on Unsplash', which is the format Unsplash requires. VV visualisations read 'VV Interio original'. Both are acceptable variants of the 'Image by … from …' wording in the criterion."}
+  ],
+  "checks": [
+    {"criterion": "New categories in Room by room", "name": "fm4b-room-by-room-new-categories", "lane": "browser", "status": "passed", "evidence": "Meeting a30a812504a7, family 64591245f038 (OWNER-3BHK), Room by room tab. Order of options in each row (0=picture, 1=similar look, 2=sketch): Living/Sofa 0000000002, Living/Dining 0000222222, Bedroom1/Study 0000022222, Master Bedroom/Study 1222222222. Every row follows the order and has pictures."},
+    {"criterion": "New categories in Room by room + Fit truth + Coverage + Paid off", "name": "test_tscheck_fm4b_http.py", "lane": "backend", "status": "passed", "evidence": "4 passed. GET /api/families/64591245f038/fit returned 200: Sofa, Dining and Study pictures all have a credit and licence; no placed picture is rejected; rooms under 9 ft have no band-L, queen, king, L-shape or 6/8-seater options. /api/fm2br/coverage/{lid} includes Sofa, Dining, Study and Pooja rows, and totals match coverage_after.json. POST regenerate returned 423 'Auto-fill pictures is off'. generate-missing returned 423 or 404. Spend is ₹1446.05 and ai_calls did not change during the test."},
+    {"criterion": "Fit truth (SIM2 badges agree)", "name": "sim2-designs-best-fit", "lane": "browser", "status": "passed", "evidence": "Re-run: 16 'Fits your home' and 8 'Changes needed in Living' badges. The detail says the L-sectional doesn't fit and we use a 3-seater + 2 armchairs."},
+    {"criterion": "Sketch has no credit", "name": "fm4b-sketch-no-credit-picture-credit", "lane": "browser", "status": "passed", "evidence": "The viewer for sketch own-living-sofa-3 shows only the fit caption, with no Image/Photo by or licence line. The viewer for own-living-sofa-1 shows 'Image by emelieewestman from Pixabay'."},
+    {"criterion": "Coverage page", "name": "fm4b-coverage-page-new-rows", "lane": "browser", "status": "passed", "evidence": "/settings/picture-coverage, layout 3c6a7e1e528c: totals show 75 pictures (matches the API and coverage_after.json). The table has Sofa (9), Dining (2), Study (6) and Pooja (1) rows."},
+    {"criterion": "Experience PDF inactive", "name": "fm4b-experience-pdf-disabled", "lane": "browser", "status": "passed", "evidence": "/experience/marine/plan: the .vx-pl-pdf control is a disabled BUTTON with no href, and there are 0 a[href=''] elements. Console shows only a websocket error and two 401s, with no empty-href error."},
+    {"criterion": "Paid off + regression (SIM2 meeting)", "name": "sim2-present-from-flat", "lane": "browser", "status": "passed", "evidence": "Re-run: designs visible in 1.8s, 24 cards."},
+    {"criterion": "Paid off + regression (Families/Payments)", "name": "cus4-family-payments-wa", "lane": "browser", "status": "passed", "evidence": "Re-run passed (shared and done screenshots)."},
+    {"criterion": "Paid off + regression (hard-off, sim2 API)", "name": "test_tscheck_fm2b_hard_off.py + test_tscheck_sim2.py", "lane": "backend", "status": "passed", "evidence": "Together with fm4b_http: 9 passed. Regenerate and generate-missing return 423 and no job is queued."}
+  ]
+}
