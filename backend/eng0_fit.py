@@ -620,8 +620,43 @@ COL = {"bed": (198, 168, 120), "wardrobe": (150, 170, 196), "sofa": (190, 160, 1
        "counter": (170, 180, 196), "void": (120, 120, 126)}
 
 
-def sketch_png(cell, opt, px=40):
+FURN_OUT = ("void", "clear", "view", "ceiling", "loft")
+STATUS_COLOUR = {"Comfortable": "blue", "Tight": "amber", "Not workable": "red"}
+BASIS = {"bed": "nos", "sofa": "nos", "table": "nos", "tv": "rft", "storage": "rft", "counter": "rft", "wardrobe": "sqft", "ceiling": "sqft", "loft": "rft"}  # SPACE1: trade basis per kind
+
+
+def mm(x):
+    return int(round(x * 304.8))
+
+
+def space(room, opt):
+    """SPACE1: sizes, status and room summary straight from the engine boxes (no prices). Tight = fitted only under the engine's relaxed rule."""
+    furn = [b for b in opt["boxes"] if b["kind"] not in FURN_OUT]
+    built = room["L"] * room["W"] - sum(b["w"] * b["d"] for b in opt["boxes"] if b["kind"] == "void")
+    free = built - sum(b["w"] * b["d"] for b in furn)
+    g = min(opt["mins"], key=lambda m: m["gap"]) if opt["mins"] else None
+    status = "Not workable" if opt.get("walkway_violations") else "Tight" if opt.get("relaxed") else "Comfortable"
+    return {"status": status, "colour": STATUS_COLOUR[status],
+            "built_sqft": round(built, 1), "free_sqft": round(free, 1), "free_pct": round(100 * free / built) if built else None,
+            "narrowest": g and {"box": g["box"], "side": g["side"], "gap": ft(g["gap"]), "gap_mm": mm(g["gap"]), "need": ft(g["need"]), "need_mm": mm(g["need"])},
+            "items": [{"name": b["name"], "kind": b["kind"], "size": f"{ft(b['w'])} × {ft(b['d'])} × {ft(b['h'])}", "size_mm": f"{mm(b['w'])} × {mm(b['d'])} × {mm(b['h'])} mm"} for b in furn]}
+
+
+def quantities(opt):
+    """SPACE1 private quantity basis per item (rft / sqft / nos) — staff only, never priced, never on the meeting / TV / PDF."""
+    out = []
+    for b in [x for x in opt["boxes"] if x["kind"] not in ("void", "clear", "view")]:
+        basis = BASIS.get(b["kind"], "nos")
+        q = {"nos": 1, "rft": round(max(b["w"], b["d"]), 2), "sqft": round(b["w"] * b["d"], 1) if b["kind"] == "ceiling" else round(max(b["w"], b["d"]) * b["h"], 1)}[basis]
+        out.append({"itemId": b["name"], "optionType": b["kind"], "basis": basis, "quantity": q, "spec": f"{ft(b['w'])} × {ft(b['d'])} × {ft(b['h'])}"})
+    return out
+
+
+def sketch_png(cell, opt, px=40, sizes=None, spacing=None):
+    """sizes / spacing None = the classic sketch (designer page, TV). Present passes both: sizes → W×D×H labels; spacing → zones + gaps, narrowest in bold."""
     r = cell["room_def"]
+    classic = sizes is None and spacing is None
+    zones_on = classic or spacing
     L, W, m = r["L"], r["W"], 90
     im = Image.new("RGB", (int(L * px) + 2 * m + 60, int(W * px) + 2 * m + 80), (251, 248, 243))
     d = ImageDraw.Draw(im, "RGBA")
@@ -629,7 +664,7 @@ def sketch_png(cell, opt, px=40):
     Y = lambda y: m + (W - y) * px  # noqa: E731
     f, fb, fs = _font(13), _font(15), _font(11)
     rect = lambda b: [X(b["x"]), Y(b["y"] + b["d"]), X(b["x"] + b["w"]), Y(b["y"])]  # noqa: E731
-    for b in opt["boxes"]:
+    for b in opt["boxes"] if zones_on else []:
         if b["kind"] == "clear":
             d.rectangle(rect(b), fill=(232, 196, 120, 70))
         for side, need in b["needs"].items():
@@ -646,6 +681,8 @@ def sketch_png(cell, opt, px=40):
             d.rectangle(rect(b), fill=COL.get(b["kind"], (200, 200, 200)) + (235,), outline=(60, 60, 70), width=2)
             if b["kind"] != "void":
                 lab = b["name"] if b["w"] * px > 7 * len(b["name"]) else "\n".join(b["name"].split(" ", 2))
+                if sizes:
+                    lab += f"\n{ft(b['w'])} × {ft(b['d'])} × {ft(b['h'])}\n{mm(b['w'])} × {mm(b['d'])} × {mm(b['h'])} mm"
                 d.multiline_text((X(b["x"] + b["w"] / 2), Y(b["y"] + b["d"] / 2)), lab, fill=(30, 34, 44), font=fs, anchor="mm", align="center")
     for o in r.get("openings", []):
         a, w = o["at"], o["width"]
@@ -655,16 +692,21 @@ def sketch_png(cell, opt, px=40):
         lx, ly = (seg[0] + seg[2]) / 2, (seg[1] + seg[3]) / 2
         d.text((lx + (14 if o["wall"] == "E" else -14 if o["wall"] == "W" else 0), ly + (14 if o["wall"] == "S" else -14 if o["wall"] == "N" else 0)),
                o.get("name", o["kind"]), fill=(80, 100, 130), font=fs, anchor={"E": "lm", "W": "rm", "S": "mt", "N": "mb"}[o["wall"]])
-    for mm in opt["mins"]:
-        b = next((x for x in opt["boxes"] if x["name"] == mm["box"]), None)
+    low = min(opt["mins"], key=lambda g: g["gap"]) if opt["mins"] else None
+    for g in opt["mins"] if zones_on else []:
+        b = next((x for x in opt["boxes"] if x["name"] == g["box"]), None)
         if b:
-            cx, cy = {"S": (b["x"] + b["w"] / 2, b["y"] - mm["gap"] / 2), "N": (b["x"] + b["w"] / 2, b["y"] + b["d"] + mm["gap"] / 2),
-                      "W": (b["x"] - mm["gap"] / 2, b["y"] + b["d"] / 2), "E": (b["x"] + b["w"] + mm["gap"] / 2, b["y"] + b["d"] / 2)}[mm["side"]]
-            d.text((X(cx), Y(cy)), ft(mm["gap"]), fill=(20, 80, 150), font=f, anchor="mm")
+            cx, cy = {"S": (b["x"] + b["w"] / 2, b["y"] - g["gap"] / 2), "N": (b["x"] + b["w"] / 2, b["y"] + b["d"] + g["gap"] / 2),
+                      "W": (b["x"] - g["gap"] / 2, b["y"] + b["d"] / 2), "E": (b["x"] + b["w"] + g["gap"] / 2, b["y"] + b["d"] / 2)}[g["side"]]
+            if spacing and g is low:
+                d.multiline_text((X(cx), Y(cy)), f"{ft(g['gap'])}\n{mm(g['gap'])} mm\nnarrowest", fill=(20, 60, 130), font=fb, anchor="mm", align="center")
+            else:
+                d.text((X(cx), Y(cy)), ft(g["gap"]), fill=(20, 80, 150), font=f, anchor="mm")
     d.text((X(L / 2), m - 50), f"{cell['room']} {ft(L)} × {ft(W)} · {cell['category']} option {opt['n']}", fill=(31, 42, 55), font=fb, anchor="mm")
     d.text((X(L / 2), m - 30), f"{LEVEL_LABEL[opt['level']]} · {opt['type']}", fill=(90, 90, 100), font=f, anchor="mm")
     d.text((10, im.height - 66), (r.get("source_note") or "Doors / windows from the Owner's plan. ") + (r.get("unclear") or ""), fill=(120, 90, 40), font=fs)
-    d.text((10, im.height - 48), "Blue = walkway (2′ beside bed, 2′6″ at its foot and in front of wardrobes / counters) · amber = door swing / opening kept clear · grey = wall / shaft", fill=(20, 80, 150), font=fs)
+    if zones_on:
+        d.text((10, im.height - 48), "Blue = walkway (2′ beside bed, 2′6″ at its foot and in front of wardrobes / counters) · amber = door swing / opening kept clear · grey = wall / shaft", fill=(20, 80, 150), font=fs)
     d.text((10, im.height - 30), f"Scale 1 ft = {px} px", fill=(90, 90, 100), font=fs)
     bio = io.BytesIO()
     im.save(bio, "PNG")

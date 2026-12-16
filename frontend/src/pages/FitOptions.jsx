@@ -6,6 +6,8 @@ import { api, errMsg } from "../lib/api";
 import { LgBubbles, StatusPill } from "../components/kit";
 import { PageHead, PrimaryButton, QuietButton } from "../components/glass";
 import { FitOptionCard } from "../components/fit";
+import { Quantities } from "../components/space/Space";
+import { useAuth } from "../lib/auth";
 import { OptionTools, useFlat } from "../components/fm2/Curate";
 import { CurateBar } from "../components/fm2/CurateBar";
 import { MinProgress, MissingBar, RegenerateButton } from "../components/fm2b/Fm2b";
@@ -51,6 +53,7 @@ function Ranking({ ranking }) {
 }
 
 function Detail({ lid }) {
+  const { user } = useAuth();
   const [d, setD] = useState(null);
   const [err, setErr] = useState("");
   const load = useCallback(() => api.get(`/fit/layouts/${lid}`).then((r) => setD(r.data)).catch((e) => setErr(errMsg(e))), [lid]);
@@ -77,6 +80,7 @@ function Detail({ lid }) {
           <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2">{c.options.map((o) => <FitOptionCard key={o.id} o={o} staff testid={`fit-opt-${o.id}`} onOpen={() => window.open(`${process.env.REACT_APP_BACKEND_URL}${o.sketch}`, "_blank")}>
             {flat && <OptionTools o={o} room={r} cat={c} flat={flat} setFlat={setFlat} onDone={load} />}
             <RegenerateButton o={o} lid={lid} onDone={load} />
+            {["Owner", "Consultant"].includes(user?.role) && <Quantities o={o} testid={`fit-qty-${o.id}`} />}
             {!o.picture && o.kit && <Kit o={o} onDone={load} />}</FitOptionCard>)}</div>
         </div>)}
       </section>)}

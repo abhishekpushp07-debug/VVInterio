@@ -4,6 +4,7 @@ import { PrimaryButton, QuietButton } from "../../components/glass";
 import { Heart } from "lucide-react";
 import { LgBubbles } from "../../components/kit";
 import { FitOptionCard, absPic, sketchUrl } from "../../components/fit";
+import { SpaceNote, SpaceToggles, layered } from "../../components/space/Space";
 import { useViewer } from "../../components/viewer/Viewer";
 import { Credit, picSrc } from "../id1/common";
 import { tvMedia } from "./common";
@@ -13,10 +14,11 @@ export const MODES = [{ value: "fit", label: "Fits my rooms" }, { value: "poster
 // FIT1 REQ-809/812: Made for your flat first (the normal design cards), then per room the fitted options, each captioned with its fit
 export function FitView({ fit, styles, renderCard, onOption }) {
   const { open: view } = useViewer();
+  const [layers, setLayers] = useState({ sizes: false, spacing: false });
   const made = (fit.made_for_flat || []).map((m) => ({ m, s: styles.find((x) => x.style_id === m.style_id) })).filter((x) => x.s);
   const openOpt = (o, list) => {
     onOption(o.id);
-    view(list.map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, credit: x.picture ? <Credit p={x.picture} /> : undefined, label: ["VV visualisation", "Similar look"].includes(x.source) ? (x.source === "Similar look" ? "Similar look — sized for your room" : x.source) : undefined })), list.indexOf(o));
+    view(list.map((y) => layered(y, layers)).map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, credit: x.picture ? <Credit p={x.picture} /> : undefined, label: ["VV visualisation", "Similar look"].includes(x.source) ? (x.source === "Similar look" ? "Similar look — sized for your room" : x.source) : undefined })), list.indexOf(o));
   };
   return <div className="space-y-8" data-testid="fit-view">
     <section className="space-y-3" data-testid="fit-made-for-flat">
@@ -25,12 +27,14 @@ export function FitView({ fit, styles, renderCard, onOption }) {
         {renderCard(m.cover ? { ...s, hero: m.cover } : s)}<p className="px-2 text-xs text-ink/60" data-testid={`fit-made-note-${s.style_id}`}>{m.total ? `Fits ${m.ok} of ${m.total} pieces in your rooms${m.misses?.[0] ? ` · ${m.misses[0]}` : ""}` : "Chosen for your flat by your designer"}</p></div>)}</div>
         : <p className="text-sm text-ink/60">Getting designs ready…</p>}
     </section>
+    <SpaceToggles layers={layers} onChange={setLayers} />
     {fit.rooms.map((r) => <section key={r.room_id} className="space-y-3" data-testid={`fit-room-${r.room_id}`}>
       <div className="flex flex-wrap items-baseline gap-3"><h3 className="font-serif text-3xl text-ink">{r.name}</h3><span className="text-sm text-ink/55">{r.size}</span></div>
       {r.categories.map((c) => <div key={c.category} className="space-y-2">
         <div className="text-sm font-semibold text-ink/70">{c.label || c.category}</div>
         <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2" data-testid={`fit-row-${r.room_id}-${c.category.replace(/\s/g, "-").toLowerCase()}`}>
-          {c.options.map((o) => <FitOptionCard key={o.id} o={o} testid={`fit-opt-${o.id}`} onOpen={() => openOpt(o, c.options)} />)}</div>
+          {c.options.map((o) => <FitOptionCard key={o.id} o={layered(o, layers)} testid={`fit-opt-${o.id}`} onOpen={() => openOpt(o, c.options)}>
+            <SpaceNote o={o} layers={layers} testid={`fit-space-${o.id}`} /></FitOptionCard>)}</div>
       </div>)}
     </section>)}
   </div>;

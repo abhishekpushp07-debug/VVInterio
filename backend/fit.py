@@ -12,7 +12,7 @@ from fastapi.responses import Response
 import eng0_fit as F
 from core import AppError, db, now_iso
 from families import front as front_dep
-from routes_studio import editor
+from routes_studio import editor, roles_only
 
 router = APIRouter(prefix="/api", tags=["FIT1 fits my rooms"])
 pub = APIRouter(prefix="/api/fit", tags=["FIT1 fits my rooms"])
@@ -629,7 +629,7 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
                             used.add(sim["id"])
                 row = {"id": o["id"], "n": o["n"], "level": o["level"], "level_label": F.LEVEL_LABEL[o["level"]], "type": base_type(o), "caption": cu.get("caption") or caption(r, c, o),
                        "picture": pic, "source": src, "label": {"shared": "Also in rooms like this", SIMILAR: "Similar look — sized for your room"}.get(src, VV_LABEL if src == VV_LABEL else None),
-                       "sketch": f"/api/fit/sketch/{o['id']}.png"}
+                       "sketch": f"/api/fit/sketch/{o['id']}.png", "space": F.space(r, o)}
                 if staff and not meeting:  # staff notes and curation flags never reach the meeting, the family view or the TV
                     row.update(spec=o["spec"], reason=f and f.get("reason") if src == "database" and not ch else None, note=cu.get("note"), chosen=bool(ch),
                                pinned=o["id"] in pins, hidden=o["id"] in hidden, auto_caption=caption(r, c, o))
@@ -673,10 +673,17 @@ def group_of_option(oid):
 
 
 @pub.get("/sketch/{oid}.png", summary="To-scale top-view sketch of one fitted option (no prices; used by the meeting, the TV and the designer page)")
-async def sketch(oid: str):
+async def sketch(oid: str, sizes: Optional[int] = None, spacing: Optional[int] = None):
     c, o = find_option(await group_cells(group_of_option(oid)), oid)
-    png = await asyncio.to_thread(F.sketch_png, c, o)
+    layers = {} if sizes is None and spacing is None else {"sizes": bool(sizes), "spacing": bool(spacing)}  # SPACE1 Present toggles
+    png = await asyncio.to_thread(F.sketch_png, c, o, **layers)
     return Response(png, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+
+@router.get("/fit/options/{oid}/quantities", summary="SPACE1: private quantity basis per item (rft / sqft / nos) — Owner / Consultant only; never on the meeting, TV or PDF; no prices")
+async def option_quantities(oid: str, user=Depends(roles_only(["Owner", "Consultant"], "Only the owner or a consultant can see quantities"))):
+    c, o = find_option(await group_cells(group_of_option(oid)), oid)
+    return {"option_id": oid, "room": c["room"], "rows": F.quantities(o)}
 
 
 @pub.get("/vv/{pid}.jpg", summary="A judge-passed VV visualisation (only passing pictures are ever served)")
