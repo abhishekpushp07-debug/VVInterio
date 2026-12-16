@@ -238,3 +238,16 @@ async def send(qid: str, user=Depends(quoters)):
 def selprice_inr(p):
     from cus2 import inr
     return inr(p)
+
+
+@router.get("/quotations/{qid}/pdf", summary="COST1: the quotation as a PDF (A4, page n of N, totals at the end)")
+async def pdf(qid: str, user=Depends(quoters)):
+    from fastapi.responses import Response
+    from starlette.concurrency import run_in_threadpool
+
+    import pdf_quote
+    from cus2 import inr
+    q = await get_q(qid)
+    f = await db.projects.find_one({"id": q["family_id"]}, {"_id": 0, "name": 1})
+    data = await run_in_threadpool(pdf_quote.build, q, inr, (f or {}).get("name", ""))
+    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{q["number"]}-v{q["version"]}.pdf"'})

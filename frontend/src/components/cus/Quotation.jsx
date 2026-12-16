@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Check, FilePlus2, Send } from "lucide-react";
+import { Check, Download, FilePlus2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton } from "../glass";
@@ -52,6 +52,7 @@ export function QuotationSection({ fid, role, onChange }) {
   const make = () => act(() => api.post(`/families/${fid}/quotations`, {}), "Quotation made");
   const edit = (lid, body) => act(() => api.patch(`/quotations/${cur.id}/lines/${lid}`, body), cur.frozen ? "Saved as a new version" : null);
   const disc = (v) => act(() => api.patch(`/quotations/${cur.id}`, { discount: v }), cur.frozen ? "Saved as a new version" : null);
+  const pdf = async () => { try { const r = await api.get(`/quotations/${cur.id}/pdf`, { responseType: "blob" }); const u = URL.createObjectURL(r.data); const a = document.createElement("a"); a.href = u; a.download = `${cur.number}-v${cur.version}.pdf`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); } catch (e) { toast.error(errMsg(e)); } };
   const send = () => act(() => api.post(`/quotations/${cur.id}/send`), "Sent — this version is now frozen");
   if (!list) return <div className="h-40 lg-skeleton rounded-3xl" />;
   if (list.error) return <p className="text-sm text-ink/60" data-testid="quote-error">{list.error}</p>;
@@ -70,7 +71,8 @@ export function QuotationSection({ fid, role, onChange }) {
         {rooms.map((r) => <tbody key={r} data-testid={`quote-room-${r.replace(/\W+/g, "-").toLowerCase()}`}><tr><td colSpan={4} className="pt-4 font-serif text-lg text-ink">{r}</td></tr>
           {cur.lines.filter((x) => x.room === r).map((x) => <Line key={x.id} x={x} q={cur} canRate={["Owner", "Estimator"].includes(role)} onSave={edit} />)}</tbody>)}</table></div>
       <Totals q={cur} onDiscount={disc} />
-      <div className="flex flex-wrap gap-2">{!cur.frozen && <PrimaryButton onClick={send} data-testid="quote-send"><Send className="h-4 w-4" />Send (freeze this version)</PrimaryButton>}</div>
+      <div className="flex flex-wrap gap-2">{!cur.frozen && <PrimaryButton onClick={send} data-testid="quote-send"><Send className="h-4 w-4" />Send (freeze this version)</PrimaryButton>}
+        <QuietButton onClick={pdf} data-testid="quote-pdf"><Download className="h-4 w-4" />Download PDF</QuietButton></div>
     </div>}
   </div>;
 }

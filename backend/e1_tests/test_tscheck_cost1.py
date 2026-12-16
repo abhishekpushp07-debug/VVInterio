@@ -114,3 +114,24 @@ def test_send_freezes_and_edit_makes_next_version(owner, fam):
     assert sorted(vs) == [(1, "sent"), (2, "sent"), (3, "draft")]
     tl = " ".join(e.get("text", "") for e in DB.projects.find_one({"id": fid}, {"timeline": 1})["timeline"])
     assert f"Quotation {q['number']} v1 sent" in tl and f"Quotation {q['number']} v2 started from sent v1" in tl
+
+
+def test_pdf_pages_totals(owner, fam):
+    import pymupdf
+    fid, _ = fam
+    q = make(owner, fid)
+    r = owner.get(f"/quotations/{q['id']}/pdf")
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf"
+    d = pymupdf.open(stream=r.content, filetype="pdf")
+    n = d.page_count
+    for i, p in enumerate(d):
+        t = p.get_text()
+        assert f"Page {i + 1} of {n}" in t
+        for w in p.get_text("words"):  # nothing runs past the page edge
+            assert w[0] >= 0 and w[2] <= p.rect.width + 0.5 and w[3] <= p.rect.height + 0.5
+    full = " ".join(p.get_text() for p in d)
+    assert q["number"] in full and "Total" in full and "GST 18% (after discount)" in full
+    from cus2 import inr
+    assert inr(q["total"]) in full and inr(q["subtotal"]) in full
+    assert all(x["item"].split()[0] in full for x in q["lines"])
+    assert httpx.get(f"{BASE}/quotations/{q['id']}/pdf", timeout=30).status_code == 401
