@@ -296,8 +296,8 @@ async def empty_options(lid=None):
     q = {"layout_id": lid} if lid else {}
     out = {}
     async for d in db.fit_layouts.find(q, {"_id": 0, "layout_id": 1}):
-        lay = await db.layouts.find_one({"id": d["layout_id"]}, {"_id": 0, "code": 1, "key": 1, "name": 1, "site_id": 1})
-        if not lay:
+        lay = await db.layouts.find_one({"id": d["layout_id"]}, {"_id": 0, "code": 1, "key": 1, "name": 1, "site_id": 1, "archived": 1})
+        if not lay or lay.get("archived"):
             continue
         rooms = await FIT.fit_rooms_view(await FIT.fit_of(d["layout_id"]), layout_id=d["layout_id"])
         for r in rooms:

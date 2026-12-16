@@ -1,4 +1,4 @@
-"""Archive (never delete) tscheck-* test residue: leads, families and visits. Idempotent; also called by e1_tests at session end."""
+"""Archive (never delete) tscheck-* test residue: leads, families, visits, societies and flat types. Idempotent; also called by e1_tests at session end."""
 
 from bson import ObjectId
 import os
@@ -24,6 +24,7 @@ def run(db=None, before=None):
            "families": db.projects.update_many({"$and": [{"kind": "family", "$or": [{"name": RX}, {"family.name": RX}], "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count,
            "visits": db.visits.update_many({"$and": [{"$or": [{"name": RX}, {"lead_id": {"$in": lids}}, {"status": "Expired", "name": ""}], "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count}
     out["societies"] = db.sites.update_many({"$and": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}, "archived": {"$ne": True}}, old]}, {"$set": {**tag, "show_on_website": False}}).modified_count
+    out["flat_types"] = db.layouts.update_many({"$and": [{"name": RX, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
     return out
 
 
