@@ -15,6 +15,7 @@ export function wire({
   orbit,
   scene,
   initial,
+  recovery,
   onRoom,
   onPlayback,
   onError,
@@ -24,21 +25,22 @@ export function wire({
   const hotkeys = new Set(),
     fingers = new Map(),
     unbind = [];
-  let index = initial,
-    cam = viewpoint(initial, orbit),
+  // A guide advances its own camera. Keep this pair together on a renderer change.
+  let index = recovery?.index ?? initial,
+    cam = recovery?.cam ?? viewpoint(initial, orbit),
     frame = 0,
     last = 0,
     dirty = true,
     fast = false,
     closed = false;
-  let guide = null,
-    paused = false,
+  let guide = course ? recovery?.guide ?? null : null,
+    paused = !!guide,
     sx = 0,
     sy = 0,
     stickId = null;
   let targetX = 0,
     targetY = 0,
-    zoom = 1,
+    zoom = cam.zoom,
     panX = 0,
     panY = 0;
   function listen(el, evt, listener, opts) {
@@ -110,8 +112,8 @@ export function wire({
       reposition(index);
       guide = makeGuide(cam, course, index);
     }
-    paused = false;
-    onPlayback('active');
+    paused = document.hidden;
+    onPlayback(paused ? 'paused' : 'active');
     last = 0;
     redraw();
   }
@@ -288,6 +290,7 @@ export function wire({
     if (!base.contains(e.relatedTarget)) hotkeys.clear();
   });
   listen(window, 'blur', headerBlur);
+  listen(window, 'pagehide', headerBlur);
   listen(document, 'visibilitychange', () => {
     if (document.hidden) headerBlur();
   });
@@ -309,6 +312,11 @@ export function wire({
   }
   return {
     dispose,
+    suspendWalk() {
+      // No canvas, pointer ownership or renderer state is transferred.
+      dispose();
+      return { index, cam, guide };
+    },
     magnify,
     toggleGuide,
     stopGuide,

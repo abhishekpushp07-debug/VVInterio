@@ -82,7 +82,8 @@ export default function Spatial({
     knob = useRef(null),
     marker = useRef(null);
   const controller = useRef(null),
-    initial = useRef({ start, auto });
+    initial = useRef({ start, auto }),
+    savedWalk = useRef(null);
   const [current, setCurrent] = useState(start),
     [playback, setPlayback] = useState('idle');
   const [status, setStatus] = useState('loading'),
@@ -98,6 +99,7 @@ export default function Spatial({
   useEffect(() => {
     const c = controller.current,
       old = initial.current;
+    if (start !== old.start || auto !== old.auto) savedWalk.current = null;
     initial.current = { start, auto };
     if (!c) return;
     if (start !== old.start) c.reposition(start);
@@ -118,6 +120,11 @@ export default function Spatial({
     const abort = new AbortController(),
       signal = abort.signal;
     let scene, controls, hintTimer;
+    // The checkpoint belongs to this mounted walk and these immutable media paths only.
+    const saved = savedWalk.current;
+    if (!mediaOn() || orbit || (saved && (
+      saved.model !== model || saved.mask !== mask || saved.sky !== sky || saved.course !== course
+    ))) savedWalk.current = null;
     if (!mediaOn()) { setStatus('error'); return () => abort.abort(); }
     setStatus('loading');
     setHint(true);
@@ -133,8 +140,13 @@ export default function Spatial({
         setStatus('error');
       }
     };
+    let recovering = false;
     const fallback = () => {
-      if (!signal.aborted) {
+      if (!signal.aborted && !recovering) {
+        recovering = true;
+        if (!orbit && controls) {
+          savedWalk.current = { model, sky, mask, course, state: controls.suspendWalk() };
+        }
         if (software) fault();
         else setSoftware(true);
       }
@@ -158,7 +170,8 @@ export default function Spatial({
         return;
       }
       const here = initial.current;
-      setCurrent(here.start);
+      const recovery = savedWalk.current?.state;
+      setCurrent(recovery?.index ?? here.start);
       controls = wire({
         host: host.current,
         base: base.current,
@@ -168,6 +181,7 @@ export default function Spatial({
         orbit,
         scene,
         initial: here.start,
+        recovery,
         onRoom: setCurrent,
         onPlayback: setPlayback,
         onError: fallback,
@@ -181,10 +195,14 @@ export default function Spatial({
           controls.toggleGuide();
         }
       };
+      savedWalk.current = null;
       controller.current = controls;
       setGuided(available);
       setStatus('ready');
-      if (here.auto && available) {
+      if (recovery) {
+        setHint(false);
+        setPlayback(recovery.guide && available ? 'paused' : 'idle');
+      } else if (here.auto && available) {
         setHint(false);
         controls.startTour();
       }
