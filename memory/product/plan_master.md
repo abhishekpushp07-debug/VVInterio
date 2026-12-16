@@ -1,0 +1,107 @@
+# VV Interio — Master plan: phases → pockets (register)
+
+Version: 17 Dec 2026. Owner rule: every piece of work is a pocket, and every pocket belongs to a phase. This file is the single register; the builder follows it in order.
+
+## Pocket rules (apply to every pocket)
+1. **One pocket = one small, self-contained change.** It has its own acceptance check and its own commit, tagged `[PHASE.N]`, and can be reverted on its own.
+2. **No cross-pocket edits.** A pocket touches only the files in its scope. Shared files (App.js, auth, Present, payments) are touched only by a pocket that names them.
+3. **Blocked pocket:** record the reason in this register and move to the next pocket. If a whole phase is blocked, move to the next phase.
+4. **Closing a phase:** the builder's own tests pass, then the independent e2e test passes, then the register is marked done. No phase is "done" on builder evidence alone.
+5. **Always true:**
+   - no paid AI; FM2b off
+   - add-only data changes, double-boot safe
+   - frozen PDFs, chosen designs, assignments and production untouched unless the owner acts
+   - live Experience switch Off, mediaBase empty until an approved host exists
+   - LG kit, plain words, ≥44 px targets
+6. **External input** (Experience-team packets): staged under `/tmp/marine/…` and SHA-checked. It is assigned to a named pocket and never patched in ad hoc.
+
+## Done (independently tested)
+- SIM1, SIM2: simple add, simple present
+- CUS1–CUS5: families, payments, collections, WhatsApp
+- EXP1–EXP3: Marine viewer integrated in preview
+- DEDUP1
+- FM2b-R, FM4-A, FM4-B: free pictures, +537 reviewed
+
+## Remaining phases, in order
+
+### P1 · QA1 — test health and zero spend (builder pockets done — ready for QA1.7, root)
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| QA1.1 | Paid-AI gate: fake AI responses, no provider credentials in the test env, outbound AI blocked, fake-call proof (a blocked call fails even if the test catches it) | Full suites run; ai_calls count and spend unchanged | Done (builder) | 669fd6b | memory/product/qa1/report.md §1; backend/e1_tests/test_qa1_zero_spend.py |
+| QA1.2 | Classify all 21 failing older tests: real regression / stale expectation / isolation | Table with a reason for each | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 |
+| QA1.3 | Fix real regressions narrowly in app code | Proof per fix | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (a) |
+| QA1.4 | Update stale expectations, citing the phase that changed them | No test deleted | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (b) |
+| QA1.5 | Isolation: fixtures, locks, snapshots; make count checks relative | Parallel-safe | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (c) |
+| QA1.6 | Two clean default parallel runs; list every skip with its reason | Green twice | Done (builder) | 1411d78…HEAD | memory/product/qa1/report.md §3–4; memory/product/qa1/skips.txt |
+| QA1.7 | Independent e2e (regression sample) | Pass | Root | — | — |
+
+### P2 · ASSET1 — asset library and cards (asset-first)
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| A1.1 | Write asset1/requirement.md + journeys.md | Docs | Done (builder) | f68560e | memory/product/asset1/requirement.md, journeys.md |
+| A1.2 | Export optionType vocabulary → `vv_option_types.json` | Every engine type with category and size classes | Done (builder) | cf8cc97 | memory/product/asset1/vv_option_types.json |
+| A1.3 | Export clearance rules the engine actually uses → `vv_clearance_rules.json` | Real thresholds; "not yet in engine" where absent; differences from the indicative values listed | Done (builder) | 467456c | memory/product/asset1/vv_clearance_rules.json |
+| A1.4 | Asset-card JSON Schema + private measure-sheet schema; align with Experience `draft.schema.json` (A1.04) | Schema plus a diff note | Done (builder) | cecf916 | memory/product/asset1/asset_card.schema.json, measure_sheet.schema.json, schema_diff.md |
+| A1.5 | Asset library screen (read-only over existing pictures, films, tours, plans, posters) with filters and search | Owner/Designer only | Done (builder) | 4e9afaf | /studio/assets; memory/product/asset1/a112_library.jpeg |
+| A1.6 | Draft importer: Marine v2 (41), idempotent; retire/replace keeps history; in-place byte change refused; unknown values blank; poster exactly once | Fixture tests, including the A1.007 rules | Done (builder) | 4e9afaf | e1_tests/test_tscheck_asset1.py (5 pass). Created the 41 Marine drafts in asset_cards: Owner import 16 Dec 08:05 UTC from /tmp/marine/v2/manifest.json (ab15c839…6e8); re-keyed to stable variant IDs 12:14, logged in each card history, no file bytes changed |
+| A1.7 | Owner review of drafts: approve/reject, licence checked separately | Approved assets join the library | Done (builder) | 4e9afaf | e1_tests/test_tscheck_asset1.py |
+| A1.8 | "Suggested assets" per flat/room, ranked by the fit engine (exact → ±4″ → ±12% → clearance) | Ranking matches the fit API | Done (builder) | 4e9afaf | e1_tests/test_tscheck_asset1.py::test_suggest_ranked_and_assign_undo |
+| A1.9 | One-tap assign via EXISTING links (project / tower / flat type / flat, per level) + Undo | No new precedence; Present unchanged until assigned | Done (builder) | 4e9afaf | e1_tests/test_tscheck_asset1.py::test_suggest_ranked_and_assign_undo |
+| A1.10 | Worked sample room (Marine master) + spacing-overlay proposal | Docs | Done (builder) | 7a34a0b | memory/product/asset1/sample_room_master.json, spacing_overlay_proposal.md |
+| A1.12 | Card completeness for the 20-tag picture cards (fit_cards 2,479). Gaps found 17 Dec: quality score empty on all 2,479; materials missing 318; colours missing 91; 44 cards missing level/style/camera angle/India fit. Fill truthfully with preview-only local models + visual spot-review. Anything unknown stays blank and is flagged "needs review", never guessed. Add a completeness column to the library. | 0 silent blanks; every gap either filled or flagged | Done (builder) | 823c7b9 | memory/product/asset1/a112_report.md (0 silent blanks; 155 cards flagged; 0 placements changed) |
+| A1.11 | Independent e2e (covers A1.12) | Pass | Root | — | — |
+
+ASSET1 notes: A1.5–A1.9 share one backend module (`backend/asset1.py`), so they are one commit with all five tags (rule 1 exception, recorded). EXP4 work in progress (Marine 004/005/007 edits + reply_005) is parked in `git stash` "EXP4-wip" until P3.
+
+### P3 · EXP4 — Marine viewer fixes + Reply 005
+| Pocket | Scope | Accept |
+|---|---|---|
+| E4.1 | Checkpoint | Tag |
+| E4.2 | 004: camera.diff + readability.css, merged by inspection | No overwrite |
+| E4.3 | 005: short.css appended once | Zoom buttons clear of Plan/Enter; labels wrap |
+| E4.4 | Check empty href/src; fix only if still present | 0 warnings |
+| E4.5 | 007: Auto Walk keeps its place (controls.js + spatial/index.jsx); 006 dependency marked blocked if needed | Never resumes by itself |
+| E4.6 | Emulated matrix: 568×285 / 568×320 × insets 0/20/34; 390↔844 rotation; text 100/150/200% | Labelled as emulation |
+| E4.7 | Reply 005: draft counts, importer differences, unknowns blank, vocabulary + clearance files | File ready for the owner |
+| E4.8 | Independent e2e | Pass |
+
+### P4 · SPACE1 — product sizes and spacing in Present (uses VV's own fit geometry now; Experience geometry when v3 cards arrive)
+| Pocket | Scope | Accept |
+|---|---|---|
+| S1.1 | "Product sizes" toggle on Room by room sketches: footprint, W×D×H in ft-in and mm | Sizes match the fit engine |
+| S1.2 | "Spacing" toggle: opening/use zones shaded, narrowest gap labelled | Zones match the clearance rules |
+| S1.3 | Status words Comfortable / Tight / Not workable (blue / amber / red, no green) | Agrees with the engine |
+| S1.4 | Room summary: built area, free floor (sq ft, %), narrowest gap | Exact |
+| S1.5 | Private quantity basis per item (rft / sqft / nos), staff-only, never on meeting / TV / PDF | Owner/Consultant only |
+| S1.6 | Independent e2e | Pass |
+
+### P5 · MB23R — mood boards: review and publish (no paid AI)
+| Pocket | Scope | Accept |
+|---|---|---|
+| M1.1 | Review existing drafts in rounds of 60; contact sheets with reasons | ≤2 flawed per 60 approved |
+| M1.2 | Credits and colour palettes per board | Every board credited |
+| M1.3 | Publish approved boards to meetings / Inspiration | Only approved boards |
+| M1.4 | Production pack add-only, with the approved posters only | Fresh-db, upgrade and double-boot proofs |
+| M1.5 | Independent e2e | Pass |
+
+### P6 · FM5 — meeting polish
+| Pocket | Scope | Accept |
+|---|---|---|
+| F5.1 | "Designs are ready" gentle note when preparation finishes mid-meeting | No reload |
+| F5.2 | Share the family's Summary (loved designs, hearts) by private expiring link + WhatsApp tap | No prices; revocable |
+| F5.3 | Quick notes from "⋯" without leaving the meeting | Saved to Timeline |
+| F5.4 | Independent e2e | Pass |
+
+### P7 · COST1 — quotation from measured quantities (design first, owner-visible plan)
+Uses the S1.5 quantities and existing price bands; pricing stays private. Its pockets are written when P4 closes.
+
+### P8 · APP1 — staff and client mobile app (Expo, mirrors web; e1_expo_frontend_dev)
+Its pockets are written when P6 closes.
+
+### Blocked (external)
+- **HOST1 / Report B:** 85 media checks, 9 blocked pockets, Furnished pins, both films, downloads. Waits on the approved HTTPS media root from the Experience team.
+  - 008 (16 Dec): their public V1 tour host is NOT usable as mediaBase. Its manifest returns 404, CORS fails from the VV preview, range reads return the whole file, and GLBs come back as a generic type. mediaBase stays empty.
+  - Their local HTTPS rehearsal passed (61 files, 122 preflights, 16 seeks), but it does not close Report B.
+  - E4.7 Reply 005 must answer 008: the preview origin `https://vv-interiors--7a7aqah4.preview.emergentagent.com`, QA1 sign-off status, and the vocabulary + clearance files with their revision. Unknowns are preserved.
+- **Physical Android checks:** wait on an owner device or tester.
+- **Pooja pictures:** wait on the studio's own photos (free sources are exhausted).

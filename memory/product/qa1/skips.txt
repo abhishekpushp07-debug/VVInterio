@@ -1,19 +1,16 @@
-## e1_tests (run 6)
-[2] conftest.py:40: PAID AI — 'AI price explanation' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
-[3] e1_tests/test_tscheck_exp1_settings.py: superseded by EXP2 (test_tscheck_exp2_settings.py)
-[2] conftest.py:40: PAID AI — 'Live Helper' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
-[1] conftest.py:40: PAID AI — 'AI price band job' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
+# Skips in the accepted runs (tests/ run 18, e1_tests run 18) — pytest -rs, grouped
 
-## tests/ (run 6)
+## tests/
 [5] conftest.py:40: PAID AI — 'Live Helper' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
 [1] tests/test_fit1_retest.py:62: tester flat type archived to Recently deleted (LG-C tscheck cleanup)
 [1] tests/test_vv_phase6_iter13.py:168: no unapproved item in that family
+[1] tests/test_vv_id1_pictures.py:242: no suitable free-licence picture returned by Wikimedia right now
 [1] tests/test_id3_pictures_api.py:127: no draft-only stored picture found
-[1] tests/test_vv_phase9a.py:71: PAID live AI call (Universal Key) — set VV_ALLOW_PAID_TESTS=1 to run
-[3] conftest.py:40: PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
 [1] conftest.py:40: PAID AI — 'AI price band' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
 [1] tests/test_vv_phase7.py:230: PAID live AI call (Universal Key) — set VV_ALLOW_PAID_TESTS=1 to run
 [1] tests/test_vv_phase7.py:264: PAID live AI call (Universal Key) — set VV_ALLOW_PAID_TESTS=1 to run
+[1] tests/test_vv_phase9a.py:71: PAID live AI call (Universal Key) — set VV_ALLOW_PAID_TESTS=1 to run
+[3] conftest.py:40: PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
 [1] conftest.py:40: PAID AI — 'AI price band job' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
 [1] tests/test_ops1_t1_public.py:96: batch only exercised while models are missing (no real sourcing run)
 [1] tests/test_vv_phase7_iter15.py:144: PAID live AI call (Universal Key) — set VV_ALLOW_PAID_TESTS=1 to run
@@ -23,6 +20,12 @@
 [1] tests/test_pres2.py:131: PRES3 evidence: the proof family now has a design chosen
 [1] tests/test_vv_phase9b_retest.py:90: No generating concepts present (Wave 1 paused)
 [2] conftest.py:40: PAID AI — 'Growth auto-resume' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
-[1] tests/test_vv_c10_2_edge_iter27.py:56: Cannot control 'now'; bug reproduced manually: walk-in on Sunday 13 Dec 10:15 IST assigned to Rohan (weekly Sunday=None, branch closed) - visits.walk_in ignores weekly availability/leave/
-[1] tests/test_vv_c10_2_iter26_t1.py:73: no older cached film left
+[1] tests/test_vv_c10_2_edge_iter27.py:56: Cannot control 'now'; bug reproduced manually: walk-in on Sunday 13 Dec 10:15 IST assigned to Rohan (weekly Sunday=None, branch closed) - visits.walk_in ignores weekly availability/leave/branch hours
 [1] conftest.py:40: PAID AI — 'Growth wave resume' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
+[1] tests/test_vv_c10_2_iter26_t1.py:78: no older cached film left
+
+## e1_tests/
+[2] conftest.py:40: PAID AI — 'AI price explanation' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
+[3] e1_tests/test_tscheck_exp1_settings.py: superseded by EXP2 (test_tscheck_exp2_settings.py)
+[2] conftest.py:40: PAID AI — 'Live Helper' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
+[1] conftest.py:40: PAID AI — 'AI price band job' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run

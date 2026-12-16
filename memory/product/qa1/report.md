@@ -63,13 +63,40 @@ No test was deleted.
 | `phase8b_iter18` brand absent | (c) | Another module saves test brand details and restores them; the test waits for the restore. |
 | `phase1` unauth sweep timeout | (c) | 30 s → 90 s under the parallel run. Every request also gets a 240 s default timeout: a request with none hung a worker. |
 
-## 3 · Done criteria
-See the run table in the handoff message: both suites run in the default parallel run (`-n 2 --dist loadscope`).
-- Frozen PDFs are unchanged (18 v1 hashes, `p8 selection_v2`). Chosen designs are unchanged (FM2b-R frozen script).
-- `/api/health` and `/api/openapi.json` return 200.
-- Git is clean.
+### 2b · Second round (16 Dec, runs 8–18)
+Environment incidents first (not code): run 8 died when MongoDB stopped because `/data/db`'s volume was full (pip / npm caches removed, 1 GB free since; no data touched). The container was later moved: `/opt/vv_source` (catalogues, Master PDF, 9 mood-board references) vanished again and was restored from the Owner's uploads. Run 10 started without the backend URL in its environment (runner fixed). Run 16 died because a test-file edit made the backend reload, and the reload hung (so: no edits under `/app/backend` while a run is going).
+
+| Test | Class | Fix |
+|---|---|---|
+| `fm2/needed` 502s (`TestKitBulkVV`, `TestBulkDrop`) | (c) app-side residue | 518 `tscheck` flat types from today's runs had piled up; "Most needed" walked each (>200 s). Session-end archiving now also archives `tscheck` flat types, and "Most needed" skips archived ones (5.9 s). `test_residue_archived_not_deleted` expects the new `flat_types` key. |
+| `test_fifteen_looks_and_no_duplicates`, `test_override_and_recipe_update` | (c) | The override test changed the seeded `modern-2:living` sofa and never put it back: it toggled each run, and on alternate runs matched Graphite Line's sofa (duplicate). It now restores the recipe; its "all other looks need the update" check accepts looks that already hold the new sofa (made by earlier runs). Seeded recipe restored to `sofas:13` (seed rule); GM 3C Slate Studio's rev 2 (left active by the disk-full crash) superseded, seeded rev 1 active again. |
+| `TestShare` ×2 | (c) | An interrupted run left a choice on the test option; the test now starts from no choice. |
+| `test_no_tscheck_fm2_layouts…` / `fm2_reuse` | (c) | `fm2_reuse` now always trashes its two flat types (fixture), and asserts the trash call; archived residue counts as put away. |
+| `test_seeded_projects_and_search` | (c) | Another worker's transient flat type in Green Meadows; the seeded six must stay and the count must add up. |
+| `test_rights_bulk_confirm…` | (c) | Another worker holds its own upload Public for a moment; poll up to 10 s. One `tscheck.png` left Public by run 10 set back to Private. |
+| `TestCustomerRegression` 409 | (c) | Other tests call `random.seed()`, so the "random" mobile repeated across runs; now `SystemRandom`. |
+| `test_films` | (c) | Another run's film can be listed first; find this film by id. |
+| `test_find_flat_not_found_prices` | (c) | The Aranya page (25 flat types × looks) takes 10–25 s while the other worker loads Mongo; 180 s for that one call. |
+| `test_enquiry_fields_and_roles` | (c) | Re-sign-in if another worker ended the session; the status is shown on failure. |
+| `fm1b` upload `Connection reset by peer` | (c) | One retry when the preview ingress resets an upload. |
+
+## 3 · Done criteria (final, 16 Dec)
+Default parallel run (`pytest.ini`: `-n 2 --dist loadscope`), runner `/root/qa1_run.sh` (e1_tests then tests/, with ai_calls count and ₹ spend before / between / after). Logs: `/root/R_e1_N.log`, `/root/R_t_N.log`.
+
+| Run | e1_tests | tests/ | ai_calls / ₹ before → after |
+|---|---|---|---|
+| 17 | **233 passed, 8 skipped** (397 s) | 1 failed (video-visit slot race → fixed) | 1488 / 1446.05 → 1488 / 1446.05 |
+| 18 | **233 passed, 8 skipped** (503 s) | **1007 passed, 30 skipped** (1232 s) | 1488 / 1446.05 → 1488 / 1446.05 |
+| 19 | — | **1007 passed, 30 skipped** (1254 s) | 1488 / 1446.05 → 1488 / 1446.05 |
+
+- **Both suites green twice in a row:** e1_tests runs 17 + 18, tests/ runs 18 + 19. Zero paid-AI rows and zero spend added across all of them.
+- **Frozen PDFs unchanged:** every PDF record that existed at the FM2b-R snapshot (15 Dec 23:12) still has the same path + hash: plan files 130, poster renders 1,010, payments 835, agreements 52 — 0 changed, 0 missing (`frozen_after_run19.json`, `frozen_compare_run19.json`).
+- **Chosen designs:** 274 of 277 families' selections byte-identical. The 3 that changed are the suites' own fixture families (`c2e14e50a00b` quiz FID, `1741ed7d2279` iter40 FID, `64591245f038` FIT1 proof): reaction / compare / version counters those tests write each run. No real family changed.
+- `/api/health` and `/api/openapi.json` return 200 after every run.
+- Git clean after the final commit (test runs rewrite `test_reports/` screenshots; restored with `git checkout -- test_reports`).
 
 ## 4 · Skips (all listed, with reasons)
 See `skips.txt` (from `-rs`):
 - **PAID AI** (Live Helper, AI price band job, Gemini/Claude narrative, AI tag job): these need `VV_ALLOW_PAID_TESTS=1` and the Owner's paid-AI switch.
 - **No data in this preview:** tests that skip themselves when there is nothing to check, each with its reason line.
+- Counts in the accepted runs: tests/ 30, e1_tests 8 (38). New since run 7: `test_vv_id1_pictures` skips when Wikimedia returns no free-licence picture at that moment (external). The Sunday walk-in skip's reason text describes an old bug: `walk_in` now checks weekly hours / leave / branch (`works()`); the test still skips because it cannot set "now".

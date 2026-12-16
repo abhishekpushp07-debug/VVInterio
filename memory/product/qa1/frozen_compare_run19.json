@@ -1,0 +1,41 @@
+{
+ "plan_files.pdf": {
+  "existing": 130,
+  "changed": 0,
+  "missing": 0,
+  "added_since": 275,
+  "changed_ids": []
+ },
+ "poster_renders.pdf": {
+  "existing": 1010,
+  "changed": 0,
+  "missing": 0,
+  "added_since": 48,
+  "changed_ids": []
+ },
+ "payments.pdf": {
+  "existing": 835,
+  "changed": 0,
+  "missing": 0,
+  "added_since": 1451,
+  "changed_ids": []
+ },
+ "agreements.pdf": {
+  "existing": 52,
+  "changed": 0,
+  "missing": 0,
+  "added_since": 115,
+  "changed_ids": []
+ },
+ "projects.sels(selections + chosen designs)": {
+  "existing": 277,
+  "changed": 3,
+  "missing": 0,
+  "added_since": 483,
+  "changed_ids": [
+   "c2e14e50a00b",
+   "1741ed7d2279",
+   "64591245f038"
+  ]
+ }
+}
