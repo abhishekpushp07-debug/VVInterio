@@ -64,7 +64,7 @@ class Review(BaseModel):
 @router.get("/review", summary="MB23R review: rounds of 60 with each board's current poster, decision and reason")
 async def review(round: Optional[int] = None, user=Depends(studio)):
     rounds = {}
-    async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}, "archived": {"$ne": True}}, {"_id": 0, "mb23_review": 1}):
+    async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}, "archived": {"$ne": True}, "code": {"$not": {"$regex": "^tscheck"}}}, {"_id": 0, "mb23_review": 1}):
         r = rounds.setdefault(b["mb23_review"]["round"], {"round": b["mb23_review"]["round"], "approved": 0, "rejected": 0})
         r[b["mb23_review"]["decision"]] += 1
     rows = []

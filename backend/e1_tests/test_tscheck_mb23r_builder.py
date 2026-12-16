@@ -48,11 +48,13 @@ def test_meeting_only_approved_with_credits(mdb, owner):
     ps = owner.get(f"/families/{FID}/posters").json()
     txt = json.dumps(ps)
     codes = set(re.findall(r'"code": "(MB-\d+)"', txt))
-    st = {b["code"]: b.get("mb23_status") for b in mdb.boards.find({"code": {"$in": list(codes)}}, {"code": 1, "mb23_status": 1})}
+    # a parallel test may briefly un-approve one board with a "tscheck" reason (posters cache 60s); everything else must be approved
+    toggled = {b["code"] for b in mdb.boards.find({"mb23_review.reason": {"$regex": "^tscheck"}, "code": {"$regex": "^MB-"}}, {"code": 1})}
+    st = {b["code"]: b.get("mb23_status") for b in mdb.boards.find({"code": {"$in": list(codes - toggled)}}, {"code": 1, "mb23_status": 1})}
     assert codes and set(st.values()) == {"approved"}
-    assert mdb.boards.count_documents({"mb23": True, "mb23_status": "approved", "code": {"$regex": "^MB-"}}) == len(codes)
+    assert abs(mdb.boards.count_documents({"mb23": True, "mb23_status": "approved", "code": {"$regex": "^MB-"}}) - len(codes)) <= len(toggled)
     cols = json.dumps(owner.get(f"/families/{FID}/colours").json())
-    bad = [c for c in set(re.findall(r'"(MB-\d+)"', cols)) if (mdb.boards.find_one({"code": c}, {"mb23_status": 1}) or {}).get("mb23_status") != "approved"]
+    bad = [c for c in set(re.findall(r'"(MB-\d+)"', cols)) if c not in toggled and (mdb.boards.find_one({"code": c}, {"mb23_status": 1}) or {}).get("mb23_status") != "approved"]
     assert not bad
     for p in (x for x in ps["posters"] if x["code"].startswith("MB-")):
         assert p["credits"] and all(c["licence"] for c in p["credits"])
