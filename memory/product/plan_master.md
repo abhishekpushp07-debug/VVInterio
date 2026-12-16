@@ -32,7 +32,7 @@ Version: 17 Dec 2026. Owner rule: every piece of work is a pocket, and every poc
 | QA1.3 | Fix real regressions narrowly in app code | Proof per fix | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (a) |
 | QA1.4 | Update stale expectations, citing the phase that changed them | No test deleted | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (b) |
 | QA1.5 | Isolation: fixtures, locks, snapshots; make count checks relative | Parallel-safe | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (c) |
-| QA1.6 | Two clean default parallel runs; list every skip with its reason | Green twice | Done (builder) | 1411d78…HEAD | memory/product/qa1/report.md §3–4; memory/product/qa1/skips.txt |
+| QA1.6 | Two clean default parallel runs; list every skip with its reason | Green twice | Done (builder) | 064b695 | memory/product/qa1/report.md §3–4; memory/product/qa1/skips.txt |
 | QA1.7 | Independent e2e (regression sample) | Pass | Root | — | — |
 
 ### P2 · ASSET1 — asset library and cards (asset-first)
