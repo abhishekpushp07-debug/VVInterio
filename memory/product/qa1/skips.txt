@@ -29,3 +29,4 @@
 [3] e1_tests/test_tscheck_exp1_settings.py: superseded by EXP2 (test_tscheck_exp2_settings.py)
 [2] conftest.py:40: PAID AI — 'Live Helper' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
 [1] conftest.py:40: PAID AI — 'AI price band job' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run
+[1] e1_tests/test_tscheck_p8_editorial.py::test_gallery_collage_labels_no_owner_refs: ENV (C1.0, 17 Dec) — /opt/vv_source/design_refs/moodboard_refs/ missing after a container move; the 9 Owner reference boards are not among the uploads, so "no reference image is served" cannot be checked. Skips (never passes) until the folder is restored. The catalogue /opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html WAS restored from the Owner's upload (matches the manifest) → test_tscheck_migration runs again (4 pass).
