@@ -580,7 +580,7 @@ TITLES = {"/": "Interior design for your flat", "/homes": "Find my flat", "/port
           "/inspiration": "Inspiration", "/films": "Films", "/privacy": "Privacy", "/terms": "Terms", "/price-calculator": "Price calculator"}
 
 
-async def seo_for(path):
+async def seo_for(path, req):
     from brand import brand
     b = await brand()
     name = b.get("studio_name") or "VV Interio"
@@ -608,19 +608,19 @@ async def seo_for(path):
     except AppError:
         title = "Page not found"
     if not image:
-        h = (await site())["hero"]
+        h = (await site(req))["hero"]
         image = h[0]["large"] if h else None
     return {"title": f"{title} · {name}", "description": desc, "image": image}
 
 
 @router.get("/public/seo", summary="SEO title, description and Open Graph image (Public-eligible) for a public path")
-async def seo(path: str = Query("/", max_length=200)):
-    return await seo_for(path)
+async def seo(req: Request, path: str = Query("/", max_length=200)):
+    return await seo_for(path, req)
 
 
 @router.get("/public/og", summary="HTML with Open Graph tags for link-preview crawlers (served for bot user agents)")
 async def og(req: Request, path: str = Query("/", max_length=200)):
-    s = await seo_for(path)
+    s = await seo_for(path, req)
     o = origin(req)
     e = lambda v: escape(v or "", {'"': "&quot;"})  # noqa: E731
     html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(s["title"])}</title><meta name="description" content="{e(s["description"])}">'

@@ -5,7 +5,7 @@ import { Heart } from "lucide-react";
 import { LgBubbles } from "../../components/kit";
 import { FitOptionCard, absPic, sketchUrl } from "../../components/fit";
 import { useViewer } from "../../components/viewer/Viewer";
-import { picSrc } from "../id1/common";
+import { Credit, picSrc } from "../id1/common";
 import { tvMedia } from "./common";
 
 export const MODES = [{ value: "fit", label: "Fits my rooms" }, { value: "posters", label: "Mood posters" }, { value: "woa", label: "World of Aesthetics" }, { value: "all", label: "Show all" }];
@@ -16,7 +16,7 @@ export function FitView({ fit, styles, renderCard, onOption }) {
   const made = (fit.made_for_flat || []).map((m) => ({ m, s: styles.find((x) => x.style_id === m.style_id) })).filter((x) => x.s);
   const openOpt = (o, list) => {
     onOption(o.id);
-    view(list.map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, label: ["VV visualisation", "Similar look"].includes(x.source) ? (x.source === "Similar look" ? "Similar look — sized for your room" : x.source) : undefined })), list.indexOf(o));
+    view(list.map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, credit: x.picture ? <Credit p={x.picture} /> : undefined, label: ["VV visualisation", "Similar look"].includes(x.source) ? (x.source === "Similar look" ? "Similar look — sized for your room" : x.source) : undefined })), list.indexOf(o));
   };
   return <div className="space-y-8" data-testid="fit-view">
     <section className="space-y-3" data-testid="fit-made-for-flat">

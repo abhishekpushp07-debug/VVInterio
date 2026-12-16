@@ -1,0 +1,21 @@
+{
+  "passed": 6,
+  "failed": 1,
+  "bugs": [
+    {"severity": "medium", "title": "Room by room picture viewer shows no source/licence/credit for approved free pictures",
+     "evidence": "Check fm4a-credit-in-room-viewer: opened fit-opt-own-living-sofa-1 in Room by room (family 64591245f038). API GET /api/families/64591245f038/fit returns picture.credit.text='Image by emelieewestman from Pixabay', licence 'Pixabay Content License', but viewer body contains no 'Image by/Photo by/Licence' text. Cause in frontend/src/pages/p6/FitViews.jsx openOpt(): viewer items built with src/alt/caption/label only — no credit: <Credit p={x.picture}/> (other viewers, e.g. InDesignChapter.jsx:22/29 and id1/common.jsx picViewItem, do pass credit). Frontend-only; API healthy."}
+  ],
+  "action_items": [
+    {"type": "note", "detail": "Console shows 2x 500 on present page loads; backend log has 'TypeError: site() missing 1 required positional argument: req' — not tied to an FM4-A criterion, worth a look."}
+  ],
+  "retest_needed": true,
+  "checks": [
+    {"criterion": "Room by room tab in SIM2 Designs", "name": "fm4a-room-by-room-tiers-credit", "lane": "browser", "status": "passed", "evidence": "Meeting for family 64591245f038: indesign-mode-all selected by default, Inspiration and 'Room by room' tabs present; every fit row ordered picture -> 'Similar look — sized for your room' (4 labels) -> sketch; bad order []"},
+    {"criterion": "Fit truth for new pictures", "name": "test_tscheck_fm4a_http.py::test_fit_no_rejected_and_size", "lane": "backend", "status": "passed", "evidence": "GET /api/families/64591245f038/fit 200; no placed picture id in verdicts_all.json rejected set; 8'3\" x 8'11\" Bedroom beds are 'floating bed' (no queen/king); kitchen 8'3\" x 5'11\" shows straight/L/U kitchens. Builder test_tscheck_fm4a.py (2 tests) also passed. sim2-designs-best-fit rerun passed: badges equal fit API."},
+    {"criterion": "Coverage page after FM4-A", "name": "test_tscheck_fm4a_http.py::test_coverage_matches_after", "lane": "backend", "status": "passed", "evidence": "GET /api/fm2br/coverage/{lid} totals.pictures equal coverage_after.json per_flat_type for first 6 layouts (e.g. 2 BHK Type A = 63). coverage_after: False ceiling 761, Crockery/bar 156 pictures."},
+    {"criterion": "Coverage page after FM4-A", "name": "fm4a-coverage-page-counts", "lane": "browser", "status": "passed", "evidence": "/settings/picture-coverage cov-totals shows '63 pictures' matching API for 2 BHK Type A; table lists False ceiling (16) and Crockery (4) rows for that layout"},
+    {"criterion": "Credits", "name": "test_tscheck_fm4a_http.py::test_credits_on_approved", "lane": "backend", "status": "passed", "evidence": "Every placed approved FM4-A picture in fit API carries source, licence.label and credit.text"},
+    {"criterion": "Credits", "name": "fm4a-credit-in-room-viewer", "lane": "browser", "status": "failed", "evidence": "Room by room viewer for own-living-sofa-1 shows caption only; no credit/licence text (see bug)"},
+    {"criterion": "Paid off + regression", "name": "test_tscheck_fm4a_http.py::test_paid_off_and_spend", "lane": "backend", "status": "passed", "evidence": "POST /api/fm2b/options/own-bed-small-beds-1/regenerate 423 'Auto-fill pictures is off…'; generate-missing 423/404; ai_calls=1485, cost ₹1446.05. Regression reruns passed: sim2-designs-best-fit, cus4-family-payments-wa (Families/Payments), meeting/Present via fm4a-room-by-room check."}
+  ]
+}

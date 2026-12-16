@@ -11,6 +11,7 @@ import requests
 from PIL import Image
 from dotenv import dotenv_values
 from pymongo import MongoClient
+from fm2_lock import fm2_serial  # noqa: F401  (autouse: serial with the other FM2 suite across xdist workers)
 
 BASE = [l.split("=", 1)[1].strip() for l in open("/app/frontend/.env") if l.startswith("REACT_APP_BACKEND_URL")][0].rstrip("/") + "/api"
 ENV = dotenv_values(os.path.join(os.path.dirname(__file__), "..", ".env"))
