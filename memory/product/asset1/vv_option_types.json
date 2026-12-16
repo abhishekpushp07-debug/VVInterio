@@ -1,0 +1,823 @@
+{
+ "source": "backend/eng0_fit.py (fit engine constants)",
+ "size_classes": {
+  "S": "room ≤ 120 sq ft",
+  "M": "121–180 sq ft",
+  "L": "> 180 sq ft",
+  "rule": "a picture's size class must be ≤ the room's (fit.room_band)"
+ },
+ "categories_by_room": {
+  "bedroom": [
+   "Beds",
+   "Storage",
+   "False ceiling",
+   "Study"
+  ],
+  "living": [
+   "Sofa",
+   "Storage",
+   "False ceiling",
+   "Pooja",
+   "Dining",
+   "Crockery / bar"
+  ],
+  "kitchen": [
+   "Kitchen"
+  ],
+  "dining": [
+   "Storage",
+   "False ceiling",
+   "Dining"
+  ],
+  "pooja": [
+   "Pooja"
+  ]
+ },
+ "optionTypes": [
+  {
+   "optionType": "bed.king",
+   "category": "Beds",
+   "room": "bedroom",
+   "mattress_mm": [
+    1829,
+    1981
+   ],
+   "frames": {
+    "upholstered": {
+     "extra_mm": [
+      152,
+      152
+     ],
+     "levels": [
+      "modern",
+      "royal"
+     ]
+    },
+    "panelled": {
+     "extra_mm": [
+      122,
+      122
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "platform": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern"
+     ]
+    },
+    "storage": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern",
+      "royal"
+     ]
+    },
+    "four-poster": {
+     "extra_mm": [
+      204,
+      204
+     ],
+     "levels": [
+      "royal"
+     ]
+    },
+    "floating": {
+     "extra_mm": [
+      76,
+      76
+     ],
+     "levels": [
+      "minimal"
+     ]
+    },
+    "wingback": {
+     "extra_mm": [
+      183,
+      152
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "trestle": {
+     "extra_mm": [
+      91,
+      91
+     ],
+     "levels": [
+      "minimal"
+     ]
+    }
+   }
+  },
+  {
+   "optionType": "bed.queen",
+   "category": "Beds",
+   "room": "bedroom",
+   "mattress_mm": [
+    1524,
+    1905
+   ],
+   "frames": {
+    "upholstered": {
+     "extra_mm": [
+      152,
+      152
+     ],
+     "levels": [
+      "modern",
+      "royal"
+     ]
+    },
+    "panelled": {
+     "extra_mm": [
+      122,
+      122
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "platform": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern"
+     ]
+    },
+    "storage": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern",
+      "royal"
+     ]
+    },
+    "four-poster": {
+     "extra_mm": [
+      204,
+      204
+     ],
+     "levels": [
+      "royal"
+     ]
+    },
+    "floating": {
+     "extra_mm": [
+      76,
+      76
+     ],
+     "levels": [
+      "minimal"
+     ]
+    },
+    "wingback": {
+     "extra_mm": [
+      183,
+      152
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "trestle": {
+     "extra_mm": [
+      91,
+      91
+     ],
+     "levels": [
+      "minimal"
+     ]
+    }
+   }
+  },
+  {
+   "optionType": "bed.4-foot",
+   "category": "Beds",
+   "room": "bedroom",
+   "mattress_mm": [
+    1219,
+    1829
+   ],
+   "frames": {
+    "upholstered": {
+     "extra_mm": [
+      152,
+      152
+     ],
+     "levels": [
+      "modern",
+      "royal"
+     ]
+    },
+    "panelled": {
+     "extra_mm": [
+      122,
+      122
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "platform": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern"
+     ]
+    },
+    "storage": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern",
+      "royal"
+     ]
+    },
+    "four-poster": {
+     "extra_mm": [
+      204,
+      204
+     ],
+     "levels": [
+      "royal"
+     ]
+    },
+    "floating": {
+     "extra_mm": [
+      76,
+      76
+     ],
+     "levels": [
+      "minimal"
+     ]
+    },
+    "wingback": {
+     "extra_mm": [
+      183,
+      152
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "trestle": {
+     "extra_mm": [
+      91,
+      91
+     ],
+     "levels": [
+      "minimal"
+     ]
+    }
+   }
+  },
+  {
+   "optionType": "bed.single",
+   "category": "Beds",
+   "room": "bedroom",
+   "mattress_mm": [
+    914,
+    1829
+   ],
+   "frames": {
+    "upholstered": {
+     "extra_mm": [
+      152,
+      152
+     ],
+     "levels": [
+      "modern",
+      "royal"
+     ]
+    },
+    "panelled": {
+     "extra_mm": [
+      122,
+      122
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "platform": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern"
+     ]
+    },
+    "storage": {
+     "extra_mm": [
+      101,
+      101
+     ],
+     "levels": [
+      "minimal",
+      "modern",
+      "royal"
+     ]
+    },
+    "four-poster": {
+     "extra_mm": [
+      204,
+      204
+     ],
+     "levels": [
+      "royal"
+     ]
+    },
+    "floating": {
+     "extra_mm": [
+      76,
+      76
+     ],
+     "levels": [
+      "minimal"
+     ]
+    },
+    "wingback": {
+     "extra_mm": [
+      183,
+      152
+     ],
+     "levels": [
+      "royal",
+      "modern"
+     ]
+    },
+    "trestle": {
+     "extra_mm": [
+      91,
+      91
+     ],
+     "levels": [
+      "minimal"
+     ]
+    }
+   }
+  },
+  {
+   "optionType": "wardrobe.3-door-sliding.2438",
+   "category": "Wardrobes",
+   "room": "bedroom",
+   "W_mm": 2438,
+   "D_mm": 610,
+   "H_mm": 2286
+  },
+  {
+   "optionType": "wardrobe.2-door-sliding.1829",
+   "category": "Wardrobes",
+   "room": "bedroom",
+   "W_mm": 1829,
+   "D_mm": 610,
+   "H_mm": 2286
+  },
+  {
+   "optionType": "wardrobe.4-door-hinged.1829",
+   "category": "Wardrobes",
+   "room": "bedroom",
+   "W_mm": 1829,
+   "D_mm": 610,
+   "H_mm": 2286
+  },
+  {
+   "optionType": "wardrobe.3-door-hinged.1372",
+   "category": "Wardrobes",
+   "room": "bedroom",
+   "W_mm": 1372,
+   "D_mm": 610,
+   "H_mm": 2286
+  },
+  {
+   "optionType": "wardrobe.2-door-sliding.1219",
+   "category": "Wardrobes",
+   "room": "bedroom",
+   "W_mm": 1219,
+   "D_mm": 610,
+   "H_mm": 2286
+  },
+  {
+   "optionType": "wardrobe.2-door-hinged.914",
+   "category": "Wardrobes",
+   "room": "bedroom",
+   "W_mm": 914,
+   "D_mm": 610,
+   "H_mm": 2286
+  },
+  {
+   "optionType": "ceiling.peripheral-cove",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "minimal",
+    "modern",
+    "royal"
+   ],
+   "min_area_sqft": 0,
+   "fallback": null
+  },
+  {
+   "optionType": "ceiling.central-raft-with-cove",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "modern",
+    "royal",
+    "minimal"
+   ],
+   "min_area_sqft": 10,
+   "fallback": "peripheral cove"
+  },
+  {
+   "optionType": "ceiling.coffered-grid",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "royal",
+    "modern"
+   ],
+   "min_area_sqft": 12,
+   "fallback": "central raft with cove"
+  },
+  {
+   "optionType": "ceiling.wooden-slat-strip",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "minimal",
+    "modern"
+   ],
+   "min_area_sqft": 9,
+   "fallback": "peripheral cove"
+  },
+  {
+   "optionType": "ceiling.double-layer-stepped",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "royal"
+   ],
+   "min_area_sqft": 12,
+   "fallback": "central raft with cove"
+  },
+  {
+   "optionType": "ceiling.floating-panel-+-profile-light",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "minimal",
+    "modern"
+   ],
+   "min_area_sqft": 10,
+   "fallback": "peripheral cove"
+  },
+  {
+   "optionType": "ceiling.tray-with-crown-moulding",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "royal"
+   ],
+   "min_area_sqft": 11,
+   "fallback": "peripheral cove"
+  },
+  {
+   "optionType": "ceiling.plain-with-track-lights",
+   "category": "False ceiling",
+   "room": "any",
+   "levels": [
+    "minimal"
+   ],
+   "min_area_sqft": 0,
+   "fallback": null
+  },
+  {
+   "optionType": "sofa.L-shaped-sectional",
+   "category": "Sofa",
+   "room": "living",
+   "W_mm": 2591,
+   "D_mm": 1676
+  },
+  {
+   "optionType": "sofa.3-seater-+-chaise",
+   "category": "Sofa",
+   "room": "living",
+   "W_mm": 2652,
+   "D_mm": 1585
+  },
+  {
+   "optionType": "sofa.3-seater-+-2-armchairs",
+   "category": "Sofa",
+   "room": "living",
+   "W_mm": 2134,
+   "D_mm": 914
+  },
+  {
+   "optionType": "sofa.3-seater",
+   "category": "Sofa",
+   "room": "living",
+   "W_mm": 2134,
+   "D_mm": 914
+  },
+  {
+   "optionType": "sofa.2-seater-+-2-armchairs",
+   "category": "Sofa",
+   "room": "living",
+   "W_mm": 1676,
+   "D_mm": 914
+  },
+  {
+   "optionType": "sofa.2-seater",
+   "category": "Sofa",
+   "room": "living",
+   "W_mm": 1676,
+   "D_mm": 914
+  },
+  {
+   "optionType": "dining.rectangular-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1829,
+   "D_mm": 914
+  },
+  {
+   "optionType": "dining.round-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1219,
+   "D_mm": 1219
+  },
+  {
+   "optionType": "dining.bench-+-chairs-dining",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1829,
+   "D_mm": 914
+  },
+  {
+   "optionType": "dining.extendable-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1524,
+   "D_mm": 914
+  },
+  {
+   "optionType": "dining.oval-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1829,
+   "D_mm": 1067
+  },
+  {
+   "optionType": "dining.square-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1067,
+   "D_mm": 1067
+  },
+  {
+   "optionType": "dining.marble-top-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1829,
+   "D_mm": 991
+  },
+  {
+   "optionType": "dining.glass-top-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1372,
+   "D_mm": 914
+  },
+  {
+   "optionType": "dining.banquette-corner-dining",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1524,
+   "D_mm": 914
+  },
+  {
+   "optionType": "dining.drop-leaf-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1219,
+   "D_mm": 762
+  },
+  {
+   "optionType": "dining.wall-side-dining-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 1219,
+   "D_mm": 762
+  },
+  {
+   "optionType": "dining.compact-2-seater-table",
+   "category": "Dining",
+   "room": "dining",
+   "W_mm": 762,
+   "D_mm": 762
+  },
+  {
+   "optionType": "study.wall-desk-+-open-shelves",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 1219,
+   "D_mm": 610
+  },
+  {
+   "optionType": "study.floating-desk",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 1067,
+   "D_mm": 533
+  },
+  {
+   "optionType": "study.desk-+-bookshelf",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 1524,
+   "D_mm": 610
+  },
+  {
+   "optionType": "study.corner-L-desk",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 1219,
+   "D_mm": 610
+  },
+  {
+   "optionType": "study.window-desk",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 1219,
+   "D_mm": 610
+  },
+  {
+   "optionType": "study.fold-down-wall-desk",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 914,
+   "D_mm": 457
+  },
+  {
+   "optionType": "study.desk-+-overhead-cabinets",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 1219,
+   "D_mm": 610
+  },
+  {
+   "optionType": "study.study-nook-with-pinboard",
+   "category": "Study",
+   "room": "bedroom / study",
+   "W_mm": 1067,
+   "D_mm": 610
+  },
+  {
+   "optionType": "pooja.wall-mounted-pooja-unit",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 762,
+   "D_mm": 381,
+   "H_mm": 1219
+  },
+  {
+   "optionType": "pooja.pooja-niche-with-jaali-doors",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 914,
+   "D_mm": 457,
+   "H_mm": 2134
+  },
+  {
+   "optionType": "pooja.floor-mandir-with-bells",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 914,
+   "D_mm": 457,
+   "H_mm": 1829
+  },
+  {
+   "optionType": "pooja.corner-pooja-unit",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 762,
+   "D_mm": 762,
+   "H_mm": 1829
+  },
+  {
+   "optionType": "pooja.floating-ledge-+-backlit-panel",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 914,
+   "D_mm": 305,
+   "H_mm": 914
+  },
+  {
+   "optionType": "pooja.pooja-cabinet-with-drawers",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 914,
+   "D_mm": 457,
+   "H_mm": 1981
+  },
+  {
+   "optionType": "pooja.carved-wood-mandir",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 914,
+   "D_mm": 533,
+   "H_mm": 1981
+  },
+  {
+   "optionType": "pooja.marble-pooja-shelf",
+   "category": "Pooja",
+   "room": "living / pooja",
+   "W_mm": 762,
+   "D_mm": 305,
+   "H_mm": 914
+  },
+  {
+   "optionType": "kitchen.straight",
+   "category": "Kitchen",
+   "room": "kitchen",
+   "counter_D_mm": 610,
+   "counter_H_mm": 914
+  },
+  {
+   "optionType": "kitchen.L-shaped",
+   "category": "Kitchen",
+   "room": "kitchen",
+   "counter_D_mm": 610,
+   "counter_H_mm": 914
+  },
+  {
+   "optionType": "kitchen.parallel",
+   "category": "Kitchen",
+   "room": "kitchen",
+   "counter_D_mm": 610,
+   "counter_H_mm": 914
+  },
+  {
+   "optionType": "kitchen.U-shaped",
+   "category": "Kitchen",
+   "room": "kitchen",
+   "counter_D_mm": 610,
+   "counter_H_mm": 914
+  },
+  {
+   "optionType": "tv-unit",
+   "category": "TV unit",
+   "room": "living",
+   "W_mm": 1829,
+   "viewing_distance_mm": 2134
+  },
+  {
+   "optionType": "crockery-bar",
+   "category": "Crockery / bar",
+   "room": "dining"
+  },
+  {
+   "optionType": "coffee-table",
+   "category": "Sofa",
+   "room": "living",
+   "W_mm": 1219,
+   "D_mm": 610,
+   "gap_to_sofa_mm": 457
+  }
+ ]
+}
