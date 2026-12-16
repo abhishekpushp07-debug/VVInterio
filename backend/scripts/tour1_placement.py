@@ -42,7 +42,11 @@ async def snap(name):
 
 def diff(a, b):
     A, B = (json.load(open(f"{OUT}/placement_{x}.json"))["rows"] for x in (a, b))
-    keys = {k for k in set(A) | set(B) if not k.startswith("tscheck-")}  # the suites' own tscheck fixture flats are not real flats
+    from pymongo import MongoClient
+    d = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    fixture_sites = {x["id"] for x in d.sites.find({"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"id": 1})}
+    new_fixture = {x["id"] for x in d.units.find({"id": {"$in": list(set(B) - set(A))}, "site_id": {"$in": list(fixture_sites)}}, {"id": 1})}
+    keys = {k for k in set(A) | set(B) if not k.startswith("tscheck-") and k not in new_fixture}  # flats the test suites made in their own tscheck societies are not real flats
     changed = sorted(k for k in keys if (A.get(k) or {}).get("h") != (B.get(k) or {}).get("h"))
     tour1 = sorted(k for k, v in B.items() if any(t.startswith("tour1-") for t in v["tours"]))
     res = {"before": a, "after": b, "flats_compared": len(keys), "tscheck_fixtures_ignored": len(set(A) | set(B)) - len(keys), "flats_changed": len(changed), "changed": changed[:20], "flats_with_tour1_entries": len(tour1)}
