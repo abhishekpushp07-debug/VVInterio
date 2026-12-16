@@ -94,7 +94,7 @@ Before S1.1, two small pockets:
 |---|---|---|---|---|---|
 | F5.1 | "Designs are ready" gentle note when preparation finishes mid-meeting | No reload | Done (builder) | a358c06 | InDesignChapter: quiet 5 s check while preparing; note "Your designs are ready · Show them" (designs-ready-note / designs-ready-show), never swaps cards mid-swipe |
 | F5.2 | Share the family's Summary (loved designs, hearts) by private expiring link + WhatsApp tap | No prices; revocable | Done (builder) | a0c47b4 | share.py; /s/:token page; e1_tests/test_tscheck_fm5.py; fm5_share.jpeg, fm5_share_dialog.jpeg |
-| F5.3 | Quick notes from "⋯" without leaving the meeting | Saved to Timeline | Done (builder) | (this commit) | POST /families/{fid}/notes; e1_tests/test_tscheck_fm5.py; fm5_note.jpeg |
+| F5.3 | Quick notes from "⋯" without leaving the meeting | Saved to Timeline | Done (builder) | b69d6d2 | POST /families/{fid}/notes; e1_tests/test_tscheck_fm5.py; fm5_note.jpeg |
 | F5.4 | Independent e2e | Pass | Waiting (root) | — | — |
 
 ### P7 · COST1 — quotation from measured quantities (design first, owner-visible plan)
