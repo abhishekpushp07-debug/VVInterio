@@ -24,18 +24,29 @@ export function poseForLink({yaw,pitch,zoom}) {
 }
 
 function placeDoors(pins,width,height,[a,b,s,t,sx,sy]) {
-  const used = [];
+  const visible = [];
   for (const {pin,dx,dy,dz} of pins) {
     const along = a*dx+b*dy;
     const depth = t*along+s*dz;
     const x = (0.5+0.5*(-b*dx+a*dy)/(depth*sx))*width;
     const y = (0.5-0.5*(t*dz-s*along)/(depth*sy))*height;
-    pin.hidden = depth < 0.01 || x < 63 || x > width-112 || y < 80 ||
-      y > height-(width < 760 && height > 430 ? 174 : 102) ||
-      used.some(([u,v])=>Math.abs(x-u)<118 && Math.abs(y-v)<42);
+    if (!(depth >= 0.01 && x >= 63 && x <= width-112 && y >= 80 &&
+      y <= height-(width < 760 && height > 430 ? 174 : 102))) {
+      pin.hidden = true;
+      continue;
+    }
+    visible.push({pin,x,y,score:(x-width/2)**2+(y-height/2)**2});
+  }
+  // Aiming at the ensuite must take priority over a nearby Dining label.
+  // Sort at most four projected points. Never reorder the accessible links.
+  visible.sort((p,q)=>p.score-q.score);
+  const used = [];
+  for (const point of visible) {
+    const {pin,x,y} = point;
+    pin.hidden = used.some(p=>Math.abs(x-p.x)<118 && Math.abs(y-p.y)<46);
     if (!pin.hidden) {
       pin.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
-      used.push([x,y]);
+      used.push(point);
     }
   }
 }

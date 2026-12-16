@@ -301,3 +301,53 @@
     grid-row: 2;
   }
 }
+
+/* Marine 004: plan text readability (appended once) */
+/* Marine measured plan only. Append after 003. Keep the editor and global UI intact. */
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-row {
+  flex-wrap: wrap;
+  white-space: normal;
+  max-height: none;
+  row-gap: 5px;
+  scroll-margin-block: 5px;
+}
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-detail {
+  flex: 1 1 7.4em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-area { white-space: nowrap; }
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-label {
+  flex-wrap: wrap;
+  position: static;
+  overflow-wrap: anywhere;
+}
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-toolbar {
+  max-height: 46%;
+  flex: none;
+  overflow-y: auto;
+}
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-toolbar :is(.vx-pl-toggles,.vx-pl-segment) {
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+}
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-toolbar :is(a,button) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-zoom { flex-wrap: wrap; max-width: 100%; }
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-under { flex-wrap: wrap; }
+.vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-row:focus-visible {
+  outline: 3px solid #82492b;
+  outline-offset: -4px;
+}
+@media (max-width: 960px) {
+  .vx-root:has(.vx-pl-page[data-mode="view"]) .vx-top { height: auto; padding-block: 3px; }
+  .vx-root:has(.vx-pl-page[data-mode="view"]) .vx-selector { height: auto; min-height: 44px; }
+  .vx-root:has(.vx-pl-page[data-mode="view"]) .vx-top .vx-back { min-width: 44px; min-height: 44px; }
+  .vx-root:has(.vx-pl-page[data-mode="view"]) .vx-top .vx-back span { display: none; }
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-hint { display: none; }
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-under { justify-content: center; }
+}
