@@ -202,18 +202,25 @@ def test_override_and_recipe_update():
     new = next(i["key"] for i in call("GET", f"/room-recipes/{REC}/options?families=sofas", token=D)[1]["items"] if i["key"] not in (s0["included"]["item_key"], mine))
     keep = {k: s0[k] for k in ("id", "name", "families", "required", "count", "unit", "pieces_per_set", "size_rule", "rate_ref", "kind", "components")}
     assert call("POST", f"/room-recipes/{REC}/slots", {**keep, "included": {"item_key": new, "variant_id": None}}, D)[0] == 200
-    lu = call("GET", f"/room-recipes/{REC}/looks", token=D)[1]
-    assert lu["updates_available"] >= 30 and all(x["update_available"] for x in lu["looks"] if x["package_id"] != pk["id"])
-    other = next(x for x in lu["looks"] if x["flat_type"] == "2A")
-    ap = call("POST", f"/room-recipes/{REC}/apply", {"package_ids": [pk["id"], other["package_id"]]}, D)[1]["applied"]
-    assert len(ap) == 2
-    s3c = next(s for s in next(x for x in call("GET", f"/packages/{pk['id']}", token=D)[1]["revision"]["rooms"] if x["room_id"] == "LIV01")["slots"] if s["id"] == "sofa")
-    assert s3c["included"]["item_key"] == mine and s3c["overridden"]
-    o = call("GET", f"/packages/{other['package_id']}", token=D)[1]["revision"]
-    assert o["status"] == "draft" and next(s for s in next(x for x in o["rooms"] if x["area_type"] == "living")["slots"] if s["id"] == "sofa")["included"]["item_key"] == new
-    assert db.package_revs.find_one({"package_id": pk["id"], "rev": pk["active_rev"]}, {"_id": 0, "rooms": 1}) == active_before
-    drafts = {x["package_id"] for x in lu["looks"] if db.packages.find_one({"id": x["package_id"]}).get("draft_rev")}
-    assert {a["package_id"] if isinstance(a, dict) else a for a in ap} <= drafts or len(drafts) >= 2  # QA1 (isolation): HOT1 may hold other drafts too
+    try:
+        lu = call("GET", f"/room-recipes/{REC}/looks", token=D)[1]
+        def holds_new(x):  # QA1 (c): looks made by earlier runs while the recipe already had `new` (this test toggles between two sofas) are rightly up to date
+            p = db.packages.find_one({"id": x["package_id"]})
+            r = db.package_revs.find_one({"package_id": p["id"], "rev": p.get("draft_rev") or p.get("active_rev")}) or {}
+            return any(sl.get("style_slot") == "sofa" and (sl.get("included") or {}).get("item_key") == new for rm in r.get("rooms", []) for sl in rm["slots"])
+        assert lu["updates_available"] >= 30 and all(x["update_available"] or holds_new(x) for x in lu["looks"] if x["package_id"] != pk["id"])
+        other = next(x for x in lu["looks"] if x["flat_type"] == "2A")
+        ap = call("POST", f"/room-recipes/{REC}/apply", {"package_ids": [pk["id"], other["package_id"]]}, D)[1]["applied"]
+        assert len(ap) == 2
+        s3c = next(s for s in next(x for x in call("GET", f"/packages/{pk['id']}", token=D)[1]["revision"]["rooms"] if x["room_id"] == "LIV01")["slots"] if s["id"] == "sofa")
+        assert s3c["included"]["item_key"] == mine and s3c["overridden"]
+        o = call("GET", f"/packages/{other['package_id']}", token=D)[1]["revision"]
+        assert o["status"] == "draft" and next(s for s in next(x for x in o["rooms"] if x["area_type"] == "living")["slots"] if s["id"] == "sofa")["included"]["item_key"] == new
+        assert db.package_revs.find_one({"package_id": pk["id"], "rev": pk["active_rev"]}, {"_id": 0, "rooms": 1}) == active_before
+        drafts = {x["package_id"] for x in lu["looks"] if db.packages.find_one({"id": x["package_id"]}).get("draft_rev")}
+        assert {a["package_id"] if isinstance(a, dict) else a for a in ap} <= drafts or len(drafts) >= 2  # QA1 (isolation): HOT1 may hold other drafts too
+    finally:  # QA1 (c): put the seeded recipe sofa back — left changed, it duplicated another original style's hero sofa (test_fifteen_looks_and_no_duplicates)
+        call("POST", f"/room-recipes/{REC}/slots", {**keep, "included": s0["included"]}, D)
 
 
 def test_matrix_flat_view_and_l05():

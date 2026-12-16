@@ -99,6 +99,10 @@ def test_rights_bulk_confirm_audit_restore(owner, consultant):
         assert PUB.get(f"/public/img/{ids[0]}/card").status_code == 200
     finally:
         owner.post("/rights/bulk", json={"audience": "Private", "asset_ids": ids, "confirm_count": 3})
+    for _ in range(10):  # QA1 (c): another worker's test may hold one of its own uploads Public for a moment
+        if owner.get("/rights/summary").json()["supplied_public"] == 0:
+            break
+        time.sleep(1)
     assert owner.get("/rights/summary").json()["supplied_public"] == 0
     assert PUB.get(f"/public/img/{ids[0]}/card").status_code == 404
 
@@ -109,7 +113,7 @@ def test_find_flat_not_found_prices(owner, gm_shown):
     ar = next(p for p in shown if p["name"] == "Aranya Heights")
     # stale after X1011: Aranya Heights is now on the website unless the owner hides it, so the public page follows that switch
     want = 200 if ar.get("show_on_website", True) else 404
-    assert PUB.get("/public/societies/aranya-heights").status_code == want, ar.get("show_on_website")
+    assert PUB.get("/public/societies/aranya-heights", timeout=180).status_code == want, ar.get("show_on_website")  # QA1 (c): 25 flat types × looks; 10–25 s while the other suite worker loads Mongo
     d = PUB.get("/public/flats/green-meadows/c/1102").json()
     assert d["flat_type"] == "3 BHK Type C" and d["carpet_sqft"] and all(r["size"] for r in d["rooms"])
     assert [l["label"] for l in d["levels"]] == ["Minimal", "Modern", "Luxe"] and all(l["looks"] for l in d["levels"])

@@ -26,7 +26,8 @@ def owner():
 
 def fam(s, k):
     for _ in range(5):  # QA1 (isolation): a random mobile can collide with an existing test family (409) — draw again
-        mob = str(random.choice([6, 7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+        rnd = random.SystemRandom()  # QA1 (c): other tests call random.seed(), which made these "random" mobiles repeat across runs
+        mob = str(rnd.choice([6, 7, 8, 9])) + "".join(rnd.choice("0123456789") for _ in range(9))
         r = s.post(f"{BASE_URL}/api/families", json={"name": f"{NS} {k}", "mobile": mob, "consent": True})
         if r.status_code != 409:
             break

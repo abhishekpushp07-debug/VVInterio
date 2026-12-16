@@ -72,7 +72,7 @@ def test_films(tok):
     assert call("POST", "/films", {"url": "https://youtu.be/dQw4w9WgXcQ"}, tok["publisher"])[0] == 403
     assert call("PATCH", f"/films/{f['id']}", {"archived": True}, tok["consultant"])[0] == 403
     call("POST", f"/films/{f['id']}/play", token=tok["consultant"])
-    assert call("GET", "/films", token=tok["consultant"])[1]["films"][0]["plays"] >= 1
+    assert next(x for x in call("GET", "/films", token=tok["consultant"])[1]["films"] if x["id"] == f["id"])["plays"] >= 1  # QA1 (c): another run's film can be listed first
     st = call("GET", "/films/youtube/status", token=tok["owner"])[1]
     assert st["configured"] or st["message"] == "Connect YouTube — needs the owner's Google login setup"
     db.films.delete_one({"id": f["id"]})

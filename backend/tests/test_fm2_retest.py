@@ -91,6 +91,8 @@ class TestBulkDrop:
 # ---- 3 REQ-918 share ----
 class TestShare:
     def test_share_choose_history_undo_null(self, OH):
+        if (cur(OID) or {}).get("pic"):  # QA1 (c): an interrupted earlier run left a choice here; start from no choice so 'also used' must rise
+            requests.post(f"{BASE}/fm2/options/{OID}/choose", headers=OH, json={"picture_id": None})
         before = cur(OID)
         snap = {d["oid"]: d for d in DB.fit_cur.find({}, {"_id": 0})}
         n_hist = len(before.get("hist") or [])
@@ -137,6 +139,8 @@ class TestShare:
         print("twin after its own undo:", STATE.get("tw_after_undo"))
 
     def test_twin_own_choice_then_undo_then_null(self, OH):
+        if (cur(OID) or {}).get("pic"):  # QA1 (c): an interrupted earlier run left a choice here; start from no choice so 'also used' must rise
+            requests.post(f"{BASE}/fm2/options/{OID}/choose", headers=OH, json={"picture_id": None})
         before = cur(OID)
         snap = {d["oid"]: d for d in DB.fit_cur.find({}, {"_id": 0})}
         n_hist = len(before.get("hist") or [])
@@ -204,6 +208,6 @@ class TestState:
         assert ft["pct"] >= 40 and ft["with_picture"] >= 53 and ft["options"] == 130  # FM2 Owner review removed 4 curated choices (test_reports/fm2/curation_rejected_by_owner.json); kitchen-2 + bed1-beds-1 replaced, the 2 wooden-slat ceilings stay sketches → 25 choices / 53 pictures
 
     def test_no_tscheck_fm2_layouts_and_card_clean(self):
-        assert DB.layouts.count_documents({"name": {"$regex": "^tscheck-fm2", "$options": "i"}}) == 0
+        assert DB.layouts.count_documents({"name": {"$regex": "^tscheck-fm2", "$options": "i"}, "archived": {"$ne": True}}) == 0  # QA1: archived = test residue already put away
         assert not (DB.fit_cards.find_one({"id": "0b7666601fca"}, {"_id": 0, "tag_fixes": 1}) or {}).get("tag_fixes")
         assert os.path.exists("/app/test_reports/fm2/curation_sheet.jpg")

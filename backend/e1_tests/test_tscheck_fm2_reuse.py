@@ -20,7 +20,8 @@ MADE = []
 def _drop_layouts(owner):
     yield  # QA1 (isolation): tests/test_fm2_retest checks no tscheck-fm2 layout is left behind, even when this test fails early
     while MADE:
-        owner.post(f"/trash/delete/flat_type/{MADE.pop()}")
+        r = owner.post(f"/trash/delete/flat_type/{MADE.pop()}")
+        assert r.status_code == 200, r.text
 
 
 def test_reuse_within_4in(owner, suffix):
