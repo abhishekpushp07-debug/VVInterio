@@ -7,9 +7,9 @@ import os
 from bson import json_util
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_data", "production_pack.json.gz")
-VERSION = 6  # v6: + MB23R approved library boards with only their reviewed, credited poster render (+ the kits / textures / render images they use); v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
+VERSION = 7  # v7: + TOUR1 library entries (Marine hosted walkthrough, Atelier film) with their cover assets, linked to no flat; v6: + MB23R approved library boards with only their reviewed, credited poster render (+ the kits / textures / render images they use); v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
 OWNER_CODE = "OWNER-3BHK"
-ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review", "board_cutouts", "board_materials", "boards", "poster_renders")
+ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review", "board_cutouts", "board_materials", "boards", "poster_renders", "tours")
 
 
 def read_pack(path=PACK):
@@ -82,9 +82,11 @@ def export(path=PACK):
     cuts = list(d.board_cutouts.find({"asset_id": {"$in": list(used)}}, {"_id": 0}))
     mats = list(d.board_materials.find({"asset_id": {"$in": list(used)}}, {"_id": 0}))
     assets += list(d.assets.find({"id": {"$in": list(used) + [r["asset_id"] for r in rend]}}, {"_id": 0}))
+    tours = list(d.tours.find({"tour1": True}, {"_id": 0}))  # TOUR1: no tour_links travel — the Owner places them in production
+    assets += list(d.assets.find({"id": {"$in": [t["cover_asset"] for t in tours if t.get("cover_asset")]}}, {"_id": 0}))
     b = {"version": VERSION, "exported_at": datetime.now(timezone.utc).isoformat(),
          "collections": {"assets": assets, "layouts": [lay], "layout_revs": revs, "plan_files": plans, "eng0_pictures": vv, "fit_cards": cards, "fit_cur": cur, "fit_flat": flat, "fm2b_review": review,
-                                                                             "board_cutouts": cuts, "board_materials": mats, "boards": mb, "poster_renders": rend}}
+                                                                             "board_cutouts": cuts, "board_materials": mats, "boards": mb, "poster_renders": rend, "tours": tours}}
     with gzip.open(path, "wt", encoding="utf-8") as f:
         f.write(json_util.dumps(b))
     return {k: len(v) for k, v in b["collections"].items()} | {"bytes": os.path.getsize(path)}

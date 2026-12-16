@@ -4,12 +4,17 @@ import { ArrowLeft, Download, Expand, Maximize2, Tv } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
 import { BrandLogo } from "../BrandLogo";
 import { QuietButton, Segmented } from "../glass";
+import { imgUrl } from "../viewer/Viewer";
 
 export const SANDBOX = "allow-scripts allow-same-origin allow-downloads"; // never allow-popups / allow-top-navigation
 export const ALLOW = "fullscreen; gyroscope; accelerometer; xr-spatial-tracking; autoplay";
 
 // The tour inside a VV frame: no address bar, no new tab; family data never goes in the link (REQ-894..900)
-export function TourFrame({ src, title, onLoad, className = "", testid }) {
+export const isFilm = (src) => /\.(mp4|m4v|webm)(\?|$)/i.test(src || "");  // TOUR1: a direct film file plays in VV's own <video> (Range seek), not a frame
+
+export function TourFrame({ src, title, onLoad, className = "", testid, poster }) {
+  if (isFilm(src)) return <video key={src} src={src} title={title} poster={poster} controls playsInline preload="metadata"
+    onLoadedData={onLoad} className={`h-full w-full bg-black object-contain ${className}`} data-testid={testid} />;
   return <iframe key={src} src={src} title={title} sandbox={SANDBOX} allow={ALLOW} allowFullScreen referrerPolicy="no-referrer" loading="eager"
     onLoad={onLoad} className={`h-full w-full border-0 bg-paper-2 ${className}`} data-testid={testid} />;
 }
@@ -52,7 +57,7 @@ function Fallback({ onOpen, blocked, testid }) {
   </div>;
 }
 
-function Player({ t, sid }) {
+export function Player({ t, sid }) {
   const [room, setRoom] = useState("");
   const [full, setFull] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -81,7 +86,7 @@ function Player({ t, sid }) {
           <div className="min-w-0 truncate font-serif text-lg text-ink">{t.title}</div>
           <div className="flex shrink-0 items-center gap-2"><div className="hidden md:block"><Downloads t={t} testid="walkthrough-full-download" /></div><BrandLogo className="hidden h-7 shrink-0 sm:block" testid="walkthrough-brand" /></div></div>}
         <div className={full ? "relative flex-1" : "relative aspect-[16/10] w-full overflow-hidden rounded-[24px] sm:aspect-[16/9]"}>
-          {!blocked && <TourFrame src={src} title={t.title} onLoad={() => setLoaded(true)} className={full ? "" : "rounded-[24px]"} testid="walkthrough-iframe" />}
+          {!blocked && <TourFrame src={src} title={t.title} onLoad={() => setLoaded(true)} poster={t.cover_asset ? imgUrl(t.cover_asset, "card") : t.cover || undefined} className={full ? "" : "rounded-[24px]"} testid="walkthrough-iframe" />}
           {(blocked || (slow && !loaded)) && !full && <Fallback blocked={blocked} onOpen={() => goFull(true)} testid="walkthrough-fallback" />}
           {blocked && full && <div className="absolute inset-0 flex items-center justify-center p-6" data-testid="walkthrough-blocked-full">
             <div className="glass max-w-md space-y-3 rounded-[26px] p-6 text-center"><div className="font-serif text-2xl text-ink">{t.title}</div>

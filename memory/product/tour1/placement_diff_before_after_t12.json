@@ -1,0 +1,9 @@
+{
+ "before": "before",
+ "after": "after_t12",
+ "flats_compared": 4273,
+ "tscheck_fixtures_ignored": 1,
+ "flats_changed": 0,
+ "changed": [],
+ "flats_with_tour1_entries": 0
+}

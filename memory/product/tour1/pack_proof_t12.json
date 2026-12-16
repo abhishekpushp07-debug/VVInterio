@@ -1,0 +1,104 @@
+{
+ "pack_diff_v6_v7": {
+  "assets": {
+   "added": [
+    "faad77df-eff9-5714-bfaf-6ea11d4cb5e2"
+   ],
+   "removed": 0,
+   "changed": 0
+  },
+  "tours": {
+   "added": [
+    "tour1-marine"
+   ],
+   "removed": 0,
+   "changed": 0
+  }
+ },
+ "fresh_first": [
+  "pictures pack v5: added 2388 pictures, 1889 assets, 325 posters (insert by id only)",
+  "production pack v7: +385 assets, +1 layouts, +1 layout_revs, +1 plan_files, +43 eng0_pictures, +2410 fit_cards, +39 fit_cur, +1 fit_flat, +58 fm2b_review, +114 board_cutouts, +59 board_materials, +210 boards, +210 poster_renders, +1 tours (insert by id only)"
+ ],
+ "fresh_second": [
+  "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+  "production pack v7: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review, +0 board_cutouts, +0 board_materials, +0 boards, +0 poster_renders, +0 tours (insert by id only)"
+ ],
+ "double_boot_concurrent": [
+  [
+   "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+   "production pack v7: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review, +0 board_cutouts, +0 board_materials, +0 boards, +0 poster_renders, +0 tours (insert by id only)"
+  ],
+  [
+   "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+   "production pack v7: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review, +0 board_cutouts, +0 board_materials, +0 boards, +0 poster_renders, +0 tours (insert by id only)"
+  ]
+ ],
+ "fresh_tours": [
+  {
+   "id": "tour1-marine",
+   "type": "Walkthrough",
+   "title": "Marine \u00b7 2 BHK \u00b7 A home in soft tones",
+   "cover_asset": "faad77df-eff9-5714-bfaf-6ea11d4cb5e2"
+  }
+ ],
+ "fresh_tour_links": 0,
+ "upgrade_v6": [
+  "pictures pack v5: added 2388 pictures, 1889 assets, 325 posters (insert by id only)",
+  "production pack v6: +384 assets, +1 layouts, +1 layout_revs, +1 plan_files, +43 eng0_pictures, +2410 fit_cards, +39 fit_cur, +1 fit_flat, +58 fm2b_review, +114 board_cutouts, +59 board_materials, +210 boards, +210 poster_renders, +0 tours (insert by id only)"
+ ],
+ "upgrade_v7": [
+  "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+  "production pack v7: +1 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review, +0 board_cutouts, +0 board_materials, +0 boards, +0 poster_renders, +1 tours (insert by id only)"
+ ],
+ "upgrade_again": [
+  "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+  "production pack v7: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review, +0 board_cutouts, +0 board_materials, +0 boards, +0 poster_renders, +0 tours (insert by id only)"
+ ],
+ "upgrade_existing_changed": 0,
+ "upgrade_existing_missing": 0,
+ "upgrade_prod_edits_kept": {
+  "tours": 2,
+  "tour_links": 1,
+  "marine_title": "Owner renamed in production"
+ },
+ "fresh_dup_ids": {
+  "tours": 0,
+  "layouts": 0,
+  "board_materials": 0,
+  "assets": 0,
+  "tour_links": 0,
+  "board_cutouts": 0,
+  "fit_cards": 0,
+  "pictures": 0,
+  "fit_flat": 0,
+  "poster_renders": 0,
+  "eng0_pictures": 0,
+  "plan_files": 0,
+  "fm2b_review": 0,
+  "fit_cur": 0,
+  "boards": 0,
+  "layout_revs": 0
+ },
+ "upgrade_dup_ids": {
+  "tours": 0,
+  "layouts": 0,
+  "board_materials": 0,
+  "assets": 0,
+  "tour_links": 0,
+  "board_cutouts": 0,
+  "fit_cards": 0,
+  "pictures": 0,
+  "fit_flat": 0,
+  "poster_renders": 0,
+  "eng0_pictures": 0,
+  "plan_files": 0,
+  "fm2b_review": 0,
+  "fit_cur": 0,
+  "boards": 0,
+  "layout_revs": 0
+ },
+ "pack_version": {
+  "imports": 3,
+  "version": 7
+ }
+}

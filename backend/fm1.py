@@ -347,11 +347,25 @@ async def check_one(tid: str, user=Depends(FAM.film_admin)):
     return tour_out(await db.tours.find_one({"id": tid}, {"_id": 0}))
 
 
+async def video_check(url):
+    """TOUR1: a direct film file — one tiny Range request, never the whole film."""
+    try:
+        async with httpx.AsyncClient(timeout=15, follow_redirects=True, headers={**UA, "Range": "bytes=0-0"}) as c:
+            st = (await c.get(url)).status_code
+    except httpx.HTTPError:
+        st = 0
+    at = now_iso()
+    return {"ok": True, "message": PLAYS, "reason": "", "checked_at": at}, {"ok": st in (200, 206), "status": st, "checked_at": at}
+
+
 async def check_tour(t):
-    emb, health = verdict(t["provider"], t["url"], await inspect(embed_src(t["url"], t["provider"])))
-    rooms = {} if t.get("rooms") else {"rooms": await detect_rooms(t["url"], t["provider"])}
+    if t.get("direct_video"):
+        emb, health = await video_check(t["url"])
+    else:
+        emb, health = verdict(t["provider"], t["url"], await inspect(embed_src(t["url"], t["provider"])))
+    rooms = {} if t.get("rooms") or t.get("direct_video") else {"rooms": await detect_rooms(t["url"], t["provider"])}
     old = {x["src_url"] for x in t.get("files") or []}
-    new = await detect_files(t["url"], old) if health["ok"] else []
+    new = await detect_files(t["url"], old) if health["ok"] and not t.get("no_copies") else []  # TOUR1: the hosted tour's files stay on its own site
     await db.tours.update_one({"id": t["id"]}, {"$set": {"embed": emb, "health": health, **rooms}, "$push": {"files": {"$each": new}}})
 
 
@@ -502,11 +516,11 @@ async def tours_for_unit(unit_id):
             _bg.add(task)
             task.add_done_callback(_bg.discard)
     if u.get("sim"):  # SIM1: inheritance adds — the flat's own, then the tower's, then the society's
-        return await M.stacked(u, ordered, lambda x: {"tour": {k: v for k, v in tour_out(tours[x["tour_id"]]).items() if k in ("id", "title", "type", "provider", "src", "rooms", "embed", "cover", "files")}})
+        return await M.stacked(u, ordered, lambda x: {"tour": {k: v for k, v in tour_out(tours[x["tour_id"]]).items() if k in ("id", "title", "type", "provider", "src", "rooms", "embed", "cover", "cover_asset", "files")}})
     for x in sorted(ordered, key=lambda x: M.KINDS[x["kind"]]):
         t = tours[x["tour_id"]]
         best.setdefault(x["level"], {"level": x["level"], "label": M.LEVELS[x["level"]], "via": x["kind"].replace("_", " "),
-                                     "tour": {k: v for k, v in tour_out(t).items() if k in ("id", "title", "type", "provider", "src", "rooms", "embed", "cover", "files")}})
+                                     "tour": {k: v for k, v in tour_out(t).items() if k in ("id", "title", "type", "provider", "src", "rooms", "embed", "cover", "cover_asset", "files")}})
     return [best[k] for k in M.LEVELS if k in best]
 
 

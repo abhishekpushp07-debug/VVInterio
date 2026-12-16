@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Play, Plus, RefreshCw, Trash2, X } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 import { imgUrl } from "../../components/viewer/Viewer";
-import { downloadTourFile } from "../../components/fm1/Walkthrough";
+import { downloadTourFile, Player } from "../../components/fm1/Walkthrough";
 
 const inp = "glass-well min-h-[44px] rounded-full px-4 text-sm";
 const when = (s) => (s ? new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "never");
@@ -51,6 +51,7 @@ function Item({ it, reload }) {
   const check = async () => { try { const r = await api.post(`/fm1/tours/${t.id}/check`); setT({ ...t, ...r.data }); toast.success(r.data.embed.message); } catch (e) { toast.error(errMsg(e)); } };
   const [title, setTitle] = useState(it.title);
   const rename = async () => { try { const r = await api.patch(`/fm1/tours/${t.id}`, { title }); setT({ ...t, ...r.data }); toast.success("Title saved"); } catch (e) { toast.error(errMsg(e)); } };
+  const [play, setPlay] = useState(false);
   const archive = async () => { try { await api.patch(`/fm1/tours/${t.id}`, { archived: true }); toast.success("Archived — flats stop getting it"); reload(); } catch (e) { toast.error(errMsg(e)); } };
   return <article className="glass space-y-3 rounded-[26px] p-4" data-testid={`hub-item-${t.id}`}>
     <div className="flex flex-wrap items-start gap-3">
@@ -63,6 +64,10 @@ function Item({ it, reload }) {
         <Chip tone={t.embed?.ok ? "ok" : "pink"} data-testid={`hub-embed-${t.id}`}>{t.embed?.message}</Chip>
         {t.health && t.health.ok === false && <Chip tone="danger" data-testid={`hub-broken-${t.id}`}>Broken · {t.health.status || "no answer"}</Chip>}</div>
     </div>
+    {t.media === "tour" && <div className="flex flex-wrap items-center gap-2">
+      <QuietButton onClick={() => setPlay(!play)} data-testid={`hub-play-${t.id}`}>{play ? <><X className="h-4 w-4" />Close player</> : <><Play className="h-4 w-4" />{t.type === "Video" ? "Play film" : "Open walkthrough"}</>}</QuietButton>
+      {t.rooms?.length > 0 && <span className="text-xs text-ink/60" data-testid={`hub-views-count-${t.id}`}>{t.rooms.length} view links</span>}</div>}
+    {play && <div data-testid={`hub-player-${t.id}`}><Player t={t} /></div>}
     {t.media === "tour" && t.files?.length > 0 && <Files t={t} />}
     {t.media === "tour" && <><Rooms t={t} onSaved={(x) => setT({ ...t, ...x })} />
       <div className="flex flex-wrap gap-2"><QuietButton onClick={check} data-testid={`hub-check-${t.id}`}><RefreshCw className="h-4 w-4" />Check link</QuietButton>
