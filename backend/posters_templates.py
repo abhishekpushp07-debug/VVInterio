@@ -90,15 +90,15 @@ def scrapbook(c):
     return ('<div class="ground" style="background:#edecea"></div>'
             + c.tx(c.e(c.d.get("title")), 48, 34, 600, 120, "script", 40, f"font-size:96px;color:{acc};line-height:1.05")
             + f'<div class="block" style="left:668px;top:20px;width:26px;height:110px;background:{p[1]["hex"] if len(p) > 1 else "#7fb79a"}"></div>'
-            + c.ph("fabric", "tile", 736, 58, 290, 240, "shadow")
+            + c.ph("fabric", "tile", 736, 58, 270, 240, "shadow")
             + c.ph("hero", "room", 268, 176, 420, 560, "border shadow")
             + c.ph("r2", "room", 704, 320, 300, 300, "border shadow")
-            + c.ph("r3", "room", 712, 640, 318, 300, "border shadow")
+            + c.ph("r3", "room", 712, 640, 300, 300, "border shadow")
             + c.ph("b1", "room", 340, 756, 356, 290, "border shadow")
             + bars
             + c.tx(c.e(c.d.get("subtitle")), 60, 760, 270, 70, "sans", 10, "font-size:26px;color:#2b2b2b;font-weight:400")
             + "".join(c.tx(x["name"], 60 + i * 46 - 6, 646, 46, 40, "sw", 6, "text-align:center;font-size:9px") for i, x in enumerate(p[:4]))
-            + f'<div class="block" style="left:1010px;top:596px;width:70px;height:18px;background:{acc}"></div>'
+            + f'<div class="block" style="left:1010px;top:596px;width:36px;height:18px;background:{acc}"></div>'
             + c.tx(" · ".join(c.words("mood_words")), 60, 824, 270, 80, "serif ital", 10, "font-size:24px;color:#4a4a46")
             + c.ph("flat", "flatlay", 60, 1066, 250, 200, "border shadow")
             + c.ph("tile2", "tile", 760, 966, 250, 180, "shadow")
@@ -240,6 +240,13 @@ def stack(c):
 
 
 FN = {"arch_grid": arch_grid, "scrapbook": scrapbook, "editorial": editorial, "concrete": concrete, "product": product, "washi": washi, "flatlay": flatlay, "stack": stack}
+
+
+EDGE = 56  # MBR2 R2.3: every photo / tile box keeps this much paper to the right poster edge (scrapbook's right column once ran to 1030 px)
+
+
+def edge_ok(template):
+    return [x["id"] for x in spec(template) if x["x"] + x["w"] > W - EDGE or x["x"] < 0 or x["y"] < 0 or x["y"] + x["h"] > HT]
 
 
 def spec(template):
