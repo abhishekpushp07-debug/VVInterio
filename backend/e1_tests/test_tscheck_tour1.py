@@ -78,3 +78,19 @@ def test_link_to_tscheck_type_then_unlink(mdb, owner):
 
 def test_library_rights():
     assert httpx.get(f"{BASE}/fm1/library", timeout=30).status_code == 401
+
+
+ATELIER = "https://customer-assets-lxgj4vgw.emergentagent.net/job_vv-interiors--7a7aqah4/artifacts/764dbcf0781194f4_Atelier_Mobile.mp4"
+
+
+def test_atelier_film_entry(mdb, owner):
+    a = lib_item(owner, "tour1-atelier")
+    assert a["title"] == "Atelier · Three Moods · 3 BHK film" and a["type"] == "Video" and a["url"] == ATELIER and a["src"] == ATELIER
+    assert a["plays_for"] == 0 and a["rooms"] == [] and a["files"] == [] and a["embed"]["ok"]
+    assert a.get("cover_asset") and owner.get(f"/media/{a['cover_asset']}/card").status_code == 200
+    assert mdb.tour_links.count_documents({"tour_id": "tour1-atelier"}) == 0 and mdb.film_links.count_documents({"film_id": "tour1-atelier"}) == 0
+    r = httpx.get(ATELIER, headers={"Range": "bytes=1000000-1000099", "Origin": "https://example.com"}, timeout=30)
+    assert r.status_code == 206 and r.headers.get("access-control-allow-origin") == "*"  # seek works from the VV <video>
+    c = owner.post("/fm1/tours/tour1-atelier/check").json()  # a light Range check, never the whole film
+    assert c["health"]["ok"] and c["health"]["status"] in (200, 206) and c["files"] == []
+    assert not mdb.assets.find_one({"source": "fm1", "mime": "video/mp4"})  # the film itself is never copied into storage

@@ -5,7 +5,7 @@ import { api, errMsg } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 import { imgUrl } from "../../components/viewer/Viewer";
-import { downloadTourFile, Player } from "../../components/fm1/Walkthrough";
+import { downloadTourFile, isFilm, Player } from "../../components/fm1/Walkthrough";
 
 const inp = "glass-well min-h-[44px] rounded-full px-4 text-sm";
 const when = (s) => (s ? new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "never");
@@ -69,7 +69,7 @@ function Item({ it, reload }) {
       {t.rooms?.length > 0 && <span className="text-xs text-ink/60" data-testid={`hub-views-count-${t.id}`}>{t.rooms.length} view links</span>}</div>}
     {play && <div data-testid={`hub-player-${t.id}`}><Player t={t} /></div>}
     {t.media === "tour" && t.files?.length > 0 && <Files t={t} />}
-    {t.media === "tour" && <><Rooms t={t} onSaved={(x) => setT({ ...t, ...x })} />
+    {t.media === "tour" && <>{!isFilm(t.url) && <Rooms t={t} onSaved={(x) => setT({ ...t, ...x })} />}
       <div className="flex flex-wrap gap-2"><QuietButton onClick={check} data-testid={`hub-check-${t.id}`}><RefreshCw className="h-4 w-4" />Check link</QuietButton>
         <QuietButton onClick={archive} data-testid={`hub-archive-${t.id}`}>Archive</QuietButton></div></>}
   </article>;
