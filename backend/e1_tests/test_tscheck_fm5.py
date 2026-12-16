@@ -68,7 +68,7 @@ def test_share_link_private_no_prices_expires_revokes(mdb, owner):
 def test_note_staff_only_to_timeline(mdb, owner):
     d, _ = mdb
     assert httpx.post(f"{BASE}/families/{FID}/notes", json={"text": NOTE}, timeout=30).status_code == 401
-    assert owner.post(f"/families/{FID}/notes", json={"text": "   "}).status_code in (400, 422)
+    assert owner.post(f"/families/{FID}/notes", json={"text": "   "}).status_code in (400, 422)  # 422 in practice (accepted)
     r = owner.post(f"/families/{FID}/notes", json={"text": NOTE})
     assert r.status_code == 200 and r.json()["message"] == "Saved to Timeline"
     assert any(NOTE in (e.get("text") or "") for e in d.projects.find_one({"id": FID}, {"timeline": {"$slice": -5}})["timeline"])
