@@ -136,6 +136,27 @@ function Review({ owner }) {
   </div>;
 }
 
+// MBR2 R2.1: held boards and exactly what each still needs
+function Held() {
+  const [d, setD] = useState(null);
+  const [style, setStyle] = useState("");
+  useEffect(() => { api.get("/mb23/held").then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e))); }, []);
+  if (!d) return <div className="h-64 lg-skeleton rounded-3xl" />;
+  const rows = d.rows.filter((r) => !style || r.style === style);
+  return <div className="space-y-4" data-testid="mb23-held">
+    <div className="flex flex-wrap gap-3"><Stat label="Held boards" value={d.held} testid="mb23-held-count" /></div>
+    <div className="glass overflow-x-auto rounded-3xl" data-testid="mb23-held-styles"><table className="w-full min-w-[560px] text-sm">
+      <thead><tr className="text-left text-[11px] uppercase tracking-[0.14em] text-ink/60"><th className="p-3">Style</th><th className="p-3 text-right">Held</th><th className="p-3 text-right">Hero photos</th><th className="p-3 text-right">More photos</th><th className="p-3 text-right">Tiles</th><th className="p-3 text-right">Cut-outs</th></tr></thead>
+      <tbody>{d.styles.map((s) => <tr key={s.style} onClick={() => setStyle(style === s.style ? "" : s.style)} className={`cursor-pointer border-t border-ink/5 ${style === s.style ? "bg-white/70" : ""}`} data-testid={`mb23-held-style-${slug(s.style)}`}>
+        <td className="p-3 font-semibold">{s.style}</td><td className="p-3 text-right tabular-nums">{s.boards}</td><td className="p-3 text-right tabular-nums">{s["hero photo"]}</td>
+        <td className="p-3 text-right tabular-nums">{s["room photo"]}</td><td className="p-3 text-right tabular-nums">{s["material tile"]}</td><td className="p-3 text-right tabular-nums">{s["cut-out"]}</td></tr>)}</tbody></table></div>
+    {style && <button type="button" onClick={() => setStyle("")} className="min-h-[44px] rounded-full bg-white/70 px-4 text-sm font-semibold" data-testid="mb23-held-all">Show all styles</button>}
+    <div className="space-y-2" data-testid="mb23-held-rows">{rows.map((r) => <div key={r.code} className="glass flex flex-wrap items-center gap-3 rounded-2xl p-3 text-sm" data-testid={`mb23-held-row-${r.code}`}>
+      <b className="w-20 tabular-nums">{r.code}</b><span className="min-w-[160px] flex-1">{r.style} · {r.hero_room}</span>
+      <span className="flex flex-wrap gap-1.5" data-testid={`mb23-held-needs-${r.code}`}>{r.needs.map((n) => <Chip key={n.label} tone="pink">{n.label}</Chip>)}</span></div>)}</div>
+  </div>;
+}
+
 export default function BoardLibrary() {
   const { user } = useAuth();
   const can = ["Owner", "Designer"].includes(user?.role);
@@ -148,7 +169,8 @@ export default function BoardLibrary() {
   return (
     <div className="space-y-6" data-testid="mb23-board-library">
       <PageHead eyebrow="Design · boards" title="Board library" testid="mb23-title" />
-      <Segmented testid="mb23-tabs" value={tab} onChange={setTab} options={[{ value: "coverage", label: "Coverage" }, { value: "boards", label: "Boards" }, { value: "cutouts", label: "Cut-outs" }, { value: "materials", label: "Materials" }, { value: "review", label: "Review" }]} />
+      <Segmented testid="mb23-tabs" value={tab} onChange={setTab} options={[{ value: "coverage", label: "Coverage" }, { value: "boards", label: "Boards" }, { value: "cutouts", label: "Cut-outs" }, { value: "materials", label: "Materials" }, { value: "review", label: "Review" }, { value: "held", label: "Held" }]} />
+      {tab === "held" && <Held />}
       {tab === "review" && <Review owner={user?.role === "Owner"} />}
       {tab === "coverage" && <Coverage d={d} onStyle={(s) => { setStyle(s); setTab("boards"); }} />}
       {tab === "boards" && <Boards style={style} setStyle={setStyle} styles={d.styles.map((r) => r.style)} />}

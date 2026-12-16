@@ -114,7 +114,7 @@ Shows each held board with the photos it still needs, then fills the gaps from f
 
 | Pocket | Scope | Accept | Status | Commit | Evidence |
 |---|---|---|---|---|---|
-| R2.1 | Studio → Board library → **Held** tab: every held board (243) with code, style, room focus and "Still needs" as count + kind; per-style summary on top | No row says only "held"; Designer 403 on review, signed-out 401 | Open | — | — |
+| R2.1 | Studio → Board library → **Held** tab: every held board (243) with code, style, room focus and "Still needs" as count + kind; per-style summary on top | No row says only "held"; Designer 403 on review, signed-out 401 | Done (builder) | (this commit) | scripts/mbr2_needs.py → db.mbr2_held (composer rules: hero ≤3 boards + bright, fresh others, kits); GET /api/mb23/held (studio; 401 signed out); 243 rows: 479 more photos + 9 hero photos, 0 tile / cut-out gaps; r21_held.jpeg |
 | R2.2 | The 3 failed renders listed with the render error in plain words | 3 rows, plain words | Open | — | — |
 | R2.3 | Fix the template that cut right-column photos at the poster edge; re-render the edge-cut rejects as fresh drafts | Photos fully inside the frame; drafts await review | Open | — | — |
 | R2.4 | Free-licence sourcing for open needs (Pixabay, Unsplash, Openverse, Wikimedia, VV own); contact-sheet review by eye, reason per reject; no author/source/licence → discarded; hero ≤ 3 boards | Every kept picture credited; unreachable / empty sources recorded here | Open | — | — |

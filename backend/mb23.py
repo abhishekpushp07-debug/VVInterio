@@ -56,6 +56,21 @@ async def boards(style: Optional[str] = None, focus: Optional[str] = None, user=
     return {"boards": [{**b, "render_asset": latest.get(b["code"])} for b in rows]}
 
 
+@router.get("/held", summary="MBR2: every held library board with what it still needs (count + kind), and a per-style summary of open needs")
+async def held(user=Depends(studio)):
+    rows = [x async for x in db.mbr2_held.find({}, {"_id": 0}).sort("code", 1)]
+    live = {b["code"]: b.get("mb23_status") async for b in db.boards.find({"code": {"$in": [r["code"] for r in rows]}}, {"_id": 0, "code": 1, "mb23_status": 1, "mb23_hold": 1}) if b.get("mb23_hold")}
+    rows = [r for r in rows if r["code"] in live]  # a rescued board leaves the Held tab as soon as its hold is lifted
+    by = {}
+    for r in rows:
+        s = by.setdefault(r["style"], {"style": r["style"], "boards": 0, "hero photo": 0, "room photo": 0, "material tile": 0, "cut-out": 0})
+        s["boards"] += 1
+        for n in r["needs"]:
+            s[n["kind"]] += n["count"]
+    return {"held": len(rows), "rows": rows, "styles": sorted(by.values(), key=lambda s: (-s["boards"], s["style"])),
+            "computed_at": max((r["computed_at"] for r in rows), default=None)}
+
+
 class Review(BaseModel):
     decision: Literal["approved", "rejected"]
     reason: Optional[str] = None
