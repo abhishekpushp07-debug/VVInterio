@@ -1,0 +1,112 @@
+{
+ "checked_at": "2026-12-16T20:32:33.188018+00:00",
+ "root": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/",
+ "root_status": 200,
+ "x_frame_options": null,
+ "frame_ancestors": null,
+ "embeddable": true,
+ "views": [
+  {
+   "name": "360\u00b0 tour",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=pano",
+   "status": 200
+  },
+  {
+   "name": "Guided walk",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=walk&auto=1",
+   "status": 200
+  },
+  {
+   "name": "Free walk",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=walk",
+   "status": 200
+  },
+  {
+   "name": "Measured plan",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=plan",
+   "status": 200
+  },
+  {
+   "name": "Furniture planner",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=plan&edit=1",
+   "status": 200
+  },
+  {
+   "name": "3D cutaway",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=model",
+   "status": 200
+  },
+  {
+   "name": "Room gallery",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=gallery",
+   "status": 200
+  },
+  {
+   "name": "Walkthrough film",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/?view=video",
+   "status": 200
+  },
+  {
+   "name": "Downloads",
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/download.html",
+   "status": 200
+  }
+ ],
+ "host_files": [
+  {
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/views/d0.jpg",
+   "range_status": 200,
+   "content_range": null,
+   "accept_ranges": null,
+   "type": "image/jpeg",
+   "cors": null,
+   "expose": null,
+   "preflight_status": 405,
+   "preflight_allow_headers": null,
+   "contract_ok": false
+  },
+  {
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/gallery/0.jpg",
+   "range_status": 200,
+   "content_range": null,
+   "accept_ranges": null,
+   "type": "image/jpeg",
+   "cors": null,
+   "expose": null,
+   "preflight_status": 405,
+   "preflight_allow_headers": null,
+   "contract_ok": false
+  },
+  {
+   "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/film.mp4",
+   "range_status": 200,
+   "content_range": null,
+   "accept_ranges": null,
+   "type": "video/mp4",
+   "cors": null,
+   "expose": null,
+   "preflight_status": 405,
+   "preflight_allow_headers": null,
+   "contract_ok": false
+  }
+ ],
+ "media_json_path": {
+  "key": "marine-room-living-pano-day",
+  "url": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/marine/d0.jpg",
+  "status": 404
+ },
+ "atelier": {
+  "url": "https://customer-assets-lxgj4vgw.emergentagent.net/job_vv-interiors--7a7aqah4/artifacts/764dbcf0781194f4_Atelier_Mobile.mp4",
+  "range_status": 206,
+  "content_range": "bytes 0-99/24545684",
+  "accept_ranges": null,
+  "type": "video/mp4",
+  "cors": "*",
+  "expose": "*",
+  "preflight_status": 403,
+  "preflight_allow_headers": "*",
+  "contract_ok": false
+ },
+ "media_contract_ok": false,
+ "decision": "embedded walkthrough (FM1 pattern); mediaBase stays empty"
+}

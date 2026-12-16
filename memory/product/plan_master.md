@@ -97,11 +97,25 @@ Before S1.1, two small pockets:
 | F5.3 | Quick notes from "⋯" without leaving the meeting | Saved to Timeline | Done (builder) | b69d6d2 | POST /families/{fid}/notes; e1_tests/test_tscheck_fm5.py; fm5_note.jpeg |
 | F5.4 | Independent e2e | Pass | Done (root, independent) | — | e1_test_reports/iteration_48.json (8/8). Note: a blank meeting note returns 422 (validation), not 400 — accepted, no code change |
 
-### P7 · COST1 — quotation from measured quantities (design first, owner-visible plan)
-Uses the S1.5 quantities and existing price bands; pricing stays private. Its pockets are written when P4 closes.
+Production: the Owner deployed after P6 (17 Dec), so P1–P6 are live at b2bpe.com.
 
-### P8 · APP1 — staff and client mobile app (Expo, mirrors web; e1_expo_frontend_dev)
-Its pockets are written when P6 closes.
+### P7 · TOUR1 — Marine hosted tour + Atelier film into the library (Owner upload, 17 Dec) → [tour1/requirement.md](tour1/requirement.md)
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| T1.1 | Record the host check of `https://vv-interio-marine.quick-hare-6379.chatgpt.site/` (served at the file root with views/, gallery/, film.mp4; Range returns 200, so no 206; no CORS headers; OPTIONS preflight 405). mediaBase stays empty. | Re-runnable script output saved | Done (builder) | (this commit) | scripts/tour1_host_check.py → tour1/host_check.md + host_check.json: embeddable yes; contract FAIL (Range 200, no CORS, OPTIONS 405, media.json path 404); 9 views 200; Atelier 206 + CORS *; mediaBase empty |
+| T1.2 | Marine walkthrough in the Films & walkthroughs library, with 9 view links. Linked to no flat (the Owner links it). Add-only, plus a prod pack. | Plays inside VV; per-view links open the right view | Open | — | — |
+| T1.3 | Atelier film (public CDN URL, Range 206 + CORS *) as a Video in the library. Linked to no flat. Add-only, plus a prod pack. | Plays and seeks inside VV | Open | — | — |
+| T1.4 | Experience Centre "Hosted tour link" setting. While mediaBase is empty, /experience/marine embeds the hosted tour with view chips. Preview set to the Marine link; production default empty. | Off still 404; empty link keeps the pending state | Open | — | — |
+| T1.5 | Independent e2e | Pass | Root | — | — |
+
+### P8 · MBR2 — held mood boards rescue (243 held)
+Shows each held board with the photos it still needs, then fills the gaps from free-licence sources only (Pixabay, Unsplash, Openverse, Wikimedia) with review by eye. Never Pinterest or Google Images, because they give no reuse licence. Pockets are written at kickoff.
+
+### P9 · COST1 — quotation from measured quantities (design first, owner-visible plan)
+Uses the S1.5 quantities and existing price bands; pricing stays private. Its pockets are written at kickoff.
+
+### P10 · APP1 — staff and client mobile app (Expo, mirrors web; e1_expo_frontend_dev)
+Its pockets are written at kickoff.
 
 ### Blocked (external)
 - **HOST1 / Report B:** 85 media checks, 9 blocked pockets, Furnished pins, both films, downloads. Waits on the approved HTTPS media root from the Experience team.
