@@ -6,7 +6,8 @@ import pytest
 from dotenv import load_dotenv
 from pymongo import MongoClient
 
-from conftest import client_for
+import httpx
+from conftest import BASE, client_for
 
 
 @pytest.fixture(scope="module")
@@ -133,3 +134,16 @@ def test_marine_v2_digest_41_drafts_and_blank_sizes(owner, mdb):
 def test_a113_use_label_counts_flats_reached(owner):
     d = owner.get(f"/asset1/suggest/{GM_C1102}").json()
     assert d["rooms"] and all(isinstance(r["shared_flats"], int) and r["shared_flats"] >= 1 for r in d["rooms"])  # FM2 sharing reaches at least this flat
+
+
+def test_h1_handoff_zip_owner_only(owner):
+    import hashlib, io, zipfile
+    r = owner.get("/asset1/handoff.zip")
+    assert r.status_code == 200 and r.headers["content-type"] == "application/zip"
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    sums = dict(line.split("  ")[::-1] for line in z.read("SHA256SUMS").decode().split("\n") if line)
+    assert set(sums) == {"reply_005.md", "vv_option_types.json", "vv_clearance_rules.json", "asset_card.schema.json", "measure_sheet.schema.json", "schema_diff.md", "sample_room_master.json"}
+    assert all(hashlib.sha256(z.read(n)).hexdigest() == h for n, h in sums.items())
+    for role in ("designer", "consultant"):
+        assert client_for(f"{role}@vvinterio.test").get("/asset1/handoff.zip").status_code == 403
+    assert httpx.get(f"{BASE}/asset1/handoff.zip", timeout=30).status_code == 401

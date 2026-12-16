@@ -1,12 +1,16 @@
 """ASSET1: one read-only library over every asset VV has, draft import of external asset cards (schema-checked, idempotent, never deletes),
 Owner review, and fit-engine suggestions per flat room. Assigning uses the existing FM1 links / FM2 option picture endpoints."""
+import hashlib
+import io
 import json
 import os
 import re
+import zipfile
 from typing import Optional
 
 import jsonschema
 from fastapi import APIRouter, Depends
+from fastapi.responses import Response
 from pydantic import BaseModel
 
 import fit as FIT
@@ -245,3 +249,24 @@ async def suggest(flat_id: str, user=Depends(editor)):
             cats.append({"category": c["label"], "options": opts})
         rooms.append({"room_id": r["room_id"], "name": r["name"], "size": r["size"], "categories": cats, "shared_flats": reach})
     return {"flat": u.get("name"), "layout_id": u["layout_id"], "rooms": rooms}
+
+
+HANDOFF = ["exp4/reply_005.md", "asset1/vv_option_types.json", "asset1/vv_clearance_rules.json", "asset1/asset_card.schema.json",
+           "asset1/measure_sheet.schema.json", "asset1/schema_diff.md", "asset1/sample_room_master.json"]
+PRODUCT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "memory", "product")
+
+
+def handoff_zip():
+    buf, sums = io.BytesIO(), []
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for rel in HANDOFF:
+            data = open(os.path.join(PRODUCT, rel), "rb").read()
+            z.writestr(os.path.basename(rel), data)
+            sums.append(f"{hashlib.sha256(data).hexdigest()}  {os.path.basename(rel)}")
+        z.writestr("SHA256SUMS", "\n".join(sums) + "\n")
+    return buf.getvalue()
+
+
+@router.get("/handoff.zip", summary="H1: Owner-only Experience-team handoff bundle (reply, vocabulary, clearance, schemas, schema diff, sample room) + SHA256SUMS")
+async def handoff(user=Depends(owner_only("Only the Owner can download the handoff bundle"))):
+    return Response(handoff_zip(), media_type="application/zip", headers={"Content-Disposition": 'attachment; filename="vv-experience-handoff.zip"', "Cache-Control": "no-store"})

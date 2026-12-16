@@ -73,14 +73,33 @@ function Drafts({ owner }) {
   );
 }
 
+function Handoff() {
+  const [busy, setBusy] = useState(false);
+  const get = () => {
+    setBusy(true);
+    api.get("/asset1/handoff.zip", { responseType: "blob" }).then((r) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(r.data);
+      a.download = "vv-experience-handoff.zip";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }).catch((e) => toast.error(errMsg(e))).finally(() => setBusy(false));
+  };
+  return <div className="glass max-w-2xl space-y-3 rounded-[22px] p-6" data-testid="handoff-panel">
+    <h2 className="font-serif text-2xl text-ink">Experience-team handoff</h2>
+    <p className="text-sm text-ink/65">One ZIP with Reply 005, the optionType vocabulary, the clearance rules, the asset-card and measure-sheet schemas, the schema differences and the sample room, plus SHA256SUMS. Owner only; send it through your usual channel.</p>
+    <PrimaryButton onClick={get} disabled={busy} className="min-h-[44px]" data-testid="handoff-download">{busy ? "Preparing…" : "Download handoff ZIP"}</PrimaryButton>
+  </div>;
+}
+
 export default function AssetLibrary() {
   const { user } = useAuth();
   const [tab, setTab] = useState("library");
   return (
     <div className="space-y-6" data-testid="asset-library-page">
       <PageHead eyebrow="Studio" title="Assets" testid="asset-head">Every picture, film, walkthrough, plan and poster VV has, in one place. Read-only: assigning happens on the flat page.</PageHead>
-      <Segmented options={[{ value: "library", label: "Library" }, { value: "cards", label: "Imported cards" }]} value={tab} onChange={setTab} testid="asset-tabs" />
-      {tab === "library" ? <Library /> : <Drafts owner={user?.role === "Owner"} />}
+      <Segmented options={[{ value: "library", label: "Library" }, { value: "cards", label: "Imported cards" }, ...(user?.role === "Owner" ? [{ value: "handoff", label: "Handoff downloads" }] : [])]} value={tab} onChange={setTab} testid="asset-tabs" />
+      {tab === "library" ? <Library /> : tab === "handoff" ? <Handoff /> : <Drafts owner={user?.role === "Owner"} />}
     </div>
   );
 }
