@@ -33,7 +33,7 @@ Version: 17 Dec 2026. Owner rule: every piece of work is a pocket, and every poc
 | QA1.4 | Update stale expectations, citing the phase that changed them | No test deleted | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (b) |
 | QA1.5 | Isolation: fixtures, locks, snapshots; make count checks relative | Parallel-safe | Done (builder) | 669fd6b | memory/product/qa1/report.md §2 class (c) |
 | QA1.6 | Two clean default parallel runs; list every skip with its reason | Green twice | Done (builder) | 064b695 | memory/product/qa1/report.md §3–4; memory/product/qa1/skips.txt |
-| QA1.7 | Independent e2e (regression sample) | Pass | Root | — | — |
+| QA1.7 | Independent e2e (regression sample) | Pass | Done (root, independent) | — | test_reports/iteration_45.json (12/12) |
 
 ### P2 · ASSET1 — asset library and cards (asset-first)
 | Pocket | Scope | Accept | Status | Commit | Evidence |
@@ -49,7 +49,7 @@ Version: 17 Dec 2026. Owner rule: every piece of work is a pocket, and every poc
 | A1.9 | One-tap assign via EXISTING links (project / tower / flat type / flat, per level) + Undo | No new precedence; Present unchanged until assigned | Done (builder) | 4e9afaf | e1_tests/test_tscheck_asset1.py::test_suggest_ranked_and_assign_undo |
 | A1.10 | Worked sample room (Marine master) + spacing-overlay proposal | Docs | Done (builder) | 7a34a0b | memory/product/asset1/sample_room_master.json, spacing_overlay_proposal.md |
 | A1.12 | Card completeness for the 20-tag picture cards (fit_cards 2,479). Gaps found 17 Dec: quality score empty on all 2,479; materials missing 318; colours missing 91; 44 cards missing level/style/camera angle/India fit. Fill truthfully with preview-only local models + visual spot-review. Anything unknown stays blank and is flagged "needs review", never guessed. Add a completeness column to the library. | 0 silent blanks; every gap either filled or flagged | Done (builder) | 823c7b9 | memory/product/asset1/a112_report.md (0 silent blanks; 155 cards flagged; 0 placements changed) |
-| A1.11 | Independent e2e (covers A1.12) | Pass | Root | — | — |
+| A1.11 | Independent e2e (covers A1.12) | Pass | Done (root, independent) | — | test_reports/iteration_45.json (12/12) |
 
 ASSET1 notes: A1.5–A1.9 share one backend module (`backend/asset1.py`), so they are one commit with all five tags (rule 1 exception, recorded). EXP4 work in progress (Marine 004/005/007 edits + reply_005) is parked in `git stash` "EXP4-wip" until P3.
 
@@ -63,9 +63,14 @@ ASSET1 notes: A1.5–A1.9 share one backend module (`backend/asset1.py`), so the
 | E4.5 | 007: Auto Walk keeps its place (controls.js + spatial/index.jsx); 006 dependency marked blocked if needed | Never resumes by itself | Done (builder) — 006 dependency check pending; loaded-view tests deferred (mediaBase empty) | 6c93b8b | reply_005 §4 |
 | E4.6 | Emulated matrix: 568×285 / 568×320 × insets 0/20/34; 390↔844 rotation; text 100/150/200% | Labelled as emulation | Done (builder) | d237faf | exp4/matrix/results.json + 8 screenshots |
 | E4.7 | Reply 005: draft counts, importer differences, unknowns blank, vocabulary + clearance files | File ready for the owner | Done (builder) | 75adca8 | exp4/reply_005.md (§7 answers 008, §8 ASSET1 data) |
-| E4.8 | Independent e2e | Pass | Root | — | — |
+| E4.8 | Independent e2e | Pass | Done (root, independent) | — | test_reports/iteration_44.json (9/9) |
 
 ### P4 · SPACE1 — product sizes and spacing in Present (uses VV's own fit geometry now; Experience geometry when v3 cards arrive)
+Before S1.1, two small pockets:
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| A1.13 | "Use for this room" label tells the truth. It applies to every room of that size (FM2 sharing), so the label says "Use for all rooms this size (N flats)" with the count. Undo is unchanged. No behaviour change. | The label and count match the affected rooms | Done (builder) | 23e2f43 | asset1/a113_label.jpeg ("Use for all rooms this size (258 flats)", GM C-1102 master bedroom); test_a113_use_label_counts_flats_reached; retired_checks.md + residue archived (a43b934) |
+| H1 | Owner-only "Handoff downloads" in Studio. One ZIP of the current Experience-team handoff bundle: reply_005.md, vv_option_types.json, vv_clearance_rules.json, asset_card.schema.json, measure_sheet.schema.json, schema_diff.md, sample_room_master.json, plus SHA256SUMS. Auth-protected, not public, not in the sitemap. | Owner downloads it; other roles 403; signed-out 401 |
 | Pocket | Scope | Accept |
 |---|---|---|
 | S1.1 | "Product sizes" toggle on Room by room sketches: footprint, W×D×H in ft-in and mm | Sizes match the fit engine |

@@ -1,0 +1,28 @@
+{
+  "iteration": 45,
+  "phase": "asset1",
+  "passed": 12,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Old check exp-graceful-no-media (EXP1-era) fails: it expects the 'experience-prepared' screen when the media base is empty. EXP2 replaced that behaviour, and exp2-empty-media-focus-pending (its replacement) passes. This looks like a stale check, not a bug. It restores experience_mode=marine and an empty media base in its finally block. Consider retiring it."},
+    {"type": "note", "severity": "low", "detail": "A1.8: on the test flats every visible option was 'Exact fit' or 'Similar look'; the ±4″ tier never showed up (14.3′ rounds to exact). Ordering was monotonic in every category, and the UI order matched /api/asset1/suggest exactly."},
+    {"type": "note", "severity": "low", "detail": "A1.9: 'Use for this room' calls FM2 option choose, which applies to every room of that size, not just this flat. Undo restored fit_cur pic=None and hist=[] for fr-bedroom-168x144-beds-1. A new fit_cur row was created with pic None (functionally unchanged). Showing the chosen picture in Present between assign and undo was not checked in the browser."},
+    {"type": "residue", "severity": "low", "detail": "tscheck-asset1t-* societies/flats were left (probe e8098a70d5cd plus check-created ones) and are left for session-end archiving. The Marine cards I approved/rejected were put back to draft (41 drafts confirmed)."}
+  ],
+  "checks": [
+    {"criterion": "QA1 zero spend", "name": "test_qa1_zero_spend.py + test_tscheck_asset1.py + test_tscheck_cus2_payments.py", "lane": "backend", "status": "passed", "evidence": "10 passed in 8.4s; ai_calls/spend 1488 / ₹1446.05 before and after; still 1488 / 1446.05 at the end of the session"},
+    {"criterion": "QA1 regression sample", "name": "sim2-present-from-flat", "lane": "browser", "status": "passed", "evidence": "designs visible in 1.99s, 24 style cards"},
+    {"criterion": "QA1 regression sample", "name": "cus4-family-payments-wa", "lane": "browser", "status": "passed", "evidence": "family Payments flow passed"},
+    {"criterion": "QA1 regression sample", "name": "cus3-collections-gst-owner", "lane": "browser", "status": "passed", "evidence": "collections/payments/GST screens passed"},
+    {"criterion": "QA1 regression sample", "name": "p102-public-book-visit-phone", "lane": "browser", "status": "passed", "evidence": "booking in 5 taps"},
+    {"criterion": "QA1 regression sample", "name": "exp2-empty-media-focus-pending", "lane": "browser", "status": "passed", "evidence": "/experience/marine with empty media handled; HEAVY []"},
+    {"criterion": "A1.5 Asset library", "name": "asset1-library-filters-roles", "lane": "browser", "status": "passed", "evidence": "'2358 assets · 1994 picture cards complete, 135 need review'; type/room/search filter returns only bedroom pictures; film filter shows films only; designer 200, consultant 403, frontdesk 403"},
+    {"criterion": "A1.6/A1.7 Drafts + review", "name": "asset1-drafts-review-restore", "lane": "browser", "status": "passed", "evidence": "41 marine drafts listed, 0 poster cards, 'No item sizes yet'; approve -> Approved tab and library (source experience); reject -> Rejected and not in library; both restored to draft (41)"},
+    {"criterion": "A1.6/A1.7 Drafts + review", "name": "test_tscheck_asset1.py (import/review/poster-once/blank sizes)", "lane": "backend", "status": "passed", "evidence": "5 tests passed incl. marine v2 digest 41 drafts, poster stored once, never its own card"},
+    {"criterion": "A1.8 Suggested assets", "name": "asset1-suggest-assign-undo (ranking part)", "lane": "browser", "status": "passed", "evidence": "tiers monotonic per category (Exact -> Similar -> sketch); UI option order == /api/asset1/suggest order; size line text matches"},
+    {"criterion": "A1.9 One-tap assign + Undo", "name": "asset1-suggest-assign-undo", "lane": "browser", "status": "passed", "evidence": "tscheck flat; Use for this room -> POST /fm2/options/fr-bedroom-168x144-beds-1/choose 200; Undo -> 200; fit_cur pic None hist [] afterwards"},
+    {"criterion": "A1.12 Card completeness", "name": "fm4a-room-by-room-tiers-credit", "lane": "browser", "status": "passed", "evidence": "Room by room unchanged: bad order [], similar labels 4; library cards show 'Card complete' / 'Needs review: materials' (asset1-library-filters-roles)"}
+  ]
+}

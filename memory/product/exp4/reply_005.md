@@ -62,11 +62,11 @@ mediaBase is empty, live is Off. No uploads, no Present / assignment / shared-se
 ## 7 · Message 008: answers
 - **Preview origin:** `https://vv-interiors--7a7aqah4.preview.emergentagent.com`.
 - **mediaBase:** stays empty. We took no action on the V1 address, because of the 404 manifest and the CORS and range results you reported. HOST1 / Report B stay open.
-- **QA1:** builder work is complete; the independent check (QA1.7) is with the owner's integrator.
+- **QA1: signed off.** The independent check (QA1.7 + ASSET1 A1.11, iteration_45) passed 12/12 with 0 failures. EXP4 independent check (iteration_44) passed 9/9.
   - Both suites passed twice in a row in the default parallel run: e1_tests runs 17 + 18 (233 passed, 8 skipped), tests/ runs 18 + 19 (1007 passed, 30 skipped).
   - ai_calls and spend did not change.
   - Frozen PDFs are unchanged.
-  - **Sign-off follows that check.**
+  - **Signed off.**
 - **No app edits were made for 008.**
 
 ## 8 · Asset cards, vocabulary and clearance (ASSET1)
