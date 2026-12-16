@@ -73,3 +73,23 @@ def test_no_design_refused(owner):
     r = owner.post(f"/families/{fid}/quotations", json={})
     assert r.status_code == 400 and r.json()["error"]["message"] == "Choose a design first"
     assert DB.quotations.count_documents({"family_id": fid}) == 0
+
+
+def test_edit_qty_rate_discount(owner, fam):
+    fid, _ = fam
+    q = make(owner, fid)
+    x = next(l for l in q["lines"] if l["basis"] == "nos" and l["rate"] > 0)
+    q2 = owner.patch(f"/quotations/{q['id']}/lines/{x['id']}", json={"qty": 3}).json()
+    y = next(l for l in q2["lines"] if l["id"] == x["id"])
+    assert y["qty"] == 3 and y["edits"][-1]["old"] == x["qty"] and y["edits"][-1]["new"] == 3 and y["edits"][-1]["by"]
+    assert q2["id"] == q["id"] and recompute(q2) == (q2["subtotal"], q2["taxable"], q2["gst"], q2["total"])
+    cons = client_for("consultant@vvinterio.test")
+    assert cons.patch(f"/quotations/{q['id']}/lines/{x['id']}", json={"rate": 999, "reason": "x"}).status_code == 403
+    r = owner.patch(f"/quotations/{q['id']}/lines/{x['id']}", json={"rate": 12345.5})
+    assert r.status_code == 400 and r.json()["error"]["message"] == "Give a reason for the new rate"
+    q3 = owner.patch(f"/quotations/{q['id']}/lines/{x['id']}", json={"rate": 12345.5, "reason": "tscheck: vendor quote"}).json()
+    z = next(l for l in q3["lines"] if l["id"] == x["id"])
+    assert z["rate"] == 1234550 and z["rate_reason"] == "tscheck: vendor quote" and z["rate_default"] == x["rate"] and z["edits"][-1]["field"] == "rate"
+    assert owner.patch(f"/quotations/{q['id']}", json={"discount": q3["subtotal"] / 100 + 1}).status_code == 400
+    q4 = owner.patch(f"/quotations/{q['id']}", json={"discount": 10000}).json()
+    assert q4["discount"] == 1000000 and recompute(q4) == (q4["subtotal"], q4["taxable"], q4["gst"], q4["total"])

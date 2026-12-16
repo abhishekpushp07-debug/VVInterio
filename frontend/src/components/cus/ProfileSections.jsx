@@ -6,7 +6,7 @@ import { PrimaryButton, QuietButton } from "../glass";
 import { StatusPill } from "../kit";
 import { FtIn, ftin } from "../sim/RoomsEditor";
 
-export const SECTIONS = [["overview", "Overview"], ["home", "Home & rooms"], ["designs", "Designs & choices"], ["measure", "Measurement"], ["docs", "Documents"], ["payments", "Payments"], ["agreement", "Agreement"], ["timeline", "Timeline"]];
+export const SECTIONS = [["overview", "Overview"], ["home", "Home & rooms"], ["designs", "Designs & choices"], ["measure", "Measurement"], ["docs", "Documents"], ["quotation", "Quotation"], ["payments", "Payments"], ["agreement", "Agreement"], ["timeline", "Timeline"]];
 const card = "glass rounded-[26px] p-5";
 export const Section = ({ id, title, children, right }) => <section id={`sec-${id}`} className="scroll-mt-28 space-y-4" data-testid={`profile-sec-${id}`}>
   <div className="flex flex-wrap items-center gap-3"><h2 className="font-serif text-3xl text-ink">{title}</h2>{right && <div className="ml-auto flex flex-wrap gap-2">{right}</div>}</div>{children}</section>;

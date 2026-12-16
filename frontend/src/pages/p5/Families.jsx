@@ -14,6 +14,7 @@ import { openFamily } from "../p6/common";
 import { FamilyFavourites } from "../p6/Favourites";
 import { HomePicker } from "../../components/cus/HomePicker";
 import { AgreementSection, PaymentsSection, useMoney } from "../../components/cus/Money";
+import { QuotationSection } from "../../components/cus/Quotation";
 import { DesignsChoices, Documents, HomeCards, Measurements, SECTIONS, Section, SectionNav, TimelineNote } from "../../components/cus/ProfileSections";
 
 const inp = "glass h-11 rounded-xl px-3 text-sm";
@@ -161,7 +162,8 @@ export function FamilyProfile() {
   if (!f) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const members = f.family.members || [];
   const money = ["Owner", "Consultant"].includes(user?.role);  // Payments / Agreement: Owner, Sales Manager (a Consultant), Consultant
-  const items = SECTIONS.filter(([k]) => money || !["payments", "agreement"].includes(k));
+  const quote = ["Owner", "Consultant", "Estimator"].includes(user?.role);  // COST1: sales roles only
+  const items = SECTIONS.filter(([k]) => (money || !["payments", "agreement"].includes(k)) && (quote || k !== "quotation"));
   const main = homes[0];
   const homeLine = main ? [main.personal ? main.code : `${main.tower ? `Tower ${main.tower} · ` : ""}${main.code}`, main.society, main.plan_name].filter(Boolean).join(" · ") : "No home yet";
   return (
@@ -211,6 +213,7 @@ export function FamilyProfile() {
       <Section id="designs" title="Designs & choices"><DesignsChoices fid={f.id} unitId={f.flats[0]?.unit_id}>{f.flats.length > 0 && <section className="glass rounded-[26px] p-5"><FamilyFavourites fid={f.id} /></section>}</DesignsChoices></Section>
       <Section id="measure" title="Measurement"><Measurements fid={f.id} homes={homes} reloadHomes={reload} canFlat={["Owner", "Designer"].includes(user?.role)} me={user?.name} /></Section>
       <Section id="docs" title="Documents"><Documents key={docsKey} fid={f.id} /></Section>
+      {quote && <Section id="quotation" title="Quotation"><QuotationSection fid={f.id} role={user?.role} onChange={load} /></Section>}
       {money && <MoneySections fid={f.id} homes={homes} me={user?.name} onDocs={() => setDocsKey((k) => k + 1)} onChange={load} />}
       <Section id="timeline" title="Timeline"><TimelineNote fid={f.id} onDone={load} />
         <div className="space-y-2" data-testid="family-timeline">{[...(f.timeline || [])].reverse().map((t, i) => <div key={i} className="flex gap-3 text-sm"><span className="w-44 shrink-0 text-xs text-ink/50">{t.ist}</span><span className="text-ink/80"><b>{t.actor}</b> · {t.text}</span></div>)}</div></Section>
