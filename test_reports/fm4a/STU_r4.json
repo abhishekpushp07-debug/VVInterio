@@ -1,0 +1,392 @@
+[
+ {
+  "n": 1,
+  "id": "105d01245aa8",
+  "source": "unsplash",
+  "query": "wooden desk room",
+  "w": 5762,
+  "h": 3841,
+  "proposal": {
+   "type": "master_bedroom 36%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "1f0a52fafd42",
+  "source": "unsplash",
+  "query": "wooden desk room",
+  "w": 8256,
+  "h": 5504,
+  "proposal": {
+   "type": "bedroom 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "4c9c34112b38",
+  "source": "unsplash",
+  "query": "study",
+  "w": 4592,
+  "h": 3448,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 59%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "d12383cb477e",
+  "source": "unsplash",
+  "query": "study",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 70%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "fd3d394d83e6",
+  "source": "unsplash",
+  "query": "study",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "a83cfc5f1ba6",
+  "source": "unsplash",
+  "query": "study",
+  "w": 3953,
+  "h": 2791,
+  "proposal": {
+   "type": "study 61%",
+   "band": "S",
+   "level": "minimal 90%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "ee0f2a7a1b4f",
+  "source": "unsplash",
+  "query": "study room",
+  "w": 4119,
+  "h": 3295,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "dfe93f020580",
+  "source": "unsplash",
+  "query": "study room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe_wall 92%",
+   "band": "S",
+   "level": "minimal 79%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "f0b979fc1214",
+  "source": "unsplash",
+  "query": "study room",
+  "w": 5184,
+  "h": 2836,
+  "proposal": {
+   "type": "living 33%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "30da47789766",
+  "source": "unsplash",
+  "query": "study room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "study 95%",
+   "band": "S",
+   "level": "minimal 61%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "93a4de9536ea",
+  "source": "unsplash",
+  "query": "study room",
+  "w": 4032,
+  "h": 2268,
+  "proposal": {
+   "type": "study 100%",
+   "band": "M",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "f829b845c746",
+  "source": "unsplash",
+  "query": "study room",
+  "w": 5879,
+  "h": 3919,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "6d1c10568151",
+  "source": "unsplash",
+  "query": "study room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe_wall 95%",
+   "band": "S",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "8a5ad6db24ab",
+  "source": "unsplash",
+  "query": "home office",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "bbffa9911831",
+  "source": "unsplash",
+  "query": "home office",
+  "w": 5280,
+  "h": 3520,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "6297ed2bb90d",
+  "source": "unsplash",
+  "query": "home office",
+  "w": 8168,
+  "h": 6126,
+  "proposal": {
+   "type": "study 100%",
+   "band": "M",
+   "level": "minimal 82%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "580c2a2dfd30",
+  "source": "unsplash",
+  "query": "home office",
+  "w": 8000,
+  "h": 4500,
+  "proposal": {
+   "type": "study 99%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "6d3b72323905",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "study 100%",
+   "band": "M",
+   "level": "modern 86%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "bd09a21cd80c",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 5748,
+  "h": 3832,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "348eab9833f0",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 3872,
+  "h": 2582,
+  "proposal": {
+   "type": "study 100%",
+   "band": "M",
+   "level": "modern 54%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "acc90c85a887",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 96%",
+   "band": "M",
+   "level": "minimal 50%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "77d26e3fcdd7",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 4058,
+  "h": 2708,
+  "proposal": {
+   "type": "bedroom 96%",
+   "band": "S",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "7b20af3c0b70",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 8400,
+  "h": 5600,
+  "proposal": {
+   "type": "bath 61%",
+   "band": "S",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "54ebce7a3924",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "study 97%",
+   "band": "S",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "bdc2553c03f4",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 3091,
+  "h": 2048,
+  "proposal": {
+   "type": "kids 34%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "6ec4a694cb71",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "study 100%",
+   "band": "M",
+   "level": "modern 70%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "92e38b4432cc",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 5710,
+  "h": 3807,
+  "proposal": {
+   "type": "living 62%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "9e0ba9ee0dc5",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "e2f08f7dcd1d",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 2976,
+  "h": 1984,
+  "proposal": {
+   "type": "study 99%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "aa1970399f64",
+  "source": "unsplash",
+  "query": "workspace room",
+  "w": 4752,
+  "h": 3802,
+  "proposal": {
+   "type": "study 52%",
+   "band": "S",
+   "level": "minimal 63%"
+  }
+ }
+]

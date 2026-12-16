@@ -1,0 +1,340 @@
+[
+ {
+  "n": 1,
+  "id": "1970462a373f",
+  "source": "unsplash",
+  "query": "bedroom closet",
+  "w": 6052,
+  "h": 4041,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "minimal 81%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "8d0c10d042aa",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 4542,
+  "h": 3028,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "M",
+   "level": "minimal 69%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "1e78384b9fd6",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 86%",
+   "band": "L",
+   "level": "royal 96%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "35f49f9d468a",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 5760,
+  "h": 3240,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "bec256f0311d",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 99%",
+   "band": "M",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "a36a8aa21c14",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 5000,
+  "h": 3333,
+  "proposal": {
+   "type": "bed only 90%",
+   "band": "M",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "44f7cc14b45e",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 4970,
+  "h": 3317,
+  "proposal": {
+   "type": "bed only 98%",
+   "band": "S",
+   "level": "royal 55%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "2ab67b6b55fa",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 3999,
+  "proposal": {
+   "type": "bed only 98%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "86b35cb848ce",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 8256,
+  "h": 5504,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "aeef072bf772",
+  "source": "unsplash",
+  "query": "bedroom closet",
+  "w": 3840,
+  "h": 1984,
+  "proposal": {
+   "type": "hinged wardrobe 47%",
+   "band": "S",
+   "level": "modern 56%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "18238f9bc2ea",
+  "source": "unsplash",
+  "query": "wardrobe doors",
+  "w": 7841,
+  "h": 5230,
+  "proposal": {
+   "type": "hinged wardrobe 96%",
+   "band": "S",
+   "level": "minimal 90%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "9d2b8f314730",
+  "source": "unsplash",
+  "query": "wardrobe doors",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe + loft 62%",
+   "band": "S",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "084f5804027a",
+  "source": "unsplash",
+  "query": "wardrobe doors",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "hinged wardrobe 73%",
+   "band": "M",
+   "level": "minimal 71%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "97b6925f7b65",
+  "source": "unsplash",
+  "query": "wardrobe doors",
+  "w": 4517,
+  "h": 3011,
+  "proposal": {
+   "type": "hinged wardrobe 79%",
+   "band": "S",
+   "level": "minimal 70%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "0a689979d917",
+  "source": "unsplash",
+  "query": "wardrobe doors",
+  "w": 8261,
+  "h": 5508,
+  "proposal": {
+   "type": "hinged wardrobe 47%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "2ffb418503ce",
+  "source": "unsplash",
+  "query": "clothes cabinet bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "hinged wardrobe 90%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "3a24f022ac39",
+  "source": "unsplash",
+  "query": "clothes cabinet bedroom",
+  "w": 4796,
+  "h": 3197,
+  "proposal": {
+   "type": "open + closed wardrobe 48%",
+   "band": "S",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "bdb7d12f6cbf",
+  "source": "unsplash",
+  "query": "clothes cabinet bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "bed only 50%",
+   "band": "S",
+   "level": "royal 70%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "72bc0da96a44",
+  "source": "unsplash",
+  "query": "clothes cabinet bedroom",
+  "w": 4569,
+  "h": 3381,
+  "proposal": {
+   "type": "open + closed wardrobe 98%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "b041900a2d02",
+  "source": "unsplash",
+  "query": "clothes cabinet bedroom",
+  "w": 8256,
+  "h": 5504,
+  "proposal": {
+   "type": "open + closed wardrobe 69%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "09f6473808b3",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6601,
+  "h": 4401,
+  "proposal": {
+   "type": "open + closed wardrobe 48%",
+   "band": "S",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "155eeec36b42",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe + loft 72%",
+   "band": "S",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "4eabdb8b60e0",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 63%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "1e3e30a3db89",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe + loft 62%",
+   "band": "S",
+   "level": "modern 86%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "8638ce8a08a6",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "mirror-front wardrobe 45%",
+   "band": "M",
+   "level": "minimal 73%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "6709528b4769",
+  "source": "unsplash",
+  "query": "bedroom built-ins",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe + loft 50%",
+   "band": "S",
+   "level": "minimal 93%"
+  }
+ }
+]

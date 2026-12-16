@@ -1,0 +1,23 @@
+{
+ "1": "SOF/3c/M/min",
+ "3": "SOF/3/M/mod",
+ "5": "SOF/2/S/min",
+ "6": "SOF/3c/M/mod",
+ "17": "DIN/rect/L/min",
+ "20": "SOF/3/L/min",
+ "2": "R:product shot on a blank wall",
+ "4": "R:product shot",
+ "7": "R:armchairs only",
+ "8": "R:office lounge",
+ "9": "R:dark, fireplace",
+ "10": "R:fireplace",
+ "11": "R:daybed",
+ "12": "R:pub-style novelty sofa",
+ "13": "R:heritage room, fireplace",
+ "14": "R:abstract lounge",
+ "15": "R:no sofa as subject",
+ "16": "R:empty room",
+ "18": "R:same room as #17",
+ "19": "R:double height",
+ "21": "R:daybed, dark"
+}

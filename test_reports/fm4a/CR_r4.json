@@ -1,0 +1,392 @@
+[
+ {
+  "n": 1,
+  "id": "d4f879a145e3",
+  "source": "unsplash",
+  "query": "sideboard dining room",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "none 51%",
+   "band": "M",
+   "level": "minimal 82%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "82431f9aaafc",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 4000,
+  "h": 2667,
+  "proposal": {
+   "type": "crockery unit 58%",
+   "band": "M",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "5e8a7ad9d252",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "crockery unit 100%",
+   "band": "M",
+   "level": "modern 72%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "bae85b5ddda3",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 4176,
+  "h": 2784,
+  "proposal": {
+   "type": "crockery unit 88%",
+   "band": "L",
+   "level": "royal 89%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "dbae38421131",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "crockery unit 100%",
+   "band": "L",
+   "level": "royal 80%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "1b73d138ee22",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 4000,
+  "h": 2667,
+  "proposal": {
+   "type": "crockery unit 98%",
+   "band": "M",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "e0978ea55a47",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 5501,
+  "h": 3667,
+  "proposal": {
+   "type": "crockery unit 92%",
+   "band": "M",
+   "level": "royal 52%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "3218310a3ed6",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 5951,
+  "h": 3891,
+  "proposal": {
+   "type": "crockery unit 96%",
+   "band": "M",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "7b456112679f",
+  "source": "unsplash",
+  "query": "dining room cabinet interior",
+  "w": 5760,
+  "h": 3836,
+  "proposal": {
+   "type": "crockery unit 94%",
+   "band": "L",
+   "level": "royal 82%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "c742f231a92a",
+  "source": "unsplash",
+  "query": "buffet table dining room",
+  "w": 5138,
+  "h": 3425,
+  "proposal": {
+   "type": "crockery unit 99%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "9719f657202f",
+  "source": "unsplash",
+  "query": "sideboard dining room",
+  "w": 6562,
+  "h": 4480,
+  "proposal": {
+   "type": "none 48%",
+   "band": "M",
+   "level": "modern 78%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "2fa48517a17f",
+  "source": "unsplash",
+  "query": "crockery cabinet",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "crockery unit 98%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "bcd13739a2e6",
+  "source": "unsplash",
+  "query": "crockery cabinet",
+  "w": 4522,
+  "h": 3015,
+  "proposal": {
+   "type": "crockery unit 99%",
+   "band": "S",
+   "level": "minimal 71%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "1317b1ad054d",
+  "source": "unsplash",
+  "query": "crockery cabinet",
+  "w": 5762,
+  "h": 3242,
+  "proposal": {
+   "type": "crockery unit 47%",
+   "band": "S",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "50f59f70e36a",
+  "source": "unsplash",
+  "query": "crockery cabinet",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "crockery unit 92%",
+   "band": "S",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "fd9ba618a2c9",
+  "source": "pixabay",
+  "query": "display cabinet",
+  "w": 6609,
+  "h": 4551,
+  "proposal": {
+   "type": "none 98%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "441b9117ab43",
+  "source": "pixabay",
+  "query": "display cabinet",
+  "w": 3500,
+  "h": 1866,
+  "proposal": {
+   "type": "crockery unit 76%",
+   "band": "S",
+   "level": "minimal 75%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "29c8ac905b8b",
+  "source": "pixabay",
+  "query": "display cabinet",
+  "w": 4928,
+  "h": 3264,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "f537c498db68",
+  "source": "pixabay",
+  "query": "buffet cabinet",
+  "w": 5443,
+  "h": 3629,
+  "proposal": {
+   "type": "display showcase 98%",
+   "band": "S",
+   "level": "royal 42%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "b72ed9fcf333",
+  "source": "openverse",
+  "query": "dining room",
+  "w": 3660,
+  "h": 2879,
+  "proposal": {
+   "type": "none 43%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "387f8afc9d56",
+  "source": "openverse",
+  "query": "dining room",
+  "w": 3022,
+  "h": 2486,
+  "proposal": {
+   "type": "display showcase 25%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "c556029fd3d8",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 13714,
+  "h": 10479,
+  "proposal": {
+   "type": "crockery unit 97%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "db40581e04aa",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 3189,
+  "h": 2276,
+  "proposal": {
+   "type": "sideboard 96%",
+   "band": "M",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "4249c074a5c7",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 5263,
+  "h": 3992,
+  "proposal": {
+   "type": "sideboard 89%",
+   "band": "S",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "97b9ad3c09c5",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 4807,
+  "h": 2442,
+  "proposal": {
+   "type": "sideboard 93%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "e28ecb15bbd9",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 4096,
+  "h": 2945,
+  "proposal": {
+   "type": "sideboard 99%",
+   "band": "S",
+   "level": "royal 97%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "f5e2a9eb9e63",
+  "source": "openverse",
+  "query": "china cabinet",
+  "w": 5534,
+  "h": 3689,
+  "proposal": {
+   "type": "sideboard 100%",
+   "band": "S",
+   "level": "minimal 77%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "407aae30e303",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 4096,
+  "h": 3214,
+  "proposal": {
+   "type": "sideboard 97%",
+   "band": "S",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "89f005c8c073",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 3189,
+  "h": 2254,
+  "proposal": {
+   "type": "sideboard 45%",
+   "band": "S",
+   "level": "royal 63%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "112a90514e1b",
+  "source": "openverse",
+  "query": "sideboard",
+  "w": 4096,
+  "h": 3153,
+  "proposal": {
+   "type": "sideboard 99%",
+   "band": "S",
+   "level": "minimal 58%"
+  }
+ }
+]

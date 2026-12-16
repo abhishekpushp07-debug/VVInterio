@@ -1,0 +1,700 @@
+{
+ "layouts": 53,
+ "all_tiers": {
+  "Exact fit": 3323,
+  "Rooms like yours": 6,
+  "Approved VV visualisation": 42,
+  "Similar look": 402,
+  "To-scale sketch": 6437
+ },
+ "per_category": {
+  "Beds": {
+   "pictures": 576,
+   "gap": 1974,
+   "rows": 170
+  },
+  "Wardrobes": {
+   "pictures": 603,
+   "gap": 1947,
+   "rows": 170
+  },
+  "False ceiling": {
+   "pictures": 665,
+   "gap": 2045,
+   "rows": 271
+  },
+  "Study": {
+   "pictures": 310,
+   "gap": 750,
+   "rows": 106
+  },
+  "Sofa": {
+   "pictures": 468,
+   "gap": 312,
+   "rows": 52
+  },
+  "TV unit": {
+   "pictures": 366,
+   "gap": 164,
+   "rows": 53
+  },
+  "Pooja": {
+   "pictures": 53,
+   "gap": 477,
+   "rows": 53
+  },
+  "Crockery / bar": {
+   "pictures": 156,
+   "gap": 314,
+   "rows": 47
+  },
+  "Dining": {
+   "pictures": 172,
+   "gap": 308,
+   "rows": 48
+  },
+  "Kitchen": {
+   "pictures": 404,
+   "gap": 361,
+   "rows": 51
+  }
+ },
+ "per_flat_type": [
+  {
+   "id": "5005354a2850",
+   "tiers": {
+    "Exact fit": 62,
+    "Rooms like yours": 4,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 86
+   },
+   "pictures": 74,
+   "gap": 116
+  },
+  {
+   "id": "8b9ac96ac50a",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 123
+   },
+   "pictures": 77,
+   "gap": 163
+  },
+  {
+   "id": "54c36c08a7e9",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 176
+   },
+   "pictures": 74,
+   "gap": 236
+  },
+  {
+   "id": "45392f0cc0b2",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 113
+   },
+   "pictures": 77,
+   "gap": 153
+  },
+  {
+   "id": "014dbe06b5b6",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 153
+   },
+   "pictures": 77,
+   "gap": 203
+  },
+  {
+   "id": "cd629889a000",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 6,
+    "Similar look": 5,
+    "To-scale sketch": 85
+   },
+   "pictures": 75,
+   "gap": 115
+  },
+  {
+   "id": "fe70e478efba",
+   "tiers": {
+    "Exact fit": 52,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 38
+   },
+   "pictures": 52,
+   "gap": 58
+  },
+  {
+   "id": "f89bb95d1957",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 174
+   },
+   "pictures": 76,
+   "gap": 234
+  },
+  {
+   "id": "1f9fa8e7eea2",
+   "tiers": {
+    "Exact fit": 60,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 7,
+    "To-scale sketch": 93
+   },
+   "pictures": 67,
+   "gap": 123
+  },
+  {
+   "id": "c0635238aa8f",
+   "tiers": {
+    "Exact fit": 63,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 1,
+    "Similar look": 8,
+    "To-scale sketch": 88
+   },
+   "pictures": 72,
+   "gap": 118
+  },
+  {
+   "id": "1c1520e6f51d",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 3,
+    "To-scale sketch": 123
+   },
+   "pictures": 67,
+   "gap": 163
+  },
+  {
+   "id": "bba2e1aed83e",
+   "tiers": {
+    "Exact fit": 63,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 1,
+    "Similar look": 8,
+    "To-scale sketch": 88
+   },
+   "pictures": 72,
+   "gap": 118
+  },
+  {
+   "id": "9efd526da398",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 144
+   },
+   "pictures": 76,
+   "gap": 194
+  },
+  {
+   "id": "dc1dac4f0c55",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 13,
+    "To-scale sketch": 151
+   },
+   "pictures": 79,
+   "gap": 201
+  },
+  {
+   "id": "378b340e71b2",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 6,
+    "To-scale sketch": 110
+   },
+   "pictures": 70,
+   "gap": 150
+  },
+  {
+   "id": "c7b7fd4a0600",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 174
+   },
+   "pictures": 76,
+   "gap": 234
+  },
+  {
+   "id": "03fcf6fc667d",
+   "tiers": {
+    "Exact fit": 53,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 1,
+    "To-scale sketch": 44
+   },
+   "pictures": 56,
+   "gap": 64
+  },
+  {
+   "id": "80f8c3685279",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 174
+   },
+   "pictures": 76,
+   "gap": 234
+  },
+  {
+   "id": "5d3fa01a4b5d",
+   "tiers": {
+    "Exact fit": 21,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 19
+   },
+   "pictures": 21,
+   "gap": 24
+  },
+  {
+   "id": "a34d811be90d",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 3,
+    "To-scale sketch": 123
+   },
+   "pictures": 67,
+   "gap": 163
+  },
+  {
+   "id": "222a32083d13",
+   "tiers": {
+    "Exact fit": 65,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 117
+   },
+   "pictures": 73,
+   "gap": 157
+  },
+  {
+   "id": "5d0e6537c6bc",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 123
+   },
+   "pictures": 77,
+   "gap": 163
+  },
+  {
+   "id": "04b361d5e027",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 144
+   },
+   "pictures": 76,
+   "gap": 194
+  },
+  {
+   "id": "92e8db498165",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 123
+   },
+   "pictures": 77,
+   "gap": 163
+  },
+  {
+   "id": "d6da1cc5941e",
+   "tiers": {
+    "Exact fit": 63,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 1,
+    "Similar look": 8,
+    "To-scale sketch": 88
+   },
+   "pictures": 72,
+   "gap": 118
+  },
+  {
+   "id": "87c22642bf50",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 153
+   },
+   "pictures": 77,
+   "gap": 203
+  },
+  {
+   "id": "5505e278d6ca",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 123
+   },
+   "pictures": 77,
+   "gap": 163
+  },
+  {
+   "id": "c06e5c49f52a",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 5,
+    "To-scale sketch": 121
+   },
+   "pictures": 69,
+   "gap": 161
+  },
+  {
+   "id": "58c1d30d6092",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 174
+   },
+   "pictures": 76,
+   "gap": 234
+  },
+  {
+   "id": "c72b2efd25f6",
+   "tiers": {
+    "Exact fit": 62,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 6,
+    "To-scale sketch": 82
+   },
+   "pictures": 68,
+   "gap": 112
+  },
+  {
+   "id": "540c0eebe86b",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 6,
+    "To-scale sketch": 110
+   },
+   "pictures": 70,
+   "gap": 150
+  },
+  {
+   "id": "df3fde84c4cb",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 153
+   },
+   "pictures": 77,
+   "gap": 203
+  },
+  {
+   "id": "5b1c5dbb430a",
+   "tiers": {
+    "Exact fit": 5,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 25
+   },
+   "pictures": 5,
+   "gap": 25
+  },
+  {
+   "id": "fb6e531bbf35",
+   "tiers": {
+    "Exact fit": 63,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 7,
+    "To-scale sketch": 90
+   },
+   "pictures": 70,
+   "gap": 120
+  },
+  {
+   "id": "ada91aa75063",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 153
+   },
+   "pictures": 77,
+   "gap": 203
+  },
+  {
+   "id": "8ab89f167e6c",
+   "tiers": {
+    "Exact fit": 65,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 167
+   },
+   "pictures": 73,
+   "gap": 227
+  },
+  {
+   "id": "dc436f6fa6b9",
+   "tiers": {
+    "Exact fit": 65,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 167
+   },
+   "pictures": 73,
+   "gap": 227
+  },
+  {
+   "id": "3c6a7e1e528c",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 6,
+    "Similar look": 5,
+    "To-scale sketch": 85
+   },
+   "pictures": 75,
+   "gap": 115
+  },
+  {
+   "id": "09a822314614",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 174
+   },
+   "pictures": 76,
+   "gap": 234
+  },
+  {
+   "id": "02adb216c0c5",
+   "tiers": {
+    "Exact fit": 52,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 38
+   },
+   "pictures": 52,
+   "gap": 58
+  },
+  {
+   "id": "b1e51c7c82e4",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 146
+   },
+   "pictures": 74,
+   "gap": 196
+  },
+  {
+   "id": "34cc6ad467dd",
+   "tiers": {
+    "Exact fit": 77,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 13,
+    "Similar look": 4,
+    "To-scale sketch": 76
+   },
+   "pictures": 94,
+   "gap": 116
+  },
+  {
+   "id": "9979883e217b",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 153
+   },
+   "pictures": 77,
+   "gap": 203
+  },
+  {
+   "id": "5b6e25fa8507",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 6,
+    "Similar look": 5,
+    "To-scale sketch": 85
+   },
+   "pictures": 75,
+   "gap": 115
+  },
+  {
+   "id": "64ac291dd20b",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 13,
+    "To-scale sketch": 151
+   },
+   "pictures": 79,
+   "gap": 201
+  },
+  {
+   "id": "c19699d2fd51",
+   "tiers": {
+    "Exact fit": 64,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 3,
+    "To-scale sketch": 123
+   },
+   "pictures": 67,
+   "gap": 163
+  },
+  {
+   "id": "5648819c2b57",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 13,
+    "To-scale sketch": 151
+   },
+   "pictures": 79,
+   "gap": 201
+  },
+  {
+   "id": "47d49d021510",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 113
+   },
+   "pictures": 77,
+   "gap": 153
+  },
+  {
+   "id": "438753dd658a",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 176
+   },
+   "pictures": 74,
+   "gap": 236
+  },
+  {
+   "id": "f39f93ad7c64",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 174
+   },
+   "pictures": 76,
+   "gap": 234
+  },
+  {
+   "id": "f1a6505eff0b",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 113
+   },
+   "pictures": 77,
+   "gap": 153
+  },
+  {
+   "id": "9501504bf0e6",
+   "tiers": {
+    "Exact fit": 66,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 174
+   },
+   "pictures": 76,
+   "gap": 234
+  },
+  {
+   "id": "ecc720615318",
+   "tiers": {
+    "Exact fit": 67,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 113
+   },
+   "pictures": 77,
+   "gap": 153
+  }
+ ]
+}

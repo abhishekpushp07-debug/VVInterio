@@ -1,0 +1,405 @@
+[
+ {
+  "n": 1,
+  "id": "3482d07b5f34",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 82%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "0c24679ac37e",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 2364,
+  "h": 1330,
+  "proposal": {
+   "type": "dining 64%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "78ed055eaa85",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 3968,
+  "h": 2976,
+  "proposal": {
+   "type": "study 84%",
+   "band": "S",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "802444e89d1d",
+  "source": "pixabay",
+  "query": "study table bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "599c0d645560",
+  "source": "pixabay",
+  "query": "home office corner desk",
+  "w": 3120,
+  "h": 2340,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "8a2cba04c1b9",
+  "source": "pixabay",
+  "query": "desk with bookshelf home",
+  "w": 3600,
+  "h": 2400,
+  "proposal": {
+   "type": "study 92%",
+   "band": "S",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "c5da21014ea5",
+  "source": "pixabay",
+  "query": "desk with bookshelf home",
+  "w": 4608,
+  "h": 3072,
+  "proposal": {
+   "type": "study 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "cc23cbb47e41",
+  "source": "pixabay",
+  "query": "desk with bookshelf home",
+  "w": 5000,
+  "h": 3334,
+  "proposal": {
+   "type": "living 86%",
+   "band": "M",
+   "level": "minimal 45%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "9fc45c3fe2e6",
+  "source": "pixabay",
+  "query": "desk with bookshelf home",
+  "w": 6048,
+  "h": 4024,
+  "proposal": {
+   "type": "study 98%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "c0272ff05b02",
+  "source": "pixabay",
+  "query": "floating desk wall",
+  "w": 5760,
+  "h": 3240,
+  "proposal": {
+   "type": "study 89%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "076445033057",
+  "source": "pixabay",
+  "query": "floating desk wall",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "study 99%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "e7580b95631f",
+  "source": "pixabay",
+  "query": "floating desk wall",
+  "w": 3268,
+  "h": 2197,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "modern 81%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "d090c28a159c",
+  "source": "pixabay",
+  "query": "window desk home",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "living 100%",
+   "band": "S",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "fe5b6dc0ded7",
+  "source": "openverse",
+  "query": "window desk home",
+  "w": 4608,
+  "h": 3072,
+  "proposal": {
+   "type": "study 59%",
+   "band": "S",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "0a9139065664",
+  "source": "pixabay",
+  "query": "study nook",
+  "w": 4928,
+  "h": 3264,
+  "proposal": {
+   "type": "living 95%",
+   "band": "L",
+   "level": "royal 86%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "bbd604464609",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 3008,
+  "h": 2000,
+  "proposal": {
+   "type": "pooja 97%",
+   "band": "S",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "1c4b462e3905",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 2160,
+  "h": 1440,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "5e4e9ba55ee0",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 5504,
+  "h": 3072,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "modern 72%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "796e9f5e454a",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 3060,
+  "h": 2026,
+  "proposal": {
+   "type": "wardrobe_wall 78%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "b5cb43d7df78",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 3076,
+  "h": 2034,
+  "proposal": {
+   "type": "study 100%",
+   "band": "L",
+   "level": "royal 74%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "424ef707f474",
+  "source": "pixabay",
+  "query": "home study desk",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "modern 70%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "16ec47cec127",
+  "source": "pixabay",
+  "query": "study table bedroom",
+  "w": 6144,
+  "h": 4096,
+  "proposal": {
+   "type": "bedroom 99%",
+   "band": "M",
+   "level": "minimal 85%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "a1e1c91b3135",
+  "source": "pixabay",
+  "query": "desk with bookshelf home",
+  "w": 3200,
+  "h": 2254,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "modern 89%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "09de61ee3015",
+  "source": "pixabay",
+  "query": "desk with bookshelf home",
+  "w": 4288,
+  "h": 2848,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "royal 80%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "3f5cbf767b64",
+  "source": "pixabay",
+  "query": "window desk home",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 89%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "3e189b23b666",
+  "source": "pixabay",
+  "query": "window desk home",
+  "w": 5504,
+  "h": 3072,
+  "proposal": {
+   "type": "study 100%",
+   "band": "M",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "257928ba5c6f",
+  "source": "pixabay",
+  "query": "window desk home",
+  "w": 3200,
+  "h": 2400,
+  "proposal": {
+   "type": "living 67%",
+   "band": "L",
+   "level": "minimal 85%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "b14a03844bbd",
+  "source": "pixabay",
+  "query": "study nook",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "ceiling 96%",
+   "band": "S",
+   "level": "royal 67%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "8e0a1faa398a",
+  "source": "pixabay",
+  "query": "study table bedroom",
+  "w": 1920,
+  "h": 1280,
+  "proposal": {
+   "type": "study 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "e45f6c0173ec",
+  "source": "pixabay",
+  "query": "study table bedroom",
+  "w": 4121,
+  "h": 2587,
+  "proposal": {
+   "type": "living 92%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "1e346b88ecdc",
+  "source": "pixabay",
+  "query": "home office corner desk",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "living 80%",
+   "band": "S",
+   "level": "royal 90%"
+  }
+ }
+]

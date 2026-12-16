@@ -275,7 +275,9 @@ MATCH_V = "m7"  # m7: FM4-A visually reviewed cards; bump when the matching rule
 ROOMS_OK = {"bedroom": {"bedroom"}, "living": {"living"}, "dining": {"dining"}, "kitchen": {"kitchen"}}
 
 
-REVIEWED_CAT = {"Beds": {"BED"}, "False ceiling": {"FC"}, "Kitchen": {"KIT"}, "Storage:bedroom": {"WR"}, "Storage:living": {"TV", "CR"}, "Storage:dining": {"CR"}}
+REVIEWED_CAT = {"Beds": {"BED"}, "False ceiling": {"FC"}, "Kitchen": {"KIT"}, "Storage:bedroom": {"WR"}, "Storage:living": {"TV", "CR"}, "Storage:dining": {"CR"},
+                "Sofa": {"SOF"}, "Dining": {"DIN"}, "Study": {"STU"}, "Pooja": {"POO"}}  # FM4-B: + sofa, dining, study, pooja
+REVIEWED_ROOMS = {"CR": {"living", "dining"}, "DIN": {"living", "dining"}, "STU": {"bedroom", "study"}, "POO": {"living", "pooja"}}
 
 
 def match_reviewed(cell, o, rv, L, W):
@@ -283,7 +285,7 @@ def match_reviewed(cell, o, rv, L, W):
     kind, cat = cell["kind"], cell["category"]
     if rv["cat"] not in REVIEWED_CAT.get(cat, REVIEWED_CAT.get(f"{cat}:{kind}", set())):
         return None
-    rooms = {kind, "ceiling"} if cat == "False ceiling" else {"living", "dining"} if rv["cat"] == "CR" else {kind}
+    rooms = {kind, "ceiling"} if cat == "False ceiling" else REVIEWED_ROOMS.get(rv["cat"], {kind})
     if rv["room"] not in rooms or rv["level"] != o["level"] or rv["type"] != base_type(o) or BAND.index(rv["band"]) > BAND.index(room_band(L, W)):
         return None
     return 1.0, f"{rv['room']} picture · {rv['type']} (visual review) · {F.LEVEL_LABEL[o['level']]} · size band {rv['band']} ≤ room {room_band(L, W)}"

@@ -1,0 +1,22 @@
+{
+ "2": "WR/sli/M/mod",
+ "3": "WR/sli/M/min",
+ "4": "WR/hin/L/mod",
+ "11": "WR/oc/M/min",
+ "13": "WR/oc/S/mod",
+ "17": "BED/uph/M/mod",
+ "1": "R:render, bed frame only",
+ "5": "R:clothes close-up",
+ "6": "R:clothes close-up",
+ "7": "R:clothes rail",
+ "8": "R:clothes rail",
+ "9": "R:antique chest",
+ "10": "R:cluttered shelves",
+ "12": "R:antique chest",
+ "14": "R:kids bed, no wardrobe",
+ "15": "R:antique wardrobe, cluttered",
+ "16": "R:living room",
+ "18": "R:no wardrobe",
+ "19": "R:retail-style shelves",
+ "20": "R:empty walk-in"
+}

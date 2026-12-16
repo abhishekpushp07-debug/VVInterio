@@ -1,0 +1,314 @@
+[
+ {
+  "n": 1,
+  "id": "4177ca207053",
+  "source": "unsplash",
+  "query": "kitchen table chairs",
+  "w": 5580,
+  "h": 4501,
+  "proposal": {
+   "type": "dining 77%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "a4527956f3d8",
+  "source": "unsplash",
+  "query": "kitchen table chairs",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "royal 67%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "9f2afc495a1b",
+  "source": "unsplash",
+  "query": "kitchen table chairs",
+  "w": 5379,
+  "h": 3588,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 94%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "1bf61d6f1397",
+  "source": "unsplash",
+  "query": "modern dining area",
+  "w": 6192,
+  "h": 4128,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "minimal 66%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "d7489fe34676",
+  "source": "unsplash",
+  "query": "modern dining area",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "royal 55%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "dc71de97b882",
+  "source": "unsplash",
+  "query": "modern dining area",
+  "w": 3986,
+  "h": 2662,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "658037b8f0be",
+  "source": "unsplash",
+  "query": "modern dining area",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 86%",
+   "band": "M",
+   "level": "minimal 90%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "9a33a8a46925",
+  "source": "unsplash",
+  "query": "modern dining area",
+  "w": 5431,
+  "h": 3055,
+  "proposal": {
+   "type": "dining 96%",
+   "band": "S",
+   "level": "minimal 94%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "1184d6ccd29d",
+  "source": "unsplash",
+  "query": "round table chairs interior",
+  "w": 3200,
+  "h": 2133,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "2ddf0f12ce38",
+  "source": "unsplash",
+  "query": "round table chairs interior",
+  "w": 4200,
+  "h": 2800,
+  "proposal": {
+   "type": "living 98%",
+   "band": "L",
+   "level": "royal 55%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "d6002d058014",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining 66%",
+   "band": "M",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "e13588b3538a",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "dining 97%",
+   "band": "S",
+   "level": "minimal 62%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "0a62b18bf270",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 3500,
+  "h": 2333,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 68%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "7f0fb509df85",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "ec271abbddb1",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 2972,
+  "h": 1982,
+  "proposal": {
+   "type": "dining 89%",
+   "band": "M",
+   "level": "minimal 85%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "1417c514ccb3",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "eee4dca5aa4e",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 7777,
+  "h": 5185,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "790235102f24",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 7008,
+  "h": 4672,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "royal 46%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "ecfb776cccab",
+  "source": "unsplash",
+  "query": "kitchen table chairs",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "kitchen_l 38%",
+   "band": "S",
+   "level": "minimal 79%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "4a34b08ff233",
+  "source": "unsplash",
+  "query": "modern dining area",
+  "w": 6703,
+  "h": 4270,
+  "proposal": {
+   "type": "kitchen_island 58%",
+   "band": "L",
+   "level": "modern 79%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "7c55bd5420a7",
+  "source": "unsplash",
+  "query": "round table chairs interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "balcony 88%",
+   "band": "S",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "7f7ca17ccf78",
+  "source": "unsplash",
+  "query": "round table chairs interior",
+  "w": 5100,
+  "h": 3400,
+  "proposal": {
+   "type": "dining 56%",
+   "band": "S",
+   "level": "modern 61%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "1eaf79c27487",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 2962,
+  "h": 1977,
+  "proposal": {
+   "type": "foyer 94%",
+   "band": "S",
+   "level": "modern 81%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "5b6469548eff",
+  "source": "unsplash",
+  "query": "dining room window",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "foyer 98%",
+   "band": "L",
+   "level": "minimal 53%"
+  }
+ }
+]

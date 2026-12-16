@@ -1,0 +1,275 @@
+[
+ {
+  "n": 1,
+  "id": "419bb307671b",
+  "source": "unsplash",
+  "query": "couch",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 52%",
+   "band": "M",
+   "level": "minimal 77%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "5d294df59bd7",
+  "source": "unsplash",
+  "query": "couch",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "2-seater 35%",
+   "band": "M",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "fb718f6c79a2",
+  "source": "unsplash",
+  "query": "couch",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 29%",
+   "band": "M",
+   "level": "modern 75%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "352c081cd2c3",
+  "source": "unsplash",
+  "query": "couch",
+  "w": 6400,
+  "h": 3800,
+  "proposal": {
+   "type": "2-seater 60%",
+   "band": "M",
+   "level": "modern 83%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "98ad60f51e95",
+  "source": "unsplash",
+  "query": "living room",
+  "w": 5141,
+  "h": 3432,
+  "proposal": {
+   "type": "none 61%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "0c8c9b801b09",
+  "source": "unsplash",
+  "query": "living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 49%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "996392b6ae15",
+  "source": "unsplash",
+  "query": "living room",
+  "w": 3936,
+  "h": 2624,
+  "proposal": {
+   "type": "none 87%",
+   "band": "M",
+   "level": "minimal 89%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "9a0da0d754be",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "armchair only 78%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "3ee6c41ba895",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 8272,
+  "h": 6200,
+  "proposal": {
+   "type": "none 48%",
+   "band": "S",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "9073816bac9d",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 7793,
+  "h": 5195,
+  "proposal": {
+   "type": "none 34%",
+   "band": "M",
+   "level": "minimal 53%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "65031c1e8568",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 3000,
+  "h": 1688,
+  "proposal": {
+   "type": "none 31%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "ece4aef3c7f4",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "armchair only 64%",
+   "band": "S",
+   "level": "modern 88%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "d38683b3d05e",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 5153,
+  "h": 3435,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 98%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "87b373663a46",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 5396,
+  "h": 3035,
+  "proposal": {
+   "type": "none 98%",
+   "band": "S",
+   "level": "minimal 58%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "acaef11e5e2a",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 37%",
+   "band": "M",
+   "level": "royal 85%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "fc1e767a6ef4",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining table 45%",
+   "band": "M",
+   "level": "modern 71%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "8ba42924fd7f",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining table 100%",
+   "band": "L",
+   "level": "modern 74%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "604a5b507453",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining table 100%",
+   "band": "M",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "7fbb227b837e",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining table 76%",
+   "band": "M",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "82c5770abf39",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 8640,
+  "h": 5760,
+  "proposal": {
+   "type": "dining table 76%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "a848817998d2",
+  "source": "unsplash",
+  "query": "lounge room",
+  "w": 3648,
+  "h": 2432,
+  "proposal": {
+   "type": "none 54%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ }
+]

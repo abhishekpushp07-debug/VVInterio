@@ -1,0 +1,262 @@
+[
+ {
+  "n": 1,
+  "id": "d01ad63475fb",
+  "source": "unsplash",
+  "query": "bedroom storage",
+  "w": 4500,
+  "h": 3375,
+  "proposal": {
+   "type": "none 78%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "a706b5b1efd6",
+  "source": "unsplash",
+  "query": "master bedroom closet",
+  "w": 3840,
+  "h": 1984,
+  "proposal": {
+   "type": "bed only 31%",
+   "band": "M",
+   "level": "modern 67%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "2f39b1ea918b",
+  "source": "unsplash",
+  "query": "master bedroom closet",
+  "w": 7743,
+  "h": 5165,
+  "proposal": {
+   "type": "bed only 99%",
+   "band": "M",
+   "level": "modern 66%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "6379122e81b4",
+  "source": "unsplash",
+  "query": "master bedroom closet",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 95%",
+   "band": "L",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "d86206fd2564",
+  "source": "unsplash",
+  "query": "closet",
+  "w": 3303,
+  "h": 2202,
+  "proposal": {
+   "type": "open + closed wardrobe 98%",
+   "band": "S",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "5d4f1ac50d65",
+  "source": "unsplash",
+  "query": "closet",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "open + closed wardrobe 98%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "664b091176e7",
+  "source": "unsplash",
+  "query": "wardrobe",
+  "w": 5359,
+  "h": 3573,
+  "proposal": {
+   "type": "open + closed wardrobe 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "da1c3e92acce",
+  "source": "unsplash",
+  "query": "wardrobe",
+  "w": 6048,
+  "h": 4032,
+  "proposal": {
+   "type": "open + closed wardrobe 82%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "019f1f64b35e",
+  "source": "unsplash",
+  "query": "bedroom storage",
+  "w": 6240,
+  "h": 3512,
+  "proposal": {
+   "type": "sideboard 98%",
+   "band": "S",
+   "level": "royal 95%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "c0afd03888fd",
+  "source": "unsplash",
+  "query": "bedroom storage",
+  "w": 5824,
+  "h": 3882,
+  "proposal": {
+   "type": "open + closed wardrobe 97%",
+   "band": "S",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "cd2a36cc623e",
+  "source": "unsplash",
+  "query": "bedroom storage",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "open + closed wardrobe 42%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "6a4e952093f5",
+  "source": "unsplash",
+  "query": "bedroom storage",
+  "w": 6240,
+  "h": 3512,
+  "proposal": {
+   "type": "sideboard 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "5b462845a903",
+  "source": "unsplash",
+  "query": "bedroom storage",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "open + closed wardrobe 42%",
+   "band": "S",
+   "level": "minimal 52%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "66bb889f31b2",
+  "source": "unsplash",
+  "query": "bedroom storage",
+  "w": 5283,
+  "h": 3962,
+  "proposal": {
+   "type": "bed only 91%",
+   "band": "M",
+   "level": "minimal 68%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "495080453ff6",
+  "source": "unsplash",
+  "query": "cupboard bedroom",
+  "w": 4000,
+  "h": 2667,
+  "proposal": {
+   "type": "bed only 47%",
+   "band": "M",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "8bc9e53deb08",
+  "source": "unsplash",
+  "query": "cupboard bedroom",
+  "w": 4124,
+  "h": 2749,
+  "proposal": {
+   "type": "none 98%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "049e24b23773",
+  "source": "unsplash",
+  "query": "cupboard bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 96%",
+   "band": "M",
+   "level": "modern 83%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "12f67a7e5f79",
+  "source": "unsplash",
+  "query": "bedroom wall unit",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "bed only 95%",
+   "band": "S",
+   "level": "royal 91%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "de2aa531f853",
+  "source": "unsplash",
+  "query": "closet",
+  "w": 6466,
+  "h": 4293,
+  "proposal": {
+   "type": "open + closed wardrobe 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "fdc3aecd4520",
+  "source": "unsplash",
+  "query": "closet",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "none 92%",
+   "band": "S",
+   "level": "minimal 75%"
+  }
+ }
+]

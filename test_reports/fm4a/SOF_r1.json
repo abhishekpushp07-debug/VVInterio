@@ -1,0 +1,782 @@
+[
+ {
+  "n": 1,
+  "id": "9dbda3d8bd55",
+  "source": "unsplash",
+  "query": "living room sofa",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "3-seater 68%",
+   "band": "M",
+   "level": "minimal 55%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "5cfb50bb866b",
+  "source": "unsplash",
+  "query": "living room sofa",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "L-shaped sectional 60%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "b30f902c233f",
+  "source": "unsplash",
+  "query": "living room sofa",
+  "w": 4025,
+  "h": 2886,
+  "proposal": {
+   "type": "L-shaped sectional 65%",
+   "band": "S",
+   "level": "modern 63%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "7242fcf25e0a",
+  "source": "unsplash",
+  "query": "living room sofa",
+  "w": 4550,
+  "h": 3000,
+  "proposal": {
+   "type": "3-seater 76%",
+   "band": "M",
+   "level": "minimal 85%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "9ffee401a22e",
+  "source": "unsplash",
+  "query": "living room sofa",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 50%",
+   "band": "L",
+   "level": "royal 44%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "2518d9412702",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 3360,
+  "h": 2241,
+  "proposal": {
+   "type": "L-shaped sectional 43%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "2bfc036c78cc",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 5820,
+  "h": 3880,
+  "proposal": {
+   "type": "3-seater + chaise 64%",
+   "band": "S",
+   "level": "minimal 86%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "42b6114ec7ba",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "L-shaped sectional 59%",
+   "band": "S",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "ba3c18be4d13",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 5735,
+  "h": 3438,
+  "proposal": {
+   "type": "L-shaped sectional 60%",
+   "band": "M",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "33c5847121e0",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 8192,
+  "h": 5464,
+  "proposal": {
+   "type": "none 33%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "9d03bb15ebdd",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 5688,
+  "h": 4166,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 40%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "b0de06beb655",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "L-shaped sectional 54%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "9b97e13eae2d",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 5402,
+  "h": 4052,
+  "proposal": {
+   "type": "3-seater + chaise 63%",
+   "band": "S",
+   "level": "minimal 72%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "7f0604941679",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 5338,
+  "h": 3559,
+  "proposal": {
+   "type": "L-shaped sectional 60%",
+   "band": "L",
+   "level": "modern 60%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "e622874f2e5a",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 62%",
+   "band": "M",
+   "level": "minimal 82%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "495b1adb2888",
+  "source": "unsplash",
+  "query": "sectional sofa living room",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "none 78%",
+   "band": "S",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "4041ff91540c",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "3-seater + chaise 38%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "b2f2145516ce",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 6670,
+  "h": 4447,
+  "proposal": {
+   "type": "U-shaped sectional 44%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "6dfe692fa1f5",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "L-shaped sectional 74%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "b27ef085a408",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 5966,
+  "h": 3977,
+  "proposal": {
+   "type": "3-seater + chaise 57%",
+   "band": "M",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "525021a31efd",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 6048,
+  "h": 4032,
+  "proposal": {
+   "type": "L-shaped sectional 53%",
+   "band": "S",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "927e33ea653b",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "none 65%",
+   "band": "S",
+   "level": "modern 64%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "afd4358c75b8",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 77%",
+   "band": "L",
+   "level": "modern 86%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "51ab3decc01d",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "L-shaped sectional 49%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "11bce97f8a42",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 57%",
+   "band": "M",
+   "level": "minimal 90%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "c44b2e375783",
+  "source": "unsplash",
+  "query": "l shaped sofa living room",
+  "w": 5956,
+  "h": 3350,
+  "proposal": {
+   "type": "3-seater + chaise 54%",
+   "band": "M",
+   "level": "modern 79%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "cd770c59f2f7",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 3840,
+  "h": 2880,
+  "proposal": {
+   "type": "L-shaped sectional 46%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "d7f1d2181ea0",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 7008,
+  "h": 4672,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 78%",
+   "band": "L",
+   "level": "modern 66%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "e81f020747b7",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 8192,
+  "h": 5464,
+  "proposal": {
+   "type": "none 57%",
+   "band": "L",
+   "level": "royal 80%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "bf3cd82fac63",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 8003,
+  "h": 5335,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 52%",
+   "band": "M",
+   "level": "royal 82%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "ddef357f4d47",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 4032,
+  "h": 2688,
+  "proposal": {
+   "type": "none 55%",
+   "band": "M",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "8ba6e8ef7153",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 5760,
+  "h": 3240,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 66%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "3a0bf80cabcc",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 5677,
+  "h": 3888,
+  "proposal": {
+   "type": "3-seater + chaise 64%",
+   "band": "M",
+   "level": "minimal 78%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "58f1bf91251f",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 56%",
+   "band": "M",
+   "level": "royal 93%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "4aa005ee2a8c",
+  "source": "unsplash",
+  "query": "three seater sofa living room",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 42%",
+   "band": "M",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "1cb736af087d",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 39%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "d9b7f015d1c9",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 51%",
+   "band": "M",
+   "level": "modern 57%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "61f8a8ffd1c7",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 2736,
+  "h": 1824,
+  "proposal": {
+   "type": "3-seater + chaise 73%",
+   "band": "L",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "fe51cdf30f19",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 4500,
+  "h": 3000,
+  "proposal": {
+   "type": "3-seater + chaise 63%",
+   "band": "L",
+   "level": "minimal 61%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "03338acd6b2d",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 37%",
+   "band": "L",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "9569d9ce6b15",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 6620,
+  "h": 4414,
+  "proposal": {
+   "type": "L-shaped sectional 68%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "5c77a3ab190d",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "3-seater + chaise 70%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 43,
+  "id": "a1bb2fcd218c",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5499,
+  "h": 3666,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 46%",
+   "band": "M",
+   "level": "modern 57%"
+  }
+ },
+ {
+  "n": 44,
+  "id": "84d30f009c5a",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 4032,
+  "h": 2268,
+  "proposal": {
+   "type": "L-shaped sectional 80%",
+   "band": "L",
+   "level": "modern 84%"
+  }
+ },
+ {
+  "n": 45,
+  "id": "df251a952cf8",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 46%",
+   "band": "M",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 46,
+  "id": "cdea9df5ffce",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 82%",
+   "band": "M",
+   "level": "minimal 55%"
+  }
+ },
+ {
+  "n": 47,
+  "id": "af609c240a3c",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 6048,
+  "h": 4032,
+  "proposal": {
+   "type": "3-seater + chaise 67%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 48,
+  "id": "18c492e10bbd",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 79%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 49,
+  "id": "e6128b2ab336",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "3-seater + chaise 48%",
+   "band": "L",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 50,
+  "id": "6b98a3c9dc19",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5824,
+  "h": 3264,
+  "proposal": {
+   "type": "3-seater + chaise 42%",
+   "band": "L",
+   "level": "minimal 64%"
+  }
+ },
+ {
+  "n": 51,
+  "id": "1f8b851acda7",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "L-shaped sectional 63%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 52,
+  "id": "83b64fe64f62",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 4208,
+  "h": 3120,
+  "proposal": {
+   "type": "3-seater + chaise 32%",
+   "band": "S",
+   "level": "modern 81%"
+  }
+ },
+ {
+  "n": 53,
+  "id": "e80fedeca647",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 4096,
+  "h": 2302,
+  "proposal": {
+   "type": "none 46%",
+   "band": "M",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 54,
+  "id": "4e646ed27529",
+  "source": "pixabay",
+  "query": "chaise sofa living room",
+  "w": 3076,
+  "h": 2034,
+  "proposal": {
+   "type": "none 47%",
+   "band": "S",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 55,
+  "id": "cc910d848845",
+  "source": "pixabay",
+  "query": "chaise sofa living room",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "3-seater + chaise 91%",
+   "band": "S",
+   "level": "minimal 87%"
+  }
+ },
+ {
+  "n": 56,
+  "id": "299ba63fef4e",
+  "source": "pixabay",
+  "query": "living room sofa",
+  "w": 4923,
+  "h": 3390,
+  "proposal": {
+   "type": "armchair only 63%",
+   "band": "S",
+   "level": "royal 76%"
+  }
+ },
+ {
+  "n": 57,
+  "id": "3ba7e2e3b1a8",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 4086,
+  "h": 2719,
+  "proposal": {
+   "type": "3-seater + chaise 50%",
+   "band": "S",
+   "level": "modern 88%"
+  }
+ },
+ {
+  "n": 58,
+  "id": "3408f23c9b90",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 34%",
+   "band": "L",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 59,
+  "id": "2dc7c2ed29ef",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "3-seater + chaise 63%",
+   "band": "S",
+   "level": "modern 77%"
+  }
+ },
+ {
+  "n": 60,
+  "id": "8d7b7df32637",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "3-seater + chaise 59%",
+   "band": "L",
+   "level": "royal 70%"
+  }
+ }
+]

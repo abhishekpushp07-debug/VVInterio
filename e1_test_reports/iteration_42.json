@@ -1,0 +1,19 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "detail": "The sketch-has-no-credit part was not checked directly. fm4a-credit-in-room-viewer only checks the picture credit; the tiers check tells sketches apart by data-kind but does not look for credit text on them."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "fm4a-credit-in-room-viewer", "name": "fm4a-credit-in-room-viewer", "lane": "browser", "status": "passed", "evidence": "Session a30a812504a7, own-living-sofa-1 viewer shows 'Image by emelieewestman from Pixabay · Pixabay Content License', matching the fit API credit"},
+    {"criterion": "No 500s on present page", "name": "present-seo-og-200 (curl + console)", "lane": "backend", "status": "passed", "evidence": "GET /api/public/seo?path=/present/abc 200; /api/public/og?path=/present/x 200; seo?path=/ 200. Present-page browser runs logged only 401s, no 5xx. The old 'site() missing req' 500s in the log are from before the fix."},
+    {"criterion": "Regression: Room by room tiers", "name": "fm4a-room-by-room-tiers-credit", "lane": "browser", "status": "passed", "evidence": "bad order []; 4 'Similar look' labels"},
+    {"criterion": "Regression: Coverage page", "name": "fm4a-coverage-page-counts", "lane": "browser", "status": "passed", "evidence": "2 BHK Type A 63 pictures; False ceiling 16, Crockery 4"},
+    {"criterion": "Regression: fit truth", "name": "test_tscheck_fm4a_http.py::test_fit_no_rejected_and_size", "lane": "backend", "status": "passed", "evidence": "pytest passed"},
+    {"criterion": "Regression: coverage API", "name": "test_tscheck_fm4a_http.py::test_coverage_matches_after", "lane": "backend", "status": "passed", "evidence": "pytest passed"},
+    {"criterion": "Regression: credits API", "name": "test_tscheck_fm4a_http.py::test_credits_on_approved", "lane": "backend", "status": "passed", "evidence": "pytest passed"},
+    {"criterion": "Regression: paid off", "name": "test_tscheck_fm4a_http.py::test_paid_off_and_spend", "lane": "backend", "status": "passed", "evidence": "pytest passed (6/6 in fm4a files incl. test_tscheck_fm4a.py)"}
+  ]
+}

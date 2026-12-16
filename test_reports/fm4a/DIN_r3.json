@@ -1,0 +1,340 @@
+[
+ {
+  "n": 1,
+  "id": "d116b9c85c7a",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "dining 95%",
+   "band": "S",
+   "level": "minimal 75%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "fa73f6c243ce",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 97%",
+   "band": "L",
+   "level": "modern 72%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "62f371d9b634",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 4444,
+  "h": 2963,
+  "proposal": {
+   "type": "dining 94%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "97b5041aa460",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 3601,
+  "h": 2000,
+  "proposal": {
+   "type": "dining 64%",
+   "band": "L",
+   "level": "royal 58%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "c744e30699f8",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 3601,
+  "h": 2000,
+  "proposal": {
+   "type": "dining 98%",
+   "band": "L",
+   "level": "modern 66%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "6c74901875a4",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "dining 96%",
+   "band": "S",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "74f73bd29b35",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 5795,
+  "h": 3856,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "33bcf7b6612d",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "30cb94722275",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining 90%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "7c28a2246b43",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "a2e2d3ced8a1",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "99bacc95c6f9",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "minimal 64%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "67b974f0e5b0",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 3939,
+  "h": 2755,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "46e02213ea53",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "dining 64%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "92ea9f93c91a",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "dining 95%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "e5c21a589ec7",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "royal 70%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "f9df6b6771a6",
+  "source": "unsplash",
+  "query": "dining table pendant light",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "8dbde2bb09e1",
+  "source": "unsplash",
+  "query": "dining table pendant light",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "064766941b12",
+  "source": "unsplash",
+  "query": "dining table pendant light",
+  "w": 3200,
+  "h": 2133,
+  "proposal": {
+   "type": "dining 85%",
+   "band": "S",
+   "level": "minimal 68%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "2520966cb4bc",
+  "source": "unsplash",
+  "query": "dining table pendant light",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 92%",
+   "band": "L",
+   "level": "royal 96%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "23e5c4c0bce7",
+  "source": "unsplash",
+  "query": "dining room interior design",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "foyer 97%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "e7c01c6d84fc",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 5032,
+  "h": 3456,
+  "proposal": {
+   "type": "study 69%",
+   "band": "M",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "c5b1cdc50e33",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "living 51%",
+   "band": "M",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "7741ea82a7db",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "kitchen_l 66%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "a3a29ebff32f",
+  "source": "unsplash",
+  "query": "dining table apartment",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "kitchen_l 63%",
+   "band": "S",
+   "level": "minimal 50%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "d4dd03b058fa",
+  "source": "unsplash",
+  "query": "dining table pendant light",
+  "w": 9504,
+  "h": 6336,
+  "proposal": {
+   "type": "kitchen_island 58%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ }
+]

@@ -1,0 +1,431 @@
+[
+ {
+  "n": 1,
+  "id": "4841713162dd",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 5712,
+  "h": 4284,
+  "proposal": {
+   "type": "bed only 86%",
+   "band": "M",
+   "level": "minimal 63%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "b2b43ea8b1e6",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 2800,
+  "h": 1867,
+  "proposal": {
+   "type": "bed only 98%",
+   "band": "S",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "738f978bc19c",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 5100,
+  "h": 3400,
+  "proposal": {
+   "type": "bed only 94%",
+   "band": "M",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "18c9540a1095",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 90%",
+   "band": "M",
+   "level": "modern 66%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "72f97f60dbec",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "none 95%",
+   "band": "M",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "712da5d65df4",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "none 94%",
+   "band": "M",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "2c64ffee9475",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 76%",
+   "band": "M",
+   "level": "minimal 57%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "7561e78a9665",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 5525,
+  "h": 3683,
+  "proposal": {
+   "type": "bed only 43%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "cf0ce2a0a811",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "531dcc778bd5",
+  "source": "unsplash",
+  "query": "built in wardrobe white",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 78%",
+   "band": "S",
+   "level": "modern 64%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "442723487483",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 7680,
+  "h": 5124,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 86%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "0321d2724d7a",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 57%",
+   "band": "M",
+   "level": "minimal 60%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "2699ad7d8667",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 4000,
+  "h": 2667,
+  "proposal": {
+   "type": "bed only 89%",
+   "band": "M",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "704bcab4dc9c",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "bed only 99%",
+   "band": "S",
+   "level": "royal 74%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "cb46f338d1c7",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "M",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "a167c14f9869",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 7680,
+  "h": 5132,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "M",
+   "level": "modern 77%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "e53652aa7184",
+  "source": "unsplash",
+  "query": "wardrobe bedroom interior",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "hinged wardrobe 53%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "42fdcff1c8cc",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 9504,
+  "h": 6336,
+  "proposal": {
+   "type": "hinged wardrobe 34%",
+   "band": "S",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "0a850227d4e8",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 6700,
+  "h": 4471,
+  "proposal": {
+   "type": "hinged wardrobe 91%",
+   "band": "S",
+   "level": "modern 93%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "a301bc3ab28d",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 8228,
+  "h": 5489,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "minimal 86%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "9b7259c7b446",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "sliding wardrobe 69%",
+   "band": "M",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "a2d2e1af34f6",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 5877,
+  "h": 3918,
+  "proposal": {
+   "type": "wardrobe + loft 67%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "f62e40e4486f",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 5616,
+  "h": 3699,
+  "proposal": {
+   "type": "mirror-front wardrobe 67%",
+   "band": "S",
+   "level": "modern 85%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "4709854979fe",
+  "source": "unsplash",
+  "query": "closet doors bedroom",
+  "w": 5939,
+  "h": 3959,
+  "proposal": {
+   "type": "sliding wardrobe 41%",
+   "band": "S",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "6648cdb77225",
+  "source": "unsplash",
+  "query": "built in wardrobe white",
+  "w": 6138,
+  "h": 4092,
+  "proposal": {
+   "type": "open + closed wardrobe 68%",
+   "band": "S",
+   "level": "minimal 61%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "c2dfbfa41809",
+  "source": "unsplash",
+  "query": "built in wardrobe white",
+  "w": 7008,
+  "h": 4672,
+  "proposal": {
+   "type": "open + closed wardrobe 49%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "e2dcb0911e68",
+  "source": "unsplash",
+  "query": "built in wardrobe white",
+  "w": 5477,
+  "h": 3651,
+  "proposal": {
+   "type": "sliding wardrobe 50%",
+   "band": "M",
+   "level": "modern 89%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "91fe4c28755f",
+  "source": "unsplash",
+  "query": "built in wardrobe white",
+  "w": 5179,
+  "h": 3743,
+  "proposal": {
+   "type": "hinged wardrobe 32%",
+   "band": "S",
+   "level": "minimal 72%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "00157dc9a296",
+  "source": "unsplash",
+  "query": "built in wardrobe white",
+  "w": 6190,
+  "h": 4127,
+  "proposal": {
+   "type": "sliding wardrobe 56%",
+   "band": "S",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "7cb81fa91963",
+  "source": "unsplash",
+  "query": "walk in closet",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "none 40%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "d8c90aa550e1",
+  "source": "unsplash",
+  "query": "walk in closet",
+  "w": 6653,
+  "h": 4158,
+  "proposal": {
+   "type": "wardrobe + loft 71%",
+   "band": "S",
+   "level": "minimal 51%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "ab8184b0296a",
+  "source": "unsplash",
+  "query": "walk in closet",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "mirror-front wardrobe 58%",
+   "band": "S",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "24216184c989",
+  "source": "unsplash",
+  "query": "walk in closet",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "hinged wardrobe 42%",
+   "band": "S",
+   "level": "modern 71%"
+  }
+ }
+]

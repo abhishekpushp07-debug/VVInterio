@@ -1,0 +1,210 @@
+[
+ {
+  "n": 1,
+  "id": "82c1bc40df7b",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 7680,
+  "h": 4320,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "modern 69%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "8620a98dbd7e",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 2784,
+  "h": 1856,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "royal 58%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "c02ae3e74cef",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "modern 54%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "12b7ea3e2408",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 7111,
+  "h": 4444,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "M",
+   "level": "minimal 85%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "7b2d4500e067",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 2700,
+  "h": 1980,
+  "proposal": {
+   "type": "dining 98%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "d61b99059ad1",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 5112,
+  "h": 3408,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "ee6a5d9fc210",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 6170,
+  "h": 3085,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "modern 68%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "a38dbcb87f91",
+  "source": "unsplash",
+  "query": "dining chairs",
+  "w": 5475,
+  "h": 3910,
+  "proposal": {
+   "type": "living 99%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "ada449fe4a54",
+  "source": "unsplash",
+  "query": "dining room decor",
+  "w": 4951,
+  "h": 3300,
+  "proposal": {
+   "type": "dining 93%",
+   "band": "M",
+   "level": "modern 50%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "805d0056d231",
+  "source": "unsplash",
+  "query": "dining table set",
+  "w": 3200,
+  "h": 2133,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 94%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "586925ea8d8d",
+  "source": "unsplash",
+  "query": "dining table set",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "modern 50%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "d7fe4c20b49f",
+  "source": "unsplash",
+  "query": "dining area",
+  "w": 3840,
+  "h": 2879,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "d82ca6eae130",
+  "source": "unsplash",
+  "query": "dining area",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "dining 100%",
+   "band": "L",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "8721dad75465",
+  "source": "unsplash",
+  "query": "dining area",
+  "w": 3200,
+  "h": 2133,
+  "proposal": {
+   "type": "dining 96%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "3453f683c437",
+  "source": "unsplash",
+  "query": "dining room",
+  "w": 5997,
+  "h": 3998,
+  "proposal": {
+   "type": "dining 48%",
+   "band": "M",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "0564d76fdabf",
+  "source": "unsplash",
+  "query": "dining table set",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "balcony 99%",
+   "band": "L",
+   "level": "modern 94%"
+  }
+ }
+]

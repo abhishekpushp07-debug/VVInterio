@@ -1,0 +1,379 @@
+[
+ {
+  "n": 1,
+  "id": "924b920dd86a",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 6649,
+  "h": 4433,
+  "proposal": {
+   "type": "not visible 28%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "f58c179fbed6",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 5500,
+  "h": 3385,
+  "proposal": {
+   "type": "peripheral cove 57%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "e56c3f517949",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "tray with crown moulding 41%",
+   "band": "L",
+   "level": "royal 76%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "c444b984aefa",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 8313,
+  "h": 5534,
+  "proposal": {
+   "type": "not visible 24%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "c1313e766e86",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 3200,
+  "h": 2133,
+  "proposal": {
+   "type": "wall panelling 55%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "a5f80b14c521",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 7680,
+  "h": 4900,
+  "proposal": {
+   "type": "peripheral cove 34%",
+   "band": "M",
+   "level": "modern 53%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "3ad8b1024b9c",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 4288,
+  "h": 2848,
+  "proposal": {
+   "type": "plain ceiling 53%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "9cfeb86b5a61",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "plain ceiling 27%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "01d4cd70a040",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "plain ceiling 42%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "b68547d916d2",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 5953,
+  "h": 3969,
+  "proposal": {
+   "type": "wooden slat strip 75%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "79acf839e41a",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "tray with crown moulding 83%",
+   "band": "M",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "45b4a735e11a",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 3200,
+  "h": 2133,
+  "proposal": {
+   "type": "not visible 66%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "20165bf5e799",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 6698,
+  "h": 4465,
+  "proposal": {
+   "type": "central raft with cove 49%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "3eb572d58271",
+  "source": "unsplash",
+  "query": "false ceiling bedroom",
+  "w": 2592,
+  "h": 1944,
+  "proposal": {
+   "type": "double-layer stepped 63%",
+   "band": "L",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "ff935c18b7f0",
+  "source": "unsplash",
+  "query": "false ceiling bedroom",
+  "w": 2592,
+  "h": 1944,
+  "proposal": {
+   "type": "double-layer stepped 36%",
+   "band": "S",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "e1021301ccfc",
+  "source": "unsplash",
+  "query": "false ceiling bedroom",
+  "w": 3821,
+  "h": 2866,
+  "proposal": {
+   "type": "coffered grid 97%",
+   "band": "L",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "3f84a729f54a",
+  "source": "unsplash",
+  "query": "false ceiling bedroom",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "not visible 73%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "35775f879803",
+  "source": "unsplash",
+  "query": "false ceiling bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "central raft with cove 22%",
+   "band": "M",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "0363858938ef",
+  "source": "unsplash",
+  "query": "living room ceiling design",
+  "w": 3500,
+  "h": 2625,
+  "proposal": {
+   "type": "double-layer stepped 57%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "84e755b341da",
+  "source": "unsplash",
+  "query": "living room ceiling design",
+  "w": 5784,
+  "h": 3856,
+  "proposal": {
+   "type": "not visible 80%",
+   "band": "L",
+   "level": "royal 66%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "3e147d642490",
+  "source": "unsplash",
+  "query": "living room ceiling design",
+  "w": 3530,
+  "h": 2824,
+  "proposal": {
+   "type": "not visible 66%",
+   "band": "L",
+   "level": "royal 78%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "1cd674317c5e",
+  "source": "unsplash",
+  "query": "cove lighting living room",
+  "w": 6240,
+  "h": 3510,
+  "proposal": {
+   "type": "not visible 47%",
+   "band": "M",
+   "level": "minimal 81%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "f6bc66d3c81b",
+  "source": "unsplash",
+  "query": "cove lighting living room",
+  "w": 6573,
+  "h": 4382,
+  "proposal": {
+   "type": "plain ceiling 43%",
+   "band": "L",
+   "level": "modern 62%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "f10821248225",
+  "source": "unsplash",
+  "query": "ceiling lights bedroom interior",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "tray with crown moulding 82%",
+   "band": "M",
+   "level": "modern 69%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "5ad848f9c485",
+  "source": "unsplash",
+  "query": "ceiling lights bedroom interior",
+  "w": 4288,
+  "h": 2848,
+  "proposal": {
+   "type": "tray with crown moulding 44%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "a0f46d457582",
+  "source": "unsplash",
+  "query": "ceiling lights bedroom interior",
+  "w": 8595,
+  "h": 5730,
+  "proposal": {
+   "type": "wall panelling 98%",
+   "band": "L",
+   "level": "modern 54%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "2d4e52fed703",
+  "source": "unsplash",
+  "query": "ceiling lights bedroom interior",
+  "w": 3000,
+  "h": 2001,
+  "proposal": {
+   "type": "plain with track lights 68%",
+   "band": "S",
+   "level": "minimal 85%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "ccdb7354ae03",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "wooden slat strip 68%",
+   "band": "S",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "583f486054d1",
+  "source": "unsplash",
+  "query": "bedroom ceiling design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "peripheral cove 32%",
+   "band": "M",
+   "level": "modern 95%"
+  }
+ }
+]

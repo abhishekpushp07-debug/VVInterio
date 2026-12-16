@@ -1,0 +1,18 @@
+{
+ "1": "DIN/rect/L/mod",
+ "2": "DIN/rect/L/lux",
+ "4": "DIN/rect/M/min",
+ "5": "DIN/rect/M/min",
+ "6": "DIN/rect/L/min",
+ "7": "DIN/rect/L/mod",
+ "9": "DIN/round/S/mod",
+ "11": "DIN/rect/L/mod",
+ "12": "DIN/round/M/mod",
+ "15": "DIN/rect/S/min",
+ "3": "R:staircase (duplex)",
+ "8": "R:no dining table",
+ "10": "R:staircase (duplex)",
+ "13": "R:kitchen island, oversized open plan",
+ "14": "R:staircase (duplex)",
+ "16": "R:outdoor table"
+}

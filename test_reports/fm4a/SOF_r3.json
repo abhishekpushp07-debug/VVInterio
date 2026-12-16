@@ -1,0 +1,587 @@
+[
+ {
+  "n": 1,
+  "id": "9dcf05583aa7",
+  "source": "unsplash",
+  "query": "living room couch",
+  "w": 4708,
+  "h": 3139,
+  "proposal": {
+   "type": "3-seater + chaise 38%",
+   "band": "L",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "94176332a053",
+  "source": "unsplash",
+  "query": "grey couch living room",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "L-shaped sectional 51%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "ed1cca0a6f1c",
+  "source": "unsplash",
+  "query": "grey couch living room",
+  "w": 4601,
+  "h": 3067,
+  "proposal": {
+   "type": "L-shaped sectional 46%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "35d690b8f223",
+  "source": "unsplash",
+  "query": "grey couch living room",
+  "w": 3300,
+  "h": 2200,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 45%",
+   "band": "M",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "56ad0452e9b3",
+  "source": "unsplash",
+  "query": "grey couch living room",
+  "w": 6319,
+  "h": 4136,
+  "proposal": {
+   "type": "L-shaped sectional 38%",
+   "band": "M",
+   "level": "modern 93%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "a9097b7f20fb",
+  "source": "unsplash",
+  "query": "grey couch living room",
+  "w": 6960,
+  "h": 4640,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 49%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "5e4a58915ac2",
+  "source": "unsplash",
+  "query": "grey couch living room",
+  "w": 4032,
+  "h": 2268,
+  "proposal": {
+   "type": "L-shaped sectional 41%",
+   "band": "L",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "b92c95d1685a",
+  "source": "unsplash",
+  "query": "beige sofa living room",
+  "w": 8000,
+  "h": 4500,
+  "proposal": {
+   "type": "3-seater + chaise 31%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "a048d4abc91f",
+  "source": "unsplash",
+  "query": "beige sofa living room",
+  "w": 3453,
+  "h": 2302,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 90%",
+   "band": "L",
+   "level": "modern 80%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "72914a5ad912",
+  "source": "unsplash",
+  "query": "beige sofa living room",
+  "w": 3840,
+  "h": 2880,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 49%",
+   "band": "M",
+   "level": "minimal 43%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "da88b9d23230",
+  "source": "unsplash",
+  "query": "beige sofa living room",
+  "w": 4896,
+  "h": 3264,
+  "proposal": {
+   "type": "3-seater 41%",
+   "band": "S",
+   "level": "minimal 94%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "b4659fc6df53",
+  "source": "unsplash",
+  "query": "beige sofa living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 66%",
+   "band": "L",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "7247c2815e4f",
+  "source": "unsplash",
+  "query": "beige sofa living room",
+  "w": 3486,
+  "h": 2324,
+  "proposal": {
+   "type": "3-seater + chaise 51%",
+   "band": "M",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "54b992e6b540",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 58%",
+   "band": "L",
+   "level": "royal 53%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "ac8098831a98",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 43%",
+   "band": "M",
+   "level": "minimal 90%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "298371a617da",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + chaise 40%",
+   "band": "M",
+   "level": "modern 83%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "b686f0caa370",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 54%",
+   "band": "S",
+   "level": "modern 60%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "82a04f1277fb",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 6843,
+  "h": 4562,
+  "proposal": {
+   "type": "3-seater 63%",
+   "band": "L",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "c9302365c22d",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 7029,
+  "h": 4686,
+  "proposal": {
+   "type": "3-seater 42%",
+   "band": "M",
+   "level": "minimal 52%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "ec6eb0b1c793",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 5611,
+  "h": 3741,
+  "proposal": {
+   "type": "3-seater 30%",
+   "band": "S",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "1820b9355451",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "3-seater 74%",
+   "band": "M",
+   "level": "minimal 55%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "c3e0278ed534",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 4864,
+  "h": 3648,
+  "proposal": {
+   "type": "3-seater + chaise 58%",
+   "band": "M",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "546454e9c867",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 3888,
+  "h": 2592,
+  "proposal": {
+   "type": "2-seater 61%",
+   "band": "S",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "880249e9a6e0",
+  "source": "unsplash",
+  "query": "velvet sofa interior",
+  "w": 4000,
+  "h": 2666,
+  "proposal": {
+   "type": "none 80%",
+   "band": "S",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "8795e5b4cb7f",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "none 74%",
+   "band": "M",
+   "level": "modern 83%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "ac02856265a0",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 4000,
+  "h": 2500,
+  "proposal": {
+   "type": "3-seater + chaise 52%",
+   "band": "M",
+   "level": "modern 74%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "9efbe0b38e63",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "none 82%",
+   "band": "M",
+   "level": "modern 84%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "96edeafe5064",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 4681,
+  "h": 3132,
+  "proposal": {
+   "type": "3-seater + chaise 66%",
+   "band": "M",
+   "level": "minimal 60%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "14f69aa7040d",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "3-seater + chaise 55%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "ca649d99390c",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "bed 44%",
+   "band": "M",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "dac7d7033e99",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "3-seater + chaise 52%",
+   "band": "M",
+   "level": "minimal 90%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "77d35860d2ed",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 3888,
+  "h": 2592,
+  "proposal": {
+   "type": "none 97%",
+   "band": "L",
+   "level": "modern 70%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "57214bb21f18",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 3938,
+  "h": 2954,
+  "proposal": {
+   "type": "none 96%",
+   "band": "S",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "905bd34ee878",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 5926,
+  "h": 3951,
+  "proposal": {
+   "type": "none 81%",
+   "band": "M",
+   "level": "modern 88%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "623f8d59973d",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "none 92%",
+   "band": "L",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "131afc8538b7",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 4992,
+  "h": 3328,
+  "proposal": {
+   "type": "none 69%",
+   "band": "M",
+   "level": "minimal 69%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "1848691248eb",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 4680,
+  "h": 3120,
+  "proposal": {
+   "type": "3-seater + 2 armchairs 50%",
+   "band": "M",
+   "level": "modern 90%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "21b55966ebcb",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 4680,
+  "h": 3132,
+  "proposal": {
+   "type": "none 76%",
+   "band": "M",
+   "level": "modern 64%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "b3b83678457e",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 6207,
+  "h": 4138,
+  "proposal": {
+   "type": "none 97%",
+   "band": "M",
+   "level": "modern 90%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "6660cd3bdbef",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "dining table 38%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "4a8fa2495779",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "dining table 94%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "c612e90b2755",
+  "source": "unsplash",
+  "query": "apartment living room couch",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "dining table 98%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 43,
+  "id": "0782b07f4ae7",
+  "source": "pixabay",
+  "query": "sectional sofa living room",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "3-seater + chaise 70%",
+   "band": "L",
+   "level": "royal 95%"
+  }
+ },
+ {
+  "n": 44,
+  "id": "a5d52e04edb5",
+  "source": "openverse",
+  "query": "modern sofa interior",
+  "w": 4000,
+  "h": 2619,
+  "proposal": {
+   "type": "none 86%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 45,
+  "id": "8da1d311f9ad",
+  "source": "openverse",
+  "query": "living room sofa",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "none 100%",
+   "band": "M",
+   "level": "royal 73%"
+  }
+ }
+]

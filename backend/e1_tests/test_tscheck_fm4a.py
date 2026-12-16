@@ -56,6 +56,26 @@ def test_placements_follow_review(mdb):
                             n += 1
                             assert v["type"] == fit.base_type(o) and v["level"] == o["level"], (r["name"], c["category"], o["type"], v)
                             assert fit.BAND.index(v["band"]) <= fit.BAND.index(fit.room_band(L, W)), (r["name"], r["size"], v)
-                            assert v["room"] in ({r["kind"], "ceiling"} if c["category"] == "False ceiling" else {"living", "dining"} if v["cat"] == "CR" else {r["kind"]})
+                            assert v["room"] in ({r["kind"], "ceiling"} if c["category"] == "False ceiling" else fit.REVIEWED_ROOMS.get(v["cat"], {r["kind"]}))
+        return n
+    assert run(fit, go()) > 0
+
+
+def test_sketches_never_carry_a_credit(mdb):
+    # FM4-B: a to-scale sketch is our own drawing; it must never show a source / licence credit line
+    import fit
+
+    async def go():
+        n = 0
+        async for lay in fit.db.fit_layouts.find({}, {"_id": 0, "layout_id": 1}):
+            d = await fit.fit_of(lay["layout_id"])
+            if not d:
+                continue
+            for r in await fit.fit_rooms_view(d, layout_id=lay["layout_id"], meeting=True):
+                for c in r["categories"]:
+                    for o in c["options"]:
+                        if not o.get("picture"):
+                            n += 1
+                            assert not any(k in o for k in ("credit", "licence", "provider", "landing_url")), (r["name"], c["category"], o["id"])
         return n
     assert run(fit, go()) > 0
