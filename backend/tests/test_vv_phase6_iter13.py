@@ -162,7 +162,8 @@ def test_apply_rooms_rejects_unapproved(tok, fam):
     room = next(r for r in cu["rooms"] if r["lines"])
     l = next(x for x in room["lines"] if not x["retained"])
     fam_code = db.items.find_one({"key": l["item"]["key"]}, {"family": 1})["family"] if l.get("item") else None
-    bad = db.items.find_one({"family": fam_code, "approved_themes": {"$nin": [theme]}, "status": {"$ne": "draft"}}, {"key": 1}) if fam_code else None
+    # QA1 (stale after PRES3): every non-draft item is offered ("More from our library"), so the rejected case is a draft item
+    bad = db.items.find_one({"family": fam_code, "status": "draft"}, {"key": 1}) if fam_code else None
     if not bad:
         pytest.skip("no unapproved item in that family")
     pv = op(tok, fid, {"op": "apply_rooms", "item_key": bad["key"]})[1]

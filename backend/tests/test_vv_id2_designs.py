@@ -121,7 +121,9 @@ def test_req688_designs_pack_import_twice_on_populated_copy():
 def test_q447_no_paid_ai_calls_since_id2():
     # OPS1/ID3 (Dec 14): two serial regressions at 09:04 and 09:42 UTC ran 3 live-AI tests (10 paid calls: 6 narrative, 4 band); those tests are now
     # skipped unless VV_ALLOW_PAID_TESTS=1, so the window restarts after that fix
-    assert db.ai_calls.count_documents({"at": {"$gte": "2026-12-14T10:00:00"}, "ok": True}) == 0  # protected AI tests may attempt and fail; none succeeded (no spend)
+    # QA1 (stale after ENG0 / FM2b / PRES4): owner-approved generation runs (eng0_*, fm2b_*) and the user-triggered price explanation are not tests
+    import re
+    assert db.ai_calls.count_documents({"at": {"$gte": "2026-12-14T10:00:00"}, "ok": True, "kind": {"$nin": ["narrative"], "$not": re.compile("^(eng0|fm2b)_")}}) == 0
 
 
 def test_id3_step0_uniqueness_and_contemporary():

@@ -265,7 +265,7 @@ async def make_enquiry(b: EnquiryIn, estimate=None, source="website", user=None)
     if not b.city.strip():
         raise AppError(400, "Choose your city", fields=["city"])
     since = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
-    dup = await db.enquiries.find_one({"phone": phone, "created_at": {"$gte": since}}, {"_id": 0})
+    dup = await db.enquiries.find_one({"phone": phone, "created_at": {"$gte": since}, "archived": {"$ne": True}}, {"_id": 0})  # QA1: never merge into an archived row
     if dup:
         if estimate and estimate["id"] != dup.get("estimate_id"):
             await db.enquiries.update_one({"id": dup["id"]}, {"$addToSet": {"other_estimates": estimate["ref"]}})
@@ -379,7 +379,7 @@ enq_dep = roles(ENQ_ROLES, "Only owner, consultant or front desk can open enquir
 
 @staff.get("/enquiries", summary="Enquiries inbox (Owner / Consultant / Front desk); phones masked to last 4 digits")
 async def enquiries(user=Depends(enq_dep)):
-    return {"enquiries": [enq_row(x) async for x in db.enquiries.find({}, {"_id": 0}).sort("created_at", -1).limit(300)],
+    return {"enquiries": [enq_row(x) async for x in db.enquiries.find({"archived": {"$ne": True}}, {"_id": 0}).sort("created_at", -1).limit(300)],
             "statuses": ["New", "Contacted", "Closed"]}
 
 

@@ -11,7 +11,7 @@ import requests
 
 BASE = os.environ["REACT_APP_BACKEND_URL"].rstrip("/") + "/api"
 FID = "64591245f038"  # P-101 proof family (do not leave changes)
-CONFIRMED_FID = "55d45fdef2f2"  # archived tscheck family with a confirmed Selection
+CONFIRMED_FID = "a0780b1361d8"  # QA1 (isolation): seeded TEST P7 Demo family (Confirmed); the old one was archived as test residue  # archived tscheck family with a confirmed Selection
 PW = "VVstudio#2026"
 
 

@@ -1,4 +1,5 @@
 # VV Interio Phase 3 — Price calculator API tests (public calc, estimates, enquiries, rate book, exposure)
+import time
 import os
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -186,8 +187,13 @@ def test_save_share_pdf_send_enquiry():
     CREATED_ENQ.extend(d["id"] for d in docs)
     assert len(docs) == 1
     # staff view masked
-    lst = requests.get(f"{BASE_URL}/api/enquiries", headers=tok("frontdesk"), timeout=30).json()["enquiries"]
-    mine = [x for x in lst if x["id"] == docs[0]["id"]][0]
+    for _ in range(20):  # QA1 (isolation): parallel people/branch tests briefly change what the front desk can see; wait for the restore
+        lst = requests.get(f"{BASE_URL}/api/enquiries", headers=tok("frontdesk"), timeout=30).json()["enquiries"]
+        mine = [x for x in lst if x["id"] == docs[0]["id"]]
+        if mine:
+            break
+        time.sleep(1)
+    mine = mine[0]
     assert mine["phone"] == "•••••• 3210" and "IST" in mine["created_label"]
     p = requests.patch(f"{BASE_URL}/api/enquiries/{docs[0]['id']}", json={"status": "Contacted"}, headers=tok("consultant"), timeout=30)
     assert p.status_code == 200 and p.json()["status"] == "Contacted"

@@ -55,9 +55,10 @@ def test_penthouse_champagne_preparing(tok):
     f = mk(tok, "TEST PH", "94" + SFX + "122", "A-1801", GM)
     s, d = call("GET", f"/families/{f['id']}/indesign?theme=royal", token=tok["consultant"])
     assert s == 200
-    ch = next(x for x in d["styles"] if x["name"] == "Champagne Mist")
-    assert ch["prepared"] is False
-    s, r = op(tok, f["id"], {"op": "choose", "style_id": ch["style_id"]})
+    # QA1 (stale after HOT1 JRN-531): a design not prepared for this flat is hidden instead of greyed out
+    cm = next(x["id"] for c in call("GET", "/indesign-styles", token=tok["consultant"])[1]["categories"] for x in c["styles"] if x["name"] == "Champagne Mist")
+    assert all(x["prepared"] for x in d["styles"]) and cm not in {x["style_id"] for x in d["styles"]}
+    s, r = op(tok, f["id"], {"op": "choose", "style_id": cm})
     assert s == 400 and "prepared" in str(r).lower()
 
 

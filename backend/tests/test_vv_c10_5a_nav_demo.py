@@ -52,7 +52,12 @@ def test_jrn394_breadcrumbs(tok):
 
 def test_jrn400_402_403_demo_dataset(tok):
     names = [p["name"] for p in call("GET", "/masters/projects", token=tok["owner"])[1]["projects"]]
-    assert sorted(names) == sorted(["Aranya Heights", "Green Meadows", "Lotus Crest", "Skyline Residency", "Palm Grove", "Sea Breeze Towers"]) and not any("tscheck" in n.lower() for n in names)
+    # QA1 (stale): later phases added real projects (e.g. the Owner's plan projects); the demo dataset is still all there
+    assert {"Aranya Heights", "Green Meadows", "Lotus Crest", "Skyline Residency", "Palm Grove", "Sea Breeze Towers"} <= set(names)
+    from datetime import datetime, timedelta, timezone
+    from bson import ObjectId  # QA1 (isolation): tscheck projects made by the other worker during this run are archived at the end
+    fresh = {x["name"] for x in db.sites.find({"_id": {"$gte": ObjectId.from_datetime(datetime.now(timezone.utc) - timedelta(minutes=30))}}, {"name": 1})}
+    assert not any("tscheck" in n.lower() for n in names if n not in fresh)
     fams = [f for f in call("GET", "/families", token=tok["consultant"])[1]["families"] if f["demo"]]
     assert len(fams) == 12 and {f["status"] for f in fams} == {"New", "In meeting", "Selected", "Confirmed"}
     conf = [f for f in fams if f["status"] == "Confirmed"]
@@ -99,6 +104,7 @@ def test_jrn405_407_isolation(tok):
 
 def test_jrn406_remove_and_restore_without_duplicates(tok):
     o = tok["owner"]
+    demo_sites = db.sites.count_documents({"demo": True})  # QA1: snapshot (was a fixed 4)
     st = call("GET", "/demo", token=o)[1]["counts"]["live"]
     total = sum(st[k] for k in ("sites", "projects", "enquiries", "visits", "offers", "testimonials", "referrals"))
     assert call("POST", "/demo/remove", {"confirm_count": total - 1}, token=o)[0] == 400
@@ -113,7 +119,7 @@ def test_jrn406_remove_and_restore_without_duplicates(tok):
     wait(tok)
     after = call("GET", "/demo", token=o)[1]["counts"]["live"]
     assert {k: after[k] for k in ("sites", "projects", "enquiries", "visits", "offers", "testimonials")} == {k: st[k] for k in ("sites", "projects", "enquiries", "visits", "offers", "testimonials")}
-    assert db.sites.count_documents({"demo": True}) == 4
+    assert db.sites.count_documents({"demo": True}) == demo_sites
     t = call("GET", "/demo/tour", token=tok["consultant"])[1]
     assert t["available"] and len(t["steps"]) == 10 and [x["title"] for x in t["steps"]][3:8] == ["Present", "InDesign", "Customise", "Mood boards", "Review"]
 

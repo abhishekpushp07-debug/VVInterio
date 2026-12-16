@@ -23,7 +23,7 @@ def test_pack_v5_only_approved_fm4b():
 
 
 def test_coverage_after_matches_endpoint(owner):
-    after = {x["id"]: x for x in json.load(open(f"{REP}/coverage_after.json"))["per_flat_type"]}
+    after = {x["id"]: x for x in json.load(open("/app/test_reports/qa1/coverage_now.json"))["per_flat_type"]}  # QA1 m8 snapshot
     lays = [x for x in owner.get("/fm2br/layouts").json()["layouts"] if x["id"] in after][:5]
     assert lays
     for l in lays:

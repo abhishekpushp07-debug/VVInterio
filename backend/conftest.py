@@ -59,6 +59,10 @@ def pytest_configure(config):
 
     def req(self, method, url, *a, **kw):
         gate(method, url, kw.get("headers"), _body(kw))
+        if AI_URL.search(str(url)) and not ALLOW:
+            BLOCKED.append(str(url)[:80])
+            raise ConnectionRefusedError("QA1: outbound AI provider access is blocked in tests")
+        kw.setdefault("timeout", 240)  # QA1: a request with no timeout once hung a whole xdist worker
         return send(self, method, url, *a, **kw)
     requests.Session.request = req
 
@@ -81,3 +85,57 @@ def pytest_configure(config):
             gate("POST" if data is not None else "GET", fullurl, None, data)
         return op(self, fullurl, data, *a, **kw)
     urllib.request.OpenerDirector.open = uopen
+
+
+# ---------- QA1 zero-spend: no provider keys, AI hosts blocked, fake AI client (unless VV_ALLOW_PAID_TESTS=1) ----------
+AI_HOST = re.compile(r"(^|\.)(api\.openai\.com|api\.anthropic\.com|generativelanguage\.googleapis\.com|aiplatform\.googleapis\.com|fal\.run|fal\.ai|llm\.emergentagent\.com)$", re.I)
+AI_URL = re.compile(r"emergentagent\.com/llm|/v1/chat/completions|/v1/messages\b", re.I)  # the Universal Key proxy shares its host with object storage: match the path
+AI_KEYS = ("EMERGENT_LLM_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "FAL_KEY")
+BLOCKED = []
+
+
+class FakeChat:
+    """Stands in for emergentintegrations LlmChat in the test process: canned text, never a network call."""
+    def __init__(self, *a, **kw):
+        pass
+
+    def with_model(self, *a, **kw):
+        return self
+
+    def with_params(self, *a, **kw):
+        return self
+
+    async def send_message(self, *a, **kw):
+        return "FAKE AI RESPONSE (test)"
+
+
+def _zero_spend():
+    import socket
+    for k in AI_KEYS:
+        os.environ.pop(k, None)
+    real = socket.getaddrinfo
+
+    def guarded(host, *a, **kw):
+        if host and AI_HOST.search(str(host)):
+            BLOCKED.append(str(host))
+            raise ConnectionRefusedError(f"QA1: outbound AI provider access is blocked in tests ({host})")
+        return real(host, *a, **kw)
+    socket.getaddrinfo = guarded
+    try:
+        import emergentintegrations.llm.chat as chat
+        chat.LlmChat = FakeChat
+    except ImportError:
+        pass
+
+
+if not ALLOW:
+    _zero_spend()
+
+
+@pytest.fixture(autouse=True)
+def _no_blocked_ai_call():
+    """A blocked AI call fails the test even when the test itself catches the exception."""
+    n = len(BLOCKED)
+    yield
+    if len(BLOCKED) > n:
+        pytest.fail(f"QA1: test attempted an AI provider call: {BLOCKED[n:]}", pytrace=False)

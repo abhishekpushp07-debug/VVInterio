@@ -26,7 +26,7 @@ def code(name):
 
 def test_gallery_classic_unchanged_and_editorial_filter(tok):
     g = call("GET", "/moodboards", token=tok["consultant"])[1]
-    assert g["total"] >= 60 and len(g["collections"]) == 6 and all(b.get("type") != "editorial" for b in g["boards"])
+    assert g["total"] >= 60 and len(set(g["collections"]) - {"Board library"}) == 6 and all(b.get("type") != "editorial" for b in g["boards"])
     e = call("GET", "/moodboards?type=editorial", token=tok["consultant"])[1]
     names = {b["name"] for b in e["boards"]}
     assert e["total"] >= 24 and set(NINE + FIFTEEN) <= names and e["collections"] == ["Editorial"]

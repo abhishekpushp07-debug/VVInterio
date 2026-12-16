@@ -89,5 +89,8 @@ def test_delete_family_owner_only_restore(owner, consultant):
     assert owner.post(f"/families/{fid}/restore").status_code == 200
     assert owner.get(f"/families/{fid}").status_code == 200
     owner.post(f"/families/{fid}/delete")
-    # confirmed selection blocks delete (archived tscheck family from earlier runs)
-    assert owner.post("/families/55d45fdef2f2/delete").status_code == 400
+    # confirmed selection blocks delete (seeded TEST P7 Demo family; the old archived tscheck family no longer exists)
+    r = owner.post("/families/a0780b1361d8/delete")
+    if r.status_code == 200:
+        owner.post("/families/a0780b1361d8/restore")
+    assert r.status_code == 400

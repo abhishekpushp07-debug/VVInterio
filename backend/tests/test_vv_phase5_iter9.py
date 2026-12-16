@@ -129,10 +129,10 @@ def test_present_tv(tok, fam):
     t = call("POST", "/public/tv/claim", {"code": c2})[1]["token"]
     st = call("GET", f"/public/tv/state?token={t}")[1]
     seq0 = st["seq"]
-    call("PATCH", f"/present/{sid}", {"chapter": "flat", "show_prices": True}, tok["consultant"])
+    call("PATCH", f"/present/{sid}", {"chapter": "flat"}, tok["consultant"])  # QA1 (stale after PRES4): show_prices is no longer a meeting setting
     st = call("GET", f"/public/tv/state?token={t}")[1]
     blob = str(st)
-    assert st["chapter"] == "flat" and st["seq"] > seq0 and st["show_prices"] is True
+    assert st["chapter"] == "flat" and st["seq"] > seq0 and not st.get("show_prices")
     for secret in ("₹25", MOB, MOB[-4:], "secretnote", "budget", "Rita", "mobile"):
         assert secret not in blob, secret
     s, _ = call("POST", f"/present/{sid}/tv/end", token=tok["consultant"])

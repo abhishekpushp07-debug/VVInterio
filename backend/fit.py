@@ -271,7 +271,7 @@ RULES = {"Beds": ("bed_type", 0.6, 0.25, "bed", 0.85), "Sofa": ("sofa_type", 0.5
 WANT = {"3+2 set": "3-seater + 2 armchairs", "storage bed": None, "2-seater + 2 armchairs": None, "loft storage": None, "bed-bridge loft": None, "loft over the door": None,
         "TV wall unit with closed storage": "TV wall unit", "floor-to-ceiling TV wall": None, "floating TV console + wall shelves": None,
         "low credenza + panel": "sideboard", "shoe + console by the door": None, "wall-hung crockery + sideboard": "sideboard", "bar + crockery unit": "crockery unit"}
-MATCH_V = "m7"  # m7: FM4-A visually reviewed cards; bump when the matching rules change (cached fills are rebuilt)
+MATCH_V = "m8"  # m8: size checks use the group's smallest room; m7: FM4-A visually reviewed cards; bump when the matching rules change (cached fills are rebuilt)
 ROOMS_OK = {"bedroom": {"bedroom"}, "living": {"living"}, "dining": {"dining"}, "kitchen": {"kitchen"}}
 
 
@@ -362,7 +362,7 @@ async def group_fill(gid, cards=None):
     cells = await group_cells(gid)
     fr = await db.fit_rooms.find_one({"id": gid}, {"_id": 0, "room_def": 1})
     rd = fr["room_def"]
-    L, W = (rd["L"] + LIKE / 12, rd["W"] + LIKE / 12) if rd.get("assumed") else (rd["L"], rd["W"])
+    L, W = rd["L"], rd["W"]  # QA1: the group's smallest room (assumed groups are drawn 4″ smaller) — a picture must not look bigger than any room in the group
     fill = await asyncio.to_thread(fill_group, cells, cards if cards is not None else await all_cards(), L, W)
     await db.fit_rooms.update_one({"id": gid}, {"$set": {"fill": fill, "fill_at": key}})
     return fill

@@ -22,12 +22,17 @@ def pdf(c, fid, ref):
 
 
 def test_frozen_v1_pdfs_unchanged(owner):
+    import sys
+    sys.path.insert(0, "/app/backend")
+    from storage import get_object
     n = 0
-    for p in DB.projects.find({"sels": {"$exists": True}}, {"id": 1, "sels": 1}):
+    for p in DB.projects.find({"sels": {"$exists": True}}, {"id": 1, "kind": 1, "sels": 1}):
         for s in (p.get("sels") or {}).values():
             for v in s.get("versions", []):
                 if v.get("template_version", "v1") == "v1":
-                    assert hashlib.sha256(pdf(owner, p["id"], v["ref"])).hexdigest() == v["pdf_hash"], v["ref"]
+                    # archived tscheck families are soft-deleted (their PDF route is 404): check the stored frozen file itself
+                    body = pdf(owner, p["id"], v["ref"]) if p.get("kind") == "family" else get_object(v["pdf_path"])[0]
+                    assert hashlib.sha256(body).hexdigest() == v["pdf_hash"], v["ref"]
                     n += 1
     assert n >= 18, n
 
@@ -67,7 +72,7 @@ def test_assign_tv_v2_pdf(consultant, suffix):
     assert f"tscheck-p8-fam-{suffix}" in cover and "Green Meadows · C-1102 · 3 BHK Type C" in cover and c["ref"] in cover, cover
     assert doc[0].get_images() or doc[0].get_drawings()
     text = "".join(pg.get_text() for pg in doc)
-    assert "GST extra" in text and "रसोई" in text and "For VV Interio" in text
+    assert "GST extra" not in text and "₹" not in text and "रसोई" in text and "For VV Interio" in text  # PRES4: price-free Selection PDF
     for bad in ("TSCHECKSTAFFNOTE", "supplier", "budget band", "confidence", "rev_id"):
         assert bad.lower() not in text.lower(), bad
     edp = {("MAROON" if "MAROON & GOLD" in t else "WABI"): t for t in (pg.get_text() for pg in doc) if t.startswith("EDITORIAL BOARD")}

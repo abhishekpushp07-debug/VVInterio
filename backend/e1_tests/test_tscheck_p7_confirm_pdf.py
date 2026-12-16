@@ -8,8 +8,9 @@ def test_review_remarks_confirm_pdf_versions_share(consultant, owner, suffix):
     f = p7_family(consultant, f"tscheck-p7-conf-{suffix}")
     fid = f["id"]
     rv = consultant.get(f"/families/{fid}/review").json()
-    for k in ("flat", "style", "rooms", "favourites", "remarks", "price"):
+    for k in ("flat", "style", "rooms", "favourites", "remarks"):
         assert k in rv
+    assert "price" not in rv  # PRES4: prices are out of the meeting (private Pricing page only)
     r8 = op(consultant, fid, op="remarks", note="\n".join(f"l{i}" for i in range(8)))
     assert r8.status_code == 400 and "Keep remarks to 7 lines" in r8.text
     assert op(consultant, fid, op="remarks", note="tscheck one\nरसोई में ज़्यादा स्टोरेज चाहिए").status_code == 200
@@ -25,7 +26,7 @@ def test_review_remarks_confirm_pdf_versions_share(consultant, owner, suffix):
     doc = pymupdf.open("pdf", pdf(consultant, fid, c1["ref"]))
     text = "".join(p.get_text() for p in doc)
     assert doc[0].rect.width == pytest.approx(595.28, abs=1)
-    assert "GST extra" in text and c1["ref"] in text and "रसोई" in text
+    assert "GST extra" not in text and "₹" not in text and c1["ref"] in text and "रसोई" in text  # PRES4: price-free Selection PDF
     for bad in ("TSCHECKSTAFFNOTE", "supplier", "confidence", "budget", "rev_id"):
         assert bad.lower() not in text.lower(), bad
     assert consultant.get(f"/families/{fid}/selections/{c1['ref']}/pdf", headers={"Authorization": ""}).status_code in (401, 403) or httpx.get(f"http://localhost:8001/api/families/{fid}/selections/{c1['ref']}/pdf").status_code in (401, 403)

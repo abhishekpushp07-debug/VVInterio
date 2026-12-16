@@ -56,6 +56,12 @@ def test_tower_preview_create_skip_regenerate(designer, publisher, mine):
     i101 = next(f for f in items if f["label"] == "I-101")
     assert not any(f["label"].startswith("J-13") for f in items)
     pr = designer.post("/projects", json={"name": "tscheck-p4b family I-101", "unit": i101["id"], "theme": "modern"})
+    for _ in range(30):  # QA1 (isolation): the HOT1 background preparer may still be filling 2A's looks; activate again once they are complete
+        if pr.status_code == 200 or "No active package" not in pr.text:
+            break
+        time.sleep(1)
+        publisher.post(f"/societies/{mine}/looks/activate")
+        pr = designer.post("/projects", json={"name": "tscheck-p4b family I-101", "unit": i101["id"], "theme": "modern"})
     assert pr.status_code == 200, pr.text
     re_ = designer.post(f"/masters/projects/{mine}/towers", json={**spec, "stacks": {**spec["stacks"], "01": "2B"}}).json()
     assert [c["label"] for c in re_["diff"]["conflicts"]] == ["I-101"], re_["diff"]
@@ -74,8 +80,10 @@ def test_create_15_looks_and_bulk_activate_roles(designer, publisher, mine, suff
     ft = designer.post(f"/societies/{mine}/flat-types", json={"code": "9Z", "name": "tscheck 9Z", "bhk": "2 BHK", "carpet_sqft": 700, "rooms": ROOMS}).json()
     t0 = time.time()
     r = designer.post(f"/flat-types/{ft['id']}/looks", json={}).json()
-    assert time.time() - t0 < 30 and r["created"] == 15
-    assert designer.post(f"/flat-types/{ft['id']}/looks", json={}).json()["skipped"] == 15
+    live = designer.get("/indesign-styles").json()["count"]  # ID2: one look per Live design (72), not 15
+    # HOT1: the background preparer may create some of them first; together they cover every design exactly once
+    assert time.time() - t0 < 30 and r["created"] + r["skipped"] == live == len(r["looks"]) and r["created"] >= 0
+    assert designer.post(f"/flat-types/{ft['id']}/looks", json={}).json()["skipped"] == live
     assert designer.post(f"/societies/{mine}/looks/activate").status_code == 403
     a = publisher.post(f"/societies/{mine}/looks/activate")
     assert a.status_code == 200, a.text
@@ -84,7 +92,7 @@ def test_create_15_looks_and_bulk_activate_roles(designer, publisher, mine, suff
 
 def test_styles_15(designer):
     st = designer.get("/indesign-styles").json()
-    assert st["count"] == 15 and [c["label"] for c in st["categories"]] == ["Minimal", "Modern", "Luxe"]
+    assert st["count"] == 72 and [c["label"] for c in st["categories"]] == ["Minimal", "Modern", "Luxe"]  # ID2: 15 styles → 72 numbered designs
 
 
 def test_matrix_and_flat_view_readonly(designer):
@@ -95,7 +103,7 @@ def test_matrix_and_flat_view_readonly(designer):
     c = m["rows"][0]["categories"][0]["cells"][0]
     assert c["price_label"] == "Indicative — GST extra — before site measurement"
     v = designer.get(f"/societies/{gid}/flats/C-1102", params={"theme": "modern"}).json()
-    assert len(v["styles"]) == 5
+    assert len(v["styles"]) == 24  # ID2: 24 designs per level
     ph = designer.get(f"/societies/{gid}/flats/A-1801", params={"theme": "royal"}).json()
     assert ph["styles"][0]["message"] == "This look is being prepared"
 

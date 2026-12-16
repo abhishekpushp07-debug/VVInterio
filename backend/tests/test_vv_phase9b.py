@@ -68,8 +68,11 @@ def test_x920_five_distinct_kitchens_per_level():
 
 def test_x920_looks_updated_through_publish_flow_not_mutated():
     for lv in LV:
-        new = db.package_revs.count_documents({"style_id": f"{lv}-5", "status": "active", "rev": {"$gte": 2}})
-        assert new == 50 and db.package_revs.count_documents({"style_id": f"{lv}-5", "rev": 1, "status": "superseded"}) >= 50
+        # QA1 (stale after later flat-type clean-ups): fewer than the original 50 flat types remain — every look that was published again stays active at rev ≥ 2
+        ids = db.package_revs.distinct("package_id", {"style_id": f"{lv}-5", "rev": 1, "status": "superseded"})
+        live = set(db.packages.distinct("id", {"id": {"$in": ids}}))
+        new = db.package_revs.count_documents({"style_id": f"{lv}-5", "status": "active", "rev": {"$gte": 2}, "package_id": {"$in": list(live)}})
+        assert new == len(live) >= 30, (lv, new, len(live))
     assert "activated" in open("/app/backend/logs_kitchen_activation.jsonl").read()
 
 

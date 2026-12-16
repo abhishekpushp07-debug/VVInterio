@@ -43,6 +43,7 @@ def test_tag_fix_changes_matching(owner):
         assert all((o["picture"] or {}).get("id") != pid for o in ceil["options"]), f"{pid} still fills ceiling option {oid}"
     finally:
         DB.fit_cards.replace_one({"id": pid}, orig)
+        owner.post(f"/trash/delete/flat_type/{lid}")  # QA1 (isolation): tests/test_fm2_retest checks no tscheck-fm2 layout is left behind
 
 
 def test_safety_no_prices_fit1_frozen(owner):

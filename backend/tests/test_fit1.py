@@ -123,7 +123,10 @@ class TestActions:
 
     def test_drop_docx_415(self, owner, owner3):
         oid = owner3["rooms"][0]["categories"][0]["options"][0]["id"]
-        r = owner.post(f"{BASE_URL}/api/fit/options/{oid}/drop", files={"files": ("TEST_x.docx", b"PK\x03\x04junk", "application/octet-stream")})
+        for _ in range(3):  # QA1 (c): the ingress sometimes answers a multipart post with its own HTML error page — try again
+            r = owner.post(f"{BASE_URL}/api/fit/options/{oid}/drop", files={"files": ("TEST_x.docx", b"PK\x03\x04junk", "application/octet-stream")})
+            if "text/html" not in r.headers.get("content-type", ""):
+                break
         assert r.status_code == 415, r.text
 
 

@@ -99,4 +99,4 @@ def test_jrn531_unready_hidden(owner, world):
     db.package_revs.update_one({"package_id": p["id"], "rev": 1}, {"$set": {"status": "draft", "rooms.0.scene_asset": None}})
     d = owner.get(f"/families/{fam}/indesign?theme=minimal").json()
     assert all(s["prepared"] for s in d["styles"])
-    assert d.get("preparing_note") and "being prepared" in d["preparing_note"].lower(), d.get("preparing_note")
+    assert d.get("preparing_note") == "Getting designs ready…", d.get("preparing_note")  # SIM2: the meeting opens at once with this note (was "being prepared")

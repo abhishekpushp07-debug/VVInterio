@@ -48,12 +48,16 @@ def test_public_enquiry_is_a_lead_immediately(tok):
 
 def test_residue_archived_not_deleted(tok):
     import archive_residue
-    archive_residue.run(db)
-    assert archive_residue.run(db) == {"leads": 0, "families": 0, "visits": 0, "societies": 0}
+    from datetime import datetime, timedelta, timezone
+    # QA1 (isolation): archive only residue older than 10 min, so the other xdist worker's in-flight tscheck data is left alone
+    cut = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
+    archive_residue.run(db, before=cut)
+    assert archive_residue.run(db, before=cut) == {"leads": 0, "families": 0, "visits": 0, "societies": 0}
     assert db.enquiries.count_documents({"name": {"$regex": "tscheck", "$options": "i"}, "archived": True}) > 0
-    names = [x["name"] for x in call("GET", "/leads", token=tok["owner"])[1]["leads"]]
-    assert not any("tscheck" in n.lower() for n in names)
-    assert not any("tscheck" in v["name"].lower() for v in call("GET", "/visits-calendar?view=week", token=tok["owner"])[1]["visits"])
+    old = {x["id"] for x in db.enquiries.find({"name": {"$regex": "tscheck", "$options": "i"}, "created_at": {"$lt": cut}}, {"id": 1})}
+    assert not any(x["id"] in old for x in call("GET", "/leads", token=tok["owner"])[1]["leads"])  # archived residue is hidden from Leads
+    oldv = {x["id"] for x in db.visits.find({"name": {"$regex": "tscheck", "$options": "i"}, "created_at": {"$lt": cut}}, {"id": 1})}
+    assert not any(v.get("id") in oldv for v in call("GET", "/visits-calendar?view=week", token=tok["owner"])[1]["visits"])
 
 
 def test_footer_reads_real_branches_else_content(tok):

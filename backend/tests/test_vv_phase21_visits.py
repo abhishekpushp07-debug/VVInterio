@@ -127,8 +127,11 @@ def test_jrn365_second_hold_same_slot_taken(tok):
 
 
 def test_jrn366_hold_expires_after_10_minutes(tok):
-    st = at(workday(5), "10:00")
-    h = hold(st).json()
+    for t in ("10:00", "10:30", "11:00", "11:30", "15:00", "15:30"):  # QA1 (isolation): the other worker may hold 10:00 on that day
+        st = at(workday(5), t)
+        h = hold(st).json()
+        if "hold_until" in h:
+            break
     assert datetime.fromisoformat(h["hold_until"]) - datetime.now(timezone.utc) <= timedelta(minutes=10, seconds=5)
     assert st not in free_starts()
     past = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
@@ -267,7 +270,9 @@ def test_jrn375_q406_fifty_concurrent_one_wins(tok):
     s = datetime.fromisoformat(st)
     live = [v for v in db.visits.find({"consultant_id": tok["rohan"], "status": {"$in": ["Booked", "Held"]}}) if datetime.fromisoformat(v["start"]) < s + timedelta(minutes=90) and datetime.fromisoformat(v["end"]) > s]
     assert len(live) == 1
-    st2 = at(workday(15), "11:00")
+    # QA1 (isolation): an earlier run today may still hold 11:00 on that day — take the first public slot that is free right now
+    free = free_starts()
+    st2 = next((x for x in (at(workday(15), t) for t in ("11:00", "11:30", "12:00", "12:30", "14:00", "14:30")) if x in free), at(workday(15), "11:00"))
     with ThreadPoolExecutor(max_workers=50) as ex:
         hs = list(ex.map(lambda i: hold(st2), range(50)))
     hc = sorted(r.status_code for r in hs)

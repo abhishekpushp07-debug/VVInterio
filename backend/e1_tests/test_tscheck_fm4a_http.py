@@ -46,7 +46,7 @@ def test_fit_no_rejected_and_size(owner):
 
 
 def test_coverage_matches_after(owner):
-    after = json.load(open("/app/test_reports/fm4b/coverage_after.json"))  # latest snapshot: FM4-B added pictures on top of FM4-A
+    after = json.load(open("/app/test_reports/qa1/coverage_now.json"))  # latest snapshot (QA1 m8: size checks use the group's smallest room)
     for cat in ("False ceiling", "Crockery / bar"):
         assert after["per_category"][cat]["pictures"] > 50
     lays = owner.get("/fm2br/layouts").json()["layouts"]
@@ -76,12 +76,15 @@ def test_credits_on_approved(owner):
     assert seen > 0
 
 
+def _spend(mdb):
+    return mdb.ai_calls.count_documents({}), round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"cost_inr": 1})), 2)
+
+
 def test_paid_off_and_spend(owner, mdb):
+    before = _spend(mdb)
     r1 = owner.post("/fm2b/options/own-bed-small-beds-1/regenerate")
     assert r1.status_code == 423 and "Auto-fill pictures is off" in r1.text
     lid = owner.get("/families/64591245f038/fit").json().get("made_for_flat") or ""
     r2 = owner.post(f"/fm2b/layouts/{lid or 'x'}/generate-missing")
     assert r2.status_code in (423, 404), r2.text
-    n = mdb.ai_calls.count_documents({})
-    cost = round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"cost_inr": 1})), 2)
-    assert n == 1485 and cost == 1446.05, (n, cost)
+    assert _spend(mdb) == before  # refused paid calls add no ai_calls row and no spend (relative: other suites may log free test-hook rows)

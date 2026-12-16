@@ -40,8 +40,8 @@ def test_step0b_one_canonical_flat_type_label(tok):
     assert m["flat_type"] == lay["name"] == "3 BHK Type C" and m["slides"][0]["sub"].endswith("3 BHK Type C")
     assert "Type 3C" not in str(m)
     import lookfilm
-    assert lookfilm.RENDERER == 3
-    old = db.look_films.find_one({"status": "ready", "renderer": {"$ne": 3}}, {"package_id": 1})
+    assert lookfilm.RENDERER >= 3  # QA1 (stale): later renderer bumps (now 4) outdate older films the same way
+    old = db.look_films.find_one({"status": "ready", "renderer": {"$ne": lookfilm.RENDERER}}, {"package_id": 1})
     if old:
         call("GET", f"/looks/{old['package_id']}/film", token=tok["consultant"])
         assert db.look_films.find_one({"_id": old["_id"]})["status"] == "outdated"

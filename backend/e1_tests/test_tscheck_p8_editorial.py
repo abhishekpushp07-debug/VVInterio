@@ -67,8 +67,10 @@ def test_approve_reject_roles_and_forced_failure(designer, consultant):
 def test_styles_link_editorial_and_keep_anchor(consultant):
     st = consultant.get("/indesign-styles").json()
     flat = [s for c in st["categories"] for s in c["styles"]]
-    assert len(flat) == 15, len(flat)
-    for s in flat:
+    assert len(flat) == 72, len(flat)  # ID2: 15 original styles + 57 numbered designs (24 per level)
+    orig = [s for s in flat if s.get("anchor")]
+    assert len(orig) == 15, len(orig)  # the 15 originals keep their anchor + editorial board
+    for s in orig:
         assert s.get("anchor") and s.get("editorial_board") and s["editorial_board"]["code"].startswith("E"), s
 
 

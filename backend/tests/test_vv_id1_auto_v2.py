@@ -80,10 +80,20 @@ class TestStats:
 # List filters
 class TestList:
     def test_unsure_only(self, designer):
-        r = requests.get(f"{BASE_URL}/api/pictures", params={"status": "Candidate", "unsure": "true", "limit": 200}, headers=designer, timeout=T)
+        # QA1 (stale after FM2/FM4 curation): the unsure Candidates were all reviewed, so seed one for the filter check
+        from pymongo import MongoClient
+        from dotenv import dotenv_values
+        e = dotenv_values("/app/backend/.env")
+        mdb = MongoClient(e["MONGO_URL"])[e["DB_NAME"]]
+        c = mdb.pictures.find_one({"status": "Candidate", "unsure": {"$ne": True}}, {"id": 1, "unsure": 1, "unsure_reasons": 1})
+        mdb.pictures.update_one({"id": c["id"]}, {"$set": {"unsure": True, "unsure_reasons": ["qa1 seed"]}})
+        try:
+            r = requests.get(f"{BASE_URL}/api/pictures", params={"status": "Candidate", "unsure": "true", "limit": 200}, headers=designer, timeout=T)
+        finally:
+            mdb.pictures.update_one({"id": c["id"]}, {"$set": {"unsure": c.get("unsure"), "unsure_reasons": c.get("unsure_reasons")}})
         assert r.status_code == 200
         d = r.json()
-        assert d["total"] > 1000
+        assert d["total"] >= 1
         assert d["items"] and all(p.get("unsure") is True and p["status"] == "Candidate" for p in d["items"])
         assert sum(1 for p in d["items"] if p.get("unsure_reasons")) > 0
 
@@ -93,7 +103,8 @@ class TestList:
         items = r.json()["items"]
         auto = [p for p in items if p.get("auto_approved")]
         assert auto, "no auto-approved items"
-        assert all(p.get("decided_by") == "Auto-approved by studio" for p in auto), {p.get("decided_by") for p in auto}
+        # QA1 (stale after FM4): pictures approved in the FM4 visual review are also auto-approved, by "CTO review — visual"
+        assert all(p.get("decided_by") in ("Auto-approved by studio", "CTO review — visual") for p in auto), {p.get("decided_by") for p in auto}
         assert all("_id" not in p for p in items)
 
     def test_consultant_list_forbidden(self, consultant):

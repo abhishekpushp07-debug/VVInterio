@@ -111,7 +111,8 @@ async def classify_item(key, actor, fail=False):
         await ai_log("band", True, int((time.monotonic() - t) * 1000), actor, key, f"{lv} {conf:.2f}")
         return doc, True
     except Exception as e:  # noqa: BLE001
-        await ai_log("band", False, int((time.monotonic() - t) * 1000), actor, key, str(e)[:120])
+        if not fail:  # the test hook fails before any AI call: nothing to log
+            await ai_log("band", False, int((time.monotonic() - t) * 1000), actor, key, str(e)[:120])
         raise AppError(502, "AI could not place this product — try again or set the band by hand")
 
 
@@ -395,5 +396,6 @@ async def narrative(fid: str, unit_id: Optional[str] = None, user=Depends(sales)
             return {"text": text, "source": "ai", "cached": False, "summary": engine_summary(e)}
         return {"text": None, "source": "engine", "message": "Engine summary shown — the AI text didn't match the numbers", "summary": engine_summary(e)}
     except Exception as ex:  # noqa: BLE001
-        await ai_log("narrative", False, int((time.monotonic() - t) * 1000), user["name"], fid, str(ex)[:120])
+        if not x_vv_force_ai_failure:  # the test hook fails before any AI call: nothing to log
+            await ai_log("narrative", False, int((time.monotonic() - t) * 1000), user["name"], fid, str(ex)[:120])
         return {"text": None, "source": "engine", "message": UNAVAILABLE, "summary": engine_summary(e)}

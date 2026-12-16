@@ -105,7 +105,11 @@ def test_rights_bulk_confirm_audit_restore(owner, consultant):
 
 def test_find_flat_not_found_prices(owner, gm_shown):
     assert "green-meadows" in [s["slug"] for s in PUB.get("/public/societies").json()["societies"]]
-    assert PUB.get("/public/societies/aranya-heights").status_code == 404
+    shown = owner.get("/masters/projects").json()["projects"]
+    ar = next(p for p in shown if p["name"] == "Aranya Heights")
+    # stale after X1011: Aranya Heights is now on the website unless the owner hides it, so the public page follows that switch
+    want = 200 if ar.get("show_on_website", True) else 404
+    assert PUB.get("/public/societies/aranya-heights").status_code == want, ar.get("show_on_website")
     d = PUB.get("/public/flats/green-meadows/c/1102").json()
     assert d["flat_type"] == "3 BHK Type C" and d["carpet_sqft"] and all(r["size"] for r in d["rooms"])
     assert [l["label"] for l in d["levels"]] == ["Minimal", "Modern", "Luxe"] and all(l["looks"] for l in d["levels"])
@@ -174,7 +178,9 @@ def test_seo_content_counts_health(owner, consultant):
     og = PUB.get("/public/og", params={"path": "/"}).text
     assert 'property="og:title"' in og and 'og:image' in og
     assert PUB.get("/public/health").status_code == 200
-    assert PUB.get("/public/site").json()["brand"]["whatsapp"] is None
+    br = PUB.get("/public/site").json()["brand"]
+    digits = "".join(ch for ch in (br.get("phone") or "") if ch.isdigit())  # stale: the studio phone was set after P10 — WhatsApp follows it
+    assert br["whatsapp"] == (f"https://wa.me/{digits if len(digits) > 10 else '91' + digits}" if len(digits) >= 10 else None), br
     c = owner.get("/site/content").json()
     body = {k: c[k] for k in ("headline", "subheadline", "process", "branches", "testimonials", "privacy", "terms")}
     new = f"tscheck headline {uuid.uuid4().hex[:5]}"

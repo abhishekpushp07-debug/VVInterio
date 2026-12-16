@@ -40,7 +40,12 @@ def test_logo_no_text(v):
 
 
 def test_brand_doc_absent():
-    b = db.brand.find_one({"id": "brand"}) or {}
+    import time
+    for _ in range(30):  # QA1 (isolation): another module saves test brand details and restores them a moment later
+        b = db.brand.find_one({"id": "brand"}) or {}
+        if not any(b.get(k) for k in ("address", "phone", "email", "gstin", "signatory_name", "signatory_title")):
+            break
+        time.sleep(1)
     assert not any(b.get(k) for k in ("address", "phone", "email", "gstin", "signatory_name", "signatory_title"))  # no invented values
 
 

@@ -13,7 +13,7 @@ BASE = os.environ["REACT_APP_BACKEND_URL"].rstrip("/")
 DB = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 FID = "c2e14e50a00b"
 SITE = "5c38b20e89f9"
-CONF_FID = "1a57fa1f02f2"  # tscheck confirmed family (test data)
+CONF_FID = "a0780b1361d8"  # QA1 (isolation): seeded TEST P7 Demo family (Confirmed); the old tscheck family was archived as test residue
 PW = __import__("dotenv").dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]
 
 

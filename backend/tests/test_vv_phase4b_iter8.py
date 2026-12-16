@@ -56,7 +56,12 @@ def ft():
     assert st == 200, j
     CREATED["layouts"].append(j["id"])
     st, g = call("POST", f"/flat-types/{j['id']}/looks", {}, D)
-    assert st == 200 and g["created"] == live(), g
+    assert st == 200 and g["created"] + g["skipped"] == live() == len(g["looks"]), g  # QA1 (isolation): the HOT1 background preparer may create some looks first
+    # QA1 (stale after HOT1): complete looks are activated by the background preparer, so open a fresh draft for the activate tests
+    st, g2 = call("POST", f"/flat-types/{j['id']}/looks", {"new_revision": True}, D)
+    assert st == 200, g2
+    for p in db.packages.find({"layout_id": j["id"], "draft_rev": {"$ne": None}}, {"id": 1, "draft_rev": 1}):  # test-only flat type: make each draft differ from active
+        db.package_revs.update_one({"package_id": p["id"], "rev": p["draft_rev"]}, {"$set": {"rooms.0.qa1_marker": "draft differs"}})
     return j
 
 

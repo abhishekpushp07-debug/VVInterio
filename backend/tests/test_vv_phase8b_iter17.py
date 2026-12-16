@@ -135,7 +135,7 @@ def test_styles_and_gallery(tok):
     st = [s for c in call("GET", "/indesign-styles", token=tok["consultant"])[1]["categories"] for s in c["styles"] if s["order"] <= 5]  # ID2: the 15 original styles = designs 01–05
     assert len(st) == 15 and len({s["editorial_board"]["code"] for s in st}) == 15 and all(s["anchor"].startswith("M") for s in st)
     g = call("GET", "/moodboards", token=tok["consultant"])[1]
-    assert len(g["collections"]) == 6 and all(b.get("type") != "editorial" for b in g["boards"])
+    assert len(set(g["collections"]) - {"Board library"}) == 6 and all(b.get("type") != "editorial" for b in g["boards"])
     e = call("GET", "/moodboards?type=editorial", token=tok["consultant"])[1]
     assert e["total"] == 24
     for n in ("Scandinavian", "Japandi", "Wabi-Sabi", "Luxury New Deco", "Industrial", "Modern Monochrome", "Maroon & Gold Heritage"):

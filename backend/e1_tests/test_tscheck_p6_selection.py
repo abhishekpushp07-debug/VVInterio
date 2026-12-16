@@ -37,8 +37,8 @@ def test_indesign_chapter_flat_type_tour_draft(consultant, suffix):
     consultant.patch(f"/families/{fid}/rooms", json={"unit_id": GM_C1102, "room_id": liv["room_id"], "retained": "Sofa"})
     v = consultant.get(f"/families/{fid}/indesign", params={"theme": "minimal"}).json()
     assert [c["label"] for c in v["categories"]] == ["Minimal", "Modern", "Luxe"]
-    assert v["flat_type"]["name"] == "3 BHK Type C" and len(v["styles"]) == 5
-    assert "GST extra" in v["price_label"]
+    assert v["flat_type"]["name"] == "3 BHK Type C" and len(v["styles"]) == 24  # ID2: 24 designs per level
+    assert "price_label" not in v  # PRES4: prices are out of the meeting
     st = v["styles"][0]
     names = [r["name"] for r in st["rooms"]]
     assert "Balcony" not in names
@@ -46,9 +46,10 @@ def test_indesign_chapter_flat_type_tour_draft(consultant, suffix):
     # penthouse: Luxe Champagne Mist being prepared and not choosable
     p = fam(consultant, f"tscheck-p6-ph-{suffix}", unit=GM_PH_A1801)
     pv = consultant.get(f"/families/{p['id']}/indesign", params={"theme": "royal"}).json()
-    cm = next(s for s in pv["styles"] if s["name"] == "Champagne Mist")
-    assert cm["prepared"] is False, cm
-    r = op(consultant, p["id"], op="choose", style_id=cm["style_id"])
+    # stale after HOT1 (JRN-531): a design not prepared for this flat is hidden from the meeting instead of shown greyed out
+    cm_id = next(x["id"] for c_ in consultant.get("/indesign-styles").json()["categories"] for x in c_["styles"] if x["name"] == "Champagne Mist")
+    assert all(s["prepared"] for s in pv["styles"]) and cm_id not in {s["style_id"] for s in pv["styles"]}
+    r = op(consultant, p["id"], op="choose", style_id=cm_id)
     assert r.status_code == 400 and "being prepared" in r.text.lower()
 
 
@@ -57,12 +58,12 @@ def test_reactions_compare_notes_choose_undo_why(consultant, suffix):
     fid = f["id"]
     assert op(consultant, fid, op="react", style_id="minimal-1", value="love").status_code == 200
     assert op(consultant, fid, op="react", style_id="minimal-2", value="no").status_code == 200
-    for s in ("minimal-1", "minimal-2", "minimal-3"):
+    for s in ("minimal-1", "minimal-2", "minimal-3", "minimal-4"):  # ID2: compare up to 4 designs (was 3 styles)
         assert op(consultant, fid, op="compare", style_id=s, value="on").status_code == 200
-    r4 = op(consultant, fid, op="compare", style_id="minimal-4", value="on")
-    assert r4.status_code == 400 and "Compare up to 3 styles" in r4.text
+    r4 = op(consultant, fid, op="compare", style_id="minimal-5", value="on")
+    assert r4.status_code == 400 and "Compare up to 4 designs" in r4.text
     cmp_ = consultant.get(f"/families/{fid}/indesign/compare").json()
-    assert len(cmp_["styles"]) == 3 and cmp_["rooms"]
+    assert len(cmp_["styles"]) == 4 and cmp_["rooms"]
     assert op(consultant, fid, op="note", style_id="minimal-1", note="tscheck-secret-note").status_code == 200
     v = consultant.get(f"/families/{fid}/indesign").json()
     by = {s["style_id"]: s for s in v["styles"]}
@@ -207,8 +208,10 @@ def test_check_fit_flag_exists(consultant, suffix):
     for r in cu["rooms"]:
         for l in r["lines"]:
             a = consultant.get(f"/families/{fid}/customise/alternatives", params={"room_id": r["room_id"], "slot_id": l["slot_id"]}).json()
-            hits += [(r["room_id"], l["slot_id"], i["key"]) for i in a["items"] if i["check_fit"]]
-    assert hits, "No alternative in C-1102 / minimal-1 carries check_fit"
+            assert all(i["fit"] in ("fits", "tbc") for i in a["items"]), a["items"][:2]  # PRES3: too-big options are hidden, the rest carry a fit state
+            hits += [(r["room_id"], l["slot_id"], i["key"]) for i in a["items"] if i["check_fit"] or i["fit"] == "fits"]
+    # stale after PRES3 / HOT1: C-1102's regenerated looks carry no slot width rule, so 'Check fit' cannot appear here; a fitting alternative must
+    assert hits, "No fitting alternative in C-1102 / minimal-1"
     rid, sid, key = hits[0]
     assert op(consultant, fid, op="swap", room_id=rid, slot_id=sid, item_key=key).status_code == 200
 

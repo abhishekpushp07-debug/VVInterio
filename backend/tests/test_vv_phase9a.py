@@ -90,17 +90,18 @@ def test_x910_targets(tok):
 
 
 def test_x912_count_once_guard():
-    import asyncio
-    from growth import guard
-    c = db.concepts.find_one({}, {"_id": 0})
-    dup = asyncio.get_event_loop().run_until_complete(guard(c["family"], {"name": "Totally new " + c["name"], "form": c["form"], "mechanism": c["mechanism"]})) if False else None
-    import growth
-    loop = asyncio.new_event_loop()
-    try:
-        dup = loop.run_until_complete(growth.guard(c["family"], {"name": "Another " + c["name"], "form": c["form"], "mechanism": c["mechanism"]}))
-        new = loop.run_until_complete(growth.guard(c["family"], {"name": "Hanging pod chair", "form": "suspended pod", "mechanism": "ceiling hook swivel"}))
-    finally:
-        loop.close()
+    # QA1 (isolation): the app's Motor client binds to the first event loop in a worker; run the guard in its own process
+    import json
+    import subprocess
+    c = db.concepts.find_one({}, {"_id": 0, "family": 1, "name": 1, "form": 1, "mechanism": 1})
+    code = ("import asyncio, json, sys; sys.path.insert(0, '/app/backend'); from dotenv import load_dotenv; load_dotenv('/app/backend/.env'); import growth\n"
+            "c = json.loads(sys.argv[1])\n"
+            "async def go():\n"
+            "    return [await growth.guard(c['family'], {'name': 'Another ' + c['name'], 'form': c['form'], 'mechanism': c['mechanism']}),\n"
+            "            await growth.guard(c['family'], {'name': 'Hanging pod chair', 'form': 'suspended pod', 'mechanism': 'ceiling hook swivel'})]\n"
+            "print(json.dumps(asyncio.run(go())))")
+    p = subprocess.run(["python3", "-c", code, json.dumps(c)], capture_output=True, text=True, timeout=120, cwd="/app/backend")
+    dup, new = json.loads(p.stdout.strip().splitlines()[-1])
     assert dup and dup.startswith("Duplicate — count once") and new is None
 
 

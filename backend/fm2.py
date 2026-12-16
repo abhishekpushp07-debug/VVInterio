@@ -272,17 +272,22 @@ class TagFix(BaseModel):
     value: str = Field(max_length=60)
 
 
+REVIEWED_TAG = {"FC": "ceiling_type", "BED": "bed_type", "SOF": "sofa_type", "KIT": "kitchen_shape", "WR": "storage_type", "TV": "storage_type", "CR": "storage_type"}
+
+
 @router.post("/cards/{pid}/tag", summary="Fix a wrong tag on a picture card (e.g. ceiling 'coffered ceiling' → 'slat wall'); future matching uses it")
 async def fix_tag(pid: str, b: TagFix, user=Depends(editor)):
     fields = set(TYPE_FIELD.values()) | {"room_class", "size_band", "lighting", "level_clip"}
     if b.field not in fields:
         raise AppError(400, f"Fixable tags: {', '.join(sorted(fields))}")
-    card = await db.fit_cards.find_one({"id": pid}, {"_id": 0, b.field: 1})
+    card = await db.fit_cards.find_one({"id": pid}, {"_id": 0, b.field: 1, "reviewed": 1})
     if card is None:
         raise AppError(404, "No such picture card")
+    rv = card.get("reviewed") or {}
+    extra = {"reviewed.type": b.value} if REVIEWED_TAG.get(rv.get("cat")) == b.field else {}  # QA1: FM4 reviewed cards match on reviewed.type — the fix must reach it
     val = {"v": b.value, "p": 1.0, "fixed_by": user["name"], "fixed_at": now_iso(), "was": card.get(b.field)} if b.field not in ("room_class", "size_band", "lighting") else b.value
     stamp = now_iso().replace("+00:00", "Z")  # a new carded_at re-runs the group fills with the fixed tag
-    await db.fit_cards.update_one({"id": pid}, {"$set": {b.field: val, "carded_at": stamp}, "$push": {"tag_fixes": {"field": b.field, "value": b.value, "by": user["name"], "at": now_iso()}}})
+    await db.fit_cards.update_one({"id": pid}, {"$set": {b.field: val, "carded_at": stamp, **extra}, "$push": {"tag_fixes": {"field": b.field, "value": b.value, "by": user["name"], "at": now_iso()}}})
     return {"ok": True}
 
 

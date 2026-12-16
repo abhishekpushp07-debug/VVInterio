@@ -237,4 +237,5 @@ class TestColours:
 
 
 def test_ai_calls_unchanged():
-    assert DB.ai_calls.count_documents({"kind": {"$ne": "narrative"}}) == 979  # PRES4: only the user-triggered price explanation on Pricing may add calls
+    import re  # QA1 (stale after FM2b): the owner-approved FM2b generation (fm2b_*) has its own ledger
+    assert DB.ai_calls.count_documents({"kind": {"$nin": ["narrative"], "$not": re.compile("^fm2b_")}}) == 979  # PRES4: only the user-triggered price explanation on Pricing may add calls

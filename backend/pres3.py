@@ -157,12 +157,12 @@ async def mark_fit(c, rev, room_id, lines):
                 l["fit_warning"] = f"Too big for this room: {note}"
 
 
-def option(i, t, spec, state, note, theme, favs):
+def option(i, t, spec, state, note, theme, favs, slot=None):
     lv = [x for x in i.get("approved_themes") or [] if x in LEVELS]
     return {"key": i["key"], "title": i["title"], "hero_asset": i.get("hero_asset"), "family_name": i.get("family_name"), "finish": i.get("finish"), "colours": t["colours"],
             "materials": t["materials"], "levels": lv, "level_label": " · ".join(LEVELS[x] for x in lv) or ("Reference design" if i.get("reference") else "Level not reviewed"),
             "source": SOURCE.get(i.get("source"), "Interior Library"), "fit": state, "size_note": note or (f"{round(width_mm(i, spec) / 304.8, 1)} ft wide" if width_mm(i, spec) else None),
-            "check_fit": "width" in compatible({}, spec), "favourite": i["key"] in favs, "match": theme in lv}
+            "check_fit": "width" in compatible(slot or {}, spec), "favourite": i["key"] in favs, "match": theme in lv}
 
 
 async def options(c, rev, room_id, slot_id, q="", level="", colour="", material=""):
@@ -179,7 +179,7 @@ async def options(c, rev, room_id, slot_id, q="", level="", colour="", material=
             hidden.append({"title": i["title"], "reason": note})
             continue
         t = SEL.tag_item(i, sp.get(i["key"]))
-        o = option(i, t, sp.get(i["key"]), state, note, rev["theme"], favs)
+        o = option(i, t, sp.get(i["key"]), state, note, rev["theme"], favs, s)
         if q and q.lower() not in f"{i['title']} {i.get('finish') or ''} {i.get('family_name') or ''}".lower():
             continue
         if (level == "unreviewed" and o["levels"]) or (level and level != "unreviewed" and level not in o["levels"]):

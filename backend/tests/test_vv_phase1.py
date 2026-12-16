@@ -41,8 +41,9 @@ def consultant():
 
 # --- Platform / auth ---
 def test_health_and_openapi():
-    assert requests.get(f"{API}/health", headers=UA, timeout=30).json() == {"ok": True}
-    r = requests.get(f"{API}/openapi.json", headers=UA, timeout=30)
+    # QA1 (c): under the full parallel run a heavy neighbour test can hold the single backend worker past 30 s
+    assert requests.get(f"{API}/health", headers=UA, timeout=90).json() == {"ok": True}
+    r = requests.get(f"{API}/openapi.json", headers=UA, timeout=90)
     assert r.status_code == 200 and "paths" in r.json()
 
 
@@ -61,7 +62,7 @@ def test_login_owner_and_wrong_password():
 
 
 def test_unauth_sweep_all_openapi_routes(owner):
-    spec = requests.get(f"{API}/openapi.json", headers=UA, timeout=30).json()
+    spec = requests.get(f"{API}/openapi.json", headers=UA, timeout=90).json()  # QA1 (c): slow under the full parallel run
     failures = []
     for path, ops in spec["paths"].items():
         if path in ("/api/auth/login", "/api/health") or path.startswith("/api/public/"):
@@ -70,7 +71,7 @@ def test_unauth_sweep_all_openapi_routes(owner):
         p = p.replace("{person_id}", "x").replace("{job_id}", "x").replace("{pocket_id}", "P01.01")
         p = p.replace("{kind}", "ceiling").replace("{code}", "R001").replace("{idea_id}", "x")
         for m in ops:
-            r = requests.request(m.upper(), BASE_URL + p, json={}, headers=UA, timeout=30)
+            r = requests.request(m.upper(), BASE_URL + p, json={}, headers=UA, timeout=90)  # QA1: the parallel run can slow one reply past 30 s
             ok = r.status_code == 401 and r.json().get("error", {}).get("reference")
             if not ok:
                 failures.append((m, path, r.status_code))

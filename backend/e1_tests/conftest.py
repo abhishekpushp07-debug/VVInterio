@@ -79,7 +79,17 @@ def _private_again_after_tests():
     load_dotenv("/app/backend/.env")
     if UPLOADED:
         MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]].assets.update_many({"id": {"$in": UPLOADED}}, {"$set": {"audience": "Private"}})
+
+
+def pytest_sessionfinish(session):
+    """Archive tscheck residue once, after ALL workers finish (QA1: a worker's teardown used to archive the other worker's live test data)."""
+    if hasattr(session.config, "workerinput"):
+        return
+    import os
     import sys
+    from pymongo import MongoClient
+    from dotenv import load_dotenv
+    load_dotenv("/app/backend/.env")
     sys.path.insert(0, "/app/backend")
     import archive_residue
     archive_residue.run(MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]])

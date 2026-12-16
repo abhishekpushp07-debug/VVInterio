@@ -34,3 +34,5 @@ def test_reuse_within_4in(owner, suffix):
     finally:
         undo(owner, oid)
     assert layout_opt(owner, near, oid)["picture"] is None
+    for lid in (near, far):  # QA1 (isolation): tests/test_fm2_retest checks no tscheck-fm2 layout is left behind
+        owner.post(f"/trash/delete/flat_type/{lid}")

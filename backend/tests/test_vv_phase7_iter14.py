@@ -158,7 +158,7 @@ def test_confirm_pdf_share_security(tok, fam):
     txt = "".join(p.get_text() for p in pymupdf.open("pdf", raw(f"/families/{fid}/selections/{c1['ref']}/pdf", t)[1])).lower()
     for bad in ("budget", "supplier", "confidence", "staff note"):
         assert bad not in txt, bad
-    assert "gst extra" in txt
+    assert "gst extra" not in txt  # QA1 (stale after PRES4): price-free Selection PDF
     s, sh = call("POST", f"/families/{fid}/selections/{c1['ref']}/share", {}, t)
     assert s == 200 and "/api/public/selection/" in sh["url"]
     tk = sh["url"].rsplit("/", 1)[1]

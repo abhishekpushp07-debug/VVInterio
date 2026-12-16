@@ -81,7 +81,9 @@ def test_x1005_mp4_rendered_once_cached_and_x1006_outdated_on_new_revision(tok):
     m = call("GET", f"/looks/{p['id']}/film", token=tok["consultant"])[1]
     assert m["rev"] == d["rev"] and m["mp4"]["status"] == "not rendered"
     assert db.look_films.find_one({"id": j["id"]})["status"] == "outdated"
-    assert call("GET", f"/looks/{p['id']}/film/mp4", token=tok["consultant"])[0] == 409
+    # QA1 (stale after the film-continuity change): while the new revision renders, the previous film is served, marked not current
+    r2 = requests.get(f"{base}/api/looks/{p['id']}/film/mp4", headers=h, timeout=60)
+    assert r2.status_code == 409 or (r2.status_code == 200 and r2.headers.get("X-Film-Current") == "0")
     j3 = _ready(p["id"], tok["consultant"])
     assert j3["status"] == "ready" and j3["sha256"] != j["sha256"] and j3["rev"] == d["rev"]
 

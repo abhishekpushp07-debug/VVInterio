@@ -66,8 +66,11 @@ def owner():
 
 class TestApi:
     def test_family_payments_and_collections_agree(self, owner):
-        mob = str(random.choice([6, 7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
-        fid = owner.post(f"{API}/families", json={"name": f"{NS} untagged", "mobile": mob, "consent": True}).json()
+        for _ in range(5):  # QA1 (isolation): a random mobile can collide with an existing test family (409) — draw again
+            mob = str(random.choice([6, 7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+            fid = owner.post(f"{API}/families", json={"name": f"{NS} untagged", "mobile": mob, "consent": True}).json()
+            if "error" not in fid:
+                break
         fid = fid.get("id") or fid["family"]["id"]
         y = (today_ist() - timedelta(days=1)).isoformat()
         r = owner.put(f"{API}/cus2/families/{fid}/deal", json={"value": 118000, "milestones": [{"name": "Booking", "amount": 118000, "due": y}]})

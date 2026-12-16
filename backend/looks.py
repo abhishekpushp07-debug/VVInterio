@@ -459,7 +459,13 @@ class GenIn(BaseModel):
 async def create_looks(fid: str, b: GenIn = GenIn(), user=Depends(editor)):
     t0 = time.perf_counter()
     lay, lr = await flat_type_of(fid)
-    out = [await generate_look(lay, lr, s, user["name"], new_revision=b.new_revision) for s in await styles_of(live=True)]
+
+    async def one(s):
+        try:
+            return await generate_look(lay, lr, s, user["name"], new_revision=b.new_revision)
+        except (DuplicateKeyError, AppError):  # HOT1 background preparer created this look first → report it as skipped
+            return await generate_look(lay, lr, s, user["name"])
+    out = [await one(s) for s in await styles_of(live=True)]
     return {"flat_type": lay.get("code", lay["key"]), "looks": out, "created": sum(x["result"] == "created" for x in out),
             "skipped": sum(x["result"] == "skipped" for x in out), "seconds": round(time.perf_counter() - t0, 2)}
 
@@ -520,6 +526,8 @@ async def style_looks(st):
         if not rooms:
             continue
         lay = await db.layouts.find_one({"id": p["layout_id"]}, {"_id": 0, "key": 1, "code": 1, "site_id": 1})
+        if not lay:  # QA1: the flat type was deleted (trash) — its old looks are not "using" this recipe any more
+            continue
         s = await db.sites.find_one({"id": lay.get("site_id")}, {"_id": 0, "name": 1})
         out.append({"package_id": p["id"], "flat_type": lay.get("code", lay["key"]), "layout_key": lay["key"], "society": (s or {}).get("name"), "rev": r["rev"], "status": r["status"],
                     "rooms": [x["room_id"] for x in rooms], "update_available": any(differs(x, st) for x in rooms),

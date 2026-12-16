@@ -175,6 +175,8 @@ class TestRetest:
         assert claimed == [], claimed
 
     def test_99_cleanup(self, owner):
+        # QA1 (isolation): archive the library films this run pasted, so e1 p5_films can add the same YouTube links again
+        DB.films.update_many({"video_id": {"$in": ["kJQP7kiw5Fk", "dQw4w9WgXcQ", "9bZkp7q19f0"]}, "created_at": {"$gte": CUTOFF}, "archived": {"$ne": True}}, {"$set": {"archived": True}})
         for tid in S.get("tours", []):  # archive the tscheck walkthroughs this run created
             owner.patch(f"{API}/fm1/tours/{tid}", json={"archived": True})
         for fid in (S.get("f403"), S.get("f303")):

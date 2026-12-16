@@ -72,7 +72,11 @@ def test_lost_reason_required(owner):
 
 
 def test_privacy_other_consultant_and_masking(owner, desk):
-    other = next(c["id"] for c in owner.get("/leads").json()["consultants"] if c["name"].startswith("tscheck-lock"))
+    import uuid
+    nm_ = f"tscheck-p102-other-{uuid.uuid4().hex[:6]}"  # own consultant (tscheck users are hidden from the picker since the leads clean-up, so take the id from /people)
+    pr = owner.post("/people", json={"name": nm_, "email": f"{nm_}@vvinterio.test", "role": "Consultant", "branch": "Main showroom"})
+    assert pr.status_code == 200, pr.text
+    other = pr.json()["person"]["id"]
     lid, nm, ph = new_web("priv")
     assert owner.patch(f"/leads/{lid}", json={"assigned_to": other}).status_code == 200
     con = client_for("consultant@vvinterio.test")

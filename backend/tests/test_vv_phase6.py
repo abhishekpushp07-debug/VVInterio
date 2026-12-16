@@ -148,7 +148,7 @@ def test_tv_privacy_and_follow(tok, fam):
     blob = str(st)
     assert st["indesign"]["theme"] == "modern" and "secretstaffnote" not in blob and "'price'" not in blob and "reaction" not in blob and "why" not in blob
     call("PATCH", f"/present/{p['id']}", {"show_prices": True}, tok["consultant"])
-    assert "'price'" in str(call("GET", f"/public/tv/state?token={t}")[1])
+    assert "'price'" not in str(call("GET", f"/public/tv/state?token={t}")[1])  # QA1 (stale after PRES4): prices never reach the TV, even when asked
     call("PATCH", f"/present/{p['id']}", {"chapter": "customise", "focus": {"room_id": fam["living"]}}, tok["consultant"])
     st = call("GET", f"/public/tv/state?token={t}")[1]
     assert st["customise"]["focus_room"] == fam["living"] and "note" not in str(st["customise"]) and "favourites" not in str(st["customise"])

@@ -18,7 +18,15 @@ def tok():
 # Films: every active look (full scan) — 20–45 s, ordering, no prices
 def test_all_active_looks_film_in_range(tok):
     bad = []
-    pkgs = list(db.packages.find({"active_rev": {"$ne": None}}, {"_id": 0, "id": 1}))
+    # QA1 (stale after ID2 / HOT1): 72 designs × every flat type is now ~15,000 active looks (hours of calls) — check one look per design
+    # (theme × style number) on real flat types, plus every look of one real flat type
+    real = [x["id"] for x in db.layouts.find({"name": {"$not": {"$regex": "tscheck|^TEST", "$options": "i"}}}, {"id": 1})]
+    seen, pkgs = set(), []
+    for p in db.packages.find({"active_rev": {"$ne": None}, "layout_id": {"$in": real}}, {"_id": 0, "id": 1, "theme": 1, "style_no": 1, "layout_id": 1}).sort("id", 1):
+        if (p["theme"], p["style_no"]) not in seen or p["layout_id"] == real[0]:
+            seen.add((p["theme"], p["style_no"]))
+            pkgs.append(p)
+    assert len(seen) >= 72, len(seen)
     for p in pkgs:
         s, m = call("GET", f"/looks/{p['id']}/film", token=tok["consultant"])
         if s != 200 or not (20 <= m["total_s"] <= 45):

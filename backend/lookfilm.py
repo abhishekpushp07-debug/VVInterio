@@ -131,6 +131,10 @@ async def manifest(pid):
     slides.append({"kind": "end", "title": "VV Interio", "sub": f"{st.get('name')} · {level} · {flat_type} · Look rev {p['active_rev']}"})
     for s in slides:
         s["dur"] = DUR[s["kind"]]
+    short = 20 - (sum(s["dur"] for s in slides) - XF * (len(slides) - 1))
+    if short > 0:  # QA1: designs with few pictures (ID2) ran 13–19 s; hold every slide a little longer so a film is never under 20 s
+        for s in slides:
+            s["dur"] = round(s["dur"] + short / len(slides), 2)
     total = round(sum(s["dur"] for s in slides) - XF * (len(slides) - 1), 1)
     sf = p.get("studio_film_id") and await db.films.find_one({"id": p["studio_film_id"], "archived": {"$ne": True}}, {"_id": 0, "id": 1, "video_id": 1, "title": 1})
     return {"package_id": pid, "rev": p["active_rev"], "style_id": p["style_id"], "style": st.get("name"), "level": level, "flat_type": flat_type,

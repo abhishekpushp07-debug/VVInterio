@@ -80,7 +80,9 @@ def hand(fid, unit_id, tok):
 def test_price_matches_hand_calculation(tok, fam):
     s, p = call("GET", f"/families/{fam['id']}/price", token=tok["consultant"])
     assert s == 200 and p["label"] == "GST extra" and p["total"]["low"] % 100000 == 0
-    assert [p["subtotal"]["low"], p["subtotal"]["high"]] == hand(fam["id"], fam["unit_id"], tok["consultant"])
+    # QA1 (stale after PRES3 finishing touches): touch lines are priced by their own tests; the hand formula covers the look's slots + extras
+    tl = [sum(x["amount"][k] for x in p["lines"] if x["kind"] == "touch") for k in ("low", "high")]
+    assert [p["subtotal"]["low"] - tl[0], p["subtotal"]["high"] - tl[1]] == hand(fam["id"], fam["unit_id"], tok["consultant"])
     assert all(x["room"] != "Balcony" for x in p["lines"])
     ret = [x for x in p["lines"] if x["kind"] == "retained"]
     assert ret and all(x["amount"] == {"low": 0, "high": 0} for x in ret)
@@ -125,7 +127,7 @@ def test_band_cached_override_locks(tok):
 def test_moodboards_flow_and_tv_privacy(tok, fam):
     fid = fam["id"]
     g = call("GET", "/moodboards", token=tok["consultant"])[1]
-    assert g["total"] >= 60 and len(g["collections"]) == 6
+    assert g["total"] >= 60 and len(set(g["collections"]) - {"Board library"}) == 6
     assert call("GET", "/moodboards?collection=Water and sky".replace(" ", "%20"), token=tok["consultant"])[1]["total"] == 10
     d = call("GET", f"/moodboards/{g['boards'][0]['code']}", token=tok["consultant"])[1]
     assert len(d["roles"]) == 5 and all(r["name"] and r["hex"] for r in d["roles"]) and d["swatches"] and d["material_direction"]
@@ -196,7 +198,7 @@ def test_review_confirm_pdf_versions_share(tok, fam):
     assert s == 200 and hs == {c1["pdf_hash"]}
     doc = pymupdf.open("pdf", data)
     text = "".join(p.get_text() for p in doc)
-    assert doc[0].rect.width == pytest.approx(595.28, abs=1) and "GST extra" in text and c1["ref"] in text
+    assert doc[0].rect.width == pytest.approx(595.28, abs=1) and "GST extra" not in text and c1["ref"] in text  # QA1 (stale after PRES4): price-free Selection PDF
     assert sum(1 for ch in text if "\u0900" <= ch <= "\u097f") >= 10 and any("Devanagari" in f[3] for p in doc for f in p.get_fonts())
     for bad in ("SECRETBUDGET", "SECRETSTAFFNOTE", "supplier", "confidence", "budget", "rev_id", "package_id"):
         assert bad.lower() not in text.lower(), bad

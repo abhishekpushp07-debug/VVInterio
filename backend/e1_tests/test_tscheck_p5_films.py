@@ -3,6 +3,10 @@ LINKS = ["https://www.youtube.com/watch?v=dQw4w9WgXcQ", "https://youtu.be/jNQXAC
 
 def test_films_links_play_roles(owner, consultant):
     made = []
+    vids = {"dQw4w9WgXcQ", "jNQXAC9IVRw", "9bZkp7q19f0"}
+    for f in owner.get("/films").json()["films"]:  # QA1 (isolation): another suite's leftover copy of these test links blocks the add (409)
+        if f.get("video_id") in vids and not f.get("archived"):
+            owner.patch(f"/films/{f['id']}", json={"archived": True})
     try:
         for u in LINKS:
             r = owner.post("/films", json={"url": u, "tags": {"category": "tscheck-p5"}})
