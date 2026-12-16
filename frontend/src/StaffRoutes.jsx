@@ -43,6 +43,7 @@ import Eng0Proof from "./pages/Eng0Proof";
 import FitOptions from "./pages/FitOptions";
 import RenderSession from "./pages/fm2b/RenderSession";
 import FlatForm from "./pages/sim/FlatForm";
+import AssetLibrary from "./pages/asset1/AssetLibrary";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
 import FlatPlans from "./pages/cus/FlatPlans";
 import MoneySettings from "./pages/cus/MoneySettings";
@@ -190,6 +191,7 @@ export default function StaffRoutes() {
         <Route path="studio/demo" element={<DemoData />} />
         <Route path="studio/pictures" element={<Curation />} />
         <Route path="studio/pictures/coverage" element={<Coverage />} />
+        <Route path="studio/assets" element={<AssetLibrary />} />
         <Route path="studio/pictures/vault" element={<Vault />} />
         <Route path="studio/posters" element={<PosterStudio />} />
         <Route path="studio/board-library" element={<BoardLibrary />} />

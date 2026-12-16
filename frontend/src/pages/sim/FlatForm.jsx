@@ -7,12 +7,15 @@ import { LgBubbles, StatusPill } from "../../components/kit";
 import { PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { Uploads, archive } from "../../components/sim/Uploads";
 import { PresentButton } from "../../components/sim/PresentButton";
+import { Suggested } from "../../components/asset1/Suggested";
+import { useAuth } from "../../lib/auth";
 import { PlanSelect, RoomsEditor, roomsBody, withKeys } from "../../components/sim/RoomsEditor";
 
 const floorOf = (c) => { const s = (c || "").toUpperCase(); if (/^(G|UG|LG)/.test(s)) return 0; const d = s.replace(/\D/g, ""); return d.length >= 3 ? parseInt(d.slice(0, -2), 10) : 0; };
 
 export default function FlatForm() {
   const { tid, fid } = useParams();
+  const { user } = useAuth();
   const nav = useNavigate();
   const [d, setD] = useState(fid ? null : { rooms: [], inherited: [], own: [] });
   const [code, setCode] = useState("");
@@ -77,6 +80,7 @@ export default function FlatForm() {
       <div className="flex flex-wrap gap-2"><PrimaryButton onClick={() => save("only")} data-testid="sim-shared-only">Only {d.code}</PrimaryButton><QuietButton onClick={() => save("all")} data-testid="sim-shared-all">All {ask.count} flats</QuietButton>
         <QuietButton onClick={() => setAsk(null)} data-testid="sim-shared-cancel">Cancel</QuietButton></div></div>}
     {fid && <>
+      <Suggested fid={fid} owner={user?.role === "Owner"} />
       <Uploads kind="flat" id={fid} flatId={fid} items={d.own} inherited={d.inherited} onChange={refresh} note="Tower and society uploads show here automatically; hide any of them for this flat only." testid="sim-flat-uploads" />
       <div className="glass flex flex-wrap items-center gap-2 rounded-[24px] p-5" data-testid="sim-copy">
         <span className="text-sm font-semibold text-ink/70">Copy to flats</span>
