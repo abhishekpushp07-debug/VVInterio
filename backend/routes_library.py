@@ -5,7 +5,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
-from core import AppError, current_user, db, fold, ist_label, now_iso
+from core import MB_VISIBLE, AppError, current_user, db, fold, ist_label, now_iso
 
 router = APIRouter(prefix="/api", tags=["library"], dependencies=[Depends(current_user)])
 INTERNAL_READERS = ("Owner", "Designer", "Estimator")
@@ -89,7 +89,7 @@ async def proposed():
 
 @router.get("/library/boards", summary="Mood boards; optional collection filter")
 async def boards(collection: Optional[str] = None):
-    q = {"collection": collection} if collection else {}
+    q = {**MB_VISIBLE, **({"collection": collection} if collection else {})}
     rows = [b async for b in db.boards.find(q, {"_id": 0}).sort("code", 1)]
     cols = await db.boards.distinct("collection")
     return {"boards": rows, "collections": cols, "total": len(rows)}

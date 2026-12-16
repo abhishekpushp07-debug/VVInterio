@@ -4,7 +4,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
-from core import AppError, db, now_iso, current_user
+from core import MB_VISIBLE, AppError, db, now_iso, current_user
 from families import front, ist
 from routes_studio import roles_only
 from selection import EXTRA_OPS, ITEM_FIELDS, context, tag_item, uid
@@ -98,7 +98,7 @@ async def get_board(code, any_state=True):
 async def gallery(level: Optional[str] = None, collection: Optional[str] = None, type: Optional[str] = None, user=staff):
     await ensure_boards()
     kind = {"type": "editorial"} if type == "editorial" else {"type": {"$ne": "editorial"}}
-    q = {"hidden": {"$ne": True}, **kind}
+    q = {"hidden": {"$ne": True}, **kind, **MB_VISIBLE}
     if level:
         q["approved_levels"] = level
     if collection:

@@ -132,3 +132,6 @@ def owner_only(message: str):
             raise AppError(403, message)
         return user
     return dep
+
+
+MB_VISIBLE = {"$or": [{"mb23": {"$ne": True}}, {"mb23_status": "approved"}]}  # MB23R: library boards reach meetings / Inspiration / galleries only once approved

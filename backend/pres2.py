@@ -7,7 +7,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends
 
 import selection as SEL
-from core import AppError, db, now_iso
+from core import MB_VISIBLE, AppError, db, now_iso
 from families import front
 from moods import ROOMS_FOR, board_out
 
@@ -41,7 +41,7 @@ async def posters_all():
         return _cache["p"][1]
     renders = [r async for r in db.poster_renders.aggregate([{"$match": {"asset_id": {"$ne": None}, "outdated": {"$ne": True}}}, {"$sort": {"version": -1}},
                                                              {"$group": {"_id": "$board_code", "r": {"$first": "$$ROOT"}}}, {"$replaceRoot": {"newRoot": "$r"}}])]
-    boards = {b["code"]: b async for b in db.boards.find({"code": {"$in": [r["board_code"] for r in renders]}, "mb23_status": {"$ne": "draft"}}, {"_id": 0})}  # MB23 drafts never reach a meeting
+    boards = {b["code"]: b async for b in db.boards.find({"code": {"$in": [r["board_code"] for r in renders]}, **MB_VISIBLE}, {"_id": 0})}  # MB23R: only approved library boards reach a meeting
     styles, by_name = {}, {}
     async for s in db.indesign_styles.find({}, {"_id": 0, "id": 1, "anchor": 1, "theme": 1, "name": 1}):
         d = {"style_id": s["id"], "theme": s["theme"], "name": s["name"]}
@@ -51,7 +51,7 @@ async def posters_all():
     out = []
     for r in sorted(renders, key=lambda r: r["board_code"]):
         b = boards.get(r["board_code"])
-        if not b:  # 'hidden' only hides a board from the old gallery; a finished poster still shows (REQ-818)
+        if not b or (b.get("mb23") and r["id"] != b.get("mb23_credit_render")):  # 'hidden' only hides a board from the old gallery (REQ-818); a library board shows only the poster that was reviewed and credited (MB23R)
             continue
         bo = board_out({**b, "collection": b.get("collection") or ""})
         lv = [b["level"]] if b.get("type") == "editorial" and b.get("level") in LEVELS else [x for x in (b.get("approved_levels") or []) if x in LEVELS] or list(LEVELS)
@@ -59,7 +59,7 @@ async def posters_all():
         rooms = list(dict.fromkeys(x for x in (room_of(y) or area_room(y) for y in raw) if x)) or ["Living", "Bedroom", "Dining", "Kitchen"]  # a whole-home design poster suits every main room
         out.append({"code": b["code"], "id": r["id"], "name": b["name"], "title": r.get("title") or b["name"], "asset_id": r["asset_id"], "levels": lv, "rooms": rooms,
                     "colours": [{"name": (own or {}).get("name") or c["name"], "hex": c["hex"], "role": c.get("role")} for c, own in zip(bo["roles"], (b.get("roles") or []) + [None] * 9)],
-                    "collection": b.get("collection"), "home": not raw,
+                    "collection": b.get("collection"), "home": not raw, "credits": b.get("mb23_credits") or None,
                     "designs": styles.get(b["code"]) or [d for lv_ in lv for d in by_name.get((b["name"].lower(), lv_), [])]})
     _cache["p"] = (time.time(), out)
     return out
