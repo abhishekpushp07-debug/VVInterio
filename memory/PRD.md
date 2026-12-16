@@ -794,3 +794,21 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 
 ## CUS5 (16 Dec 2026)
 - Reminder history (wa_reminders; "Reminded N days ago", <24h confirm), studio phone + sign-off settings, payment thank-you prompt (EN+HI + private link), GST picker offers last 12 months. tests/test_cus5.py; CUS1-5 suites 111 passed (parallel).
+
+## 2026-12-16 — EXP3 · FM4-B close · QA1 · ASSET1 · EXP4 (preview)
+- **EXP3 (Marine 003):** added the 001D guard, touch targets, optional landscape and pins (0 overlaps). Root retest 6/6. Reply: `memory/product/exp3/reply_003.md`.
+- **FM4-B:** 233 reviewed free pictures, pack v5 (add-only, proofs in `test_reports/fm4b/`). Root test 9/9.
+- **QA1:**
+  - Zero-spend test layer in `backend/conftest.py`: no keys, AI hosts and paths blocked, fake LlmChat, a caught attempt still fails its test.
+  - App fixes: archived enquiries crashed the inbox and could absorb new enquiries; orphan looks crashed looks_using; HOT1 create-looks race; fit size checks now use the group's smallest room (m8); PRES3 Check fit; FM2 tag fix now reaches reviewed cards; film minimum 20 s; storage read retry.
+  - Many stale and isolation test fixes. Report: `memory/product/qa1/report.md`.
+- **ASSET1:**
+  - Studio → Assets library (read-only over pictures, films, tours, posters, plans and approved cards).
+  - Draft import of asset cards (schema `asset1/asset_card.schema.json`, idempotent, never deletes); the Marine v2 manifest gave 41 drafts.
+  - Owner approve/reject.
+  - Suggested assets on the SIM1 flat page (fit engine tiers), assign via FM2 choose + undo.
+  - Exports in `memory/product/asset1/`.
+- **EXP4:** 004 camera + readability, 005 short.css, empty-src fix, 007 guide checkpoint adapted (006 dependency noted). Reply: `memory/product/exp4/reply_005.md`.
+- **Backlog:** a Comfortable / Tight band in the engine; drawer and hinged-swing rules; FM1 film/walkthrough assign from Suggested; Pooja photos from VV's own projects; health/openapi stall under the full parallel suite (investigate long sync work on the event loop).
+- **A1.12 (16 Dec):** picture-card completeness — local-model fills (quality on all 2,479; materials, colours, level / style / angle / India fit), blanks flagged "needs review" (155 cards), 0 placements changed; library shows complete / needs-review. `memory/product/asset1/a112_report.md`.
+- **QA1 closed by builder (16 Dec):** e1_tests green runs 17+18, tests/ green 18+19, ai_calls 1488 / ₹1446.05 unchanged. Register: `memory/product/plan_master.md`.
