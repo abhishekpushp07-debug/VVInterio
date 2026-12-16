@@ -34,6 +34,8 @@ def run(db=None, before=None):
             db.projects.update_one({"id": p["id"]}, {"$push": {"timeline_archived": {"$each": moved}}, "$pull": {"timeline": {"$or": [{"id": e["id"]} if e.get("id") else {"text": e["text"], "at": e.get("at")} for e in moved]}}})
             notes += len(moved)
     out["notes"] = notes
+    fams = [x["id"] for x in db.projects.find({"kind": "family", "name": RX, "archived": True}, {"id": 1})]  # COST1: tscheck families' quotations
+    out["quotations"] = db.quotations.update_many({"$and": [{"family_id": {"$in": fams}, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
     return out
 
 

@@ -169,3 +169,30 @@ def test_use_as_deal_with_receipts_needs_confirm(owner):
     assert owner.post(f"/quotations/{q2['id']}/use-as-deal", json={"confirm": True}).status_code == 200
     assert DB.deals.find_one({"family_id": fid})["total"] == q2["total"]
     assert list(DB.payments.find({"family_id": fid}, {"_id": 0})) == rec  # receipts never change
+
+
+def test_privacy_roles_and_surfaces(owner):
+    import glob
+    import json as J
+    fid = new_family(owner, "priv", measure=False)
+    q = make(owner, fid)
+    for who in ("designer@vvinterio.test", "frontdesk@vvinterio.test"):
+        c = client_for(who)
+        assert c.get(f"/families/{fid}/quotations").status_code == 403
+        assert c.post(f"/families/{fid}/quotations", json={}).status_code == 403
+        assert c.get(f"/quotations/{q['id']}").status_code == 403 and c.get(f"/quotations/{q['id']}/pdf").status_code == 403
+        assert c.patch(f"/quotations/{q['id']}", json={"discount": 1}).status_code == 403
+    for path in (f"/families/{fid}/quotations", f"/quotations/{q['id']}", f"/quotations/{q['id']}/pdf"):
+        assert httpx.get(f"{BASE}{path}", timeout=30).status_code == 401
+    assert client_for("estimator@vvinterio.test").get(f"/quotations/{q['id']}").status_code == 200
+    assert client_for("consultant@vvinterio.test").get(f"/families/{fid}/quotations").status_code == 200
+    # meeting / TV / share / selection surfaces never carry it
+    s = owner.post(f"/families/{fid}/shares", json={}).json()
+    pub = httpx.get(f"{BASE}/public/share/{s['token']}", timeout=60).text
+    surfaces = [pub] + [owner.get(p).text for p in (f"/families/{fid}/customise", f"/families/{fid}/posters", f"/families/{fid}/indesign")]
+    for t in surfaces:
+        assert q["number"] not in t and "uotation" not in t
+    DB.share_links.update_one({"id": s["id"]}, {"$set": {"archived": True, "revoked_at": "tscheck"}})
+    readers = [f for f in glob.glob("/app/backend/*.py") if "db.quotations" in open(f).read()]
+    assert sorted(os.path.basename(f) for f in readers) == ["archive_residue.py", "quotes.py"]  # no Present / TV / share / selection-PDF code reads quotations
+    assert "quotation" not in J.dumps(owner.get(f"/families/{fid}").json()["timeline"][:0])
