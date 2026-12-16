@@ -217,6 +217,16 @@ async def review(aid: str, b: Review, user=Depends(owner_only("Only the Owner ap
     return {"id": aid, "status": st}
 
 
+async def shared_reach(gid):
+    """A1.13: flats a choice reaches — this room-size group plus every same-kind group within ±4″ (FM2 sharing, fm2.share_choice)."""
+    g0 = await db.fit_rooms.find_one({"id": gid}, {"_id": 0, "kind": 1, "a_in": 1, "b_in": 1}) or {}
+    ids = [gid] + ([g["id"] async for g in db.fit_rooms.find({"id": {"$ne": gid}, "kind": g0["kind"], "cells": {"$ne": None},
+                                                                "a_in": {"$gte": g0["a_in"] - FIT.LIKE, "$lte": g0["a_in"] + FIT.LIKE},
+                                                                "b_in": {"$gte": g0["b_in"] - FIT.LIKE, "$lte": g0["b_in"] + FIT.LIKE}}, {"_id": 0, "id": 1})] if g0 else [])
+    lids = await db.layouts.distinct("id", {"id": {"$in": await db.fit_layouts.distinct("layout_id", {"rooms.group_id": {"$in": ids}})}, "archived": {"$ne": True}})
+    return await db.units.count_documents({"layout_id": {"$in": lids}, "archived": {"$ne": True}})
+
+
 @router.get("/suggest/{flat_id}", summary="Approved assets for each room of a flat, ranked by the fit engine (exact → ±4″ → ±12% → sketch), with size and spacing lines")
 async def suggest(flat_id: str, user=Depends(editor)):
     u = await db.units.find_one({"id": flat_id}, {"_id": 0, "layout_id": 1, "name": 1})
@@ -227,10 +237,11 @@ async def suggest(flat_id: str, user=Depends(editor)):
     view = await FIT.fit_rooms_view(await FIT.fit_of(u["layout_id"]), layout_id=u["layout_id"], meeting=True)
     rooms = []
     for r in view:
+        reach = await shared_reach(r["group_id"])
         cats = []
         for c in r["categories"]:
             opts = [{"option_id": o["id"], "level": o["level"], "type": o.get("type"), "tier": o.get("tier") or o.get("label") or ("Exact fit" if o.get("picture") else "To-scale sketch"),
                      "picture": o.get("picture"), "size_line": (o.get("spec") or "").split(" · ")[0], "spacing_line": o.get("caption") or "", "sketch": o.get("sketch")} for o in c["options"]]
             cats.append({"category": c["label"], "options": opts})
-        rooms.append({"room_id": r["room_id"], "name": r["name"], "size": r["size"], "categories": cats})
+        rooms.append({"room_id": r["room_id"], "name": r["name"], "size": r["size"], "categories": cats, "shared_flats": reach})
     return {"flat": u.get("name"), "layout_id": u["layout_id"], "rooms": rooms}

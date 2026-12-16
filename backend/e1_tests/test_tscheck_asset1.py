@@ -128,3 +128,8 @@ def test_marine_v2_digest_41_drafts_and_blank_sizes(owner, mdb):
     for a in m["assets"]:
         c = mdb.asset_cards.find_one({"id": a["assetId"]})["card"]
         assert "room" not in c and "items" not in c  # Marine has no geometry yet: nothing is inferred
+
+
+def test_a113_use_label_counts_flats_reached(owner):
+    d = owner.get(f"/asset1/suggest/{GM_C1102}").json()
+    assert d["rooms"] and all(isinstance(r["shared_flats"], int) and r["shared_flats"] >= 1 for r in d["rooms"])  # FM2 sharing reaches at least this flat

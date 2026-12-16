@@ -4,13 +4,13 @@ import { api, errMsg } from "../../lib/api";
 import { Chip, Photo, PrimaryButton, QuietButton } from "../glass";
 import { absPic } from "../fit";
 
-const Option = ({ o, owner, done, onUse, onUndo }) => (
+const Option = ({ o, owner, done, onUse, onUndo, flats }) => (
   <li className="flex flex-wrap items-center gap-3 rounded-xl border border-sand bg-white/60 p-2 text-sm" data-testid={`suggest-opt-${o.option_id}`}>
     {o.picture ? (absPic(o.picture).display ? <img src={absPic(o.picture).display.src} alt={o.type || ""} className="h-14 w-20 rounded-lg object-cover" /> : <div className="h-14 w-20 overflow-hidden rounded-lg"><Photo id={o.picture.asset_id} variant="card" alt={o.type || ""} ratio="aspect-[10/7]" /></div>) : <img src={`${process.env.REACT_APP_BACKEND_URL}${o.sketch}`} alt="To-scale sketch" className="h-14 w-20 rounded-lg bg-white object-contain" />}
     <div className="min-w-0 flex-1"><p className="font-semibold text-ink">{o.type} <Chip>{o.tier}</Chip> <Chip>{o.level}</Chip></p>
       <p className="text-xs text-ink/60" data-testid={`suggest-size-${o.option_id}`}>{o.size_line}</p><p className="text-xs text-ink/50">{o.spacing_line}</p></div>
     {owner && o.picture && (done ? <QuietButton onClick={onUndo} className="min-h-[44px]" data-testid={`suggest-undo-${o.option_id}`}>Undo</QuietButton>
-      : <PrimaryButton onClick={onUse} className="min-h-[44px]" data-testid={`suggest-use-${o.option_id}`}>Use for this room</PrimaryButton>)}
+      : <PrimaryButton onClick={onUse} className="min-h-[44px]" data-testid={`suggest-use-${o.option_id}`}>Use for all rooms this size ({flats} {flats === 1 ? "flat" : "flats"})</PrimaryButton>)}
   </li>
 );
 
@@ -33,7 +33,7 @@ export function Suggested({ fid, owner }) {
             <span>{r.name} · {r.size}</span><span className="text-ink/50">{r.categories.reduce((n, c) => n + c.options.length, 0)} options</span></button>
           {open === r.room_id && <div className="space-y-3 px-4 pb-4">{r.categories.map((c) => (
             <div key={c.category}><p className="mb-1 text-xs font-semibold uppercase tracking-[0.1em] text-ink/50">{c.category}</p>
-              <ul className="space-y-2">{c.options.slice(0, 6).map((o) => <Option key={o.option_id} o={o} owner={owner} done={done[o.option_id]} onUse={() => use(o)} onUndo={() => undo(o)} />)}</ul></div>))}</div>}
+              <ul className="space-y-2">{c.options.slice(0, 6).map((o) => <Option key={o.option_id} o={o} flats={r.shared_flats} owner={owner} done={done[o.option_id]} onUse={() => use(o)} onUndo={() => undo(o)} />)}</ul></div>))}</div>}
         </div>))}
     </section>
   );
