@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Check, Download, FilePlus2, Send } from "lucide-react";
+import { Check, Download, FilePlus2, HandCoins, Send } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton } from "../glass";
@@ -53,6 +53,15 @@ export function QuotationSection({ fid, role, onChange }) {
   const edit = (lid, body) => act(() => api.patch(`/quotations/${cur.id}/lines/${lid}`, body), cur.frozen ? "Saved as a new version" : null);
   const disc = (v) => act(() => api.patch(`/quotations/${cur.id}`, { discount: v }), cur.frozen ? "Saved as a new version" : null);
   const pdf = async () => { try { const r = await api.get(`/quotations/${cur.id}/pdf`, { responseType: "blob" }); const u = URL.createObjectURL(r.data); const a = document.createElement("a"); a.href = u; a.download = `${cur.number}-v${cur.version}.pdf`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); } catch (e) { toast.error(errMsg(e)); } };
+  const useDeal = async () => {
+    const go = (confirm) => api.post(`/quotations/${cur.id}/use-as-deal`, { confirm });
+    try { await go(false); } catch (e) {
+      if (e?.response?.status !== 409) return toast.error(errMsg(e));
+      if (!window.confirm(errMsg(e))) return;
+      try { await go(true); } catch (e2) { return toast.error(errMsg(e2)); }
+    }
+    toast.success("Deal value updated from this quotation"); await load(cur.id); onChange && onChange();
+  };
   const send = () => act(() => api.post(`/quotations/${cur.id}/send`), "Sent — this version is now frozen");
   if (!list) return <div className="h-40 lg-skeleton rounded-3xl" />;
   if (list.error) return <p className="text-sm text-ink/60" data-testid="quote-error">{list.error}</p>;
@@ -72,7 +81,9 @@ export function QuotationSection({ fid, role, onChange }) {
           {cur.lines.filter((x) => x.room === r).map((x) => <Line key={x.id} x={x} q={cur} canRate={["Owner", "Estimator"].includes(role)} onSave={edit} />)}</tbody>)}</table></div>
       <Totals q={cur} onDiscount={disc} />
       <div className="flex flex-wrap gap-2">{!cur.frozen && <PrimaryButton onClick={send} data-testid="quote-send"><Send className="h-4 w-4" />Send (freeze this version)</PrimaryButton>}
-        <QuietButton onClick={pdf} data-testid="quote-pdf"><Download className="h-4 w-4" />Download PDF</QuietButton></div>
+        <QuietButton onClick={pdf} data-testid="quote-pdf"><Download className="h-4 w-4" />Download PDF</QuietButton>
+        {["Owner", "Consultant"].includes(role) && <QuietButton onClick={useDeal} data-testid="quote-use-deal"><HandCoins className="h-4 w-4" />Use as deal value</QuietButton>}
+        {cur.used_as_deal_at && <span className="self-center text-xs text-ink/60" data-testid="quote-used-deal">Used as the deal value {new Date(cur.used_as_deal_at).toLocaleDateString("en-IN")}</span>}</div>
     </div>}
   </div>;
 }

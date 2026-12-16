@@ -135,3 +135,37 @@ def test_pdf_pages_totals(owner, fam):
     assert inr(q["total"]) in full and inr(q["subtotal"]) in full
     assert all(x["item"].split()[0] in full for x in q["lines"])
     assert httpx.get(f"{BASE}/quotations/{q['id']}/pdf", timeout=30).status_code == 401
+
+
+PAY = {"date": "2026-12-16", "mode": "UPI", "reference": "tscheck-UTR", "received_by": "tscheck"}
+
+
+def test_use_as_deal_value(owner):
+    fid = new_family(owner, "deal", measure=False)
+    q = make(owner, fid)
+    q = owner.patch(f"/quotations/{q['id']}", json={"discount": 25000}).json()
+    assert client_for("estimator@vvinterio.test").post(f"/quotations/{q['id']}/use-as-deal", json={}).status_code == 403
+    r = owner.post(f"/quotations/{q['id']}/use-as-deal", json={})
+    assert r.status_code == 200, r.text
+    deal = DB.deals.find_one({"family_id": fid}, {"_id": 0})
+    assert (deal["value"], deal["discount"], deal["gst_pct"], deal["gst"], deal["total"]) == (q["subtotal"], q["discount"], q["gst_pct"], q["gst"], q["total"])
+    assert r.json()["quotation"]["used_as_deal_at"]
+    tl = [e for e in DB.projects.find_one({"id": fid}, {"timeline": 1})["timeline"] if e.get("text", "").startswith("Quotation ")]
+    assert any("used as the deal value" in e["text"] for e in tl)
+    vis = client_for("designer@vvinterio.test").get(f"/families/{fid}").json()
+    assert "used as the deal value" not in str(vis) and "Quotation Q-" not in str(vis)  # Timeline money lines are for money roles only
+
+
+def test_use_as_deal_with_receipts_needs_confirm(owner):
+    fid = new_family(owner, "deal-r", measure=False)
+    q = make(owner, fid)
+    assert owner.post(f"/quotations/{q['id']}/use-as-deal", json={}).status_code == 200
+    assert owner.post(f"/cus2/families/{fid}/payments", json=dict(PAY, amount=50000)).status_code == 200
+    rec = list(DB.payments.find({"family_id": fid}, {"_id": 0}))
+    q2 = owner.patch(f"/quotations/{q['id']}", json={"discount": 1000}).json()
+    r = owner.post(f"/quotations/{q2['id']}/use-as-deal", json={})
+    assert r.status_code == 409 and "1 receipt" in r.json()["error"]["message"] and "Confirm" in r.json()["error"]["message"]
+    assert DB.deals.find_one({"family_id": fid})["discount"] == 0  # nothing changed until confirmed
+    assert owner.post(f"/quotations/{q2['id']}/use-as-deal", json={"confirm": True}).status_code == 200
+    assert DB.deals.find_one({"family_id": fid})["total"] == q2["total"]
+    assert list(DB.payments.find({"family_id": fid}, {"_id": 0})) == rec  # receipts never change

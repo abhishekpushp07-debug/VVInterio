@@ -251,3 +251,26 @@ async def pdf(qid: str, user=Depends(quoters)):
     f = await db.projects.find_one({"id": q["family_id"]}, {"_id": 0, "name": 1})
     data = await run_in_threadpool(pdf_quote.build, q, inr, (f or {}).get("name", ""))
     return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{q["number"]}-v{q["version"]}.pdf"'})
+
+
+class UseIn(BaseModel):
+    confirm: bool = False
+
+
+@router.post("/quotations/{qid}/use-as-deal", summary="COST1: copy this version's subtotal, discount and GST % into the CUS2 deal (existing deal rules; receipts never change)")
+async def use_as_deal(qid: str, b: UseIn, user=Depends(quoters)):
+    import cus2
+    if user["role"] not in ("Owner", "Consultant"):
+        raise AppError(403, "Only the owner or a consultant can change the deal")
+    q = await get_q(qid)
+    fid = q["family_id"]
+    paid = await db.payments.count_documents({"family_id": fid, "status": {"$ne": "Cancelled"}})
+    if paid and not b.confirm:
+        raise AppError(409, f"This family already has {paid} receipt{'s' if paid != 1 else ''}. The deal value will change; the receipts will not. Confirm to go ahead")
+    old = await db.deals.find_one({"family_id": fid}, {"_id": 0}) or {}
+    miles = [cus2.MileIn(name=m["name"], pct=m.get("pct"), amount=None if m.get("pct") is not None else (m.get("amount") or 0) / 100, due=m.get("due")) for m in old.get("milestones") or []]
+    await cus2.put_deal(fid, cus2.DealIn(unit_id=q["unit_id"], scope=f"Quotation {q['number']} v{q['version']}", value=q["subtotal"] / 100,
+                                         discount=(q["discount"] or 0) / 100, gst_pct=q["gst_pct"], milestones=miles), user)
+    await db.quotations.update_one({"id": qid}, {"$set": {"used_as_deal_at": now_iso(), "used_as_deal_by": user["name"]}})
+    await log(fid, user["name"], f"Quotation {q['number']} v{q['version']} used as the deal value · total {cus2.inr(q['total'])}")
+    return {"quotation": view(await get_q(qid)), "deal": await cus2.view(fid)}

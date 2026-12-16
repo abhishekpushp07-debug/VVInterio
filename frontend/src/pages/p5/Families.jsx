@@ -156,6 +156,7 @@ export function FamilyProfile() {
   useEffect(() => { if (ready && window.location.hash === "#payments") setTimeout(() => document.getElementById("sec-payments")?.scrollIntoView({ behavior: "smooth", block: "start" }), 400); }, [ready]);
   const save = async (body, msg = "Saved") => { try { setF((await api.patch(`/families/${id}`, body)).data); toast.success(msg); } catch (e) { toast.error(errMsg(e)); } };
   const room = async (unit_id, room_id, body, undo) => { try { setF((await api.patch(`/families/${id}/rooms`, { unit_id, room_id, ...body })).data); loadHomes(); toast.success("Room updated", undo && { action: { label: "Undo", onClick: () => room(unit_id, room_id, undo) } }); } catch (e) { toast.error(errMsg(e)); } };
+  const [mk, setMk] = useState(0);  // a quotation used as the deal value remounts the Payments section with the new deal
   const linkHome = async (u) => {
     try { if (!u.linked) await api.post(`/families/${id}/flats`, { unit_id: u.id }); setAddFlat(false); toast.success("Home added"); reload(); } catch (e) { toast.error(errMsg(e)); }
   };
@@ -213,8 +214,8 @@ export function FamilyProfile() {
       <Section id="designs" title="Designs & choices"><DesignsChoices fid={f.id} unitId={f.flats[0]?.unit_id}>{f.flats.length > 0 && <section className="glass rounded-[26px] p-5"><FamilyFavourites fid={f.id} /></section>}</DesignsChoices></Section>
       <Section id="measure" title="Measurement"><Measurements fid={f.id} homes={homes} reloadHomes={reload} canFlat={["Owner", "Designer"].includes(user?.role)} me={user?.name} /></Section>
       <Section id="docs" title="Documents"><Documents key={docsKey} fid={f.id} /></Section>
-      {quote && <Section id="quotation" title="Quotation"><QuotationSection fid={f.id} role={user?.role} onChange={load} /></Section>}
-      {money && <MoneySections fid={f.id} homes={homes} me={user?.name} onDocs={() => setDocsKey((k) => k + 1)} onChange={load} />}
+      {quote && <Section id="quotation" title="Quotation"><QuotationSection fid={f.id} role={user?.role} onChange={() => { load(); setMk((k) => k + 1); }} /></Section>}
+      {money && <MoneySections key={mk} fid={f.id} homes={homes} me={user?.name} onDocs={() => setDocsKey((k) => k + 1)} onChange={load} />}
       <Section id="timeline" title="Timeline"><TimelineNote fid={f.id} onDone={load} />
         <div className="space-y-2" data-testid="family-timeline">{[...(f.timeline || [])].reverse().map((t, i) => <div key={i} className="flex gap-3 text-sm"><span className="w-44 shrink-0 text-xs text-ink/50">{t.ist}</span><span className="text-ink/80"><b>{t.actor}</b> · {t.text}</span></div>)}</div></Section>
     </div>
