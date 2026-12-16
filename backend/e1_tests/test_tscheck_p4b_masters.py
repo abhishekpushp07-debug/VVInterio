@@ -1,11 +1,21 @@
 """JRN-161..168 Masters + JRN-169..175 looks/activate + JRN-181..184 profile — on a tscheck-owned project; seeded projects read-only."""
+import os
 import time
+
 import pytest
+from dotenv import load_dotenv
+from pymongo import MongoClient
 from conftest import client_for
 
 ROOMS = [{"name": "Master bedroom", "area_type": "master_bedroom", "L": 15, "W": 12}, {"name": "Bedroom 2", "area_type": "bedroom", "L": 12, "W": 10},
          {"name": "Living", "area_type": "living", "L": 18, "W": 12}, {"name": "Dining", "area_type": "dining", "L": 10, "W": 9},
          {"name": "Kitchen", "area_type": "kitchen", "L": 10, "W": 8}, {"name": "Balcony", "area_type": "balcony", "L": 10, "W": 5}]
+
+
+@pytest.fixture(scope="module")
+def mdb():
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
+    return MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 
 
 def proj(c, name):
@@ -29,10 +39,19 @@ def suffix_mod():
     return uuid.uuid4().hex[:8]
 
 
-def test_seeded_projects_and_search(designer):
+def test_seeded_projects_and_search(designer, mdb):
     a, g = proj(designer, "Aranya Heights"), proj(designer, "Green Meadows")
     assert (a["towers"], a["flats"], a["flat_types"]) == (3, 528, 25)
-    assert (g["towers"], g["flats"], g["flat_types"]) == (8, 512, 6)
+    # QA1 (c): another worker's test can briefly add a flat type to Green Meadows; the seeded six must stay and the count must add up
+    seeded = {"2A", "2B", "3C", "3D", "4E", "PH"}
+    for _ in range(5):
+        g = proj(designer, "Green Meadows")
+        extra = mdb.layouts.count_documents({"site_id": g["id"], "variant_of": None, "code": {"$nin": list(seeded)}})
+        if g["flat_types"] == 6 + extra:
+            break
+        time.sleep(2)
+    assert {x["code"] for x in mdb.layouts.find({"site_id": g["id"], "variant_of": None}, {"code": 1})} >= seeded
+    assert (g["towers"], g["flats"], g["flat_types"]) == (8, 512, 6 + extra)
     hits = designer.get("/masters/search", params={"q": "Green Meadows C 1102"}).json()["flats"]
     assert hits[0]["label"] == "C-1102"
 
