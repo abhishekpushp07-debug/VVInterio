@@ -93,3 +93,24 @@ def test_edit_qty_rate_discount(owner, fam):
     assert owner.patch(f"/quotations/{q['id']}", json={"discount": q3["subtotal"] / 100 + 1}).status_code == 400
     q4 = owner.patch(f"/quotations/{q['id']}", json={"discount": 10000}).json()
     assert q4["discount"] == 1000000 and recompute(q4) == (q4["subtotal"], q4["taxable"], q4["gst"], q4["total"])
+
+
+def test_send_freezes_and_edit_makes_next_version(owner, fam):
+    fid, _ = fam
+    q = make(owner, fid)
+    s = owner.post(f"/quotations/{q['id']}/send").json()
+    assert s["status"] == "sent" and s["frozen"] and s["sent_at"]
+    before = DB.quotations.find_one({"id": q["id"]}, {"_id": 0})
+    x = next(l for l in q["lines"] if l["basis"] == "nos" and l["rate"] > 0)
+    v2 = owner.patch(f"/quotations/{q['id']}/lines/{x['id']}", json={"qty": x["qty"] + 1}).json()
+    assert v2["version"] == 2 and v2["number"] == q["number"] and v2["status"] == "draft" and v2["based_on"] == 1 and v2["id"] != q["id"]
+    assert DB.quotations.find_one({"id": q["id"]}, {"_id": 0}) == before  # the sent version never changes
+    v2b = owner.patch(f"/quotations/{q['id']}", json={"discount": 500}).json()
+    assert v2b["id"] == v2["id"] and v2b["version"] == 2  # further edits to the sent one land on the same open draft
+    owner.post(f"/quotations/{v2['id']}/send")
+    v3 = owner.patch(f"/quotations/{v2['id']}/lines/{x['id']}", json={"qty": 1}).json()
+    assert v3["version"] == 3 and v3["based_on"] == 2
+    vs = [(y["version"], y["status"]) for y in owner.get(f"/families/{fid}/quotations").json()["quotations"] if y["number"] == q["number"]]
+    assert sorted(vs) == [(1, "sent"), (2, "sent"), (3, "draft")]
+    tl = " ".join(e.get("text", "") for e in DB.projects.find_one({"id": fid}, {"timeline": 1})["timeline"])
+    assert f"Quotation {q['number']} v1 sent" in tl and f"Quotation {q['number']} v2 started from sent v1" in tl
