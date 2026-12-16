@@ -78,16 +78,16 @@ Before S1.1, two small pockets:
 | S1.3 | Status words Comfortable / Tight / Not workable (blue / amber / red, no green) | Agrees with the engine | Done (builder) | be977a7 | Comfortable / Tight / Not workable = engine pass / relaxed rule / walkway violation; blue / amber / red (test_status_and_summary_agree_with_engine) |
 | S1.4 | Room summary: built area, free floor (sq ft, %), narrowest gap | Exact | Done (builder) | be977a7 | floor = L×W − voids, free = floor − furniture footprints (sq ft, %), narrowest gap (test checks free = floor − footprints) |
 | S1.5 | Private quantity basis per item (rft / sqft / nos), staff-only, never on meeting / TV / PDF | Owner/Consultant only | Done (builder) | be977a7 | GET /api/fit/options/{oid}/quantities Owner + Consultant (designer 403, signed-out 401); shown only on Studio → Fit options; meeting / TV payload has no basis or quantity (test_quantities_owner_consultant_only) |
-| S1.6 | Independent e2e | Pass | Root | — | — |
+| S1.6 | Independent e2e | Pass | Done (root, independent) | — | e1_test_reports/iteration_46.json (7/7) |
 
 ### P5 · MB23R — mood boards: review and publish (no paid AI)
-| Pocket | Scope | Accept |
-|---|---|---|
-| M1.1 | Review existing drafts in rounds of 60; contact sheets with reasons | ≤2 flawed per 60 approved |
-| M1.2 | Credits and colour palettes per board | Every board credited |
-| M1.3 | Publish approved boards to meetings / Inspiration | Only approved boards |
-| M1.4 | Production pack add-only, with the approved posters only | Fresh-db, upgrade and double-boot proofs |
-| M1.5 | Independent e2e | Pass |
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| M1.1 | Review existing drafts in rounds of 60; contact sheets with reasons | ≤2 flawed per 60 approved | Done (builder) | 45c8130 | mb23r/rounds/ (10 contact sheets + decisions), rejects.json (73 with reasons), auto_qa.json, spot_check.md (2/60), mb23r_review.jpeg |
+| M1.2 | Credits and colour palettes per board | Every board credited | Done (builder) | c4bfe3b | mb23r/credits_run.json (210/210 credited + palette, 0 short) |
+| M1.3 | Publish approved boards to meetings / Inspiration | Only approved boards | Done (builder) | 5472034 | e1_tests/test_tscheck_mb23r.py (2 pass); originals_unchanged.json |
+| M1.4 | Production pack add-only, with the approved posters only | Fresh-db, upgrade and double-boot proofs | Done (builder) | 72fd0b1 | mb23r/pack_proof.json (fresh / upgrade v5→v6 / double-boot; 0 existing changed; 210 approved, 0 drafts) |
+| M1.5 | Independent e2e | Pass | Root | — | — |
 
 ### P6 · FM5 — meeting polish
 | Pocket | Scope | Accept |
