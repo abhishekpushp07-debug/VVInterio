@@ -13,7 +13,7 @@ load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from core import db, now_iso  # noqa: E402
 
-OUT = "/app/memory/product/mb23r/rounds"
+OUT = os.environ.get("MB_ROUNDS", "/app/memory/product/mb23r/rounds")  # MBR2 writes its rounds to mbr2/rounds
 
 
 async def states():
@@ -24,7 +24,7 @@ async def states():
             out[b["code"]] = ("held", b["mb23_hold"], None)
             continue
         s = await posters.summary(b)
-        out[b["code"]] = (s["status"], ", ".join(s["missing"] or []), (s["latest"] or {}).get("id"))
+        out[b["code"]] = (s["status"], ", ".join(m if isinstance(m, str) else m.get("slot", "") for m in s["missing"] or []), (s["latest"] or {}).get("id"))
     return out
 
 
@@ -91,7 +91,8 @@ async def credits():
     """M1.2: every approved board gets the credit of every picture its current poster uses, and the poster's own palette."""
     import posters
     n, short = 0, []
-    async for b in db.boards.find({"mb23": True, "mb23_status": "approved"}, {"_id": 0}):
+    only = {"mbr2": {"$exists": True}} if os.environ.get("MBR2_ONLY") else {}  # MBR2: never rewrite the 210 boards approved in MB23R
+    async for b in db.boards.find({"mb23": True, "mb23_status": "approved", **only}, {"_id": 0}):
         r = await db.poster_renders.find_one({"board_code": b["code"], "outdated": {"$ne": True}}, {"_id": 0, "id": 1, "used": 1}, sort=[("rendered_at", -1)])
         rows, missing = [], []
         for slot, ref in sorted((r or {}).get("used", {}).items()):
