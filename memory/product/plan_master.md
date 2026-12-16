@@ -85,17 +85,17 @@ Before S1.1, two small pockets:
 |---|---|---|---|---|---|
 | M1.1 | Review existing drafts in rounds of 60; contact sheets with reasons | ≤2 flawed per 60 approved | Done (builder) | 45c8130 | mb23r/rounds/ (10 contact sheets + decisions), rejects.json (73 with reasons), auto_qa.json, spot_check.md (2/60), mb23r_review.jpeg |
 | M1.2 | Credits and colour palettes per board | Every board credited | Done (builder) | c4bfe3b | mb23r/credits_run.json (210/210 credited + palette, 0 short) |
-| M1.3 | Publish approved boards to meetings / Inspiration | Only approved boards | Done (builder) | 5472034 | e1_tests/test_tscheck_mb23r.py (2 pass); originals_unchanged.json |
+| M1.3 | Publish approved boards to meetings / Inspiration | Only approved boards | Done (builder) | 5472034 | e1_tests/test_tscheck_mb23r_builder.py (2, restored next to the tester's test_tscheck_mb23r.py — 11 pass together, default and -n 4); originals_unchanged.json |
 | M1.4 | Production pack add-only, with the approved posters only | Fresh-db, upgrade and double-boot proofs | Done (builder) | 72fd0b1 | mb23r/pack_proof.json (fresh / upgrade v5→v6 / double-boot; 0 existing changed; 210 approved, 0 drafts) |
 | M1.5 | Independent e2e | Pass | Done (root, independent) | — | e1_test_reports/iteration_47.json (9/9) |
 
 ### P6 · FM5 — meeting polish
-| Pocket | Scope | Accept |
-|---|---|---|
-| F5.1 | "Designs are ready" gentle note when preparation finishes mid-meeting | No reload |
-| F5.2 | Share the family's Summary (loved designs, hearts) by private expiring link + WhatsApp tap | No prices; revocable |
-| F5.3 | Quick notes from "⋯" without leaving the meeting | Saved to Timeline |
-| F5.4 | Independent e2e | Pass |
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| F5.1 | "Designs are ready" gentle note when preparation finishes mid-meeting | No reload | Done (builder) | a358c06 | InDesignChapter: quiet 5 s check while preparing; note "Your designs are ready · Show them" (designs-ready-note / designs-ready-show), never swaps cards mid-swipe |
+| F5.2 | Share the family's Summary (loved designs, hearts) by private expiring link + WhatsApp tap | No prices; revocable | Done (builder) | (this commit) | share.py; /s/:token page; e1_tests/test_tscheck_fm5.py; fm5_share.jpeg, fm5_share_dialog.jpeg |
+| F5.3 | Quick notes from "⋯" without leaving the meeting | Saved to Timeline | Done (builder) | (F5.3) | POST /families/{fid}/notes; e1_tests/test_tscheck_fm5.py; fm5_note.jpeg |
+| F5.4 | Independent e2e | Pass | Waiting (root) | — | — |
 
 ### P7 · COST1 — quotation from measured quantities (design first, owner-visible plan)
 Uses the S1.5 quantities and existing price bands; pricing stays private. Its pockets are written when P4 closes.

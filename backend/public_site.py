@@ -571,7 +571,7 @@ async def sitemap(req: Request):
 
 @router.get("/public/robots.txt", summary="robots.txt: public site crawlable, staff paths disallowed")
 async def robots(req: Request):
-    dis = ["/studio", "/signin", "/present", "/tv", "/share", "/estimate", "/library", "/families", "/api/"]
+    dis = ["/studio", "/signin", "/present", "/tv", "/share", "/s/", "/estimate", "/library", "/families", "/api/"]
     txt = "User-agent: *\nAllow: /\n" + "".join(f"Disallow: {d}\n" for d in dis) + f"Allow: /api/public/img/\nSitemap: {origin(req)}/sitemap.xml\n"
     return Response(content=txt, media_type="text/plain")
 

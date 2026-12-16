@@ -1,4 +1,4 @@
-"""Archive (never delete) tscheck-* test residue: leads, families, visits, societies and flat types. Idempotent; also called by e1_tests at session end."""
+"""Archive (never delete) tscheck-* test residue: leads, families, visits, societies, flat types, share links and meeting notes. Idempotent; also called by e1_tests at session end."""
 
 from bson import ObjectId
 import os
@@ -25,6 +25,8 @@ def run(db=None, before=None):
            "visits": db.visits.update_many({"$and": [{"$or": [{"name": RX}, {"lead_id": {"$in": lids}}, {"status": "Expired", "name": ""}], "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count}
     out["societies"] = db.sites.update_many({"$and": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}, "archived": {"$ne": True}}, old]}, {"$set": {**tag, "show_on_website": False}}).modified_count
     out["flat_types"] = db.layouts.update_many({"$and": [{"name": RX, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
+    test_fams = [x["id"] for x in db.projects.find({"kind": "family", "$or": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"family.name": RX}]}, {"id": 1})]
+    out["share_links"] = db.share_links.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": {"$ne": True}}, old]}, {"$set": tag, "$min": {"revoked_at": at}}).modified_count
     return out
 
 

@@ -10,6 +10,7 @@ import SiteHome from "./site/Home";
 import { ViewerProvider } from "./components/viewer/Viewer";
 
 const StaffRoutes = lazy(() => import("./StaffRoutes"));
+const SharePage = lazy(() => import("./pages/SharePage"));
 const page = (name) => lazy(() => import("./site/Pages").then((m) => ({ default: m[name] })));
 const Homes = page("Homes");
 const Society = page("Society");
@@ -36,6 +37,7 @@ function AppRoutes() {
     <Suspense fallback={<Wait />}>
       <Routes>
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/s/:token" element={<SharePage />} />
         <Route path="/experience/*" element={<ExperienceGate />} />
         <Route element={<SiteShell />}>
           <Route index element={<SiteHome />} />
