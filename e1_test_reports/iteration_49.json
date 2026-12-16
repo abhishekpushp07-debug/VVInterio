@@ -1,0 +1,25 @@
+{
+  "phase": "tour1",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "notes": [
+    "Studio library player opens Marine on the 'Start' chip (bare hosted URL); ?view=walk&auto=1 loads when the 'Guided walk' chip is chosen. The public hosted page also keeps the chosen view. Check the journey wording if the player should open straight into the Guided walk.",
+    "'Open full screen' only appears in the fallback overlay when the frame is slow or blocked. The always-visible 'Full screen' control (walkthrough-fullscreen) was checked instead.",
+    "Clearing the hosted link falls back to the existing EXP Marine page (no hosted-tour-frame). That page is what 'pending state' means here.",
+    "Settings were restored after the checks and confirmed in the DB: mode=marine, tour_url=https://vv-interio-marine.quick-hare-6379.chatgpt.site/, media_base=''."
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-730 Marine entry in library", "name": "test_tscheck_tour1.py::test_marine_entry_nine_views_plays_for_none", "lane": "backend", "status": "passed", "evidence": "5 passed in 3.05s"},
+    {"criterion": "JRN-733 Atelier film", "name": "test_tscheck_tour1.py::test_atelier_film_entry", "lane": "backend", "status": "passed", "evidence": "passed"},
+    {"criterion": "JRN-734/735 Placement safety + link/unlink", "name": "test_tscheck_tour1.py::test_link_to_tscheck_type_then_unlink", "lane": "backend", "status": "passed", "evidence": "link to tscheck-tour1-type, then unlink; passed"},
+    {"criterion": "JRN-737/738/739/740 Setting edits, Off, rights", "name": "test_tscheck_tour1.py::test_hosted_tour_link_setting + test_library_rights", "lane": "backend", "status": "passed", "evidence": "http:// and https://user:pw@ give 400 'Use a full https link'; Designer PATCH /api/site/settings 403; signed-out 401; Off gives mode off"},
+    {"criterion": "JRN-730/731/732/733 Library entry, views inside VV, Atelier film", "name": "tour1-library-marine-atelier", "lane": "browser", "status": "passed", "evidence": "Marine card: Walkthrough/chatgpt.site/0 flats/inside VV, '9 view links'. Chip srcs: pano, walk&auto=1, walk, plan, plan&edit=1, model, gallery, video, download.html. Atelier video has a poster; seek to 120s took 119ms"},
+    {"criterion": "JRN-736 Public hosted tour (ingress)", "name": "tour1-public-hosted-tour-ingress", "lane": "browser", "status": "passed", "evidence": "Signed out on the preview URL: 9 hosted-tour-view-* chips; chose 3D gives ?view=model, kept after reload, iframe src ?view=model; 0 mediaBase requests"},
+    {"criterion": "JRN-737/738/739 Clear link, restore, refuse bad links, Off 404", "name": "tour1-link-clear-off-restore", "lane": "browser", "status": "passed", "evidence": "Cleared link: no hosted frame, Marine EXP shell shown. Bad links give 400. Restored link: frame back. Mode off: 404 text. Restored to marine + link (200)"},
+    {"criterion": "JRN-741 Phone layout", "name": "tour1-hosted-tour-phone-layout", "lane": "browser", "status": "passed", "evidence": "360x740 and 390x844: 11 controls each, 0 overlaps/off-screen, all chips >=44px, docW equals viewport"},
+    {"criterion": "JRN-734 No real flat resolves to tour1", "name": "test_tscheck_tour1.py (plays_for_none)", "lane": "backend", "status": "passed", "evidence": "Library entries linked to 0 flats; covered in the same suite"}
+  ]
+}
