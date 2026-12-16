@@ -1,0 +1,326 @@
+[
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "568x285",
+  "inset": 0
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "568x285",
+  "inset": 20
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "568x285",
+  "inset": 34
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "568x320",
+  "inset": 0
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "568x320",
+  "inset": 20
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "568x320",
+  "inset": 34
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "568x285",
+  "inset": 0
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "568x285",
+  "inset": 20
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "568x285",
+  "inset": 34
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "568x320",
+  "inset": 0
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "568x320",
+  "inset": 20
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "568x320",
+  "inset": 34
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "390x844",
+  "text": 100
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "390x844",
+  "text": 150
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "390x844",
+  "text": 200
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "844x390",
+  "text": 100
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "844x390",
+  "text": 150
+ },
+ {
+  "zoom": 0,
+  "targets": [
+   "Floor plan"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "walk",
+  "size": "844x390",
+  "text": 200
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "390x844",
+  "text": 100
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "390x844",
+  "text": 150
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "390x844",
+  "text": 200
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "844x390",
+  "text": 100
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "844x390",
+  "text": 150
+ },
+ {
+  "zoom": 2,
+  "targets": [
+   "Floor plan",
+   "360\u00b0 links"
+  ],
+  "overlap": [],
+  "clipped": [],
+  "offscreen": 0,
+  "h": "ok",
+  "route": "plan",
+  "size": "844x390",
+  "text": 200
+ }
+]
