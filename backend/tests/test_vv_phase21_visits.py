@@ -176,7 +176,10 @@ def test_jrn368_staff_site_visit_prefills_address(tok):
 
 def test_jrn369_video_link(tok):
     assert book(tok, at(workday(9), "11:00"), "video", video_link="zoom me").status_code == 400
-    r = book(tok, at(workday(9), "11:00"), "video", video_link="https://meet.example.com/vv-test")
+    for hm in ("11:00", "14:00", "16:00"):  # QA1 (c): another worker's test can hold Rohan's 11:00 on that day for a moment (409)
+        r = book(tok, at(workday(9), hm), "video", video_link="https://meet.example.com/vv-test")
+        if r.status_code != 409:
+            break
     assert r.status_code == 200 and r.json()["video_link"] == "https://meet.example.com/vv-test" and r.json()["duration"] == 45
     o = db.outbox.find_one({"lead_id": r.json()["lead_id"], "subject": {"$regex": "^Visit confirmation"}})
     assert "https://meet.example.com/vv-test" in o["body"]
