@@ -1,0 +1,480 @@
+[
+ {
+  "n": 1,
+  "id": "6f3bc16ffbb4",
+  "quality": 0.967,
+  "materials": [
+   "teak wood",
+   "light oak wood",
+   "dark walnut wood"
+  ],
+  "colours": [
+   "Greige",
+   "Walnut",
+   "Taupe"
+  ],
+  "level": "modern",
+  "style": "modern-2",
+  "camera_angle": "evening",
+  "india_fit": 0.982,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 2,
+  "id": "d606d6febb29",
+  "quality": 0.809,
+  "materials": [
+   "linen fabric",
+   "white marble"
+  ],
+  "colours": [
+   "Powder blue",
+   "Powder blue",
+   "Concrete"
+  ],
+  "level": "modern",
+  "style": "minimal-4",
+  "camera_angle": "evening",
+  "india_fit": 0.975,
+  "needs_review": [],
+  "spot_review": "wrong: white marble not visible \u2192 blanked, needs review"
+ },
+ {
+  "n": 3,
+  "id": "cc50cd3d8d8f",
+  "quality": 0.907,
+  "materials": [
+   "glass"
+  ],
+  "colours": [
+   "Greige",
+   "Linen",
+   "Taupe"
+  ],
+  "level": "royal",
+  "style": "sage-stone",
+  "camera_angle": "detail",
+  "india_fit": 0.028,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 4,
+  "id": "d1f73824f336",
+  "quality": 0.782,
+  "materials": [
+   "white marble"
+  ],
+  "colours": [
+   "Powder blue",
+   "Charcoal",
+   "Ink"
+  ],
+  "level": "modern",
+  "style": "monochrome",
+  "camera_angle": "detail",
+  "india_fit": 0.898,
+  "needs_review": [],
+  "spot_review": "wrong: white marble on a lacquer unit \u2192 blanked, needs review"
+ },
+ {
+  "n": 5,
+  "id": "aee89ea97dea",
+  "quality": 0.965,
+  "materials": [
+   "linen fabric",
+   "light oak wood"
+  ],
+  "colours": [
+   "Oat",
+   "Taupe",
+   "Olive"
+  ],
+  "level": "minimal",
+  "style": "neutral-minimal",
+  "camera_angle": "evening",
+  "india_fit": 0.998,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 6,
+  "id": "c241e8b0421b",
+  "quality": 0.816,
+  "materials": [
+   "white marble",
+   "light oak wood",
+   "lime plaster"
+  ],
+  "colours": [
+   "Taupe",
+   "Greige",
+   "Stone grey"
+  ],
+  "level": "minimal",
+  "style": "minimal-2",
+  "camera_angle": "evening",
+  "india_fit": 1.0,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 7,
+  "id": "9dd63a247d4e",
+  "quality": 0.801,
+  "materials": [
+   "velvet"
+  ],
+  "colours": [
+   "Concrete",
+   "Olive",
+   "Charcoal"
+  ],
+  "level": "modern",
+  "style": "indian-contemporary",
+  "camera_angle": "evening",
+  "india_fit": 0.996,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 8,
+  "id": "14289027147a",
+  "quality": 0.803,
+  "materials": [
+   "leather"
+  ],
+  "colours": [
+   "Ink",
+   "Walnut",
+   "Stone grey"
+  ],
+  "level": "royal",
+  "style": "kerala",
+  "camera_angle": "detail",
+  "india_fit": 0.904,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 9,
+  "id": "ab5f01d02fd2",
+  "quality": 0.817,
+  "materials": [
+   "teak wood",
+   "leather"
+  ],
+  "colours": [
+   "Caramel",
+   "Walnut",
+   "Olive"
+  ],
+  "level": "royal",
+  "style": "royal-3",
+  "camera_angle": "wide",
+  "india_fit": 0.276,
+  "needs_review": [],
+  "spot_review": "wrong: leather not visible \u2192 blanked, needs review"
+ },
+ {
+  "n": 10,
+  "id": "59f39d022349",
+  "quality": 0.912,
+  "materials": [
+   "lime plaster"
+  ],
+  "colours": [
+   "Taupe",
+   "Sand",
+   "Greige"
+  ],
+  "level": "royal",
+  "style": "royal-4",
+  "camera_angle": "evening",
+  "india_fit": 1.0,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 11,
+  "id": "791952dee7fd",
+  "quality": 0.769,
+  "materials": [
+   "lime plaster"
+  ],
+  "colours": [
+   "Oat",
+   "Greige",
+   "Linen"
+  ],
+  "level": "minimal",
+  "style": "neutral-minimal",
+  "camera_angle": "evening",
+  "india_fit": 0.997,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 12,
+  "id": "vv-bebd2d70-ce5",
+  "quality": 0.809,
+  "materials": [
+   "concrete",
+   "glass",
+   "white marble"
+  ],
+  "colours": [
+   "White",
+   "Silver grey",
+   "Graphite"
+  ],
+  "level": "modern",
+  "style": "modern-1",
+  "camera_angle": "wide",
+  "india_fit": 0.994,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 13,
+  "id": "afd0e6407a2a",
+  "quality": 0.872,
+  "materials": [
+   "light oak wood",
+   "lime plaster",
+   "concrete"
+  ],
+  "colours": [
+   "Greige",
+   "Taupe",
+   "Sand"
+  ],
+  "level": "minimal",
+  "style": "japandi",
+  "camera_angle": "wide",
+  "india_fit": 0.993,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 14,
+  "id": "eb4900436b34",
+  "quality": 0.758,
+  "materials": [
+   "teak wood",
+   "dark walnut wood",
+   "brass"
+  ],
+  "colours": [
+   "Stone grey",
+   "Stone grey",
+   "Olive"
+  ],
+  "level": "royal",
+  "style": "royal-1",
+  "camera_angle": "evening",
+  "india_fit": 0.002,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 15,
+  "id": "286e2f5f77b5",
+  "quality": 0.791,
+  "materials": [
+   "teak wood",
+   "dark walnut wood"
+  ],
+  "colours": [
+   "Linen",
+   "Stone grey",
+   "Greige"
+  ],
+  "level": "modern",
+  "style": "modern-4",
+  "camera_angle": "detail",
+  "india_fit": 0.959,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 16,
+  "id": "b6b052eec9a1",
+  "quality": 0.979,
+  "materials": [
+   "light oak wood"
+  ],
+  "colours": [
+   "Taupe",
+   "Teak",
+   "Oat"
+  ],
+  "level": "minimal",
+  "style": "minimal-2",
+  "camera_angle": "evening",
+  "india_fit": 1.0,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 17,
+  "id": "186202bb7cec",
+  "quality": 1.0,
+  "materials": [
+   "light oak wood",
+   "linen fabric",
+   "lime plaster"
+  ],
+  "colours": [
+   "Taupe",
+   "Greige",
+   "Walnut"
+  ],
+  "level": "minimal",
+  "style": "minimal-2",
+  "camera_angle": "evening",
+  "india_fit": 0.997,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 18,
+  "id": "9e7a5e01646c",
+  "quality": 0.804,
+  "materials": [
+   "white marble"
+  ],
+  "colours": [
+   "Linen",
+   "Linen",
+   "Oat"
+  ],
+  "level": "modern",
+  "style": "modern-1",
+  "camera_angle": "wide",
+  "india_fit": 0.816,
+  "needs_review": [],
+  "spot_review": "wrong: white marble on plain tiles \u2192 blanked, needs review"
+ },
+ {
+  "n": 19,
+  "id": "56130fa4e75b",
+  "quality": 0.809,
+  "materials": [
+   "white marble"
+  ],
+  "colours": [
+   "Greige",
+   "Powder blue",
+   "Linen"
+  ],
+  "level": "minimal",
+  "style": "minimal-4",
+  "camera_angle": "wide",
+  "india_fit": 0.1,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 20,
+  "id": "01cbe6ac3a8e",
+  "quality": 0.809,
+  "materials": [
+   "stone tiles",
+   "teak wood",
+   "white marble"
+  ],
+  "colours": [
+   "Teak",
+   "Walnut",
+   "Caramel"
+  ],
+  "level": "royal",
+  "style": "royal-1",
+  "camera_angle": "evening",
+  "india_fit": 0.859,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 21,
+  "id": "c175c1ecdfad",
+  "quality": 0.809,
+  "materials": [
+   "linen fabric"
+  ],
+  "colours": [
+   "Greige",
+   "Powder blue",
+   "Stone grey"
+  ],
+  "level": "minimal",
+  "style": "sage-stone",
+  "camera_angle": "wide",
+  "india_fit": 0.025,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 22,
+  "id": "b475c5d3bfa9",
+  "quality": 0.797,
+  "materials": [
+   "dark walnut wood",
+   "brass",
+   "white marble"
+  ],
+  "colours": [
+   "Walnut",
+   "Charcoal",
+   "Stone grey"
+  ],
+  "level": "modern",
+  "style": "modern-4",
+  "camera_angle": "evening",
+  "india_fit": 0.991,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 23,
+  "id": "1e3e65366d0d",
+  "quality": 0.809,
+  "materials": [
+   "glass"
+  ],
+  "colours": [
+   "Greige",
+   "Linen",
+   "Stone grey"
+  ],
+  "level": "minimal",
+  "style": "minimal-5",
+  "camera_angle": "evening",
+  "india_fit": 0.874,
+  "needs_review": [],
+  "spot_review": "looks right"
+ },
+ {
+  "n": 24,
+  "id": "3a4701512d58",
+  "quality": 1.0,
+  "materials": [
+   "lime plaster",
+   "light oak wood",
+   "teak wood"
+  ],
+  "colours": [
+   "Greige",
+   "Taupe",
+   "Olive"
+  ],
+  "level": "minimal",
+  "style": "minimal-2",
+  "camera_angle": "evening",
+  "india_fit": 1.0,
+  "needs_review": [],
+  "spot_review": "looks right"
+ }
+]
