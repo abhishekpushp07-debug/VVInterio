@@ -162,7 +162,14 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [mode, setMode] = useState(null);  // SIM2 (supersedes the FIT1 3-way toggle): Designs (all, best fit first) · Inspiration (Mood posters + World of Aesthetics)
   const [onlyFits, setOnlyFits] = useState(false);
   const preparing = !!d && (!d.styles?.length || !!d.preparing);
-  useEffect(() => { if (!preparing) return undefined; const t = setInterval(load, 5000); return () => clearInterval(t); }, [preparing, load]);  // SIM2: designs fill in without a reload
+  const [ready, setReady] = useState(false);
+  useEffect(() => {  // FM5 F5.1: while designs prepare, check quietly; when they finish, a calm note offers to show them (no reload, nothing moves mid-swipe, TV untouched)
+    if (!preparing || ready) return undefined;
+    const t = setInterval(() => api.get(`/families/${fid}/indesign`, { params: { theme, unit_id: unitId || undefined } })
+      .then((r) => { if (r.data.styles?.length && !r.data.preparing) setReady(true); }).catch(() => {}), 5000);
+    return () => clearInterval(t);
+  }, [preparing, ready, fid, unitId, theme]);
+  const showReady = () => load().then(() => setReady(false));
   const [fit, setFit] = useState(null);
   const [woa, setWoa] = useState(null);
   const [fitOpt, setFitOpt] = useState(null);
@@ -191,7 +198,10 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   return (
     <div className="space-y-5" data-testid="chapter-indesign">
       <StaleBanner stale={stale} reload={load} />
-      {preparing && <p className="glass rounded-2xl px-4 py-3 text-sm font-semibold text-ink/70" data-testid="designs-preparing">Getting designs ready…</p>}
+      {preparing && !ready && <p className="glass rounded-2xl px-4 py-3 text-sm font-semibold text-ink/70" data-testid="designs-preparing">Getting designs ready…</p>}
+      {ready && <div className="pearl flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 text-sm text-ink/80" role="status" data-testid="designs-ready-note">
+        <span className="font-semibold">Designs are ready</span><span className="text-ink/60">for this flat.</span>
+        <QuietButton onClick={showReady} data-testid="designs-ready-show">Show them</QuietButton></div>}
       {mode && <div className="flex flex-wrap items-center gap-3">
         <Segmented value={mode === "all" || mode === "fit" ? mode : "posters"} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={fit?.has_sizes ? [...SIM_MODES, ROOM_MODE] : SIM_MODES} />
         {mode === "all" && fit?.has_sizes && <label className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink/70" data-testid="only-fits"><Toggle checked={onlyFits} onChange={setOnlyFits} label="Only what fits" testid="only-fits-toggle" />Only what fits</label>}
