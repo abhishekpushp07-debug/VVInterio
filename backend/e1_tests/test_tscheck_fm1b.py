@@ -2,6 +2,8 @@
 import io
 import uuid
 
+import httpx
+
 import pytest
 from PIL import Image
 
@@ -15,7 +17,10 @@ def png(c):
 
 
 def up(cl, data, name, **scope):
-    return cl.post("/plans", data={"kind": "2d", **scope}, files={"file": (name, data, "image/png")})
+    try:
+        return cl.post("/plans", data={"kind": "2d", **scope}, files={"file": (name, data, "image/png")})
+    except (httpx.ReadError, httpx.RemoteProtocolError):  # QA1 (c): the preview ingress sometimes resets an upload under the parallel run; try once more
+        return cl.post("/plans", data={"kind": "2d", **scope}, files={"file": (name, data, "image/png")})
 
 
 @pytest.fixture(scope="module")
