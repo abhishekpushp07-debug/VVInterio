@@ -2,6 +2,7 @@
 import io
 import zipfile
 from fm2_helpers import DB, OWNER_L, jpg
+from fm2_lock import fm2_serial  # noqa: F401,E402  (autouse: FM2 suites run one at a time across xdist workers)
 
 
 def test_needed_ranked(owner):

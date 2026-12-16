@@ -1,6 +1,7 @@
 """FM2 JRN-614 — choose from library, mismatch warning (non-blocking), meeting shows it, undo."""
 from conftest import client_for
 from fm2_helpers import OWNER_L, meet, mopt, layout_opt, undo, ai_calls
+from fm2_lock import fm2_serial  # noqa: F401,E402  (autouse: FM2 suites run one at a time across xdist workers)
 
 OID = "own-bed1-beds-9"  # Bedroom1 · Beds · empty royal option
 

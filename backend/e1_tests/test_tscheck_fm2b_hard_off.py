@@ -1,6 +1,7 @@
 # FM2b hard-off: with Auto-fill OFF, regenerate / generate-missing refuse with 423 and queue no job. Never toggles the switch.
 import pytest
 from conftest import client_for
+from fm2_lock import fm2_serial  # noqa: F401,E402  (autouse: FM2 suites run one at a time across xdist workers)
 
 OWNER = "owner@vvinteriors.in"
 

@@ -1,6 +1,7 @@
 """FM2 JRN-616 — a chosen picture is reused in rooms within ±4″ ('Also used in N rooms'), not in a room 6″ off."""
 import pytest
 from fm2_helpers import layout_opt, undo
+from fm2_lock import fm2_serial  # noqa: F401,E402  (autouse: FM2 suites run one at a time across xdist workers)
 
 
 def _layout(owner, suffix, L, W):
@@ -9,8 +10,12 @@ def _layout(owner, suffix, L, W):
     assert r.status_code == 200, r.text
     lid = r.json()["id"]
     MADE.append(lid)
-    st = owner.get(f"/fit/layouts/{lid}").json()
-    return lid, st["rooms"][0]
+    r = owner.get(f"/fit/layouts/{lid}")
+    if r.status_code == 401:  # QA1: another worker may have signed the shared owner session out — sign in again
+        from conftest import client_for
+        r = client_for("owner@vvinterio.test").get(f"/fit/layouts/{lid}")
+    assert r.status_code == 200, r.text
+    return lid, r.json()["rooms"][0]
 
 
 MADE = []

@@ -1,5 +1,6 @@
 # FM2b-R fit truth: no Similar look / generated picture under exact fits; small 8'3" bedroom never shows queen/king.
 import re
+from fm2_lock import fm2_serial  # noqa: F401,E402  (autouse: FM2 suites run one at a time across xdist workers)
 
 OWNER3 = "34cc6ad467dd"
 

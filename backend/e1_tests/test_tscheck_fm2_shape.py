@@ -1,6 +1,7 @@
 """FM2 JRN-618 — pin/hide/move, Made-for designs + cover, caption + private note, undo; all reflected in the meeting."""
 import json
 from fm2_helpers import OWNER_L, meet, mopt, undo
+from fm2_lock import fm2_serial  # noqa: F401,E402  (autouse: FM2 suites run one at a time across xdist workers)
 
 G = "plan-own-bed1"
 

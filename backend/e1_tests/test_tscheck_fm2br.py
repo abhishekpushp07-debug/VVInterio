@@ -4,6 +4,7 @@ import os
 
 import pytest
 from pymongo import MongoClient
+from fm2_lock import fm2_serial  # noqa: F401,E402  (autouse: FM2 suites run one at a time across xdist workers)
 
 pytestmark = pytest.mark.xdist_group("fm2b_settings")
 OWNER3 = "34cc6ad467dd"
