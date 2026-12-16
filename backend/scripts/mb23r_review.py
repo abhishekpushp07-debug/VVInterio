@@ -87,5 +87,34 @@ async def decide(path):
     print("approved", len(codes) - len(rejects), "rejected", len(rejects))
 
 
+async def credits():
+    """M1.2: every approved board gets the credit of every picture its current poster uses, and the poster's own palette."""
+    import posters
+    n, short = 0, []
+    async for b in db.boards.find({"mb23": True, "mb23_status": "approved"}, {"_id": 0}):
+        r = await db.poster_renders.find_one({"board_code": b["code"], "outdated": {"$ne": True}}, {"_id": 0, "id": 1, "used": 1}, sort=[("rendered_at", -1)])
+        rows, missing = [], []
+        for slot, ref in sorted((r or {}).get("used", {}).items()):
+            kind, pid = ref.split(":", 1)
+            if kind == "asset":  # material textures (Poly Haven CC0) and VV cut-outs carry their rights on the asset
+                a = await db.assets.find_one({"id": pid}, {"_id": 0, "source": 1, "rights": 1})
+                if a and a.get("rights"):
+                    rows.append({"slot": slot, "asset_id": pid, "source": a["source"], "name": a["rights"].split(" — ")[-1], "url": None, "licence": a["rights"], "licence_url": None})
+                else:
+                    missing.append(slot)
+                continue
+            p = await db.pictures.find_one({"id": pid}, {"_id": 0, "source": 1, "credit": 1, "licence": 1})
+            if not p or not (p.get("credit") or {}).get("name") or not (p.get("licence") or {}).get("label"):
+                missing.append(slot)
+                continue
+            rows.append({"slot": slot, "picture_id": pid, "source": p["source"], "name": p["credit"]["name"], "url": p["credit"].get("url"), "licence": p["licence"]["label"], "licence_url": p["licence"].get("url")})
+        pal = [{"name": c["name"], "hex": c["hex"], "role": c.get("role")} for c in posters.poster_of(b).get("palette") or []]
+        await db.boards.update_one({"code": b["code"]}, {"$set": {"mb23_credits": rows, "mb23_palette": pal, "mb23_credit_render": (r or {}).get("id")}})
+        n += 1
+        if missing or not pal:
+            short.append({"code": b["code"], "uncredited_slots": missing, "palette": len(pal)})
+    print(json.dumps({"boards": n, "short": short}))
+
+
 if __name__ == "__main__":
-    asyncio.run({"status": status, "render": render, "sheets": sheets}[sys.argv[1]]() if sys.argv[1] != "decide" else decide(sys.argv[2]))
+    asyncio.run({"status": status, "render": render, "sheets": sheets, "credits": credits}[sys.argv[1]]() if sys.argv[1] != "decide" else decide(sys.argv[2]))
