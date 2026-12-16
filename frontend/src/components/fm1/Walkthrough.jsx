@@ -57,6 +57,24 @@ function Fallback({ onOpen, blocked, testid }) {
   </div>;
 }
 
+// T1.6: the view chips stay inside the page — the strip scrolls sideways with a fade on whichever edge has more chips
+function ChipStrip({ children }) {
+  const box = useRef(null);
+  const [fade, setFade] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = box.current?.querySelector('[role="tablist"]');
+    if (!el) return undefined;
+    const f = () => setFade({ l: el.scrollLeft > 2, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
+    f();
+    el.addEventListener("scroll", f, { passive: true });
+    window.addEventListener("resize", f);
+    return () => { el.removeEventListener("scroll", f); window.removeEventListener("resize", f); };
+  }, []);
+  return <div ref={box} className="relative min-w-0 max-w-full" data-testid="walkthrough-rooms-strip">{children}
+    {fade.l && <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-10 rounded-l-full bg-gradient-to-r from-[#FBF8F3] to-transparent" data-testid="walkthrough-rooms-fade-left" />}
+    {fade.r && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-full bg-gradient-to-l from-[#FBF8F3] to-transparent" data-testid="walkthrough-rooms-fade-right" />}</div>;
+}
+
 export function Player({ t, sid }) {
   const [room, setRoom] = useState("");
   const [full, setFull] = useState(false);
@@ -77,7 +95,7 @@ export function Player({ t, sid }) {
   const blocked = false;  // never hide a walkthrough because of a stored check: always try the frame, the 12 s fallback covers a site that won't play
   const showTv = () => { api.patch(`/present/${sid}`, { tour: tvMsg ? {} : { tour_id: t.id, room } }).then(() => setTvMsg(!tvMsg)).catch(() => {}); };
   useEffect(() => { if (tvMsg) api.patch(`/present/${sid}`, { tour: { tour_id: t.id, room } }).catch(() => {}); }, [room]); // eslint-disable-line react-hooks/exhaustive-deps
-  const chips = t.rooms.length > 0 && <Segmented testid="walkthrough-rooms" value={room} onChange={setRoom} options={[{ value: "", label: "Start" }, ...t.rooms.map((r) => ({ value: r.name, label: r.name }))]} />;
+  const chips = t.rooms.length > 0 && <ChipStrip><Segmented testid="walkthrough-rooms" value={room} onChange={setRoom} options={[{ value: "", label: "Start" }, ...t.rooms.map((r) => ({ value: r.name, label: r.name }))]} /></ChipStrip>;
   return (
     <div className="space-y-3">
       <div ref={wrap} className={full ? "fixed inset-0 z-[90] flex flex-col bg-[#FBF8F3]" : "glass relative overflow-hidden rounded-[30px] p-2"} data-testid="walkthrough-frame">
