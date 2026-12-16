@@ -817,3 +817,7 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
   - H1: Owner-only handoff ZIP with SHA256SUMS.
   - SPACE1 S1.1–S1.5: Present Room-by-room Product sizes / Spacing layers, Comfortable/Tight/Not workable status, room summary, and private quantities (Owner and Consultant only).
   - S1.6 is root's E2E. Next: P5 MB23R.
+- **16 Dec (evening):** S1.6 passed (root, iteration_46).
+  - MB23R M1.1–M1.4 done: 283 rendered library boards reviewed by eye in 5 rounds; 210 approved, 73 rejected with reasons; spot-check 2/60.
+  - Every approved board is credited and carries its palette. Only approved boards reach the meeting, colours and Inspiration.
+  - Production pack v6 is add-only, with proofs; not deployed. M1.5 is root's E2E.
