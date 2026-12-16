@@ -172,15 +172,17 @@ export default function Sheet({ label, source, tools, children, controls, keyboa
           tabIndex={tools ? 0 : undefined}
           role="group"
         >
-          <image
-            href={source}
-            x="0"
-            y="0"
-            width="1300"
-            height="1010"
-            onError={() => setBroken(source)}
-            onLoad={() => setBroken("")}
-          />
+          {source && (
+            <image
+              href={source}
+              x="0"
+              y="0"
+              width="1300"
+              height="1010"
+              onError={() => setBroken(source)}
+              onLoad={() => setBroken("")}
+            />
+          )}
           {typeof children === "function" ? children(unit) : children}
         </svg>
         {(!source || broken === source) && (
