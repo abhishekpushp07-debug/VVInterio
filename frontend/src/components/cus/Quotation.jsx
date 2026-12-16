@@ -5,6 +5,7 @@ import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton } from "../glass";
 import { inr } from "./Money";
 import { QuoteCompare } from "./QuoteCompare";
+import { ShareQuote } from "./WhatsApp";
 
 // COST1: the family's itemised quotation (sales roles only). A sent version is frozen; an edit to it starts the next version.
 const UNIT = { sqft: "sq ft", rft: "rft", nos: "nos" };
@@ -107,6 +108,7 @@ export function QuotationSection({ fid, role, onChange }) {
       <Totals q={cur} onDiscount={disc} />
       <QuoteCompare versions={list.filter((x) => x.number === cur.number)} cur={cur} />
       <div className="flex flex-wrap gap-2">{!cur.frozen && <PrimaryButton onClick={send} data-testid="quote-send"><Send className="h-4 w-4" />Send (freeze this version)</PrimaryButton>}
+        <ShareQuote q={cur} onLogged={onChange} />
         <QuietButton onClick={pdf} data-testid="quote-pdf"><Download className="h-4 w-4" />Download PDF</QuietButton>
         {["Owner", "Consultant"].includes(role) && <QuietButton onClick={useDeal} data-testid="quote-use-deal"><HandCoins className="h-4 w-4" />Use as deal value</QuietButton>}
         {cur.used_as_deal_at && <span className="self-center text-xs text-ink/60" data-testid="quote-used-deal">Used as the deal value {new Date(cur.used_as_deal_at).toLocaleDateString("en-IN")}</span>}</div>

@@ -7,7 +7,7 @@ import { QuietButton } from "../glass";
 export const NO_MOBILE = "Add a mobile number first";
 
 // Staff tap → the API builds the wa.me link and logs the tap; WhatsApp opens in a new tab. Nothing is sent by VV.
-async function openWa(path, body, onLogged) {
+export async function openWa(path, body, onLogged) {
   const w = window.open("about:blank", "_blank");
   try {
     const { data } = await api.post(path, body);
@@ -90,5 +90,30 @@ export function ThankYouPrompt({ p, ok, onLogged, onClose }) {
       {!ok && <span className="text-xs text-ink/55">{NO_MOBILE}</span>}
       <button type="button" onClick={onClose} className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full text-ink/60 hover:bg-white/60" aria-label="Dismiss" data-testid="wa-thanks-dismiss"><X className="h-4 w-4" /></button>
     </div>
+  );
+}
+
+// POL1 P1.2: a sent quotation → private 7-day link + WhatsApp tap; links listed with revoke
+export function ShareQuote({ q, onLogged }) {
+  const [links, setLinks] = useState(null);
+  const loadLinks = () => api.get(`/quotations/${q.id}/links`).then((r) => setLinks(r.data.links)).catch((e) => toast.error(errMsg(e)));
+  const share = async () => { const d = await openWa(`/quotations/${q.id}/links`, {}, onLogged); if (d) loadLinks(); };
+  const revoke = async (lid) => {
+    try { await api.post(`/quotations/${q.id}/links/${lid}/revoke`); toast.success("Link revoked"); loadLinks(); onLogged && onLogged(); } catch (e) { toast.error(errMsg(e)); }
+  };
+  const active = (links || []).filter((s) => s.active);
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2" data-testid="quote-share">
+      <QuietButton onClick={share} className="min-h-[44px]" data-testid="quote-wa" title="Opens WhatsApp with a private 7-day link to this sent quotation. Nothing is sent until you press send.">
+        <MessageCircle className="h-4 w-4" />Send on WhatsApp
+      </QuietButton>
+      {q.frozen && <QuietButton onClick={loadLinks} className="min-h-[44px]" data-testid="quote-links"><Link2 className="h-4 w-4" />Links</QuietButton>}
+      {links && !active.length && <span className="text-xs text-ink/55" data-testid="quote-links-none">No active links</span>}
+      {active.map((s) => (
+        <span key={s.id} className="inline-flex items-center gap-1 text-xs text-ink/65" data-testid={`quote-link-${s.id}`}>
+          Active until {until(s.expires_at)}{s.opens ? ` · opened ${s.opens}×` : ""}
+          <QuietButton onClick={() => revoke(s.id)} className="min-h-[44px]" data-testid={`quote-link-revoke-${s.id}`}>Revoke</QuietButton>
+        </span>))}
+    </span>
   );
 }
