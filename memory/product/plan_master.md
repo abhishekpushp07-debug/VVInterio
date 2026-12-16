@@ -110,7 +110,17 @@ Production: the Owner deployed after P6 (17 Dec), so P1–P6 are live at b2bpe.c
 | T1.6 | Studio library player: the FM1 view-chip strip never runs past the card edge (scrolls with a visible fade) | Last chip (Downloads) reachable on desktop | Done (builder) | f61816c | Walkthrough.jsx ChipStrip only (walkthrough-rooms-strip, -fade-left / -fade-right); strip inside the card at 1440 / 1280 / 1024, Downloads → download.html; t16_chip_strip.jpeg |
 
 ### P8 · MBR2 — held mood boards rescue (243 held)
-Shows each held board with the photos it still needs, then fills the gaps from free-licence sources only (Pixabay, Unsplash, Openverse, Wikimedia) with review by eye. Never Pinterest or Google Images, because they give no reuse licence. Pockets are written at kickoff.
+Shows each held board with the photos it still needs, then fills the gaps from free-licence sources only (Pixabay, Unsplash, Openverse, Wikimedia) with review by eye. Never Pinterest or Google Images, because they give no reuse licence. → [mbr2/requirement.md](mbr2/requirement.md). Pack version is **v8** (v7 = TOUR1). Edge-cut rejects counted in the DB at kickoff: 38 (37 "overflow: right-column photos cut at the poster edge" + 1 "spot-check: right-column photo cut"), not 40.
+
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| R2.1 | Studio → Board library → **Held** tab: every held board (243) with code, style, room focus and "Still needs" as count + kind; per-style summary on top | No row says only "held"; Designer 403 on review, signed-out 401 | Open | — | — |
+| R2.2 | The 3 failed renders listed with the render error in plain words | 3 rows, plain words | Open | — | — |
+| R2.3 | Fix the template that cut right-column photos at the poster edge; re-render the edge-cut rejects as fresh drafts | Photos fully inside the frame; drafts await review | Open | — | — |
+| R2.4 | Free-licence sourcing for open needs (Pixabay, Unsplash, Openverse, Wikimedia, VV own); contact-sheet review by eye, reason per reject; no author/source/licence → discarded; hero ≤ 3 boards | Every kept picture credited; unreachable / empty sources recorded here | Open | — | — |
+| R2.5 | Render the rescued drafts; review in rounds of 60 (M1.1 process) + own spot check | ≤ 2 flawed per 60 approved; never pad | Open | — | — |
+| R2.6 | Publish via MB_VISIBLE; pack v8 add-only (fresh, double run, upgrade over v7) | 210 approved + 163 non-library unchanged; spend unchanged | Open | — | — |
+| R2.7 | Independent e2e | Pass | Root | — | — |
 
 ### P9 · COST1 — quotation from measured quantities (design first, owner-visible plan)
 Uses the S1.5 quantities and existing price bands; pricing stays private. Its pockets are written at kickoff.
