@@ -60,6 +60,7 @@ export default function WebsiteAdmin() {
 // EXP1: Experience Centre — Off / Marine / All (default Off) + where its media is hosted
 function ExperienceSetting({ settings, onSaved }) {
   const [base, setBase] = useState(settings.experience_media_base || "");
+  const [tour, setTour] = useState(settings.experience_tour_url || "");
   const save = (body, msg) => api.patch("/site/settings", body).then((r) => { onSaved(r.data); toast.success(msg); }).catch((e) => toast.error(errMsg(e)));
   const mode = settings.experience_mode || "off";
   return <section className="glass space-y-3 rounded-2xl p-4" data-testid="web-experience">
@@ -71,6 +72,10 @@ function ExperienceSetting({ settings, onSaved }) {
     <div className="flex flex-wrap items-end gap-2"><label className="block min-w-[280px] flex-1 text-sm font-semibold text-ink/70">Media library address (HTTPS root; files open from …/marine/&lt;file&gt;)
       <input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://media.example.com/v1" className="mt-1 block h-12 w-full rounded-2xl border border-white/70 bg-white/70 px-3 text-sm" data-testid="web-exp-media-base" /></label>
       <button type="button" onClick={() => save({ experience_media_base: base.trim() }, "Media address saved")} className="min-h-[44px] rounded-full bg-white/80 px-5 text-sm font-semibold" data-testid="web-exp-media-save">Save address</button></div>
-    {!settings.experience_media_base && mode !== "off" && <p className="text-sm text-amber-900" data-testid="web-exp-no-media">No media address yet. The overview, rooms, drawings and planner work; media views say "This view is being prepared".</p>}
+    <div className="flex flex-wrap items-end gap-2"><label className="block min-w-[280px] flex-1 text-sm font-semibold text-ink/70">Hosted tour link (optional, https)
+      <input value={tour} onChange={(e) => setTour(e.target.value)} placeholder="https://tour.example.com/" className="mt-1 block h-12 w-full rounded-2xl border border-white/70 bg-white/70 px-3 text-sm" data-testid="web-exp-tour-url" /></label>
+      <button type="button" onClick={() => save({ experience_tour_url: tour.trim() }, tour.trim() ? "Hosted tour link saved" : "Hosted tour link cleared")} className="min-h-[44px] rounded-full bg-white/80 px-5 text-sm font-semibold" data-testid="web-exp-tour-save">Save link</button></div>
+    {!settings.experience_media_base && settings.experience_tour_url && mode !== "off" && <p className="text-sm text-ink/70" data-testid="web-exp-tour-note">While there is no media address, /experience/marine shows this hosted tour with its 9 views.</p>}
+    {!settings.experience_media_base && !settings.experience_tour_url && mode !== "off" && <p className="text-sm text-amber-900" data-testid="web-exp-no-media">No media address yet. The overview, rooms, drawings and planner work; media views say "This view is being prepared".</p>}
   </section>;
 }

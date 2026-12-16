@@ -3,6 +3,7 @@ Whitelisted public API under /api/public (no family data, no drafts, no supplier
 Owner content/settings under /api/site."""
 import os
 import re
+from urllib.parse import urlparse
 import time
 import uuid
 from collections import defaultdict, deque
@@ -109,7 +110,8 @@ EXP_MODES = ("off", "marine", "all")
 async def settings():
     s = await db.site_content.find_one({"id": "settings"}, {"_id": 0}) or {}
     mode = s.get("experience_mode") if s.get("experience_mode") in EXP_MODES else "off"  # EXP1: Experience Centre default Off
-    return {"public_prices": bool(s.get("public_prices")), "experience_mode": mode, "experience_media_base": s.get("experience_media_base") or ""}
+    return {"public_prices": bool(s.get("public_prices")), "experience_mode": mode, "experience_media_base": s.get("experience_media_base") or "",
+            "experience_tour_url": s.get("experience_tour_url") or ""}
 
 
 def exp_scope(req: Request) -> str:
@@ -121,8 +123,8 @@ def exp_scope(req: Request) -> str:
 
 def exp_public(st: dict, scope: str) -> dict:
     if scope != "preview" or st["experience_mode"] == "off":
-        return {"mode": "off", "media_base": "", "scope": scope}
-    return {"mode": st["experience_mode"], "media_base": st["experience_media_base"], "scope": scope}
+        return {"mode": "off", "media_base": "", "tour_url": "", "scope": scope}
+    return {"mode": st["experience_mode"], "media_base": st["experience_media_base"], "tour_url": st["experience_tour_url"], "scope": scope}  # TOUR1: hosted tour link
 
 
 async def content():
@@ -509,9 +511,10 @@ class SettingsIn(BaseModel):
     public_prices: Optional[bool] = None
     experience_mode: Optional[str] = Field(None, description="EXP1 Experience Centre: off | marine | all (default off)")
     experience_media_base: Optional[str] = Field(None, max_length=300, description="EXP2: HTTPS media library root (no query, fragment or credentials); files are <base>/marine/<file>")
+    experience_tour_url: Optional[str] = Field(None, max_length=500, description="TOUR1: optional hosted tour link (https, no credentials); while the media base is empty /experience/marine embeds it")
 
 
-@router.patch("/site/settings", summary="Owner: public prices on / off (default off)")
+@router.patch("/site/settings", summary="Owner: public prices on / off (default off); Experience Centre mode, media base and hosted tour link")
 async def put_settings(b: SettingsIn, user=Depends(owner)):
     upd = b.model_dump(exclude_none=True)
     if "experience_mode" in upd and upd["experience_mode"] not in EXP_MODES:
@@ -523,6 +526,12 @@ async def put_settings(b: SettingsIn, user=Depends(owner)):
         if mb.lower().endswith("/marine"):
             raise AppError(400, "Enter the library root only; /marine is added automatically", fields=["experience_media_base"])
         upd["experience_media_base"] = mb
+    if "experience_tour_url" in upd:
+        tu = upd["experience_tour_url"].strip()
+        p = urlparse(tu)
+        if tu and (p.scheme != "https" or not p.hostname or p.username or p.password or "@" in p.netloc or any(c.isspace() for c in tu)):
+            raise AppError(400, "Use a full https link", fields=["experience_tour_url"])
+        upd["experience_tour_url"] = tu
     await db.site_content.update_one({"id": "settings"}, {"$set": {"id": "settings", **upd, "updated_by": user["name"], "updated_at": now_iso()}}, upsert=True)
     return await settings()
 

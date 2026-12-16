@@ -33,8 +33,11 @@ def patch(s, body):
 
 def pub(host=None):
     if host:
-        return requests.get(f"{LOCAL}/api/public/site?lang=en", headers={"Host": host}).json()["experience"]
-    return requests.get(f"{BASE_URL}/api/public/site?lang=en").json()["experience"]
+        e = requests.get(f"{LOCAL}/api/public/site?lang=en", headers={"Host": host}).json()["experience"]
+    else:
+        e = requests.get(f"{BASE_URL}/api/public/site?lang=en").json()["experience"]
+    e.pop("tour_url", None)  # TOUR1 added the hosted tour link; its rules are in e1_tests/test_tscheck_tour1.py
+    return e
 
 
 class TestExperience:

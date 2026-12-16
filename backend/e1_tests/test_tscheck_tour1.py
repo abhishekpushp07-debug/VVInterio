@@ -94,3 +94,39 @@ def test_atelier_film_entry(mdb, owner):
     c = owner.post("/fm1/tours/tour1-atelier/check").json()  # a light Range check, never the whole film
     assert c["health"]["ok"] and c["health"]["status"] in (200, 206) and c["files"] == []
     assert not mdb.assets.find_one({"source": "fm1", "mime": "video/mp4"})  # the film itself is never copied into storage
+
+
+PREVIEW_HOST = "vv-interiors--7a7aqah4.preview.emergentagent.com"
+
+
+def site_exp(host=PREVIEW_HOST):
+    return httpx.get(f"{BASE}/public/site", params={"lang": "en"}, headers={"x-forwarded-host": host}, timeout=30).json()["experience"]
+
+
+def test_hosted_tour_link_setting(mdb, owner):
+    keep = {k: mdb.site_content.find_one({"id": "settings"}).get(k) for k in ("experience_mode", "experience_tour_url", "experience_media_base")}
+    try:
+        assert owner.patch("/site/settings", json={"experience_tour_url": MARINE, "experience_mode": "marine"}).json()["experience_tour_url"] == MARINE
+        e = site_exp()
+        assert e["mode"] == "marine" and e["media_base"] == "" and e["tour_url"] == MARINE
+        for bad in ("http://example.com", "https://user:pw@example.com", "https://user@example.com/x", "javascript:alert(1)", "example.com"):
+            r = owner.patch("/site/settings", json={"experience_tour_url": bad})
+            assert r.status_code == 400 and r.json()["error"]["message"] == "Use a full https link", bad
+        assert mdb.site_content.find_one({"id": "settings"})["experience_tour_url"] == MARINE  # saved value unchanged
+        assert client_for("designer@vvinterio.test").patch("/site/settings", json={"experience_tour_url": ""}).status_code == 403
+        assert httpx.patch(f"{BASE}/site/settings", json={"experience_tour_url": ""}, timeout=30).status_code == 401
+        assert owner.patch("/site/settings", json={"experience_tour_url": ""}).json()["experience_tour_url"] == ""
+        assert site_exp()["tour_url"] == ""  # empty → the existing pending state
+        owner.patch("/site/settings", json={"experience_tour_url": MARINE, "experience_mode": "off"})
+        assert site_exp() == {"mode": "off", "media_base": "", "tour_url": "", "scope": "preview"}  # Off → /experience/* is the public 404
+        owner.patch("/site/settings", json={"experience_mode": "marine"})
+        live = site_exp("b2bpe.com")
+        assert live["mode"] == "off" and live["tour_url"] == ""  # any non-preview host (production) stays Off with no link
+        assert "experience_tour_url" in json_paths()
+    finally:
+        mdb.site_content.update_one({"id": "settings"}, {"$set": {k: v for k, v in keep.items() if v is not None}})
+
+
+def json_paths():
+    s = httpx.get(f"{BASE}/openapi.json", timeout=60).json()
+    return str(s["components"]["schemas"].get("public_site__SettingsIn", {}))

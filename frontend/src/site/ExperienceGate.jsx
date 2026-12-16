@@ -7,6 +7,7 @@ import { NotFound } from "./Pages";
 const API = process.env.REACT_APP_BACKEND_URL;
 // Viewer code is fetched only after the release setting resolves to Marine/All
 const ExperienceRoutes = lazy(() => import("../experience"));
+const HostedTour = lazy(() => import("./HostedTour"));
 
 // Calm branded fallback (error boundary) — never a broken player or a blank screen
 export const Prepared = () => <div className="vx-root" data-testid="experience-prepared" style={{ display: "grid", placeItems: "center", textAlign: "center", padding: 32 }}>
@@ -30,7 +31,7 @@ export default function ExperienceGate() {
     fetch(`${API}/api/public/site?lang=en`).then((r) => (r.ok ? r.json() : {})).then((d) => {
       const e = d.experience || {};
       if ("media_base" in e) setMediaBase(e.media_base);
-      setX({ mode: ["marine", "all"].includes(e.mode) ? e.mode : "off" });
+      setX({ mode: ["marine", "all"].includes(e.mode) ? e.mode : "off", tour: !e.media_base && /^https:\/\//.test(e.tour_url || "") ? e.tour_url : "" });
     }).catch(() => setX({ mode: "off" }));
   }, []);
   useEffect(() => {
@@ -41,5 +42,9 @@ export default function ExperienceGate() {
   }, []);
   if (!x) return <div className="min-h-screen" aria-busy="true" data-testid="experience-wait" />;
   if (x.mode === "off") return <Missing />;
-  return <Guard><Suspense fallback={<div className="min-h-screen" aria-busy="true" data-testid="experience-loading" />}><ExperienceRoutes availability={x.mode} unavailable={<Missing />} /></Suspense></Guard>;
+  const wait = <div className="min-h-screen" aria-busy="true" data-testid="experience-loading" />;
+  if (x.tour) return <Guard><Suspense fallback={wait}><Routes>  {/* TOUR1: empty media base + Hosted tour link → the hosted tour inside the VV page */}
+    {["", "marine", "marine/*"].map((p) => <Route key={p} path={p} element={<HostedTour url={x.tour} />} />)}
+    <Route path="*" element={<Missing />} /></Routes></Suspense></Guard>;
+  return <Guard><Suspense fallback={wait}><ExperienceRoutes availability={x.mode} unavailable={<Missing />} /></Suspense></Guard>;
 }
