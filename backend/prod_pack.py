@@ -7,9 +7,9 @@ import os
 from bson import json_util
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_data", "production_pack.json.gz")
-VERSION = 5  # v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
+VERSION = 6  # v6: + MB23R approved library boards with only their reviewed, credited poster render (+ the kits / textures / render images they use); v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
 OWNER_CODE = "OWNER-3BHK"
-ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review")  # MB23 adds its 4 collections here only when the pack is re-exported after QA
+ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review", "board_cutouts", "board_materials", "boards", "poster_renders")
 
 
 def read_pack(path=PACK):
@@ -77,7 +77,7 @@ def export(path=PACK):
     cur = [{**x, "note": None, "hist": []} for x in d.fit_cur.find({"oid": {"$regex": "^own-"}, "id": {"$exists": True}}, {"_id": 0})]  # staff notes / history stay in preview
     flat = [{**x, "hist": []} for x in d.fit_flat.find({"layout_id": lid, "id": {"$exists": True}}, {"_id": 0})]
     mb = list(d.boards.find({"mb23": True, "mb23_status": "approved"}, {"_id": 0}))
-    rend = [r for x in mb for r in d.poster_renders.find({"board_code": x["code"]}, {"_id": 0}).sort("rendered_at", -1).limit(1)]
+    rend = list(d.poster_renders.find({"id": {"$in": [x["mb23_credit_render"] for x in mb]}}, {"_id": 0}))  # approved posters only: the render that was reviewed and credited
     used = {i["asset_id"] for x in mb for i in x.get("images") or []} | {a for x in mb for a in (x.get("material_kit") or []) + (x.get("cutout_kit") or [])}
     cuts = list(d.board_cutouts.find({"asset_id": {"$in": list(used)}}, {"_id": 0}))
     mats = list(d.board_materials.find({"asset_id": {"$in": list(used)}}, {"_id": 0}))
