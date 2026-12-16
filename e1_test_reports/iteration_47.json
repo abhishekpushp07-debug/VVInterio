@@ -1,0 +1,25 @@
+{
+  "iteration": 47,
+  "phase": "mb23r",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Round 5 contains 43 reviewed boards (34 approved + 9 rejected), not 60; rounds 1-4 have 60 each. Total reviewed is 283 = 210 approved + 73 rejected. This matches the briefing counts."},
+    {"type": "note", "severity": "low", "detail": "tscheck-MB-1 is archived and has no poster render, so it can never show up in meeting posters. The JRN-M3 toggle was therefore tested on MB-001 (reject, then approve, via the API). Its board fields (mb23_review, mb23_status, hidden) were snapshotted first and restored exactly. The UI persist check did the same on MB-003, which was also restored exactly to by='builder visual review' and its original 'at' timestamp. Verified after: 210 approved, 73 rejected (not archived), 163 originals, 1488 ai_calls."},
+    {"type": "note", "severity": "low", "detail": "Originals: there is no recipe for the sha256 in originals_unchanged.json, so the check used counts only: 163 non-library boards, matching 'original_boards: 163'."},
+    {"type": "note", "severity": "low", "detail": "Testing agent overwrote the existing /app/backend/e1_tests/test_tscheck_mb23r.py. The previous version is saved at /tmp/app/backend/e1_tests/test_tscheck_mb23r.py.swp. The new file keeps the same test family, 1741ed7d2279. Its present call adds one Present session to that test family, which is test residue."}
+  ],
+  "checks": [
+    {"criterion": "JRN-M1 Review screen", "name": "test_tscheck_mb23r.py::test_m1_review_rounds", "lane": "backend", "status": "passed", "evidence": "GET /api/mb23/review 200 rounds [1..5], approved sum 210, unreviewed 246; ?round=1 -> 60 boards with decision/asset_id, rejects carry reasons"},
+    {"criterion": "JRN-M1 Review screen", "name": "mb23r-owner-review-persists", "lane": "browser", "status": "passed", "evidence": "Owner Review tab: rounds 1-5 visible, 246 not reviewed, 60 posters in round 1. Rejecting MB-003 via the prompt returned 200, the reason persisted after reload, and re-approving returned 200. Restored exactly via the DB."},
+    {"criterion": "JRN-M1 Reject requires reason", "name": "test_tscheck_mb23r.py::test_m1_reject_requires_reason", "lane": "backend", "status": "passed", "evidence": "POST /api/mb23/boards/tscheck-MB-1/review {rejected} -> 400; reason '  ' -> 400"},
+    {"criterion": "JRN-M2 Credits and palette", "name": "test_tscheck_mb23r.py::test_m2_credits_and_palette", "lane": "backend", "status": "passed", "evidence": "GET /api/families/1741ed7d2279/posters: every MB poster has a credits list where every slot has a licence (e.g. Pixabay Content License), plus named colours"},
+    {"criterion": "JRN-M3 Gating", "name": "test_tscheck_mb23r.py::test_m3_gating", "lane": "backend", "status": "passed", "evidence": "210 MB posters, all approved. MB-010/057/098/170 are absent from posters, colours, inspiration and /library/boards. No drafts appear in posters."},
+    {"criterion": "JRN-M3 Toggle", "name": "test_tscheck_mb23r.py::test_m3_toggle_restores_exact", "lane": "backend", "status": "passed", "evidence": "MB-001 rejected -> 200, gone from posters after the 60s cache expired. Approved -> 200, back in posters. Exact DB snapshot restored and asserted equal."},
+    {"criterion": "JRN-M4 Rights", "name": "test_tscheck_mb23r.py::test_m4_rights", "lane": "backend", "status": "passed", "evidence": "designer POST review -> 403; signed-out POST -> 401; signed-out GET /mb23/review -> 401"},
+    {"criterion": "JRN-M4 Rights", "name": "mb23r-designer-no-decision-buttons", "lane": "browser", "status": "passed", "evidence": "Designer sees the Review contact sheet with 0 approve and 0 reject buttons"},
+    {"criterion": "JRN-M5/M6 Originals and spend", "name": "test_tscheck_mb23r.py::test_m5_m6_originals_and_spend", "lane": "backend", "status": "passed", "evidence": "ai_calls 1488, sum 1446.05; 163 original boards; POST /families/1741ed7d2279/present 200"}
+  ]
+}

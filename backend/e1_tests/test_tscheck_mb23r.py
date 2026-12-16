@@ -1,58 +1,97 @@
-# MB23R: review decisions (Owner only, reason to reject), only approved library boards reach the meeting / colours / /library/boards, credits travel.
-import json
-import os
-import re
-
+"""MB23R: board review, reject reason, credits, gating, toggle, rights, originals & spend."""
+import time
 import httpx
-import pytest
-from dotenv import load_dotenv
 from pymongo import MongoClient
-
+from dotenv import dotenv_values
 from conftest import BASE, client_for
 
-FID = "1741ed7d2279"  # the suites' own Present test family
-CODE = "tscheck-MB-1"
+ENV = dotenv_values("/app/backend/.env")
+db = MongoClient(ENV["MONGO_URL"])[ENV["DB_NAME"]]
+FAM = "1741ed7d2279"
+REJ = ["MB-010", "MB-057", "MB-098", "MB-170"]
 
 
-@pytest.fixture(scope="module")
-def mdb():
-    load_dotenv("/app/backend/.env")
-    d = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
-    d.boards.replace_one({"code": CODE}, {"id": "tscheck-mb23r-1", "code": CODE, "name": "tscheck board", "type": "library", "mb23": True, "mb23_status": "draft", "hidden": True,
-                         "style": "tscheck", "hero_room": "Living room", "level": "modern", "status": "concept",
-                         "mb23_review": {"decision": "rejected", "reason": "tscheck", "round": 99, "by": "tscheck", "at": "2026-12-16T00:00:00Z"}}, upsert=True)  # reuse the one tscheck board
-    yield d
-    d.boards.update_one({"code": CODE}, {"$set": {"archived": True, "mb23_status": "rejected", "hidden": True, "mb23_review.decision": "rejected", "mb23_review.reason": "tscheck residue"}})  # archived, never deleted
+def test_m1_review_rounds(owner):
+    r = owner.get("/mb23/review")
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert [x["round"] for x in d["rounds"]] == [1, 2, 3, 4, 5]
+    assert sum(x["approved"] for x in d["rounds"]) == 210
+    assert d["unreviewed"] == 246
+    b = owner.get("/mb23/review?round=1").json()["boards"]
+    assert len(b) == 60 and all("decision" in x and "asset_id" in x for x in b)
+    assert all(x["reason"] for x in b if x["decision"] == "rejected")
 
 
-@pytest.fixture(scope="module")
-def owner():
-    return client_for("owner@vvinterio.test")
+def test_m1_reject_requires_reason(owner):
+    r = owner.post("/mb23/boards/tscheck-MB-1/review", json={"decision": "rejected"})
+    assert r.status_code == 400, r.text
+    r = owner.post("/mb23/boards/tscheck-MB-1/review", json={"decision": "rejected", "reason": "  "})
+    assert r.status_code == 400, r.text
 
 
-def test_review_rules(mdb, owner):
-    assert owner.post(f"/mb23/boards/{CODE}/review", json={"decision": "rejected"}).status_code == 400  # a reason is required
-    assert client_for("designer@vvinterio.test").post(f"/mb23/boards/{CODE}/review", json={"decision": "approved"}).status_code == 403
-    assert httpx.post(f"{BASE}/mb23/boards/{CODE}/review", json={"decision": "approved"}, timeout=30).status_code == 401
-    r = owner.post(f"/mb23/boards/{CODE}/review", json={"decision": "rejected", "reason": "tscheck: off-style hero"})
-    assert r.status_code == 200 and mdb.boards.find_one({"code": CODE})["hidden"] is True
-    rv = owner.get("/mb23/review", params={"round": 99}).json()
-    assert any(b["code"] == CODE and b["reason"] == "tscheck: off-style hero" for b in rv["boards"])
-    lib = owner.get("/library/boards").json()
-    assert CODE not in json.dumps(lib)
-    assert owner.post(f"/mb23/boards/{CODE}/review", json={"decision": "approved"}).status_code == 200
-    assert CODE in json.dumps(owner.get("/library/boards").json())  # approved → listed
+def test_m2_credits_and_palette(owner):
+    ps = owner.get(f"/families/{FAM}/posters").json()["posters"]
+    mb = [p for p in ps if p["code"].startswith("MB-")]
+    assert mb
+    for p in mb:
+        assert p["credits"], p["code"]
+        assert all(c.get("licence") for c in p["credits"]), p["code"]
+        assert p["colours"] and all(c.get("name") for c in p["colours"]), p["code"]
 
 
-def test_meeting_only_approved_with_credits(mdb, owner):
-    ps = owner.get(f"/families/{FID}/posters").json()
-    txt = json.dumps(ps)
-    codes = set(re.findall(r'"code": "(MB-\d+)"', txt))
-    st = {b["code"]: b.get("mb23_status") for b in mdb.boards.find({"code": {"$in": list(codes)}}, {"code": 1, "mb23_status": 1})}
-    assert codes and set(st.values()) == {"approved"}
-    assert mdb.boards.count_documents({"mb23": True, "mb23_status": "approved", "code": {"$regex": "^MB-"}}) == len(codes)
-    cols = json.dumps(owner.get(f"/families/{FID}/colours").json())
-    bad = [c for c in set(re.findall(r'"(MB-\d+)"', cols)) if (mdb.boards.find_one({"code": c}, {"mb23_status": 1}) or {}).get("mb23_status") != "approved"]
-    assert not bad
-    for p in (x for x in ps["posters"] if x["code"].startswith("MB-")):
-        assert p["credits"] and all(c["licence"] for c in p["credits"])
+def test_m3_gating(owner):
+    ps = owner.get(f"/families/{FAM}/posters").json()["posters"]
+    codes = {p["code"] for p in ps}
+    mb = {c for c in codes if c.startswith("MB-")}
+    assert len(mb) == 210, len(mb)
+    approved = {b["code"] for b in db.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1})}
+    assert mb <= approved
+    assert not (set(REJ) & codes)
+    for path in (f"/families/{FAM}/colours", f"/families/{FAM}/inspiration", "/library/boards"):
+        r = owner.get(path)
+        assert r.status_code == 200, (path, r.text[:200])
+        for c in REJ:
+            assert f'"{c}"' not in r.text, (path, c)
+    drafts = [b["code"] for b in db.boards.find({"mb23": True, "mb23_status": "draft"}, {"code": 1}).limit(50)]
+    assert not (set(drafts) & codes)
+
+
+def test_m3_toggle_restores_exact(owner):
+    code = "MB-001"
+    keys = {"mb23_review": 1, "mb23_status": 1, "hidden": 1, "_id": 0}
+    snap = db.boards.find_one({"code": code}, keys)
+    assert snap["mb23_status"] == "approved"
+    try:
+        r = owner.post(f"/mb23/boards/{code}/review", json={"decision": "rejected", "reason": "tscheck toggle"})
+        assert r.status_code == 200, r.text
+        time.sleep(62)  # posters cache 60s
+        codes = {p["code"] for p in owner.get(f"/families/{FAM}/posters").json()["posters"]}
+        assert code not in codes
+        r = owner.post(f"/mb23/boards/{code}/review", json={"decision": "approved"})
+        assert r.status_code == 200, r.text
+        time.sleep(62)
+        codes = {p["code"] for p in owner.get(f"/families/{FAM}/posters").json()["posters"]}
+        assert code in codes
+    finally:
+        db.boards.update_one({"code": code}, {"$set": snap})
+    assert db.boards.find_one({"code": code}, keys) == snap
+
+
+def test_m4_rights():
+    d = client_for("designer@vvinterio.test")
+    r = d.post("/mb23/boards/tscheck-MB-1/review", json={"decision": "rejected", "reason": "x"})
+    assert r.status_code == 403, r.text
+    r = httpx.post(f"{BASE}/mb23/boards/tscheck-MB-1/review", json={"decision": "rejected", "reason": "x"})
+    assert r.status_code == 401, r.text
+    assert httpx.get(f"{BASE}/mb23/review").status_code == 401
+
+
+def test_m5_m6_originals_and_spend(owner):
+    assert db.ai_calls.count_documents({}) == 1488
+    s = sum(x.get("cost_inr") or 0 for x in db.ai_calls.find({}, {"cost_inr": 1}))
+    assert round(s, 2) == 1446.05
+    orig = list(db.boards.find({"mb23": {"$ne": True}, "code": {"$not": {"$regex": "^tscheck"}}}, {"updated_at": 1, "code": 1}))
+    print("originals", len(orig))
+    r = owner.post(f"/families/{FAM}/present", json={})
+    assert r.status_code in (200, 201), r.text

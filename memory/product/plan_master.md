@@ -87,7 +87,7 @@ Before S1.1, two small pockets:
 | M1.2 | Credits and colour palettes per board | Every board credited | Done (builder) | c4bfe3b | mb23r/credits_run.json (210/210 credited + palette, 0 short) |
 | M1.3 | Publish approved boards to meetings / Inspiration | Only approved boards | Done (builder) | 5472034 | e1_tests/test_tscheck_mb23r.py (2 pass); originals_unchanged.json |
 | M1.4 | Production pack add-only, with the approved posters only | Fresh-db, upgrade and double-boot proofs | Done (builder) | 72fd0b1 | mb23r/pack_proof.json (fresh / upgrade v5→v6 / double-boot; 0 existing changed; 210 approved, 0 drafts) |
-| M1.5 | Independent e2e | Pass | Root | — | — |
+| M1.5 | Independent e2e | Pass | Done (root, independent) | — | e1_test_reports/iteration_47.json (9/9) |
 
 ### P6 · FM5 — meeting polish
 | Pocket | Scope | Accept |
