@@ -18,9 +18,16 @@ function Switch({ label, active, onChange }) {
 
 function Marker({ room, units, measured, linked, onEnter }) {
   const [x, y, size] = room.xy;
-  // Keep neighbouring bath targets distinct at phone widths. The room list is an alternate input.
+  // Leave the camera and measurement labels at their plan coordinates.
+  // The two bath centres are 136 plan units apart. Expand outwards only
+  // at the shared edge. The room list remains usable on short screens.
   const r = Math.max(size / 2, 10 * units);
-  const hit = Math.min(61, Math.max(r, 22 * units));
+  const hit = Math.min(106, Math.max(r, 22.05 * units));
+  const direction = room.slug === "ensuite" ? -1 : room.slug === "common" ? 1 : 0;
+  // Give the neighbouring master target the same 4-unit gap at fit-to-screen.
+  const offset = room.slug === "master"
+    ? -Math.max(0, 3 * hit - 294)
+    : direction * Math.max(0, hit - 66);
   const labelSize = Math.max(16, Math.min(21, 11 * units));
   const drop = linked ? r + 19 : 0;
   return (
@@ -64,7 +71,7 @@ function Marker({ room, units, measured, linked, onEnter }) {
           }}
         >
           <title>{room.name}</title>
-          <circle r={hit} fill="transparent" />
+          <rect x={offset - hit} y={-hit} width={2 * hit} height={2 * hit} fill="transparent" />
           <circle className="vx-pl-node" r={r} strokeWidth={units * 1.6} />
           <Camera
             width={r * 1.19}

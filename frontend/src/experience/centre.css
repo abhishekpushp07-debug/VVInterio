@@ -178,3 +178,126 @@
 @media(prefers-reduced-motion:reduce){
 .vx-root *{transition-duration:0s!important;scroll-behavior:auto!important;animation-duration:.01ms!important}
 }
+
+/* Marine 003 touch targets (appended, z/t003/touch.css) */
+/* Marine touch controls. Append to experience/centre.css, loaded on every view.
+   Targets use physical CSS boxes. SVG geometry and pointer handling stay intact. */
+@media (max-width: 980px), (pointer: coarse), (max-height: 525px) {
+  .vx-root {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  .vx-root .vx-top :is(button,a),
+  .vx-root .vx-stage :is(.vx-line-link,.vx-round,.vx-current,.vx-slides button,.vx-alt button),
+  .vx-root .vx-panel .vx-round,
+  .vx-root .vx-stage .vx-pl-page :is(.vx-pl-toolbar,.vx-pl-zoom,.vx-pl-controls) :is(button,a,select,input,.vx-pl-add),
+  .vx-root .vx-stage .vx-fl-view :is(.vx-fl-bar,.vx-fl-summary,.vx-fl-parts,.vx-fl-error) :is(button,a),
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui :is(.vx-sp-tools,.vx-sp-turn) button,
+  .vx-root .vx-stage .vx-sp-root .vx-sp-map,
+  .vx-root .vx-stage .vx-pn-scene .vx-pn-pin,
+  .vx-root .vx-stage .vx-legend .vx-filmstrip a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .vx-root .vx-stage .vx-current {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-wrap: anywhere;
+  }
+  .vx-root .vx-stage .vx-pl-under { flex-wrap: nowrap; gap: 6px; }
+  .vx-root .vx-stage .vx-pl-zoom { flex: none; }
+  .vx-root .vx-stage .vx-pl-toolbar .vx-pl-toggles { max-width: 100%; margin-inline-start: 0; }
+  .vx-root .vx-stage .vx-pl-toolbar .vx-pl-message { min-width: 0; overflow-wrap: anywhere; }
+  .vx-root .vx-stage .vx-pl-drawing .vx-pl-under { padding-bottom: max(3px,env(safe-area-inset-bottom,0px)); }
+  .vx-root .vx-stage .vx-fl-bar { min-height: 46px; }
+  .vx-root .vx-stage .vx-sp-ui .vx-sp-pick { min-height: 46px; }
+  .vx-root .vx-stage .vx-filmstrip img { min-height: 44px; }
+}
+/* Give the home links room to move into the existing menu. */
+@media (max-width: 980px) {
+  .vx-root.vx-home .vx-wide-nav { display: none; }
+  .vx-root.vx-home .vx-tools .vx-menu { display: flex; }
+}
+@media (max-width: 640px) {
+  .vx-root:not(.vx-home) .vx-top {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .vx-root .vx-top .vx-selector {
+    position: static;
+    transform: none;
+    justify-self: center;
+    max-width: 100%;
+    padding-inline: 6px;
+    overflow-wrap: anywhere;
+  }
+  .vx-root .vx-rooms .vx-row { flex-wrap: wrap; gap: 5px; }
+  .vx-root .vx-legend .vx-filmstrip { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .vx-root .vx-stage .vx-pl-toolbar .vx-pl-toggles { margin-inline: 0; }
+  .vx-root .vx-stage .vx-pl-toolbar .vx-pl-message { width: 100%; }
+}
+@media (max-width: 420px) {
+  .vx-root .vx-stage .vx-pl-page .vx-pl-toolbar { gap: 3px; padding: 4px 7px; }
+  .vx-root .vx-stage .vx-pl-page .vx-pl-toolbar .vx-pl-segment > button { padding-inline: 5px; }
+  .vx-root .vx-stage .vx-pl-page .vx-pl-toolbar .vx-pl-pdf { gap: 3px; padding-inline: 4px; }
+  .vx-root .vx-stage .vx-pl-toolbar .vx-pl-cta > svg { display: none; }
+  .vx-root .vx-stage .vx-pl-toolbar .vx-pl-cta { padding-inline: 8px; }
+  .vx-root .vx-stage .vx-pl-under .vx-pl-hint { max-width: calc(100% - 176px); }
+}
+@media (max-width: 365px) {
+  .vx-root .vx-stage .vx-sp-orbit .vx-sp-ui .vx-sp-actions .vx-sp-enter { padding-inline: 8px; }
+}
+@media (max-height: 525px) and (orientation: landscape) {
+  .vx-root .vx-top,.vx-root.vx-home .vx-top { min-height: 50px; height: 50px; }
+  .vx-root .vx-stage .vx-pl-toolbar { padding: 2px 6px; gap: 3px; }
+  .vx-root .vx-stage .vx-pl-toolbar .vx-pl-message { margin-inline: auto 0; width: auto; flex: 1 1 80px; }
+  .vx-root .vx-stage .vx-pl-segment.vx-pl-zoom { padding: 1px; }
+  .vx-root .vx-stage .vx-pn-scene { --bottom: max(8px,env(safe-area-inset-bottom,0px)); }
+  .vx-root .vx-stage .vx-fl-view .vx-fl-screen { max-width: 100%; }
+}
+@media (max-height: 385px) and (min-width: 520px) {
+  .vx-root .vx-stage .vx-sp-walk .vx-sp-ui .vx-sp-tools {
+    flex-direction: row;
+    right: calc(var(--sp-gap) + 85px);
+    top: var(--sp-gap);
+    transform: none;
+  }
+}
+@media (max-height: 385px) and (min-width: 520px) and (max-width: 800px) {
+  .vx-root .vx-stage .vx-pn-scene .vx-pn-tools {
+    flex-direction: row;
+    left: calc(var(--px) + 104px);
+    right: auto;
+    top: var(--py);
+    transform: none;
+  }
+}
+
+/* Marine 003 optional landscape companion (adopted after the 44x44 overlap check) */
+/* Optional Marine plan-only companion. Keep zoom reachable above the room list
+   while the drawing fills the left column on short landscape phones. */
+@container vx-pl (max-height: 434px) and (min-width: 531px) {
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-content {
+    grid-template-columns: minmax(0, 1fr) clamp(245px, 43%, 285px);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-drawing { display: contents; }
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-surface {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-under {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+    padding: 3px;
+  }
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-hint { display: none; }
+  .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-rooms {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

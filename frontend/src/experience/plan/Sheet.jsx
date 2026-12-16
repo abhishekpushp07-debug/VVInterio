@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Minus, Plus, Scan } from "lucide-react";
 
 const bound = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
@@ -21,7 +21,10 @@ export default function Sheet({ label, source, tools, children, controls, keyboa
 
   const setView = ({ x, y, zoom: value }) => {
     const z = bound(value, 1, 6);
-    const box = host.current.getBoundingClientRect();
+    const surface = host.current;
+    const drawing = canvas.current;
+    if (!surface?.isConnected || !drawing?.isConnected) return;
+    const box = surface.getBoundingClientRect();
     if (box.width < 1 || box.height < 1) return;
     const scale = Math.min(box.width / 1300, box.height / 1010) * z;
     const halfW = (box.width * 0.5) / scale;
@@ -29,7 +32,7 @@ export default function Sheet({ label, source, tools, children, controls, keyboa
     const cx = halfW >= 650 ? 650 : bound(x, halfW, 1300 - halfW);
     const cy = halfH >= 505 ? 505 : bound(y, halfH, 1010 - halfH);
     view.current = { x: cx, y: cy, zoom: z };
-    canvas.current.setAttribute("viewBox", [cx - halfW, cy - halfH, halfW * 2, halfH * 2].join(" "));
+    drawing.setAttribute("viewBox", [cx - halfW, cy - halfH, halfW * 2, halfH * 2].join(" "));
     setZoom(z);
     setUnit(1 / scale);
   };
@@ -45,17 +48,26 @@ export default function Sheet({ label, source, tools, children, controls, keyboa
   latest.current = { tools, onEnter, zoomAt };
   const toSheet = (p) => new DOMPoint(p.x, p.y).matrixTransform(canvas.current.getScreenCTM().inverse());
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = canvas.current;
-    const resize = new ResizeObserver(() => setView(view.current));
-    resize.observe(host.current);
+    const surface = host.current;
+    if (!el || !surface) return;
+    // A room pin can unmount the plan while a resize is already queued.
+    let active = true;
+    const current = () => active && surface === host.current && el === canvas.current &&
+      surface.isConnected && el.isConnected;
+    const resize = new ResizeObserver(() => {
+      if (current()) setView(view.current);
+    });
+    resize.observe(surface);
     const wheel = (event) => {
-      if (event.ctrlKey || pointers.current.size) return;
+      if (!current() || event.ctrlKey || pointers.current.size) return;
       event.preventDefault();
       latest.current.zoomAt(Math.exp(-bound(event.deltaY, -140, 140) * 0.0027), toSheet(position(event)));
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => {
+      active = false;
       resize.disconnect();
       el.removeEventListener("wheel", wheel);
     };
