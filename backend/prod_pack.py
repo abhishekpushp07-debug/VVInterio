@@ -7,7 +7,7 @@ import os
 from bson import json_util
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_data", "production_pack.json.gz")
-VERSION = 3  # v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
+VERSION = 4  # v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
 OWNER_CODE = "OWNER-3BHK"
 ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review")  # MB23 adds its 4 collections here only when the pack is re-exported after QA
 

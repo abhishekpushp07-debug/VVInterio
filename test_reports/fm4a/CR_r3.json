@@ -1,0 +1,392 @@
+[
+ {
+  "n": 1,
+  "id": "10c21f96cd45",
+  "source": "pixabay",
+  "query": "sideboard",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "sideboard 99%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "a0876eca55ba",
+  "source": "pixabay",
+  "query": "sideboard",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "none 44%",
+   "band": "M",
+   "level": "modern 64%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "202c7fa796c3",
+  "source": "pixabay",
+  "query": "sideboard",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "none 93%",
+   "band": "M",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "b41efd27c55a",
+  "source": "pixabay",
+  "query": "credenza dining",
+  "w": 6048,
+  "h": 4032,
+  "proposal": {
+   "type": "crockery unit 100%",
+   "band": "L",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "9e6743958c58",
+  "source": "pixabay",
+  "query": "credenza dining",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "crockery unit 94%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "f37f89cb6ec2",
+  "source": "pixabay",
+  "query": "dining sideboard interior",
+  "w": 3444,
+  "h": 2295,
+  "proposal": {
+   "type": "crockery unit 98%",
+   "band": "L",
+   "level": "royal 85%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "8beae471972c",
+  "source": "pixabay",
+  "query": "credenza dining",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "crockery unit 88%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "b4fbda1e6cf6",
+  "source": "pixabay",
+  "query": "credenza dining",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "crockery unit 76%",
+   "band": "L",
+   "level": "royal 61%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "c6034fbb7717",
+  "source": "openverse",
+  "query": "dining room",
+  "w": 4289,
+  "h": 3177,
+  "proposal": {
+   "type": "crockery unit 98%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "3adab5019a31",
+  "source": "openverse",
+  "query": "dining room interior",
+  "w": 4000,
+  "h": 2857,
+  "proposal": {
+   "type": "sideboard 97%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "7de355a21cd3",
+  "source": "openverse",
+  "query": "dining room",
+  "w": 6411,
+  "h": 3312,
+  "proposal": {
+   "type": "none 89%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "d7a056b0566c",
+  "source": "openverse",
+  "query": "dining room",
+  "w": 3333,
+  "h": 2149,
+  "proposal": {
+   "type": "crockery unit 39%",
+   "band": "M",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "f1d446d457d6",
+  "source": "pixabay",
+  "query": "dining area apartment",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "none 96%",
+   "band": "L",
+   "level": "modern 75%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "46deb407ce60",
+  "source": "pixabay",
+  "query": "dining area apartment",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "kitchen cabinets 36%",
+   "band": "L",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "86702066f877",
+  "source": "pixabay",
+  "query": "dining area apartment",
+  "w": 3000,
+  "h": 1998,
+  "proposal": {
+   "type": "none 45%",
+   "band": "L",
+   "level": "modern 93%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "cb60c8ac9ba5",
+  "source": "pixabay",
+  "query": "dining area apartment",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "none 74%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "c25d7dc53771",
+  "source": "pixabay",
+  "query": "dining room cabinet",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "kitchen cabinets 99%",
+   "band": "S",
+   "level": "modern 84%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "9bf760d4f059",
+  "source": "pixabay",
+  "query": "dining room cabinet",
+  "w": 4134,
+  "h": 2759,
+  "proposal": {
+   "type": "crockery unit 84%",
+   "band": "L",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "1f6bfc2b2a2f",
+  "source": "pixabay",
+  "query": "dining room cabinet",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "kitchen cabinets 78%",
+   "band": "S",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "4f4297346bae",
+  "source": "pixabay",
+  "query": "dining room cabinet",
+  "w": 3000,
+  "h": 2200,
+  "proposal": {
+   "type": "kitchen cabinets 50%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "c38be4cba9dd",
+  "source": "pixabay",
+  "query": "dining room furniture",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "crockery unit 46%",
+   "band": "S",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "c9760e6d30e1",
+  "source": "pixabay",
+  "query": "dining room cabinet",
+  "w": 5160,
+  "h": 3870,
+  "proposal": {
+   "type": "kitchen cabinets 87%",
+   "band": "L",
+   "level": "modern 69%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "171602d384ba",
+  "source": "pixabay",
+  "query": "dining room interior",
+  "w": 5548,
+  "h": 3699,
+  "proposal": {
+   "type": "crockery unit 100%",
+   "band": "L",
+   "level": "royal 94%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "277de583db9c",
+  "source": "pixabay",
+  "query": "modern dining room",
+  "w": 4608,
+  "h": 3072,
+  "proposal": {
+   "type": "kitchen cabinets 47%",
+   "band": "M",
+   "level": "minimal 70%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "ca9993f428cc",
+  "source": "pixabay",
+  "query": "dining room furniture",
+  "w": 2940,
+  "h": 1960,
+  "proposal": {
+   "type": "none 83%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "b338cadef077",
+  "source": "pixabay",
+  "query": "dining room furniture",
+  "w": 3384,
+  "h": 2324,
+  "proposal": {
+   "type": "crockery unit 87%",
+   "band": "L",
+   "level": "royal 57%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "8f0f9fa7d811",
+  "source": "pixabay",
+  "query": "sideboard",
+  "w": 2200,
+  "h": 1467,
+  "proposal": {
+   "type": "sideboard 98%",
+   "band": "S",
+   "level": "modern 81%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "989acb5477f4",
+  "source": "pixabay",
+  "query": "sideboard",
+  "w": 4046,
+  "h": 2768,
+  "proposal": {
+   "type": "mirror-front wardrobe 64%",
+   "band": "M",
+   "level": "royal 80%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "c6ed31c4b182",
+  "source": "pixabay",
+  "query": "sideboard",
+  "w": 6016,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 43%",
+   "band": "S",
+   "level": "modern 90%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "0aa9198d1de3",
+  "source": "pixabay",
+  "query": "display cabinet",
+  "w": 6937,
+  "h": 4999,
+  "proposal": {
+   "type": "none 98%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ }
+]

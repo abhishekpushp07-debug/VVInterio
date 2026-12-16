@@ -1,0 +1,782 @@
+[
+ {
+  "n": 1,
+  "id": "c1a67a301186",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "kids bed 57%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "f22cb4730735",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 2000,
+  "h": 1333,
+  "proposal": {
+   "type": "four-poster bed 62%",
+   "band": "S",
+   "level": "royal 50%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "7141b847c2f1",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "upholstered bed 85%",
+   "band": "S",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "bd69003869c7",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 4752,
+  "h": 3168,
+  "proposal": {
+   "type": "four-poster bed 89%",
+   "band": "M",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "dbc12f7fb44e",
+  "source": "pixabay",
+  "query": "contemporary bedroom",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "storage bed 71%",
+   "band": "M",
+   "level": "modern 93%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "3563ba50744a",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 3456,
+  "h": 2304,
+  "proposal": {
+   "type": "upholstered bed 41%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "0d5674f6b8ef",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 75%",
+   "band": "M",
+   "level": "minimal 75%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "d7c4be679a3a",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 3264,
+  "h": 2448,
+  "proposal": {
+   "type": "upholstered bed 96%",
+   "band": "L",
+   "level": "royal 97%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "b2d45e195f85",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 5355,
+  "h": 3570,
+  "proposal": {
+   "type": "none 62%",
+   "band": "S",
+   "level": "royal 89%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "b64f9beb8fac",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "none 80%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "9f0bf484a1dd",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "wingback bed 28%",
+   "band": "M",
+   "level": "modern 90%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "db3a1f257e6e",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 4752,
+  "h": 3168,
+  "proposal": {
+   "type": "daybed 46%",
+   "band": "S",
+   "level": "modern 71%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "8d3ae937f227",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 3872,
+  "h": 2592,
+  "proposal": {
+   "type": "daybed 48%",
+   "band": "S",
+   "level": "royal 97%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "3f7e779153f6",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 6016,
+  "h": 4000,
+  "proposal": {
+   "type": "none 86%",
+   "band": "S",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "e989fa84d9a5",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 4984,
+  "h": 3582,
+  "proposal": {
+   "type": "four-poster bed 72%",
+   "band": "S",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "65393183b9f0",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 2592,
+  "h": 1944,
+  "proposal": {
+   "type": "upholstered bed 43%",
+   "band": "S",
+   "level": "minimal 43%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "b566db07e7ef",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 39%",
+   "band": "S",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "6202a0695a7f",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 2048,
+  "h": 1536,
+  "proposal": {
+   "type": "wingback bed 63%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "dbc40d85dfe9",
+  "source": "pixabay",
+  "query": "contemporary bedroom",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "wingback bed 42%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "eb5cc2abd16a",
+  "source": "pixabay",
+  "query": "contemporary bedroom",
+  "w": 6016,
+  "h": 4000,
+  "proposal": {
+   "type": "upholstered bed 45%",
+   "band": "M",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "0251b12b80a6",
+  "source": "pixabay",
+  "query": "contemporary bedroom",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "upholstered bed 79%",
+   "band": "L",
+   "level": "modern 84%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "af886292bc86",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "platform bed 40%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "fcca3426fc3e",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "upholstered bed 53%",
+   "band": "M",
+   "level": "modern 53%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "3aabfef486cd",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "upholstered bed 34%",
+   "band": "S",
+   "level": "minimal 52%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "3fe071ce83eb",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "panelled bed 95%",
+   "band": "M",
+   "level": "minimal 75%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "c7ad4ad75761",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "panelled bed 80%",
+   "band": "M",
+   "level": "royal 77%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "5d6e5c6b259b",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 39%",
+   "band": "S",
+   "level": "modern 61%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "adfc23325248",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "upholstered bed 66%",
+   "band": "S",
+   "level": "minimal 67%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "93bedce9290f",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 4103,
+  "h": 3077,
+  "proposal": {
+   "type": "kids bed 82%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "8dbdc7d232ff",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "floating bed 46%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "9981913d3733",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "none 64%",
+   "band": "L",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "163e47249123",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 6573,
+  "h": 4382,
+  "proposal": {
+   "type": "daybed 49%",
+   "band": "S",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "5fa2e016b279",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 3921,
+  "h": 2971,
+  "proposal": {
+   "type": "storage bed 88%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "ff2a7c70e285",
+  "source": "openverse",
+  "query": "bedroom decor",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "0314f752c5b6",
+  "source": "openverse",
+  "query": "bedroom decor",
+  "w": 5000,
+  "h": 3333,
+  "proposal": {
+   "type": "upholstered bed 88%",
+   "band": "S",
+   "level": "modern 61%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "95bc1280ec04",
+  "source": "openverse",
+  "query": "bedroom furniture",
+  "w": 3617,
+  "h": 2582,
+  "proposal": {
+   "type": "none 89%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "3d23ada29380",
+  "source": "openverse",
+  "query": "double bed",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "panelled bed 44%",
+   "band": "L",
+   "level": "royal 60%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "f663c36cc928",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 6533,
+  "h": 4355,
+  "proposal": {
+   "type": "daybed 36%",
+   "band": "M",
+   "level": "minimal 76%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "365e3b08025a",
+  "source": "openverse",
+  "query": "bedroom furniture",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "none 97%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "73541784a1d3",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "upholstered bed 48%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "493d88ef718e",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 4460,
+  "h": 2973,
+  "proposal": {
+   "type": "floating bed 32%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "62173b91431f",
+  "source": "pixabay",
+  "query": "grey bedroom",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 80%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 43,
+  "id": "336b9570a9b1",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 3072,
+  "h": 2048,
+  "proposal": {
+   "type": "none 36%",
+   "band": "L",
+   "level": "royal 74%"
+  }
+ },
+ {
+  "n": 44,
+  "id": "55db5a2574ab",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 4752,
+  "h": 3168,
+  "proposal": {
+   "type": "daybed 62%",
+   "band": "M",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 45,
+  "id": "cd6177e0fbda",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "kids bed 90%",
+   "band": "S",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 46,
+  "id": "a9cebb44b333",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 5472,
+  "h": 3078,
+  "proposal": {
+   "type": "none 49%",
+   "band": "M",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 47,
+  "id": "9f7aaa18a96c",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "daybed 54%",
+   "band": "S",
+   "level": "minimal 89%"
+  }
+ },
+ {
+  "n": 48,
+  "id": "a7fdef611055",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 2048,
+  "h": 1445,
+  "proposal": {
+   "type": "none 98%",
+   "band": "S",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 49,
+  "id": "dc1142bf93f5",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 3998,
+  "h": 2808,
+  "proposal": {
+   "type": "none 33%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 50,
+  "id": "e9fbe62bee69",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 3919,
+  "h": 2200,
+  "proposal": {
+   "type": "daybed 36%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 51,
+  "id": "e537d025ba1d",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 4889,
+  "h": 3164,
+  "proposal": {
+   "type": "four-poster bed 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 52,
+  "id": "d3d3fc403b8f",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "none 64%",
+   "band": "M",
+   "level": "royal 67%"
+  }
+ },
+ {
+  "n": 53,
+  "id": "6585c476e377",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 3000,
+  "h": 1977,
+  "proposal": {
+   "type": "upholstered bed 89%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 54,
+  "id": "60aab4b25c0d",
+  "source": "pixabay",
+  "query": "elegant bedroom",
+  "w": 3456,
+  "h": 2592,
+  "proposal": {
+   "type": "none 64%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 55,
+  "id": "bba6070becf8",
+  "source": "pixabay",
+  "query": "contemporary bedroom",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "floating bed 44%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 56,
+  "id": "f56fbedfdedb",
+  "source": "pixabay",
+  "query": "bedroom decor",
+  "w": 7968,
+  "h": 5320,
+  "proposal": {
+   "type": "none 62%",
+   "band": "S",
+   "level": "royal 96%"
+  }
+ },
+ {
+  "n": 57,
+  "id": "511dcaea2663",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 4368,
+  "h": 2912,
+  "proposal": {
+   "type": "none 95%",
+   "band": "M",
+   "level": "minimal 49%"
+  }
+ },
+ {
+  "n": 58,
+  "id": "b35b6553dc95",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 3815,
+  "h": 2490,
+  "proposal": {
+   "type": "floating bed 44%",
+   "band": "M",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 59,
+  "id": "8f5712732fc4",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 4592,
+  "h": 3056,
+  "proposal": {
+   "type": "bunk bed 54%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 60,
+  "id": "d64099617f50",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 4512,
+  "h": 3000,
+  "proposal": {
+   "type": "kids bed 46%",
+   "band": "S",
+   "level": "minimal 73%"
+  }
+ }
+]

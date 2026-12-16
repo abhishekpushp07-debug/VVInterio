@@ -1,0 +1,431 @@
+[
+ {
+  "n": 1,
+  "id": "0086d524ccd1",
+  "source": "pixabay",
+  "query": "flat screen tv living room",
+  "w": 5573,
+  "h": 3720,
+  "proposal": {
+   "type": "none 32%",
+   "band": "S",
+   "level": "minimal 74%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "174ddbce2a2e",
+  "source": "unsplash",
+  "query": "tv living room interior",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "none 55%",
+   "band": "L",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "c53fd12e1758",
+  "source": "unsplash",
+  "query": "tv living room interior",
+  "w": 3984,
+  "h": 2656,
+  "proposal": {
+   "type": "TV wall unit 50%",
+   "band": "M",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "3db3fe9c51c0",
+  "source": "unsplash",
+  "query": "tv living room interior",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "none 99%",
+   "band": "M",
+   "level": "minimal 73%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "d8b1ae8e3783",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "TV wall unit 97%",
+   "band": "L",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "cec09190d868",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "none 36%",
+   "band": "M",
+   "level": "modern 59%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "de0f69590670",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 5653,
+  "h": 3776,
+  "proposal": {
+   "type": "sideboard 70%",
+   "band": "S",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "0004cb40aa42",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 89%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "bd1e05360f54",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 5674,
+  "h": 3783,
+  "proposal": {
+   "type": "TV wall unit 92%",
+   "band": "M",
+   "level": "minimal 78%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "043982f2204d",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "none 77%",
+   "band": "L",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "4b8325cc4588",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 6960,
+  "h": 4640,
+  "proposal": {
+   "type": "TV wall unit 94%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "ba05eb8329eb",
+  "source": "pixabay",
+  "query": "tv cabinet",
+  "w": 5999,
+  "h": 3681,
+  "proposal": {
+   "type": "TV wall unit 70%",
+   "band": "S",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "8de45eed3709",
+  "source": "pixabay",
+  "query": "television interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 60%",
+   "band": "S",
+   "level": "royal 73%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "b98081d44f11",
+  "source": "unsplash",
+  "query": "tv living room interior",
+  "w": 6143,
+  "h": 4095,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "L",
+   "level": "minimal 78%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "91bf57ab5390",
+  "source": "unsplash",
+  "query": "tv living room interior",
+  "w": 4000,
+  "h": 2400,
+  "proposal": {
+   "type": "TV wall unit 86%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "077141ac5ade",
+  "source": "unsplash",
+  "query": "tv living room interior",
+  "w": 6144,
+  "h": 4098,
+  "proposal": {
+   "type": "display showcase 55%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "2b5948f1beb1",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 7589,
+  "h": 4015,
+  "proposal": {
+   "type": "TV wall unit 87%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "e15d67843ded",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 7008,
+  "h": 3944,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "M",
+   "level": "modern 54%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "20ea195e4813",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "TV wall unit 90%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "38d1517a7605",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "e40fc3b20533",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "M",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "141ae307facb",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 99%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "4f54e79d7ee7",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "b41a43df353e",
+  "source": "unsplash",
+  "query": "living room television wall",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "M",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "bab5ef6351e6",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 4700,
+  "h": 3200,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "M",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "7ae1c4f56115",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 2000,
+  "h": 1124,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "c74bc8549c69",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 96%",
+   "band": "M",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "3e91649aac2c",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 7793,
+  "h": 5189,
+  "proposal": {
+   "type": "TV wall unit 89%",
+   "band": "M",
+   "level": "minimal 57%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "830a8801fca7",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "TV wall unit 95%",
+   "band": "M",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "62976bf07fcd",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 5629,
+  "h": 3753,
+  "proposal": {
+   "type": "TV wall unit 100%",
+   "band": "S",
+   "level": "modern 63%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "9a99d119d8f2",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 5550,
+  "h": 3825,
+  "proposal": {
+   "type": "TV wall unit 74%",
+   "band": "M",
+   "level": "minimal 79%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "4e018a1fd1f9",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 3840,
+  "h": 2400,
+  "proposal": {
+   "type": "TV wall unit 94%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "41397296c7df",
+  "source": "unsplash",
+  "query": "flat screen tv living room",
+  "w": 3840,
+  "h": 2400,
+  "proposal": {
+   "type": "TV wall unit 91%",
+   "band": "L",
+   "level": "modern 94%"
+  }
+ }
+]

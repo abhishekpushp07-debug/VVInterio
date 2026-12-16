@@ -1,0 +1,522 @@
+[
+ {
+  "n": 1,
+  "id": "3065c1bf4f4a",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "bed only 99%",
+   "band": "M",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "2c06dbc08bbf",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6059,
+  "h": 4042,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "modern 89%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "17cd5b9bc847",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "bed only 95%",
+   "band": "M",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "dab0c437c691",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6034,
+  "h": 4021,
+  "proposal": {
+   "type": "none 95%",
+   "band": "M",
+   "level": "modern 93%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "b256629c6ef6",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6037,
+  "h": 4022,
+  "proposal": {
+   "type": "none 99%",
+   "band": "M",
+   "level": "modern 80%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "c293409d0104",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6042,
+  "h": 4019,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "modern 64%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "7cbfe3296a65",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 5449,
+  "h": 3633,
+  "proposal": {
+   "type": "bed only 51%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "18bfdb8d45d2",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 6196,
+  "h": 3729,
+  "proposal": {
+   "type": "sliding wardrobe 74%",
+   "band": "M",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "1fb87a2ca3e6",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 5000,
+  "h": 3750,
+  "proposal": {
+   "type": "wardrobe + loft 41%",
+   "band": "M",
+   "level": "modern 71%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "548531ae4f60",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "open + closed wardrobe 75%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "23166ef93d76",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "wardrobe + loft 36%",
+   "band": "S",
+   "level": "minimal 78%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "78f29e7cdb88",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "bed only 76%",
+   "band": "M",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "8121f78eda12",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "open + closed wardrobe 46%",
+   "band": "S",
+   "level": "minimal 73%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "3ffeef4ff4dc",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6725,
+  "h": 4484,
+  "proposal": {
+   "type": "hinged wardrobe 45%",
+   "band": "M",
+   "level": "minimal 67%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "aa5d3974315d",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 50%",
+   "band": "M",
+   "level": "modern 76%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "7208a691d9df",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 8277,
+  "h": 5537,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "e687310d144b",
+  "source": "unsplash",
+  "query": "bedroom with wardrobe",
+  "w": 9504,
+  "h": 6336,
+  "proposal": {
+   "type": "bed only 48%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "23c296beadba",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 12154,
+  "h": 8625,
+  "proposal": {
+   "type": "mirror-front wardrobe 56%",
+   "band": "S",
+   "level": "modern 85%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "740794a09d6c",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "mirror-front wardrobe 59%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "a43db131813c",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 6346,
+  "h": 4231,
+  "proposal": {
+   "type": "wardrobe + loft 74%",
+   "band": "M",
+   "level": "modern 84%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "28cd40380713",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 6181,
+  "h": 4121,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "M",
+   "level": "royal 94%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "6ab8cf796e1f",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 95%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "b62d3eab3fed",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 4000,
+  "h": 2670,
+  "proposal": {
+   "type": "wardrobe + loft 44%",
+   "band": "M",
+   "level": "modern 88%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "062f40558180",
+  "source": "unsplash",
+  "query": "bedroom interior with closet",
+  "w": 3750,
+  "h": 2500,
+  "proposal": {
+   "type": "wardrobe + loft 59%",
+   "band": "S",
+   "level": "minimal 63%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "971d1d386280",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 5333,
+  "h": 4000,
+  "proposal": {
+   "type": "sliding wardrobe 76%",
+   "band": "S",
+   "level": "modern 90%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "0812404a68ae",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 3000,
+  "h": 2296,
+  "proposal": {
+   "type": "wardrobe + loft 42%",
+   "band": "M",
+   "level": "minimal 87%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "1da2b5023ad6",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 5477,
+  "h": 3651,
+  "proposal": {
+   "type": "wardrobe + loft 51%",
+   "band": "S",
+   "level": "minimal 80%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "96eaf634b964",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "hinged wardrobe 45%",
+   "band": "M",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "cd656cedfa2f",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 5904,
+  "h": 3936,
+  "proposal": {
+   "type": "wardrobe + loft 49%",
+   "band": "M",
+   "level": "modern 82%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "724933044a9f",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "mirror-front wardrobe 32%",
+   "band": "M",
+   "level": "minimal 89%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "a716bd494391",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe + loft 60%",
+   "band": "S",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "133eb611a9f8",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe + loft 77%",
+   "band": "M",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "bc61d911894d",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 4288,
+  "h": 2848,
+  "proposal": {
+   "type": "open + closed wardrobe 51%",
+   "band": "S",
+   "level": "modern 65%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "3182f1f01158",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 6102,
+  "h": 4068,
+  "proposal": {
+   "type": "open + closed wardrobe 82%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "2ff4ce448dab",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "mirror-front wardrobe 44%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "09b6d9968a52",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "hinged wardrobe 32%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "4423d0ed782f",
+  "source": "unsplash",
+  "query": "wardrobe interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "hinged wardrobe 72%",
+   "band": "S",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "e21c3cc72aa6",
+  "source": "unsplash",
+  "query": "wardrobe",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "open + closed wardrobe 97%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "78c3068cb959",
+  "source": "unsplash",
+  "query": "wardrobe",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "open + closed wardrobe 74%",
+   "band": "S",
+   "level": "minimal 48%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "2fc185042e71",
+  "source": "unsplash",
+  "query": "wardrobe",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "open + closed wardrobe 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ }
+]

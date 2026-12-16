@@ -1,0 +1,665 @@
+[
+ {
+  "n": 1,
+  "id": "6ded08183386",
+  "source": "pixabay",
+  "query": "galley kitchen",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "straight 47%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "ff05adc96d2a",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 5432,
+  "h": 3621,
+  "proposal": {
+   "type": "parallel 100%",
+   "band": "L",
+   "level": "royal 65%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "0a2a1d359bfa",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 5414,
+  "h": 3609,
+  "proposal": {
+   "type": "parallel 96%",
+   "band": "L",
+   "level": "modern 61%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "09eed692eab1",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 3869,
+  "h": 2579,
+  "proposal": {
+   "type": "none 46%",
+   "band": "S",
+   "level": "minimal 56%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "e1d97d6a3ce3",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "parallel 98%",
+   "band": "L",
+   "level": "royal 66%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "8d7a13e041cf",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "parallel 91%",
+   "band": "S",
+   "level": "royal 44%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "c26622a5a25e",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 3954,
+  "h": 2636,
+  "proposal": {
+   "type": "parallel 95%",
+   "band": "S",
+   "level": "minimal 52%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "69721ce18763",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 1600,
+  "h": 1200,
+  "proposal": {
+   "type": "parallel 100%",
+   "band": "L",
+   "level": "royal 45%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "80d356ef6ead",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 1632,
+  "h": 1224,
+  "proposal": {
+   "type": "parallel 90%",
+   "band": "L",
+   "level": "minimal 43%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "f492529cfe2b",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 3264,
+  "h": 1840,
+  "proposal": {
+   "type": "parallel 95%",
+   "band": "L",
+   "level": "modern 56%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "7974fd4eba02",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "parallel 80%",
+   "band": "S",
+   "level": "minimal 58%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "2e01908b548b",
+  "source": "wikimedia",
+  "query": "galley kitchen",
+  "w": 3680,
+  "h": 2760,
+  "proposal": {
+   "type": "parallel 95%",
+   "band": "L",
+   "level": "minimal 70%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "45413a6f92dd",
+  "source": "wikimedia",
+  "query": "one wall kitchen",
+  "w": 1600,
+  "h": 1200,
+  "proposal": {
+   "type": "none 57%",
+   "band": "M",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "0bf367aa7c37",
+  "source": "wikimedia",
+  "query": "one wall kitchen",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "none 52%",
+   "band": "L",
+   "level": "royal 72%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "03e3884ea41e",
+  "source": "pixabay",
+  "query": "compact apartment kitchen",
+  "w": 4500,
+  "h": 2968,
+  "proposal": {
+   "type": "none 96%",
+   "band": "M",
+   "level": "modern 95%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "fafa001ff4b5",
+  "source": "pixabay",
+  "query": "compact apartment kitchen",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "island 54%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "f23cc1ef7012",
+  "source": "pixabay",
+  "query": "compact apartment kitchen",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "parallel 89%",
+   "band": "S",
+   "level": "minimal 59%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "86b9a723fe20",
+  "source": "pixabay",
+  "query": "compact apartment kitchen",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "none 69%",
+   "band": "S",
+   "level": "modern 86%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "a7d715c99e5d",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 2870,
+  "h": 1998,
+  "proposal": {
+   "type": "none 41%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "246214aca554",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 2729,
+  "h": 1798,
+  "proposal": {
+   "type": "straight 78%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "7bb9dfe7301c",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 4896,
+  "h": 3672,
+  "proposal": {
+   "type": "L-shaped 44%",
+   "band": "L",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "a96ff4a73ea3",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "none 64%",
+   "band": "M",
+   "level": "modern 67%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "b8f2ced5d577",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 2560,
+  "h": 1920,
+  "proposal": {
+   "type": "none 72%",
+   "band": "L",
+   "level": "royal 84%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "0d8a61d07203",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "island 34%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "71111ba8cae7",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 2592,
+  "h": 1936,
+  "proposal": {
+   "type": "L-shaped 33%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "33b8119d2283",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 4493,
+  "h": 2931,
+  "proposal": {
+   "type": "U-shaped 57%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "466a4bead32d",
+  "source": "wikimedia",
+  "query": "modern kitchen cabinets",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "L-shaped 46%",
+   "band": "S",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "cb4370effd51",
+  "source": "pixabay",
+  "query": "white kitchen interior",
+  "w": 4551,
+  "h": 3034,
+  "proposal": {
+   "type": "none 94%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "6a6789f3221f",
+  "source": "pixabay",
+  "query": "white kitchen interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "straight 64%",
+   "band": "S",
+   "level": "modern 56%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "e30ef191d32b",
+  "source": "pixabay",
+  "query": "white kitchen interior",
+  "w": 4752,
+  "h": 3168,
+  "proposal": {
+   "type": "straight 51%",
+   "band": "S",
+   "level": "minimal 86%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "85ac7fede975",
+  "source": "pixabay",
+  "query": "white kitchen interior",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 41%",
+   "band": "L",
+   "level": "modern 54%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "ee31cef0d92a",
+  "source": "pixabay",
+  "query": "white kitchen interior",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "straight 60%",
+   "band": "M",
+   "level": "minimal 73%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "cdac874d9310",
+  "source": "openverse",
+  "query": "white kitchen interior",
+  "w": 5328,
+  "h": 3624,
+  "proposal": {
+   "type": "straight 56%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "0a99c21cdc80",
+  "source": "openverse",
+  "query": "white kitchen interior",
+  "w": 5331,
+  "h": 3554,
+  "proposal": {
+   "type": "straight 55%",
+   "band": "S",
+   "level": "modern 78%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "19dfc309f4ef",
+  "source": "openverse",
+  "query": "white kitchen interior",
+  "w": 3000,
+  "h": 2159,
+  "proposal": {
+   "type": "L-shaped 39%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "3e15e116c870",
+  "source": "openverse",
+  "query": "white kitchen interior",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "none 54%",
+   "band": "L",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "e9ff34d0f0f8",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 2592,
+  "h": 1944,
+  "proposal": {
+   "type": "none 93%",
+   "band": "M",
+   "level": "royal 73%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "738a4efe90b3",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 1600,
+  "h": 1067,
+  "proposal": {
+   "type": "island 46%",
+   "band": "L",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "1c0c86f2b373",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 3070,
+  "h": 2344,
+  "proposal": {
+   "type": "none 96%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "e2ced3c5b9eb",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 4096,
+  "h": 3264,
+  "proposal": {
+   "type": "none 42%",
+   "band": "L",
+   "level": "royal 89%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "22a2afa99757",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "none 83%",
+   "band": "M",
+   "level": "minimal 94%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "bd57b1a069e8",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "none 95%",
+   "band": "L",
+   "level": "royal 59%"
+  }
+ },
+ {
+  "n": 43,
+  "id": "2a8fd3043e72",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "none 39%",
+   "band": "M",
+   "level": "modern 63%"
+  }
+ },
+ {
+  "n": 44,
+  "id": "81a2a8d45dbf",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 5184,
+  "h": 3888,
+  "proposal": {
+   "type": "none 44%",
+   "band": "S",
+   "level": "royal 57%"
+  }
+ },
+ {
+  "n": 45,
+  "id": "80a227f68792",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 4096,
+  "h": 3263,
+  "proposal": {
+   "type": "none 80%",
+   "band": "L",
+   "level": "royal 66%"
+  }
+ },
+ {
+  "n": 46,
+  "id": "3c67ce6917f9",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 3256,
+  "h": 2644,
+  "proposal": {
+   "type": "L-shaped 45%",
+   "band": "M",
+   "level": "modern 78%"
+  }
+ },
+ {
+  "n": 47,
+  "id": "3061404c5f3a",
+  "source": "wikimedia",
+  "query": "white kitchen interior",
+  "w": 5184,
+  "h": 3888,
+  "proposal": {
+   "type": "none 46%",
+   "band": "S",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 48,
+  "id": "cd6f5c86074b",
+  "source": "wikimedia",
+  "query": "parallel kitchen",
+  "w": 2808,
+  "h": 1872,
+  "proposal": {
+   "type": "straight 50%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 49,
+  "id": "2566833a2b52",
+  "source": "wikimedia",
+  "query": "parallel kitchen",
+  "w": 3264,
+  "h": 2448,
+  "proposal": {
+   "type": "straight 62%",
+   "band": "L",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 50,
+  "id": "2e4dc77485d2",
+  "source": "wikimedia",
+  "query": "one wall kitchen",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "parallel 74%",
+   "band": "L",
+   "level": "royal 86%"
+  }
+ },
+ {
+  "n": 51,
+  "id": "031147428cb0",
+  "source": "wikimedia",
+  "query": "one wall kitchen",
+  "w": 5081,
+  "h": 3811,
+  "proposal": {
+   "type": "straight 46%",
+   "band": "S",
+   "level": "royal 78%"
+  }
+ }
+]

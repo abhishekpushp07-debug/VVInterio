@@ -271,12 +271,28 @@ RULES = {"Beds": ("bed_type", 0.6, 0.25, "bed", 0.85), "Sofa": ("sofa_type", 0.5
 WANT = {"3+2 set": "3-seater + 2 armchairs", "storage bed": None, "2-seater + 2 armchairs": None, "loft storage": None, "bed-bridge loft": None, "loft over the door": None,
         "TV wall unit with closed storage": "TV wall unit", "floor-to-ceiling TV wall": None, "floating TV console + wall shelves": None,
         "low credenza + panel": "sideboard", "shoe + console by the door": None, "wall-hung crockery + sideboard": "sideboard", "bar + crockery unit": "crockery unit"}
-MATCH_V = "m6"  # bump when the matching rules change (cached fills are rebuilt)
+MATCH_V = "m7"  # m7: FM4-A visually reviewed cards; bump when the matching rules change (cached fills are rebuilt)
 ROOMS_OK = {"bedroom": {"bedroom"}, "living": {"living"}, "dining": {"dining"}, "kitchen": {"kitchen"}}
+
+
+REVIEWED_CAT = {"Beds": {"BED"}, "False ceiling": {"FC"}, "Kitchen": {"KIT"}, "Storage:bedroom": {"WR"}, "Storage:living": {"TV", "CR"}, "Storage:dining": {"CR"}}
+
+
+def match_reviewed(cell, o, rv, L, W):
+    """FM4-A: a visually reviewed picture fits only its own category, option type, level and room, and only rooms at least as big as the size it shows."""
+    kind, cat = cell["kind"], cell["category"]
+    if rv["cat"] not in REVIEWED_CAT.get(cat, REVIEWED_CAT.get(f"{cat}:{kind}", set())):
+        return None
+    rooms = {kind, "ceiling"} if cat == "False ceiling" else {"living", "dining"} if rv["cat"] == "CR" else {kind}
+    if rv["room"] not in rooms or rv["level"] != o["level"] or rv["type"] != base_type(o) or BAND.index(rv["band"]) > BAND.index(room_band(L, W)):
+        return None
+    return 1.0, f"{rv['room']} picture · {rv['type']} (visual review) · {F.LEVEL_LABEL[o['level']]} · size band {rv['band']} ≤ room {room_band(L, W)}"
 
 
 def match(cell, o, cd, L, W):
     """A picture fits an option only when room, category, furniture type and level all agree with a clear margin, and it does not look bigger than the room."""
+    if cd.get("reviewed"):
+        return match_reviewed(cell, o, cd["reviewed"], L, W)
     kind, cat = cell["kind"], cell["category"]
     rule = RULES.get(cat) or RULES.get(f"{cat}:{kind}")
     if not rule:

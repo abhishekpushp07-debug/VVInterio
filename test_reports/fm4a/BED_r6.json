@@ -1,0 +1,262 @@
+[
+ {
+  "n": 1,
+  "id": "7022e858536b",
+  "source": "pixabay",
+  "query": "double bed",
+  "w": 4781,
+  "h": 3223,
+  "proposal": {
+   "type": "floating bed 26%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "9f7cea183666",
+  "source": "pixabay",
+  "query": "double bed",
+  "w": 3936,
+  "h": 2624,
+  "proposal": {
+   "type": "none 48%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "400a866b5acb",
+  "source": "pixabay",
+  "query": "bedroom apartment interior",
+  "w": 4200,
+  "h": 2800,
+  "proposal": {
+   "type": "none 72%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "8add21a92fce",
+  "source": "pixabay",
+  "query": "bedroom apartment interior",
+  "w": 3892,
+  "h": 2496,
+  "proposal": {
+   "type": "none 46%",
+   "band": "L",
+   "level": "minimal 84%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "a82104a7e4bb",
+  "source": "pixabay",
+  "query": "bedroom apartment interior",
+  "w": 3456,
+  "h": 2304,
+  "proposal": {
+   "type": "none 76%",
+   "band": "M",
+   "level": "minimal 86%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "9740e3a84a03",
+  "source": "pixabay",
+  "query": "indian bedroom interior",
+  "w": 2200,
+  "h": 1467,
+  "proposal": {
+   "type": "none 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "4c3d21a8b27e",
+  "source": "pixabay",
+  "query": "bedroom furniture",
+  "w": 4320,
+  "h": 3240,
+  "proposal": {
+   "type": "four-poster bed 40%",
+   "band": "S",
+   "level": "minimal 73%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "05276509fa31",
+  "source": "pixabay",
+  "query": "double bed",
+  "w": 3456,
+  "h": 2304,
+  "proposal": {
+   "type": "daybed 62%",
+   "band": "S",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "1b18a81545f9",
+  "source": "pixabay",
+  "query": "double bed",
+  "w": 5434,
+  "h": 3623,
+  "proposal": {
+   "type": "daybed 83%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "4fde1144eca9",
+  "source": "pixabay",
+  "query": "bedroom apartment interior",
+  "w": 2048,
+  "h": 1365,
+  "proposal": {
+   "type": "none 99%",
+   "band": "L",
+   "level": "minimal 60%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "cb4bbb84c6ed",
+  "source": "pixabay",
+  "query": "bedroom apartment interior",
+  "w": 4264,
+  "h": 2460,
+  "proposal": {
+   "type": "none 66%",
+   "band": "M",
+   "level": "minimal 51%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "43162c432dc0",
+  "source": "pixabay",
+  "query": "bedroom apartment interior",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "none 71%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "7a8c9427ba1e",
+  "source": "pixabay",
+  "query": "bedroom interior india",
+  "w": 6016,
+  "h": 4000,
+  "proposal": {
+   "type": "kids bed 63%",
+   "band": "S",
+   "level": "minimal 77%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "6303a963fe7f",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 6572,
+  "h": 4381,
+  "proposal": {
+   "type": "daybed 51%",
+   "band": "S",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "4c8c149db3e4",
+  "source": "openverse",
+  "query": "bedroom design",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "daybed 65%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "e6c85ff0b855",
+  "source": "openverse",
+  "query": "bedroom furniture",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "four-poster bed 37%",
+   "band": "M",
+   "level": "royal 91%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "4644636ba546",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "daybed 68%",
+   "band": "M",
+   "level": "minimal 68%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "79c67b5372e2",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "daybed 91%",
+   "band": "M",
+   "level": "minimal 80%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "ede3692df208",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "kids bed 98%",
+   "band": "M",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "04cdb9ec8deb",
+  "source": "openverse",
+  "query": "bedroom",
+  "w": 3303,
+  "h": 2085,
+  "proposal": {
+   "type": "four-poster bed 67%",
+   "band": "M",
+   "level": "minimal 68%"
+  }
+ }
+]

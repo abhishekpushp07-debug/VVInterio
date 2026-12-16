@@ -1,0 +1,909 @@
+{
+ "layouts": 64,
+ "all_tiers": {
+  "Exact fit": 2775,
+  "Rooms like yours": 24,
+  "Approved VV visualisation": 59,
+  "Similar look": 417,
+  "To-scale sketch": 6485
+ },
+ "per_category": {
+  "Beds": {
+   "rows": 183,
+   "target": 2745,
+   "pictures": 565,
+   "gap": 2180,
+   "exact": 435
+  },
+  "Wardrobes": {
+   "rows": 183,
+   "target": 2745,
+   "pictures": 647,
+   "gap": 2098,
+   "exact": 458
+  },
+  "False ceiling": {
+   "rows": 304,
+   "target": 3040,
+   "pictures": 761,
+   "gap": 2279,
+   "exact": 669
+  },
+  "Study": {
+   "rows": 66,
+   "target": 660,
+   "pictures": 66,
+   "gap": 594,
+   "exact": 0
+  },
+  "Sofa": {
+   "rows": 63,
+   "target": 945,
+   "pictures": 214,
+   "gap": 731,
+   "exact": 200
+  },
+  "TV unit": {
+   "rows": 64,
+   "target": 640,
+   "pictures": 380,
+   "gap": 260,
+   "exact": 379
+  },
+  "Crockery / bar": {
+   "rows": 47,
+   "target": 470,
+   "pictures": 156,
+   "gap": 314,
+   "exact": 153
+  },
+  "Dining": {
+   "rows": 4,
+   "target": 40,
+   "pictures": 5,
+   "gap": 35,
+   "exact": 0
+  },
+  "Kitchen": {
+   "rows": 62,
+   "target": 930,
+   "pictures": 481,
+   "gap": 449,
+   "exact": 481
+  }
+ },
+ "per_flat_type": [
+  {
+   "flat_type": "2 BHK Type A",
+   "id": "3c6a7e1e528c",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 9,
+    "Similar look": 6,
+    "To-scale sketch": 87
+   },
+   "pictures": 63,
+   "gap": 117
+  },
+  {
+   "flat_type": "2 BHK Type A",
+   "id": "5b6e25fa8507",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 9,
+    "Similar look": 6,
+    "To-scale sketch": 87
+   },
+   "pictures": 63,
+   "gap": 117
+  },
+  {
+   "flat_type": "2 BHK Type A",
+   "id": "cd629889a000",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 9,
+    "Similar look": 6,
+    "To-scale sketch": 87
+   },
+   "pictures": 63,
+   "gap": 117
+  },
+  {
+   "flat_type": "2 BHK Type B",
+   "id": "bba2e1aed83e",
+   "tiers": {
+    "Exact fit": 47,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 83
+   },
+   "pictures": 57,
+   "gap": 113
+  },
+  {
+   "flat_type": "2 BHK Type B",
+   "id": "c0635238aa8f",
+   "tiers": {
+    "Exact fit": 47,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 83
+   },
+   "pictures": 57,
+   "gap": 113
+  },
+  {
+   "flat_type": "2 BHK Type B",
+   "id": "d6da1cc5941e",
+   "tiers": {
+    "Exact fit": 47,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 83
+   },
+   "pictures": 57,
+   "gap": 113
+  },
+  {
+   "flat_type": "3 BHK + Study Type D",
+   "id": "8b9ac96ac50a",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 111
+   },
+   "pictures": 59,
+   "gap": 151
+  },
+  {
+   "flat_type": "3 BHK Type C",
+   "id": "45392f0cc0b2",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 101
+   },
+   "pictures": 59,
+   "gap": 141
+  },
+  {
+   "flat_type": "3 BHK Type C",
+   "id": "47d49d021510",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 101
+   },
+   "pictures": 59,
+   "gap": 141
+  },
+  {
+   "flat_type": "3 BHK Type C",
+   "id": "ecc720615318",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 101
+   },
+   "pictures": 59,
+   "gap": 141
+  },
+  {
+   "flat_type": "3 BHK Type C",
+   "id": "f1a6505eff0b",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 101
+   },
+   "pictures": 59,
+   "gap": 141
+  },
+  {
+   "flat_type": "3 BHK Type D",
+   "id": "5505e278d6ca",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 111
+   },
+   "pictures": 59,
+   "gap": 151
+  },
+  {
+   "flat_type": "3 BHK Type D",
+   "id": "5d0e6537c6bc",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 111
+   },
+   "pictures": 59,
+   "gap": 151
+  },
+  {
+   "flat_type": "3 BHK Type D",
+   "id": "92e8db498165",
+   "tiers": {
+    "Exact fit": 49,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 2,
+    "Similar look": 8,
+    "To-scale sketch": 111
+   },
+   "pictures": 59,
+   "gap": 151
+  },
+  {
+   "flat_type": "4 BHK Type E",
+   "id": "87c22642bf50",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 141
+   },
+   "pictures": 59,
+   "gap": 191
+  },
+  {
+   "flat_type": "4 BHK Type E",
+   "id": "9979883e217b",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 141
+   },
+   "pictures": 59,
+   "gap": 191
+  },
+  {
+   "flat_type": "4 BHK Type E",
+   "id": "ada91aa75063",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 141
+   },
+   "pictures": 59,
+   "gap": 191
+  },
+  {
+   "flat_type": "Aranya 2 BHK — L01",
+   "id": "1f9fa8e7eea2",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 76
+   },
+   "pictures": 54,
+   "gap": 106
+  },
+  {
+   "flat_type": "Aranya 2 BHK — L02",
+   "id": "fb6e531bbf35",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 74
+   },
+   "pictures": 56,
+   "gap": 104
+  },
+  {
+   "flat_type": "Aranya 2 BHK — L03",
+   "id": "5005354a2850",
+   "tiers": {
+    "Exact fit": 47,
+    "Rooms like yours": 4,
+    "Approved VV visualisation": 0,
+    "Similar look": 9,
+    "To-scale sketch": 70
+   },
+   "pictures": 60,
+   "gap": 100
+  },
+  {
+   "flat_type": "Aranya 2 BHK — L04",
+   "id": "c72b2efd25f6",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 76
+   },
+   "pictures": 54,
+   "gap": 106
+  },
+  {
+   "flat_type": "Aranya 3 BHK — L06",
+   "id": "378b340e71b2",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 6,
+    "To-scale sketch": 98
+   },
+   "pictures": 52,
+   "gap": 138
+  },
+  {
+   "flat_type": "Aranya 3 BHK — L07",
+   "id": "c06e5c49f52a",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 5,
+    "To-scale sketch": 109
+   },
+   "pictures": 51,
+   "gap": 149
+  },
+  {
+   "flat_type": "Aranya 3 BHK — L08",
+   "id": "1c1520e6f51d",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 3,
+    "To-scale sketch": 111
+   },
+   "pictures": 49,
+   "gap": 151
+  },
+  {
+   "flat_type": "Aranya 3 BHK — L09",
+   "id": "c19699d2fd51",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 3,
+    "To-scale sketch": 111
+   },
+   "pictures": 49,
+   "gap": 151
+  },
+  {
+   "flat_type": "Aranya 3 BHK — L10",
+   "id": "a34d811be90d",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 3,
+    "To-scale sketch": 111
+   },
+   "pictures": 49,
+   "gap": 151
+  },
+  {
+   "flat_type": "Aranya 3 BHK — L11",
+   "id": "222a32083d13",
+   "tiers": {
+    "Exact fit": 47,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 9,
+    "To-scale sketch": 104
+   },
+   "pictures": 56,
+   "gap": 144
+  },
+  {
+   "flat_type": "Aranya 3 BHK — L12",
+   "id": "540c0eebe86b",
+   "tiers": {
+    "Exact fit": 46,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 7,
+    "To-scale sketch": 97
+   },
+   "pictures": 53,
+   "gap": 137
+  },
+  {
+   "flat_type": "Aranya 4 BHK — L13",
+   "id": "64ac291dd20b",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 13,
+    "To-scale sketch": 139
+   },
+   "pictures": 61,
+   "gap": 189
+  },
+  {
+   "flat_type": "Aranya 4 BHK — L14",
+   "id": "9efd526da398",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 132
+   },
+   "pictures": 58,
+   "gap": 182
+  },
+  {
+   "flat_type": "Aranya 4 BHK — L15",
+   "id": "04b361d5e027",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 132
+   },
+   "pictures": 58,
+   "gap": 182
+  },
+  {
+   "flat_type": "Aranya 4 BHK — L16",
+   "id": "df3fde84c4cb",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 141
+   },
+   "pictures": 59,
+   "gap": 191
+  },
+  {
+   "flat_type": "Aranya 4 BHK — L17",
+   "id": "014dbe06b5b6",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 11,
+    "To-scale sketch": 141
+   },
+   "pictures": 59,
+   "gap": 191
+  },
+  {
+   "flat_type": "Aranya 4 BHK — L18",
+   "id": "dc1dac4f0c55",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 13,
+    "To-scale sketch": 139
+   },
+   "pictures": 61,
+   "gap": 189
+  },
+  {
+   "flat_type": "Aranya 4 BHK — L19",
+   "id": "5648819c2b57",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 13,
+    "To-scale sketch": 139
+   },
+   "pictures": 61,
+   "gap": 189
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L05",
+   "id": "f89bb95d1957",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 162
+   },
+   "pictures": 58,
+   "gap": 222
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L05 — variant for project",
+   "id": "dc436f6fa6b9",
+   "tiers": {
+    "Exact fit": 47,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 155
+   },
+   "pictures": 55,
+   "gap": 215
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L05 — variant for tscheck-p4lay-6fe2f7e9",
+   "id": "58c1d30d6092",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 162
+   },
+   "pictures": 58,
+   "gap": 222
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L05 — variant for tscheck-p4lay-b700da8c",
+   "id": "9501504bf0e6",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 162
+   },
+   "pictures": 58,
+   "gap": 222
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L05 — variant for tscheck-p4lay-c209e5d0",
+   "id": "80f8c3685279",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 162
+   },
+   "pictures": 58,
+   "gap": 222
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L20",
+   "id": "54c36c08a7e9",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 164
+   },
+   "pictures": 56,
+   "gap": 224
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L21",
+   "id": "f39f93ad7c64",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 162
+   },
+   "pictures": 58,
+   "gap": 222
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L22",
+   "id": "09a822314614",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 162
+   },
+   "pictures": 58,
+   "gap": 222
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L23",
+   "id": "c7b7fd4a0600",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 10,
+    "To-scale sketch": 162
+   },
+   "pictures": 58,
+   "gap": 222
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L24",
+   "id": "8ab89f167e6c",
+   "tiers": {
+    "Exact fit": 47,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 155
+   },
+   "pictures": 55,
+   "gap": 215
+  },
+  {
+   "flat_type": "Aranya 5 BHK — L25",
+   "id": "438753dd658a",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 164
+   },
+   "pictures": 56,
+   "gap": 224
+  },
+  {
+   "flat_type": "Beautiful personal homes · 0 BHK · S03",
+   "id": "5d3fa01a4b5d",
+   "tiers": {
+    "Exact fit": 11,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 19
+   },
+   "pictures": 11,
+   "gap": 24
+  },
+  {
+   "flat_type": "Beautiful personal homes · 0 BHK · S04",
+   "id": "5b1c5dbb430a",
+   "tiers": {
+    "Exact fit": 3,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 17
+   },
+   "pictures": 3,
+   "gap": 17
+  },
+  {
+   "flat_type": "Beautiful personal homes · 1 BHK · S01",
+   "id": "fe70e478efba",
+   "tiers": {
+    "Exact fit": 37,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 1,
+    "To-scale sketch": 42
+   },
+   "pictures": 38,
+   "gap": 62
+  },
+  {
+   "flat_type": "Beautiful personal homes · 1 BHK · S02",
+   "id": "02adb216c0c5",
+   "tiers": {
+    "Exact fit": 37,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 1,
+    "To-scale sketch": 42
+   },
+   "pictures": 38,
+   "gap": 62
+  },
+  {
+   "flat_type": "Owner 3BHK (plan Dec 14)",
+   "id": "34cc6ad467dd",
+   "tiers": {
+    "Exact fit": 61,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 18,
+    "Similar look": 4,
+    "To-scale sketch": 77
+   },
+   "pictures": 83,
+   "gap": 117
+  },
+  {
+   "flat_type": "Penthouse",
+   "id": "b1e51c7c82e4",
+   "tiers": {
+    "Exact fit": 48,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 8,
+    "To-scale sketch": 134
+   },
+   "pictures": 56,
+   "gap": 184
+  },
+  {
+   "flat_type": "tscheck-sim2-2253b7ac · 2 BHK · S01",
+   "id": "6c17bcd79bba",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-474a553a · 2 BHK · S01",
+   "id": "c3f75aceb3ee",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-5bd14ec8 · 2 BHK · S01",
+   "id": "fba636a98f98",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-615a8e6b · 2 BHK · S01",
+   "id": "65cb0023e3f4",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-84ec3 Soc · 2 BHK · S01",
+   "id": "18615d00992b",
+   "tiers": {
+    "Exact fit": 32,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 2,
+    "To-scale sketch": 66
+   },
+   "pictures": 34,
+   "gap": 96
+  },
+  {
+   "flat_type": "tscheck-sim2-9481b114 · 2 BHK · S01",
+   "id": "c910144abc93",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-9692773f · 2 BHK · S01",
+   "id": "8d83b33d7278",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-d339f9d1 · 2 BHK · S01",
+   "id": "a0afe0b64ee2",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-d6356838 · 2 BHK · S01",
+   "id": "88ca48fc6ba1",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-d97ba96b · 2 BHK · S01",
+   "id": "f94b1c912a51",
+   "tiers": {
+    "Exact fit": 31,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 47
+   },
+   "pictures": 33,
+   "gap": 67
+  },
+  {
+   "flat_type": "tscheck-sim2-ef494 Soc · 2 BHK · S01",
+   "id": "a538f979b329",
+   "tiers": {
+    "Exact fit": 33,
+    "Rooms like yours": 0,
+    "Approved VV visualisation": 0,
+    "Similar look": 0,
+    "To-scale sketch": 67
+   },
+   "pictures": 33,
+   "gap": 97
+  },
+  {
+   "flat_type": "tscheck-sim2-ui-nj574 · 2 BHK · S01",
+   "id": "ff2bb7dc5e2e",
+   "tiers": {
+    "Exact fit": 41,
+    "Rooms like yours": 2,
+    "Approved VV visualisation": 0,
+    "Similar look": 2,
+    "To-scale sketch": 45
+   },
+   "pictures": 45,
+   "gap": 65
+  }
+ ]
+}

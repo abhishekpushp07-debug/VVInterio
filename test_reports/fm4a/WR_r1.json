@@ -1,0 +1,782 @@
+[
+ {
+  "n": 1,
+  "id": "37896b6eb5a5",
+  "source": "pixabay",
+  "query": "sliding wardrobe bedroom",
+  "w": 2500,
+  "h": 1656,
+  "proposal": {
+   "type": "bed only 98%",
+   "band": "M",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "8b604d566c60",
+  "source": "pixabay",
+  "query": "sliding wardrobe bedroom",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "bed only 95%",
+   "band": "M",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "7ccdb0691911",
+  "source": "pixabay",
+  "query": "sliding wardrobe bedroom",
+  "w": 5145,
+  "h": 3430,
+  "proposal": {
+   "type": "wardrobe + loft 52%",
+   "band": "S",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "ceea429afed3",
+  "source": "pixabay",
+  "query": "sliding wardrobe bedroom",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "M",
+   "level": "royal 83%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "e7497e80bd3f",
+  "source": "wikimedia",
+  "query": "sliding wardrobe bedroom",
+  "w": 4080,
+  "h": 3060,
+  "proposal": {
+   "type": "sliding wardrobe 60%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "5f513761a62c",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 6048,
+  "h": 4024,
+  "proposal": {
+   "type": "bed only 89%",
+   "band": "S",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "7b8cdb895dd8",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 99%",
+   "band": "M",
+   "level": "royal 38%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "d38209062f9e",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 5000,
+  "h": 3094,
+  "proposal": {
+   "type": "none 59%",
+   "band": "L",
+   "level": "minimal 53%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "628c8a4b0991",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 4499,
+  "h": 3000,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "S",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "bb625467a745",
+  "source": "wikimedia",
+  "query": "built in wardrobe bedroom",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "hinged wardrobe 57%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "34644a25258a",
+  "source": "wikimedia",
+  "query": "built in wardrobe bedroom",
+  "w": 14439,
+  "h": 9600,
+  "proposal": {
+   "type": "wardrobe + loft 75%",
+   "band": "M",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "bb617cbc3c72",
+  "source": "wikimedia",
+  "query": "built in wardrobe bedroom",
+  "w": 2000,
+  "h": 1325,
+  "proposal": {
+   "type": "open + closed wardrobe 98%",
+   "band": "S",
+   "level": "royal 52%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "5507034e41a0",
+  "source": "wikimedia",
+  "query": "built in wardrobe bedroom",
+  "w": 2000,
+  "h": 1325,
+  "proposal": {
+   "type": "none 81%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "17c5ecd69d07",
+  "source": "pixabay",
+  "query": "fitted wardrobe",
+  "w": 3000,
+  "h": 1987,
+  "proposal": {
+   "type": "open + closed wardrobe 95%",
+   "band": "S",
+   "level": "royal 50%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "dd8bdf9aa79f",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 6388,
+  "h": 4263,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 93%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "02a5bb840898",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 5134,
+  "h": 3662,
+  "proposal": {
+   "type": "bed only 97%",
+   "band": "S",
+   "level": "minimal 35%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "2abcb89cae1f",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "bed only 94%",
+   "band": "M",
+   "level": "minimal 71%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "ce41503104a6",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "mirror-front wardrobe 95%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "643539197c1b",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 3429,
+  "h": 2236,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "0c3a030af8c9",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "wardrobe + loft 64%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "d600a327d58c",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "none 99%",
+   "band": "M",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "929dfac05016",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "mirror-front wardrobe 33%",
+   "band": "M",
+   "level": "minimal 57%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "cdfddeead3fc",
+  "source": "pixabay",
+  "query": "bedroom closet doors",
+  "w": 2993,
+  "h": 2001,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 86%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "52b0c6fb1e8e",
+  "source": "wikimedia",
+  "query": "bedroom closet doors",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "none 61%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "b776b54f93db",
+  "source": "wikimedia",
+  "query": "bedroom closet doors",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "hinged wardrobe 58%",
+   "band": "S",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "f7b8e8facaeb",
+  "source": "wikimedia",
+  "query": "bedroom closet doors",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "hinged wardrobe 47%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "b5bb3ca1aa62",
+  "source": "wikimedia",
+  "query": "bedroom closet doors",
+  "w": 2892,
+  "h": 2078,
+  "proposal": {
+   "type": "none 98%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "66d02211c719",
+  "source": "pixabay",
+  "query": "white wardrobe bedroom",
+  "w": 4096,
+  "h": 2731,
+  "proposal": {
+   "type": "bed only 81%",
+   "band": "S",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "880bb9d4a748",
+  "source": "pixabay",
+  "query": "white wardrobe bedroom",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "S",
+   "level": "modern 84%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "d4577e4a829d",
+  "source": "pixabay",
+  "query": "white wardrobe bedroom",
+  "w": 6003,
+  "h": 4002,
+  "proposal": {
+   "type": "none 54%",
+   "band": "M",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "dc9115f60770",
+  "source": "pixabay",
+  "query": "white wardrobe bedroom",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "bed only 99%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "a0cc171536ec",
+  "source": "wikimedia",
+  "query": "white wardrobe bedroom",
+  "w": 5833,
+  "h": 3889,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "6f89fced8634",
+  "source": "pixabay",
+  "query": "wooden wardrobe bedroom",
+  "w": 6000,
+  "h": 3752,
+  "proposal": {
+   "type": "bed only 99%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "716cbd755e53",
+  "source": "pixabay",
+  "query": "wooden wardrobe bedroom",
+  "w": 1920,
+  "h": 1204,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "8ff22e8f8d74",
+  "source": "pixabay",
+  "query": "wooden wardrobe bedroom",
+  "w": 2550,
+  "h": 1700,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 96%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "86b602cf77eb",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 7087,
+  "h": 4724,
+  "proposal": {
+   "type": "crockery unit 48%",
+   "band": "S",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "96a7bbe97c2d",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 82%",
+   "band": "M",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "3792aad25461",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 95%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "27af4046549d",
+  "source": "pixabay",
+  "query": "fitted wardrobe",
+  "w": 5035,
+  "h": 3339,
+  "proposal": {
+   "type": "open + closed wardrobe 98%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "45620d6de875",
+  "source": "pixabay",
+  "query": "fitted wardrobe",
+  "w": 5155,
+  "h": 3437,
+  "proposal": {
+   "type": "open + closed wardrobe 99%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "73afc04a1709",
+  "source": "pixabay",
+  "query": "fitted wardrobe",
+  "w": 6240,
+  "h": 4160,
+  "proposal": {
+   "type": "open + closed wardrobe 82%",
+   "band": "S",
+   "level": "royal 52%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "45ab841f74d3",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 3076,
+  "h": 1860,
+  "proposal": {
+   "type": "bed only 92%",
+   "band": "M",
+   "level": "royal 82%"
+  }
+ },
+ {
+  "n": 43,
+  "id": "a23ce25030af",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 5017,
+  "h": 3345,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "M",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 44,
+  "id": "94cf149637f3",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 1920,
+  "h": 1283,
+  "proposal": {
+   "type": "none 63%",
+   "band": "L",
+   "level": "royal 88%"
+  }
+ },
+ {
+  "n": 45,
+  "id": "37a8c564fa63",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "S",
+   "level": "minimal 65%"
+  }
+ },
+ {
+  "n": 46,
+  "id": "3425ae7ff4e7",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 5430,
+  "h": 3620,
+  "proposal": {
+   "type": "bookshelf 100%",
+   "band": "S",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 47,
+  "id": "62d04c63b62a",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 3000,
+  "h": 1950,
+  "proposal": {
+   "type": "none 92%",
+   "band": "S",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 48,
+  "id": "d1820fd0134a",
+  "source": "pixabay",
+  "query": "wardrobe with loft cabinets",
+  "w": 3264,
+  "h": 1836,
+  "proposal": {
+   "type": "sliding wardrobe 53%",
+   "band": "M",
+   "level": "minimal 73%"
+  }
+ },
+ {
+  "n": 49,
+  "id": "b07ac017883d",
+  "source": "pixabay",
+  "query": "bedroom closet doors",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "bed only 94%",
+   "band": "M",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 50,
+  "id": "1902e4674683",
+  "source": "pixabay",
+  "query": "bedroom closet doors",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "open + closed wardrobe 56%",
+   "band": "S",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 51,
+  "id": "c9fc413395b7",
+  "source": "pixabay",
+  "query": "sliding wardrobe bedroom",
+  "w": 3830,
+  "h": 2200,
+  "proposal": {
+   "type": "none 56%",
+   "band": "L",
+   "level": "minimal 72%"
+  }
+ },
+ {
+  "n": 52,
+  "id": "593a6073363f",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "crockery unit 99%",
+   "band": "L",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 53,
+  "id": "830c8742b867",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "kitchen cabinets 72%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 54,
+  "id": "760cbf97dccc",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "crockery unit 100%",
+   "band": "L",
+   "level": "modern 77%"
+  }
+ },
+ {
+  "n": 55,
+  "id": "da76bf3487e5",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "sideboard 78%",
+   "band": "L",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 56,
+  "id": "df98c42eaeee",
+  "source": "pixabay",
+  "query": "built in wardrobe bedroom",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "kitchen cabinets 95%",
+   "band": "S",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 57,
+  "id": "25d35ece4ecb",
+  "source": "pixabay",
+  "query": "fitted wardrobe",
+  "w": 3000,
+  "h": 1987,
+  "proposal": {
+   "type": "open + closed wardrobe 96%",
+   "band": "S",
+   "level": "royal 69%"
+  }
+ },
+ {
+  "n": 58,
+  "id": "1b0d073c6745",
+  "source": "pixabay",
+  "query": "fitted wardrobe",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "open + closed wardrobe 59%",
+   "band": "S",
+   "level": "royal 60%"
+  }
+ },
+ {
+  "n": 59,
+  "id": "4fb1ff8d38bd",
+  "source": "pixabay",
+  "query": "fitted wardrobe",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "open + closed wardrobe 99%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 60,
+  "id": "773394aaf2cd",
+  "source": "pixabay",
+  "query": "mirror wardrobe bedroom",
+  "w": 5315,
+  "h": 3543,
+  "proposal": {
+   "type": "bed only 100%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ }
+]

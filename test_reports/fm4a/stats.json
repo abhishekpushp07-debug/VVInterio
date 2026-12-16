@@ -1,0 +1,153 @@
+{
+ "rounds": {
+  "FC r1": {
+   "approved": 18,
+   "rejected": 42
+  },
+  "FC r2": {
+   "approved": 2,
+   "rejected": 47
+  },
+  "BED r1": {
+   "approved": 25,
+   "rejected": 41
+  },
+  "WR r1": {
+   "approved": 6,
+   "rejected": 47
+  },
+  "CR r1": {
+   "approved": 9,
+   "rejected": 52
+  },
+  "WR r2": {
+   "approved": 3,
+   "rejected": 15
+  },
+  "BED r2": {
+   "approved": 7,
+   "rejected": 35
+  },
+  "KIT r1": {
+   "approved": 10,
+   "rejected": 41
+  },
+  "KIT r2": {
+   "approved": 19,
+   "rejected": 26
+  },
+  "TV r1": {
+   "approved": 6,
+   "rejected": 42
+  },
+  "TV r2": {
+   "approved": 10,
+   "rejected": 50
+  },
+  "BED r3": {
+   "approved": 21,
+   "rejected": 42
+  },
+  "BED r4": {
+   "approved": 14,
+   "rejected": 44
+  },
+  "FC r3": {
+   "approved": 5,
+   "rejected": 23
+  },
+  "WR r4": {
+   "approved": 1,
+   "rejected": 0
+  },
+  "KIT r3": {
+   "approved": 15,
+   "rejected": 45
+  },
+  "KIT r4": {
+   "approved": 13,
+   "rejected": 37
+  },
+  "CR r2": {
+   "approved": 9,
+   "rejected": 52
+  },
+  "BED r5": {
+   "approved": 11,
+   "rejected": 49
+  },
+  "BED r6": {
+   "approved": 3,
+   "rejected": 17
+  },
+  "KIT r5": {
+   "approved": 5,
+   "rejected": 25
+  },
+  "CR r3": {
+   "approved": 2,
+   "rejected": 29
+  },
+  "KIT r6": {
+   "approved": 0,
+   "rejected": 30
+  },
+  "TV r3": {
+   "approved": 0,
+   "rejected": 15
+  },
+  "FC r4": {
+   "approved": 1,
+   "rejected": 21
+  },
+  "BED r8": {
+   "approved": 12,
+   "rejected": 27
+  },
+  "BED r7": {
+   "approved": 2,
+   "rejected": 28
+  },
+  "KIT r7": {
+   "approved": 16,
+   "rejected": 43
+  },
+  "KIT r8": {
+   "approved": 7,
+   "rejected": 23
+  },
+  "TV r4": {
+   "approved": 13,
+   "rejected": 20
+  },
+  "FC r5": {
+   "approved": 11,
+   "rejected": 14
+  },
+  "FC r6": {
+   "approved": 8,
+   "rejected": 34
+  },
+  "WR r3": {
+   "approved": 19,
+   "rejected": 18
+  },
+  "TV r7": {
+   "approved": 1,
+   "rejected": 0
+  }
+ },
+ "total": {
+  "approved": 304,
+  "rejected": 1074
+ },
+ "waiting": {
+  "FC": 0,
+  "WR": 0,
+  "BED": 0,
+  "KIT": 39,
+  "TV": 0,
+  "CR": 22
+ }
+}
+0s

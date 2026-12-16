@@ -1,0 +1,392 @@
+[
+ {
+  "n": 1,
+  "id": "a638b69ad599",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 4542,
+  "h": 3028,
+  "proposal": {
+   "type": "none 86%",
+   "band": "S",
+   "level": "minimal 90%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "93f08dbdd352",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5304,
+  "h": 3712,
+  "proposal": {
+   "type": "none 49%",
+   "band": "S",
+   "level": "minimal 53%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "f5c578c24781",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 2916,
+  "h": 2350,
+  "proposal": {
+   "type": "U-shaped 49%",
+   "band": "S",
+   "level": "modern 74%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "bb48a65d14c5",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5433,
+  "h": 3780,
+  "proposal": {
+   "type": "none 68%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "56e7ff306846",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 53%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "183b8f827fba",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5939,
+  "h": 3959,
+  "proposal": {
+   "type": "none 68%",
+   "band": "S",
+   "level": "minimal 66%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "1ef295943ae8",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 4534,
+  "h": 3023,
+  "proposal": {
+   "type": "straight 91%",
+   "band": "S",
+   "level": "modern 53%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "912adb3ec2ab",
+  "source": "pixabay",
+  "query": "kitchen decor",
+  "w": 5647,
+  "h": 3764,
+  "proposal": {
+   "type": "none 71%",
+   "band": "S",
+   "level": "royal 76%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "fddb88154a30",
+  "source": "pixabay",
+  "query": "white kitchen",
+  "w": 4752,
+  "h": 3168,
+  "proposal": {
+   "type": "L-shaped 42%",
+   "band": "S",
+   "level": "minimal 43%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "71620f96b1c6",
+  "source": "pixabay",
+  "query": "dark kitchen cabinets",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "U-shaped 60%",
+   "band": "S",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "0d3c243176ff",
+  "source": "pixabay",
+  "query": "home kitchen",
+  "w": 5483,
+  "h": 3661,
+  "proposal": {
+   "type": "none 30%",
+   "band": "S",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "4c7a84c08b1a",
+  "source": "pixabay",
+  "query": "home kitchen",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "U-shaped 51%",
+   "band": "S",
+   "level": "modern 74%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "3053aeb73eed",
+  "source": "pixabay",
+  "query": "wooden kitchen",
+  "w": 5664,
+  "h": 3776,
+  "proposal": {
+   "type": "island 76%",
+   "band": "S",
+   "level": "modern 52%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "2c5fad60efa5",
+  "source": "pixabay",
+  "query": "wooden kitchen",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "U-shaped 42%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "8db04b903ef6",
+  "source": "pixabay",
+  "query": "modern kitchen",
+  "w": 6327,
+  "h": 4252,
+  "proposal": {
+   "type": "parallel 49%",
+   "band": "S",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "eb630c30661d",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 2000,
+  "h": 1333,
+  "proposal": {
+   "type": "straight 41%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "ba1b5500d33d",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 4134,
+  "h": 2759,
+  "proposal": {
+   "type": "none 92%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "f398701e3c96",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 4134,
+  "h": 2759,
+  "proposal": {
+   "type": "straight 40%",
+   "band": "S",
+   "level": "minimal 62%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "d83f73108fc3",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "L-shaped 36%",
+   "band": "L",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "4dc3f9324aa2",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5871,
+  "h": 3914,
+  "proposal": {
+   "type": "none 94%",
+   "band": "S",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "bcf99fb3e5af",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 2048,
+  "h": 1536,
+  "proposal": {
+   "type": "none 46%",
+   "band": "S",
+   "level": "modern 56%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "16213f5ef5d9",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "none 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "b8eba86926f1",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "none 86%",
+   "band": "S",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "e5e609637eea",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 4656,
+  "h": 3456,
+  "proposal": {
+   "type": "straight 57%",
+   "band": "M",
+   "level": "modern 82%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "904fe3bb8e68",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 2940,
+  "h": 1960,
+  "proposal": {
+   "type": "none 53%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "c2030b58e5cb",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "none 71%",
+   "band": "L",
+   "level": "royal 49%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "4604264802ef",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "straight 43%",
+   "band": "M",
+   "level": "modern 70%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "489adad862f6",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "island 64%",
+   "band": "S",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "01b4c7d379fc",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5568,
+  "h": 3712,
+  "proposal": {
+   "type": "none 88%",
+   "band": "S",
+   "level": "minimal 51%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "d3e064e0f6bd",
+  "source": "pixabay",
+  "query": "kitchen furniture",
+  "w": 5817,
+  "h": 3860,
+  "proposal": {
+   "type": "none 91%",
+   "band": "L",
+   "level": "royal 66%"
+  }
+ }
+]

@@ -1,0 +1,288 @@
+[
+ {
+  "n": 1,
+  "id": "6ed4ce15cdd1",
+  "source": "pixabay",
+  "query": "pop design hall",
+  "w": 5388,
+  "h": 3592,
+  "proposal": {
+   "type": "plain with track lights 63%",
+   "band": "L",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "6a279db0ab6e",
+  "source": "pixabay",
+  "query": "living room ceiling lights india",
+  "w": 5596,
+  "h": 3800,
+  "proposal": {
+   "type": "not visible 74%",
+   "band": "S",
+   "level": "minimal 54%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "56d664817f94",
+  "source": "pixabay",
+  "query": "living room ceiling lights india",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "peripheral cove 52%",
+   "band": "S",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "3d51bc41c412",
+  "source": "pixabay",
+  "query": "living room ceiling lights india",
+  "w": 6279,
+  "h": 3533,
+  "proposal": {
+   "type": "tray with crown moulding 45%",
+   "band": "M",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "47bf8e3a4b82",
+  "source": "pixabay",
+  "query": "living room ceiling lights india",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "not visible 85%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "b02abd842269",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 3000,
+  "h": 1999,
+  "proposal": {
+   "type": "tray with crown moulding 97%",
+   "band": "L",
+   "level": "royal 95%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "a5da0566c919",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "central raft with cove 48%",
+   "band": "L",
+   "level": "modern 72%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "1600ac874d59",
+  "source": "pixabay",
+  "query": "ceiling lamp living room interior",
+  "w": 2400,
+  "h": 1600,
+  "proposal": {
+   "type": "not visible 41%",
+   "band": "M",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "8bf797efdca8",
+  "source": "pixabay",
+  "query": "recessed lights living room",
+  "w": 4096,
+  "h": 2295,
+  "proposal": {
+   "type": "not visible 93%",
+   "band": "S",
+   "level": "minimal 85%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "2a4ed0356931",
+  "source": "pixabay",
+  "query": "ceiling lamp living room interior",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "plain with track lights 48%",
+   "band": "M",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "65fae81bc043",
+  "source": "pixabay",
+  "query": "ceiling lamp living room interior",
+  "w": 3200,
+  "h": 1804,
+  "proposal": {
+   "type": "not visible 90%",
+   "band": "S",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "6a0c50955b8f",
+  "source": "pixabay",
+  "query": "ceiling lamp living room interior",
+  "w": 2908,
+  "h": 2077,
+  "proposal": {
+   "type": "not visible 93%",
+   "band": "S",
+   "level": "minimal 91%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "3291335e5b2d",
+  "source": "pixabay",
+  "query": "ceiling lamp living room interior",
+  "w": 6782,
+  "h": 4813,
+  "proposal": {
+   "type": "double-layer stepped 25%",
+   "band": "L",
+   "level": "modern 89%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "d2f2d9d5ea4a",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 4139,
+  "h": 3151,
+  "proposal": {
+   "type": "double-layer stepped 49%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "93758f91ab39",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "double-layer stepped 46%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "0ffe1e2db14d",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 4288,
+  "h": 2848,
+  "proposal": {
+   "type": "coffered grid 50%",
+   "band": "S",
+   "level": "minimal 54%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "3e1edbc6be0e",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 3600,
+  "h": 2400,
+  "proposal": {
+   "type": "plain with track lights 66%",
+   "band": "L",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "f6b24409fc92",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 6016,
+  "h": 4016,
+  "proposal": {
+   "type": "not visible 62%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "18ddde0d0278",
+  "source": "pixabay",
+  "query": "bedroom ceiling light",
+  "w": 4691,
+  "h": 3126,
+  "proposal": {
+   "type": "peripheral cove 48%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "fb7243b27c9f",
+  "source": "pixabay",
+  "query": "recessed lights living room",
+  "w": 3000,
+  "h": 1714,
+  "proposal": {
+   "type": "not visible 38%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "076da8408009",
+  "source": "pixabay",
+  "query": "recessed lights living room",
+  "w": 3060,
+  "h": 2165,
+  "proposal": {
+   "type": "not visible 95%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "90ac3dc61010",
+  "source": "pixabay",
+  "query": "recessed lights living room",
+  "w": 5636,
+  "h": 3459,
+  "proposal": {
+   "type": "not visible 94%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ }
+]

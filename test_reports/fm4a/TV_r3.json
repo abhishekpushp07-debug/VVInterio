@@ -1,0 +1,210 @@
+[
+ {
+  "n": 1,
+  "id": "68379d121f1e",
+  "source": "pixabay",
+  "query": "apartment living room tv wall",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 83%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "5d577165b6af",
+  "source": "pixabay",
+  "query": "living room furniture",
+  "w": 4525,
+  "h": 3232,
+  "proposal": {
+   "type": "crockery unit 99%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "8e55644e43bf",
+  "source": "pixabay",
+  "query": "lounge interior television",
+  "w": 5856,
+  "h": 3904,
+  "proposal": {
+   "type": "none 93%",
+   "band": "S",
+   "level": "minimal 93%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "a422d0ada332",
+  "source": "pixabay",
+  "query": "lounge interior television",
+  "w": 3888,
+  "h": 2592,
+  "proposal": {
+   "type": "TV wall unit 65%",
+   "band": "L",
+   "level": "royal 69%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "c16ec479360a",
+  "source": "openverse",
+  "query": "living room with television",
+  "w": 3558,
+  "h": 2400,
+  "proposal": {
+   "type": "none 54%",
+   "band": "L",
+   "level": "modern 85%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "2f67d0ff1c5c",
+  "source": "openverse",
+  "query": "tv room",
+  "w": 4804,
+  "h": 3207,
+  "proposal": {
+   "type": "bed only 69%",
+   "band": "S",
+   "level": "minimal 81%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "0430fc60571e",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 3000,
+  "h": 2000,
+  "proposal": {
+   "type": "crockery unit 85%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "e22abdc01ea7",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 5249,
+  "h": 3499,
+  "proposal": {
+   "type": "sideboard 91%",
+   "band": "S",
+   "level": "minimal 68%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "b11cb90e1cc1",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 5455,
+  "h": 3637,
+  "proposal": {
+   "type": "crockery unit 98%",
+   "band": "L",
+   "level": "minimal 64%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "07e06885cd5f",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 6487,
+  "h": 3361,
+  "proposal": {
+   "type": "none 58%",
+   "band": "M",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "b05e738b21e1",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 6130,
+  "h": 3028,
+  "proposal": {
+   "type": "none 90%",
+   "band": "M",
+   "level": "royal 92%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "3f364542d6ee",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 6527,
+  "h": 3486,
+  "proposal": {
+   "type": "none 80%",
+   "band": "M",
+   "level": "minimal 61%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "ebfaf8e7885f",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "bed only 91%",
+   "band": "M",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "2d6b3bcc2401",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "none 58%",
+   "band": "L",
+   "level": "royal 95%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "f4c018db0223",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "none 69%",
+   "band": "L",
+   "level": "royal 70%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "c7e957c3cf74",
+  "source": "openverse",
+  "query": "living room furniture",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "none 41%",
+   "band": "L",
+   "level": "royal 96%"
+  }
+ }
+]

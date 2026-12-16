@@ -1,0 +1,782 @@
+[
+ {
+  "n": 1,
+  "id": "6319099e2ab6",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "upholstered bed 41%",
+   "band": "M",
+   "level": "modern 68%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "cd26c374e73d",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "none 71%",
+   "band": "M",
+   "level": "minimal 58%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "4c77d0f1afe6",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 5616,
+  "h": 3689,
+  "proposal": {
+   "type": "none 73%",
+   "band": "M",
+   "level": "minimal 88%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "0594803e182e",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 4896,
+  "h": 3264,
+  "proposal": {
+   "type": "none 94%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "aeffce1ff6a4",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 3000,
+  "h": 1936,
+  "proposal": {
+   "type": "upholstered bed 63%",
+   "band": "S",
+   "level": "modern 61%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "945352258f10",
+  "source": "pixabay",
+  "query": "scandinavian bedroom",
+  "w": 4900,
+  "h": 3266,
+  "proposal": {
+   "type": "upholstered bed 47%",
+   "band": "M",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "15d2f54abff8",
+  "source": "pixabay",
+  "query": "scandinavian bedroom",
+  "w": 4499,
+  "h": 3000,
+  "proposal": {
+   "type": "panelled bed 66%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "b4da95b01ee6",
+  "source": "pixabay",
+  "query": "scandinavian bedroom",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 45%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "a4dc1550932c",
+  "source": "pixabay",
+  "query": "hotel style bedroom",
+  "w": 2592,
+  "h": 1944,
+  "proposal": {
+   "type": "panelled bed 65%",
+   "band": "S",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "264921ccd1ea",
+  "source": "pixabay",
+  "query": "hotel style bedroom",
+  "w": 3888,
+  "h": 2592,
+  "proposal": {
+   "type": "daybed 38%",
+   "band": "S",
+   "level": "minimal 59%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "006b2cb46658",
+  "source": "pixabay",
+  "query": "hotel style bedroom",
+  "w": 4592,
+  "h": 2576,
+  "proposal": {
+   "type": "none 80%",
+   "band": "M",
+   "level": "royal 94%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "1aff20dfa2e1",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 6032,
+  "h": 4032,
+  "proposal": {
+   "type": "none 55%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "40acabe28ffa",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "none 31%",
+   "band": "M",
+   "level": "modern 62%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "e1d3a9f949e4",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 3600,
+  "h": 2027,
+  "proposal": {
+   "type": "panelled bed 59%",
+   "band": "L",
+   "level": "minimal 67%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "008ba9c0cade",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 4499,
+  "h": 3000,
+  "proposal": {
+   "type": "kids bed 78%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "6be4a3606480",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 4868,
+  "h": 3650,
+  "proposal": {
+   "type": "floating bed 34%",
+   "band": "S",
+   "level": "modern 64%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "9b012750f193",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 3333,
+  "h": 2500,
+  "proposal": {
+   "type": "panelled bed 74%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "008ea1d7f6d9",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 4499,
+  "h": 3000,
+  "proposal": {
+   "type": "panelled bed 71%",
+   "band": "M",
+   "level": "minimal 60%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "c3c27e9d31c3",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 1920,
+  "h": 1080,
+  "proposal": {
+   "type": "none 73%",
+   "band": "M",
+   "level": "royal 66%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "7f7284dd22b7",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 8249,
+  "h": 5499,
+  "proposal": {
+   "type": "none 40%",
+   "band": "M",
+   "level": "modern 93%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "47ef91298379",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "floating bed 39%",
+   "band": "L",
+   "level": "modern 81%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "5e5f75e89cca",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 4499,
+  "h": 3000,
+  "proposal": {
+   "type": "none 41%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "f777bbffb0d3",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 4194,
+  "h": 3440,
+  "proposal": {
+   "type": "panelled bed 99%",
+   "band": "M",
+   "level": "royal 74%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "fe63fb7cce08",
+  "source": "pixabay",
+  "query": "modern bedroom interior",
+  "w": 3076,
+  "h": 2034,
+  "proposal": {
+   "type": "none 23%",
+   "band": "M",
+   "level": "minimal 51%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "277d18b7b190",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 5149,
+  "h": 3433,
+  "proposal": {
+   "type": "daybed 85%",
+   "band": "S",
+   "level": "minimal 53%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "86f2ba4f8970",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "none 82%",
+   "band": "M",
+   "level": "modern 78%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "bf19447cec76",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "panelled bed 35%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "bc3e864fadfe",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 2560,
+  "h": 1920,
+  "proposal": {
+   "type": "none 56%",
+   "band": "M",
+   "level": "modern 73%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "54cb411263d6",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 4229,
+  "h": 2456,
+  "proposal": {
+   "type": "none 42%",
+   "band": "M",
+   "level": "minimal 83%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "dfe8a9a59c2b",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 5032,
+  "h": 3607,
+  "proposal": {
+   "type": "upholstered bed 27%",
+   "band": "L",
+   "level": "minimal 95%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "d6a8b4017516",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "none 28%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "a55f1e847f99",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 5642,
+  "h": 3791,
+  "proposal": {
+   "type": "wingback bed 66%",
+   "band": "S",
+   "level": "modern 59%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "325805364dcb",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 1920,
+  "h": 1200,
+  "proposal": {
+   "type": "upholstered bed 69%",
+   "band": "L",
+   "level": "modern 80%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "80eaa10143fc",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 3076,
+  "h": 2034,
+  "proposal": {
+   "type": "kids bed 39%",
+   "band": "S",
+   "level": "modern 67%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "c6ec28a5b61b",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 3500,
+  "h": 2470,
+  "proposal": {
+   "type": "four-poster bed 64%",
+   "band": "L",
+   "level": "minimal 96%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "d606d6febb29",
+  "source": "pixabay",
+  "query": "apartment bedroom",
+  "w": 5399,
+  "h": 3599,
+  "proposal": {
+   "type": "none 34%",
+   "band": "M",
+   "level": "modern 79%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "a77ca5a2ef69",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 5326,
+  "h": 2996,
+  "proposal": {
+   "type": "panelled bed 83%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "e1c630b72552",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 6689,
+  "h": 4459,
+  "proposal": {
+   "type": "storage bed 44%",
+   "band": "M",
+   "level": "modern 70%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "92e1f5c91f59",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "upholstered bed 53%",
+   "band": "L",
+   "level": "royal 67%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "6edebbcbfa72",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "upholstered bed 95%",
+   "band": "M",
+   "level": "modern 60%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "d56e80cfdd53",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 6016,
+  "h": 4000,
+  "proposal": {
+   "type": "platform bed 44%",
+   "band": "M",
+   "level": "minimal 50%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "0b6f2e0d5e5b",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "wingback bed 49%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 43,
+  "id": "74023466f505",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 6016,
+  "h": 4000,
+  "proposal": {
+   "type": "upholstered bed 94%",
+   "band": "S",
+   "level": "royal 87%"
+  }
+ },
+ {
+  "n": 44,
+  "id": "8b4e49d81bba",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 5719,
+  "h": 3955,
+  "proposal": {
+   "type": "panelled bed 55%",
+   "band": "S",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 45,
+  "id": "350abff1d334",
+  "source": "pixabay",
+  "query": "bed with headboard bedroom",
+  "w": 6016,
+  "h": 4000,
+  "proposal": {
+   "type": "upholstered bed 84%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 46,
+  "id": "bcc0a2067d03",
+  "source": "pixabay",
+  "query": "bedroom interior design",
+  "w": 5864,
+  "h": 3376,
+  "proposal": {
+   "type": "none 92%",
+   "band": "L",
+   "level": "royal 85%"
+  }
+ },
+ {
+  "n": 47,
+  "id": "4621e437867e",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 4194,
+  "h": 2796,
+  "proposal": {
+   "type": "platform bed 28%",
+   "band": "S",
+   "level": "minimal 87%"
+  }
+ },
+ {
+  "n": 48,
+  "id": "8402df939fda",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 5760,
+  "h": 3840,
+  "proposal": {
+   "type": "kids bed 61%",
+   "band": "S",
+   "level": "royal 50%"
+  }
+ },
+ {
+  "n": 49,
+  "id": "07d748b7e148",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 5346,
+  "h": 3564,
+  "proposal": {
+   "type": "none 83%",
+   "band": "M",
+   "level": "minimal 97%"
+  }
+ },
+ {
+  "n": 50,
+  "id": "742e3b2f4325",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 4608,
+  "h": 3072,
+  "proposal": {
+   "type": "upholstered bed 74%",
+   "band": "S",
+   "level": "royal 92%"
+  }
+ },
+ {
+  "n": 51,
+  "id": "19558a7191ac",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 6000,
+  "h": 4200,
+  "proposal": {
+   "type": "wingback bed 24%",
+   "band": "M",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 52,
+  "id": "d751f3b1c4f1",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "none 30%",
+   "band": "L",
+   "level": "royal 100%"
+  }
+ },
+ {
+  "n": 53,
+  "id": "e88ae71469e2",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 3660,
+  "h": 2598,
+  "proposal": {
+   "type": "none 95%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 54,
+  "id": "1e5efd3daced",
+  "source": "openverse",
+  "query": "apartment bedroom",
+  "w": 4096,
+  "h": 2730,
+  "proposal": {
+   "type": "upholstered bed 90%",
+   "band": "S",
+   "level": "royal 44%"
+  }
+ },
+ {
+  "n": 55,
+  "id": "f3d700976c65",
+  "source": "openverse",
+  "query": "apartment bedroom",
+  "w": 5646,
+  "h": 4396,
+  "proposal": {
+   "type": "none 99%",
+   "band": "M",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 56,
+  "id": "4bf85145db53",
+  "source": "openverse",
+  "query": "apartment bedroom",
+  "w": 5615,
+  "h": 4355,
+  "proposal": {
+   "type": "none 48%",
+   "band": "M",
+   "level": "minimal 87%"
+  }
+ },
+ {
+  "n": 57,
+  "id": "2f096ebbd7df",
+  "source": "openverse",
+  "query": "bed with headboard bedroom",
+  "w": 4460,
+  "h": 2974,
+  "proposal": {
+   "type": "wingback bed 48%",
+   "band": "M",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 58,
+  "id": "1d6fbc617b3f",
+  "source": "openverse",
+  "query": "cozy bedroom interior",
+  "w": 5850,
+  "h": 3900,
+  "proposal": {
+   "type": "upholstered bed 41%",
+   "band": "S",
+   "level": "minimal 78%"
+  }
+ },
+ {
+  "n": 59,
+  "id": "e0d0b110454e",
+  "source": "openverse",
+  "query": "cozy bedroom interior",
+  "w": 6496,
+  "h": 5197,
+  "proposal": {
+   "type": "panelled bed 94%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 60,
+  "id": "30ad6005dc5a",
+  "source": "openverse",
+  "query": "bedroom interior design",
+  "w": 4548,
+  "h": 3032,
+  "proposal": {
+   "type": "panelled bed 94%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ }
+]

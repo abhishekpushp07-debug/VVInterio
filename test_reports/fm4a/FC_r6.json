@@ -1,0 +1,548 @@
+[
+ {
+  "n": 1,
+  "id": "496b2513cda6",
+  "source": "unsplash",
+  "query": "living room recessed lighting",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "central raft with cove 62%",
+   "band": "L",
+   "level": "modern 74%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "6be1c7c44835",
+  "source": "unsplash",
+  "query": "living room recessed lighting",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "tray with crown moulding 48%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "66138e56c06e",
+  "source": "unsplash",
+  "query": "living room recessed lighting",
+  "w": 6694,
+  "h": 4463,
+  "proposal": {
+   "type": "not visible 23%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "5341cfb5cd1f",
+  "source": "unsplash",
+  "query": "living room recessed lighting",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "plain ceiling 29%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "973af0d7a9e9",
+  "source": "unsplash",
+  "query": "living room recessed lighting",
+  "w": 7008,
+  "h": 4672,
+  "proposal": {
+   "type": "not visible 89%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "89e2e49ad743",
+  "source": "unsplash",
+  "query": "living room recessed lighting",
+  "w": 5898,
+  "h": 3932,
+  "proposal": {
+   "type": "not visible 76%",
+   "band": "M",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "a05ba8c7486b",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 6040,
+  "h": 3269,
+  "proposal": {
+   "type": "double-layer stepped 77%",
+   "band": "S",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "2a76b9295a5a",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 8256,
+  "h": 5504,
+  "proposal": {
+   "type": "central raft with cove 55%",
+   "band": "L",
+   "level": "royal 52%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "6b5017293445",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 8256,
+  "h": 5504,
+  "proposal": {
+   "type": "central raft with cove 60%",
+   "band": "L",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "82df6f8adf23",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 8085,
+  "h": 5390,
+  "proposal": {
+   "type": "central raft with cove 40%",
+   "band": "L",
+   "level": "royal 70%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "7dc59c863d27",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 3840,
+  "h": 2160,
+  "proposal": {
+   "type": "double-layer stepped 56%",
+   "band": "S",
+   "level": "modern 87%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "00f072bf8c26",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 5963,
+  "h": 3355,
+  "proposal": {
+   "type": "wall panelling 76%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "98093f90bf8f",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 3264,
+  "h": 2448,
+  "proposal": {
+   "type": "double-layer stepped 68%",
+   "band": "L",
+   "level": "royal 60%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "ed7c75749724",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "wall panelling 61%",
+   "band": "L",
+   "level": "modern 79%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "a76cd3007f8b",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 6002,
+  "h": 4000,
+  "proposal": {
+   "type": "wall panelling 94%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "2c60e3c85e6e",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 3779,
+  "h": 2836,
+  "proposal": {
+   "type": "double-layer stepped 51%",
+   "band": "L",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "f712eadd6412",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 3556,
+  "h": 2000,
+  "proposal": {
+   "type": "wall panelling 98%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "e033d58e9449",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 6720,
+  "h": 4480,
+  "proposal": {
+   "type": "double-layer stepped 46%",
+   "band": "S",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "0cbd739dcf2f",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 5951,
+  "h": 3967,
+  "proposal": {
+   "type": "wall panelling 53%",
+   "band": "L",
+   "level": "royal 78%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "f8650c80b725",
+  "source": "unsplash",
+  "query": "modern living room interior india",
+  "w": 5871,
+  "h": 3303,
+  "proposal": {
+   "type": "peripheral cove 29%",
+   "band": "M",
+   "level": "royal 83%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "ee96fb2b8b7b",
+  "source": "unsplash",
+  "query": "hall interior design",
+  "w": 3520,
+  "h": 1980,
+  "proposal": {
+   "type": "double-layer stepped 55%",
+   "band": "L",
+   "level": "royal 55%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "c7b01eaf66fe",
+  "source": "unsplash",
+  "query": "hall interior design",
+  "w": 3000,
+  "h": 1688,
+  "proposal": {
+   "type": "wall panelling 71%",
+   "band": "L",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "fd88089a0a50",
+  "source": "unsplash",
+  "query": "hall interior design",
+  "w": 9504,
+  "h": 6336,
+  "proposal": {
+   "type": "central raft with cove 44%",
+   "band": "M",
+   "level": "modern 97%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "0a606e76ceb0",
+  "source": "unsplash",
+  "query": "hall interior design",
+  "w": 6332,
+  "h": 4221,
+  "proposal": {
+   "type": "not visible 67%",
+   "band": "M",
+   "level": "royal 87%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "9b4d4a39427c",
+  "source": "unsplash",
+  "query": "hall interior design",
+  "w": 4000,
+  "h": 3000,
+  "proposal": {
+   "type": "central raft with cove 47%",
+   "band": "L",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "7308ca8e592f",
+  "source": "unsplash",
+  "query": "ceiling lighting living room",
+  "w": 6999,
+  "h": 4666,
+  "proposal": {
+   "type": "peripheral cove 36%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "4adde404a693",
+  "source": "unsplash",
+  "query": "ceiling lighting living room",
+  "w": 5914,
+  "h": 3943,
+  "proposal": {
+   "type": "not visible 22%",
+   "band": "S",
+   "level": "modern 79%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "f3cb5b93f129",
+  "source": "unsplash",
+  "query": "ceiling lighting living room",
+  "w": 5729,
+  "h": 3819,
+  "proposal": {
+   "type": "wooden slat strip 41%",
+   "band": "L",
+   "level": "modern 64%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "b2216e36d730",
+  "source": "unsplash",
+  "query": "ceiling lighting living room",
+  "w": 5695,
+  "h": 3797,
+  "proposal": {
+   "type": "wooden slat strip 45%",
+   "band": "L",
+   "level": "royal 71%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "2718f27a859c",
+  "source": "unsplash",
+  "query": "ceiling lighting living room",
+  "w": 5152,
+  "h": 3435,
+  "proposal": {
+   "type": "not visible 93%",
+   "band": "L",
+   "level": "royal 89%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "8eda93723856",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 4240,
+  "h": 2832,
+  "proposal": {
+   "type": "peripheral cove 37%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "52c41ea9e8cb",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 9504,
+  "h": 6336,
+  "proposal": {
+   "type": "central raft with cove 64%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "1708c06291e9",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 8640,
+  "h": 5760,
+  "proposal": {
+   "type": "plain ceiling 41%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "d3fd7e6c4e62",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 8640,
+  "h": 5760,
+  "proposal": {
+   "type": "peripheral cove 36%",
+   "band": "L",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "798a752dc975",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 5760,
+  "h": 3240,
+  "proposal": {
+   "type": "double-layer stepped 52%",
+   "band": "L",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "5b9b21dad2c7",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 5760,
+  "h": 3836,
+  "proposal": {
+   "type": "double-layer stepped 47%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "bfdb31e674b4",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 5715,
+  "h": 3215,
+  "proposal": {
+   "type": "peripheral cove 39%",
+   "band": "L",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "1517d155ba55",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 5524,
+  "h": 3802,
+  "proposal": {
+   "type": "double-layer stepped 66%",
+   "band": "M",
+   "level": "modern 94%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "f6dddd0d4b31",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 5000,
+  "h": 3333,
+  "proposal": {
+   "type": "central raft with cove 56%",
+   "band": "L",
+   "level": "modern 78%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "ea528e98a1a1",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 3000,
+  "h": 1688,
+  "proposal": {
+   "type": "double-layer stepped 58%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "907db5e08bbc",
+  "source": "unsplash",
+  "query": "led ceiling living room",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "not visible 35%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "23aaa64293e2",
+  "source": "unsplash",
+  "query": "ceiling lamp living room interior",
+  "w": 3400,
+  "h": 2267,
+  "proposal": {
+   "type": "not visible 31%",
+   "band": "M",
+   "level": "modern 96%"
+  }
+ }
+]

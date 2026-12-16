@@ -1,3 +1,4 @@
+import asyncio
 # FM2b-R: approved-only free tiers in meetings; Owner coverage; paid generation stays off; spend unchanged.
 import os
 
@@ -24,6 +25,12 @@ def options(c, lid=OWNER3):
     r = c.get(f"/fit/layouts/{lid}")
     assert r.status_code == 200, r.text
     return [(rm, cat, o) for rm in r.json()["rooms"] for cat in rm["categories"] for o in cat["options"]]
+
+
+def run(fit, coro):  # one loop per process: the motor client stays bound to it across test modules
+    if not getattr(fit, "_test_loop", None):
+        fit._test_loop = asyncio.new_event_loop()
+    return fit._test_loop.run_until_complete(coro)
 
 
 def test_coverage_owner_only(owner, consultant):
@@ -59,7 +66,6 @@ def test_only_approved_items_shown(owner, mdb):
 
 
 def test_tier_order_in_meetings(mdb):
-    import asyncio
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import fit
@@ -67,7 +73,7 @@ def test_tier_order_in_meetings(mdb):
     async def go():
         return await fit.fit_rooms_view(await fit.fit_of(OWNER3), layout_id=OWNER3, meeting=True)
     order = {"database": 0, "VV visualisation": 1, "shared": 2, "Similar look": 3}
-    for rm in asyncio.run(go()):
+    for rm in run(fit, go()):
         for cat in rm["categories"]:
             pic = [o for o in cat["options"] if o.get("picture")]
             sk = [o for o in cat["options"] if not o.get("picture")]

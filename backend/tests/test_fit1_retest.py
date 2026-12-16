@@ -54,7 +54,7 @@ def test_noflat_payload(owner):
     assert d["message"] == "Add the family's flat first"
 
 
-# Sofa 2+2 / TV-wall storage types never carry a database picture
+# Sofa 2+2 / TV-wall storage types never carry a model-matched database picture (FM4-A visually reviewed ones may)
 @pytest.mark.parametrize("lid", LIDS)
 def test_no_db_picture_for_unmatchable_types(owner, lid):
     r = owner.get(f"{BASE_URL}/api/fit/layouts/{lid}", timeout=180)
@@ -67,7 +67,7 @@ def test_no_db_picture_for_unmatchable_types(owner, lid):
             for o in c["options"]:
                 if (c["category"], o["type"]) in NO_PIC_TYPES:
                     seen += 1
-                    if o["source"] == "database":
+                    if o["source"] == "database" and "(visual review)" not in (o.get("reason") or ""):  # FM4-A: a visually reviewed picture may carry these types
                         bad.append(o["id"])
                     if not o["picture"]:
                         assert o["sketch"] and o.get("kit", {}).get("prompt"), o["id"]

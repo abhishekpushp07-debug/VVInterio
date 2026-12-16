@@ -1,0 +1,68 @@
+{
+ "fresh_first": [
+  "pictures pack v4: added 2155 pictures, 1868 assets, 325 posters (insert by id only)",
+  "production pack v4: +1 assets, +1 layouts, +1 layout_revs, +1 plan_files, +43 eng0_pictures, +2177 fit_cards, +39 fit_cur, +1 fit_flat, +58 fm2b_review (insert by id only)"
+ ],
+ "fresh_second": [
+  "pictures pack v4: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+  "production pack v4: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)"
+ ],
+ "fresh_concurrent": [
+  [
+   "pictures pack v4: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+   "production pack v4: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)"
+  ],
+  [
+   "pictures pack v4: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+   "production pack v4: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)"
+  ]
+ ],
+ "upgrade_old": [
+  "pictures pack v3: added 1851 pictures, 1661 assets, 325 posters (insert by id only)",
+  "production pack v3: +1 assets, +1 layouts, +1 layout_revs, +1 plan_files, +43 eng0_pictures, +1873 fit_cards, +39 fit_cur, +1 fit_flat, +58 fm2b_review (insert by id only)"
+ ],
+ "upgrade_new": [
+  "pictures pack v4: added 304 pictures, 207 assets, 0 posters (insert by id only)",
+  "production pack v4: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +304 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)"
+ ],
+ "upgrade_existing_changed": 0,
+ "upgrade_existing_missing": 0,
+ "upgrade_added": 815,
+ "upgrade_prod_edits_kept": [
+  1,
+  1
+ ],
+ "upgrade_again": [
+  "pictures pack v4: added 0 pictures, 0 assets, 0 posters (insert by id only)",
+  "production pack v4: +0 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review (insert by id only)"
+ ],
+ "fm4a_pictures_in_upgrade": 304,
+ "fm4a_rejected_in_upgrade": 0,
+ "fm4a_reviewed_cards_in_upgrade": 304,
+ "fresh_dup_ids": {
+  "fm2b_review": 0,
+  "fit_cur": 0,
+  "plan_files": 0,
+  "layouts": 0,
+  "fit_flat": 0,
+  "poster_renders": 0,
+  "eng0_pictures": 0,
+  "pictures": 0,
+  "layout_revs": 0,
+  "fit_cards": 0,
+  "assets": 0
+ },
+ "upgrade_dup_ids": {
+  "fm2b_review": 0,
+  "fit_cur": 0,
+  "plan_files": 0,
+  "layouts": 0,
+  "fit_flat": 0,
+  "poster_renders": 0,
+  "eng0_pictures": 0,
+  "pictures": 0,
+  "layout_revs": 0,
+  "fit_cards": 0,
+  "assets": 0
+ }
+}

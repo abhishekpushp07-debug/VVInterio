@@ -1,0 +1,652 @@
+[
+ {
+  "n": 1,
+  "id": "593bf7ad0070",
+  "source": "pixabay",
+  "query": "luxury kitchen interior",
+  "w": 2992,
+  "h": 2000,
+  "proposal": {
+   "type": "none 76%",
+   "band": "L",
+   "level": "royal 96%"
+  }
+ },
+ {
+  "n": 2,
+  "id": "536a48d28388",
+  "source": "pixabay",
+  "query": "luxury kitchen interior",
+  "w": 5000,
+  "h": 3103,
+  "proposal": {
+   "type": "island 27%",
+   "band": "S",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 3,
+  "id": "aa93ba7f3c3e",
+  "source": "pixabay",
+  "query": "luxury kitchen interior",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "island 66%",
+   "band": "L",
+   "level": "royal 99%"
+  }
+ },
+ {
+  "n": 4,
+  "id": "13e7fb49e593",
+  "source": "pixabay",
+  "query": "luxury kitchen interior",
+  "w": 4272,
+  "h": 2848,
+  "proposal": {
+   "type": "U-shaped 32%",
+   "band": "L",
+   "level": "royal 95%"
+  }
+ },
+ {
+  "n": 5,
+  "id": "23134aff464b",
+  "source": "pixabay",
+  "query": "luxury kitchen interior",
+  "w": 2992,
+  "h": 2000,
+  "proposal": {
+   "type": "island 38%",
+   "band": "L",
+   "level": "royal 70%"
+  }
+ },
+ {
+  "n": 6,
+  "id": "6f76834f45ad",
+  "source": "pixabay",
+  "query": "luxury kitchen interior",
+  "w": 4320,
+  "h": 2940,
+  "proposal": {
+   "type": "island 59%",
+   "band": "S",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 7,
+  "id": "4f877bd73646",
+  "source": "pixabay",
+  "query": "luxury kitchen interior",
+  "w": 2398,
+  "h": 1599,
+  "proposal": {
+   "type": "island 63%",
+   "band": "L",
+   "level": "royal 96%"
+  }
+ },
+ {
+  "n": 8,
+  "id": "e958d3c0e2b9",
+  "source": "pixabay",
+  "query": "contemporary kitchen",
+  "w": 3642,
+  "h": 2428,
+  "proposal": {
+   "type": "U-shaped 36%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 9,
+  "id": "f5bf063b7171",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 5999,
+  "h": 4000,
+  "proposal": {
+   "type": "straight 85%",
+   "band": "S",
+   "level": "minimal 52%"
+  }
+ },
+ {
+  "n": 10,
+  "id": "0547d0053885",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "parallel 66%",
+   "band": "S",
+   "level": "minimal 98%"
+  }
+ },
+ {
+  "n": 11,
+  "id": "eb29524c3271",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 2000,
+  "h": 1290,
+  "proposal": {
+   "type": "L-shaped 51%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 12,
+  "id": "b6c28c86ae9b",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 4176,
+  "h": 2784,
+  "proposal": {
+   "type": "none 95%",
+   "band": "S",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 13,
+  "id": "01d6220288ad",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 2000,
+  "h": 1429,
+  "proposal": {
+   "type": "L-shaped 61%",
+   "band": "M",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 14,
+  "id": "b73981c8c0d3",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 2000,
+  "h": 1429,
+  "proposal": {
+   "type": "L-shaped 77%",
+   "band": "M",
+   "level": "modern 98%"
+  }
+ },
+ {
+  "n": 15,
+  "id": "04237b1ebf24",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 4432,
+  "h": 2352,
+  "proposal": {
+   "type": "straight 42%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 16,
+  "id": "ee8a11a6272b",
+  "source": "pixabay",
+  "query": "kitchen interior design",
+  "w": 4608,
+  "h": 3456,
+  "proposal": {
+   "type": "island 57%",
+   "band": "S",
+   "level": "modern 85%"
+  }
+ },
+ {
+  "n": 17,
+  "id": "db14c73400a7",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 1920,
+  "h": 1080,
+  "proposal": {
+   "type": "U-shaped 44%",
+   "band": "M",
+   "level": "modern 72%"
+  }
+ },
+ {
+  "n": 18,
+  "id": "4631c160d3d5",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "U-shaped 43%",
+   "band": "S",
+   "level": "modern 96%"
+  }
+ },
+ {
+  "n": 19,
+  "id": "c8bde94d949a",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 5002,
+  "h": 3654,
+  "proposal": {
+   "type": "none 97%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 20,
+  "id": "07c655b18261",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 4901,
+  "h": 3637,
+  "proposal": {
+   "type": "none 86%",
+   "band": "L",
+   "level": "modern 73%"
+  }
+ },
+ {
+  "n": 21,
+  "id": "4a5336b3f47d",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "straight 34%",
+   "band": "M",
+   "level": "modern 92%"
+  }
+ },
+ {
+  "n": 22,
+  "id": "ffb6dde50166",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "none 100%",
+   "band": "S",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 23,
+  "id": "4ef2fb9b4286",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 3500,
+  "h": 1971,
+  "proposal": {
+   "type": "none 100%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 24,
+  "id": "e036695c6789",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 3264,
+  "h": 2448,
+  "proposal": {
+   "type": "none 98%",
+   "band": "M",
+   "level": "minimal 92%"
+  }
+ },
+ {
+  "n": 25,
+  "id": "13e5d2848168",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 5082,
+  "h": 3388,
+  "proposal": {
+   "type": "straight 42%",
+   "band": "L",
+   "level": "modern 75%"
+  }
+ },
+ {
+  "n": 26,
+  "id": "f53be8fdd55c",
+  "source": "pixabay",
+  "query": "apartment kitchen interior",
+  "w": 5616,
+  "h": 3744,
+  "proposal": {
+   "type": "none 34%",
+   "band": "M",
+   "level": "modern 88%"
+  }
+ },
+ {
+  "n": 27,
+  "id": "16ab4d3870b5",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 5472,
+  "h": 3648,
+  "proposal": {
+   "type": "island 32%",
+   "band": "L",
+   "level": "royal 96%"
+  }
+ },
+ {
+  "n": 28,
+  "id": "00328d7e0f41",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "island 73%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 29,
+  "id": "c1a0b5c901ad",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 3876,
+  "h": 2575,
+  "proposal": {
+   "type": "island 66%",
+   "band": "S",
+   "level": "modern 51%"
+  }
+ },
+ {
+  "n": 30,
+  "id": "e29896212821",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 3000,
+  "h": 1996,
+  "proposal": {
+   "type": "none 72%",
+   "band": "M",
+   "level": "royal 90%"
+  }
+ },
+ {
+  "n": 31,
+  "id": "f5e2c93da67b",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 4288,
+  "h": 2848,
+  "proposal": {
+   "type": "straight 32%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 32,
+  "id": "6e80ef925db7",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "island 96%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 33,
+  "id": "b475c5d3bfa9",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 4256,
+  "h": 2832,
+  "proposal": {
+   "type": "parallel 69%",
+   "band": "M",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 34,
+  "id": "1d4967b22e1d",
+  "source": "openverse",
+  "query": "modern kitchen interior",
+  "w": 6000,
+  "h": 4000,
+  "proposal": {
+   "type": "U-shaped 66%",
+   "band": "M",
+   "level": "minimal 86%"
+  }
+ },
+ {
+  "n": 35,
+  "id": "81c6439166cc",
+  "source": "openverse",
+  "query": "modern kitchen interior",
+  "w": 5401,
+  "h": 3601,
+  "proposal": {
+   "type": "island 56%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 36,
+  "id": "405718375522",
+  "source": "openverse",
+  "query": "modern kitchen interior",
+  "w": 3000,
+  "h": 1996,
+  "proposal": {
+   "type": "island 32%",
+   "band": "M",
+   "level": "modern 63%"
+  }
+ },
+ {
+  "n": 37,
+  "id": "9e58a6f364b8",
+  "source": "openverse",
+  "query": "apartment kitchen interior",
+  "w": 6033,
+  "h": 4014,
+  "proposal": {
+   "type": "island 47%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 38,
+  "id": "21aab289261e",
+  "source": "openverse",
+  "query": "apartment kitchen interior",
+  "w": 5409,
+  "h": 3606,
+  "proposal": {
+   "type": "none 75%",
+   "band": "S",
+   "level": "minimal 71%"
+  }
+ },
+ {
+  "n": 39,
+  "id": "ffb6e420a683",
+  "source": "openverse",
+  "query": "apartment kitchen interior",
+  "w": 6033,
+  "h": 4014,
+  "proposal": {
+   "type": "parallel 67%",
+   "band": "S",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 40,
+  "id": "84bc73f2fc50",
+  "source": "openverse",
+  "query": "apartment kitchen interior",
+  "w": 6033,
+  "h": 4014,
+  "proposal": {
+   "type": "straight 43%",
+   "band": "S",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 41,
+  "id": "b414df4bdda1",
+  "source": "openverse",
+  "query": "small kitchen interior",
+  "w": 5245,
+  "h": 3497,
+  "proposal": {
+   "type": "none 98%",
+   "band": "M",
+   "level": "minimal 68%"
+  }
+ },
+ {
+  "n": 42,
+  "id": "f5179fde5299",
+  "source": "openverse",
+  "query": "luxury kitchen interior",
+  "w": 4209,
+  "h": 2801,
+  "proposal": {
+   "type": "island 67%",
+   "band": "L",
+   "level": "modern 99%"
+  }
+ },
+ {
+  "n": 43,
+  "id": "fd6f5e31f26e",
+  "source": "openverse",
+  "query": "luxury kitchen interior",
+  "w": 4092,
+  "h": 2723,
+  "proposal": {
+   "type": "island 63%",
+   "band": "L",
+   "level": "modern 100%"
+  }
+ },
+ {
+  "n": 44,
+  "id": "57798d9e1bc8",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 6450,
+  "h": 3345,
+  "proposal": {
+   "type": "island 25%",
+   "band": "M",
+   "level": "royal 57%"
+  }
+ },
+ {
+  "n": 45,
+  "id": "c82994a99f95",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 6414,
+  "h": 5134,
+  "proposal": {
+   "type": "none 72%",
+   "band": "M",
+   "level": "minimal 99%"
+  }
+ },
+ {
+  "n": 46,
+  "id": "863d0624b89c",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 3500,
+  "h": 2338,
+  "proposal": {
+   "type": "island 69%",
+   "band": "L",
+   "level": "royal 98%"
+  }
+ },
+ {
+  "n": 47,
+  "id": "979f40143a9c",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 5184,
+  "h": 3456,
+  "proposal": {
+   "type": "none 89%",
+   "band": "M",
+   "level": "modern 91%"
+  }
+ },
+ {
+  "n": 48,
+  "id": "633ba5f2f8e6",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 4032,
+  "h": 3024,
+  "proposal": {
+   "type": "island 63%",
+   "band": "L",
+   "level": "modern 90%"
+  }
+ },
+ {
+  "n": 49,
+  "id": "ee01bd0fb2ce",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 10643,
+  "h": 8116,
+  "proposal": {
+   "type": "none 65%",
+   "band": "M",
+   "level": "minimal 100%"
+  }
+ },
+ {
+  "n": 50,
+  "id": "044e0b228a8f",
+  "source": "openverse",
+  "query": "kitchen interior design",
+  "w": 3872,
+  "h": 2592,
+  "proposal": {
+   "type": "none 50%",
+   "band": "L",
+   "level": "minimal 90%"
+  }
+ }
+]
