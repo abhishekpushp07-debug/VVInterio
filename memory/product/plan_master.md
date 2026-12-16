@@ -54,16 +54,16 @@ Version: 17 Dec 2026. Owner rule: every piece of work is a pocket, and every poc
 ASSET1 notes: A1.5–A1.9 share one backend module (`backend/asset1.py`), so they are one commit with all five tags (rule 1 exception, recorded). EXP4 work in progress (Marine 004/005/007 edits + reply_005) is parked in `git stash` "EXP4-wip" until P3.
 
 ### P3 · EXP4 — Marine viewer fixes + Reply 005
-| Pocket | Scope | Accept |
-|---|---|---|
-| E4.1 | Checkpoint | Tag |
-| E4.2 | 004: camera.diff + readability.css, merged by inspection | No overwrite |
-| E4.3 | 005: short.css appended once | Zoom buttons clear of Plan/Enter; labels wrap |
-| E4.4 | Check empty href/src; fix only if still present | 0 warnings |
-| E4.5 | 007: Auto Walk keeps its place (controls.js + spatial/index.jsx); 006 dependency marked blocked if needed | Never resumes by itself |
-| E4.6 | Emulated matrix: 568×285 / 568×320 × insets 0/20/34; 390↔844 rotation; text 100/150/200% | Labelled as emulation |
-| E4.7 | Reply 005: draft counts, importer differences, unknowns blank, vocabulary + clearance files | File ready for the owner |
-| E4.8 | Independent e2e | Pass |
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| E4.1 | Checkpoint | Tag | Done (builder) | tag exp4-checkpoint | git tag |
+| E4.2 | 004: camera.diff + readability.css, merged by inspection | No overwrite | Done (builder) | d0574ed | reply_005 §1 |
+| E4.3 | 005: short.css appended once | Zoom buttons clear of Plan/Enter; labels wrap | Done (builder) | c188dc2 | reply_005 §2; matrix/results.json |
+| E4.4 | Check empty href/src; fix only if still present | 0 warnings | Done (builder) | 643b3ff | reply_005 §3; 0 viewer warnings in matrix console |
+| E4.5 | 007: Auto Walk keeps its place (controls.js + spatial/index.jsx); 006 dependency marked blocked if needed | Never resumes by itself | Done (builder) — 006 dependency check pending; loaded-view tests deferred (mediaBase empty) | 6c93b8b | reply_005 §4 |
+| E4.6 | Emulated matrix: 568×285 / 568×320 × insets 0/20/34; 390↔844 rotation; text 100/150/200% | Labelled as emulation | Done (builder) | d237faf | exp4/matrix/results.json + 8 screenshots |
+| E4.7 | Reply 005: draft counts, importer differences, unknowns blank, vocabulary + clearance files | File ready for the owner | Done (builder) | 75adca8 | exp4/reply_005.md (§7 answers 008, §8 ASSET1 data) |
+| E4.8 | Independent e2e | Pass | Root | — | — |
 
 ### P4 · SPACE1 — product sizes and spacing in Present (uses VV's own fit geometry now; Experience geometry when v3 cards arrive)
 | Pocket | Scope | Accept |
