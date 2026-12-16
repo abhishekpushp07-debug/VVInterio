@@ -1,0 +1,88 @@
+{
+ "source": "backend/eng0_fit.py SIDE / FOOT / FRONT + zones() + walkways()",
+ "units": "mm (engine works in feet: 1 ft = 304.8 mm)",
+ "rules": [
+  {
+   "rule": "walkway (bed long sides)",
+   "engine_mm": 610,
+   "used_for": "both long sides of a bed; one side may go to the wall when nothing else fits (relaxed rule, said in the spec line)"
+  },
+  {
+   "rule": "bed foot",
+   "engine_mm": 762,
+   "used_for": "foot of the bed"
+  },
+  {
+   "rule": "front of units",
+   "engine_mm": 762,
+   "used_for": "wardrobes (hinged and sliding alike), TV unit, crockery, pooja, study chair space, kitchen counters"
+  },
+  {
+   "rule": "dining chair pull-back",
+   "engine_mm": 762,
+   "used_for": "each side of the table that has chairs"
+  },
+  {
+   "rule": "door swing (inward)",
+   "engine_mm": "door width (square)",
+   "used_for": "an inward door keeps a clear square as deep as the door is wide"
+  },
+  {
+   "rule": "door / opening access (outward or open)",
+   "engine_mm": 762,
+   "used_for": "in front of outward doors and openings"
+  },
+  {
+   "rule": "kitchen counter gap (aisle)",
+   "engine_mm": 762,
+   "used_for": "counters need 762 mm in front; the parallel aisle is the reported 'working aisle'"
+  },
+  {
+   "rule": "drawer pull-out",
+   "engine_mm": "not yet in engine",
+   "used_for": "—"
+  },
+  {
+   "rule": "hinged wardrobe = swing + 300",
+   "engine_mm": "not yet in engine",
+   "used_for": "—",
+   "note": "hinged and sliding both use the 762 mm front rule"
+  },
+  {
+   "rule": "Comfortable / Tight / Not workable bands",
+   "engine_mm": "not yet in engine",
+   "used_for": "—",
+   "note": "the engine is pass / fail at the thresholds above; no Tight band"
+  }
+ ],
+ "differences_from_indicative": [
+  {
+   "indicative": "walkway ≥ 900 (tight 750–899)",
+   "engine": "engine 610 mm at bed sides and 762 mm front of units, pass/fail, no tight band"
+  },
+  {
+   "indicative": "bed side ≥ 600",
+   "engine": "engine 610 mm (2′0″) — matches within 10 mm"
+  },
+  {
+   "indicative": "sliding wardrobe front ≥ 600",
+   "engine": "engine 762 mm (2′6″) — engine is stricter"
+  },
+  {
+   "indicative": "hinged = swing + 300",
+   "engine": "not in engine — hinged uses the same 762 mm front"
+  },
+  {
+   "indicative": "drawer = depth + 300",
+   "engine": "not in engine"
+  },
+  {
+   "indicative": "counter gap ≥ 1000 (tight 900–999)",
+   "engine": "engine 762 mm in front of counters — engine is looser"
+  },
+  {
+   "indicative": "dining edge to wall ≥ 750",
+   "engine": "engine 762 mm chair pull-back — matches within 12 mm"
+  }
+ ]
+}
