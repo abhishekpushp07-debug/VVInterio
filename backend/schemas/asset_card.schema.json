@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vvinterio.com/schema/asset_card.v1.json",
+  "title": "VV asset card v1 (same for every source; no prices, no placement)",
+  "type": "object",
+  "required": ["assetId", "source", "kind", "roomType"],
+  "additionalProperties": false,
+  "properties": {
+    "assetId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,119}$"},
+    "source": {"type": "string", "enum": ["experience", "vv-photo", "vendor", "openverse", "pixabay", "unsplash", "wikimedia", "vv-original"]},
+    "collection": {"type": "string"},
+    "kind": {"type": "string", "enum": ["picture", "pano", "film", "walkthrough", "plan", "poster", "render", "model", "document"]},
+    "title": {"type": "string"},
+    "variants": {"type": "array", "items": {"type": "object", "required": ["role"], "additionalProperties": true,
+      "properties": {"role": {"type": "string"}, "path": {"type": "string"}, "url": {"type": "string"}, "width": {"type": "integer"}, "height": {"type": "integer"}, "bytes": {"type": "integer"}, "sha256": {"type": "string"}}}},
+    "credit": {"type": "string"},
+    "licence": {"type": "string"},
+    "roomType": {"type": "string", "enum": ["living", "dining", "kitchen", "bedroom", "master", "guest", "kids", "study", "pooja", "balcony", "bath", "foyer", "utility", "whole-flat"]},
+    "level": {"type": "string", "enum": ["minimal", "modern", "royal", "general"]},
+    "room": {"type": "object", "description": "Room geometry in mm; origin at the south-west inside corner, x east, y north",
+      "required": ["L", "W"], "additionalProperties": false,
+      "properties": {"L": {"type": ["number", "null"], "minimum": 600}, "W": {"type": ["number", "null"], "minimum": 600}, "H": {"type": ["number", "null"]},
+        "openings": {"type": "array", "items": {"type": "object", "required": ["wall", "at", "width", "kind"], "additionalProperties": false,
+          "properties": {"wall": {"enum": ["N", "S", "E", "W"]}, "at": {"type": "number"}, "width": {"type": "number"}, "height": {"type": "number"}, "sill": {"type": "number"},
+            "kind": {"enum": ["door", "window", "opening"]}, "swing": {"enum": ["in", "out", "sliding", "none"]}}}}}},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
+    "captureNotes": {"type": "string"},
+    "mediaChecked": {"type": "boolean", "description": "false until VV has checked the files; a valid draft is still a draft"}
+  },
+  "not": {"anyOf": [{"required": ["price"]}, {"required": ["placement"]}]},
+  "$defs": {
+    "zone": {"type": "object", "required": ["side", "depth"], "additionalProperties": false,
+      "properties": {"side": {"enum": ["N", "S", "E", "W", "front", "back", "left", "right"]}, "depth": {"type": "number", "minimum": 0}, "label": {"type": "string"}}},
+    "item": {"type": "object", "required": ["itemId", "optionType", "W", "D", "H"], "additionalProperties": false,
+      "properties": {"itemId": {"type": "string"}, "optionType": {"type": "string", "description": "see vv_option_types.json"},
+        "W": {"type": ["number", "null"], "minimum": 1}, "D": {"type": ["number", "null"], "minimum": 1}, "H": {"type": ["number", "null"], "minimum": 1},
+        "x": {"type": "number"}, "y": {"type": "number"}, "rotation": {"type": "number", "enum": [0, 90, 180, 270]}, "mountHeight": {"type": "number", "minimum": 0},
+        "openingZones": {"type": "array", "items": {"$ref": "#/$defs/zone"}, "description": "doors / drawers / shutters sweep"},
+        "useZones": {"type": "array", "items": {"$ref": "#/$defs/zone"}, "description": "space to stand, sit, walk"},
+        "finish": {"type": "string"},
+        "visible": {"type": "boolean"}, "confirmed": {"type": "boolean", "description": "false = the item's link to the picture is not confirmed; it may not be claimed visible"}}}
+  },
+  "privateMeasureSheet": {
+    "description": "SEPARATE private document (never inside a card, never shown to families). One row per item.",
+    "type": "object", "required": ["assetId", "rows"], "additionalProperties": false,
+    "properties": {"assetId": {"type": "string"}, "rows": {"type": "array", "items": {"type": "object", "required": ["itemId", "basis", "quantity"], "additionalProperties": false,
+      "properties": {"itemId": {"type": "string"}, "basis": {"enum": ["rft", "sqft", "nos"]}, "quantity": {"type": "number", "minimum": 0}, "spec": {"type": "string"}}}}}
+  }
+}

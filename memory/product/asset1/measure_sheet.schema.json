@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VV private measure sheet (A1.4) — quantities only, never prices",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assetId", "rows"],
+  "properties": {
+    "assetId": {"type": "string", "minLength": 1},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["itemId", "optionType", "basis", "quantity"],
+        "properties": {
+          "itemId": {"type": "string", "minLength": 1},
+          "optionType": {"type": "string", "minLength": 1},
+          "basis": {"enum": ["rft", "sqft", "nos"]},
+          "quantity": {"type": ["number", "null"], "minimum": 0},
+          "spec": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
