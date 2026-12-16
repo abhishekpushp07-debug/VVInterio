@@ -56,6 +56,35 @@ async def boards(style: Optional[str] = None, focus: Optional[str] = None, user=
     return {"boards": [{**b, "render_asset": latest.get(b["code"])} for b in rows]}
 
 
+def plain(job, title):
+    """A render QA failure in words the Owner can act on."""
+    qa = job.get("qa") or {}
+    tpl = (job.get("template") or "").replace("_", " ")
+    if qa.get("overflow"):
+        t = qa["overflow"][0]
+        return f"The title \u201c{title}\u201d is too long for the {tpl} layout and runs past the poster edge" if t.upper() == title.upper() else \
+            f"The text \u201c{t.strip()}\u2026\u201d does not fit its box in the {tpl} layout"
+    if qa.get("empty"):
+        return f"{len(qa['empty'])} photo boxes stayed empty in the {tpl} layout"
+    if qa.get("broken"):
+        return f"{len(qa['broken'])} pictures could not be loaded"
+    return (job.get("reason") or "The render stopped").rstrip(".")
+
+
+async def failed_renders():
+    """R2.2: library boards (not held) whose latest render failed."""
+    last = {}
+    async for j in db.poster_jobs.find({"board_code": {"$regex": "^MB-"}}, {"_id": 0}).sort("created_at", 1):
+        last[j["board_code"]] = j
+    out = []
+    async for b in db.boards.find({"mb23": True, "code": {"$in": [c for c, j in last.items() if j.get("state") == "failed"]}, "mb23_hold": {"$exists": False}},
+                                  {"_id": 0, "code": 1, "name": 1, "style": 1, "hero_room": 1, "mb23_status": 1}).sort("code", 1):
+        j = last[b["code"]]
+        out.append({"code": b["code"], "style": b["style"], "hero_room": b["hero_room"], "status": b.get("mb23_status"), "template": j.get("template"),
+                    "failed_at": j.get("finished_at"), "error": plain(j, b["name"])})
+    return out
+
+
 @router.get("/held", summary="MBR2: every held library board with what it still needs (count + kind), and a per-style summary of open needs")
 async def held(user=Depends(studio)):
     rows = [x async for x in db.mbr2_held.find({}, {"_id": 0}).sort("code", 1)]
@@ -67,7 +96,7 @@ async def held(user=Depends(studio)):
         s["boards"] += 1
         for n in r["needs"]:
             s[n["kind"]] += n["count"]
-    return {"held": len(rows), "rows": rows, "styles": sorted(by.values(), key=lambda s: (-s["boards"], s["style"])),
+    return {"held": len(rows), "rows": rows, "failed": await failed_renders(), "styles": sorted(by.values(), key=lambda s: (-s["boards"], s["style"])),
             "computed_at": max((r["computed_at"] for r in rows), default=None)}
 
 

@@ -144,7 +144,11 @@ function Held() {
   if (!d) return <div className="h-64 lg-skeleton rounded-3xl" />;
   const rows = d.rows.filter((r) => !style || r.style === style);
   return <div className="space-y-4" data-testid="mb23-held">
-    <div className="flex flex-wrap gap-3"><Stat label="Held boards" value={d.held} testid="mb23-held-count" /></div>
+    <div className="flex flex-wrap gap-3"><Stat label="Held boards" value={d.held} testid="mb23-held-count" /><Stat label="Failed renders" value={d.failed.length} testid="mb23-failed-count" /></div>
+    {d.failed.length > 0 && <div className="glass space-y-2 rounded-3xl p-4" data-testid="mb23-failed">
+      <h3 className="font-serif text-xl">Failed renders</h3>
+      {d.failed.map((f) => <div key={f.code} className="flex flex-wrap items-baseline gap-3 text-sm" data-testid={`mb23-failed-${f.code}`}><b className="w-20 tabular-nums">{f.code}</b>
+        <span className="text-ink/70">{f.style} · {f.hero_room}</span><span className="flex-1 text-red-900" data-testid={`mb23-failed-error-${f.code}`}>{f.error}</span></div>)}</div>}
     <div className="glass overflow-x-auto rounded-3xl" data-testid="mb23-held-styles"><table className="w-full min-w-[560px] text-sm">
       <thead><tr className="text-left text-[11px] uppercase tracking-[0.14em] text-ink/60"><th className="p-3">Style</th><th className="p-3 text-right">Held</th><th className="p-3 text-right">Hero photos</th><th className="p-3 text-right">More photos</th><th className="p-3 text-right">Tiles</th><th className="p-3 text-right">Cut-outs</th></tr></thead>
       <tbody>{d.styles.map((s) => <tr key={s.style} onClick={() => setStyle(style === s.style ? "" : s.style)} className={`cursor-pointer border-t border-ink/5 ${style === s.style ? "bg-white/70" : ""}`} data-testid={`mb23-held-style-${slug(s.style)}`}>
