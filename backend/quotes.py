@@ -142,7 +142,7 @@ def view(q):
 
 @router.get("/families/{fid}/quotations", summary="COST1: the family's quotation versions, newest first (sales roles only)")
 async def list_q(fid: str, user=Depends(quoters)):
-    return {"quotations": [view(q) async for q in db.quotations.find({"family_id": fid}, {"_id": 0}).sort([("created_at", -1), ("version", -1)])]}
+    return {"quotations": [view(q) async for q in db.quotations.find({"family_id": fid, "archived": {"$ne": True}}, {"_id": 0}).sort([("created_at", -1), ("version", -1)])]}
 
 
 class MakeIn(BaseModel):

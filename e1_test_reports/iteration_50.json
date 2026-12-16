@@ -1,0 +1,14 @@
+{"passed":10,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","detail":"'163 non-library boards': DB has 164 non-mb23 boards, including tscheck- residue boards (D01..) from earlier test runs; mb23 approved = 354, MB23R rounds sum 210 — originals intact. Pack v8 not deployed (per spec_deviations); builder proof file checked by test_tscheck_mbr2.py."}],
+"checks":[
+{"criterion":"JRN-750/751 Held tab","name":"mbr2-held-tab-needs","lane":"browser","status":"passed","evidence":"Via preview URL: held count 109, 109 rows, every chip '<n> ... · room · style' (e.g. '1 fresh photo · Kids room · Japandi'), clicking a style row filters to its 7 boards; 6 failed renders each with plain error ('title ... is too long for the arch grid layout...')"},
+{"criterion":"JRN-750/751 Held tab","name":"test_tscheck_mbr2_sdet.py::test_held_109_with_need_chips","lane":"backend","status":"passed","evidence":"GET /api/mb23/held 200 held=109, rows=109, style sums=109, all needs count>=1"},
+{"criterion":"JRN-752 Failed renders","name":"test_tscheck_mbr2_sdet.py::test_failed_renders_6_plain","lane":"backend","status":"passed","evidence":"failed len 6, no braces/tracebacks in errors"},
+{"criterion":"JRN-753 Edge fix","name":"test_tscheck_mbr2.py::test_edge_fix_template_and_redrafts","lane":"backend","status":"passed","evidence":"edge_ok() layout boxes empty for every template incl scrapbook; re-drafted edge-fix boards have review history and non-approved ones hidden from meeting"},
+{"criterion":"JRN-754/756 Credits + hero reuse","name":"test_tscheck_mbr2_sdet.py::test_credits_and_hero_reuse","lane":"backend","status":"passed","evidence":"all 354 approved boards have credits with name/source/licence; none pinterest/google; max hero reuse <=3 (UI shows 3)"},
+{"criterion":"JRN-755 Meeting gating","name":"test_tscheck_mbr2_sdet.py::test_meeting_354_all_approved","lane":"backend","status":"passed","evidence":"GET /api/families/1741ed7d2279/posters -> 354 MB- codes, all mb23_status approved; builder test confirms no held codes in posters/colours"},
+{"criterion":"JRN-757 Rights","name":"test_tscheck_mbr2_sdet.py::test_rights","lane":"backend","status":"passed","evidence":"signed-out GET /api/mb23/held 401; designer POST /api/mb23/boards/MB-014/review 403; held still 109"},
+{"criterion":"JRN-759 Originals + spend","name":"test_tscheck_mbr2_sdet.py::test_originals_and_spend","lane":"backend","status":"passed","evidence":"approved mb23=354, ai_calls=1488, MB23R rounds approved sum 210"},
+{"criterion":"Review tab split","name":"mbr2-review-phase-split","lane":"browser","status":"passed","evidence":"MB23R: rounds 1-5 (40+46+47+43+34=210); toggle to 'Held rescue (MBR2)': Round1 47/12, Round2 53/7, Round3 44/4, Round4 0/2 (spot-check)"},
+{"criterion":"Builder regression suite","name":"test_tscheck_mbr2.py","lane":"backend","status":"passed","evidence":"7 passed in 2.04s"}
+]}
