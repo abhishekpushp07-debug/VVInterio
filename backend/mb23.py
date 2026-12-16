@@ -1,9 +1,10 @@
 """MB23 board library: coverage dashboard per style, "Needs images" queue, cut-out and CC0 material supply, library boards (read-only)."""
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel
 
-from core import db
+from core import AppError, db, now_iso, owner_only
 from posters import studio
 
 router = APIRouter(prefix="/api/mb23", tags=["MB23 board library"])
@@ -53,3 +54,35 @@ async def boards(style: Optional[str] = None, focus: Optional[str] = None, user=
     async for r in db.poster_renders.find({"board_code": {"$in": [b["code"] for b in rows]}}, {"_id": 0, "board_code": 1, "asset_id": 1, "rendered_at": 1}).sort("rendered_at", 1):
         latest[r["board_code"]] = r["asset_id"]
     return {"boards": [{**b, "render_asset": latest.get(b["code"])} for b in rows]}
+
+
+class Review(BaseModel):
+    decision: Literal["approved", "rejected"]
+    reason: Optional[str] = None
+
+
+@router.get("/review", summary="MB23R review: rounds of 60 with each board's current poster, decision and reason")
+async def review(round: Optional[int] = None, user=Depends(studio)):
+    rounds = {}
+    async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}}, {"_id": 0, "mb23_review": 1}):
+        r = rounds.setdefault(b["mb23_review"]["round"], {"round": b["mb23_review"]["round"], "approved": 0, "rejected": 0})
+        r[b["mb23_review"]["decision"]] += 1
+    rows = []
+    if round is not None:
+        async for b in db.boards.find({"mb23": True, "mb23_review.round": round}, {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "mb23_review": 1}).sort("code", 1):
+            r = await db.poster_renders.find_one({"board_code": b["code"], "outdated": {"$ne": True}}, {"_id": 0, "asset_id": 1}, sort=[("rendered_at", -1)])
+            rows.append({**{k: b[k] for k in ("code", "style", "hero_room", "level")}, **b["mb23_review"], "asset_id": (r or {}).get("asset_id")})
+    return {"rounds": sorted(rounds.values(), key=lambda r: r["round"]), "boards": rows,
+            "unreviewed": await db.boards.count_documents({"mb23": True, "mb23_review": {"$exists": False}})}
+
+
+@router.post("/boards/{code}/review", summary="Owner approves or rejects one library board (a reason is required to reject); only approved boards reach meetings and Inspiration")
+async def set_review(code: str, body: Review, user=Depends(owner_only("Only the Owner can approve or reject boards"))):
+    b = await db.boards.find_one({"code": code, "mb23": True}, {"_id": 0, "mb23_review": 1})
+    if not b:
+        raise AppError(404, "No such library board")
+    if body.decision == "rejected" and not (body.reason or "").strip():
+        raise AppError(400, "Give a reason to reject", code="reason_required")
+    rev = {**(b.get("mb23_review") or {"round": None}), "decision": body.decision, "reason": (body.reason or "").strip() or None, "by": user["name"], "at": now_iso()}
+    await db.boards.update_one({"code": code}, {"$set": {"mb23_review": rev, "mb23_status": body.decision, "hidden": body.decision != "approved"}})
+    return {"code": code, **rev}
