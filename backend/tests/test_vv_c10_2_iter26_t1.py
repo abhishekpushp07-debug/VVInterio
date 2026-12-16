@@ -27,7 +27,12 @@ def test_enquiry_fields_and_roles(H):
     qid = r.json()["id"]
     try:
         for who in ("owner", "consultant", "frontdesk"):
-            d = requests.get(f"{BASE}/enquiries", headers=H[who], timeout=30).json()
+            g = requests.get(f"{BASE}/enquiries", headers=H[who], timeout=30)
+            if g.status_code == 401:  # QA1 (c): another worker's sign-out-everywhere test can end this role's session
+                H[who] = tok(f"{who}@vvinterio.test")
+                g = requests.get(f"{BASE}/enquiries", headers=H[who], timeout=30)
+            assert g.status_code == 200, (who, g.status_code, g.text[:200])
+            d = g.json()
             row = next(x for x in d["enquiries"] if x["id"] == qid)
             assert (row["society"], row["flat"], row["visit_type"], row["source"]) == ("Green Meadows", "C-1102", "site", "website")
             assert "channel" in row and row["phone"].endswith("0011") and row["phone"] != "9876500011"
