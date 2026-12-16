@@ -351,3 +351,51 @@
   .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-hint { display: none; }
   .vx-root .vx-stage .vx-pl-page[data-mode="view"] .vx-pl-under { justify-content: center; }
 }
+
+/* Marine 005: short-screen controls (appended once) */
+/* Marine spatial controls. Load after the existing viewer styles. */
+@container (max-height: 330px) {
+  .vx-root .vx-stage .vx-sp-orbit .vx-sp-ui .vx-sp-tools {
+    top: calc(50% + (var(--sp-gap) - var(--sp-bottom)) / 2);
+    transform: translateY(-50%);
+    flex-direction: row;
+    right: var(--sp-gap);
+  }
+}
+@container (max-height: 365px) {
+  .vx-root .vx-stage .vx-sp-walk .vx-sp-ui .vx-sp-tools {
+    top: calc(50% + (var(--sp-gap) - var(--sp-bottom)) / 2);
+    transform: translateY(-50%);
+    flex-direction: row;
+    right: var(--sp-gap);
+  }
+}
+@container (max-width: 630px) {
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-pick,
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-text small { white-space: normal; }
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui :is(.vx-sp-map,.vx-sp-floor) { flex: none; }
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-actions button { padding-inline: 9px; }
+}
+@container (max-height: 330px) and (max-width: 630px) {
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-pick { padding: 3px 9px; }
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-pick small { display: none; }
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-actions button svg { display: none; }
+}
+@container (max-width: 469px) {
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-top { gap: 6px; }
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-pick { padding: 7px; gap: 3px; }
+  .vx-root .vx-stage .vx-sp-orbit .vx-sp-ui .vx-sp-floor { padding-inline: 8px; }
+  .vx-root .vx-stage .vx-sp-orbit .vx-sp-ui .vx-sp-floor svg { display: none; }
+  .vx-root .vx-stage .vx-sp-orbit .vx-sp-ui .vx-sp-actions { bottom: calc(var(--sp-bottom) + 60px); }
+  .vx-root .vx-stage .vx-sp-walk .vx-sp-ui .vx-sp-actions { flex-direction: column; }
+}
+@container (max-width: 630px) and (min-height: 526px) {
+  .vx-root .vx-stage .vx-sp-root .vx-sp-ui .vx-sp-tools {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
