@@ -1,4 +1,5 @@
 """FM2 JRN-616 — a chosen picture is reused in rooms within ±4″ ('Also used in N rooms'), not in a room 6″ off."""
+import pytest
 from fm2_helpers import layout_opt, undo
 
 
@@ -7,8 +8,19 @@ def _layout(owner, suffix, L, W):
                                                "bhk": "1 BHK", "carpet_sqft": 500, "rooms": [{"name": "Bed", "area_type": "bedroom", "L": L, "W": W}]})
     assert r.status_code == 200, r.text
     lid = r.json()["id"]
+    MADE.append(lid)
     st = owner.get(f"/fit/layouts/{lid}").json()
     return lid, st["rooms"][0]
+
+
+MADE = []
+
+
+@pytest.fixture(autouse=True)
+def _drop_layouts(owner):
+    yield  # QA1 (isolation): tests/test_fm2_retest checks no tscheck-fm2 layout is left behind, even when this test fails early
+    while MADE:
+        owner.post(f"/trash/delete/flat_type/{MADE.pop()}")
 
 
 def test_reuse_within_4in(owner, suffix):
@@ -34,5 +46,3 @@ def test_reuse_within_4in(owner, suffix):
     finally:
         undo(owner, oid)
     assert layout_opt(owner, near, oid)["picture"] is None
-    for lid in (near, far):  # QA1 (isolation): tests/test_fm2_retest checks no tscheck-fm2 layout is left behind
-        owner.post(f"/trash/delete/flat_type/{lid}")
