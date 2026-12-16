@@ -1,0 +1,158 @@
+{
+ "card": {
+  "assetId": "marine-room-master-sample",
+  "source": "experience",
+  "collection": "marine",
+  "kind": "pano",
+  "roomType": "master",
+  "level": "minimal",
+  "credit": "VV Interio · Marine",
+  "licence": "VV Interio internal",
+  "room": {
+   "L": 3073,
+   "W": 3785,
+   "H": 3048,
+   "openings": []
+  },
+  "items": [
+   {
+    "itemId": "i1",
+    "optionType": "bed.queen",
+    "W": 2057,
+    "D": 1676,
+    "H": 457,
+    "x": 0,
+    "y": 1372,
+    "rotation": 0,
+    "mountHeight": 0,
+    "openingZones": [],
+    "useZones": [
+     {
+      "side": "S",
+      "depth": 610
+     },
+     {
+      "side": "N",
+      "depth": 610
+     },
+     {
+      "side": "E",
+      "depth": 762
+     }
+    ],
+    "finish": "oak veneer"
+   },
+   {
+    "itemId": "i2",
+    "optionType": "wardrobe.2-door-sliding.1829",
+    "W": 1829,
+    "D": 610,
+    "H": 2286,
+    "x": 610,
+    "y": 0,
+    "rotation": 0,
+    "mountHeight": 0,
+    "openingZones": [
+     {
+      "side": "N",
+      "depth": 0,
+      "label": "sliding doors: no sweep (front use zone applies)"
+     }
+    ],
+    "useZones": [
+     {
+      "side": "N",
+      "depth": 762
+     }
+    ],
+    "finish": "oak veneer"
+   },
+   {
+    "itemId": "i3",
+    "optionType": "bedside-table",
+    "W": 450,
+    "D": 400,
+    "H": 550,
+    "x": 0,
+    "y": 3048,
+    "rotation": 0,
+    "mountHeight": 0,
+    "openingZones": [
+     {
+      "side": "front",
+      "depth": 400,
+      "label": "drawer pull-out (not yet in engine)"
+     }
+    ],
+    "useZones": [],
+    "finish": "oak"
+   }
+  ],
+  "captureNotes": "Worked example. Openings are not in rooms.json yet, so no door clear zone is drawn. The bed and wardrobe positions come from the fit engine (bed_fit); the bedside table is illustrative: it sits at the head end of the north walkway, against the head wall (the engine does not model bedside tables yet)."
+ },
+ "spacing": {
+  "engine": "eng0_fit.walkways",
+  "pass": true,
+  "violations": [],
+  "gaps": [
+   {
+    "item": "queen bed",
+    "side": "S",
+    "gap_mm": 762,
+    "need_mm": 610,
+    "result": "Comfortable"
+   },
+   {
+    "item": "queen bed",
+    "side": "N",
+    "gap_mm": 738,
+    "need_mm": 610,
+    "result": "Comfortable"
+   },
+   {
+    "item": "queen bed",
+    "side": "E",
+    "gap_mm": 1015,
+    "need_mm": 762,
+    "result": "Comfortable"
+   },
+   {
+    "item": "2-door sliding wardrobe 6′",
+    "side": "N",
+    "gap_mm": 762,
+    "need_mm": 762,
+    "result": "Comfortable"
+   }
+  ],
+  "note": "The engine is pass/fail; 'Comfortable' = meets the engine threshold. A Tight band is not yet in engine."
+ },
+ "private_measure": {
+  "assetId": "marine-room-master-sample",
+  "rows": [
+   {
+    "itemId": "i1",
+    "basis": "nos",
+    "quantity": 1,
+    "spec": "queen bed, upholstered headboard"
+   },
+   {
+    "itemId": "i2",
+    "basis": "sqft",
+    "quantity": 45.0,
+    "spec": "2-door sliding wardrobe, 6′ × 7′6″ shutter face"
+   },
+   {
+    "itemId": "i3",
+    "basis": "nos",
+    "quantity": 2,
+    "spec": "bedside table with one drawer"
+   },
+   {
+    "itemId": "ceiling",
+    "basis": "rft",
+    "quantity": 45.0,
+    "spec": "peripheral cove, perimeter run"
+   }
+  ]
+ }
+}
