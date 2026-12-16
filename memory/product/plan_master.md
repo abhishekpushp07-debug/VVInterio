@@ -71,14 +71,14 @@ Before S1.1, two small pockets:
 |---|---|---|---|---|---|
 | A1.13 | "Use for this room" label tells the truth. It applies to every room of that size (FM2 sharing), so the label says "Use for all rooms this size (N flats)" with the count. Undo is unchanged. No behaviour change. | The label and count match the affected rooms | Done (builder) | 23e2f43 | asset1/a113_label.jpeg ("Use for all rooms this size (258 flats)", GM C-1102 master bedroom); test_a113_use_label_counts_flats_reached; retired_checks.md + residue archived (a43b934) |
 | H1 | Owner-only "Handoff downloads" in Studio. One ZIP of the current Experience-team handoff bundle: reply_005.md, vv_option_types.json, vv_clearance_rules.json, asset_card.schema.json, measure_sheet.schema.json, schema_diff.md, sample_room_master.json, plus SHA256SUMS. Auth-protected, not public, not in the sitemap. | Owner downloads it; other roles 403; signed-out 401 | Done (builder) | 79184e2 | asset1/h1_handoff.jpeg; e1_tests/test_tscheck_asset1.py::test_h1_handoff_zip_owner_only (7 files + SHA256SUMS verified; designer/consultant 403; signed-out 401) |
-| Pocket | Scope | Accept |
-|---|---|---|
-| S1.1 | "Product sizes" toggle on Room by room sketches: footprint, W×D×H in ft-in and mm | Sizes match the fit engine |
-| S1.2 | "Spacing" toggle: opening/use zones shaded, narrowest gap labelled | Zones match the clearance rules |
-| S1.3 | Status words Comfortable / Tight / Not workable (blue / amber / red, no green) | Agrees with the engine |
-| S1.4 | Room summary: built area, free floor (sq ft, %), narrowest gap | Exact |
-| S1.5 | Private quantity basis per item (rft / sqft / nos), staff-only, never on meeting / TV / PDF | Owner/Consultant only |
-| S1.6 | Independent e2e | Pass |
+| Pocket | Scope | Accept | Status | Commit | Evidence |
+|---|---|---|---|---|---|
+| S1.1 | "Product sizes" toggle on Room by room sketches: footprint, W×D×H in ft-in and mm | Sizes match the fit engine | Done (builder) | be977a7 | space1/space1_present.jpeg, space1/sketch_sizes_spacing.png; sizes are the engine boxes (test_status_and_summary_agree_with_engine) |
+| S1.2 | "Spacing" toggle: opening/use zones shaded, narrowest gap labelled | Zones match the clearance rules | Done (builder) | be977a7 | sketch ?spacing=1 shades walkway/opening zones, narrowest gap in bold ft-in + mm (test_layers_and_meeting_payload) |
+| S1.3 | Status words Comfortable / Tight / Not workable (blue / amber / red, no green) | Agrees with the engine | Done (builder) | be977a7 | Comfortable / Tight / Not workable = engine pass / relaxed rule / walkway violation; blue / amber / red (test_status_and_summary_agree_with_engine) |
+| S1.4 | Room summary: built area, free floor (sq ft, %), narrowest gap | Exact | Done (builder) | be977a7 | floor = L×W − voids, free = floor − furniture footprints (sq ft, %), narrowest gap (test checks free = floor − footprints) |
+| S1.5 | Private quantity basis per item (rft / sqft / nos), staff-only, never on meeting / TV / PDF | Owner/Consultant only | Done (builder) | be977a7 | GET /api/fit/options/{oid}/quantities Owner + Consultant (designer 403, signed-out 401); shown only on Studio → Fit options; meeting / TV payload has no basis or quantity (test_quantities_owner_consultant_only) |
+| S1.6 | Independent e2e | Pass | Root | — | — |
 
 ### P5 · MB23R — mood boards: review and publish (no paid AI)
 | Pocket | Scope | Accept |
