@@ -1,0 +1,373 @@
+{
+ "placement_collections": 23,
+ "changed": [],
+ "before": {
+  "fit_rooms": {
+   "docs": 167,
+   "sha256": "d7b0c55ea4cf208b80138a2e289c7b68f14d237e2d60b312526b63de104c1125"
+  },
+  "indesign_styles": {
+   "docs": 72,
+   "sha256": "e65a2f1320729d798de0a0944a902ab01485dadcc43781ee5285fefea2f8d732"
+  },
+  "room_styles": {
+   "docs": 1440,
+   "sha256": "4c5272a8327925ac69eb0241908736afd02a1a699f235827fe9ab4bc306b7e49"
+  },
+  "boards": {
+   "docs": 698,
+   "sha256": "330fec0146b4589869e3aacf991b42155f5e805a8d1cbd2400ed7e71b29723a0"
+  },
+  "board_cutouts": {
+   "docs": 155,
+   "sha256": "476d08cf1571235587c8c078db1f9c1284b8eca0bff8ee60e48d11385c452dbe"
+  },
+  "board_materials": {
+   "docs": 60,
+   "sha256": "ed9816f3c1d1bf6b43e2de9e28871fdbb3d1cf34bc3024bb0f3265a4a9afbfc7"
+  },
+  "guest_boards": {
+   "docs": 3,
+   "sha256": "9ffcae2056109a9241e349be5376c001cbe9d06dd74e55926e8be0d1d85f897a"
+  },
+  "poster_renders": {
+   "docs": 1508,
+   "sha256": "89e594bb975974ec8b9d6e9806e327cec908d1ae9e660322e69e6b90be76ef81"
+  },
+  "pictures": {
+   "docs": 31700,
+   "sha256": "6a535e46c97b954fa787388be2c78a5e6f89de47030dda3127e1f01b2c44aad0"
+  },
+  "assets": {
+   "docs": 13591,
+   "sha256": "4f8fece6ea51517e413a8920b90aa11faaf4981611f0c9e5c1dea7b7cbf02084"
+  },
+  "eng0_cards": {
+   "docs": 1851,
+   "sha256": "b3ff0924ba075c54ed19e14c9e9caead29db03b81b026e4c35b044054ccdd3d1"
+  },
+  "eng0_pictures": {
+   "docs": 1913,
+   "sha256": "51fe7b8088b6c11ebf083d9f06c1113716ed491ea9375778b43aa622e46f2130"
+  },
+  "picture_reviews": {
+   "docs": 12,
+   "sha256": "a151fa8d5f3fc83213e26178c59aae2f8a8e32ae23cbb609e939e4d2f8c81061"
+  },
+  "packages": {
+   "docs": 68472,
+   "sha256": "c1d8c268483289bb25d5e6330f2bddf13b629a42e81ea52ecc34968f2b819f34"
+  },
+  "package_revs": {
+   "docs": 68757,
+   "sha256": "7a66054bc7afd181c331f468343def08f26937c39a7563febcd5605bfda8eb43"
+  },
+  "slot_claims": {
+   "docs": 517,
+   "sha256": "52cd5da1e01dd571ea3c1df1c3718289c55a0a3acc4744e4caa3ff9e55d424fa"
+  },
+  "film_links": {
+   "docs": 91,
+   "sha256": "58bd427ca3035ace5e6e9484a371baea6d25e8fc3412d82a8b7e4954666ddd6a"
+  },
+  "tour_links": {
+   "docs": 94,
+   "sha256": "0ecc76d15a3703c99ba2ee76da64b9f8ca325d44beefcf8f508a55eb74d186dd"
+  },
+  "discovery_links": {
+   "docs": 120,
+   "sha256": "0f6ac599a7d0f35ec7f172f6ac8c15d1e6fbdfaa9e86ce68a4ccc56675097809"
+  },
+  "fm1_meta": {
+   "docs": 1,
+   "sha256": "cbe781f8bcb12f1494127a769d17a9fc3e2038b1c857d9c244d9bdb6e226eb6b"
+  },
+  "present_sessions": {
+   "docs": 1649,
+   "sha256": "44ad7bfc77d8d8381d2acba4cf3c950946865a0e0f87b1d675221eb51c813e5c"
+  },
+  "tv_links": {
+   "docs": 1111,
+   "sha256": "e114f5333fd28f0930f5f611d26a4aabc5f5dcddae35b7d89cfae0fbb93e4fbb"
+  },
+  "share_links": {
+   "docs": 70,
+   "sha256": "cc6b561c009ac20e92520dc4d818e4a46fc46c144b99aad370dd8b0ae9444a74"
+  }
+ },
+ "after": {
+  "fit_rooms": {
+   "docs": 167,
+   "sha256": "d7b0c55ea4cf208b80138a2e289c7b68f14d237e2d60b312526b63de104c1125"
+  },
+  "indesign_styles": {
+   "docs": 72,
+   "sha256": "e65a2f1320729d798de0a0944a902ab01485dadcc43781ee5285fefea2f8d732"
+  },
+  "room_styles": {
+   "docs": 1440,
+   "sha256": "4c5272a8327925ac69eb0241908736afd02a1a699f235827fe9ab4bc306b7e49"
+  },
+  "boards": {
+   "docs": 698,
+   "sha256": "330fec0146b4589869e3aacf991b42155f5e805a8d1cbd2400ed7e71b29723a0"
+  },
+  "board_cutouts": {
+   "docs": 155,
+   "sha256": "476d08cf1571235587c8c078db1f9c1284b8eca0bff8ee60e48d11385c452dbe"
+  },
+  "board_materials": {
+   "docs": 60,
+   "sha256": "ed9816f3c1d1bf6b43e2de9e28871fdbb3d1cf34bc3024bb0f3265a4a9afbfc7"
+  },
+  "guest_boards": {
+   "docs": 3,
+   "sha256": "9ffcae2056109a9241e349be5376c001cbe9d06dd74e55926e8be0d1d85f897a"
+  },
+  "poster_renders": {
+   "docs": 1508,
+   "sha256": "89e594bb975974ec8b9d6e9806e327cec908d1ae9e660322e69e6b90be76ef81"
+  },
+  "pictures": {
+   "docs": 31700,
+   "sha256": "6a535e46c97b954fa787388be2c78a5e6f89de47030dda3127e1f01b2c44aad0"
+  },
+  "assets": {
+   "docs": 13591,
+   "sha256": "4f8fece6ea51517e413a8920b90aa11faaf4981611f0c9e5c1dea7b7cbf02084"
+  },
+  "eng0_cards": {
+   "docs": 1851,
+   "sha256": "b3ff0924ba075c54ed19e14c9e9caead29db03b81b026e4c35b044054ccdd3d1"
+  },
+  "eng0_pictures": {
+   "docs": 1913,
+   "sha256": "51fe7b8088b6c11ebf083d9f06c1113716ed491ea9375778b43aa622e46f2130"
+  },
+  "picture_reviews": {
+   "docs": 12,
+   "sha256": "a151fa8d5f3fc83213e26178c59aae2f8a8e32ae23cbb609e939e4d2f8c81061"
+  },
+  "packages": {
+   "docs": 68472,
+   "sha256": "c1d8c268483289bb25d5e6330f2bddf13b629a42e81ea52ecc34968f2b819f34"
+  },
+  "package_revs": {
+   "docs": 68757,
+   "sha256": "7a66054bc7afd181c331f468343def08f26937c39a7563febcd5605bfda8eb43"
+  },
+  "slot_claims": {
+   "docs": 517,
+   "sha256": "52cd5da1e01dd571ea3c1df1c3718289c55a0a3acc4744e4caa3ff9e55d424fa"
+  },
+  "film_links": {
+   "docs": 91,
+   "sha256": "58bd427ca3035ace5e6e9484a371baea6d25e8fc3412d82a8b7e4954666ddd6a"
+  },
+  "tour_links": {
+   "docs": 94,
+   "sha256": "0ecc76d15a3703c99ba2ee76da64b9f8ca325d44beefcf8f508a55eb74d186dd"
+  },
+  "discovery_links": {
+   "docs": 120,
+   "sha256": "0f6ac599a7d0f35ec7f172f6ac8c15d1e6fbdfaa9e86ce68a4ccc56675097809"
+  },
+  "fm1_meta": {
+   "docs": 1,
+   "sha256": "cbe781f8bcb12f1494127a769d17a9fc3e2038b1c857d9c244d9bdb6e226eb6b"
+  },
+  "present_sessions": {
+   "docs": 1649,
+   "sha256": "44ad7bfc77d8d8381d2acba4cf3c950946865a0e0f87b1d675221eb51c813e5c"
+  },
+  "tv_links": {
+   "docs": 1111,
+   "sha256": "e114f5333fd28f0930f5f611d26a4aabc5f5dcddae35b7d89cfae0fbb93e4fbb"
+  },
+  "share_links": {
+   "docs": 70,
+   "sha256": "cc6b561c009ac20e92520dc4d818e4a46fc46c144b99aad370dd8b0ae9444a74"
+  }
+ },
+ "steps": [
+  {
+   "id": "tscheck-pol1-proof-84268a",
+   "field": "materials",
+   "saved": "fill",
+   "by": "Meera Kapoor",
+   "at": "2026-12-16T23:55:22.808769+00:00",
+   "left": [
+    "colours"
+   ],
+   "done": false,
+   "item": {
+    "id": "tscheck-pol1-proof-84268a",
+    "kind": "db",
+    "room": "living",
+    "level": "modern",
+    "title": "",
+    "thumb": null,
+    "asset_id": null,
+    "source": null,
+    "credit": null,
+    "fields": [
+     {
+      "field": "colours",
+      "label": "Colours",
+      "value": [
+       "Greige"
+      ],
+      "blank": false,
+      "flagged": true,
+      "type": "list",
+      "options": [
+       "Antique gold",
+       "Aubergine",
+       "Black",
+       "Blush",
+       "Bone",
+       "Brass",
+       "Caramel",
+       "Cement",
+       "Chalk",
+       "Champagne",
+       "Charcoal",
+       "Cinnamon",
+       "Coastal blue",
+       "Cobalt",
+       "Concrete",
+       "Cream",
+       "Forest",
+       "Graphite",
+       "Greige",
+       "Indigo",
+       "Ink",
+       "Ivory",
+       "Ivory silk",
+       "Ivory white",
+       "Linen",
+       "Maroon",
+       "Midnight",
+       "Mist blue",
+       "Mushroom",
+       "Mustard",
+       "Navy",
+       "Oat",
+       "Off white",
+       "Olive",
+       "Pale ash",
+       "Pale oak",
+       "Paper",
+       "Parchment",
+       "Pearl",
+       "Plum",
+       "Powder blue",
+       "Rice white",
+       "Rose gold",
+       "Ruby",
+       "Rust",
+       "Sage",
+       "Sand",
+       "Sapphire",
+       "Sea salt",
+       "Silver grey",
+       "Soft gold",
+       "Stone",
+       "Stone grey",
+       "Taupe",
+       "Teak",
+       "Teal",
+       "Terracotta",
+       "Walnut",
+       "Warm beige",
+       "Warm white",
+       "White",
+       "White marble"
+      ]
+     }
+    ],
+    "reviewed": {
+     "materials": {
+      "by": "Meera Kapoor",
+      "at": "2026-12-16T23:55:22.808769+00:00",
+      "action": "fill"
+     }
+    }
+   }
+  },
+  {
+   "id": "tscheck-pol1-proof-84268a",
+   "field": "colours",
+   "saved": "confirm",
+   "by": "Meera Kapoor",
+   "at": "2026-12-16T23:55:22.836963+00:00",
+   "left": [],
+   "done": true,
+   "item": null
+  },
+  {
+   "id": "vv-bebd2d70-ce5",
+   "field": "materials",
+   "saved": "confirm",
+   "by": "Meera Kapoor",
+   "at": "2026-12-16T23:55:22.886298+00:00",
+   "left": [],
+   "done": true,
+   "item": null
+  },
+  {
+   "id": "vv-bebd2d70-ce5",
+   "field": "materials",
+   "restored": [
+    "concrete",
+    "glass"
+   ],
+   "left": [
+    "materials"
+   ]
+  }
+ ],
+ "real_card": {
+  "id": "vv-bebd2d70-ce5",
+  "tags_before": {
+   "quality": 0.809,
+   "materials": [
+    "concrete",
+    "glass"
+   ],
+   "colours": [
+    "White",
+    "Silver grey",
+    "Graphite"
+   ],
+   "level": "modern",
+   "style": "modern-1",
+   "camera_angle": "wide",
+   "india_fit": 0.994,
+   "needs_review": [
+    "materials"
+   ]
+  },
+  "tags_after_undo": {
+   "quality": 0.809,
+   "materials": [
+    "concrete",
+    "glass"
+   ],
+   "colours": [
+    "White",
+    "Silver grey",
+    "Graphite"
+   ],
+   "level": "modern",
+   "style": "modern-1",
+   "camera_angle": "wide",
+   "india_fit": 0.994,
+   "needs_review": [
+    "materials"
+   ]
+  },
+  "identical": true
+ },
+ "tscheck_card": "tscheck-pol1-proof-84268a"
+}

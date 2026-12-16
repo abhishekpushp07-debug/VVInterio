@@ -143,3 +143,80 @@ def test_robots_and_sitemap():
     c = anon()
     assert "Disallow: /q/" in c.get("/public/robots.txt").text
     assert "/q/" not in c.get("/public/sitemap.xml").text
+
+
+# ---------- P1.3: Needs-review queue (metadata only) ----------
+@pytest.fixture()
+def card():
+    import uuid
+    cid = f"tscheck-pol1-{uuid.uuid4().hex[:8]}"
+    DB.fit_cards.insert_one({"id": cid, "kind": "db", "room": "living", "level": "modern", "style": "modern-1", "camera_angle": "wide", "quality": 0.8, "india_fit": 0.6,
+                             "materials": [], "colours": ["Greige", "Olive"], "needs_review": ["materials", "colours"]})
+    return cid
+
+
+def in_queue(owner, cid):
+    return next((x for x in ok(owner.get("/asset1/review"))["items"] if x["id"] == cid), None)
+
+
+def test_queue_lists_flagged_cards(owner, card):
+    d = ok(owner.get("/asset1/review"))
+    assert d["count"] >= 150 and all(x["fields"] for x in d["items"])
+    real = [x for x in d["items"] if not x["id"].startswith("tscheck")]
+    assert sum(1 for x in real if x["thumb"] or x["asset_id"]) >= len(real) - 1
+    x = in_queue(owner, card)
+    assert {f["field"]: (f["blank"], f["flagged"]) for f in x["fields"]} == {"materials": (True, True), "colours": (False, True)}
+    assert "teak wood" in next(f for f in x["fields"] if f["field"] == "materials")["options"]
+
+
+def test_fill_confirm_leaves_queue_undo(owner, card):
+    r = ok(owner.post(f"/asset1/review/{card}", json={"field": "materials", "value": ["teak wood", "brass"]}))
+    assert r["saved"] == "fill" and r["left"] == ["colours"] and not r["done"] and r["by"] and r["at"]
+    c = DB.fit_cards.find_one({"id": card})
+    assert c["materials"] == ["teak wood", "brass"] and c["needs_review"] == ["colours"] and c["field_reviews"]["materials"]["by"] == r["by"]
+    assert in_queue(owner, card)
+    r = ok(owner.post(f"/asset1/review/{card}", json={"field": "colours", "confirm": True}))
+    assert r["done"] and r["left"] == []
+    c = DB.fit_cards.find_one({"id": card})
+    assert c["colours"] == ["Greige", "Olive"] and c["needs_review"] == [] and c["field_reviews"]["colours"]["action"] == "confirm"
+    assert in_queue(owner, card) is None
+    u = ok(owner.post(f"/asset1/review/{card}/undo"))
+    assert u["field"] == "colours" and u["left"] == ["colours"]
+    assert in_queue(owner, card)
+    assert DB.card_reviews.count_documents({"card_id": card}) == 2
+
+
+def test_review_rules(owner, card):
+    for body, msg in (({"field": "materials", "value": ["gold leaf"]}, "not on it"), ({"field": "materials", "value": []}, "Pick one or more"),
+                      ({"field": "materials", "confirm": True}, "blank"), ({"field": "colours", "value": "Greige"}, "Pick one or more"),
+                      ({"field": "nope", "value": "x"}, "Unknown"), ({"field": "quality", "value": 3}, "0 to 1"), ({"field": "level", "value": "gothic"}, "from the list")):
+        r = owner.post(f"/asset1/review/{card}", json=body)
+        assert r.status_code == 400 and msg in r.json()["error"]["message"], (body, r.text)
+    assert owner.post("/asset1/review/tscheck-missing", json={"field": "level", "value": "modern"}).status_code == 404
+
+
+def test_placements_unchanged(owner, card):
+    """Every document that references the card (slots, option pictures, boards, posters, designs) is byte-identical after a review edit."""
+    from bson import json_util
+    cols = ["fit_rooms", "indesign_styles", "boards", "poster_renders", "pictures", "assets", "eng0_cards", "eng0_pictures", "picture_reviews"]
+    real = next(c for c in DB.fit_cards.find({"archived": {"$ne": True}, "needs_review": "materials", "materials.0": {"$exists": True}}, {"_id": 0}))
+
+    def refs():
+        return {n: sorted(x for x in (json_util.dumps(d, sort_keys=True) for d in DB[n].find({})) if real["id"] in x) for n in cols}
+    before = refs()
+    tags = {k: real.get(k) for k in ("materials", "colours", "level", "style", "camera_angle", "quality", "india_fit", "needs_review")}
+    by = ok(owner.post(f"/asset1/review/{real['id']}", json={"field": "materials", "confirm": True}))["by"]
+    assert refs() == before
+    ok(owner.post(f"/asset1/review/{real['id']}/undo"))
+    after = DB.fit_cards.find_one({"id": real["id"]}, {"_id": 0})
+    assert {k: after.get(k) for k in tags} == tags and "materials" not in (after.get("field_reviews") or {})
+    DB.card_reviews.update_many({"card_id": real["id"], "by": by, "undone_at": {"$ne": None}}, {"$set": {"archived": True, "archived_reason": "tscheck"}})
+
+
+@pytest.mark.parametrize("who,code", [("designer@vvinterio.test", 403), ("frontdesk@vvinterio.test", 403), ("consultant@vvinterio.test", 403), (None, 401)])
+def test_review_privacy(card, who, code):
+    c = client_for(who) if who else anon()
+    assert c.get("/asset1/review").status_code == code
+    assert c.post(f"/asset1/review/{card}", json={"field": "materials", "value": ["brass"]}).status_code == code
+    assert c.post(f"/asset1/review/{card}/undo").status_code == code
+    assert DB.fit_cards.find_one({"id": card})["materials"] == []

@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { GlassSearch, PageHead, Photo, PrimaryButton, QuietButton, Segmented, Stat, Chip } from "../../components/glass";
 import { useAuth } from "../../lib/auth";
+import { ReviewQueue } from "./ReviewQueue";
 
 const KINDS = { picture: "Picture", film: "Film", walkthrough: "Walkthrough", poster: "Poster", plan: "Plan", pano: "360° view", document: "Document", model: "3D model" };
 
@@ -98,8 +99,8 @@ export default function AssetLibrary() {
   return (
     <div className="space-y-6" data-testid="asset-library-page">
       <PageHead eyebrow="Studio" title="Assets" testid="asset-head">Every picture, film, walkthrough, plan and poster VV has, in one place. Read-only: assigning happens on the flat page.</PageHead>
-      <Segmented options={[{ value: "library", label: "Library" }, { value: "cards", label: "Imported cards" }, ...(user?.role === "Owner" ? [{ value: "handoff", label: "Handoff downloads" }] : [])]} value={tab} onChange={setTab} testid="asset-tabs" />
-      {tab === "library" ? <Library /> : tab === "handoff" ? <Handoff /> : <Drafts owner={user?.role === "Owner"} />}
+      <Segmented options={[{ value: "library", label: "Library" }, { value: "cards", label: "Imported cards" }, ...(user?.role === "Owner" ? [{ value: "review", label: "Needs review" }, { value: "handoff", label: "Handoff downloads" }] : [])]} value={tab} onChange={setTab} testid="asset-tabs" />
+      {tab === "library" ? <Library /> : tab === "handoff" ? <Handoff /> : tab === "review" ? <ReviewQueue /> : <Drafts owner={user?.role === "Owner"} />}
     </div>
   );
 }
