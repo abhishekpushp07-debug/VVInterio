@@ -1,0 +1,16 @@
+{
+ "round": 2,
+ "phase": "mbr5",
+ "codes": [
+  "MB-200",
+  "MB-365",
+  "MB-384",
+  "MB-404",
+  "MB-449",
+  "MB-459",
+  "MB-474"
+ ],
+ "rejects": {
+  "MB-404": "Dining board with a library-themed title (\"Plum Library\") that does not match the room"
+ }
+}

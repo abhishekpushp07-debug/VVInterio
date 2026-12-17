@@ -1,0 +1,239 @@
+{
+ "made": [
+  {
+   "board": "MB-200",
+   "room": "Dining",
+   "id": "8328bef484ff",
+   "pal_d": 0.082,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-200",
+   "room": "Dining",
+   "id": "838ece5cbaaf",
+   "pal_d": 0.08,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-200",
+   "room": "Dining",
+   "id": "5c9bc6c44fd0",
+   "pal_d": 0.076,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-365",
+   "room": "Dining",
+   "id": "39dab61f3c92",
+   "pal_d": 0.064,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-365",
+   "room": "Dining",
+   "id": "b97613010c83",
+   "pal_d": 0.073,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-365",
+   "room": "Dining",
+   "id": "3997b7aa9884",
+   "pal_d": 0.048,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-384",
+   "room": "Dining",
+   "id": "acac643451cb",
+   "pal_d": 0.072,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-399",
+   "room": "Dining",
+   "id": "1c4edda292d3",
+   "pal_d": 0.139,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-399",
+   "room": "Dining",
+   "id": "9c13cda5e7e4",
+   "pal_d": 0.136,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-399",
+   "room": "Dining",
+   "id": "2651814e83f6",
+   "pal_d": 0.127,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-399",
+   "room": "Dining",
+   "id": "0576cd468eed",
+   "pal_d": 0.125,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-404",
+   "room": "Dining",
+   "id": "018b266ca10b",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-404",
+   "room": "Dining",
+   "id": "ec0e05b27638",
+   "pal_d": 0.085,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-414",
+   "room": "Dining",
+   "id": "3f2ec0da55a6",
+   "pal_d": 0.165,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-414",
+   "room": "Dining",
+   "id": "0c278709a045",
+   "pal_d": 0.156,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-414",
+   "room": "Dining",
+   "id": "071c67edc335",
+   "pal_d": 0.149,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-414",
+   "room": "Dining",
+   "id": "baea7689b084",
+   "pal_d": 0.15,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-449",
+   "room": "Dining",
+   "id": "74e19dcea5af",
+   "pal_d": 0.089,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-459",
+   "room": "Dining",
+   "id": "47c34b919069",
+   "pal_d": 0.092,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-474",
+   "room": "Dining",
+   "id": "32fb06723108",
+   "pal_d": 0.146,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-474",
+   "room": "Dining",
+   "id": "57fc2b5ce0aa",
+   "pal_d": 0.117,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-474",
+   "room": "Dining",
+   "id": "2c3f86c75368",
+   "pal_d": 0.118,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-474",
+   "room": "Dining",
+   "id": "63d57d2c3e91",
+   "pal_d": 0.126,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-484",
+   "room": "Dining",
+   "id": "5de4d5677b94",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-484",
+   "room": "Dining",
+   "id": "3be63bec6515",
+   "pal_d": 0.107,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-484",
+   "room": "Dining",
+   "id": "682cee995b35",
+   "pal_d": 0.095,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-523",
+   "room": "Dining",
+   "id": "7511c0cdb8ae",
+   "pal_d": 0.119,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-523",
+   "room": "Dining",
+   "id": "f48e4ca1d9af",
+   "pal_d": 0.123,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-523",
+   "room": "Dining",
+   "id": "238778cd2c3c",
+   "pal_d": 0.135,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-381",
+   "room": "Kitchen",
+   "id": "1f12587fe2a5",
+   "pal_d": 0.158,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 1983.52,
+  "cap_inr": 2100.0,
+  "calls": 322,
+  "images": 322,
+  "per_image_inr": 6.16,
+  "phases": {
+   "mbr3": {
+    "spent_inr": 856.24,
+    "calls": 139,
+    "images": 139
+   },
+   "mbr4": {
+    "spent_inr": 616.0,
+    "calls": 100,
+    "images": 100
+   },
+   "mbr5": {
+    "spent_inr": 511.28,
+    "calls": 83,
+    "images": 83
+   }
+  }
+ },
+ "at": "2026-12-17T20:32:50.959965+00:00"
+}
