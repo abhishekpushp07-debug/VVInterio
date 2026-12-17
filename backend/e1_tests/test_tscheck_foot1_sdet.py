@@ -20,7 +20,7 @@ def posters(o):
 @pytest.mark.parametrize("code", CODES)
 def test_footer_once(o, posters, code):
     rid = posters[code]["id"]
-    assert rid.endswith("-f1"), rid
+    assert rid.endswith("-f1") or rid.endswith("-f1-t1"), rid  # M5.7b: arch boards moved on to the title re-render (chained from -f1)
     res = o.get(f"/posters/renders/{rid}/pdf", follow_redirects=True)
     assert res.status_code == 200
     t = "".join(p.get_text() for p in fitz.open(stream=res.content, filetype="pdf"))

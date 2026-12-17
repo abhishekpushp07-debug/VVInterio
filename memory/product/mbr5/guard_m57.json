@@ -1,0 +1,59 @@
+{
+ "approved": {
+  "changed": 164,
+  "non_target": [],
+  "removed_from_approved": [
+   "MB-190",
+   "MB-383",
+   "MB-407",
+   "MB-427",
+   "MB-448",
+   "MB-449",
+   "MB-459",
+   "MB-483",
+   "MB-506",
+   "MB-512"
+  ]
+ },
+ "approved_renders": {
+  "changed": 318,
+  "boards": 164,
+  "non_target": []
+ },
+ "non_library": {
+  "changed": 1,
+  "non_target": [
+   "D46"
+  ],
+  "removed_from_approved": [],
+  "note": "D46 is tscheck-board-19a15324 (hidden), created 20:56 by the M5.5 full e1 run after the 20:39 guard_mbr5_after snapshot: test residue, not an M5.7 change"
+ },
+ "ai_calls_same": true,
+ "targets": {
+  "title1": 154,
+  "rejected": [
+   "MB-190",
+   "MB-383",
+   "MB-407",
+   "MB-427",
+   "MB-448",
+   "MB-449",
+   "MB-459",
+   "MB-483",
+   "MB-506",
+   "MB-512"
+  ],
+  "recomposed": [
+   "MB-348",
+   "MB-359",
+   "MB-363",
+   "MB-364",
+   "MB-392",
+   "MB-432"
+  ],
+  "renamed": [
+   "MB-474"
+  ]
+ },
+ "non_target_real": 0
+}

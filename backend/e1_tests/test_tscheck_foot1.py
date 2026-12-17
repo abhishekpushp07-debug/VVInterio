@@ -19,6 +19,12 @@ def test_reviewed_posters_moved_to_footer_fixed_render():
     assert len(rows) >= 384  # 385 at FOOT1; a parallel test may briefly un-approve MB-001
     for b in rows:
         r = DB.poster_renders.find_one({"id": b["mb23_credit_render"]})
+        if r and r.get("title1_of"):  # M5.7b: the arch-title re-render chains from the FOOT1 one
+            assert r.get("outdated") is not True, b["code"]
+            r = DB.poster_renders.find_one({"id": r["title1_of"]})
+            if r["id"].endswith("-f1"):
+                assert r["title1_replaced_by"] == b["mb23_credit_render"], b["code"]
+                r = {**r, "outdated": None}
         assert r and r["id"].endswith("-f1") and r.get("outdated") is not True and r["foot1_of"] and r["mark_box"], b["code"]
         old = DB.poster_renders.find_one({"id": r["foot1_of"]}, {"outdated": 1, "foot1_replaced_by": 1})
         assert old["outdated"] is True and old["foot1_replaced_by"] == r["id"], b["code"]

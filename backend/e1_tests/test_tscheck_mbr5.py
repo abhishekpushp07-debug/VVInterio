@@ -67,9 +67,46 @@ def test_pack_v13_add_only():
     load_dotenv("/app/backend/.env")
     import prod_pack
     p = prod_pack.read_pack()
-    assert p["version"] >= 13 and len(p["swaps"]) == 385 and [f["code"] for f in p["fixes"]] == ["MB-002"]
+    assert p["version"] >= 13 and [f["code"] for f in p["fixes"]] == ["MB-002"]
     d = json.load(open("/app/memory/product/mbr5/pack_diff_v12_v13.json"))
     assert d.pop("swaps_same") and d.pop("fixes_same") and all(v["removed"] == 0 == v["changed"] for v in d.values()) and d["boards"]["added"] == 21
     g = json.load(open("/app/memory/product/mbr2/guard_diff_mbr5_before_mbr5_after.json"))
     assert g["approved"] == 0 == g["non_library"] and g["approved_now"] == 436
     assert json.load(open("/app/memory/product/mbr5/pack_swap_proof.json"))["ok"]
+
+
+
+def test_title1_arch_titles_clear_and_swapped():
+    M = "/app/memory/product/mbr5"
+    before, after = json.load(open(f"{M}/title_before.json")), json.load(open(f"{M}/title_applied.json"))
+    assert len(before["overlap_or_touch_lt8px"]) == 154 and after["overlap_or_touch_lt8px"] == [] == after["overflow"] and min(r["gap_px"] for r in after["rows"]) >= 24
+    d = json.load(open(f"{M}/title_diff.json"))
+    assert d["ok"] == 154 == len(d["rows"]) and d["keep_old"] == [] and all(r["outside_bbox"] is None for r in d["rows"])
+    live = 0
+    for r in d["rows"]:
+        b = DB.boards.find_one({"code": r["code"]}, {"mb23_status": 1, "mb23_credit_render": 1})
+        if b["mb23_status"] == "approved" and b["mb23_credit_render"] == r["new"]:
+            live += 1
+            assert DB.poster_renders.find_one({"id": r["old"]})["title1_replaced_by"] == r["new"]
+    assert live >= 140  # 154 swapped; boards rejected / recomposed later in M5.7c moved on
+    import posters_templates as PT
+    assert "overlap" in PT.FIT_JS
+
+
+def test_mb474_renamed():
+    b = DB.boards.find_one({"code": "MB-474"}, {"name": 1, "name_was": 1, "mb23_credit_render": 1, "mb23_status": 1})
+    assert b["name"] == "Goan Coastal Dining" and b["name_was"] == "Goan Coastal Porch" and b["mb23_status"] == "approved" and b["mb23_credit_render"] == "MB-474-v2-washi-t1"
+
+
+def test_pack_v14_proofs_and_guard():
+    import prod_pack
+    p = prod_pack.read_pack()
+    assert p["version"] >= 14 and [f["code"] for f in p["fixes"]] == ["MB-002"]
+    pr = json.load(open("/app/memory/product/mbr5/pack_proof_v14.json"))
+    assert pr["ok"] and pr["swap_boards"] == 354 == pr["upgrade"]["on_new"] and pr["title1_swaps"] == 135 and pr["rejected_m57_in_pack"] == []
+    assert all(v["removed"] == 0 == v["changed"] for v in pr["v8_to_v14"].values())
+    assert pr["fresh_after_second"] == pr["fresh"] and pr["owner_edited_MB-001"]["still_old_render"]
+    codes = {b["code"] for b in p["collections"]["boards"]}
+    assert not codes & (REJECTED | FIXED_OUT)
+    g = json.load(open("/app/memory/product/mbr5/guard_m57.json"))
+    assert g["approved"]["non_target"] == [] == g["approved_renders"]["non_target"] and g["ai_calls_same"] and g["non_target_real"] == 0

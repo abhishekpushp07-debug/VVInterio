@@ -1,0 +1,196 @@
+{
+ "version": 14,
+ "swaps": 489,
+ "swap_boards": 354,
+ "title1_swaps": 135,
+ "fixes": [
+  "MB-002"
+ ],
+ "v8_to_v14": {
+  "assets": {
+   "removed": 0,
+   "changed": 0,
+   "added": 234
+  },
+  "layouts": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "layout_revs": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "plan_files": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "eng0_pictures": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_cards": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_cur": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_flat": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fm2b_review": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "board_cutouts": {
+   "removed": 0,
+   "changed": 0,
+   "added": 1
+  },
+  "board_materials": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "boards": {
+   "removed": 0,
+   "changed": 0,
+   "added": 72
+  },
+  "poster_renders": {
+   "removed": 0,
+   "changed": 0,
+   "added": 72
+  },
+  "tours": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  }
+ },
+ "v13_to_v14": {
+  "assets": {
+   "removed": 71,
+   "changed": 0,
+   "added": 52
+  },
+  "layouts": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "layout_revs": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "plan_files": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "eng0_pictures": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_cards": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_cur": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_flat": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fm2b_review": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "board_cutouts": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "board_materials": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "boards": {
+   "removed": 10,
+   "changed": 47,
+   "added": 0
+  },
+  "poster_renders": {
+   "removed": 58,
+   "changed": 0,
+   "added": 47
+  },
+  "tours": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "pictures": {
+   "removed": 13,
+   "changed": 0,
+   "added": 5
+  }
+ },
+ "rejected_m57_in_pack": [],
+ "MB-474_in_pack": [
+  "Goan Coastal Dining",
+  "Goan Coastal Porch"
+ ],
+ "fresh_import": "2 tours (insert by id only; 1 guarded fixes; 489 guarded render swaps)",
+ "fresh": {
+  "on_new": 354,
+  "on_old": 0,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "fresh_again": " +0 tours (insert by id only; 0 guarded fixes; 0 guarded render swaps)",
+ "fresh_after_second": {
+  "on_new": 354,
+  "on_old": 0,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "upgrade_import": "0 tours (insert by id only; 1 guarded fixes; 489 guarded render swaps)",
+ "upgrade": {
+  "on_new": 354,
+  "on_old": 0,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "owner_edited_MB-001": {
+  "name": "Owner renamed in production",
+  "still_old_render": true,
+  "old_render_outdated": false
+ },
+ "owner_rest": {
+  "on_new": 353,
+  "on_old": 1,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "ok": true
+}
