@@ -53,8 +53,10 @@ async def loved_counts():
 
 async def gallery_rows():
     ps = [p for p in await posters_all() if p.get("collection") == "Board library"]
-    proj = {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "story": 1, "subtitle": 1, "mood_words": 1, "created_at": 1, "mb23_review": 1}
+    proj = {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "story": 1, "subtitle": 1, "mood_words": 1, "created_at": 1, "mb23_review": 1, "mb23_credits": 1}
     meta = {b["code"]: b async for b in db.boards.find({"code": {"$in": [p["code"] for p in ps]}}, proj)}
+    pics = {c: [x["picture_id"] for x in b.get("mb23_credits") or [] if x.get("picture_id")] for c, b in meta.items()}
+    cat_of = await cat1.categories_of({p for v in pics.values() for p in v})  # CAT1: a board's categories = its pictures' category tags
     loved = await loved_counts()
     out = []
     for p in ps:
@@ -64,7 +66,8 @@ async def gallery_rows():
                     "level": lv, "level_label": LEVELS.get(lv, lv), "colour_family": board_family(p["colours"]), "palette": p["colours"], "story": b.get("story"),
                     "subtitle": b.get("subtitle"), "mood_words": b.get("mood_words") or [], "credits": p.get("credits") or [], "asset_id": p["asset_id"],
                     "thumb_url": f"/api/media/{p['asset_id']}/card", "large_url": f"/api/media/{p['asset_id']}/large",
-                    "loved": loved.get(p["code"], 0), "added_at": (b.get("mb23_review") or {}).get("at") or b.get("created_at") or ""})
+                    "loved": loved.get(p["code"], 0), "added_at": (b.get("mb23_review") or {}).get("at") or b.get("created_at") or "",
+                    "categories": sorted({t for pid in pics.get(p["code"], []) for t in cat_of.get(pid, ())})})
     return out
 
 
@@ -73,15 +76,17 @@ async def hearted_codes(fid):
     return {(v["id"].split("-v")[0] if "-v" in v["id"] else v["id"]) for s in (p.get("sels") or {}).values() for k, v in (s.get("insp_hearts") or {}).items() if k.startswith("poster:")}
 
 
-def keep(x, room, style, level, colour, q, rooms=None):
-    return ((not room or x["room"] == room) and (not rooms or x["room"] in rooms) and (not style or x["style"] == style) and (not level or x["level"] == level) and (not colour or x["colour_family"] == colour)
+def keep(x, room, style, level, colour, q, rooms=None, category=None):
+    return ((not category or category in x.get("categories", ()))
+            and (not room or x["room"] == room) and (not rooms or x["room"] in rooms) and (not style or x["style"] == style) and (not level or x["level"] == level) and (not colour or x["colour_family"] == colour)
             and (not q or q in f"{x['title']} {x['style']} {x['room']} {x['level_label']} {' '.join(x['mood_words'])}".lower()))
 
 
 def facet(rows, key):
     c = {}
     for x in rows:
-        c[x[key]] = c.get(x[key], 0) + 1
+        for v in (x[key] if isinstance(x[key], list) else [x[key]]):  # CAT1: a board can carry several categories
+            c[v] = c.get(v, 0) + 1
     return dict(sorted(c.items()))
 
 
@@ -92,6 +97,7 @@ GALLERY = ("INSP1 Room boards gallery: approved library boards (credited poster,
 @router.get("/inspiration/boards", summary=GALLERY)
 async def inspiration_boards(room: Optional[str] = None, style: Optional[str] = None, level: Optional[Literal["minimal", "modern", "royal"]] = None,
                              colour: Optional[str] = None, q: Optional[str] = None, sort: Literal["room_style", "newest", "loved"] = "room_style",
+                             category: Optional[str] = Query(None, description="CAT1: a category tag id (live list); boards whose pictures carry it"),
                              rooms: Optional[str] = Query(None, description="Comma list of rooms (Present: the family's rooms)"),
                              family_id: Optional[str] = None, hearted_only: bool = False,
                              page: int = Query(0, ge=0), per: int = Query(24, ge=1, le=120), user=Depends(current_user)):
@@ -100,15 +106,17 @@ async def inspiration_boards(room: Optional[str] = None, style: Optional[str] = 
         hc = await hearted_codes(family_id)
         rows = [{**x, "hearted": x["code"] in hc} for x in rows if not hearted_only or x["code"] in hc]
     q = (q or "").strip().lower() or None
-    f = {"room": room, "style": style, "level": level, "colour": colour, "q": q, "rooms": [r for r in (rooms or "").split(",") if r] or None}
+    f = {"room": room, "style": style, "level": level, "colour": colour, "q": q, "rooms": [r for r in (rooms or "").split(",") if r] or None, "category": category}
     hit = [x for x in rows if keep(x, **f)]
     keys = {"room_style": lambda x: (x["room"], x["style"], x["code"]), "newest": lambda x: (x["added_at"], x["code"]), "loved": lambda x: (-x["loved"], x["room"], x["style"], x["code"])}
     hit.sort(key=keys[sort], reverse=sort == "newest")
     counts = {"room": facet([x for x in rows if keep(x, **{**f, "room": None})], "room"), "style": facet([x for x in rows if keep(x, **{**f, "style": None})], "style"),
-              "level": facet([x for x in rows if keep(x, **{**f, "level": None})], "level"), "colour": facet([x for x in rows if keep(x, **{**f, "colour": None})], "colour_family")}
+              "level": facet([x for x in rows if keep(x, **{**f, "level": None})], "level"), "colour": facet([x for x in rows if keep(x, **{**f, "colour": None})], "colour_family"),
+              "category": facet([x for x in rows if keep(x, **{**f, "category": None})], "categories")}
     return {"total": len(hit), "all": len(rows), "page": page, "per": per, "sort": sort, "boards": hit[page * per:(page + 1) * per], "order": [x["code"] for x in hit],
             "counts": counts, "levels": LEVELS, "colour_families": FAMILIES,
-            "live": {"room": await cat1.live("rooms", list(counts["room"])), "style": await cat1.live("styles", list(counts["style"]))}}  # CAT1: Owner's order and names
+            "live": {"room": await cat1.live("rooms", list(counts["room"])), "style": await cat1.live("styles", list(counts["style"])),
+                     "category": await cat1.live_tags("categories")}}  # CAT1: Owner's order and names; every live category, new ones at once
 
 
 @router.get("/inspiration/boards/{code}", summary="INSP1 one gallery board (full-screen viewer): poster URLs, style, room, level, palette, story, credits. 404 if not approved.")

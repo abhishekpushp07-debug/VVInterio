@@ -40,12 +40,26 @@ function MoveForm({ kind, id, room, onDone, onMoved }) {
       <option value="">Room… (now {room || "—"})</option>{rooms.filter(([v]) => v !== room).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
     {kind === "picture" && <select value={section} onChange={(e) => setSection(e.target.value)} className={sel} aria-label="Move to section" data-testid={`move-section-${id}`}>
       <option value="">Section… (optional)</option>{Object.keys(c.sections).map((s) => <option key={s} value={s}>{s}</option>)}</select>}
+    {kind === "picture" && <CategoryPick id={id} />}
     {used ? <div className="pearl space-y-2 rounded-xl p-3 text-xs" data-testid={`move-used-${id}`}><b>Used in {used.length} place(s):</b>
       <ul className="list-disc pl-4">{used.slice(0, 8).map((u) => <li key={u.where + u.code}>{u.where} {u.code} · {u.as}</li>)}</ul>
       <p>These placements stay as they are. Move anyway?</p>
       <div className="flex gap-2"><PrimaryButton onClick={() => save(true)} data-testid={`move-anyway-${id}`}>Move anyway</PrimaryButton><QuietButton onClick={() => setUsed(null)}>Cancel</QuietButton></div></div>
       : <div className="flex gap-2"><PrimaryButton onClick={() => save(false)} disabled={!to && !section} data-testid={`move-save-${id}`}>Move</PrimaryButton><QuietButton onClick={onDone} data-testid={`move-cancel-${id}`}>Cancel</QuietButton></div>}
   </div>;
+}
+
+// CAT1: the picture's category from the Owner's live list (sets only the tag link)
+function CategoryPick({ id }) {
+  const [cats, setCats] = useState(null); const [cur, setCur] = useState("");
+  useEffect(() => {
+    api.get("/tags?group=categories").then((r) => setCats(r.data.groups[0].tags));
+    api.get(`/tags/of/picture/${id}`).then((r) => setCur((r.data.find((x) => x.group === "categories" && x.value === "manual") || r.data.find((x) => x.group === "categories"))?.id || ""));
+  }, [id]);
+  const pick = async (v) => { try { await api.post("/tags/assign", { kind: "picture", ref_id: id, tag_id: v || null }); setCur(v); toast.success(v ? `Category set: ${cats.find((t) => t.id === v)?.name}` : "Category cleared"); } catch (e) { toast.error(errMsg(e)); } };
+  if (!cats) return null;
+  return <select value={cur} onChange={(e) => pick(e.target.value)} className={sel} aria-label="Category" data-testid={`move-category-${id}`}>
+    <option value="">Category… (none)</option>{cats.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>;
 }
 
 function ReportForm({ kind, id, onDone }) {

@@ -338,6 +338,12 @@ async def undo(hid: str, user=Depends(OWNER)):
         later = [t["id"] async for t in db.tags.find({"group": h.get("group"), "id": {"$nin": list(h["before"])}}, {"_id": 0, "id": 1}).sort("order", 1)]
         for i, x in enumerate(later):  # tags added since go after the restored order
             await db.tags.update_one({"id": x}, {"$set": {"order": len(h["before"]) + i}})
+    elif a == "assign":  # put the picture's previous manual category back (or none)
+        key = {"kind": "picture", "ref_id": h["before"]["ref_id"], "field": "category", "value": "manual", "tag_id_seed": "manual"}
+        if h["before"].get("tag_id"):
+            await db.tag_usage.update_one(key, {"$set": {**key, "tag_id": h["before"]["tag_id"], "at": now_iso()}}, upsert=True)
+        else:
+            await db.tag_usage.delete_one(key)
     elif a in ("delete", "merge"):
         await db.tags.update_one({"id": tid}, {"$set": {"archived_at": None}, "$unset": {"merged_into": 1}})
         if refs:
@@ -472,3 +478,38 @@ async def live(group, values, labels=None):
         t = tags.get(hit[0][1]) if hit and hit[0][0] == group else None
         rows.append({"value": v, "tag_id": t and t["id"], "name": t["name"] if t else (labels or {}).get(v, v), "order": t["order"] if t else 10 ** 6})
     return sorted(rows, key=lambda r: (r["order"], str(r["name"])))
+
+
+async def categories_of(pids):
+    """C1.14: picture id → its category tag ids. A category the Owner / Designer set (Move to…) wins over migrated ones."""
+    out, manual = {}, {}
+    async for u in db.tag_usage.find({"kind": "picture", "ref_id": {"$in": list(pids)}, "tag_id": {"$regex": "^tg-cat-"}}, {"_id": 0, "ref_id": 1, "tag_id": 1, "tag_id_seed": 1}):
+        (manual if u.get("tag_id_seed") == "manual" else out).setdefault(u["ref_id"], set()).add(u["tag_id"])
+    return {**out, **manual}
+
+
+async def live_tags(group):
+    return [{"value": t["id"], "tag_id": t["id"], "name": t["name"], "order": t["order"]} async for t in db.tags.find({"group": group, "archived_at": None}, {"_id": 0}).sort("order", 1)]
+
+
+class AssignIn(BaseModel):
+    kind: str = "picture"
+    ref_id: str
+    tag_id: Optional[str] = None
+
+
+@router.post("/assign", summary="CAT1: set a picture's category (Move to…, Owner / Designer). Writes only the tag link; the picture document is untouched. tag_id null clears it")
+async def assign(body: AssignIn, user=Depends(editor)):
+    if body.kind != "picture" or not await db.pictures.find_one({"id": body.ref_id}, {"_id": 1}):
+        raise AppError(404, "No such picture")
+    key = {"kind": "picture", "ref_id": body.ref_id, "field": "category", "value": "manual", "tag_id_seed": "manual"}
+    before = await db.tag_usage.find_one(key, {"_id": 0, "tag_id": 1})
+    if body.tag_id:
+        t = await get_tag(body.tag_id)
+        if t["group"] != "categories" or t.get("archived_at"):
+            raise AppError(400, "Pick a live category")
+        await db.tag_usage.update_one(key, {"$set": {**key, "tag_id": t["id"], "at": now_iso(), "by": user.get("id")}}, upsert=True)
+    else:
+        await db.tag_usage.delete_one(key)
+    await log(user, "assign", body.tag_id, {"ref_id": body.ref_id, "tag_id": (before or {}).get("tag_id")}, {"ref_id": body.ref_id, "tag_id": body.tag_id})
+    return {"ref_id": body.ref_id, "categories": sorted((await categories_of([body.ref_id])).get(body.ref_id, []))}

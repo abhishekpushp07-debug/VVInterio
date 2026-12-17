@@ -39,7 +39,7 @@ function UsagePanel({ t }) {
   return <div className="mt-2 rounded-lg bg-paper-2 p-2" data-testid={`tag-usage-panel-${t.id}`}>
     <div className="mb-1 text-xs text-ink/60">{u.count} uses of “{t.name}”{u.count > u.examples.length && ` · first ${u.examples.length} shown`}</div>
     <div className="grid grid-cols-6 gap-1 sm:grid-cols-10">{pics.map((x) => <img key={x.kind + x.ref_id + x.field} src={x.asset_id ? media(x.asset_id, "card") : x.thumb_url} alt={x.title || x.ref_id} title={`${x.title || x.ref_id} · ${x.field}`}
-      loading="lazy" className="aspect-square w-full rounded object-cover" data-testid={`tag-usage-pic-${x.ref_id}`} />)}</div>
+      loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className="aspect-square w-full rounded bg-ink/5 object-cover" data-testid={`tag-usage-pic-${x.ref_id}`} />)}</div>
     {rest.length > 0 && <div className="mt-1 text-xs text-ink/55">{rest.map((x) => `${x.kind.replace("_", " ")} ${x.ref_id}`).slice(0, 12).join(" · ")}</div>}
   </div>;
 }

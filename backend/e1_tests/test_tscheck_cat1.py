@@ -155,3 +155,31 @@ def test_c113_usage_counts_and_pictures():
     u = o.get(f"/tags/{fc['id']}/usage?limit=60").json()
     pics = [x for x in u["examples"] if x["kind"] == "picture"]
     assert u["count"] == c[fc["id"]] and pics and sum(1 for x in pics if x.get("thumb_url")) >= len(pics) // 2
+
+
+def test_c114_category_filter_and_move_to_category():
+    import time
+    import uuid
+    o, c = client_for("owner@vvinterio.test"), client_for("consultant@vvinterio.test")
+    run = uuid.uuid4().hex[:6]
+    rooms = [t["id"] for t in o.get("/tags?group=rooms").json()["groups"][0]["tags"]]
+    t = o.post("/tags", json={"group": "categories", "name": f"tscheck-Swing {run}", "rooms": rooms[:1]}).json()
+    g = o.get("/inspiration/boards?per=1").json()
+    assert any(x["value"] == t["id"] and x["name"] == t["name"] for x in g["live"]["category"])  # a new tag is offered at once
+    b = next(b for b in DB.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1, "mb23_credits": 1}) if any(x.get("picture_id") for x in b.get("mb23_credits") or []))
+    pid = next(x["picture_id"] for x in b["mb23_credits"] if x.get("picture_id"))
+    assert c.post("/tags/assign", json={"kind": "picture", "ref_id": pid, "tag_id": t["id"]}).status_code == 403
+    before = DB.pictures.find_one({"id": pid}, {"_id": 0})
+    try:
+        assert t["id"] in o.post("/tags/assign", json={"kind": "picture", "ref_id": pid, "tag_id": t["id"]}).json()["categories"]
+        assert DB.pictures.find_one({"id": pid}, {"_id": 0}) == before  # only the tag link is written
+        t0 = time.time()
+        r = o.get(f"/inspiration/boards?category={t['id']}&per=120").json()
+        assert b["code"] in r["order"] and r["counts"]["category"][t["id"]] >= 1 and time.time() - t0 < 5
+        o.patch(f"/tags/{t['id']}", json={"name": f"tscheck-Swing seat {run}"})
+        assert next(x for x in o.get("/inspiration/boards?per=1").json()["live"]["category"] if x["value"] == t["id"])["name"] == f"tscheck-Swing seat {run}"
+        assert any(x["id"] == t["id"] and x["name"] == f"tscheck-Swing seat {run}" for x in o.get(f"/tags/of/picture/{pid}").json())
+    finally:
+        o.post("/tags/assign", json={"kind": "picture", "ref_id": pid, "tag_id": None})
+        o.post(f"/tags/{t['id']}/delete", json={"untag": True})
+    assert b["code"] not in o.get(f"/inspiration/boards?category={t['id']}&per=120").json()["order"]
