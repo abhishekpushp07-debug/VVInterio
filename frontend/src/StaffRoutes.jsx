@@ -18,6 +18,7 @@ import Library from "./pages/Library";
 import ItemDetail from "./pages/ItemDetail";
 import Starter from "./pages/Starter";
 import InspirationBoards from "./pages/insp1/InspirationBoards";
+import TagsStudio from "./pages/cat1/TagsStudio";
 import Guides from "./pages/Guides";
 import People from "./pages/People";
 import ChangePassword from "./pages/ChangePassword";
@@ -189,6 +190,7 @@ export default function StaffRoutes() {
         <Route path="studio/rights" element={<Rights />} />
             <Route path="studio/website" element={<WebsiteAdmin />} />
         <Route path="studio/moodboards" element={<BoardsAdmin />} />
+        <Route path="studio/tags" element={<TagsStudio />} />
         <Route path="studio/demo" element={<DemoData />} />
         <Route path="studio/pictures" element={<Curation />} />
         <Route path="studio/pictures/coverage" element={<Coverage />} />
