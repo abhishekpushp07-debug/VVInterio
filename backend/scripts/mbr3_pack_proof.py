@@ -1,6 +1,6 @@
 """MBR3 pack proof: production pack v8 → v9 adds only the MBR3 approved boards + their renders (+ the render assets); fresh DB, double run, concurrent boot,
 and an upgrade over v8 with Owner edits (an approved board renamed in production, a production-only board) — add-only, every edit kept.
-python scripts/mbr2_pack_proof.py OLD_V8_PACK → memory/product/mbr3/pack_proof.json (scratch DBs dropped at the end)"""
+python scripts/mbr2_pack_proof.py OLD_V8_PACK [OUT] → memory/product/mbr3/pack_proof.json (or OUT) (scratch DBs dropped at the end)"""
 import asyncio
 import json
 import os
@@ -49,7 +49,7 @@ async def main(old_pr):
     finally:
         await cl.drop_database("vv_mbr3_fresh_scratch")
         await cl.drop_database("vv_mbr3_upgrade_scratch")
-    json.dump(res, open("/app/memory/product/mbr3/pack_proof.json", "w"), indent=1, default=str)
+    json.dump(res, open(sys.argv[2] if len(sys.argv) > 2 else "/app/memory/product/mbr3/pack_proof.json", "w"), indent=1, default=str)
     print(json.dumps({k: res[k] for k in ("pack_diff_v8_v9", "fresh_boards", "upgrade_existing_changed", "upgrade_existing_missing", "upgrade_added_boards", "upgrade_prod_edits_kept",
                                           "new_boards_in_pack_all_approved", "fresh_dup_ids", "upgrade_dup_ids", "pack_version")}, default=str))
     print([r[1][-80:] for r in (res["fresh_first"], res["fresh_second"], res["upgrade_v9"], res["upgrade_v9_again"])])
