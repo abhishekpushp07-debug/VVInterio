@@ -23,6 +23,8 @@ async def main(code, exclude):
     b = await db.boards.find_one({"code": code}, {"_id": 0})
     sets = [{c["picture_id"] for c in x.get("mb23_credits") or [] if c.get("picture_id")}
             async for x in db.boards.find({"mb23": True, "mb23_status": "approved", "code": {"$ne": code}}, {"mb23_credits": 1})]
+    async for x in db.boards.find({"mb23": True, "mb23_status": "draft", "mbr4": "rescued", "code": {"$ne": code}}, {"_id": 0}):  # MBR4: un-reviewed rescues count too
+        sets.append(photo_ids((await posters.assign(x, posters.poster_of(x)))[1]))
     used = {}
     for s in sets:
         for p in s:
