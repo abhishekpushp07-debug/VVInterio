@@ -49,6 +49,7 @@ import meetings  # noqa: E402
 import pres2  # noqa: E402
 import insp1  # noqa: E402
 import cardmove  # noqa: E402
+import cat1  # noqa: E402
 import pres3  # noqa: E402
 import pres4  # noqa: E402
 import mas1  # noqa: E402
@@ -184,6 +185,7 @@ app.include_router(meetings.router)
 app.include_router(pres2.router)
 app.include_router(insp1.router)
 app.include_router(cardmove.router)
+app.include_router(cat1.router)
 app.include_router(pres3.router)
 app.include_router(pres4.router)
 app.include_router(mas1.router)
@@ -230,7 +232,7 @@ async def startup():
                 ("phase 4 seeds", seed_p4.seed_phase4), ("phase 4B seeds", seed_p4b.seed_phase4b), ("v4 ledger", seed_plan_v4),
                 ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("designs catalogue (ID2)", designs.boot), ("resume editorial", editorial.resume_on_startup),
                 ("research topics", research.seed), ("Beautiful personal homes (CUS1)", cus1.boot), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
-                ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe), ("InDesign looks for every flat type (HOT1)", looks.prepare_all), ("Fitted options for every flat type (FIT1)", fit.build_all), ("picture queue worker (FM2b)", fm2b.start_worker)])
+                ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe), ("InDesign looks for every flat type (HOT1)", looks.prepare_all), ("Fitted options for every flat type (FIT1)", fit.build_all), ("picture queue worker (FM2b)", fm2b.start_worker), ("CAT1 categories and tags (seed, insert only)", cat1.seed)])
 
 
 @app.on_event("shutdown")
