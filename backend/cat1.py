@@ -195,7 +195,8 @@ async def edit_tag(tid: str, body: TagEdit, user=Depends(OWNER)):
     if body.rooms is not None and t["group"] == "categories":
         ch["rooms"] = await check_rooms(body.rooms)
     if ch:
-        await db.tags.update_one({"id": tid}, {"$set": {**ch, "updated_at": now_iso()}})
+        alias = {"$addToSet": {"aliases": norm(t["name"])}} if "name" in ch and norm(t["name"]) != norm(ch["name"]) else {}  # old values keep resolving to the same tag
+        await db.tags.update_one({"id": tid}, {"$set": {**ch, "updated_at": now_iso()}, **alias})
         await log(user, "rename" if "name" in ch else "edit", tid, {k: t.get(k) for k in ch}, ch)
     return out(await get_tag(tid))
 
@@ -391,3 +392,15 @@ async def tags_of(kind: str, ref_id: str, user=Depends(editor)):
 async def boot_migrate():
     r = await migrate()
     return f"CAT1 tag links: {r['usage_rows']} ({r['unmapped_values']} unmapped values)"
+
+
+async def live(group, values, labels=None):
+    """C1.6: existing values (unchanged strings) → the live tag name and order, for lists, filters and Move to…; unknown values keep their own label, last."""
+    ix = await index()
+    tags = {t["id"]: t async for t in db.tags.find({"group": group, "archived_at": None}, {"_id": 0, "id": 1, "name": 1, "order": 1})}
+    rows = []
+    for v in values:
+        hit = lookup(ix, group, "", v) or []
+        t = tags.get(hit[0][1]) if hit and hit[0][0] == group else None
+        rows.append({"value": v, "tag_id": t and t["id"], "name": t["name"] if t else (labels or {}).get(v, v), "order": t["order"] if t else 10 ** 6})
+    return sorted(rows, key=lambda r: (r["order"], str(r["name"])))

@@ -79,3 +79,30 @@ def test_c15_migration_no_loss_guard_and_live_labels():
     assert any(x["id"] == bed["id"] and x["name"] == "Bed" for x in labels)
     fc = DB.fit_cards.find_one({"id": ex["ref_id"]}, {"_id": 0}) if ex["kind"] == "fit_card" else None
     assert fc is None or "tag_id" not in json.dumps(fc)  # the card itself carries no tag ids
+
+
+def test_c16_live_order_in_gallery_and_move_to():
+    import uuid
+    o = client_for("owner@vvinterio.test")
+    g = o.get("/inspiration/boards?per=1").json()
+    assert isinstance(g["counts"]["room"], dict) and set(g["counts"]["room"]) == {r["value"] for r in g["live"]["room"]}  # strings unchanged, live adds order + names
+    m = o.get("/cards/rooms").json()
+    assert m["board_rooms"][:2] == ["Living room", "Master bedroom"] and {r["value"] for r in m["live"]["board_rooms"]} == set(m["board_rooms"])
+    rooms = o.get("/tags?group=rooms").json()["groups"][0]["tags"]
+    kit = next(t for t in rooms if t["name"] == "Kitchen")
+    o.post("/tags/reorder", json={"group": "rooms", "ids": [kit["id"]] + [t["id"] for t in rooms if t["id"] != kit["id"]]})
+    new = f"Kitchen tscheck-{uuid.uuid4().hex[:4]}"
+    o.patch(f"/tags/{kit['id']}", json={"name": new})
+    try:
+        m2 = o.get("/cards/rooms").json()
+        assert m2["live"]["board_rooms"][0] == {**m2["live"]["board_rooms"][0], "value": "Kitchen", "name": new}
+        assert m2["board_rooms"] == m["board_rooms"]  # the string list is byte-compatible
+        g2 = o.get("/inspiration/boards?per=1").json()
+        assert g2["live"]["room"][0]["value"] == "Kitchen" and g2["live"]["room"][0]["name"] == new and g2["counts"] == g["counts"]
+    finally:
+        for h in o.get(f"/tags/history?tag_id={kit['id']}").json():
+            if h["action"] == "rename" and h["can_undo"] and h["after"]["name"] == new:
+                o.post(f"/tags/history/{h['id']}/undo")
+        hr = next(h for h in o.get("/tags/history").json() if h["action"] == "reorder" and h["can_undo"] and h["group"] == "rooms")
+        o.post(f"/tags/history/{hr['id']}/undo")
+    assert [t["id"] for t in o.get("/tags?group=rooms").json()["groups"][0]["tags"]] == [t["id"] for t in rooms]

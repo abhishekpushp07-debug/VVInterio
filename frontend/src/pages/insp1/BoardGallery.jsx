@@ -32,6 +32,9 @@ function Card({ b, i, onOpen, fam, onHeart }) {
       {fam && <HeartBtn on={b.hearted} testid={`insp-heart-${b.code}`} label="Save board" onClick={() => onHeart(b)} />}</div></div>;
 }
 
+// CAT1: the Owner's order and names; values stay the existing strings
+const liveOpts = (live, counts) => (live || Object.keys(counts).map((v) => ({ value: v, name: v }))).filter((r) => counts[r.value] != null).map((r) => [r.value, counts[r.value], r.name]);
+
 export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canReport }) {
   const [f, setF] = useState({ room: "", style: "", level: "", colour: "", q: "", sort: "room_style", rooms: [], ...preset });
   const [d, setD] = useState(null);
@@ -50,8 +53,8 @@ export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canRepo
   return <div className="space-y-4" data-testid="insp-gallery">
     {!tv && <div className="flex flex-wrap items-center gap-2" data-testid="insp-filters">
       <GlassSearch value={f.q} onChange={set("q")} placeholder="Search style, title or mood" testid="insp-search" className="min-w-[220px] flex-1" />
-      {c && <><Select label="Room" value={f.room} onChange={set("room")} opts={Object.entries(c.room).map(([v, n]) => [v, n])} testid="insp-room" />
-        <Select label="Style" value={f.style} onChange={set("style")} opts={Object.entries(c.style).map(([v, n]) => [v, n])} testid="insp-style" />
+      {c && <><Select label="Room" value={f.room} onChange={set("room")} opts={liveOpts(d.live?.room, c.room)} testid="insp-room" />
+        <Select label="Style" value={f.style} onChange={set("style")} opts={liveOpts(d.live?.style, c.style)} testid="insp-style" />
         <Select label="Colour" value={f.colour} onChange={set("colour")} opts={Object.entries(c.colour).map(([v, n]) => [v, n])} testid="insp-colour" /></>}
       <Segmented value={f.sort} onChange={set("sort")} options={SORTS} testid="insp-sort" /></div>}
     {!tv && c && <div className="flex flex-wrap items-center gap-2" data-testid="insp-levels">

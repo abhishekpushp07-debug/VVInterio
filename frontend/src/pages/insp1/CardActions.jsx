@@ -33,7 +33,8 @@ function MoveForm({ kind, id, room, onDone, onMoved }) {
     } catch (e) { toast.error(errMsg(e)); }
   };
   if (!c) return <div className="lg-skeleton h-24 rounded-xl" />;
-  const rooms = kind === "board" ? c.board_rooms.map((r) => [r, r]) : c.picture_rooms.map((r) => [r.id, r.label]);
+  const live = c.live?.[kind === "board" ? "board_rooms" : "picture_rooms"];  // CAT1: Owner's order and names
+  const rooms = live ? live.map((r) => [r.value, r.name]) : kind === "board" ? c.board_rooms.map((r) => [r, r]) : c.picture_rooms.map((r) => [r.id, r.label]);
   return <div className="space-y-2" data-testid={`move-form-${id}`}>
     <select value={to} onChange={(e) => setTo(e.target.value)} className={sel} aria-label="Move to room" data-testid={`move-room-${id}`}>
       <option value="">Room… (now {room || "—"})</option>{rooms.filter(([v]) => v !== room).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
@@ -51,7 +52,7 @@ function ReportForm({ kind, id, onDone }) {
   const c = useChoices(true);
   const [to, setTo] = useState("");
   const send = async () => { try { const r = await api.post("/cards/report", { kind, id, suggested_room: to || undefined }); toast.success(r.data.message); onDone(); } catch (e) { toast.error(errMsg(e)); } };
-  const rooms = c ? (kind === "board" ? c.board_rooms : c.picture_rooms.map((r) => r.label)) : [];
+  const rooms = c ? (c.live ? c.live[kind === "board" ? "board_rooms" : "picture_rooms"].map((r) => r.name) : kind === "board" ? c.board_rooms : c.picture_rooms.map((r) => r.label)) : [];
   return <div className="space-y-2" data-testid={`report-form-${id}`}>
     <select value={to} onChange={(e) => setTo(e.target.value)} className={sel} aria-label="Suggested room" data-testid={`report-room-${id}`}>
       <option value="">Suggest a room (optional)</option>{rooms.map((r) => <option key={r} value={r}>{r}</option>)}</select>

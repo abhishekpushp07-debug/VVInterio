@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
 from core import AppError, current_user, db, now_iso
+import cat1
 from pictures_taxonomy import ROOM_LABEL
 from routes_studio import roles_only
 from packages import uid
@@ -87,7 +88,8 @@ async def apply_move(b, user):
 
 @router.get("/rooms", summary="Move to… choices: board rooms, picture room classes and item sections (with item counts)")
 async def choices(user=Depends(current_user)):
-    return {"board_rooms": BOARD_ROOMS, "picture_rooms": [{"id": k, "label": v} for k, v in ROOM_LABEL.items()], "sections": await sections()}
+    return {"board_rooms": BOARD_ROOMS, "picture_rooms": [{"id": k, "label": v} for k, v in ROOM_LABEL.items()], "sections": await sections(),
+            "live": {"board_rooms": await cat1.live("rooms", BOARD_ROOMS), "picture_rooms": await cat1.live("rooms", list(ROOM_LABEL), ROOM_LABEL)}}  # CAT1: Owner's order and names
 
 
 @router.get("/used/{pid}", summary="Where a picture is used (boards, photo pools, fitted options) — shown before a move")

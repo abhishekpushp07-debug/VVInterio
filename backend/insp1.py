@@ -6,6 +6,7 @@ from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, Query
 
+import cat1
 from core import AppError, current_user, db
 from pres2 import LEVELS, posters_all
 
@@ -106,7 +107,8 @@ async def inspiration_boards(room: Optional[str] = None, style: Optional[str] = 
     counts = {"room": facet([x for x in rows if keep(x, **{**f, "room": None})], "room"), "style": facet([x for x in rows if keep(x, **{**f, "style": None})], "style"),
               "level": facet([x for x in rows if keep(x, **{**f, "level": None})], "level"), "colour": facet([x for x in rows if keep(x, **{**f, "colour": None})], "colour_family")}
     return {"total": len(hit), "all": len(rows), "page": page, "per": per, "sort": sort, "boards": hit[page * per:(page + 1) * per], "order": [x["code"] for x in hit],
-            "counts": counts, "levels": LEVELS, "colour_families": FAMILIES}
+            "counts": counts, "levels": LEVELS, "colour_families": FAMILIES,
+            "live": {"room": await cat1.live("rooms", list(counts["room"])), "style": await cat1.live("styles", list(counts["style"]))}}  # CAT1: Owner's order and names
 
 
 @router.get("/inspiration/boards/{code}", summary="INSP1 one gallery board (full-screen viewer): poster URLs, style, room, level, palette, story, credits. 404 if not approved.")
