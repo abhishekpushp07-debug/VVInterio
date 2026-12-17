@@ -51,22 +51,20 @@ def test_collections_row_matches_payments(owner):
 
 def test_gst_summary_and_csv(owner):
     month = "2026-12"
-    # Parallel-safe ("serial" w.r.t. other workers): deltas exclude receipts other tests create meanwhile
-    b0 = owner.get(f"/cus3/gst?month={month}").json()
-    before, seen = b0["summary"], {x["id"] for x in b0["receipts"]}
+    # Parallel-safe: one response is one snapshot, so the summary must equal its own receipt list (other workers may add or cancel receipts
+    # at any time); this family's own contribution is checked line by line.
     fid = fam(owner, "gst")
     deal(owner, fid)
     p = owner.post(f"/cus2/families/{fid}/payments", json=dict(PAY, amount=94400, gst_pct=18)).json()
     c = owner.post(f"/cus2/families/{fid}/payments", json=dict(PAY, amount=500)).json()
     assert owner.post(f"/cus2/payments/{c['id']}/cancel", json={"reason": "tscheck wrong"}).status_code == 200
     g = owner.get(f"/cus3/gst?month={month}").json()
-    s = g["summary"]
-    others = [x for x in g["receipts"] if x["id"] not in seen and x["family_id"] != fid]
-    o = lambda k: sum(x[k] or 0 for x in others if k in ("amount",) or x["gst"] is not None)  # noqa: E731
-    assert s["receipts"] - before["receipts"] - len(others) == 1
-    assert s["received"] - before["received"] - o("amount") == 9440000
-    assert s["taxable"] - before["taxable"] - o("taxable") == 8000000
-    assert s["gst"] - before["gst"] - o("gst") == 1440000
+    s, rec = g["summary"], g["receipts"]
+    withg = [x for x in rec if x["gst"] is not None]
+    assert s["receipts"] == len(rec) and s["received"] == sum(x["amount"] for x in rec)
+    assert s["taxable"] == sum(x["taxable"] for x in withg) and s["gst"] == sum(x["gst"] for x in withg)
+    own = [x for x in rec if x["family_id"] == fid]
+    assert [(x["amount"], x["taxable"], x["gst"]) for x in own] == [(9440000, 8000000, 1440000)]  # the cancelled ₹500 is not counted
     mine = {x["receipt_no"]: x for x in g["receipts"] if x["family_id"] == fid}
     assert mine[p["receipt_no"]]["taxable"] == 8000000
     cancelled_listed = any(x.get("receipt_no") == c["receipt_no"] for k, v in g.items() if isinstance(v, list) and k != "receipts" for x in v if isinstance(x, dict)) \

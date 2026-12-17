@@ -194,5 +194,5 @@ def test_privacy_roles_and_surfaces(owner):
         assert q["number"] not in t and "uotation" not in t
     DB.share_links.update_one({"id": s["id"]}, {"$set": {"archived": True, "revoked_at": "tscheck"}})
     readers = [f for f in glob.glob("/app/backend/*.py") if "db.quotations" in open(f).read()]
-    assert sorted(os.path.basename(f) for f in readers) == ["archive_residue.py", "quotes.py"]  # no Present / TV / share / selection-PDF code reads quotations
+    assert sorted(os.path.basename(f) for f in readers) == ["archive_residue.py", "quote_links.py", "quotes.py"]  # no Present / TV / share / selection-PDF code reads quotations (POL1: the private quotation link is its own surface)
     assert "quotation" not in J.dumps(owner.get(f"/families/{fid}").json()["timeline"][:0])

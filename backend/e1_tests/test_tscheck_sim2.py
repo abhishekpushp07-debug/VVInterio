@@ -23,7 +23,7 @@ def _flat(owner, suffix, code="901"):
 
 def _styles(c, fid, uid):
     d = None
-    for _ in range(20):
+    for _ in range(40):  # up to 2 min: style fit is prepared in the background and is slower while the parallel suite runs
         r = c.get(f"/families/{fid}/indesign", params={"theme": "minimal", "unit_id": uid})
         assert r.status_code == 200, r.text
         d = r.json()
