@@ -86,3 +86,30 @@ def test_silent_7_days(cons):
 def test_follow_ups_roles(who, code):
     c = client_for(who) if who else httpx.Client(base_url=BASE, timeout=30)
     assert c.get("/quotations/follow-ups").status_code == code
+
+
+# ---------- F1.2: Resend = the POL1 link flow ----------
+def test_resend_expiring_and_silent(cons):
+    fid, q = sent(cons, "fol1-resend")
+    a = ok(cons.post(f"/quotations/{q['id']}/links"))
+    DB.quote_links.update_one({"id": a["id"]}, {"$set": {"expires_at": iso(datetime.now(timezone.utc) + timedelta(hours=10))}})
+    x = group(cons, "expiring")[q["number"]]
+    n = ok(cons.post(f"/quotations/{x['quotation_id']}/links"))  # the panel's Resend
+    assert n["url"].startswith("https://wa.me/") and n["token"] != a["token"] and n["expires_at"] > a["expires_at"] and n["version"] == 1
+    assert httpx.get(f"{BASE}/public/q/{a['token']}", timeout=30).status_code == 200  # old link works until its own expiry
+    assert httpx.get(f"{BASE}/public/q/{n['token']}", timeout=30).status_code == 200
+    assert q["number"] not in group(cons, "expiring")
+    assert sum(1 for t in DB.projects.find_one({"id": fid})["timeline"] if "link opened in WhatsApp" in t["text"]) == 2
+    _, q2 = sent(cons, "fol1-resend-silent")
+    DB.quotations.update_one({"id": q2["id"]}, {"$set": {"sent_at": iso(datetime.now(timezone.utc) - timedelta(days=10))}})
+    x = group(cons, "silent")[q2["number"]]
+    ok(cons.post(f"/quotations/{x['quotation_id']}/links"))
+    assert q2["number"] not in group(cons, "silent")  # just resent: out for 48 h
+
+
+def test_resend_refused_for_roles_and_drafts(cons):
+    fid = new_family(cons, "fol1-draft", measure=False)
+    q = ok(cons.post(f"/families/{fid}/quotations", json={}))
+    assert cons.post(f"/quotations/{q['id']}/links").json()["error"]["message"] == "Send the quotation first"
+    for who in ("designer@vvinterio.test", "frontdesk@vvinterio.test"):
+        assert client_for(who).post(f"/quotations/{q['id']}/links").status_code == 403

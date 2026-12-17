@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, BellRing, ChevronRight, Phone } from "lucide-react";
+import { ArrowLeft, BellRing, ChevronRight, MessageCircle, Phone } from "lucide-react";
+import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { GlassSearch, PageHead, Segmented } from "../../components/glass";
 import { inr } from "../../components/cus/Money";
 import { QuotationSection } from "../../components/cus/Quotation";
+import { openWa } from "../../components/cus/WhatsApp";
 
 // POL2 P2.1: Studio → Quotations for Owner / Consultant / Estimator. Family name and flat only: no deal, payment or receipt data.
 const STATUS = [{ value: "", label: "All" }, { value: "Draft", label: "Draft" }, { value: "Sent", label: "Sent" }, { value: "Used as deal", label: "Used as deal" }];
@@ -28,25 +30,28 @@ function Row({ x, go }) {
 const GROUP_NOTE = { opened_today: (x) => `Opened ${when(x.opened_at)}`, expiring: (x) => `Link expires ${when(x.expires_at)} · not opened`, silent: (x) => `Sent ${when(x.sent_at)}${x.last_link_at ? ` · last link ${when(x.last_link_at)}` : ""}` };
 
 function FollowItem({ g, x, go, extra }) {
-  return <li className="flex flex-wrap items-center gap-2 rounded-xl bg-white/60 p-3 text-sm" data-testid={`fu-${g}-${x.number}`}>
-    <button type="button" onClick={go} className="min-h-[44px] min-w-0 flex-1 text-left" data-testid={`fu-open-${g}-${x.number}`}>
+  return <li className="space-y-2 rounded-xl bg-white/60 p-3 text-sm" data-testid={`fu-${g}-${x.number}`}>
+    <button type="button" onClick={go} className="block min-h-[44px] w-full text-left" data-testid={`fu-open-${g}-${x.number}`}>
       <span className="font-semibold text-ink">{x.number} · v{x.version}</span> <span className="text-ink/80">{x.family}{x.flat ? ` · Flat ${x.flat}` : ""}</span>
       <span className="block text-xs text-ink/60" data-testid={`fu-when-${g}-${x.number}`}>{GROUP_NOTE[g](x)}</span></button>
-    {x.tel && <a href={`tel:${x.tel}`} className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-white/80 px-4 text-sm font-semibold text-ink" data-testid={`fu-call-${g}-${x.number}`}><Phone className="h-4 w-4" />Call</a>}
-    {extra}</li>;
+    <div className="flex flex-wrap gap-2">{x.tel && <a href={`tel:${x.tel}`} className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-white/80 px-4 text-sm font-semibold text-ink" data-testid={`fu-call-${g}-${x.number}`}><Phone className="h-4 w-4" />Call</a>}
+    {extra}</div></li>;
 }
 
 function FollowUps({ nav }) {
   const [d, setD] = useState(null);
   const load = () => api.get("/quotations/follow-ups").then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) }));
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // F1.2: a fresh 7-day link for the same sent version through the POL1 link flow; the old link keeps working until its own expiry
+  const resend = async (x) => { if (await openWa(`/quotations/${x.quotation_id}/links`, {})) { toast.success("New 7-day link opened in WhatsApp"); load(); } };
+  const btn = (x, g) => <button type="button" onClick={() => resend(x)} className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-4 text-sm font-semibold text-white" data-testid={`fu-resend-${g}-${x.number}`}><MessageCircle className="h-4 w-4" />Resend</button>;
   if (!d) return <div className="h-24 lg-skeleton rounded-3xl" />;
   if (d.error) return <p className="text-sm text-ink/60" data-testid="fu-error">{d.error}</p>;
   return <section className="glass space-y-4 rounded-[26px] p-5" data-testid="fu-panel">
     <h2 className="flex items-center gap-2 font-serif text-2xl text-ink"><BellRing className="h-5 w-5" />Follow-ups <span className="text-sm font-sans text-ink/60">India time · nothing is sent for you</span></h2>
     <div className="grid gap-4 lg:grid-cols-3">{d.groups.map((g) => <div key={g.id} className="space-y-2" data-testid={`fu-group-${g.id}`}>
       <p className="text-sm font-semibold text-ink">{g.label} <span className="text-ink/60" data-testid={`fu-count-${g.id}`}>({g.items.length})</span></p>
-      {g.items.length ? <ul className="space-y-2">{g.items.map((x) => <FollowItem key={`${x.number}-${x.link_id || ""}`} g={g.id} x={x} go={() => nav(`/studio/quotations/${x.quotation_id}`)} />)}</ul>
+      {g.items.length ? <ul className="space-y-2">{g.items.map((x) => <FollowItem key={`${x.number}-${x.link_id || ""}`} g={g.id} x={x} go={() => nav(`/studio/quotations/${x.quotation_id}`)} extra={g.id !== "opened_today" && btn(x, g.id)} />)}</ul>
         : <p className="text-xs text-ink/55" data-testid={`fu-empty-${g.id}`}>Nothing here today.</p>}</div>)}</div>
   </section>;
 }
