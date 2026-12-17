@@ -67,10 +67,12 @@ def test_c15_migration_no_loss_guard_and_live_labels():
     import json
     r = json.load(open("/app/memory/product/cat1/migration_report.json"))
     assert r["guard"]["changed"] == [] and r["usage_rows"] > 70000  # no existing document written
-    assert all(u["fields"] == ["fit_cards.style"] for u in r["unmapped"]) and r["unmapped_values"] == len(r["unmapped"])  # the Owner's unmapped list
+    assert r["unmapped"] == [] and r["unmapped_values"] == 0  # root 18 Dec: the 21 fit design ids are ignored, not unmapped
+    ig = r["ignored"]
+    assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 21 and all(u["fields"] == ["fit_cards.style"] for u in ig["values"])
     o = client_for("owner@vvinterio.test")
-    un = o.get("/tags/unmapped").json()
-    assert {(u["group"], u["value"]) for u in un} == {(u["group"], u["value"]) for u in r["unmapped"]}
+    assert o.get("/tags/unmapped").json() == []
+    assert {u["value"] for u in o.get("/tags/ignored").json()} == {u["value"] for u in ig["values"]} >= {"modern-1", "royal-5"}
     bed = next(t for t in o.get("/tags?group=categories").json()["groups"][0]["tags"] if t["name"] == "Bed")
     u = o.get(f"/tags/{bed['id']}/usage").json()
     assert u["count"] > 0 and u["examples"]

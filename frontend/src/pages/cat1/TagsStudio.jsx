@@ -83,15 +83,15 @@ function History({ owner, reload, tick }) {
 
 export default function TagsStudio() {
   const { user } = useAuth(); const owner = user?.role === "Owner";
-  const [d, setD] = useState(null); const [g, setG] = useState("categories"); const [view, setView] = useState("tags"); const [tick, setTick] = useState(0); const [un, setUn] = useState([]);
+  const [d, setD] = useState(null); const [g, setG] = useState("categories"); const [view, setView] = useState("tags"); const [tick, setTick] = useState(0); const [un, setUn] = useState([]); const [ig, setIg] = useState([]);
   const reload = useCallback(() => { api.get("/tags").then((r) => setD(r.data)); setTick((x) => x + 1); }, []);
-  useEffect(() => { reload(); api.get("/tags/unmapped").then((r) => setUn(r.data)); }, [reload]);
+  useEffect(() => { reload(); api.get("/tags/unmapped").then((r) => setUn(r.data)); api.get("/tags/ignored").then((r) => setIg(r.data)); }, [reload]);
   if (!d) return <div className="p-8 text-ink/60" data-testid="tags-loading">Loading…</div>;
   const grp = d.groups.find((x) => x.id === g); const rooms = d.groups.find((x) => x.id === "rooms").tags;
   return <div className="mx-auto max-w-5xl p-6" data-testid="tags-studio">
     <h1 className="font-display text-4xl">Categories &amp; tags</h1>
     <p className="mb-4 text-sm text-ink/60">One live list for pictures, filters and Move to…. {owner ? "Rename, reorder, merge or delete — Undo works for 30 days." : "Read only — only the Owner changes tags."}</p>
-    <Segmented value={view} onChange={setView} options={[{ value: "tags", label: "Tags" }, { value: "history", label: "Tag history" }, { value: "unmapped", label: `Unmapped (${un.length})` }]} testid="tags-view" />
+    <Segmented value={view} onChange={setView} options={[{ value: "tags", label: "Tags" }, { value: "history", label: "Tag history" }, { value: "unmapped", label: `Unmapped (${un.length})` }, { value: "ignored", label: `Ignored (${ig.length})` }]} testid="tags-view" />
     {view === "tags" && <>
       <div className="my-4"><Segmented value={g} onChange={setG} options={d.groups.map((x) => ({ value: x.id, label: `${x.name} (${x.tags.length})` }))} testid="tags-group" /></div>
       {owner && <AddTag group={g} rooms={rooms} reload={reload} />}
@@ -99,6 +99,10 @@ export default function TagsStudio() {
     {view === "history" && <div className="mt-4"><History owner={owner} reload={reload} tick={tick} /></div>}
     {view === "unmapped" && <ul className="mt-4 space-y-1 text-sm" data-testid="tags-unmapped">{un.map((u) => <li key={`${u.group}|${u.value}`} data-testid={`tags-unmapped-${u.value}`}>
       <b>{u.value}</b> <span className="text-ink/55">({u.group}, {u.count} uses in {u.fields.join(", ")})</span></li>)}
+      {!un.length && <li className="text-ink/55" data-testid="tags-unmapped-none">Every existing value is mapped.</li>}
       <li className="pt-2 text-xs text-ink/50">Add a tag or merge the value into one as an alias, then the next migration run maps it.</li></ul>}
+    {view === "ignored" && <ul className="mt-4 space-y-1 text-sm" data-testid="tags-ignored"><li className="font-medium">Ignored: internal design ids</li>
+      {ig.map((u) => <li key={`${u.group}|${u.value}`} data-testid={`tags-ignored-${u.value}`}><b>{u.value}</b> <span className="text-ink/55">({u.count} uses in {u.fields.join(", ")})</span></li>)}
+      <li className="pt-2 text-xs text-ink/50">Fit design ids such as modern-1 or royal-3 name designs, not tags, so they are not mapped.</li></ul>}
   </div>;
 }

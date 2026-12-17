@@ -332,6 +332,7 @@ async def undo(hid: str, user=Depends(OWNER)):
 
 # C1.5 migration: every existing tag value → tag_usage (kind, ref_id, field, value → tag_id). Writes ONLY tag_usage / tag_unmapped; existing documents are never touched.
 ROOM_AS_CATEGORY = {"ceiling": "False ceiling", "tv wall": "TV unit", "wardrobe wall": "Wardrobe"}
+IGNORE = {("fit_cards", "style"): "Ignored: internal design ids"}  # values here that match no style tag are design ids, not tags
 TYPE_FIELDS = {"bed_type": "Bed", "storage_type": "Storage", "sofa_type": "Sofa", "ceiling_type": "False ceiling", "kitchen_shape": "Kitchen"}
 SOURCES = [("pictures", "picture", {"room_class": "rooms", "style_tags": "styles", "materials": "materials"}),
            ("fit_cards", "fit_card", {"room": "rooms", "room_class": "rooms", "style": "styles", "colours": "colours", "materials": "materials", **{f: "categories" for f in TYPE_FIELDS}}),
@@ -367,7 +368,7 @@ def lookup(ix, group, field, v):
 
 async def migrate():
     from pymongo import UpdateOne
-    ix, ops, unmapped, n = await index(), [], {}, 0
+    ix, ops, unmapped, ignored, n = await index(), [], {}, {}, 0
     await db.tag_usage.create_index([("kind", 1), ("ref_id", 1), ("field", 1), ("value", 1), ("tag_id_seed", 1)], unique=True)
     await db.tag_usage.create_index("tag_id")
     for col, kind, fields in SOURCES:
@@ -383,6 +384,11 @@ async def migrate():
                         continue
                     sv = v.get("v") if isinstance(v, dict) else v
                     if not hit or not all(t for _, t in hit):
+                        if (col, f) in IGNORE:  # root 18 Dec: fit design ids (modern-1, royal-3…) are internal ids, not tags
+                            u = ignored.setdefault(f"{g}|{sv}", {"group": g, "value": sv, "fields": set(), "count": 0, "reason": IGNORE[(col, f)]})
+                            u["fields"].add(f"{col}.{f}")
+                            u["count"] += 1
+                            continue
                         u = unmapped.setdefault(f"{g}|{sv}", {"group": g, "value": sv, "fields": set(), "count": 0})
                         u["fields"].add(f"{col}.{f}")
                         u["count"] += 1
@@ -396,16 +402,24 @@ async def migrate():
                         ops = []
     if ops:
         await db.tag_usage.bulk_write(ops, ordered=False)
-    rows = sorted(({**u, "fields": sorted(u["fields"])} for u in unmapped.values()), key=lambda u: (-u["count"], u["group"], str(u["value"])))
-    await db.tag_unmapped.delete_many({})
-    if rows:
-        await db.tag_unmapped.insert_many([dict(r) for r in rows])
-    return {"links": n, "usage_rows": await db.tag_usage.count_documents({}), "unmapped_values": len(rows), "unmapped_refs": sum(r["count"] for r in rows), "at": now_iso()}
+    res = {"links": n, "usage_rows": await db.tag_usage.count_documents({}), "at": now_iso()}
+    for name, src in (("unmapped", unmapped), ("ignored", ignored)):
+        rows = sorted(({**u, "fields": sorted(u["fields"])} for u in src.values()), key=lambda u: (-u["count"], u["group"], str(u["value"])))
+        await db[f"tag_{name}"].delete_many({})
+        if rows:
+            await db[f"tag_{name}"].insert_many([dict(r) for r in rows])
+        res.update({f"{name}_values": len(rows), f"{name}_refs": sum(r["count"] for r in rows)})
+    return res
 
 
 @router.post("/migrate", summary="CAT1: map every existing tag value to the live list (Owner; idempotent; writes only the tag links, never a picture or card)")
 async def migrate_route(user=Depends(OWNER)):
     return await migrate()
+
+
+@router.get("/ignored", summary="CAT1: values deliberately not mapped — 'Ignored: internal design ids' (fit design ids such as modern-1, royal-3)")
+async def ignored_list(user=Depends(editor)):
+    return [u async for u in db.tag_ignored.find({}, {"_id": 0}).sort("count", -1)]
 
 
 @router.get("/unmapped", summary="CAT1: existing tag values that match no tag yet — the Owner maps them by adding a tag or an alias, then re-runs the migration")

@@ -36,6 +36,7 @@ async def main():
     b = await snap()
     res["guard"] = {"collections": GUARD, "changed": [c for c in GUARD if a[c] != b[c]], "before": a, "after": b}
     res["unmapped"] = [u async for u in db.tag_unmapped.find({}, {"_id": 0}).sort("count", -1)]
+    res["ignored"] = {"list": "Ignored: internal design ids", "decision": "root 18 Dec: fit_cards.style slugs (modern-1…5, royal-1…5…) are internal design ids, not tags", "values": [u async for u in db.tag_ignored.find({}, {"_id": 0}).sort("count", -1)]}
     by = {}
     async for u in db.tag_usage.aggregate([{"$group": {"_id": "$kind", "n": {"$sum": 1}}}]):
         by[u["_id"]] = u["n"]
