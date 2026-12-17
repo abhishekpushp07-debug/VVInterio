@@ -1,0 +1,70 @@
+# MBR5 acceptance (read-only; never toggles paid switches, never decides boards, never generates)
+import json
+
+import pytest
+
+from conftest import client_for
+from fm2_helpers import DB
+
+REJECTED = {"MB-428", "MB-404"}
+
+
+@pytest.fixture(scope="module")
+def o():
+    return client_for("owner@vvinterio.test")
+
+
+def test_qa1_blocks_mbr5_calls():
+    import asyncio
+    from dotenv import load_dotenv
+    load_dotenv("/app/backend/.env")
+    import mbr3_ai
+    from core import AppError
+    with pytest.raises(AppError) as e:
+        asyncio.run(mbr3_ai.guard("mbr5"))
+    assert e.value.status == 423
+
+
+def test_shared_cap_2100_and_spend(o):
+    s = o.get("/mb23/held").json()["mbr3"]
+    assert s["cap_inr"] == 2100 and s["spent_inr"] == 1983.52 <= 2100 and s["images"] == 322
+    assert s["phases"]["mbr5"] == {"spent_inr": 511.28, "calls": 83, "images": 83}
+    assert round(sum(x["spent_inr"] for x in s["phases"].values()), 2) == s["spent_inr"]
+    assert DB.ai_calls.count_documents({"kind": "mbr5_image"}) == 83
+
+
+def test_switch_off(o):
+    sw = o.get("/paid-ai").json()["switches"]
+    assert sw["mbr3"] is False and sw["mbr4"] is False and sw["mbr5"] is False
+
+
+def test_review_rounds_and_rejects(o):
+    r = o.get("/mb23/review", params={"phase": "MBR5"}).json()
+    assert r["rounds"] == [{"round": 1, "approved": 15, "rejected": 1}, {"round": 2, "approved": 6, "rejected": 1}]
+    for c in REJECTED:
+        b = DB.boards.find_one({"code": c}, {"mb23_status": 1, "hidden": 1, "mb23_review": 1})
+        assert b["mb23_status"] == "rejected" and b["hidden"] is True and b["mb23_review"]["reason"], c
+
+
+def test_mbr5_boards_in_meeting_and_gallery(o):
+    bs = {b["code"] for b in DB.boards.find({"mbr5": "rescued", "mb23_status": "approved"}, {"code": 1})}
+    assert len(bs) == 21
+    lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+    g = set(o.get("/inspiration/boards", params={"per": 1}).json()["order"])
+    assert bs <= lib and bs <= g and not (lib | g) & REJECTED
+    for b in DB.boards.find({"code": {"$in": list(bs)}}, {"code": 1, "mb23_credits": 1}):
+        ai = [c for c in b["mb23_credits"] if c.get("source") == "AI (Gemini)"]
+        assert all(c["name"] == "AI-made picture · VV Interio" for c in ai), b["code"]
+
+
+def test_pack_v13_add_only():
+    from dotenv import load_dotenv
+    load_dotenv("/app/backend/.env")
+    import prod_pack
+    p = prod_pack.read_pack()
+    assert p["version"] >= 13 and len(p["swaps"]) == 385 and [f["code"] for f in p["fixes"]] == ["MB-002"]
+    d = json.load(open("/app/memory/product/mbr5/pack_diff_v12_v13.json"))
+    assert d.pop("swaps_same") and d.pop("fixes_same") and all(v["removed"] == 0 == v["changed"] for v in d.values()) and d["boards"]["added"] == 21
+    g = json.load(open("/app/memory/product/mbr2/guard_diff_mbr5_before_mbr5_after.json"))
+    assert g["approved"] == 0 == g["non_library"] and g["approved_now"] == 436
+    assert json.load(open("/app/memory/product/mbr5/pack_swap_proof.json"))["ok"]

@@ -131,4 +131,6 @@ async def set_review(code: str, body: Review, user=Depends(owner_only("Only the 
         raise AppError(400, "Give a reason to reject", code="reason_required")
     rev = {**(b.get("mb23_review") or {"round": None}), "decision": body.decision, "reason": (body.reason or "").strip() or None, "by": user["name"], "at": now_iso()}
     await db.boards.update_one({"code": code}, {"$set": {"mb23_review": rev, "mb23_status": body.decision, "hidden": body.decision != "approved"}})
+    import pres2
+    pres2._cache.clear()  # INSP1: the gallery and meetings reflect a decision at once, not after the 60 s cache
     return {"code": code, **rev}

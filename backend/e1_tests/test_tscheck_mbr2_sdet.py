@@ -11,7 +11,7 @@ from pymongo import MongoClient
 from conftest import BASE, client_for
 
 FID = "1741ed7d2279"
-APPROVED = 415  # 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check + 30 MBR4 (P16)
+APPROVED = 436  # 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check + 30 MBR4 (P16) + 21 MBR5 (P20)
 
 
 def mdb_held():
@@ -80,6 +80,6 @@ def test_meeting_354_all_approved(mdb, own):
 
 def test_originals_and_spend(mdb):
     assert APPROVED - mdb.boards.count_documents({"mb23_review.reason": {"$regex": "^tscheck"}}) <= mdb.boards.count_documents({"mb23": True, "mb23_status": "approved"}) <= APPROVED  # parallel MB-001 toggle
-    assert mdb.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image"]}}) == 1488
+    assert mdb.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image"]}}) == 1488
     m = client_for("owner@vvinterio.test").get("/mb23/review").json()
     assert m["phase"] == "MB23R" and 209 <= sum(x["approved"] for x in m["rounds"]) <= 210  # 209 while test_tscheck_mb23r un-approves MB-001
