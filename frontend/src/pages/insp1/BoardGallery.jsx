@@ -48,7 +48,7 @@ export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canRepo
   const set = (k) => (v) => setF((x) => ({ ...x, [k]: v }));
   const onHeart = async (b) => { try { await heartBoard(fam, b, !b.hearted); setRows((x) => x.map((y) => (y.code === b.code ? { ...y, hearted: !b.hearted } : y))); } catch (e) { toast.error(errMsg(e)); } };
   const show = (code) => { setOpen(code); onViewing?.(code); };
-  const filtered = ["room", "style", "level", "colour", "q"].some((k) => f[k]) || f.rooms.length > 0;
+  const filtered = ["room", "style", "category", "level", "colour", "q"].some((k) => f[k]) || f.rooms.length > 0;
   const c = d?.counts;
   return <div className="space-y-4" data-testid="insp-gallery">
     {!tv && <div className="flex flex-wrap items-center gap-2" data-testid="insp-filters">
@@ -63,7 +63,7 @@ export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canRepo
         {l}{v && ` (${c.level[v] || 0})`}</Chip>)}
       <span className="ml-auto text-sm font-semibold text-ink/70" data-testid="insp-count">{d.total} {d.total === 1 ? "board" : "boards"}{filtered ? ` of ${d.all}` : ""}</span>
       {f.rooms.length > 0 && <Chip tone="sky" onClick={() => set("rooms")([])} data-testid="insp-family-rooms">Family rooms: {f.rooms.join(", ")} ×</Chip>}
-      {filtered && <QuietButton onClick={() => setF((x) => ({ ...x, room: "", style: "", level: "", colour: "", q: "", rooms: [] }))} data-testid="insp-show-all">Show all</QuietButton>}</div>}
+      {filtered && <QuietButton onClick={() => setF((x) => ({ ...x, room: "", style: "", category: "", level: "", colour: "", q: "", rooms: [] }))} data-testid="insp-show-all">Show all</QuietButton>}</div>}
     {!d ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{Array.from({ length: 12 }, (_, i) => <div key={i} className="lg-skeleton aspect-[4/5] rounded-[22px]" />)}</div>
       : <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-testid="insp-grid">{rows.map((b, i) => <Card key={b.code} b={b} i={i} fam={fam} onOpen={() => show(b.code)} onHeart={onHeart} />)}</div>}
     {d && !rows.length && <p className="text-sm text-ink/55" data-testid="insp-empty">No boards match — try Show all.</p>}

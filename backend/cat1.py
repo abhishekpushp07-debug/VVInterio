@@ -242,10 +242,12 @@ async def usage(tid: str, limit: int = 12, user=Depends(editor)):
     for kind, col in PIC_KINDS.items():
         ids = [u["ref_id"] for u in ex if u["kind"] == kind]
         if ids:
-            meta = {p["id"]: p async for p in db[col].find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "asset_id": 1, "title": 1, "name": 1, "display.thumb": 1})}
+            meta = {p["id"]: p async for p in db[col].find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "asset_id": 1, "title": 1, "name": 1, "display.thumb": 1, "path": 1})}
             for u in ex:
                 m = meta.get(u["ref_id"]) if u["kind"] == kind else None
-                if m and (m.get("asset_id") or (m.get("display") or {}).get("thumb")):  # our stored copy, else the provider thumbnail the Pictures library shows
+                if m and kind == "eng0_picture" and m.get("path"):  # ENG0 proof pictures are served Owner-only by /api/eng0/pic
+                    u.update({"thumb_url": f"/api/eng0/pic/{m['id']}.jpg", "title": m.get("title") or m.get("name")})
+                elif m and (m.get("asset_id") or (m.get("display") or {}).get("thumb")):  # our stored copy, else the provider thumbnail the Pictures library shows
                     u.update({"asset_id": m.get("asset_id"), "thumb_url": f"/api/media/{m['asset_id']}/card" if m.get("asset_id") else m["display"]["thumb"], "title": m.get("title") or m.get("name")})
     ex = sorted(ex, key=lambda u: not u.get("thumb_url"))[:lim]  # pictures that have an image first
     return {"tag_id": tid, "count": await usage_count(tid), "examples": ex}
@@ -338,7 +340,9 @@ async def undo(hid: str, user=Depends(OWNER)):
         later = [t["id"] async for t in db.tags.find({"group": h.get("group"), "id": {"$nin": list(h["before"])}}, {"_id": 0, "id": 1}).sort("order", 1)]
         for i, x in enumerate(later):  # tags added since go after the restored order
             await db.tags.update_one({"id": x}, {"$set": {"order": len(h["before"]) + i}})
-    elif a == "assign":  # put the picture's previous manual category back (or none)
+    elif a == "assign":  # put the picture's previous manual category back (or none) — newest assign first
+        if await db.tag_history.find_one({"action": "assign", "after.ref_id": h["before"]["ref_id"], "at": {"$gt": h["at"]}, "undone_at": None}, {"_id": 1}):
+            raise AppError(409, "Undo the newer category change on this picture first")
         key = {"kind": "picture", "ref_id": h["before"]["ref_id"], "field": "category", "value": "manual", "tag_id_seed": "manual"}
         if h["before"].get("tag_id"):
             await db.tag_usage.update_one(key, {"$set": {**key, "tag_id": h["before"]["tag_id"], "at": now_iso()}}, upsert=True)

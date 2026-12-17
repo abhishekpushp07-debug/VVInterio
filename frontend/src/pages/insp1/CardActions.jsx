@@ -53,8 +53,8 @@ function MoveForm({ kind, id, room, onDone, onMoved }) {
 function CategoryPick({ id }) {
   const [cats, setCats] = useState(null); const [cur, setCur] = useState("");
   useEffect(() => {
-    api.get("/tags?group=categories").then((r) => setCats(r.data.groups[0].tags));
-    api.get(`/tags/of/picture/${id}`).then((r) => setCur((r.data.find((x) => x.group === "categories" && x.value === "manual") || r.data.find((x) => x.group === "categories"))?.id || ""));
+    api.get("/tags?group=categories").then((r) => setCats(r.data.groups[0].tags)).catch((e) => toast.error(errMsg(e)));
+    api.get(`/tags/of/picture/${id}`).then((r) => setCur((r.data.find((x) => x.group === "categories" && x.value === "manual") || r.data.find((x) => x.group === "categories"))?.id || "")).catch(() => setCur(""));
   }, [id]);
   const pick = async (v) => { try { await api.post("/tags/assign", { kind: "picture", ref_id: id, tag_id: v || null }); setCur(v); toast.success(v ? `Category set: ${cats.find((t) => t.id === v)?.name}` : "Category cleared"); } catch (e) { toast.error(errMsg(e)); } };
   if (!cats) return null;

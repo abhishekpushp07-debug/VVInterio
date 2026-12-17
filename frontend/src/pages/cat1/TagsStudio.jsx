@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { api, errMsg, media } from "../../lib/api";
+import { api, BASE, errMsg, media } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 
@@ -33,12 +33,12 @@ function DeletePanel({ t, peers, done }) {
 
 function UsagePanel({ t }) {
   const [u, setU] = useState(null);
-  useEffect(() => { api.get(`/tags/${t.id}/usage?limit=60`).then((r) => setU(r.data)); }, [t.id]);
+  useEffect(() => { api.get(`/tags/${t.id}/usage?limit=60`).then((r) => setU(r.data)).catch((e) => { toast.error(errMsg(e)); setU({ count: 0, examples: [] }); }); }, [t.id]);
   if (!u) return <div className="lg-skeleton mt-2 h-16 rounded-lg" />;
   const pics = u.examples.filter((x) => x.thumb_url); const rest = u.examples.filter((x) => !x.thumb_url);
   return <div className="mt-2 rounded-lg bg-paper-2 p-2" data-testid={`tag-usage-panel-${t.id}`}>
     <div className="mb-1 text-xs text-ink/60">{u.count} uses of “{t.name}”{u.count > u.examples.length && ` · first ${u.examples.length} shown`}</div>
-    <div className="grid grid-cols-6 gap-1 sm:grid-cols-10">{pics.map((x) => <img key={x.kind + x.ref_id + x.field} src={x.asset_id ? media(x.asset_id, "card") : x.thumb_url} alt={x.title || x.ref_id} title={`${x.title || x.ref_id} · ${x.field}`}
+    <div className="grid grid-cols-6 gap-1 sm:grid-cols-10">{pics.map((x) => <img key={x.kind + x.ref_id + x.field} src={x.asset_id ? media(x.asset_id, "card") : x.thumb_url.startsWith("/") ? `${BASE}${x.thumb_url}` : x.thumb_url} alt={x.title || x.ref_id} title={`${x.title || x.ref_id} · ${x.field}`}
       loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className="aspect-square w-full rounded bg-ink/5 object-cover" data-testid={`tag-usage-pic-${x.ref_id}`} />)}</div>
     {rest.length > 0 && <div className="mt-1 text-xs text-ink/55">{rest.map((x) => `${x.kind.replace("_", " ")} ${x.ref_id}`).slice(0, 12).join(" · ")}</div>}
   </div>;

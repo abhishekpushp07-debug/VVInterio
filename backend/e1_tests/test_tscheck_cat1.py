@@ -166,8 +166,9 @@ def test_c114_category_filter_and_move_to_category():
     t = o.post("/tags", json={"group": "categories", "name": f"tscheck-Swing {run}", "rooms": rooms[:1]}).json()
     g = o.get("/inspiration/boards?per=1").json()
     assert any(x["value"] == t["id"] and x["name"] == t["name"] for x in g["live"]["category"])  # a new tag is offered at once
-    b = next(b for b in DB.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1, "mb23_credits": 1}) if any(x.get("picture_id") for x in b.get("mb23_credits") or []))
-    pid = next(x["picture_id"] for x in b["mb23_credits"] if x.get("picture_id"))
+    manual = {u["ref_id"] for u in DB.tag_usage.find({"tag_id_seed": "manual"}, {"ref_id": 1})}  # never touch a picture the Owner has set
+    b, pid = next((b, x["picture_id"]) for b in DB.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1, "mb23_credits": 1})
+                  for x in b.get("mb23_credits") or [] if x.get("picture_id") and x["picture_id"] not in manual)
     assert c.post("/tags/assign", json={"kind": "picture", "ref_id": pid, "tag_id": t["id"]}).status_code == 403
     before = DB.pictures.find_one({"id": pid}, {"_id": 0})
     try:
