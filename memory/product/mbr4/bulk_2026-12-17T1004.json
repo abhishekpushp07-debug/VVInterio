@@ -1,0 +1,164 @@
+{
+ "made": [
+  {
+   "board": "MB-271",
+   "room": "Bath",
+   "id": "f1df3863e767",
+   "pal_d": 0.091,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-271",
+   "room": "Bath",
+   "id": "275e88b7843a",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-271",
+   "room": "Bath",
+   "id": "5ebff245142f",
+   "pal_d": 0.097,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-342",
+   "room": "Bath",
+   "id": "c4a412d31bb4",
+   "pal_d": 0.068,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-342",
+   "room": "Bath",
+   "id": "bb2cffac468e",
+   "pal_d": 0.084,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-362",
+   "room": "Bath",
+   "id": "9f5e22a225bc",
+   "pal_d": 0.092,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-362",
+   "room": "Bath",
+   "id": "8111dd72a040",
+   "pal_d": 0.088,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-362",
+   "room": "Bath",
+   "id": "1a0487fb6b89",
+   "pal_d": 0.081,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-391",
+   "room": "Bath",
+   "id": "d10a32ad38e5",
+   "pal_d": 0.079,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-391",
+   "room": "Bath",
+   "id": "d575738d3da0",
+   "pal_d": 0.1,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-391",
+   "room": "Bath",
+   "id": "7010caa6d537",
+   "pal_d": 0.098,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-416",
+   "room": "Bath",
+   "id": "0f87aa9b3991",
+   "pal_d": 0.177,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-421",
+   "room": "Bath",
+   "id": "a8cddeae504f",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-431",
+   "room": "Bath",
+   "id": "f0f5f2569e81",
+   "pal_d": 0.116,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-431",
+   "room": "Bath",
+   "id": "528b188cc139",
+   "pal_d": 0.089,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-436",
+   "room": "Bath",
+   "id": "5b4753a74647",
+   "pal_d": 0.12,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-436",
+   "room": "Bath",
+   "id": "2923dd60cd28",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-456",
+   "room": "Bath",
+   "id": "2e265c6c088f",
+   "pal_d": 0.093,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-461",
+   "room": "Bath",
+   "id": "b3c2206c8261",
+   "pal_d": 0.096,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-500",
+   "room": "Bath",
+   "id": "4f30a5fed0ac",
+   "pal_d": 0.121,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 1435.28,
+  "cap_inr": 1500.0,
+  "calls": 233,
+  "images": 233,
+  "per_image_inr": 6.16,
+  "phases": {
+   "mbr3": {
+    "spent_inr": 856.24,
+    "calls": 139,
+    "images": 139
+   },
+   "mbr4": {
+    "spent_inr": 579.04,
+    "calls": 94,
+    "images": 94
+   }
+  }
+ },
+ "at": "2026-12-17T10:04:08.200899+00:00"
+}

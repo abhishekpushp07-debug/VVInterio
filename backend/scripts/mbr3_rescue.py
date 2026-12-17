@@ -18,6 +18,8 @@ from scripts.mb23_boards import FOCI  # noqa: E402
 from scripts.mbr2_needs import BLOCK, HERO_MAX, lum  # noqa: E402
 
 CLASSES = dict(FOCI)
+PHASE = os.environ.get("MBR_PHASE", "mbr3")  # MBR4 reuses this composer unchanged: MBR_PHASE=mbr4 MBR_ROOMS="Kids room,Balcony"
+ROOMS = os.environ.get("MBR_ROOMS", "Pooja,Kitchen,Kids room,Study").split(",")
 
 
 def photo_ids(got):
@@ -40,7 +42,7 @@ async def main(dry):
     for s in sets:
         for p in s:
             used[p] = used.get(p, 0) + 1
-    held = [b async for b in db.boards.find({"mb23": True, "mb23_hold": {"$exists": True}, "hero_room": {"$in": ["Pooja", "Kitchen", "Kids room", "Study"]}}, {"_id": 0}).sort("code", 1)]
+    held = [b async for b in db.boards.find({"mb23": True, "mb23_hold": {"$exists": True}, "hero_room": {"$in": ROOMS}}, {"_id": 0}).sort("code", 1)]
     rescued, still = [], 0
     for b in held:
         hexes = [r["hex"] for r in (b.get("roles") or []) if isinstance(r, dict)]
@@ -75,10 +77,10 @@ async def main(dry):
         if dry:
             continue
         p = {**d["poster"], "version": (b.get("poster") or {}).get("version", 1) + 1}
-        await db.boards.update_one({"code": b["code"]}, {"$set": {"poster_pool": d["poster_pool"], "poster": p, "mb23_status": "draft", "hidden": True, "mbr3": "rescued",
-                                                                  "mbr3_rescued_at": now_iso(), "mbr3_was_held": b["mb23_hold"]}, "$unset": {"mb23_hold": 1}})
+        await db.boards.update_one({"code": b["code"]}, {"$set": {"poster_pool": d["poster_pool"], "poster": p, "mb23_status": "draft", "hidden": True, PHASE: "rescued",
+                                                                  f"{PHASE}_rescued_at": now_iso(), f"{PHASE}_was_held": b["mb23_hold"]}, "$unset": {"mb23_hold": 1}})
     out = {"held_before": len(held), "rescued": len(rescued), "still_held": still, "codes": rescued, "dry": dry, "at": now_iso()}
-    json.dump(out, open("/app/memory/product/mbr3/rescue" + ("_dry" if dry else "") + ".json", "w"), indent=1)
+    json.dump(out, open(f"/app/memory/product/{PHASE}/rescue" + ("_dry" if dry else "") + ".json", "w"), indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != "codes"}))  # renders are queued through the studio API (POST /posters/boards/{code}/render)
 
 

@@ -1,0 +1,66 @@
+{
+ "made": [
+  {
+   "board": "MB-254",
+   "room": "Foyer",
+   "id": "821f23dcf9df",
+   "pal_d": 0.075,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-254",
+   "room": "Foyer",
+   "id": "a92a10cb3f87",
+   "pal_d": 0.096,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-263",
+   "room": "Balcony",
+   "id": "1708ebb41a0c",
+   "pal_d": 0.098,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-263",
+   "room": "Balcony",
+   "id": "25f9858e2cad",
+   "pal_d": 0.086,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-330",
+   "room": "Foyer",
+   "id": "4113008a0e87",
+   "pal_d": 0.118,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-330",
+   "room": "Foyer",
+   "id": "b8980f00403b",
+   "pal_d": 0.12,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 1312.08,
+  "cap_inr": 1500.0,
+  "calls": 213,
+  "images": 213,
+  "per_image_inr": 6.16,
+  "phases": {
+   "mbr3": {
+    "spent_inr": 856.24,
+    "calls": 139,
+    "images": 139
+   },
+   "mbr4": {
+    "spent_inr": 455.84,
+    "calls": 74,
+    "images": 74
+   }
+  }
+ },
+ "at": "2026-12-17T10:03:02.772081+00:00"
+}

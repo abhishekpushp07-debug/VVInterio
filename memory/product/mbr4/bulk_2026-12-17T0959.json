@@ -1,0 +1,444 @@
+{
+ "made": [
+  {
+   "board": "MB-193",
+   "room": "Kids room",
+   "id": "9d08fa373a01",
+   "pal_d": 0.061,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-193",
+   "room": "Kids room",
+   "id": "aad06008cea4",
+   "pal_d": 0.068,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-193",
+   "room": "Kids room",
+   "id": "7ca271ebebad",
+   "pal_d": 0.068,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-321",
+   "room": "Kids room",
+   "id": "0514db374cd3",
+   "pal_d": 0.122,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-321",
+   "room": "Kids room",
+   "id": "3b05156831ed",
+   "pal_d": 0.09,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-321",
+   "room": "Kids room",
+   "id": "28dc49fcd160",
+   "pal_d": 0.098,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-197",
+   "room": "Balcony",
+   "id": "7c37a383d72f",
+   "pal_d": 0.093,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-224",
+   "room": "Balcony",
+   "id": "82cdc69b6d42",
+   "pal_d": 0.098,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-263",
+   "room": "Balcony",
+   "id": "2c29ae982a8f",
+   "pal_d": 0.106,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-263",
+   "room": "Balcony",
+   "id": "09588a122323",
+   "pal_d": 0.1,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-263",
+   "room": "Balcony",
+   "id": "774c13ef2890",
+   "pal_d": 0.087,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-325",
+   "room": "Balcony",
+   "id": "6ed6e778f4c7",
+   "pal_d": 0.12,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-325",
+   "room": "Balcony",
+   "id": "068e1a38600d",
+   "pal_d": 0.097,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-325",
+   "room": "Balcony",
+   "id": "ad90d2be34ac",
+   "pal_d": 0.108,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-325",
+   "room": "Balcony",
+   "id": "63df3b6c99af",
+   "pal_d": 0.098,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-026",
+   "room": "Foyer",
+   "id": "4eaf3ba8994b",
+   "pal_d": 0.054,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-026",
+   "room": "Foyer",
+   "id": "30e3a8e687d4",
+   "pal_d": 0.039,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-026",
+   "room": "Foyer",
+   "id": "8c678d2bd7d3",
+   "pal_d": 0.078,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-054",
+   "room": "Foyer",
+   "id": "53167e946968",
+   "pal_d": 0.082,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-054",
+   "room": "Foyer",
+   "id": "7d8409a471ca",
+   "pal_d": 0.086,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-054",
+   "room": "Foyer",
+   "id": "d9c84c195520",
+   "pal_d": 0.094,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-113",
+   "room": "Foyer",
+   "id": "ad913c6d14c5",
+   "pal_d": 0.08,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-113",
+   "room": "Foyer",
+   "id": "ef79d1f4d63d",
+   "pal_d": 0.051,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-153",
+   "room": "Foyer",
+   "id": "213a2aec1510",
+   "pal_d": 0.095,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-153",
+   "room": "Foyer",
+   "id": "62468b5e3f17",
+   "pal_d": 0.113,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-153",
+   "room": "Foyer",
+   "id": "55bf87c54560",
+   "pal_d": 0.072,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-213",
+   "room": "Foyer",
+   "id": "3690f3e10329",
+   "pal_d": 0.093,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-213",
+   "room": "Foyer",
+   "id": "39a5e74643ca",
+   "pal_d": 0.07,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-213",
+   "room": "Foyer",
+   "id": "cdc5e9e3ce97",
+   "pal_d": 0.085,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-213",
+   "room": "Foyer",
+   "id": "e869a27c99a9",
+   "pal_d": 0.094,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-222",
+   "room": "Foyer",
+   "id": "7fad66b01023",
+   "pal_d": 0.088,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-222",
+   "room": "Foyer",
+   "id": "394fa7a69834",
+   "pal_d": 0.085,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-222",
+   "room": "Foyer",
+   "id": "4e700a45af7b",
+   "pal_d": 0.083,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-222",
+   "room": "Foyer",
+   "id": "2a2c07c0008f",
+   "pal_d": 0.086,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-237",
+   "room": "Foyer",
+   "id": "d46d09a995d3",
+   "pal_d": 0.106,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-237",
+   "room": "Foyer",
+   "id": "21aed483b33c",
+   "pal_d": 0.12,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-237",
+   "room": "Foyer",
+   "id": "a0323db638ed",
+   "pal_d": 0.098,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-254",
+   "room": "Foyer",
+   "id": "87d6c5850b25",
+   "pal_d": 0.105,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-254",
+   "room": "Foyer",
+   "id": "4f6d6d301ef2",
+   "pal_d": 0.066,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-254",
+   "room": "Foyer",
+   "id": "4df69ea2eb88",
+   "pal_d": 0.079,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-254",
+   "room": "Foyer",
+   "id": "75bd763d18fe",
+   "pal_d": 0.076,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-300",
+   "room": "Foyer",
+   "id": "666ed447e20c",
+   "pal_d": 0.088,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-300",
+   "room": "Foyer",
+   "id": "b08b623a7679",
+   "pal_d": 0.08,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-300",
+   "room": "Foyer",
+   "id": "ac269a3c131c",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-307",
+   "room": "Foyer",
+   "id": "8207300f9003",
+   "pal_d": 0.109,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-307",
+   "room": "Foyer",
+   "id": "aea6c267641c",
+   "pal_d": 0.087,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-307",
+   "room": "Foyer",
+   "id": "4fa99c614277",
+   "pal_d": 0.08,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-307",
+   "room": "Foyer",
+   "id": "0d6135c005e5",
+   "pal_d": 0.103,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-315",
+   "room": "Foyer",
+   "id": "b1b24cc545cb",
+   "pal_d": 0.127,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-315",
+   "room": "Foyer",
+   "id": "7c8c586595d5",
+   "pal_d": 0.093,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-315",
+   "room": "Foyer",
+   "id": "1e1a41c65d9e",
+   "pal_d": 0.095,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-315",
+   "room": "Foyer",
+   "id": "7d595a38f842",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-330",
+   "room": "Foyer",
+   "id": "cd12f881dc7d",
+   "pal_d": 0.123,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-330",
+   "room": "Foyer",
+   "id": "2aeb8a911f14",
+   "pal_d": 0.125,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-330",
+   "room": "Foyer",
+   "id": "cb59fda48d1d",
+   "pal_d": 0.112,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-330",
+   "room": "Foyer",
+   "id": "f22b75f78c09",
+   "pal_d": 0.101,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-290",
+   "room": "Study",
+   "id": "714448bf859c",
+   "pal_d": 0.135,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-290",
+   "room": "Study",
+   "id": "e174d277d61f",
+   "pal_d": 0.124,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-290",
+   "room": "Study",
+   "id": "7c5dac1099c3",
+   "pal_d": 0.132,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-290",
+   "room": "Study",
+   "id": "cf9b0c4261a0",
+   "pal_d": 0.124,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 1275.12,
+  "cap_inr": 1500.0,
+  "calls": 207,
+  "images": 207,
+  "per_image_inr": 6.16,
+  "phases": {
+   "mbr3": {
+    "spent_inr": 856.24,
+    "calls": 139,
+    "images": 139
+   },
+   "mbr4": {
+    "spent_inr": 418.88,
+    "calls": 68,
+    "images": 68
+   }
+  }
+ },
+ "at": "2026-12-17T09:59:43.985888+00:00"
+}

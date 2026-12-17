@@ -1,0 +1,80 @@
+{
+ "made": [
+  {
+   "board": "MB-151",
+   "room": "Kids room",
+   "id": "957ebbb899b1",
+   "pal_d": 0.08,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-159",
+   "room": "Kids room",
+   "id": "a5cb641179fd",
+   "pal_d": 0.084,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-066",
+   "room": "Balcony",
+   "id": "f4cc33fe6ce4",
+   "pal_d": 0.042,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-141",
+   "room": "Balcony",
+   "id": "518c3b475494",
+   "pal_d": 0.067,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-026",
+   "room": "Foyer",
+   "id": "acc1d0463a18",
+   "pal_d": 0.073,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-054",
+   "room": "Foyer",
+   "id": "0a7d147b2887",
+   "pal_d": 0.072,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-271",
+   "room": "Bath",
+   "id": "f3f355a8e558",
+   "pal_d": 0.104,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-342",
+   "room": "Bath",
+   "id": "4f10231e3e09",
+   "pal_d": 0.074,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 905.52,
+  "cap_inr": 1500.0,
+  "calls": 147,
+  "images": 147,
+  "per_image_inr": 6.16,
+  "phases": {
+   "mbr3": {
+    "spent_inr": 856.24,
+    "calls": 139,
+    "images": 139
+   },
+   "mbr4": {
+    "spent_inr": 49.28,
+    "calls": 8,
+    "images": 8
+   }
+  }
+ },
+ "at": "2026-12-17T09:56:15.858893+00:00"
+}
