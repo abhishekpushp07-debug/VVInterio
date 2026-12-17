@@ -26,6 +26,31 @@ def photo_ids(got):
     return {v["picture_id"] for k, v in got.items() if isinstance(v, dict) and v.get("picture_id")}
 
 
+CAP = 3  # M5.7i (REQ-1130): a hero photo on <= 3 approved boards; for new composes any picture on <= 3 approved boards
+
+
+async def usage(skip_code=None):
+    """M5.7i: what approved boards really show (their credited render), whatever their pools still list → (hero_use, used)."""
+    hero_use, used = {}, {}
+    async for b in db.boards.find({"mb23": True, "mb23_status": "approved", "code": {"$ne": skip_code}}, {"_id": 0, "mb23_credit_render": 1}):
+        r = await db.poster_renders.find_one({"id": b.get("mb23_credit_render")}, {"_id": 0, "used": 1})
+        for k, v in ((r or {}).get("used") or {}).items():
+            if v.startswith("picture:"):
+                used[v[8:]] = used.get(v[8:], 0) + 1
+                if k == "hero":
+                    hero_use[v[8:]] = hero_use.get(v[8:], 0) + 1
+    return hero_use, used
+
+
+async def compose_ok(got, hero_use, used):
+    """M5.7i: a new compose is kept only if its hero and every picture stay within the caps and none is Rejected or reuse-blocked."""
+    ids = photo_ids(got)
+    h = (got.get("hero") or {}).get("picture_id")
+    if (h and hero_use.get(h, 0) >= CAP) or any(used.get(p, 0) >= CAP for p in ids):
+        return False
+    return not await db.pictures.find_one({"id": {"$in": list(ids)}, "$or": [{"status": "Rejected"}, {"reuse_blocked": {"$exists": True}}]}, {"_id": 1})
+
+
 async def main(dry):
     block = set()
     for f in BLOCK:
@@ -33,15 +58,9 @@ async def main(dry):
     pics = [p async for p in db.pictures.find({"status": {"$in": ["Approved", "Pre-approved"]}, "reuse_blocked": {"$exists": False}, "asset_id": {"$exists": True}, "palette": {"$exists": True},
                                                "reported": {"$ne": True}, "test_only": {"$ne": True}}, {"_id": 0, "id": 1, "room_class": 1, "palette": 1, "mbr3_board": 1})]
     pics = [p for p in pics if p["id"] not in block]
-    hero_use, sets = {}, []
-    async for b in db.boards.find({"mb23": True, "mb23_status": "approved"}, {"_id": 0, "poster": 1, "mb23_credits": 1}):
-        h = ((b.get("poster") or {}).get("slots") or {}).get("hero", "")[8:]
-        hero_use[h] = hero_use.get(h, 0) + 1
-        sets.append({c["picture_id"] for c in b.get("mb23_credits") or [] if c.get("picture_id")})
-    used = {}
-    for s in sets:
-        for p in s:
-            used[p] = used.get(p, 0) + 1
+    sets = [{c["picture_id"] for c in b.get("mb23_credits") or [] if c.get("picture_id")}
+            async for b in db.boards.find({"mb23": True, "mb23_status": "approved"}, {"_id": 0, "mb23_credits": 1})]
+    hero_use, used = await usage()  # M5.7i: counted from the credited renders, not from pools / pinned slots
     held = [b async for b in db.boards.find({"mb23": True, "mb23_hold": {"$exists": True}, "hero_room": {"$in": ROOMS}}, {"_id": 0}).sort("code", 1)]
     rescued, still = [], 0
     for b in held:
@@ -50,8 +69,8 @@ async def main(dry):
                       key=lambda p: Q.palette_distance(p["palette"], hexes))
         bright = 60 if b["hero_room"] == "Pooja" else 85
         pool.sort(key=lambda p: (p.get("mbr3_board") != b["code"], used.get(p["id"], 0) > 0))  # MBR3: this board's own new photos, then photos no approved board uses yet (stable: then by palette)
-        heroes = [p["id"] for p in pool if hero_use.get(p["id"], 0) < HERO_MAX and lum(p["palette"]) >= bright][:6]
-        others = [p["id"] for p in pool if not hero_use.get(p["id"]) and used.get(p["id"], 0) < 3]
+        heroes = [p["id"] for p in pool if hero_use.get(p["id"], 0) < min(HERO_MAX, CAP) and used.get(p["id"], 0) < CAP and lum(p["palette"]) >= bright][:6]
+        others = [p["id"] for p in pool if not hero_use.get(p["id"]) and used.get(p["id"], 0) < CAP]
         done = None
         for h in heroes:
             pl = [h] + [x for x in others if x != h][:15]
@@ -59,7 +78,7 @@ async def main(dry):
                 d = {**b, "poster_pool": pl, "poster": {**b["poster"], "template": t, "slots": {"hero": f"picture:{h}"}}}
                 _, got, miss = await posters.assign(d, posters.poster_of(d))
                 ids = photo_ids(got)
-                if miss or got.get("hero", {}).get("picture_id") != h or any(len(ids & s) > 1 for s in sets):
+                if miss or got.get("hero", {}).get("picture_id") != h or any(len(ids & s) > 1 for s in sets) or not await compose_ok(got, hero_use, used):
                     continue
                 done = (d, ids, h)
                 break

@@ -55,5 +55,19 @@ async def repeats():
     print(json.dumps(out)[:900])
 
 
+
+async def heroes():
+    """M5.7i / MOVE2: HERO photos (REQ-1130 cap) on more than 3 approved boards, from the credited renders."""
+    use = collections.defaultdict(list)
+    async for b in db.boards.find({"mb23": True, "mb23_status": "approved"}, {"_id": 0, "code": 1, "mb23_credit_render": 1}):
+        r = await db.poster_renders.find_one({"id": b["mb23_credit_render"]}, {"_id": 0, "used": 1})
+        h = (r or {}).get("used", {}).get("hero", "")
+        if h.startswith("picture:"):
+            use[h[8:]].append(b["code"])
+    over = {p: sorted(c) for p, c in use.items() if len(c) > 3}
+    json.dump({"hero_over_3": over, "heroes": len(use)}, open("/app/memory/product/mbr5/hero_over3_move2.json", "w"), indent=1)
+    print(json.dumps(over))
+
+
 if __name__ == "__main__":
-    asyncio.run(repeats() if sys.argv[1:] == ["repeats"] else main())
+    asyncio.run({"repeats": repeats, "heroes": heroes}.get((sys.argv[1:] or [""])[0], main)())

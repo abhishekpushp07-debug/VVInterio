@@ -14,7 +14,7 @@ import pictures_quality as Q  # noqa: E402
 import posters  # noqa: E402
 import posters_templates as PT  # noqa: E402
 from core import db, now_iso  # noqa: E402
-from mbr3_rescue import CLASSES, lum, photo_ids  # noqa: E402
+from mbr3_rescue import CAP, CLASSES, compose_ok, lum, photo_ids, usage  # noqa: E402
 
 STRICT = {"Study": ["study"], "Kids room": ["kids"], "Pooja": ["pooja"], "Kitchen": ["kitchen_l", "kitchen_parallel", "kitchen_straight", "kitchen_u", "kitchen"]}
 
@@ -34,14 +34,16 @@ async def main(code, exclude):
                                              {"_id": 0, "id": 1, "palette": 1, "mbr3_board": 1})]
     pool = sorted((p for p in pool if Q.palette_distance(p["palette"], hexes) <= posters.PAL_MAX), key=lambda p: Q.palette_distance(p["palette"], hexes))
     pool.sort(key=lambda p: (p.get("mbr3_board") != code, used.get(p["id"], 0) > 0))
-    heroes = [p["id"] for p in pool if lum(p["palette"]) >= 85][:8]
+    hero_use, use = await usage(skip_code=code)  # M5.7i: caps from what approved boards show, whatever pools list
+    pool = [p for p in pool if use.get(p["id"], 0) < CAP]
+    heroes = [p["id"] for p in pool if lum(p["palette"]) >= 85 and hero_use.get(p["id"], 0) < CAP][:8]
     for h in heroes:
         pl = [h] + [p["id"] for p in pool if p["id"] != h][:15]
         for t in [b["poster"]["template"]] + [x for x in PT.TEMPLATE_IDS if x != b["poster"]["template"]]:
             d = {**b, "poster_pool": pl, "poster": {**b["poster"], "template": t, "slots": {"hero": f"picture:{h}"}}}
             _, got, miss = await posters.assign(d, posters.poster_of(d))
             ids = photo_ids(got)
-            if miss or got.get("hero", {}).get("picture_id") != h or any(len(ids & s) > 1 for s in sets):
+            if miss or got.get("hero", {}).get("picture_id") != h or any(len(ids & s) > 1 for s in sets) or not await compose_ok(got, hero_use, use):
                 continue
             p = {**d["poster"], "version": b["poster"].get("version", 1) + 1}
             await db.boards.update_one({"code": code}, {"$set": {"poster_pool": pl, "poster": p, "mb23_status": "draft", "hidden": True,
