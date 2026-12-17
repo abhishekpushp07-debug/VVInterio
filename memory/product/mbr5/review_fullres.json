@@ -183,14 +183,19 @@
    "MB-448",
    "MB-449",
    "MB-459",
-   "MB-483"
+   "MB-483",
+   "MB-474",
+   "MB-123"
   ],
   "unchanged_pass": [
-   "MB-123",
    "MB-200",
    "MB-365",
-   "MB-384",
-   "MB-474"
+   "MB-384"
   ]
+ },
+ "tester_iteration_77": {
+  "MB-474": "reject (no clean recompose)",
+  "MB-123": "recomposed v6 then reject",
+  "MB-432": "hero AC faint brand logo ~25px: accepted as borderline, noted for root"
  }
 }

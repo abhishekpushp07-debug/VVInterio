@@ -46,8 +46,8 @@ async def main(v8, v13):
     res = {"version": p["version"], "swaps": len(p["swaps"]), "swap_boards": len({s["board_id"] for s in p["swaps"]}), "title1_swaps": sum(1 for s in p["swaps"] if s.get("kind") == "title1"),
            "fixes": [f["code"] for f in p["fixes"]], "v8_to_v14": add_only(P.read_pack(v8), p), "v13_to_v14": add_only(P.read_pack(v13), p)}
     pb = {b["code"] for b in p["collections"]["boards"]}
-    res["rejected_m57_in_pack"] = sorted(pb & {"MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483"})
-    res["MB-474_in_pack"] = next((b["name"], b.get("name_was")) for b in p["collections"]["boards"] if b["code"] == "MB-474")
+    res["rejected_m57_in_pack"] = sorted(pb & {"MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483", "MB-474", "MB-123"})
+    res["MB-474_in_pack"] = next(((b["name"], b.get("name_was")) for b in p["collections"]["boards"] if b["code"] == "MB-474"), None)  # M5.7g: rejected, so not in the pack
     names = ["vv_m57_fresh", "vv_m57_upgrade", "vv_m57_owner"]
     try:
         d = cl[names[0]]

@@ -1,8 +1,10 @@
 {
  "approved": {
   "changed": 164,
+  "boards": 164,
   "non_target": [],
   "removed_from_approved": [
+   "MB-123",
    "MB-190",
    "MB-383",
    "MB-407",
@@ -10,28 +12,77 @@
    "MB-448",
    "MB-449",
    "MB-459",
+   "MB-474",
    "MB-483",
    "MB-506",
    "MB-512"
   ]
  },
  "approved_renders": {
-  "changed": 318,
+  "changed": 316,
   "boards": 164,
-  "non_target": []
+  "non_target": [],
+  "removed_from_approved": null
  },
  "non_library": {
-  "changed": 1,
+  "changed": 45,
+  "boards": 45,
   "non_target": [
-   "D46"
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D07",
+   "D08",
+   "D09",
+   "D10",
+   "D11",
+   "D12",
+   "D13",
+   "D14",
+   "D15",
+   "D16",
+   "D17",
+   "D18",
+   "D19",
+   "D20",
+   "D21",
+   "D22",
+   "D23",
+   "D24",
+   "D25",
+   "D26",
+   "D27",
+   "D28",
+   "D29",
+   "D30",
+   "D31",
+   "D32",
+   "D33",
+   "D34",
+   "D35",
+   "D36",
+   "D37",
+   "D38",
+   "D39",
+   "D40",
+   "D41",
+   "D42",
+   "D43",
+   "D44",
+   "D45"
   ],
-  "removed_from_approved": [],
-  "note": "D46 is tscheck-board-19a15324 (hidden), created 20:56 by the M5.5 full e1 run after the 20:39 guard_mbr5_after snapshot: test residue, not an M5.7 change"
+  "removed_from_approved": null,
+  "note": "D01-D45 are tscheck-* test boards. archive_tscheck.py --all moved them to Recently deleted (it only matches name ^tscheck), so this is test residue and not an M5.7 change.",
+  "non_target_tscheck_only": true
  },
  "ai_calls_same": true,
  "targets": {
   "title1": 154,
   "rejected": [
+   "MB-123",
    "MB-190",
    "MB-383",
    "MB-407",
@@ -39,6 +90,7 @@
    "MB-448",
    "MB-449",
    "MB-459",
+   "MB-474",
    "MB-483",
    "MB-506",
    "MB-512"
@@ -51,9 +103,10 @@
    "MB-392",
    "MB-432"
   ],
-  "renamed": [
+  "renamed_then_rejected": [
    "MB-474"
   ]
  },
- "non_target_real": 0
+ "non_target_real": 0,
+ "approved_now": 424
 }

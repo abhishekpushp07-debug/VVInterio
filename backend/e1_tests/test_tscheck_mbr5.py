@@ -8,7 +8,8 @@ from fm2_helpers import DB
 
 REJECTED = {"MB-428", "MB-404"}
 FIXED_OUT = {"MB-512", "MB-190", "MB-506",  # M5.7a: rejected after root's full-resolution check (iteration_61)
-             "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483"}  # M5.7c: own full-res re-review, no clean recompose
+             "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483",  # M5.7c: own full-res re-review, no clean recompose
+             "MB-474", "MB-123"}  # M5.7g: tester full-res check (iteration_77)
 
 
 @pytest.fixture(scope="module")
@@ -42,7 +43,7 @@ def test_switch_off(o):
 
 def test_review_rounds_and_rejects(o):
     r = o.get("/mb23/review", params={"phase": "MBR5"}).json()
-    assert r["rounds"] == [{"round": 1, "approved": 1, "rejected": 1}, {"round": 2, "approved": 4, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}, {"round": 4, "approved": 6, "rejected": 7}]
+    assert r["rounds"] == [{"round": 1, "approved": 0, "rejected": 1}, {"round": 2, "approved": 3, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}, {"round": 4, "approved": 6, "rejected": 7}, {"round": 5, "approved": 0, "rejected": 2}]
     for c in REJECTED | FIXED_OUT:
         b = DB.boards.find_one({"code": c}, {"mb23_status": 1, "hidden": 1, "mb23_review": 1})
         assert b["mb23_status"] == "rejected" and b["hidden"] is True and b["mb23_review"]["reason"], c
@@ -50,7 +51,7 @@ def test_review_rounds_and_rejects(o):
 
 def test_mbr5_boards_in_meeting_and_gallery(o):
     bs = {b["code"] for b in DB.boards.find({"mbr5": "rescued", "mb23_status": "approved"}, {"code": 1})}
-    assert len(bs) == 11  # 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
+    assert len(bs) == 9  # M5.7g: MB-474, MB-123 rejected; 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
     lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
     g = set(o.get("/inspiration/boards", params={"per": 1}).json()["order"])
     assert bs <= lib and bs <= g and not (lib | g) & (REJECTED | FIXED_OUT)
@@ -95,7 +96,8 @@ def test_title1_arch_titles_clear_and_swapped():
 
 def test_mb474_renamed():
     b = DB.boards.find_one({"code": "MB-474"}, {"name": 1, "name_was": 1, "mb23_credit_render": 1, "mb23_status": 1})
-    assert b["name"] == "Goan Coastal Dining" and b["name_was"] == "Goan Coastal Porch" and b["mb23_status"] == "approved" and b["mb23_credit_render"] == "MB-474-v2-washi-t1"
+    assert b["name"] == "Goan Coastal Dining" and b["name_was"] == "Goan Coastal Porch" and b["mb23_credit_render"] == "MB-474-v2-washi-t1"
+    assert b["mb23_status"] == "rejected"  # M5.7g: the tester found a house-museum r1; no clean recompose
 
 
 def test_pack_v14_proofs_and_guard():

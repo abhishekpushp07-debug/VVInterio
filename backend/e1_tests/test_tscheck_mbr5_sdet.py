@@ -5,7 +5,7 @@ import pytest
 from conftest import BASE, client_for
 from fm2_helpers import DB
 
-REJ = {"MB-428", "MB-404", "MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483"}  # + M5.7 full-resolution rejects
+REJ = {"MB-428", "MB-404", "MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483", "MB-474", "MB-123"}  # + M5.7 full-resolution rejects
 
 
 @pytest.fixture(scope="module")
@@ -23,10 +23,10 @@ def test_jrn910_held_spend(o):
 
 def test_jrn912_counts(o):
     g = o.get("/inspiration/boards", params={"per": 1}).json()
-    assert g["total"] == 426 and not set(g["order"]) & REJ
+    assert g["total"] == 424 and not set(g["order"]) & REJ
     p = o.get("/families/1741ed7d2279/posters").json()["posters"]
     lib = {x["code"] for x in p if x.get("collection") == "Board library"}
-    assert len(lib) == 426 and not lib & REJ
+    assert len(lib) == 424 and not lib & REJ
 
 
 def test_jrn911_ai_credit_text():
@@ -44,5 +44,5 @@ def test_jrn913_spend_safety(o):
 
 def test_review_rounds_and_rights(o):
     r = o.get("/mb23/review", params={"phase": "MBR5"}).json()
-    assert r["rounds"] == [{"round": 1, "approved": 1, "rejected": 1}, {"round": 2, "approved": 4, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}, {"round": 4, "approved": 6, "rejected": 7}]  # M5.7 moved 16 boards into rounds 3-4
+    assert r["rounds"] == [{"round": 1, "approved": 0, "rejected": 1}, {"round": 2, "approved": 3, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}, {"round": 4, "approved": 6, "rejected": 7}, {"round": 5, "approved": 0, "rejected": 2}]  # M5.7 moved 16 boards into rounds 3-4
     assert httpx.get(f"{BASE}/mb23/held").status_code == 401

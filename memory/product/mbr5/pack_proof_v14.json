@@ -10,7 +10,7 @@
   "assets": {
    "removed": 0,
    "changed": 0,
-   "added": 234
+   "added": 230
   },
   "layouts": {
    "removed": 0,
@@ -65,12 +65,12 @@
   "boards": {
    "removed": 0,
    "changed": 0,
-   "added": 72
+   "added": 70
   },
   "poster_renders": {
    "removed": 0,
    "changed": 0,
-   "added": 72
+   "added": 70
   },
   "tours": {
    "removed": 0,
@@ -80,9 +80,9 @@
  },
  "v13_to_v14": {
   "assets": {
-   "removed": 71,
+   "removed": 73,
    "changed": 0,
-   "added": 52
+   "added": 50
   },
   "layouts": {
    "removed": 0,
@@ -135,14 +135,14 @@
    "added": 0
   },
   "boards": {
-   "removed": 10,
-   "changed": 47,
+   "removed": 12,
+   "changed": 45,
    "added": 0
   },
   "poster_renders": {
    "removed": 58,
    "changed": 0,
-   "added": 47
+   "added": 45
   },
   "tours": {
    "removed": 0,
@@ -150,16 +150,13 @@
    "added": 0
   },
   "pictures": {
-   "removed": 13,
+   "removed": 15,
    "changed": 0,
    "added": 5
   }
  },
  "rejected_m57_in_pack": [],
- "MB-474_in_pack": [
-  "Goan Coastal Dining",
-  "Goan Coastal Porch"
- ],
+ "MB-474_in_pack": null,
  "fresh_import": "2 tours (insert by id only; 1 guarded fixes; 489 guarded render swaps)",
  "fresh": {
   "on_new": 354,

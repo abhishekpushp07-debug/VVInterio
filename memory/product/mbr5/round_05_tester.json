@@ -1,0 +1,12 @@
+{
+ "round": 5,
+ "phase": "mbr5",
+ "codes": [
+  "MB-474",
+  "MB-123"
+ ],
+ "rejects": {
+  "MB-474": "M5.7 tester full-res check (iteration_77): r1 29e08bf58bfd is a house-museum dining room (exhibit panel, archival framed photo with people); no clean recomposition (pool 22). Rename to Goan Coastal Dining kept (name_was).",
+  "MB-123": "M5.7 tester full-res check (iteration_77): the second-row photo f101262019ba read as a furniture showroom, so I recomposed it (v6). The v6 b3 is a resort suite with an infinity pool (commercial), and the AI hero 19995ad43009 has a small brass seated figurine on the shelf (possible idol), so it was rejected."
+ }
+}
