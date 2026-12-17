@@ -90,12 +90,15 @@ def test_rights(fam):
 PLACED = ["fit_rooms", "boards", "pictures", "assets", "packages", "present_sessions", "share_links", "tv_links", "slot_claims"]
 
 
-def snap():
+def snap(cid=None):
+    """Parallel-safe (MBR3): with a card id, hash only the placement docs that reference that card — other workers re-render boards meanwhile."""
     out = {}
     for n in PLACED:
         h = hashlib.sha256()
         for d in DB[n].find({}).sort("_id", 1):
-            h.update(json_util.dumps(d, sort_keys=True).encode())
+            j = json_util.dumps(d, sort_keys=True)
+            if cid is None or cid in j:
+                h.update(j.encode())
         out[n] = h.hexdigest()
     return out
 
@@ -107,7 +110,7 @@ def test_review_queue_edit_undo():
     cid = f"tscheck-pol1sdet-{uuid.uuid4().hex[:8]}"
     DB.fit_cards.insert_one({"id": cid, "kind": "db", "room": "living", "level": "modern", "style": "modern-1", "camera_angle": "wide", "quality": 0.8,
                              "india_fit": 0.6, "materials": [], "colours": ["Greige"], "needs_review": ["materials", "colours"]})
-    before = snap()
+    before = snap(cid)
     for who in ("consultant@vvinterio.test", "designer@vvinterio.test"):
         assert client_for(who).post(f"/asset1/review/{cid}", json={"field": "materials", "value": ["brass"]}).status_code == 403
     r = o.post(f"/asset1/review/{cid}", json={"field": "materials", "value": ["teak wood"]})
@@ -118,4 +121,4 @@ def test_review_queue_edit_undo():
     u = o.post(f"/asset1/review/{cid}/undo")
     assert u.status_code == 200, u.text
     assert "colours" in DB.fit_cards.find_one({"id": cid})["needs_review"]
-    assert snap() == before
+    assert snap(cid) == before

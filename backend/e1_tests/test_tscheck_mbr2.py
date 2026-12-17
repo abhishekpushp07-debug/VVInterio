@@ -83,7 +83,7 @@ def test_pack_v8_add_only_approved(mdb):
     sys.path.insert(0, "/app/backend")
     import prod_pack
     p = prod_pack.read_pack(prod_pack.PACK)
-    assert p["version"] == 8
+    assert p["version"] >= 8  # v9 (MBR3) is add-only on top of v8
     boards = p["collections"]["boards"]
     assert boards and all(b.get("mb23_status") == "approved" for b in boards)
     toggled = {b["code"] for b in mdb.boards.find({"mb23_review.reason": {"$regex": "^tscheck"}}, {"code": 1})}  # a parallel test may briefly un-approve one
