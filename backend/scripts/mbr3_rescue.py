@@ -30,7 +30,7 @@ async def main(dry):
     block = set()
     for f in BLOCK:
         block |= set(json.load(open(f)))
-    pics = [p async for p in db.pictures.find({"status": {"$in": ["Approved", "Pre-approved"]}, "asset_id": {"$exists": True}, "palette": {"$exists": True},
+    pics = [p async for p in db.pictures.find({"status": {"$in": ["Approved", "Pre-approved"]}, "reuse_blocked": {"$exists": False}, "asset_id": {"$exists": True}, "palette": {"$exists": True},
                                                "reported": {"$ne": True}, "test_only": {"$ne": True}}, {"_id": 0, "id": 1, "room_class": 1, "palette": 1, "mbr3_board": 1})]
     pics = [p for p in pics if p["id"] not in block]
     hero_use, sets = {}, []

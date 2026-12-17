@@ -1,0 +1,4 @@
+{"round": 3, "phase": "mbr5", "codes": ["MB-512", "MB-190", "MB-506"], "rejects": {
+ "MB-512": "M5.7 full-resolution fix (iteration_61): tile r2 has a framed print of a woman's silhouette (figure in framed art); not recomposed — a recomposition needs a full-resolution re-review that this session could not afford",
+ "MB-190": "M5.7 full-resolution fix (iteration_61): framed 'Creation of Adam' hands sketch (figures in framed art) and the title is clipped to 'MINIMAI' by the arch swatch; not recomposed (see MB-512)",
+ "MB-506": "M5.7 full-resolution fix (iteration_61): hero is a cafe/lobby (Paris CAFE clock, figurative art, a face profile) and a tile is a text poster — commercial interior + text; not recomposed (see MB-512)"}}
