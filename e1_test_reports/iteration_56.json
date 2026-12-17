@@ -1,0 +1,21 @@
+{
+  "phase": "fol2",
+  "passed": 10,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-860 Add note", "name": "fol2-add-note-consultant", "lane": "browser", "status": "passed", "evidence": "Q-2026-0865 silent card: last shows 'Called – no answer · Rohan Mehta · <time>', History (1), history list shows the note"},
+    {"criterion": "JRN-860 Add note", "name": "test_tscheck_fol2.py::test_chip_note_card_history_timeline", "lane": "backend", "status": "passed", "evidence": "POST /api/quotations/{n}/follow-up-notes 200; GET /api/families/{fid} timeline has exactly one 'Follow-up: Called – no answer'"},
+    {"criterion": "JRN-861 Desk sync", "name": "fol2-owner-sees-note", "lane": "browser", "status": "passed", "evidence": "Owner sees the same last note + history on Q-2026-0865"},
+    {"criterion": "JRN-861 Desk sync", "name": "test_tscheck_fol2.py::test_chip_note_card_history_timeline (owner loop)", "lane": "backend", "status": "passed", "evidence": "owner follow-ups groups: last_note and notes_count match consultant's"},
+    {"criterion": "JRN-862 Call back later", "name": "fol2-callback-waiting", "lane": "browser", "status": "passed", "evidence": "Q-2026-0866 removed from silent group; shown in collapsed Waiting for call-back with 'Call back on <date>'"},
+    {"criterion": "JRN-862/863 Call-back groups", "name": "test_tscheck_fol2.py::test_callback_waiting_then_today + ist_date_edges", "lane": "backend", "status": "passed", "evidence": "waiting then callback_today after DB shift; IST edges pass"},
+    {"criterion": "JRN-863 Call back today", "name": "fol2-callback-today-top", "lane": "browser", "status": "passed", "evidence": "Fixture Q-2026-0867 (callback_on shifted to today) shows 'Call back today' in callback_today group above other groups"},
+    {"criterion": "JRN-864 Refusals", "name": "test_tscheck_fol2.py::test_note_rules + test_long_text_and_far_date_plain_400", "lane": "backend", "status": "passed", "evidence": "blank/300-char/past date -> 400 plain message; no followup_notes row, no Timeline line; unknown chip 422"},
+    {"criterion": "JRN-865 Rights", "name": "test_tscheck_fol2.py::test_note_roles[estimator,designer,frontdesk,signed-out]", "lane": "backend", "status": "passed", "evidence": "POST/GET follow-up-notes 403 x3 roles, 401 signed out; nothing saved"},
+    {"criterion": "JRN-865 Rights (Designer timeline)", "name": "test_tscheck_fol2.py::test_chip_note_card_history_timeline (designer/frontdesk timeline)", "lane": "backend", "status": "passed", "evidence": "GET /api/families/{fid} as designer: no 'Follow-up' lines"}
+  ],
+  "notes": "Backend suite test_tscheck_fol2.py 10 passed. UI fixtures from fol2_ui_fixtures_iter75.py; archive_residue.py run at end (4 families/quotations/followup_notes archived). Console 401s are pre-login session probes, benign."
+}

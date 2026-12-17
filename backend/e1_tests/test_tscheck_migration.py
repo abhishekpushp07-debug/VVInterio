@@ -1,7 +1,7 @@
 import os
 import shutil
 
-SRC = "/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html"
+SRC = next((p for p in (f"/app/.vv_local/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html", f"/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html") if __import__("os").path.exists(p)), f"/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html")  # Q2
 
 
 def test_dry_run_totals(owner):

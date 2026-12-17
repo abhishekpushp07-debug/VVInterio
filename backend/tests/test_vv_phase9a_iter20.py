@@ -21,7 +21,7 @@ def tok():
 # Usage report: 24 rows, zero blanks, every section of the source JSON covered
 def test_usage_24_rows_all_sections(tok):
     u = call("GET", "/research/usage", token=tok["owner"])[1]
-    src = json.load(open("/opt/vv_source/VV_Interior_V3_Build_Data.json"))
+    src = json.load(open(next((p for p in (f"/app/.vv_local/vv_source/VV_Interior_V3_Build_Data.json", f"/opt/vv_source/VV_Interior_V3_Build_Data.json") if __import__("os").path.exists(p)), f"/opt/vv_source/VV_Interior_V3_Build_Data.json")))
     assert u["total"] == 24 == len(src)
     assert {r["section"] for r in u["sections"]} == set(src)
     assert all(r["where"] and r["status"] in ("Used", "Parked") for r in u["sections"])

@@ -13,7 +13,7 @@ import pricing  # noqa: E402
 from core import AppError  # noqa: E402
 from importers.ceiling import parse  # noqa: E402
 
-SRC = parse(os.path.join(os.environ["VV_SOURCE_DIR"], "VV-Interio_False-Ceiling-Catalogue.html"))
+SRC = parse(next((p for p in (f"/app/.vv_local/vv_source/VV-Interio_False-Ceiling-Catalogue.html", f"/opt/vv_source/VV-Interio_False-Ceiling-Catalogue.html") if __import__("os").path.exists(p)), f"/opt/vv_source/VV-Interio_False-Ceiling-Catalogue.html"))
 TL = pricing.STARTER["ceiling"]["tier_level"]
 RB = pricing.starter_with_ceiling([{"key": f"falseceiling:{x['key']}", "code": x["key"], "title": x["title"], "family": x.get("family"), "tier": x["tier"],
                                     "level": TL[x["tier"]], "low": int(x["lo"]) * 100, "high": int(x["hi"]) * 100} for x in SRC["items"]])

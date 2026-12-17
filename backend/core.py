@@ -32,12 +32,15 @@ def _code(status):
 
 
 IN_REPO_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "source_data")
-SOURCE_DIR = os.environ.get("VV_SOURCE_DIR") or IN_REPO_SOURCE
+# Q2: /opt is wiped on every container restart, so the Owner's source files live in a git-ignored folder under /app; /opt (VV_SOURCE_DIR) is the fallback
+LOCAL_SOURCE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".vv_local", "vv_source")
+SOURCE_DIRS = tuple(dict.fromkeys(d for d in (LOCAL_SOURCE, os.environ.get("VV_SOURCE_DIR"), IN_REPO_SOURCE) if d))
+SOURCE_DIR = next((d for d in SOURCE_DIRS if os.path.isdir(d)), IN_REPO_SOURCE)
 
 
 def source_path(name):
-    """First existing copy of a source file: VV_SOURCE_DIR, then the in-repo backend/source_data. None when absent (callers skip)."""
-    for d in dict.fromkeys((SOURCE_DIR, IN_REPO_SOURCE)):
+    """First existing copy of a source file: /app/.vv_local/vv_source, then VV_SOURCE_DIR (/opt/vv_source), then backend/source_data. None when absent (callers skip)."""
+    for d in SOURCE_DIRS:
         p = os.path.join(d, name)
         if os.path.exists(p):
             return p

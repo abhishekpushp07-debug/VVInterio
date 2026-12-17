@@ -160,7 +160,7 @@ def test_wholeflat_dry_run_writes_nothing(owner):
 
 
 def test_wholeflat_tampered_source_rejected(owner):
-    src = "/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html"
+    src = next((p for p in (f"/app/.vv_local/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html", f"/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html") if __import__("os").path.exists(p)), f"/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html")
     tmp = f"/tmp/test_x_{uuid.uuid4().hex[:6]}.html"
     shutil.copyfile(src, tmp)
     try:
