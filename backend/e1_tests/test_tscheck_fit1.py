@@ -33,7 +33,7 @@ def test_fit_default_and_small_bedroom(owner):
 
 
 def test_guest_family_no_sizes(owner, suffix):
-    r = owner.post("/families", json={"name": f"tscheck-fit1-{suffix}", "mobile": "9" + suffix[:0] + "876500" + str(int(suffix, 16) % 1000).zfill(3)})
+    r = owner.post("/families", json={"name": f"tscheck-fit1-{suffix}", "mobile": "9" + str(__import__("random").randrange(10**9)).zfill(9)})  # wide range: archived tscheck families keep their numbers
     assert r.status_code in (200, 201), r.text
     fid = r.json().get("id") or r.json()["family"]["id"]
     f = owner.get(f"/families/{fid}/fit")
