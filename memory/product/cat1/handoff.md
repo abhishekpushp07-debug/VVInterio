@@ -1,6 +1,6 @@
 # CAT1 handoff (builder session 2 → next session)
 
-Status: the CAT1 pockets are written in plan_master.md (P22 CAT1, rows C1.1–C1.8). **None is built yet**, except where a row says otherwise. Read requirement.md and journeys.md first.
+Status: C1.1–C1.7 are builder-done (see plan_master P22). C1.8 (full e1 + independent e2e) is in progress. Code: `backend/cat1.py`, `scripts/cat1_migrate.py`, `frontend/src/pages/cat1/TagsStudio.jsx`, and the tests in `e1_tests/test_tscheck_cat1.py`.
 
 ## Design (decided, root rules applied)
 - **New collections only:**
@@ -35,3 +35,11 @@ Status: the CAT1 pockets are written in plan_master.md (P22 CAT1, rows C1.1–C1
 - Migration must write only `tag_usage`. Prove it with the guard: `scripts/mbr2_guard.py snap` before and after, plus a fit / placement hash. The gate is 0 changes.
 - INSP1 gallery filters (`insp1.py`) and Move to… (`cardmove.py`) currently build their room and style lists in code. C1.6 switches them to the live order and names without changing their response strings.
 - Mobile stays untouched. openapi is current through the new router.
+
+## Built (session 2)
+- `tag_usage` uses the unique key `(kind, ref_id, field, value, tag_id_seed)`. The `tag_id` field is mutable: delete-with-move and merge re-point it, and undo restores it from the refs kept in the history entry.
+- A rename adds the old name as an alias, so existing string values still resolve to the same tag.
+- The migration is also a boot step, which only writes `tag_usage` and `tag_unmapped`. 21 `fit_cards.style` slugs are unmapped, waiting for the Owner.
+- **Not done / next:**
+  - The Hindi name shows in the Studio only.
+  - Production pack: tags are seeded on boot with deterministic ids, so no pack change is needed. A re-seed never overwrites the Owner's edits (insert-only).
