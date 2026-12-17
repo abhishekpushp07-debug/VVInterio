@@ -14,7 +14,7 @@ import pictures_quality as Q  # noqa: E402
 import posters  # noqa: E402
 import posters_templates as PT  # noqa: E402
 from core import db, now_iso  # noqa: E402
-from mbr3_rescue import lum, photo_ids  # noqa: E402
+from mbr3_rescue import CLASSES, lum, photo_ids  # noqa: E402
 
 STRICT = {"Study": ["study"], "Kids room": ["kids"], "Pooja": ["pooja"], "Kitchen": ["kitchen_l", "kitchen_parallel", "kitchen_straight", "kitchen_u", "kitchen"]}
 
@@ -28,7 +28,7 @@ async def main(code, exclude):
         for p in s:
             used[p] = used.get(p, 0) + 1
     hexes = [r["hex"] for r in b.get("roles") or [] if isinstance(r, dict) and r.get("hex")]
-    pool = [p async for p in db.pictures.find({"status": "Approved", "room_class": {"$in": STRICT[b["hero_room"]]}, "id": {"$nin": exclude}, "palette": {"$exists": True}},
+    pool = [p async for p in db.pictures.find({"status": "Approved", "room_class": {"$in": STRICT.get(b["hero_room"]) or CLASSES[b["hero_room"]]}, "id": {"$nin": exclude}, "palette": {"$exists": True}},
                                              {"_id": 0, "id": 1, "palette": 1, "mbr3_board": 1})]
     pool = sorted((p for p in pool if Q.palette_distance(p["palette"], hexes) <= posters.PAL_MAX), key=lambda p: Q.palette_distance(p["palette"], hexes))
     pool.sort(key=lambda p: (p.get("mbr3_board") != code, used.get(p["id"], 0) > 0))
