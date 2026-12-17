@@ -25,7 +25,7 @@ export function WoaNav() {
     <nav className="glass-chrome flex max-w-full flex-wrap items-center gap-1 rounded-[26px] p-1.5" aria-label="World of Aesthetics" data-testid="woa-menu">
       <NavLink end to="/woa" className={link} data-testid="woa-menu-rooms">Shop by room</NavLink>
       <NavLink to="/woa/categories" className={link} data-testid="woa-menu-categories">Shop by category</NavLink>
-      <NavLink to="/boards" className={link} data-testid="woa-menu-moodboards">Mood boards & colours</NavLink>
+      <NavLink to="/boards" className={link} data-testid="woa-menu-moodboards">Inspiration boards</NavLink>
       <NavLink to="/films" className={link} data-testid="woa-menu-films">Inspiration & films</NavLink>
       <span className="mx-1 hidden h-5 w-px bg-ink/10 sm:block" />
       <NavLink to="/woa/favourites" className={link} data-testid="woa-menu-favourites">Favourites</NavLink>

@@ -28,7 +28,7 @@ export const GROUPS = [
     { to: "/indesign", label: "InDesign styles", icon: Sparkles, id: "indesign" },
     { to: "/woa", label: "World of Aesthetics", icon: Gem, id: "woa" },
     { to: "/library", label: "Interior library", icon: LayoutGrid, id: "library" },
-    { to: "/boards", label: "Mood boards", icon: Palette, id: "boards" },
+    { to: "/boards", label: "Inspiration boards", icon: Palette, id: "boards" },
     { to: "/studio/moodboards", label: "Mood board setup", icon: Palette, id: "moodboards-admin", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/editorial", label: "Editorial boards", icon: Images, id: "editorial-admin", roles: ["Owner", "Designer"] },
     { to: "/studio/assets", label: "Assets", icon: Images, id: "assets", roles: ["Owner", "Designer"] },

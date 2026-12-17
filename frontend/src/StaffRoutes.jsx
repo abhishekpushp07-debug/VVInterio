@@ -17,7 +17,7 @@ import Home from "./pages/Home";
 import Library from "./pages/Library";
 import ItemDetail from "./pages/ItemDetail";
 import Starter from "./pages/Starter";
-import Boards from "./pages/Boards";
+import InspirationBoards from "./pages/insp1/InspirationBoards";
 import Guides from "./pages/Guides";
 import People from "./pages/People";
 import ChangePassword from "./pages/ChangePassword";
@@ -108,7 +108,7 @@ export default function StaffRoutes() {
         <Route path="library" element={<Library />} />
         <Route path="library/item/:key" element={<ItemDetail />} />
         <Route path="starter" element={<Starter />} />
-        <Route path="boards" element={<Boards />} />
+        <Route path="boards" element={<InspirationBoards />} />
         <Route path="guides" element={<Guides />} />
         <Route path="people" element={<People />} />
         <Route path="account/password" element={<ChangePassword />} />
