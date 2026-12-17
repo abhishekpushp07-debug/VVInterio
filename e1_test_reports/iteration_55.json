@@ -1,0 +1,15 @@
+{
+  "phase": "fol1",
+  "passed": 4,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "notes": "Fixture numbers came from fol1_ui_fixtures_iter74.py (open Q-2026-0659, exp Q-2026-0660, sil Q-2026-0661). archive_residue.py was run at the end. The first two runs of the estimator browser check failed because of the check itself, not the app: page.request on :3000 got the SPA index.html, and :8001 is a different origin so the cookie was not sent. The 403 is proven by pytest and by curl instead.",
+  "checks": [
+    {"criterion": "JRN-850/851/852/853, used-as-deal exclusion, JRN-854 (API)", "name": "e1_tests/test_tscheck_fol1.py", "lane": "backend", "status": "passed", "evidence": "12 passed in 8.02s: opened today with IST 23:50-yesterday boundary, expiring not opened, silent 7 days, roles 403/401, resend creates link, one card per number, used-as-deal excluded"},
+    {"criterion": "JRN-850/851/852 consultant fu-panel and Resend", "name": "fol1-consultant-followups", "lane": "browser", "status": "passed", "evidence": "fu-opened_today-Q-2026-0659 visible with 'Opened' and a tel: Call link; fu-silent-Q-2026-0661 visible; fu-expiring-Q-2026-0660 Resend -> POST /links 2xx; after reload the card is gone from Expiring"},
+    {"criterion": "JRN-854 rights UI (Estimator)", "name": "fol1-estimator-no-panel", "lane": "browser", "status": "passed", "evidence": "Estimator on /studio/quotations: fu-panel count 0"},
+    {"criterion": "JRN-854 rights API cross-check", "name": "curl follow-ups by role", "lane": "backend", "status": "passed", "evidence": "GET /api/quotations/follow-ups: estimator 403, designer 403, frontdesk 403, signed-out 401"}
+  ]
+}
