@@ -52,7 +52,7 @@ def test_c12_c14_owner_writes_delete_merge_history_undo():
     assert [t["id"] for g in found for t in g["tags"]] == [b["id"]]  # the old name finds the kept tag
     fit = next(t for t in o.get("/tags?group=rooms").json()["groups"][0]["tags"] if t["fit_room"])
     x = o.post(f"/tags/{fit['id']}/delete", json={"untag": True})
-    assert x.status_code == 409 and "fit engine" in x.json()["error"]["message"]
+    assert x.status_code == 409 and x.json()["error"]["message"] == "This room is used for fitting designs. Rename it instead."
     cats = [t["id"] for t in o.get("/tags?group=categories").json()["groups"][0]["tags"]]
     o.post("/tags/reorder", json={"group": "categories", "ids": [b["id"]] + [i for i in cats if i != b["id"]]})
     assert o.get("/tags?group=categories").json()["groups"][0]["tags"][0]["id"] == b["id"]

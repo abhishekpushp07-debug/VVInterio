@@ -44,14 +44,14 @@ function TagRow({ t, i, list, rooms, owner, reload }) {
       {ed ? <><input className={inp} value={ed.name} onChange={(e) => setEd({ ...ed, name: e.target.value })} data-testid={`tag-name-input-${t.id}`} />
         <input className={inp} placeholder="Hindi name" value={ed.name_hi || ""} onChange={(e) => setEd({ ...ed, name_hi: e.target.value })} data-testid={`tag-hindi-input-${t.id}`} /></>
         : <span className="font-medium" data-testid={`tag-name-${t.id}`}>{t.name}{t.name_hi && <span className="ml-2 text-ink/55">{t.name_hi}</span>}</span>}
-      {t.fit_room && <span className="rounded-full bg-sky/20 px-2 text-xs" data-testid={`tag-fit-${t.id}`}>fit engine room</span>}
+      {t.fit_room && <span className="rounded-full bg-sky/20 px-2 text-xs" data-testid={`tag-fit-${t.id}`}>used for fitting designs</span>}
       {t.aliases?.length > 0 && <span className="text-xs text-ink/45">also: {t.aliases.join(", ")}</span>}
       {owner && <span className="ml-auto flex gap-1">
         {ed ? <><PrimaryButton onClick={save} data-testid={`tag-save-${t.id}`}>Save</PrimaryButton><QuietButton onClick={() => setEd(null)}>Cancel</QuietButton></>
           : <QuietButton onClick={() => setEd({ name: t.name, name_hi: t.name_hi, ...(t.rooms ? { rooms: t.rooms } : {}) })} data-testid={`tag-edit-${t.id}`}>Rename</QuietButton>}
         <select className={inp} value="" onChange={(e) => merge(e.target.value)} data-testid={`tag-merge-${t.id}`}><option value="">Merge into…</option>
           {list.filter((p) => p.id !== t.id).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-        <QuietButton onClick={() => (t.fit_room ? toast.error("This room is used by the fit engine. You can rename it, but not delete it.") : setPanel(panel ? "" : "del"))} data-testid={`tag-delete-${t.id}`}>Delete</QuietButton></span>}
+        <QuietButton onClick={() => (t.fit_room ? toast.error("This room is used for fitting designs. Rename it instead.") : setPanel(panel ? "" : "del"))} data-testid={`tag-delete-${t.id}`}>Delete</QuietButton></span>}
     </div>
     {t.rooms && (ed?.rooms ? <RoomPicks rooms={rooms} value={ed.rooms} onChange={(v) => setEd({ ...ed, rooms: v })} id={t.id} />
       : <div className="mt-1 text-xs text-ink/55" data-testid={`tag-room-list-${t.id}`}>{t.rooms.map(roomName).join(" · ")}</div>)}

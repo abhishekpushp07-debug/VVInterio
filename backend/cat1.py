@@ -110,7 +110,7 @@ async def get_tag(tid):
 
 OWNER = owner_only("Only the Owner can change categories and tags")
 UNDO_DAYS = 30
-FIT_ROOM_MSG = "This room is used by the fit engine. You can rename it, but not delete it."
+FIT_ROOM_MSG = "This room is used for fitting designs. Rename it instead."
 
 
 class TagIn(BaseModel):

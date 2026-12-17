@@ -134,7 +134,7 @@ def test_delete_untag_and_undo(o):
     assert o.get(f"{BASE_URL}/tags/{a['id']}/usage").json()["count"] == 2
     fit = next(t for t in rooms_of(o) if t["fit_room"])
     x = o.post(f"{BASE_URL}/tags/{fit['id']}/delete", json={"untag": True})
-    assert x.status_code == 409 and x.json()["error"]["message"] == "This room is used by the fit engine. You can rename it, but not delete it."
+    assert x.status_code == 409 and x.json()["error"]["message"] == "This room is used for fitting designs. Rename it instead."
     assert o.post(f"{BASE_URL}/tags/{fit['id']}/merge", json={"into": rooms_of(o)[-1]["id"]}).status_code == 409
 
 
