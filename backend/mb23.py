@@ -85,7 +85,7 @@ async def failed_renders():
     return out
 
 
-@router.get("/held", summary="MBR2: every held library board with what it still needs (count + kind), and a per-style summary of open needs")
+@router.get("/held", summary="MBR2: every held library board with what it still needs (count + kind), and a per-style summary of open needs; MBR3: AI-photo spend (₹ of ₹1,500) and image count")
 async def held(user=Depends(studio)):
     rows = [x async for x in db.mbr2_held.find({}, {"_id": 0}).sort("code", 1)]
     live = {b["code"]: b.get("mb23_status") async for b in db.boards.find({"code": {"$in": [r["code"] for r in rows]}}, {"_id": 0, "code": 1, "mb23_status": 1, "mb23_hold": 1}) if b.get("mb23_hold")}
@@ -96,7 +96,8 @@ async def held(user=Depends(studio)):
         s["boards"] += 1
         for n in r["needs"]:
             s[n["kind"]] += n["count"]
-    return {"held": len(rows), "rows": rows, "failed": await failed_renders(), "styles": sorted(by.values(), key=lambda s: (-s["boards"], s["style"])),
+    import mbr3_ai
+    return {"held": len(rows), "rows": rows, "failed": await failed_renders(), "mbr3": await mbr3_ai.spend(), "styles": sorted(by.values(), key=lambda s: (-s["boards"], s["style"])),
             "computed_at": max((r["computed_at"] for r in rows), default=None)}
 
 

@@ -1,0 +1,58 @@
+[
+ {
+  "board": "MB-017",
+  "room": "Pooja",
+  "id": "0409cf9c11e3",
+  "pal_d": 0.078,
+  "inr": 6.16
+ },
+ {
+  "board": "MB-027",
+  "room": "Pooja",
+  "id": "df8f38348172",
+  "pal_d": 0.08,
+  "inr": 6.16
+ },
+ {
+  "board": "MB-336",
+  "room": "Kitchen",
+  "id": "287b563ed8f8",
+  "pal_d": 0.08,
+  "inr": 6.16
+ },
+ {
+  "board": "MB-381",
+  "room": "Kitchen",
+  "id": "f3f0740aa33c",
+  "pal_d": 0.165,
+  "inr": 6.16
+ },
+ {
+  "board": "MB-014",
+  "room": "Kids room",
+  "id": "8b635313bdc4",
+  "pal_d": 0.07,
+  "inr": 6.16
+ },
+ {
+  "board": "MB-024",
+  "room": "Kids room",
+  "id": "c376b41b857c",
+  "pal_d": 0.048,
+  "inr": 6.16
+ },
+ {
+  "board": "MB-063",
+  "room": "Study",
+  "id": "164070f0cec7",
+  "pal_d": 0.082,
+  "inr": 6.16
+ },
+ {
+  "board": "MB-081",
+  "room": "Study",
+  "id": "f6473d648214",
+  "pal_d": 0.06,
+  "inr": 6.16
+ }
+]
