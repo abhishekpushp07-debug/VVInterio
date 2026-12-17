@@ -9,14 +9,21 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.emergent.decorsuite.xqtczm"
+      "bundleIdentifier": "com.emergent.decorsuite.xqtczm",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take site photos for room measurements",
+        "NSPhotoLibraryUsageDescription": "Attach site photos to room measurements"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000000"
       },
-      "package": "com.emergent.decorsuite.xqtczm"
+      "package": "com.emergent.decorsuite.xqtczm",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -38,7 +45,15 @@
       "expo-image",
       "expo-secure-store",
       "expo-web-browser",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take site photos for room measurements",
+          "photosPermission": "Attach site photos to room measurements"
+        }
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true

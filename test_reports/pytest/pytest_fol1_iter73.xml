@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="20" time="17.396" timestamp="2026-12-17T01:47:34.820280+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_fol1_followups_iter73" name="test_shape_and_route_order" time="2.121" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[owner@vvinterio.test-200]" time="0.559" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[consultant@vvinterio.test-200]" time="0.637" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[sales.manager@vvinterio.test-200]" time="0.550" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[estimator@vvinterio.test-403]" time="0.593" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[designer@vvinterio.test-403]" time="0.616" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[frontdesk@vvinterio.test-403]" time="0.543" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[publisher@vvinterio.test-403]" time="0.505" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[finance.maker@vvinterio.test-403]" time="0.563" /><testcase classname="tests.test_fol1_followups_iter73" name="test_signed_out_401" time="0.136" /><testcase classname="tests.test_fol1_followups_iter73" name="test_opened_today_via_public_open" time="1.130" /><testcase classname="tests.test_fol1_followups_iter73" name="test_ist_boundary" time="1.062" /><testcase classname="tests.test_fol1_followups_iter73" name="test_opened_today_two_links_same_number" time="1.143"><failure message="AssertionError: duplicate cards: 2&#10;assert 2 == 1">cons = &lt;httpx.Client object at 0xff804cf2b050&gt;
+
+    def test_opened_today_two_links_same_number(cons):
+        """Two links of one quotation both opened today: how many cards? (UI keys by number, testid fu-opened_today-{number})"""
+        _, q = sent(cons, "fol1-dup")
+        for _ in range(2):
+            a = ok(cons.post(f"/quotations/{q['id']}/links"))
+            assert httpx.get(f"{BASE}/public/q/{a['token']}", timeout=30).status_code == 200
+        n = len(items(cons, "opened_today", q["number"]))
+        print(f"opened_today cards for one number with 2 opened links: {n}")
+&gt;       assert n == 1, f"duplicate cards: {n}"
+E       AssertionError: duplicate cards: 2
+E       assert 2 == 1
+
+tests/test_fol1_followups_iter73.py:123: AssertionError</failure></testcase><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_boundaries_and_resend" time="1.430" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_revoked_newest_falls_back" time="1.082" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_two_versions" time="1.050"><failure message="AssertionError: expected only latest v2, got [1, 2]&#10;assert (2 == 1)&#10; +  where 2 = len([{'quotation_id': '561845b1c7e2', 'number': 'Q-2026-0432', 'version': 1, 'family_id': 'fa22dc94f7d2', ...}, {'quotation_id': '7bbaa32b42a7', 'number': 'Q-2026-0432', 'version': 2, 'family_id': 'fa22dc94f7d2', ...}])">cons = &lt;httpx.Client object at 0xff804cf2b050&gt;
+
+    def test_expiring_two_versions(cons):
+        """v1 sent + link, v2 sent + link, both expiring soon: report card count per number."""
+        _, q = sent(cons, "fol1-v2")
+        a = ok(cons.post(f"/quotations/{q['id']}/links"))
+        v2 = ok(cons.patch(f"/quotations/{q['id']}", json={"discount": 1}))
+        assert v2["version"] == 2
+        ok(cons.post(f"/quotations/{v2['id']}/send"))
+        b = ok(cons.post(f"/quotations/{v2['id']}/links"))
+        for lid in (a["id"], b["id"]):
+            DB.quote_links.update_one({"id": lid}, {"$set": {"expires_at": iso(now() + timedelta(hours=10))}})
+        x = items(cons, "expiring", q["number"])
+        print("expiring cards for v1+v2:", [(i["version"], i["link_id"]) for i in x])
+&gt;       assert len(x) == 1 and x[0]["version"] == 2, f"expected only latest v2, got {[(i['version']) for i in x]}"
+E       AssertionError: expected only latest v2, got [1, 2]
+E       assert (2 == 1)
+E        +  where 2 = len([{'quotation_id': '561845b1c7e2', 'number': 'Q-2026-0432', 'version': 1, 'family_id': 'fa22dc94f7d2', ...}, {'quotation_id': '7bbaa32b42a7', 'number': 'Q-2026-0432', 'version': 2, 'family_id': 'fa22dc94f7d2', ...}])
+
+tests/test_fol1_followups_iter73.py:170: AssertionError</failure></testcase><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_rules_and_resend_48h" time="1.235" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_excludes_used_as_deal" time="0.671" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_latest_version_only" time="0.970" /><testcase classname="tests.test_fol1_followups_iter73" name="test_draft_not_listed_and_resend_refused" time="0.644" /></testsuite></testsuites>

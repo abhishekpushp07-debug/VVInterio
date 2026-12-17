@@ -40,49 +40,55 @@ const light = {
   // Surfaces: backgrounds, from the screen down to small fills.
   // Each `on` key is the text and icon color for that background.
   // ---------------------------------------------------------------------------
-  surface: "#FFFFFF", // primary canvas, most of every screen
-  onSurface: "#111827", // text and icons on the canvas
-  surfaceSecondary: "#F9FAFB", // cards, sheets, list rows
-  onSurfaceSecondary: "#374151", // text and icons on cards, sheets, rows
-  surfaceTertiary: "#F3F4F6", // input backgrounds, chips, deepest nesting
-  onSurfaceTertiary: "#4B5563", // text on inputs and chips; also muted text
-  surfaceInverse: "#1F2937", // tooltips, snackbars, anything popping against the theme
-  onSurfaceInverse: "#FFFFFF", // text and icons on the inverse surface
-  muted: "#6B7280", // subdued text on surface: captions, timestamps, placeholders
+  surface: "#FCFBF8", // VV warm white canvas
+  onSurface: "#1F2A37", // VV ink
+  surfaceSecondary: "#FFFFFF", // cards, sheets, list rows
+  onSurfaceSecondary: "#1F2A37",
+  surfaceTertiary: "#F3F1EC", // input backgrounds, chips
+  onSurfaceTertiary: "#5B6676",
+  surfaceInverse: "#1F2A37", // snackbars
+  onSurfaceInverse: "#FFFFFF",
+  muted: "#5B6676", // VV secondary text
 
   // ---------------------------------------------------------------------------
   // Brand: the identity color and the fills built from it.
   // Neutral by default; replace with the design guidelines values.
   // ---------------------------------------------------------------------------
-  brand: "#111827", // base hue, anchor only; Primary, Secondary, Tertiary are weights of it
-  onBrand: "#FFFFFF", // text and icons placed directly on brand
-  brandPrimary: "#111827", // primary CTA, active tab indicator, selected states
-  onBrandPrimary: "#FFFFFF", // text and icons on brandPrimary
-  brandSecondary: "#E5E7EB", // secondary CTA, less prominent accents
-  onBrandSecondary: "#111827", // text and icons on brandSecondary
-  brandTertiary: "#F3F4F6", // chips, tags, badges, subtle brand moments
-  onBrandTertiary: "#111827", // text and icons on brandTertiary
+  brand: "#1F74B3", // VV deep sky
+  onBrand: "#FFFFFF",
+  brandPrimary: "#1F74B3", // primary CTA (white text passes 4.5:1)
+  onBrandPrimary: "#FFFFFF",
+  brandSecondary: "#E6F2F7", // quiet buttons
+  onBrandSecondary: "#1F2A37",
+  brandTertiary: "#FBE6EC", // selected tabs / segments (baby-pink hint)
+  onBrandTertiary: "#1F2A37",
+  selectedEdge: "#E8A9BC",
 
   // ---------------------------------------------------------------------------
   // Status: semantic only, never decorative. Fill for badges, banners and
   // toasts; the `on` key is text on that fill. The plain key is also safe as
   // text on `surface`.
   // ---------------------------------------------------------------------------
-  success: "#15803D",
+  // VV rule: no green anywhere. Success is shown in blue.
+  success: "#1F4E86",
   onSuccess: "#FFFFFF",
-  warning: "#B45309",
+  warning: "#8A5A12",
   onWarning: "#FFFFFF",
-  error: "#B91C1C",
+  error: "#9B2C22",
   onError: "#FFFFFF",
-  info: "#1D4ED8",
+  info: "#1F4E86",
   onInfo: "#FFFFFF",
+  infoSoft: "#E6EEF7", // blue status fill (text: info)
+  warningSoft: "#F7EBD3", // amber status fill (text: warning)
+  errorSoft: "#F6DEDB", // red status fill (text: error)
+  brassText: "#17628D", // mono refs
 
   // ---------------------------------------------------------------------------
   // Lines
   // ---------------------------------------------------------------------------
-  border: "#E5E7EB", // hairline outline, 0.5pt or 1pt max: inputs, cards
-  borderStrong: "#D1D5DB", // focus rings, selected outlines, 1.5pt max
-  divider: "#E5E7EB", // subtle list separators
+  border: "#E7E3DC",
+  borderStrong: "#CFC9BE",
+  divider: "#EEEBE5",
 };
 
 export type ThemeColors = typeof light;
