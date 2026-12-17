@@ -4,6 +4,7 @@ import { api, errMsg, media } from "../../lib/api";
 import { Chip, GlassSearch, QuietButton, Segmented } from "../../components/glass";
 import { HeartBtn } from "../p6/common";
 import { BoardViewer } from "./BoardViewer";
+import { CardActions } from "./CardActions";
 
 const SORTS = [{ value: "room_style", label: "Room · Style" }, { value: "newest", label: "Newest" }, { value: "loved", label: "Most loved" }];
 const PER = 48;
@@ -63,7 +64,7 @@ export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canRepo
       : <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-testid="insp-grid">{rows.map((b, i) => <Card key={b.code} b={b} i={i} fam={fam} onOpen={() => show(b.code)} onHeart={onHeart} />)}</div>}
     {d && !rows.length && <p className="text-sm text-ink/55" data-testid="insp-empty">No boards match — try Show all.</p>}
     {d && rows.length < d.total && <QuietButton onClick={more} data-testid="insp-more">Show more ({d.total - rows.length} left)</QuietButton>}
-    {open && <BoardViewer code={open} order={d.order} fam={fam} tv={tv} canMove={canMove} canReport={canReport} onGo={show} onHeart={onHeart}
-      onClose={() => { setOpen(null); onViewing?.(null); }} onChanged={load} />}
+    {open && <BoardViewer code={open} order={d.order} fam={fam} tv={tv} onGo={show} onHeart={onHeart} onClose={() => { setOpen(null); onViewing?.(null); }}
+      extra={(canMove || canReport) ? (b, setB) => <CardActions kind="board" id={b.code} room={b.room} onMoved={() => { load(); api.get(`/inspiration/boards/${b.code}`).then((r) => setB({ ...b, ...r.data })); }} /> : null} />}
   </div>;
 }

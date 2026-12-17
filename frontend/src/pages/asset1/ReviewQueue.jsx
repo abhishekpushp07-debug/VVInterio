@@ -3,6 +3,7 @@ import { Check, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { api, BASE, errMsg } from "../../lib/api";
 import { Photo, PrimaryButton, QuietButton } from "../../components/glass";
+import { CardActions } from "../insp1/CardActions";
 
 // POL1 P1.3: Owner fills or confirms blank / flagged picture-card fields. Metadata only: placements never change.
 const src = (t) => (t && t.startsWith("/api/") ? `${BASE}${t}` : t);
@@ -38,7 +39,8 @@ function ReviewCard({ x, onSaved }) {
         : <div className="grid aspect-[4/3] place-items-center text-sm text-ink/50">No picture file</div>}</div>
     <div className="space-y-3"><div><p className="font-semibold text-ink">{x.title || "Picture card"}</p><p className="text-xs text-ink/60">{[x.room, x.level, x.source, x.credit].filter(Boolean).join(" · ")}</p>
       {Object.entries(x.reviewed).length > 0 && <p className="text-xs text-emerald-800" data-testid={`review-done-${x.id}`}>{Object.entries(x.reviewed).map(([k, r]) => `${k.replace("_", " ")} ${r.action === "confirm" ? "confirmed" : "filled"} by ${r.by}, ${when(r.at)}`).join(" · ")}</p>}</div>
-      {x.fields.map((f) => <Field key={f.field} cid={x.id} f={f} onSaved={onSaved} />)}</div>
+      {x.fields.map((f) => <Field key={f.field} cid={x.id} f={f} onSaved={onSaved} />)}
+      {x.kind !== "vv" && <CardActions kind="picture" id={x.id} room={x.room} compact />}</div>
   </article>;
 }
 

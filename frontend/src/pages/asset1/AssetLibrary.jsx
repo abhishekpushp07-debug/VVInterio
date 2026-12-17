@@ -4,6 +4,7 @@ import { api, errMsg } from "../../lib/api";
 import { GlassSearch, PageHead, Photo, PrimaryButton, QuietButton, Segmented, Stat, Chip } from "../../components/glass";
 import { useAuth } from "../../lib/auth";
 import { ReviewQueue } from "./ReviewQueue";
+import { CardActions } from "../insp1/CardActions";
 
 const KINDS = { picture: "Picture", film: "Film", walkthrough: "Walkthrough", poster: "Poster", plan: "Plan", pano: "360° view", document: "Document", model: "3D model" };
 
@@ -23,6 +24,7 @@ const Card = ({ x }) => (
       <p className="line-clamp-1 text-xs text-ink/55">{x.source}{x.credit ? ` · ${x.credit}` : ""}</p>
       {x.missing && (x.missing.length ? <p className="line-clamp-2 text-xs font-semibold text-amber-700" data-testid={`asset-needs-review-${x.id}`}>Needs review: {x.missing.join(", ")}</p>
         : <p className="text-xs font-semibold text-emerald-700" data-testid={`asset-complete-${x.id}`}>Card complete</p>)}
+      {x.kind === "picture" && <CardActions kind="picture" id={x.id} room={x.room} compact />}
     </div>
   </article>
 );
