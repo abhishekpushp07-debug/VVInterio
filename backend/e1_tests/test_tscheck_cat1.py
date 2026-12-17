@@ -1,4 +1,6 @@
 # CAT1 acceptance (C1.1+): the live tag list — read-only checks plus tscheck- tags the test creates and archives
+import re
+
 import httpx
 
 from conftest import BASE, client_for
@@ -69,7 +71,7 @@ def test_c15_migration_no_loss_guard_and_live_labels():
     assert r["guard"]["changed"] == [] and r["usage_rows"] > 70000  # no existing document written
     assert r["unmapped"] == [] and r["unmapped_values"] == 0  # root 18 Dec: the 21 fit design ids are ignored, not unmapped
     ig = r["ignored"]
-    assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 21 and all(u["fields"] == ["fit_cards.style"] for u in ig["values"])
+    assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 14 and all(u["fields"] == ["fit_cards.style"] and re.match(r"^(minimal|modern|royal|general)-\d+$", u["value"]) for u in ig["values"])  # C1.16: numbered design ids only
     o = client_for("owner@vvinterio.test")
     assert o.get("/tags/unmapped").json() == []
     assert {u["value"] for u in o.get("/tags/ignored").json()} == {u["value"] for u in ig["values"]} >= {"modern-1", "royal-5"}
@@ -184,3 +186,13 @@ def test_c114_category_filter_and_move_to_category():
         o.post("/tags/assign", json={"kind": "picture", "ref_id": pid, "tag_id": None})
         o.post(f"/tags/{t['id']}/delete", json={"untag": True})
     assert b["code"] not in o.get(f"/inspiration/boards?category={t['id']}&per=120").json()["order"]
+
+
+
+def test_c116_named_fit_styles_are_style_tags():
+    o = client_for("owner@vvinterio.test")
+    st = {t["name"]: t for t in o.get("/tags?group=styles").json()["groups"][0]["tags"]}
+    for sl, name in {"sage-stone": "Sage & Stone", "neutral-minimal": "Neutral Minimalism", "monochrome": "Modern Monochrome", "indian-contemporary": "Contemporary Indian",
+                     "new-deco": "Luxury New Deco", "indo-boho": "Indo Boho", "chettinad": "Chettinad Heritage"}.items():
+        assert sl.replace("-", " ") in st[name]["aliases"], sl
+        assert DB.tag_usage.count_documents({"kind": "fit_card", "field": "style", "value": sl, "tag_id": st[name]["id"]}) > 0, sl

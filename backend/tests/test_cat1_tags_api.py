@@ -185,7 +185,7 @@ def test_migration_and_unmapped(o):
     assert r["guard"]["changed"] == [] and len(r["guard"]["collections"]) == 14 and 73000 < r["usage_rows"] < 75000
     assert o.get(f"{BASE_URL}/tags/unmapped").json() == []  # root 18 Dec: the 21 fit design ids moved to Ignored
     ig = o.get(f"{BASE_URL}/tags/ignored").json()
-    assert len(ig) == 21 and all(u["fields"] == ["fit_cards.style"] and u["reason"] == "Ignored: internal design ids" for u in ig)
+    assert len(ig) == 14 and all(u["fields"] == ["fit_cards.style"] and u["reason"] == "Ignored: internal design ids" for u in ig)
     bed = next(t for t in o.get(f"{BASE_URL}/tags?group=categories").json()["groups"][0]["tags"] if t["name"] == "Bed")
     u = o.get(f"{BASE_URL}/tags/{bed['id']}/usage").json()
     assert u["count"] > 0

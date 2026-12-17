@@ -1,11 +1,11 @@
 {
- "links": 73909,
- "usage_rows": 73782,
- "at": "2026-12-17T23:35:57.303079+00:00",
+ "links": 74405,
+ "usage_rows": 74278,
+ "at": "2026-12-17T23:51:28.120561+00:00",
  "unmapped_values": 0,
  "unmapped_refs": 0,
- "ignored_values": 21,
- "ignored_refs": 2311,
+ "ignored_values": 14,
+ "ignored_refs": 1815,
  "guard": {
   "collections": [
    "pictures",
@@ -184,29 +184,11 @@
    },
    {
     "group": "styles",
-    "value": "sage-stone",
-    "fields": [
-     "fit_cards.style"
-    ],
-    "count": 150,
-    "reason": "Ignored: internal design ids"
-   },
-   {
-    "group": "styles",
     "value": "minimal-4",
     "fields": [
      "fit_cards.style"
     ],
     "count": 137,
-    "reason": "Ignored: internal design ids"
-   },
-   {
-    "group": "styles",
-    "value": "neutral-minimal",
-    "fields": [
-     "fit_cards.style"
-    ],
-    "count": 133,
     "reason": "Ignored: internal design ids"
    },
    {
@@ -229,29 +211,11 @@
    },
    {
     "group": "styles",
-    "value": "monochrome",
-    "fields": [
-     "fit_cards.style"
-    ],
-    "count": 104,
-    "reason": "Ignored: internal design ids"
-   },
-   {
-    "group": "styles",
     "value": "royal-4",
     "fields": [
      "fit_cards.style"
     ],
     "count": 104,
-    "reason": "Ignored: internal design ids"
-   },
-   {
-    "group": "styles",
-    "value": "indian-contemporary",
-    "fields": [
-     "fit_cards.style"
-    ],
-    "count": 62,
     "reason": "Ignored: internal design ids"
    },
    {
@@ -301,46 +265,19 @@
    },
    {
     "group": "styles",
-    "value": "new-deco",
-    "fields": [
-     "fit_cards.style"
-    ],
-    "count": 26,
-    "reason": "Ignored: internal design ids"
-   },
-   {
-    "group": "styles",
-    "value": "indo-boho",
-    "fields": [
-     "fit_cards.style"
-    ],
-    "count": 15,
-    "reason": "Ignored: internal design ids"
-   },
-   {
-    "group": "styles",
     "value": "royal-5",
     "fields": [
      "fit_cards.style"
     ],
     "count": 11,
     "reason": "Ignored: internal design ids"
-   },
-   {
-    "group": "styles",
-    "value": "chettinad",
-    "fields": [
-     "fit_cards.style"
-    ],
-    "count": 6,
-    "reason": "Ignored: internal design ids"
    }
   ]
  },
  "usage_by_kind": {
-  "fit_card": 26225,
-  "board": 1058,
   "eng0_picture": 5043,
-  "picture": 41456
+  "board": 1058,
+  "picture": 41456,
+  "fit_card": 26721
  }
 }

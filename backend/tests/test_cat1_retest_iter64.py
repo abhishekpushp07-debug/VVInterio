@@ -159,6 +159,6 @@ class TestCountsIgnored:
     def test_unmapped_empty_ignored_21(self, o):
         assert o.get(f"{BASE_URL}/tags/unmapped").json() == []
         ig = o.get(f"{BASE_URL}/tags/ignored").json()
-        assert len(ig) == 21 and all(x["reason"] == "Ignored: internal design ids" for x in ig)
+        assert len(ig) == 14 and all(x["reason"] == "Ignored: internal design ids" for x in ig)
         rep = json.load(open("/app/memory/product/cat1/migration_report.json"))
         assert rep["ignored"]["list"] == "Ignored: internal design ids" and rep["guard"]["changed"] == []
