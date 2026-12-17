@@ -1,0 +1,36 @@
+{
+  "summary": "MBR3 (AI-made photos for held boards) read-only verification. No paid call made, mbr3 never switched on, no deploy. Every requested check passed. (1) GET /api/mb23/held returns .mbr3 = {spent_inr 856.24, cap_inr 1500, calls 139, images 139, per_image_inr 6.16} and held = 69. The UI Held tab shows mb23-mbr3-spend 'AI PHOTOS (MBR3) · 139 MADE | ₹856 of ₹1,500', held 69 and failed 6. (2) /api/paid-ai: mbr3, growth, image_generation, pitch_coach, room_visualisation, vv_original and eng0_proof are all false. Designer gets 403 on GET and PATCH, signed-out gets 401, an unknown feature gets 400, and mbr3 is still off after the role tests. (3) There are 392 approved MB23 boards (/mb23/boards, /mb23/coverage and pres2.posters_all meetings = 392). MB-014, MB-017, MB-063, MB-336 and MB-509 are approved with 5/2/3/1/2 credit rows {source 'AI (Gemini)', name 'AI-made picture · VV Interio', licence 'VV-owned (AI-generated)'}. MB-027 and MB-083 are rejected, hidden=True and not in meetings. No approved board uses a rejected AI picture, and no non-MBR3 board cites an AI picture. (4) Visual check, fetched independently over the public URL: 8 board renders (MB-014/017/063/336/509/128/221/405) and the 24 AI photos inside them. No people, text, logos or festival setups. Indian apartment settings with city or palm views. The pooja photos show small idols in a mandir unit, not face close-ups. (5) mbr2_guard snap tester + diff mbr3_after tester gives approved 0, approved_renders 0, non_library 0, ai_calls unchanged [1627, ₹2302.29], approved_now 392. (6) pack_proof.json: boards +38/0/0, poster_renders +38/0/0, upgrade_existing_changed 0, fresh/upgrade dup ids 0, version 9. production_pack.json.gz version 9: 392 boards, 0 dup, 38 MBR3 boards all approved, every MBR3 render asset present. (7) e1_tests/test_tscheck_mbr3.py 4/4 pass (guard → 423 QA1 under pytest). The regression e1 mbr2 + mbr2_sdet + mb23r + mbr3 suites pass 24/24. New tests/test_mbr3_iter76.py (public URL) passes 9/9. Two issues found: the Boards tab thumbnails are broken because of a pre-existing 'medium' variant 404, and the Review tab has no MBR3 phase.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/mb23/review", "issue": "phase is Literal['MB23R','MBR2']. MBR3 boards carry mb23_review.phase='mbr3', so they are left out of both phases: the MBR3 round 1 (38 approved / 2 rejected) can't be seen in the Review tab. The MB23R filter needs phase $exists False, and MBR2 needs == 'MBR2'."},
+      {"endpoint": "production pack v9", "issue": "The 114 approved AI pictures (pictures rows and their image assets) are not in the pack. Only the 38 reviewed renders and 1 cut-out travel. Meetings are fine because they use the render asset. In production, though, the picture_ids in mb23_credits point to no picture row, the live poster preview or any re-render of an MBR3 board would have empty slots, and preview (where the AI pictures are status Approved and show in World of Aesthetics scenes) differs from production. Confirm this is intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BoardLibrary.jsx Boards tab (line 96)", "issue": "PRE-EXISTING since commit 9ab10fd, not added by MBR3. The card uses imgUrl(b.render_asset, 'medium'), but /api/media only allows thumb, card, large, original and print. 'medium' returns 404 'Image size not found', so all 488 board thumbnails in the Boards tab are broken and show only alt text (checked after 32 s: 0 loaded). The fix is to use 'card' (or 'large').", "selector": "img[alt^='MB-']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "MBR3 board content (minor, optional)", "issues": ["MB-063 (Study): the largest picture on the poster is a bedroom with a bed", "MB-405 'Plum Library — books, velvet and lamplight' is a Kitchen board: the title doesn't match the room", "MB-014 Kids room: 2 of its 5 AI photos (r1, r2) look like adult bedroom/study rooms, not kids' rooms"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_mbr3_iter76.py", "/app/backend/e1_tests/test_tscheck_mbr3.py", "/app/test_reports/pytest/pytest_mbr3_iter76.xml"],
+  "action_items": [
+    "Fix BoardLibrary.jsx line 96: imgUrl(b.render_asset, 'medium') → 'card'. This is pre-existing; without it every Boards-tab thumbnail is broken.",
+    "Optional: add an MBR3 phase to GET /api/mb23/review and to the mb23-review-phase Segmented, so the Owner can see the MBR3 round.",
+    "Confirm that leaving the AI pictures out of pack v9 is intended (credits point to picture_ids missing in production; preview vs production divergence)."
+  ],
+  "critical_code_review_comments": [
+    "mbr3_ai.guard order is good: QA1 pytest block, then the Owner switch, then the cap. No API route calls gen().",
+    "spend() counts failed calls in spent_inr (intentional: the provider may bill), while images counts ok only. That is fine and the label uses images.",
+    "The mb23.held import of mbr3_ai inside the function works, but a module-level import would be cleaner."
+  ],
+  "updated_files": ["/app/backend/tests/test_mbr3_iter76.py"],
+  "success_rate": {"backend": "100% (9/9 new + 24/24 e1 regression)", "frontend": "100% for MBR3 scope (Held spend card). The Boards tab thumbnail bug is pre-existing."},
+  "seed_data_creation": "None. All checks were read-only. The PATCH /paid-ai calls were role-negative (403/401) or an unknown key (400), so nothing was written.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "MBR3 state: ai_calls kind mbr3_image = 139 (₹856.24), 139 AI pictures (114 Approved / 25 Rejected with mbr3_review.reason), 40 boards with mbr3='rescued' (38 approved, MB-027/MB-083 rejected), 392 approved MB23 boards, held 69. Run: cd /app/backend && python -m pytest -q -n0 tests/test_mbr3_iter76.py e1_tests/test_tscheck_mbr3.py; python scripts/mbr2_guard.py snap tester && python scripts/mbr2_guard.py diff mbr3_after tester. Never switch mbr3 on and never run scripts/mbr3_gen.py."
+}

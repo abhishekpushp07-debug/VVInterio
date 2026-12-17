@@ -106,9 +106,9 @@ class Review(BaseModel):
     reason: Optional[str] = None
 
 
-@router.get("/review", summary="MB23R review: rounds of 60 with each board's current poster, decision and reason (phase=MBR2 for the held-boards rescue rounds)")
-async def review(round: Optional[int] = None, phase: Literal["MB23R", "MBR2"] = "MB23R", user=Depends(studio)):
-    ph = {"mb23_review.phase": "MBR2"} if phase == "MBR2" else {"mb23_review.phase": {"$exists": False}}
+@router.get("/review", summary="MB23R review: rounds of 60 with each board's current poster, decision and reason (phase=MBR2 / MBR3 for the held-boards rescue rounds)")
+async def review(round: Optional[int] = None, phase: Literal["MB23R", "MBR2", "MBR3"] = "MB23R", user=Depends(studio)):
+    ph = {"mb23_review.phase": {"MBR2": "MBR2", "MBR3": "mbr3"}[phase]} if phase != "MB23R" else {"mb23_review.phase": {"$exists": False}}
     rounds = {}
     async for b in db.boards.find({"mb23": True, "mb23_review": {"$exists": True}, "archived": {"$ne": True}, "code": {"$not": {"$regex": "^tscheck"}}, **ph}, {"_id": 0, "mb23_review": 1}):
         r = rounds.setdefault(b["mb23_review"]["round"], {"round": b["mb23_review"]["round"], "approved": 0, "rejected": 0})

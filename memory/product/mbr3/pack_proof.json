@@ -1,12 +1,17 @@
 {
  "pack_diff_v8_v9": {
-  "boards": {
+  "assets": {
+   "added": 131,
+   "removed": 0,
+   "changed": 0
+  },
+  "poster_renders": {
    "added": 38,
    "removed": 0,
    "changed": 0
   },
-  "assets": {
-   "added": 39,
+  "pictures": {
+   "added": 92,
    "removed": 0,
    "changed": 0
   },
@@ -15,7 +20,7 @@
    "removed": 0,
    "changed": 0
   },
-  "poster_renders": {
+  "boards": {
    "added": 38,
    "removed": 0,
    "changed": 0
@@ -23,7 +28,7 @@
  },
  "fresh_first": [
   "pictures pack v5: added 2388 pictures, 1889 assets, 325 posters (insert by id only)",
-  "production pack v9: +569 assets, +1 layouts, +1 layout_revs, +1 plan_files, +43 eng0_pictures, +2410 fit_cards, +39 fit_cur, +1 fit_flat, +58 fm2b_review, +115 board_cutouts, +59 board_materials, +392 boards, +392 poster_renders, +2 tours (insert by id only)"
+  "production pack v9: +661 assets, +1 layouts, +1 layout_revs, +1 plan_files, +43 eng0_pictures, +2410 fit_cards, +39 fit_cur, +1 fit_flat, +58 fm2b_review, +115 board_cutouts, +59 board_materials, +392 boards, +392 poster_renders, +2 tours (insert by id only)"
  ],
  "fresh_second": [
   "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
@@ -49,7 +54,7 @@
  ],
  "upgrade_v9": [
   "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
-  "production pack v9: +39 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review, +1 board_cutouts, +0 board_materials, +38 boards, +38 poster_renders, +0 tours (insert by id only)"
+  "production pack v9: +131 assets, +0 layouts, +0 layout_revs, +0 plan_files, +0 eng0_pictures, +0 fit_cards, +0 fit_cur, +0 fit_flat, +0 fm2b_review, +1 board_cutouts, +0 board_materials, +38 boards, +38 poster_renders, +0 tours (insert by id only)"
  ],
  "upgrade_v9_again": [
   "pictures pack v5: added 0 pictures, 0 assets, 0 posters (insert by id only)",
