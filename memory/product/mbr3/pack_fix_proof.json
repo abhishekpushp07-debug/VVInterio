@@ -1,0 +1,15 @@
+{
+ "untouched": {
+  "import": "oster_renders, +0 tours (insert by id only; 1 guarded fixes)",
+  "replaced": true,
+  "name": "Scandinavian",
+  "boards_added": 31
+ },
+ "owner_edited": {
+  "import": "oster_renders, +0 tours (insert by id only; 0 guarded fixes)",
+  "replaced": false,
+  "name": "Owner renamed in production",
+  "boards_added": 31
+ },
+ "ok": true
+}

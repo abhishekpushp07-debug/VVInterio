@@ -7,7 +7,7 @@ import os
 from bson import json_util
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_data", "production_pack.json.gz")
-VERSION = 9  # v9: + MBR3 approved boards (AI-made photos for Pooja / Kitchen / Kids room / Study), their reviewed renders, and the cited AI pictures + their assets (add-only); v8: + MBR2 rescued / edge-fixed approved boards and their reviewed renders (add-only); v7: + TOUR1 library entries (Marine hosted walkthrough, Atelier film) with their cover assets, linked to no flat; v6: + MB23R approved library boards with only their reviewed, credited poster render (+ the kits / textures / render images they use); v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
+VERSION = 10  # v10: + one guarded fix — MB-002 (shipped in v8) recomposed in the MBR3 content re-check: replaced only where production still holds the exact v8 copy (never over an Owner edit); v9: + MBR3 approved boards (AI-made photos for Pooja / Kitchen / Kids room / Study), their reviewed renders, and the cited AI pictures + their assets (add-only); v8: + MBR2 rescued / edge-fixed approved boards and their reviewed renders (add-only); v7: + TOUR1 library entries (Marine hosted walkthrough, Atelier film) with their cover assets, linked to no flat; v6: + MB23R approved library boards with only their reviewed, credited poster render (+ the kits / textures / render images they use); v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
 OWNER_CODE = "OWNER-3BHK"
 ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review", "board_cutouts", "board_materials", "boards", "poster_renders", "tours")
 
@@ -15,6 +15,25 @@ ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit
 def read_pack(path=PACK):
     with gzip.open(path, "rt", encoding="utf-8") as f:
         return json_util.loads(f.read())
+
+
+FIX_BOARD_CODES = ["MB-002"]  # v10: shipped boards corrected by staff action in preview (MBR3 content re-check)
+
+
+def doc_hash(x):
+    import hashlib
+    return hashlib.sha256(json_util.dumps({k: v for k, v in x.items() if k != "_id"}, sort_keys=True).encode()).hexdigest()
+
+
+async def apply_fixes(d, fixes):
+    """v10: replace a shipped record only if production still holds exactly the copy an earlier pack shipped; otherwise keep production's."""
+    done = []
+    for f in fixes:
+        cur = await d[f["collection"]].find_one({"id": f["id"]}, {"_id": 0})
+        if cur is not None and doc_hash(cur) == f["was"]:
+            await d[f["collection"]].replace_one({"id": f["id"]}, f["doc"])
+            done.append(f["id"])
+    return done
 
 
 async def import_pack(target=None, path=PACK):
@@ -47,9 +66,10 @@ async def import_pack(target=None, path=PACK):
             except Exception:  # BulkWriteError on an id another replica just inserted
                 pass
         added[name] = len(new)
+    fixed = await apply_fixes(d, p.get("fixes") or [])
     await d.boot_meta.update_one({"id": "production_pack"}, {"$set": {"id": "production_pack", "version": p["version"], "exported_at": p["exported_at"],
-                                                                      "last_import_at": now_iso(), "last_added": added}, "$inc": {"imports": 1}}, upsert=True)
-    return "production pack v%s: " % p["version"] + ", ".join(f"+{n} {k}" for k, n in added.items()) + " (insert by id only)"
+                                                                      "last_import_at": now_iso(), "last_added": added, "last_fixed": fixed}, "$inc": {"imports": 1}}, upsert=True)
+    return "production pack v%s: " % p["version"] + ", ".join(f"+{n} {k}" for k, n in added.items()) + f" (insert by id only; {len(fixed)} guarded fixes)"
 
 
 def export(path=PACK):
@@ -95,6 +115,11 @@ def export(path=PACK):
         for k, rows in b["collections"].items():
             old = {x["id"]: x for x in prev.get(k) or []}
             b["collections"][k] = [old.get(x["id"], x) for x in rows]
+            have = {x["id"] for x in rows}
+            b["collections"][k] += [x for x in prev.get(k) or [] if x["id"] not in have]  # v10: never drop a record an earlier pack shipped
+        live = {x["code"]: x for x in mb}
+        b["fixes"] = [{"collection": "boards", "id": x["id"], "code": x["code"], "was": doc_hash(x), "doc": live[x["code"]]}
+                      for x in prev.get("boards") or [] if x.get("code") in FIX_BOARD_CODES and x["code"] in live and doc_hash(x) != doc_hash(live[x["code"]])]
     with gzip.open(path, "wt", encoding="utf-8") as f:
         f.write(json_util.dumps(b))
     return {k: len(v) for k, v in b["collections"].items()} | {"bytes": os.path.getsize(path)}

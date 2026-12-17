@@ -11,7 +11,7 @@ from pymongo import MongoClient
 from conftest import BASE, client_for
 
 FID = "1741ed7d2279"
-APPROVED = 392  # 354 after MBR2 + 38 MBR3 (P15)
+APPROVED = 385  # 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check
 
 
 def mdb_held():
@@ -41,9 +41,9 @@ def test_held_109_with_need_chips(own):
     assert sum(s["boards"] for s in d["styles"]) == held
 
 
-def test_failed_renders_6_plain(own):
+def test_failed_renders_plain(own):
     f = own.get("/mb23/held").json()["failed"]
-    assert len(f) == 6, [x.get("code") for x in f]
+    assert [x.get("code") for x in f] == ["MB-287"]  # 5 of the 6 re-rendered on scrapbook in the MBR3 content fix
     for x in f:
         assert x["error"] and "{" not in x["error"] and "Traceback" not in x["error"]
 

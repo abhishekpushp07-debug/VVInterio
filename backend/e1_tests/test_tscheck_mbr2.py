@@ -88,7 +88,7 @@ def test_pack_v8_add_only_approved(mdb):
     assert boards and all(b.get("mb23_status") == "approved" for b in boards)
     toggled = {b["code"] for b in mdb.boards.find({"mb23_review.reason": {"$regex": "^tscheck"}}, {"code": 1})}  # a parallel test may briefly un-approve one
     assert {b["code"] for b in boards} - toggled == {b["code"] for b in mdb.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1})} - toggled
-    assert {r["id"] for r in p["collections"]["poster_renders"]} == {b["mb23_credit_render"] for b in boards}
+    assert {r["id"] for r in p["collections"]["poster_renders"]} >= {b["mb23_credit_render"] for b in boards}  # add-only: shipped renders kept
     proof = json.load(open("/app/memory/product/mbr2/pack_proof.json"))
     assert proof["upgrade_existing_changed"] == 0 and proof["upgrade_existing_missing"] == 0 and proof["fresh_dup_ids"] == 0 == proof["upgrade_dup_ids"]
     assert set(proof["pack_diff_v7_v8"]) <= {"boards", "poster_renders", "assets"} and all(v["removed"] == 0 == v["changed"] for v in proof["pack_diff_v7_v8"].values())

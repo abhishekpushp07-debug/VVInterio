@@ -7,7 +7,7 @@ from dotenv import dotenv_values
 
 BASE = dotenv_values("/app/frontend/.env")["REACT_APP_BACKEND_URL"].rstrip("/") + "/api"
 PW = dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]
-SPOT = ["MB-014", "MB-017", "MB-063", "MB-336", "MB-509"]
+SPOT = ["MB-017", "MB-063", "MB-336", "MB-509"]  # MB-014 rejected in the MBR3 content re-check
 AI_ROW = {"source": "AI (Gemini)", "name": "AI-made picture · VV Interio", "licence": "VV-owned (AI-generated)"}
 
 
@@ -55,8 +55,8 @@ def test_library_boards_status(owner):
     assert r.status_code == 200
     rows = {b["code"]: b for b in r.json()["boards"]}
     approved = [b for b in rows.values() if b.get("mb23_status") == "approved"]
-    assert len(approved) == 392, len(approved)
-    for c in ("MB-027", "MB-083"):
+    assert len(approved) == 385, len(approved)
+    for c in ("MB-027", "MB-083", "MB-014", "MB-405", "MB-052", "MB-127", "MB-184", "MB-268", "MB-314"):  # last 7: MBR3 content re-check
         assert rows[c]["mb23_status"] == "rejected", rows[c]
     for c in SPOT:
         assert rows[c]["mb23_status"] == "approved", c
@@ -65,7 +65,7 @@ def test_library_boards_status(owner):
 
 def test_coverage_approved(owner):
     r = owner.get(f"{BASE}/mb23/coverage", timeout=60)
-    assert r.status_code == 200 and r.json()["approved"] == 392
+    assert r.status_code == 200 and r.json()["approved"] == 385
 
 
 def test_designer_forbidden_patch():
