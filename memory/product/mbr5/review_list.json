@@ -1,0 +1,301 @@
+[
+ {
+  "code": "MB-123",
+  "room": null,
+  "name": "Plum Library",
+  "render": "MB-123-v5-arch_grid-t1",
+  "asset": "253c88d0-f9bb-5610-b66a-08b5e2f5dd37",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "19995ad43009",
+   "b1": "efa22be136c4",
+   "b3": "aa1d3a3090fe",
+   "b2": "c4d00057b4f4",
+   "r2": "81e3ad7f96ff",
+   "r3": "f101262019ba"
+  }
+ },
+ {
+  "code": "MB-200",
+  "room": null,
+  "name": "Cinnamon Oak",
+  "render": "MB-200-v4-scrapbook",
+  "asset": "9a1c7ea9-1fc6-572b-b6e4-3f01045ff27b",
+  "template": "scrapbook",
+  "slots": {
+   "hero": "5c9bc6c44fd0",
+   "b1": "da802d693a8e",
+   "r2": "47c34b919069",
+   "r3": "838ece5cbaaf",
+   "fabric": null,
+   "flat": "f48e4ca1d9af",
+   "tile2": null
+  }
+ },
+ {
+  "code": "MB-348",
+  "room": null,
+  "name": "Neutral Minimalism",
+  "render": "MB-348-v2-flatlay",
+  "asset": "7847650e-5bfa-5d83-a8f1-9938f7b70565",
+  "template": "flatlay",
+  "slots": {
+   "hero": "525e497a3a9c",
+   "flat": "f01aceec8ec1",
+   "r1": "5a028d73239c",
+   "r2": "38383e5c81ae",
+   "t1": null,
+   "t2": null,
+   "t3": null,
+   "t4": null
+  }
+ },
+ {
+  "code": "MB-359",
+  "room": null,
+  "name": "Sage & Stone",
+  "render": "MB-359-v2-arch_grid-t1",
+  "asset": "be92cda5-b88d-56f0-ac9b-0099e8f246ec",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "cb2af9258805",
+   "b1": "bf31f48d2933",
+   "b3": "491af74ee403",
+   "b2": "d18945e0a0b0",
+   "r2": "f41741e3eb11",
+   "r3": "90d431630927"
+  }
+ },
+ {
+  "code": "MB-363",
+  "room": null,
+  "name": "Luxury New Deco",
+  "render": "MB-363-v2-arch_grid-t1",
+  "asset": "3edac9b1-9608-589b-a905-3397fd88487f",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "f4b038b1b1d9",
+   "b1": "25f9dce1331b",
+   "b3": "b3e739fe1e28",
+   "b2": "a71970140a67",
+   "r2": "e5fe0e60631b",
+   "r3": "31f9bcbad3a6"
+  }
+ },
+ {
+  "code": "MB-364",
+  "room": null,
+  "name": "Luxury New Deco",
+  "render": "MB-364-v2-scrapbook",
+  "asset": "586b5829-b1d5-540d-b9bc-970467367bc4",
+  "template": "scrapbook",
+  "slots": {
+   "hero": "a9ecbe1951e2",
+   "b1": "b59f70017be0",
+   "r2": "e989fa84d9a5",
+   "r3": "dbc12f7fb44e",
+   "fabric": null,
+   "flat": "71e2d62f0685",
+   "tile2": null
+  }
+ },
+ {
+  "code": "MB-365",
+  "room": null,
+  "name": "Luxury New Deco",
+  "render": "MB-365-v2-arch_grid-t1",
+  "asset": "0ee295c3-881e-5ea0-abbd-179877894209",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "3997b7aa9884",
+   "b1": "vv-f7fe758e-ff9",
+   "b3": "baea7689b084",
+   "b2": "2ede8d13f8fb",
+   "r2": "4585bf66c51c",
+   "r3": "32fb06723108"
+  }
+ },
+ {
+  "code": "MB-383",
+  "room": null,
+  "name": "Maroon & Gold Heritage",
+  "render": "MB-383-v2-flatlay",
+  "asset": "6c4be352-522f-5709-bd58-0e018147eb91",
+  "template": "flatlay",
+  "slots": {
+   "hero": "c6e5aa527589",
+   "flat": "22ab92596b45",
+   "r1": "6def0f13a3de",
+   "r2": "30fe0aef1c6e",
+   "t1": null,
+   "t2": null,
+   "t3": null,
+   "t4": null
+  }
+ },
+ {
+  "code": "MB-384",
+  "room": null,
+  "name": "Maroon & Gold Heritage",
+  "render": "MB-384-v3-scrapbook",
+  "asset": "a2f5196e-fbf5-54ff-916b-39d881912a1e",
+  "template": "scrapbook",
+  "slots": {
+   "hero": "8328bef484ff",
+   "b1": "63d57d2c3e91",
+   "r2": "b5a7143dc4c4",
+   "r3": "91620c5141a9",
+   "fabric": null,
+   "flat": "2c3f86c75368",
+   "tile2": null
+  }
+ },
+ {
+  "code": "MB-392",
+  "room": null,
+  "name": "Champagne Luxe",
+  "render": "MB-392-v2-scrapbook",
+  "asset": "bfed6e70-50e8-593e-a9df-10050d4e36fc",
+  "template": "scrapbook",
+  "slots": {
+   "hero": "54d5b09cf371",
+   "b1": "10bed0275679",
+   "r2": "9e3264c1c7a8",
+   "r3": "dbdd99d0ebb1",
+   "fabric": null,
+   "flat": "0230a2d901a8",
+   "tile2": null
+  }
+ },
+ {
+  "code": "MB-407",
+  "room": null,
+  "name": "Warm Walnut Modern",
+  "render": "MB-407-v2-arch_grid-t1",
+  "asset": "ef9fd1c6-fefc-58d0-ae0a-03bf457d9c90",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "2c5bf2b9e680",
+   "b1": "3c1088555449",
+   "b3": "48f56159365c",
+   "b2": "aea1fb521d23",
+   "r2": "3797e67d40df",
+   "r3": "e5abf5c3c927"
+  }
+ },
+ {
+  "code": "MB-427",
+  "room": null,
+  "name": "Soft Pastel Modern",
+  "render": "MB-427-v2-arch_grid-t1",
+  "asset": "e1b1e977-d8e9-584b-8eb3-804bc8b9088e",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "52037c785a29",
+   "b1": "00cb33bdba0e",
+   "b3": "ea551ef1c376",
+   "b2": "a5d2e2337b71",
+   "r2": "b507d8d5b9a5",
+   "r3": "1afc395a0410"
+  }
+ },
+ {
+  "code": "MB-432",
+  "room": null,
+  "name": "Rattan Boho",
+  "render": "MB-432-v2-flatlay",
+  "asset": "956f7c70-75c0-53cd-be1f-29b1048521fa",
+  "template": "flatlay",
+  "slots": {
+   "hero": "50844d6f2367",
+   "flat": "a2353d68efe3",
+   "r1": "4c3d19230258",
+   "r2": "39fc5d324b7a",
+   "t1": null,
+   "t2": null,
+   "t3": null,
+   "t4": null
+  }
+ },
+ {
+  "code": "MB-448",
+  "room": null,
+  "name": "Cinnamon Oak",
+  "render": "MB-448-v2-scrapbook",
+  "asset": "960af40c-3ef6-5822-a8ae-30e56550489d",
+  "template": "scrapbook",
+  "slots": {
+   "hero": "2ff0c958c124",
+   "b1": "da467ae2ad70",
+   "r2": "8f2dc40fd493",
+   "r3": "e07d3f70c01b",
+   "fabric": null,
+   "flat": "ab8f2027f2c0",
+   "tile2": null
+  }
+ },
+ {
+  "code": "MB-449",
+  "room": null,
+  "name": "Cinnamon Oak",
+  "render": "MB-449-v2-arch_grid-t1",
+  "asset": "d441d3f9-8423-5958-8e68-f29277452c72",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "74e19dcea5af",
+   "b1": "3f2ec0da55a6",
+   "b3": "0b15225566c5",
+   "b2": "b3dcf55932c9",
+   "r2": "76bf455a6ae9",
+   "r3": "96f6869e19c2"
+  }
+ },
+ {
+  "code": "MB-459",
+  "room": null,
+  "name": "Kerala Teak Courtyard",
+  "render": "MB-459-v2-arch_grid-t1",
+  "asset": "85537fd4-0437-5821-92ab-75f171e32257",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "47c34b919069",
+   "b1": "47068f148de5",
+   "b3": "49866f0c1873",
+   "b2": "0c278709a045",
+   "r2": "39dab61f3c92",
+   "r3": "57fc2b5ce0aa"
+  }
+ },
+ {
+  "code": "MB-474",
+  "room": null,
+  "name": "Goan Coastal Dining",
+  "render": "MB-474-v2-washi-t1",
+  "asset": "7c55b86b-f823-5d6a-aa50-7841ac659b42",
+  "template": "washi",
+  "slots": {
+   "hero": "0576cd468eed",
+   "flat": "vv-e035e613-de9",
+   "r1": "29e08bf58bfd",
+   "r3": "5f684a9fc3ac",
+   "r2": "e32fa1ef0cbb",
+   "f1": null
+  }
+ },
+ {
+  "code": "MB-483",
+  "room": null,
+  "name": "Banarasi Silk Luxe",
+  "render": "MB-483-v2-arch_grid-t1",
+  "asset": "c0900e93-d002-58a9-8548-0a8ab5054d8a",
+  "template": "arch_grid",
+  "slots": {
+   "hero": "e6db9c68b470",
+   "b1": "fa3dde32cf4e",
+   "b3": "276e91e127f9",
+   "b2": "0b41b9289f2a",
+   "r2": "ddb22745c7fe",
+   "r3": "vv-ce51704f-9ec"
+  }
+ }
+]
