@@ -35,7 +35,7 @@ function TagRow({ t, i, list, rooms, owner, reload }) {
   const [ed, setEd] = useState(null); const [panel, setPanel] = useState("");
   const move = async (d) => { const ids = list.map((x) => x.id); [ids[i], ids[i + d]] = [ids[i + d], ids[i]]; if (await run(api.post("/tags/reorder", { group: t.group, ids }))) reload(); };
   const save = async () => { if (await run(api.patch(`/tags/${t.id}`, ed), "Saved")) { setEd(null); reload(); } };
-  const merge = async (into) => { if (into && await run(api.post(`/tags/${t.id}/merge`, { into }), "Merged — the old name now finds the kept tag")) reload(); };
+  const merge = async (into) => { if (into && window.confirm(`Merge “${t.name}” into “${list.find((p) => p.id === into)?.name}”? Its pictures move; Undo is in Tag history.`) && await run(api.post(`/tags/${t.id}/merge`, { into }), "Merged — the old name now finds the kept tag")) reload(); };
   const roomName = (id) => rooms.find((r) => r.id === id)?.name || id;
   return <li className="border-b border-ink/10 py-2" data-testid={`tag-row-${t.id}`}>
     <div className="flex flex-wrap items-center gap-2">
@@ -70,13 +70,15 @@ function AddTag({ group, rooms, reload }) {
 }
 
 function History({ owner, reload, tick }) {
-  const [h, setH] = useState([]);
-  useEffect(() => { api.get("/tags/history").then((r) => setH(r.data)); }, [tick]);
+  const [h, setH] = useState([]); const [n, setN] = useState(100);
+  useEffect(() => { api.get(`/tags/history?limit=${n}`).then((r) => setH(r.data)); }, [tick, n]);
   const undo = async (x) => { if (await run(api.post(`/tags/history/${x.id}/undo`), "Undone")) reload(); };
-  const say = (x) => x.action === "rename" ? `${x.before?.name} → ${x.after?.name}` : x.action === "merge" ? `${x.before?.name} merged` : x.action === "delete" ? `${x.before?.name} deleted${x.moved ? ` (${x.moved} moved)` : ""}` : x.action === "add" ? `${x.after?.name} added` : x.action;
+  const say = (x) => x.action === "rename" ? `${x.before?.name} → ${x.after?.name}` : x.action === "merge" ? `${x.before?.name} merged` : x.action === "delete" ? `${x.before?.name} deleted${x.moved ? ` (${x.moved} moved)` : ""}` : x.action === "add" ? `${x.after?.name} added`
+    : x.action === "reorder" ? `${x.group} reordered` : x.action === "undo" ? `undid ${x.after?.action}${x.after?.name ? ` of ${x.after.name}` : x.after?.group ? ` of ${x.after.group}` : ""}` : x.action === "edit" ? `${Object.keys(x.after || {}).join(", ")} changed` : x.action;
   return <ul className="space-y-1 text-sm" data-testid="tag-history">{h.map((x) => <li key={x.id} className="flex items-center gap-2" data-testid={`tag-history-${x.id}`}>
     <span className="w-28 text-xs text-ink/50">{when(x.at)}</span><span className="text-ink/60">{x.by}</span><span className="flex-1">{say(x)}{x.undone_at && " · undone"}</span>
-    {owner && x.can_undo && <QuietButton onClick={() => undo(x)} data-testid={`tag-undo-${x.id}`}>Undo</QuietButton>}</li>)}</ul>;
+    {owner && x.can_undo && <QuietButton onClick={() => undo(x)} data-testid={`tag-undo-${x.id}`}>Undo</QuietButton>}</li>)}
+    {h.length >= n && <li><QuietButton onClick={() => setN(n + 100)} data-testid="tag-history-more">Show older</QuietButton></li>}</ul>;
 }
 
 export default function TagsStudio() {

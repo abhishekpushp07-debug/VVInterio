@@ -106,3 +106,38 @@ def test_c16_live_order_in_gallery_and_move_to():
         hr = next(h for h in o.get("/tags/history").json() if h["action"] == "reorder" and h["can_undo"] and h["group"] == "rooms")
         o.post(f"/tags/history/{hr['id']}/undo")
     assert [t["id"] for t in o.get("/tags?group=rooms").json()["groups"][0]["tags"]] == [t["id"] for t in rooms]
+
+
+def test_c1_fixes_iteration_80():
+    import uuid
+    o = client_for("owner@vvinterio.test")
+    run = uuid.uuid4().hex[:6]
+    rooms = [t["id"] for t in o.get("/tags?group=rooms").json()["groups"][0]["tags"]]
+    x = o.post("/tags", json={"group": "styles", "name": f"tscheck-Dup {run}"}).json()
+    o.post(f"/tags/{x['id']}/delete", json={})
+    y = o.post("/tags", json={"group": "styles", "name": f"tscheck-Dup {run}"}).json()
+    h = next(h for h in o.get(f"/tags/history?tag_id={x['id']}").json() if h["action"] == "delete")
+    assert o.post(f"/tags/history/{h['id']}/undo").status_code == 409  # the name is taken again → no two live tags of one name
+    loft = o.post("/tags", json={"group": "rooms", "name": f"tscheck-Loft {run}"}).json()
+    cat = o.post("/tags", json={"group": "categories", "name": f"tscheck-Loft bed {run}", "rooms": [loft["id"], rooms[0]]}).json()
+    r = o.post(f"/tags/{loft['id']}/delete", json={})
+    assert r.status_code == 409 and "categories use this room" in r.json()["error"]["message"]
+    m = o.post(f"/tags/{loft['id']}/merge", json={"into": rooms[1]}).json()
+    assert m["into"] == rooms[1] and set(DB.tags.find_one({"id": cat["id"]})["rooms"]) == {rooms[0], rooms[1]}
+    assert not any(k.startswith("tg-roo-tscheck") for k in o.get("/tags/export").json()["categories_by_room"])
+    hm = next(h for h in o.get(f"/tags/history?tag_id={loft['id']}").json() if h["action"] == "merge")
+    o.post(f"/tags/history/{hm['id']}/undo")
+    assert loft["id"] in DB.tags.find_one({"id": cat["id"]})["rooms"]
+    z = o.post("/tags", json={"group": "styles", "name": f"tscheck-Ham {run}"}).json()
+    o.patch(f"/tags/{z['id']}", json={"name": f"tscheck-Ham x {run}"})
+    o.patch(f"/tags/{z['id']}", json={"name": f"tscheck-Ham y {run}"})
+    first = [h for h in o.get(f"/tags/history?tag_id={z['id']}").json() if h["action"] == "rename"][-1]
+    assert o.post(f"/tags/history/{first['id']}/undo").status_code == 409  # newer change first
+    last = [h for h in o.get(f"/tags/history?tag_id={z['id']}").json() if h["action"] == "rename"][0]
+    o.post(f"/tags/history/{last['id']}/undo")
+    t = DB.tags.find_one({"id": z["id"]})
+    assert t["name"] == f"tscheck-Ham x {run}" and f"tscheck ham x {run}" not in t["aliases"]
+    assert len(o.get("/tags/history?limit=2").json()) == 2 and o.get("/tags/history?skip=1&limit=1").json()[0]["id"] == o.get("/tags/history?limit=2").json()[1]["id"]
+    for tid in (y["id"], z["id"], cat["id"]):
+        o.post(f"/tags/{tid}/delete", json={"untag": True})
+    o.post(f"/tags/{loft['id']}/delete", json={"untag": True})

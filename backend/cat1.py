@@ -94,7 +94,8 @@ async def export(user=Depends(editor)):
     by_room = {}
     for t in (t for t in tags if t["group"] == "categories"):
         for r in t.get("rooms") or []:
-            by_room.setdefault(room.get(r, r), []).append(t["name"])
+            if r in room:  # live rooms only
+                by_room.setdefault(room[r], []).append(t["name"])
     seed_file = json.load(open(SEED_JSON))
     return {"source": "live tag list (CAT1)", "seed": "memory/product/asset1/vv_option_types.json", "categories_by_room": by_room,
             "optionTypes": seed_file.get("optionTypes", []), "size_classes": seed_file.get("size_classes"), "tags": {g: [out(t) for t in tags if t["group"] == g] for g, *_ in GROUPS}}
@@ -213,9 +214,9 @@ async def reorder(body: Reorder, user=Depends(OWNER)):
 
 
 @router.get("/history", summary="CAT1: Tag history — who changed what, when, old → new; Undo within 30 days")
-async def history(tag_id: str = "", user=Depends(editor)):
+async def history(tag_id: str = "", skip: int = 0, limit: int = 100, user=Depends(editor)):
     q = {"tag_id": tag_id} if tag_id else {}
-    rows = [h async for h in db.tag_history.find(q, {"_id": 0}).sort("at", -1).limit(200)]
+    rows = [h async for h in db.tag_history.find(q, {"_id": 0}).sort("at", -1).skip(max(0, skip)).limit(min(max(1, limit), 500))]
     lim = (datetime.now(timezone.utc) - timedelta(days=UNDO_DAYS)).isoformat()
     return [{**{k: v for k, v in h.items() if k != "refs"}, "moved": len(h.get("refs") or []), "can_undo": not h["undone_at"] and h["at"] >= lim and h["action"] != "undo"} for h in rows]
 
@@ -241,6 +242,10 @@ async def delete_tag(tid: str, body: DeleteIn, user=Depends(OWNER)):
         raise AppError(409, "This tag is already deleted")
     if t.get("fit_room"):
         raise AppError(409, FIT_ROOM_MSG)
+    if t["group"] == "rooms":
+        cats = [c["name"] async for c in db.tags.find({"group": "categories", "archived_at": None, "rooms": tid}, {"_id": 0, "name": 1})]
+        if cats:
+            raise AppError(409, f"{len(cats)} categories use this room ({', '.join(cats[:5])}). Take it off them first, or merge it into another room.")
     n = await usage_count(tid)
     if n and not body.move_to and not body.untag:
         raise AppError(409, f"{n} pictures use “{t['name']}”. Move them to another tag, or leave them untagged.")
@@ -264,8 +269,12 @@ async def merge(tid: str, body: MergeIn, user=Depends(OWNER)):
     refs = await move_refs(tid, b["id"], "merge")
     add = sorted({norm(a["name"]), *a.get("aliases", [])} - set(b.get("aliases") or []) - {norm(b["name"])})
     await db.tags.update_one({"id": b["id"]}, {"$addToSet": {"aliases": {"$each": add}}})
+    cats = [c["id"] async for c in db.tags.find({"group": "categories", "rooms": tid}, {"_id": 0, "id": 1})] if a["group"] == "rooms" else []
+    for c in cats:
+        await db.tags.update_one({"id": c}, {"$addToSet": {"rooms": b["id"]}})
+        await db.tags.update_one({"id": c}, {"$pull": {"rooms": tid}})
     await db.tags.update_one({"id": tid}, {"$set": {"archived_at": now_iso(), "merged_into": b["id"]}})
-    await log(user, "merge", tid, out(a), {"into": b["id"], "aliases_added": add}, refs=refs)
+    await log(user, "merge", tid, out(a), {"into": b["id"], "aliases_added": add, "categories_repointed": cats}, refs=refs)
     return {"merged": tid, "into": b["id"], "moved": len(refs), "aliases_added": add}
 
 
@@ -277,6 +286,18 @@ async def undo(hid: str, user=Depends(OWNER)):
     if not h or h["undone_at"] or h["action"] == "undo" or h["at"] < lim:
         raise AppError(409, "This change can no longer be undone")
     a, tid, refs = h["action"], h["tag_id"], [ObjectId(r) for r in h.get("refs") or []]
+    if tid and await db.tag_history.find_one({"tag_id": tid, "at": {"$gt": h["at"]}, "undone_at": None, "action": {"$in": ["rename", "edit", "delete", "merge"]}}, {"_id": 1}):
+        raise AppError(409, "Undo the newer change to this tag first")
+    if a in ("delete", "merge"):
+        added = h["after"].get("aliases_added") if a == "merge" else None
+        if added:  # the merged name lives on the kept tag as an alias; it is not a clash
+            await db.tags.update_one({"id": h["after"]["into"]}, {"$pull": {"aliases": {"$in": added}}})
+        try:
+            await check_name((await get_tag(tid))["group"], h["before"]["name"], skip=tid)  # a new tag may have taken the name meanwhile
+        except AppError:
+            if added:
+                await db.tags.update_one({"id": h["after"]["into"]}, {"$addToSet": {"aliases": {"$each": added}}})
+            raise
     if a == "add":
         if await usage_count(tid):
             raise AppError(409, "Pictures use this tag now; delete it with a move instead")
@@ -285,17 +306,24 @@ async def undo(hid: str, user=Depends(OWNER)):
         if "name" in h["before"]:
             await check_name((await get_tag(tid))["group"], h["before"]["name"], skip=tid)
         await db.tags.update_one({"id": tid}, {"$set": h["before"]})
+        if "name" in h["before"]:
+            await db.tags.update_one({"id": tid}, {"$pull": {"aliases": norm(h["before"]["name"])}})
     elif a == "reorder":
         for x, o in h["before"].items():
             await db.tags.update_one({"id": x}, {"$set": {"order": o}})
+        later = [t["id"] async for t in db.tags.find({"group": h.get("group"), "id": {"$nin": list(h["before"])}}, {"_id": 0, "id": 1}).sort("order", 1)]
+        for i, x in enumerate(later):  # tags added since go after the restored order
+            await db.tags.update_one({"id": x}, {"$set": {"order": len(h["before"]) + i}})
     elif a in ("delete", "merge"):
         await db.tags.update_one({"id": tid}, {"$set": {"archived_at": None}, "$unset": {"merged_into": 1}})
         if refs:
             await db.tag_usage.update_many({"_id": {"$in": refs}}, {"$set": {"tag_id": tid}, "$unset": {"moved_from": 1, "moved_at": 1, "moved_note": 1}})
         if a == "merge" and h["after"]["aliases_added"]:
             await db.tags.update_one({"id": h["after"]["into"]}, {"$pull": {"aliases": {"$in": h["after"]["aliases_added"]}}})
+        for c in (h["after"] or {}).get("categories_repointed") or []:
+            await db.tags.update_one({"id": c}, {"$addToSet": {"rooms": tid}})
     await db.tag_history.update_one({"id": hid}, {"$set": {"undone_at": now_iso(), "undone_by": user.get("id")}})
-    await log(user, "undo", tid, None, {"undid": hid, "action": a})
+    await log(user, "undo", tid, None, {"undid": hid, "action": a, "name": (h.get("before") or {}).get("name") or (h.get("after") or {}).get("name"), "group": h.get("group")})
     return {"undone": hid, "action": a}
 
 
