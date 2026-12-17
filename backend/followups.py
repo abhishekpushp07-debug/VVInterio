@@ -32,17 +32,24 @@ async def follow_ups(user=Depends(sales)):
         num = fam_mobile(f)
         return {"quotation_id": q["id"], "number": q["number"], "version": q["version"], "family_id": q["family_id"], "family": f.get("name"), "flat": q.get("flat"),
                 "sent_at": q.get("sent_at"), "total": q.get("total"), "tel": f"+{num}" if num else None, **extra}
-    opened = sorted((card(qs[s["quotation_id"]], link_id=s["id"], opened_at=s["opened_at"]) for s in links if (s.get("opened_at") or "") >= today), key=lambda x: x["opened_at"], reverse=True)
-    by_version, opened_numbers = {}, {qs[s["quotation_id"]]["number"] for s in links if s.get("opened_at")}
+    first = {}
     for s in links:
-        if not s.get("revoked_at") and (s["quotation_id"] not in by_version or s["created_at"] > by_version[s["quotation_id"]]["created_at"]):
-            by_version[s["quotation_id"]] = s
-    expiring = sorted((card(qs[qid], link_id=s["id"], expires_at=s["expires_at"], link_created_at=s["created_at"]) for qid, s in by_version.items()
-                       if qs[qid]["number"] not in opened_numbers and nowz < s["expires_at"] < day_after), key=lambda x: x["expires_at"])
+        n = qs[s["quotation_id"]]["number"]
+        if (s.get("opened_at") or "") >= today and s["opened_at"] > first.get(n, {}).get("opened_at", ""):
+            first[n] = s
+    opened = sorted((card(qs[s["quotation_id"]], link_id=s["id"], opened_at=s["opened_at"]) for s in first.values()), key=lambda x: x["opened_at"], reverse=True)
     latest = {}
     for q in qs.values():
         if q["number"] not in latest or q["version"] > latest[q["number"]]["version"]:
             latest[q["number"]] = q
+    newest, opened_numbers = {}, {qs[s["quotation_id"]]["number"] for s in links if s.get("opened_at")}
+    for s in links:  # per number: its newest unrevoked link; the card (and Resend) is always the latest sent version
+        n = qs[s["quotation_id"]]["number"]
+        if not s.get("revoked_at") and s["created_at"] > newest.get(n, {}).get("created_at", ""):
+            newest[n] = s
+    expiring = sorted((card(latest[n], link_id=s["id"], link_version=qs[s["quotation_id"]]["version"], expires_at=s["expires_at"], link_created_at=s["created_at"])
+                       for n, s in newest.items() if not latest[n].get("used_as_deal_at") and n not in opened_numbers and nowz < s["expires_at"] < day_after),
+                      key=lambda x: x["expires_at"])
     newest_link = {}
     for s in links:
         n = qs[s["quotation_id"]]["number"]

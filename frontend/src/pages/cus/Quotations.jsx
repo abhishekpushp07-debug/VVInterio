@@ -27,7 +27,7 @@ function Row({ x, go }) {
 }
 
 // FOL1: follow-ups (Owner / Consultant), India time; nothing is sent automatically
-const GROUP_NOTE = { opened_today: (x) => `Opened ${when(x.opened_at)}`, expiring: (x) => `Link expires ${when(x.expires_at)} · not opened`, silent: (x) => `Sent ${when(x.sent_at)}${x.last_link_at ? ` · last link ${when(x.last_link_at)}` : ""}` };
+const GROUP_NOTE = { opened_today: (x) => `Opened ${when(x.opened_at)}`, expiring: (x) => `Link${x.link_version !== x.version ? ` (v${x.link_version})` : ""} expires ${when(x.expires_at)} · not opened`, silent: (x) => `Sent ${when(x.sent_at)}${x.last_link_at ? ` · last link ${when(x.last_link_at)}` : ""}` };
 
 function FollowItem({ g, x, go, extra }) {
   return <li className="space-y-2 rounded-xl bg-white/60 p-3 text-sm" data-testid={`fu-${g}-${x.number}`}>
@@ -48,7 +48,7 @@ function FollowUps({ nav }) {
   if (!d) return <div className="h-24 lg-skeleton rounded-3xl" />;
   if (d.error) return <p className="text-sm text-ink/60" data-testid="fu-error">{d.error}</p>;
   return <section className="glass space-y-4 rounded-[26px] p-5" data-testid="fu-panel">
-    <h2 className="flex items-center gap-2 font-serif text-2xl text-ink"><BellRing className="h-5 w-5" />Follow-ups <span className="text-sm font-sans text-ink/60">India time · nothing is sent for you</span></h2>
+    <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl text-ink"><span className="inline-flex items-center gap-2"><BellRing className="h-5 w-5" />Follow-ups</span><span className="basis-full font-sans text-sm text-ink/60 sm:basis-auto">India time · nothing is sent for you</span></h2>
     <div className="grid gap-4 lg:grid-cols-3">{d.groups.map((g) => <div key={g.id} className="space-y-2" data-testid={`fu-group-${g.id}`}>
       <p className="text-sm font-semibold text-ink">{g.label} <span className="text-ink/60" data-testid={`fu-count-${g.id}`}>({g.items.length})</span></p>
       {g.items.length ? <ul className="space-y-2">{g.items.map((x) => <FollowItem key={`${x.number}-${x.link_id || ""}`} g={g.id} x={x} go={() => nav(`/studio/quotations/${x.quotation_id}`)} extra={g.id !== "opened_today" && btn(x, g.id)} />)}</ul>

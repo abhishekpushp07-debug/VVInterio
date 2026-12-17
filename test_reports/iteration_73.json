@@ -1,0 +1,41 @@
+{
+  "summary": "FOL1 follow-ups retest (backend and UI, no backend edits, no deploy). JRN-850..854 all PASS. e1 test_tscheck_fol1.py: 10/10. New tests/test_fol1_followups_iter73.py (public URL): 18/20. The 2 failures are edge cases where one Q-number shows twice in the panel. Regression: POL1 + POL2 e1 tests plus test_pol2_retest_iter72 gave 40/40. /api/quotations/{qid}, /versions and /quotations all still work, and the follow-ups route is not read as a quotation id (an unknown id gives 404). UI as Consultant: fu-panel shows the 3 groups with their counts. Each opened-today card has the Q-number, v1, family, 'Flat C-1102', the open time in IST ('Opened 17 Dec, 7:18 am') and Call tel:+91XXXXXXXXXX. Opened-today cards have no Resend button. Resend on expiring opens a WhatsApp popup (wa.me redirects to api.whatsapp.com), the item leaves the group, and the old token still returns 200. Resend on silent opens a popup and the item leaves the group. Tapping a card goes to /studio/quotations/{id}. Owner sees the panel. Estimator, Designer and Front desk see no panel. Signed-out users are redirected to /signin and the API returns 401. On mobile (390 px) nothing overflows sideways.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/quotations/follow-ups (expiring)", "issue": "MEDIUM. If v1 and v2 of one Q-number are both sent and each has a link expiring soon, the number is listed twice (v1 and v2). by_version is keyed by quotation_id, not by number. So Resend on the v1 card makes a new link to the older version, and the v2 card stays. Repro: tests/test_fol1_followups_iter73.py::test_expiring_two_versions (Q-2026-0432 showed v1 and v2). Suggested fix: keep only the latest sent version per number in expiring, the same way silent already does with latest."},
+      {"endpoint": "GET /api/quotations/follow-ups (opened_today)", "issue": "LOW. Two links of the same quotation, both opened today, give two identical cards (one per link). Repro: test_opened_today_two_links_same_number (Q-2026-0429 showed twice). Suggested fix: dedupe by number and keep the latest opened_at."},
+      {"endpoint": "GET /api/quotations/follow-ups (expiring)", "issue": "LOW. Expiring does not exclude used_as_deal_at, but silent does. A quotation already used as the deal can still be shown as needing a resend."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FollowItem", "issue": "The duplicate backend items above produce duplicate data-testids (fu-opened_today-{number}, fu-expiring-{number}, fu-resend-expiring-{number}). The React keys are unique (number + link_id), so there is no warning, but users see two cards for the same number.", "selector": "[data-testid^='fu-expiring-']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/studio/quotations at 390 px", "issues": ["The Follow-ups h2 is a flex row with its subtitle 'India time · nothing is sent for you' beside it. The title wraps to 'Follow-' / 'ups' and the subtitle is squeezed. Put the subtitle on its own line on small screens (flex-wrap, or a block span).", "The panel has no cap or collapse. With many items (6 opened today in this run), the quotation list is pushed far down on mobile. Consider a 'show more' after about 3 items per group."]},
+      {"screen": "/studio/quotations as Designer / Front desk", "issue_note": "The route still renders the page shell (filter + search) with 'Only sales staff can see quotations'. There is no route guard. The nav link is hidden, the data is refused and there is no panel. The brief says they 'cannot open the page at all': if it must be blocked, add a route redirect.", "issues": ["Page shell visible to non-sales roles (pre-existing POL2 behaviour)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fol1_followups_iter73.py", "/app/backend/tests/fol1_ui_fixtures.py", "/app/backend/e1_tests/test_tscheck_fol1.py", "/app/test_reports/pytest/pytest_fol1_iter73.xml"],
+  "action_items": [
+    "Expiring: collapse to the latest sent version per Q-number, so Resend never makes a link to an older version",
+    "Opened today: dedupe by Q-number (keep the latest opened_at)",
+    "Optional: exclude used_as_deal quotations from expiring",
+    "Mobile: wrap the Follow-ups heading subtitle onto its own line"
+  ],
+  "critical_code_review_comments": [
+    "followups.py does all filtering in Python over every sent quotation and link (no Mongo-side time filters). This is fine at the current size but grows in O(all links). Consider $gte filters on opened_at and expires_at.",
+    "Time windows are ISO string comparisons. They are correct while every writer uses datetime.isoformat() in UTC '+00:00' (checked: quote_links and quotes do). A 'Z' suffix written by any future code would break the ordering at second boundaries.",
+    "REQ-1222 mentions Resend on 'expired' items, but there is no expired group. Expired-and-unopened items only appear once they qualify as silent (sent more than 7 days ago, newest link older than 48 h). Acceptable, but note it."
+  ],
+  "updated_files": ["/app/backend/tests/test_fol1_followups_iter73.py", "/app/backend/tests/fol1_ui_fixtures.py"],
+  "success_rate": {"backend": "90% (18/20 new; 10/10 e1 FOL1; 40/40 POL regression)", "frontend": "100% of requested journeys"},
+  "test_credentials": "/app/memory/test_credentials.md, password VVstudio#2026",
+  "seed_data_creation": "tscheck-cost1-TEST_fol1-* families, quotations and links, made via the API with DB time shifts. All archived: active TEST_fol1 families = 0 after archive_residue.py.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest -n0 -q tests/test_fol1_followups_iter73.py. test_expiring_two_versions and test_opened_today_two_links_same_number should pass once dedupe is fixed. For UI fixtures, run python tests/fol1_ui_fixtures.py: it prints the Q-numbers for the opened, expiring and silent cards and the old token. Make a v2 with PATCH /quotations/{id} {discount:1}, then POST /send. Finish with archive_residue.py.",
+  "rca of the issue": "Expiring duplicates: by_version is a dict keyed by quotation_id (one entry per version), and the opened_numbers check is per number. So every sent version that has its own unexpired link produces a card. Opened-today duplicates: the list comprehension iterates over links, not numbers."
+}

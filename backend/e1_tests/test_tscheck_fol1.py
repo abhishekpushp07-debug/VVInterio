@@ -113,3 +113,32 @@ def test_resend_refused_for_roles_and_drafts(cons):
     assert cons.post(f"/quotations/{q['id']}/links").json()["error"]["message"] == "Send the quotation first"
     for who in ("designer@vvinterio.test", "frontdesk@vvinterio.test"):
         assert client_for(who).post(f"/quotations/{q['id']}/links").status_code == 403
+
+
+def test_one_card_per_number(cons):
+    """iteration_73: v1 + v2 both sent with soon-expiring links → one Expiring card for v2; two links opened today → one card."""
+    _, q = sent(cons, "fol1-dedupe")
+    a = ok(cons.post(f"/quotations/{q['id']}/links"))
+    v2 = ok(cons.patch(f"/quotations/{q['id']}", json={"discount": 1}))
+    ok(cons.post(f"/quotations/{v2['id']}/send"))
+    b = ok(cons.post(f"/quotations/{v2['id']}/links"))
+    soon = iso(datetime.now(timezone.utc) + timedelta(hours=12))
+    DB.quote_links.update_many({"id": {"$in": [a["id"], b["id"]]}}, {"$set": {"expires_at": soon}})
+    items = [x for g in ok(cons.get("/quotations/follow-ups"))["groups"] for x in g["items"] if x["number"] == q["number"]]
+    assert [(x["version"], x["quotation_id"], x["link_version"]) for x in items] == [(2, v2["id"], 2)]
+    DB.quote_links.update_one({"id": b["id"]}, {"$set": {"revoked_at": iso(datetime.now(timezone.utc))}})  # newest unrevoked link is v1's
+    x = group(cons, "expiring")[q["number"]]
+    assert x["version"] == 2 and x["quotation_id"] == v2["id"] and x["link_version"] == 1  # Resend goes to the latest sent version
+    for t in (a, b):
+        DB.quote_links.update_one({"id": t["id"]}, {"$set": {"opened_at": iso(datetime.now(timezone.utc) - timedelta(minutes=5 if t is a else 1))}})
+    opened = [x for x in ok(cons.get("/quotations/follow-ups"))["groups"][0]["items"] if x["number"] == q["number"]]
+    assert len(opened) == 1 and opened[0]["link_id"] == b["id"]
+
+
+def test_used_as_deal_not_expiring(cons):
+    _, q = sent(cons, "fol1-deal")
+    a = ok(cons.post(f"/quotations/{q['id']}/links"))
+    DB.quote_links.update_one({"id": a["id"]}, {"$set": {"expires_at": iso(datetime.now(timezone.utc) + timedelta(hours=12))}})
+    assert q["number"] in group(cons, "expiring")
+    DB.quotations.update_one({"id": q["id"]}, {"$set": {"used_as_deal_at": iso(datetime.now(timezone.utc))}})
+    assert q["number"] not in group(cons, "expiring")
