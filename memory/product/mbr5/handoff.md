@@ -37,3 +37,12 @@ Root's M5.6 independent check failed on content (`/app/e1_test_reports/iteration
 - Tests: `e1_tests/test_tscheck_mbr5.py` asserts 21 MBR5 approved, rounds 15/1 and 6/1, pack ≥ v13, and the v12→v13 diff. Update or scope these when boards are rejected.
 - Rules: QA1 (tests never call paid AI), no new packages, mobile untouched, no deploy, do not edit the backend while the full e1 suite runs (~12 min, `cd backend && python -m pytest -q e1_tests`).
 - Also on hold: P21 VIBE1 docs in `/app/memory/product/vibe1/`.
+
+## Session 2 (M5.7) — status
+All five pockets are builder-done. Commits: 4cdc71a (a), 368a763 (b), f0116b1 (d), 28b6e8e…ba88066 (c batches), c59ed0f (e).
+- **a:** MB-512, MB-190 and MB-506 were rejected (round 3). MB-506's cafe hero `c1dd55cefecc` is `reuse_blocked`, not Rejected, because approved **MB-216 uses the same picture** (open question for root).
+- **b:** `scripts/title1.py` covers measure, render, diff and apply. 154 of 167 arch boards overlapped, and after the fix the overlap is 0. 154 `-t1` renders are identical outside the title band. `FIT_JS` now reports any text intersecting an `.arch`, and `render_one` fails QA on it.
+- **c:** full-resolution re-review (`review_fullres.json`). 13 of 18 had flaws: 6 were recomposed and re-approved, 7 rejected (round 4). The blocked pictures are tagged `reuse_blocked`. MBR5 AI `e6db9c68b470` and `3797e67d40df` are Rejected.
+- **d:** MB-474 is renamed "Goan Coastal Dining", with `name_was` kept.
+- **e:** pack v14 builds on what production actually holds (v8 ids in `seed_data/shipped_v8_ids.json`). Proof is in `mbr5/pack_proof_v14.json` (ok) and the guard in `mbr5/guard_m57.json` (0 non-target).
+- **Counts:** approved 436 → **426**, held 11 (unchanged). MBR5 now has 11 approved of 21.
