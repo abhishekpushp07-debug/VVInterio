@@ -91,7 +91,7 @@ async def credits():
     """M1.2: every approved board gets the credit of every picture its current poster uses, and the poster's own palette."""
     import posters
     n, short = 0, []
-    only = {"mbr2": {"$exists": True}} if os.environ.get("MBR2_ONLY") else {}  # MBR2: never rewrite the 210 boards approved in MB23R
+    only = {"mbr2": {"$exists": True}} if os.environ.get("MBR2_ONLY") else {"mbr3": {"$exists": True}} if os.environ.get("MBR3_ONLY") else {}  # MBR2 / MBR3: never rewrite earlier approvals
     async for b in db.boards.find({"mb23": True, "mb23_status": "approved", **only}, {"_id": 0}):
         r = await db.poster_renders.find_one({"board_code": b["code"], "outdated": {"$ne": True}}, {"_id": 0, "id": 1, "used": 1}, sort=[("rendered_at", -1)])
         rows, missing = [], []

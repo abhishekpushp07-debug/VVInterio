@@ -12,7 +12,7 @@ from core import AppError, db, now_iso
 CAP_INR, USD_INR, IMG_USD = 1500.0, 88.0, 0.07  # Gemini image: same per-image estimate as ENG0
 MODEL = "gemini-3.1-flash-image-preview"
 KIND = "mbr3_image"
-CREDIT = {"name": "VV Interio", "url": None, "text": "AI-made picture · VV Interio"}
+CREDIT = {"name": "AI-made picture · VV Interio", "url": None, "text": "AI-made picture · VV Interio"}
 LICENCE = {"code": "vv-ai", "label": "VV-owned (AI-generated)", "url": None}
 SOURCE = "AI (Gemini)"
 
