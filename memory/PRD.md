@@ -821,3 +821,9 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
   - MB23R M1.1–M1.4 done: 283 rendered library boards reviewed by eye in 5 rounds; 210 approved, 73 rejected with reasons; spot-check 2/60.
   - Every approved board is credited and carries its palette. Only approved boards reach the meeting, colours and Inspiration.
   - Production pack v6 is add-only, with proofs; not deployed. M1.5 is root's E2E.
+
+## 2026-12-17: P20 MBR5 content fix M5.7 (preview only, no AI spend)
+- 12 flawed MBR5 boards rejected; 6 recomposed and re-approved after a full-resolution review; flawed pictures reuse_blocked.
+- Arch template title no longer overlaps the swatches (measured; render QA fails on overlap). 154 boards re-rendered as -t1.
+- Pack v14 is built on shipped v8, with chained FOOT1 then TITLE1 guarded swaps; proofs ok.
+- Approved 436 → 424, held 11. Independent check passed: iteration_77 (content findings acted on) and iteration_78 (pass).
