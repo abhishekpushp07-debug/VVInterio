@@ -1,0 +1,21 @@
+{
+  "iteration": 53,
+  "phase": "pol1",
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Did not run scripts/pol1_review_proof.py because it confirms and then undoes a REAL flagged card, and the fixture rules forbid editing real data. Its 'changed: []' check was redone in test_review_queue_edit_undo on a tscheck card only: hashes of fit_rooms, boards, pictures, assets, packages, present_sessions, share_links, tv_links and slot_claims were the same before and after the edits."},
+    {"type": "note", "severity": "low", "detail": "The browser checks for JRN-810 and JRN-817 depend on fixture family 2bb0b261eb51 (Q-2026-0225) and card tscheck-pol1ui-47cddb2a. To rerun from a clean state, run tests/pol1_ui_fixture.py again and update the ids in the checks. The review-queue check leaves the card flagged after undo, so it can be rerun."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-810 Compare versions", "name": "test_tscheck_pol1_sdet.py::test_compare_versions", "lane": "backend", "status": "passed", "evidence": "GET /quotations/{v1}/compare/{v2} as consultant 200: line change=changed, qty_old 1 to qty_new 2, totals.total.diff = to.total - from.total; comparing with another family's quotation returns 400"},
+    {"criterion": "JRN-810 Compare versions", "name": "pol1-compare-versions", "lane": "browser", "status": "passed", "evidence": "Consultant opens Compare versions: summary 'v1 → v2', qty cell '1 → 2', tag 'Changed', total row shows ₹ with a + difference"},
+    {"criterion": "JRN-811/812/813/814 WhatsApp, draft refused, public page, revoked", "name": "test_tscheck_pol1_sdet.py::test_whatsapp_public_revoke", "lane": "backend", "status": "passed", "evidence": "POST links on draft v2 400 'Send the quotation first'; on sent v1 200 with a wa.me url containing /q/; raw token not found in any link/quot collection; GET /public/q/{t} 200, pdf starts with %PDF; Timeline logs 'link opened in WhatsApp' and 'link revoked'; after revoke 410 'This link is no longer active'; unknown token 410"},
+    {"criterion": "JRN-811/812/813/814 WhatsApp, draft refused, public page, revoked", "name": "pol1-wa-public-revoke", "lane": "browser", "status": "passed", "evidence": "Run through the preview ingress. Draft v2 Send on WhatsApp shows 'Send the quotation first'. Sent v1 opens a wa.me popup with a /q/ link. Signed-out page shows q-page, ₹ totals, PDF button and meta robots noindex. Revoke shows 'Link revoked', and reloading shows q-gone 'This link is no longer active'. curl: X-Robots-Tag noindex,nofollow on /q/ and /api/public/q/; robots.txt has Disallow: /q/; sitemap has 0 /q/ entries"},
+    {"criterion": "JRN-815 Rights", "name": "test_tscheck_pol1_sdet.py::test_rights", "lane": "backend", "status": "passed", "evidence": "Designer and Front desk get 403 on link create, revoke and compare; signed-out gets 401 on link create and compare"},
+    {"criterion": "JRN-816/817 Review queue, edit, undo, placements", "name": "test_tscheck_pol1_sdet.py::test_review_queue_edit_undo", "lane": "backend", "status": "passed", "evidence": "GET /asset1/review as owner: count 156. Consultant and Designer get 403 on POST review. Fill materials: 200 with by/at, left=[colours]. Confirm colours: done=true, needs_review=[]. Undo puts colours back in needs_review. Hashes of placement and meeting collections unchanged"},
+    {"criterion": "JRN-816/817 Review queue, edit, undo, placements", "name": "pol1-review-queue-edit-undo", "lane": "browser", "status": "passed", "evidence": "Owner opens /studio/assets, Needs review tab: 'N picture cards need review'. Show more is used to reach the tscheck card. Filling teak wood shows 'filled by Meera Kapoor'. Confirm removes the card from the queue. Undo in Recently reviewed brings the card back"}
+  ]
+}
