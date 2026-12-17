@@ -61,3 +61,21 @@ def test_c12_c14_owner_writes_delete_merge_history_undo():
     assert [t["id"] for t in o.get("/tags?group=categories").json()["groups"][0]["tags"]] == cats
     o.post(f"/tags/{b['id']}/delete", json={"untag": True})  # tidy: the tscheck tags end archived, usage rows removed
     DB.tag_usage.delete_many({"kind": "tscheck"})
+
+
+def test_c15_migration_no_loss_guard_and_live_labels():
+    import json
+    r = json.load(open("/app/memory/product/cat1/migration_report.json"))
+    assert r["guard"]["changed"] == [] and r["usage_rows"] > 70000  # no existing document written
+    assert all(u["fields"] == ["fit_cards.style"] for u in r["unmapped"]) and r["unmapped_values"] == len(r["unmapped"])  # the Owner's unmapped list
+    o = client_for("owner@vvinterio.test")
+    un = o.get("/tags/unmapped").json()
+    assert {(u["group"], u["value"]) for u in un} == {(u["group"], u["value"]) for u in r["unmapped"]}
+    bed = next(t for t in o.get("/tags?group=categories").json()["groups"][0]["tags"] if t["name"] == "Bed")
+    u = o.get(f"/tags/{bed['id']}/usage").json()
+    assert u["count"] > 0 and u["examples"]
+    ex = u["examples"][0]
+    labels = o.get(f"/tags/of/{ex['kind']}/{ex['ref_id']}").json()
+    assert any(x["id"] == bed["id"] and x["name"] == "Bed" for x in labels)
+    fc = DB.fit_cards.find_one({"id": ex["ref_id"]}, {"_id": 0}) if ex["kind"] == "fit_card" else None
+    assert fc is None or "tag_id" not in json.dumps(fc)  # the card itself carries no tag ids

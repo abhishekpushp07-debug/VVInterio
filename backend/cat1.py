@@ -296,3 +296,98 @@ async def undo(hid: str, user=Depends(OWNER)):
     await db.tag_history.update_one({"id": hid}, {"$set": {"undone_at": now_iso(), "undone_by": user.get("id")}})
     await log(user, "undo", tid, None, {"undid": hid, "action": a})
     return {"undone": hid, "action": a}
+
+
+# C1.5 migration: every existing tag value → tag_usage (kind, ref_id, field, value → tag_id). Writes ONLY tag_usage / tag_unmapped; existing documents are never touched.
+ROOM_AS_CATEGORY = {"ceiling": "False ceiling", "tv wall": "TV unit", "wardrobe wall": "Wardrobe"}
+TYPE_FIELDS = {"bed_type": "Bed", "storage_type": "Storage", "sofa_type": "Sofa", "ceiling_type": "False ceiling", "kitchen_shape": "Kitchen"}
+SOURCES = [("pictures", "picture", {"room_class": "rooms", "style_tags": "styles", "materials": "materials"}),
+           ("fit_cards", "fit_card", {"room": "rooms", "room_class": "rooms", "style": "styles", "colours": "colours", "materials": "materials", **{f: "categories" for f in TYPE_FIELDS}}),
+           ("eng0_pictures", "eng0_picture", {"room": "rooms", "category": "categories"}),
+           ("boards", "board", {"hero_room": "rooms", "style": "styles"})]
+
+
+async def index():
+    ix = {}
+    async for t in db.tags.find({}, {"_id": 0, "id": 1, "group": 1, "name": 1, "aliases": 1, "archived_at": 1, "merged_into": 1}):
+        tid = t.get("merged_into") or t["id"]
+        for k in [t["name"], *t.get("aliases", [])]:
+            if not t["archived_at"] or t.get("merged_into"):
+                ix.setdefault((t["group"], norm(k)), tid)
+    return ix
+
+
+def lookup(ix, group, field, v):
+    """→ [(group, tag_id)] or [] when unmapped."""
+    if field in TYPE_FIELDS:  # classifier dict {v, p, v2, p2}: the field itself names the category
+        return [("categories", ix.get(("categories", norm(TYPE_FIELDS[field]))))] if isinstance(v, dict) and v.get("v") not in (None, "none") else None
+    n = norm(v)
+    if group == "rooms" and n in ROOM_AS_CATEGORY:
+        return [("categories", ix.get(("categories", norm(ROOM_AS_CATEGORY[n]))))]
+    if group == "rooms" and " and " in n:  # "Living and Dining"
+        parts = [lookup(ix, group, field, p) for p in n.split(" and ")]
+        return [x for p in parts for x in p] if all(parts) else []
+    for k in (n, re.sub(r"\s+\d+$", "", n), n.rstrip("s"), re.sub(r"\s+room$", "", n)):  # "minimal-1" → minimal, "Beds" → bed, "Living room" → living
+        if (group, k) in ix:
+            return [(group, ix[(group, k)])]
+    return []
+
+
+async def migrate():
+    from pymongo import UpdateOne
+    ix, ops, unmapped, n = await index(), [], {}, 0
+    await db.tag_usage.create_index([("kind", 1), ("ref_id", 1), ("field", 1), ("value", 1), ("tag_id_seed", 1)], unique=True)
+    await db.tag_usage.create_index("tag_id")
+    for col, kind, fields in SOURCES:
+        q = {"mb23": True} if col == "boards" else {}
+        async for d in db[col].find(q, {"_id": 0, "id": 1, **{f: 1 for f in fields}}):
+            for f, g in fields.items():
+                vals = d.get(f)
+                for v in (vals if isinstance(vals, list) else [vals]):
+                    if v in (None, "", "None"):
+                        continue
+                    hit = lookup(ix, g, f, v)
+                    if hit is None:
+                        continue
+                    sv = v.get("v") if isinstance(v, dict) else v
+                    if not hit or not all(t for _, t in hit):
+                        u = unmapped.setdefault(f"{g}|{sv}", {"group": g, "value": sv, "fields": set(), "count": 0})
+                        u["fields"].add(f"{col}.{f}")
+                        u["count"] += 1
+                        continue
+                    for _, tid in hit:
+                        n += 1
+                        ops.append(UpdateOne({"kind": kind, "ref_id": d["id"], "field": f, "value": sv, "tag_id_seed": tid},
+                                             {"$setOnInsert": {"kind": kind, "ref_id": d["id"], "field": f, "value": sv, "tag_id_seed": tid, "tag_id": tid, "at": now_iso()}}, upsert=True))
+                    if len(ops) >= 2000:
+                        await db.tag_usage.bulk_write(ops, ordered=False)
+                        ops = []
+    if ops:
+        await db.tag_usage.bulk_write(ops, ordered=False)
+    rows = sorted(({**u, "fields": sorted(u["fields"])} for u in unmapped.values()), key=lambda u: (-u["count"], u["group"], str(u["value"])))
+    await db.tag_unmapped.delete_many({})
+    if rows:
+        await db.tag_unmapped.insert_many([dict(r) for r in rows])
+    return {"links": n, "usage_rows": await db.tag_usage.count_documents({}), "unmapped_values": len(rows), "unmapped_refs": sum(r["count"] for r in rows), "at": now_iso()}
+
+
+@router.post("/migrate", summary="CAT1: map every existing tag value to the live list (Owner; idempotent; writes only the tag links, never a picture or card)")
+async def migrate_route(user=Depends(OWNER)):
+    return await migrate()
+
+
+@router.get("/unmapped", summary="CAT1: existing tag values that match no tag yet — the Owner maps them by adding a tag or an alias, then re-runs the migration")
+async def unmapped(user=Depends(editor)):
+    return [u async for u in db.tag_unmapped.find({}, {"_id": 0}).sort("count", -1)]
+
+
+@router.get("/of/{kind}/{ref_id}", summary="CAT1: the tags on one picture / card / board, with the live names (a rename shows at once)")
+async def tags_of(kind: str, ref_id: str, user=Depends(editor)):
+    links = [u async for u in db.tag_usage.find({"kind": kind, "ref_id": ref_id, "tag_id": {"$ne": None}}, {"_id": 0, "field": 1, "value": 1, "tag_id": 1})]
+    tags = {t["id"]: t async for t in db.tags.find({"id": {"$in": [x["tag_id"] for x in links]}}, {"_id": 0})}
+    return [{"field": x["field"], "value": x["value"], **out(tags[x["tag_id"]])} for x in links if x["tag_id"] in tags]
+
+
+async def boot_migrate():
+    r = await migrate()
+    return f"CAT1 tag links: {r['usage_rows']} ({r['unmapped_values']} unmapped values)"

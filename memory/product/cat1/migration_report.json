@@ -1,0 +1,318 @@
+{
+ "links": 73827,
+ "usage_rows": 73700,
+ "unmapped_values": 21,
+ "unmapped_refs": 2301,
+ "at": "2026-12-17T23:02:24.783328+00:00",
+ "guard": {
+  "collections": [
+   "pictures",
+   "fit_cards",
+   "eng0_pictures",
+   "boards",
+   "fit_cur",
+   "fit_data",
+   "fit_flat",
+   "fit_layouts",
+   "fit_rooms",
+   "fit_kits",
+   "slot_claims",
+   "present_sessions",
+   "poster_renders",
+   "families"
+  ],
+  "changed": [],
+  "before": {
+   "pictures": [
+    32022,
+    "fe95016bd4fa9eb5"
+   ],
+   "fit_cards": [
+    2776,
+    "28c9b0382f62649b"
+   ],
+   "eng0_pictures": [
+    2393,
+    "6b1055aeecc61ddf"
+   ],
+   "boards": [
+    670,
+    "5248c13a45687fd3"
+   ],
+   "fit_cur": [
+    77,
+    "ca7a247a4d63e546"
+   ],
+   "fit_data": [
+    2,
+    "b7a102153c082370"
+   ],
+   "fit_flat": [
+    1,
+    "e835e878e3715dc1"
+   ],
+   "fit_layouts": [
+    277,
+    "34a46a33ae98aedb"
+   ],
+   "fit_rooms": [
+    167,
+    "a49985b53d62b877"
+   ],
+   "fit_kits": [
+    183,
+    "45fc45ad64bb32db"
+   ],
+   "slot_claims": [
+    1054,
+    "44ba5351f84438e7"
+   ],
+   "present_sessions": [
+    2022,
+    "b217fba88e96c215"
+   ],
+   "poster_renders": [
+    2196,
+    "291c139df52109dc"
+   ],
+   "families": [
+    48,
+    "433d76fe5d8b6cae"
+   ]
+  },
+  "after": {
+   "pictures": [
+    32022,
+    "fe95016bd4fa9eb5"
+   ],
+   "fit_cards": [
+    2776,
+    "28c9b0382f62649b"
+   ],
+   "eng0_pictures": [
+    2393,
+    "6b1055aeecc61ddf"
+   ],
+   "boards": [
+    670,
+    "5248c13a45687fd3"
+   ],
+   "fit_cur": [
+    77,
+    "ca7a247a4d63e546"
+   ],
+   "fit_data": [
+    2,
+    "b7a102153c082370"
+   ],
+   "fit_flat": [
+    1,
+    "e835e878e3715dc1"
+   ],
+   "fit_layouts": [
+    277,
+    "34a46a33ae98aedb"
+   ],
+   "fit_rooms": [
+    167,
+    "a49985b53d62b877"
+   ],
+   "fit_kits": [
+    183,
+    "45fc45ad64bb32db"
+   ],
+   "slot_claims": [
+    1054,
+    "44ba5351f84438e7"
+   ],
+   "present_sessions": [
+    2022,
+    "b217fba88e96c215"
+   ],
+   "poster_renders": [
+    2196,
+    "291c139df52109dc"
+   ],
+   "families": [
+    48,
+    "433d76fe5d8b6cae"
+   ]
+  }
+ },
+ "unmapped": [
+  {
+   "group": "styles",
+   "value": "modern-1",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 473
+  },
+  {
+   "group": "styles",
+   "value": "modern-4",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 212
+  },
+  {
+   "group": "styles",
+   "value": "modern-2",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 207
+  },
+  {
+   "group": "styles",
+   "value": "royal-1",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 151
+  },
+  {
+   "group": "styles",
+   "value": "sage-stone",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 150
+  },
+  {
+   "group": "styles",
+   "value": "minimal-4",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 137
+  },
+  {
+   "group": "styles",
+   "value": "neutral-minimal",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 133
+  },
+  {
+   "group": "styles",
+   "value": "modern-5",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 129
+  },
+  {
+   "group": "styles",
+   "value": "minimal-2",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 124
+  },
+  {
+   "group": "styles",
+   "value": "monochrome",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 104
+  },
+  {
+   "group": "styles",
+   "value": "royal-4",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 104
+  },
+  {
+   "group": "styles",
+   "value": "indian-contemporary",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 62
+  },
+  {
+   "group": "styles",
+   "value": "minimal-3",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 62
+  },
+  {
+   "group": "styles",
+   "value": "royal-3",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 56
+  },
+  {
+   "group": "styles",
+   "value": "minimal-5",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 52
+  },
+  {
+   "group": "styles",
+   "value": "modern-3",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 52
+  },
+  {
+   "group": "styles",
+   "value": "royal-2",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 35
+  },
+  {
+   "group": "styles",
+   "value": "new-deco",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 26
+  },
+  {
+   "group": "styles",
+   "value": "indo-boho",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 15
+  },
+  {
+   "group": "styles",
+   "value": "royal-5",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 11
+  },
+  {
+   "group": "styles",
+   "value": "chettinad",
+   "fields": [
+    "fit_cards.style"
+   ],
+   "count": 6
+  }
+ ],
+ "usage_by_kind": {
+  "eng0_picture": 4994,
+  "board": 1058,
+  "fit_card": 26192,
+  "picture": 41456
+ }
+}
