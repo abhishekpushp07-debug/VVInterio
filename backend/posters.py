@@ -80,7 +80,7 @@ def poster_of(b):
 def board_data(b, p):
     return {"title": p["title"], "subtitle": p["subtitle"], "palette": p["palette"], "mood_words": p["mood_words"], "story": b.get("story"),
             "furniture": _list(b.get("furniture")), "lighting": _list(b.get("lighting")), "decor": _list(b.get("decor")), "materials": _list(b.get("materials")),
-            "feature_wall": b.get("feature_wall"), "number": f"MB-{b['code']}"}
+            "feature_wall": b.get("feature_wall"), "number": board_number(b["code"])}
 
 
 async def candidates(b, live):
@@ -217,13 +217,17 @@ async def current_render(b, p=None, got=None, missing=None):
     return cur
 
 
+def board_number(code):
+    return code if code.startswith("MB-") else f"MB-{code}"
+
+
 async def summary(b):
     p = poster_of(b)
     _, got, missing = await assign(b, p)
     last = await current_render(b, p, got, missing)
     stale = not last and await db.poster_renders.find_one({"board_code": b["code"]}, {"_id": 1})
     job = await db.poster_jobs.find_one({"board_code": b["code"]}, {"_id": 0}, sort=[("created_at", -1)])
-    return {"code": b["code"], "number": f"MB-{b['code']}", "name": b["name"], "level": b.get("level"), "template": p["template"], "version": p["version"], "missing": missing,
+    return {"code": b["code"], "number": board_number(b["code"]), "name": b["name"], "level": b.get("level"), "template": p["template"], "version": p["version"], "missing": missing,
             "latest": last, "job": job, "status": "Needs images" if missing else (job or {}).get("state") if job and job.get("state") in ("queued", "running", "failed", "blocked")
             else ("Ready" if last else "Outdated" if stale else "Not rendered")}
 

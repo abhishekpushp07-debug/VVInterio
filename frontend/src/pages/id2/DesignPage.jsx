@@ -54,7 +54,7 @@ export default function DesignPage() {
           <List title="Mood" items={d.mood_words} testid="design-mood" />
           <List title="Signature elements" items={d.signature} testid="design-signature" />
           {d.missing?.length > 0 && <p className="text-sm text-amber-800" data-testid="design-missing">Draft — needs {d.missing.join(", ")}</p>}
-          <div data-testid="design-poster"><div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60">Anchor poster {d.poster.board && `· MB-${d.poster.board}`}</div>
+          <div data-testid="design-poster"><div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest/60">Anchor poster {d.poster.board && `· ${d.poster.board.startsWith("MB-") ? d.poster.board : `MB-${d.poster.board}`}`}</div>
             {d.poster.render ? <img src={imgUrl(d.poster.render.asset_id, "card")} alt="Anchor poster" className="mt-2 w-40 rounded-xl shadow-sm" data-testid="design-poster-img" /> : <p className="mt-1 text-sm text-ink/60">Not rendered yet</p>}</div>
         </div>
       </div>
