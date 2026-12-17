@@ -37,6 +37,15 @@
    "verdict": "flaw",
    "note": "flat 22ab92596b45 (the large centre photo): twin single beds in a wood-panelled lodge, reads as a guest room or hotel (commercial) and not a master bedroom",
    "fix": "recompose excluding 22ab92596b45"
+  },
+  "MB-384": {
+   "verdict": "pass",
+   "note": "dining; all tiles home dining rooms; framed art abstract/still life"
+  },
+  "MB-392": {
+   "verdict": "flaw",
+   "note": "r2 9e3264c1c7a8: study corner with three framed bicycle-patent prints (text), not a living room; b1 10bed0275679: star-wallpaper study/kids corner with titled book spines (wrong room, text)",
+   "fix": "recompose excluding 9e3264c1c7a8,10bed0275679"
   }
  }
 }
