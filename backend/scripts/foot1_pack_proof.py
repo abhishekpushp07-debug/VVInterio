@@ -72,7 +72,7 @@ async def main(v8, v11):
     res["ok"] = (all(v["removed"] == 0 == v["changed"] for v in res["v11_to_v12"].values()) and f["on_new"] == res["swaps"] == u["on_new"]
                  and f["credited_render_missing_or_outdated"] == 0 == u["credited_render_missing_or_outdated"] and f["dup_collections"] == 0 == u["dup_collections"]
                  and res["fresh_after_second"] == f and o["still_old_render"] and not o["old_render_outdated"] and o["name"] == "Owner renamed in production")
-    json.dump(res, open("/app/memory/product/foot1/pack_proof.json", "w"), indent=1)
+    json.dump(res, open(sys.argv[3] if len(sys.argv) > 3 else "/app/memory/product/foot1/pack_proof.json", "w"), indent=1)
     print(json.dumps(res)[:1500])
 
 

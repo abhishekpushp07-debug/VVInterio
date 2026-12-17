@@ -1,0 +1,117 @@
+{
+ "version": 13,
+ "swaps": 385,
+ "fixes": [
+  "MB-002"
+ ],
+ "v11_to_v12": {
+  "assets": {
+   "removed": 0,
+   "changed": 0,
+   "added": 53
+  },
+  "layouts": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "layout_revs": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "plan_files": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "eng0_pictures": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_cards": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_cur": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fit_flat": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "fm2b_review": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "board_cutouts": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "board_materials": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "boards": {
+   "removed": 0,
+   "changed": 0,
+   "added": 21
+  },
+  "poster_renders": {
+   "removed": 0,
+   "changed": 0,
+   "added": 21
+  },
+  "tours": {
+   "removed": 0,
+   "changed": 0,
+   "added": 0
+  },
+  "pictures": {
+   "removed": 0,
+   "changed": 0,
+   "added": 32
+  }
+ },
+ "fresh_import": "2 tours (insert by id only; 1 guarded fixes; 385 guarded render swaps)",
+ "fresh": {
+  "on_new": 385,
+  "on_old": 0,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "fresh_again": " +0 tours (insert by id only; 0 guarded fixes; 0 guarded render swaps)",
+ "fresh_after_second": {
+  "on_new": 385,
+  "on_old": 0,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "upgrade_import": "0 tours (insert by id only; 1 guarded fixes; 385 guarded render swaps)",
+ "upgrade": {
+  "on_new": 385,
+  "on_old": 0,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "owner_edited_MB-001": {
+  "name": "Owner renamed in production",
+  "still_old_render": true,
+  "old_render_outdated": false
+ },
+ "owner_rest": {
+  "on_new": 384,
+  "on_old": 1,
+  "credited_render_missing_or_outdated": 0,
+  "dup_collections": 0
+ },
+ "ok": true
+}

@@ -1,0 +1,79 @@
+{
+ "assets": {
+  "removed": 0,
+  "changed": 0,
+  "added": 53
+ },
+ "layouts": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "layout_revs": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "plan_files": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "eng0_pictures": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "fit_cards": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "fit_cur": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "fit_flat": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "fm2b_review": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "board_cutouts": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "board_materials": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "boards": {
+  "removed": 0,
+  "changed": 0,
+  "added": 21
+ },
+ "poster_renders": {
+  "removed": 0,
+  "changed": 0,
+  "added": 21
+ },
+ "tours": {
+  "removed": 0,
+  "changed": 0,
+  "added": 0
+ },
+ "pictures": {
+  "removed": 0,
+  "changed": 0,
+  "added": 32
+ },
+ "swaps_same": true,
+ "fixes_same": true
+}
