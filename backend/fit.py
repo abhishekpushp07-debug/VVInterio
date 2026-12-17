@@ -721,6 +721,8 @@ async def layout_page(lid: str, user=Depends(editor)):
     if not lay:
         raise AppError(404, "No such flat type")
     d = await fit_of(lid)
+    if not d:  # FIX1: the fitted options aren't built yet (or the flat type went away mid-build) — never a 500
+        raise AppError(404, "Layout not ready yet")
     rooms = await fit_rooms_view(d, layout_id=lid)
     on = bool((await db.fm2b_settings.find_one({"id": "main"}, {"_id": 0, "meeting_on": 1}) or {}).get("meeting_on"))
     from eng0 import kit_prompt

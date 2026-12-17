@@ -25,8 +25,20 @@ def mopt(d, oid):
     return next((o for r in d["rooms"] for c in r["categories"] for o in c["options"] if o["id"] == oid), None)
 
 
+def get_layout(c, lid, tries=20):
+    """FIX1: a flat type whose fitted options aren't built yet answers 404 "Layout not ready yet" — wait for it, never a 500."""
+    import time
+    for _ in range(tries):
+        r = c.get(f"/fit/layouts/{lid}")
+        assert r.status_code != 500, r.text
+        if not (r.status_code == 404 and "not ready" in r.text):
+            return r
+        time.sleep(1)
+    return r
+
+
 def layout_opt(c, lid, oid):
-    st = c.get(f"/fit/layouts/{lid}").json()
+    st = get_layout(c, lid).json()
     return next((o for r in st["rooms"] for cat in r["categories"] for o in cat["options"] if o["id"] == oid), None)
 
 
