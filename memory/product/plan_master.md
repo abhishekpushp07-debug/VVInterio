@@ -262,3 +262,16 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
   - E4.7 Reply 005 must answer 008: the preview origin `https://vv-interiors--7a7aqah4.preview.emergentagent.com`, QA1 sign-off status, and the vocabulary + clearance files with their revision. Unknowns are preserved.
 - **Physical Android checks:** wait on an owner device or tester.
 - **Pooja pictures:** wait on the studio's own photos (free sources are exhausted).
+
+
+### P22 · CAT1 — Categories and tags the Owner manages → [cat1/requirement.md](cat1/requirement.md) · handoff [cat1/handoff.md](cat1/handoff.md)
+| Pocket | What | Status | Commit | Evidence |
+|---|---|---|---|---|
+| C1.1 | Tag store (`tag_groups`, `tags`, stable ids) seeded from vv_option_types.json, the Owner's category list and the fit rooms; read API `GET /api/tags` (staff incl. Designer, signed-out 401); JSON export regenerated from the live list | open | | |
+| C1.2 | Owner writes: add (unique per group; a category needs at least one room), rename (labels only), reorder, Hindi name, rooms; consultant 403, signed-out 401 | open | | |
+| C1.3 | Delete in use: "Move its N pictures to…" or "Leave untagged", then archive with Undo for 30 days; deleting a fit room is refused with the plain message | open | | |
+| C1.4 | Merge A into B (usage moves, A becomes an alias) + alias search; Tag history (who, when, old → new) with Undo | open | | |
+| C1.5 | Migration: every existing value → `tag_usage` (no existing doc written), with an Unmapped list for the Owner; guard diff 0 on placements, meetings, fit; usage counts and "pictures using it" | open | | |
+| C1.6 | Live list into the INSP1 gallery filters and Move to… (order and names follow); string responses byte-compatible | open | | |
+| C1.7 | Studio → Categories & tags page (5 groups, add/rename/reorder/merge/delete-with-move, history, unmapped list; Designer read-only) | open | | |
+| C1.8 | openapi current, full e1 once, tscheck archived, independent e2e (JRN-940–949) | open | | |
