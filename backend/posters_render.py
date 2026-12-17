@@ -104,7 +104,7 @@ async def render_one(browser, j, tmp):
         await page.goto(f"file://{html_path}", wait_until="load")
         await page.evaluate("document.fonts.ready")
         qa = await page.evaluate(PT.FIT_JS)
-        if qa["overflow"] or qa["empty"] or qa["broken"]:
+        if qa["overflow"] or qa["empty"] or qa["broken"] or qa["overlap"]:
             return {"state": "failed", "reason": "Render QA", "qa": qa}
         mark = await page.evaluate("(()=>{const r=document.querySelector('.mark')?.getBoundingClientRect();return r?[r.left,r.top,r.right,r.bottom]:null})()")
         jpg = await page.screenshot(type="jpeg", quality=92, full_page=False)

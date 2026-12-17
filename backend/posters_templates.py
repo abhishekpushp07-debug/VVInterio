@@ -66,11 +66,12 @@ class Ctx:
 def arch_grid(c):
     p = c.pal()
     top = "".join(f'<div class="arch" style="left:{1024 - (len(p) - i) * 104 + 8}px;top:44px;width:92px;height:100px;background:{x["hex"]}"></div>' for i, x in enumerate(p))
+    tw = min(470, 1024 - len(p) * 104 + 8 - 56 - 24)  # title/subtitle stop 24px before the first top swatch (M5.7b)
     bot = "".join(f'<div class="arch" style="left:{56 + i * 108}px;top:1150px;width:96px;height:112px;background:{x["hex"]};filter:saturate(.75) brightness(1.06)"></div>'
                   f'{c.tx(x["name"], 56 + i * 108, 1266, 96, 18, "sw", 7, "text-align:center")}' for i, x in enumerate(p))
     return ('<div class="ground" style="background:#f6f3ee"></div>'
-            + c.tx(c.e(c.d.get("title")).upper(), 56, 46, 470, 70, "serif caps", 30, "font-size:58px;letter-spacing:.12em;font-weight:500;color:#2f3b37")
-            + c.tx(c.e(c.d.get("subtitle")).upper(), 58, 118, 470, 24, "sans caps", 8, "font-size:13px;letter-spacing:.34em;color:#5d6460")
+            + c.tx(c.e(c.d.get("title")).upper(), 56, 46, tw, 70, "serif caps", 22, "font-size:58px;letter-spacing:.12em;font-weight:500;color:#2f3b37")
+            + c.tx(c.e(c.d.get("subtitle")).upper(), 58, 118, tw - 2, 24, "sans caps", 8, "font-size:13px;letter-spacing:.34em;color:#5d6460")
             + top
             + c.ph("hero", "room", 56, 172, 640, 520)
             + c.ph("r2", "room", 712, 172, 312, 254)
@@ -293,13 +294,19 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#fff}
 """
 
 FIT_JS = """() => {
-  const out = {overflow: [], empty: [], broken: []};
+  const out = {overflow: [], empty: [], broken: [], overlap: []};
   document.querySelectorAll('[data-fit]').forEach(el => {
     if (!el.textContent.trim()) return;
     let s = parseFloat(getComputedStyle(el).fontSize), min = parseFloat(el.dataset.fit);
     const over = () => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
     while (over() && s > min) { s -= 0.5; el.style.fontSize = s + 'px'; }
     if (over()) out.overflow.push((el.textContent || '').slice(0, 40));
+  });
+  const arches = [...document.querySelectorAll('.arch')].map(a => a.getBoundingClientRect());
+  document.querySelectorAll('.tx').forEach(el => {
+    if (!el.textContent.trim()) return;
+    const rg = document.createRange(); rg.selectNodeContents(el); const r = rg.getBoundingClientRect();
+    if (arches.some(a => r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top)) out.overlap.push((el.textContent || '').slice(0, 40));
   });
   document.querySelectorAll('.ph.empty').forEach(el => out.empty.push(el.dataset.slot));
   document.querySelectorAll('.ph img').forEach(im => { if (!im.complete || !im.naturalWidth) out.broken.push(im.closest('.ph').dataset.slot); });
