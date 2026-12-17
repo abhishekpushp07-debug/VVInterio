@@ -115,8 +115,8 @@
  },
  "recompose": {
   "MB-348": {
-   "verdict": "fail",
-   "note": "v3 flat: ornate pink rococo salon, off-style for Neutral Minimalism and reads as a CG showroom"
+   "verdict": "pass",
+   "note": "v4 (after reuse-blocking pink salon c7d0d71c51fb): home living rooms, materials; cat at an r1 edge only"
   },
   "MB-359": {
    "verdict": "pass",
@@ -141,6 +141,56 @@
   "MB-459": {
    "verdict": "fail",
    "note": "no clean recomposition found (pool 45)"
+  },
+  "MB-392": {
+   "verdict": "pass",
+   "note": "v4: home living rooms; giraffe art = animals; materials"
+  },
+  "MB-407": {
+   "verdict": "fail",
+   "note": "v3 r2 3797e67d40df (MBR5 AI, now Rejected): two large carved human-figure sculptures; v4 b2: apartment with figurine sculptures and wall masks"
+  },
+  "MB-427": {
+   "verdict": "fail",
+   "note": "after reuse-blocking c7d0d71c51fb no clean recomposition (pool 25)"
+  },
+  "MB-432": {
+   "verdict": "pass",
+   "note": "v3: home living/dining rooms, map mural without labels, materials"
+  },
+  "MB-448": {
+   "verdict": "fail",
+   "note": "v3 r2: hotel room (French-press tray, hotel headboard)"
+  },
+  "MB-483": {
+   "verdict": "fail",
+   "note": "v3 r2 ddb22745c7fe: hotel room (robes, glass bathroom, phone); b2 847dfc63b9a2: curved skyline hotel room (same as MB-383 v3 r1)"
   }
+ },
+ "final": {
+  "approve": [
+   "MB-348",
+   "MB-359",
+   "MB-363",
+   "MB-364",
+   "MB-392",
+   "MB-432"
+  ],
+  "reject": [
+   "MB-383",
+   "MB-407",
+   "MB-427",
+   "MB-448",
+   "MB-449",
+   "MB-459",
+   "MB-483"
+  ],
+  "unchanged_pass": [
+   "MB-123",
+   "MB-200",
+   "MB-365",
+   "MB-384",
+   "MB-474"
+  ]
  }
 }

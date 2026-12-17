@@ -7,7 +7,8 @@ from conftest import client_for
 from fm2_helpers import DB
 
 REJECTED = {"MB-428", "MB-404"}
-FIXED_OUT = {"MB-512", "MB-190", "MB-506"}  # M5.7: rejected after root's full-resolution check (iteration_61)
+FIXED_OUT = {"MB-512", "MB-190", "MB-506",  # M5.7a: rejected after root's full-resolution check (iteration_61)
+             "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483"}  # M5.7c: own full-res re-review, no clean recompose
 
 
 @pytest.fixture(scope="module")
@@ -41,7 +42,7 @@ def test_switch_off(o):
 
 def test_review_rounds_and_rejects(o):
     r = o.get("/mb23/review", params={"phase": "MBR5"}).json()
-    assert r["rounds"] == [{"round": 1, "approved": 12, "rejected": 1}, {"round": 2, "approved": 6, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}]
+    assert r["rounds"] == [{"round": 1, "approved": 1, "rejected": 1}, {"round": 2, "approved": 4, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}, {"round": 4, "approved": 6, "rejected": 7}]
     for c in REJECTED | FIXED_OUT:
         b = DB.boards.find_one({"code": c}, {"mb23_status": 1, "hidden": 1, "mb23_review": 1})
         assert b["mb23_status"] == "rejected" and b["hidden"] is True and b["mb23_review"]["reason"], c
@@ -49,10 +50,13 @@ def test_review_rounds_and_rejects(o):
 
 def test_mbr5_boards_in_meeting_and_gallery(o):
     bs = {b["code"] for b in DB.boards.find({"mbr5": "rescued", "mb23_status": "approved"}, {"code": 1})}
-    assert len(bs) == 18  # 21 approved in M5.3, 3 rejected in M5.7
+    assert len(bs) == 11  # 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
     lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
     g = set(o.get("/inspiration/boards", params={"per": 1}).json()["order"])
     assert bs <= lib and bs <= g and not (lib | g) & (REJECTED | FIXED_OUT)
+    for c in ("MB-348", "MB-392"):  # recomposed twice; the pictures blocked in M5.7c are not in the live renders
+        r = DB.poster_renders.find_one({"id": DB.boards.find_one({"code": c})["mb23_credit_render"]}, {"used": 1})
+        assert not {v.split(":", 1)[1] for v in r["used"].values()} & {"c7d0d71c51fb", "f01aceec8ec1", "9e3264c1c7a8", "10bed0275679"}, c
     for b in DB.boards.find({"code": {"$in": list(bs)}}, {"code": 1, "mb23_credits": 1}):
         ai = [c for c in b["mb23_credits"] if c.get("source") == "AI (Gemini)"]
         assert all(c["name"] == "AI-made picture · VV Interio" for c in ai), b["code"]

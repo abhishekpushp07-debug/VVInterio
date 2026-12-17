@@ -1,0 +1,28 @@
+{
+ "round": 4,
+ "phase": "mbr5",
+ "codes": [
+  "MB-348",
+  "MB-359",
+  "MB-363",
+  "MB-364",
+  "MB-392",
+  "MB-432",
+  "MB-383",
+  "MB-407",
+  "MB-427",
+  "MB-448",
+  "MB-449",
+  "MB-459",
+  "MB-483"
+ ],
+ "rejects": {
+  "MB-383": "M5.7c full-resolution review: flat 22ab92596b45 (the large centre photo): twin single beds in a wood-panelled lodge, reads as a guest room or hotel (commercial) and not a master bedroom | recompose: v3 r1: hotel room (curved skyline glazing, desk with laptop) = commercial",
+  "MB-407": "M5.7c full-resolution review: b1 3c1088555449: derelict 3D-render space with broken window panes and overgrowth (not a home living room); b3 48f56159365c: stove door with a sculpted face relief (figurative) | recompose: v3 r2 3797e67d40df (MBR5 AI, now Rejected): two large carved human-figure sculptures; v4 b2: apartment with figurine sculptures and wall masks",
+  "MB-427": "M5.7c full-resolution review: b1 00cb33bdba0e: framed script-quote print and a LOVE YOU TO THE cushion (text); r2 b507d8d5b9a5: framed photo of human figures (checked in a native crop) | recompose: after reuse-blocking c7d0d71c51fb no clean recomposition (pool 25)",
+  "MB-448": "M5.7c full-resolution review: r2 8f2dc40fd493: hotel room (kettle tray, banquette, wall AC); b1 da467ae2ad70: hotel room (bedside telephone, hotel headboard) = commercial interiors | recompose: v3 r2: hotel room (French-press tray, hotel headboard)",
+  "MB-449": "M5.7c full-resolution review: r2 76bf455a6ae9: furniture showroom floor (commercial interior); b3 0b15225566c5: cluttered table with a plastic milk jug and a printed snack packet (packaging, possible logo) | recompose: no clean recomposition found (pool 49)",
+  "MB-459": "M5.7c full-resolution review: b1 47068f148de5: restaurant private dining room with framed paintings of people harvesting (commercial + figurative art); b3 49866f0c1873: loft event space with chiavari chairs and shop signage outside (commercial) | recompose: no clean recomposition found (pool 45)",
+  "MB-483": "M5.7c full-resolution review: hero e6db9c68b470 (MBR5 AI): small framed miniature paintings with figures beside the window and by the wardrobe; b2 0b41b9289f2a + b3 276e91e127f9: hotel rooms (card on the bed, hotel headboards) = commercial | recompose: v3 r2 ddb22745c7fe: hotel room (robes, glass bathroom, phone); b2 847dfc63b9a2: curved skyline hotel room (same as MB-383 v3 r1)"
+ }
+}
