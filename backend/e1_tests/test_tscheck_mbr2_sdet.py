@@ -11,7 +11,7 @@ from pymongo import MongoClient
 from conftest import BASE, client_for
 
 FID = "1741ed7d2279"
-APPROVED = 385  # 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check
+APPROVED = 415  # 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check + 30 MBR4 (P16)
 
 
 def mdb_held():
@@ -43,7 +43,7 @@ def test_held_109_with_need_chips(own):
 
 def test_failed_renders_plain(own):
     f = own.get("/mb23/held").json()["failed"]
-    assert [x.get("code") for x in f] == ["MB-287"]  # 5 of the 6 re-rendered on scrapbook in the MBR3 content fix
+    assert f == []  # 5 of the 6 re-rendered on scrapbook in the MBR3 content fix; MB-287 retitled in MBR4 M4.2
     for x in f:
         assert x["error"] and "{" not in x["error"] and "Traceback" not in x["error"]
 
@@ -80,6 +80,6 @@ def test_meeting_354_all_approved(mdb, own):
 
 def test_originals_and_spend(mdb):
     assert APPROVED - mdb.boards.count_documents({"mb23_review.reason": {"$regex": "^tscheck"}}) <= mdb.boards.count_documents({"mb23": True, "mb23_status": "approved"}) <= APPROVED  # parallel MB-001 toggle
-    assert mdb.ai_calls.count_documents({"kind": {"$ne": "mbr3_image"}}) == 1488
+    assert mdb.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image"]}}) == 1488
     m = client_for("owner@vvinterio.test").get("/mb23/review").json()
     assert m["phase"] == "MB23R" and 209 <= sum(x["approved"] for x in m["rounds"]) <= 210  # 209 while test_tscheck_mb23r un-approves MB-001

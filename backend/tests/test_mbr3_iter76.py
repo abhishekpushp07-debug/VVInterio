@@ -33,12 +33,12 @@ def held(owner):
 
 
 def test_held_spend_exact(held):
-    assert held["mbr3"] == {"spent_inr": 856.24, "cap_inr": 1500, "calls": 139, "images": 139, "per_image_inr": 6.16}
+    assert held["mbr3"]["phases"]["mbr3"] == {"spent_inr": 856.24, "calls": 139, "images": 139} and held["mbr3"]["per_image_inr"] == 6.16  # shared cap since MBR4
 
 
 def test_held_count(held):
-    assert held["held"] == 69, held["held"]
-    assert len(held["rows"]) == 69
+    assert held["held"] == 34, held["held"]  # 69 - 35 rescued in MBR4
+    assert len(held["rows"]) == 34
 
 
 def test_switches_all_paid_off_except_price_narrative(owner):
@@ -55,7 +55,7 @@ def test_library_boards_status(owner):
     assert r.status_code == 200
     rows = {b["code"]: b for b in r.json()["boards"]}
     approved = [b for b in rows.values() if b.get("mb23_status") == "approved"]
-    assert len(approved) == 385, len(approved)
+    assert len(approved) == 415, len(approved)
     for c in ("MB-027", "MB-083", "MB-014", "MB-405", "MB-052", "MB-127", "MB-184", "MB-268", "MB-314"):  # last 7: MBR3 content re-check
         assert rows[c]["mb23_status"] == "rejected", rows[c]
     for c in SPOT:
@@ -65,7 +65,7 @@ def test_library_boards_status(owner):
 
 def test_coverage_approved(owner):
     r = owner.get(f"{BASE}/mb23/coverage", timeout=60)
-    assert r.status_code == 200 and r.json()["approved"] == 385
+    assert r.status_code == 200 and r.json()["approved"] == 415
 
 
 def test_designer_forbidden_patch():
