@@ -8,7 +8,7 @@ const CHIPS = ["Called – no answer", "Spoke – thinking", "Asked for changes"
 const MAX = 280;
 const when = (iso) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 const istToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-const pill = (on) => `min-h-[36px] rounded-full px-3 text-xs font-semibold ${on ? "bg-ink text-white" : "bg-white/80 text-ink"}`;
+const pill = (on) => `min-h-[36px] rounded-full border px-3 text-xs font-semibold ${on ? "border-ink bg-ink text-white" : "border-sand bg-white text-ink"}`;
 
 function AddNote({ number, t, onSaved, onClose }) {
   const [chip, setChip] = useState(null);

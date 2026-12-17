@@ -128,3 +128,13 @@ def test_callback_skips_used_as_deal(cons):
     DB.quotations.update_one({"id": q["id"]}, {"$set": {"used_as_deal_at": datetime.now(timezone.utc).isoformat()}})
     g = groups(cons)
     assert all(q["number"] not in g[k] for k in g)
+
+
+def test_long_text_and_far_date_plain_400(cons):
+    _, q = silent_quote(cons, "fol2-far")
+    u = f"/quotations/{q['number']}/follow-up-notes"
+    r = cons.post(u, json={"text": "x" * 5000})
+    assert r.status_code == 400 and "280 characters (5000 now)" in r.json()["error"]["message"]
+    r = cons.post(u, json={"chip": "Call back on…", "callback_on": (today() + timedelta(days=400)).isoformat()})
+    assert r.status_code == 400 and "within the next year" in r.json()["error"]["message"]
+    assert DB.followup_notes.count_documents({"number": q["number"]}) == 0

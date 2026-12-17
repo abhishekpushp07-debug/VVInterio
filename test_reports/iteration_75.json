@@ -1,0 +1,42 @@
+{
+  "summary": "FOL2 (follow-up notes + call-back groups) on 1e0f229. No backend edits, no deploy. e1 FOL2 + e1 FOL1 + FOL1 iter73/iter74 (localhost e1 + public URL): 46/46 passed (the iter74 used-as-deal edge case is now fixed through the 'dealt' set). New tests/test_fol2_notes_iter75.py (public URL): 10/10 passed. It covers group order callback_today, opened_today, expiring, silent, waiting (waiting collapsed:true, timezone Asia/Kolkata, today = IST date), new card fields, the exact Timeline text 'Follow-up: Called – no answer (Q-…)' (one line per note, Owner sees it, Designer/Front desk do not), and validation: blank or whitespace, 281 chars, call-back chip without a date and a past date all give 400 with a plain message, nothing saved and no Timeline line; an unknown chip and an invalid date give 422; chip + 280 chars is OK; text is trimmed. It also covers the call-back cycle: Friday goes to waiting; shifted to IST today it goes to callback_today with overdue false; a past date gives overdue true; a later note with no date sends the card back to silent. An opened-today card with a call-back moves to waiting. Estimator, Designer and Front desk get 403 on all 3 endpoints, signed-out gets 401. An unknown or archived number gives 404. UI at 1920 px as Consultant covered JRN-860..863: chip-0 save shows 'Called – no answer · Rohan Mehta · 17 Dec, 12:08 pm', History (1) and the list. The date min is 2026-12-17 (IST today). Saving the call-back chip without a date shows the toast 'Pick the call-back date'. Friday moves the card out of silent into the closed <details> fu-waiting ('Call back on Fri, 18 Dec', no Resend). Call back today is the first group with an amber background; the overdue card shows 'Call-back was due Tue, 15 Dec'. A 'Spoke – thinking' note returns the overdue card to silent. 281 chars shows 281/280 and the toast 'Keep the note to 280 characters (281 now)'. Owner sees the same note and history (JRN-861). At 390 px: scrollWidth is 390 and Cancel closes the form. Estimator sees no fu-panel.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/quotations/{number}/follow-up-notes", "issue": "LOW. Text over 2000 chars gets 422 with the generic message 'Some fields are missing or invalid' (Pydantic max_length=2000). From 281 to 2000 chars it gets the plain 400 message. REQ-1236 asks for a plain message for anything over 280. Suggested fix: drop max_length or raise it, and let the 280 check handle it (or cap the body size another way)."},
+      {"endpoint": "POST /api/quotations/{number}/follow-up-notes", "issue": "LOW / by design. A call-back date has no upper limit (e.g. year 2099 is accepted). A date sent with a chip other than 'Call back on…', or with free text only, is accepted and books a call-back, with the note ending '(call back <date>)'. The UI only shows the date field for chip 3, so only API clients can do this."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/studio/quotations FollowNotes", "issues": [
+        "The call-back date uses the browser's native <input type=date> (mm/dd/yyyy on en-US browsers), not the shadcn Calendar/Popover used elsewhere",
+        "Unselected chips are bg-white/80 on a white/60 card, so they look like plain text with no pill outline. Add a border (e.g. border-sand) so they look tappable",
+        "At 390 px, the floating 'Live Helper' button sits over the note form's Save/Cancel row when the form is near the bottom of the screen"
+      ]},
+      {"screen": "/studio/quotations at 1920 px", "issues": ["With many silent cards, the 3-column grid leaves a large empty space under the empty Opened today / Expiring columns (carried over: no cap on the panel height)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fol2_notes_iter75.py", "/app/backend/tests/fol2_ui_fixtures_iter75.py", "/app/backend/e1_tests/test_tscheck_fol2.py", "/app/test_reports/pytest/pytest_fol2_iter75.xml", "/app/test_reports/pytest/pytest_fol2_e1_iter75.xml"],
+  "action_items": [
+    "Optional (LOW): return the plain 400 '280 characters' message for any length over 280. Today it is 422 when the text is over 2000",
+    "Optional (LOW): cap callback_on (e.g. ≤ 1 year ahead). Decide whether a date without the 'Call back on…' chip should book a call-back",
+    "Optional design: use the shadcn date picker, give the chips a border, and check the Live Helper overlap with the note form on mobile"
+  ],
+  "critical_code_review_comments": [
+    "followups.py: the frozen note text keeps the original date. If a call-back date is ever edited, the note and the group label disagree. This only happened with our DB-shift fixture ('Call back on Fri 18 Dec' shown with 'Call-back was due Tue, 15 Dec'), not through the API",
+    "Notes are keyed by quotation number, so v1 and v2 share notes. That is correct for a one-card-per-number desk",
+    "follow_ups still scans all sent quotations, links and notes in Python with no Mongo time filters (carried over)",
+    "FollowNotes: the History list stays open with the old contents while a new note is being added. setHist(null) runs on save, so it closes after Save. Fine"
+  ],
+  "updated_files": ["/app/backend/tests/test_fol2_notes_iter75.py", "/app/backend/tests/fol2_ui_fixtures_iter75.py"],
+  "success_rate": {"backend": "100% (56/56: 46 e1/regression + 10 new)", "frontend": "100% of requested checks (JRN-860..863, Owner sync, Estimator hidden, mobile 390)"},
+  "test_credentials": "/app/memory/test_credentials.md, password from SEED_STAFF_PASSWORD",
+  "seed_data_creation": "tscheck-cost1-fol2-i75-* and fol2-ui75-* families, quotations, links and follow-up notes, made through the API. The only DB changes were sent_at, opened_at and callback_on shifts on our own records. archive_residue.py was run at the end: it archived 14 families, 14 quotations and 11 followup_notes; our active families and active followup_notes are now 0. No seeded or user data was touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest -n0 -q e1_tests/test_tscheck_fol2.py e1_tests/test_tscheck_fol1.py tests/test_fol1_followups_iter73.py tests/test_fol1_followups_iter74.py tests/test_fol2_notes_iter75.py. After pytest, make the UI fixtures with python tests/fol2_ui_fixtures_iter75.py: it prints the note, cb, today and overdue numbers. The silent group shows only 3 cards until fu-more-silent is clicked. Finish with archive_residue.py.",
+  "rca of the issue": "No functional defects. The 422 for over 2000 chars comes from NoteIn.text Field(max_length=2000), which fails before the handler's 280 check runs."
+}

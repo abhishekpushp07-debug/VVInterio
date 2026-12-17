@@ -23,7 +23,7 @@ NOTE_MAX = 280
 
 class NoteIn(BaseModel):
     chip: Optional[Literal[CHIPS]] = None
-    text: str = Field("", max_length=2000, description=f"free text, at most {NOTE_MAX} characters")
+    text: str = Field("", max_length=20000, description=f"free text, at most {NOTE_MAX} characters")
     callback_on: Optional[date] = Field(None, description="India date, today or later; required with the \"Call back on…\" chip")
 
 
@@ -62,6 +62,8 @@ async def add_note(number: str, b: NoteIn, user=Depends(sales)):
         raise AppError(400, "Pick the call-back date", fields=["callback_on"])
     if b.callback_on and b.callback_on < today:
         raise AppError(400, "The call-back date is in the past: pick today or a later date", fields=["callback_on"])
+    if b.callback_on and b.callback_on > today + timedelta(days=366):
+        raise AppError(400, "Pick a call-back date within the next year", fields=["callback_on"])
     cb = b.callback_on.isoformat() if b.callback_on else None
     head = f"Call back on {nice(cb)}" if b.chip == CHIPS[3] else b.chip
     note = " – ".join(x for x in (head, text) if x) if head else text
