@@ -3,10 +3,14 @@ labels resolve through tag ids, so string-returning APIs stay byte-compatible. v
 import json
 import os
 import re
+import uuid
+from datetime import datetime, timedelta, timezone
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel
 
-from core import AppError, db, now_iso
+from core import AppError, db, now_iso, owner_only
 from routes_studio import editor
 
 router = APIRouter(prefix="/api/tags", tags=["CAT1 categories and tags"])
@@ -74,8 +78,10 @@ def out(t):
 
 
 @router.get("", summary="CAT1: the live tag list — five groups (Categories, Rooms, Styles, Materials, Colours) in the Owner's order; staff read, Owner writes")
-async def list_tags(group: str = "", archived: bool = False, user=Depends(editor)):
-    q = {**({"group": group} if group else {}), **({} if archived else {"archived_at": None})}
+async def list_tags(group: str = "", archived: bool = False, q: str = "", user=Depends(editor)):
+    q, text = {**({"group": group} if group else {}), **({} if archived else {"archived_at": None})}, norm(q)
+    if text:  # name or alias (a merged-away name still finds its tag)
+        q["$or"] = [{"name": {"$regex": re.escape(text), "$options": "i"}}, {"aliases": {"$regex": re.escape(text)}}]
     tags = [out(t) async for t in db.tags.find(q, {"_id": 0}).sort([("group", 1), ("order", 1)])]
     groups = [g async for g in db.tag_groups.find({}, {"_id": 0}).sort("order", 1)]
     return {"groups": [{**g, "tags": [t for t in tags if t["group"] == g["id"]]} for g in groups if not group or g["id"] == group]}
@@ -99,3 +105,194 @@ async def get_tag(tid):
     if not t:
         raise AppError(404, "No such tag")
     return t
+
+
+OWNER = owner_only("Only the Owner can change categories and tags")
+UNDO_DAYS = 30
+FIT_ROOM_MSG = "This room is used by the fit engine. You can rename it, but not delete it."
+
+
+class TagIn(BaseModel):
+    group: str
+    name: str
+    name_hi: Optional[str] = None
+    rooms: Optional[List[str]] = None
+
+
+class TagEdit(BaseModel):
+    name: Optional[str] = None
+    name_hi: Optional[str] = None
+    rooms: Optional[List[str]] = None
+
+
+class Reorder(BaseModel):
+    group: str
+    ids: List[str]
+
+
+class DeleteIn(BaseModel):
+    move_to: Optional[str] = None
+    untag: bool = False
+
+
+class MergeIn(BaseModel):
+    into: str
+
+
+async def log(user, action, tag_id, before=None, after=None, **extra):
+    h = {"id": uuid.uuid4().hex[:12], "at": now_iso(), "by": user.get("name") or user.get("email"), "by_id": user.get("id"), "action": action, "tag_id": tag_id,
+         "before": before, "after": after, "undone_at": None, **extra}
+    await db.tag_history.insert_one(dict(h))
+    return h
+
+
+async def check_name(group, name, skip=None):
+    name = " ".join(str(name or "").split())
+    if not name:
+        raise AppError(400, "Give the tag a name")
+    async for t in db.tags.find({"group": group, "archived_at": None, "id": {"$ne": skip}}, {"_id": 0, "name": 1, "aliases": 1}):
+        if norm(t["name"]) == norm(name) or norm(name) in (t.get("aliases") or []):
+            raise AppError(409, f"“{t['name']}” already exists in this group")
+    return name
+
+
+async def check_rooms(rooms):
+    if not rooms:
+        raise AppError(400, "A category needs at least one room")
+    ok = {t["id"] async for t in db.tags.find({"group": "rooms", "archived_at": None, "id": {"$in": rooms}}, {"id": 1})}
+    if set(rooms) - ok:
+        raise AppError(400, "Pick rooms from the Rooms list")
+    return list(dict.fromkeys(rooms))
+
+
+async def usage_count(tid):
+    return await db.tag_usage.count_documents({"tag_id": tid})
+
+
+@router.post("", summary="CAT1: add a tag (Owner). Names are unique within a group; a category needs at least one room")
+async def add_tag(body: TagIn, user=Depends(OWNER)):
+    if body.group not in [g for g, *_ in GROUPS]:
+        raise AppError(400, "No such group")
+    name = await check_name(body.group, body.name)
+    rooms = await check_rooms(body.rooms) if body.group == "categories" else None
+    last = await db.tags.find_one({"group": body.group}, {"_id": 0, "order": 1}, sort=[("order", -1)])
+    t = {"id": f"tg-{body.group[:3]}-{slug(name)}-{uuid.uuid4().hex[:6]}", "group": body.group, "name": name, "name_hi": body.name_hi, "order": (last or {}).get("order", -1) + 1,
+         "aliases": [], "archived_at": None, "seeded": False, "created_at": now_iso(), "created_by": user.get("id"), **({"rooms": rooms} if rooms else {}),
+         **({"fit_room": False} if body.group == "rooms" else {})}
+    await db.tags.insert_one(dict(t))
+    await log(user, "add", t["id"], None, out(t))
+    return out(t)
+
+
+@router.patch("/{tid}", summary="CAT1: rename a tag / set its Hindi name / rooms (Owner). Pictures keep the tag id, so nothing is rewritten")
+async def edit_tag(tid: str, body: TagEdit, user=Depends(OWNER)):
+    t = await get_tag(tid)
+    ch = {}
+    if body.name is not None and body.name.strip() != t["name"]:
+        ch["name"] = await check_name(t["group"], body.name, skip=tid)
+    if body.name_hi is not None:
+        ch["name_hi"] = body.name_hi.strip() or None
+    if body.rooms is not None and t["group"] == "categories":
+        ch["rooms"] = await check_rooms(body.rooms)
+    if ch:
+        await db.tags.update_one({"id": tid}, {"$set": {**ch, "updated_at": now_iso()}})
+        await log(user, "rename" if "name" in ch else "edit", tid, {k: t.get(k) for k in ch}, ch)
+    return out(await get_tag(tid))
+
+
+@router.post("/reorder", summary="CAT1: set the order of a group's tags (Owner); lists, filters and Move to… follow it")
+async def reorder(body: Reorder, user=Depends(OWNER)):
+    cur = {t["id"]: t["order"] async for t in db.tags.find({"group": body.group, "archived_at": None}, {"_id": 0, "id": 1, "order": 1})}
+    if set(body.ids) != set(cur):
+        raise AppError(400, "Send every live tag of the group once")
+    for i, x in enumerate(body.ids):
+        await db.tags.update_one({"id": x}, {"$set": {"order": i}})
+    await log(user, "reorder", None, cur, {x: i for i, x in enumerate(body.ids)}, group=body.group)
+    return {"group": body.group, "order": body.ids}
+
+
+@router.get("/history", summary="CAT1: Tag history — who changed what, when, old → new; Undo within 30 days")
+async def history(tag_id: str = "", user=Depends(editor)):
+    q = {"tag_id": tag_id} if tag_id else {}
+    rows = [h async for h in db.tag_history.find(q, {"_id": 0}).sort("at", -1).limit(200)]
+    lim = (datetime.now(timezone.utc) - timedelta(days=UNDO_DAYS)).isoformat()
+    return [{**{k: v for k, v in h.items() if k != "refs"}, "moved": len(h.get("refs") or []), "can_undo": not h["undone_at"] and h["at"] >= lim and h["action"] != "undo"} for h in rows]
+
+
+@router.get("/{tid}/usage", summary="CAT1: how many pictures / cards use a tag, with a few examples")
+async def usage(tid: str, user=Depends(editor)):
+    await get_tag(tid)
+    ex = [u async for u in db.tag_usage.find({"tag_id": tid}, {"_id": 0, "kind": 1, "ref_id": 1, "field": 1, "value": 1}).limit(12)]
+    return {"tag_id": tid, "count": await usage_count(tid), "examples": ex}
+
+
+async def move_refs(src, dst, user_note):
+    refs = [u["_id"] async for u in db.tag_usage.find({"tag_id": src}, {"_id": 1})]
+    if refs:
+        await db.tag_usage.update_many({"_id": {"$in": refs}}, {"$set": {"tag_id": dst, "moved_from": src, "moved_at": now_iso(), "moved_note": user_note}})
+    return [str(r) for r in refs]
+
+
+@router.post("/{tid}/delete", summary="CAT1: delete a tag (Owner). In use → move its pictures to another tag or leave them untagged; archived, Undo 30 days. Fit-engine rooms cannot be deleted")
+async def delete_tag(tid: str, body: DeleteIn, user=Depends(OWNER)):
+    t = await get_tag(tid)
+    if t.get("archived_at"):
+        raise AppError(409, "This tag is already deleted")
+    if t.get("fit_room"):
+        raise AppError(409, FIT_ROOM_MSG)
+    n = await usage_count(tid)
+    if n and not body.move_to and not body.untag:
+        raise AppError(409, f"{n} pictures use “{t['name']}”. Move them to another tag, or leave them untagged.")
+    if body.move_to:
+        to = await get_tag(body.move_to)
+        if to["group"] != t["group"] or to["id"] == tid or to.get("archived_at"):
+            raise AppError(400, "Move them to a live tag of the same group")
+    refs = await move_refs(tid, body.move_to, "delete") if n else []
+    await db.tags.update_one({"id": tid}, {"$set": {"archived_at": now_iso(), "archived_by": user.get("id")}})
+    await log(user, "delete", tid, out(t), {"move_to": body.move_to, "untagged": bool(n and not body.move_to)}, refs=refs)
+    return {"deleted": tid, "moved": len(refs), "move_to": body.move_to}
+
+
+@router.post("/{tid}/merge", summary="CAT1: merge this tag into another (Owner): its pictures move, its name becomes an alias of the kept tag")
+async def merge(tid: str, body: MergeIn, user=Depends(OWNER)):
+    a, b = await get_tag(tid), await get_tag(body.into)
+    if a["group"] != b["group"] or a["id"] == b["id"] or a.get("archived_at") or b.get("archived_at"):
+        raise AppError(400, "Merge two live tags of the same group")
+    if a.get("fit_room"):
+        raise AppError(409, FIT_ROOM_MSG)
+    refs = await move_refs(tid, b["id"], "merge")
+    add = sorted({norm(a["name"]), *a.get("aliases", [])} - set(b.get("aliases") or []) - {norm(b["name"])})
+    await db.tags.update_one({"id": b["id"]}, {"$addToSet": {"aliases": {"$each": add}}})
+    await db.tags.update_one({"id": tid}, {"$set": {"archived_at": now_iso(), "merged_into": b["id"]}})
+    await log(user, "merge", tid, out(a), {"into": b["id"], "aliases_added": add}, refs=refs)
+    return {"merged": tid, "into": b["id"], "moved": len(refs), "aliases_added": add}
+
+
+@router.post("/history/{hid}/undo", summary="CAT1: undo a tag change within 30 days (Owner)")
+async def undo(hid: str, user=Depends(OWNER)):
+    from bson import ObjectId
+    h = await db.tag_history.find_one({"id": hid}, {"_id": 0})
+    lim = (datetime.now(timezone.utc) - timedelta(days=UNDO_DAYS)).isoformat()
+    if not h or h["undone_at"] or h["action"] == "undo" or h["at"] < lim:
+        raise AppError(409, "This change can no longer be undone")
+    a, tid, refs = h["action"], h["tag_id"], [ObjectId(r) for r in h.get("refs") or []]
+    if a == "add":
+        if await usage_count(tid):
+            raise AppError(409, "Pictures use this tag now; delete it with a move instead")
+        await db.tags.update_one({"id": tid}, {"$set": {"archived_at": now_iso()}})
+    elif a in ("rename", "edit"):
+        if "name" in h["before"]:
+            await check_name((await get_tag(tid))["group"], h["before"]["name"], skip=tid)
+        await db.tags.update_one({"id": tid}, {"$set": h["before"]})
+    elif a == "reorder":
+        for x, o in h["before"].items():
+            await db.tags.update_one({"id": x}, {"$set": {"order": o}})
+    elif a in ("delete", "merge"):
+        await db.tags.update_one({"id": tid}, {"$set": {"archived_at": None}, "$unset": {"merged_into": 1}})
+        if refs:
+            await db.tag_usage.update_many({"_id": {"$in": refs}}, {"$set": {"tag_id": tid}, "$unset": {"moved_from": 1, "moved_at": 1, "moved_note": 1}})
+        if a == "merge" and h["after"]["aliases_added"]:
+            await db.tags.update_one({"id": h["after"]["into"]}, {"$pull": {"aliases": {"$in": h["after"]["aliases_added"]}}})
+    await db.tag_history.update_one({"id": hid}, {"$set": {"undone_at": now_iso(), "undone_by": user.get("id")}})
+    await log(user, "undo", tid, None, {"undid": hid, "action": a})
+    return {"undone": hid, "action": a}
