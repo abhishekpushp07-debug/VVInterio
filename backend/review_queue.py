@@ -106,17 +106,19 @@ async def review(cid: str, b: ReviewIn, user=Depends(owner)):
             "item": None if not left else item(c, (await pictures([cid])).get(cid), await vocab())}
 
 
-@router.post("/{cid}/undo", summary="POL1: undo the latest review of this card (Owner): the old value and its flag come back")
-async def undo(cid: str, user=Depends(owner)):
-    r = await db.card_reviews.find_one({"card_id": cid, "undone_at": None}, {"_id": 0}, sort=[("at", -1)])
+@router.post("/{cid}/undo", summary="POL1: undo the latest review of this card, or of one field (?field=) (Owner): the old value and its flag come back")
+async def undo(cid: str, field: Optional[str] = None, user=Depends(owner)):
+    r = await db.card_reviews.find_one({"card_id": cid, "undone_at": None, **({"field": field} if field else {})}, {"_id": 0}, sort=[("at", -1)])
     if not r:
         raise AppError(404, "Nothing to undo on this card")
     f = r["field"]
-    st = {f: r["old"]}
-    ops = {"$set": st, "$unset": {f"field_reviews.{f}": ""}}
+    await db.card_reviews.update_one({"card_id": cid, "at": r["at"], "field": f}, {"$set": {"undone_at": now_iso(), "undone_by": user["name"]}})
+    prev = await db.card_reviews.find_one({"card_id": cid, "field": f, "undone_at": None}, {"_id": 0}, sort=[("at", -1)])
+    ops = {"$set": {f: r["old"], **({f"field_reviews.{f}": {"by": prev["by"], "at": prev["at"], "action": prev["action"]}} if prev else {})}}
+    if not prev:
+        ops["$unset"] = {f"field_reviews.{f}": ""}
     if r["was_flagged"]:
         ops["$addToSet"] = {"needs_review": f}
     await db.fit_cards.update_one({"id": cid}, ops)
-    await db.card_reviews.update_one({"card_id": cid, "at": r["at"], "field": f}, {"$set": {"undone_at": now_iso(), "undone_by": user["name"]}})
     c = await db.fit_cards.find_one({"id": cid}, {"_id": 0})
     return {"id": cid, "field": f, "restored": r["old"], "left": gaps(c)}

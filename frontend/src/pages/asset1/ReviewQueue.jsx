@@ -48,15 +48,15 @@ export function ReviewQueue() {
   const load = useCallback(() => api.get("/asset1/review").then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), []);
   useEffect(() => { load(); }, [load]);
   const saved = (r) => { toast.success(r.done ? "Saved · card complete, it leaves the queue" : `Saved · ${r.left.length} field${r.left.length === 1 ? "" : "s"} left on this card`); load(); };
-  const undo = async (cid) => { try { const r = await api.post(`/asset1/review/${cid}/undo`); toast.success(`Restored ${r.data.field.replace("_", " ")}`); load(); } catch (e) { toast.error(errMsg(e)); } };
+  const undo = async (cid, field) => { try { const r = await api.post(`/asset1/review/${cid}/undo`, null, { params: { field } }); toast.success(`Restored ${r.data.field.replace("_", " ")}`); load(); } catch (e) { toast.error(errMsg(e)); } };
   if (!d) return <div className="h-40 lg-skeleton rounded-3xl" />;
   if (d.error) return <p className="text-sm text-ink/60" data-testid="review-error">{d.error}</p>;
   return <section className="space-y-4" data-testid="review-queue">
     <p className="text-sm text-ink/70" data-testid="review-count">{d.count} picture card{d.count === 1 ? "" : "s"} need review. Filling a field edits the card only; where the picture is placed never changes.</p>
     {d.recent.length > 0 && <details className="glass rounded-2xl p-4" data-testid="review-recent"><summary className="min-h-[44px] cursor-pointer font-semibold text-ink">Recently reviewed</summary>
-      <ul className="mt-2 space-y-1 text-sm">{d.recent.map((r) => <li key={`${r.card_id}-${r.at}-${r.field}`} className="flex flex-wrap items-center gap-2" data-testid={`review-log-${r.card_id}-${r.field}`}>
+      <ul className="mt-2 space-y-1 text-sm">{d.recent.map((r, i) => <li key={`${r.card_id}-${r.at}-${r.field}`} className="flex flex-wrap items-center gap-2" data-testid={`review-log-${r.card_id}-${r.field}`}>
         <span className="text-ink/75">{r.field.replace("_", " ")} {r.action === "confirm" ? "confirmed" : `${show(r.old)} → ${show(r.new)}`} · {r.by}, {when(r.at)}{r.undone_at ? " · undone" : ""}</span>
-        {!r.undone_at && <QuietButton onClick={() => undo(r.card_id)} className="min-h-[36px]" data-testid={`review-undo-${r.card_id}-${r.field}`}><RotateCcw className="h-3.5 w-3.5" />Undo</QuietButton>}</li>)}</ul></details>}
+        {!r.undone_at && !d.recent.slice(0, i).some((y) => !y.undone_at && y.card_id === r.card_id && y.field === r.field) && <QuietButton onClick={() => undo(r.card_id, r.field)} className="min-h-[36px]" data-testid={`review-undo-${r.card_id}-${r.field}`}><RotateCcw className="h-3.5 w-3.5" />Undo</QuietButton>}</li>)}</ul></details>}
     {d.items.slice(0, n).map((x) => <ReviewCard key={x.id} x={x} onSaved={saved} />)}
     {d.items.length > n && <QuietButton onClick={() => setN((k) => k + 24)} className="min-h-[44px]" data-testid="review-more">Show more ({d.items.length - n} left)</QuietButton>}
     {!d.items.length && <p className="text-sm text-emerald-800" data-testid="review-empty">Every picture card is complete.</p>}

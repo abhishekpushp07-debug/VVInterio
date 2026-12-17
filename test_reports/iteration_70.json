@@ -1,0 +1,41 @@
+{
+  "summary": "POL1 (P1.1 compare, P1.2 private quotation link + WhatsApp, P1.3 Needs-review queue) tested on backend and UI, plus a COST1 regression check. Backend: e1_tests/test_tscheck_pol1.py 19/19 passed. My new public-URL suite tests/test_pol1_quote_review_public.py 16/16 passed. COST1/COST1-sdet/CUS4 e1 tests 17/17 passed. scripts/pol1_review_proof.py printed changed: [] and real_card_identical: true. UI at 1920 px. JRN-810: Owner added a line by hand (Save stays disabled until a reason is typed). Compare showed Changed 1 → 2 (+₹60,800), Added TEST_brass handles (+₹1,800) and the total ₹17,61,002.50 → ₹18,34,870.50 (+₹73,868). A remove done in the UI (window.prompt reason) showed as Removed −₹1,17,600. A Consultant sees compare but no add or remove buttons. JRN-812: Send on WhatsApp on the draft closes the blank tab and shows the toast 'Send the quotation first'. JRN-811: on sent v1 the popup goes to wa.me (redirects to api.whatsapp.com) and the text has the private /q/ link. Links lists the active link with Revoke, and the Timeline has 'link opened in WhatsApp' and 'link revoked' entries. JRN-813: /q/{token} signed out at 390 px shows q-page, q-title, 63 q-line and q-total; meta robots is noindex, nofollow; there is no sideways scroll (scrollWidth 390); the PDF is application/pdf with X-Robots-Tag noindex; no staff names. robots.txt has 'Disallow: /q/' and the sitemap has no /q/. Only the sha256 token_hash is stored. JRN-814: after a Revoke in the UI, and for an unknown token, the page shows q-gone and the API returns 410. JRN-815/817 roles: Designer and Front desk get 403 on compare and on links; Consultant, Designer and Front desk get 403 on review; signed out gets 401. The UI hides the Needs review tab for non-Owners. JRN-816: review-count shows 161 (155 real cards plus 6 tscheck cards from parallel pytest runs). Pictures load (lazy). JRN-817: on a tscheck card, filling materials (teak wood + brass) showed 'materials filled by Meera Kapoor, <time>'. Confirm as is on colours removed the card from the queue (count 161 → 160). Undo under Recently reviewed brought the card back with colours flagged. COST1 UI: Download PDF (Q-…-v2.pdf) and Use as deal value both work. Two defects: Undo on a 'Recently reviewed' row always undoes the card's latest review, not the row clicked; Estimator cannot reach the quotation UI at all.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/asset1/review/{cid}/undo", "issue": "Takes no field: it always undoes the latest un-undone review of the card. The UI shows a separate Undo button on every 'Recently reviewed' row (review-undo-{cid}-{field}), so clicking Undo on the 'materials' row after a later 'colours' confirm undoes colours (reproduced through the API: the materials-row undo returned field=colours). Accept an optional field (or a review id) and undo that one, or show Undo only on the card's latest row."},
+      {"endpoint": "GET /api/public/q/{token}", "issue": "Sending v2 does not supersede v1, so a live v1 link keeps showing the older prices after v2 is sent (live() only checks status == 'sent'). Consider making older-version links stop working once a newer version is sent, or show a 'newer version exists' note."},
+      {"endpoint": "POST /api/asset1/review/{cid}/undo", "issue": "Undo $unset field_reviews.{field}, so any earlier review record for that field on the card is lost; the card_reviews log is kept. Low impact."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FamilyProfile (/families/:id) as Estimator", "issue": "GET /api/families/{id} returns 403 for the Estimator, and the page throws an unhandled rejection (dev overlay 'Request failed with status code 403'). QuotationSection is gated to Owner/Consultant/Estimator, but the Estimator can never reach it, so the Estimator's add/remove-line and rate rights (REQ for Owner + Estimator) exist only through the API. This was already true in COST1; add/remove now makes it more visible.", "selector": "[data-testid=quote-section]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/q/{token} public page", "issues": ["The footer 'Private link · works until …' is text-[#2B2620]/50 on cream: low contrast.", "Internal notes like 'Not measured yet' show to the client on every line. Check this is wanted.", "'1 nos' wording."]},
+      {"screen": "Quotation remove line", "issues": ["Uses the native window.prompt for the reason. Use an inline or shadcn dialog to match the add-line form."]},
+      {"screen": "Family Payments (existing, not POL1)", "issues": ["The milestone Due field still uses the browser's native date picker (mm/dd/yyyy)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pol1_quote_review_public.py", "/app/backend/tests/pol1_ui_fixture.py", "/app/backend/e1_tests/test_tscheck_pol1.py", "/app/test_reports/pytest/pol1_public.xml"],
+  "action_items": [
+    "Review undo: undo the field or review the user clicked (add an optional field / review id to POST /asset1/review/{cid}/undo), or show Undo only on the card's latest review.",
+    "Give the Estimator a way into the quotation UI (for example let the Estimator read the family profile, or add a quotation page they can open), and handle the 403 on FamilyProfile instead of throwing an unhandled rejection.",
+    "Optional: stop older-version quotation links once a newer version is sent; raise the contrast of the /q/ footer text."
+  ],
+  "critical_code_review_comments": [
+    "review_queue.undo matches only card_id and undone_at None. The per-row Undo buttons in ReviewQueue.jsx call the same endpoint, so the row and the action can differ.",
+    "quote_links.live does not check whether a newer sent version exists.",
+    "The QuoteCompare <details> collapses on each version switch, and it refetches only on cur.id, cur.total or with_. Fine."
+  ],
+  "updated_files": ["/app/backend/tests/test_pol1_quote_review_public.py", "/app/backend/tests/pol1_ui_fixture.py"],
+  "success_rate": {"backend": "100% (52/52 API tests; 1 minor logic defect found by review + API repro)", "frontend": "95% (all POL1 journeys pass; Estimator has no UI path)"},
+  "test_credentials": "owner/consultant/estimator/designer/frontdesk @vvinterio.test / VVstudio#2026",
+  "seed_data_creation": "tscheck-cost1-pol1* families (and their quotations and quote_links), plus tscheck-pol1t-* and tscheck-pol1ui-* fit_cards. All archived by archive_residue.py (live tscheck fit_cards: 0). The real card vv-bebd2d70-ce5 was touched only by pol1_review_proof.py (confirm + undo), comes back identical, and its review log is archived. Live real queue count is back to 155.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Family profile route is /families/:id (not /studio/families). Assets is /studio/assets, tab testid asset-tabs-review. Make a fixture with python tests/pol1_ui_fixture.py (it prints fid, v1, v2 and card). ReviewQueue shows 24 cards per page; click review-more to reach a new tscheck card. Remove line uses window.prompt (accept the dialog). Run tests/test_pol1_quote_review_public.py with -n0 (tests depend on module order). Afterwards run archive_residue.py.",
+  "rca of the issue": "Review Undo mismatch: ReviewQueue.jsx line 59 renders Undo per log row but calls api.post(`/asset1/review/${cid}/undo`) with no field. review_queue.undo picks the latest card_reviews doc where undone_at is None, sorted by at desc. Repro: fill materials → confirm colours → click Undo on the materials row → colours is restored instead. Fix: pass the field/at and filter on it, or show Undo only on the latest row per card."
+}

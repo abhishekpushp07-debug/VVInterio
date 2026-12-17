@@ -91,11 +91,13 @@ async def public_quote(token: str, response: Response):
     f = await db.projects.find_one({"id": q["family_id"]}, {"_id": 0, "name": 1})
     name, phone, _ = await studio()
     fam = ((f or {}).get("name") or "").replace(" family", "")
+    newer = await db.quotations.find_one({"number": q["number"], "status": "sent", "version": {"$gt": q["version"]}, "archived": {"$ne": True}}, {"_id": 0, "version": 1}, sort=[("version", -1)])
     response.headers.update(PRIVATE)
     return {"studio": name, "phone": phone, "family": f"{fam.split(' ')[-1] if fam else 'Your'} family", "number": q["number"], "version": q["version"],
             "flat": q.get("flat"), "design": q.get("design"), "level": q.get("level_label"), "sent_on": (q.get("sent_at") or "")[:10],
             "lines": [{k: x.get(k) for k in CLIENT_LINE} | {"kept": x["kind"] == "retained"} for x in q["lines"]],
-            **{k: q[k] for k in ("subtotal", "discount", "taxable", "gst_pct", "gst", "total")}, "expires_at": s["expires_at"]}
+            **{k: q[k] for k in ("subtotal", "discount", "taxable", "gst_pct", "gst", "total")}, "expires_at": s["expires_at"],
+            "newer_version": newer and newer["version"]}
 
 
 @router.get("/public/q/{token}/pdf", summary="POL1: the quotation PDF behind a live private link (inline, noindex)")

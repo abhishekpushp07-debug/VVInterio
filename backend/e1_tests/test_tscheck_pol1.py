@@ -220,3 +220,31 @@ def test_review_privacy(card, who, code):
     assert c.post(f"/asset1/review/{card}", json={"field": "materials", "value": ["brass"]}).status_code == code
     assert c.post(f"/asset1/review/{card}/undo").status_code == code
     assert DB.fit_cards.find_one({"id": card})["materials"] == []
+
+
+def test_undo_one_field_out_of_order(owner, card):
+    ok(owner.post(f"/asset1/review/{card}", json={"field": "materials", "value": ["brass"]}))
+    ok(owner.post(f"/asset1/review/{card}", json={"field": "colours", "confirm": True}))
+    u = ok(owner.post(f"/asset1/review/{card}/undo", params={"field": "materials"}))
+    assert u["field"] == "materials" and u["left"] == ["materials"]
+    c = DB.fit_cards.find_one({"id": card})
+    assert c["materials"] == [] and c["colours"] == ["Greige", "Olive"] and "colours" in c["field_reviews"] and "materials" not in c["field_reviews"]
+    ok(owner.post(f"/asset1/review/{card}", json={"field": "materials", "value": ["glass"]}))
+    ok(owner.post(f"/asset1/review/{card}", json={"field": "materials", "value": ["teak wood"]}))
+    ok(owner.post(f"/asset1/review/{card}/undo", params={"field": "materials"}))
+    c = DB.fit_cards.find_one({"id": card})
+    assert c["materials"] == ["glass"] and c["field_reviews"]["materials"]["action"] == "fill"  # the earlier review record comes back
+
+
+def test_old_version_link_says_newer_sent(owner):
+    fid = new_family(owner, "pol1-newer", measure=False)
+    v1 = ok(owner.post(f"/families/{fid}/quotations", json={}))
+    ok(owner.post(f"/quotations/{v1['id']}/send"))
+    tok = ok(owner.post(f"/quotations/{v1['id']}/links"))["token"]
+    assert anon().get(f"/public/q/{tok}").json()["newer_version"] is None
+    x = v1["lines"][0]
+    v2 = ok(owner.patch(f"/quotations/{v1['id']}/lines/{x['id']}", json={"qty": x["qty"] + 1}))
+    assert anon().get(f"/public/q/{tok}").json()["newer_version"] is None  # a draft v2 is not shown
+    ok(owner.post(f"/quotations/{v2['id']}/send"))
+    p = anon().get(f"/public/q/{tok}").json()
+    assert p["newer_version"] == 2 and p["version"] == 1 and p["total"] == v1["total"]

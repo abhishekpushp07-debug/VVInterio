@@ -1,0 +1,28 @@
+{
+  "iteration": 52,
+  "phase": "app1",
+  "passed": 11,
+  "failed": 0,
+  "retest_needed": true,
+  "bugs": [],
+  "action_items": [
+    {"type": "flaky", "severity": "low", "detail": "test_signin_ok_and_wrong_password hit an httpx ReadTimeout (30s) on login during the first run and passed on rerun (1.4s). The first browser sign-in through ingress also took more than 5s. Looks like a cold-start delay, not a logic bug."},
+    {"type": "human_verification", "severity": "medium", "detail": "Still needs a human on a real device: camera capture for measurement and docs photos, native WebView walkthroughs (the browser preview uses an iframe), the hand-off to the WhatsApp app (only the wa.me href was checked), real-device speed, and the top-of-screen offline banner."},
+    {"type": "note", "severity": "low", "detail": "JRN-797: the Green Meadows C-1102 fit data only returns Comfortable/Tight. No 'Not workable' case exists for this flat, so the check confirms each spacing badge is one of the 3 allowed labels; it could not show all 3."},
+    {"type": "note", "severity": "low", "detail": "Consultants only see their own families. Fixtures for consultant flows were created as consultant@ (FS-2026-06631 money/share, FS-2026-06638 measurement/note/present). An earlier owner-created fixture, FS-2026-06601 (tscheck-app1sdet-6463b1), is left as residue in the tscheck namespace."}
+  ],
+  "checks": [
+    {"criterion": "JRN-790/791 Sign-in", "name": "test_tscheck_app1_sdet.py::test_signin_ok_and_wrong_password", "lane": "backend", "status": "flaky", "evidence": "Run 1: ReadTimeout on POST /api/auth/login. Rerun: 200 OK; wrong password -> 401 invalid_credentials."},
+    {"criterion": "JRN-792 Families search", "name": "test_tscheck_app1_sdet.py::test_search_by_flat_and_name", "lane": "backend", "status": "passed", "evidence": "GET /api/families?q=<tscheck name> includes the new fid; q=C-1102 returns C-1102 families."},
+    {"criterion": "JRN-793/794 Money roles + privacy", "name": "test_tscheck_app1_sdet.py::test_money_roles", "lane": "backend", "status": "passed", "evidence": "consultant GET /cus2/families/{fid}/money 200 total=94400000 paid_total=10000000 (paise). designer@ and frontdesk@ are refused on money and quotations."},
+    {"criterion": "JRN-795/796 Measurement + note", "name": "test_tscheck_app1_sdet.py::test_measurement_and_note", "lane": "backend", "status": "passed", "evidence": "POST /cus/families/{fid}/measurements 200 (2 rooms); GET shows 14.25; POST /cus/families/{fid}/notes 200 and the note text is in GET /families/{fid}."},
+    {"criterion": "JRN-798/799 Share", "name": "test_tscheck_app1_sdet.py::test_share_link", "lane": "backend", "status": "passed", "evidence": "POST /families/{fid}/shares 200; GET shares lists at least 1."},
+    {"criterion": "JRN-790/791/792/793 Sign-in, search, money profile", "name": "app1-signin-search-money", "lane": "browser", "status": "passed", "evidence": "Wrong password shows exactly 'Email or password is not right'. Session survives reload. Search by C-1102 and by name both find the family. Tabs shown: home, measure, docs, timeline, money, quotation. App shows deal total 9,44,000, paid 1,00,000, balance 8,44,000, matching API /cus2/.../money."},
+    {"criterion": "JRN-794 Privacy", "name": "app1-privacy-designer-frontdesk", "lane": "browser", "status": "passed", "evidence": "As designer@ and frontdesk@: no money or quotation tabs. Families list and the home/measure/docs/designs/timeline tabs contain no ₹, VV-R-, 'Quotation' or 'Deal & payments' text."},
+    {"criterion": "JRN-795/796 Measurement + note", "name": "app1-measure-note", "lane": "browser", "status": "passed", "evidence": "ft-in entry 16'6\"x14'3\" and 13'0\"x12'6\" -> POST 200. API returns MBR01 16.5x14.25, BED01 13.0x12.5. Meeting note appears on the Timeline in the app and in API GET /families/{fid}."},
+    {"criterion": "JRN-797 Present", "name": "app1-present-chapters-spacing", "lane": "browser", "status": "passed", "evidence": "All 6 chapters open (welcome, flat, indesign, moodboards, customise, review) with no ₹, Rs, INR or 'price' text. Room by room with Spacing on shows Comfortable/Tight badges only."},
+    {"criterion": "JRN-798/799 Films + share", "name": "app1-films-share-owner", "lane": "browser", "status": "passed", "evidence": "Owner: Atelier film plays in a <video> (Atelier_Mobile asset). Marine walkthrough loads in an iframe (vv-interio-marine...chatgpt.site). Share made /s/o7eD3z...; WhatsApp href is https://wa.me/?text=... with the link; API share list has an Active row."},
+    {"criterion": "JRN-801 Layout", "name": "app1-layout-360", "lane": "browser", "status": "passed", "evidence": "At 360x740, on login, families, profile, measure form and present: 0 tappable controls under 44px, 0 overlaps, 0 green colours, no horizontal scroll."},
+    {"criterion": "JRN-790 Sign-in (rerun of backend file)", "name": "test_tscheck_app1_sdet.py (full rerun)", "lane": "backend", "status": "passed", "evidence": "5 passed in 6.16s"}
+  ]
+}

@@ -41,11 +41,12 @@ export default function QuotePage() {
     <header className="mx-auto max-w-4xl space-y-2"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6A3B]">{d.studio} · for the {d.family}</p>
       <h1 className={`font-serif text-4xl sm:text-5xl ${ink}`} data-testid="q-title">Quotation {d.number} · v{d.version}</h1>
       <p className="text-[#2B2620]/65" data-testid="q-meta">{[d.flat && `Flat ${d.flat}`, d.design, d.level, d.sent_on && `dated ${new Date(d.sent_on).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}`].filter(Boolean).join(" · ")}</p>
+      {d.newer_version && <p className="rounded-2xl bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-900" data-testid="q-newer">The studio has since sent version {d.newer_version} of this quotation. Ask them for its link.</p>}
       <a href={`${BASE}/api/public/q/${token}/pdf`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#2B2620] px-5 text-sm font-semibold text-white" data-testid="q-pdf"><FileDown className="h-4 w-4" />Open the PDF</a></header>
     <div className="mx-auto mt-8 max-w-4xl space-y-8">{rooms.map((r) => <Room key={r} name={r} lines={d.lines.filter((x) => x.room === r)} />)}
       <div className="ml-auto max-w-sm space-y-1.5 rounded-[22px] bg-white/80 p-5 text-sm shadow-sm" data-testid="q-totals">
         {row("Subtotal", inr(d.subtotal), "q-subtotal")}{d.discount > 0 && row("Discount", `−${inr(d.discount)}`, "q-discount")}
         {row(`GST ${d.gst_pct}%`, inr(d.gst), "q-gst")}{row("Total", inr(d.total), "q-total", true)}</div></div>
-    <footer className="mx-auto mt-12 max-w-4xl text-xs text-[#2B2620]/50">Private link · works until {new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}{d.phone ? ` · Questions? Call ${d.phone}` : ""}</footer>
+    <footer className="mx-auto mt-12 max-w-4xl text-xs text-[#2B2620]/70">Private link · works until {new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}{d.phone ? ` · Questions? Call ${d.phone}` : ""}</footer>
   </main>;
 }

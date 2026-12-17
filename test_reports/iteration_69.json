@@ -1,0 +1,25 @@
+{
+  "summary": "Checked test-suite parallel safety only. No backend source was changed (server.py md5 unchanged, git status clean for backend). The FM2 parallel set (reuse, choose, fm2br, fm2br_fit_truth at -n 4) ran 3 times: 9/9 passed each time. Full e1 run #1: 280 passed, 9 skipped, 1 failed (test_tscheck_cus3.py::test_gst_summary_and_csv, a known parallel flake unrelated to FM2). Full e1 run #2: 281 passed, 9 skipped, 0 failed in 573s. test_tscheck_fm2_reuse passed in both full runs. After running archive_residue.py, all active tscheck counts are 0 (leads, families, layouts, sites); a second call archived nothing. Residue was archived, not deleted.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "e1_tests/test_tscheck_cus3.py::test_gst_summary_and_csv", "issue": "Intermittent failure in a parallel full run (1 of 2 runs): assert ((2159-2157)-2)==1. The delta check removes receipts that other workers add while the test runs, but not receipts that were already in 'seen' and that another worker (the cus2 cancel tests) cancels in between. /cus3/gst counts only status=='Received', so the summary loses one. Passes 3/3 with -n 0. This is a test isolation problem, not an app bug."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/test_reports/pytest/e1_full.xml", "/app/test_reports/pytest/e1_full_run2.xml"],
+  "action_items": [
+    "Make test_gst_summary_and_csv parallel-safe. Either also subtract receipts in `seen` that are missing from g['receipts'] (cancelled or archived by other workers) and their amount/taxable/gst, or put it under a shared cross-worker lock with the cus2 payment/cancel suites (same pattern as fm2_lock)."
+  ],
+  "critical_code_review_comments": [
+    "test_tscheck_fm2_reuse._layout: on a 401 it makes a new client with client_for() for one GET only. Later calls in the test still use the shared owner client that was signed out, so a sign-out mid-test would still fail in layout_opt/choose. The client is also never closed. This is acceptable because no e1 suite currently signs the owner out (grep shows no signout in e1_tests).",
+    "The fm2_lock.py files in e1_tests and tests share /tmp/vv_fm2_suites.lock, so FM2 modules from both trees run serially. This is correct."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "FM2 parallel set 100% (3/3 runs). Full e1: run1 99.7% (1 flaky failure outside FM2), run2 100%", "frontend": "not tested (backend only)"},
+  "flaky_tests": ["e1_tests/test_tscheck_cus3.py::test_gst_summary_and_csv - failed 1 of 2 full parallel runs (50%)"],
+  "seed_data_creation": "None. Only tscheck data created by the suites, archived afterwards by archive_residue.py.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "pytest.ini forces -n 2 --dist loadscope; -n 4 on the command line overrides it. A full e1 run takes about 9.5 min, so run it in the background and poll. The FM2 fix holds. The only remaining flake is cus3 GST delta vs cus2 cancellations."
+}
