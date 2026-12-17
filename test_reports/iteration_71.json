@@ -1,0 +1,38 @@
+{
+  "summary": "POL2 tested on the backend and in the UI, plus a regression check of POL1 and COST1. Backend: e1_tests/test_tscheck_pol2.py and test_tscheck_pol1.py passed 28/28. My new public-URL suite tests/test_pol2_quotations_public.py passed 10/12, and tests/test_pol1_quote_review_public.py passed 16/16. UI checks used Estimator at 1920 px and 390 px. JRN-830: Sell → Quotations (nav-quotations) opens /studio/quotations. Each row shows number · version, family · Flat C-1102, status, total, design and the opened state. The filters work (Sent 6 / Draft 5 / Used as deal 0 / All 11) and so does search. The page has no Payment, Receipt or Deal text. JRN-831: on quote-page there is no quote-use-deal and no quote-make. A rate change through the two prompts made v2 with 'Rate changed: TEST_ thicker ply', and the total went from ₹17,61,002.50 to ₹17,71,858.50. Add-line Save stays disabled until a reason is typed. After saving, the line shows 'Added by hand' with 'Why: Exposed edges', and the total became ₹17,72,920.50. JRN-832: a rate change with no reason, or a reason of only spaces, returns 400. JRN-833: an Estimator tap on quote-wa opened the wa.me popup. The link row showed 'Not opened yet'. After two signed-out opens of /q/{token}, it showed 'Opened 17 Dec, 6:30 am'. opened_at was stored once and did not change on later opens. The Timeline has exactly one 'Family opened quotation Q-2026-0286 v1 link' line. Six parallel opens also gave one line. JRN-834: a fresh link shows 'Not opened yet' on the link row and on the list. JRN-835: Designer and Front desk get 403 on both endpoints and have no menu entry; a direct URL shows 'Only sales staff can see quotations'. Signed out gets 401. JRN-836: as Estimator, GET /families/{id} returns 403 and use-as-deal returns 403. Consultant and Owner see the list. One defect, against REQ-1213: the 'Family opened quotation' Timeline line also appears for Designer and Front desk, both in the API and on the family Timeline in the UI.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/families/{id} (timeline) + quote_links.first_open", "issue": "REQ-1213 says the line is 'for money roles', but 'Family opened quotation Q-… v… link' is shown to Designer and Front desk. The cause: families.MONEY_EVENTS filters lines that start with 'Quotation ', and this line starts with 'Family opened quotation'. It also exposes the quotation number to non-sales roles. Confirmed in the API and in the UI family Timeline.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/quotations", "issue": "links and opened_at are added up across all versions of a number, and revoked links are counted too. So a v2 Draft row can show 'Opened …' from a v1 link. A number whose only link was revoked shows 'Not opened yet' rather than 'No link sent' or 'Revoked'. Please check this is what you intend."},
+      {"endpoint": "GET /api/quotations/{id}/versions", "issue": "The docstring says 'no deal data', but view() still returns used_as_deal_at and used_as_deal_by to the Estimator. The UI hides them; the API should strip them for the Estimator."},
+      {"endpoint": "GET /api/public/q/{token}", "issue": "In the preview, opens goes up by 2 per page view, because React.StrictMode runs the QuotePage effect twice in dev. The production build is not affected. opened_at is correct."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Quotations list at 390 px", "issues": ["A long family name is cut off, so ' · Flat C-1102' is not visible on mobile. Consider putting the flat on its own line."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pol2_quotations_public.py", "/app/backend/tests/pol2_ui_fixture.py", "/app/backend/tests/test_pol1_quote_review_public.py", "/app/backend/e1_tests/test_tscheck_pol2.py", "/app/test_reports/pytest/pol2_results.xml"],
+  "action_items": [
+    "Add 'Family opened quotation' to families.MONEY_EVENTS, or log the line with a 'Quotation …' prefix, so Designer and Front desk do not see it (REQ-1213). Then add an e1 test for it.",
+    "Optional: strip used_as_deal_at and used_as_deal_by from /quotations/{id}/versions for the Estimator.",
+    "Optional: work out opened_at and links on the list from the shown version, or from non-revoked links."
+  ],
+  "critical_code_review_comments": [
+    "quote_links.first_open: the atomic update on opened_at None is correct and survives the race (6 parallel opens → 1 line).",
+    "quotes.all_q reads every family and quotation on each call with no pagination. That is fine now, but it will get slow as data grows.",
+    "Quotation.jsx: Estimator sees no use-deal, no make and no used-deal text. Good."
+  ],
+  "updated_files": ["/app/backend/tests/test_pol2_quotations_public.py (new)", "/app/backend/tests/pol2_ui_fixture.py (new)"],
+  "success_rate": {"backend": "93% (38/40 across e1 + my public suites; the 2 failures are the Timeline leak)", "frontend": "100% of POL2 UI flows work; one role-leak defect on the family Timeline"},
+  "seed_data_creation": "tscheck-cost1-TEST_* families, quotations and links made through the API. All archived with archive_residue.py (11 families, 17 quotations, 14 quote links). No seeded data was changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_pol2_quotations_public.py (pytest.ini uses xdist loadscope; test_open_line_hidden_from_non_money depends on test_first_open in the same module). UI fixture: python tests/pol2_ui_fixture.py prints the ids. The family profile route is /families/:id, and the timeline testid is family-timeline. Run archive_residue.py at the end.",
+  "rca of the issue": "families.family_route hides timeline lines whose text starts with one of MONEY_EVENTS ('Quotation ', 'Payment ', …) from non-money roles. quote_links.first_open logs 'Family opened quotation …', which matches none of those prefixes, so the line goes through for Designer and Front desk. Repro: make and send a quotation, create a link, open /q/{token} signed out, then GET /api/families/{fid} as designer@ — the timeline contains the line. Fix: add 'Family opened quotation' to MONEY_EVENTS."
+}

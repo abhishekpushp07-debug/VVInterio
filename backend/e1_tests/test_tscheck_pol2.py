@@ -113,3 +113,19 @@ def test_open_race_one_line(owner):
         codes = list(ex.map(lambda _: httpx.get(f"{BASE}/public/q/{tok}", timeout=30).status_code, range(6)))
     assert codes == [200] * 6
     assert sum(1 for t in DB.projects.find_one({"id": fid})["timeline"] if t["text"].startswith("Family opened quotation")) == 1
+
+
+def test_open_line_money_roles_only(owner):
+    fid = new_family(owner, "pol2-tl", measure=False)
+    q = ok(owner.post(f"/families/{fid}/quotations", json={}))
+    ok(owner.post(f"/quotations/{q['id']}/send"))
+    tok = ok(owner.post(f"/quotations/{q['id']}/links"))["token"]
+    anon().get(f"/public/q/{tok}")
+    line = f"Family opened quotation {q['number']} v1 link"
+    assert any(t["text"] == line for t in ok(owner.get(f"/families/{fid}"))["timeline"])
+    assert any(t["text"] == line for t in ok(client_for("consultant@vvinterio.test").get(f"/families/{fid}"))["timeline"])
+    for who in ("designer@vvinterio.test", "frontdesk@vvinterio.test"):
+        tl = ok(client_for(who).get(f"/families/{fid}"))["timeline"]
+        assert not any(q["number"] in t["text"] or "uotation" in t["text"] for t in tl), who
+    vs = ok(client_for("estimator@vvinterio.test").get(f"/quotations/{q['id']}/versions"))["quotations"]
+    assert all("used_as_deal_at" not in v and "used_as_deal_by" not in v for v in vs)

@@ -173,7 +173,8 @@ async def all_q(user=Depends(quoters)):
 async def versions(qid: str, user=Depends(quoters)):
     q = await get_q(qid)
     f = await db.projects.find_one({"id": q["family_id"]}, {"_id": 0, "name": 1})
-    vs = [view(x) async for x in db.quotations.find({"number": q["number"], "archived": {"$ne": True}}, {"_id": 0}).sort("version", -1)]
+    hide = {"_id": 0, **({"used_as_deal_at": 0, "used_as_deal_by": 0} if user["role"] == "Estimator" else {})}
+    vs = [view(x) async for x in db.quotations.find({"number": q["number"], "archived": {"$ne": True}}, hide).sort("version", -1)]
     return {"number": q["number"], "family_id": q["family_id"], "family": (f or {}).get("name"), "flat": q.get("flat"), "quotations": vs}
 
 

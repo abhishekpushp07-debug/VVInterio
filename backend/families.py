@@ -165,7 +165,7 @@ async def get_family(fid):
     return f
 
 
-MONEY_EVENTS = ("Quotation ", "Payment ", "A payment was cancelled", "Deal saved", "Deal changed", "Agreement version", "Private document")
+MONEY_EVENTS = ("Quotation ", "Family opened quotation", "Payment ", "A payment was cancelled", "Deal saved", "Deal changed", "Agreement version", "Private document")
 
 
 @router.get("/families/{fid}", summary="Family profile (Owner / Consultant / Front desk / Designer): members, flats with rooms, brief, private budget band, timeline")

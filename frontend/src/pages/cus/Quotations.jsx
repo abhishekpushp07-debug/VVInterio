@@ -16,7 +16,7 @@ export const opened = (o) => (o.links ? (o.opened_at ? `Opened ${when(o.opened_a
 function Row({ x, go }) {
   return <button type="button" onClick={go} className="glass grid w-full grid-cols-2 items-center gap-2 rounded-2xl p-4 text-left text-sm transition-transform hover:-translate-y-0.5 md:grid-cols-[150px_1fr_110px_120px_130px_150px_20px]" data-testid={`quotes-row-${x.number}`}>
     <span className="font-semibold text-ink" data-testid={`quotes-number-${x.number}`}>{x.number} · v{x.version}</span>
-    <span className="min-w-0 truncate text-ink/80"><span className="font-semibold text-ink">{x.family}</span>{x.flat ? ` · Flat ${x.flat}` : ""}</span>
+    <span className="min-w-0"><span className="block truncate font-semibold text-ink">{x.family}</span>{x.flat && <span className="block text-xs text-ink/60">Flat {x.flat}</span>}</span>
     <span><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${TONE[x.status]}`} data-testid={`quotes-status-${x.number}`}>{x.status}</span></span>
     <span className="tabular-nums font-semibold" data-testid={`quotes-total-${x.number}`}>{inr(x.total)}</span>
     <span className="text-xs text-ink/60">{x.design}</span>
