@@ -269,12 +269,13 @@ async def merge(tid: str, body: MergeIn, user=Depends(OWNER)):
     refs = await move_refs(tid, b["id"], "merge")
     add = sorted({norm(a["name"]), *a.get("aliases", [])} - set(b.get("aliases") or []) - {norm(b["name"])})
     await db.tags.update_one({"id": b["id"]}, {"$addToSet": {"aliases": {"$each": add}}})
-    cats = [c["id"] async for c in db.tags.find({"group": "categories", "rooms": tid}, {"_id": 0, "id": 1})] if a["group"] == "rooms" else []
+    had = [c async for c in db.tags.find({"group": "categories", "rooms": tid}, {"_id": 0, "id": 1, "rooms": 1})] if a["group"] == "rooms" else []
+    cats, fresh = [c["id"] for c in had], [c["id"] for c in had if b["id"] not in c["rooms"]]
     for c in cats:
         await db.tags.update_one({"id": c}, {"$addToSet": {"rooms": b["id"]}})
         await db.tags.update_one({"id": c}, {"$pull": {"rooms": tid}})
     await db.tags.update_one({"id": tid}, {"$set": {"archived_at": now_iso(), "merged_into": b["id"]}})
-    await log(user, "merge", tid, out(a), {"into": b["id"], "aliases_added": add, "categories_repointed": cats}, refs=refs)
+    await log(user, "merge", tid, out(a), {"into": b["id"], "aliases_added": add, "categories_repointed": cats, "kept_room_added_to": fresh}, refs=refs)
     return {"merged": tid, "into": b["id"], "moved": len(refs), "aliases_added": add}
 
 
@@ -322,6 +323,8 @@ async def undo(hid: str, user=Depends(OWNER)):
             await db.tags.update_one({"id": h["after"]["into"]}, {"$pull": {"aliases": {"$in": h["after"]["aliases_added"]}}})
         for c in (h["after"] or {}).get("categories_repointed") or []:
             await db.tags.update_one({"id": c}, {"$addToSet": {"rooms": tid}})
+        for c in (h["after"] or {}).get("kept_room_added_to") or []:  # exact: only where the merge added the kept room
+            await db.tags.update_one({"id": c}, {"$pull": {"rooms": h["after"]["into"]}})
     await db.tag_history.update_one({"id": hid}, {"$set": {"undone_at": now_iso(), "undone_by": user.get("id")}})
     await log(user, "undo", tid, None, {"undid": hid, "action": a, "name": (h.get("before") or {}).get("name") or (h.get("after") or {}).get("name"), "group": h.get("group")})
     return {"undone": hid, "action": a}

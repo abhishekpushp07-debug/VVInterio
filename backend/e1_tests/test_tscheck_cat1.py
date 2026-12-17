@@ -122,12 +122,13 @@ def test_c1_fixes_iteration_80():
     cat = o.post("/tags", json={"group": "categories", "name": f"tscheck-Loft bed {run}", "rooms": [loft["id"], rooms[0]]}).json()
     r = o.post(f"/tags/{loft['id']}/delete", json={})
     assert r.status_code == 409 and "categories use this room" in r.json()["error"]["message"]
-    m = o.post(f"/tags/{loft['id']}/merge", json={"into": rooms[1]}).json()
-    assert m["into"] == rooms[1] and set(DB.tags.find_one({"id": cat["id"]})["rooms"]) == {rooms[0], rooms[1]}
+    keep = o.post("/tags", json={"group": "rooms", "name": f"tscheck-Attic {run}"}).json()  # merge into a tscheck room: real tags never touched
+    m = o.post(f"/tags/{loft['id']}/merge", json={"into": keep["id"]}).json()
+    assert m["into"] == keep["id"] and set(DB.tags.find_one({"id": cat["id"]})["rooms"]) == {rooms[0], keep["id"]}
     assert not any(k.startswith("tg-roo-tscheck") for k in o.get("/tags/export").json()["categories_by_room"])
     hm = next(h for h in o.get(f"/tags/history?tag_id={loft['id']}").json() if h["action"] == "merge")
     o.post(f"/tags/history/{hm['id']}/undo")
-    assert loft["id"] in DB.tags.find_one({"id": cat["id"]})["rooms"]
+    assert set(DB.tags.find_one({"id": cat["id"]})["rooms"]) == {loft["id"], rooms[0]}  # exact restore
     z = o.post("/tags", json={"group": "styles", "name": f"tscheck-Ham {run}"}).json()
     o.patch(f"/tags/{z['id']}", json={"name": f"tscheck-Ham x {run}"})
     o.patch(f"/tags/{z['id']}", json={"name": f"tscheck-Ham y {run}"})
@@ -141,3 +142,4 @@ def test_c1_fixes_iteration_80():
     for tid in (y["id"], z["id"], cat["id"]):
         o.post(f"/tags/{tid}/delete", json={"untag": True})
     o.post(f"/tags/{loft['id']}/delete", json={"untag": True})
+    o.post(f"/tags/{keep['id']}/delete", json={"untag": True})

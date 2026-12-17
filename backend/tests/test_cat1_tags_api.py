@@ -43,7 +43,7 @@ def c():
 def cleanup():
     yield
     s = sess("owner@vvinterio.test")
-    for tid in CREATED:
+    for tid in reversed(CREATED):  # categories before the rooms they use (room delete is 409 while used)
         t = DB.tags.find_one({"id": tid}, {"_id": 0, "archived_at": 1})
         if t and not t.get("archived_at"):
             s.post(f"{BASE_URL}/tags/{tid}/delete", json={"untag": True})

@@ -1,6 +1,6 @@
 # CAT1 handoff (builder session 2 → next session)
 
-Status: C1.1–C1.7 are builder-done (see plan_master P22). C1.8 (full e1 + independent e2e) is in progress. Code: `backend/cat1.py`, `scripts/cat1_migrate.py`, `frontend/src/pages/cat1/TagsStudio.jsx`, and the tests in `e1_tests/test_tscheck_cat1.py`.
+Status: C1.1–C1.10 are builder-done (see plan_master P22). The independent tester runs were iteration_80, then iteration_81, and both findings are fixed. Waiting for root's independent CAT1 e2e. Code: `backend/cat1.py`, `scripts/cat1_migrate.py`, `frontend/src/pages/cat1/TagsStudio.jsx`, and the tests in `e1_tests/test_tscheck_cat1.py`.
 
 ## Design (decided, root rules applied)
 - **New collections only:**
