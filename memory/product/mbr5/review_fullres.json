@@ -56,6 +56,16 @@
    "verdict": "flaw",
    "note": "b1 00cb33bdba0e: framed script-quote print and a LOVE YOU TO THE cushion (text); r2 b507d8d5b9a5: framed photo of human figures (checked in a native crop)",
    "fix": "recompose excluding 00cb33bdba0e,b507d8d5b9a5"
+  },
+  "MB-432": {
+   "verdict": "flaw",
+   "note": "r2 39fc5d324b7a: a man in a suit standing in the doorway (a person), plus a mounted deer head",
+   "fix": "recompose excluding 39fc5d324b7a"
+  },
+  "MB-448": {
+   "verdict": "flaw",
+   "note": "r2 8f2dc40fd493: hotel room (kettle tray, banquette, wall AC); b1 da467ae2ad70: hotel room (bedside telephone, hotel headboard) = commercial interiors",
+   "fix": "recompose excluding 8f2dc40fd493,da467ae2ad70"
   }
  }
 }
