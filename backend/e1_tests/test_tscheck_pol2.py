@@ -1,0 +1,78 @@
+# POL2: Studio → Quotations (P2.1) and the link first-open notice (P2.2).
+import os
+
+import httpx
+import pytest
+from dotenv import load_dotenv
+from pymongo import MongoClient
+
+from conftest import BASE, client_for
+from cost1_helpers import new_family
+
+load_dotenv("/app/backend/.env")
+DB = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+
+
+@pytest.fixture(scope="module")
+def owner():
+    return client_for("owner@vvinterio.test")
+
+
+@pytest.fixture(scope="module")
+def est():
+    return client_for("estimator@vvinterio.test")
+
+
+def ok(r):
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def anon():
+    return httpx.Client(base_url=BASE, timeout=30)
+
+
+@pytest.fixture(scope="module")
+def quote(owner):
+    fid = new_family(owner, "pol2", measure=False)
+    q = ok(owner.post(f"/families/{fid}/quotations", json={}))
+    return fid, q
+
+
+def test_list_latest_version_family_flat_only(est, owner, quote):
+    fid, q = quote
+    ok(owner.post(f"/quotations/{q['id']}/send"))
+    x = q["lines"][0]
+    v2 = ok(owner.patch(f"/quotations/{q['id']}/lines/{x['id']}", json={"qty": x["qty"] + 1}))
+    rows = ok(est.get("/quotations"))["quotations"]
+    r = next(r for r in rows if r["number"] == q["number"])
+    assert r["id"] == v2["id"] and r["version"] == 2 and r["status"] == "Draft" and r["total"] == v2["total"] and r["family"].startswith("tscheck-cost1-pol2") and r["flat"] == "C-1102"
+    assert {k for row in rows for k in row} <= {"id", "number", "version", "family_id", "family", "flat", "design", "level", "status", "total", "updated_at", "links", "opened_at"}
+    assert not DB.quotations.find_one({"number": q["number"], "archived": True})
+    vs = ok(est.get(f"/quotations/{q['id']}/versions"))
+    assert vs["family"] == r["family"] and [v["version"] for v in vs["quotations"]] == [2, 1] and vs["quotations"][1]["frozen"]
+
+
+def test_estimator_edits_with_reasons(est, quote):
+    fid, q = quote
+    cur = next(r for r in ok(est.get("/quotations"))["quotations"] if r["number"] == q["number"])
+    full = ok(est.get(f"/quotations/{cur['id']}"))
+    line = next(x for x in full["lines"] if x["rate"] > 0)
+    r = est.patch(f"/quotations/{cur['id']}/lines/{line['id']}", json={"rate": line["rate"] / 100 + 100})
+    assert r.status_code == 400 and "reason" in r.json()["error"]["message"].lower()  # JRN-832
+    d = ok(est.patch(f"/quotations/{cur['id']}/lines/{line['id']}", json={"rate": line["rate"] / 100 + 100, "reason": "Site needs thicker ply"}))
+    nl = next(x for x in d["lines"] if x["id"] == line["id"])
+    assert nl["rate"] == line["rate"] + 10000 and nl["rate_reason"] == "Site needs thicker ply" and d["total"] > full["total"]
+    d2 = ok(est.post(f"/quotations/{cur['id']}/lines", json={"room": line["room"], "item": "tscheck edge banding", "basis": "rft", "qty": 10, "rate": 90, "reason": "Exposed edges"}))
+    add = next(x for x in d2["lines"] if x["kind"] == "added")
+    assert add["amount"] == 90000 and add["rate_reason"] == "Exposed edges" and d2["subtotal"] == d["subtotal"] + 90000
+    assert est.get(f"/families/{fid}").status_code == 403  # JRN-836: contract unchanged
+    assert est.post(f"/quotations/{cur['id']}/use-as-deal", json={}).status_code == 403
+
+
+@pytest.mark.parametrize("who,code", [("designer@vvinterio.test", 403), ("frontdesk@vvinterio.test", 403), (None, 401)])
+def test_list_privacy(quote, who, code):
+    _, q = quote
+    c = client_for(who) if who else anon()
+    assert c.get("/quotations").status_code == code
+    assert c.get(f"/quotations/{q['id']}/versions").status_code == code

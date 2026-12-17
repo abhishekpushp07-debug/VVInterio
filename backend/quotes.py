@@ -145,6 +145,31 @@ async def list_q(fid: str, user=Depends(quoters)):
     return {"quotations": [view(q) async for q in db.quotations.find({"family_id": fid, "archived": {"$ne": True}}, {"_id": 0}).sort([("created_at", -1), ("version", -1)])]}
 
 
+def state(q):
+    return "Used as deal" if q.get("used_as_deal_at") else "Sent" if q["status"] == "sent" else "Draft"
+
+
+@router.get("/quotations", summary="POL2: every live quotation, latest version per number, newest first (sales roles only). Family name and flat only: no deal, payment or receipt data")
+async def all_q(user=Depends(quoters)):
+    fams = {f["id"]: f.get("name") or "" async for f in db.projects.find({"kind": "family", "archived": {"$ne": True}}, {"_id": 0, "id": 1, "name": 1})}
+    top = {}
+    async for q in db.quotations.find({"archived": {"$ne": True}, "family_id": {"$in": list(fams)}}, {"_id": 0, "lines": 0, "removed": 0}):
+        if q["number"] not in top or q["version"] > top[q["number"]]["version"]:
+            top[q["number"]] = q
+    rows = [{"id": q["id"], "number": q["number"], "version": q["version"], "family_id": q["family_id"], "family": fams[q["family_id"]], "flat": q.get("flat"),
+             "design": q.get("design"), "level": q.get("level_label"), "status": state(q), "total": q["total"], "updated_at": q.get("updated_at") or q.get("sent_at") or q["created_at"]}
+            for q in top.values()]
+    return {"quotations": sorted(rows, key=lambda r: r["updated_at"], reverse=True)}
+
+
+@router.get("/quotations/{qid}/versions", summary="POL2: every version of this quotation's number, newest first, with the family name and flat (sales roles only; no deal data)")
+async def versions(qid: str, user=Depends(quoters)):
+    q = await get_q(qid)
+    f = await db.projects.find_one({"id": q["family_id"]}, {"_id": 0, "name": 1})
+    vs = [view(x) async for x in db.quotations.find({"number": q["number"], "archived": {"$ne": True}}, {"_id": 0}).sort("version", -1)]
+    return {"number": q["number"], "family_id": q["family_id"], "family": (f or {}).get("name"), "flat": q.get("flat"), "quotations": vs}
+
+
 class MakeIn(BaseModel):
     unit_id: Optional[str] = None
 

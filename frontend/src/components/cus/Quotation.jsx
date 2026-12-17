@@ -66,11 +66,11 @@ function AddLine({ rooms, onAdd }) {
     <QuietButton onClick={() => setF(null)} data-testid="quote-add-cancel">Cancel</QuietButton></div>;
 }
 
-export function QuotationSection({ fid, role, onChange }) {
+export function QuotationSection({ fid, seed, role, onChange }) {
   const [list, setList] = useState(null);
   const [cur, setCur] = useState(null);
-  const load = useCallback((keep) => api.get(`/families/${fid}/quotations`).then((r) => { setList(r.data.quotations); setCur((c) => r.data.quotations.find((x) => x.id === (keep || c?.id)) || r.data.quotations[0] || null); }).catch((e) => setList({ error: errMsg(e) })), [fid]);
-  useEffect(() => { load(); }, [load]);
+  const load = useCallback((keep) => api.get(seed ? `/quotations/${seed}/versions` : `/families/${fid}/quotations`).then((r) => { setList(r.data.quotations); setCur((c) => r.data.quotations.find((x) => x.id === (keep || c?.id)) || r.data.quotations[0] || null); }).catch((e) => setList({ error: errMsg(e) })), [fid, seed]);
+  useEffect(() => { load(seed); }, [load, seed]);
   const act = async (fn, msg) => { try { const r = await fn(); if (msg) toast.success(msg); await load(r.data.id); onChange && onChange(); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   const make = () => act(() => api.post(`/families/${fid}/quotations`, {}), "Quotation made");
   const edit = (lid, body) => act(() => api.patch(`/quotations/${cur.id}/lines/${lid}`, body), cur.frozen ? "Saved as a new version" : null);
@@ -95,7 +95,7 @@ export function QuotationSection({ fid, role, onChange }) {
     <div className="flex flex-wrap items-center gap-2">
       {list.map((x) => <button key={x.id} type="button" onClick={() => setCur(x)} className={`min-h-[44px] rounded-full px-4 text-sm font-semibold ${cur?.id === x.id ? "bg-ink text-white" : "bg-white/70"}`} data-testid={`quote-version-${x.number}-v${x.version}`}>
         {x.number} v{x.version} · {x.status === "sent" ? "Sent" : "Draft"}</button>)}
-      <QuietButton onClick={make} data-testid="quote-make"><FilePlus2 className="h-4 w-4" />{list.length ? "Make a fresh quotation" : "Make quotation"}</QuietButton></div>
+      {fid && <QuietButton onClick={make} data-testid="quote-make"><FilePlus2 className="h-4 w-4" />{list.length ? "Make a fresh quotation" : "Make quotation"}</QuietButton>}</div>
     {cur && <div className={`${card} space-y-4`} data-testid="quote-card">
       <div className="flex flex-wrap items-baseline gap-3"><h3 className="font-serif text-2xl" data-testid="quote-number">{cur.number} v{cur.version}</h3>
         <span className="text-sm text-ink/70">{cur.design} · {cur.level_label} · Flat {cur.flat}</span>
@@ -111,7 +111,7 @@ export function QuotationSection({ fid, role, onChange }) {
         <ShareQuote q={cur} onLogged={onChange} />
         <QuietButton onClick={pdf} data-testid="quote-pdf"><Download className="h-4 w-4" />Download PDF</QuietButton>
         {["Owner", "Consultant"].includes(role) && <QuietButton onClick={useDeal} data-testid="quote-use-deal"><HandCoins className="h-4 w-4" />Use as deal value</QuietButton>}
-        {cur.used_as_deal_at && <span className="self-center text-xs text-ink/60" data-testid="quote-used-deal">Used as the deal value {new Date(cur.used_as_deal_at).toLocaleDateString("en-IN")}</span>}</div>
+        {cur.used_as_deal_at && role !== "Estimator" && <span className="self-center text-xs text-ink/60" data-testid="quote-used-deal">Used as the deal value {new Date(cur.used_as_deal_at).toLocaleDateString("en-IN")}</span>}</div>
     </div>}
   </div>;
 }

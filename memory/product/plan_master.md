@@ -144,9 +144,9 @@ Uses the S1.5 quantities and the rate book; pricing stays private. → [cost1/re
 | P1.4 | Independent e2e | Done (root, independent) | — | e1_test_reports/iteration_53.json (7/7, no bugs). Full e1 suite on HEAD 1150b73 before P12: 311 passed, 9 skipped, 0 failed (572 s) |
 
 ### P12 · POL2 — Estimator quotations page + link-opened notice → [pol2/requirement.md](pol2/requirement.md)
-| Pocket | Scope | Status |
-|---|---|---|
-| P2.1 | Studio → Quotations list + Estimator quotation page (additive API) | Open | | |
+| Pocket | Scope | Status | Commit | Evidence |
+|---|---|---|---|---|
+| P2.1 | Studio → Quotations list + Estimator quotation page (additive API) | Done (builder) | (this commit) | Additive: GET /api/quotations (latest version per number of live quotations of live families, newest first: number, version, family name, flat, design, level, status Draft / Sent / Used as deal, total; no deal / payment / receipt / mobile fields) and GET /api/quotations/{id}/versions (all versions + family name + flat); sales roles only, Designer / Front desk 403, signed-out 401. GET /api/families/{id} unchanged (Estimator still 403). Sell → Quotations (Owner / Consultant / Estimator) → /studio/quotations (filter Draft / Sent / Used as deal, search) → /studio/quotations/:id reuses the COST1 / POL1 quotation editor (rate with reason, add / remove line with reason, compare, PDF, WhatsApp link); no Make button and no Use-as-deal / used-as-deal line for the Estimator. Screenshots quotes_list.jpeg, quote_page.jpeg (Estimator: no Payments / Receipt / Deal words). e1_tests/test_tscheck_pol2.py 5 pass |
 | P2.2 | Link first-open record, "Opened / Not opened yet", Timeline line | Open | | |
 | P2.3 | Independent e2e | Root | | |
 
