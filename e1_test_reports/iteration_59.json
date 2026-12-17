@@ -1,0 +1,9 @@
+{"passed":6,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"checks":[
+{"criterion":"Footer once on older boards","name":"test_tscheck_foot1_sdet.py::test_footer_once[MB-001,MB-002,MB-063,MB-176,MB-529]","lane":"backend","status":"passed","evidence":"GET /families/1741ed7d2279/posters render ids end -f1; GET /posters/renders/{id}/pdf 200, code appears once, no 'MB-MB'"},
+{"criterion":"Meeting count unchanged","name":"test_tscheck_foot1_sdet.py::test_meeting_count","lane":"backend","status":"passed","evidence":"415 Board library posters, all mb23_status approved"},
+{"criterion":"Held tab unchanged","name":"test_tscheck_foot1_sdet.py::test_held","lane":"backend","status":"passed","evidence":"GET /mb23/held: held 34, failed [], spent 1472/1500"},
+{"criterion":"Held tab unchanged","name":"mbr4-held-tab-spend","lane":"browser","status":"passed","evidence":"re-run persisted UI check passed; 401 console noise only pre-login"},
+{"criterion":"Pixel safety","name":"test_tscheck_foot1_sdet.py::test_pixel_diff","lane":"backend","status":"passed","evidence":"diff.json 385 rows, all ok, outside_max 0 (builder evidence)"},
+{"criterion":"Spend safety + rights","name":"test_tscheck_foot1_sdet.py::test_spend_rights","lane":"backend","status":"passed","evidence":"ai_calls 1727; mbr3/mbr4 off; designer review 403; signed-out /mb23/held 401"}
+]}

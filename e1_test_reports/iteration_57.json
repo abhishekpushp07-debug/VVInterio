@@ -1,0 +1,21 @@
+{
+  "iteration": 57,
+  "phase": "mbr3",
+  "passed": 5,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "notes": [
+    "Polish (improvement): the board number footer on the renders reads 'MB-MB-063' (the prefix is doubled).",
+    "The six renders checked by eye look right. MB-063, MB-176, MB-152 and MB-260 show studies. MB-136 shows kids rooms with bunk beds and toys. MB-002 shows bedrooms. None show people, text, logos or festival setups. Some boards share one photo (MB-063/MB-176 and MB-152/MB-260), which the at-most-one-shared-photo rule allows.",
+    "The tests are read-only. No board decisions or switches were changed. ai_calls is still 1627, and the mbr3 switch is OFF before and after the tests."
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-870 Held tab spend / JRN-874/875 spend safety / JRN-876 rights / JRN-871 AI credits / rejected hidden / meeting count (API)", "name": "backend/e1_tests/test_tscheck_mbr3_sdet.py", "lane": "backend", "status": "passed", "evidence": "5 passed. GET /api/mb23/held: spent_inr 856.24, cap 1500, 139 images, held 69 (<109), failed=[MB-287]. 31 approved mbr3 boards: every AI credit is 'AI-made picture · VV Interio' / AI (Gemini) / VV-owned (AI-generated). The 9 rejected boards each have an mb23_review.reason. /families/1741ed7d2279/posters has 385 Board library boards and no non-approved codes. ai_calls 1627. Switches: all OFF except price_narrative. Designer review POST 403, designer PATCH /paid-ai 403, signed-out GET /mb23/held 401."},
+    {"criterion": "JRN-874/875/876 existing guard + roles", "name": "backend/e1_tests/test_tscheck_mbr3.py", "lane": "backend", "status": "passed", "evidence": "4 passed. The mbr3_ai.guard() call returns 423 QA1 under pytest. Switches OFF. Designer 403 and signed-out 401."},
+    {"criterion": "JRN-870 Held tab spend", "name": "mbr3-held-spend", "lane": "browser", "status": "passed", "evidence": "Owner Board library → Held. mb23-mbr3-spend shows '₹856 of ₹1,500' and '139 made'. Held count is 69. The only failed render is MB-287."},
+    {"criterion": "JRN-873 Meeting count / Rejected stay hidden", "name": "mbr3-meeting-posters-approved-only", "lane": "browser", "status": "passed", "evidence": "Present session for 1741ed7d2279: the posters response has 385 Board library boards and no rejected codes or MB-287. In the Inspiration tab, the Luxe tab shows poster-MB-063, and none of the rejected codes appear."},
+    {"criterion": "JRN-872 Content by eye", "name": "visual-review-renders (GET /api/media/{asset}/large)", "lane": "browser", "status": "passed", "evidence": "Downloaded and checked by eye the renders for MB-063, MB-136, MB-176, MB-152, MB-260 and MB-002. Each main photo shows its named room (Study, Kids room, Study, Study, Study, Master bedroom). No people, text, logos or festival setups."}
+  ]
+}

@@ -1,0 +1,13 @@
+{"passed":9,"failed":0,"retest_needed":false,"bugs":[],"action_items":[],
+"checks":[
+{"criterion":"JRN-880 Footer","name":"test_tscheck_mbr4_sdet.py::test_footer_once[MB-298,MB-287]","lane":"backend","status":"passed","evidence":"GET /api/posters/renders/MB-298-v4-flatlay/pdf 200; PDF text 'Mysore Sandalwood · MB-298', no 'MB-MB'; MB-287-v4-arch_grid 'Pondy French Quarter · MB-287'"},
+{"criterion":"JRN-881 MB-287","name":"test_tscheck_mbr4_sdet.py::test_mb287_and_failed_empty","lane":"backend","status":"passed","evidence":"board name 'Pondy French Quarter'; current render exists; GET /api/mb23/held failed=[]"},
+{"criterion":"JRN-882 Held + spend","name":"test_tscheck_mbr4_sdet.py::test_held_spend","lane":"backend","status":"passed","evidence":"GET /api/mb23/held 200 held=34 spent_inr=1472.24 cap 1500 phases mbr3 139 / mbr4 100 calls"},
+{"criterion":"JRN-882 Held + spend","name":"mbr4-held-tab-spend","lane":"browser","status":"passed","evidence":"Via preview ingress: Held tab shows 34 held, '₹1,472 of ₹1,500', label 'MBR3 139 + MBR4 100 · shared cap', failed renders 0, no failed list"},
+{"criterion":"JRN-883 Content by eye","name":"test_tscheck_mbr4_sdet.py::test_eye_boards_approved_with_ai_credits","lane":"backend","status":"passed","evidence":"All 11 boards approved; every AI (Gemini) credit = 'AI-made picture · VV Interio'. Visual review of rendered PDF page 1 for all 11: MB-298/306/151 kids rooms (bunks/study desks), MB-300/315/307 foyers, MB-325/066 balconies, MB-271/456 baths, MB-229 study; titles match style; no people in AI shots"},
+{"criterion":"JRN-884 Meeting count","name":"test_tscheck_mbr4_sdet.py::test_meeting_count","lane":"backend","status":"passed","evidence":"GET /api/families/1741ed7d2279/posters Board library = 415; MB-406/290/159/193/321 absent"},
+{"criterion":"JRN-885 Spend safety","name":"test_tscheck_mbr4_sdet.py::test_spend_safety","lane":"backend","status":"passed","evidence":"ai_calls count 1727; GET /api/paid-ai switches mbr3=false, mbr4 off"},
+{"criterion":"Rights","name":"test_tscheck_mbr4_sdet.py::test_rights","lane":"backend","status":"passed","evidence":"designer POST /api/mb23/boards/MB-063/review 403; signed-out GET /api/mb23/held 401"},
+{"criterion":"Rights","name":"test_tscheck_mbr4_sdet.py (8 tests total)","lane":"backend","status":"passed","evidence":"8 passed in 3.28s; read-only, no board decisions or switches changed"}
+],
+"notes":["Older test_tscheck_mbr3_sdet.py asserts pre-MBR4 state (failed list contains MB-287 etc.) and is expected to be superseded; not modified.","AI credits live in board mb23_credits (UI/credit list), not in the PDF text."]}
