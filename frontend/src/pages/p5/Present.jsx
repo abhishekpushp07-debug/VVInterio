@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { X } from "lucide-react";
+import { Images, X } from "lucide-react";
 import { useArea } from "../../lib/lg";
 import { api, errMsg } from "../../lib/api";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
@@ -16,6 +16,7 @@ import ColoursChapter from "../p7/ColoursChapter";
 import ReviewChapter from "../p7/ReviewChapter";
 import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
+import { PresentInspiration } from "../insp1/PresentInspiration";
 
 export default function Present() {
   useArea("present");
@@ -30,6 +31,8 @@ export default function Present() {
   const { user } = useAuth();
   const famId = useRef(null);
   const [compact, setCompact] = useState(false);
+  const [insp, setInsp] = useState(false);
+  const lastFocus = useRef({});
   useEffect(() => {  // PRES1: on phones the header folds to the chapter bar while scrolling, so the cards stay visible
     const on = () => setCompact(window.innerWidth < 768 && window.scrollY > 60);
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
@@ -48,7 +51,8 @@ export default function Present() {
   const { setMirror } = useViewer();
   useEffect(() => { setMirror((v) => api.patch(`/present/${sid}`, { viewer: v || {} }).catch(() => {})); return () => setMirror(null); }, [sid, setMirror]);
   useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
-  const focus = (fc) => api.patch(`/present/${sid}`, { focus: fc }).catch(() => {});
+  const focus = (fc) => { lastFocus.current = fc || {}; return api.patch(`/present/${sid}`, { focus: fc }).catch(() => {}); };
+  const inspFocus = (code) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, insp_board: code || null } }).catch(() => {});  // INSP1: the TV mirrors the opened board
   const patch = async (body) => { try { setS((await api.patch(`/present/${sid}`, body)).data); } catch (e) { toast.error(errMsg(e)); } };
   if (!s || !f || film === undefined) return <div className="flex min-h-screen items-center justify-center"><div className="pearl h-16 w-16 animate-pulse rounded-full" /></div>;
   const flat = f.flats.find((x) => x.unit_id === s.unit_id) || f.flats[0];
@@ -66,9 +70,11 @@ export default function Present() {
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
         <ChapterBar value={s.chapter} onChange={(c) => patch({ chapter: c })} chapters={CHAPTERS} className="min-w-0 flex-1" />
-        <span className="ml-auto flex items-center gap-2"><StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
+        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => setInsp(true)} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
+        <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
+      {insp && <PresentInspiration fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} role={user?.role} onViewing={inspFocus} onClose={() => { setInsp(false); inspFocus(null); }} />}
       {tv?.paired && <div className="pearl fixed bottom-6 left-6 z-30 flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold" data-testid="tv-connected-pill">TV connected
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn-pill">End TV session</QuietButton></div>}
       {tv && !tv.paired && <div className="pearl fixed bottom-6 left-6 z-30 w-80 space-y-2 rounded-[26px] p-5" data-testid="tv-code-card"><div className="flex items-center justify-between"><span className="eyebrow">On the TV open /tv and enter</span><button type="button" onClick={() => setTv(null)} aria-label="Close"><X className="h-4 w-4" /></button></div>

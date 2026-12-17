@@ -478,6 +478,12 @@ async def tv_extra(link, s, f):
 
 async def tv_chapter(link, s, f):
     from selection import context, customise_view, indesign_view
+    if (s.get("focus") or {}).get("insp_board"):  # INSP1 REQ-1285: the board opened in Present's gallery, full screen on the TV
+        import insp1
+        b = await insp1.tv_board(s["focus"]["insp_board"])
+        if b:
+            await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": [b["asset_id"]]}})
+            return {"inspiration": b}
     if s["chapter"] == "flat":  # PRES1: home films + plans (plan images via the TV allow-list)
         import meetings
         yf = await meetings.tv_your_flat(f, s)

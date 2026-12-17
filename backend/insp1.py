@@ -72,8 +72,8 @@ async def hearted_codes(fid):
     return {(v["id"].split("-v")[0] if "-v" in v["id"] else v["id"]) for s in (p.get("sels") or {}).values() for k, v in (s.get("insp_hearts") or {}).items() if k.startswith("poster:")}
 
 
-def keep(x, room, style, level, colour, q):
-    return ((not room or x["room"] == room) and (not style or x["style"] == style) and (not level or x["level"] == level) and (not colour or x["colour_family"] == colour)
+def keep(x, room, style, level, colour, q, rooms=None):
+    return ((not room or x["room"] == room) and (not rooms or x["room"] in rooms) and (not style or x["style"] == style) and (not level or x["level"] == level) and (not colour or x["colour_family"] == colour)
             and (not q or q in f"{x['title']} {x['style']} {x['room']} {x['level_label']} {' '.join(x['mood_words'])}".lower()))
 
 
@@ -91,6 +91,7 @@ GALLERY = ("INSP1 Room boards gallery: approved library boards (credited poster,
 @router.get("/inspiration/boards", summary=GALLERY)
 async def inspiration_boards(room: Optional[str] = None, style: Optional[str] = None, level: Optional[Literal["minimal", "modern", "royal"]] = None,
                              colour: Optional[str] = None, q: Optional[str] = None, sort: Literal["room_style", "newest", "loved"] = "room_style",
+                             rooms: Optional[str] = Query(None, description="Comma list of rooms (Present: the family's rooms)"),
                              family_id: Optional[str] = None, hearted_only: bool = False,
                              page: int = Query(0, ge=0), per: int = Query(24, ge=1, le=120), user=Depends(current_user)):
     rows = await gallery_rows()
@@ -98,7 +99,7 @@ async def inspiration_boards(room: Optional[str] = None, style: Optional[str] = 
         hc = await hearted_codes(family_id)
         rows = [{**x, "hearted": x["code"] in hc} for x in rows if not hearted_only or x["code"] in hc]
     q = (q or "").strip().lower() or None
-    f = {"room": room, "style": style, "level": level, "colour": colour, "q": q}
+    f = {"room": room, "style": style, "level": level, "colour": colour, "q": q, "rooms": [r for r in (rooms or "").split(",") if r] or None}
     hit = [x for x in rows if keep(x, **f)]
     keys = {"room_style": lambda x: (x["room"], x["style"], x["code"]), "newest": lambda x: (x["added_at"], x["code"]), "loved": lambda x: (-x["loved"], x["room"], x["style"], x["code"])}
     hit.sort(key=keys[sort], reverse=sort == "newest")
@@ -114,3 +115,31 @@ async def inspiration_board(code: str, family_id: Optional[str] = None, user=Dep
     if not x:
         raise AppError(404, "Board not found")
     return {**x, "hearted": code in await hearted_codes(family_id)} if family_id else x
+
+
+PRES_ROOM = {"Living": "Living room", "Bedroom": "Master bedroom", "Kids": "Kids room", "Dining": "Dining", "Kitchen": "Kitchen", "Study": "Study", "Bath": "Bath",
+             "Balcony": "Balcony", "Pooja": "Pooja", "Foyer": "Foyer"}
+
+
+@router.get("/inspiration/present/{fid}", summary="INSP1 Present: the gallery's starting filter for this family — its rooms (board room names) and its chosen design's level / style")
+async def present_preset(fid: str, unit_id: Optional[str] = None, user=Depends(current_user)):
+    import selection as SEL
+    from pres2 import area_room
+    try:
+        c = await SEL.context(fid, unit_id)
+    except AppError:  # guest meeting or no flat yet: start from everything
+        return {"rooms": [], "level": None, "style": None, "design": None}
+    rooms = list(dict.fromkeys(PRES_ROOM[r] for r in (area_room(x.get("area_type")) for x in c["flat"]["rooms"] if x.get("scope") != "out") if r in PRES_ROOM))
+    ch = c["sel"].get("chosen") or {}
+    st = ch.get("style_id") and await db.indesign_styles.find_one({"id": ch["style_id"]}, {"_id": 0, "name": 1, "code": 1, "theme": 1})
+    style = None
+    if st and st.get("code"):
+        names = [b["style"] async for b in db.boards.find({"linked_designs": st["code"], "mb23_status": "approved"}, {"_id": 0, "style": 1}) if b.get("style")]
+        style = max(set(names), key=names.count) if names else None
+    return {"rooms": rooms, "level": (st or {}).get("theme") or ch.get("theme"), "style": style, "design": st and st["name"]}
+
+
+async def tv_board(code):
+    """REQ-1285: the board the tablet opened, for the TV — poster, title, room, level, palette; no prices, credits editing or staff controls."""
+    x = next((x for x in await gallery_rows() if x["code"] == code), None)
+    return x and {k: x[k] for k in ("code", "title", "style", "room", "level_label", "palette", "asset_id", "story")}

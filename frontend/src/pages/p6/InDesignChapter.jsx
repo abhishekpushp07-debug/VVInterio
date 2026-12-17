@@ -8,12 +8,14 @@ import { range } from "../../lib/calc";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 import { StatusPill, Toggle } from "../../components/kit";
 import { media } from "../../lib/api";
-import { ProductImg, StaleBanner, useSelection } from "./common";
+import { ProductImg, StaleBanner, useOpenFamily, useSelection } from "./common";
+import { useAuth } from "../../lib/auth";
+import { PresentGallery } from "../insp1/PresentInspiration";
 import { useViewer } from "../../components/viewer/Viewer";
 import { Credit, PicImg, picSrc } from "../id1/common";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../../components/ui/dropdown-menu";
 import { absPic } from "../../components/fit";
-import { FitView, MODES, PostersView, WoaView } from "./FitViews";
+import { FitView, MODES, WoaView } from "./FitViews";
 
 const REACT_PIC = [{ value: "love", label: "Heart" }, { value: "maybe", label: "Maybe" }, { value: "no", label: "No" }];
 // ID3.04/09/12/21: rooms as chapters, Heart / Maybe / No per picture, picture_id mirrored on the TV, alt from the picture's own description
@@ -151,6 +153,8 @@ function Compare({ fid, unitId, close }) {
 }
 
 export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFilm }) {
+  const { user } = useAuth();
+  const famName = useOpenFamily()?.name || "this family";
   const [film, setFilm] = useState(null);
   const closeFilm = () => { setFilm(null); onFilm && onFilm({ package_id: null, playing: false, pos: 0 }); };
   const [theme, setTheme] = useState("minimal");
@@ -193,7 +197,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
     <Segmented value={mode === "all" ? "all" : "posters"} onChange={setMode} testid="indesign-mode" options={SIM_MODES} />
     <p className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</p>
     {mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
-      : mode === "posters" ? <PostersView data={posters} theme={theme} onSee={() => {}} onFocus={(x) => setPf((p) => ({ ...p, ...x }))} /> : <p className="pearl rounded-2xl p-4 text-sm text-ink/75" data-testid="indesign-no-flat">{fit.message}</p>}</div>;
+      : mode === "posters" ? <PresentGallery fam={{ id: fid, unit_id: null, name: famName }} role={user?.role} /> : <p className="pearl rounded-2xl p-4 text-sm text-ink/75" data-testid="indesign-no-flat">{fit.message}</p>}</div>;
   if (!d) return <div className="grid gap-4 md:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="aspect-[3/4] lg-skeleton rounded-[26px]" />)}</div>;
   return (
     <div className="space-y-5" data-testid="chapter-indesign">
@@ -227,7 +231,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
       ) : mode === "fit" && fit?.has_sizes ? <FitView fit={fit} styles={d.styles} onOption={setFitOpt}
           renderCard={(s) => <StyleCard s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />
         : mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
-        : mode === "posters" ? <div className="space-y-8" data-testid="inspiration-tab"><PostersView data={posters} theme={theme} hearts={hearts} onHeart={onHeart} onSee={seeLook} onFocus={(x) => setPf((p) => ({ ...p, ...x }))} />
+        : mode === "posters" ? <div className="space-y-8" data-testid="inspiration-tab"><PresentGallery fam={{ id: fid, unit_id: unitId, name: famName }} role={user?.role} />
           <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} /></div>
         : <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />}
       <Dialog open={!!film} onOpenChange={(o) => !o && closeFilm()}>

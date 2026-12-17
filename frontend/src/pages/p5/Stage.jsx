@@ -112,7 +112,15 @@ function TvBoards({ v, review }) {
       <div className="mt-2 flex h-4 overflow-hidden rounded-full">{r.board?.roles.map((x) => <span key={x.role} className="flex-1" style={{ background: x.hex }} />)}</div><div className="mt-1 text-sm text-ink/60">{r.board?.name} · {r.state}</div></div>)}</div></div>;
 }
 
+// INSP1 REQ-1285: the board opened in Present's gallery, full screen; poster, room, level and colours only
+const TvInspiration = ({ b, t }) => <div className="grid items-center gap-10 xl:grid-cols-[3fr_2fr]" data-testid="tv-inspiration">
+  <img src={tvMedia(b.asset_id, t, "large")} alt={`${b.title} · ${b.room}`} className="max-h-[86vh] w-full rounded-[32px] object-contain" data-testid="tv-inspiration-img" />
+  <div className="space-y-5"><div className="eyebrow">{b.room} · {b.level_label}</div><div className="font-serif text-6xl text-ink" data-testid="tv-inspiration-title">{b.title}</div>
+    {b.story && <p className="text-2xl leading-relaxed text-ink/70">{b.story}</p>}
+    <div className="flex overflow-hidden rounded-[28px]">{b.palette.map((c) => <div key={c.role + c.hex} className="flex-1"><div style={{ background: c.hex }} className="h-36" /><div className="bg-white/85 px-3 py-2 text-lg"><b>{c.name}</b></div></div>)}</div></div></div>;
+
 export function Stage({ s, onPlay, tvToken }) {
+  if (s.inspiration) return <TvInspiration b={s.inspiration} t={tvToken} />;
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || CHAPTERS[0];
   if (ch.key === "moodboards" && s.colours) return <TvColours v={s.colours} t={tvToken} />;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
