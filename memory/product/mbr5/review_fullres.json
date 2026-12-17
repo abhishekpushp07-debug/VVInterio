@@ -66,6 +66,16 @@
    "verdict": "flaw",
    "note": "r2 8f2dc40fd493: hotel room (kettle tray, banquette, wall AC); b1 da467ae2ad70: hotel room (bedside telephone, hotel headboard) = commercial interiors",
    "fix": "recompose excluding 8f2dc40fd493,da467ae2ad70"
+  },
+  "MB-449": {
+   "verdict": "flaw",
+   "note": "r2 76bf455a6ae9: furniture showroom floor (commercial interior); b3 0b15225566c5: cluttered table with a plastic milk jug and a printed snack packet (packaging, possible logo)",
+   "fix": "recompose excluding 76bf455a6ae9,0b15225566c5"
+  },
+  "MB-459": {
+   "verdict": "flaw",
+   "note": "b1 47068f148de5: restaurant private dining room with framed paintings of people harvesting (commercial + figurative art); b3 49866f0c1873: loft event space with chiavari chairs and shop signage outside (commercial)",
+   "fix": "recompose excluding 47068f148de5,49866f0c1873"
   }
  }
 }
