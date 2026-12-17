@@ -1,0 +1,14 @@
+{
+ "code": "MB-474",
+ "name": "Goan Coastal Dining",
+ "name_was": "Goan Coastal Porch",
+ "old": "MB-474-v2-washi",
+ "new": "MB-474-v2-washi-t1",
+ "diff_bbox_px": [
+  144,
+  384,
+  656,
+  496
+ ],
+ "note": "only the title word changed (PORCH\u2192DINING); eye-checked at full resolution"
+}
