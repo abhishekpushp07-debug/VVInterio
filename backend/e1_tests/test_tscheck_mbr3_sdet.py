@@ -17,7 +17,7 @@ def test_held_spend(o):
     h = o.get("/mb23/held").json()
     assert h["mbr3"]["phases"]["mbr3"] == {"spent_inr": 856.24, "calls": 139, "images": 139} and h["mbr3"]["cap_inr"] == 1500  # MBR3 share of the shared cap
     assert h["held"] < 109
-    assert h["failed"] == []  # MB-287 rendered in MBR4 M4.2
+    assert not {f["code"] for f in h["failed"]} & {b["code"] for b in DB.boards.find({"mbr3": "rescued"}, {"code": 1})}  # scoped to MBR3: no MBR3 board has a failed render
 
 
 def test_ai_credits_on_approved_mbr3_boards():
@@ -48,12 +48,12 @@ def test_rejected_hidden_and_meeting_count(o):
         assert d["mb23_review"]["decision"] == "rejected" and d["mb23_review"]["reason"], c
     p = o.get("/families/1741ed7d2279/posters").json()["posters"]
     lib = [x["code"] for x in p if x.get("collection") == "Board library"]
-    assert len(lib) == 415  # + 30 MBR4
+    assert {b["code"] for b in DB.boards.find({"mbr3": "rescued", "mb23_status": "approved"}, {"code": 1})} <= set(lib)  # scoped to MBR3: all 31 approved MBR3 boards reach the meeting (total moves with later phases)
     assert not set(lib) & {c for c, b in B.items() if b["mb23_status"] != "approved"}
 
 
 def test_spend_safety(o):
-    assert DB.ai_calls.count_documents({}) == 1727  # 1488 + 139 MBR3 + 100 MBR4
+    assert DB.ai_calls.count_documents({"kind": "mbr3_image"}) == 139  # scoped to MBR3: its own ledger lines (later phases add their own kinds)
     sw = o.get("/paid-ai").json()["switches"]
     assert sw["mbr3"] is False and sw["price_narrative"] is True
     assert not any(v for k, v in sw.items() if k != "price_narrative")
