@@ -109,7 +109,10 @@ async def undo(mid: str, user=Depends(mover)):
         raise AppError(404, "Move not found")
     if m.get("undone_at"):
         raise AppError(400, "Already undone")
-    await (db.boards if m["kind"] == "board" else db.pictures).update_one({"code" if m["kind"] == "board" else "id": m["card_id"]}, {"$set": m["old"]})
+    back = {k: v for k, v in m["old"].items() if v is not None}
+    gone = {k: 1 for k, v in m["old"].items() if v is None}  # the field wasn't there before the move
+    await (db.boards if m["kind"] == "board" else db.pictures).update_one({"code" if m["kind"] == "board" else "id": m["card_id"]},
+                                                                          {k: v for k, v in (("$set", back), ("$unset", gone)) if v})
     await db.card_moves.update_one({"id": mid}, {"$set": {"undone_at": now_iso(), "undone_by": user["name"]}})
     flush()
     return {"ok": True, "message": f"Back to {', '.join(ROOM_LABEL.get(v, v) or '—' for v in m['old'].values())}"}

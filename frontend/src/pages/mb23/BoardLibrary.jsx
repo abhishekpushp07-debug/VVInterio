@@ -5,6 +5,7 @@ import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, Segmented } from "../../components/glass";
 import { imgUrl } from "../../components/viewer/Viewer";
 import { CardActions } from "../insp1/CardActions";
+import { RecentlyMoved, ReportedCards } from "../insp1/OwnerLists";
 
 const FOCI = ["Living room", "Master bedroom", "Dining", "Kitchen", "Kids room", "Study", "Foyer", "Pooja", "Bath", "Balcony"];
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -169,7 +170,7 @@ function Held() {
 export default function BoardLibrary() {
   const { user } = useAuth();
   const can = ["Owner", "Designer"].includes(user?.role);
-  const [tab, setTab] = useState("coverage");
+  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get("tab") || "coverage");
   const [d, setD] = useState(null);
   const [style, setStyle] = useState("");
   useEffect(() => { if (can) api.get("/mb23/coverage").then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e))); }, [can]);
@@ -178,7 +179,10 @@ export default function BoardLibrary() {
   return (
     <div className="space-y-6" data-testid="mb23-board-library">
       <PageHead eyebrow="Design · boards" title="Board library" testid="mb23-title" />
-      <Segmented testid="mb23-tabs" value={tab} onChange={setTab} options={[{ value: "coverage", label: "Coverage" }, { value: "boards", label: "Boards" }, { value: "cutouts", label: "Cut-outs" }, { value: "materials", label: "Materials" }, { value: "review", label: "Review" }, { value: "held", label: "Held" }]} />
+      <Segmented testid="mb23-tabs" value={tab} onChange={setTab} options={[{ value: "coverage", label: "Coverage" }, { value: "boards", label: "Boards" }, { value: "cutouts", label: "Cut-outs" }, { value: "materials", label: "Materials" }, { value: "review", label: "Review" }, { value: "held", label: "Held" },
+        ...(user?.role === "Owner" ? [{ value: "reported", label: "Reported cards" }, { value: "moved", label: "Recently moved" }] : [])]} />
+      {tab === "reported" && <ReportedCards />}
+      {tab === "moved" && <RecentlyMoved />}
       {tab === "held" && <Held />}
       {tab === "review" && <Review owner={user?.role === "Owner"} />}
       {tab === "coverage" && <Coverage d={d} onStyle={(s) => { setStyle(s); setTab("boards"); }} />}
