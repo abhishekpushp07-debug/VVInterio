@@ -193,6 +193,17 @@ Shared ₹1,500 cap with mbr3 (₹643.76 left at start). Same model, credit, ban
 | M4.6 | Wrap-up: mbr3/mbr4 OFF, full e1 once, record (REQ-1266/1267) | builder-done | (see git log) | Switches: mbr3 OFF, mbr4 OFF (only price_narrative on). New `e1_tests/test_tscheck_mbr4.py` (8 tests, read-only): QA1 blocks `guard("mbr4")` under pytest; shared spend ₹1,472.24 / ₹1,500 with phases mbr3 ₹856.24 (139) + mbr4 ₹616.00 (100); held 34, failed renders empty; MBR4 review round 30/5 with reasons; AI credits; 415 in meeting posters; footer helper; MB-287 retitled and rendered; pack v11 diff and guard. Earlier tests moved to 415 approved / 34 held / no failed renders (mbr2_held recomputed: 34 held, 95 needs). **Full e1, run once: 359 passed / 2 failed / 10 skipped in 679 s** (`test_reports/pytest/pytest_mbr4_e1.xml`). Both failures were old ledger checks that excluded only `mbr3_image` from the pre-MBR3 1,488 calls / ₹1,446.05 (`test_tscheck_mb23r::test_m5_m6_originals_and_spend`, `test_tscheck_fm4b_http::test_paid_off_and_spend`); now they exclude `mbr4_image` too, and the targeted re-run of both modules passes 11/11. Tests made 0 paid calls (ledger 1727 before and after). |
 | M4.7 | Independent e2e | Done (root, independent) | ddf6991 | `/app/e1_test_reports/iteration_58.json` 9/9, no bugs. Superseded pre-MBR4 asserts in `test_tscheck_mbr3_sdet.py` scoped to the MBR3 state (failed renders, meeting membership, ledger kind) |
 
+### P17 · FOOT1 — single "MB-xxx" footer on the reviewed posters (no spend)
+Root: re-render the older approved boards locally (no AI, 0 ledger calls). New render accepted only if pixel-identical outside a footer mask; otherwise the old render is kept. Ships as pack v12 guarded render swaps (MB-002 pattern), add-only otherwise.
+
+| Pocket | What | Status | Commit | Evidence |
+|---|---|---|---|---|
+| FT1.1 | Suffixed held re-renders (`-f1`) of the 385 pre-fix approved posters, 0 ledger calls | builder-done | (see git log) | `posters_render.render_one` now accepts `rid_suffix`, so a re-render never overwrites the reviewed render. It also accepts `hold`: the candidate is stored as outdated with `content_hash` "hold:…", so current_render and meetings ignore it. It records the footer `.mark` box (`mark_box`, device px). `scripts/foot1.py render` uses a local Chromium in-process, not the job queue. **385/385 rendered, 0 failed.** One object-storage 500 interrupted the run; the re-run skipped the finished ones. Ledger 1727 before and after (**0 AI calls**). |
+| FT1.2 | Pixel diff outside the footer mask + eye-check sheets → swap credited render or keep old | | | |
+| FT1.3 | Pack v12 guarded render swaps + proofs + guard | | | |
+| FT1.4 | Full e1 once, record | | | |
+| FT1.5 | Independent e2e | Root | | |
+
 ### P16 · MBR4 — remaining held boards (other rooms) + footer + MB-287, within the shared ₹1,500 cap → [mbr4/requirement.md](mbr4/requirement.md)
 
 ### P10 · APP1 — VV Studio staff mobile app (Expo, mirrors web; e1_expo_frontend_dev) → [app1/requirement.md](app1/requirement.md)

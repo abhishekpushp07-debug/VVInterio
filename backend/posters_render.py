@@ -106,6 +106,7 @@ async def render_one(browser, j, tmp):
         qa = await page.evaluate(PT.FIT_JS)
         if qa["overflow"] or qa["empty"] or qa["broken"]:
             return {"state": "failed", "reason": "Render QA", "qa": qa}
+        mark = await page.evaluate("(()=>{const r=document.querySelector('.mark')?.getBoundingClientRect();return r?[r.left,r.top,r.right,r.bottom]:null})()")
         jpg = await page.screenshot(type="jpeg", quality=92, full_page=False)
         t2 = time.time()
         img_path = os.path.join(tmp, "poster.jpg")
@@ -119,7 +120,7 @@ async def render_one(browser, j, tmp):
         await page.close()
     t3 = time.time()
     w, h = Image.open(io.BytesIO(jpg)).size
-    rid = f"{b['code']}-v{p['version']}-{p['template']}"
+    rid = f"{b['code']}-v{p['version']}-{p['template']}{j.get('rid_suffix', '')}"  # FOOT1: a suffixed re-render never overwrites the reviewed one
     meta = {"poster": {"board": b["code"], "version": p["version"], "template": p["template"]}}
     asset = await run_in_threadpool(make_asset, "poster", f"posters/{b['code']}/v{p['version']}/{p['template']}/{uuid.uuid4().hex[:6]}", jpg, "image/jpeg", meta)
     asset.update({"audience": "Private", "rights": "VV Interio poster", "classification": "poster"})
@@ -131,7 +132,9 @@ async def render_one(browser, j, tmp):
            "pdf_path": pdf_path, "pdf_bytes": len(pdf), "width": w, "height": h, "credits": data["credit_line"], "qa": qa, "content_hash": P.content_hash(p, got),
            "used": {k: g["ref"] for k, g in got.items()}, "unsplash_in_file": any(g["source"] == "unsplash" for g in got.values()),
            "timings": {"prepare_s": round(t1 - t0, 2), "render_s": round(t2 - t1, 2), "pdf_s": round(t3 - t2, 2), "store_s": round(t4 - t3, 2), "total_s": round(t4 - t0, 2)},
-           "rendered_at": now_iso()}
+           "rendered_at": now_iso(), "mark_box": [round(v * P.DPR) for v in mark] if mark else None}
+    if j.get("hold"):  # FOOT1 candidate: invisible to current_render and meetings until reviewed
+        doc.update({"content_hash": f"hold:{doc['content_hash']}", "outdated": True, "held_for": j["hold"]})
     await db.poster_renders.replace_one({"id": rid}, doc, upsert=True)
     return {"state": "done", "render_id": rid, "timings": doc["timings"]}
 
