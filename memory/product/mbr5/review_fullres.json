@@ -11,8 +11,8 @@
   },
   "MB-348": {
    "verdict": "flaw",
-   "note": "hero 525e497a3a9c (MBR5 AI, living): coffee-table book with legible title FLETCHER = text",
-   "fix": "reject picture, recompose"
+   "note": "flat f01aceec8ec1 (library, the large centre photo): coffee-table book with legible title FLETCHER = text",
+   "fix": "recompose excluding f01aceec8ec1"
   },
   "MB-359": {
    "verdict": "flaw",
@@ -23,6 +23,20 @@
    "verdict": "flaw",
    "note": "b2 a71970140a67: framed family photos (people) + Buddha statuette (deity figure); b3 b3e739fe1e28: office chair/desk corner on a Living board (wrong room)",
    "fix": "recompose excluding a71970140a67,b3e739fe1e28"
+  },
+  "MB-364": {
+   "verdict": "flaw",
+   "note": "r2 e989fa84d9a5: two framed miniature paintings with figures above the bed; flat 71e2d62f0685: teen/kids bedroom with desk on a Master bedroom board (wrong room)",
+   "fix": "recompose excluding e989fa84d9a5,71e2d62f0685"
+  },
+  "MB-365": {
+   "verdict": "pass",
+   "note": "dining; all tiles home dining rooms; framed art abstract/landscape (desert painting checked in a native crop: no figures)"
+  },
+  "MB-383": {
+   "verdict": "flaw",
+   "note": "flat 22ab92596b45 (the large centre photo): twin single beds in a wood-panelled lodge, reads as a guest room or hotel (commercial) and not a master bedroom",
+   "fix": "recompose excluding 22ab92596b45"
   }
  }
 }
