@@ -1,0 +1,25 @@
+{
+ "round": 1,
+ "phase": "mbr5",
+ "codes": [
+  "MB-123",
+  "MB-190",
+  "MB-348",
+  "MB-359",
+  "MB-363",
+  "MB-364",
+  "MB-383",
+  "MB-392",
+  "MB-407",
+  "MB-427",
+  "MB-428",
+  "MB-432",
+  "MB-448",
+  "MB-483",
+  "MB-506",
+  "MB-512"
+ ],
+ "rejects": {
+  "MB-428": "Master bedroom board: main photo is a single bed in a small plain room that reads as a kids or guest room; no master-bedroom recomposition passes the overlap rule (no new spend)"
+ }
+}
