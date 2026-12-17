@@ -28,7 +28,8 @@ function Row({ x, go }) {
 }
 
 // FOL1: follow-ups (Owner / Consultant), India time; nothing is sent automatically
-const GROUP_NOTE = { opened_today: (x) => `Opened ${when(x.opened_at)}`, expiring: (x) => `Link${x.link_version !== x.version ? ` (v${x.link_version})` : ""} expires ${when(x.expires_at)} · not opened`, silent: (x) => `Sent ${when(x.sent_at)}${x.last_link_at ? ` · last link ${when(x.last_link_at)}` : ""}` };
+const day = (d) => new Date(`${d}T12:00:00+05:30`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+const GROUP_NOTE = { callback_today: (x) => (x.overdue ? `Call-back was due ${day(x.callback_on)}` : "Call back today"), waiting: (x) => `Call back on ${day(x.callback_on)}`, opened_today: (x) => `Opened ${when(x.opened_at)}`, expiring: (x) => `Link${x.link_version !== x.version ? ` (v${x.link_version})` : ""} expires ${when(x.expires_at)} · not opened`, silent: (x) => `Sent ${when(x.sent_at)}${x.last_link_at ? ` · last link ${when(x.last_link_at)}` : ""}` };
 
 function FollowItem({ g, x, go, extra, reload }) {
   return <li className="space-y-2 rounded-xl bg-white/60 p-3 text-sm" data-testid={`fu-${g}-${x.number}`}>
@@ -50,13 +51,17 @@ function FollowUps({ nav }) {
   const btn = (x, g) => <button type="button" onClick={() => resend(x)} className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-4 text-sm font-semibold text-white" data-testid={`fu-resend-${g}-${x.number}`}><MessageCircle className="h-4 w-4" />Resend</button>;
   if (!d) return <div className="h-24 lg-skeleton rounded-3xl" />;
   if (d.error) return <p className="text-sm text-ink/60" data-testid="fu-error">{d.error}</p>;
+  const group = (g) => <div key={g.id} className={`space-y-2 ${g.id === "callback_today" && g.items.length ? "rounded-2xl bg-amber-50/80 p-3" : ""}`} data-testid={`fu-group-${g.id}`}>
+    {g.label && <p className="text-sm font-semibold text-ink">{g.label} <span className="text-ink/60" data-testid={`fu-count-${g.id}`}>({g.items.length})</span></p>}
+    {g.items.length ? <ul className={`gap-2 ${g.id === "callback_today" ? "grid md:grid-cols-2 lg:grid-cols-3" : "space-y-2"}`}>{g.items.slice(0, all[g.id] ? undefined : 3).map((x) => <FollowItem key={`${x.number}-${x.link_id || ""}`} g={g.id} x={x} go={() => nav(`/studio/quotations/${x.quotation_id}`)} extra={!["opened_today", "waiting"].includes(g.id) && btn(x, g.id)} reload={load} />)}
+      {g.items.length > 3 && !all[g.id] && <li><button type="button" onClick={() => setAll((o) => ({ ...o, [g.id]: true }))} className="min-h-[44px] text-sm font-semibold text-ink/70" data-testid={`fu-more-${g.id}`}>Show all {g.items.length}</button></li>}</ul>
+      : <p className="text-xs text-ink/55" data-testid={`fu-empty-${g.id}`}>{g.id === "waiting" ? "No call-backs booked." : "Nothing here today."}</p>}</div>;
   return <section className="glass space-y-4 rounded-[26px] p-5" data-testid="fu-panel">
     <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl text-ink"><span className="inline-flex items-center gap-2"><BellRing className="h-5 w-5" />Follow-ups</span><span className="basis-full font-sans text-sm text-ink/60 sm:basis-auto">India time · nothing is sent for you</span></h2>
-    <div className="grid gap-4 lg:grid-cols-3">{d.groups.map((g) => <div key={g.id} className="space-y-2" data-testid={`fu-group-${g.id}`}>
-      <p className="text-sm font-semibold text-ink">{g.label} <span className="text-ink/60" data-testid={`fu-count-${g.id}`}>({g.items.length})</span></p>
-      {g.items.length ? <ul className="space-y-2">{g.items.slice(0, all[g.id] ? undefined : 3).map((x) => <FollowItem key={`${x.number}-${x.link_id || ""}`} g={g.id} x={x} go={() => nav(`/studio/quotations/${x.quotation_id}`)} extra={g.id !== "opened_today" && btn(x, g.id)} reload={load} />)}
-        {g.items.length > 3 && !all[g.id] && <li><button type="button" onClick={() => setAll((o) => ({ ...o, [g.id]: true }))} className="min-h-[44px] text-sm font-semibold text-ink/70" data-testid={`fu-more-${g.id}`}>Show all {g.items.length}</button></li>}</ul>
-        : <p className="text-xs text-ink/55" data-testid={`fu-empty-${g.id}`}>Nothing here today.</p>}</div>)}</div>
+    {d.groups.filter((g) => g.id === "callback_today").map(group)}
+    <div className="grid gap-4 lg:grid-cols-3">{d.groups.filter((g) => !["callback_today", "waiting"].includes(g.id)).map(group)}</div>
+    {d.groups.filter((g) => g.id === "waiting").map((g) => <details key={g.id} className="rounded-2xl bg-white/40 p-3" data-testid="fu-waiting">
+      <summary className="min-h-[44px] cursor-pointer content-center text-sm font-semibold text-ink" data-testid="fu-waiting-toggle">{g.label} <span className="text-ink/60" data-testid="fu-count-waiting">({g.items.length})</span></summary>{group({ ...g, label: null })}</details>)}
   </section>;
 }
 

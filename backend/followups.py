@@ -84,7 +84,7 @@ def ist_midnight(now, days=0):
     return datetime(d.year, d.month, d.day, tzinfo=IST).astimezone(timezone.utc).isoformat()
 
 
-@router.get("/quotations/follow-ups", summary="FOL1: follow-ups in India time — opened today, unopened links expiring today or tomorrow, sent 7+ days ago with no link opened (Owner / Consultant)")
+@router.get("/quotations/follow-ups", summary="FOL1 + FOL2: follow-ups in India time — call back today (FOL2, first), opened today, unopened links expiring today or tomorrow, sent 7+ days ago with no link opened, waiting for a future call-back (FOL2, last, collapsed). A card with a call-back date is only in the call-back groups (Owner / Consultant)")  # noqa: E501
 async def follow_ups(user=Depends(sales)):
     now = datetime.now(timezone.utc)
     nowz, today, day_after = now.isoformat(), ist_midnight(now), ist_midnight(now, 2)
@@ -107,19 +107,24 @@ async def follow_ups(user=Depends(sales)):
         n = qs[s["quotation_id"]]["number"]
         if (s.get("opened_at") or "") >= today and s["opened_at"] > latest_open.get(n, {}).get("opened_at", ""):
             latest_open[n] = s
-    opened = sorted((card(qs[s["quotation_id"]], link_id=s["id"], opened_at=s["opened_at"]) for s in latest_open.values()), key=lambda x: x["opened_at"], reverse=True)
     latest = {}
     for q in qs.values():
         if q["number"] not in latest or q["version"] > latest[q["number"]]["version"]:
             latest[q["number"]] = q
     dealt = {q["number"] for q in qs.values() if q.get("used_as_deal_at")}  # any version used as the deal: no chasing
+    ist_today = now.astimezone(IST).date().isoformat()
+    cbs = {n: notes[n][0]["callback_on"] for n in latest if n not in dealt and notes.get(n) and notes[n][0].get("callback_on")}  # FOL2: the latest note's date rules
+    due = sorted((card(latest[n], overdue=d < ist_today) for n, d in cbs.items() if d <= ist_today), key=lambda x: x["callback_on"])
+    waiting = sorted((card(latest[n]) for n, d in cbs.items() if d > ist_today), key=lambda x: x["callback_on"])
+    opened = sorted((card(qs[s["quotation_id"]], link_id=s["id"], opened_at=s["opened_at"]) for n, s in latest_open.items() if n not in cbs),
+                    key=lambda x: x["opened_at"], reverse=True)
     newest, opened_numbers = {}, {qs[s["quotation_id"]]["number"] for s in links if s.get("opened_at")}
     for s in links:  # per number: its newest unrevoked link; the card (and Resend) is always the latest sent version
         n = qs[s["quotation_id"]]["number"]
         if not s.get("revoked_at") and s["created_at"] > newest.get(n, {}).get("created_at", ""):
             newest[n] = s
     expiring = sorted((card(latest[n], link_id=s["id"], link_version=qs[s["quotation_id"]]["version"], expires_at=s["expires_at"], link_created_at=s["created_at"])
-                       for n, s in newest.items() if n not in dealt and n not in opened_numbers and nowz < s["expires_at"] < day_after),
+                       for n, s in newest.items() if n not in dealt and n not in cbs and n not in opened_numbers and nowz < s["expires_at"] < day_after),
                       key=lambda x: x["expires_at"])
     newest_link = {}
     for s in links:
@@ -127,9 +132,11 @@ async def follow_ups(user=Depends(sales)):
         newest_link[n] = max(newest_link.get(n, ""), s["created_at"])
     silent_before, fresh = (now - timedelta(days=SILENT_DAYS)).isoformat(), (now - timedelta(hours=FRESH_HOURS)).isoformat()
     skip = {x["number"] for x in expiring}
-    silent = sorted((card(q, last_link_at=newest_link.get(n)) for n, q in latest.items() if n not in dealt and (q.get("sent_at") or "9") < silent_before
+    silent = sorted((card(q, last_link_at=newest_link.get(n)) for n, q in latest.items() if n not in dealt and n not in cbs and (q.get("sent_at") or "9") < silent_before
                      and n not in opened_numbers and n not in skip and newest_link.get(n, "") < fresh), key=lambda x: x["sent_at"])
-    return {"today": now.astimezone(IST).date().isoformat(), "timezone": "Asia/Kolkata",
-            "groups": [{"id": "opened_today", "label": "Opened today", "items": opened},
+    return {"today": ist_today, "timezone": "Asia/Kolkata",
+            "groups": [{"id": "callback_today", "label": "Call back today", "items": due},
+                       {"id": "opened_today", "label": "Opened today", "items": opened},
                        {"id": "expiring", "label": "Expiring, not opened", "items": expiring},
-                       {"id": "silent", "label": f"No response in {SILENT_DAYS} days", "items": silent}]}
+                       {"id": "silent", "label": f"No response in {SILENT_DAYS} days", "items": silent},
+                       {"id": "waiting", "label": "Waiting for call-back", "items": waiting, "collapsed": True}]}

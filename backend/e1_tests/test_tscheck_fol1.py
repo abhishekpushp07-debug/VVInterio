@@ -131,7 +131,7 @@ def test_one_card_per_number(cons):
     assert x["version"] == 2 and x["quotation_id"] == v2["id"] and x["link_version"] == 1  # Resend goes to the latest sent version
     for t in (a, b):
         DB.quote_links.update_one({"id": t["id"]}, {"$set": {"opened_at": iso(datetime.now(timezone.utc) - timedelta(minutes=5 if t is a else 1))}})
-    opened = [x for x in ok(cons.get("/quotations/follow-ups"))["groups"][0]["items"] if x["number"] == q["number"]]
+    opened = [x for x in next(g for g in ok(cons.get("/quotations/follow-ups"))["groups"] if g["id"] == "opened_today")["items"] if x["number"] == q["number"]]
     assert len(opened) == 1 and opened[0]["link_id"] == b["id"]
 
 

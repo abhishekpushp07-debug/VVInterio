@@ -87,3 +87,44 @@ def test_note_roles(cons, who, code):
     assert c.post(f"/quotations/{q['number']}/follow-up-notes", json={"chip": "Called – no answer"}).status_code == code
     assert c.get(f"/quotations/{q['number']}/follow-up-notes").status_code == code
     assert DB.followup_notes.count_documents({"number": q["number"]}) == 0
+
+
+# ---------- F2.2: call-back groups (IST) ----------
+def test_callback_waiting_then_today(cons):
+    _, q = silent_quote(cons, "fol2-cb")
+    fri = today() + timedelta(days=(4 - today().weekday()) % 7 or 7)  # next Friday (a week ahead if today is Friday)
+    n = ok(cons.post(f"/quotations/{q['number']}/follow-up-notes", json={"chip": "Call back on…", "callback_on": fri.isoformat()}))
+    assert n["callback_on"] == fri.isoformat() and n["note"].startswith("Call back on Fri")
+    g = groups(cons)
+    assert q["number"] in g["waiting"] and g["waiting"][q["number"]]["callback_on"] == fri.isoformat()
+    assert all(q["number"] not in g[k] for k in ("callback_today", "opened_today", "expiring", "silent"))  # left its group
+    d = ok(cons.get("/quotations/follow-ups"))
+    assert d["groups"][0]["id"] == "callback_today" and d["groups"][-1]["id"] == "waiting" and d["groups"][-1]["collapsed"] is True
+    DB.followup_notes.update_one({"id": n["id"]}, {"$set": {"callback_on": today().isoformat()}})  # JRN-863 fixture shift
+    g = groups(cons)
+    x = g["callback_today"][q["number"]]
+    assert x["overdue"] is False and x["callback_on"] == today().isoformat() and x["quotation_id"] == q["id"]
+    assert q["number"] not in g["waiting"] and q["number"] not in g["silent"]
+    DB.followup_notes.update_one({"id": n["id"]}, {"$set": {"callback_on": (today() - timedelta(days=2)).isoformat()}})
+    assert groups(cons)["callback_today"][q["number"]]["overdue"] is True  # a missed call-back stays on top
+    ok(cons.post(f"/quotations/{q['number']}/follow-up-notes", json={"chip": "Spoke – thinking"}))  # the call happened: the latest note has no date
+    g = groups(cons)
+    assert q["number"] not in g["callback_today"] and q["number"] not in g["waiting"] and q["number"] in g["silent"]
+
+
+def test_callback_ist_date_edges(cons):
+    _, q = silent_quote(cons, "fol2-ist")
+    tomorrow = (today() + timedelta(days=1)).isoformat()
+    ok(cons.post(f"/quotations/{q['number']}/follow-up-notes", json={"chip": "Call back on…", "callback_on": today().isoformat()}))  # today (IST) is allowed
+    assert q["number"] in groups(cons)["callback_today"]
+    ok(cons.post(f"/quotations/{q['number']}/follow-up-notes", json={"text": "Asked to ring after Diwali", "callback_on": tomorrow}))  # free text + date
+    g = groups(cons)
+    assert q["number"] in g["waiting"] and g["waiting"][q["number"]]["last_note"]["note"].startswith("Asked to ring after Diwali (call back ")
+
+
+def test_callback_skips_used_as_deal(cons):
+    _, q = silent_quote(cons, "fol2-deal")
+    ok(cons.post(f"/quotations/{q['number']}/follow-up-notes", json={"chip": "Call back on…", "callback_on": today().isoformat()}))
+    DB.quotations.update_one({"id": q["id"]}, {"$set": {"used_as_deal_at": datetime.now(timezone.utc).isoformat()}})
+    g = groups(cons)
+    assert all(q["number"] not in g[k] for k in g)

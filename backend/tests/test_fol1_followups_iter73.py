@@ -64,8 +64,8 @@ def items(c, gid, number):
 def test_shape_and_route_order(cons):
     d = ok(cons.get("/quotations/follow-ups"))
     assert d["timezone"] == "Asia/Kolkata" and d["today"] == datetime.now(IST).date().isoformat()
-    assert [g["id"] for g in d["groups"]] == ["opened_today", "expiring", "silent"]
-    assert [g["label"] for g in d["groups"]] == ["Opened today", "Expiring, not opened", "No response in 7 days"]
+    assert [g["id"] for g in d["groups"]] == ["callback_today", "opened_today", "expiring", "silent", "waiting"]  # FOL2 added callback_today (top) + waiting (last)
+    assert [g["label"] for g in d["groups"]] == ["Call back today", "Opened today", "Expiring, not opened", "No response in 7 days", "Waiting for call-back"]
     keys = {k for g in d["groups"] for x in g["items"] for k in x}
     assert "token_hash" not in str(d) and "_id" not in keys  # (substring "_id" is fine inside family_id / link_id / quotation_id)
     _, q = sent(cons, "fol1-reg")
