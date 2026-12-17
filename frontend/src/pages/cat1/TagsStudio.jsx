@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { api, errMsg } from "../../lib/api";
+import { api, errMsg, media } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 
@@ -31,7 +31,20 @@ function DeletePanel({ t, peers, done }) {
   </div>;
 }
 
-function TagRow({ t, i, list, rooms, owner, reload }) {
+function UsagePanel({ t }) {
+  const [u, setU] = useState(null);
+  useEffect(() => { api.get(`/tags/${t.id}/usage?limit=60`).then((r) => setU(r.data)); }, [t.id]);
+  if (!u) return <div className="lg-skeleton mt-2 h-16 rounded-lg" />;
+  const pics = u.examples.filter((x) => x.thumb_url); const rest = u.examples.filter((x) => !x.thumb_url);
+  return <div className="mt-2 rounded-lg bg-paper-2 p-2" data-testid={`tag-usage-panel-${t.id}`}>
+    <div className="mb-1 text-xs text-ink/60">{u.count} uses of “{t.name}”{u.count > u.examples.length && ` · first ${u.examples.length} shown`}</div>
+    <div className="grid grid-cols-6 gap-1 sm:grid-cols-10">{pics.map((x) => <img key={x.kind + x.ref_id + x.field} src={x.asset_id ? media(x.asset_id, "card") : x.thumb_url} alt={x.title || x.ref_id} title={`${x.title || x.ref_id} · ${x.field}`}
+      loading="lazy" className="aspect-square w-full rounded object-cover" data-testid={`tag-usage-pic-${x.ref_id}`} />)}</div>
+    {rest.length > 0 && <div className="mt-1 text-xs text-ink/55">{rest.map((x) => `${x.kind.replace("_", " ")} ${x.ref_id}`).slice(0, 12).join(" · ")}</div>}
+  </div>;
+}
+
+function TagRow({ t, i, list, rooms, owner, reload, n }) {
   const [ed, setEd] = useState(null); const [panel, setPanel] = useState("");
   const move = async (d) => { const ids = list.map((x) => x.id); [ids[i], ids[i + d]] = [ids[i + d], ids[i]]; if (await run(api.post("/tags/reorder", { group: t.group, ids }))) reload(); };
   const save = async () => { if (await run(api.patch(`/tags/${t.id}`, ed), "Saved")) { setEd(null); reload(); } };
@@ -44,6 +57,7 @@ function TagRow({ t, i, list, rooms, owner, reload }) {
       {ed ? <><input className={inp} value={ed.name} onChange={(e) => setEd({ ...ed, name: e.target.value })} data-testid={`tag-name-input-${t.id}`} />
         <input className={inp} placeholder="Hindi name" value={ed.name_hi || ""} onChange={(e) => setEd({ ...ed, name_hi: e.target.value })} data-testid={`tag-hindi-input-${t.id}`} /></>
         : <span className="font-medium" data-testid={`tag-name-${t.id}`}>{t.name}{t.name_hi && <span className="ml-2 text-ink/55">{t.name_hi}</span>}</span>}
+      <button className="rounded-full bg-ink/5 px-2 text-xs hover:bg-ink/10" onClick={() => setPanel(panel === "use" ? "" : "use")} data-testid={`tag-count-${t.id}`}>{n || 0} uses</button>
       {t.fit_room && <span className="rounded-full bg-sky/20 px-2 text-xs" data-testid={`tag-fit-${t.id}`}>used for fitting designs</span>}
       {t.aliases?.length > 0 && <span className="text-xs text-ink/45">also: {t.aliases.join(", ")}</span>}
       {owner && <span className="ml-auto flex gap-1">
@@ -55,6 +69,7 @@ function TagRow({ t, i, list, rooms, owner, reload }) {
     </div>
     {t.rooms && (ed?.rooms ? <RoomPicks rooms={rooms} value={ed.rooms} onChange={(v) => setEd({ ...ed, rooms: v })} id={t.id} />
       : <div className="mt-1 text-xs text-ink/55" data-testid={`tag-room-list-${t.id}`}>{t.rooms.map(roomName).join(" · ")}</div>)}
+    {panel === "use" && <UsagePanel t={t} />}
     {panel === "del" && <DeletePanel t={t} peers={list} done={() => { setPanel(""); reload(); }} />}
   </li>;
 }
@@ -83,8 +98,8 @@ function History({ owner, reload, tick }) {
 
 export default function TagsStudio() {
   const { user } = useAuth(); const owner = user?.role === "Owner";
-  const [d, setD] = useState(null); const [g, setG] = useState("categories"); const [view, setView] = useState("tags"); const [tick, setTick] = useState(0); const [un, setUn] = useState([]); const [ig, setIg] = useState([]);
-  const reload = useCallback(() => { api.get("/tags").then((r) => setD(r.data)); setTick((x) => x + 1); }, []);
+  const [d, setD] = useState(null); const [g, setG] = useState("categories"); const [view, setView] = useState("tags"); const [tick, setTick] = useState(0); const [un, setUn] = useState([]); const [ig, setIg] = useState([]); const [cnt, setCnt] = useState({});
+  const reload = useCallback(() => { api.get("/tags").then((r) => setD(r.data)); api.get("/tags/counts").then((r) => setCnt(r.data)); setTick((x) => x + 1); }, []);
   useEffect(() => { reload(); api.get("/tags/unmapped").then((r) => setUn(r.data)); api.get("/tags/ignored").then((r) => setIg(r.data)); }, [reload]);
   if (!d) return <div className="p-8 text-ink/60" data-testid="tags-loading">Loading…</div>;
   const grp = d.groups.find((x) => x.id === g); const rooms = d.groups.find((x) => x.id === "rooms").tags;
@@ -95,7 +110,7 @@ export default function TagsStudio() {
     {view === "tags" && <>
       <div className="my-4"><Segmented value={g} onChange={setG} options={d.groups.map((x) => ({ value: x.id, label: `${x.name} (${x.tags.length})` }))} testid="tags-group" /></div>
       {owner && <AddTag group={g} rooms={rooms} reload={reload} />}
-      <ul data-testid={`tag-list-${g}`}>{grp.tags.map((t, i) => <TagRow key={t.id} t={t} i={i} list={grp.tags} rooms={rooms} owner={owner} reload={reload} />)}</ul></>}
+      <ul data-testid={`tag-list-${g}`}>{grp.tags.map((t, i) => <TagRow key={t.id} t={t} i={i} list={grp.tags} rooms={rooms} owner={owner} reload={reload} n={cnt[t.id]} />)}</ul></>}
     {view === "history" && <div className="mt-4"><History owner={owner} reload={reload} tick={tick} /></div>}
     {view === "unmapped" && <ul className="mt-4 space-y-1 text-sm" data-testid="tags-unmapped">{un.map((u) => <li key={`${u.group}|${u.value}`} data-testid={`tags-unmapped-${u.value}`}>
       <b>{u.value}</b> <span className="text-ink/55">({u.group}, {u.count} uses in {u.fields.join(", ")})</span></li>)}

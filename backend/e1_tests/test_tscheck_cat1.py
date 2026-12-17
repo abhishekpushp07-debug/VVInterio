@@ -145,3 +145,13 @@ def test_c1_fixes_iteration_80():
         o.post(f"/tags/{tid}/delete", json={"untag": True})
     o.post(f"/tags/{loft['id']}/delete", json={"untag": True})
     o.post(f"/tags/{keep['id']}/delete", json={"untag": True})
+
+
+def test_c113_usage_counts_and_pictures():
+    o = client_for("owner@vvinterio.test")
+    c = o.get("/tags/counts").json()
+    fc = next(t for t in o.get("/tags?group=categories").json()["groups"][0]["tags"] if t["name"] == "False ceiling")
+    assert c[fc["id"]] == DB.tag_usage.count_documents({"tag_id": fc["id"]}) > 0
+    u = o.get(f"/tags/{fc['id']}/usage?limit=60").json()
+    pics = [x for x in u["examples"] if x["kind"] == "picture"]
+    assert u["count"] == c[fc["id"]] and pics and sum(1 for x in pics if x.get("thumb_url")) >= len(pics) // 2

@@ -221,10 +221,33 @@ async def history(tag_id: str = "", skip: int = 0, limit: int = 100, user=Depend
     return [{**{k: v for k, v in h.items() if k != "refs"}, "moved": len(h.get("refs") or []), "can_undo": not h["undone_at"] and h["at"] >= lim and h["action"] != "undo"} for h in rows]
 
 
-@router.get("/{tid}/usage", summary="CAT1: how many pictures / cards use a tag, with a few examples")
-async def usage(tid: str, user=Depends(editor)):
+@router.get("/counts", summary="CAT1: usage count of every tag (pictures, cards and boards tagged with it)")
+async def counts(user=Depends(editor)):
+    return {r["_id"]: r["n"] async for r in db.tag_usage.aggregate([{"$match": {"tag_id": {"$ne": None}}}, {"$group": {"_id": "$tag_id", "n": {"$sum": 1}}}])}
+
+
+PIC_KINDS = {"picture": "pictures", "eng0_picture": "eng0_pictures"}
+
+
+@router.get("/{tid}/usage", summary="CAT1: how many pictures / cards use a tag, with examples (pictures first, with thumbnails)")
+async def usage(tid: str, limit: int = 12, user=Depends(editor)):
     await get_tag(tid)
-    ex = [u async for u in db.tag_usage.find({"tag_id": tid}, {"_id": 0, "kind": 1, "ref_id": 1, "field": 1, "value": 1}).limit(12)]
+    lim = min(max(1, limit), 60)
+    ex = []
+    for kinds in (list(PIC_KINDS), {"$nin": list(PIC_KINDS)}):  # pictures first: tapping the count opens them
+        q = {"tag_id": tid, "kind": {"$in": kinds} if isinstance(kinds, list) else kinds}
+        ex += [u async for u in db.tag_usage.find(q, {"_id": 0, "kind": 1, "ref_id": 1, "field": 1, "value": 1}).limit((lim - len(ex)) * (3 if isinstance(kinds, list) else 1))]
+        if len(ex) >= lim * 3:
+            break
+    for kind, col in PIC_KINDS.items():
+        ids = [u["ref_id"] for u in ex if u["kind"] == kind]
+        if ids:
+            meta = {p["id"]: p async for p in db[col].find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "asset_id": 1, "title": 1, "name": 1, "display.thumb": 1})}
+            for u in ex:
+                m = meta.get(u["ref_id"]) if u["kind"] == kind else None
+                if m and (m.get("asset_id") or (m.get("display") or {}).get("thumb")):  # our stored copy, else the provider thumbnail the Pictures library shows
+                    u.update({"asset_id": m.get("asset_id"), "thumb_url": f"/api/media/{m['asset_id']}/card" if m.get("asset_id") else m["display"]["thumb"], "title": m.get("title") or m.get("name")})
+    ex = sorted(ex, key=lambda u: not u.get("thumb_url"))[:lim]  # pictures that have an image first
     return {"tag_id": tid, "count": await usage_count(tid), "examples": ex}
 
 
