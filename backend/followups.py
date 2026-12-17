@@ -1,16 +1,82 @@
 """FOL1: quotation follow-ups for the sales desk (Owner / Consultant). A passive list in India time: links opened today, unopened links expiring
 today or tomorrow, and sent quotations with no opened link for more than 7 days. Nothing is sent; Resend is the POL1 link flow + a WhatsApp tap."""
-from datetime import datetime, timedelta, timezone
+import uuid
+from datetime import date, datetime, timedelta, timezone
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
 
-from core import IST, db
+from core import IST, AppError, db, now_iso
 from cus3 import fam_mobile
+from families import log
 from routes_studio import roles_only
 
 router = APIRouter(prefix="/api", tags=["FOL1 quotation follow-ups"])
 sales = roles_only(["Owner", "Consultant"], "Only the owner or a consultant can see follow-ups")
 SILENT_DAYS, FRESH_HOURS = 7, 48
+
+
+CHIPS = ("Called – no answer", "Spoke – thinking", "Asked for changes", "Call back on…")
+NOTE_MAX = 280
+
+
+class NoteIn(BaseModel):
+    chip: Optional[Literal[CHIPS]] = None
+    text: str = Field("", max_length=2000, description=f"free text, at most {NOTE_MAX} characters")
+    callback_on: Optional[date] = Field(None, description="India date, today or later; required with the \"Call back on…\" chip")
+
+
+def nice(d):
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%a %d %b").replace(" 0", " ")
+
+
+def note_out(n):
+    return {k: n.get(k) for k in ("id", "number", "chip", "text", "note", "callback_on", "by", "at")}
+
+
+async def notes_by_number(numbers):
+    out = {}
+    async for n in db.followup_notes.find({"number": {"$in": list(numbers)}, "archived": {"$ne": True}}, {"_id": 0}).sort("at", -1):
+        out.setdefault(n["number"], []).append(n)
+    return out
+
+
+async def live_number(number):
+    q = await db.quotations.find_one({"number": number, "archived": {"$ne": True}}, {"_id": 0, "family_id": 1}, sort=[("version", -1)])
+    if not q or not await db.projects.find_one({"id": q["family_id"], "archived": {"$ne": True}}, {"_id": 1}):
+        raise AppError(404, "Quotation not found")
+    return q
+
+
+@router.post("/quotations/{number}/follow-up-notes", summary="FOL2: add a follow-up note to a quotation (Owner / Consultant): a chip and / or free text (max 280), optional call-back date (IST, today or later); one money-only Timeline line")
+async def add_note(number: str, b: NoteIn, user=Depends(sales)):
+    q = await live_number(number)
+    text = b.text.strip()
+    if not b.chip and not text:
+        raise AppError(400, "Write a note or pick one of the quick notes", fields=["text"])
+    if len(text) > NOTE_MAX:
+        raise AppError(400, f"Keep the note to {NOTE_MAX} characters ({len(text)} now)", fields=["text"])
+    today = datetime.now(IST).date()
+    if b.chip == CHIPS[3] and not b.callback_on:
+        raise AppError(400, "Pick the call-back date", fields=["callback_on"])
+    if b.callback_on and b.callback_on < today:
+        raise AppError(400, "The call-back date is in the past: pick today or a later date", fields=["callback_on"])
+    cb = b.callback_on.isoformat() if b.callback_on else None
+    head = f"Call back on {nice(cb)}" if b.chip == CHIPS[3] else b.chip
+    note = " – ".join(x for x in (head, text) if x) if head else text
+    if cb and b.chip != CHIPS[3]:
+        note += f" (call back {nice(cb)})"
+    n = {"id": uuid.uuid4().hex[:12], "number": number, "family_id": q["family_id"], "chip": b.chip, "text": text, "note": note, "callback_on": cb, "by": user["name"], "at": now_iso()}
+    await db.followup_notes.insert_one(dict(n))
+    await log(q["family_id"], user["name"], f"Follow-up: {note} ({number})")
+    return note_out(n)
+
+
+@router.get("/quotations/{number}/follow-up-notes", summary="FOL2: every follow-up note on a quotation, newest first (Owner / Consultant)")
+async def list_notes(number: str, user=Depends(sales)):
+    await live_number(number)
+    return {"number": number, "notes": [note_out(n) for n in (await notes_by_number([number])).get(number, [])]}
 
 
 def ist_midnight(now, days=0):
@@ -27,11 +93,15 @@ async def follow_ups(user=Depends(sales)):
                                                        {"_id": 0, "id": 1, "number": 1, "version": 1, "family_id": 1, "flat": 1, "sent_at": 1, "used_as_deal_at": 1, "total": 1})}
     links = [s async for s in db.quote_links.find({"archived": {"$ne": True}, "quotation_id": {"$in": list(qs)}}, {"_id": 0, "token_hash": 0})]
 
+    notes = await notes_by_number({q["number"] for q in qs.values()})
+
     def card(q, **extra):
         f = fams[q["family_id"]]
         num = fam_mobile(f)
+        ns = notes.get(q["number"], [])
         return {"quotation_id": q["id"], "number": q["number"], "version": q["version"], "family_id": q["family_id"], "family": f.get("name"), "flat": q.get("flat"),
-                "sent_at": q.get("sent_at"), "total": q.get("total"), "tel": f"+{num}" if num else None, **extra}
+                "sent_at": q.get("sent_at"), "total": q.get("total"), "tel": f"+{num}" if num else None,
+                "last_note": note_out(ns[0]) if ns else None, "notes_count": len(ns), "callback_on": ns[0]["callback_on"] if ns else None, **extra}
     latest_open = {}
     for s in links:
         n = qs[s["quotation_id"]]["number"]

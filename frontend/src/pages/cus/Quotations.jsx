@@ -8,6 +8,7 @@ import { GlassSearch, PageHead, Segmented } from "../../components/glass";
 import { inr } from "../../components/cus/Money";
 import { QuotationSection } from "../../components/cus/Quotation";
 import { openWa } from "../../components/cus/WhatsApp";
+import { FollowNotes } from "../../components/cus/FollowNotes";
 
 // POL2 P2.1: Studio → Quotations for Owner / Consultant / Estimator. Family name and flat only: no deal, payment or receipt data.
 const STATUS = [{ value: "", label: "All" }, { value: "Draft", label: "Draft" }, { value: "Sent", label: "Sent" }, { value: "Used as deal", label: "Used as deal" }];
@@ -29,13 +30,14 @@ function Row({ x, go }) {
 // FOL1: follow-ups (Owner / Consultant), India time; nothing is sent automatically
 const GROUP_NOTE = { opened_today: (x) => `Opened ${when(x.opened_at)}`, expiring: (x) => `Link${x.link_version !== x.version ? ` (v${x.link_version})` : ""} expires ${when(x.expires_at)} · not opened`, silent: (x) => `Sent ${when(x.sent_at)}${x.last_link_at ? ` · last link ${when(x.last_link_at)}` : ""}` };
 
-function FollowItem({ g, x, go, extra }) {
+function FollowItem({ g, x, go, extra, reload }) {
   return <li className="space-y-2 rounded-xl bg-white/60 p-3 text-sm" data-testid={`fu-${g}-${x.number}`}>
     <button type="button" onClick={go} className="block min-h-[44px] w-full text-left" data-testid={`fu-open-${g}-${x.number}`}>
       <span className="font-semibold text-ink">{x.number} · v{x.version}</span> <span className="text-ink/80">{x.family}{x.flat ? ` · Flat ${x.flat}` : ""}</span>
       <span className="block text-xs text-ink/60" data-testid={`fu-when-${g}-${x.number}`}>{GROUP_NOTE[g](x)}</span></button>
     <div className="flex flex-wrap gap-2">{x.tel && <a href={`tel:${x.tel}`} className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-white/80 px-4 text-sm font-semibold text-ink" data-testid={`fu-call-${g}-${x.number}`}><Phone className="h-4 w-4" />Call</a>}
-    {extra}</div></li>;
+    {extra}</div>
+    <FollowNotes x={x} g={g} onSaved={reload} /></li>;
 }
 
 function FollowUps({ nav }) {
@@ -52,7 +54,7 @@ function FollowUps({ nav }) {
     <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl text-ink"><span className="inline-flex items-center gap-2"><BellRing className="h-5 w-5" />Follow-ups</span><span className="basis-full font-sans text-sm text-ink/60 sm:basis-auto">India time · nothing is sent for you</span></h2>
     <div className="grid gap-4 lg:grid-cols-3">{d.groups.map((g) => <div key={g.id} className="space-y-2" data-testid={`fu-group-${g.id}`}>
       <p className="text-sm font-semibold text-ink">{g.label} <span className="text-ink/60" data-testid={`fu-count-${g.id}`}>({g.items.length})</span></p>
-      {g.items.length ? <ul className="space-y-2">{g.items.slice(0, all[g.id] ? undefined : 3).map((x) => <FollowItem key={`${x.number}-${x.link_id || ""}`} g={g.id} x={x} go={() => nav(`/studio/quotations/${x.quotation_id}`)} extra={g.id !== "opened_today" && btn(x, g.id)} />)}
+      {g.items.length ? <ul className="space-y-2">{g.items.slice(0, all[g.id] ? undefined : 3).map((x) => <FollowItem key={`${x.number}-${x.link_id || ""}`} g={g.id} x={x} go={() => nav(`/studio/quotations/${x.quotation_id}`)} extra={g.id !== "opened_today" && btn(x, g.id)} reload={load} />)}
         {g.items.length > 3 && !all[g.id] && <li><button type="button" onClick={() => setAll((o) => ({ ...o, [g.id]: true }))} className="min-h-[44px] text-sm font-semibold text-ink/70" data-testid={`fu-more-${g.id}`}>Show all {g.items.length}</button></li>}</ul>
         : <p className="text-xs text-ink/55" data-testid={`fu-empty-${g.id}`}>Nothing here today.</p>}</div>)}</div>
   </section>;
