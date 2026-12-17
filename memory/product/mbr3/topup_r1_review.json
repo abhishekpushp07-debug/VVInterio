@@ -1,0 +1,7 @@
+{
+ "sheet": "topup_r1",
+ "reject": {
+  "19": "off its board's palette (distance > 0.11): could never be placed",
+  "31": "off its board's palette (distance > 0.11): could never be placed"
+ }
+}

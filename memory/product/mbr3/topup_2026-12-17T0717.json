@@ -1,0 +1,300 @@
+{
+ "topup": [
+  "MB-044",
+  "MB-127",
+  "MB-136",
+  "MB-151",
+  "MB-159",
+  "MB-176",
+  "MB-185",
+  "MB-194",
+  "MB-212",
+  "MB-229",
+  "MB-252",
+  "MB-298",
+  "MB-306"
+ ],
+ "made": [
+  {
+   "board": "MB-044",
+   "room": "Kids room",
+   "id": "a57815734f25",
+   "pal_d": 0.103,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-044",
+   "room": "Kids room",
+   "id": "96f386f11450",
+   "pal_d": 0.083,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-044",
+   "room": "Kids room",
+   "id": "9594da9d1d17",
+   "pal_d": 0.099,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-127",
+   "room": "Kids room",
+   "id": "b4da660807eb",
+   "pal_d": 0.096,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-127",
+   "room": "Kids room",
+   "id": "96a190583c6c",
+   "pal_d": 0.093,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-127",
+   "room": "Kids room",
+   "id": "c963f101d304",
+   "pal_d": 0.091,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-136",
+   "room": "Kids room",
+   "id": "aa5558e59786",
+   "pal_d": 0.073,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-136",
+   "room": "Kids room",
+   "id": "65b04ef2b40d",
+   "pal_d": 0.075,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-136",
+   "room": "Kids room",
+   "id": "5446c1d697e1",
+   "pal_d": 0.08,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-151",
+   "room": "Kids room",
+   "id": "7ccba31b2a92",
+   "pal_d": 0.079,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-151",
+   "room": "Kids room",
+   "id": "490f43fdd672",
+   "pal_d": 0.079,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-151",
+   "room": "Kids room",
+   "id": "e39b86f95e8e",
+   "pal_d": 0.09,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-159",
+   "room": "Kids room",
+   "id": "4543b69dea12",
+   "pal_d": 0.088,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-159",
+   "room": "Kids room",
+   "id": "cb0b054d3759",
+   "pal_d": 0.095,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-159",
+   "room": "Kids room",
+   "id": "30a1118b1dc3",
+   "pal_d": 0.085,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-176",
+   "room": "Study",
+   "id": "296f84779f2c",
+   "pal_d": 0.105,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-176",
+   "room": "Study",
+   "id": "9cb64af070d2",
+   "pal_d": 0.115,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-176",
+   "room": "Study",
+   "id": "834aa9d8d08b",
+   "pal_d": 0.09,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-185",
+   "room": "Study",
+   "id": "943ba2ca2691",
+   "pal_d": 0.061,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-185",
+   "room": "Study",
+   "id": "9487272b221e",
+   "pal_d": 0.081,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-185",
+   "room": "Study",
+   "id": "d2c4d22e176a",
+   "pal_d": 0.067,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-194",
+   "room": "Study",
+   "id": "a57163ba801b",
+   "pal_d": 0.086,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-194",
+   "room": "Study",
+   "id": "6872ebb08714",
+   "pal_d": 0.081,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-194",
+   "room": "Study",
+   "id": "31699b6b48f0",
+   "pal_d": 0.079,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-212",
+   "room": "Study",
+   "id": "e1982fd11f3e",
+   "pal_d": 0.096,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-212",
+   "room": "Study",
+   "id": "65d314639758",
+   "pal_d": 0.096,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-212",
+   "room": "Study",
+   "id": "1e8ed17800e4",
+   "pal_d": 0.095,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-229",
+   "room": "Study",
+   "id": "b1be7770ae39",
+   "pal_d": 0.107,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-229",
+   "room": "Study",
+   "id": "27b8a9053fe6",
+   "pal_d": 0.105,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-229",
+   "room": "Study",
+   "id": "3d9ee07191a5",
+   "pal_d": 0.112,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-252",
+   "room": "Kids room",
+   "id": "79ab6a4af674",
+   "pal_d": 0.08,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-252",
+   "room": "Kids room",
+   "id": "73e5729a6e7c",
+   "pal_d": 0.091,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-252",
+   "room": "Kids room",
+   "id": "689214f199c3",
+   "pal_d": 0.084,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-298",
+   "room": "Kids room",
+   "id": "a7792c8c308b",
+   "pal_d": 0.087,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-298",
+   "room": "Kids room",
+   "id": "ff8bad996903",
+   "pal_d": 0.088,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-298",
+   "room": "Kids room",
+   "id": "171c1f1c9c5b",
+   "pal_d": 0.096,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-306",
+   "room": "Kids room",
+   "id": "38e2fddb69cd",
+   "pal_d": 0.096,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-306",
+   "room": "Kids room",
+   "id": "b8c03fa35194",
+   "pal_d": 0.102,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-306",
+   "room": "Kids room",
+   "id": "5212f221c240",
+   "pal_d": 0.109,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 856.24,
+  "cap_inr": 1500.0,
+  "calls": 139,
+  "images": 139,
+  "per_image_inr": 6.16
+ },
+ "at": "2026-12-17T07:17:20.870909+00:00"
+}

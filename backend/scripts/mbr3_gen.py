@@ -114,6 +114,19 @@ async def bulk():
     print(json.dumps({"made": sum(1 for x in out if x.get("id")), "errors": sum(1 for x in out if x.get("error")), "stopped": stop, **await A.spend()}))
 
 
+async def topup(codes, n):
+    """M3.2 top-up: n more photos for held boards the dry-run rescue could not fill (the needs count assumed fewer distinct photos than the overlap rule wants)."""
+    out = []
+    jobs = [(b, k) async for b in db.boards.find({"code": {"$in": codes}, "mb23_hold": {"$exists": True}}, {"_id": 0}).sort("code", 1) for k in range(n)]
+    for k in range(0, len(jobs), 4):
+        res = await asyncio.gather(*(make(b, b["hero_room"], "mbr3", i + 1) for b, i in jobs[k:k + 4]))
+        out += res
+        if any("Budget reached" in x.get("error", "") for x in res):
+            break
+    json.dump({"topup": codes, "made": out, "spend": await A.spend(), "at": now_iso()}, open(f"{OUT}/topup_{now_iso()[:16].replace(':', '')}.json", "w"), indent=1)
+    print(json.dumps({"made": sum(1 for x in out if x.get("id")), "errors": sum(1 for x in out if x.get("error")), **await A.spend()}))
+
+
 def sheet(name, q=None):
     from pymongo import MongoClient
 
@@ -154,5 +167,7 @@ if __name__ == "__main__":
     a = sys.argv[1]
     if a in ("poc", "bulk"):
         asyncio.run({"poc": poc, "bulk": bulk}[a]())
+    elif a == "topup":
+        asyncio.run(topup(sys.argv[2].split(","), int(sys.argv[3])))
     else:
         {"sheet": sheet, "apply": apply}[a](sys.argv[2])
