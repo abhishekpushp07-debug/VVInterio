@@ -1,0 +1,20 @@
+{
+  "summary": "POL2 retest on eac87fc after iteration_71. All 4 requested items PASS. (1) REQ-1213 HIGH fix: after a signed-out open of /q/{token}, GET /api/families/{fid} shows exactly one line 'Family opened quotation Q-… v1 link' to Owner, Consultant and Sales Manager. Designer and Front desk do not see it, and none of their timeline lines contains 'quotation' or the Q-number. The UI family-timeline matches this: Owner and Consultant see the line and the Q-number (14 lines). Designer and Front desk see only 'Chose…', 'Added flat…' and 'Family created…' (6 lines), with no quotation text. (2) Estimator GET /quotations/{id}/versions has no used_as_deal_at and no used_as_deal_by, checked on a version that was really used as the deal. Owner still gets both fields. (3) /studio/quotations at 390 px as Estimator: the long family name is truncated with an ellipsis, 'Flat C-1102' is on its own line below and fully visible, and nothing overflows sideways. The row shows Opened 17 Dec, 6:45 am. (4) Regression: tests/test_pol2_quotations_public.py plus e1_tests/test_tscheck_pol2.py gave 20/20 passed. New xdist-safe tests/test_pol2_retest_iter72.py gave 7/7 passed. tscheck data was archived with archive_residue.py. No backend edits and no deploy.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/quotations/{id} and GET /api/families/{fid}/quotations", "issue": "These are outside the scope of this fix, so this is for information only. As Estimator, both return 200 and still contain used_as_deal_at / used_as_deal_by. Only /versions strips them. If 'no deal data for Estimator' should hold everywhere, apply the same projection in get-one and list_q."},
+      {"endpoint": "tests/test_pol2_quotations_public.py::test_open_line_hidden_from_non_money", "issue": "This test depends on pytest.fid_open being set by test_first_open. Under the pre-configured xdist (-n, loadscope) it can skip silently if it lands on another worker. tests/test_pol2_retest_iter72.py covers the same check with its own fixture."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_pol2_retest_iter72.py", "/app/backend/tests/test_pol2_quotations_public.py", "/app/backend/e1_tests/test_tscheck_pol2.py", "/app/test_reports/pytest/pol2_retest.xml", "/app/test_reports/pytest/pol2_retest_iter72.xml"],
+  "action_items": ["Optional: strip used_as_deal_* for Estimator in GET /quotations/{id} and GET /families/{fid}/quotations as well."],
+  "critical_code_review_comments": ["families.MONEY_EVENTS now includes 'Family opened quotation'. All quotation log lines (made / sent / link opened in WhatsApp / revoked / line added / removed / used as deal / family opened) start with 'Quotation ' or 'Family opened quotation', so they are all filtered for non-Owner/Consultant roles. Prefix filtering is fragile, though: a future log line that names a quotation without these prefixes would leak. A 'money: true' flag on timeline entries would be sturdier."],
+  "updated_files": ["/app/backend/tests/test_pol2_retest_iter72.py (new)"],
+  "success_rate": {"backend": "100% (27/27)", "frontend": "100% (3/3 UI checks)"},
+  "seed_data_creation": "tscheck-cost1-TEST_pol2r72* families, quotations and links were created through the API (one was used as the deal). All were archived with archive_residue.py (families 2, quotations 2, quote_links 2, plus the ones the e1 suite archived itself).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run with: cd /app/backend && python -m pytest -n0 -q tests/test_pol2_retest_iter72.py. UI family route is /families/{fid} (data-testid family-timeline). The list row is quotes-row-{number}: its second child holds the family (block truncate) and the flat (block). Password is VVstudio#2026."
+}
