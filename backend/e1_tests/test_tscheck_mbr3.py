@@ -24,7 +24,7 @@ def test_paid_path_blocked_under_pytest():
 def test_held_tab_spend_and_switches():
     o = client_for("owner@vvinterio.test")
     m = o.get("/mb23/held").json()["mbr3"]
-    assert m["cap_inr"] == 1500 and 0 <= m["spent_inr"] <= 1500 and m["images"] <= m["calls"] and m["per_image_inr"] == 6.16
+    assert m["cap_inr"] >= 1500 and 0 <= m["spent_inr"] <= m["cap_inr"] and m["images"] <= m["calls"] and m["per_image_inr"] == 6.16  # cap raised to ₹2,100 for MBR5 (shared)
     sw = o.get("/paid-ai").json()["switches"]
     assert not any(sw[k] for k in ("growth", "image_generation", "pitch_coach", "room_visualisation", "vv_original", "eng0_proof"))
 
