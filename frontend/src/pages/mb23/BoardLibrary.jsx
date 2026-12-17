@@ -150,7 +150,7 @@ function Held() {
   const rows = d.rows.filter((r) => !style || r.style === style);
   return <div className="space-y-4" data-testid="mb23-held">
     <div className="flex flex-wrap gap-3"><Stat label="Held boards" value={d.held} testid="mb23-held-count" /><Stat label="Failed renders" value={d.failed.length} testid="mb23-failed-count" />
-      {d.mbr3 && <Stat label={`AI photos (MBR3 ${d.mbr3.phases?.mbr3?.images ?? d.mbr3.images} + MBR4 ${d.mbr3.phases?.mbr4?.images ?? 0}) · shared cap`} value={`₹${Math.round(d.mbr3.spent_inr).toLocaleString("en-IN")} of ₹${d.mbr3.cap_inr.toLocaleString("en-IN")}`} testid="mb23-mbr3-spend" />}</div>
+      {d.mbr3 && <Stat label={`AI photos (MBR3 ${d.mbr3.phases?.mbr3?.images ?? d.mbr3.images} + MBR4 ${d.mbr3.phases?.mbr4?.images ?? 0} + MBR5 ${d.mbr3.phases?.mbr5?.images ?? 0}) · shared cap`} value={`₹${Math.round(d.mbr3.spent_inr).toLocaleString("en-IN")} of ₹${d.mbr3.cap_inr.toLocaleString("en-IN")}`} testid="mb23-mbr3-spend" />}</div>
     {d.failed.length > 0 && <div className="glass space-y-2 rounded-3xl p-4" data-testid="mb23-failed">
       <h3 className="font-serif text-xl">Failed renders</h3>
       {d.failed.map((f) => <div key={f.code} className="flex flex-wrap items-baseline gap-3 text-sm" data-testid={`mb23-failed-${f.code}`}><b className="w-20 tabular-nums">{f.code}</b>

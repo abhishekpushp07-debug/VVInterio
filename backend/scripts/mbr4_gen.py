@@ -19,7 +19,8 @@ from PIL import Image, ImageDraw  # noqa: E402
 import mbr3_ai as A  # noqa: E402
 from core import now_iso  # noqa: E402
 
-OUT = "/app/memory/product/mbr4"
+PHASE = os.environ.get("MBR_PHASE", "mbr4")  # MBR5 reuses this script unchanged: MBR_PHASE=mbr5 (switch, ledger kind, batch ids, output folder)
+OUT = f"/app/memory/product/{PHASE}"
 G.SCENE.update({
     "Kids room": ("kids", "clearly a child's bedroom (age 5 to 10) in an Indian apartment: a small single or bunk bed with bright playful bedding, a child-height study desk "
                           "and chair, low open shelves with plain toys and picture books, a soft rug, cheerful wall colour, plain walls with no drawings, charts or calendars — unmistakably a kid's room, not an adult bedroom"),
@@ -39,7 +40,7 @@ G.SCENE.update({
 async def make(b, room, batch, i):
     text = G.prompt(b, room)
     try:
-        data = await A.gen(text, f"{batch} {b['code']} {room}", phase="mbr4")
+        data = await A.gen(text, f"{batch} {b['code']} {room}", phase=PHASE)
     except Exception as e:  # noqa: BLE001
         return {"board": b["code"], "error": str(e)[:200]}
     d = await G.store(data, b, room, batch, i, text)
@@ -59,8 +60,9 @@ async def run(jobs, batch, name):
 
 
 async def poc():
-    jobs = [(b, room, i) for room in ("Kids room", "Balcony", "Foyer", "Bath") for i, (b, _) in enumerate((await G.held(room))[:2])]
-    await run(jobs, "mbr4_poc", "poc")
+    rooms, n = (("Master bedroom", "Living room", "Dining", "Kitchen"), 1) if PHASE == "mbr5" else (("Kids room", "Balcony", "Foyer", "Bath"), 2)
+    jobs = [(b, room, i) for room in rooms for i, (b, _) in enumerate((await G.held(room))[:n])]
+    await run(jobs, f"{PHASE}_poc", "poc")
 
 
 async def bulk(rooms, only=None):
@@ -72,12 +74,12 @@ async def bulk(rooms, only=None):
             want = sum(n["count"] for n in r["needs"] if n["kind"] in ("hero photo", "room photo"))
             have = await G.db.pictures.count_documents({"mbr3_board": b["code"], "status": {"$in": ["Candidate", "Approved"]}})
             jobs += [(b, room, k) for k in range(have, want)]
-    await run(jobs, "mbr4", "bulk")
+    await run(jobs, PHASE, "bulk")
 
 
 async def topup(codes, n):
     jobs = [(b, b["hero_room"], k + 1) async for b in G.db.boards.find({"code": {"$in": codes}, "mb23_hold": {"$exists": True}}, {"_id": 0}).sort("code", 1) for k in range(n)]
-    await run(jobs, "mbr4", "topup")
+    await run(jobs, PHASE, "topup")
 
 
 def view(name, q=None):
@@ -85,11 +87,12 @@ def view(name, q=None):
 
     from storage import get_object
     d = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
-    rows = list(d.pictures.find(q or {"batch_id": {"$regex": "^mbr4"}, "status": "Candidate"}, {"_id": 0, "id": 1, "asset_id": 1, "mbr3_board": 1, "mbr3_room": 1}).sort("created_at", 1))
-    idx, W = {}, 1024
-    for p in range(0, len(rows), 2):
+    rows = list(d.pictures.find(q or {"batch_id": {"$regex": f"^{PHASE}"}, "status": "Candidate"}, {"_id": 0, "id": 1, "asset_id": 1, "mbr3_board": 1, "mbr3_room": 1}).sort("created_at", 1))
+    per = int(os.environ.get("VIEW_PER", "2"))  # VIEW_PER=4: 2×2 pages, each picture at 640 px
+    idx, W = {}, 1024 if per == 2 else 640
+    for p in range(0, len(rows), per):
         ims = []
-        for n, r in enumerate(rows[p:p + 2], p):
+        for n, r in enumerate(rows[p:p + per], p):
             a = d.assets.find_one({"id": r["asset_id"]}, {"_id": 0, "variants": 1, "path": 1})
             src = (a.get("variants") or {}).get("large", {}).get("path") or a.get("path")
             t = Image.open(io.BytesIO(get_object(src)[0])).convert("RGB")
@@ -99,14 +102,20 @@ def view(name, q=None):
             ImageDraw.Draw(c).text((4, 4), f"{n} {r['mbr3_board']} {r['mbr3_room']}", fill="black")
             ims.append(c)
             idx[str(n)] = r["id"]
-        page = Image.new("RGB", (W, sum(i.size[1] for i in ims)), "white")
-        y = 0
-        for i in ims:
-            page.paste(i, (0, y))
-            y += i.size[1]
-        page.save(f"{OUT}/{name}_{p // 2:02d}.jpg", quality=85)
+        if per == 2:
+            page = Image.new("RGB", (W, sum(i.size[1] for i in ims)), "white")
+            y = 0
+            for i in ims:
+                page.paste(i, (0, y))
+                y += i.size[1]
+        else:
+            h = max(i.size[1] for i in ims)
+            page = Image.new("RGB", (2 * W, 2 * h), "white")
+            for k, i in enumerate(ims):
+                page.paste(i, ((k % 2) * W, (k // 2) * h))
+        page.save(f"{OUT}/{name}_{p // per:02d}.jpg", quality=85)
     json.dump(idx, open(f"{OUT}/{name}.json", "w"))
-    print(json.dumps({"sheet": name, "pictures": len(rows), "pages": (len(rows) + 1) // 2}))
+    print(json.dumps({"sheet": name, "pictures": len(rows), "pages": -(-len(rows) // per)}))
 
 
 def apply(f):

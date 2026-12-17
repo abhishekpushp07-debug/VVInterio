@@ -1,0 +1,57 @@
+{
+ "made": [
+  {
+   "board": "MB-190",
+   "room": "Master bedroom",
+   "id": "292e22f6dddf",
+   "pal_d": 0.07,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-123",
+   "room": "Living room",
+   "id": "f9a2b072494d",
+   "pal_d": 0.095,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-200",
+   "room": "Dining",
+   "id": "3e04a2130c79",
+   "pal_d": 0.105,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-381",
+   "room": "Kitchen",
+   "id": "aa2d421082a6",
+   "pal_d": 0.149,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 1496.88,
+  "cap_inr": 2100.0,
+  "calls": 243,
+  "images": 243,
+  "per_image_inr": 6.16,
+  "phases": {
+   "mbr3": {
+    "spent_inr": 856.24,
+    "calls": 139,
+    "images": 139
+   },
+   "mbr4": {
+    "spent_inr": 616.0,
+    "calls": 100,
+    "images": 100
+   },
+   "mbr5": {
+    "spent_inr": 24.64,
+    "calls": 4,
+    "images": 4
+   }
+  }
+ },
+ "at": "2026-12-17T20:22:24.229419+00:00"
+}

@@ -9,10 +9,10 @@ import uuid
 import paid_ai
 from core import AppError, db, now_iso
 
-CAP_INR, USD_INR, IMG_USD = 1500.0, 88.0, 0.07  # Gemini image: same per-image estimate as ENG0
+CAP_INR, USD_INR, IMG_USD = 2100.0, 88.0, 0.07  # Gemini image: same per-image estimate as ENG0; Owner raised the shared cap ₹1,500 → ₹2,100 for MBR5 (18 Dec)
 MODEL = "gemini-3.1-flash-image-preview"
 KIND = "mbr3_image"
-KINDS = {"mbr3": "mbr3_image", "mbr4": "mbr4_image"}  # MBR4 shares the Owner's ₹1,500 cap with MBR3 (REQ-1263)
+KINDS = {"mbr3": "mbr3_image", "mbr4": "mbr4_image", "mbr5": "mbr5_image"}  # MBR4 shares the Owner's ₹1,500 cap with MBR3 (REQ-1263)
 CREDIT = {"name": "AI-made picture · VV Interio", "url": None, "text": "AI-made picture · VV Interio"}
 LICENCE = {"code": "vv-ai", "label": "VV-owned (AI-generated)", "url": None}
 SOURCE = "AI (Gemini)"

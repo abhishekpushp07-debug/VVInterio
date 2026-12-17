@@ -11,7 +11,8 @@ owner = roles_only(["Owner"], "Only the owner can switch paid AI features")
 FEATURES = {"growth": "Growth concepts (AI specs, vision checks, images)", "price_narrative": "AI price explanation",
             "image_generation": "AI editorial image generation", "pitch_coach": "Pitch coach", "room_visualisation": "Room visualisation", "vv_original": "Make a VV original",
             "eng0_proof": "ENG0 proof — fit & render engine sample (capped ₹1,500)", "mbr3": "MBR3 — AI-made photos for held mood boards (capped ₹1,500)",
-            "mbr4": "MBR4 — AI-made photos for the remaining held boards (shares MBR3's ₹1,500 cap)"}
+            "mbr4": "MBR4 — AI-made photos for the remaining held boards (shares MBR3's ₹1,500 cap)",
+            "mbr5": "MBR5 — AI-made photos for the 29 held Master bedroom / Living / Dining / Kitchen boards (shared ₹2,100 cap)"}
 DEFAULT_ON = {"price_narrative"}  # user-triggered Selection-flow feature: on unless the Owner turns it off
 
 

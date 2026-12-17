@@ -228,7 +228,7 @@ Shared cap ₹2,100 across mbr3 + mbr4 + mbr5 (₹627.76 left at start). Same mo
 
 | Pocket | What | Status | Commit | Evidence |
 |---|---|---|---|---|
-| M5.1 | Cap ₹2,100 shared over mbr3/4/5 + `mbr5` switch; POC 4 (Master bedroom, Living, Dining, Kitchen) | | | |
+| M5.1 | Cap ₹2,100 shared over mbr3/4/5 + `mbr5` switch; POC 4 (Master bedroom, Living, Dining, Kitchen) | builder-done | (see git log) | `mbr3_ai`: `CAP_INR` 2100, `KINDS` += mbr5 (`mbr5_image`). `spend()` and the "Budget reached" check use the combined mbr3+4+5 total. New paid_ai switch `mbr5`. Held tab reads "AI photos (MBR3 n + MBR4 m + MBR5 k) · shared cap" with "₹x of ₹2,100". `scripts/mbr4_gen.py` is reused via `MBR_PHASE=mbr5`: same model, store, credit and bans, with batch ids `mbr5_poc` / `mbr5` and output in `mbr5/`. New `VIEW_PER=4` (2×2 pages, 640 px each). **POC 4, one each for Master bedroom MB-190, Dining MB-200, Living MB-123, Kitchen MB-381: 3/4 pass.** Rejected: Dining, a framed painting with figures. ₹24.64. |
 | M5.2 | Bulk (Master bedroom → Living → Dining → Kitchen), every picture reviewed by eye | | | |
 | M5.3 | Compose + every board reviewed by eye; publish via MB_VISIBLE (+ gallery) | | | |
 | M5.4 | Pack v13 add-only + proofs + guard | | | |
