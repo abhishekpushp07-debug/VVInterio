@@ -34,27 +34,31 @@ def test_new_layout_fetched_immediately_never_500(owner, suffix):
         assert g.json()["flat_type"]["id"] == lid and isinstance(g.json()["rooms"], list)
 
 
-def test_missing_fit_design_is_404_not_ready(owner, suffix):
+def test_missing_fit_design_is_404_not_ready():
     from dotenv import load_dotenv
     load_dotenv("/app/backend/.env")
     import fit
     from core import AppError
-    r = owner.post("/flat-type-library", json={"code": f"TSCHK-FIX1B-{suffix}", "name": f"tscheck-fix1b-{suffix}", "bhk": "1 BHK", "carpet_sqft": 480,
-                                               "rooms": [{"name": "Bed", "area_type": "bedroom", "L": 11.5, "W": 10.75}]})
-    lid = r.json()["id"]
-    MADE.append(lid)
+
+    class Coll:  # no Motor I/O here: a real query would bind the shared client to this test's short-lived event loop
+        async def find_one(self, *a, **k):
+            return {"id": "tscheck-fix1", "name": "tscheck-fix1", "code": "TSCHK-FIX1"}
+
+    class Db:
+        layouts = Coll()
 
     async def none(_lid):
         return None
 
     async def go():
-        real, fit.fit_of = fit.fit_of, none
+        real = fit.fit_of, fit.db
+        fit.fit_of, fit.db = none, Db()
         try:
             with pytest.raises(AppError) as e:
-                await fit.layout_page(lid, user={"role": "Owner"})
+                await fit.layout_page("tscheck-fix1", user={"role": "Owner"})
             return e.value
         finally:
-            fit.fit_of = real
+            fit.fit_of, fit.db = real
     e = asyncio.run(go())
     assert e.status == 404 and e.message == "Layout not ready yet"
 
