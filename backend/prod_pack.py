@@ -7,7 +7,7 @@ import os
 from bson import json_util
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_data", "production_pack.json.gz")
-VERSION = 11  # v11: + the 30 boards approved in MBR4 (AI photos for the remaining held boards), add-only; v10 rules (incl. the guarded MB-002 fix) kept. v10: + one guarded fix — MB-002 (shipped in v8) recomposed in the MBR3 content re-check: replaced only where production still holds the exact v8 copy (never over an Owner edit); v9: + MBR3 approved boards (AI-made photos for Pooja / Kitchen / Kids room / Study), their reviewed renders, and the cited AI pictures + their assets (add-only); v8: + MBR2 rescued / edge-fixed approved boards and their reviewed renders (add-only); v7: + TOUR1 library entries (Marine hosted walkthrough, Atelier film) with their cover assets, linked to no flat; v6: + MB23R approved library boards with only their reviewed, credited poster render (+ the kits / textures / render images they use); v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
+VERSION = 12  # v12: + FOOT1 guarded render swaps — the reviewed posters re-rendered with the single "MB-xxx" footer (pixel-identical outside the footer); production's credited render is swapped only where its board still matches the copy this pack leaves, never over an Owner edit; add-only otherwise. v11: + the 30 boards approved in MBR4 (AI photos for the remaining held boards), add-only; v10 rules (incl. the guarded MB-002 fix) kept. v10: + one guarded fix — MB-002 (shipped in v8) recomposed in the MBR3 content re-check: replaced only where production still holds the exact v8 copy (never over an Owner edit); v9: + MBR3 approved boards (AI-made photos for Pooja / Kitchen / Kids room / Study), their reviewed renders, and the cited AI pictures + their assets (add-only); v8: + MBR2 rescued / edge-fixed approved boards and their reviewed renders (add-only); v7: + TOUR1 library entries (Marine hosted walkthrough, Atelier film) with their cover assets, linked to no flat; v6: + MB23R approved library boards with only their reviewed, credited poster render (+ the kits / textures / render images they use); v5: + FM4-B visually reviewed fit cards (travel with the pictures pack v5); v4: + FM4-A visually reviewed fit cards (travel with the pictures pack v4); v3: + FM2b-R visually approved pictures and the review verdicts (fm2b_review); v2: + FM2 curation of OWNER-3BHK (fit_cur option choices / captions, fit_flat pins / hidden / order / Made for your flat)
 OWNER_CODE = "OWNER-3BHK"
 ORDER = ("assets", "layouts", "layout_revs", "plan_files", "eng0_pictures", "fit_cards", "fit_cur", "fit_flat", "fm2b_review", "board_cutouts", "board_materials", "boards", "poster_renders", "tours")
 
@@ -33,6 +33,23 @@ async def apply_fixes(d, fixes):
         if cur is not None and doc_hash(cur) == f["was"]:
             await d[f["collection"]].replace_one({"id": f["id"]}, f["doc"])
             done.append(f["id"])
+    return done
+
+
+async def apply_swaps(d, swaps):
+    """v12 FOOT1: point a board at its re-rendered poster only if production's board is still exactly the copy this pack leaves and still credits the old render."""
+    done = []
+    for sw in swaps:
+        cur = await d.boards.find_one({"id": sw["board_id"]}, {"_id": 0})
+        if cur is None or doc_hash(cur) != sw["was"] or cur.get("mb23_credit_render") != sw["old"]:
+            continue
+        if not await d.assets.find_one({"id": sw["asset"]["id"]}, {"_id": 1}):
+            await d.assets.insert_one(dict(sw["asset"]))
+        if not await d.poster_renders.find_one({"id": sw["render"]["id"]}, {"_id": 1}):
+            await d.poster_renders.insert_one(dict(sw["render"]))
+        await d.poster_renders.update_one({"id": sw["old"]}, {"$set": {"outdated": True, "foot1_replaced_by": sw["render"]["id"]}})
+        await d.boards.update_one({"id": sw["board_id"]}, {"$set": {"mb23_credit_render": sw["render"]["id"], "foot1_at": sw["at"]}})
+        done.append(sw["code"])
     return done
 
 
@@ -67,9 +84,10 @@ async def import_pack(target=None, path=PACK):
                 pass
         added[name] = len(new)
     fixed = await apply_fixes(d, p.get("fixes") or [])
+    swapped = await apply_swaps(d, p.get("swaps") or [])
     await d.boot_meta.update_one({"id": "production_pack"}, {"$set": {"id": "production_pack", "version": p["version"], "exported_at": p["exported_at"],
-                                                                      "last_import_at": now_iso(), "last_added": added, "last_fixed": fixed}, "$inc": {"imports": 1}}, upsert=True)
-    return "production pack v%s: " % p["version"] + ", ".join(f"+{n} {k}" for k, n in added.items()) + f" (insert by id only; {len(fixed)} guarded fixes)"
+                                                                      "last_import_at": now_iso(), "last_added": added, "last_fixed": fixed, "last_swapped": swapped}, "$inc": {"imports": 1}}, upsert=True)
+    return "production pack v%s: " % p["version"] + ", ".join(f"+{n} {k}" for k, n in added.items()) + f" (insert by id only; {len(fixed)} guarded fixes; {len(swapped)} guarded render swaps)"
 
 
 def export(path=PACK):
@@ -98,6 +116,8 @@ def export(path=PACK):
     flat = [{**x, "hist": []} for x in d.fit_flat.find({"layout_id": lid, "id": {"$exists": True}}, {"_id": 0})]
     mb = list(d.boards.find({"mb23": True, "mb23_status": "approved"}, {"_id": 0}))
     rend = list(d.poster_renders.find({"id": {"$in": [x["mb23_credit_render"] for x in mb]}}, {"_id": 0}))  # approved posters only: the render that was reviewed and credited
+    foot1 = {r["id"]: r for r in rend if r.get("foot1_of")}  # v12: FOOT1 re-renders travel only as guarded swaps
+    rend = [r for r in rend if r["id"] not in foot1]
     used = {i["asset_id"] for x in mb for i in x.get("images") or []} | {a for x in mb for a in (x.get("material_kit") or []) + (x.get("cutout_kit") or [])}
     cuts = list(d.board_cutouts.find({"asset_id": {"$in": list(used)}}, {"_id": 0}))
     mats = list(d.board_materials.find({"asset_id": {"$in": list(used)}}, {"_id": 0}))
@@ -118,8 +138,16 @@ def export(path=PACK):
             have = {x["id"] for x in rows}
             b["collections"][k] += [x for x in prev.get(k) or [] if x["id"] not in have]  # v10: never drop a record an earlier pack shipped
         live = {x["code"]: x for x in mb}
-        b["fixes"] = [{"collection": "boards", "id": x["id"], "code": x["code"], "was": doc_hash(x), "doc": live[x["code"]]}
+        shipped_fix = {f["code"]: f for f in read_pack(path).get("fixes") or []}  # v12: a fix keeps the copy the earlier pack carried
+        b["fixes"] = [shipped_fix.get(x["code"]) or {"collection": "boards", "id": x["id"], "code": x["code"], "was": doc_hash(x), "doc": live[x["code"]]}
                       for x in prev.get("boards") or [] if x.get("code") in FIX_BOARD_CODES and x["code"] in live and doc_hash(x) != doc_hash(live[x["code"]])]
+        left = {x["id"]: x for x in b["collections"]["boards"]} | {f["id"]: f["doc"] for f in b["fixes"]}  # the board as this pack leaves production
+        b["swaps"] = []
+        for x in mb:
+            r = foot1.get(x["mb23_credit_render"])
+            if r and x["id"] in left and left[x["id"]].get("mb23_credit_render") == r["foot1_of"]:
+                b["swaps"].append({"code": x["code"], "board_id": x["id"], "was": doc_hash(left[x["id"]]), "old": r["foot1_of"], "render": r, "at": x.get("foot1_at"),
+                                   "asset": d.assets.find_one({"id": r["asset_id"]}, {"_id": 0})})
     with gzip.open(path, "wt", encoding="utf-8") as f:
         f.write(json_util.dumps(b))
     return {k: len(v) for k, v in b["collections"].items()} | {"bytes": os.path.getsize(path)}
