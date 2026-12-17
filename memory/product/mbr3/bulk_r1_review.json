@@ -1,0 +1,17 @@
+{
+ "sheet": "bulk_r1",
+ "reject": {
+  "1": "off its board's palette (distance > 0.11): could never be placed",
+  "6": "off its board's palette (distance > 0.11): could never be placed",
+  "18": "off its board's palette (distance > 0.11): could never be placed",
+  "40": "off its board's palette (distance > 0.11): could never be placed",
+  "43": "off its board's palette (distance > 0.11): could never be placed",
+  "48": "off its board's palette (distance > 0.11): could never be placed",
+  "72": "off its board's palette (distance > 0.11): could never be placed",
+  "73": "off its board's palette (distance > 0.11): could never be placed",
+  "75": "off its board's palette (distance > 0.11): could never be placed",
+  "77": "off its board's palette (distance > 0.11): could never be placed",
+  "78": "off its board's palette (distance > 0.11): could never be placed",
+  "79": "a framed portrait of a person on the wall (no people)"
+ }
+}

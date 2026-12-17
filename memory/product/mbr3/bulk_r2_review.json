@@ -1,0 +1,15 @@
+{
+ "sheet": "bulk_r2",
+ "reject": {
+  "0": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "1": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "2": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "3": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "4": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "6": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "7": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "8": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "9": "off its board's palette (distance > 0.11) on the second try: board stays held",
+  "10": "off its board's palette (distance > 0.11) on the second try: board stays held"
+ }
+}
