@@ -34,6 +34,10 @@ def run(db=None, before=None):
             db.projects.update_one({"id": p["id"]}, {"$push": {"timeline_archived": {"$each": moved}}, "$pull": {"timeline": {"$or": [{"id": e["id"]} if e.get("id") else {"text": e["text"], "at": e.get("at")} for e in moved]}}})
             notes += len(moved)
     out["notes"] = notes
+    # meetings left open by a tscheck family: archived and ended, so the TV link stops (kept, never deleted)
+    out["meetings"] = db.present_sessions.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": {"$ne": True}}, old]},
+                                                      {"$set": tag}).modified_count
+    db.present_sessions.update_many({"family_id": {"$in": test_fams}, "archived": True, "ended_at": None}, {"$set": {"ended_at": at}})
     fams = [x["id"] for x in db.projects.find({"kind": "family", "name": RX, "archived": True}, {"id": 1})]  # COST1: tscheck families' quotations
     out["quotations"] = db.quotations.update_many({"$and": [{"family_id": {"$in": fams}, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
     out["followup_notes"] = db.followup_notes.update_many({"$and": [{"family_id": {"$in": fams}, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count  # FOL2
