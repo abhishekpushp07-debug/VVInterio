@@ -24,7 +24,7 @@ PIN = '<svg class="pin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="
 
 class Ctx:
     def __init__(self, mode, data=None, assets=None):
-        self.mode, self.d, self.a, self.slots = mode, data or {}, assets or {}, []
+        self.mode, self.d, self.a, self.slots, self.texts = mode, data or {}, assets or {}, [], []
         self.base = self.d.get("base", "")
 
     # photo slot: kind = room | product | tile | flatlay
@@ -42,6 +42,7 @@ class Ctx:
         return f'<div class="ph {cls}" data-slot="{sid}" style="{box}"><img src="{H.escape(s["src"])}" style="{pos}" alt="">{lab}</div>'
 
     def tx(self, text, x, y, w, h, cls="", minpx=8, style=""):
+        self.texts.append({"text": text, "x": x, "y": y, "w": w, "h": h})  # M5.7h: text boxes, so a retitle diff can mask exactly the title
         if self.mode == "spec":
             return ""
         return f'<div class="tx {cls}" data-fit="{minpx}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{style}">{text}</div>'

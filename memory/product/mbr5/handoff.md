@@ -46,3 +46,5 @@ All five pockets are builder-done. Commits: 4cdc71a (a), 368a763 (b), f0116b1 (d
 - **d:** MB-474 is renamed "Goan Coastal Dining", with `name_was` kept.
 - **e:** pack v14 builds on what production actually holds (v8 ids in `seed_data/shipped_v8_ids.json`). Proof is in `mbr5/pack_proof_v14.json` (ok) and the guard in `mbr5/guard_m57.json` (0 non-target).
 - **Counts:** approved 436 → 426 → **424** after M5.7g (the tester iteration_77 findings led to rejecting MB-474 and MB-123). Held 11 (unchanged). MBR5 now has **9 approved of 21**.
+
+- **M5.7h:** MB-216 rejected; MB-432 recomposed v6 and re-approved; 8 Porch boards retitled (`-n1`); pack **v15** with 10 guarded fixes. Approved **423**, held 11. Open for root: 85 older pictures are on more than 3 approved boards.

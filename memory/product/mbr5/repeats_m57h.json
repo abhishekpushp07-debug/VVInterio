@@ -1,0 +1,21 @@
+{
+ "3d_render_25f9dce1331b": [
+  "MB-363",
+  "MB-392"
+ ],
+ "mbr5_boards": [
+  "MB-200",
+  "MB-348",
+  "MB-359",
+  "MB-363",
+  "MB-364",
+  "MB-365",
+  "MB-384",
+  "MB-392",
+  "MB-432"
+ ],
+ "mbr5_pictures_over_3": {},
+ "mbr5_pictures_max": 2,
+ "all_pictures_over_3": 85,
+ "all_over_3_max": 7
+}

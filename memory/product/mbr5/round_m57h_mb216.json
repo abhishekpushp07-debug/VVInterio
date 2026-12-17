@@ -1,0 +1,10 @@
+{
+ "round": 2,
+ "phase": "MBR2",
+ "codes": [
+  "MB-216"
+ ],
+ "rejects": {
+  "MB-216": "M5.7h (root): off-style Western Christmas-tree fireplace photo r1 9d1f7f825c0c on 'Kerala Teak Courtyard'. The cafe picture c1dd55cefecc is Rejected and pulled from the pool. The no-spend recompose (v5) brought in a magazine with a legible cover title (83fef15ec1e3), so the board is rejected rather than recomposed a second time."
+ }
+}

@@ -16,9 +16,13 @@ def o():
 
 def test_reviewed_posters_moved_to_footer_fixed_render():
     rows = list(DB.boards.find({"mb23": True, "mb23_status": "approved", "mbr4": {"$exists": False}, "mbr5": {"$exists": False}}, {"code": 1, "mb23_credit_render": 1}))
-    assert len(rows) >= 384  # 385 at FOOT1; a parallel test may briefly un-approve MB-001
+    assert len(rows) >= 383  # 385 at FOOT1, MB-216 rejected in M5.7h; a parallel test may briefly un-approve MB-001
     for b in rows:
         r = DB.poster_renders.find_one({"id": b["mb23_credit_render"]})
+        if r and r.get("retitle1_of"):  # M5.7h: the retitle re-render chains from the -f1 / -t1 one
+            assert r.get("outdated") is not True, b["code"]
+            r = {**DB.poster_renders.find_one({"id": r["retitle1_of"]}), "outdated": None}
+            b = {**b, "mb23_credit_render": r["id"]}
         if r and r.get("title1_of"):  # M5.7b: the arch-title re-render chains from the FOOT1 one
             assert r.get("outdated") is not True, b["code"]
             r = DB.poster_renders.find_one({"id": r["title1_of"]})

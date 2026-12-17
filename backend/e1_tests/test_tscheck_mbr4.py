@@ -83,7 +83,7 @@ def test_pack_v11_add_only():
     load_dotenv("/app/backend/.env")
     import prod_pack
     p = prod_pack.read_pack()
-    assert p["version"] >= 11 and [f["code"] for f in p["fixes"]] == ["MB-002"]  # v12 (FOOT1) builds on v11
+    assert p["version"] >= 11 and [f["code"] for f in p["fixes"]][:1] == ["MB-002"]  # v12 (FOOT1) builds on v11; v15 adds the M5.7h fixes
     d = json.load(open("/app/memory/product/mbr4/pack_diff_v10_v11.json"))
     assert all(v["removed"] == 0 == v["changed"] for v in d.values()) and d["boards"]["added"] == 30
     g = json.load(open("/app/memory/product/mbr2/guard_diff_mbr4_before_mbr4_after.json"))

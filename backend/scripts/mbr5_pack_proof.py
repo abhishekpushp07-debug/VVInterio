@@ -1,4 +1,4 @@
-"""M5.7e pack v14 proof (scratch DBs, dropped at the end): fresh install, upgrade over shipped v8 (FOOT1 then TITLE1 swaps chain), Owner-edited board kept,
+"""M5.7e/h pack v14/v15 proof (v15: + guarded fixes for MB-216 hidden and 8 retitled boards; an Owner-edited MB-240 keeps production's copy) (scratch DBs, dropped at the end): fresh install, upgrade over shipped v8 (FOOT1 then TITLE1 swaps chain), Owner-edited board kept,
 second import is a no-op, v8 → v14 is add-only, and v13 → v14 only drops never-shipped rejected rows. python scripts/mbr5_pack_proof.py V8_PACK V13_PACK"""
 import asyncio
 import json
@@ -45,6 +45,8 @@ async def main(v8, v13):
     p = P.read_pack()
     res = {"version": p["version"], "swaps": len(p["swaps"]), "swap_boards": len({s["board_id"] for s in p["swaps"]}), "title1_swaps": sum(1 for s in p["swaps"] if s.get("kind") == "title1"),
            "fixes": [f["code"] for f in p["fixes"]], "v8_to_v14": add_only(P.read_pack(v8), p), "v13_to_v14": add_only(P.read_pack(v13), p)}
+    if len(sys.argv) > 4:
+        res["v14_to_v15"] = add_only(P.read_pack(sys.argv[4]), p)
     pb = {b["code"] for b in p["collections"]["boards"]}
     res["rejected_m57_in_pack"] = sorted(pb & {"MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483", "MB-474", "MB-123"})
     res["MB-474_in_pack"] = next(((b["name"], b.get("name_was")) for b in p["collections"]["boards"] if b["code"] == "MB-474"), None)  # M5.7g: rejected, so not in the pack
@@ -61,24 +63,29 @@ async def main(v8, v13):
         await P.import_pack(d, v8)
         res["upgrade_import"] = (await P.import_pack(d, P.PACK))[-70:]
         res["upgrade"] = await state(d, p)
+        res["upgrade_fix_boards"] = {b["code"]: [b["name"], b.get("name_was"), b["mb23_status"], bool(b.get("hidden")), bool(await d.poster_renders.find_one({"id": b["mb23_credit_render"]}, {"_id": 1}))]
+                                     async for b in d.boards.find({"code": {"$in": P.FIX_V15}}, {"_id": 0})}
         d = cl[names[2]]
         await cl.drop_database(d.name)
         await P.import_pack(d, v8)
         await d.boards.update_one({"code": "MB-001"}, {"$set": {"name": "Owner renamed in production"}})
+        await d.boards.update_one({"code": "MB-240"}, {"$set": {"name": "Owner kept porch"}})
         old = (await d.boards.find_one({"code": "MB-001"}, {"mb23_credit_render": 1}))["mb23_credit_render"]
         await P.import_pack(d, P.PACK)
         b = await d.boards.find_one({"code": "MB-001"}, {"_id": 0})
         r = await d.poster_renders.find_one({"id": old}, {"_id": 0, "outdated": 1})
         res["owner_edited_MB-001"] = {"name": b["name"], "still_old_render": b["mb23_credit_render"] == old, "old_render_outdated": bool(r.get("outdated"))}
         res["owner_rest"] = await state(d, p)
+        res["owner_edited_MB-240"] = (await d.boards.find_one({"code": "MB-240"}, {"_id": 0, "name": 1}))["name"]
     finally:
         for n in names:
             await cl.drop_database(n)
     u, f, o = res["upgrade"], res["fresh"], res["owner_edited_MB-001"]
     res["ok"] = (all(v["removed"] == 0 == v["changed"] for v in res["v8_to_v14"].values()) and u["on_new"] == res["swap_boards"] and not res["rejected_m57_in_pack"]
                  and f["credited_render_missing_or_outdated"] == 0 == u["credited_render_missing_or_outdated"] and f["dup_collections"] == 0 == u["dup_collections"]
-                 and res["fresh_after_second"] == f and o["still_old_render"] and not o["old_render_outdated"] and o["name"] == "Owner renamed in production")
-    json.dump(res, open(sys.argv[3] if len(sys.argv) > 3 else "/app/memory/product/mbr5/pack_proof_v14.json", "w"), indent=1)
+                 and res["fresh_after_second"] == f and o["still_old_render"] and not o["old_render_outdated"] and o["name"] == "Owner renamed in production" and res["owner_edited_MB-240"] == "Owner kept porch"
+                 and all(v[4] or v[2] == "rejected" for v in res["upgrade_fix_boards"].values()))
+    json.dump(res, open(sys.argv[3] if len(sys.argv) > 3 else "/app/memory/product/mbr5/pack_proof_v15.json", "w"), indent=1)
     print(json.dumps(res)[:1500])
 
 

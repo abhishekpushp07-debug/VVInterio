@@ -1,0 +1,29 @@
+{
+ "approved": {
+  "changed": 10,
+  "non_target": []
+ },
+ "approved_renders": {
+  "changed": 19,
+  "non_target": []
+ },
+ "non_library": {
+  "changed": 0,
+  "non_target": []
+ },
+ "ai_calls_same": true,
+ "approved_now": 423,
+ "targets": [
+  "MB-216",
+  "MB-240",
+  "MB-241",
+  "MB-242",
+  "MB-243",
+  "MB-244",
+  "MB-245",
+  "MB-432",
+  "MB-472",
+  "MB-473"
+ ],
+ "non_target_real": 0
+}

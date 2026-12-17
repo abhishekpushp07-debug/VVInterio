@@ -11,7 +11,7 @@ from pymongo import MongoClient
 from conftest import BASE, client_for
 
 FID = "1741ed7d2279"
-APPROVED = 424  # M5.7g -2; 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check + 30 MBR4 (P16) + 21 MBR5 (P20) - 3 rejected in M5.7a - 7 rejected in M5.7c
+APPROVED = 423  # M5.7h -1 (MB-216); M5.7g -2; 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check + 30 MBR4 (P16) + 21 MBR5 (P20) - 3 rejected in M5.7a - 7 rejected in M5.7c
 
 
 def mdb_held():

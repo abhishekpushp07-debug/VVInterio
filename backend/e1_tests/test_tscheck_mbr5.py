@@ -10,6 +10,7 @@ REJECTED = {"MB-428", "MB-404"}
 FIXED_OUT = {"MB-512", "MB-190", "MB-506",  # M5.7a: rejected after root's full-resolution check (iteration_61)
              "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483",  # M5.7c: own full-res re-review, no clean recompose
              "MB-474", "MB-123"}  # M5.7g: tester full-res check (iteration_77)
+FIXED_OUT_SHIPPED = {"MB-216"}  # M5.7h: shipped in v8, so its row stays and a guarded fix hides it
 
 
 @pytest.fixture(scope="module")
@@ -43,7 +44,7 @@ def test_switch_off(o):
 
 def test_review_rounds_and_rejects(o):
     r = o.get("/mb23/review", params={"phase": "MBR5"}).json()
-    assert r["rounds"] == [{"round": 1, "approved": 0, "rejected": 1}, {"round": 2, "approved": 3, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}, {"round": 4, "approved": 6, "rejected": 7}, {"round": 5, "approved": 0, "rejected": 2}]
+    assert r["rounds"] == [{"round": 1, "approved": 0, "rejected": 1}, {"round": 2, "approved": 3, "rejected": 1}, {"round": 3, "approved": 0, "rejected": 3}, {"round": 4, "approved": 5, "rejected": 7}, {"round": 5, "approved": 0, "rejected": 2}, {"round": 6, "approved": 1, "rejected": 0}]
     for c in REJECTED | FIXED_OUT:
         b = DB.boards.find_one({"code": c}, {"mb23_status": 1, "hidden": 1, "mb23_review": 1})
         assert b["mb23_status"] == "rejected" and b["hidden"] is True and b["mb23_review"]["reason"], c
@@ -68,7 +69,7 @@ def test_pack_v13_add_only():
     load_dotenv("/app/backend/.env")
     import prod_pack
     p = prod_pack.read_pack()
-    assert p["version"] >= 13 and [f["code"] for f in p["fixes"]] == ["MB-002"]
+    assert p["version"] >= 13 and [f["code"] for f in p["fixes"]][:1] == ["MB-002"]
     d = json.load(open("/app/memory/product/mbr5/pack_diff_v12_v13.json"))
     assert d.pop("swaps_same") and d.pop("fixes_same") and all(v["removed"] == 0 == v["changed"] for v in d.values()) and d["boards"]["added"] == 21
     g = json.load(open("/app/memory/product/mbr2/guard_diff_mbr5_before_mbr5_after.json"))
@@ -103,12 +104,31 @@ def test_mb474_renamed():
 def test_pack_v14_proofs_and_guard():
     import prod_pack
     p = prod_pack.read_pack()
-    assert p["version"] >= 14 and [f["code"] for f in p["fixes"]] == ["MB-002"]
-    pr = json.load(open("/app/memory/product/mbr5/pack_proof_v14.json"))
-    assert pr["ok"] and pr["swap_boards"] == 354 == pr["upgrade"]["on_new"] and pr["title1_swaps"] == 135 and pr["rejected_m57_in_pack"] == []
-    assert all(v["removed"] == 0 == v["changed"] for v in pr["v8_to_v14"].values())
-    assert pr["fresh_after_second"] == pr["fresh"] and pr["owner_edited_MB-001"]["still_old_render"]
+    assert p["version"] >= 15 and [f["code"] for f in p["fixes"]] == ["MB-002"] + prod_pack.FIX_V15
+    pr = json.load(open("/app/memory/product/mbr5/pack_proof_v15.json"))  # M5.7h: v15 supersedes the v14 proof
+    assert pr["ok"] and pr["swap_boards"] == 345 == pr["upgrade"]["on_new"] and pr["title1_swaps"] == 134 and pr["rejected_m57_in_pack"] == []
+    assert all(v["removed"] == 0 == v["changed"] for v in pr["v8_to_v14"].values())  # key name kept: the current pack against shipped v8
+    assert pr["fresh_after_second"] == pr["fresh"] and pr["owner_edited_MB-001"]["still_old_render"] and pr["owner_edited_MB-240"] == "Owner kept porch"
+    fx = pr["upgrade_fix_boards"]
+    assert fx["MB-216"][2] == "rejected" and fx["MB-216"][3] and all(v[1] == "Goan Coastal Porch" and v[4] and v[0] != v[1] for c, v in fx.items() if c != "MB-216")
     codes = {b["code"] for b in p["collections"]["boards"]}
     assert not codes & (REJECTED | FIXED_OUT)
-    g = json.load(open("/app/memory/product/mbr5/guard_m57.json"))
-    assert g["approved"]["non_target"] == [] == g["approved_renders"]["non_target"] and g["ai_calls_same"] and g["non_target_real"] == 0
+    for name in ("guard_m57.json", "guard_m57h.json"):
+        g = json.load(open(f"/app/memory/product/mbr5/{name}"))
+        assert g["approved"]["non_target"] == [] == g["approved_renders"]["non_target"] and g["ai_calls_same"] and g["non_target_real"] == 0
+
+
+def test_m57h_repeats_and_retitles():
+    r = json.load(open("/app/memory/product/mbr5/repeats_m57h.json"))
+    assert len(r["3d_render_25f9dce1331b"]) <= 3 and r["mbr5_pictures_max"] <= 3 and r["mbr5_pictures_over_3"] == {}
+    assert DB.pictures.find_one({"id": "c1dd55cefecc"})["status"] == "Rejected"
+    b = DB.boards.find_one({"code": "MB-216"}, {"mb23_status": 1, "hidden": 1, "poster_pool": 1})
+    assert b["mb23_status"] == "rejected" and b["hidden"] is True and "c1dd55cefecc" not in (b.get("poster_pool") or [])
+    m = DB.boards.find_one({"code": "MB-432"}, {"mb23_status": 1, "mb23_credit_render": 1})
+    used = DB.poster_renders.find_one({"id": m["mb23_credit_render"]})["used"].values()
+    assert m["mb23_status"] == "approved" and "picture:a2353d68efe3" not in used
+    d = json.load(open("/app/memory/product/mbr5/retitle_m57h.json"))
+    assert d["ok"] == 8 == len(d["rows"]) and all(x["outside_bbox"] is None for x in d["rows"])
+    for x in d["rows"]:
+        b = DB.boards.find_one({"code": x["code"]}, {"name": 1, "name_was": 1, "mb23_credit_render": 1})
+        assert b["name"] == x["name"] != "Goan Coastal Porch" == b["name_was"] and b["mb23_credit_render"] == x["new"]

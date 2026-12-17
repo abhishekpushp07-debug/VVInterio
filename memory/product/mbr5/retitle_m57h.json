@@ -1,0 +1,150 @@
+{
+ "rows": [
+  {
+   "code": "MB-240",
+   "room": "Living room",
+   "name": "Goan Coastal Living",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-240-v4-flatlay-f1",
+   "new": "MB-240-v4-flatlay-f1-n1",
+   "template": "flatlay",
+   "title_changed": true,
+   "mask": [
+    256,
+    80,
+    1904,
+    304
+   ],
+   "outside_bbox": null,
+   "ok": true
+  },
+  {
+   "code": "MB-241",
+   "room": "Master bedroom",
+   "name": "Goan Coastal Bedroom",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-241-v4-arch_grid-f1-t1",
+   "new": "MB-241-v4-arch_grid-f1-t1-n1",
+   "template": "arch_grid",
+   "title_changed": true,
+   "mask": [
+    96,
+    64,
+    992,
+    256
+   ],
+   "outside_bbox": null,
+   "ok": true
+  },
+  {
+   "code": "MB-242",
+   "room": "Dining",
+   "name": "Goan Coastal Dining",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-242-v4-flatlay-f1",
+   "new": "MB-242-v4-flatlay-f1-n1",
+   "template": "flatlay",
+   "title_changed": true,
+   "mask": [
+    256,
+    80,
+    1904,
+    304
+   ],
+   "outside_bbox": null,
+   "ok": true
+  },
+  {
+   "code": "MB-243",
+   "room": "Kitchen",
+   "name": "Goan Coastal Kitchen",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-243-v4-flatlay-f1",
+   "new": "MB-243-v4-flatlay-f1-n1",
+   "template": "flatlay",
+   "title_changed": true,
+   "mask": [
+    256,
+    80,
+    1904,
+    304
+   ],
+   "outside_bbox": null,
+   "ok": true
+  },
+  {
+   "code": "MB-244",
+   "room": "Study",
+   "name": "Goan Coastal Study",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-244-v4-flatlay-f1",
+   "new": "MB-244-v4-flatlay-f1-n1",
+   "template": "flatlay",
+   "title_changed": true,
+   "mask": [
+    256,
+    80,
+    1904,
+    304
+   ],
+   "outside_bbox": null,
+   "ok": true
+  },
+  {
+   "code": "MB-245",
+   "room": "Foyer",
+   "name": "Goan Coastal Foyer",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-245-v4-flatlay-f1",
+   "new": "MB-245-v4-flatlay-f1-n1",
+   "template": "flatlay",
+   "title_changed": true,
+   "mask": [
+    256,
+    80,
+    1904,
+    304
+   ],
+   "outside_bbox": null,
+   "ok": true
+  },
+  {
+   "code": "MB-472",
+   "room": "Living room",
+   "name": "Goan Coastal Living",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-472-v3-scrapbook-f1",
+   "new": "MB-472-v3-scrapbook-f1-n1",
+   "template": "scrapbook",
+   "title_changed": true,
+   "mask": [
+    80,
+    48,
+    1312,
+    336
+   ],
+   "outside_bbox": null,
+   "ok": true
+  },
+  {
+   "code": "MB-473",
+   "room": "Master bedroom",
+   "name": "Goan Coastal Bedroom",
+   "name_was": "Goan Coastal Porch",
+   "old": "MB-473-v2-washi-f1",
+   "new": "MB-473-v2-washi-f1-n1",
+   "template": "washi",
+   "title_changed": true,
+   "mask": [
+    112,
+    80,
+    960,
+    544
+   ],
+   "outside_bbox": null,
+   "ok": true
+  }
+ ],
+ "at": "2026-12-17T22:28:05.491068+00:00",
+ "ok": 8
+}

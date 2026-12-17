@@ -40,8 +40,8 @@ def test_signed_out_401():
 
 
 def test_gallery_total(gallery):
-    assert gallery["total"] == 424 and gallery["all"] == 424 and len(gallery["order"]) == 424
-    assert len(set(gallery["order"])) == 424
+    assert gallery["total"] == 423 and gallery["all"] == 423 and len(gallery["order"]) == 423
+    assert len(set(gallery["order"])) == 423
 
 
 def test_gallery_rejects_absent(gallery, s):
