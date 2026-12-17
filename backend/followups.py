@@ -32,23 +32,24 @@ async def follow_ups(user=Depends(sales)):
         num = fam_mobile(f)
         return {"quotation_id": q["id"], "number": q["number"], "version": q["version"], "family_id": q["family_id"], "family": f.get("name"), "flat": q.get("flat"),
                 "sent_at": q.get("sent_at"), "total": q.get("total"), "tel": f"+{num}" if num else None, **extra}
-    first = {}
+    latest_open = {}
     for s in links:
         n = qs[s["quotation_id"]]["number"]
-        if (s.get("opened_at") or "") >= today and s["opened_at"] > first.get(n, {}).get("opened_at", ""):
-            first[n] = s
-    opened = sorted((card(qs[s["quotation_id"]], link_id=s["id"], opened_at=s["opened_at"]) for s in first.values()), key=lambda x: x["opened_at"], reverse=True)
+        if (s.get("opened_at") or "") >= today and s["opened_at"] > latest_open.get(n, {}).get("opened_at", ""):
+            latest_open[n] = s
+    opened = sorted((card(qs[s["quotation_id"]], link_id=s["id"], opened_at=s["opened_at"]) for s in latest_open.values()), key=lambda x: x["opened_at"], reverse=True)
     latest = {}
     for q in qs.values():
         if q["number"] not in latest or q["version"] > latest[q["number"]]["version"]:
             latest[q["number"]] = q
+    dealt = {q["number"] for q in qs.values() if q.get("used_as_deal_at")}  # any version used as the deal: no chasing
     newest, opened_numbers = {}, {qs[s["quotation_id"]]["number"] for s in links if s.get("opened_at")}
     for s in links:  # per number: its newest unrevoked link; the card (and Resend) is always the latest sent version
         n = qs[s["quotation_id"]]["number"]
         if not s.get("revoked_at") and s["created_at"] > newest.get(n, {}).get("created_at", ""):
             newest[n] = s
     expiring = sorted((card(latest[n], link_id=s["id"], link_version=qs[s["quotation_id"]]["version"], expires_at=s["expires_at"], link_created_at=s["created_at"])
-                       for n, s in newest.items() if not latest[n].get("used_as_deal_at") and n not in opened_numbers and nowz < s["expires_at"] < day_after),
+                       for n, s in newest.items() if n not in dealt and n not in opened_numbers and nowz < s["expires_at"] < day_after),
                       key=lambda x: x["expires_at"])
     newest_link = {}
     for s in links:
@@ -56,7 +57,7 @@ async def follow_ups(user=Depends(sales)):
         newest_link[n] = max(newest_link.get(n, ""), s["created_at"])
     silent_before, fresh = (now - timedelta(days=SILENT_DAYS)).isoformat(), (now - timedelta(hours=FRESH_HOURS)).isoformat()
     skip = {x["number"] for x in expiring}
-    silent = sorted((card(q, last_link_at=newest_link.get(n)) for n, q in latest.items() if not q.get("used_as_deal_at") and (q.get("sent_at") or "9") < silent_before
+    silent = sorted((card(q, last_link_at=newest_link.get(n)) for n, q in latest.items() if n not in dealt and (q.get("sent_at") or "9") < silent_before
                      and n not in opened_numbers and n not in skip and newest_link.get(n, "") < fresh), key=lambda x: x["sent_at"])
     return {"today": now.astimezone(IST).date().isoformat(), "timezone": "Asia/Kolkata",
             "groups": [{"id": "opened_today", "label": "Opened today", "items": opened},
