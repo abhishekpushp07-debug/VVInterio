@@ -46,6 +46,16 @@
    "verdict": "flaw",
    "note": "r2 9e3264c1c7a8: study corner with three framed bicycle-patent prints (text), not a living room; b1 10bed0275679: star-wallpaper study/kids corner with titled book spines (wrong room, text)",
    "fix": "recompose excluding 9e3264c1c7a8,10bed0275679"
+  },
+  "MB-407": {
+   "verdict": "flaw",
+   "note": "b1 3c1088555449: derelict 3D-render space with broken window panes and overgrowth (not a home living room); b3 48f56159365c: stove door with a sculpted face relief (figurative)",
+   "fix": "recompose excluding 3c1088555449,48f56159365c"
+  },
+  "MB-427": {
+   "verdict": "flaw",
+   "note": "b1 00cb33bdba0e: framed script-quote print and a LOVE YOU TO THE cushion (text); r2 b507d8d5b9a5: framed photo of human figures (checked in a native crop)",
+   "fix": "recompose excluding 00cb33bdba0e,b507d8d5b9a5"
   }
  }
 }
