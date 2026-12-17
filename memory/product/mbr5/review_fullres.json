@@ -112,5 +112,35 @@
    "MB-459",
    "MB-483"
   ]
+ },
+ "recompose": {
+  "MB-348": {
+   "verdict": "fail",
+   "note": "v3 flat: ornate pink rococo salon, off-style for Neutral Minimalism and reads as a CG showroom"
+  },
+  "MB-359": {
+   "verdict": "pass",
+   "note": "v3: all home master bedrooms, abstract/landscape art only"
+  },
+  "MB-363": {
+   "verdict": "pass",
+   "note": "v3: all home living rooms, geometric art only"
+  },
+  "MB-364": {
+   "verdict": "pass",
+   "note": "v3: all home bedrooms, landscape/abstract/botanical art"
+  },
+  "MB-383": {
+   "verdict": "fail",
+   "note": "v3 r1: hotel room (curved skyline glazing, desk with laptop) = commercial"
+  },
+  "MB-449": {
+   "verdict": "fail",
+   "note": "no clean recomposition found (pool 49)"
+  },
+  "MB-459": {
+   "verdict": "fail",
+   "note": "no clean recomposition found (pool 45)"
+  }
  }
 }
