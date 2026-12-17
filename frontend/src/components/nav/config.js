@@ -36,6 +36,7 @@ export const GROUPS = [
     { to: "/studio/pictures/coverage", label: "Picture coverage", icon: BarChart3, id: "pictures-coverage", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/pictures/vault", label: "Inspiration vault", icon: Lock, id: "pictures-vault", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/posters", label: "Poster studio", icon: Images, id: "posters", roles: ["Owner", "Designer"] },
+    { to: "/studio/board-library", label: "Board library", icon: LayoutGrid, id: "board-library", roles: ["Owner", "Designer"] },
     { to: "/studio/designs", label: "Design catalogue", icon: Images, id: "designs", roles: ["Owner", "Designer", "Consultant", "Publisher"] },
     { to: "/films", label: "Films", icon: Film, id: "films" },
     { to: "/films-walkthroughs", label: "Films & walkthroughs", icon: Footprints, id: "films-walkthroughs" },
