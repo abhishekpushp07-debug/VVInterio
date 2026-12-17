@@ -1,0 +1,19 @@
+{
+  "phase": "pol2",
+  "passed": 4,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "notes": [
+    "The backend file test_tscheck_pol2.py has 12 tests and covers JRN-830 to 836 in one file. It was adapted from tests/test_pol2_quotations_public.py and points at localhost:8001.",
+    "Browser checks create their own tscheck families. archive_residue.py was run at the end and archived 5 families, 6 quotations and 5 links.",
+    "pol2-link-opened-state first failed because the check never clicked the 'Links' button (quote-links). After fixing the script it passed. This was a script error, not an app bug."
+  ],
+  "checks": [
+    {"criterion": "JRN-830..836 API (list fields, versions, estimator edits with reasons, 400 without reason, use-as-deal 403, family 403, Designer/Front desk 403, signed-out 401, first open recorded once incl. 6 parallel opens, one Timeline line hidden from Designer/Front desk, fresh link not opened)", "name": "e1_tests/test_tscheck_pol2.py", "lane": "backend", "status": "passed", "evidence": "12 passed in 6.55s"},
+    {"criterion": "JRN-830 + JRN-831 Estimator list and edits", "name": "pol2-estimator-list-and-edit", "lane": "browser", "status": "passed", "evidence": "Row shows Sent, C-1102, v1. No quote-make or quote-use-deal buttons. Rate change by prompt with a reason makes v2 and the total changes. A line added with a reason shows. use-as-deal API returns 403."},
+    {"criterion": "JRN-833 + JRN-834 Opened / Not opened yet", "name": "pol2-link-opened-state", "lane": "browser", "status": "passed", "evidence": "The list shows 'Opened'. In the Links panel the opened link shows 'Opened <when>' and the fresh link shows 'Not opened yet'. Exactly 1 'Family opened quotation' Timeline line after 2 opens."},
+    {"criterion": "JRN-835 No menu entry for Designer", "name": "pol2-designer-no-quotations-menu", "lane": "browser", "status": "passed", "evidence": "Designer nav has 0 links to /studio/quotations"}
+  ]
+}

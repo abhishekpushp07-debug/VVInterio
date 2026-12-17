@@ -74,6 +74,7 @@ import cus4  # noqa: E402
 import fm2br  # noqa: E402
 import asset1  # noqa: E402
 import share  # noqa: E402
+import followups  # noqa: E402
 import quotes  # noqa: E402
 import quote_links  # noqa: E402
 import review_queue  # noqa: E402
@@ -206,6 +207,7 @@ app.include_router(cus4.router)
 app.include_router(fm2br.router)
 app.include_router(asset1.router)
 app.include_router(share.router)
+app.include_router(followups.router)  # FOL1: before quotes so /quotations/follow-ups is not read as a quotation id
 app.include_router(quotes.router)
 app.include_router(quote_links.router)
 app.include_router(review_queue.router)
