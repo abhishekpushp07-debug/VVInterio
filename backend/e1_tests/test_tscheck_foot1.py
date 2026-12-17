@@ -1,0 +1,55 @@
+# FOOT1 acceptance (read-only; no render, no paid call)
+import json
+
+import pytest
+
+from conftest import client_for
+from fm2_helpers import DB
+
+OUT = "/app/memory/product/foot1"
+
+
+@pytest.fixture(scope="module")
+def o():
+    return client_for("owner@vvinterio.test")
+
+
+def test_reviewed_posters_moved_to_footer_fixed_render():
+    rows = list(DB.boards.find({"mb23": True, "mb23_status": "approved", "mbr4": {"$exists": False}}, {"code": 1, "mb23_credit_render": 1}))
+    assert len(rows) >= 384  # 385 at FOOT1; a parallel test may briefly un-approve MB-001
+    for b in rows:
+        r = DB.poster_renders.find_one({"id": b["mb23_credit_render"]})
+        assert r and r["id"].endswith("-f1") and r.get("outdated") is not True and r["foot1_of"] and r["mark_box"], b["code"]
+        old = DB.poster_renders.find_one({"id": r["foot1_of"]}, {"outdated": 1, "foot1_replaced_by": 1})
+        assert old["outdated"] is True and old["foot1_replaced_by"] == r["id"], b["code"]
+
+
+def test_pixel_diff_outside_footer_is_zero():
+    d = json.load(open(f"{OUT}/diff.json"))
+    assert len(d["rows"]) == 385 == d["ok"] and d["keep_old"] == []
+    assert all(r["outside_max"] == 0 and r["outside_bbox"] is None and r["footer_changed"] for r in d["rows"])
+
+
+def test_meeting_shows_footer_fixed_posters(o):
+    lib = {x["code"]: x["id"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+    assert len(lib) >= 414 and lib["MB-063"].endswith("-f1")
+
+
+def test_summary_number_single_prefix(o):
+    s = o.get("/posters/boards/MB-063").json()
+    assert s.get("number", "MB-063") == "MB-063"
+
+
+def test_no_paid_calls():
+    assert DB.ai_calls.count_documents({}) == 1727  # FOOT1 renders locally; tests never call paid AI
+
+
+def test_pack_v12_guarded_swaps():
+    p = json.load(open(f"{OUT}/pack_proof.json"))
+    assert p["ok"] and p["version"] == 12 and p["swaps"] == 385 and p["fixes"] == ["MB-002"]
+    assert all(v["removed"] == 0 == v["changed"] for v in p["v11_to_v12"].values())
+    assert p["owner_edited_MB-001"] == {"name": "Owner renamed in production", "still_old_render": True, "old_render_outdated": False}
+    assert p["fresh"]["credited_render_missing_or_outdated"] == 0 == p["upgrade"]["credited_render_missing_or_outdated"]
+    g = json.load(open("/app/memory/product/mbr2/guard_diff_foot1_before_foot1_after.json"))
+    assert g["non_library"] == 0 and g["approved_now"] == 415
+    assert set(json.load(open(f"{OUT}/board_field_changes_vs_v11.json"))) <= {"mb23_credit_render", "foot1_at", "mb23_review"}
