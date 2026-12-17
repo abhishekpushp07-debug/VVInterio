@@ -159,6 +159,13 @@ async def all_q(user=Depends(quoters)):
     rows = [{"id": q["id"], "number": q["number"], "version": q["version"], "family_id": q["family_id"], "family": fams[q["family_id"]], "flat": q.get("flat"),
              "design": q.get("design"), "level": q.get("level_label"), "status": state(q), "total": q["total"], "updated_at": q.get("updated_at") or q.get("sent_at") or q["created_at"]}
             for q in top.values()]
+    seen = {}
+    async for s in db.quote_links.find({"number": {"$in": list(top)}, "archived": {"$ne": True}}, {"_id": 0, "number": 1, "opened_at": 1}):
+        n = seen.setdefault(s["number"], {"links": 0, "opened_at": None})
+        n["links"] += 1
+        n["opened_at"] = max(filter(None, (n["opened_at"], s.get("opened_at"))), default=None)
+    for r in rows:
+        r.update(seen.get(r["number"], {"links": 0, "opened_at": None}))
     return {"quotations": sorted(rows, key=lambda r: r["updated_at"], reverse=True)}
 
 

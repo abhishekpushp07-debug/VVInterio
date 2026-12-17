@@ -111,7 +111,7 @@ export function ShareQuote({ q, onLogged }) {
       {links && !active.length && <span className="text-xs text-ink/55" data-testid="quote-links-none">No active links</span>}
       {active.map((s) => (
         <span key={s.id} className="inline-flex items-center gap-1 text-xs text-ink/65" data-testid={`quote-link-${s.id}`}>
-          Active until {until(s.expires_at)}{s.opens ? ` · opened ${s.opens}×` : ""}
+          Active until {until(s.expires_at)} · <span className={s.opened_at ? "font-semibold text-emerald-800" : ""} data-testid={`quote-link-opened-${s.id}`}>{s.opened_at ? `Opened ${new Date(s.opened_at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}` : "Not opened yet"}</span>
           <QuietButton onClick={() => revoke(s.id)} className="min-h-[44px]" data-testid={`quote-link-revoke-${s.id}`}>Revoke</QuietButton>
         </span>))}
     </span>

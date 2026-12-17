@@ -29,7 +29,7 @@ def row(s):
     live = not s.get("revoked_at") and s["expires_at"] > now_iso()
     return {"id": s["id"], "quotation_id": s["quotation_id"], "number": s["number"], "version": s["version"], "created_at": s["created_at"], "created_by": s["created_by"],
             "expires_at": s["expires_at"], "revoked_at": s.get("revoked_at"), "status": "Active" if live else ("Revoked" if s.get("revoked_at") else "Expired"),
-            "opens": s.get("opens", 0), "active": live}
+            "opens": s.get("opens", 0), "active": live, "opened_at": s.get("opened_at")}
 
 
 @router.post("/quotations/{qid}/links", summary="POL1: private 7-day link to this sent quotation + a wa.me message for a staff tap (nothing is sent); logged on the Timeline. The token is shown once")
@@ -76,6 +76,15 @@ async def revoke_link(qid: str, lid: str, user=Depends(quoters)):
     return row(s)
 
 
+async def first_open(s):
+    """POL2: the family's first open is recorded once (atomic), with one Timeline line for the money roles."""
+    if s.get("opened_at"):
+        return
+    r = await db.quote_links.update_one({"id": s["id"], "opened_at": None}, {"$set": {"opened_at": now_iso()}})
+    if r.modified_count:
+        await log(s["family_id"], "Family", f"Family opened quotation {s['number']} v{s['version']} link")
+
+
 async def live(token):
     s = await db.quote_links.find_one({"token_hash": digest(token)}, {"_id": 0})
     q = s and await db.quotations.find_one({"id": s["quotation_id"], "status": "sent", "archived": {"$ne": True}}, {"_id": 0})
@@ -88,6 +97,7 @@ async def live(token):
 async def public_quote(token: str, response: Response):
     s, q = await live(token)
     await db.quote_links.update_one({"id": s["id"]}, {"$inc": {"opens": 1}, "$set": {"last_open": now_iso()}})
+    await first_open(s)
     f = await db.projects.find_one({"id": q["family_id"]}, {"_id": 0, "name": 1})
     name, phone, _ = await studio()
     fam = ((f or {}).get("name") or "").replace(" family", "")
@@ -106,7 +116,8 @@ async def public_pdf(token: str):
 
     import pdf_quote
     from cus2 import inr
-    _, q = await live(token)
+    s, q = await live(token)
+    await first_open(s)
     f = await db.projects.find_one({"id": q["family_id"]}, {"_id": 0, "name": 1})
     data = await run_in_threadpool(pdf_quote.build, q, inr, (f or {}).get("name", ""))
     return Response(data, media_type="application/pdf", headers={**PRIVATE, "Content-Disposition": f'inline; filename="{q["number"]}-v{q["version"]}.pdf"'})

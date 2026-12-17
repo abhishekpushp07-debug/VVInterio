@@ -76,3 +76,40 @@ def test_list_privacy(quote, who, code):
     c = client_for(who) if who else anon()
     assert c.get("/quotations").status_code == code
     assert c.get(f"/quotations/{q['id']}/versions").status_code == code
+
+
+# ---------- P2.2: first open recorded once ----------
+def test_first_open_once_and_not_opened_yet(owner):
+    fid = new_family(owner, "pol2-open", measure=False)
+    q = ok(owner.post(f"/families/{fid}/quotations", json={}))
+    ok(owner.post(f"/quotations/{q['id']}/send"))
+    a, b = ok(owner.post(f"/quotations/{q['id']}/links")), ok(owner.post(f"/quotations/{q['id']}/links"))
+    row = next(r for r in ok(owner.get("/quotations"))["quotations"] if r["number"] == q["number"])
+    assert row["links"] == 2 and row["opened_at"] is None  # "Not opened yet"
+    assert all(x["opened_at"] is None for x in ok(owner.get(f"/quotations/{q['id']}/links"))["links"])
+    for _ in range(2):
+        assert anon().get(f"/public/q/{a['token']}").status_code == 200
+    assert anon().get(f"/public/q/{a['token']}/pdf").status_code == 200
+    links = {x["id"]: x for x in ok(owner.get(f"/quotations/{q['id']}/links"))["links"]}
+    assert links[a["id"]]["opened_at"] and links[a["id"]]["opens"] == 2 and links[b["id"]]["opened_at"] is None
+    first = links[a["id"]]["opened_at"]
+    anon().get(f"/public/q/{a['token']}")
+    assert DB.quote_links.find_one({"id": a["id"]})["opened_at"] == first  # recorded once
+    tl = [t for t in DB.projects.find_one({"id": fid})["timeline"] if t["text"].startswith("Family opened quotation")]
+    assert [t["text"] for t in tl] == [f"Family opened quotation {q['number']} v1 link"]
+    row = next(r for r in ok(owner.get("/quotations"))["quotations"] if r["number"] == q["number"])
+    assert row["opened_at"] == first
+    ok(owner.post(f"/quotations/{q['id']}/links/{a['id']}/revoke"))
+    assert anon().get(f"/public/q/{a['token']}").status_code == 410
+
+
+def test_open_race_one_line(owner):
+    import concurrent.futures as cf
+    fid = new_family(owner, "pol2-race", measure=False)
+    q = ok(owner.post(f"/families/{fid}/quotations", json={}))
+    ok(owner.post(f"/quotations/{q['id']}/send"))
+    tok = ok(owner.post(f"/quotations/{q['id']}/links"))["token"]
+    with cf.ThreadPoolExecutor(6) as ex:
+        codes = list(ex.map(lambda _: httpx.get(f"{BASE}/public/q/{tok}", timeout=30).status_code, range(6)))
+    assert codes == [200] * 6
+    assert sum(1 for t in DB.projects.find_one({"id": fid})["timeline"] if t["text"].startswith("Family opened quotation")) == 1
