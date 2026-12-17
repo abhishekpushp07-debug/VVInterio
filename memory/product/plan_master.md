@@ -186,7 +186,7 @@ Shared ₹1,500 cap with mbr3 (₹643.76 left at start). Same model, credit, ban
 | Pocket | What | Status | Commit | Evidence |
 |---|---|---|---|---|
 | M4.1 | Footer fix (REQ-1260): "MB-063" not "MB-MB-063" on new renders | builder-done | (see git log) | `posters.board_number()` no longer doubles the prefix (render footer + summary `number`); Design page anchor label too. The content hash doesn't include the number, so existing renders stay valid. The 385 approved boards were **not** re-rendered: that would mint 385 new render ids, change every approved board's credited render and the shipped pack, so it isn't a cheap or guarded change. Their old footers keep "MB-MB-xxx" until each is next re-rendered. MB-287 render (M4.2) shows "MB-287". |
-| M4.2 | MB-287 shorter fitting title + render (REQ-1261) | | | |
+| M4.2 | MB-287 shorter fitting title + render (REQ-1261) | builder-done | (see git log) | Title "Pondicherry French Quarter" (26 chars, longest approved arch title is 22) → "Pondy French Quarter" (20; `name_was` kept). It renders on arch_grid, the failed-render list is now empty, and the footer reads "MB-287". Checked by eye at full res (`mbr4/mb287.jpg`): all bedroom photos, the title fits its box. Stays a hidden draft (it was never in the review queue). |
 | M4.3 | Rescue held boards, worst-covered rooms first: POC + generate under shared cap (REQ-1262/1263) | | | |
 | M4.4 | Review every new picture and every rescued board by eye at full resolution (REQ-1264) | | | |
 | M4.5 | Publish via MB_VISIBLE + add-only pack v11 + guard proofs (REQ-1265/1266) | | | |
