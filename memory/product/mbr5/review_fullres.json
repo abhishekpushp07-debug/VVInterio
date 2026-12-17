@@ -76,6 +76,41 @@
    "verdict": "flaw",
    "note": "b1 47068f148de5: restaurant private dining room with framed paintings of people harvesting (commercial + figurative art); b3 49866f0c1873: loft event space with chiavari chairs and shop signage outside (commercial)",
    "fix": "recompose excluding 47068f148de5,49866f0c1873"
+  },
+  "MB-474": {
+   "verdict": "pass",
+   "note": "dining (renamed); hero AI blue dining, r2 open-plan home dining, r3 home dining table, r1 period-house dining room; product cutout TV console in the flat slot"
+  },
+  "MB-483": {
+   "verdict": "flaw",
+   "note": "hero e6db9c68b470 (MBR5 AI): small framed miniature paintings with figures beside the window and by the wardrobe; b2 0b41b9289f2a + b3 276e91e127f9: hotel rooms (card on the bed, hotel headboards) = commercial",
+   "fix": "reject AI picture e6db9c68b470; recompose excluding 0b41b9289f2a,276e91e127f9"
   }
+ },
+ "ai_pictures": "The 29 in-use MBR5 AI pictures (ai_in_use.json, used only on MBR5 boards) were reviewed where they are used, inside the native 2160 px board renders. One was flagged: e6db9c68b470 (MB-483 hero).",
+ "summary": {
+  "boards": 18,
+  "pass": [
+   "MB-123",
+   "MB-200",
+   "MB-365",
+   "MB-384",
+   "MB-474"
+  ],
+  "flaw": [
+   "MB-348",
+   "MB-359",
+   "MB-363",
+   "MB-364",
+   "MB-383",
+   "MB-392",
+   "MB-407",
+   "MB-427",
+   "MB-432",
+   "MB-448",
+   "MB-449",
+   "MB-459",
+   "MB-483"
+  ]
  }
 }
