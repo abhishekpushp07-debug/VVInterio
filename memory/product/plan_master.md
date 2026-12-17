@@ -210,7 +210,23 @@ Root: re-render the older approved boards locally (no AI, 0 ledger calls). New r
 | FX1.1 | Route-only fix + regression test + fm2_reuse ×5 (-n 4) + full e1 once | builder-done | (see git log) | Callers read first: web `FitOptions.jsx` Detail does `api.get(/fit/layouts/{lid})`; an error shows `errMsg` in `fit-error`, and a 2xx is used as the full page (`d.flat_type`, `d.rooms`). `/app/mobile` has no caller. The endpoint has no existing not-ready shape, and a 202 body would break the web page, so the fix is a 404 "Layout not ready yet" inside `layout_page` when `fit_of()` returns nothing (fit.py, 2 lines; `fit_rooms_view` untouched). The web page shows that message calmly. Unknown ids still get 404 "No such flat type". New `e1_tests/test_tscheck_fix1.py` (3): create + immediate fetch is 200 or 404 not-ready (never 500); `fit_of` patched to None gives 404 "Layout not ready yet"; unknown id 404. `fm2_helpers.get_layout` waits out a not-ready 404 (max 20 s) and asserts never 500; fm2_reuse uses it. **fm2_reuse ×5 with -n 4: 5/5 passed.** **Full e1: 387 passed, 0 failed, 10 skipped in 783 s** (`test_reports/pytest/pytest_fix1_e1_rerun.xml`). The first full run had 3 failed / 384 passed: 2 fm4a "Event loop is closed" errors caused by my first fix1 test, which did real Motor I/O in its own short-lived loop; it now stubs `fit.db` and makes no Motor I/O. The third was the known sim2 style-readiness timing flake, which passed 4/4 on a targeted run. That bad test made the full re-run necessary. 0 paid calls. |
 | FX1.2 | Independent e2e | Done (root, builder evidence) | 532d013 | Root accepted on builder evidence: full e1 387 passed / 0 failed / 10 skipped; fm2_reuse ×5 (-n 4) 5/5. Route-only change, no separate e2e |
 
+### P19 · INSP1 — Inspiration boards in World of Aesthetics (+ Present access, Move to…, reports) → [insp1/requirement.md](insp1/requirement.md)
+| Pocket | What | Status | Commit | Evidence |
+|---|---|---|---|---|
+| I1.1 | Gallery API `GET /api/inspiration/boards` (+ `/{code}`) | builder-done | (see git log) | New `insp1.py`, additive; `/api/library/boards` is untouched. It reads `pres2.posters_all()` (MB_VISIBLE + credited render), so the gallery shows exactly what a meeting shows, limited to collection "Board library": **415**. Each board has thumb_url (`/api/media/<asset>/card`) + large_url (`/large`), room (hero_room), style, level + label (Luxe for royal), colour family (from the Accent hue: 8 families), palette, story, mood words, credits, loved (families' poster hearts), added_at. Filters: room / style / level / colour / q. Sorts: room_style (default) · newest · loved. Paged (per ≤ 120). It also returns `order` (all matching codes, for Previous/Next) and counts per filter value, each computed with the other filters applied. Optional `family_id` marks `hearted`, `hearted_only` keeps only those. Staff only: signed-out 401. Counts: rooms Balcony 20, Bath 62, Dining 61, Foyer 29, Kids room 13, Kitchen 73, Living room 70, Master bedroom 56, Pooja 1, Study 30; levels minimal 137 / modern 159 / Luxe 119. "jaipur" finds 13. "pondy" finds 0: the only Pondy board is MB-287, a hidden draft. |
+| I1.2 | WoA option 3 "Inspiration boards" page: Room boards / Home vibe (Coming soon) / Colours (old cards) | | | |
+| I1.3 | Full-screen viewer: zoom, palette, story, credits, Prev/Next in filter, heart (family) | | | |
+| I1.4 | Sidebar "Board library" under Design (Owner, Designer) | | | |
+| I1.6 | Present access: top-bar Inspiration, pre-filtered, hearts → Summary, TV mirror clean, Designs → Inspiration | | | |
+| I1.7 | Move to… (Owner/Designer) on boards + pictures, log + Undo, usage confirm, guard | | | |
+| I1.8 | Wrong room? reports + Owner Reported cards + Recently moved | | | |
+| I1.5 | Independent e2e (JRN-890..907) | Root | | |
+
 ### P16 · MBR4 — remaining held boards (other rooms) + footer + MB-287, within the shared ₹1,500 cap → [mbr4/requirement.md](mbr4/requirement.md)
+
+### P19 · INSP1 — Inspiration boards in World of Aesthetics: posters, filters, viewer → [insp1/requirement.md](insp1/requirement.md)
+### P20 · MBR5 — finish the 29 held room boards (cap raised by ₹600 to ₹2,100 total, 18 Dec)
+### P21 · VIBE1 — Home vibe boards: one page per style across rooms, from approved pictures, no AI spend
 
 ### P10 · APP1 — VV Studio staff mobile app (Expo, mirrors web; e1_expo_frontend_dev) → [app1/requirement.md](app1/requirement.md)
 Built in /app/mobile/ against the existing /api, with no backend changes. Client app comes later. Independent e2e runs on the Expo web preview; the physical phone check is human.

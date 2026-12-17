@@ -1,0 +1,116 @@
+"""INSP1 — Inspiration boards: the approved board library as a sorted, filtered gallery of poster images (staff only, read-only, no prices, no AI).
+Reads the same posters a meeting shows (pres2.posters_all: MB_VISIBLE + each board's credited render). Additive: /api/library/boards is untouched."""
+import colorsys
+import time
+from typing import Literal, Optional
+
+from fastapi import APIRouter, Depends, Query
+
+from core import AppError, current_user, db
+from pres2 import LEVELS, posters_all
+
+router = APIRouter(prefix="/api", tags=["INSP1 inspiration boards"])
+FAMILIES = ["Neutrals", "Charcoal & black", "Earth & terracotta", "Gold & mustard", "Greens", "Blues & teals", "Plums & purples", "Pinks & reds"]
+_loved = {}
+
+
+def colour_family(hex_):
+    r, g, b = (int(hex_.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    h, li, s = colorsys.rgb_to_hls(r, g, b)
+    if li < 0.18:
+        return "Charcoal & black"
+    if s < 0.18 or (li > 0.85 and s < 0.5):
+        return "Neutrals"
+    d = h * 360
+    for top, name in ((15, "Pinks & reds"), (40, "Earth & terracotta"), (65, "Gold & mustard"), (165, "Greens"), (255, "Blues & teals"), (320, "Plums & purples"), (361, "Pinks & reds")):
+        if d < top:
+            return name
+
+
+def board_family(colours):
+    """The board's colour family: its Accent colour, else its most colourful one."""
+    acc = next((c for c in colours if (c.get("role") or "").lower() == "accent"), None)
+    if not acc and colours:
+        acc = max(colours, key=lambda c: colorsys.rgb_to_hls(*(int(c["hex"].lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)))[2])
+    return colour_family(acc["hex"]) if acc else "Neutrals"
+
+
+async def loved_counts():
+    """Families' hearts on posters (Present / WoA, op insp_heart kind poster), counted per board code."""
+    if _loved.get("t") and time.time() - _loved["t"] < 60:
+        return _loved["c"]
+    c = {}
+    async for p in db.projects.find({"sels": {"$exists": True}}, {"_id": 0, "sels": 1}):
+        for s in (p.get("sels") or {}).values():
+            for k, v in (s.get("insp_hearts") or {}).items():
+                if k.startswith("poster:"):
+                    code = v["id"].split("-v")[0] if "-v" in v["id"] else v["id"]
+                    c[code] = c.get(code, 0) + 1
+    _loved.update({"t": time.time(), "c": c})
+    return c
+
+
+async def gallery_rows():
+    ps = [p for p in await posters_all() if p.get("collection") == "Board library"]
+    proj = {"_id": 0, "code": 1, "style": 1, "hero_room": 1, "level": 1, "story": 1, "subtitle": 1, "mood_words": 1, "created_at": 1, "mb23_review": 1}
+    meta = {b["code"]: b async for b in db.boards.find({"code": {"$in": [p["code"] for p in ps]}}, proj)}
+    loved = await loved_counts()
+    out = []
+    for p in ps:
+        b = meta.get(p["code"]) or {}
+        lv = b.get("level") or (p["levels"] or ["modern"])[0]
+        out.append({"code": p["code"], "render_id": p["id"], "title": p["title"], "style": b.get("style") or p["name"], "room": b.get("hero_room") or p["rooms"][0],
+                    "level": lv, "level_label": LEVELS.get(lv, lv), "colour_family": board_family(p["colours"]), "palette": p["colours"], "story": b.get("story"),
+                    "subtitle": b.get("subtitle"), "mood_words": b.get("mood_words") or [], "credits": p.get("credits") or [], "asset_id": p["asset_id"],
+                    "thumb_url": f"/api/media/{p['asset_id']}/card", "large_url": f"/api/media/{p['asset_id']}/large",
+                    "loved": loved.get(p["code"], 0), "added_at": (b.get("mb23_review") or {}).get("at") or b.get("created_at") or ""})
+    return out
+
+
+async def hearted_codes(fid):
+    p = await db.projects.find_one({"id": fid}, {"_id": 0, "sels": 1}) or {}
+    return {(v["id"].split("-v")[0] if "-v" in v["id"] else v["id"]) for s in (p.get("sels") or {}).values() for k, v in (s.get("insp_hearts") or {}).items() if k.startswith("poster:")}
+
+
+def keep(x, room, style, level, colour, q):
+    return ((not room or x["room"] == room) and (not style or x["style"] == style) and (not level or x["level"] == level) and (not colour or x["colour_family"] == colour)
+            and (not q or q in f"{x['title']} {x['style']} {x['room']} {x['level_label']} {' '.join(x['mood_words'])}".lower()))
+
+
+def facet(rows, key):
+    c = {}
+    for x in rows:
+        c[x[key]] = c.get(x[key], 0) + 1
+    return dict(sorted(c.items()))
+
+
+GALLERY = ("INSP1 Room boards gallery: approved library boards (credited poster, thumbnail + large URLs) with room / style / level / colour / search filters, "
+           "counts per filter value (given the other filters), sort room_style · newest · loved, paged. Staff only; no prices.")
+
+
+@router.get("/inspiration/boards", summary=GALLERY)
+async def inspiration_boards(room: Optional[str] = None, style: Optional[str] = None, level: Optional[Literal["minimal", "modern", "royal"]] = None,
+                             colour: Optional[str] = None, q: Optional[str] = None, sort: Literal["room_style", "newest", "loved"] = "room_style",
+                             family_id: Optional[str] = None, hearted_only: bool = False,
+                             page: int = Query(0, ge=0), per: int = Query(24, ge=1, le=120), user=Depends(current_user)):
+    rows = await gallery_rows()
+    if family_id:  # the open WoA family: mark its hearted boards (and optionally show only those)
+        hc = await hearted_codes(family_id)
+        rows = [{**x, "hearted": x["code"] in hc} for x in rows if not hearted_only or x["code"] in hc]
+    q = (q or "").strip().lower() or None
+    f = {"room": room, "style": style, "level": level, "colour": colour, "q": q}
+    hit = [x for x in rows if keep(x, **f)]
+    keys = {"room_style": lambda x: (x["room"], x["style"], x["code"]), "newest": lambda x: (x["added_at"], x["code"]), "loved": lambda x: (-x["loved"], x["room"], x["style"], x["code"])}
+    hit.sort(key=keys[sort], reverse=sort == "newest")
+    counts = {"room": facet([x for x in rows if keep(x, **{**f, "room": None})], "room"), "style": facet([x for x in rows if keep(x, **{**f, "style": None})], "style"),
+              "level": facet([x for x in rows if keep(x, **{**f, "level": None})], "level"), "colour": facet([x for x in rows if keep(x, **{**f, "colour": None})], "colour_family")}
+    return {"total": len(hit), "all": len(rows), "page": page, "per": per, "sort": sort, "boards": hit[page * per:(page + 1) * per], "order": [x["code"] for x in hit],
+            "counts": counts, "levels": LEVELS, "colour_families": FAMILIES}
+
+
+@router.get("/inspiration/boards/{code}", summary="INSP1 one gallery board (full-screen viewer): poster URLs, style, room, level, palette, story, credits. 404 if not approved.")
+async def inspiration_board(code: str, family_id: Optional[str] = None, user=Depends(current_user)):
+    x = next((x for x in await gallery_rows() if x["code"] == code), None)
+    if not x:
+        raise AppError(404, "Board not found")
+    return {**x, "hearted": code in await hearted_codes(family_id)} if family_id else x
