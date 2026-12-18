@@ -1,5 +1,6 @@
 """PDF1 — catalogue PDFs on a Specific panel's place become review sets; picked pictures become normal SPEC1 items ("From <PDF> p. N").
 The heavy work runs in pdf1_worker.py, a separate niced process, so the API event loop never renders a page."""
+import asyncio
 import hashlib
 import io
 import os
@@ -61,6 +62,21 @@ def spawn():
                              stdout=open(os.path.join(TMP, "worker.log"), "a"), stderr=subprocess.STDOUT)
 
 
+async def ensure():
+    """spawn(), then watch a little: if the worker was just exiting when this job was queued, start a new one as soon as it has gone."""
+    spawn()
+    asyncio.get_running_loop().create_task(_follow())
+
+
+async def _follow():
+    for _ in range(40):
+        await asyncio.sleep(0.5)
+        if not (_proc and _proc.poll() is None):
+            if await db.pdf_jobs.find_one({"status": "queued", "archived_at": None}, {"_id": 1}):
+                spawn()
+            return
+
+
 async def purge_expired():
     """After 30 days a review set closes: its unpicked candidates go (added pictures and the original PDF stay)."""
     ids = [j["id"] async for j in db.pdf_jobs.find({"expires_at": {"$lt": now_iso()}, "purged_at": None}, {"id": 1})]
@@ -79,6 +95,8 @@ async def nudge(q):
 
 async def boot_resume():
     await purge_expired()
+    async for c in db.pdf_candidates.find({"status": "adding"}, {"_id": 0, "id": 1, "was": 1}):  # an Add cut off by a restart
+        await db.pdf_candidates.update_one({"id": c["id"], "status": "adding"}, {"$set": {"status": c.get("was") or "candidate"}})
     stale = (datetime.now(timezone.utc) - timedelta(seconds=STALE_S)).isoformat()
     n = await db.pdf_jobs.count_documents({"$or": [{"status": "queued"}, {"status": "running", "heartbeat": {"$lt": stale}}], "archived_at": None})
     if n:
@@ -117,7 +135,7 @@ async def upload_pdf(kind: str, pid: str, file: UploadFile = File(...), user=Dep
          "size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "pages": pages, "page": 0, "pdf_path": path, "status": "queued", "error": None, "counts": None,
          "created_by": user.get("email"), "created_at": at.isoformat(), "expires_at": (at + timedelta(days=KEEP_DAYS)).isoformat(), "archived_at": None}
     await db.pdf_jobs.insert_one(dict(j))
-    spawn()
+    await ensure()
     return job_out(j)
 
 
@@ -133,7 +151,7 @@ async def original(jid: str, user=Depends(spec1.READ)):
     j = await job(jid)
     data, _ = await run_in_threadpool(get_object, j["pdf_path"])
     ascii_name = j["name"].encode("ascii", "ignore").decode().replace('"', "").replace("\\", "") or "catalogue.pdf"
-    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(j['name'])}"})
+    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(j['name'], safe='')}"})
 
 
 def cand_out(c):
@@ -261,6 +279,9 @@ async def retry(jid: str, user=Depends(spec1.WRITE)):
     j = await job(jid)
     if j["status"] != "failed":
         raise AppError(409, "Only a stopped PDF can be run again")
-    await db.pdf_jobs.update_one({"id": jid}, {"$set": {"status": "queued", "error": None, "page": 0}})
-    spawn()
-    return job_out({**j, "status": "queued", "error": None, "page": 0})
+    if job_out(j)["expired"]:
+        raise AppError(410, f"This PDF's {KEEP_DAYS}-day review time is over — upload it again to review it")
+    s = {"status": "queued", "error": None, "page": 0, "counts": None, "finished_at": None}
+    await db.pdf_jobs.update_one({"id": jid}, {"$set": s})
+    await ensure()
+    return job_out({**j, **s})

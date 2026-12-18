@@ -133,7 +133,7 @@ def main():
         try:
             process(j)
         except Exception as e:  # the job shows a plain failure; the worker goes on to the next one
-            db.pdf_jobs.update_one({"id": j["id"]}, {"$set": {"status": "failed", "error": f"Processing stopped: {type(e).__name__}. Upload the PDF again.", "heartbeat": now()}})
+            db.pdf_jobs.update_one({"id": j["id"]}, {"$set": {"status": "failed", "error": f"Processing stopped: {type(e).__name__}. Tap Run again.", "heartbeat": now()}})
             print(f"{now()} {j['id']} failed: {e!r}", flush=True)
 
 
