@@ -16,8 +16,9 @@ function Room({ p, img, himg }) {
   const main = p.design ? img(p.design) : himg(p.hearts[0]);
   const rest = p.design ? p.hearts : p.hearts.slice(1);
   return <><Head p={p} /><div className="grid gap-7 md:grid-cols-[1.35fr_1fr]">
-    <div className="aspect-[4/3] overflow-hidden rounded-[16px] md:aspect-auto md:h-[min(56vh,520px)]"><Pic src={main} alt={p.title} testid="book-room-design" /></div>
+    <div className="aspect-[4/3] overflow-hidden rounded-[16px] bg-[#ECE5D9] md:aspect-auto md:h-[min(56vh,520px)]"><Pic src={main} alt={p.title} testid="book-room-design" className={!p.design && p.hearts[0]?.kind === "poster" ? "!object-contain p-3" : ""} /></div>
     <div className="space-y-5">
+      {!p.design && p.hearts[0] && <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A7065]">You loved</p><p className="font-serif text-2xl text-[#1F1A14]" data-testid="book-room-loved-title">{p.hearts[0].title}</p></div>}
       {rest.length > 0 && <div className="grid grid-cols-2 gap-2.5">{rest.slice(0, 4).map((h, i) => <figure key={i} className="aspect-[4/3] overflow-hidden rounded-[10px]" title={h.title}><Pic src={himg(h)} alt={h.title} testid={`book-room-pic-${i}`} /></figure>)}</div>}
       {p.board && <div><p className="font-serif text-xl text-[#1F1A14]">{p.board}</p>{p.mood && <p className="text-xs text-[#7A7065]">{p.mood}</p>}</div>}
       {p.swatches?.length > 0 && <Swatches sw={p.swatches.slice(0, 6)} />}

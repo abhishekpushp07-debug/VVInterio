@@ -156,11 +156,20 @@ def page(c, b, p, cache):
         rest = p["hearts"] if p.get("design") else p["hearts"][1:]
         bw = W * 0.56
         img = pic(main, cache) if main else None
-        if img:
+        if img and not p.get("design") and main.get("kind") == "poster":  # a board poster is shown whole, never cropped
+            c.setFillColorRGB(*CARD)
+            c.roundRect(M, 70, bw, H - 200, 10, stroke=0, fill=1)
+            iw, ih = img.size
+            sc = min((bw - 24) / iw, (H - 224) / ih)
+            c.drawImage(jpeg(img), M + (bw - iw * sc) / 2, 70 + (H - 200 - ih * sc) / 2, iw * sc, ih * sc)
+        elif img:
             cover_img(c, img, M, 70, bw, H - 200, 10)
         else:
             gentle(c, M, 70, bw, H - 200, "Your design picture")
         x, y, cw = M + bw + 28, H - 140, W - M - (M + bw + 28)
+        if not p.get("design") and main:
+            y = text(c, "YOU LOVED", x, y, "BkSansB", 6.5, MUTED) - 4
+            y = text(c, main.get("title") or "", x, y, "BkSerif", 15, INK, cw, 19) - 16
         if rest:
             tw = (cw - 10) / 2
             for i, h in enumerate(rest[:4]):

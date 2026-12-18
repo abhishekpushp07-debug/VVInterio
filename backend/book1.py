@@ -37,17 +37,44 @@ def key_of(name):
     return AREA_KEY.get(a) if a else None
 
 
+def hearts_of(sel):
+    """Every heart the family made, read from the selection itself (key = its insp_hearts key): pool pictures, Specific, posters/WoA boards, starters, loved design pictures."""
+    out = [{**v, "key": k, "id": v.get("id") or k.split(":", 1)[-1]} for k, v in (sel.get("insp_hearts") or {}).items()]
+    out += [{"kind": "design picture", "key": f"dpic:{k}", "id": v.get("picture_id") or k, "title": v.get("room") or "Design picture", "asset_id": v.get("asset_id"),
+             "picture_id": v.get("picture_id"), "room": v.get("room")} for k, v in (sel.get("pic_reactions") or {}).items() if v.get("value") == "love"]
+    return out
+
+
 async def heart_rooms(hearts):
-    """Each heart's room key: Specific → its CAT1 room, pool pictures → the pool's room, boards → the board's room."""
+    """Each heart's room key and picture: Specific → its CAT1 room, pool pictures → the pool row, posters/boards → the board's room, others → their room name."""
     rows = {r["key"]: r for r in await base_rows()}
-    spec = {s["id"]: s["room_id"].removeprefix("tg-roo-") async for s in db.spec_items.find({"id": {"$in": [h["id"] for h in hearts if h.get("kind") == "specific"]}}, {"_id": 0, "id": 1, "room_id": 1})}
+    boards = {}
+    for r in rows.values():
+        if r["kind"] == "board":
+            boards[r.get("code")] = boards[r.get("render_id")] = r
+    sids = [h.get("id") for h in hearts if h.get("kind") == "specific"]
+    spec = {x["id"]: x async for x in db.spec_items.find({"id": {"$in": sids}}, {"_id": 0, "id": 1, "room_id": 1, "asset_id": 1})}
     out = []
     for h in hearts:
-        k = spec.get(h["id"]) if h.get("kind") == "specific" else (rows.get(h["id"]) or rows.get(f"pic:{h.get('picture_id')}") or {}).get("room_key")
-        if not k and h.get("kind") == "poster":
-            k = next((r["room_key"] for r in rows.values() if r["kind"] == "board" and r.get("render_id") == h["id"]), None)
-        out.append({**h, "room_key": k, "key": f"{h.get('kind')}:{h.get('id')}"})
+        hid, kind = str(h.get("id") or ""), h.get("kind")
+        if kind == "specific":
+            sp = spec.get(hid) or {}
+            k, aid = (sp.get("room_id") or "").removeprefix("tg-roo-") or None, h.get("asset_id") or sp.get("asset_id")
+        elif kind == "poster":
+            r = boards.get(hid) or boards.get(hid.split("-v")[0]) or {}
+            k, aid = r.get("room_key"), h.get("asset_id") or r.get("asset_id")
+        else:
+            r = rows.get(hid) or rows.get(f"pic:{h.get('picture_id')}") or {}
+            k, aid = r.get("room_key") or key_of(h.get("room")), h.get("asset_id") or r.get("asset_id")
+            if not aid and not h.get("img") and str(r.get("large") or "").startswith("https://"):
+                h = {**h, "img": r["large"]}
+        out.append({**h, "room_key": k, "asset_id": aid})
     return out
+
+
+def card(h):
+    t = (h.get("title") or "").strip()
+    return {"title": t[:1].upper() + t[1:], "asset_id": h.get("asset_id"), "img": h.get("img"), "kind": h.get("kind")}
 
 
 def same(a, b):
@@ -62,13 +89,12 @@ async def build(fid, unit_id, user):
         from selreview import snapshot
         snap = await snapshot(c, user)
     else:
-        from selreview import loved_and_hearts
-        snap = {"rooms": [], **(await loved_and_hearts(sel))}
-    hearts = await heart_rooms([h for h in snap.get("hearts", []) if h.get("asset_id") or h.get("img")])
+        snap = {"rooms": []}
+    hearts = [h for h in await heart_rooms(hearts_of(sel)) if h.get("asset_id") or h.get("img")]
     by_name = {r["room"]: r for r in snap["rooms"]}
     proj = (fl.get("project") or {}).get("name")
     rooms = [r for r in fl.get("rooms") or [] if r.get("scope") != "out"]
-    pages, used = [], set()
+    pages, used, seen = [], set(), set()
     st = sel.get("chosen") and await db.indesign_styles.find_one({"id": sel["chosen"]["style_id"]}, {"_id": 0, "hero": 1, "rooms": 1})
     srooms = (st or {}).get("rooms") or {}
     spic = {p["id"]: p["asset_id"] async for p in db.pictures.find({"id": {"$in": [x for v in srooms.values() for x in v]}, "asset_id": {"$ne": None}}, {"_id": 0, "id": 1, "asset_id": 1})}
@@ -90,8 +116,10 @@ async def build(fid, unit_id, user):
         swatches += [p for p in pal if p not in swatches]
         materials += [mat] if mat and mat not in materials else []
         near = sorted(((SKEY.get(rk, rk), v) for rk, v in srooms.items()), key=lambda t: t[0] != k)
-        scene = next((spic[x] for rk, v in near if k and same(rk, k) for x in v if x in spic), None) if s else None  # the chosen design's own picture of this room
-        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": scene or (s.get("pictures") or [None])[0], "hearts": [{k2: h.get(k2) for k2 in ("title", "asset_id", "img")} for h in mine]
+        opts = [spic[x] for rk, v in near if k and same(rk, k) for x in v if x in spic] if s else []
+        scene = next((x for x in opts if x not in seen), opts[0] if opts else None)  # two washrooms get different pictures when the design has them
+        seen.add(scene)  # the chosen design's own picture of this room
+        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": scene or (s.get("pictures") or [None])[0], "hearts": [card(h) for h in mine]
                 + [{"title": x["title"], "asset_id": x["asset"]} for x in s.get("cards") or [] if x.get("asset") and x["asset"] not in (s.get("pictures") or [])[:0 if scene else 1]][:4 - min(len(mine), 4)],
                 "board": (s.get("board") or {}).get("name"), "mood": s.get("mood_words") or "", "swatches": pal, "materials": mat, "items": s.get("items") or []}
         page["empty"] = not (page["design"] or page["hearts"] or page["items"])
@@ -100,7 +128,7 @@ async def build(fid, unit_id, user):
         pages.append(page)
     pages.append({"kind": "palette", "title": "Your palette", "swatches": swatches[:12], "materials": materials[:6], "style": (snap.get("style") or {}).get("label")})
     rest = [h for h in hearts if h["key"] not in used]
-    pages.append({"kind": "loved", "title": "Inspirations you loved", "hearts": [{k2: h.get(k2) for k2 in ("title", "asset_id", "img")} for h in rest[:9]],
+    pages.append({"kind": "loved", "title": "Inspirations you loved", "hearts": [card(h) for h in rest[:9]],
                   "note": None if rest else "Hearts you add in the meeting appear here"})
     st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}  # the studio's own details from Settings, nothing invented
     pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": pages[0]["family"]})
