@@ -55,6 +55,7 @@ import pdf1  # noqa: E402
 import insp2  # noqa: E402
 import pool1  # noqa: E402
 import book1  # noqa: E402
+import vibe1  # noqa: E402
 import pres3  # noqa: E402
 import pres4  # noqa: E402
 import mas1  # noqa: E402
@@ -196,6 +197,7 @@ app.include_router(pdf1.router)
 app.include_router(insp2.router)
 app.include_router(pool1.router)
 app.include_router(book1.router)
+app.include_router(vibe1.router)
 app.include_router(pres3.router)
 app.include_router(pres4.router)
 app.include_router(mas1.router)

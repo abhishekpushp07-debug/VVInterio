@@ -70,3 +70,15 @@ Decisions (root, as CTO). These supersede REQ-1310 and REQ-1320 to REQ-1323 wher
 - REQ-1336 [always] The system shall show a "See the whole home" button on every room board that has an approved vibe board.
 - REQ-1337 [always] The system shall review vibe boards by eye in rounds of 60 at full resolution, with at most 2 flawed per 60 on the spot check.
 - REQ-1338 [always] The system shall make no paid AI call and leave room boards, designs, choices and PDFs unchanged.
+
+## Current state at kickoff (after BOOK1, iteration_73)
+- Approved inspiration boards today: 423 (the "436" above is stale). Held: 11 (not in scope).
+- Book: "Your beautiful home as imagined" is live in preview; vibe boards must not change it.
+- Present → Inspiration (Specific / Inspirational / WoA) exists; vibe boards may also be hearted there via the WoA board payload.
+- Superseded requirements: REQ-1310, REQ-1314, REQ-1316, REQ-1320 to REQ-1323 (replaced by REQ-1330 to REQ-1338).
+
+## Pockets (build and commit in order; each independently testable)
+- VB1: composer + automatic gates + "Needs more rooms" coverage list, dry-run on all 423 (no publish).
+- VB2: review rounds of 60 at full resolution, approve/reject with reasons; resumable.
+- VB3: InDesign → Home vibe section with filters; best-match vibe on each InDesign design; Present → Designs → Home vibe with full screen + TV.
+- VB4: "See the whole home" on room boards (WoA, Present, Board library); Move to / Report; add-only pack.

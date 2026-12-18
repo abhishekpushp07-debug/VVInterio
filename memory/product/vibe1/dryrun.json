@@ -1,0 +1,119 @@
+{
+ "boards": 423,
+ "would_compose": 415,
+ "needs_more_rooms": 8,
+ "missing_by_room": {
+  "Living": 8,
+  "Master bedroom": 8,
+  "Kitchen": 8,
+  "Dining": 8,
+  "Kids room": 4
+ },
+ "rooms_per_board": {
+  "4": 127,
+  "5": 136,
+  "6": 95,
+  "7": 51,
+  "8": 6
+ },
+ "by_source_room": {
+  "Living": 73,
+  "Kitchen": 73,
+  "Dining": 64,
+  "Bath": 62,
+  "Master bedroom": 58,
+  "Study": 30,
+  "Foyer": 25,
+  "Balcony": 20,
+  "Kids room": 9,
+  "Pooja": 1
+ },
+ "pictures_used": 782,
+ "max_uses": 23,
+ "needs_more_rooms_list": [
+  {
+   "code": "MB-113",
+   "title": "Champagne Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-136",
+   "title": "Warm Walnut Modern",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-153",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-213",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-222",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-252",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-298",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-306",
+   "title": "Mumbai Art Deco",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  }
+ ]
+}

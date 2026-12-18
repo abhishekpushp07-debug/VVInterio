@@ -372,3 +372,12 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
   - Unused → Add to a place works.
 
   Tester iteration_88 found Q-1420 missing = 0 and extra = 0, 0 leaks, and Q-1423 at 0.3–0.84 s for 24 cards (1366 and 390 wide). Its 1 HIGH and 3 minor items were fixed in PL1.6. |
+
+### P28 · VIBE1 — Home vibe boards → [vibe1/requirement.md](vibe1/requirement.md) (REQ-1330..1338) · handoff [vibe1/handoff.md](vibe1/handoff.md)
+| Pocket | What | Status | Commit | Evidence |
+|---|---|---|---|---|
+| VB1 | Composer `vibe1_compose.py` (source room from the board's own credited pictures; other rooms Living → MB → Kids → Kitchen → Dining → Study/Pooja/Balcony from approved/pre-approved, credited pictures of the board's styles nearest its palette; once per board; usage spread: ≤20 boards per photo, ≤8 as a row lead) + automatic gates (picture gate, room tag match, no repeat incl. near-duplicates, edge, title fit) + Pillow renderer `vibe1_render.py` + niced resumable `vibe1_worker.py` (compose / render → Object Storage) + `GET /api/vibe/coverage`; guard `scripts/vibe1_guard.py`; dry run `scripts/vibe1_dryrun.py` | builder-done | (see git log) | 423 → 415 would compose, 8 Needs more rooms; 0 gate failures (planned); guard 0 changed, ledger 1810 / ₹1,983.52; 5/5 tests; 3 renders |
+| VB2 | Review by eye in rounds of 60 at full resolution, reason per reject, ≤2 flawed / 60; rejects feed back into the composer | open | | |
+| VB3 | Studio → InDesign → Home vibe (count + filters level/style/room of origin/colour); best match on each design (Studio + Present Designs detail/compare); Present → Designs → Home vibe full screen + TV mirror | open | | |
+| VB4 | "See the whole home" on room boards (WoA, Present Inspiration, Board library); Move to (Owner/Designer, Undo) + Report (staff); add-only pack | open | | |
+
