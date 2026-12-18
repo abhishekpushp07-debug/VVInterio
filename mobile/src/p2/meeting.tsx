@@ -1,6 +1,6 @@
 // PRE1 Welcome (resolved walkthrough, Auto walk) + Your home (this flat only, Gallery mode); PRE5 Choose items hub + Confirm + book; Summary.
-import { useCallback, useEffect, useState } from "react";
-import { Linking, Modal, Pressable, Text, View } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Linking, Modal, Pressable, Text, useWindowDimensions, View } from "react-native";
 
 import { abs, api, BASE, errMsg, mediaUrl } from "@/src/api";
 import { AuthImage } from "@/src/AuthImage";
@@ -87,10 +87,22 @@ function Tile({ it, name, onOptions, testID }: { it: any; name: string; onOption
   );
 }
 
+// Fixed column width so a lone card keeps its column (phone 1, tablet 2, wide tablet 3)
+const useCol = () => { const { width } = useWindowDimensions(); return { width: width >= 1100 ? "33.333%" : width >= 700 ? "50%" : "100%" } as const; };
+
 const pdf = (sid: string, n: number) => openFile(`/card1/${sid}/versions/${n}/pdf`, `VV-book-v${n}.pdf`);
 
-export function ChooseHub({ sid, canConfirm, onOptions }: { sid: string; canConfirm: boolean; onOptions: (sub: string, space: string, cat?: string) => void }) {
+type HubProps = { sid: string; canConfirm: boolean; onOptions: (sub: string, space: string, cat?: string) => void; focus?: { space?: string; cat?: string } | null; onScrollTo?: (y: number) => void };
+export function ChooseHub({ sid, canConfirm, onOptions, focus, onScrollTo }: HubProps) {
   const s = useStyles();
+  const col = useCol();
+  // Back from Options: once the hub and the origin space have laid out, scroll that space to the top (once)
+  const pos = useRef<{ hub?: number; spaces: Record<string, number>; done: boolean }>({ spaces: {}, done: false });
+  const tryScroll = () => {
+    const p = pos.current; const y = focus?.space ? p.spaces[focus.space] : undefined;
+    if (p.done || p.hub === undefined || y === undefined) return;
+    p.done = true; onScrollTo?.(p.hub + y);
+  };
   const toast = useToast();
   const [d, setD] = useState<any>(null);
   const [sheet, setSheet] = useState(false);
@@ -107,7 +119,7 @@ export function ChooseHub({ sid, canConfirm, onOptions }: { sid: string; canConf
   };
   const v = d.version;
   return (
-    <View style={{ gap: 14 }} testID="hub">
+    <View style={{ gap: 14 }} testID="hub" onLayout={(e) => { pos.current.hub = e.nativeEvent.layout.y; tryScroll(); }}>
       <View style={s.top}>
         {v && <Pill tone={v.changed ? "amber" : "blue"} label={v.changed ? `Changed since v${v.n}` : `v${v.n} confirmed`} testID="hub-version" />}
         <Text style={s.lead} testID="hub-missing">{d.n_missing ? `${d.n_missing} to choose` : "Everything has a pick or a default"}</Text>
@@ -117,13 +129,13 @@ export function ChooseHub({ sid, canConfirm, onOptions }: { sid: string; canConf
         {v && <Btn kind="quiet" icon="download" label="Download book (PDF)" onPress={() => pdf(sid, v.n).catch((e) => toast(errMsg(e), "error"))} testID="hub-pdf" />}
       </View>
       {d.spaces.map((sp: any) => (
-        <View key={sp.id} style={{ gap: 8 }} testID={`hub-space-${sp.id}`}>
+        <View key={sp.id} style={{ gap: 8 }} testID={`hub-space-${sp.id}`} onLayout={(e) => { pos.current.spaces[sp.id] = e.nativeEvent.layout.y; tryScroll(); }}>
           <Text style={s.title}>{sp.name} <Text style={s.muted}>{sp.size}</Text></Text>
           <View style={s.tiles}>
-            {sp.looks?.map((l: any, i: number) => <View key={`l${i}`} style={s.cell}><Tile it={{ ...l, state: "picked" }} name="Look" testID={`hub-${sp.id}-look-${i}`} /></View>)}
-            <View style={s.cell}><Tile it={sp.pattern} name="Pattern" testID={`hub-${sp.id}-pattern`} onOptions={() => onOptions("pattern", sp.id)} /></View>
+            {sp.looks?.map((l: any, i: number) => <View key={`l${i}`} style={[s.cell, col]}><Tile it={{ ...l, state: "picked" }} name="Look" testID={`hub-${sp.id}-look-${i}`} /></View>)}
+            <View style={[s.cell, col]}><Tile it={sp.pattern} name="Pattern" testID={`hub-${sp.id}-pattern`} onOptions={() => onOptions("pattern", sp.id)} /></View>
             {sp.categories.flatMap((c: any) => (c.items.length ? c.items : [{ state: "missing", title: c.name }]).map((it: any, i: number) => (
-              <View key={`${c.id}${i}`} style={s.cell}><Tile it={it} name={c.name} testID={`hub-${sp.id}-cat-${c.id}-${i}`} onOptions={i === 0 ? () => onOptions("specific", sp.id, c.id) : undefined} /></View>)))}
+              <View key={`${c.id}${i}`} style={[s.cell, col]}><Tile it={it} name={c.name} testID={`hub-${sp.id}-cat-${c.id}-${i}`} onOptions={i === 0 ? () => onOptions("specific", sp.id, c.id) : undefined} /></View>)))}
           </View>
         </View>
       ))}
@@ -143,6 +155,7 @@ export function ChooseHub({ sid, canConfirm, onOptions }: { sid: string; canConf
 
 export function Summary2({ sid }: { sid: string }) {
   const s = useStyles();
+  const col = useCol();
   const toast = useToast();
   const [sel, setSel] = useState<any[] | null>(null);
   const [hub, setHub] = useState<any>(null);
@@ -162,7 +175,7 @@ export function Summary2({ sid }: { sid: string }) {
         <View key={r} style={{ gap: 8 }} testID={`p2-summary-room-${r}`}>
           <Text style={s.title}>{r}</Text>
           <View style={s.tiles}>{sel.filter((x) => (x.room || "Whole home") === r).map((x) => (
-            <View key={x.id} style={s.cell}><Tile it={{ ...x, state: "picked" }} name={x.category || (x.kind === "pattern" ? "Pattern" : x.kind)} testID={`p2-pick-${x.id}`} /></View>))}</View>
+            <View key={x.id} style={[s.cell, col]}><Tile it={{ ...x, state: "picked" }} name={x.category || (x.kind === "pattern" ? "Pattern" : x.kind)} testID={`p2-pick-${x.id}`} /></View>))}</View>
         </View>
       ))}
       {(hub.versions || []).length > 0 && <Text style={s.title}>Your book</Text>}
@@ -190,7 +203,7 @@ const useStyles = makeStyles((c) => ({
   top: { flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" },
   actions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tiles: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -5 },
-  cell: { width: "100%", maxWidth: 520, padding: 5, flexGrow: 1, flexBasis: 300 },
+  cell: { padding: 5 },
   tile: { flexDirection: "row", gap: 12, padding: 10, borderRadius: 18, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border },
   tileImg: { width: 96, height: 96, borderRadius: 12, backgroundColor: "#F3EFE8", alignItems: "center", justifyContent: "center", overflow: "hidden" },
   dim: { flex: 1, backgroundColor: "rgba(31,42,55,0.3)", justifyContent: "flex-end" },

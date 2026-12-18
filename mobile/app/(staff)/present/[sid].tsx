@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Modal, ScrollView, Text, View } from "react-native";
+import { Modal, ScrollView, type ScrollViewInstance, Text, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
 import { canReadSites, useAuth } from "@/src/auth";
@@ -34,6 +34,8 @@ export default function Present() {
   const [back, setBack] = useState(false);  // PRE5: "Back to Choose items" after an Options deep link
   const [inspo, setInspo] = useState<{ sub?: string; space?: string; cat?: string } | null>(null);
   const [inspoKey, setInspoKey] = useState(0);
+  const [origin, setOrigin] = useState<{ space?: string; cat?: string } | null>(null);  // space to scroll back to in Choose items
+  const scroll = useRef<ScrollViewInstance>(null);
   const sub = useCallback((body: Record<string, unknown>) => { api(`/present/${sid}`, { method: "PATCH", body }).catch(() => {}); }, [sid]);  // the TV follows tab + space
 
   useEffect(() => {
@@ -78,13 +80,13 @@ export default function Present() {
         </View>
       )}
       <View style={s.bar}><Seg value={p.chapter} onChange={go} testID="chapter-bar" options={CHAPTERS.map((c) => ({ value: c.key, label: c.title }))} /></View>
-      <ScrollView contentContainerStyle={s.body} testID={`chapter-scroll-${p.chapter}`}>
-        {back && p.chapter === "inspiration" && <Btn kind="quiet" icon="arrow-left" label="Back to Choose items" onPress={() => { setBack(false); go("customise"); }} testID="back-to-choose" />}
+      <ScrollView ref={scroll} contentContainerStyle={s.body} testID={`chapter-scroll-${p.chapter}`}>
+        {back && p.chapter === "inspiration" && <Btn kind="quiet" icon="arrow-left" label="Back to Choose items" onPress={() => { setBack(false); setOrigin(inspo ? { space: inspo.space, cat: inspo.cat } : null); go("customise"); }} testID="back-to-choose" />}
         {p.chapter === "welcome" && <Welcome2 sid={sid} family={f.name} />}
         {p.chapter === "flat" && <Home2 sid={sid} />}
         {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} />}
         {p.chapter === "inspiration" && <Inspiration key={inspoKey} sid={sid} init={inspo || { sub: p.sub, space: p.focus?.p3_space }} onSub={(k) => sub({ sub: k })} />}
-        {p.chapter === "customise" && <ChooseHub sid={sid} canConfirm={canReadSites(user?.role)} onOptions={(k, space, cat) => {
+        {p.chapter === "customise" && <ChooseHub sid={sid} canConfirm={canReadSites(user?.role)} focus={origin} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onOptions={(k, space, cat) => {
           setInspo({ sub: k, space, cat }); setInspoKey((n) => n + 1); setBack(true); sub({ sub: k, focus: { p3_space: space, p3_cat: cat } }); go("inspiration");
         }} />}
         {p.chapter === "review" && <Summary2 sid={sid} />}
