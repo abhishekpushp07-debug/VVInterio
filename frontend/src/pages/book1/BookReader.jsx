@@ -26,7 +26,7 @@ export function BookReader({ book, img, himg, onPage, onList, onDownload, downlo
     <div key={i} className="animate-[bookIn_.45s_ease-out]" onTouchStart={(e) => { x0.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (x0.current ?? 0); if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); x0.current = null; }} data-testid="book-spread">
       <BookPage p={p} img={img} himg={himg} /></div>
-    <nav className="flex items-center justify-center gap-4" aria-label="Turn pages">
+    <nav className="sticky bottom-4 z-10 mx-auto flex w-fit items-center justify-center gap-4 rounded-full bg-[#F7F3EC]/85 px-3 py-2 shadow-[0_10px_30px_-18px_rgba(31,26,20,0.5)] backdrop-blur-md" aria-label="Turn pages">
       <button type="button" className={btn} onClick={() => go(-1)} disabled={i === 0} aria-label="Previous page" data-testid="book-prev-btn"><ChevronLeft size={18} /></button>
       <div className="flex max-w-[60vw] flex-wrap justify-center gap-1.5">{book.pages.map((x, j) => <button key={j} type="button" onClick={() => setI(j)} aria-label={`Page ${j + 1}: ${x.title}`}
         className={`h-1.5 rounded-full transition-[width,background-color] ${j === i ? "w-6 bg-[#1F1A14]" : "w-1.5 bg-[#C9BBA6]"}`} data-testid={`book-dot-${j + 1}`} />)}</div>

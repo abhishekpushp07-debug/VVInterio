@@ -117,18 +117,10 @@ async def public_share(token: str, response: Response):
     return await payload(s)
 
 
-BOOKS = {}
-
-
 async def share_book(s):
-    """BOOK1: the read-only book for this share link (cached 2 min per link)."""
-    import time
+    """BOOK1: the read-only book for this share link (shared short cache)."""
     import book1
-    hit = BOOKS.get(s["id"])
-    if not hit or hit[0] < time.time():
-        b = await book1.build(s["family_id"], s["unit_id"], {"name": ""})
-        hit = BOOKS[s["id"]] = (time.time() + 120, b, book1.assets_of(b))
-    return hit
+    return await book1.cached(s["family_id"], s["unit_id"], 120)
 
 
 @router.get("/public/share/{token}/book", summary="BOOK1: the read-only book 'Your beautiful home as imagined' for this share link. No prices, no staff names. 410 once expired or revoked")
@@ -143,7 +135,7 @@ async def public_share_book(token: str, response: Response):
 async def share_media(token: str, asset_id: str, variant: Literal["card", "large"] = "card"):
     from media import _serve
     s = await live(token)
-    if asset_id not in assets_of(await payload(s)) and asset_id not in (await share_book(s))[2]:
+    if asset_id not in (await share_book(s))[2] and asset_id not in assets_of(await payload(s)):
         raise AppError(404, "Image not found")
     data, mime = await _serve(asset_id, variant)
     return Response(content=data, media_type=mime, headers={"Cache-Control": "private, max-age=600", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff"})

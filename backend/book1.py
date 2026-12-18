@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Response
 from starlette.concurrency import run_in_threadpool
 
 import selection as SEL
-from core import AppError, db
+from core import db
 from families import display_name, front
 from pres2 import area_room
 from pool1 import AREA_KEY, BED, base_rows
@@ -109,6 +109,22 @@ async def build(fid, unit_id, user):
     return {"title": TITLE, "title_hi": TITLE_HI, "family": pages[0]["family"], "unit_id": c["u"]["id"], "pages": pages, "total": len(pages)}
 
 
+CACHE = {}
+
+
+async def cached(fid, unit_id, ttl=20):
+    """The TV and share link poll often: reuse a book built in the last `ttl` seconds; expired entries are dropped."""
+    import time
+    now = time.time()
+    for k in [k for k, v in CACHE.items() if v[0] < now]:
+        CACHE.pop(k, None)
+    hit = CACHE.get((fid, unit_id))
+    if not hit:
+        b = await build(fid, unit_id, {"name": ""})
+        hit = CACHE[(fid, unit_id)] = (now + ttl, b, assets_of(b))
+    return hit
+
+
 def assets_of(book):
     out = set()
     for p in book["pages"]:
@@ -118,10 +134,7 @@ def assets_of(book):
 
 @router.get("/families/{fid}", summary="BOOK1: the family's book 'Your beautiful home as imagined' — cover, Your home, a spread per room in flat order (or 'We'll design this room together next'), Your palette, Inspirations you loved, closing. No prices")
 async def book(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
-    try:
-        return await build(fid, unit_id, user)
-    except AppError as e:
-        raise AppError(e.status_code if hasattr(e, "status_code") else 400, "Link a flat to this family to make its book") from e
+    return await build(fid, unit_id, user)
 
 
 @router.get("/families/{fid}/pdf", summary="BOOK1: 'Download book' — the same pages as an A4 landscape PDF with print-quality pictures and page numbers (frozen selection PDFs are untouched)")
