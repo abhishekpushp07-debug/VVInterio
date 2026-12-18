@@ -1,0 +1,43 @@
+{
+ "iteration": 86,
+ "phase": "mbr6",
+ "task": "R2a independent whole-board content review, room boards 1-40 of review_queue.json, two-tier checklist (read-only)",
+ "output_file": "/app/memory/product/mbr6/review_tester_r2a.json",
+ "passed": 1,
+ "failed": 1,
+ "summary": {
+  "reviewed": 33, "pass": 20, "fail": 13, "stale": 7, "pass_carried": 0,
+  "pass_boards": ["MB-001","MB-004","MB-010","MB-016","MB-021","MB-023","MB-024","MB-026","MB-028","MB-031","MB-033","MB-043","MB-044","MB-051","MB-053","MB-056","MB-058","MB-059","MB-061","MB-067"],
+  "fail_boards": ["MB-012","MB-013","MB-020","MB-022","MB-030","MB-032","MB-048","MB-050","MB-054","MB-060","MB-062","MB-063","MB-064"],
+  "stale_boards": {"MB-008":"Held/draft, credited MB-008-v5-arch_grid-f1-t1","MB-009":"Held/draft, credited MB-009-v4-flatlay-f1","MB-038":"approved but credited MB-038-v7-washi (queue has v6; both renders not outdated)","MB-045":"Held/draft","MB-047":"Held/draft","MB-065":"Held/draft","MB-066":"Held/draft"},
+  "pass_carried_note": "None carried over: of the r1 passes only MB-031 is in this batch, and its render changed (v6 to v7), so it was reviewed again and passed.",
+  "flaws_by_picture_multi_board_first": [
+   {"picture_id":"21aa7a73d186","boards":["MB-022 r2","MB-032 b2"],"tier":"B-dominant","reason":"European bay window is the main thing in the picture"},
+   {"picture_id":"asset 1881d94d-5187-56fe-82cd-64fab606376e (f1 product)","boards":["MB-048","MB-054"],"tier":"A","reason":"dining-table product card on a Living / Foyer board"},
+   {"picture_id":"asset 66a71318-b961-533f-b527-d4529c4dbce4 (f1 product)","boards":["MB-062","MB-064"],"tier":"A","reason":"dining-table product card on a Kids / Foyer board"},
+   {"picture_id":"asset fd8733c4-8ce3-522c-a174-fcf552b1ec9b (f1 product)","boards":["MB-030"],"tier":"A","reason":"office-chair product card on a Living board (also on MB-038)"},
+   {"picture_id":"11c74d2015f0","boards":["MB-012 flat"],"tier":"A","reason":"readable text print 'STORERRO...'"},
+   {"picture_id":"ddece5ef4458","boards":["MB-013 flat"],"tier":"A","reason":"large print of polo riders (people)"},
+   {"picture_id":"3c8af4d9bfd2","boards":["MB-020 b1"],"tier":"B-dominant","reason":"double-height villa with garden glass wall + fireplace"},
+   {"picture_id":"b78f98499770","boards":["MB-050 hero"],"tier":"A","reason":"palace/museum banquet room, gilt figurines (hotel/showroom)"},
+   {"picture_id":"357fdfc1ef2b","boards":["MB-060 r2"],"tier":"A","reason":"VOGUE cover print with a woman's face"},
+   {"picture_id":"6dc88efa3215","boards":["MB-062 flat"],"tier":"A","reason":"teddy bear + dolls with faces"},
+   {"picture_id":"8bf6d0d27cda","boards":["MB-063 flat"],"tier":"B-dominant","reason":"sloped-ceiling attic fills the frame"},
+   {"picture_id":"d89a959732de","boards":["MB-064 r2"],"tier":"A","reason":"horse-head bust/statue"}
+  ]
+ },
+ "bugs": [
+  {"severity":"high","title":"13 of 33 live room boards in queue 1-40 still fail the two-tier checklist","evidence":"see review_tester_r2a.json; 10 Tier A, 3 dominant Tier B"},
+  {"severity":"medium","title":"review_queue.json lists 7 stale renders (6 boards Held/draft, MB-038 queued v6 while v7 is credited and v6 is not marked outdated)","evidence":"boards.mb23_status/mb23_credit_render vs queue render_id"}
+ ],
+ "action_items": [
+  {"item":"decide_f1_product_slot_rule","detail":"The washi f1 slot is a template product cut-out ('Products: VV Interio'). I failed it only when the product belongs to another room (office chair / dining table on Living, Foyer, Kids). Dining-chair cards on MB-012/013/016 and the table on MB-063 Study are listed as notes. Root needs to confirm the rule."},
+  {"item":"requeue_stale","detail":"Rebuild the queue entries for MB-008/009/045/047/065/066 (held) and MB-038 (v7)."},
+  {"item":"resolution_note","detail":"Each board was checked whole from the stored 2160x2700 original, downscaled to 1080x1350 for viewing. Doubtful areas (MB-012 flat, MB-032 b1, MB-060 r2) were checked as native-resolution crops."}
+ ],
+ "retest_needed": true,
+ "checks": [
+  {"criterion":"Whole-board review of queued room boards 1-40 with two-tier checklist","name":"mbr6-r2a-board-review","lane":"browser","status":"failed","evidence":"33 reviewed: 20 pass / 13 fail; 7 stale; every flaw tagged A or B-dominant with slot + picture id; render ids taken from poster_renders"},
+  {"criterion":"Summary","name":"mbr6-r2a-summary","lane":"browser","status":"passed","evidence":"Counts and flaws grouped by picture written above and in review_tester_r2a.json"}
+ ]
+}

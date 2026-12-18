@@ -1,0 +1,37 @@
+{
+  "phase": "pat1",
+  "commit": "b3a59e5",
+  "passed": 8,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "type": "bug",
+      "criterion": "JRN-1251 Undo bulk upload",
+      "title": "Tower page: after Undo in Recent changes, the Shared patterns section still shows the removed patterns until reload",
+      "evidence": "Browser check pat1-undo-bulk-upload (fails same way on rerun): upload 3 shared Balconies on tower page -> 3 cards; click vv-undo-<id> on 'Balconies: 3 patterns added' -> toast '3 patterns removed' shows, but vv-shared-space-Balconies still has 3 cards (expected 0). API is healthy: GET /api/vv/shared/tower/{tid}/patterns -> Balconies count 0; changes list -> 'Undid: Balconies: 3 patterns added'. Cause (likely): VvTower.jsx passes onUndone={load} to <Changes>, which refetches only tower data; <SharedPatterns> keeps its own state and never refetches.",
+      "suggested_fix": "Refetch SharedPatterns after undo (e.g. pass a refresh key/counter from VvTower to SharedPatterns that bumps on onUndone). Check the project page and model page Changes the same way."
+    }
+  ],
+  "action_items": [
+    "Browser checks pat1-* reference ids from a uitest project created by /tmp/pat1_setup.py, which was deleted after the run (as asked). To re-run them, re-run the setup and update the ids in the checks, or add a stable uitest fixture.",
+    "JRN-1252 guard (no existing Specific item/board/family/selection/PDF changed): no pat1_before/pat1_after guard script was found, so the tester did not check this separately. All tester writes went to its own tscheck/uitest sites, and those were removed by site_id."
+  ],
+  "notes": [
+    "The builder's file test_tscheck_pat1.py (6 tests) passes. The tester's file test_tscheck_pat1_sdet.py (3 tests) passes: Confirm refused with exactly 'Study: 1 of min 3 patterns' when only Study is short; tower-shared 'Living room' counts toward the cap with 'From tower'; single pack read < 300 ms; consultant PATCH/archive -> 403.",
+    "Builder's own test asserts confirm 409 'Dining: 0 of min 3 patterns' (first failing space). That matches the spec: the message names the first short space.",
+    "Spec deviation seen as stated: shared cards on the model page are read-only, with a shared-note, and keep only the flat chips and the walkthrough switch."
+  ],
+  "checks": [
+    {"criterion": "All PAT1 REQs (builder suite)", "name": "test_tscheck_pat1.py", "lane": "backend", "status": "passed", "evidence": "6 passed in 12.8s"},
+    {"criterion": "JRN-1246/1248/1250/1252 SDET gaps", "name": "test_tscheck_pat1_sdet.py", "lane": "backend", "status": "passed", "evidence": "3 passed; POST /vv/models/{mid}/confirm 409 'Study: 1 of min 3 patterns'; pack sources ['model'x3,'tower'x2], 1 default; consultant PATCH /vv/patterns/{id} 403"},
+    {"criterion": "JRN-1240/1241/1242 upload + limits", "name": "pat1-upload-limits", "lane": "browser", "status": "passed", "evidence": "0/10 -> 4 cards '4 / 10'; +8 -> 'Living room already has 10 patterns', '10 / 10'; HEIC 'Save it as JPG', txt 'Not a picture', Kitchen stays 3/10"},
+    {"criterion": "JRN-1243 details", "name": "pat1-details-default-manage", "lane": "browser", "status": "passed", "evidence": "sheet img + meta \"10′ × 8′ · 3.05 × 2.44 m · Model\"; title/notes persist after reload (first run failed due to the tester's own unit regex, fixed)"},
+    {"criterion": "JRN-1244/1245 default + manage", "name": "pat1-details-default-manage", "lane": "browser", "status": "passed", "evidence": "'First pattern' on first; marking third then first -> only one 'In walkthrough'; move-left order survives reload; replace keeps mark; archive 3->2, restore 2->3"},
+    {"criterion": "JRN-1246/1247 confirm rules", "name": "pat1-confirm-rules", "lane": "browser", "status": "passed", "evidence": "Confirm refused 'Study: 1 of min 3 patterns', status Draft; after Study 3 -> Confirmed; archive Dining -> 'Needs attention · Dining: 2 of min 3 patterns', still Confirmed"},
+    {"criterion": "JRN-1248/1249/1250 shared + hide + pack", "name": "pat1-shared-hide-pack", "lane": "browser", "status": "passed", "evidence": "tower shared Living room upload added 2; model shows 'From tower'; chips 103/104 hide -> excluded from their packs, 102 includes; source 'tower', one default; unhide 103 returns"},
+    {"criterion": "JRN-1251 undo bulk upload", "name": "pat1-undo-bulk-upload", "lane": "browser", "status": "failed", "evidence": "toast '3 patterns removed' OK, but shared section keeps 3 cards (expected 0); API shows count 0. Rerun failed the same way."},
+    {"criterion": "JRN-1252 roles", "name": "pat1-consultant-view-only", "lane": "browser", "status": "passed", "evidence": "no Add/arrows; sheet title read-only 'L-shaped sofa…'; no title input/archive/replace/default switch"}
+  ]
+}

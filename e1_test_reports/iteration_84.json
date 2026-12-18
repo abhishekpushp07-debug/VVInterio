@@ -1,0 +1,18 @@
+{
+ "passed": 3,
+ "failed": 0,
+ "retest_needed": true,
+ "bugs": [
+  {"severity": "medium", "type": "content", "evidence": "8 of 19 queued boards fail on these pictures: 93d474d1e8c2 Nordic kitchen with a Schuko socket (079); b811409824b8 kids room with red tiled-roof low-rise houses in the view (079); 90e5e64a430c bath with readable Aesop labels (084); eeda1a83ddfa European flat with Schuko sockets and steel-glass doors, and the mirror shows a figurative print (134, 304); 594723dd40f8 human figure in the mirror reflection plus a smart-fridge screen (304); 7ecd253f544a bath whose mirror shows an office corridor and a dark shape that may be the photographer (140, 223); 013977c90d33 Nordic bath with a Schuko socket (187); 8b71d066cd6f hotel bathroom (347). Full list in /app/memory/product/vibe2/review_tester_iter4.json"}
+ ],
+ "action_items": [
+  "Reject and recompose these pictures: 93d474d1e8c2, b811409824b8, 90e5e64a430c, eeda1a83ddfa, 594723dd40f8, 7ecd253f544a, 013977c90d33, 8b71d066cd6f",
+  "Kids room cb4579ec44eb (VB-MB-304) has a raised bed over open space next to a separate bed. It reads as loft-like, so please confirm it meets the 'normal or bunk bed, never loft' rule. Passed for now.",
+  "Borderline items passed: kitchen 4140a0757620 (347) has ceiling beams; dining fa5d7f922fd4 (347) shows a nearby mid-rise building; 068, 084 and 079 use pastel kitchens and dinings that are off-palette for Industrial and Monochrome boards; foyer acc1d0463a18 (054) has a slatted shoe cabinet."
+ ],
+ "checks": [
+  {"criterion": "Whole-poster review of all 19 queued boards", "name": "vibe2-queue-poster-review-iter4", "lane": "browser", "status": "passed", "evidence": "All 19 boards reviewed; none stale (the render id in the queue matches each board's current render). Posters were fetched from storage at their native 1400px width and read in full-width slices, with extra zoomed crops from the source pictures for mirrors, views and labels. Of 128 distinct pictures, none had been flagged in earlier tester passes. Every poster has a whole title and its credits. Result: 11 pass / 8 fail (079, 084, 134, 140, 187, 223, 304, 347) -> /app/memory/product/vibe2/review_tester_iter4.json"},
+  {"criterion": "Visible boards sanity (54: Luxe 16 / Modern 19 / Minimal 19, viewer, no prices)", "name": "vibe2-visible-54-sanity", "lane": "browser", "status": "passed", "evidence": "/indesign shows '54 of 54 home vibes'; filters royal 16, modern 19, minimal 19; the poster image loads with naturalWidth>0; no ₹ in the section or the viewer"},
+  {"criterion": "Design shows best-match card; See the whole home opens visible poster", "name": "app2-design-home-vibe", "lane": "browser", "status": "passed", "evidence": "Card: 'HOME VIBE | Rice Paper Minimal | 4 rooms · the whole home'. The viewer is 390x844 and the poster image is portrait. Credits are present. No ₹."}
+ ]
+}

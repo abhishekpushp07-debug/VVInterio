@@ -1,0 +1,19 @@
+{
+ "passed": 8, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [
+  {"type":"note","severity":"low","detail":"Regression guard (patterns/Specific/boards/families/selections unchanged) not re-exercised by browser in this iteration; covered only by backend test_tscheck_prod1.py and pre-existing pat1-* checks (not re-run, depend on PAT1 fixture)."},
+  {"type":"note","severity":"low","detail":"Bulk-edit / remove-category Undo lives in Recent changes on the tower page (model page Recent changes is read-only, canEdit=false). Works, but discoverability from the model page is limited."},
+  {"type":"note","severity":"low","detail":"'Sofa already has 100 products' limit verified only via backend test (no UI upload of 100 files)."}
+ ],
+ "checks": [
+  {"criterion":"All PROD1 API criteria (JRN-1300..1312)","name":"e1_tests/test_tscheck_prod1.py","lane":"backend","status":"passed","evidence":"10 passed in 7.81s: categories add/rename/reorder, duplicate+100 refusal, ft-in+bulk undo ('5 products set back'), default/allow_several, remove False ceiling {removed, products:12}+undo, shared from tower, hide+pack, confirm rule, view-only roles, pack speed 1500 ≤500ms"},
+  {"criterion":"JRN-1300 categories toggles + Add another, rename/reorder persist","name":"prod1-categories-add-rename-reorder","lane":"browser","status":"passed","evidence":"Suggestion chips toggled off, 'Add another' tscheck category added, renamed, moved up; order persisted after reload; removed own category"},
+  {"criterion":"JRN-1301 duplicate image skipped","name":"prod1-upload-duplicate-skipped","lane":"browser","status":"passed","evidence":"Same PNG uploaded twice into tscheck category → toast 'Already in <cat>', count stays 1 / 100"},
+  {"criterion":"JRN-1303/1304 details + bulk edit + Undo","name":"prod1-details-bulk-undo","lane":"browser","status":"passed","evidence":"Sheet shows '210 × 90 × 85 cm · 6′10¾″ × 2′11½″ × 2′9½″'; name/material/finish/notes persist after reload; 'Apply to 5' → '5 products updated'; tower Recent changes 'Bulk edit of 5 products: material' Undo → '5 products set back', API materials reverted"},
+  {"criterion":"JRN-1305/1306 default + allow several","name":"prod1-default-allow-several","lane":"browser","status":"passed","evidence":"TV cabinet first item 'First product'; marking another → only that one 'In walkthrough' (1 badge); unmark → 'First product' back; Wardrobe Allow several toggle persists after reload"},
+  {"criterion":"JRN-1307/1308 confirm + remove category","name":"prod1-confirm-remove-category-undo","lane":"browser","status":"passed","evidence":"Confirm → 409 with 'Living room · TV cabinet: 7 of min 10'; dialog 'Remove False ceiling and its 12 products?'; removed; tower Undo → 'category and 12 products restored'; count 12 / 100 again"},
+  {"criterion":"JRN-1309/1310 shared + hide + pack","name":"prod1-shared-hide-pack","lane":"browser","status":"passed","evidence":"Tower items labelled 'From tower', Sofa count 16 / 100; shared note 'edit it on the tower page'; hide from 102 → pack 102 excludes product, 101 includes; pack category carries allow_several, one default product, sources [model,tower]"},
+  {"criterion":"JRN-1311/1312 speed + Consultant view-only (via ingress)","name":"prod1-study-speed-consultant-view-only","lane":"browser","status":"passed","evidence":"Preview URL: Study first row 346 ms; lazy grid 48 → 72 on scroll; Consultant sees no add/remove/select/Allow-several controls; sheet read-only showing 'Teak'"}
+ ]
+}

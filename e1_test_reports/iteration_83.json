@@ -1,0 +1,36 @@
+{
+ "passed": 2,
+ "failed": 0,
+ "retest_needed": true,
+ "action_items": [
+  "Replace flagged pictures and re-render: 76832b7b3b12, 190c92a16c8b, 790a24998f7f, dcd13289daba, d0229253e112, 5b0cffbdbbd9, 749c55cd4c3e, 7c0211ccccfb, a345ea1f120b, 5a8eb9fc315b"
+ ],
+ "bugs": [
+  {
+   "severity": "medium",
+   "type": "content",
+   "evidence": "VB-MB-304: Living 76832b7b3b12 white column radiator beside sofa (known); VB-MB-305: Kitchen 5b0cffbdbbd9 European galley kitchen/apartment (wood-floor hallway, induction, knife strip); non-Indian look; VB-MB-325: Dining 749c55cd4c3e window view of red tiled-roof low-rise houses; VB-MB-338: Living 7c0211ccccfb Nordic apartment with corner fireplace and glazed winter balcony; non-Indian; VB-MB-347: Dining 749c55cd4c3e window view of red tiled-roof low-rise houses; VB-MB-367: Bath 5a8eb9fc315b black wall-mounted heated towel radiator; Nordic bathroom; VB-MB-369: Master bedroom a345ea1f120b window view of red-brick European terrace buildings; European bedroom, Kids room 190c92a16c8b exposed brick wall (Western loft look) (known), Dining 790a24998f7f exposed brick wall (Western loft look) (known); VB-MB-374: Dining dcd13289daba window view of tiled-roof low-rise houses (known); VB-MB-391: Bath 5a8eb9fc315b black wall-mounted heated towel radiator; Nordic bathroom; VB-MB-393: Master bedroom a345ea1f120b window view of red-brick European terrace buildings; European bedroom; VB-MB-408: Master bedroom a345ea1f120b window view of red-brick European terrace buildings; European bedroom; VB-MB-514: Kitchen d0229253e112 European flat kitchen with ornate cornice, parquet, freestanding fridge; non-Indian apartment, Kitchen 5b0cffbdbbd9 European galley kitchen/apartment (wood-floor hallway, induction, knife strip); non-Indian look, Living 76832b7b3b12 white column radiator beside sofa (known)"
+  }
+ ],
+ "notes": [
+  "Known flaws 76832b7b3b12, 190c92a16c8b, 790a24998f7f, dcd13289daba, d0229253e112 seen again",
+  "Bunk beds (d5e5bb4fc4b4, f33947a35285, 2555428177b2, 5ad7b9c521c4, 18ce162b810d, cb4579ec44eb) passed; loft bed c2b3bb2faf20 passed - confirm if loft/bunk beds count as flaws",
+  "ad90d2be34ac / 5612450fbbd7 have potted areca-type palms indoors only (no palm trees outside) - passed"
+ ],
+ "checks": [
+  {
+   "criterion": "Whole-poster review of queued boards 49-71",
+   "name": "vibe2-queue-poster-review-3c",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "All 23 boards reviewed, 0 stale (render ids match). Posters fetched from storage at 1400px; 77 new distinct pictures viewed (up to 1224px source, reviewed in 2-up sheets with zoomed crops on doubtful areas); title and credit bands checked on every poster: titles whole, credits present. 11 pass / 12 fail. Results in /app/memory/product/vibe2/review_tester_iter3c.json"
+  },
+  {
+   "criterion": "Summary",
+   "name": "vibe2-queue-review-summary-3c",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "11 pass / 12 fail / 0 stale; every flaw listed in bugs[0]"
+  }
+ ]
+}

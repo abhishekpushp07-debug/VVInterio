@@ -1,0 +1,141 @@
+{
+ "iteration": 91,
+ "phase": "mbr6",
+ "task": "R2f whole-board content review, room boards 271-330 of review_queue.json, two-tier checklist (read-only)",
+ "output_file": "/app/memory/product/mbr6/review_tester_r2f.json",
+ "passed": 1,
+ "failed": 1,
+ "summary": {
+  "range": "queue 271-330",
+  "reviewed": 41,
+  "pass": 38,
+  "fail": 3,
+  "stale": 19,
+  "pass_boards": [
+   "MB-391",
+   "MB-392",
+   "MB-393",
+   "MB-394",
+   "MB-395",
+   "MB-402",
+   "MB-403",
+   "MB-408",
+   "MB-409",
+   "MB-410",
+   "MB-415",
+   "MB-417",
+   "MB-418",
+   "MB-420",
+   "MB-422",
+   "MB-425",
+   "MB-434",
+   "MB-437",
+   "MB-438",
+   "MB-439",
+   "MB-440",
+   "MB-442",
+   "MB-444",
+   "MB-445",
+   "MB-447",
+   "MB-450",
+   "MB-454",
+   "MB-455",
+   "MB-456",
+   "MB-457",
+   "MB-458",
+   "MB-460",
+   "MB-465",
+   "MB-469",
+   "MB-470",
+   "MB-472",
+   "MB-478",
+   "MB-480"
+  ],
+  "fail_boards": [
+   "MB-424",
+   "MB-443",
+   "MB-479"
+  ],
+  "stale_boards": {
+   "MB-396": "MB-396-v3-scrapbook-f1",
+   "MB-397": "MB-397-v2-washi-f1",
+   "MB-400": "MB-400-v2-arch_grid-f1-t1",
+   "MB-411": "MB-411-v2-flatlay-f1",
+   "MB-412": "MB-412-v2-arch_grid-f1-t1",
+   "MB-423": "MB-423-v3-scrapbook-f1",
+   "MB-429": "MB-429-v2-arch_grid-f1-t1",
+   "MB-430": "MB-430-v2-arch_grid-f1-t1",
+   "MB-441": "MB-441-v2-arch_grid-f1-t1",
+   "MB-446": "MB-446-v2-flatlay-f1",
+   "MB-451": "MB-451-v2-flatlay-f1",
+   "MB-452": "MB-452-v2-washi-f1",
+   "MB-461": "MB-461-v2-arch_grid-t1",
+   "MB-463": "MB-463-v2-scrapbook-f1",
+   "MB-466": "MB-466-v2-washi",
+   "MB-468": "MB-468-v2-arch_grid-f1-t1",
+   "MB-477": "MB-477-v2-scrapbook-f1",
+   "MB-481": "MB-481-v2-flatlay-f1",
+   "MB-482": "MB-482-v2-arch_grid-f1-t1"
+  },
+  "flaws_by_picture": [
+   {
+    "picture_id": "asset:990f94dd-29a1-5463-8a34-87463bef15cc",
+    "boards": [
+     "MB-424 f1"
+    ],
+    "tier": "A",
+    "reason": "product card is a sofa - living-room item on a Dining board"
+   },
+   {
+    "picture_id": "f57db9dccef0",
+    "boards": [
+     "MB-443 r2"
+    ],
+    "tier": "A",
+    "reason": "TV screen shows a person and readable text \"BESSIE\" (same picture failed MB-349 in r2e)"
+   },
+   {
+    "picture_id": "77f52d13b055",
+    "boards": [
+     "MB-479 b1"
+    ],
+    "tier": "A",
+    "reason": "large painted portraits of women on wall (Victorian/colonial dining parlour)"
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "severity": "high",
+   "title": "3 of 41 live room boards in queue 271-330 fail the two-tier checklist",
+   "evidence": "MB-424 f1 asset:990f94dd-29a1-5463-8a34-87463bef15cc Tier A: product card is a sofa - living-room item on a Dining board; MB-443 r2 f57db9dccef0 Tier A: TV screen shows a person and readable text \"BESSIE\" (same picture failed MB-349 in r2e); MB-479 b1 77f52d13b055 Tier A: large painted portraits of women on wall (Victorian/colonial dining parlour)"
+  }
+ ],
+ "action_items": [
+  {
+   "item": "Replace the 3 flagged pictures (MB-424 f1, MB-443 r2, MB-479 b1), re-render and re-queue; decide MB-479 r3 e199ade4632f consistently with r2e",
+   "severity": "high"
+  },
+  {
+   "item": "19 queued boards are stale (credited render differs, hidden drafts) - re-queue with current render ids",
+   "severity": "medium"
+  }
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Whole-board review of queued room boards 271-330",
+   "name": "mbr6-r2f-board-review",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "41 reviewed: 38 pass / 3 fail; 19 stale; flaws tagged with tier, slot, picture id"
+  },
+  {
+   "criterion": "Summary",
+   "name": "mbr6-r2f-summary",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Counts and flaws grouped by picture id in summary.flaws_by_picture"
+  }
+ ]
+}

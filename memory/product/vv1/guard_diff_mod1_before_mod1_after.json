@@ -1,0 +1,87 @@
+{
+ "sites": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "towers": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "floors": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "units": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "projects": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "families": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "present_sessions": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "meetings": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "selections": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "sel_shares": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "boards": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "selection_pdfs": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "book1_books": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "tours": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "tour_links": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "layouts": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "quotations": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "phase": "mod1",
+  "commit": "10b528f",
+  "passed": 14,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "notes": [
+    "The flat pack resolver (GET /api/vv/flats/{id}/pack) has no UI surface, so live edits, flat overrides and the 'no files/items created' check were tested in the backend lane only.",
+    "Rows view on the tower page is hidden while 'Select flats' picking mode is on; the user has to click Done to see the Models dropdowns. This is by design, not a bug.",
+    "The model's reference flat counts as 'used', so a model can't be deleted until its reference flat is set to No model. This matches the briefing's 'never deletes a model's reference flat' rule.",
+    "UI fixture project 'tscheck MOD1 UI' (site b6fe2a583e56) was created via the API and removed at the end by its id. The real Veena Vatika was not created. No seeded data was touched."
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1220/1221 create model + spaces", "name": "test_tscheck_mod1.py::test_create_spaces_sizes", "lane": "backend", "status": "passed", "evidence": "POST /vv/towers/{tid}/models -> Model 101 draft, used [101], 8 suggestions; PUT spaces 9 then rename/reorder/remove persisted on GET"},
+    {"criterion": "JRN-1220/1221 create model + spaces (+1222 sizes)", "name": "mod1-create-model-spaces", "lane": "browser", "status": "passed", "evidence": "UI: Create model flat from 101 -> Draft Model 101; 8 chips on + Pooja = 'Add 9 spaces'; Balcony rename, Study above Kitchen, Pooja removed persisted after reload; 18x12 shows 18′ × 12′ and 5.49 × 3.66 m; flat 101 dropdown = Model 101"},
+    {"criterion": "JRN-1222/1223 sizes + pack fields", "name": "test_tscheck_mod1.py::test_walk_gallery_plans_checklist", "lane": "backend", "status": "passed", "evidence": "PUT walkthrough auto_walk -> ?view=walk&auto=1 / ?view=gallery; POST plans/2d png 200, plans/3d pdf 200 + thumb 200; .exe rejected 400; checklist all ok"},
+    {"criterion": "JRN-1222/1223 sizes + pack fields", "name": "mod1-walk-gallery-plans", "lane": "browser", "status": "passed", "evidence": "Walkthrough saved with Auto walk; Auto walk/Gallery hrefs carry view=walk&auto=1 / view=gallery; gallery link persisted; 2D PNG + 3D PDF thumbnails load (naturalWidth>0) after reload; checklist shows nothing missing"},
+    {"criterion": "JRN-1224/1225 confirm + dropdown", "name": "test_tscheck_mod1.py::test_confirm_needs_a_space", "lane": "backend", "status": "passed", "evidence": "POST /vv/models/{id}/confirm with no spaces -> 409 'Add at least one space first'; after one space -> status confirmed"},
+    {"criterion": "JRN-1224/1225 confirm + dropdown", "name": "mod1-confirm-and-dropdown", "lane": "browser", "status": "passed", "evidence": "Model 108 Confirm with no spaces -> toast 'Add at least one space first', stays Draft; after adding 1 space -> Confirmed; flat 102 options = [No model, Model 101, Model 108]"},
+    {"criterion": "JRN-1226/1227 bulk apply + lightness", "name": "test_tscheck_mod1.py::test_apply_used_by_pack_light", "lane": "backend", "status": "passed", "evidence": "apply-model updated 5; used 101..106; Model 108 used 5; pack 104 sources all 'model', 8 spaces; assets/tours/tour_links/spec_items counts unchanged"},
+    {"criterion": "JRN-1226/1227 bulk apply + lightness", "name": "mod1-bulk-apply-used-by", "lane": "browser", "status": "passed", "evidence": "Select flats 102-106 -> Apply Model 101 toast '5 flats → Model 101'; 109-112 -> Model 108; rows show models, 107 No model; model pages show 'Used by 6 flats' / 'Used by 5 flats'"},
+    {"criterion": "JRN-1228/1229 live edits + flat override", "name": "test_tscheck_mod1.py::test_apply_used_by_pack_light", "lane": "backend", "status": "passed", "evidence": "After renaming Study -> 'Study / Office' and changing the walkthrough, pack 104 shows the new name/url right away, open ends ?view=gallery; PUT /flats/105/own -> 105 source 'flat', 104 stays 'model'"},
+    {"criterion": "JRN-1230/1231 archive/delete/undo", "name": "test_tscheck_mod1.py::test_delete_archive_undo + test_paste_undo_and_remove_keep_model_flats", "lane": "backend", "status": "passed", "evidence": "DELETE used model -> 409 'Used by 5 flats — remove it from them first'; archive true; apply archived -> 400; undo back=5; deleting a flat on a model -> 409 'Used by Model…'; paste undo kept 135 removed 9"},
+    {"criterion": "JRN-1230/1231 archive/delete/undo", "name": "mod1-delete-archive-undo", "lane": "browser", "status": "passed", "evidence": "Delete -> toast 'Used by 5 flats — remove it from them first'; Archive -> status Archived; 107 options [No model, Model 101]; 109/112 still Model 108; Recent changes Undo -> 'Undone — 5 flats back', 102-106 No model, 101 keeps Model 101"},
+    {"criterion": "JRN-1232/1233 roles, speed, guard", "name": "test_tscheck_mod1.py::test_view_only_roles", "lane": "backend", "status": "passed", "evidence": "consultant/frontdesk: can_edit false, PUT spaces 403, apply-model 403, pack 200; estimator GET model 403"},
+    {"criterion": "JRN-1232/1233 roles, speed, guard", "name": "test_tscheck_mod1.py::test_apply_144_speed", "lane": "backend", "status": "passed", "evidence": "apply-model 144 flats updated=144 in under 3s; all rows show the model; guarded collection counts unchanged; Present resolver tours_for_unit via 'model'"},
+    {"criterion": "JRN-1232/1233 roles, speed, guard", "name": "mod1-consultant-view-only", "lane": "browser", "status": "passed", "evidence": "Consultant: no Create model button, flats show plain text 'Model 101'/'Model 108' with no selects; model page has no add-space/confirm/archive/delete/upload/walk-save controls and no editable name inputs"}
+  ]
+}

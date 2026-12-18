@@ -1,0 +1,223 @@
+{
+ "iteration": 92,
+ "phase": "mbr6",
+ "task": "R2g whole-board content review, room boards 331-end of review_queue.json, two-tier checklist (read-only)",
+ "output_file": "/app/memory/product/mbr6/review_tester_r2g.json",
+ "passed": 1,
+ "failed": 1,
+ "summary": {
+  "range": "queue 331-382 (end)",
+  "reviewed": 44,
+  "pass": 33,
+  "fail": 11,
+  "stale": 8,
+  "pass_boards": [
+   "MB-485",
+   "MB-487",
+   "MB-489",
+   "MB-493",
+   "MB-495",
+   "MB-499",
+   "MB-503",
+   "MB-507",
+   "MB-513",
+   "MB-514",
+   "MB-517",
+   "MB-518",
+   "MB-519",
+   "MB-521",
+   "MB-524",
+   "MB-528",
+   "MB-007",
+   "MB-089",
+   "MB-113",
+   "MB-136",
+   "MB-153",
+   "MB-166",
+   "MB-180",
+   "MB-213",
+   "MB-222",
+   "MB-224",
+   "MB-310",
+   "MB-356",
+   "MB-435",
+   "MB-509",
+   "MB-002",
+   "MB-011",
+   "MB-041"
+  ],
+  "fail_boards": [
+   "MB-490",
+   "MB-494",
+   "MB-501",
+   "MB-504",
+   "MB-508",
+   "MB-511",
+   "MB-005",
+   "MB-015",
+   "MB-158",
+   "MB-220",
+   "MB-262"
+  ],
+  "stale_boards": {
+   "MB-491": "MB-491-v2-arch_grid-f1-t1",
+   "MB-492": "MB-492-v2-arch_grid-f1-t1",
+   "MB-497": "MB-497-v2-arch_grid-f1-t1",
+   "MB-505": "MB-505-v2-washi-f1",
+   "MB-510": "MB-510-v2-arch_grid-f1-t1",
+   "MB-515": "MB-515-v2-arch_grid-f1-t1",
+   "MB-520": "MB-520-v2-arch_grid-f1-t1",
+   "MB-525": "MB-525-v2-arch_grid-f1-t1"
+  },
+  "flaws_by_picture": [
+   {
+    "picture_id": "73d0602a59a5",
+    "boards": [
+     "MB-490 b2"
+    ],
+    "tier": "A",
+    "reason": "framed figure painting of a woman on kitchen wall"
+   },
+   {
+    "picture_id": "77f52d13b055",
+    "boards": [
+     "MB-494 b3",
+     "MB-508 b2"
+    ],
+    "tier": "A",
+    "reason": "large painted portraits of women on wall (same picture failed MB-479 in r2f)"
+   },
+   {
+    "picture_id": "44c599435ff4",
+    "boards": [
+     "MB-494 hero"
+    ],
+    "tier": "B-dominant",
+    "reason": "exposed-brick fireplace is the focal element"
+   },
+   {
+    "picture_id": "5d90fa13eacb",
+    "boards": [
+     "MB-501 hero"
+    ],
+    "tier": "A",
+    "reason": "toy rocket with readable \"APOLLO\" lettering and flag"
+   },
+   {
+    "picture_id": "71620f96b1c6",
+    "boards": [
+     "MB-504 r3"
+    ],
+    "tier": "A",
+    "reason": "wall print with readable text \"LOVE\""
+   },
+   {
+    "picture_id": "8db2643bf49b",
+    "boards": [
+     "MB-511 r3"
+    ],
+    "tier": "A",
+    "reason": "black-and-white photo portrait of a woman"
+   },
+   {
+    "picture_id": "c6154cfb65a3",
+    "boards": [
+     "MB-511 b2"
+    ],
+    "tier": "A",
+    "reason": "framed figure art of a woman on the beach"
+   },
+   {
+    "picture_id": "3c335e126a10",
+    "boards": [
+     "MB-005 hero(flat)"
+    ],
+    "tier": "A",
+    "reason": "Apple logo on iMac"
+   },
+   {
+    "picture_id": "93a9ff4c0462",
+    "boards": [
+     "MB-005 b1(r1)"
+    ],
+    "tier": "A",
+    "reason": "teddy bear plush with face"
+   },
+   {
+    "picture_id": "0a9b3dfb17b3",
+    "boards": [
+     "MB-005 b2(r2)",
+     "MB-220 b1(r1)"
+    ],
+    "tier": "A",
+    "reason": "\"You are loved\" text print and plush bunny with face"
+   },
+   {
+    "picture_id": "f3bbfebb0d69",
+    "boards": [
+     "MB-015 r1(r2)"
+    ],
+    "tier": "A",
+    "reason": "corporate office/showroom with sculptural executive desk"
+   },
+   {
+    "picture_id": "asset:990f94dd-29a1-5463-8a34-87463bef15cc",
+    "boards": [
+     "MB-158 f1"
+    ],
+    "tier": "A",
+    "reason": "product card is a sofa - living-room item on a Kitchen board (same card failed MB-424)"
+   },
+   {
+    "picture_id": "8ff7f0f7550d",
+    "boards": [
+     "MB-220 hero(flat)"
+    ],
+    "tier": "A",
+    "reason": "teddy bear plush with face on the bed"
+   },
+   {
+    "picture_id": "d02a768227ab",
+    "boards": [
+     "MB-262 b3(hero)"
+    ],
+    "tier": "B-dominant",
+    "reason": "crop shows only exposed-brick wall and European arched steel window; bath not visible"
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "severity": "high",
+   "title": "11 of 44 live room boards in queue 331-end fail the two-tier checklist",
+   "evidence": "MB-490 b2 73d0602a59a5 Tier A: framed figure painting of a woman on kitchen wall; MB-494 b3,MB-508 b2 77f52d13b055 Tier A: large painted portraits of women on wall (same picture failed MB-479 in r2f); MB-494 hero 44c599435ff4 Tier B-dominant: exposed-brick fireplace is the focal element; MB-501 hero 5d90fa13eacb Tier A: toy rocket with readable \"APOLLO\" lettering and flag; MB-504 r3 71620f96b1c6 Tier A: wall print with readable text \"LOVE\"; MB-511 r3 8db2643bf49b Tier A: black-and-white photo portrait of a woman; MB-511 b2 c6154cfb65a3 Tier A: framed figure art of a woman on the beach; MB-005 hero(flat) 3c335e126a10 Tier A: Apple logo on iMac; MB-005 b1(r1) 93a9ff4c0462 Tier A: teddy bear plush with face; MB-005 b2(r2),MB-220 b1(r1) 0a9b3dfb17b3 Tier A: \"You are loved\" text print and plush bunny with face; MB-015 r1(r2) f3bbfebb0d69 Tier A: corporate office/showroom with sculptural executive desk; MB-158 f1 asset:990f94dd-29a1-5463-8a34-87463bef15cc Tier A: product card is a sofa - living-room item on a Kitchen board (same card failed MB-424); MB-220 hero(flat) 8ff7f0f7550d Tier A: teddy bear plush with face on the bed; MB-262 b3(hero) d02a768227ab Tier B-dominant: crop shows only exposed-brick wall and European arched steel window; bath not visible"
+  }
+ ],
+ "action_items": [
+  {
+   "item": "Replace flagged pictures (see flaws_by_picture; 77f52d13b055, 0a9b3dfb17b3 and product card asset:990f94dd recur across boards), re-render and re-queue",
+   "severity": "high"
+  },
+  {
+   "item": "8 queued boards are stale (hidden drafts, credited render differs) - re-queue with current render ids",
+   "severity": "medium"
+  }
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Whole-board review of queued room boards 331-end",
+   "name": "mbr6-r2g-board-review",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "44 reviewed at native res: 33 pass / 11 fail; 8 stale; flaws tagged with tier, slot, picture id"
+  },
+  {
+   "criterion": "Summary",
+   "name": "mbr6-r2g-summary",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Counts and flaws grouped by picture id in summary.flaws_by_picture"
+  }
+ ]
+}

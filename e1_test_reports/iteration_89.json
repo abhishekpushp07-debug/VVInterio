@@ -1,0 +1,247 @@
+{
+ "iteration": 89,
+ "phase": "mbr6",
+ "task": "R2d independent whole-board content review, room boards 141-200 of review_queue.json, two-tier checklist (read-only)",
+ "output_file": "/app/memory/product/mbr6/review_tester_r2d.json",
+ "passed": 1,
+ "failed": 1,
+ "summary": {
+  "reviewed": 41,
+  "pass": 29,
+  "fail": 12,
+  "stale": 19,
+  "pass_boards": [
+   "MB-217",
+   "MB-218",
+   "MB-219",
+   "MB-225",
+   "MB-232",
+   "MB-235",
+   "MB-237",
+   "MB-240",
+   "MB-242",
+   "MB-244",
+   "MB-248",
+   "MB-251",
+   "MB-254",
+   "MB-256",
+   "MB-258",
+   "MB-259",
+   "MB-261",
+   "MB-265",
+   "MB-274",
+   "MB-276",
+   "MB-282",
+   "MB-288",
+   "MB-291",
+   "MB-292",
+   "MB-295",
+   "MB-297",
+   "MB-298",
+   "MB-300",
+   "MB-303"
+  ],
+  "fail_boards": [
+   "MB-227",
+   "MB-233",
+   "MB-234",
+   "MB-236",
+   "MB-250",
+   "MB-252",
+   "MB-257",
+   "MB-264",
+   "MB-266",
+   "MB-267",
+   "MB-294",
+   "MB-296"
+  ],
+  "stale_boards": {
+   "MB-215": "MB-215-v3-arch_grid-f1-t1",
+   "MB-223": "MB-223-v4-washi-f1",
+   "MB-229": "MB-229-v6-flatlay",
+   "MB-230": "MB-230-v4-flatlay-f1",
+   "MB-238": "MB-238-v4-washi-f1",
+   "MB-239": "MB-239-v4-flatlay-f1",
+   "MB-241": "MB-241-v4-arch_grid-f1-t1-n1",
+   "MB-245": "MB-245-v4-flatlay-f1-n1",
+   "MB-255": "MB-255-v5-washi-f1",
+   "MB-260": "MB-260-v6-flatlay-f1",
+   "MB-269": "MB-269-v4-flatlay-f1",
+   "MB-270": "MB-270-v5-flatlay-f1",
+   "MB-271": "MB-271-v6-arch_grid",
+   "MB-273": "MB-273-v4-arch_grid-f1-t1",
+   "MB-279": "MB-279-v4-flatlay-f1",
+   "MB-280": "MB-280-v4-washi-f1",
+   "MB-293": "MB-293-v3-flatlay-f1",
+   "MB-299": "MB-299-v4-flatlay-f1",
+   "MB-301": "MB-301-v5-flatlay-f1"
+  },
+  "flaws_by_picture": [
+   {
+    "picture_id": "a46e6614530b",
+    "boards": [
+     "MB-227 flat",
+     "MB-234 hero"
+    ],
+    "tier": "A",
+    "reason": "gilt cherub/putti figurines on wall either side of arch"
+   },
+   {
+    "picture_id": "652ea384b692",
+    "boards": [
+     "MB-233 b3",
+     "MB-257 flat"
+    ],
+    "tier": "A",
+    "reason": "museum carved four-poster with carved figures and portrait paintings on walls"
+   },
+   {
+    "picture_id": "asset:a54901bd-e01c-5e3a-9e76-2e6cb732c161",
+    "boards": [
+     "MB-234 f1"
+    ],
+    "tier": "A",
+    "reason": "product card is a TV unit - living-room item on a Dining board"
+   },
+   {
+    "picture_id": "14289027147a",
+    "boards": [
+     "MB-236 hero"
+    ],
+    "tier": "A",
+    "reason": "historic house-museum study; framed portrait photo of a person on shelf"
+   },
+   {
+    "picture_id": "1e6d59055325",
+    "boards": [
+     "MB-250 hero"
+    ],
+    "tier": "B",
+    "reason": "dominant: pine-clad chalet with snowy mountains filling the windows"
+   },
+   {
+    "picture_id": "44c599435ff4",
+    "boards": [
+     "MB-250 b1"
+    ],
+    "tier": "B",
+    "reason": "dominant: exposed-brick chimney feature wall is the focal element"
+   },
+   {
+    "picture_id": "8ff7f0f7550d",
+    "boards": [
+     "MB-252 hero"
+    ],
+    "tier": "A",
+    "reason": "doll/plush toy with face on shelf (picture already failed on MB-151 in r2c)"
+   },
+   {
+    "picture_id": "97821bcbde11",
+    "boards": [
+     "MB-257 hero"
+    ],
+    "tier": "A",
+    "reason": "readable cushion text \"hello there handsome\" / \"good morning gorgeous\""
+   },
+   {
+    "picture_id": "c37013ca144e",
+    "boards": [
+     "MB-257 r2"
+    ],
+    "tier": "A",
+    "reason": "derelict HDR bedroom, not a lived home (as MB-214 precedent)"
+   },
+   {
+    "picture_id": "asset:4bbf8035-ad17-580e-928e-29d3acefbeb5",
+    "boards": [
+     "MB-257 f1"
+    ],
+    "tier": "A",
+    "reason": "product card is a chesterfield sofa - living-room item on a Master bedroom board"
+   },
+   {
+    "picture_id": "121323793a90",
+    "boards": [
+     "MB-264 hero"
+    ],
+    "tier": "B",
+    "reason": "dominant: painted exposed-brick back wall with radiator and cottage casements fills the frame"
+   },
+   {
+    "picture_id": "21aa7a73d186",
+    "boards": [
+     "MB-266 r2"
+    ],
+    "tier": "B",
+    "reason": "dominant: European bay window is the focal element"
+   },
+   {
+    "picture_id": "ddece5ef4458",
+    "boards": [
+     "MB-267 b3"
+    ],
+    "tier": "A",
+    "reason": "large framed painting of horses with riders (figure art)"
+   },
+   {
+    "picture_id": "90bd7fc69908",
+    "boards": [
+     "MB-294 hero"
+    ],
+    "tier": "A",
+    "reason": "portrait painting of a child above fireplace"
+   },
+   {
+    "picture_id": "d95e058f6624",
+    "boards": [
+     "MB-296 flat"
+    ],
+    "tier": "A",
+    "reason": "framed photo collage with people (person in red) on wall"
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "severity": "high",
+   "title": "12 of 41 live room boards in queue 141-200 fail the two-tier checklist",
+   "evidence": "review_tester_r2d.json; Tier A on MB-227/233/234/236/252/257/267/294/296; B-dominant only on MB-250/264/266. Repeats: a46e6614530b cherubs (MB-227/234), 652ea384b692 museum bed (MB-233/257), 8ff7f0f7550d doll already failed MB-151 in r2c and still on MB-252. Wrong-room product cards: MB-234 f1 TV unit, MB-257 f1 sofa"
+  },
+  {
+   "severity": "medium",
+   "title": "19 queued boards are stale",
+   "evidence": "18 are draft+hidden with a different credited render; MB-271 is approved/visible but credited MB-271-v6-arch_grid instead of queued v5 (v6 not reviewed here)"
+  }
+ ],
+ "action_items": [
+  {
+   "item": "requeue_stale",
+   "detail": "Rebuild queue entries for MB-215, MB-223, MB-229, MB-230, MB-238, MB-239, MB-241, MB-245, MB-255, MB-260, MB-269, MB-270, MB-271, MB-273, MB-279, MB-280, MB-293, MB-299, MB-301"
+  },
+  {
+   "item": "resolution_note",
+   "detail": "Each board checked whole from stored 2160x2700 original, scaled to 1080x1350, viewed at 760x950; doubtful areas checked as crops; slots matched with picture-thumbnail strips."
+  },
+  {
+   "item": "borderline_for_root",
+   "detail": "Failed as borderline: MB-257 r2 derelict bedroom (Tier A not-a-home, per MB-214), MB-266 r2 bay window and MB-264 hero painted brick (B-dominant). Noted only: MB-225 b3 haveli room, MB-242 b3 pool/palm view, MB-233 r1 palace suite, MB-217 f1 crockery cabinet card. Root may overrule."
+  }
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Whole-board review of queued room boards 141-200",
+   "name": "mbr6-r2d-board-review",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "41 reviewed: 29 pass / 12 fail; 19 stale; every flaw tagged A or B-dominant with slot and picture id"
+  },
+  {
+   "criterion": "Summary",
+   "name": "mbr6-r2d-summary",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Counts and flaws grouped by picture id in summary.flaws_by_picture"
+  }
+ ]
+}

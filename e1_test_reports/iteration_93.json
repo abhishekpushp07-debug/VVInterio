@@ -1,0 +1,16 @@
+{
+  "phase": "vv1",
+  "passed": 4,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"severity": "low", "type": "note", "detail": "The real Veena Vatika project was NOT created (all testing used a tscheck project, which was then deleted by its site_id). The owner still needs to click 'Create Veena Vatika'. Focus switch (JRN-1211), Estimator no-access, flat edit/flat type/remove-in-use and the 144-paste speed were tested through the backend suite only. The 'no red outside the module' rule needs a human visual check."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "All VV1 API criteria (JRN-1200..1213: create 6 towers, add/paste/duplicates, target ask, edit/type/remove-used refusal, 144 paste speed + undo, walkthrough, rename, focus, roles)", "name": "e1_tests/test_tscheck_vv1.py", "lane": "backend", "status": "passed", "evidence": "11 passed in 6.39s"},
+    {"criterion": "JRN-1200/1201/1202 cards + add + paste preview", "name": "vv1-cards-add-paste", "lane": "browser", "status": "passed", "evidence": "Cards showed targets 48/144/144/72/72/48. Adding 101 gave '1 of 48' on Floor 1. Paste preview showed '4 new', 1 already added, 1 unreadable with the toggle. After adding, the counter showed 5 of 48, with 1203 on Floor 12 and G01 on Ground. Search found 1203."},
+    {"criterion": "JRN-1203/1208/1209/1210 target ask, undo, walkthrough, rename", "name": "vv1-target-undo-walk-rename", "lane": "browser", "status": "passed", "evidence": "The tower was at 48 of 48. The ask said 'already has N of 48'. Cancel kept the count. 'Add anyway' added 2. Recent changes showed Meera, and Undo restored the count. The bad link showed 'Couldn't open this link'. The Auto walk link had view=walk&auto=1 and Gallery had view=gallery. After renaming, 'Orion TS' showed on the tower page and its card. Passed on the 2nd run; the 1st run failed because the check used a non-numeric code that the app correctly treats as unreadable."},
+    {"criterion": "JRN-1212 consultant view-only", "name": "vv1-consultant-view-only", "lane": "browser", "status": "passed", "evidence": "The View only badge showed, flats were visible, and there was no add input, paste button or rename control."}
+  ]
+}

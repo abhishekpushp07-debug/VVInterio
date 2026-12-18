@@ -1,0 +1,262 @@
+{
+ "iteration": 87,
+ "phase": "mbr6",
+ "task": "R2b independent whole-board content review, room boards 41-90 of review_queue.json, two-tier checklist (read-only)",
+ "output_file": "/app/memory/product/mbr6/review_tester_r2b.json",
+ "passed": 1,
+ "failed": 1,
+ "summary": {
+  "reviewed": 41,
+  "pass": 25,
+  "fail": 16,
+  "stale": 9,
+  "pass_boards": [
+   "MB-068",
+   "MB-074",
+   "MB-077",
+   "MB-082",
+   "MB-084",
+   "MB-091",
+   "MB-092",
+   "MB-095",
+   "MB-096",
+   "MB-098",
+   "MB-099",
+   "MB-100",
+   "MB-101",
+   "MB-103",
+   "MB-104",
+   "MB-109",
+   "MB-110",
+   "MB-112",
+   "MB-125",
+   "MB-126",
+   "MB-128",
+   "MB-133",
+   "MB-135",
+   "MB-137",
+   "MB-138"
+  ],
+  "fail_boards": [
+   "MB-069",
+   "MB-070",
+   "MB-071",
+   "MB-072",
+   "MB-076",
+   "MB-078",
+   "MB-079",
+   "MB-081",
+   "MB-097",
+   "MB-107",
+   "MB-117",
+   "MB-119",
+   "MB-129",
+   "MB-132",
+   "MB-134",
+   "MB-140"
+  ],
+  "stale_boards": {
+   "MB-085": "MB-085-v4-flatlay-f1",
+   "MB-088": "MB-088-v4-flatlay-f1",
+   "MB-105": "MB-105-v5-arch_grid-f1-t1",
+   "MB-106": "MB-106-v4-flatlay-f1",
+   "MB-121": "MB-121-v4-flatlay-f1",
+   "MB-130": "MB-130-v5-flatlay-f1",
+   "MB-141": "MB-141-v4-flatlay",
+   "MB-143": "MB-143-v3-arch_grid-f1-t1",
+   "MB-145": "MB-145-v3-flatlay-f1"
+  },
+  "flaws_by_picture": [
+   {
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "tier": "A",
+    "boards": [
+     "MB-070 f1",
+     "MB-078 f1",
+     "MB-079 f1",
+     "MB-081 f1"
+    ],
+    "reason": "Pooja cabinet / mandir unit product card (asset df02be10-a88b-5754-8145-aceafd758de6) - it"
+   },
+   {
+    "picture_id": "357fdfc1ef2b",
+    "tier": "A",
+    "boards": [
+     "MB-069 r2"
+    ],
+    "reason": "framed b&w portrait of a person and a beach photo with people on the wall"
+   },
+   {
+    "picture_id": "b2ade1821d48",
+    "tier": "A",
+    "boards": [
+     "MB-071 flat"
+    ],
+    "reason": "living room with TV unit and coffee tables - wrong room for Kids room"
+   },
+   {
+    "picture_id": "a905d1727d01",
+    "tier": "B-dominant",
+    "boards": [
+     "MB-071 r1"
+    ],
+    "reason": "attic room with sloped ceiling and roof windows is the main thing in the picture"
+   },
+   {
+    "picture_id": "7d9a15341ad6",
+    "tier": "A",
+    "boards": [
+     "MB-072 hero"
+    ],
+    "reason": "Apple logo readable on iMac chin"
+   },
+   {
+    "picture_id": "8db2643bf49b",
+    "tier": "A",
+    "boards": [
+     "MB-076 r3"
+    ],
+    "reason": "large framed print of a woman's face"
+   },
+   {
+    "picture_id": "e199ade4632f",
+    "tier": "A",
+    "boards": [
+     "MB-078 flat"
+    ],
+    "reason": "readable text print on the wall"
+   },
+   {
+    "picture_id": "350da545d407",
+    "tier": "A",
+    "boards": [
+     "MB-081 r1"
+    ],
+    "reason": "pinned photo of people and a text plaque on the desk wall"
+   },
+   {
+    "picture_id": "1ba933b263b7",
+    "tier": "A",
+    "boards": [
+     "MB-097 r1"
+    ],
+    "reason": "house porch / exterior with exposed brick and stone facade and garden as the room itself"
+   },
+   {
+    "picture_id": "asset 82750090-cb44-5c56-949e-3f490c4ee0b1",
+    "tier": "A",
+    "boards": [
+     "MB-097 f1"
+    ],
+    "reason": "TV unit / sideboard product card on a Balcony board - item belongs to Living"
+   },
+   {
+    "picture_id": "52566e0bfcc7",
+    "tier": "A",
+    "boards": [
+     "MB-107 hero"
+    ],
+    "reason": "two TVs in one room (side wall and back wall)"
+   },
+   {
+    "picture_id": "5b8e4436685e",
+    "tier": "A",
+    "boards": [
+     "MB-107 b3"
+    ],
+    "reason": "decorative bird figurines on the coffee table"
+   },
+   {
+    "picture_id": "c4e088665091",
+    "tier": "A",
+    "boards": [
+     "MB-117 hero"
+    ],
+    "reason": "large framed portrait print of a woman's face"
+   },
+   {
+    "picture_id": "b0674b332fe0",
+    "tier": "A",
+    "boards": [
+     "MB-119 hero"
+    ],
+    "reason": "framed portrait of a man and a religious-figure painting; museum-like period room"
+   },
+   {
+    "picture_id": "d89a959732de",
+    "tier": "A",
+    "boards": [
+     "MB-129 b2"
+    ],
+    "reason": "sculpture/statue on a plinth at the corridor end and a bust-like object at left - gallery "
+   },
+   {
+    "picture_id": "3c8af4d9bfd2",
+    "tier": "B-dominant",
+    "boards": [
+     "MB-132 b1"
+    ],
+    "reason": "double-height glazing onto a garden is the main thing in the picture (same picture failed "
+   },
+   {
+    "picture_id": "357fdfc1ef2b",
+    "tier": "A",
+    "boards": [
+     "MB-134 hero"
+    ],
+    "reason": "framed b&w portrait of a person and beach photo with people (same picture as MB-069 r2)"
+   },
+   {
+    "picture_id": "199c43ad154e",
+    "tier": "B-dominant",
+    "boards": [
+     "MB-140 b3"
+    ],
+    "reason": "exposed-brick loft with cast-iron column dominates the picture"
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "severity": "high",
+   "title": "16 of 41 live room boards in queue 41-90 fail the two-tier checklist",
+   "evidence": "review_tester_r2b.json; 13 Tier A, 3 B-dominant only (MB-071 has both). Pooja-cabinet product card df02be10 alone fails MB-070/078/079/081; picture 357fdfc1ef2b (portrait print) fails MB-069 and MB-134"
+  },
+  {
+   "severity": "medium",
+   "title": "9 queued boards are Held/draft (stale queue entries)",
+   "evidence": "MB-085/088/105/106/121/130/141/143/145: mb23_status draft, hidden, credited render differs from queue render_id"
+  }
+ ],
+ "action_items": [
+  {
+   "item": "requeue_stale",
+   "detail": "Rebuild queue entries for MB-085, 088, 105, 106, 121, 130, 141, 143, 145"
+  },
+  {
+   "item": "resolution_note",
+   "detail": "Each board was checked whole from the stored 2160x2700 original, downscaled to 1080x1350, then viewed at 760x950. Doubtful areas (MB-069 r2, 072 hero, 076 r3, 079 flat, 081 r1, 103 b3, 107 b3, 117/119 hero, 129 b2, 137 hero) were checked as crops. Slot-to-position mapping was confirmed against picture thumbnails (flatlay: flat = large centre, r1/r2/hero = bottom left/middle/right)."
+  },
+  {
+   "item": "borderline_for_root",
+   "detail": "MB-129 b2 (statue on plinth, partly read at crop size) and MB-107 b3 (bird figurines) were failed as Tier A figurines. MB-079 flat has a faint LG fridge logo, noted only. Root may overrule."
+  }
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Whole-board review of queued room boards 41-90",
+   "name": "mbr6-r2b-board-review",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "41 reviewed: 25 pass / 16 fail; 9 stale; every flaw tagged A or B-dominant with slot + picture id; render ids from poster_renders and board credits"
+  },
+  {
+   "criterion": "Summary",
+   "name": "mbr6-r2b-summary",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Counts and flaws grouped by picture id are in this report's summary.flaws_by_picture"
+  }
+ ]
+}

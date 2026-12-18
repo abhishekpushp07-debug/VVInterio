@@ -1,0 +1,46 @@
+{
+  "iteration": 100,
+  "phase": "pre1",
+  "commit": "9803256",
+  "passed": 13,
+  "failed": 0,
+  "retest_needed": true,
+  "summary": "All 7 PRE1 criteria were exercised: 6 backend tests in e1_tests/test_tscheck_pre1_sdet.py (all pass) and 7 browser checks (all pass on the final run). One browser check, pre1-indesign-subtabs-old-colours, is flaky: on its first cold run the first switch to Designs took 1002 ms, and on the rerun every switch was 393 ms or less. Part of JRN-1367 is not exercised: saving a valid https manifest URL. The only sync source is the real Marine source and no test https manifest exists. One low-severity bug: Colours shows a skeleton forever for a flat with no flat type.",
+  "bugs": [
+    {
+      "severity": "low",
+      "title": "InDesign → Colours shows a loading skeleton forever when the flat has no flat type",
+      "evidence": "Fixture B /present/<sid>, InDesign → Colours: the screenshot shows [data-testid=colours-loading] (an animate-pulse block) that never resolves. curl GET /api/families/c5ff36ae998c/colours?unit_id=96be1f950bec returns HTTP 400 {\"message\":\"This flat has no flat type yet\"}. useSelection only shows a toast on error, so ColoursChapter never leaves the !d skeleton. The briefing expected the inline message 'This flat has no flat type yet'. Designs shows it inline; Colours does not. This is probably not new (ColoursChapter itself is unchanged) and it does not block the meeting."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "flaky",
+      "item": "pre1-indesign-subtabs-old-colours: the first cold switch to Designs took 1002 ms (budget 400 ms). On the rerun all switches were ≤393 ms (designs 393, inspiration 313, vibe 215, rooms 214, colours 209). The first mount of InDesignChapter fetches data, and the dev server is slow."
+    },
+    {
+      "type": "coverage_gap",
+      "item": "JRN-1367: we confirmed that http is refused (400 'Use a full https manifest link') and that an unreachable https URL is refused by the manifest check (400 'Could not read the manifest'). In both cases manifest_url stays unchanged, and a Consultant gets 403. We did NOT save a valid https URL, because the only source is the real Marine source (src-b735a44979) and editing it would change real data. To test the save, provide a test https manifest for a tscheck collection."
+    },
+    {
+      "type": "note",
+      "item": "The old Colours chapter key is 'moodboards'. A session stored with chapter='moodboards' reopens on InDesign → Colours, in both the API and the UI. Fixture flats have no flat type, so the Colours content itself could not be shown (see the bug)."
+    }
+  ],
+  "checks": [
+    {"criterion": "JRN-1360/1361 chapters + Welcome", "name": "test_tscheck_pre1_sdet.py::test_welcome_walkthrough_resolution", "lane": "backend", "status": "passed", "evidence": "GET /api/present2/{sid}/welcome returns 200 for A/B/C/D. A: kind=vv, auto=/experience/marine/walk?auto=1. B: external with view=walk&auto=1. C: source=tower. D: kind=centre. Unauthenticated request returns 401/403."},
+    {"criterion": "JRN-1360/1361 chapters + Welcome", "name": "pre1-welcome-chapters-walkthrough", "lane": "browser", "status": "passed", "evidence": "Chapter bar shows 'Welcome · Your home · InDesign · Inspiration · Choose items · Summary' with no Colours chapter. A: iframe src /experience/marine/walk?auto=1 visible in ~2 ms after the click (<4 s); names 'uitest PRE1 · Aqua'. B: https://vv-interio-marine…chatgpt.site/?view=walk&auto=1 with data-kind=external. D: /experience/marine/walk?auto=1 (Centre)."},
+    {"criterion": "JRN-1362 Your home truth", "name": "test_tscheck_pre1_sdet.py::test_your_home_only_own_flat", "lane": "backend", "status": "passed", "evidence": "GET /api/present2/{sid}/home: each of A–D returns only its own code (101/102/201/301), no other flat codes, and no ₹ or 'price'. A's sizes contain ft-in (′) and m. A has a gallery walkthrough."},
+    {"criterion": "JRN-1362 Your home truth", "name": "pre1-your-home-truth", "lane": "browser", "status": "passed", "evidence": "A: code 101, meta 'Aqua · Floor 1', spaces 'Living room 14′0″ × 11′0″ · 4.27 × 3.35 m / Master bedroom 12′0″ × 10′6″ · 3.66 × 3.20 m'. Walkthrough iframe is /experience/marine (Gallery). No other codes, no ₹. C: 201 'Olive · Floor 2'. The fixture has no flat type, as expected."},
+    {"criterion": "JRN-1363/1364 InDesign + old Colours meetings", "name": "test_tscheck_pre1_sdet.py::test_indesign_subtabs_and_old_colours", "lane": "backend", "status": "passed", "evidence": "PATCH /api/present/{sid} sub=designs|inspiration|vibe|rooms|colours returns 200. sub=bogus returns 400/422. A session stored with chapter=moodboards, then POST /families/{fid}/present, returns chapter=indesign, sub=colours. The first run used the wrong legacy key 'colours' (test_error), fixed to 'moodboards'."},
+    {"criterion": "JRN-1363/1364 InDesign + old Colours meetings", "name": "pre1-indesign-subtabs-old-colours", "lane": "browser", "status": "flaky", "evidence": "The 'moodboards' session reopened with InDesign active and the Colours sub-tab selected. Tabs read exactly 'Designs Inspiration Home Vibe Room by Room Colours'. Run 1: Designs took 1002 ms (failed). Rerun: designs 393, inspiration 313, vibe 215, rooms 214, colours 209 ms (passed)."},
+    {"criterion": "JRN-1365 TV mirror", "name": "test_tscheck_pre1_sdet.py::test_tv_mirror_follows_no_prices", "lane": "backend", "status": "passed", "evidence": "GET /api/public/tv/state?token returns 200 with chapter=indesign, sub=vibe after the staff PATCH, then chapter=welcome, walk=fallback. No ₹ or 'price' in the state."},
+    {"criterion": "JRN-1365 TV mirror", "name": "pre1-tv-mirror", "lane": "browser", "status": "passed", "evidence": "/tv with a tscheck token. Welcome: tv-p2-welcome iframe walk?auto=1. walk=unavailable: TV shows 'Walkthrough unavailable' with no Continue button and no 'Not loading?' control. Your home: tv-p2-flat iframe /experience/marine (gallery). InDesign → Colours: the TV left the flat stage and state is indesign/colours. No ₹ or price text."},
+    {"criterion": "JRN-1366 media fallback", "name": "pre1-media-fallback", "lane": "browser", "status": "passed", "evidence": "Route-aborted **/api/exp/media/** (1 request blocked). Clicking 'Not loading?' changes the frame to data-kind=fallback, src https://vv-interio-marine.quick-hare-6379.chatgpt.site/. Clicking 'Not loading?' again shows 'Walkthrough unavailable'. Continue opens Your home with code 101, so the meeting continues."},
+    {"criterion": "JRN-1367 source URL edit", "name": "test_tscheck_pre1_sdet.py::test_source_url_edit_validation", "lane": "backend", "status": "passed", "evidence": "PATCH /api/sync/sources/{id} with http://example.com returns 400 'Use a full https manifest link'. https://tscheck-nohost.invalid returns 400 'Could not read the manifest'. manifest_url is unchanged afterwards. Consultant PATCH returns 403. Saving a valid https URL was not exercised (see action_items)."},
+    {"criterion": "JRN-1367 source URL edit", "name": "pre1-sync-source-url-edit", "lane": "browser", "status": "passed", "evidence": "/studio/asset-sync, sync-edit-url-marine prompt. http URL gives PATCH 400 'Use a full https manifest link'. Unreachable https URL gives PATCH 400 'Could not read the manifest…'. The toast is visible."},
+    {"criterion": "JRN-1368 regression", "name": "test_tscheck_pre1_sdet.py::test_regression_share_book", "lane": "backend", "status": "passed", "evidence": "GET /api/public/share/iUFCy…PBk returns 200 (Green Meadows C-1102, 3 BHK). GET …/book returns 200. No ₹."},
+    {"criterion": "JRN-1368 regression", "name": "pre1-regression-share-book-present", "lane": "browser", "status": "passed", "evidence": "Run on the preview ingress URL. /s/<token> share page and book load with no ₹. Signed in, Families, family-present-FS-2026-09519 (BOOK1 fixture, Green Meadows C-1102): Present opens with the 6 new chapters, Welcome renders, Summary shows 'Your beautiful home as imagined' with no ₹. Earlier failures were wrong selectors in the check (Summary renders the book; share opens in book view when revisited), not app faults."}
+  ],
+  "fixture_hygiene": "We used the builder's uitest PRE1 fixture (it ran twice, re-creating it each time) and dropped it at the end with --drop. Backend tests use their own 'tscheck-pre1-sdet' site, created and dropped by the test. TV token rows are tscheck- prefixed and were removed by the drops. BOOK1 fixture family 7211078ba654 (a tscheck fixture, not real data) had one Present session opened or reused. The real Marine sync source was never changed: both PATCH attempts were rejected and manifest_url was verified unchanged."
+}

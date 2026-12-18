@@ -1,0 +1,63 @@
+{
+  "summary": "PDF2 (catalogue PDFs to products/patterns + Improve with AI) frontend-only testing on the uitest PDF2 fixture, signed in as owner and as consultant. Almost every journey works end to end: JRN-1320 to 1324, 1326 and 1327, category From PDF, Undo in Recent changes, and the PDF1 regression on a tower page. The AI 'Run' button was NEVER pressed. Found one requirement miss, one data-consistency bug and a few UX issues.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/vv/changes/{id}/undo (for 'N products added from <pdf>')", "issue": "Undo soft-deletes the products (deleted_at set), but the matching pdf_candidates keep status='added' and the old item_id. The review keeps showing 'Added', and those pictures can never be added again from that PDF ('Already added'). Seen on job pdf-f68cb5ded23a p.33 after undoing 'TV cabinet: 2 products added'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ProductSheet (productParts.jsx)", "issue": "The product sheet does not show where a product came from. The backend stores from_pdf 'vv_test_catalogue.pdf · p.3' and prod1 returns it, but no frontend file reads from_pdf. The sheet meta shows only 'Living room · Sofa · Model' and the Brand/source field is empty. This misses REQ-1753 and the review-request check 'product sheet shows the PDF origin'. Patterns don't show it either.", "selector": "[data-testid=vv-product-sheet-meta]", "priority": "HIGH"},
+      {"component": "VvPdf Toolbar Add button", "issue": "No busy/disabled state while the add request runs (about 4.4 s for 30 pictures). Nothing on screen changes until it finishes, so users click again. A double-click sent 2 requests; the second got '130 not added: Already added', a confusing error toast. The data stayed correct (Sofa capped at 100/100).", "selector": "[data-testid=pdf2-add]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Consultant opens /vv/pdfs/<id>", "issue": "Access is correctly denied, but the page is blank except for the toast 'Only the owner or a designer can change Veena Vatika', and the toast appears twice. There is no inline no-access message and no back link.", "affected_selectors": ["[data-testid=pdf2-review]"]}
+    ],
+    "design_issues": [
+      {"screen": "PDF2 review on mobile (390px)", "issues": ["The sticky toolbar is 376px tall (about 45% of the viewport) and stays pinned at the top, covering the cards while you scroll"]},
+      {"screen": "PDF2 review toolbar", "issues": ["The page range inputs (pdf2-range-from/to) are glass with no visible border or placeholder, so they are nearly invisible"]},
+      {"screen": "Model page Products space chips", "issues": ["Hovering the selected space chip (vv-quiet + vv-tab-on) gives white text on a light pink background (rgb 251,237,235), so the label becomes unreadable"]},
+      {"screen": "Crop dialog in VV review", "issues": ["It reuses the PDF1 CropDialog with its blue 'Save crop' button, which doesn't match the red VV theme (cosmetic)"]}
+    ]
+  },
+  "passed_flows": [
+    "JRN-1320: on the Dining space chip, 'Sort a PDF into categories' (vv-prod-pdf-sort-file) → navigates to /vv/pdfs/<id> → review 'into Dining · Sort into categories'; the Catalogue PDFs list shows rows and its Review link opens the review",
+    "Upload progress pdf2-progress shows 'Waiting for the reader…' for a fresh PDF. A PDF read before returns done straight away.",
+    "JRN-1321: 100 page sections; p.2 shows 'Index page'; p.3 cards Sofa / 'Dina recliner 3a' / 6′10¾″ × 2′11½″ × 2′9½″; Filtered out shows 'Repeats on 100 of 100 pages — a logo or header'; thumbnails load (320px)",
+    "JRN-1322: pdf2-by-Sofa=30 and TV cabinet=30 selected; Select all 190; range 3–5 = 6; single pick/unpick; Clear",
+    "JRN-1322: edit dialog pre-filled (210/90/85, Sofa); saving name plus W=200 shows 6′6¾″ and persists after reload",
+    "JRN-1322: crop drag + save → toast 'Cropped — the original is kept' and the thumbnail refreshes (?v=1)",
+    "JRN-1322: bulk set category 'Accent chair' → '2 updated', chips and by-category counts update; reverted to Sofa",
+    "JRN-1322: Add 30 → toast '30 added as products', 'Added' badges appear, the Select all count drops, the model shows Sofa 30/100",
+    "JRN-1322: going over 100 → toast '60 not added: Sofa already has 100 products' (Sofa 100/100, so its From PDF button is hidden)",
+    "JRN-1322: second upload via vv-prod-pdf-TV cabinet → all cards go to TV cabinet; re-adding the same pictures → '4 not added: Already in TV cabinet'; new ones go to TV cabinet",
+    "JRN-1323: Kitchen From PDF (scanned) → 'Add N as patterns', no category UI, 'No text — AI can read it' badges; 3 added → '3 added as patterns'; filled to 10 → '4 not added: Kitchen already has 10 patterns' and Kitchen's From PDF button hidden",
+    "JRN-1324: Improve with AI dialog → 'About $0.22', '8 calls · 190 pictures · spent so far $0.00 · stops at $0.50 for this PDF'; Cancel closes it and nothing changes (Run NOT pressed)",
+    "JRN-1326: no '₹' or '45,000' anywhere in the review (p.13 included) or in the product sheet",
+    "JRN-1327: as consultant, the model page has no From PDF / Sort a PDF buttons, no Catalogue PDFs section and no Undo buttons; the review URL is denied",
+    "Recent changes: 'N products added from <pdf>' rows have Undo; Undo → 'Undone — 2 products removed', TV cabinet 32→30, the row is struck through",
+    "Regression PDF1: on tower /add/towers/<tid> the Specific pictures PDF upload → 'Ready to review · 6 pictures' → Review opens the pdf-review dialog"
+  ],
+  "test_report_links": [],
+  "action_items": [
+    "Show the product's from_pdf ('PDF name · p.N') in the ProductSheet (e.g. in vv-product-sheet-meta) and in the pattern details (REQ-1753)",
+    "On Undo of a PDF2 add (and on archive/delete of those items), reset the matching pdf_candidates (status back to candidate, item_id cleared) so the review stops showing 'Added' and the pictures can be added again",
+    "Disable pdf2-add and show a busy label while the request runs",
+    "Show an inline no-access message on /vv/pdfs/<id> for view-only roles and avoid the duplicate toast",
+    "Make the toolbar on mobile shorter or not sticky; give the range inputs a visible border or placeholder; fix the hover contrast on the selected space chip"
+  ],
+  "critical_code_review_comments": [
+    "pdfParts.jsx / productParts.jsx: from_pdf is returned by prod1 but never rendered",
+    "VvPdf.jsx Toolbar.add has no in-flight guard",
+    "VvPdf.jsx: if load fails (403), d stays null and the page returns null, so it is blank. Render an error state instead",
+    "The review-page poll (setTimeout 1.5s) runs only while not done or while AI is running — fine"
+  ],
+  "updated_files": ["/app/test_reports/iteration_98.json"],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "~88% (15/17 checks fully pass; product-sheet PDF origin missing; Undo/candidate state stale)"},
+  "seed_data_creation": "Used uitest_pdf2_fixture.py (it was accidentally run twice at the start; the second run replaced the first). Created 4 more PDF2 jobs and 1 PDF1 tower job on the fixture site. Dropped everything with --drop at the end. No real Veena Vatika data and no tscheck projects were touched. AI Run was never pressed (spent $0.00).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fixture: cd /app/backend && python e1_tests/uitest_pdf2_fixture.py (≈1 min), then --drop. A PDF uploaded again returns done instantly, so it is reused. The add request takes ~4 s per 30 pictures, so wait for the /add response before checking toasts. The tower page for PDF1 is /add/towers/<tower id from models.tower_id>. NEVER click pdf2-ai-run.",
+  "rca of the issue": "Missing origin: pdf2.add stores from_pdf on vv_items and prod1 serialises it, but ProductSheet builds its meta only from space/cat/label. Stale 'Added': undo in the changes module sets deleted_at on vv_items without updating pdf_candidates.status/item_id, so add() refuses them as 'Already added'."
+}

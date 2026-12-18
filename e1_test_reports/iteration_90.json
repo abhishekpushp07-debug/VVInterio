@@ -1,0 +1,207 @@
+{
+ "iteration": 90,
+ "phase": "mbr6",
+ "task": "R2e independent whole-board content review, room boards 201-270 of review_queue.json, two-tier checklist (read-only)",
+ "output_file": "/app/memory/product/mbr6/review_tester_r2e.json",
+ "passed": 1,
+ "failed": 1,
+ "summary": {
+  "reviewed": 54,
+  "pass": 45,
+  "fail": 9,
+  "stale": 16,
+  "pass_boards": [
+   "MB-304",
+   "MB-305",
+   "MB-306",
+   "MB-307",
+   "MB-311",
+   "MB-312",
+   "MB-313",
+   "MB-317",
+   "MB-318",
+   "MB-319",
+   "MB-320",
+   "MB-328",
+   "MB-333",
+   "MB-335",
+   "MB-336",
+   "MB-338",
+   "MB-339",
+   "MB-340",
+   "MB-341",
+   "MB-343",
+   "MB-344",
+   "MB-345",
+   "MB-346",
+   "MB-348",
+   "MB-351",
+   "MB-355",
+   "MB-358",
+   "MB-359",
+   "MB-360",
+   "MB-362",
+   "MB-363",
+   "MB-364",
+   "MB-365",
+   "MB-366",
+   "MB-367",
+   "MB-368",
+   "MB-369",
+   "MB-370",
+   "MB-374",
+   "MB-376",
+   "MB-384",
+   "MB-387",
+   "MB-388",
+   "MB-389",
+   "MB-390"
+  ],
+  "fail_boards": [
+   "MB-315",
+   "MB-326",
+   "MB-327",
+   "MB-349",
+   "MB-350",
+   "MB-361",
+   "MB-373",
+   "MB-375",
+   "MB-382"
+  ],
+  "stale_boards": {
+   "MB-316": "MB-316-v5-washi-f1",
+   "MB-322": "MB-322-v4-flatlay-f1",
+   "MB-324": "MB-324-v5-flatlay-f1",
+   "MB-325": "MB-325-v3-flatlay",
+   "MB-329": "MB-329-v3-washi-f1",
+   "MB-337": "MB-337-v3-scrapbook-f1",
+   "MB-342": "MB-342-v2-arch_grid",
+   "MB-347": "MB-347-v2-arch_grid-f1",
+   "MB-352": "MB-352-v2-arch_grid-f1-t1",
+   "MB-353": "MB-353-v3-scrapbook-f1",
+   "MB-357": "MB-357-v2-arch_grid-t1",
+   "MB-372": "MB-372-v2-scrapbook-f1",
+   "MB-377": "MB-377-v2-arch_grid-f1-t1",
+   "MB-378": "MB-378-v3-scrapbook-f1",
+   "MB-379": "MB-379-v2-flatlay-f1",
+   "MB-380": "MB-380-v2-flatlay-f1"
+  },
+  "flaws_by_picture": [
+   {
+    "picture_id": "asset:8cf19666-4daa-5f3c-84b1-cea7da48aaa3",
+    "boards": [
+     "MB-315 f1"
+    ],
+    "tier": "A",
+    "reason": "product card is a TV unit - living-room item on a Foyer board"
+   },
+   {
+    "picture_id": "90bd7fc69908",
+    "boards": [
+     "MB-326 b3"
+    ],
+    "tier": "A",
+    "reason": "painted portrait of a child above fireplace (Western colonial parlour)"
+   },
+   {
+    "picture_id": "652ea384b692",
+    "boards": [
+     "MB-327 flat"
+    ],
+    "tier": "A",
+    "reason": "museum carved four-poster with carved figures and portrait (same picture failed MB-233/MB-257 in r2d)"
+   },
+   {
+    "picture_id": "f57db9dccef0",
+    "boards": [
+     "MB-349 b2"
+    ],
+    "tier": "A",
+    "reason": "TV screen shows a person and readable text \"BESSIE\""
+   },
+   {
+    "picture_id": "e199ade4632f",
+    "boards": [
+     "MB-350 hero"
+    ],
+    "tier": "A",
+    "reason": "framed poster with readable text \"BON appetit\""
+   },
+   {
+    "picture_id": "91f2d7e93baa",
+    "boards": [
+     "MB-361 flat"
+    ],
+    "tier": "B",
+    "reason": "dominant: industrial exposed-brick loft fills the main picture; also window lettering \"E125\""
+   },
+   {
+    "picture_id": "8db2643bf49b",
+    "boards": [
+     "MB-373 hero"
+    ],
+    "tier": "A",
+    "reason": "large framed black-and-white photo portrait of a woman"
+   },
+   {
+    "picture_id": "d95e058f6624",
+    "boards": [
+     "MB-375 b1"
+    ],
+    "tier": "A",
+    "reason": "framed photo collages of people on wall"
+   },
+   {
+    "picture_id": "ccb0622d7268",
+    "boards": [
+     "MB-382 hero"
+    ],
+    "tier": "A",
+    "reason": "kachina/doll figurines and painted person on shelves; pine-forest lodge"
+   }
+  ]
+ },
+ "bugs": [
+  {
+   "severity": "high",
+   "title": "9 of 54 live room boards in queue 201-270 fail the two-tier checklist",
+   "evidence": "review_tester_r2e.json; Tier A on MB-315/326/327/349/350/373/375/382, B-dominant on MB-361. Repeat offender 652ea384b692 museum bed (already failed MB-233/257 in r2d) still on MB-327 flat. Wrong-room product card: MB-315 f1 TV unit asset:8cf19666 on Foyer board"
+  },
+  {
+   "severity": "medium",
+   "title": "16 queued boards are stale",
+   "evidence": "all draft+hidden with a different credited render: MB-316, MB-322, MB-324, MB-325, MB-329, MB-337, MB-342, MB-347, MB-352, MB-353, MB-357, MB-372, MB-377, MB-378, MB-379, MB-380"
+  }
+ ],
+ "action_items": [
+  {
+   "item": "requeue_stale",
+   "detail": "Rebuild queue entries for MB-316, MB-322, MB-324, MB-325, MB-329, MB-337, MB-342, MB-347, MB-352, MB-353, MB-357, MB-372, MB-377, MB-378, MB-379, MB-380"
+  },
+  {
+   "item": "resolution_note",
+   "detail": "Each board loaded from stored original (render asset), scaled to 760x950, viewed whole; doubtful areas checked as crops from the full-res original; slots matched with picture-thumbnail strips (washi: flat=big left, hero=bottom-right wide)."
+  },
+  {
+   "item": "borderline_for_root",
+   "detail": "Failed as borderline: MB-361 flat brick loft (B-dominant, as MB-250 precedent). Noted only: MB-328 b1 Empire State mural column, MB-311 f1 TV-unit card on bedroom, MB-361 f1 dining-table card on kitchen, MB-368 f1 pooja unit on living, MB-343/389 animal-hide rugs. Root may overrule."
+  }
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Whole-board review of queued room boards 201-270",
+   "name": "mbr6-r2e-board-review",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "54 reviewed: 45 pass / 9 fail; 16 stale; every flaw tagged A or B-dominant with slot and picture id"
+  },
+  {
+   "criterion": "Summary",
+   "name": "mbr6-r2e-summary",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Counts and flaws grouped by picture id in summary.flaws_by_picture"
+  }
+ ]
+}

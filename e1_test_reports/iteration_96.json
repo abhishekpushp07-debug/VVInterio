@@ -1,0 +1,17 @@
+{"iteration":96,"mode":"retest","passed":3,"failed":0,"retest_needed":true,
+"checks":[
+{"criterion":"exp6 + PAT1 backend suites","name":"test_tscheck_exp6.py, test_tscheck_pat1.py, test_tscheck_pat1_sdet.py","lane":"backend","status":"passed","evidence":"14 passed in 12.87s (media Range 206 / ETag / 304, import report covered by exp6 file)"},
+{"criterion":"PAT1 JRN-1251 undo refresh (previous fail)","name":"pat1-undo-bulk-upload","lane":"browser","status":"passed","evidence":"Script's stale tower id swapped for the fixture's Aqua tower 35334e5c1fd9. Uploaded 3 Balconies -> +3 cards; Undo -> toast '3 patterns removed' and card count back to the starting number without reload. Only the tower page was checked, not the project page."},
+{"criterion":"JRN-1275 viewer loads from VV","name":"exp-marine-signed-out-390","lane":"browser","status":"passed","evidence":"Old script fails its 'BAD' list assertion, which was written before media moved to VV. Every media request went to /api/exp/media/marine/* and none to chatgpt.site (MEDIA 0, OFF []). curl: gallery0/n5/poster0.jpg 206, residence.glb 206 model/gltf-binary. Marine-1080p.mp4 returns 404, which matches the listed deviation (MP4 missing). 6 s timing not measured."},
+{"criterion":"JRN-1272 shortest layouts","name":"exp4-short-screens-plan-walk","lane":"browser","status":"blocked","evidence":"Old exp4 check waits for text 'Your walk starts in:', which is not found in the current build (it may be stale). The 480-740 x 220/230 viewports with 34px inset have not been checked yet."},
+{"criterion":"JRN-1270/1271 rotation + Help","name":"none","lane":"browser","status":"blocked","evidence":"Not exercised this iteration. Holding the joystick through a rotation is best checked by a human or on a real Android device."},
+{"criterion":"JRN-1276/1277 production + reply","name":"none","lane":"backend","status":"blocked","evidence":"/app/memory/product/exp/reply_006.md exists; its content and the production config were not reviewed."}
+],
+"bugs":[],
+"action_items":[
+{"severity":"medium","item":"Update exp-marine-signed-out-390: replace the BAD list assertion with 'no chatgpt.site requests'; it is obsolete now that VV media is the expected source."},
+{"severity":"medium","item":"Update exp4-short-screens-plan-walk for the current walk copy, then verify 480/568/640/740 x 220/230 with 34px inset."},
+{"severity":"medium","item":"JRN-1270/1271 rotation and Help focus: human / real-Android verification needed."},
+{"severity":"low","item":"Review reply_006.md content and production config (mediaBase empty / mode off)."},
+{"severity":"low","item":"Marine-1080p.mp4 returns 404 from /api/exp/media (known deviation, awaiting ChatGPT)."}
+]}

@@ -1,0 +1,30 @@
+{
+  "summary": "PROD1 frontend-only E2E (Playwright, desktop 1920 + mobile 390) on the 'uitest PROD1' fixture project. All journeys JRN-1300..1312 passed: add categories (suggestion chips default ON + 'Add another'), rename, reorder up/down persisted after reload, counts 'N / 100'; Sofa 16/100 with 5 'From tower' labels; duplicate upload toast 'a.jpg: Already in Centre table' (the same picture in a different category is accepted, per REQ-1724); product sheet saves W/D/H/material/finish/notes/brand and shows '210 × 90 × 85 cm · 6′10¾″ × 2′11½″ × 2′9½″', which is still there after reload; bulk edit of 5 → Leather, then Undo on the tower Recent changes ('Bulk edit of 5 products: material') puts the materials back to ''; TV cabinet 'First product' → 4th card 'In walkthrough' (only one) → 6th only → unmark goes back to 'First product'; Wardrobe Allow several still on after reload; Confirm refused with toast 'Living room · TV cabinet: 7 of min 10', and the checklist lists TV cabinet 7, Trophy cabinet 0, Master bedroom · Wardrobe 0; removing False ceiling (dialog title 'Remove False ceiling and its 12 products?') then Undo on the tower ('Removed False ceiling and its 12 products') brings back 12/100; tower Shared products shows Living room · Sofa 5/100, a new shared TV cabinet + 1 upload appear on the model as 'From tower' (TV cabinet 8/100); flat chip 103 hide gives data-on=false and stays after reload, then re-show works; Study's 5 categories × 100: first thumbnail loaded in 0.95 s, the grid grows 48→96→100 on scroll through the vv-product-more sentinel; consultant sees no add/upload/remove/select/several/reorder/rename/Confirm controls, a read-only sheet (vv-product-ro), an 'Allow several' badge and no add controls on the tower. Regression: Patterns (24 cards, sheet opens) and the Shared patterns section are there. No console errors other than the expected 401 before sign-in and the 409 from the refused Confirm.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ModelProducts space chip (products.jsx line 26)", "issue": "On the ACTIVE space chip the short-categories counter '·N' uses class vv-text (red) on the vv-tab-on red background, so it can't be seen (e.g. Living room shows only '6', and the '·4' is hidden). Use a white/opacity colour when the chip is active.", "selector": "[data-testid='vv-prod-space-Living room']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Model page Products – mobile 390px", "issues": ["The 'First product' badge wraps onto 2 lines on the 3-column grid cards", "The 'From tower' label is cut to 'From …' (max-w-[60%]) on small cards", "Thumbnails were still blank when the screenshot was taken after scroll_into_view (lazy-load timing; probably fine, but worth a look)"]},
+      {"screen": "Product sheet", "issues": ["Material / Finish / Brand inputs have only a placeholder and no visible label once filled (W/D/H do have labels)", "Read-only sheet (consultant) shows an empty area when the product has no details. Add a 'No details yet' line"]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Make the '·N' short counter visible on the active space chip (vv-prod-space-*)",
+    "Optional mobile polish: keep the 'First product'/'In walkthrough' badge on one line and stop 'From tower' being cut off on 390px",
+    "Optional: show labels for material/finish/brand in the product sheet, and an empty-state line in the read-only sheet"
+  ],
+  "critical_code_review_comments": [
+    "CategoryBlock BulkBar only counts picked ids that belong to the owner (own) — correct, but shared cards still show a selectable checkbox in select mode, and picking one does nothing visibly (it doesn't count toward 'Apply to N'). Hide the check overlay on shared cards.",
+    "ProductSheet run() for the 'In walkthrough' switch doesn't show a success toast. That's fine, but on error the switch state depends on the refetch."
+  ],
+  "updated_files": ["/app/test_reports/iteration_97.json"],
+  "success_rate": {"backend": "not tested (frontend only as requested)", "frontend": "100% of requested journeys (13/13); 1 low-priority UI contrast bug"},
+  "seed_data_creation": "Used backend/e1_tests/uitest_prod1_fixture.py; created TEST_ categories/products inside the fixture project only; dropped it at the end with --drop. Real 'Veena Vatika' project not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fixture: `python e1_tests/uitest_prod1_fixture.py` (prints model_page/tower_page), then `--drop`. Living room block order changes if you use reorder (Sofa moved below TV cabinet in this run), so pick by testid, not by position. Undo rows on the tower page: find the li/div containing the text plus [data-testid^=vv-undo-]. Test images: /tmp/pimg/a.jpg, b.jpg."
+}

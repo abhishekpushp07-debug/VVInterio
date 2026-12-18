@@ -1,0 +1,35 @@
+{
+ "passed": 2,
+ "failed": 0,
+ "retest_needed": true,
+ "action_items": [
+  "Replace flagged pictures and re-render: 4b2dc1ec2b82, 4cb9c2fbe04d, 1d034a901bab, cfa2136e7a84, 576ac35b32c3, 326e5feae3cd, 2411bb5eca9b, 22398367c25b"
+ ],
+ "bugs": [
+  {
+   "severity": "medium",
+   "type": "content",
+   "evidence": "VB-MB-140: Master bedroom 4b2dc1ec2b82 window view of red tiled-roof low-rise bungalows, Kids room 4cb9c2fbe04d window view of red tiled-roof low-rise houses (plus small plush toy on shelf), Dining 1d034a901bab window view of red tiled-roof low-rise houses; VB-MB-150: Kitchen cfa2136e7a84 wood-burning stove with black chimney flue; rural European view, Master bedroom 4b2dc1ec2b82 window view of red tiled-roof low-rise bungalows; VB-MB-152: Master bedroom 4b2dc1ec2b82 window view of red tiled-roof low-rise bungalows; VB-MB-154: Bath 576ac35b32c3 photographer figure reflected in shower glass, Master bedroom 4b2dc1ec2b82 window view of red tiled-roof low-rise bungalows; VB-MB-187: Dining 22398367c25b window view of red tiled-roof low-rise houses (known); VB-MB-192: Kitchen cfa2136e7a84 wood-burning stove with black chimney flue; rural European view; VB-MB-221: Study 326e5feae3cd palm trees outside study window, Kids room 4cb9c2fbe04d window view of red tiled-roof low-rise houses (plus small plush toy on shelf); VB-MB-223: Bath 576ac35b32c3 photographer figure reflected in shower glass; VB-MB-224: Balcony 2411bb5eca9b palm trees in balcony view (plus potted palms)"
+  }
+ ],
+ "notes": [
+  "496e53d75d0a (VB-MB-178/205 kids) is a bunk bed, not a loft bed - passed; confirm if bunks count as loft beds",
+  "Known flaw 22398367c25b seen again on VB-MB-187"
+ ],
+ "checks": [
+  {
+   "criterion": "Whole-poster review of queued boards 25-48",
+   "name": "vibe2-queue-poster-review-3b",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "All 24 boards reviewed, 0 stale (render ids match). Posters fetched from storage at 1400px; all 108 distinct pictures viewed at native size (up to 1224px), with zoomed crops on doubtful areas; title and credit bands of every poster checked: titles whole, credits present on all. 15 pass / 9 fail. Results in /app/memory/product/vibe2/review_tester_iter3b.json"
+  },
+  {
+   "criterion": "Summary",
+   "name": "vibe2-queue-review-summary-3b",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "15 pass / 9 fail / 0 stale; every flaw listed in bugs[0]"
+  }
+ ]
+}

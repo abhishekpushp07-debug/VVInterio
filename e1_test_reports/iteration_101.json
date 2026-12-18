@@ -1,0 +1,97 @@
+{
+ "phase": "supa1",
+ "commit": "c9815a9",
+ "passed": 10,
+ "failed": 0,
+ "retest_needed": false,
+ "bugs": [],
+ "action_items": [
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "These older checks failed only because they are stale: pat1-upload-limits, pre1-welcome-chapters-walkthrough, pre1-indesign-subtabs-old-colours and prod1-upload-duplicate-skipped hardcode model/session ids from older fixture runs, and the current fixtures have new ids. exp-marine-signed-out-1440-ingress dates from before EXP6 and treats any /api/exp/media request as bad. That check also PATCHes site settings, so do not re-run it. The supa1-* checks replace them for this phase."
+  },
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "The owner rules were followed. Neither switch was turned on, Mirror was never run (the POST only confirmed the 409), and nothing was copied. Only the builder's self-cleaning test_tscheck_supa1 and the verify endpoint's own tscheck round trip wrote to Supabase. Afterwards there were 0 tscheck store_files and 0 store=supabase records. The two Living room pattern uploads to the uitest PAT1 model are leftover test data inside the uitest fixture."
+  },
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "The products page was not walked on its own in this iteration. The PROD1 fixture seeds fine, but its old check prod1-upload-duplicate-skipped hardcodes stale ids. The patterns page was verified."
+  }
+ ],
+ "checks": [
+  {
+   "criterion": "Connection check",
+   "name": "test_tscheck_supa1_sdet.py::test_health_and_verify_connected",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "GET /storage/supabase/health and POST /verify returned 200, connected=true, project_ref pjmqdgsylfsnjfrmohhc, bucket vv-assets public=false, file_limit_bytes 52428800, round_trip write_read_ok/signed_url_ok true, latency 242ms; 0 tscheck/ store_files left afterwards"
+  },
+  {
+   "criterion": "Connection check (builder suite)",
+   "name": "test_tscheck_supa1.py",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "6/6 passed as-is; it cleans up after itself"
+  },
+  {
+   "criterion": "Access control",
+   "name": "test_tscheck_supa1_sdet.py::test_access_control",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "health, verify, PUT switches, GET/POST mirror/marine: consultant got 403 and signed-out got 401 on every route"
+  },
+  {
+   "criterion": "Switches off",
+   "name": "test_tscheck_supa1_sdet.py::test_switches_off_mirror_409_no_supabase_records",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "switches {new_uploads:false, mirror:false}; POST mirror/marine returned 409; store_files with store=supabase (excluding tscheck) = 0"
+  },
+  {
+   "criterion": "Uploads unchanged while off",
+   "name": "supa1-upload-stays-emergent",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "POST /api/vv/models/a837ddfbd8b8/spaces/664cfe1190/patterns returned added:1 with no sb:// or supabase in the response; count went up by 1 and the image rendered (naturalWidth>0). First run failed on a lazy-load assertion (test fix: scroll + poll). Database showed 0 store=supabase records out of 356 store_files."
+  },
+  {
+   "criterion": "Marine media unchanged",
+   "name": "test_tscheck_supa1_sdet.py::test_marine_media_serving",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "all 61 manifest files returned 200/206; residence.glb with Range 0-99 returned 206, 100 bytes, content-type model/gltf-binary; If-None-Match ETag returned 304"
+  },
+  {
+   "criterion": "Marine media unchanged (walkthrough)",
+   "name": "supa1-marine-walkthrough-media",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "run via the preview ingress URL, signed out: /experience/marine/rooms/living and /gallery rendered with no >=400 on /api/exp/media/marine/*; the 401s in the console are only auth/me while signed out"
+  },
+  {
+   "criterion": "Storage panel",
+   "name": "supa1-storage-panel",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Studio \u2192 Asset sync: storage-status Connected; facts show vv-assets (private), 50 MB limit, latency in ms; new-uploads switch unchecked; usage card shown; too-large list shows Marine-1080p.mp4; storage-mirror-marine-off shown; at 390px wide there is no horizontal overflow"
+  },
+  {
+   "criterion": "Secret safety",
+   "name": "test_tscheck_supa1_sdet.py::test_secret_not_in_frontend",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "the key's last 30 characters (value not printed) are absent from the index HTML, bundle.js, frontend src/public, and the health/verify responses; the builder suite also checked the backend logs"
+  },
+  {
+   "criterion": "Regression",
+   "name": "supa1-regression-present-welcome-indesign",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "PRE1 /present/bb213b2b8844: Welcome walk frame and 'uitest PRE1' names visible; the InDesign sub-tabs designs/inspiration/vibe/rooms/colours each became active; PAT1 model page loaded with the pattern count"
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "iteration": 88,
+ "phase": "mbr6",
+ "task": "R2c independent whole-board content review, room boards 91-140 of review_queue.json, two-tier checklist (read-only)",
+ "output_file": "/app/memory/product/mbr6/review_tester_r2c.json",
+ "passed": 1,
+ "failed": 1,
+ "summary": {
+  "reviewed": 39,
+  "fail": 15,
+  "stale": 11,
+  "pass_boards": [
+   "MB-147",
+   "MB-149",
+   "MB-150",
+   "MB-154",
+   "MB-155",
+   "MB-156",
+   "MB-160",
+   "MB-172",
+   "MB-175",
+   "MB-181",
+   "MB-182",
+   "MB-183",
+   "MB-185",
+   "MB-189",
+   "MB-191",
+   "MB-192",
+   "MB-195",
+   "MB-198",
+   "MB-199",
+   "MB-200",
+   "MB-207",
+   "MB-209",
+   "MB-210",
+   "MB-212"
+  ],
+  "fail_boards": [
+   "MB-148",
+   "MB-151",
+   "MB-157",
+   "MB-174",
+   "MB-176",
+   "MB-177",
+   "MB-178",
+   "MB-187",
+   "MB-201",
+   "MB-202",
+   "MB-203",
+   "MB-204",
+   "MB-208",
+   "MB-211",
+   "MB-214"
+  ],
+  "stale_boards": {
+   "MB-161": "MB-161-v4-flatlay-f1",
+   "MB-162": "MB-162-v4-washi-f1",
+   "MB-164": "MB-164-v4-washi-f1",
+   "MB-167": "MB-167-v4-arch_grid-f1-t1",
+   "MB-186": "MB-186-v4-flatlay-f1",
+   "MB-188": "MB-188-v4-flatlay-f1",
+   "MB-194": "MB-194-v3-washi-f1",
+   "MB-196": "MB-196-v5-arch_grid-f1-t1",
+   "MB-197": "MB-197-v3-flatlay",
+   "MB-205": "MB-205-v7-scrapbook-f1",
+   "MB-206": "MB-206-v4-flatlay-f1"
+  },
+  "flaws_by_picture": [
+   {
+    "picture_id": "98b5eb871947",
+    "tier": "A",
+    "boards": [
+     "MB-148 b2"
+    ],
+    "reason": "arch_grid b2: living room with sofa, radiator and casement bay - wrong room for Master bedroom"
+   },
+   {
+    "picture_id": "93a9ff4c0462",
+    "tier": "A",
+    "boards": [
+     "MB-151 r1",
+     "MB-202 r1"
+    ],
+    "reason": "nursery with teddy bear plush (face) on shelf"
+   },
+   {
+    "picture_id": "8ff7f0f7550d",
+    "tier": "A",
+    "boards": [
+     "MB-151 hero"
+    ],
+    "reason": "teddy bear plush with face on the bed"
+   },
+   {
+    "picture_id": "46cecac4fff3",
+    "tier": "A",
+    "boards": [
+     "MB-157 flat",
+     "MB-174 flat"
+    ],
+    "reason": "readable \"AB\" letters pinned on corkboard"
+   },
+   {
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "tier": "A",
+    "boards": [
+     "MB-176 f1",
+     "MB-178 f1"
+    ],
+    "reason": "Pooja mandir unit product card (deity inside) - item belongs to the Pooja room"
+   },
+   {
+    "picture_id": "100c473e2f9b",
+    "tier": "A",
+    "boards": [
+     "MB-177 r1",
+     "MB-204 r1"
+    ],
+    "reason": "readable \"Blue Star Line\" text poster on wall"
+   },
+   {
+    "picture_id": "19488391e5c6",
+    "tier": "B-dominant",
+    "boards": [
+     "MB-187 flat"
+    ],
+    "reason": "attic bathroom with sloped ceiling dominating the frame, radiator"
+   },
+   {
+    "picture_id": "asset 3e07fcd6-60a2-5dcc-9be3-03c0713a35b1",
+    "tier": "A",
+    "boards": [
+     "MB-201 f1"
+    ],
+    "reason": "upholstered L-shaped headboard with bedside tables product card - item belongs to the Bedroom"
+   },
+   {
+    "picture_id": "8f848d0b6c1d",
+    "tier": "B-dominant",
+    "boards": [
+     "MB-202 r2"
+    ],
+    "reason": "attic with sloped ceiling and skylights is the main thing in the picture"
+   },
+   {
+    "picture_id": "13361f110008",
+    "tier": "A",
+    "boards": [
+     "MB-202 hero"
+    ],
+    "reason": "teddy bear plush with face on bunk bed"
+   },
+   {
+    "picture_id": "350da545d407",
+    "tier": "A",
+    "boards": [
+     "MB-203 b1"
+    ],
+    "reason": "poster of cartoon monkey faces, Apple iMac and Coca-Cola style red fridge (faces/logos)"
+   },
+   {
+    "picture_id": "677c956100ba",
+    "tier": "A",
+    "boards": [
+     "MB-208 r3"
+    ],
+    "reason": "resort/hotel suite with infinity deck and sea sunset - hotel"
+   },
+   {
+    "picture_id": "9594da9d1d17",
+    "tier": "A",
+    "boards": [
+     "MB-211 flat"
+    ],
+    "reason": "doll with face on the bookshelf"
+   },
+   {
+    "picture_id": "b1e3d0dc8d99",
+    "tier": "A",
+    "boards": [
+     "MB-214 hero"
+    ],
+    "reason": "derelict abandoned HDR bathroom with peeling walls - not a liveable home / warped CGI-like (borderline, root may overrule)"
+   }
+  ],
+  "pass": 24
+ },
+ "bugs": [
+  {
+   "severity": "high",
+   "title": "15 of 39 live room boards in queue 91-140 fail the two-tier checklist",
+   "evidence": "review_tester_r2c.json; 13 boards Tier A, MB-187 B-dominant only, MB-202 both. Repeat pictures: 46cecac4fff3 (MB-157/174), 100c473e2f9b (MB-177/204), 93a9ff4c0462 (MB-151/202), Pooja card df02be10 (MB-176/178); 350da545d407 already failed MB-081 in r2b and is still used on MB-203"
+  },
+  {
+   "severity": "medium",
+   "title": "11 queued boards are Held/draft (stale queue entries)",
+   "evidence": "MB-161/162/164/167/186/188/194/196/197/205/206: mb23_status draft, hidden, credited render differs from queue render_id"
+  }
+ ],
+ "action_items": [
+  {
+   "item": "requeue_stale",
+   "detail": "Rebuild queue entries for MB-161, MB-162, MB-164, MB-167, MB-186, MB-188, MB-194, MB-196, MB-197, MB-205, MB-206"
+  },
+  {
+   "item": "resolution_note",
+   "detail": "Each board was checked whole from the stored 2160x2700 original, scaled to 1080x1350 and viewed at 760x950. Doubtful areas were checked as crops. Slots were matched to positions with picture-thumbnail strips."
+  },
+  {
+   "item": "borderline_for_root",
+   "detail": "MB-214 hero (derelict HDR bathroom) failed as Tier A not-a-home; MB-148 b2 failed as wrong room (living room on a bedroom board). Noted only, not failed: MB-208 b1 palace jharokha, MB-214 b1 \"K\" on tap, MB-151 f1 woven console card on a Kids board. Root may overrule."
+  }
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Whole-board review of queued room boards 91-140",
+   "name": "mbr6-r2c-board-review",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "39 reviewed: 24 pass / 15 fail; 11 stale; every flaw tagged A or B-dominant with slot and picture id"
+  },
+  {
+   "criterion": "Summary",
+   "name": "mbr6-r2c-summary",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Counts and flaws grouped by picture id are in summary.flaws_by_picture"
+  }
+ ]
+}

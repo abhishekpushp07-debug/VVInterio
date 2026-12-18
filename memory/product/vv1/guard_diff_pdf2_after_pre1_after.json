@@ -1,0 +1,279 @@
+{
+ "sites": {
+  "added": 6,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "1753deead596",
+    "1d65896a1e9a",
+    "4dd54a9ab5a9",
+    "5f8c0b7f00d1",
+    "702395efd33e",
+    "d0f61071dcfd"
+   ]
+  }
+ },
+ "towers": {
+  "added": 13,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "01758d1e5977",
+    "532c252b89a4",
+    "5bd501fb561d",
+    "6271ba1388a8",
+    "8509554ae6e6",
+    "85cf9b0eb6eb",
+    "8693a61cd8cb",
+    "9f73808d7090",
+    "c1d6adf8c995",
+    "f3851e5fe076"
+   ]
+  }
+ },
+ "floors": {
+  "added": 11,
+  "removed": 2,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "03715c402a18",
+    "0852e35bacdc",
+    "0a8bc1624b8b",
+    "1644e9a92025",
+    "20fe71600b99",
+    "2d4f22cbae63",
+    "3247c065d12a",
+    "aa6dd9685547",
+    "ba64b33f634d",
+    "c0908815fabe"
+   ],
+   "removed": [
+    "26ce0329fddf",
+    "b41da434eac7"
+   ]
+  }
+ },
+ "units": {
+  "added": 11,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "1087a6b0fe86",
+    "1595f618006f",
+    "27558c8884ed",
+    "3013a32fa077",
+    "317311a42776",
+    "537727fccd72",
+    "7ba08f37071c",
+    "8a59475d5410",
+    "b20217c69d89",
+    "e36136ea40ee"
+   ]
+  }
+ },
+ "projects": {
+  "added": 18,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "01e3f2dd7658",
+    "0caa1fb9b218",
+    "2b7d93a426fa",
+    "445a2cfb1b2f",
+    "4715490acd16",
+    "510a3b351bad",
+    "5f79954ccfe0",
+    "60858c01b37e",
+    "7432a7546a69",
+    "833a176aecba"
+   ]
+  }
+ },
+ "families": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "present_sessions": {
+  "added": 11,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "02c55c2e5557",
+    "0ae08a048753",
+    "24b4a6520d6f",
+    "262432e1b191",
+    "416fb52d9feb",
+    "4fd1d1603bf9",
+    "5a611e828d3e",
+    "c26b2d7c6247",
+    "c33966afbc00",
+    "e9ae927c6faf"
+   ]
+  }
+ },
+ "meetings": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "selections": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "sel_shares": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "boards": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "selection_pdfs": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "book1_books": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "tours": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "tour_links": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "layouts": {
+  "added": 5,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "03067ff85a4a",
+    "039a9767bf39",
+    "25dd64fc2715",
+    "9f2eaef35be9",
+    "bf998c0d895a"
+   ]
+  }
+ },
+ "quotations": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "spec_items": {
+  "added": 18,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "sp-379798c9e0f3",
+    "sp-39b406d8062c",
+    "sp-39d2d44e293a",
+    "sp-3c395a84bf2f",
+    "sp-4dab89aa4f13",
+    "sp-7155d67648a0",
+    "sp-7412cdd054b1",
+    "sp-94ab59095b11",
+    "sp-98ef3e61c687",
+    "sp-a6b3f7c8d949"
+   ]
+  }
+ },
+ "assets": {
+  "added": 18,
+  "removed": 80,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "2e4d71aa-8f51-56ca-a142-aa2b07fb0daa",
+    "3e28d9f5-a948-55b9-a343-a1b3615f7f3d",
+    "47c7858f-d42b-59c2-bc81-4b5bfd174f3a",
+    "48b2fe5a-d2d2-5b69-9c15-e7859b286da3",
+    "49a177f7-c54d-5b98-9683-e6fadcf44fbd",
+    "4f58edf7-f818-5260-95fc-e64218362ae8",
+    "646c60c3-f9a0-5fc6-98f7-fd0c278e8bc0",
+    "6bc92fa6-b37d-510a-85e8-15ac49a645ed",
+    "77df26a6-f8c2-57c7-9d0d-69818b26ba73",
+    "92fb072c-2978-5a7e-9bdd-950f11bc5182"
+   ],
+   "removed": [
+    "081aadc0-3bf2-525d-9e54-0e0ccdb43e94",
+    "08db9ca6-9699-5f8d-a13c-bed96716f9b8",
+    "0b1e268e-14f7-5a0b-b103-e1e0d9dd4df5",
+    "0c628e25-3374-5b1b-bf61-f9324aa317a1",
+    "0c85af82-1027-5f54-9cdf-198fde4ea379",
+    "0ea06f5c-006f-59c0-a5ec-e2b370269050",
+    "179eb2d6-cfbf-581a-96a0-82181f4a3039",
+    "1b5ca506-32ad-5f8b-ad7e-20d6363413df",
+    "24cc770b-ee50-5ae0-aed0-60259efd34a0",
+    "2677534f-beec-5473-b2c7-d6235a49d1a7"
+   ]
+  }
+ },
+ "vv_items": {
+  "added": 0,
+  "removed": 560,
+  "changed": 0,
+  "ids": {
+   "removed": [
+    "0100128cc6af4207b587babdc0ecc8a6",
+    "01aca7c86f12",
+    "01f8f3ee07cc445fbed6d127122621c5",
+    "02909b9df24c469f93bb7a46c801cb22",
+    "031384dd56d246c79af98e2b80cc3ae7",
+    "04085db3224e4eccb0043696751578c8",
+    "04b62f90ac444e939a36ed905c2617b5",
+    "04dccd61a53b4d00a491012d4bf3ec42",
+    "0583231c8ceb46e8aafd82cea2d71733",
+    "05cd62254ecc4039ac6285901fa8b94a"
+   ]
+  }
+ },
+ "vv_categories": {
+  "added": 0,
+  "removed": 15,
+  "changed": 0,
+  "ids": {
+   "removed": [
+    "0c8892a718d3",
+    "17c0f9c94943",
+    "1b19028e117d",
+    "32a2eb0a478f",
+    "5905cb0b67a9",
+    "7f997a3eebbc",
+    "818f787d8d49",
+    "8bfbf59bea3a",
+    "9b3afe743573",
+    "a12a53e80235"
+   ]
+  }
+ },
+ "models": {
+  "added": 0,
+  "removed": 2,
+  "changed": 0,
+  "ids": {
+   "removed": [
+    "1813efca490e",
+    "c2afd5eb6b4b"
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "passed": 2,
+ "failed": 0,
+ "retest_needed": true,
+ "action_items": [
+  "Replace flagged pictures and re-render: 22398367c25b, dcd13289daba, a2341e4823aa, 190c92a16c8b, 790a24998f7f, 76832b7b3b12"
+ ],
+ "bugs": [
+  {
+   "severity": "medium",
+   "type": "content",
+   "evidence": "VB-MB-024: Dining 22398367c25b window view of red tiled-roof low-rise houses; VB-MB-054: Dining dcd13289daba window view of tiled-roof low-rise houses; VB-MB-059: Kids room a2341e4823aa teddy bear plush with face on desk (plus small animal figurines); VB-MB-068: Kids room 190c92a16c8b exposed brick wall (Western loft look), Dining 790a24998f7f exposed brick wall (Western loft look); VB-MB-074: Kids room 190c92a16c8b exposed brick wall (Western loft look), Dining 790a24998f7f exposed brick wall (Western loft look); VB-MB-079: Dining dcd13289daba window view of tiled-roof low-rise houses; VB-MB-084: Dining dcd13289daba window view of tiled-roof low-rise houses; VB-MB-099: Kids room a2341e4823aa teddy bear plush with face on desk (plus small animal figurines); VB-MB-137: Living 76832b7b3b12 white column radiator beside sofa"
+  }
+ ],
+ "checks": [
+  {
+   "criterion": "Whole-poster review of queued boards 1-24",
+   "name": "vibe2-queue-poster-review-3a",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Review done for all 24 boards, 0 stale (every render id matches the queue). Posters were fetched from storage at native 1400px, viewed whole in 1000px tiles at 900px width, with native-resolution zooms on doubtful areas. 15 pass / 9 fail. Titles and credits intact on all 24. Results in /app/memory/product/vibe2/review_tester_iter3a.json"
+  },
+  {
+   "criterion": "Summary",
+   "name": "vibe2-queue-review-summary-3a",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "15 pass / 9 fail / 0 stale; every flaw is in bugs[0]"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "passed": 1,
+ "failed": 1,
+ "bugs": [
+  {
+   "severity": "medium",
+   "title": "22/23 posters fail content review",
+   "evidence": [
+    "VB-MB-003 Dining b0811af58f6e: white column radiator behind dining chairs",
+    "VB-MB-003 Kids room 19b2bc633cd0: loft bed over desk",
+    "VB-MB-003 Dining 740510bdc57f: background window shows a sloped grey roof of a low-rise house (Nordic house view)",
+    "VB-MB-005 Kids room a8868561711f: Nordic attic room with pine sloped ceiling, window view of tiled-roof house; figure artwork on wall",
+    "VB-MB-008 Bath 4d1a72c08d74: Nordic house bathroom: sloped/angled ceiling, small frosted ground-level window, Scandinavian villa tiling - not an Indian apartment bath",
+    "VB-MB-012 Dining a0f38ddfa407: European duplex with internal open staircase; window view of low-rise European brick/clad blocks",
+    "VB-MB-022 Dining 740510bdc57f: background window shows a sloped grey roof of a low-rise house (Nordic house view)",
+    "VB-MB-024 Living ab44720dd4a6: window view includes a red tiled-roof low-rise house (lower right)",
+    "VB-MB-030 Kids room 19b2bc633cd0: loft bed over desk",
+    "VB-MB-032 Dining 740510bdc57f: background window shows a sloped grey roof of a low-rise house (Nordic house view)",
+    "VB-MB-033 Kitchen 94105ca2c8cc: open printed cookbook/brochure on counter",
+    "VB-MB-033 Living ab44720dd4a6: window view includes a red tiled-roof low-rise house (lower right)",
+    "VB-MB-033 Dining 55e5c757d0d6: window view of red tiled-roof low-rise houses below",
+    "VB-MB-038 Bath b0e92b70c55f: black ladder towel heater reflected in mirror",
+    "VB-MB-038 Master bedroom 3c46cef7323c: whitewashed exposed brick/stone wall, Western cottage canopy bed; teddy-bear figures on bed",
+    "VB-MB-042 Dining b0811af58f6e: white column radiator visible behind dining chairs",
+    "VB-MB-042 Dining 740510bdc57f: background window shows a sloped grey roof of a low-rise house (Nordic house view)",
+    "VB-MB-043 Kitchen ca816e42b47a: single-house villa kitchen with stone wall; window view of oak trees / garden landscape",
+    "VB-MB-043 Kitchen 31ec2b3c5572: brand logo text on chimney hood and microwave",
+    "VB-MB-044 Kids room 56cdc0e321be: rag doll (human figure toy) on shelf",
+    "VB-MB-044 Kitchen 7954fcb56e32: window view includes red tiled-roof low-rise house",
+    "VB-MB-066 Balcony 63df3b6c99af: view dominated by open green lawn/field below skyline",
+    "VB-MB-066 Kids room 20259d54be03: loft bed raised over play nook",
+    "VB-MB-067 Dining b05f4a7cc624: exposed red brick walls (Western loft look)",
+    "VB-MB-071 Kids room a8868561711f: Nordic attic room with pine sloped ceiling, window view of tiled-roof house; figure artwork on wall",
+    "VB-MB-071 Living 09446f13e926: exposed grey brick wall",
+    "VB-MB-071 Kitchen 1e9651baa8fe: exposed red brick wall (Western loft)",
+    "VB-MB-079 Kids room 72f5c37129b0: loft bed raised over desk",
+    "VB-MB-081 Kitchen 33c9c14fa01e: European period apartment: tall Western casement windows with tree view, herringbone parquet, framed photo on shelf - reads as a European flat, not Indian",
+    "VB-MB-084 Bath 54833bf3572b: European period-building bathroom (old double casement windows, European socket) - not an Indian apartment bath",
+    "VB-MB-084 Bath b0e92b70c55f: black ladder towel heater reflected in mirror",
+    "VB-MB-084 Kitchen 33c9c14fa01e: European period apartment: tall Western casement windows with tree view, herringbone parquet, framed photo on shelf",
+    "VB-MB-099 Master bedroom 89164d12901d: stacked books on nightstand show printed title text on spines/covers",
+    "VB-MB-099 Master bedroom 74a00e853779: open magazine/brochure with printed pages lying on bed",
+    "VB-MB-101 Kitchen 94105ca2c8cc: open printed cookbook/brochure on counter",
+    "VB-MB-101 Living d4d0c861b51d: window view of palm trees and low-rise tiled-roof houses",
+    "VB-MB-105 Bath 8d9eb02e1594: American single-family-house master bath (double panel doors, side windows with trees/garden)"
+   ]
+  }
+ ],
+ "action_items": [
+  "Replace flagged pictures and re-render; recurring offenders: 740510bdc57f, b0811af58f6e, 19b2bc633cd0, ab44720dd4a6, a8868561711f, b0e92b70c55f, 33c9c14fa01e, 94105ca2c8cc"
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Whole-poster review of first 23 queued boards",
+   "name": "vibe2-queue-poster-review-2a",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "All 23 render ids matched the queue (0 stale). I viewed every poster at native 1400px width in crops, with no downscaling. 1 pass (VB-MB-026), 22 fail. Titles were intact and the credits line was present on all 23. Results: /app/memory/product/vibe2/review_tester_iter2a.json"
+  },
+  {
+   "criterion": "Summary",
+   "name": "vibe2-queue-review-summary-2a",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "1 pass / 22 fail / 0 stale; flaws listed in bugs[0]"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "passed": 2,
+ "failed": 0,
+ "bugs": [],
+ "action_items": [],
+ "retest_needed": false,
+ "summary": {
+  "boards_pass": 3,
+  "boards_fail": 17,
+  "pass_boards": [
+   "VB-MB-054",
+   "VB-MB-140",
+   "VB-MB-011"
+  ]
+ },
+ "flaws": [
+  "VB-MB-067 Living 976879187747: Western open loft with tall factory-style windows; not an Indian apartment",
+  "VB-MB-067 Kitchen d0229253e112: European flat kitchen with ornate cornice/crown moulding; non-Indian (Western/Nordic) apartment",
+  "VB-MB-072 Study 5099ceddf84e: Nordic flat (panel heater, European doors, baroque gilt mirror, many book spines); non-Indian (Western/Nordic) apartment",
+  "VB-MB-081 Kitchen 33c9c14fa01e: European period flat: ceiling rosette, crown moulding, tall sash windows; non-Indian (Western/Nordic) apartment",
+  "VB-MB-132 Living 976879187747: Western open loft with tall factory-style windows; not an Indian apartment",
+  "VB-MB-137 Study a0373fa0305a: window view onto a close low-rise building at low floor",
+  "VB-MB-137 Study 6872ebb08714: window view onto a close low-rise building at low floor",
+  "VB-MB-066 Balcony f4cc33fe6ce4: balcony view over low-rise houses, lawns and palm trees",
+  "VB-MB-367 Bath cee39effdf6e: readable product label on bottle ('FACIAL OIL')",
+  "VB-MB-007 Foyer 3ce172224516: Scandinavian timber single house interior (panelled wood walls, cat-flap door); not an Indian apartment",
+  "VB-MB-007 Kitchen d0229253e112: European flat kitchen with ornate cornice; non-Indian (Western/Nordic) apartment",
+  "VB-MB-008 Kitchen 25967f52736a: near-identical to the other kitchen 39cae76ec117 on the same poster (same layout, cabinets, lantern)",
+  "VB-MB-012 Dining 6fad99a1ce9a: Scandinavian house with wood-burning stove; non-Indian (Western/Nordic) apartment",
+  "VB-MB-012 Dining 6231b5392a4b: readable text on planters ('AVIA'); CGI",
+  "VB-MB-024 Kids room c376b41b857c: window view of low-rise houses with tiled roof; children's drawings of people (figure art) and dolls",
+  "VB-MB-030 Living 2cbe5af6d1df: Western flat (parquet, US sockets, framed foreign city-skyline print); non-Indian (Western/Nordic) apartment",
+  "VB-MB-038 Bath bcd1bb3d1afa: warped CGI bathroom (odd dark glass slab, unreal lighting); Western",
+  "VB-MB-039 Balcony 9583c0e536b5: foreign high-rise balcony with BBQ grill over sea/lake view",
+  "VB-MB-039 Master bedroom bd53d2bb6f9e: European flat (IKEA-style, radiator-era doors); non-Indian (Western/Nordic) apartment",
+  "VB-MB-040 Living 00adf4d8204b: European period flat: ornate cornice, radiator, brick street building outside; non-Indian (Western/Nordic) apartment",
+  "VB-MB-160 Study 5099ceddf84e: Nordic flat (panel heater, European doors, gilt mirror); non-Indian (Western/Nordic) apartment",
+  "VB-MB-160 Kids room 0bcf0fe8b970: white loft bed + grey armchair Western room; reads teen/adult, not a child's room",
+  "VB-MB-160 Kitchen 4ff30178de30: near-identical to kitchen 624b6efe9163 on same poster",
+  "VB-MB-160 Dining 121e2f23b9a3: near-identical to dining 746b8db4c2fa on same poster",
+  "VB-MB-162 Bath 561ecc8b2c1b: Nordic bathroom with readable Aesop bottle labels",
+  "VB-MB-162 Kids room 0bcf0fe8b970: white loft bed + grey armchair Western room; reads teen/adult, not a child's room"
+ ],
+ "checks": [
+  {
+   "criterion": "Whole-poster review of the 20 hidden boards",
+   "name": "vibe2-hidden-poster-review",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Read-only Mongo fetch of current render per board; every 1400x800 full-width crop viewed. Verdicts in /app/memory/product/vibe2/review_tester_iter.json: 3 pass, 17 fail. Titles intact and credits line present on all 20."
+  },
+  {
+   "criterion": "Report counts",
+   "name": "vibe2-review-counts",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "pass 3 (054,140,011) / fail 17; 26 flaws listed in flaws[]"
+  }
+ ],
+ "notes": "Content review; no data changed (crops written to /tmp/tsr only). Verdicts are reviewer judgement; Western-flat flags are the strictest call\u2014main agent may weigh them."
+}

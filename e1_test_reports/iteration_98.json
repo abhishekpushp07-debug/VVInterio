@@ -1,0 +1,24 @@
+{
+  "phase": "pdf2",
+  "commit": "78bfa04",
+  "passed": 6,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "human_verification", "severity": "low", "detail": "Q-1750 '≤20 min of tester time for 190 pictures' is a human-timing criterion. Automated proxy: review opened in 1.3 s; selecting 30 by category, editing a name, cropping one and adding took about 15 s of script time. A human still needs to time the full 190-picture run."},
+    {"type": "note", "severity": "low", "detail": "The fixture's review page has no Undo control. Undo of a PDF add (pictures go back to review) is covered by the backend test test_undo_reopens_pdf_pictures, not by a browser check."},
+    {"type": "note", "severity": "low", "detail": "The existing pdf1-upload-review-add-crop check pointed at a deleted tower (c7e5f94f050a, 404). It was re-pointed to a new tscheck tower fd56f0c3bfd5 (society 'tscheck-pdf2-reg-ui') and then passed. pdf2-add-sofa-products-edit-crop depends on the uitest fixture job pdf-54a282488726, which was dropped afterwards; re-run the fixture and update the ids before re-running that check."},
+    {"type": "note", "severity": "info", "detail": "The live Opus AI run is intentionally unverified (spec deviation). Run was never pressed, and ai_calls has 0 non-mock pdf_ai rows."}
+  ],
+  "checks": [
+    {"criterion": "JRN-1320..1327 backend (suggestions, add/dup/limit, undo, patterns limit, roles, AI estimate + mocked cap, no prices, PDF1 routes)", "name": "e1_tests/test_tscheck_pdf2.py + test_tscheck_pdf1.py", "lane": "backend", "status": "passed", "evidence": "16 passed in 34.5s"},
+    {"criterion": "JRN-1320/1321 upload + suggestions; JRN-1324 AI estimate without run; JRN-1326 no price shown", "name": "pdf2-sort-upload-review-ai-estimate", "lane": "browser", "status": "passed", "evidence": "Dropped the 100-page PDF on Living room 'Sort a PDF into categories', went to /vv/pdfs/<id>, read in 35 s; pdf2-page-100 visible; 190 cards; first cards: Sofa / 'Dina recliner 3a' / 6′10¾″ × 2′11½″ × 2′9½″; 102 filtered; '45,000' not on the page; the AI dialog showed 'About $0.22', '8 calls · 190 pictures · spent so far $0.00 · stops at $0.50', and closed with Cancel (Run not pressed)"},
+    {"criterion": "JRN-1322 add products (select Sofa, edit name, crop, add)", "name": "pdf2-add-sofa-products-edit-crop", "lane": "browser", "status": "passed", "evidence": "Review opened in 1304 ms; Sofa chip → 30 selected; name edited to 'tscheck Dina fixed'; crop saved; POST add → added 30 as products, refused []. DB: 30 Sofa items, from_pdf 'vv_test_catalogue.pdf · p.3', edited name present, candidate crop {x:0.2,y:0.2,w:0.6,h:0.6} stored. Duplicates and the 100 limit are covered by the backend test."},
+    {"criterion": "JRN-1323 patterns target + 10 limit", "name": "pdf2-patterns-target-limit", "lane": "browser", "status": "passed", "evidence": "Dropped the PDF on Dining patterns; button read 'Add N as patterns'; pages 20–30 selected → added 10 as patterns, 12 refused 'Dining already has 10 patterns'"},
+    {"criterion": "JRN-1327 consultant has no PDF/AI tools", "name": "pdf2-consultant-no-pdf-tools", "lane": "browser", "status": "passed", "evidence": "Consultant model page: no vv-prod-pdf-sort or vv-pattern-pdf-* buttons; review URL shows inline 'Only the owner or a designer can change Veena Vatika' (API 403); no AI button"},
+    {"criterion": "JRN-1327 PDF1 Specific-picture upload on a tower regression", "name": "pdf1-upload-review-add-crop", "lane": "browser", "status": "passed", "evidence": "Re-run on new tscheck tower fd56f0c3bfd5: 10 pages, 20 pictures, review, crop, add to items all passed"}
+  ],
+  "ledger": "ai_calls kind=pdf_ai non-mock rows: 0",
+  "prices": "No ₹/45,000/price in any vv_items row of the fixture model"
+}
