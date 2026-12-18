@@ -1,13 +1,17 @@
 """PDF1 — catalogue PDFs on a Specific panel's place become review sets; picked pictures become normal SPEC1 items ("From <PDF> p. N").
 The heavy work runs in pdf1_worker.py, a separate niced process, so the API event loop never renders a page."""
 import hashlib
+import io
 import os
 import subprocess
 import sys
 import uuid
 from datetime import datetime, timedelta, timezone
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends, File, Response, UploadFile
+from PIL import Image
+from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 import spec1
@@ -113,7 +117,106 @@ async def original(jid: str, user=Depends(spec1.READ)):
     return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{j["name"]}"'})
 
 
+def cand_out(c):
+    return {k: c.get(k) for k in ("id", "page", "kind", "w", "h", "status", "reason", "crop", "item_id")} | {"thumb": f"/api/spec-pdf/candidates/{c['id']}/thumb"}
+
+
+@router.get("/jobs/{jid}", summary="PDF1: one PDF's job — progress while it runs; when done, the review set by page (candidates and 'Filtered out')")
+async def job_page(jid: str, user=Depends(spec1.WRITE)):
+    j = await job(jid)
+    res = {"job": job_out(j), "pages": []}
+    if j["status"] != "done" or job_out(j)["expired"]:
+        return res
+    by = {}
+    async for c in db.pdf_candidates.find({"job_id": jid}, {"_id": 0}).sort([("page", 1), ("kind", -1), ("order", 1)]):
+        g = by.setdefault(c["page"], {"page": c["page"], "candidates": [], "filtered": []})
+        g["filtered" if c["status"] == "filtered" else "candidates"].append(cand_out(c))
+    res["pages"] = list(by.values())
+    return res
+
+
 @router.get("/{kind}/{pid}", summary="PDF1: 'PDFs on this place' — every PDF uploaded here with its progress or review state")
 async def place_pdfs(kind: str, pid: str, user=Depends(spec1.READ)):
     await spec1.place(kind, pid)
     return {"pdfs": [job_out(j) async for j in db.pdf_jobs.find({"place_kind": kind, "place_id": pid, "archived_at": None}, {"_id": 0}).sort("created_at", -1)]}
+
+
+async def cand(cid):
+    c = await db.pdf_candidates.find_one({"id": cid}, {"_id": 0})
+    if not c:
+        raise AppError(404, "Picture not found")
+    return c
+
+
+def cropped(data, crop, fmt="JPEG"):
+    img = Image.open(io.BytesIO(data))
+    img.load()
+    w, h = img.size
+    box = (round(crop["x"] * w), round(crop["y"] * h), round((crop["x"] + crop["w"]) * w), round((crop["y"] + crop["h"]) * h))
+    img = img.crop(box)
+    if fmt == "JPEG" and img.mode not in ("RGB", "L"):
+        img = img.convert("RGB")
+    b = io.BytesIO()
+    img.save(b, fmt, quality=92) if fmt == "JPEG" else img.save(b, fmt)
+    return b.getvalue()
+
+
+@router.get("/candidates/{cid}/{variant}", summary="PDF1: a candidate picture — thumb / card (crop applied unless raw=1) or the uncropped original")
+async def cand_image(cid: str, variant: str, raw: int = 0, user=Depends(spec1.WRITE)):
+    if variant not in ("thumb", "card", "original"):
+        raise AppError(404, "Image size not found")
+    c = await cand(cid)
+    data, mime = await run_in_threadpool(get_object, c["paths"][variant if variant != "thumb" or raw or not c.get("crop") else "card"])
+    if variant != "original" and c.get("crop") and not raw:
+        data, mime = await run_in_threadpool(cropped, data, c["crop"]), "image/jpeg"
+    return Response(data, media_type=mime, headers={"Cache-Control": "private, max-age=60"})
+
+
+class CropIn(BaseModel):
+    x: float = Field(ge=0, le=1)
+    y: float = Field(ge=0, le=1)
+    w: float = Field(ge=0.05, le=1)
+    h: float = Field(ge=0.05, le=1)
+
+
+@router.post("/candidates/{cid}/crop", summary="PDF1: crop a candidate (fractions of the picture); the crop becomes the picture, the uncropped original is kept. No body clears it")
+async def crop(cid: str, b: Optional[CropIn] = None, user=Depends(spec1.WRITE)):
+    c = await cand(cid)
+    if b and (b.x + b.w > 1.0001 or b.y + b.h > 1.0001):
+        raise AppError(400, "The crop goes outside the picture")
+    v = b.model_dump() if b else None
+    await db.pdf_candidates.update_one({"id": cid}, {"$set": {"crop": v}})
+    return cand_out({**c, "crop": v})
+
+
+class AddIn(BaseModel):
+    ids: List[str] = Field(min_length=1, max_length=1000)
+    category_id: str = ""
+    room_id: str = ""
+    level: str = "any"
+    caption: str = Field("", max_length=200)
+
+
+@router.post("/jobs/{jid}/add", summary="PDF1: 'Add N pictures' — the chosen candidates become Specific pictures on the PDF's place, each labelled with the PDF name and page")
+async def add(jid: str, b: AddIn, user=Depends(spec1.WRITE)):
+    j = await job(jid)
+    if j["status"] != "done" or job_out(j)["expired"]:
+        raise AppError(409, "This PDF's review set is not open")
+    p = await spec1.place(j["place_kind"], j["place_id"])
+    category_id, room_id = await spec1.check_tags(b.category_id, b.room_id)
+    level = spec1.level_of(b.level)
+    cs = {c["id"]: c async for c in db.pdf_candidates.find({"id": {"$in": b.ids}, "job_id": jid}, {"_id": 0})}
+    if len(cs) != len(set(b.ids)):
+        raise AppError(404, "Some of the chosen pictures are not in this PDF — nothing was added")
+    if any(c["status"] == "added" for c in cs.values()):
+        raise AppError(409, "Some of the chosen pictures were already added — nothing was added")
+    items = []
+    for cid in dict.fromkeys(b.ids):
+        c = cs[cid]
+        data, mime = await run_in_threadpool(get_object, c["paths"]["original"])
+        if c.get("crop"):
+            data, mime = await run_in_threadpool(cropped, data, c["crop"]), "image/jpeg"
+        it = await spec1.create_item(p, user, data, mime, f"{j['title']} p{c['page']}", category_id, room_id, level, b.caption, {"pdf_job": jid, "pdf_name": j["title"], "page": c["page"], "candidate": cid})
+        await db.pdf_candidates.update_one({"id": cid}, {"$set": {"status": "added", "item_id": it["id"], "added_at": now_iso()}})
+        items.append(it)
+    return {"items": items}
