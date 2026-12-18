@@ -13,7 +13,8 @@ from pymongo import MongoClient
 load_dotenv("/app/backend/.env")
 DB = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 PRICE = re.compile(r"₹|\bprice|\bGST\b|\bMRP\b|\blakh", re.I)
-SHOWN = {"status": "approved", "render.asset_id": {"$ne": None}}
+SHOWN = {"status": "approved", "render.asset_id": {"$ne": None}, "poster_checked_at": {"$ne": None},
+         "$expr": {"$eq": ["$poster_checked_render", "$render.asset_id"]}}  # V2.9: only whole-poster-checked renders are shown
 
 
 @pytest.fixture(scope="module")

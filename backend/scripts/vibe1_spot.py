@@ -4,6 +4,7 @@
   python scripts/vibe1_spot.py feet ID ...       → credit footers stacked to 1100 px per sheet
   python scripts/vibe1_spot.py singles [ID ...]  → every distinct full-width single-picture row (16:9) cut from the posters
   python scripts/vibe1_spot.py pages ID          → the whole poster in 1400×800 full-width crops
+  python scripts/vibe1_spot.py pass ID ...       → V2.9: mark the whole current render checked (board becomes visible)
   python scripts/vibe1_spot.py reject '{"pid": "reason"}'  → spot-check reject (never picked again anywhere); then vibe1_review.py settle
   python scripts/vibe1_spot.py rows ROOM [ID ...] (V2.5: only these posters)
   python scripts/vibe1_spot.py rows ROOM         → every approved poster's ROOM row at poster size (e.g. Balcony)"""
@@ -148,6 +149,17 @@ def rows(room, only=None):
     print(sorted(f for f in os.listdir(TMP) if f.startswith(f"row_{room}")))
 
 
+def passed(ids):
+    """V2.9: the whole current render was viewed at full resolution and passed — the board becomes visible."""
+    for i in ids:
+        vb = D.vibe_boards.find_one({"id": i, "status": "approved"}, {"_id": 0, "render": 1})
+        aid = ((vb or {}).get("render") or {}).get("asset_id")
+        if aid:
+            D.vibe_boards.update_one({"id": i, "render.asset_id": aid}, {"$set": {"poster_checked_at": now(), "poster_checked_render": aid,
+                                                                                  "poster_checked_by": "builder whole-poster check (full resolution)"}})
+        print(i, "checked" if aid else "not approved/rendered")
+
+
 def reject(why):
     for pid, reason in why.items():
         D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected", "reason": reason, "round": "spot",
@@ -158,7 +170,9 @@ def reject(why):
 
 if __name__ == "__main__":
     c = sys.argv[1]
-    if c == "reject":
+    if c == "pass":
+        passed(sys.argv[2:])
+    elif c == "reject":
         reject(json.loads(sys.argv[2]))
     elif c == "auto":
         auto()

@@ -33,6 +33,8 @@ More boards, especially Luxe, get a whole-home vibe poster by adding truthful, w
 - REQ-1540 [always] The system shall make no paid AI call from tests.
 - REQ-1541 [always] The system shall keep every row an Indian-apartment interior: no villa, mansion, double-height foyer, cabin/lodge, restaurant/banquet, or countryside/forest/beach/sea/lawn-garden views or patios. (from iteration_77)
 - REQ-1542 [always] The system shall not place two photos of the same scene (same shoot or near-identical image) on one poster. (from iteration_77)
+- REQ-1543 [always] The system shall show a vibe board anywhere (Home vibe section, best match, "See the whole home", Present, mobile) only after its whole current render passed a full-resolution check; any re-render clears that check. (V2.9, root CTO decision after V2.5)
+- REQ-1544 [always] Non-source rows shall use only AI photos or library pictures already on approved MB room boards. (V2.9)
 - Note: both AI credit wordings ("AI-made picture · VV Interio" on older MBR photos, "AI-made for VV Interio" on VIBE2) are accepted.
 
 ## Quality

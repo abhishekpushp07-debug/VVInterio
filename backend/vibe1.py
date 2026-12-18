@@ -37,7 +37,8 @@ def card(v):
             "w": (v.get("render") or {}).get("w"), "h": (v.get("render") or {}).get("h")}
 
 
-APPROVED = {"status": "approved", "render.asset_id": {"$ne": None}}  # only reviewed boards with a render are ever shown
+APPROVED = {"status": "approved", "render.asset_id": {"$ne": None},  # only reviewed boards with a render are ever shown
+            "poster_checked_at": {"$ne": None}, "$expr": {"$eq": ["$poster_checked_render", "$render.asset_id"]}}  # V2.9: and only when that exact render passed a whole-poster check
 
 
 @router.get("/boards", summary="VIBE1 (REQ-1334): approved Home vibe boards with count and filters — level, style, room of origin, colour. Only eye-reviewed boards; no prices")

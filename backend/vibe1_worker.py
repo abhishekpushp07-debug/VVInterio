@@ -40,6 +40,7 @@ def compose(d):
         else:
             doc["review"] = None
             doc["render"] = None
+            doc["poster_checked_at"] = doc["poster_checked_render"] = None  # V2.9: a recomposed board must be checked again
         d.vibe_boards.update_one({"id": vb["id"]}, {"$set": doc, "$setOnInsert": {"created_at": now()}}, upsert=True)
     print(n, flush=True)
 
@@ -62,7 +63,8 @@ def render(d, limit):
         d.assets.update_one({"source_key": key}, {"$setOnInsert": asset}, upsert=True)
         asset = d.assets.find_one({"source_key": key}, {"_id": 0, "id": 1})
         ok = all(gates.values())
-        st = {"render": {"asset_id": asset["id"], "at": now(), **meta}, "gates": {**vb["gates"], **gates}}
+        st = {"render": {"asset_id": asset["id"], "at": now(), **meta}, "gates": {**vb["gates"], **gates},
+              "poster_checked_at": None, "poster_checked_render": None}  # V2.9: every new render needs its own whole-poster check
         if not ok:
             st["status"] = "gate_failed"
         d.vibe_boards.update_one({"id": vb["id"], "sig": vb["sig"]}, {"$set": st})  # never writes a stale status; a recomposed board (new sig) is left for the next run

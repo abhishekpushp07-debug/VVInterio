@@ -213,6 +213,17 @@ def room_set(name):
     return dict(ROWS).get(name) or EXTRA.get(name) or set()
 
 
+def room_board_pics(d):
+    """V2.9: library pictures already used on approved MB room boards (their credited slots)."""
+    return {x["picture_id"] for b in d.boards.find({"mb23_status": "approved", "hidden": {"$ne": True}}, {"_id": 0, "mb23_credits": 1})
+            for x in b.get("mb23_credits") or [] if x.get("picture_id")}
+
+
+def row_pic_ok(p, rb):
+    """V2.9: non-source rows take only vibe2/MBR AI photos or pictures already on an approved room board — never other harvested free pictures."""
+    return is_ai(p) or p["id"] in rb
+
+
 def frozen_approved(d, blocked=frozenset()):
     """VIBE2: approved vibe boards stay exactly as reviewed unless a review rejects one of their pictures, or keeping them would put an
     AI-made photo over its cap (6 boards / 3 leads) — those recompose."""
@@ -220,8 +231,11 @@ def frozen_approved(d, blocked=frozenset()):
     use, lead = Counter(), Counter()
     vbs = list(d.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}).sort("id", 1))
     P = {p["id"]: p for p in d.pictures.find({"id": {"$in": list({p["picture_id"] for vb in vbs for r in vb["rows"] for p in r["pictures"]})}}, FIELDS)}
+    rb = room_board_pics(d)
     for vb in vbs:
         pics = [(p["picture_id"], i == 0) for r in vb["rows"] for i, p in enumerate(r["pictures"])]
+        if any(not r.get("source") and not row_pic_ok(P.get(p["picture_id"]) or {"id": p["picture_id"]}, rb) for r in vb["rows"] for p in r["pictures"]):  # V2.9
+            continue
         if any(("*", i) in blocked or (vb["id"], i) in blocked for i, _ in pics):
             continue
         ps = [P[i] for i, _ in pics if i in P]
@@ -244,6 +258,7 @@ def compose_all(d=None, codes=None, blocked=frozenset(), frozen=None):
     for p in ok_pics.values():
         by_room.setdefault(p.get("room_class"), []).append(p)
     uses, out = (Counter(), Counter()), []
+    rb = room_board_pics(d)
     for vb in (frozen or {}).values():  # frozen boards keep their pictures and count first toward the usage caps; they are not recomposed or returned
         for r in vb["rows"]:
             for i, p in enumerate(r["pictures"]):
@@ -252,7 +267,7 @@ def compose_all(d=None, codes=None, blocked=frozenset(), frozen=None):
     for b in boards:
         if (codes and b["code"] not in codes) or f"VB-{b['code']}" in (frozen or {}):
             continue
-        out.append(compose(b, posters.get(b["code"]) or {}, pics, ok_pics, by_room, uses, blocked))
+        out.append(compose(b, posters.get(b["code"]) or {}, pics, ok_pics, by_room, uses, blocked, rb))
     return out
 
 
@@ -261,7 +276,7 @@ def credit_of(p):
             "room_class": p.get("room_class"), "style": p.get("style"), "status": p.get("status"), "focal": p.get("focal"), "w": (p.get("stored") or {}).get("w"), "h": (p.get("stored") or {}).get("h")}
 
 
-def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset()):
+def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset(), rb=None):
     palette = [x.get("hex") for x in (b.get("mb23_palette") or b.get("roles") or []) if x.get("hex")][:5] or (poster.get("colours") or [])[:5]
     own_ids = [x["picture_id"] for x in b.get("mb23_credits") or [] if x.get("picture_id")] + [x for x in b.get("poster_pool") or [] if isinstance(x, str)]
     own = [pics[i] for i in dict.fromkeys(own_ids) if i in pics]
@@ -296,7 +311,7 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset()):
     for room, classes in ROWS:
         if room == src_room:
             continue
-        cand = [p for c in classes for p in by_room.get(c, ()) if p.get("style") in styles and fresh(p) and uses[0][p["id"]] < caps(p)[0]
+        cand = [p for c in classes for p in by_room.get(c, ()) if (rb is None or row_pic_ok(p, rb)) and p.get("style") in styles and fresh(p) and uses[0][p["id"]] < caps(p)[0]
                 and level_ok(p, level, styles) and fits_row(p, room) and regional_ok(p, btxt) and coherence(p, fams, sname) >= MIN_COHERENCE and pal_dist(palette, p.get("palette")) <= MAX_PAL]
         cand.sort(key=lambda p: -0.08 * min(coherence(p, fams, sname), 4) + pal_dist(palette, p.get("palette")) + 0.03 * uses[0][p["id"]] + (0.03 if p.get("status") != "Approved" else 0) - (0.02 if level in (p.get("level_fit") or []) else 0))
         pick = []
