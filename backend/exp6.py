@@ -245,11 +245,11 @@ def cached(doc):
     return p
 
 
-@router.head("/marine/{file:path}", operation_id="exp6_media_head", include_in_schema=False)
-@router.get("/marine/{file:path}", summary="EXP6: a Marine library file from Object Storage — manifest MIME (model/gltf-binary for .glb), Range 206, ETag, long cache")
-async def media(file: str, request: Request):
+async def serve(collection, file, request):
+    """One collection's current file (SYNC1 keeps exp_media as the current-version pointer; Marine rows predate the collection field)."""
     from starlette.concurrency import run_in_threadpool
-    doc = await db.exp_media.find_one({"file": file.split("/")[-1], "status": "stored"}, {"_id": 0})
+    q = {"collection": {"$in": [None, "marine"]}} if collection == "marine" else {"collection": collection}
+    doc = await db.exp_media.find_one({"file": file.split("/")[-1], "status": "stored", **q}, {"_id": 0})
     if not doc:
         raise AppError(404, "Not in the media library")
     etag = f'"{doc["sha256"]}"'
@@ -259,3 +259,17 @@ async def media(file: str, request: Request):
     p = await run_in_threadpool(cached, doc)
     return FileResponse(p, media_type=doc["mime"], headers={"ETag": etag, "Cache-Control": "public, max-age=31536000, immutable", "Accept-Ranges": "bytes",
                                                             "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff"})
+
+
+@router.head("/marine/{file:path}", operation_id="exp6_media_head", include_in_schema=False)
+@router.get("/marine/{file:path}", summary="EXP6: a Marine library file from Object Storage — manifest MIME (model/gltf-binary for .glb), Range 206, ETag, long cache")
+async def media(file: str, request: Request):
+    return await serve("marine", file, request)
+
+
+@router.head("/{collection}/{file:path}", operation_id="sync1_media_head", include_in_schema=False)
+@router.get("/{collection}/{file:path}", summary="SYNC1: any synced collection's current file — same MIME, Range 206, ETag / 304, long cache as Marine")
+async def collection_media(collection: str, file: str, request: Request):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", collection):
+        raise AppError(404, "Not in the media library")
+    return await serve(collection, file, request)

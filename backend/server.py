@@ -81,6 +81,7 @@ import mod1  # noqa: E402
 import pat1  # noqa: E402
 import prod1  # noqa: E402
 import pdf2  # noqa: E402
+import sync1  # noqa: E402
 import exp6  # noqa: E402
 import cus1  # noqa: E402
 import cus2  # noqa: E402
@@ -229,6 +230,7 @@ app.include_router(mod1.router)
 app.include_router(pat1.router)
 app.include_router(prod1.router)
 app.include_router(pdf2.router)
+app.include_router(sync1.router)
 app.include_router(exp6.router)
 app.include_router(cus1.router)
 app.include_router(cus2.router)

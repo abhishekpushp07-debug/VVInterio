@@ -70,6 +70,7 @@ export const GROUPS = [
     { to: "/studio/offers", label: "Offers", icon: Tag, id: "offers", owner: true },
     { to: "/studio/testimonials", label: "Testimonials & referrals", icon: Quote, id: "testimonials", owner: true },
     { to: "/studio/website", label: "Website", icon: Globe, id: "website", owner: true },
+    { to: "/studio/asset-sync", label: "Asset sync", icon: DownloadCloud, id: "asset-sync", owner: true },  // SYNC1
     { to: "/rate-book", label: "Rate book", icon: BookOpen, id: "rate-book" },
     { to: "/studio/bands", label: "Price bands", icon: Scale, id: "bands", roles: ["Owner", "Estimator"] },
     { to: "/studio/pitch", label: "Move-in & payments", icon: Wallet, id: "pitch-settings", owner: true },

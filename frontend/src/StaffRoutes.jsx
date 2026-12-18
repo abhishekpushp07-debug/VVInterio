@@ -75,6 +75,7 @@ import SourceUsage from "./pages/p9/SourceUsage";
 import Growth from "./pages/p9/Growth";
 import Rights from "./pages/p10/Rights";
 import WebsiteAdmin from "./pages/p10/WebsiteAdmin";
+import AssetSync from "./pages/studio/AssetSync";
 import BoardsAdmin from "./pages/p7/BoardsAdmin";
 import { LeadDetail, LeadsInbox } from "./pages/p10_2/Leads";
 import { FrontDesk, StaffBook, Utilisation, VisitCalendar } from "./pages/p10_2/Visits";
@@ -200,6 +201,7 @@ export default function StaffRoutes() {
         <Route path="studio/growth" element={<Growth />} />
         <Route path="studio/rights" element={<Rights />} />
             <Route path="studio/website" element={<WebsiteAdmin />} />
+            <Route path="studio/asset-sync" element={<AssetSync />} />
         <Route path="studio/moodboards" element={<BoardsAdmin />} />
         <Route path="studio/tags" element={<TagsStudio />} />
         <Route path="studio/unused" element={<UnusedPictures />} />
