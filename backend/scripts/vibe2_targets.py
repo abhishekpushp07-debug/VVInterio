@@ -16,6 +16,7 @@ load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 import vibe1_compose as V  # noqa: E402
 
 OUT = "/app/memory/product/vibe2"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "targets"  # "targets_now" after the free harvest
 MAT_ORDER = ["marble", "brass", "velvet", "fluted", "lacquer", "walnut", "teak", "oak", "rattan", "terrazzo", "stone", "concrete", "plaster", "leather", "linen", "jute",
              "tiles", "terracotta", "wallpaper", "mirror", "glass", "metal"]
 ROOM_CLASS = {"Living": "living", "Master bedroom": "master_bedroom", "Kids room": "kids", "Kitchen": "kitchen_l", "Dining": "dining"}
@@ -47,7 +48,8 @@ def mat_family(b):
 def run():
     d = V.db()
     boards = {b["code"]: b for b in d.boards.find({"collection": "Board library", "mb23_status": "approved", "hidden": {"$ne": True}}, {"_id": 0})}
-    out = V.compose_all(d)
+    blocked = {(x["vibe_id"], x["picture_id"]) for x in d.vibe_rejects.find({}, {"_id": 0, "vibe_id": 1, "picture_id": 1})}
+    out = V.compose_all(d, blocked=blocked, frozen=V.frozen_approved(d, blocked))
     T, per_board = defaultdict(lambda: {"score": 0.0, "boards": [], "need1": 0, "need2": 0, "styles": Counter()}), []
     for v in out:
         if v["status"] == "composed":
@@ -73,8 +75,8 @@ def run():
     for i, r in enumerate(rows, 1):
         r["rank"] = i
     os.makedirs(OUT, exist_ok=True)
-    json.dump({"targets": rows, "boards": per_board}, open(f"{OUT}/targets.json", "w"), indent=1)
-    with open(f"{OUT}/targets.csv", "w", newline="") as f:
+    json.dump({"targets": rows, "boards": per_board}, open(f"{OUT}/{NAME}.json", "w"), indent=1)
+    with open(f"{OUT}/{NAME}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["rank", "level", "room", "palette_family", "material_family", "score", "boards_need_1", "boards_need_2", "styles", "boards"])
         w.writeheader()
         for r in rows:

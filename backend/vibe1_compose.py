@@ -176,7 +176,17 @@ def room_set(name):
     return dict(ROWS).get(name) or EXTRA.get(name) or set()
 
 
-def compose_all(d=None, codes=None, blocked=frozenset()):
+def frozen_approved(d, blocked=frozenset()):
+    """VIBE2: approved vibe boards stay exactly as reviewed unless a review rejects one of their pictures (then they recompose)."""
+    out = {}
+    for vb in d.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}):
+        ids = [p["picture_id"] for r in vb["rows"] for p in r["pictures"]]
+        if not any(("*", i) in blocked or (vb["id"], i) in blocked for i in ids):
+            out[vb["id"]] = vb
+    return out
+
+
+def compose_all(d=None, codes=None, blocked=frozenset(), frozen=None):
     d = db() if d is None else d
     boards, posters, pics = load(d)
     ok_pics = {k: p for k, p in pics.items() if not gate_pic(p)}
@@ -184,8 +194,13 @@ def compose_all(d=None, codes=None, blocked=frozenset()):
     for p in ok_pics.values():
         by_room.setdefault(p.get("room_class"), []).append(p)
     uses, out = (Counter(), Counter()), []
+    for vb in (frozen or {}).values():  # frozen boards keep their pictures and count first toward the usage caps; they are not recomposed or returned
+        for r in vb["rows"]:
+            for i, p in enumerate(r["pictures"]):
+                uses[0][p["picture_id"]] += 1
+                uses[1][p["picture_id"]] += i == 0
     for b in boards:
-        if codes and b["code"] not in codes:
+        if (codes and b["code"] not in codes) or f"VB-{b['code']}" in (frozen or {}):
             continue
         out.append(compose(b, posters.get(b["code"]) or {}, pics, ok_pics, by_room, uses, blocked))
     return out

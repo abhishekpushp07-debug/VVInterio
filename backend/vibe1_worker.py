@@ -27,7 +27,7 @@ def sig(vb):
 
 def compose(d):
     blocked = {(x["vibe_id"], x["picture_id"]) for x in d.vibe_rejects.find({}, {"_id": 0, "vibe_id": 1, "picture_id": 1})}
-    out = V.compose_all(d, blocked=blocked)
+    out = V.compose_all(d, blocked=blocked, frozen=V.frozen_approved(d, blocked))
     n = {"new": 0, "changed": 0, "same": 0}
     for vb in out:
         old = d.vibe_boards.find_one({"id": vb["id"]}, {"_id": 0, "sig": 1, "review": 1, "status": 1, "place": 1}) or {}

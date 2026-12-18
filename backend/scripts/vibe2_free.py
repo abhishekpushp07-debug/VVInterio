@@ -1,7 +1,7 @@
 """VIBE2 V2.2 free-repository harvest for the gap targets (REQ-1531..1533). Pixabay, Openverse, Wikimedia only (stored copies allowed; licence rules unchanged).
   /root/vv-curation-venv/bin/python scripts/vibe2_free.py harvest N   → pictures_job with targeted queries (niced, background) → Candidates batch vibe2_free
   python scripts/vibe2_free.py pick                                  → VIBE1 pre-filter + dry compose with the candidates: only those a gap board would use
-  python scripts/vibe2_free.py sheets                                → each picked candidate at its on-poster crop, full resolution (/tmp/v2/f_*.jpg)
+  python scripts/vibe2_free.py sheets [MANIFEST]                                → each picked candidate at its on-poster crop, full resolution (/tmp/v2/f_*.jpg)
   python scripts/vibe2_free.py decide '{"i": "reason"}'               → rejects (reason each); the rest approved into the library + reviewed for VB
 Approved pictures: status Approved, tagged room/level/style/materials, credit + licence kept; recorded in vibe_picture_reviews (round "v2.2")."""
 import json
@@ -68,7 +68,15 @@ def pick():
         by_room.setdefault(p.get("room_class"), []).append(p)
     from collections import Counter
     uses, use = (Counter(), Counter()), {}
+    frozen = V.frozen_approved(d, blocked)
+    for vb in frozen.values():
+        for r in vb["rows"]:
+            for i, p in enumerate(r["pictures"]):
+                uses[0][p["picture_id"]] += 1
+                uses[1][p["picture_id"]] += i == 0
     for b in boards:
+        if f"VB-{b['code']}" in frozen:
+            continue
         v = V.compose(b, posters.get(b["code"]) or {}, pics, okp, by_room, uses, blocked)
         if v["status"] != "composed":
             continue
@@ -82,10 +90,10 @@ def pick():
                       "boards_touched": len({b for m in man for b in m["boards"]})}))
 
 
-def sheets():
+def sheets(name="free_pick"):
     import vibe1_render as R
     from vibe1_review import D, fetch
-    man = json.load(open(f"{OUT}/free_pick.json"))["picked"]
+    man = json.load(open(f"{OUT}/{name}.json"))["picked"]
     os.makedirs(TMP, exist_ok=True)
     for f in os.listdir(TMP):
         if f.startswith("f_"):
@@ -101,9 +109,10 @@ def sheets():
     print(len(man))
 
 
-def decide(rejects):
+def decide(rejects, name="free_pick"):
     from vibe1_review import D
-    man = json.load(open(f"{OUT}/free_pick.json"))["picked"]
+    man = json.load(open(f"{OUT}/{name}.json"))["picked"]
+    rnd = "v2.2" if name == "free_pick" else f"v2.{name}"
     n = {"approved": 0, "rejected": 0}
     for i, m in enumerate(man):
         pid, why = m["picture_id"], rejects.get(str(i))
@@ -111,13 +120,13 @@ def decide(rejects):
             D.pictures.update_one({"id": pid}, {"$set": {"status": "Rejected", "reject_reason": f"VIBE2 review: {why}", "decided_by": "builder VIBE2 eye review (full resolution)", "decided_at": now()}})
             n["rejected"] += 1
         else:
-            D.pictures.update_one({"id": pid}, {"$set": {"status": "Approved", "vibe2": "free", "decided_by": "builder VIBE2 eye review (full resolution)", "decided_at": now()}})
+            D.pictures.update_one({"id": pid}, {"$set": {"status": "Approved", "vibe2": D.pictures.find_one({"id": pid}).get("vibe2") or "free", "decided_by": "builder VIBE2 eye review (full resolution)", "decided_at": now()}})
             D.assets.update_one({"id": D.pictures.find_one({"id": pid})["asset_id"]}, {"$set": {"classification": "approved"}})
             n["approved"] += 1
-        D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected" if why else "approved", "reason": why or "", "round": "v2.2",
+        D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected" if why else "approved", "reason": why or "", "round": rnd,
                                                                          "by": "builder VIBE2 eye review (full resolution, on-poster crop)", "at": now()}}, upsert=True)
         if why:
-            D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": pid}, {"$set": {"reason": why, "round": "v2.2", "at": now()}}, upsert=True)
+            D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": pid}, {"$set": {"reason": why, "round": rnd, "at": now()}}, upsert=True)
     print(json.dumps(n))
 
 
@@ -130,6 +139,6 @@ if __name__ == "__main__":
     elif c == "pick":
         pick()
     elif c == "sheets":
-        sheets()
+        sheets(*sys.argv[2:3])
     elif c == "decide":
-        decide(json.loads(sys.argv[2]))
+        decide(json.loads(sys.argv[2]), *sys.argv[3:4])

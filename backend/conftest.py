@@ -111,6 +111,7 @@ class FakeChat:
 
 def _zero_spend():
     import socket
+    os.environ["VV_TESTS"] = "1"  # VIBE2: vibe2_ai.guard refuses under tests
     for k in AI_KEYS:
         os.environ.pop(k, None)
     real = socket.getaddrinfo
@@ -139,3 +140,19 @@ def _no_blocked_ai_call():
     yield
     if len(BLOCKED) > n:
         pytest.fail(f"QA1: test attempted an AI provider call: {BLOCKED[n:]}", pytrace=False)
+
+
+def _vibe2_calls():
+    from pymongo import MongoClient
+    from dotenv import dotenv_values
+    env = dotenv_values("/app/backend/.env")
+    return MongoClient(env["MONGO_URL"])[env["DB_NAME"]].ai_calls.count_documents({"kind": "vibe2_image"})
+
+
+VIBE2_AT_START = _vibe2_calls()  # VIBE2 (REQ-1540): tests can never call the vibe2 image path, even with VV_ALLOW_PAID_TESTS=1
+
+
+def pytest_sessionfinish(session):
+    if not hasattr(session.config, "workerinput") and _vibe2_calls() > VIBE2_AT_START:
+        session.exitstatus = 1
+        print(f"\nVIBE2: tests added vibe2_image ai_calls rows ({_vibe2_calls() - VIBE2_AT_START}) — failing the run")
