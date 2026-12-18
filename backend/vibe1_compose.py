@@ -227,7 +227,7 @@ def note_row_reject(d, pid, now, reason=None):
         own = {x.get("picture_id") for x in (d.boards.find_one({"code": vb.get("source_code")}, {"_id": 0, "mb23_credits": 1}) or {}).get("mb23_credits") or []}
         for r in vb["rows"]:
             ids = [x["picture_id"] for x in r["pictures"]]
-            if pid in ids and r.get("source") and pid in own:  # BC1c (REQ-1545): the room board's own source picture is flawed → Needs more rooms
+            if pid in ids and r.get("source") and pid in own and ids.index(pid) == 0:  # BC1c (REQ-1545): the room board's own lead source picture is flawed → Needs more rooms
                 d.vibe_source_flawed.update_one({"vibe_id": vb["id"], "picture_id": pid}, {"$set": {"room": r["room"], "reason": reason, "at": now}}, upsert=True)
             if pid in ids and (not r.get("source") or ids.index(pid) > 0):
                 c = d.vibe_row_rejects.find_one_and_update({"vibe_id": vb["id"], "room": r["room"]}, {"$addToSet": {"pictures": pid}, "$set": {"at": now}},

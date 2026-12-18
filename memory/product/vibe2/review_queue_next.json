@@ -1,6 +1,6 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T10:13:44.253871+00:00",
+ "at": "2026-12-18T10:15:09.254708+00:00",
  "boards": [
   {
    "board": "VB-MB-012",
@@ -117,6 +117,12 @@
    "render_id": "607d1291-1d64-58a9-8cd9-235e0dc7ed23"
   },
   {
+   "board": "VB-MB-112",
+   "level": "Luxe",
+   "title": "Champagne Luxe",
+   "render_id": "25f89e43-270a-5b10-ba82-5149deeaf23f"
+  },
+  {
    "board": "VB-MB-132",
    "level": "Modern",
    "title": "Warm Walnut Modern",
@@ -141,6 +147,18 @@
    "render_id": "ba7942df-64d4-5d84-84c9-43f72ec9705a"
   },
   {
+   "board": "VB-MB-152",
+   "level": "Modern",
+   "title": "Terracotta Earth",
+   "render_id": "98055508-c46a-5966-a680-6db26f2da8f3"
+  },
+  {
+   "board": "VB-MB-154",
+   "level": "Modern",
+   "title": "Terracotta Earth",
+   "render_id": "8811fb32-82a3-5bcc-92c5-cfd79fb4f5f2"
+  },
+  {
    "board": "VB-MB-164",
    "level": "Modern",
    "title": "Soft Pastel Modern",
@@ -157,6 +175,12 @@
    "level": "Modern",
    "title": "Rattan Boho",
    "render_id": "d61dc04f-39d4-557a-a0ff-bce2f5022cb6"
+  },
+  {
+   "board": "VB-MB-178",
+   "level": "Modern",
+   "title": "Rattan Boho",
+   "render_id": "6319ff41-778b-5672-9055-c42445274854"
   },
   {
    "board": "VB-MB-187",
@@ -195,6 +219,24 @@
    "render_id": "9abe2d34-48cb-589f-9fb5-d70e6af92855"
   },
   {
+   "board": "VB-MB-221",
+   "level": "Modern",
+   "title": "Kerala Teak Courtyard",
+   "render_id": "fd16c059-398b-55c3-9371-7f1fe788f1e9"
+  },
+  {
+   "board": "VB-MB-223",
+   "level": "Modern",
+   "title": "Kerala Teak Courtyard",
+   "render_id": "42a05e70-b234-5107-b919-b25437767355"
+  },
+  {
+   "board": "VB-MB-224",
+   "level": "Modern",
+   "title": "Kerala Teak Courtyard",
+   "render_id": "2764e5d7-9c63-5b58-b9e4-c3eb688c8ea6"
+  },
+  {
    "board": "VB-MB-265",
    "level": "Minimal",
    "title": "Konkan Monsoon",
@@ -211,6 +253,12 @@
    "level": "Minimal",
    "title": "Konkan Monsoon",
    "render_id": "e670de64-b1c1-51b6-8613-d5b694ecf973"
+  },
+  {
+   "board": "VB-MB-271",
+   "level": "Minimal",
+   "title": "Konkan Monsoon",
+   "render_id": "7a61d628-81b7-56fd-b83f-0feb5b620a35"
   },
   {
    "board": "VB-MB-304",
@@ -231,10 +279,22 @@
    "render_id": "2ce796b1-b751-5bde-80f4-43ce492deadb"
   },
   {
+   "board": "VB-MB-325",
+   "level": "Minimal",
+   "title": "Ladakh Stone & Wool",
+   "render_id": "c6fdf2b8-f90f-5726-b94b-03e3a4cab06f"
+  },
+  {
    "board": "VB-MB-347",
    "level": "Minimal",
    "title": "Wabi-Sabi",
    "render_id": "4115ab3a-076c-55ba-ab48-48c8fb1d118d"
+  },
+  {
+   "board": "VB-MB-352",
+   "level": "Minimal",
+   "title": "Neutral Minimalism",
+   "render_id": "22fdb385-edf7-52da-9d57-abab14c61c22"
   },
   {
    "board": "VB-MB-362",
@@ -295,6 +355,12 @@
    "level": "Modern",
    "title": "Warm Walnut Modern",
    "render_id": "e9a1092d-cfae-59d0-905c-19a6615bbbee"
+  },
+  {
+   "board": "VB-MB-432",
+   "level": "Modern",
+   "title": "Rattan Boho",
+   "render_id": "9c30f71d-458b-511e-9a41-efdab5f293cd"
   },
   {
    "board": "VB-MB-514",

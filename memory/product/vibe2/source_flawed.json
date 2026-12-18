@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T10:13:44.253871+00:00",
- "boards": 42,
+ "at": "2026-12-18T10:15:09.254708+00:00",
+ "boards": 30,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -55,14 +55,6 @@
    "board": "VB-MB-062",
    "source_code": "MB-062",
    "room": "Kids room",
-   "picture_id": "55227701004e",
-   "reason": "source picture flawed",
-   "flaw": "low floor (low-rise across at eye level) + plush bunny with face"
-  },
-  {
-   "board": "VB-MB-062",
-   "source_code": "MB-062",
-   "room": "Kids room",
    "picture_id": "90d9879caac6",
    "reason": "source picture flawed",
    "flaw": "palms in view at tree level (low floor)"
@@ -92,38 +84,6 @@
    "flaw": "open printed cookbook/brochure on counter"
   },
   {
-   "board": "VB-MB-112",
-   "source_code": "MB-112",
-   "room": "Study",
-   "picture_id": "40ac28d312de",
-   "reason": "source picture flawed",
-   "flaw": "low floor: neighbouring low-rise at eye level; raw concrete wall"
-  },
-  {
-   "board": "VB-MB-148",
-   "source_code": "MB-148",
-   "room": "Master bedroom",
-   "picture_id": "e7460b5ca6bf",
-   "reason": "source picture flawed",
-   "flaw": "vignette only (mirror + shelf), not a master bedroom"
-  },
-  {
-   "board": "VB-MB-152",
-   "source_code": "MB-152",
-   "room": "Study",
-   "picture_id": "fced359ff29a",
-   "reason": "source picture flawed",
-   "flaw": "low floor view; shelves of books with printed covers/figures"
-  },
-  {
-   "board": "VB-MB-154",
-   "source_code": "MB-154",
-   "room": "Bath",
-   "picture_id": "953abea16c66",
-   "reason": "source picture flawed",
-   "flaw": "Nordic bath: European panelled door and floor-heating thermostat"
-  },
-  {
    "board": "VB-MB-165",
    "source_code": "MB-165",
    "room": "Master bedroom",
@@ -148,14 +108,6 @@
    "flaw": "low floor: neighbouring building at eye level across a garden"
   },
   {
-   "board": "VB-MB-178",
-   "source_code": "MB-178",
-   "room": "Bath",
-   "picture_id": "2b3d4f232542",
-   "reason": "source picture flawed",
-   "flaw": "figurative line-art body print"
-  },
-  {
    "board": "VB-MB-179",
    "source_code": "MB-179",
    "room": "Balcony",
@@ -170,14 +122,6 @@
    "picture_id": "d2c4d22e176a",
    "reason": "source picture flawed",
    "flaw": "low floor: trees at eye level; shelves of titled books"
-  },
-  {
-   "board": "VB-MB-185",
-   "source_code": "MB-185",
-   "room": "Study",
-   "picture_id": "4eacf480baf7",
-   "reason": "source picture flawed",
-   "flaw": "low floor, tiled-roof house in view; shelves of titled books"
   },
   {
    "board": "VB-MB-191",
@@ -228,30 +172,6 @@
    "flaw": "readable book title on side table, CGI bedroom with no window truth"
   },
   {
-   "board": "VB-MB-221",
-   "source_code": "MB-221",
-   "room": "Study",
-   "picture_id": "27b8a9053fe6",
-   "reason": "source picture flawed",
-   "flaw": "low floor: low-rise neighbour at eye level; shelves of titled books"
-  },
-  {
-   "board": "VB-MB-223",
-   "source_code": "MB-223",
-   "room": "Bath",
-   "picture_id": "01cbe6ac3a8e",
-   "reason": "source picture flawed",
-   "flaw": "hotel bathroom, no apartment truth"
-  },
-  {
-   "board": "VB-MB-224",
-   "source_code": "MB-224",
-   "room": "Balcony",
-   "picture_id": "82cdc69b6d42",
-   "reason": "source picture flawed",
-   "flaw": "low-rise houses, palms and tiled roof in view"
-  },
-  {
    "board": "VB-MB-225",
    "source_code": "MB-225",
    "room": "Living",
@@ -266,14 +186,6 @@
    "picture_id": "16a50d027ef6",
    "reason": "source picture flawed",
    "flaw": "hotel suite (desk phone, minibar)"
-  },
-  {
-   "board": "VB-MB-271",
-   "source_code": "MB-271",
-   "room": "Bath",
-   "picture_id": "3b53cc2c794d",
-   "reason": "source picture flawed",
-   "flaw": "US bath: text sign (Relax breathe smile), US sockets"
   },
   {
    "board": "VB-MB-272",
@@ -308,36 +220,12 @@
    "flaw": "sea/fjord + hills view, flagpole, low-rise house"
   },
   {
-   "board": "VB-MB-325",
-   "source_code": "MB-325",
-   "room": "Balcony",
-   "picture_id": "068e1a38600d",
-   "reason": "source picture flawed",
-   "flaw": "view dominated by open green field below the skyline"
-  },
-  {
    "board": "VB-MB-366",
    "source_code": "MB-366",
    "room": "Kitchen",
    "picture_id": "94105ca2c8cc",
    "reason": "source picture flawed",
    "flaw": "open printed cookbook/brochure on counter"
-  },
-  {
-   "board": "VB-MB-376",
-   "source_code": "MB-376",
-   "room": "Kitchen",
-   "picture_id": "1a206cea854a",
-   "reason": "source picture flawed",
-   "flaw": "Australian single-house kitchen, louvre windows"
-  },
-  {
-   "board": "VB-MB-432",
-   "source_code": "MB-432",
-   "room": "Living",
-   "picture_id": "304c69865963",
-   "reason": "source picture flawed",
-   "flaw": "low floor: mid-rise building and trees at eye level; titled books in TV unit"
   },
   {
    "board": "VB-MB-458",
