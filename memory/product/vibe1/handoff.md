@@ -29,3 +29,10 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - Excluded from non-source rooms: CGI / white void / cut-outs (near-white colourless share ≥ .42, or 3d/render/isolated/cut-out words), detail shots, room_conf < .7, captions naming another room (dining photo tagged kitchen), regional looks (tatami, Moroccan, farmhouse…) unless the board names them.
 - Result: 131 would compose (minimal 58 · modern 54 · royal 19), 292 Needs more rooms (missing Kids room 282 · Dining 234 · Kitchen 226 · Master bedroom 147 · Living 144). Rooms per board 4:83 · 5:40 · 6:8. 356 pictures, max 19 uses. Guard 0 changed; ledger 1810 / ₹1,983.52.
 - Renders: MB-206 (now Needs more rooms, Balcony only), MB-058 (Needs more rooms: Living, Master bedroom, Dining), MB-004, MB-033 (random minimal), MB-059 (random premium).
+
+## VB2 — review by eye (resumable)
+- Tool `backend/scripts/vibe1_review.py`: `next` (round of 60 pictures, picked to complete boards first, sheets of 4 tiles at the exact on-board size 692×461 in /tmp/vb2/), `decide R '{"i": "reason"}'`, `settle` (recompose with rejects, approve boards whose every picture passed), `export` (needs_more_rooms.csv + summary).
+- Records: `vibe_picture_reviews` (decision, reason, round), `vibe_rejects` ("*" = never picked again anywhere), `vibe_rounds`.
+- Round 1 (18 Dec): 60 pictures → 29 approved, 31 rejected (faces/figure art 4, dated/ordinary 13, CGI 5, hotel/showroom/office 4, readable text 2, clutter/crop/pet 3). After recompose: 1 board approved (VB-MB-099), 112 composed waiting for review, 310 Needs more rooms.
+- Content gap export: `vibe1/needs_more_rooms.csv` (310 boards, 1114 missing room rows, with eligible pictures now) and `needs_more_rooms_summary.json` (by level · room; Kids room is the biggest gap at every level).
+- Next: round 2+ (`python scripts/vibe1_review.py next`) — ~290 pictures still unreviewed on composed boards.

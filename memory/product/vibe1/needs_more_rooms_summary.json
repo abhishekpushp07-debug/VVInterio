@@ -1,0 +1,21 @@
+{
+ "boards": 310,
+ "rows": 1114,
+ "gap_by_level_room": {
+  "modern \u00b7 Kids room": 109,
+  "royal \u00b7 Kids room": 103,
+  "modern \u00b7 Dining": 94,
+  "royal \u00b7 Kitchen": 89,
+  "royal \u00b7 Dining": 88,
+  "minimal \u00b7 Kids room": 87,
+  "royal \u00b7 Living": 84,
+  "modern \u00b7 Kitchen": 79,
+  "royal \u00b7 Master bedroom": 76,
+  "minimal \u00b7 Dining": 72,
+  "minimal \u00b7 Kitchen": 68,
+  "modern \u00b7 Living": 62,
+  "modern \u00b7 Master bedroom": 58,
+  "minimal \u00b7 Master bedroom": 25,
+  "minimal \u00b7 Living": 20
+ }
+}
