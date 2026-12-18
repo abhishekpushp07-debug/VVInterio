@@ -393,4 +393,5 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | V2.5 | Recompose, gates, vibe rounds 21–28, full-res spot check of 60 | builder-done | (see git log) | 120 approved (Minimal 53 · Modern 43 · Luxe 24), 303 Needs more rooms; 5 flawed pictures found + fixed, 0 known left |
 | V2.6 | Report | builder-done | (see git log) | renders vibe2/renders/*-vibe2.jpg |
 | V2.7 | Content truth after iteration_77 FAIL: 8 root rejects, apartment-truth rule (every row) + same-shoot check, eye pass of 126 non-AI pictures, recompose, 30-poster spot check, BOOK1 fixture kept by sweeps | builder-done (awaiting retest) | (see git log) | 70 approved (Minimal 35 · Modern 18 · Luxe 17), 353 Needs more rooms; 51 dropped; 1 flaw found + fixed |
+| V2.8 | iteration_78 fixes: 3 rejects, window/door eye pass of 71 non-AI pictures (9 rejects), variety cap for all pictures (6 boards / 3 leads incl. source rows) | builder-done (V2.4 cont. + V2.5 pending) | (see git log) | 44 approved (Minimal 18 · Modern 11 · Luxe 15), 379 Needs more rooms |
 

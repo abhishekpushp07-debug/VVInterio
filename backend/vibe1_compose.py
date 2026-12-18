@@ -276,7 +276,7 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset()):
     src = sorted([p for p in own if p["id"] in ok_pics and p.get("room_class") in room_set(src_room)], key=lambda p: pal_dist(palette, p.get("palette")))
     src_pick = []
     for p in src:
-        if len(src_pick) < 2 and fresh(p):
+        if len(src_pick) < 2 and fresh(p) and uses[0][p["id"]] < caps(p)[0] and (src_pick or uses[1][p["id"]] < caps(p)[1]):  # V2.8c cap covers source rows too
             take(p)
             src_pick.append(p)
     if src_pick:

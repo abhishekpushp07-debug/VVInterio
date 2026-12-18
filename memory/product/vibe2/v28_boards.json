@@ -1,0 +1,35 @@
+{
+"dropped_v28": [
+"VB-MB-012",
+"VB-MB-013",
+"VB-MB-024",
+"VB-MB-033",
+"VB-MB-038",
+"VB-MB-054",
+"VB-MB-084",
+"VB-MB-107",
+"VB-MB-135",
+"VB-MB-157",
+"VB-MB-161",
+"VB-MB-162",
+"VB-MB-180",
+"VB-MB-181",
+"VB-MB-182",
+"VB-MB-183",
+"VB-MB-186",
+"VB-MB-187",
+"VB-MB-189",
+"VB-MB-305",
+"VB-MB-337",
+"VB-MB-352",
+"VB-MB-395",
+"VB-MB-409",
+"VB-MB-410"
+],
+"new_v28": [],
+"counts": {
+"minimal": 18,
+"modern": 12,
+"royal": 15
+}
+}

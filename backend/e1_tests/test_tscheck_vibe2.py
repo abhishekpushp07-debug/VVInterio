@@ -46,3 +46,15 @@ def test_v27_apartment_truth_and_same_shoot():
         ps = [P[p["picture_id"]] for r in b["rows"] for p in r["pictures"] if p["picture_id"] in P]
         assert all(V.apartment_ok(p) for p in ps), b["id"]
         assert not any(V.same_shoot(x, y) for k, x in enumerate(ps) for y in ps[k + 1:]), b["id"]
+
+
+def test_v28_variety_cap_all_pictures():
+    from collections import Counter
+    import vibe1_compose as V
+    use, lead = Counter(), Counter()
+    for b in V.db().vibe_boards.find({"status": "approved"}, {"rows": 1}):
+        for r in b["rows"]:
+            for i, p in enumerate(r["pictures"]):
+                use[p["picture_id"]] += 1
+                lead[p["picture_id"]] += i == 0
+    assert max(use.values()) <= 6 and max(lead.values()) <= 3

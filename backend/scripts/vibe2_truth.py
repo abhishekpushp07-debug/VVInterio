@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from vibe1_review import D, R, fetch, now  # noqa: E402
 
-OUT, TMP = "/app/memory/product/vibe2/truth_pass.json", "/tmp/v2t"
+OUT, TMP = os.environ.get("TRUTH_OUT", "/app/memory/product/vibe2/truth_pass.json"), os.environ.get("TRUTH_TMP", "/tmp/v2t")
 
 
 def sheets():
@@ -40,9 +40,9 @@ def reject(why):
     man = json.load(open(OUT))
     for i, reason in why.items():
         pid = man[int(i)]["picture_id"]
-        D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected", "reason": f"V2.7 apartment truth: {reason}", "round": "v2.7",
+        D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected", "reason": f"{os.environ.get('TRUTH_TAG', 'V2.7 apartment truth')}: {reason}", "round": os.environ.get("TRUTH_ROUND", "v2.7"),
                                                                           "by": "builder V2.7 apartment-truth eye pass (2-up poster crop)", "at": now()}}, upsert=True)
-        D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": pid}, {"$set": {"reason": f"V2.7 apartment truth: {reason}", "round": "v2.7", "at": now()}}, upsert=True)
+        D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": pid}, {"$set": {"reason": f"{os.environ.get('TRUTH_TAG', 'V2.7 apartment truth')}: {reason}", "round": os.environ.get("TRUTH_ROUND", "v2.7"), "at": now()}}, upsert=True)
     print({"rejected": len(why), "checked": len(man)})
 
 
