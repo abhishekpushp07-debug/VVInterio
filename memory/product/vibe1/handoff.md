@@ -62,3 +62,11 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - Guard before → now: 0 changed; ledger 1810 / ₹1,983.52. Vibe tests 14/14. tscheck archived (incl. d4830d34e868, 4fc5cb1ce60a, 8fc9f6973a9c).
 - Round 4 (18 Dec): 60 pictures → 24 approved, 36 rejected. After settle: 22 approved boards, 54 composed waiting, 347 Needs more rooms.
 - Round 5 (18 Dec): 60 pictures → 26 approved, 34 rejected. After settle: 38 approved boards, 36 composed waiting, 349 Needs more rooms.
+
+## Session status (18 Dec, end of round 5) — RESUME HERE
+- 300 pictures reviewed over rounds 1–5: 139 approved, 161 rejected. Rejects by kind: dated/ordinary/bare/dim 41 · awkward crop/close-up/odd angle 30 · clutter/pets 29 · faces/figures/people 23 · CGI (white-void/plastic/game-like) 18 · readable text/logos 10 · hotel/showroom/office 9 · off-look 1.
+- Boards: 38 approved (Minimal 18 · Modern 11 · Luxe 9), all rendered. 36 composed waiting, 349 Needs more rooms.
+- Still to do: round 6 (64 unreviewed pictures on the 36 waiting boards; more may appear after recompose), then the full-resolution poster spot check of approved boards (≤ 2 flawed per 60).
+- Content-gap export regenerated: needs_more_rooms.csv (349 boards, 1278 rows) + summary.
+- Renders: renders/VB-MB-033-minimal-approved.jpg (Neutral Minimalism), VB-MB-053-modern-approved.jpg (Sage & Stone), VB-MB-107-luxe-approved.jpg (Champagne Luxe).
+- Guard before → now: 0 changed; ledger 1810 / ₹1,983.52. Vibe tests 14/14. /api/health and /api/openapi.json return 200. tscheck archived (incl. d4830d34e868, 4fc5cb1ce60a, 8fc9f6973a9c).

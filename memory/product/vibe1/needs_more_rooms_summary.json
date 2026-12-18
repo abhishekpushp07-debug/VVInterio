@@ -1,21 +1,22 @@
 {
- "boards": 345,
- "rows": 1248,
+ "boards": 349,
+ "rows": 1278,
  "gap_by_level_room": {
+  "modern \u00b7 Kids room": 114,
   "minimal \u00b7 Kids room": 111,
-  "modern \u00b7 Kids room": 111,
-  "royal \u00b7 Kids room": 110,
-  "modern \u00b7 Dining": 94,
+  "royal \u00b7 Kids room": 111,
+  "modern \u00b7 Dining": 98,
   "minimal \u00b7 Kitchen": 93,
-  "minimal \u00b7 Dining": 92,
+  "minimal \u00b7 Dining": 93,
+  "royal \u00b7 Living": 93,
   "royal \u00b7 Kitchen": 92,
   "royal \u00b7 Dining": 92,
-  "royal \u00b7 Living": 91,
+  "royal \u00b7 Master bedroom": 81,
   "modern \u00b7 Kitchen": 81,
-  "royal \u00b7 Master bedroom": 80,
-  "modern \u00b7 Living": 70,
-  "modern \u00b7 Master bedroom": 68,
-  "minimal \u00b7 Living": 32,
-  "minimal \u00b7 Master bedroom": 31
+  "modern \u00b7 Living": 77,
+  "modern \u00b7 Master bedroom": 76,
+  "minimal \u00b7 Living": 33,
+  "minimal \u00b7 Master bedroom": 32,
+  "modern \u00b7 Study": 1
  }
 }
