@@ -50,3 +50,4 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - WoA boards: World of Aesthetics → Inspiration boards (/boards, INSP1) and Present → Inspiration → WoA → Boards tab (insp2/WoaInMeeting.jsx line 42) both use insp1 BoardGallery → BoardViewer, which carries "See the whole home". Verified on /boards: MB-099 shows it and opens the vibe viewer; Escape closes only the vibe viewer; MB-206 shows none. Product/photo cards untouched.
 
 - Round 2 (18 Dec, CGI rule: photo-real renders OK): 60 pictures → 26 approved, 34 rejected. After settle: 6 approved boards, 88 composed waiting, 329 Needs more rooms.
+- Round 3 (18 Dec): 60 pictures → 34 approved, 26 rejected. After settle: 13 approved boards, 65 composed waiting, 345 Needs more rooms. Stopped here (session budget); resume with `next` (round 4).
