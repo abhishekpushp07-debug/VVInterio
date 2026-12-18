@@ -13,7 +13,7 @@ import InDesignChapter from "../p6/InDesignChapter";
 import CustomiseChapter from "../p6/CustomiseChapter";
 import { openFamily } from "../p6/common";
 import ColoursChapter from "../p7/ColoursChapter";
-import ReviewChapter from "../p7/ReviewChapter";
+import BookChapter from "../book1/BookChapter";
 import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
 import InspirationChapter from "../insp2/InspirationChapter";
@@ -52,6 +52,7 @@ export default function Present() {
   useEffect(() => { setMirror((v) => api.patch(`/present/${sid}`, { viewer: v || {} }).catch(() => {})); return () => setMirror(null); }, [sid, setMirror]);
   useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
   const focus = (fc) => { lastFocus.current = fc || {}; return api.patch(`/present/${sid}`, { focus: fc }).catch(() => {}); };
+  const bookFocus = (n) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, book_page: n || null } }).catch(() => {});  // BOOK1: the TV mirrors the open spread
   const inspFocus = (code) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, insp_board: code || null } }).catch(() => {});  // INSP1: the TV mirrors the opened board
   const live = useRef(null);  // POOL1 (a): the chapter the staff just picked, before the PATCH answers
   const patch = async (body) => { if (body.chapter) live.current = body.chapter; try { const d = (await api.patch(`/present/${sid}`, body)).data; if (!body.chapter || d.chapter === live.current) live.current = null; setS(d); } catch (e) { live.current = null; toast.error(errMsg(e)); } };
@@ -70,7 +71,7 @@ export default function Present() {
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
-        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className="min-w-0 flex-1" />
+        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className="min-w-0 flex-1" />
         <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
@@ -89,7 +90,7 @@ export default function Present() {
         <LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></main>}
       {flat && s.chapter === "customise" && <main className="mt-8"><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
       {flat && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
-      {flat && s.chapter === "review" && <main className="mt-8"><ReviewChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} isOwner={["Owner", "Estimator"].includes(user?.role)} /></main>}
+      {flat && s.chapter === "review" && <main className="mt-8"><BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} /></main>}
       {s.chapter === "flat" && <main className="mt-8"><YourFlat f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
       {!["indesign", "inspiration", "customise", "moodboards", "review", "flat"].includes(s.chapter) && <main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
         <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>

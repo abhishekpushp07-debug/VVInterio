@@ -3,7 +3,7 @@ import hashlib
 import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field
@@ -117,13 +117,35 @@ async def public_share(token: str, response: Response):
     return await payload(s)
 
 
-@router.get("/public/share/{token}/media/{asset_id}", summary="An image on that share page only, only while the link is live")
-async def share_media(token: str, asset_id: str):
+BOOKS = {}
+
+
+async def share_book(s):
+    """BOOK1: the read-only book for this share link (cached 2 min per link)."""
+    import time
+    import book1
+    hit = BOOKS.get(s["id"])
+    if not hit or hit[0] < time.time():
+        b = await book1.build(s["family_id"], s["unit_id"], {"name": ""})
+        hit = BOOKS[s["id"]] = (time.time() + 120, b, book1.assets_of(b))
+    return hit
+
+
+@router.get("/public/share/{token}/book", summary="BOOK1: the read-only book 'Your beautiful home as imagined' for this share link. No prices, no staff names. 410 once expired or revoked")
+async def public_share_book(token: str, response: Response):
+    s = await live(token)
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return (await share_book(s))[1]
+
+
+@router.get("/public/share/{token}/media/{asset_id}", summary="An image on that share page (or its book; variant=large for the book) only, only while the link is live")
+async def share_media(token: str, asset_id: str, variant: Literal["card", "large"] = "card"):
     from media import _serve
     s = await live(token)
-    if asset_id not in assets_of(await payload(s)):
+    if asset_id not in assets_of(await payload(s)) and asset_id not in (await share_book(s))[2]:
         raise AppError(404, "Image not found")
-    data, mime = await _serve(asset_id, "card")
+    data, mime = await _serve(asset_id, variant)
     return Response(content=data, media_type=mime, headers={"Cache-Control": "private, max-age=600", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff"})
 
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { BASE } from "../lib/api";
+import { BookReader } from "./book1/BookReader";
 
 // FM5 F5.2: the family's private share page — loved designs + hearted pictures; no prices, no staff names
 const img = (token, im) => (im?.asset_id ? `${BASE}/api/public/share/${token}/media/${im.asset_id}` : im?.url || null);
@@ -24,14 +25,22 @@ export default function SharePage() {
   const { token } = useParams();
   const [d, setD] = useState(null);
   const [gone, setGone] = useState(false);
+  const [book, setBook] = useState(null);
+  const [list, setList] = useState(false);
+  useEffect(() => { axios.get(`${BASE}/api/public/share/${token}/book`).then((r) => setBook(r.data)).catch(() => setList(true)); }, [token]);
   useNoIndex();
   useEffect(() => { axios.get(`${BASE}/api/public/share/${token}`).then((r) => setD(r.data)).catch(() => setGone(true)); }, [token]);
   if (gone) return <main className="grid min-h-screen place-items-center bg-[#F6F1E8] px-6" data-testid="share-gone">
     <div className="max-w-md space-y-2 text-center"><p className="font-serif text-3xl text-[#2B2620]">This link is no longer active</p><p className="text-[#2B2620]/65">Shared links work for 7 days. Ask the studio for a new one.</p></div></main>;
   if (!d) return <main className="min-h-screen bg-[#F6F1E8]" aria-busy="true" data-testid="share-loading" />;
+  const big = (id) => (id ? `${BASE}/api/public/share/${token}/media/${id}?variant=large` : null);
+  if (book && !list) return <main className="min-h-screen bg-[#EFE9DF] px-4 py-8 sm:px-10" data-testid="share-book">  {/* BOOK1: the read-only book */}
+    <BookReader book={book} img={big} himg={(h) => (h?.asset_id ? big(h.asset_id) : h?.img || null)} onList={() => setList(true)} />
+    <footer className="mx-auto mt-10 max-w-5xl text-center text-xs text-[#2B2620]/50">Private link · works until {new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "long" })}</footer></main>;
   return <main className="min-h-screen bg-[#F6F1E8] px-5 py-10 sm:px-10" data-testid="share-page">
     <header className="mx-auto max-w-5xl space-y-2"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6A3B]">VV Interio · for the {d.family}</p>
       <h1 className="font-serif text-4xl text-[#2B2620] sm:text-5xl" data-testid="share-title">Your saved designs</h1>
+      {book && <button type="button" onClick={() => setList(false)} className="rounded-full border border-[#C9BBA6] px-4 py-1.5 text-sm text-[#2B2620] hover:bg-white" data-testid="share-book-view-btn">Book view</button>}
       <p className="text-[#2B2620]/65" data-testid="share-flat">{[d.project, d.flat, d.flat_type].filter(Boolean).join(" · ")}</p></header>
     <section className="mx-auto mt-8 max-w-5xl space-y-4"><h2 className="text-lg font-semibold text-[#2B2620]">Designs you loved</h2>
       {d.designs.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{d.designs.map((x) => <Card key={x.id} src={img(token, x.image)} title={x.name} sub={`${x.level}${x.chosen ? " · your choice" : ""}`} testid={`share-design-${x.id}`}>

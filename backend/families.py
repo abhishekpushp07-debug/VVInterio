@@ -478,6 +478,12 @@ async def tv_extra(link, s, f):
 
 async def tv_chapter(link, s, f):
     from selection import context, customise_view, indesign_view
+    if s["chapter"] == "review" and (s.get("focus") or {}).get("book_page"):  # BOOK1: the TV mirrors the open spread
+        import book1
+        b = await book1.build(f["id"], s.get("unit_id"), {"name": ""})
+        n = min(max(int(s["focus"]["book_page"]), 1), b["total"])
+        await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(book1.assets_of({"pages": [b["pages"][n - 1]]}))}})
+        return {"book": {**b["pages"][n - 1], "total": b["total"], "book_title": b["title"]}}
     if (s.get("focus") or {}).get("insp_board"):  # INSP1 REQ-1285: the board opened in Present's gallery, full screen on the TV
         import insp1
         b = await insp1.tv_board(s["focus"]["insp_board"])

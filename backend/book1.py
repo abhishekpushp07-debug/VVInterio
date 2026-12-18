@@ -14,8 +14,9 @@ from pool1 import AREA_KEY, BED, base_rows
 
 router = APIRouter(prefix="/api/book", tags=["BOOK1 your beautiful home"])
 TITLE, TITLE_HI = "Your beautiful home as imagined", "आपका सुंदर घर, जैसा सोचा"
+SKEY = {"master_bedroom": "master"}
 EMPTY = "We'll design this room together next"
-STUDIO = {"name": "VV Interio", "line": "Designed with you by VV Interio", "contact": "studio@vvinterio.com"}
+STUDIO_LINE = "Designed with you by VV Interio"
 
 
 def ft_in(v):
@@ -68,7 +69,11 @@ async def build(fid, unit_id, user):
     proj = (fl.get("project") or {}).get("name")
     rooms = [r for r in fl.get("rooms") or [] if r.get("scope") != "out"]
     pages, used = [], set()
-    hero = next((p for r in snap["rooms"] for p in r.get("pictures") or []), None) or next((h.get("asset_id") for h in hearts if h.get("asset_id")), None)
+    st = sel.get("chosen") and await db.indesign_styles.find_one({"id": sel["chosen"]["style_id"]}, {"_id": 0, "hero": 1, "rooms": 1})
+    srooms = (st or {}).get("rooms") or {}
+    spic = {p["id"]: p["asset_id"] async for p in db.pictures.find({"id": {"$in": [x for v in srooms.values() for x in v]}, "asset_id": {"$ne": None}}, {"_id": 0, "id": 1, "asset_id": 1})}
+    sp = st and st.get("hero") and await db.pictures.find_one({"id": st["hero"]}, {"_id": 0, "asset_id": 1})
+    hero = (sp or {}).get("asset_id") or next((p for r in snap["rooms"] for p in r.get("pictures") or []), None) or next((h.get("asset_id") for h in hearts if h.get("asset_id")), None)
     pages.append({"kind": "cover", "title": TITLE, "title_hi": TITLE_HI, "family": display_name(c["f"]["family"]["name"]), "place": " · ".join(x for x in (proj, fl.get("label")) if x),
                   "date": datetime.now(timezone.utc).strftime("%-d %B %Y"), "hero": hero, "style": (snap.get("style") or {}).get("label")})
     pages.append({"kind": "home", "title": "Your home", "plan": (snap.get("plan2d") or {}).get("asset_id"), "rooms": [{"name": r["name"], "size": size_of(r)} for r in rooms],
@@ -84,8 +89,10 @@ async def build(fid, unit_id, user):
         mat = (s.get("board") or {}).get("material_direction")
         swatches += [p for p in pal if p not in swatches]
         materials += [mat] if mat and mat not in materials else []
-        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": (s.get("pictures") or [None])[0], "hearts": [{k2: h.get(k2) for k2 in ("title", "asset_id", "img")} for h in mine]
-                + [{"title": x["title"], "asset_id": x["asset"]} for x in s.get("cards") or [] if x.get("asset") and x["asset"] not in (s.get("pictures") or [])][:4 - min(len(mine), 4)],
+        near = sorted(((SKEY.get(rk, rk), v) for rk, v in srooms.items()), key=lambda t: t[0] != k)
+        scene = next((spic[x] for rk, v in near if k and same(rk, k) for x in v if x in spic), None) if s else None  # the chosen design's own picture of this room
+        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": scene or (s.get("pictures") or [None])[0], "hearts": [{k2: h.get(k2) for k2 in ("title", "asset_id", "img")} for h in mine]
+                + [{"title": x["title"], "asset_id": x["asset"]} for x in s.get("cards") or [] if x.get("asset") and x["asset"] not in (s.get("pictures") or [])[:0 if scene else 1]][:4 - min(len(mine), 4)],
                 "board": (s.get("board") or {}).get("name"), "mood": s.get("mood_words") or "", "swatches": pal, "materials": mat, "items": s.get("items") or []}
         page["empty"] = not (page["design"] or page["hearts"] or page["items"])
         if page["empty"]:
@@ -95,7 +102,8 @@ async def build(fid, unit_id, user):
     rest = [h for h in hearts if h["key"] not in used]
     pages.append({"kind": "loved", "title": "Inspirations you loved", "hearts": [{k2: h.get(k2) for k2 in ("title", "asset_id", "img")} for h in rest[:9]],
                   "note": None if rest else "Hearts you add in the meeting appear here"})
-    pages.append({"kind": "closing", "title": STUDIO["line"], "contact": STUDIO["contact"], "family": pages[0]["family"]})
+    st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}  # the studio's own details from Settings, nothing invented
+    pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": pages[0]["family"]})
     for i, p in enumerate(pages):
         p["n"] = i + 1
     return {"title": TITLE, "title_hi": TITLE_HI, "family": pages[0]["family"], "unit_id": c["u"]["id"], "pages": pages, "total": len(pages)}

@@ -213,7 +213,7 @@ def page(c, b, p, cache):
         c.drawCentredString(W / 2, H / 2 + 60, p["title"])
         c.setFont("BkSans", 9)
         c.setFillColorRGB(*MUTED)
-        c.drawCentredString(W / 2, H / 2 + 32, p["contact"])
+        c.drawCentredString(W / 2, H / 2 + 32, p.get("contact") or "")
         c.setStrokeColorRGB(*LINE)
         for i, who in enumerate((p.get("family") or "Family", "VV Interio")):
             x = W / 2 - 250 + i * 290

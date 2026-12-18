@@ -10,6 +10,7 @@ import { sketchUrl } from "../../components/fit";
 import { tvPic } from "../p6/FitViews";
 import { CinemaPlayer } from "../../components/meeting/Cinema";
 import { FilmsSection, PlansSection } from "./YourFlat";
+import { BookPage } from "../book1/BookPage";
 import { WelcomeTableau } from "../../components/meeting/WelcomeTableau";
 
 // FIT1 REQ-815: the TV follows Fits my rooms / World of Aesthetics: pictures and fit captions only (no specs, prices or staff notes)
@@ -121,6 +122,7 @@ const TvInspiration = ({ b, t }) => <div className="grid items-center gap-10 xl:
     <div className="flex overflow-hidden rounded-[28px]">{b.palette.map((c) => <div key={c.role + c.hex} className="flex-1"><div style={{ background: c.hex }} className="h-36" /><div className="bg-white/85 px-3 py-2 text-lg"><b>{c.name}</b></div></div>)}</div></div></div>;
 
 export function Stage({ s, onPlay, tvToken }) {
+  if (s.book) return <div className="mx-auto max-w-[1500px]" data-testid="tv-book"><BookPage p={s.book} img={(id) => tvMedia(id, tvToken, "large")} himg={(h) => (h?.asset_id ? tvMedia(h.asset_id, tvToken, "large") : h?.img || null)} /></div>;
   if (s.inspiration) return <TvInspiration b={s.inspiration} t={tvToken} />;
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || CHAPTERS[0];
   if (ch.key === "moodboards" && s.colours) return <TvColours v={s.colours} t={tvToken} />;
