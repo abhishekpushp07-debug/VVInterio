@@ -152,3 +152,28 @@ def test_hearts_land_in_rooms_and_loved(F, B):
     shown = {t.lower() for t in titles}
     assert all(t in shown for t in SENT), [t for t in SENT if t not in shown]  # no heart is ever dropped
     assert all(h.get("asset_id") or h.get("img") for p in pages for h in p.get("hearts") or [])
+
+
+def test_titles_sentence_case_only():
+    import os
+    import sys
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+    from book1 import clean_title
+    assert clean_title("a living room with a painting on the wall") == "A living room with a painting on the wall"
+    assert clean_title("a living room with a painting on the wall... Wall") == "A living room with a painting on the wall"
+    assert clean_title("  sofa   in the  living room ") == "Sofa in the living room"
+    long = clean_title("a " + "very " * 30 + "long title")
+    assert len(long) <= 80 and long.endswith("…") and not long.endswith(" …")
+    assert clean_title("Ends... Here") == "Ends... Here"  # only an echo of the last word is dropped
+
+
+def test_room_hearts_are_only_real_hearts(B):
+    for p in B["pages"]:
+        if p["kind"] == "room":
+            assert all(h.get("kind") for h in p["hearts"]), p["title"]
+            assert all(not x.get("kind") and x.get("asset_id") for x in p["pieces"]), p["title"]
+    assert any(p.get("pieces") for p in B["pages"] if p["kind"] == "room")
+    raw = [p for p in B["pages"] for h in p.get("hearts") or [] if h["title"] and h["title"][0].islower()]
+    assert not raw

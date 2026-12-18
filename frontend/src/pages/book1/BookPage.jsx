@@ -13,8 +13,9 @@ const Head = ({ p }) => <header className="mb-6"><h2 className="font-serif text-
 
 function Room({ p, img, himg }) {
   if (p.empty) return <><Head p={p} /><Gentle note={p.note} testid="book-room-empty" /></>;
-  const main = p.design ? img(p.design) : himg(p.hearts[0]);
-  const rest = p.design ? p.hearts : p.hearts.slice(1);
+  const shown = [...p.hearts, ...(p.pieces || [])];  // the family's hearts first, then the chosen design's own pieces
+  const main = p.design ? img(p.design) : himg(shown[0]);
+  const rest = p.design ? shown : shown.slice(1);
   return <><Head p={p} /><div className="grid gap-7 md:grid-cols-[1.35fr_1fr]">
     <div className="aspect-[4/3] overflow-hidden rounded-[16px] bg-[#ECE5D9] md:aspect-auto md:h-[min(56vh,520px)]"><Pic src={main} alt={p.title} testid="book-room-design" className={!p.design && p.hearts[0]?.kind === "poster" ? "!object-contain p-3" : ""} /></div>
     <div className="space-y-5">

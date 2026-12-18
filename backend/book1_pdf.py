@@ -152,8 +152,9 @@ def page(c, b, p, cache):
         if p.get("empty"):
             gentle(c, M, 70, W - 2 * M, H - 200, p["note"])
             return
-        main = {"asset_id": p["design"]} if p.get("design") else (p["hearts"][0] if p["hearts"] else None)
-        rest = p["hearts"] if p.get("design") else p["hearts"][1:]
+        shown = p["hearts"] + p.get("pieces", [])  # the family's hearts first, then the chosen design's own pieces
+        main = {"asset_id": p["design"]} if p.get("design") else (shown[0] if shown else None)
+        rest = shown if p.get("design") else shown[1:]
         bw = W * 0.56
         img = pic(main, cache) if main else None
         if img and not p.get("design") and main.get("kind") == "poster":  # a board poster is shown whole, never cropped
@@ -167,7 +168,7 @@ def page(c, b, p, cache):
         else:
             gentle(c, M, 70, bw, H - 200, "Your design picture")
         x, y, cw = M + bw + 28, H - 140, W - M - (M + bw + 28)
-        if not p.get("design") and main:
+        if not p.get("design") and main and p["hearts"]:
             y = text(c, "YOU LOVED", x, y, "BkSansB", 6.5, MUTED) - 4
             y = text(c, main.get("title") or "", x, y, "BkSerif", 15, INK, cw, 19) - 16
         if rest:
@@ -215,7 +216,7 @@ def page(c, b, p, cache):
             im = pic(h, cache)
             if im:
                 cover_img(c, im, x, y, gw, gh, 8)
-            text(c, (h.get("title") or "")[:60], x, y - 13, "BkSans", 7.5, MUTED, gw)
+            text(c, h.get("title") or "", x, y - 13, "BkSans", 7.5, MUTED, gw)
         if p.get("more"):
             c.setFont("BkSerifIt", 11)
             c.setFillColorRGB(*MUTED)

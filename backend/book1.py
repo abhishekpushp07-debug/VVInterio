@@ -1,5 +1,6 @@
 """BOOK1 — "Your beautiful home as imagined": the Summary as a book. Pages come from the Selection snapshot (when a design is chosen), the flat's rooms in
 flat order, and the family's hearts (Specific, Inspirational, WoA) placed in their rooms. No prices anywhere. A4 landscape PDF via reportlab."""
+import re
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -74,9 +75,19 @@ async def heart_rooms(hearts):
     return out
 
 
+def clean_title(raw, limit=80):
+    """Sentence-case the raw title only: collapse spaces, capitalise the first letter, drop a trailing '... Word' echo; cut at a word with '…' only when too long."""
+    t = " ".join(str(raw or "").split())
+    m = re.match(r"^(.*?\w)\s*(?:\.\.\.|…)\s*(\w+)$", t)
+    if m and m.group(1).split()[-1].lower() == m.group(2).lower():
+        t = m.group(1)
+    if len(t) > limit:
+        t = t[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:·-") + "…"
+    return t[:1].upper() + t[1:]
+
+
 def card(h):
-    t = (h.get("title") or "").strip()
-    return {"title": t[:1].upper() + t[1:], "asset_id": h.get("asset_id"), "img": h.get("img"), "kind": h.get("kind")}
+    return {"title": clean_title(h.get("title")), "asset_id": h.get("asset_id"), "img": h.get("img"), "kind": h.get("kind")}
 
 
 def same(a, b):
@@ -122,10 +133,10 @@ async def build(fid, unit_id, user):
         design = scene or (s.get("pictures") or [None])[0]
         mine = [h for h in hearts if h["room_key"] and k and same(h["room_key"], k) and h["key"] not in used][:4 if design else 5]  # exactly what the spread shows; the rest go to "loved"
         used |= {h["key"] for h in mine}
-        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": design, "hearts": [card(h) for h in mine]
-                + [{"title": x["title"], "asset_id": x["asset"]} for x in s.get("cards") or [] if x.get("asset") and x["asset"] not in (s.get("pictures") or [])[:0 if scene else 1]][:4 - min(len(mine), 4)],
+        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": design, "hearts": [card(h) for h in mine],
+                "pieces": [{"title": clean_title(x["title"]), "asset_id": x["asset"]} for x in s.get("cards") or [] if x.get("asset") and x["asset"] not in (s.get("pictures") or [])[:0 if scene else 1]][:4 - min(len(mine), 4)],
                 "board": (s.get("board") or {}).get("name"), "mood": s.get("mood_words") or "", "swatches": pal, "materials": mat, "items": s.get("items") or []}
-        page["empty"] = not (page["design"] or page["hearts"] or page["items"])
+        page["empty"] = not (page["design"] or page["hearts"] or page["pieces"] or page["items"])
         if page["empty"]:
             page["note"] = EMPTY
         pages.append(page)
