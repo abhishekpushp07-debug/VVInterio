@@ -1,0 +1,347 @@
+[
+ {
+  "board": "VB-MB-003",
+  "render_id": "12bc4416-c0a3-574d-a662-9114c4a56c25",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "b0811af58f6e",
+    "reason": "white column radiator behind dining chairs"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "19b2bc633cd0",
+    "reason": "loft bed over desk"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "740510bdc57f",
+    "reason": "background window shows a sloped grey roof of a low-rise house (Nordic house view)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-005",
+  "render_id": "c83886fc-fbef-581a-aec8-b8aea431f5ba",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "a8868561711f",
+    "reason": "Nordic attic room with pine sloped ceiling, window view of tiled-roof house; figure artwork on wall"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-008",
+  "render_id": "89c2ded1-6cc0-576c-b78b-a051156ec824",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "4d1a72c08d74",
+    "reason": "Nordic house bathroom: sloped/angled ceiling, small frosted ground-level window, Scandinavian villa tiling - not an Indian apartment bath"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-012",
+  "render_id": "6e556193-a619-5c38-95f3-421edf51f6db",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "a0f38ddfa407",
+    "reason": "European duplex with internal open staircase; window view of low-rise European brick/clad blocks"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-022",
+  "render_id": "7e7492b9-095d-5c0a-9a1d-e76c3bb5ffbb",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "740510bdc57f",
+    "reason": "background window shows a sloped grey roof of a low-rise house (Nordic house view)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-024",
+  "render_id": "2b4d5dc5-c430-5fdb-82d6-fadbac935334",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "ab44720dd4a6",
+    "reason": "window view includes a red tiled-roof low-rise house (lower right)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-026",
+  "render_id": "36cc558e-cbff-5706-ab8f-1755299b9d8f",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-030",
+  "render_id": "9e1e93c3-f41d-5783-be40-852a458d7171",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "19b2bc633cd0",
+    "reason": "loft bed over desk"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-032",
+  "render_id": "994d8842-831d-552a-a7b6-646c985c2bb8",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "740510bdc57f",
+    "reason": "background window shows a sloped grey roof of a low-rise house (Nordic house view)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-033",
+  "render_id": "5e432cb3-057b-52e8-b217-5a6fe2be19e9",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "94105ca2c8cc",
+    "reason": "open printed cookbook/brochure on counter"
+   },
+   {
+    "row": "Living",
+    "picture_id": "ab44720dd4a6",
+    "reason": "window view includes a red tiled-roof low-rise house (lower right)"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "55e5c757d0d6",
+    "reason": "window view of red tiled-roof low-rise houses below"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-038",
+  "render_id": "75a8b4c6-344e-5417-b4c5-2b5a184737c6",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "b0e92b70c55f",
+    "reason": "black ladder towel heater reflected in mirror"
+   },
+   {
+    "row": "Master bedroom",
+    "picture_id": "3c46cef7323c",
+    "reason": "whitewashed exposed brick/stone wall, Western cottage canopy bed; teddy-bear figures on bed"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-042",
+  "render_id": "4791087e-9b18-5a07-8b5e-ffd94f3b4180",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "b0811af58f6e",
+    "reason": "white column radiator visible behind dining chairs"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "740510bdc57f",
+    "reason": "background window shows a sloped grey roof of a low-rise house (Nordic house view)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-043",
+  "render_id": "8cac250a-a24b-535f-8e74-8f255ed9db18",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "ca816e42b47a",
+    "reason": "single-house villa kitchen with stone wall; window view of oak trees / garden landscape"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "31ec2b3c5572",
+    "reason": "brand logo text on chimney hood and microwave"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-044",
+  "render_id": "33654359-cec2-5a02-9db7-76c1579f1b5e",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "56cdc0e321be",
+    "reason": "rag doll (human figure toy) on shelf"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "7954fcb56e32",
+    "reason": "window view includes red tiled-roof low-rise house"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-066",
+  "render_id": "7cc1dcc1-9bf5-5fbe-bba4-c43aa8facce1",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Balcony",
+    "picture_id": "63df3b6c99af",
+    "reason": "view dominated by open green lawn/field below skyline"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "20259d54be03",
+    "reason": "loft bed raised over play nook"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-067",
+  "render_id": "951d2542-dfb0-5be5-8865-ad878b7cb3d5",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "b05f4a7cc624",
+    "reason": "exposed red brick walls (Western loft look)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-071",
+  "render_id": "ca950b4e-2c08-5608-80d7-30c6e2d53d42",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "a8868561711f",
+    "reason": "Nordic attic room with pine sloped ceiling, window view of tiled-roof house; figure artwork on wall"
+   },
+   {
+    "row": "Living",
+    "picture_id": "09446f13e926",
+    "reason": "exposed grey brick wall"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "1e9651baa8fe",
+    "reason": "exposed red brick wall (Western loft)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-079",
+  "render_id": "5661a6f0-4dc2-531a-9163-27247ca193ab",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "72f5c37129b0",
+    "reason": "loft bed raised over desk"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-081",
+  "render_id": "2885762f-e4bf-5c06-aea5-1a1c000f64db",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "33c9c14fa01e",
+    "reason": "European period apartment: tall Western casement windows with tree view, herringbone parquet, framed photo on shelf - reads as a European flat, not Indian"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-084",
+  "render_id": "fb3ed5b0-3707-54eb-8e75-e670838462e1",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "54833bf3572b",
+    "reason": "European period-building bathroom (old double casement windows, European socket) - not an Indian apartment bath"
+   },
+   {
+    "row": "Bath",
+    "picture_id": "b0e92b70c55f",
+    "reason": "black ladder towel heater reflected in mirror"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "33c9c14fa01e",
+    "reason": "European period apartment: tall Western casement windows with tree view, herringbone parquet, framed photo on shelf"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-099",
+  "render_id": "137dadd3-e83a-5822-a53f-78c63cd539d5",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Master bedroom",
+    "picture_id": "89164d12901d",
+    "reason": "stacked books on nightstand show printed title text on spines/covers"
+   },
+   {
+    "row": "Master bedroom",
+    "picture_id": "74a00e853779",
+    "reason": "open magazine/brochure with printed pages lying on bed"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-101",
+  "render_id": "70338f97-913f-5950-b9c7-8e5989e1c903",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "94105ca2c8cc",
+    "reason": "open printed cookbook/brochure on counter"
+   },
+   {
+    "row": "Living",
+    "picture_id": "d4d0c861b51d",
+    "reason": "window view of palm trees and low-rise tiled-roof houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-105",
+  "render_id": "0c395f1a-585f-5e4e-b161-3b5e47997cf0",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "8d9eb02e1594",
+    "reason": "American single-family-house master bath (double panel doors, side windows with trees/garden)"
+   }
+  ]
+ }
+]
