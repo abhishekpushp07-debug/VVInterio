@@ -23,6 +23,7 @@ Version: 17 Dec 2026. Owner rule: every piece of work is a pocket, and every poc
 - FM2b-R, FM4-A, FM4-B: free pictures, +537 reviewed
 - CAT1: categories and tags the Owner manages (root, independent: iteration_65, 21/21)
 - SPEC1: Specific pictures at Project, Tower, Flat and Home (root, independent: iteration_66, 10/10)
+- POOL1: Inspirational pool, every approved VV asset (root, independent: iteration_69, 12/12)
 - INSP2: Inspiration chapter in Present (root, independent: iteration_68, 9/9)
 - PDF1: Catalogue PDFs become Specific pictures (root, independent: iteration_67, all checks) — Q-1381/Q-1382 remain a **human check** on a real Owner catalogue
 
@@ -335,6 +336,8 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | PL1.4 | Studio → Unused pictures (Owner/Designer): approved stored pictures not on any board, design (fit cards in use) or Specific item, with category and room; "Add to a place…" → a SPEC1 item (origin picture) and it leaves the list (REQ-1431) | builder-done | 0aa8315 | `/studio/unused` (nav item 'Unused pictures', Owner and Designer). It lists 752 approved, stored pictures that are not on any board, design slot or live Specific item, each with category, room and source. 'Add to a place…' (society → tower → flat, then category, room and level) calls POST `/api/pool/unused/{pid}/place`, which creates a SPEC1 item with `origin.picture`, and the picture leaves the list (752 → 751 → 752 after archive). Consultant and Front desk get 403. |
 | PL1.5 | Proof: Q-1420 DB set difference = 0 for test flats, Q-1421 leak sweep of 5 flats = 0, Q-1422 privacy text scan = 0, Q-1423 speed; Private toggled on/off and restored; hidden → pool; tests + tester; tscheck archived; independent check (JRN-1020–1029) | builder-done | d0cfd95 | `e1_tests/test_tscheck_pool1.py`, 8 tests:
 | PL1.6 | Act on iteration_88 (1 HIGH, 3 minor, 2 UI) | builder-done | (see git log) | **Fixes:**
+| PL1.8 | Root (a): boards mixed into All | builder-done | (see git log) | `pool1.mix()`: on the first 60 cards, every 6th slot from position 3 is a board (`..B.....B…`), and both lists keep their family-room ranking. Only applies with no filter or search. pool1 suite 8/8. |
+| PL1.9 | Root (b): junk title on picture 819f4b71c619 | builder-done | (see git log) | `scripts/pool1_title_fix.py` builds the caption from its CAT1 category and room: 'Sofa in the living'. The old title is kept in `name_was`. |
   - The Summary hearts now carry `img`, so a hearted linked library photo shows its picture (checked by API).
   - A picture placed via Unused shows once, as the home's picture, in other flats.
   - Search ignores empty room and style values, so 'none' no longer matches.
@@ -342,7 +345,7 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
   - Unused shows its count, and the button fits.
   - Pool search is debounced and ignores stale responses.
 
-  The tester suite `tests/test_pool1_review.py` now uses a unique society and seed, and passes 10/10. The e1 suite passes 8/8. tscheck data archived. Tester retest iteration_89: 100% (backend 18/18, UI incl. the hearted linked photo in Summary). Follow-up PL1.7: linked Unsplash thumbs now 600 px. Data note for the Owner: picture 819f4b71c619 has a junk title ('delete, nothing, none…') and was left as is. Awaiting root's independent check (JRN-1020–1029). |
+  The tester suite `tests/test_pool1_review.py` now uses a unique society and seed, and passes 10/10. The e1 suite passes 8/8. tscheck data archived. Tester retest iteration_89: 100% (backend 18/18, UI incl. the hearted linked photo in Summary). Follow-up PL1.7: linked Unsplash thumbs now 600 px. Data note for the Owner: picture 819f4b71c619 has a junk title ('delete, nothing, none…') and was left as is. Root independent check **passed**: iteration_69, 12/12, no bugs → **POOL1 Done (root, independent)**. |
   - **Q-1420:** the DB set difference is 0, with pHash twins excepted and no key twice.
   - **Q-1421:** a sweep of 5 flats shows 0 leaks.
   - **Q-1422:** society names appear only in `staff`.
