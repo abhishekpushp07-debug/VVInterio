@@ -60,3 +60,4 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - Renders saved: renders/VB-MB-033-minimal-approved.jpg, VB-MB-059-luxe-approved.jpg, VB-MB-107-luxe-approved.jpg (no Modern board approved yet).
 - Not done yet: rounds 4+ (~110 unreviewed pictures on the 65 waiting boards, more as boards recompose), then the full-resolution poster spot check of approved boards (≤2 flawed per 60).
 - Guard before → now: 0 changed; ledger 1810 / ₹1,983.52. Vibe tests 14/14. tscheck archived (incl. d4830d34e868, 4fc5cb1ce60a, 8fc9f6973a9c).
+- Round 4 (18 Dec): 60 pictures → 24 approved, 36 rejected. After settle: 22 approved boards, 54 composed waiting, 347 Needs more rooms.
