@@ -115,7 +115,7 @@ async def op_insp_heart(b, c, sel, user):
         v = json.loads(b.value or "{}")
     except ValueError:
         raise AppError(400, "Bad heart")
-    if v.get("kind") not in ("poster", "picture", "starter") or not v.get("id"):
+    if v.get("kind") not in ("poster", "picture", "starter", "specific") or not v.get("id"):  # INSP2: + specific (SPEC1 item)
         raise AppError(400, "Heart a poster or an inspiration picture")
     h = sel.setdefault("insp_hearts", {})
     key = f"{v['kind']}:{v['id']}"
