@@ -6,6 +6,7 @@ import { LgBubbles } from "../../components/kit";
 import { FitOptionCard, absPic, sketchUrl } from "../../components/fit";
 import { SpaceNote, SpaceToggles, layered } from "../../components/space/Space";
 import { useViewer } from "../../components/viewer/Viewer";
+import { SeeWholeHome } from "../vibe1/HomeVibe";
 import { Credit, picSrc } from "../id1/common";
 import { tvMedia } from "./common";
 
@@ -113,6 +114,7 @@ export function PostersView({ data, theme, hearts, onHeart, onSee, onFocus }) {
           {design ? <><p className="text-sm text-ink/70" data-testid="poster-open-design">Part of the design <b>{design.name}</b></p>
             <PrimaryButton onClick={() => { setOpen(null); onSee(design); }} data-testid="poster-see-look">See the look for my flat</PrimaryButton></>
             : <p className="text-sm text-ink/60" data-testid="poster-open-nodesign">A mood poster from our studio (not tied to one design)</p>}
+          <SeeWholeHome code={open.code} staff />
           <QuietButton onClick={() => setOpen(null)} data-testid="poster-close">Close</QuietButton></div></div></div>}
   </div>;
 }

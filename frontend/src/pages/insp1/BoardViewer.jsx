@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { api, media } from "../../lib/api";
 import { HeartBtn } from "../p6/common";
+import { SeeWholeHome } from "../vibe1/HomeVibe";
 
 export function BoardViewer({ code, order = [], fam, tv, onGo, onClose, onHeart, extra }) {
   const [b, setB] = useState(null);
@@ -32,6 +33,7 @@ export function BoardViewer({ code, order = [], fam, tv, onGo, onClose, onHeart,
           <div className="flex items-start justify-between gap-2"><h2 className="font-serif text-3xl text-ink" data-testid="insp-viewer-title">{b.title}</h2>
             {fam && <HeartBtn on={b.hearted} label="Save board" testid="insp-viewer-heart" onClick={async () => { await onHeart(b); setB({ ...b, hearted: !b.hearted }); }} />}</div>
           <div className="text-sm text-ink/60" data-testid="insp-viewer-style">{b.style} · {b.code}</div>
+          {!tv && <SeeWholeHome code={b.code} staff />}
           {!fam && <div className="mt-1 text-xs text-ink/55" data-testid="insp-viewer-no-family">Open a family to save boards to their favourites</div>}</div>
         {b.story && <p className="text-sm leading-relaxed text-ink/80" data-testid="insp-viewer-story">{b.story}</p>}
         <div className="space-y-1.5" data-testid="insp-viewer-palette">{b.palette.map((c) => <div key={c.role + c.hex} className="flex items-center gap-3 text-sm">

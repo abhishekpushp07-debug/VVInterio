@@ -5,6 +5,7 @@ import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, Segmented } from "../../components/glass";
 import { imgUrl } from "../../components/viewer/Viewer";
 import { CardActions } from "../insp1/CardActions";
+import { SeeWholeHome } from "../vibe1/HomeVibe";
 import { RecentlyMoved, ReportedCards } from "../insp1/OwnerLists";
 
 const FOCI = ["Living room", "Master bedroom", "Dining", "Kitchen", "Kids room", "Study", "Foyer", "Pooja", "Bath", "Balcony"];
@@ -104,6 +105,7 @@ function Boards({ style, setStyle, styles }) {
                 <p className="text-ink/80">{b.story}</p>
                 <div className="text-xs text-ink/60">Indian touch: {b.indian_touch} · Linked designs: {(b.linked_designs || []).join(", ")}</div>
                 {b.mb23_hold && <div className="text-xs text-red-700">{b.mb23_hold}</div>}
+                <SeeWholeHome code={b.code} staff />
                 <CardActions kind="board" id={b.code} room={b.hero_room} compact onMoved={(m) => setRows((x) => x && x.map((y) => (y.code === b.code ? { ...y, hero_room: m?.new?.hero_room || y.hero_room } : y)))} />
               </div>
             </article>
