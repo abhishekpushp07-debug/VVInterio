@@ -10,13 +10,46 @@ import httpx
 import pytest
 from conftest import BASE, client_for
 from p7_helpers import p7_family
+from pdf1_helpers import photo
+from spec1_helpers import cat, up
 
 PRICE = re.compile(r"₹|\bprice|\bGST\b|\bMRP\b|\brate\b|\bamount\b|\bRs\.?\s*\d|\blakh", re.I)
 
 
+def heart(o, fid, value):
+    h = o.get(f"/insp2/families/{fid}/hearts").json()
+    r = o.patch(f"/families/{fid}/selection", json={"unit_id": h["unit_id"], "version": h["version"], "op": "insp_heart", "value": json.dumps(value)})
+    assert r.status_code == 200, r.text
+
+
 @pytest.fixture(scope="module")
 def F(owner):
-    return p7_family(owner, f"tscheck-book1 {uuid.uuid4().hex[:5]}")
+    """A family WITH hearts, sent exactly as the UI sends them: 6 pool pictures over 3 rooms + 2 with no room (PoolTab), 2 Specific (INSP2), 1 WoA board (poster)."""
+    f = p7_family(owner, f"tscheck-book1 {uuid.uuid4().hex[:5]}")
+    spec_ids = []
+    unit = owner.get(f"/insp2/families/{f['id']}/hearts").json()["unit_id"]
+    pool = owner.get(f"/pool/flats/{unit}", params={"per": 96, "view": "pictures"}).json()["items"]
+    by_room = {}
+    for x in pool:
+        if x["kind"] == "picture" and x.get("room"):
+            by_room.setdefault(x["room"], []).append(x)
+    rooms = [r for r in by_room if len(by_room[r]) >= 2][:3]
+    assert len(rooms) == 3, by_room.keys()
+    picks = [x for r in rooms for x in by_room[r][:2]]
+    loose = [x for x in owner.get(f"/pool/flats/{unit}", params={"per": 96, "page": 1, "view": "pictures"}).json()["items"] + pool if not x.get("room")][:2]
+    assert len(loose) == 2
+    for x in picks + loose:  # PoolTab.heartPick
+        heart(owner, f["id"], {"kind": "picture", "id": x["key"], "picture_id": x["id"] if x["key"].startswith("pic:") else None, "title": x["title"], "asset_id": x["asset_id"], "img": None if x["asset_id"] else x["large"]})
+    for name, n in (("Sofa", 1), ("Wardrobe", 2)):  # INSP2 SpecificTab heart on a SPEC1 item of this flat
+        it = up(owner, "flat", unit, cat(owner, name)["id"], [(f"b{n}.jpg", photo(9100 + n, 1600, 1000), "image/jpeg")], caption=f"tscheck book1 {name.lower()}")["items"][0]
+        spec_ids.append(it["id"])
+        heart(owner, f["id"], {"kind": "specific", "id": it["id"], "title": f"tscheck book1 {name.lower()}", "asset_id": it["asset_id"]})
+    b = owner.get(f"/pool/flats/{unit}", params={"per": 24, "view": "boards"}).json()["items"][0]  # WoA poster heart: id = board code
+    heart(owner, f["id"], {"kind": "poster", "id": b["code"], "title": b["title"], "asset_id": b["asset_id"], "source": "Poster Studio", "room": b.get("room")})
+    f.update(unit=unit, rooms=rooms, n_hearts=11)
+    yield f
+    for i in spec_ids:  # the test flat is shared: archive its tscheck Specific pictures (restorable)
+        owner.post(f"/spec/items/{i}/archive")
 
 
 @pytest.fixture(scope="module")
@@ -102,3 +135,14 @@ def test_roles(F):
     assert httpx.get(f"{BASE}/book/families/{F['id']}").status_code == 401
     assert httpx.get(f"{BASE}/book/families/{F['id']}/pdf").status_code == 401
     assert client_for("consultant@vvinterio.test").get(f"/book/families/{F['id']}").status_code in (200, 403)
+
+
+def test_hearts_land_in_rooms_and_loved(F, B):
+    pages = B["pages"]
+    in_rooms = sum(len([h for h in p["hearts"] if h.get("title", "").lower().startswith("tscheck book1")]) for p in pages if p["kind"] == "room")
+    assert in_rooms == 2  # both Specific pictures sit on their room spreads
+    loved = next(p for p in pages if p["kind"] == "loved")
+    titles = [h["title"] for p in pages for h in p.get("hearts") or []]
+    assert loved["hearts"] and loved["note"] is None
+    assert len([t for t in titles]) >= F["n_hearts"] - 1
+    assert all(h.get("asset_id") or h.get("img") for p in pages for h in p.get("hearts") or [])
