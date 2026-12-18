@@ -1,0 +1,22 @@
+import { useEffect, useState } from "react";
+import { Heart } from "lucide-react";
+import { api } from "../lib/api";
+import { src } from "./cards/Card";
+
+// PRE3 — hearts from Inspiration (patterns / products, per room) flow into Choose items and Summary as a calm strip. No prices.
+export function PicksStrip({ sid, testid }) {
+  const [rows, setRows] = useState(null);
+  useEffect(() => { api.get(`/card1/${sid}/selections`).then((r) => setRows(r.data.selections.filter((x) => ["pattern", "product"].includes(x.kind)))).catch(() => setRows([])); }, [sid]);
+  if (!rows?.length) return null;
+  const by = rows.reduce((m, x) => ({ ...m, [x.room || "Whole home"]: [...(m[x.room || "Whole home"] || []), x] }), {});
+  return <section className="mb-8 space-y-3" data-testid={testid}>
+    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink/45"><Heart className="h-3.5 w-3.5 text-[#A2384B]" fill="currentColor" />Your picks</p>
+    <div className="flex gap-6 overflow-x-auto pb-1">{Object.entries(by).map(([room, xs]) => <div key={room} className="shrink-0" data-testid={`${testid}-room`}>
+      <p className="mb-1.5 text-sm font-semibold text-ink">{room}</p>
+      <div className="flex gap-2">{xs.map((x) => <div key={x.id} className="relative" title={x.title}>
+        {x.asset_id ? <img src={src(`/api/media/${x.asset_id}/thumb`)} alt={x.title || ""} className={`h-16 w-16 rounded-2xl object-cover ${x.unavailable ? "opacity-40 grayscale" : ""}`} />
+          : <span className="block h-16 w-16 rounded-2xl bg-paper-2" />}
+        {x.unavailable && <span className="absolute inset-x-0 bottom-0 rounded-b-2xl bg-white/85 px-1 text-center text-[9px] font-semibold text-ink/70">No longer available</span>}
+      </div>)}</div></div>)}</div>
+  </section>;
+}

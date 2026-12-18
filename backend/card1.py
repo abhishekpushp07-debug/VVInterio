@@ -50,7 +50,7 @@ async def flat_spaces(fid, uid, user):
 
 
 async def selections(fid, uid):
-    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0}).sort("at", 1)]
+    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0, "family_id": 0, "session_id": 0}).sort("at", 1)]
     have = {r["key"] for r in rows}
     f = await db.projects.find_one({"id": fid}, {"_id": 0, f"sels.{uid}.insp_hearts": 1, f"sels.{uid}.favourites": 1})
     sel = ((f or {}).get("sels") or {}).get(uid) or {}
@@ -66,7 +66,7 @@ async def selections(fid, uid):
 
 
 def summary(rows):
-    """key → {rooms, chip}: "Living room", "Living room +2" or "Whole home"."""
+    """key → {rooms, chip}: "Living room", "Living room +2", "Whole home", or "No longer available" (archived item, heart kept)."""
     by = {}
     for r in rows:
         by.setdefault(r["key"], []).append(r)
@@ -74,12 +74,20 @@ def summary(rows):
     for k, rs in by.items():
         names = ["Whole home" if not r.get("room_id") else r.get("room") or r["room_id"] for r in rs]
         whole = "Whole home" in names
+        if all(r.get("unavailable") for r in rs):
+            out[k] = {"rooms": [r.get("room_id") for r in rs], "chip": "No longer available", "unavailable": True}
+            continue
         out[k] = {"rooms": [r.get("room_id") for r in rs], "chip": "Whole home" if whole else names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")}
     return out
 
 
 async def state(fid, uid, spaces=None):
     rows = await selections(fid, uid)
+    ids = [r["key"].split(":", 1)[1] for r in rows if r["kind"] in ("pattern", "product")]
+    live = {i["id"] async for i in db.vv_items.find({"id": {"$in": ids}, "archived_at": None, "deleted_at": None}, {"_id": 0, "id": 1})} if ids else set()
+    for r in rows:
+        if r["kind"] in ("pattern", "product") and r["key"].split(":", 1)[1] not in live:
+            r["unavailable"] = True
     return {"selections": rows, "hearts": summary(rows)}
 
 
@@ -320,3 +328,49 @@ async def undo(sid: str, b: UndoIn, user=Depends(front)):
     await db.card1_undo.delete_one({"id": u["id"]})
     await ping(sid, None)
     return await state(fid, uid)
+
+
+# ---------- PRE3: Inspiration chapter — Pattern → Specific (VV flats) ----------
+def pattern_card(pt, sp):
+    return card(f"pattern:{pt['id']}", "pattern", pt.get("name") or "Pattern", pt.get("asset_id"), room_id=sp["id"], default=bool(pt.get("default")),
+                details={"name": pt.get("name"), "room": sp["name"], "notes": pt.get("notes"), "source": pt.get("label")})
+
+
+def product_card(pr, c, sp):
+    return card(f"product:{pr['id']}", "product", pr.get("name") or "Product", pr.get("asset_id"), room_id=sp["id"], category_id=c["id"],
+                allow_several=bool(c.get("allow_several")), default=bool(pr.get("default")), category=c["name"],
+                details={"name": pr.get("name"), "room": f"{sp['name']} · {c['name']}", "size": dims(pr), "material": pr.get("material"),
+                         "finish": pr.get("finish"), "notes": pr.get("notes"), "source": pr.get("label") or pr.get("brand")})
+
+
+@router.get("/{sid}/inspo", summary="PRE3: Pattern → Specific for this flat — space chips (model order) with progress, one space's patterns + product rows")
+async def inspo(sid: str, space: Optional[str] = None, user=Depends(front)):
+    s, fid, uid = await ctx(sid)
+    p = await present2.unit_pack(uid)
+    lst = (p or {}).get("spaces", {}).get("list") or []
+    st = await state(fid, uid)
+    if not lst:
+        return {"vv": False, "spaces": [], "space": None, "hearts": st["hearts"]}
+    live = [r for r in st["selections"] if not r.get("unavailable")]
+    chips = []
+    for sp in lst:
+        mine = [r for r in live if r.get("room_id") == sp["id"]]
+        pat = next((r["key"] for r in mine if r["kind"] == "pattern"), None)
+        dflt = next((f"pattern:{x['id']}" for x in sp.get("patterns") or [] if x.get("default")), None)
+        cats = sp.get("categories") or []
+        done = {r.get("category_id") for r in mine if r["kind"] == "product"}
+        chips.append({"id": sp["id"], "name": sp["name"], "patterns": len(sp.get("patterns") or []), "pattern": pat, "default_pattern": dflt,
+                      "categories": len(cats), "chosen": sum(1 for c in cats if c["id"] in done)})
+    cur = next((x for x in lst if x["id"] == space), lst[0])
+    pats = [pattern_card(x, cur) for x in cur.get("patterns") or []]
+    used = {r.get("room_id") for r in live}
+    for c in pats:
+        c["show_default"] = bool(c.pop("default", False)) and cur["id"] not in used
+    rows = []
+    for c in cur.get("categories") or []:
+        cs = [product_card(x, c, cur) for x in c.get("products") or []]
+        for x in cs:
+            x["show_default"] = bool(x.pop("default", False)) and not any(r.get("category_id") == c["id"] and r.get("room_id") == cur["id"] for r in live)
+        rows.append({"id": c["id"], "name": c["name"], "allow_several": bool(c.get("allow_several")), "cards": cs})
+    return {"vv": True, "spaces": chips, "space": {"id": cur["id"], "name": cur["name"], "patterns": pats, "categories": rows},
+            "all_spaces": [{"id": x["id"], "name": x["name"]} for x in lst], "hearts": st["hearts"]}

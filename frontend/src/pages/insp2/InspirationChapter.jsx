@@ -10,9 +10,9 @@ import { captionOf } from "./specGroups";
 const TABS = [["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
 
 // INSP2 REQ-1400..1415: the Inspiration chapter — Specific (this flat's pictures), Inspirational (room boards), World of Aesthetics; no prices
-export default function InspirationChapter({ fam, flatRooms, role, sid, back, onViewing }) {
+export default function InspirationChapter({ fam, flatRooms, role, sid, back, onViewing, forceTab }) {
   const [res, setRes] = useState(null);
-  const [tab, setTab] = useState(null);
+  const [tab, setTab] = useState(forceTab || null);  // PRE3: the new Inspiration bar pins one tab
   const [hearts, setHearts] = useState(new Set());
   const load = useCallback(() => (fam.unit_id ? api.get(`/spec/flats/${fam.unit_id}/resolved`).then((r) => r.data) : Promise.resolve({ count: 0, groups: [] }))
     .catch(() => ({ count: 0, groups: [] })).then((d) => { setRes(d); setTab((t) => t || (d.count ? "specific" : "inspirational")); }), [fam.unit_id]);
@@ -36,7 +36,7 @@ export default function InspirationChapter({ fam, flatRooms, role, sid, back, on
       {back && <button type="button" onClick={back.onBack} className="ml-auto flex min-h-[40px] items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-4 text-sm font-semibold text-ink/75 transition-colors duration-200 hover:border-ink/40" data-testid="insp2-back">
         <ArrowLeft className="h-4 w-4" />Back to {back.title}</button>}
     </div>
-    <div className="flex gap-6 overflow-x-auto border-b border-ink/10" role="tablist" data-testid="insp2-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} data-testid={`insp2-tab-${k}`}
+    <div className={`flex gap-6 overflow-x-auto border-b border-ink/10 ${forceTab ? "hidden" : ""}`} role="tablist" data-testid="insp2-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} data-testid={`insp2-tab-${k}`}
       className={`-mb-px shrink-0 border-b-2 pb-3 font-serif text-lg transition-colors duration-200 sm:text-xl ${tab === k ? "border-ink text-ink" : "border-transparent text-ink/45 hover:text-ink/75"}`}>
       {l}{k === "specific" && res ? <span className="ml-1.5 font-sans text-xs text-ink/45">{res.count}</span> : null}</button>)}</div>
     {!res || !tab ? <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">{[...Array(6)].map((_, i) => <div key={i} className="lg-skeleton mb-4 h-64 rounded-[22px]" />)}</div>

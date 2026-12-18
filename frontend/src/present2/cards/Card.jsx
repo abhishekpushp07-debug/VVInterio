@@ -54,11 +54,12 @@ const FIELDS = [["name", "Name"], ["room", "Room"], ["size", "Size W×D×H"], ["
 
 export function Details({ c, onClose, staff, onRefile }) {
   const rows = FIELDS.filter(([k]) => c.details?.[k]);
+  const rich = rows.some(([k]) => k !== "room");  // a room alone is not a detail
   return <div className="fixed inset-0 z-[85] flex items-end justify-center bg-ink/30 sm:items-center" onClick={onClose} data-testid="card-details">
     <div className="glass max-h-[86vh] w-full max-w-md overflow-y-auto rounded-t-[26px] p-6 sm:rounded-[26px]" onClick={(e) => e.stopPropagation()}>
       <div className="mb-3 flex items-center justify-between"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/45">View details</p>
         <button type="button" onClick={onClose} className={round} aria-label="Close" data-testid="card-details-close"><X className="h-4 w-4" /></button></div>
-      {rows.length ? <dl className="space-y-2.5" data-testid="card-details-list">{rows.map(([k, l]) => <div key={k}><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/40">{l}</dt>
+      {rich ? <dl className="space-y-2.5" data-testid="card-details-list">{rows.map(([k, l]) => <div key={k}><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/40">{l}</dt>
         <dd className="text-sm text-ink" data-testid={`card-detail-${k}`}>{c.details[k]}</dd></div>)}</dl>
         : <p className="text-sm text-ink/60" data-testid="card-details-empty">No details yet</p>}
       {staff && c.hearted && <button type="button" onClick={onRefile} className="mt-5 min-h-[44px] rounded-full px-4 text-xs font-semibold text-ink/70 underline-offset-4 hover:underline" data-testid="card-refile">Re-file (staff)</button>}

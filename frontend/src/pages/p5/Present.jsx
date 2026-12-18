@@ -18,7 +18,8 @@ import ColoursChapter from "../p7/ColoursChapter";
 import BookChapter from "../book1/BookChapter";
 import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
-import InspirationChapter from "../insp2/InspirationChapter";
+import { InspirationShell } from "../../present2/InspirationShell";
+import { PicksStrip } from "../../present2/PicksStrip";
 
 export default function Present() {
   useArea("present");
@@ -85,16 +86,16 @@ export default function Present() {
       {tv && !tv.paired && <div className="pearl fixed bottom-6 left-6 z-30 w-80 space-y-2 rounded-[26px] p-5" data-testid="tv-code-card"><div className="flex items-center justify-between"><span className="eyebrow">On the TV open /tv and enter</span><button type="button" onClick={() => setTv(null)} aria-label="Close"><X className="h-4 w-4" /></button></div>
         <div className="font-serif text-5xl tracking-[0.2em] text-ink" data-testid="tv-code">{tv.code}</div><p className="text-xs text-ink/55">Valid for {tv.minutes} minutes.</p>
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn">End TV session</QuietButton></div>}
-      {s.chapter === "inspiration" && <main className="mx-auto mt-8 max-w-[1500px]"><InspirationChapter fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} flatRooms={(flat?.rooms || []).filter((r) => r.scope !== "out")} role={user?.role} sid={sid} onViewing={inspFocus}
+      {s.chapter === "inspiration" && <main className="mx-auto mt-8 max-w-[1500px]"><InspirationShell patch={patch} fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} flatRooms={(flat?.rooms || []).filter((r) => r.scope !== "out")} role={user?.role} sid={sid} onViewing={inspFocus}
         back={back && back !== "inspiration" ? { title: CHAPTERS.find((c) => c.key === back)?.title, onBack: () => { inspFocus(null); patch({ chapter: back }); setBack(null); } } : null} /></main>}
       {s.chapter === "indesign" && <InDesignShell sid={sid} patch={patch} sub={s.sub} onSub={(k) => patch({ sub: k })} flat={flat} fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} onFocus={focus} onFilm={(st) => api.post(`/present/${sid}/film`, st).catch(() => {})} />}
       {!flat && ["customise", "moodboards", "review"].includes(s.chapter) && <main className="mx-auto mt-10 max-w-2xl space-y-4" data-testid={`chapter-${s.chapter}-no-flat`}>
         <h1 className="font-serif text-5xl text-ink">{CHAPTERS.find((c) => c.key === s.chapter)?.title}</h1>
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
         <LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></main>}
-      {flat && s.chapter === "customise" && <main className="mt-8"><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
+      {flat && s.chapter === "customise" && <main className="mt-8"><PicksStrip sid={sid} testid="p3-picks-customise" /><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
       {flat && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
-      {flat && s.chapter === "review" && <main className="mt-8"><BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} /></main>}
+      {flat && s.chapter === "review" && <main className="mt-8"><PicksStrip sid={sid} testid="p3-picks-summary" /><BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} /></main>}
       {s.chapter === "flat" && <main className="mt-8"><HomeDetails sid={sid} s={s} patch={patch} onWalk={setP2Walk} /><YourFlat hideWalk={p2Walk} f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
       {!["indesign", "inspiration", "customise", "moodboards", "review", "flat"].includes(s.chapter) && wrapWelcome(<main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
         <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>

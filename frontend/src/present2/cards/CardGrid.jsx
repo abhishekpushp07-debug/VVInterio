@@ -38,7 +38,7 @@ export function CardGrid({ sid, tab, staff, patch }) {
   const remove = async (c) => { const r = await api.post(`/card1/${sid}/unheart`, { key: c.key }); setSheet(null); done(r, "Removed · Undo"); };
   if (!d) return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" data-testid={`cards-loading-${tab}`}>{[0, 1, 2, 3, 4].map((i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-[22px] bg-paper-2" />)}</div>;
   return <section className="space-y-5" data-testid={`cards-${tab}`}>
-    {tab === "rooms" && d.spaces.length > 0 && <div className="flex gap-2 overflow-x-auto pb-1" data-testid="cards-rooms">{d.spaces.map((s) => <button key={s.id} type="button" onClick={() => setRoom(s.id)}
+    {tab === "rooms" && d.spaces.length > 0 && <div className="flex gap-2 overflow-x-auto pb-1" data-testid="cards-room-chips">{d.spaces.map((s) => <button key={s.id} type="button" onClick={() => setRoom(s.id)}
       className={`min-h-[44px] whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors ${(room || d.room) === s.id ? "bg-ink text-white" : "bg-white/60 text-ink/70"}`} data-testid={`cards-room-${s.id}`}>{s.name}</button>)}</div>}
     {d.message && <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid={`cards-message-${tab}`}>{d.message}</p>}
     {!d.message && !cards.length && <p className="text-sm text-ink/55" data-testid={`cards-empty-${tab}`}>Nothing here yet.</p>}
