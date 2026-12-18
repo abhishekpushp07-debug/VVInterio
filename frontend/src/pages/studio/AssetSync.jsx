@@ -78,6 +78,11 @@ function Source({ s, reload }) {
   const check = async () => { setBusy(true); try { setChk((await api.post(`/sync/sources/${s.id}/check`)).data); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); } };
   const openLog = async () => setLog(log ? null : (await api.get(`/sync/sources/${s.id}/log`)).data);
   const current = s.files === s.manifest_files && s.bytes === s.manifest_bytes;
+  const editUrl = async () => {
+    const url = window.prompt("Manifest URL (https)", s.manifest_url || "");
+    if (!url || url === s.manifest_url) return;
+    try { await api.patch(`/sync/sources/${s.id}`, { manifest_url: url.trim() }); toast.success("Manifest URL saved"); reload(); } catch (e) { toast.error(errMsg(e)); }
+  };
   return <section className="glass rounded-[24px] p-6" data-testid={`sync-source-${s.collection}`}>
     <div className="flex flex-wrap items-start gap-4">
       <div className="min-w-0 flex-1"><h2 className="font-serif text-2xl">{s.name} <span className="font-sans text-xs font-semibold text-ink/45">{s.collection}</span></h2>
@@ -85,7 +90,8 @@ function Source({ s, reload }) {
         <p className="text-xs text-ink/50">Library {s.files} files · {(s.bytes || 0).toLocaleString()} bytes {current ? "· all current" : ""} · {s.last_import ? `last import ${s.last_import.at.slice(0, 16).replace("T", " ")} by ${s.last_import.by}` : "no imports yet"}</p>
         <p className="mt-1 truncate text-[11px] text-ink/40">{s.manifest_url || s.note} · served at {s.media_route}</p></div>
       <div className="flex gap-2"><button onClick={check} disabled={busy} className={dark} data-testid={`sync-check-${s.collection}`}><RefreshCw className={`h-3.5 w-3.5 ${busy ? "animate-spin" : ""}`} />Check for updates</button>
-        <button onClick={openLog} className={pill} data-testid={`sync-log-${s.collection}`}>Import log</button></div>
+        <button onClick={openLog} className={pill} data-testid={`sync-log-${s.collection}`}>Import log</button>
+        <button onClick={editUrl} className={pill} data-testid={`sync-edit-url-${s.collection}`}>Manifest URL</button></div>
     </div>
     {chk && <Diff src={s} chk={chk} onImported={reload} />}
     {log && <div className="mt-4 space-y-1 text-xs" data-testid={`sync-log-list-${s.collection}`}>{log.imports.map((i) => <div key={i.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-white/50 px-3 py-2">

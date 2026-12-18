@@ -323,6 +323,8 @@ class PresentPatch(BaseModel):
     focus: Optional[dict] = Field(default=None, description="What the tablet is looking at: theme, style_id, room_id, item_key (TV follows)")
     viewer: Optional[dict] = Field(default=None, description="Shared image viewer on the tablet: {asset_id, caption, label} mirrored on the TV; {} closes it")
     tour: Optional[dict] = Field(default=None, description="FM1 Show on TV: {tour_id, room} opens that walkthrough full screen on the TV; {} closes it")
+    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours)$", description="PRE1: InDesign sub-tab (TV follows)")
+    walk: Optional[str] = Field(default=None, pattern="^(auto|gallery|fallback|unavailable)$", description="PRE1: Welcome / Your home walkthrough mode (TV follows)")
 
 
 async def session(sid):
@@ -346,6 +348,9 @@ async def start_present(fid: str, user=Depends(front)):
         if f.get("status") == "New":
             await db.projects.update_one({"id": fid}, {"$set": {"status": "In meeting"}})
         await log(fid, user["name"], "Meeting started (Present mode)")
+    if s.get("chapter") == "moodboards":  # PRE1: old saved Colours meetings reopen on InDesign → Colours
+        s.update(chapter="indesign", sub="colours")
+        await db.present_sessions.update_one({"id": s["id"]}, {"$set": {"chapter": "indesign", "sub": "colours"}, "$inc": {"seq": 1}})
     import pres4
     return await pres4.session_out(s, user)
 
@@ -353,7 +358,11 @@ async def start_present(fid: str, user=Depends(front)):
 @router.get("/present/{sid}", summary="Read a presentation (to resume it, or to see that it has ended)")
 async def get_present(sid: str, user=Depends(front)):
     import pres4
-    return await pres4.session_out(await session(sid), user)
+    s = await session(sid)
+    if s.get("chapter") == "moodboards" and not s.get("ended_at"):  # PRE1: Colours lives in InDesign → Colours; old saved meetings reopen there
+        await db.present_sessions.update_one({"id": sid}, {"$set": {"chapter": "indesign", "sub": "colours"}, "$inc": {"seq": 1}})
+        s = await session(sid)
+    return await pres4.session_out(s, user)
 
 
 @router.patch("/present/{sid}", summary="Move to a chapter / toggle Show prices / phone-only (TV follows)")
@@ -375,6 +384,8 @@ async def patch_present(sid: str, b: PresentPatch, user=Depends(front)):
         upd["tour"] = {"tour_id": str(v.get("tour_id"))[:64], "room": str(v.get("room") or "")[:40]} if v.get("tour_id") else None
     if upd.get("chapter") and upd["chapter"] not in CHAPTERS:
         raise AppError(400, "Unknown chapter", fields=["chapter"])
+    if upd.get("chapter") == "moodboards":  # PRE1: the Colours chapter is now InDesign → Colours
+        upd.update(chapter="indesign", sub="colours")
     await db.present_sessions.update_one({"id": sid}, {"$set": {**upd, "updated_at": now_iso()}, "$inc": {"seq": 1},
                                                      **({"$addToSet": {"visited": upd["chapter"]}} if upd.get("chapter") else {})})
     return await pres4.session_out(await session(sid), user)
@@ -427,8 +438,15 @@ async def tv_claim(b: Claim):
     return {"token": tok}
 
 
+async def _walk(s, f, request):  # PRE1: the TV plays the same walkthrough (Auto walk on Welcome, Gallery on Your home)
+    if s["chapter"] not in ("welcome", "flat"):
+        return None
+    import present2
+    return await present2.walk_for(s.get("unit_id") or ((f or {}).get("flats") or [{}])[0].get("unit_id"), request)
+
+
 @router.get("/public/tv/state", summary="Public, read-only: what the TV shows (no prices unless shown, no budget band, notes, phone or internal fields)")
-async def tv_state(token: str):
+async def tv_state(token: str, request: Request):
     link = await db.tv_links.find_one({"token": token}, {"_id": 0})
     if not link or link.get("revoked"):
         raise AppError(410, "This TV session has ended")
@@ -448,7 +466,7 @@ async def tv_state(token: str):
     film = await db.films.find_one({"welcome": True, "archived": False}, {"_id": 0, "video_id": 1, "title": 1, "thumbnail": 1})
     fo = s.get("focus") or {}
     return {"seq": s["seq"], "chapter": s["chapter"], **({"show_prices": True} if s["show_prices"] else {}), "family": display_name(f["family"]["name"]), "guest": bool(f.get("guest")),
-            "play": {k: fo.get(k) for k in ("welcome_playing", "film_level", "film_playing")},
+            "play": {k: fo.get(k) for k in ("welcome_playing", "film_level", "film_playing")}, "sub": s.get("sub"), "walk": s.get("walk"), "walkthrough": await _walk(s, f, request),
             "flat": flat and {"label": flat["label"], "project": (flat.get("project") or {}).get("name"), "flat_type": flat.get("flat_type") and {k: flat["flat_type"][k] for k in ("name", "bhk", "carpet_sqft")}},
             "rooms": rooms, "welcome_film": film, **await tv_extra(link, s, f)}
 
@@ -506,9 +524,12 @@ async def tv_chapter(link, s, f):
         return {"your_flat": yf}
     if s["chapter"] not in ("indesign", "customise", "moodboards", "review") or not f.get("flats"):
         return {}
-    c = await context(f["id"], s.get("unit_id"))
+    try:
+        c = await context(f["id"], s.get("unit_id"))
+    except AppError:  # PRE1: a flat not set up yet (no flat type) must never break the TV
+        return {}
     focus = s.get("focus") or {}
-    if s["chapter"] in ("moodboards", "review"):
+    if s["chapter"] in ("moodboards", "review") or (s["chapter"] == "indesign" and s.get("sub") == "colours"):  # PRE1: InDesign → Colours mirrors the colours view
         from moods import board_out, rooms_view
         from selprice import engine, public_view
         rv = await rooms_view(c, public=True)

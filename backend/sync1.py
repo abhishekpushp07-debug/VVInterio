@@ -162,6 +162,31 @@ async def post_source(b: SourceIn, user=Depends(owner)):
     return await add_source(b, user)
 
 
+class UrlIn(BaseModel):
+    manifest_url: str = Field(min_length=8, max_length=500)
+
+
+async def set_url(src, url, user, allow_local=False):
+    if not ok_url(url, allow_local):
+        raise AppError(400, "Use a full https manifest link")
+    try:
+        man = await run_in_threadpool(fetch_manifest, url)
+    except Exception as e:  # noqa: BLE001
+        raise AppError(400, f"Could not read the manifest: {str(e)[:120]}")
+    vs, errs = validate(man, src["collection"])
+    if errs:
+        raise AppError(400, "Manifest problems: " + "; ".join(errs[:5]))
+    await db.sync_sources.update_one({"id": src["id"]}, {"$set": {"manifest_url": url, "note": None, "updated_by": user["name"], "updated_at": now_iso()}})
+    await snapshot(src, man, url)
+    await log(src, "source", f"Manifest URL set to {url} — revision {man.get('revision')}, {len(vs)} files", user)
+    return await summary(await source(src["id"]))
+
+
+@router.patch("/sources/{sid}", summary="SYNC1: change a source's manifest URL (https only; fetched and validated before it is saved) — Owner")
+async def patch_source(sid: str, b: UrlIn, user=Depends(owner)):
+    return await set_url(await source(sid), b.manifest_url, user)
+
+
 # ---------- check (diff) ----------
 def urls_for(src, v):
     base = src.get("base_url") or ""

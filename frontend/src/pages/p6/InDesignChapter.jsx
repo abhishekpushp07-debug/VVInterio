@@ -153,7 +153,7 @@ function Compare({ fid, unitId, close, best, onVibe }) {
     </div></div></div>;
 }
 
-export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFilm }) {
+export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFilm, tab }) {
   const { user } = useAuth();
   const famName = useOpenFamily()?.name || "this family";
   const [film, setFilm] = useState(null);
@@ -168,7 +168,8 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [best, setBest] = useState({});
   useEffect(() => { api.get("/vibe/best-all").then((r) => setBest(r.data.best)).catch(() => {}); }, []);
   const [note, setNote] = useState("");
-  const [mode, setMode] = useState(null);  // SIM2 (supersedes the FIT1 3-way toggle): Designs (all, best fit first) · Inspiration (Mood posters + World of Aesthetics)
+  const [mode, setMode] = useState(null);
+  useEffect(() => { const m = { designs: "all", inspiration: "posters", vibe: "vibe", rooms: "fit" }[tab]; if (m) setMode(m); }, [tab]);  // PRE1: InDesign sub-tabs drive the mode  // SIM2 (supersedes the FIT1 3-way toggle): Designs (all, best fit first) · Inspiration (Mood posters + World of Aesthetics)
   const [onlyFits, setOnlyFits] = useState(false);
   const preparing = !!d && (!d.styles?.length || !!d.preparing);
   const [ready, setReady] = useState(false);
@@ -199,7 +200,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const seeLook = (x) => { setMode("all"); setTheme(x.theme); setRoom(null); setOpen(x.style_id); };
   const doOp = async (body, o) => { if (body.op === "compare" && body.value === "on" && (d?.compare.length || 0) >= 4) { toast.error("Compare up to 4 designs"); return; } return op(body, o); };
   if (!d && fit?.message) return <div className="space-y-4" data-testid="chapter-indesign">
-    <Segmented value={mode === "all" ? "all" : "posters"} onChange={setMode} testid="indesign-mode" options={SIM_MODES} />
+    {!tab && <Segmented value={mode === "all" ? "all" : "posters"} onChange={setMode} testid="indesign-mode" options={SIM_MODES} />}
     <p className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</p>
     {mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
       : mode === "posters" ? <PresentGallery fam={{ id: fid, unit_id: null, name: famName }} role={user?.role} /> : <p className="pearl rounded-2xl p-4 text-sm text-ink/75" data-testid="indesign-no-flat">{fit.message}</p>}</div>;
@@ -212,7 +213,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
         <span className="font-semibold">Designs are ready</span><span className="text-ink/60">for this flat.</span>
         <QuietButton onClick={showReady} data-testid="designs-ready-show">Show them</QuietButton></div>}
       {mode && <div className="flex flex-wrap items-center gap-3">
-        <Segmented value={["all", "fit", "vibe"].includes(mode) ? mode : "posters"} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={fit?.has_sizes ? [...SIM_MODES, ROOM_MODE] : SIM_MODES} />
+        {!tab && <Segmented value={["all", "fit", "vibe"].includes(mode) ? mode : "posters"} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={fit?.has_sizes ? [...SIM_MODES, ROOM_MODE] : SIM_MODES} />}
         {mode === "all" && fit?.has_sizes && <label className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink/70" data-testid="only-fits"><Toggle checked={onlyFits} onChange={setOnlyFits} label="Only what fits" testid="only-fits-toggle" />Only what fits</label>}
         {fit && !fit.has_sizes && fit.hint && <span className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</span>}
       </div>}

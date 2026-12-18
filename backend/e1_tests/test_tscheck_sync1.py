@@ -161,7 +161,8 @@ def test_fake_source_flow(col, mdb):  # JRN-1342/1343/1344/1346, Q-1780/1781
     async def db_last(src):
         return (await sync1.db.sync_checks.find_one({"source_id": src["id"]}, sort=[("at", -1)]))["id"]
 
-    r = asyncio.run(go())
+    loop = sync1.db.client.get_io_loop()  # Motor stays bound to the first loop used in this process
+    r = asyncio.run(go()) if loop.is_closed() else loop.run_until_complete(go())
     assert r["source"]["revision"] == 1 and r["source"]["manifest_files"] == 3
     assert r["c1"]["new"] == 3
     assert r["i1"]["counts"] == {"stored": 2, "linked": 1, "failed": 0, "skipped": 0} and r["i1"]["bytes_downloaded"] == 9000 and r["i1"]["by"] == "tscheck"
@@ -181,6 +182,11 @@ def test_fake_source_flow(col, mdb):  # JRN-1342/1343/1344/1346, Q-1780/1781
     assert res["b.jpg"]["result"] == "failed" and res["b.jpg"]["reason"].startswith("source sent 3,000 bytes") and res["c.jpg"]["result"] == "failed"
     assert len(httpx.get(f"{LOCAL}/exp/media/{col}/b.jpg", timeout=30).content) == 5000  # current kept
     assert not mdb.exp_media.find_one({"collection": col, "file": "c.jpg"})
+    sid = r["source"]["id"]
+    assert o.patch(f"/sync/sources/{sid}", json={"manifest_url": "http://example.com/m.json"}).status_code == 400  # https only
+    assert o.patch(f"/sync/sources/{sid}", json={"manifest_url": "https://127.0.0.1:1/m.json"}).status_code == 400  # unreachable / invalid → not saved
+    assert mdb.sync_sources.find_one({"id": sid})["manifest_url"] == f.url
+    assert client_for("designer@vvinterio.test").patch(f"/sync/sources/{sid}", json={"manifest_url": "https://x.example/m.json"}).status_code == 403
     rep = o.get(f"/sync/imports/{r['i4']['id']}/report.md").text
     assert "Approved by tscheck" in rep and "failed 2" in rep and "| b.jpg | failed |" in rep
     log = o.get(f"/sync/sources/{r['source']['id']}/log").json()

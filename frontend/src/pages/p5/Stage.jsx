@@ -1,3 +1,4 @@
+import { Walkthrough } from "../../present2/Welcome";
 import { EditorialCollage } from "../p8/Collage";
 import { BrandLogo } from "../../components/BrandLogo";
 import { Fragment } from "react";
@@ -55,9 +56,9 @@ function TvFit({ f, v, t }) {
 export const CHAPTERS = [
   { key: "welcome", title: "Welcome" },
   { key: "flat", title: "Your home" },  // SIM2: one plain chapter bar (keys unchanged so the TV and saved sessions follow)
-  { key: "indesign", title: "Designs" },
+  { key: "indesign", title: "InDesign" },  // PRE1: Designs · Inspiration · Home Vibe · Room by Room · Colours as sub-tabs
   { key: "inspiration", title: "Inspiration" },  // INSP2: between Designs and Colours
-  { key: "moodboards", title: "Colours" },
+  // PRE1: the Colours chapter moved into InDesign → Colours ("moodboards" stays a valid key for old meetings)
   { key: "customise", title: "Choose items" },
   { key: "review", title: "Summary" },
 ];
@@ -125,8 +126,9 @@ export function Stage({ s, onPlay, tvToken }) {
   if (s.vibe) return <div className="mx-auto flex h-full max-w-[1100px] justify-center overflow-y-auto" data-testid="tv-vibe"><img src={tvMedia(s.vibe.asset_id, tvToken, "large")} alt={s.vibe.title} className="w-full max-w-[900px] object-contain" /></div>;
   if (s.book) return <div className="mx-auto max-w-[1500px]" data-testid="tv-book"><BookPage p={s.book} img={(id) => tvMedia(id, tvToken, "large")} himg={(h) => (h?.asset_id ? tvMedia(h.asset_id, tvToken, "large") : h?.img || null)} /></div>;
   if (s.inspiration) return <TvInspiration b={s.inspiration} t={tvToken} />;
-  const ch = CHAPTERS.find((c) => c.key === s.chapter) || CHAPTERS[0];
-  if (ch.key === "moodboards" && s.colours) return <TvColours v={s.colours} t={tvToken} />;
+  const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
+  if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <TvColours v={s.colours} t={tvToken} />;
+  if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" /></div>;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} />;
   if (ch.key === "customise" && s.customise) return <TvCustomise v={s.customise} t={tvToken} />;

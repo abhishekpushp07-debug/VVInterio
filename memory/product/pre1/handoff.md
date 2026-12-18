@@ -1,0 +1,7 @@
+# PRE1 handoff — Welcome, Your home, InDesign shell (P38)
+- Backend: `backend/present2.py` (GET /api/present2/{sid}/welcome, /home; `walk_for` used by TV state). `families.py` adapters: PresentPatch `sub` (designs|inspiration|vibe|rooms|colours) + `walk`; moodboards → indesign/colours on patch, open and resume; TV state carries `sub`, `walk`, `walkthrough`; TV extras tolerate flats without a flat type.
+- Frontend: `src/present2/` Welcome.jsx, HomeDetails.jsx, InDesignShell.jsx; adapters in pages/p5/Present.jsx, Stage.jsx (CHAPTERS order, TV Colours on InDesign sub), p6/InDesignChapter.jsx (`tab` prop hides its own mode switch), p5/YourFlat.jsx (`hideWalk` when PRE1 shows the walkthrough).
+- Walkthrough resolution: MOD1 pack (flat → model → tower → project). VV-hosted (relative or same host /experience/<col>) → in-app viewer Auto walk; external → views() auto-walk deep link; none → VV Experience Centre (preview only, Experience mode on) else the old welcome film (production unchanged).
+- SYNC1: PATCH /api/sync/sources/{id} {manifest_url} (Owner, https only, manifest validated before saving) + Edit in Asset sync.
+- Fixture: `cd /app/backend && python e1_tests/uitest_pre1_fixture.py` (A model VV-hosted, B model external, C tower link, D none) / `--drop`. Fixture flats have no flat type, so Designs / Colours show the existing "no flat type yet" message.
+- Tests: `e1_tests/test_tscheck_pre1.py` 5/5.

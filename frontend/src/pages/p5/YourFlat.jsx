@@ -148,7 +148,7 @@ export function LinkFlat({ sid, hasFlat, onLinked }) {
   </section>;
 }
 
-export default function YourFlat({ f, flat, sid, setF, reload, focus }) {
+export default function YourFlat({ f, flat, sid, setF, reload, focus, hideWalk }) {
   const [d, setD] = useState(null);
   const [level, setLevel] = useState(null);
   const [playing, setPlaying] = useState(false);
@@ -161,7 +161,7 @@ export default function YourFlat({ f, flat, sid, setF, reload, focus }) {
     <div className="space-y-2"><Reveal text={flat ? `Flat ${flat.label}` : "Your flat"} className="text-5xl xl:text-6xl" />
       {flat && <p className="text-lg text-ink/60" data-testid="flat-line">{[flat.project?.name, ft?.bhk, ft?.carpet_sqft && `${Number(ft.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}</div>
     {d && <FilmsSection films={d.films} level={level} setLevel={(x) => { setLevel(x); setPlaying(false); }} playing={false} onPlay={() => setPlaying(true)} />}
-    {d && <WalkthroughSection tours={d.tours} sid={sid} />}
+    {d && !hideWalk && <WalkthroughSection tours={d.tours} sid={sid} />}
     {d && <PlansSection plans={d.plans} />}
     <Details f={f} flat={flat} saver={saver} />
     <Rooms f={f} flat={flat} saver={saver} />
