@@ -144,6 +144,8 @@ async def build(fid, unit_id, user):
     rest = [h for h in hearts if h["key"] not in used]
     pages.append({"kind": "loved", "title": "Inspirations you loved", "hearts": [card(h) for h in rest[:9]], "more": max(len(rest) - 9, 0),
                   "note": None if rest else "Hearts you add in the meeting appear here"})
+    from pre5 import older_pages
+    pages += await older_pages(fid, c["u"]["id"])  # PRE5 REQ-1941: only when the family has CARD1 selections
     st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}  # the studio's own details from Settings, nothing invented
     pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": pages[0]["family"]})
     for i, p in enumerate(pages):
@@ -171,6 +173,7 @@ def assets_of(book):
     out = set()
     for p in book["pages"]:
         out |= {x for x in (p.get("hero"), p.get("plan"), p.get("design")) if x} | {h["asset_id"] for h in (p.get("hearts") or []) + (p.get("pieces") or []) if h.get("asset_id")}
+        out |= {h["asset_id"] for h in p.get("items") or [] if isinstance(h, dict) and h.get("asset_id")}  # PRE5 "Your selections" pages
     return out
 
 

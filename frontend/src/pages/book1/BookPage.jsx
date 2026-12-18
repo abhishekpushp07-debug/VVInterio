@@ -11,6 +11,16 @@ const Swatches = ({ sw, big }) => <div className={`grid gap-x-6 gap-y-3 ${big ? 
 const Head = ({ p }) => <header className="mb-6"><h2 className="font-serif text-4xl leading-none text-[#1F1A14] sm:text-5xl" data-testid="book-page-title">{p.title}</h2>
   {(p.size || p.flat_type) && <p className="mt-2 text-xs tracking-wide text-[#7A7065]" data-testid="book-page-sub">{p.size || p.flat_type}</p>}</header>;
 
+function Selections({ p, himg }) {  // PRE5 "Your selections": large images shown whole, names, size · material · finish. No prices
+  const n = p.items.length;
+  return <><p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A7065]" data-testid="book-sel-eyebrow">{p.eyebrow}</p><Head p={p} />
+    {n ? <div className={`grid gap-5 ${n === 1 ? "" : n === 2 ? "sm:grid-cols-2" : "grid-cols-2 md:grid-cols-3"}`} data-testid="book-sel-items">{p.items.map((it, i) => <figure key={i} className="min-w-0 space-y-1.5" data-testid={`book-sel-item-${i}`}>
+      <div className={`${n === 1 ? "h-[min(48vh,440px)]" : "aspect-[4/3]"} overflow-hidden rounded-[12px] bg-[#ECE5D9]`}>{himg(it) ? <img src={himg(it)} alt={it.title} loading="lazy" className="h-full w-full object-contain p-2" /> : null}</div>
+      <figcaption><p className="truncate text-sm font-semibold text-[#1F1A14]">{it.title}</p>{it.label && <p className="truncate text-xs text-[#7A7065]">{it.label}</p>}{it.details && <p className="truncate text-xs text-[#7A7065]">{it.details}</p>}</figcaption></figure>)}</div>
+      : <Gentle note={p.note || "Still to choose"} />}
+    {p.missing?.length > 0 && <p className="mt-5 font-serif text-lg italic text-[#7A7065]" data-testid="book-sel-missing">Still to choose: {p.missing.join(", ")}</p>}</>;
+}
+
 function Room({ p, img, himg }) {
   if (p.empty) return <><Head p={p} /><Gentle note={p.note} testid="book-room-empty" /></>;
   const shown = [...p.hearts, ...(p.pieces || [])];  // the family's hearts first, then the chosen design's own pieces
@@ -42,6 +52,9 @@ export function BookPage({ p, img, himg }) {
           <div className="grid min-h-[260px] place-items-center rounded-[16px] bg-white/50">{p.plan ? <img src={img(p.plan)} alt="Your plan" className="max-h-[52vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div>
           <ul className="divide-y divide-[#C9BBA6]/70" data-testid="book-home-rooms">{p.rooms.map((r) => <li key={r.name} className="flex items-baseline justify-between py-2.5"><span className="font-serif text-xl">{r.name}</span><span className="text-xs text-[#7A7065]">{r.size}</span></li>)}</ul></div></>}
         {k === "room" && <Room p={p} img={img} himg={himg} />}
+        {k === "selections" && <Selections p={p} himg={himg} />}
+        {k === "pending" && <div className="space-y-6"><div><h2 className="font-serif text-4xl text-[#1F1A14] sm:text-5xl">{p.title}</h2><p className="mt-2 font-serif text-xl text-[#7A7065]">{p.title_hi}</p></div>
+          <Gentle note={p.note} testid="book-pending" /></div>}
         {k === "palette" && <><Head p={p} />{p.swatches.length ? <Swatches sw={p.swatches} big /> : <Gentle note="Your colours appear here once rooms are designed" />}
           {p.materials.length > 0 && <p className="mt-8 text-sm text-[#7A7065]">{p.materials.join(" · ")}</p>}</>}
         {k === "loved" && <><Head p={p} />{p.hearts.length ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3">{p.hearts.map((h, i) => <figure key={i} className="space-y-1.5" data-testid={`book-loved-${i}`}>

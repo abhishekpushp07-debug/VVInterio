@@ -59,6 +59,19 @@ def cover_img(c, img, x, y, w, h, radius=0):
     c.restoreState()
 
 
+def contain_img(c, img, x, y, w, h, radius=8):
+    """PRE5: a product / pattern shown whole inside its box (never stretched, never cropped) on a calm card."""
+    c.setFillColorRGB(*CARD)
+    c.roundRect(x, y, w, h, radius, stroke=0, fill=1)
+    iw, ih = img.size
+    pad = 8
+    k = min((w - 2 * pad) / iw, (h - 2 * pad) / ih)
+    dw, dh = iw * k, ih * k
+    if img.width > 2400:
+        img = img.resize((2400, int(2400 * ih / iw)), Image.LANCZOS)
+    c.drawImage(jpeg(img), x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
+
+
 def jpeg(img):
     b = io.BytesIO()
     img.save(b, "JPEG", quality=88, optimize=True)
@@ -66,10 +79,12 @@ def jpeg(img):
     return ImageReader(b)
 
 
-def text(c, s, x, y, font="BkSans", size=10, color=INK, width=None, leading=None):
+def text(c, s, x, y, font="BkSans", size=10, color=INK, width=None, leading=None, max_lines=None):
     c.setFont(font, size)
     c.setFillColorRGB(*color)
     lines = simpleSplit(s or "", font, size, width) if width else [s or ""]
+    if max_lines and len(lines) > max_lines:  # PRE5: captions never run into the next row
+        lines = lines[:max_lines - 1] + [simpleSplit(" ".join(lines[max_lines - 1:]), font, size, width - 10)[0].rstrip(",;:·-") + "…"]
     for i, ln in enumerate(lines):
         c.drawString(x, y - i * (leading or size * 1.3), ln)
     return y - len(lines) * (leading or size * 1.3)
@@ -221,6 +236,39 @@ def page(c, b, p, cache):
             c.setFont("BkSerifIt", 11)
             c.setFillColorRGB(*MUTED)
             c.drawRightString(W - M, H - 86, f"and {p['more']} more you loved")
+    elif k == "selections":
+        text(c, (p.get("eyebrow") or "").upper(), M, H - 62, "BkSansB", 7, MUTED)
+        text(c, p["title"], M, H - 96, "BkSerif", 30, INK, W - 2 * M - 160)
+        if p.get("size"):
+            c.setFont("BkSans", 8.5)
+            c.setFillColorRGB(*MUTED)
+            c.drawRightString(W - M, H - 92, p["size"])
+        its = p["items"]
+        bottom = 92 if p.get("missing") else 64
+        if not its:
+            gentle(c, M, bottom, W - 2 * M, H - 140 - bottom, p.get("note") or "Still to choose")
+        else:
+            cols = min(3, len(its))
+            rows = (len(its) + cols - 1) // cols
+            gw = (W - 2 * M - (cols - 1) * 22) / cols
+            cap = 46
+            gh = (H - 130 - bottom - (rows - 1) * 18) / rows - cap
+            for i, it in enumerate(its):
+                x, top = M + (i % cols) * (gw + 22), H - 122 - (i // cols) * (gh + cap + 18)
+                im = pic(it, cache)
+                if im:
+                    contain_img(c, im, x, top - gh, gw, gh)
+                yy = text(c, it.get("title") or "", x, top - gh - 13, "BkSansB", 8.5, INK, gw, 10.5, 2)
+                if it.get("label"):
+                    yy = text(c, it["label"], x, yy - 1, "BkSans", 7.5, MUTED, gw, 9.5, 1)
+                if it.get("details"):
+                    text(c, it["details"], x, yy - 1, "BkSans", 7.5, MUTED, gw, 9.5, 1)
+        if p.get("missing"):
+            c.setFont("BkSerifIt", 11)
+            c.setFillColorRGB(*MUTED)
+            c.drawString(M, 52, "Still to choose: " + ", ".join(p["missing"]))
+    elif k == "pending":
+        gentle(c, M, 90, W - 2 * M, H - 200, p["note"])
     elif k == "closing":
         c.setFont("BkSerif", 30)
         c.setFillColorRGB(*INK)

@@ -256,6 +256,8 @@ import card1  # noqa: E402
 app.include_router(card1.router)
 import pre4  # noqa: E402
 app.include_router(pre4.router)
+import pre5  # noqa: E402
+app.include_router(pre5.router)
 app.include_router(present2.router)
 app.include_router(exp6.router)
 app.include_router(cus1.router)

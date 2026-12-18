@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Download, List, BookOpen } from "lucide-reac
 import { BookPage } from "./BookPage";
 
 // BOOK1: page-turn reader — swipe, arrows and keys. `onPage(n)` lets Present mirror the open spread on the TV.
-export function BookReader({ book, img, himg, onPage, onList, onDownload, downloading }) {
+export function BookReader({ book, img, himg, onPage, onList, onDownload, downloading, downloadLabel = "Download book" }) {
   const [i, setI] = useState(0);
   const x0 = useRef(null);
   const total = book.pages.length;
@@ -21,7 +21,7 @@ export function BookReader({ book, img, himg, onPage, onList, onDownload, downlo
       <p className="font-serif text-2xl text-[#1F1A14]" data-testid="book-title">{book.title}</p>
       <div className="flex items-center gap-2">
         {onList && <button type="button" onClick={onList} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#C9BBA6] px-4 text-sm text-[#1F1A14] hover:bg-white" data-testid="book-list-view-btn"><List size={15} /> List view</button>}
-        {onDownload && <button type="button" onClick={onDownload} disabled={downloading} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#1F1A14] px-4 text-sm text-[#F7F3EC] hover:bg-black disabled:opacity-60" data-testid="book-download-btn"><Download size={15} /> {downloading ? "Making your book…" : "Download book"}</button>}
+        {onDownload && <button type="button" onClick={onDownload} disabled={downloading} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#1F1A14] px-4 text-sm text-[#F7F3EC] hover:bg-black disabled:opacity-60" data-testid="book-download-btn"><Download size={15} /> {downloading ? "Making your book…" : downloadLabel}</button>}
       </div></div>
     <div key={i} className="animate-[bookIn_.45s_ease-out]" onTouchStart={(e) => { x0.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (x0.current ?? 0); if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); x0.current = null; }} data-testid="book-spread">

@@ -1,0 +1,123 @@
+import { useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
+import { CheckCircle2, Download, History } from "lucide-react";
+import { api, errMsg } from "../lib/api";
+import { src } from "./cards/Card";
+
+// PRE5 — Choose items as the review hub: Whole home once on top, then every space in model order (Look → Pattern → categories → other picks).
+export const backKey = (sid) => `pre5.back.${sid}`;
+const CHIP = { picked: ["♥", "bg-white/90 text-[#A2384B]"], default: ["Default", "bg-white/90 text-ink/70"], missing: ["Not chosen", "bg-[#A2384B] text-white"] };
+
+export async function downloadVersion(sid, n, name) {
+  const r = await api.get(`/card1/${sid}/versions/${n}/pdf`, { responseType: "blob" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(r.data); a.download = `${name || "Your selections"} v${n}.pdf`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+export function useHub(sid) {
+  const [d, setD] = useState(null);
+  const load = useCallback(() => api.get(`/card1/${sid}/hub`).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [sid]);
+  useEffect(() => { load(); }, [load]);
+  return { d, setD, load };
+}
+
+export function Badge({ v }) {
+  if (!v) return null;
+  return <span className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold ${v.changed ? "bg-[#F4E3C7] text-[#7A4B0B]" : "bg-[#DDEBDD] text-[#1E5B2E]"}`} data-testid="hub-version-badge">
+    <CheckCircle2 className="h-3.5 w-3.5" />{v.changed ? `Changed since v${v.n}` : `v${v.n} confirmed`}</span>;
+}
+
+function Tile({ it, name, onOptions, testid }) {
+  const [chip, cls] = CHIP[it.state];
+  const img = it.asset_id ? src(`/api/media/${it.asset_id}/card`) : src(it.img);
+  return <figure className="group w-full" data-testid={testid}>
+    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#EFE9E0]">
+      {img && it.state !== "missing" ? <img src={img} alt={it.title} className="h-full w-full object-contain p-1.5" />
+        : <div className="grid h-full place-items-center text-xs text-ink/40">{it.state === "missing" ? "Nothing yet" : ""}</div>}
+      <span className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${cls}`} data-testid={`${testid}-chip`}>{chip}</span>
+    </div>
+    <figcaption className="mt-1.5 space-y-0.5">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/40">{name}</p>
+      <p className="line-clamp-1 text-sm font-medium text-ink" data-testid={`${testid}-title`}>{it.state === "missing" ? "Not chosen" : it.title}</p>
+      {it.label && it.label !== "Default" && <p className="line-clamp-1 text-xs text-ink/55" data-testid={`${testid}-label`}>{it.label}</p>}
+      {onOptions && <button type="button" onClick={onOptions} className="min-h-[44px] text-xs font-semibold text-[#17628D] underline-offset-4 hover:underline" data-testid={`${testid}-options`}>Options</button>}
+    </figcaption>
+  </figure>;
+}
+
+function Space({ sp, go, tv }) {
+  const t = (k) => `hub-${sp.id}-${k}`;
+  return <section id={`hub-space-${sp.id}`} className="scroll-mt-24 space-y-3" data-testid={`hub-space-${sp.id}`}>
+    <div className="flex items-baseline justify-between gap-3"><h3 className="font-serif text-2xl text-ink sm:text-3xl">{sp.name}</h3>{sp.size && <span className="text-xs text-ink/45">{sp.size}</span>}</div>
+    <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 lg:grid-cols-6">
+      {sp.looks.map((it, i) => <Tile key={`l${i}`} it={it} name="Look" testid={t(`look-${i}`)} />)}
+      <Tile it={sp.pattern} name="Pattern" testid={t("pattern")} onOptions={!tv && (() => go("pattern", sp.id))} />
+      {sp.categories.flatMap((c) => (c.items.length ? c.items : [{ state: "missing", title: c.name }]).map((it, i) =>
+        <Tile key={`${c.id}${i}`} it={it} name={c.name} testid={t(`cat-${c.id}-${i}`)} onOptions={!tv && i === 0 && (() => go("specific", sp.id, c.id))} />))}
+      {sp.extras.map((it, i) => <Tile key={`x${i}`} it={it} name={it.category || "Also loved"} testid={t(`extra-${i}`)} />)}
+    </div>
+  </section>;
+}
+
+function ConfirmSheet({ d, busy, onConfirm, onClose }) {
+  return <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose} data-testid="hub-confirm-sheet">
+    <div className="w-full max-w-md space-y-4 rounded-t-3xl bg-[#F7F3EC] p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+      <p className="font-serif text-2xl text-ink">{d.n_missing ? `${d.n_missing} still to choose` : "Confirm these choices?"}</p>
+      {d.n_missing > 0 && <ul className="space-y-1 text-sm text-ink/70" data-testid="hub-confirm-missing">{d.missing.map((m) => <li key={m.category_id}>{m.space} · {m.category}</li>)}</ul>}
+      <p className="text-xs text-ink/50">This saves version {(d.version?.n || 0) + 1} and makes the family's book.</p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={busy} onClick={onConfirm} className="min-h-[44px] rounded-full bg-ink px-5 text-sm font-semibold text-white disabled:opacity-60" data-testid="hub-confirm-anyway">
+          {busy ? "Making the book…" : d.n_missing ? "Confirm anyway" : "Confirm"}</button>
+        <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-ink/20 px-5 text-sm font-semibold text-ink" data-testid="hub-keep-choosing">Keep choosing</button>
+      </div></div></div>;
+}
+
+export function Versions({ sid, d, name }) {
+  const [open, setOpen] = useState(false);
+  if (!d.versions?.length) return null;
+  return <div className="relative">
+    <button type="button" onClick={() => setOpen(!open)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/15 px-4 text-sm text-ink/75" data-testid="hub-versions-btn"><History className="h-4 w-4" />Versions</button>
+    {open && <ul className="absolute right-0 z-20 mt-2 w-64 space-y-1 rounded-2xl bg-white p-2 shadow-xl" data-testid="hub-versions">{d.versions.map((v) => <li key={v.n}>
+      <button type="button" onClick={() => downloadVersion(sid, v.n, name).catch(() => toast.error("Couldn't download — try again"))} className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left text-sm hover:bg-paper-2" data-testid={`hub-version-${v.n}`}>
+        <span>v{v.n} · {new Date(v.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span><Download className="h-4 w-4 text-ink/50" /></button></li>)}</ul>}
+  </div>;
+}
+
+export function ChooseHub({ sid, patch, fallback }) {
+  const { d, setD } = useHub(sid);
+  const [sheet, setSheet] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {  // REQ-1930: back from Inspiration lands on the same space
+    const b = d?.spaces && JSON.parse(sessionStorage.getItem(backKey(sid)) || "null");
+    if (!b) return;
+    sessionStorage.removeItem(backKey(sid));
+    requestAnimationFrame(() => document.getElementById(`hub-space-${b.space}`)?.scrollIntoView({ block: "start" }));
+  }, [d?.spaces, sid]);
+  if (!d) return <div className="mt-8 space-y-4" data-testid="hub-loading">{[0, 1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-3xl bg-paper-2" />)}</div>;
+  if (d.error) return <p className="mt-8 text-sm text-ink/60" data-testid="hub-error">{d.error}</p>;
+  if (!d.vv) return fallback;
+  const go = (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat })); patch({ chapter: "inspiration", sub, focus: { p3_space: space } }); };
+  const confirm = async () => {
+    setBusy(true);
+    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); setD(r.data); setSheet(false); toast.success(`v${r.data.version.n} confirmed — the book is ready`); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
+  };
+  return <main className="mt-8 space-y-10" data-testid="hub">
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div className="space-y-2"><div className="flex flex-wrap items-center gap-2"><h2 className="font-serif text-4xl text-ink sm:text-5xl">Choose items</h2><Badge v={d.version} /></div>
+        <p className="text-sm text-ink/60" data-testid="hub-missing">{d.n_missing ? <><b className="font-semibold text-[#A2384B]">{d.n_missing} to choose</b> · {d.missing.map((m) => `${m.category} (${m.space})`).join(", ")}</> : "Everything has a pick or a default"}</p></div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Versions sid={sid} d={d} />
+        {d.version && <button type="button" onClick={() => downloadVersion(sid, d.version.n).catch(() => toast.error("Couldn't download — try again"))} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-semibold text-ink" data-testid="hub-download">
+          <Download className="h-4 w-4" />Download book (PDF)</button>}
+        <button type="button" onClick={() => setSheet(true)} disabled={d.version && !d.version.changed} className="min-h-[44px] rounded-full bg-ink px-5 text-sm font-semibold text-white disabled:opacity-40" data-testid="hub-confirm">
+          {d.version ? (d.version.changed ? `Confirm v${d.version.n + 1}` : "Confirmed") : "Confirm"}</button>
+      </div></header>
+    {d.whole.length > 0 && <section className="space-y-3" data-testid="hub-whole"><h3 className="font-serif text-2xl text-ink">Whole home</h3>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">{d.whole.map((it, i) => <Tile key={i} it={it} name="Whole home" testid={`hub-whole-${i}`} />)}</div></section>}
+    {d.spaces.map((sp) => <Space key={sp.id} sp={sp} go={go} />)}
+    {sheet && <ConfirmSheet d={d} busy={busy} onConfirm={confirm} onClose={() => setSheet(false)} />}
+  </main>;
+}
+
+export { Space as HubSpace };

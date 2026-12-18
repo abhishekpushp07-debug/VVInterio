@@ -512,7 +512,9 @@ async def tv_chapter(link, s, f):
             return {"vibe": {"title": v["title"], "asset_id": v["render"]["asset_id"]}}
     if s["chapter"] == "review" and (s.get("focus") or {}).get("book_page"):  # BOOK1: the TV mirrors the open spread
         import book1
-        b = (await book1.cached(f["id"], s.get("unit_id")))[1]
+        import pre5
+        uid = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")
+        b = (await pre5.share_book(f["id"], uid))[0] if await pre5.is_vv(uid) else (await book1.cached(f["id"], s.get("unit_id")))[1]  # PRE5: VV → the latest version
         n = min(max(int(s["focus"]["book_page"]), 1), b["total"])
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(book1.assets_of({"pages": [b["pages"][n - 1]]}))}})
         return {"book": {**b["pages"][n - 1], "total": b["total"], "book_title": b["title"]}}
@@ -529,6 +531,14 @@ async def tv_chapter(link, s, f):
         ids = {x["asset_id"] for x in ([p["plan2d"]] if p.get("plan2d") else []) + (p.get("views3d") or [])}
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(ids | set(link.get("assets") or []))}})
         return {"your_flat": yf}
+    if s["chapter"] == "customise":
+        import pre5
+        if await pre5.is_vv(s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")):  # PRE5: Choose items / Summary mirror the hub, read-only
+            hub = await pre5.tv_hub(s)
+            ids = sorted({i["asset_id"] for sp in hub["spaces"] for i in sp["items"] if i.get("asset_id")} | ({(s.get("viewer") or {})["asset_id"]} if (s.get("viewer") or {}).get("asset_id") else set()))
+            if (link.get("assets") or []) != ids:
+                await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": ids}})
+            return {"hub": hub}
     if s["chapter"] == "inspiration" and s.get("sub") in ("pattern", "specific", "inspirational", "woa"):  # PRE3/PRE4: the TV follows the tab + space chip
         import card1
         p3 = await card1.tv_inspo(s)

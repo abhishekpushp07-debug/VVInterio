@@ -38,7 +38,15 @@ def row(s):
 
 @router.post("/families/{fid}/shares", summary="Create a private 7-day share link of the family's loved designs and hearted pictures (no prices); the token is shown once")
 async def create_share(fid: str, b: NewShare, user=Depends(front)):
-    c = await SEL.context(fid, b.unit_id)
+    import pre5
+    f = await get_family(fid)
+    uid = b.unit_id or ((f.get("flats") or [{}])[0]).get("unit_id")
+    if uid and await pre5.is_vv(uid):  # PRE5: a VV flat shares its confirmed book (no flat type needed)
+        import present2
+        nm = await present2.names(uid)
+        c = {"u": {"id": uid}, "flat": {"label": " · ".join(x for x in (nm.get("tower"), nm.get("code")) if x)}}
+    else:
+        c = await SEL.context(fid, b.unit_id)
     token = secrets.token_urlsafe(24)
     exp = (datetime.now(timezone.utc) + timedelta(days=DAYS)).isoformat()
     s = {"id": uuid.uuid4().hex[:12], "token_hash": digest(token), "family_id": fid, "unit_id": c["u"]["id"], "flat": c["flat"]["label"],
@@ -82,6 +90,14 @@ async def picture_card(pid):
 
 
 async def payload(s):
+    import pre5
+    if await pre5.is_vv(s["unit_id"]):  # PRE5: VV flats share their confirmed book; the list view stays empty
+        import present2
+        f = await db.projects.find_one({"id": s["family_id"]}, {"_id": 0, "name": 1})
+        nm = await present2.names(s["unit_id"])
+        name = ((f or {}).get("name") or "").replace(" family", "")
+        return {"family": f"{name.split(' ')[-1] if name else 'Your'} family", "flat": " · ".join(x for x in (nm.get("tower"), nm.get("code")) if x), "project": nm.get("project"),
+                "flat_type": None, "designs": [], "hearts": [], "expires_at": s["expires_at"], "vv": True}
     c = await SEL.context(s["family_id"], s["unit_id"])
     sel, f = c["sel"], c["f"]
     loved = [k for k, v in (sel.get("reactions") or {}).items() if v == "love"]
@@ -120,6 +136,10 @@ async def public_share(token: str, response: Response):
 async def share_book(s):
     """BOOK1: the read-only book for this share link (shared short cache)."""
     import book1
+    import pre5
+    if await pre5.is_vv(s["unit_id"]):  # PRE5: the latest confirmed version's book, else "Your selections will appear here after confirmation"
+        b, assets = await pre5.share_book(s["family_id"], s["unit_id"])
+        return (None, b, assets)
     return await book1.cached(s["family_id"], s["unit_id"], 120)
 
 

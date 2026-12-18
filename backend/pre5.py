@@ -1,0 +1,294 @@
+"""PRE5 — Choose items (review hub), Confirm (immutable versions), book "Your selections" (Phase 10). VV flats = flats with a MOD1 pack.
+Per space in model order: Look → Pattern → categories (♥ picks, else In-walkthrough "Default", else "Not chosen") → Inspirational / WoA picks with source.
+Confirm is staff-only; each version (snapshot + book + PDF) is written once and never updated. No prices anywhere."""
+import hashlib
+import json
+import re
+from datetime import datetime
+from fastapi import APIRouter, Depends, Response
+from pydantic import BaseModel
+from starlette.concurrency import run_in_threadpool
+
+import card1
+import present2
+from book1 import STUDIO_LINE, TITLE, TITLE_HI, clean_title
+from core import AppError, db, now_iso
+from families import display_name, front
+
+router = APIRouter(prefix="/api/card1", tags=["PRE5 Choose items + Confirm + book"])
+LOOKS = ("vibe", "poster", "design")
+PER_PAGE = 6
+_MEDIA = re.compile(r"^/api/media/([0-9a-f-]{8,})/")
+
+
+def ref(asset_id, img):
+    """An image as {asset_id, img}: a /api/media/<id>/… link becomes its asset (print quality in the PDF)."""
+    m = not asset_id and img and _MEDIA.match(img)
+    return {"asset_id": asset_id or (m.group(1) if m else None), "img": None if (asset_id or m) else img}
+
+
+def dline(d):
+    return " · ".join(x for x in ((d or {}).get("size"), (d or {}).get("material"), (d or {}).get("finish")) if x)
+
+
+async def vv_details(rows):
+    ids = [r["key"].split(":", 1)[1] for r in rows if r["kind"] in ("pattern", "product")]
+    return {i["id"]: i async for i in db.vv_items.find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "name": 1, "title": 1, "w": 1, "d": 1, "h": 1, "material": 1, "finish": 1})} if ids else {}
+
+
+def item(state, title, image, label=None, details=None, key=None, category=None, source=None):
+    label = None if label == title else label
+    return {"state": state, "key": key, "title": clean_title(title), **image, "label": label,
+            "details": dline(details), "category": category, "source": source}
+
+
+def pick(r, det, label=None):
+    d = det.get(r["key"].split(":", 1)[1]) if r["kind"] in ("pattern", "product") else None
+    details = {"size": card1.dims(d), "material": d.get("material"), "finish": d.get("finish")} if d else {}
+    title = r.get("title") or (d or {}).get("name") or (d or {}).get("title") or "Your pick"
+    return item("picked", title, ref(r.get("asset_id"), r.get("img")), label or r.get("source"), details, r["key"], r.get("category"), r.get("source"))
+
+
+def from_card(c, state, label):
+    return item(state, c.get("title") or "", ref(c.get("asset_id"), None), label, c.get("details"), c["key"], c.get("category"))
+
+
+async def flat_of(sid):
+    s, fid, uid = await card1.ctx(sid)
+    p = await present2.unit_pack(uid)
+    return s, fid, uid, ((p or {}).get("spaces") or {}).get("list") or []
+
+
+async def hub_data(fid, uid, lst):
+    st = await card1.state(fid, uid)
+    rows = [r for r in st["selections"] if not r.get("unavailable")]
+    det = await vv_details(rows)
+    whole = [pick(r, det, "Whole home look" if r["kind"] in LOOKS else r.get("source") or "Whole home") for r in rows if not r.get("room_id") and r["kind"] not in ("pattern", "product")]
+    spaces, missing = [], []
+    for sp in lst:
+        mine = [r for r in rows if r.get("room_id") == sp["id"]]
+        cats = sp.get("categories") or []
+        used = set()
+        looks = [pick(r, det, "Look") for r in mine if r.get("look")]
+        used |= {r["key"] for r in mine if r.get("look")}
+        pats = [r for r in mine if r["kind"] == "pattern"]
+        dp = next((x for x in sp.get("patterns") or [] if x.get("default")), None)
+        if pats:
+            pattern = pick(pats[-1], det, "Pattern")
+        elif dp:
+            pattern = from_card(card1.pattern_card(dp, sp), "default", "Default")
+        else:
+            pattern = item("missing", "Pattern", ref(None, None), "Not chosen")
+        used |= {r["key"] for r in pats}
+        out_c = []
+        for c in cats:
+            ps = [r for r in mine if r.get("category_id") == c["id"] and r["key"] not in used]
+            used |= {r["key"] for r in ps}
+            dflt = next((x for x in c.get("products") or [] if x.get("default")), None)
+            if ps:
+                its = [pick(r, det, r.get("source")) for r in ps]
+            elif dflt:
+                its = [from_card(card1.product_card(dflt, c, sp), "default", "Default")]
+            else:
+                its = []
+                missing.append({"space_id": sp["id"], "space": sp["name"], "category_id": c["id"], "category": c["name"]})
+            out_c.append({"id": c["id"], "name": c["name"], "state": "picked" if ps else "default" if dflt else "missing", "items": its})
+        extras = [pick(r, det, r.get("source")) for r in mine if r["key"] not in used]
+        spaces.append({"id": sp["id"], "name": sp["name"], "size": size(sp), "looks": looks, "pattern": pattern, "categories": out_c, "extras": extras})
+    return {"whole": whole, "spaces": spaces, "missing": missing}
+
+
+def size(sp):
+    f = 0.3048 if sp.get("unit", "ft") == "ft" else 1
+    lm, wm = (sp.get("size_l") or 0) * f, (sp.get("size_w") or 0) * f
+    return f"{present2.ftin(lm)} × {present2.ftin(wm)}" if lm and wm else None
+
+
+def digest(snap):
+    return hashlib.sha256(json.dumps({"whole": snap["whole"], "spaces": snap["spaces"]}, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+async def versions(fid, uid):
+    return [v async for v in db.pre5_versions.find({"family_id": fid, "unit_id": uid}, {"_id": 0, "book": 0, "snapshot": 0}).sort("n", -1)]
+
+
+async def hub_for(fid, uid, lst):
+    d = await hub_data(fid, uid, lst)
+    vs = await versions(fid, uid)
+    cur = digest(d)
+    last = vs[0] if vs else None
+    return {"vv": True, **d, "n_missing": len(d["missing"]), "hash": cur,
+            "version": last and {"n": last["n"], "at": last["at"], "changed": last["hash"] != cur},
+            "versions": [{"n": v["n"], "at": v["at"], "by": v["by"], "counts": v["counts"], "pages": v.get("pdf_pages")} for v in vs]}
+
+
+@router.get("/{sid}/hub", summary="PRE5: Choose items — every space of this VV flat in model order: Look, Pattern, categories (♥ / Default / Not chosen), "
+            "Inspirational / WoA picks with source; Whole home on top; '<n> to choose'; latest version + 'Changed since'. Non-VV flats → {vv: false}")
+async def hub(sid: str, user=Depends(front)):
+    s, fid, uid, lst = await flat_of(sid)
+    if not lst:
+        return {"vv": False}
+    return await hub_for(fid, uid, lst)
+
+
+# ---------- the book (BOOK1 look) ----------
+def sel_pages(title_of, groups, eyebrow):
+    """'Your selections': one page or more per space — large images, names, size · material · finish. Never prices."""
+    out = []
+    for g in groups:
+        its = [x for x in g["items"] if x.get("asset_id") or x.get("img")]
+        if not its and not g.get("missing"):
+            continue
+        chunks = [its[i:i + PER_PAGE] for i in range(0, len(its), PER_PAGE)] or [[]]
+        for j, ch in enumerate(chunks):
+            out.append({"kind": "selections", "title": title_of(g) + (" (continued)" if j else ""), "eyebrow": eyebrow, "size": g.get("size"),
+                        "items": [{k: x.get(k) for k in ("title", "asset_id", "img", "label", "details")} for x in ch],
+                        "missing": g.get("missing") if j == len(chunks) - 1 else [], "note": None if ch else "Still to choose"})
+    return out
+
+
+async def older_pages(fid, uid):
+    """Older (non-VV) families: a 'Your selections' chapter from their own CARD1 selections, grouped by room — nothing when there are none."""
+    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0}).sort("at", 1)]
+    if not rows:
+        return []
+    det = await vv_details(rows)
+    gs = {}
+    for r in rows:
+        gs.setdefault(r.get("room") if r.get("room_id") else "Whole home", []).append(pick(r, det, "Look" if r.get("look") else r.get("source")))
+    return sel_pages(lambda g: g["name"], [{"name": k, "items": v} for k, v in gs.items()], "Your selections")
+
+
+def groups_of(snap):
+    gs = [{"name": "Whole home", "items": snap["whole"]}] if snap["whole"] else []
+    for sp in snap["spaces"]:
+        its = sp["looks"] + ([sp["pattern"]] if sp["pattern"]["state"] != "missing" else []) + [x for c in sp["categories"] for x in c["items"]] + sp["extras"]
+        gs.append({"name": sp["name"], "size": sp["size"], "items": its, "missing": [c["name"] for c in sp["categories"] if c["state"] == "missing"]})
+    return gs
+
+
+async def vv_book(fid, uid, lst, snap, n, at):
+    f = await db.projects.find_one({"id": fid}, {"_id": 0, "family": 1})
+    nm = await present2.names(uid)
+    fam = display_name(((f or {}).get("family") or {}).get("name"))
+    gs = groups_of(snap)
+    hero = next((x["asset_id"] for g in gs[1 if snap["whole"] else 0:] + gs for x in g["items"] if x.get("asset_id")), None)  # a room's own pick before a whole-home board
+    date = datetime.fromisoformat(at).strftime("%-d %B %Y")
+    pages = [{"kind": "cover", "title": TITLE, "title_hi": TITLE_HI, "family": fam, "place": " · ".join(x for x in (nm.get("project"), nm.get("tower"), nm.get("code")) if x),
+              "date": date, "hero": hero, "style": f"Your selections · v{n}"},
+             {"kind": "home", "title": "Your home", "plan": None, "rooms": [{"name": sp["name"], "size": size(sp) or ""} for sp in lst], "flat_type": None}]
+    pages += sel_pages(lambda g: g["name"], groups_of(snap), f"Your selections · v{n} · {date}")
+    st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}
+    pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": fam})
+    for i, p in enumerate(pages):
+        p["n"] = i + 1
+    return {"title": TITLE, "title_hi": TITLE_HI, "family": fam, "unit_id": uid, "pages": pages, "total": len(pages), "version": n}
+
+
+async def pdf_of(book):
+    import book1
+    from book1_pdf import render
+    paths = {}
+    async for a in db.assets.find({"id": {"$in": list(book1.assets_of(book))}}, {"_id": 0, "id": 1, "variants": 1}):
+        v = a.get("variants") or {}
+        best = v.get("original") or v.get("large") or v.get("card")
+        if best:
+            paths[a["id"]] = best["path"]
+    return await run_in_threadpool(render, book, paths)
+
+
+class ConfirmIn(BaseModel):
+    anyway: bool = False
+
+
+@router.post("/{sid}/confirm", summary="PRE5 staff: freeze version N (choices + images + sources), its book and PDF — never altered later. "
+             "Items 'Not chosen' → 409 with the list unless anyway=true. The TV / share token / signed-out can't call this")
+async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
+    from storage import put_object
+    s, fid, uid, lst = await flat_of(sid)
+    if not lst:
+        raise AppError(400, "Confirm is for Veena Vatika flats")
+    snap = await hub_data(fid, uid, lst)
+    if snap["missing"] and not b.anyway:
+        raise AppError(409, f"{len(snap['missing'])} to choose", fields=[f"{m['space']} · {m['category']}" for m in snap["missing"]])
+    await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
+    last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1}, sort=[("n", -1)])
+    n, at = (last or {}).get("n", 0) + 1, now_iso()
+    book = await vv_book(fid, uid, lst, snap, n, at)
+    data = await pdf_of(book)
+    path = f"pre5/{fid}/{uid}/v{n}-{hashlib.sha256(data).hexdigest()[:12]}.pdf"
+    await run_in_threadpool(put_object, path, data, "application/pdf")  # Emergent storage, written once
+    counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
+              "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
+    v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
+         "snapshot": snap, "hash": digest(snap), "book": book, "pdf_path": path, "pdf_sha256": hashlib.sha256(data).hexdigest(), "pdf_pages": book["total"], "pdf_bytes": len(data)}
+    try:
+        await db.pre5_versions.insert_one(v)
+    except Exception:  # two taps at once: the unique (family, flat, n) index keeps one
+        raise AppError(409, "Someone just confirmed — please refresh")
+    await card1.audit(user, fid, "confirm", f"v{n}", f"Version {n}", [f"{counts['picked']} picked · {counts['default']} default · {counts['missing']} not chosen"])
+    await card1.ping(sid, None)
+    return await hub_for(fid, uid, lst)
+
+
+async def version_doc(fid, uid, n):
+    v = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid, "n": n}, {"_id": 0})
+    if not v:
+        raise AppError(404, "No such version")
+    return v
+
+
+@router.get("/{sid}/versions/{n}", summary="PRE5: a confirmed version's frozen book (its own family's staff only)")
+async def version(sid: str, n: int, user=Depends(front)):
+    s, fid, uid = await card1.ctx(sid)
+    v = await version_doc(fid, uid, n)
+    return v["book"]
+
+
+@router.get("/{sid}/versions/{n}/pdf", summary="PRE5: a confirmed version's PDF, byte-for-byte as made at Confirm")
+async def version_pdf(sid: str, n: int, user=Depends(front)):
+    from storage import get_object
+    s, fid, uid = await card1.ctx(sid)
+    v = await version_doc(fid, uid, n)
+    data, _ = await run_in_threadpool(get_object, v["pdf_path"])
+    name = f"{v['book']['family']} - Your selections v{n}.pdf".encode("ascii", "ignore").decode() or "book.pdf"
+    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}"', "X-Content-SHA256": v["pdf_sha256"]})
+
+
+# ---------- share link + TV ----------
+PENDING = "Your selections will appear here after confirmation"
+
+
+async def is_vv(uid):
+    p = uid and await present2.unit_pack(uid)
+    return bool(((p or {}).get("spaces") or {}).get("list"))
+
+
+async def share_book(fid, uid):
+    """The latest confirmed version's book, else a single calm page."""
+    import book1
+    v = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "book": 1}, sort=[("n", -1)])
+    if v:
+        return v["book"], book1.assets_of(v["book"])
+    f = await db.projects.find_one({"id": fid}, {"_id": 0, "family": 1})
+    fam = display_name(((f or {}).get("family") or {}).get("name"))
+    return {"title": TITLE, "title_hi": TITLE_HI, "family": fam, "unit_id": uid, "pending": PENDING, "total": 1,
+            "pages": [{"kind": "pending", "title": TITLE, "title_hi": TITLE_HI, "note": PENDING, "family": fam, "n": 1}]}, set()
+
+
+async def tv_hub(s):
+    """TV mirror of Choose items, read-only: spaces, chosen images, Default chips, version badge. No staff controls."""
+    uid = await present2.unit_of(s["id"])
+    p = await present2.unit_pack(uid)
+    lst = ((p or {}).get("spaces") or {}).get("list") or []
+    d = await hub_for(s["family_id"], uid, lst)
+    sps = [{"name": "Whole home", "items": d["whole"]}] if d["whole"] else []
+    for sp in d["spaces"]:
+        sps.append({"name": sp["name"], "items": sp["looks"] + [sp["pattern"]] + [x for c in sp["categories"] for x in c["items"]] + sp["extras"],
+                    "missing": [c["name"] for c in sp["categories"] if c["state"] == "missing"]})
+    v = d["version"]
+    badge = None if not v else f"Changed since v{v['n']}" if v["changed"] else f"v{v['n']} confirmed"
+    return {"spaces": [{"name": x["name"], "missing": x.get("missing") or [], "items": [{"title": i["title"], "asset_id": i.get("asset_id"), "chip": "Default" if i["state"] == "default" else "♥" if i["state"] == "picked" else None,
+                                                                                         "label": i.get("label")} for i in x["items"] if i["state"] != "missing"]} for x in sps],
+            "badge": badge, "n_missing": d["n_missing"]}
+

@@ -7,6 +7,7 @@ import InspirationChapter from "../pages/insp2/InspirationChapter";
 import { Card, Details, Viewer, src } from "./cards/Card";
 import { HeartSheet } from "./cards/HeartSheet";
 import { InspoBrowse } from "./InspoBrowse";
+import { backKey } from "./ChooseHub";
 
 // PRE3 — Inspiration chapter: Pattern · Specific (new, VV flats) · Inspirational · World of Aesthetics (existing, unchanged).
 const TABS = [["pattern", "Pattern"], ["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
@@ -28,7 +29,7 @@ function Chips({ d, cur, onPick, mode }) {
     const on = c.id === cur;
     const tag = mode === "pattern" ? (c.pattern ? <Check className="h-3.5 w-3.5" /> : c.default_pattern ? <span className="text-[10px] font-semibold uppercase tracking-wider opacity-60">Default</span> : null)
       : <span className="text-[11px] opacity-70">{c.chosen}/{c.categories}</span>;
-    return <button key={c.id} type="button" onClick={() => onPick(c.id)} data-testid={`p3-chip-${mode}-${c.id}`}
+    return <button key={c.id} type="button" onClick={() => onPick(c.id)} aria-pressed={on} data-testid={`p3-chip-${mode}-${c.id}`}
       className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${on ? "bg-ink text-white" : "bg-white/60 text-ink/75"}`}>{c.name}{tag}</button>;
   })}</div>;
 }
@@ -107,6 +108,13 @@ function SpecificView({ sid, patch, onDone, init }) {
   const [only, setOnly] = useState(false);
   const h = useHearts(sid, d, setD, patch, recount);
   const flat = useMemo(() => (d?.space?.categories || []).flatMap((r) => r.cards), [d]);
+  const jumped = useRef(false);
+  useEffect(() => {  // PRE5 REQ-1929: "Options" on a category lands on its row, open
+    const cat = d?.space && !jumped.current && JSON.parse(sessionStorage.getItem(backKey(sid)) || "null")?.cat;
+    if (!cat) return;
+    jumped.current = true;
+    requestAnimationFrame(() => document.querySelector(`[data-testid="p3-row-${cat}"]`)?.scrollIntoView({ block: "center" }));
+  }, [d, sid]);
   if (!d) return <div className="h-64 animate-pulse rounded-3xl bg-paper-2" data-testid="p3-loading" />;
   if (!d.vv) return onDone(d);
   const top = d.space.patterns.find((c) => d.hearts[c.key]) || d.space.patterns.find((c) => c.show_default);
@@ -125,6 +133,7 @@ export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, 
   const pick = (k) => setTab(k);
   useEffect(() => { api.get(`/card1/${sid}/inspirational`, { params: { warm: true } }).catch(() => {}); }, [sid]);  // PRE4: Inspirational opens fast
   const [legacy, setLegacy] = useState(false);
+  const [back] = useState(() => !!sessionStorage.getItem(backKey(sid)));  // PRE5: came here from Choose items → "Options"
   const fallback = <InspirationChapter fam={fam} flatRooms={flatRooms} role={role} sid={sid} onViewing={onViewing} />;
   if (legacy) return <div data-testid="p3-legacy"><p className="mb-5 text-sm text-ink/55" data-testid="p3-coming-soon">Patterns for this home are coming soon</p>{fallback}</div>;
   const toLegacy = () => { setTimeout(() => setLegacy(true)); return null; };
@@ -134,5 +143,7 @@ export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, 
     {tab === "pattern" && <PatternView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
     {tab === "specific" && <SpecificView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
     {(tab === "inspirational" || tab === "woa") && <InspoBrowse key={tab} tab={tab} sid={sid} patch={patch} init={init} onDone={toLegacy} />}
+    {back && <button type="button" onClick={() => patch({ chapter: "customise" })} data-testid="p5-back-to-hub"
+      className="fixed bottom-6 left-1/2 z-40 min-h-[48px] -translate-x-1/2 rounded-full bg-ink px-6 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] transition-transform hover:scale-[1.02]">Back to Choose items</button>}
   </div>;
 }

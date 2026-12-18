@@ -14,8 +14,9 @@ export function PicksStrip({ sid, testid }) {
     <div className="flex gap-6 overflow-x-auto pb-1">{Object.entries(by).map(([room, xs]) => <div key={room} className="shrink-0" data-testid={`${testid}-room`}>
       <p className="mb-1.5 text-sm font-semibold text-ink">{room}</p>
       <div className="flex gap-2">{xs.map((x) => <div key={x.id} className="relative w-16" title={x.title} data-testid={`${testid}-pick-${x.id}`}>
-        {x.asset_id ? <img src={src(`/api/media/${x.asset_id}/thumb`)} alt={x.title || ""} className={`h-16 w-16 rounded-2xl object-cover ${x.unavailable ? "opacity-40 grayscale" : ""}`} />
-          : x.img ? <img src={src(x.img)} alt={x.title || ""} className="h-16 w-16 rounded-2xl object-cover" /> : <span className="block h-16 w-16 rounded-2xl bg-paper-2" />}
+        {x.asset_id || x.img ? <img src={src(x.asset_id ? `/api/media/${x.asset_id}/card` : x.img)} alt={x.title || ""} data-testid={`${testid}-img-${x.id}`}
+          onError={(e) => { if (x.img && e.currentTarget.src !== src(x.img)) e.currentTarget.src = src(x.img); }}
+          className={`h-16 w-16 rounded-2xl bg-paper-2 object-cover ${x.unavailable ? "opacity-40 grayscale" : ""}`} /> : <span className="block h-16 w-16 rounded-2xl bg-paper-2" />}
         {(x.source || x.look) && <p className="mt-1 truncate text-[10px] text-ink/55" data-testid={`${testid}-source-${x.id}`}>{[x.look && "Look", x.source].filter(Boolean).join(" · ")}</p>}
         {x.unavailable && <span className="absolute inset-x-0 bottom-0 rounded-b-2xl bg-white/85 px-1 text-center text-[9px] font-semibold text-ink/70">No longer available</span>}
       </div>)}</div></div>)}</div>

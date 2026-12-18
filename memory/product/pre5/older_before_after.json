@@ -1,0 +1,24 @@
+{
+ "family": "7211078ba654",
+ "share_token": "iUFCyTjSnL9tFYaOJQ6uLMTIKDFyiPBk",
+ "note": "sha256 of book JSON (date field removed), customise JSON, share JSON, share book; PDF page count",
+ "before": {
+  "book": "392dc6a1abe8b846ddd5c41f526001ed852469c2084ab86c22e71d4c58932ba2",
+  "pdf_pages": 17,
+  "customise": "3c49c30fa8062968488cf4adf5a46a7d2bc9840a660f9ee16d63a35ba073392b",
+  "cust_status": 200,
+  "share": "5e29866da1b1f265e7152c04878e1a6c6eb1a4af7e6ff89d3b44a51563df4489",
+  "share_status": 200,
+  "share_book": "392dc6a1abe8b846ddd5c41f526001ed852469c2084ab86c22e71d4c58932ba2"
+ },
+ "after": {
+  "book": "392dc6a1abe8b846ddd5c41f526001ed852469c2084ab86c22e71d4c58932ba2",
+  "pdf_pages": 17,
+  "customise": "3c49c30fa8062968488cf4adf5a46a7d2bc9840a660f9ee16d63a35ba073392b",
+  "cust_status": 200,
+  "share": "5e29866da1b1f265e7152c04878e1a6c6eb1a4af7e6ff89d3b44a51563df4489",
+  "share_status": 200,
+  "share_book": "392dc6a1abe8b846ddd5c41f526001ed852469c2084ab86c22e71d4c58932ba2"
+ },
+ "identical": true
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { api, errMsg } from "../lib/api";
@@ -13,11 +13,16 @@ function useBrowse(sid, tab, init, patch) {
   const [room, setRoom] = useState(init?.sub === tab ? init.room || null : null);
   const [cat, setCat] = useState(init?.sub === tab ? init.cat || null : null);
   const [d, setD] = useState(null);
-  const load = useCallback(() => api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined } })
-    .then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e), groups: [], rooms: [], categories: [], hearts: {} })), [sid, tab, room, cat]);
+  const seq = useRef(0);
+  const load = useCallback(() => {
+    const n = ++seq.current;  // REQ-1947: only the newest room / category answer is shown
+    return api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined } })
+      .then((r) => { if (n === seq.current) setD(r.data); }).catch((e) => { if (n === seq.current) setD({ error: errMsg(e), groups: [], rooms: [], categories: [], hearts: {}, room, category: cat }); });
+  }, [sid, tab, room, cat]);
   useEffect(() => { setD(null); load(); }, [load]);
   useEffect(() => { patch?.({ sub: tab, focus: { p3_room: room, p3_cat: cat } }); }, [tab, room, cat]);  // eslint-disable-line react-hooks/exhaustive-deps -- the TV follows
-  return { d, setD, room, setRoom, cat, setCat, load };
+  const ready = !!d && (d.room ?? null) === (room ?? null) && (d.category ?? null) === (cat ?? null);  // the list on screen is for the chip that is on
+  return { d, setD, room, setRoom, cat, setCat, load, ready };
 }
 
 function Filters({ b }) {
@@ -47,7 +52,9 @@ function Row({ g, d, h, onOpen, onAll }) {
 export function InspoBrowse({ sid, tab, patch, init, onDone }) {
   const b = useBrowse(sid, tab, { sub: init?.sub, room: init?.room, cat: init?.cat }, patch);
   const { d, setD, room, cat } = b;
-  const h = useHearts(sid, d, setD, patch);
+  const h0 = useHearts(sid, d, setD, patch);
+  const h = { ...h0, setSheet: (c) => { if (c && !b.ready) { toast("One moment — loading this room"); return; } h0.setSheet(c); } };  // never a heart for the previous room
+  useEffect(() => { h0.setSheet(null); }, [room, cat]);  // eslint-disable-line react-hooks/exhaustive-deps
   const flat = useMemo(() => (d?.groups || []).flatMap((g) => g.cards), [d]);
   const all = (g) => api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined, group: g.id } })
     .then((r) => setD((x) => ({ ...x, groups: x.groups.map((y) => (y.id === g.id ? r.data.groups.find((z) => z.id === g.id) || y : y)) }))).catch((e) => toast.error(errMsg(e)));
@@ -60,6 +67,6 @@ export function InspoBrowse({ sid, tab, patch, init, onDone }) {
     {d.error && <p className="text-sm text-ink/55" data-testid="p4-error">{d.error}</p>}
     {!d.groups.length ? <p className="text-sm text-ink/55" data-testid="p4-empty">Nothing here yet</p>
       : d.groups.map((g) => <Row key={g.id} g={g} d={d} h={h} onAll={() => all(g)} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
-    <Overlays h={h} list={flat.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }))} d={d} current={room || d.all_spaces[0]?.id} chipOf={chipFor(d)} cats={cats} />
+    <Overlays h={h} list={flat.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }))} d={d} current={d.room || d.all_spaces[0]?.id} chipOf={chipFor(d)} cats={cats} />
   </section>;
 }
