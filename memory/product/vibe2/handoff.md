@@ -98,3 +98,7 @@ Read first: requirement.md, journeys.md, ../vibe1/handoff.md. Guard snapshot bef
 - Passed (whole render, full resolution): Modern VB-MB-134, 051, 077 · Minimal 028, 031. Reject: 524140eef33c (dining window: low floor over a street with parked vehicles) → VB-MB-082 recomposed, unchecked.
 - State at pause: VISIBLE 13 — Luxe 7 (060 064 098 107 363 366 392) · Modern 3 (051 077 134) · Minimal 3 (021 028 031); approved-unchecked hidden 37; Needs more rooms 373 (v210_boards.json). No board half-recomposed (all approved rendered, 0 stale checks); no vibe/poster/pdf job queued or running; vibe2 ₹899.36 OFF, mbr3/4/5 OFF, MBR ₹1,983.52; guard v210_before → v210_after 0 changed; BOOK1 live; vibe tests 33/33.
 - Resume queue: Modern 082 070 068 053 132 141 374 071 069 072 140 081 067 054 137 · Minimal 009 013 022 041 039 160 001 008 040 030 024 003 011 162 005 181 012 038 007 · Luxe 065 059 365 367 066 063.
+
+## BC1a (19 Dec) — V2.10 resumed after the deploy pause
+- MOVE2 M1 WIP parked in memory/product/move2/wip (server.py reverted, not wired).
+- Passed: Modern VB-MB-082, 070, 068. Reject: 926b8fa349ba (rooftop amenity terrace over a US skyline — not an Indian apartment balcony) → VB-MB-009 to Needs more rooms.
