@@ -36,7 +36,7 @@ async def main():
     b = await snap()
     res["guard"] = {"collections": GUARD, "changed": [c for c in GUARD if a[c] != b[c]], "before": a, "after": b}
     res["unmapped"] = [u async for u in db.tag_unmapped.find({}, {"_id": 0}).sort("count", -1)]
-    res["ignored"] = {"list": "Ignored: internal design ids", "decision": "root 18 Dec: fit_cards.style slugs (modern-1…5, royal-1…5…) are internal design ids, not tags", "values": [u async for u in db.tag_ignored.find({}, {"_id": 0}).sort("count", -1)]}
+    res["ignored"] = {"list": "Ignored: internal design ids", "lists": ["Ignored: internal design ids", "Ignored: media types (asset cards hold no item type)"], "decision": "root 18 Dec: fit_cards.style slugs (modern-1…5, royal-1…5…) are internal design ids, not tags; C1.19: asset_cards kinds are media types, not items", "values": [u async for u in db.tag_ignored.find({}, {"_id": 0}).sort("count", -1)]}
     names = {t["id"]: t["name"] async for t in db.tags.find({"group": "categories"}, {"_id": 0, "id": 1, "name": 1})}
     cov = {}
     async for u in db.tag_usage.aggregate([{"$match": {"tag_id": {"$regex": "^tg-cat-"}}}, {"$group": {"_id": {"t": "$tag_id", "k": "$kind", "f": "$field"}, "n": {"$sum": 1}}}]):

@@ -40,7 +40,7 @@ def test_ignored_14(owner):
     r = owner.get(f"{BASE}/api/tags/ignored", timeout=30)
     assert r.status_code == 200, r.text[:300]
     items = _list(r.json(), "items", "values", "ignored")
-    vals = [i.get("value") if isinstance(i, dict) else i for i in items]
+    vals = [i.get("value") for i in items if i.get("reason") == "Ignored: internal design ids"]  # C1.19: + 7 media types
     print("ignored:", vals)
     assert len(vals) == 15  # iteration_83: minimal-1 is a design id too
     assert all(PAT.match(str(v)) for v in vals)
@@ -76,13 +76,9 @@ def test_unmapped_lists_leftovers(owner):
     items = _list(r.json(), "items", "values", "unmapped")
     blob = json.dumps(items).lower()
     print("unmapped n=", len(items))
-    assert len(items) == 20
-    for v in ["studio", "balcony", "coffee", "chair", "consoles", "ottoman", "builtinbench", "bedside", "benches",
-              "bathvanity", "bathmirror", "bathlinen", "upholstery", "picture", "pano", "document"]:
-        assert f'"{v}"' in blob, v
-    # nothing hidden: no unmapped value matches the ignore pattern and none of the leftovers is in ignored
+    assert len(items) == 0, blob  # C1.19: families → categories / rooms; media kinds → Ignored: media types
     ig = json.dumps(owner.get(f"{BASE}/api/tags/ignored", timeout=30).json()).lower()
-    assert '"studio"' not in ig and '"picture"' not in ig
+    assert '"studio"' not in ig and '"picture"' in ig and "media types" in ig
 
 
 def test_migration_report():

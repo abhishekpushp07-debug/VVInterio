@@ -71,7 +71,10 @@ def test_c15_migration_no_loss_guard_and_live_labels():
     assert r["guard"]["changed"] == [] and r["usage_rows"] > 70000  # no existing document written
     assert r["unmapped_values"] == len(r["unmapped"]) and all(set(u["fields"]) <= {"items.family", "asset_cards.card.kind"} for u in r["unmapped"])  # C1.17: only item families / media kinds with no category; never hidden
     ig = r["ignored"]
-    assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 15 and all(set(u["fields"]) <= {"fit_cards.style", "pictures.style_tags"} and re.match(r"^(minimal|modern|royal|general)-\d+$", u["value"]) for u in ig["values"])  # C1.16: numbered design ids only
+    assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 22 and r["unmapped_values"] == 0
+    dz = [u for u in ig["values"] if u["reason"] == "Ignored: internal design ids"]
+    assert len(dz) == 15 and all(set(u["fields"]) <= {"fit_cards.style", "pictures.style_tags"} and re.match(r"^(minimal|modern|royal|general)-\d+$", u["value"]) for u in dz)
+    assert {u["value"] for u in ig["values"] if u not in dz} == {"picture", "pano", "document", "film", "model", "plan", "walkthrough"}  # C1.19: media types  # C1.16: numbered design ids only
     o = client_for("owner@vvinterio.test")
     assert all(set(u["fields"]) <= {"items.family", "asset_cards.card.kind"} for u in o.get("/tags/unmapped").json())
     assert {u["value"] for u in o.get("/tags/ignored").json()} == {u["value"] for u in ig["values"]} >= {"modern-1", "royal-5"}
@@ -207,7 +210,9 @@ def test_c117_category_coverage_from_item_data():
     assert cov["Bed"]["fit_card.presence"] > 0 and cov["Bed"]["item.family"] > 0 and cov["Wardrobe"]["picture.presence (fit card)"] > 0
     assert r["boards_with_category"]["with_any"] >= 300 and len([n for n in r["boards_with_category"]["facet"].values() if n >= 50]) >= 5
     un = {u["value"] for u in r["unmapped"]}
-    assert {"studio", "balcony", "coffee"} <= un and "beds" not in un  # left-over families are listed, mapped ones are not
+    assert not un  # C1.19: every family mapped (studio/balcony → rooms)
+    for c in ("Coffee table", "Chair", "Console", "Ottoman", "Bench", "Bedside table", "Bath vanity", "Bath mirror", "Soft furnishing"):
+        assert cov[c]["item.family"] > 0, c
     o = client_for("owner@vvinterio.test")
     g = o.get("/inspiration/boards?per=1").json()
     names = {x["value"]: x["name"] for x in g["live"]["category"]}

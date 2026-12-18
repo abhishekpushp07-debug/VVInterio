@@ -1,11 +1,11 @@
 {
- "links": 81567,
- "usage_rows": 81440,
- "at": "2026-12-18T00:08:25.637377+00:00",
- "unmapped_values": 20,
- "unmapped_refs": 1161,
- "ignored_values": 15,
- "ignored_refs": 1963,
+ "links": 82687,
+ "usage_rows": 82560,
+ "at": "2026-12-18T00:19:17.468608+00:00",
+ "unmapped_values": 0,
+ "unmapped_refs": 0,
+ "ignored_values": 22,
+ "ignored_refs": 2004,
  "guard": {
   "collections": [
    "pictures",
@@ -159,168 +159,7 @@
    ]
   }
  },
- "unmapped": [
-  {
-   "group": "categories",
-   "value": "studio",
-   "fields": [
-    "items.family"
-   ],
-   "count": 528
-  },
-  {
-   "group": "categories",
-   "value": "balcony",
-   "fields": [
-    "items.family"
-   ],
-   "count": 196
-  },
-  {
-   "group": "categories",
-   "value": "coffee",
-   "fields": [
-    "items.family"
-   ],
-   "count": 58
-  },
-  {
-   "group": "categories",
-   "value": "chair",
-   "fields": [
-    "items.family"
-   ],
-   "count": 54
-  },
-  {
-   "group": "categories",
-   "value": "consoles",
-   "fields": [
-    "items.family"
-   ],
-   "count": 54
-  },
-  {
-   "group": "categories",
-   "value": "ottoman",
-   "fields": [
-    "items.family"
-   ],
-   "count": 52
-  },
-  {
-   "group": "categories",
-   "value": "builtinbench",
-   "fields": [
-    "items.family"
-   ],
-   "count": 48
-  },
-  {
-   "group": "categories",
-   "value": "bedside",
-   "fields": [
-    "items.family"
-   ],
-   "count": 42
-  },
-  {
-   "group": "categories",
-   "value": "benches",
-   "fields": [
-    "items.family"
-   ],
-   "count": 40
-  },
-  {
-   "group": "categories",
-   "value": "picture",
-   "fields": [
-    "asset_cards.card.kind"
-   ],
-   "count": 24
-  },
-  {
-   "group": "categories",
-   "value": "bathlinen",
-   "fields": [
-    "items.family"
-   ],
-   "count": 12
-  },
-  {
-   "group": "categories",
-   "value": "bathmirror",
-   "fields": [
-    "items.family"
-   ],
-   "count": 12
-  },
-  {
-   "group": "categories",
-   "value": "bathvanity",
-   "fields": [
-    "items.family"
-   ],
-   "count": 12
-  },
-  {
-   "group": "categories",
-   "value": "upholstery",
-   "fields": [
-    "items.family"
-   ],
-   "count": 12
-  },
-  {
-   "group": "categories",
-   "value": "pano",
-   "fields": [
-    "asset_cards.card.kind"
-   ],
-   "count": 8
-  },
-  {
-   "group": "categories",
-   "value": "document",
-   "fields": [
-    "asset_cards.card.kind"
-   ],
-   "count": 5
-  },
-  {
-   "group": "categories",
-   "value": "film",
-   "fields": [
-    "asset_cards.card.kind"
-   ],
-   "count": 1
-  },
-  {
-   "group": "categories",
-   "value": "model",
-   "fields": [
-    "asset_cards.card.kind"
-   ],
-   "count": 1
-  },
-  {
-   "group": "categories",
-   "value": "plan",
-   "fields": [
-    "asset_cards.card.kind"
-   ],
-   "count": 1
-  },
-  {
-   "group": "categories",
-   "value": "walkthrough",
-   "fields": [
-    "asset_cards.card.kind"
-   ],
-   "count": 1
-  }
- ],
+ "unmapped": [],
  "ignored": {
   "list": "Ignored: internal design ids",
   "decision": "root 18 Dec: fit_cards.style slugs (modern-1\u20265, royal-1\u20265\u2026) are internal design ids, not tags",
@@ -453,6 +292,15 @@
     "reason": "Ignored: internal design ids"
    },
    {
+    "group": "categories",
+    "value": "picture",
+    "fields": [
+     "asset_cards.card.kind"
+    ],
+    "count": 24,
+    "reason": "Ignored: media types (asset cards hold no item type)"
+   },
+   {
     "group": "styles",
     "value": "royal-5",
     "fields": [
@@ -460,47 +308,125 @@
     ],
     "count": 11,
     "reason": "Ignored: internal design ids"
+   },
+   {
+    "group": "categories",
+    "value": "pano",
+    "fields": [
+     "asset_cards.card.kind"
+    ],
+    "count": 8,
+    "reason": "Ignored: media types (asset cards hold no item type)"
+   },
+   {
+    "group": "categories",
+    "value": "document",
+    "fields": [
+     "asset_cards.card.kind"
+    ],
+    "count": 5,
+    "reason": "Ignored: media types (asset cards hold no item type)"
+   },
+   {
+    "group": "categories",
+    "value": "film",
+    "fields": [
+     "asset_cards.card.kind"
+    ],
+    "count": 1,
+    "reason": "Ignored: media types (asset cards hold no item type)"
+   },
+   {
+    "group": "categories",
+    "value": "model",
+    "fields": [
+     "asset_cards.card.kind"
+    ],
+    "count": 1,
+    "reason": "Ignored: media types (asset cards hold no item type)"
+   },
+   {
+    "group": "categories",
+    "value": "plan",
+    "fields": [
+     "asset_cards.card.kind"
+    ],
+    "count": 1,
+    "reason": "Ignored: media types (asset cards hold no item type)"
+   },
+   {
+    "group": "categories",
+    "value": "walkthrough",
+    "fields": [
+     "asset_cards.card.kind"
+    ],
+    "count": 1,
+    "reason": "Ignored: media types (asset cards hold no item type)"
    }
   ]
  },
  "category_coverage": {
+  "Bath mirror": {
+   "item.family": 12
+  },
+  "Bath vanity": {
+   "item.family": 12
+  },
   "Bed": {
-   "fit_card.presence": 477,
    "item.family": 179,
+   "picture.presence (fit card)": 441,
    "fit_card.bed_type": 1218,
    "eng0_picture.category": 618,
-   "picture.presence (fit card)": 441
+   "fit_card.presence": 477
+  },
+  "Bedside table": {
+   "item.family": 42
+  },
+  "Bench": {
+   "item.family": 88
+  },
+  "Chair": {
+   "item.family": 54
+  },
+  "Coffee table": {
+   "item.family": 58
+  },
+  "Console": {
+   "item.family": 54
   },
   "Crockery": {
-   "picture.presence (fit card)": 551,
+   "fit_card.presence": 578,
    "eng0_picture.category": 5,
-   "item.family": 116,
-   "fit_card.presence": 578
+   "picture.presence (fit card)": 551,
+   "item.family": 116
   },
   "Decor": {
    "item.family": 111
   },
   "Dining": {
-   "item.family": 156,
-   "eng0_picture.category": 3
+   "eng0_picture.category": 3,
+   "item.family": 156
   },
   "Dresser": {
    "item.family": 30
   },
   "False ceiling": {
-   "item.family": 325,
-   "fit_card.room": 98,
-   "fit_card.room_class": 98,
-   "picture.room_class": 3920,
    "eng0_picture.category": 900,
-   "fit_card.ceiling_type": 2479,
    "fit_card.presence": 499,
-   "picture.presence (fit card)": 459
+   "picture.presence (fit card)": 459,
+   "fit_card.ceiling_type": 2479,
+   "item.family": 325,
+   "picture.room_class": 3920,
+   "fit_card.room": 98,
+   "fit_card.room_class": 98
   },
   "Kitchen": {
-   "eng0_picture.category": 191,
+   "fit_card.kitchen_shape": 560,
    "item.family": 91,
-   "fit_card.kitchen_shape": 560
+   "eng0_picture.category": 191
+  },
+  "Ottoman": {
+   "item.family": 52
   },
   "Pooja": {
    "item.family": 48,
@@ -510,34 +436,37 @@
    "item.family": 49
   },
   "Sofa": {
-   "fit_card.presence": 643,
-   "item.family": 54,
    "eng0_picture.category": 133,
    "picture.presence (fit card)": 641,
-   "fit_card.sofa_type": 1835
+   "fit_card.sofa_type": 1835,
+   "fit_card.presence": 643,
+   "item.family": 54
+  },
+  "Soft furnishing": {
+   "item.family": 24
   },
   "Storage": {
+   "eng0_picture.category": 538,
    "fit_card.storage_type": 1605,
-   "item.family": 72,
-   "eng0_picture.category": 538
+   "item.family": 72
   },
   "Study": {
-   "item.family": 91,
-   "eng0_picture.category": 15
+   "eng0_picture.category": 15,
+   "item.family": 91
   },
   "TV unit": {
+   "item.family": 48,
+   "picture.room_class": 493,
    "picture.presence (fit card)": 290,
    "fit_card.room_class": 75,
-   "fit_card.presence": 296,
-   "item.family": 48,
-   "picture.room_class": 493
+   "fit_card.presence": 296
   },
   "Wardrobe": {
-   "picture.room_class": 880,
-   "item.family": 62,
-   "picture.presence (fit card)": 470,
    "fit_card.room_class": 75,
-   "fit_card.presence": 533
+   "picture.room_class": 880,
+   "fit_card.presence": 533,
+   "item.family": 62,
+   "picture.presence (fit card)": 470
   }
  },
  "boards_with_category": {
@@ -555,8 +484,8 @@
  "usage_by_kind": {
   "eng0_picture": 5043,
   "picture": 44307,
-  "board": 1058,
   "fit_card": 29600,
-  "item": 1432
+  "item": 2552,
+  "board": 1058
  }
 }

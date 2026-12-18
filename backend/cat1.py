@@ -22,7 +22,7 @@ FIT_ROOMS = [("living", "Living", ["living room", "living and dining"]), ("maste
              ("bedroom", "Bedroom", ["bedroom1", "bedroom 2", "bedroom 3"]), ("guest", "Guest bedroom", []), ("kids", "Kids room", ["kids"]),
              ("kitchen", "Kitchen", ["kitchen_l", "kitchen_u", "kitchen_parallel", "kitchen_straight", "kitchen_island"]), ("dining", "Dining", []),
              ("study", "Study", []), ("pooja", "Pooja", []), ("foyer", "Foyer", []), ("balcony", "Balcony", []), ("bath", "Bath", ["ensuite", "common-bath", "common", "bathroom"])]
-OTHER_ROOMS = [("utility", "Utility", [])]
+OTHER_ROOMS = [("utility", "Utility", []), ("studio", "Studio", ["studio designs"])]  # C1.19: FM4 "studio" is a room, not an item
 ALL = [r[0] for r in FIT_ROOMS]
 BEDS = ["master", "bedroom", "guest", "kids"]
 CATEGORIES = [("Bed", BEDS, ["beds", "bed"]), ("Wardrobe", BEDS, ["wardrobes", "wardrobe_wall"]), ("False ceiling", ALL, ["ceiling", "false ceilings"]),
@@ -31,7 +31,12 @@ CATEGORIES = [("Bed", BEDS, ["beds", "bed"]), ("Wardrobe", BEDS, ["wardrobes", "
               ("Sofa", ["living"], ["sofas"]), ("Crockery", ["dining", "living"], ["crockery / bar", "crockery-bar", "bar unit"]), ("Shoe rack", ["foyer"], []),
               ("Dresser", ["master", "bedroom", "guest"], ["dressing table"]), ("Lighting", ALL, ["lights"]), ("Wall panel", ["living", "master", "bedroom", "dining"], ["wall panelling"]),
               ("Flooring", ALL, ["floor"]), ("Curtains", ["living", "master", "bedroom", "guest", "kids", "dining"], []), ("Decor", ALL, ["decor"]),
-              ("Storage", ["living", "dining", "master", "bedroom", "kitchen", "foyer"], ["storage unit"])]
+              ("Storage", ["living", "dining", "master", "bedroom", "kitchen", "foyer"], ["storage unit"]),
+              ("Coffee table", ["living"], ["coffee", "coffee tables", "centre table"]), ("Chair", ["living", "dining", "study", "master", "bedroom"], ["chairs", "accent chair"]),
+              ("Console", ["living", "foyer", "dining"], ["consoles", "console table"]), ("Ottoman", ["living", "master", "bedroom"], ["ottomans", "pouf"]),
+              ("Bench", ["foyer", "dining", "master", "bedroom", "balcony"], ["benches", "builtinbench", "built in bench"]),
+              ("Bedside table", BEDS, ["bedside", "nightstand", "bedside tables"]), ("Bath vanity", ["bath"], ["bathvanity", "vanity"]),
+              ("Bath mirror", ["bath"], ["bathmirror", "mirror"]), ("Soft furnishing", ["living", "master", "bedroom", "guest", "kids"], ["bathlinen", "upholstery", "soft furnishings"])]
 
 
 def slug(s):
@@ -426,10 +431,14 @@ FAMILY_CATEGORY = {"falseceiling": "False ceiling", "headboard": "Bed", "bframe"
                    "wardrobes": "Wardrobe", "loftwardrobes": "Wardrobe", "shoe": "Shoe rack", "media": "TV unit", "mandir": "Pooja", "dresser": "Dresser",
                    "display": "Storage", "utilitycabinet": "Storage", "balconycabinet": "Storage", "smartstorage": "Kitchen", "kitchenrun": "Kitchen", "pantry": "Kitchen",
                    "appliance": "Kitchen", "cornercabinet": "Kitchen", "sinkcabinet": "Kitchen", "pillows": "Decor", "blanketthrows": "Decor", "sheetsduvets": "Decor",
-                   "bedspreads": "Decor", "bedrunners": "Decor", "slipcovers": "Decor", "sofacushions": "Decor"}
+                   "bedspreads": "Decor", "bedrunners": "Decor", "slipcovers": "Decor", "sofacushions": "Decor",
+                   "coffee": "Coffee table", "chair": "Chair", "consoles": "Console", "ottoman": "Ottoman", "benches": "Bench", "builtinbench": "Bench",
+                   "bedside": "Bedside table", "bathvanity": "Bath vanity", "bathmirror": "Bath mirror", "bathlinen": "Soft furnishing", "upholstery": "Soft furnishing"}
+FAMILY_ROOM = {"studio": "Studio", "balcony": "Balcony"}  # C1.19: FM4 families that are rooms
+MEDIA_KINDS = "Ignored: media types (asset cards hold no item type)"
 
 
-async def coverage(ix, ops, unmapped):
+async def coverage(ix, ops, unmapped, ignored):
     from pymongo import UpdateOne
     cat = lambda name: ix.get(("categories", norm(name)))  # noqa: E731
     pics = {p["id"] async for p in db.pictures.find({}, {"_id": 0, "id": 1})}
@@ -458,7 +467,11 @@ async def coverage(ix, ops, unmapped):
             n += 1
     async for i in db.items.find({}, {"_id": 0, "id": 1, "family": 1}):
         tid = cat(FAMILY_CATEGORY.get(i.get("family"), i.get("family") or ""))
-        if tid:
+        rid = ix.get(("rooms", norm(FAMILY_ROOM[i["family"]]))) if i.get("family") in FAMILY_ROOM else None
+        if rid:
+            link("item", i["id"], "family", i["family"], rid)
+            n += 1
+        elif tid:
             link("item", i["id"], "family", i["family"], tid)
             n += 1
         elif i.get("family"):
@@ -469,8 +482,10 @@ async def coverage(ix, ops, unmapped):
         if tid:
             link("asset_card", a["id"], "card.kind", k, tid)
             n += 1
-        elif k:
-            miss("asset_cards.card.kind", k)
+        elif k:  # C1.19 (root): media kinds are not item types → Ignored, not Unmapped
+            u = ignored.setdefault(f"media|{k}", {"group": "categories", "value": k, "fields": set(), "count": 0, "reason": MEDIA_KINDS})
+            u["fields"].add("asset_cards.card.kind")
+            u["count"] += 1
     if len(ops) >= 1:
         await db.tag_usage.bulk_write(ops, ordered=False)
         ops.clear()
@@ -511,7 +526,7 @@ async def migrate():
                     if len(ops) >= 2000:
                         await db.tag_usage.bulk_write(ops, ordered=False)
                         ops = []
-    n += await coverage(ix, ops, unmapped)
+    n += await coverage(ix, ops, unmapped, ignored)
     if ops:
         await db.tag_usage.bulk_write(ops, ordered=False)
     res = {"links": n, "usage_rows": await db.tag_usage.count_documents({}), "at": now_iso()}

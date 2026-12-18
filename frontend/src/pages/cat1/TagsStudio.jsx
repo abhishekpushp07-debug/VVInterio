@@ -116,8 +116,9 @@ export default function TagsStudio() {
       <b>{u.value}</b> <span className="text-ink/55">({u.group}, {u.count} uses in {u.fields.join(", ")})</span></li>)}
       {!un.length && <li className="text-ink/55" data-testid="tags-unmapped-none">Every existing value is mapped.</li>}
       <li className="pt-2 text-xs text-ink/50">Add a tag or merge the value into one as an alias, then the next migration run maps it.</li></ul>}
-    {view === "ignored" && <ul className="mt-4 space-y-1 text-sm" data-testid="tags-ignored"><li className="font-medium">Ignored: internal design ids</li>
-      {ig.map((u) => <li key={`${u.group}|${u.value}`} data-testid={`tags-ignored-${u.value}`}><b>{u.value}</b> <span className="text-ink/55">({u.count} uses in {u.fields.join(", ")})</span></li>)}
-      <li className="pt-2 text-xs text-ink/50">Fit design ids such as modern-1 or royal-3 name designs, not tags, so they are not mapped.</li></ul>}
+    {view === "ignored" && <ul className="mt-4 space-y-1 text-sm" data-testid="tags-ignored">
+      {[...new Set(ig.map((u) => u.reason))].map((why) => [<li key={why} className="pt-2 font-medium" data-testid={`tags-ignored-list-${why.includes("media") ? "media" : "design"}`}>{why}</li>,
+        ...ig.filter((u) => u.reason === why).map((u) => <li key={`${u.group}|${u.value}`} data-testid={`tags-ignored-${u.value}`}><b>{u.value}</b> <span className="text-ink/55">({u.count} uses in {u.fields.join(", ")})</span></li>)])}
+      <li className="pt-2 text-xs text-ink/50">Fit design ids such as modern-1 or royal-3 name designs, and media types such as picture or pano say what a file is, not what is in it, so neither is mapped.</li></ul>}
   </div>;
 }
