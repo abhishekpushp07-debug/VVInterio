@@ -110,6 +110,9 @@ async def flag():
             if pid in rej:
                 why.append(f"known rejected: {rej[pid]}")
                 counts["known_rejected"] += 1
+            blk = next((x["reason"] for x in b.get("mbr6_block") or [] if x["ref"] == f"picture:{pid}"), None)  # BC2c: wrong for this board only
+            if blk:
+                why.append(f"board block: {blk}")
             w = word_flaw(p or {}, b.get("hero_room"))
             if w:
                 why.append(w)

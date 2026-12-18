@@ -36,3 +36,14 @@
 - Queues: mbr6 `review_queue.json` 382 (363 changed first, tester-passed last); vibe2 `review_queue_next.json` 121; vibe visible 41 (Minimal 10 / Modern 15 / Luxe 16); Needs more rooms 133.
 - Known gap: AI pictures with `status: Rejected` for a vibe_only reason stay excluded by `posters.candidates` on a future room recompose (they stay on current renders).
 - No AI spend (mbr6 ₹794.64/800); all switches OFF.
+
+## BC2c — tester r2a–r2g (iterations 86–92) — PAUSED by owner 2026-12-18 (cancelled mid-step; consistent + committed)
+Done:
+1. ✅ Checks: 215 room-board passes in `db.mbr6_checks` (code + render_id, by "tester iteration_86–92"); only passes on the current render were stored.
+2. ✅ Flaws applied: Tier A + dominant Tier B → `vibe_rejects` scope `all` (`tier` field keeps A / B-dominant, round `bc2c`); wrong-room pictures + product cards → per-board `boards.mbr6_block` (posters.candidates skips them for that board only).
+3. ✅ Replacements: flag/fix (`flagged_bc2c*.json`), cards (`mbr6_bc2c.py cards`: next own product card or Held), re-rendered, credits, variety cap 0 left, 0 flags on approved boards. MB-038 + MB-271 bookkeeping fixed (renders newer than the restored poster marked `outdated`, credits re-pointed); test `test_bc2c_render_bookkeeping`.
+4. ✅ mbr6b portrait/square AI (`mbr6b_ai.py`, `scripts/mbr6b_gen.py`; blank-canvas trick sets shape): 110 made, 107 pass (97%), ₹677.60 of ₹800, switch OFF; conftest blocks `mbr6b_image` under tests.
+5. ✅ Held sweep (`mbr6_bc2c.py held`): 56 Held boards recomposed with the slot's own photo → drafts `held_done` awaiting tester; 4 MBR6 boards still Held (MB-030/176/178/257: product card 480×300 only); 4 legacy holds (MB-381/416/421/436) left as they were.
+6. ✅ Queues: `mbr6/review_queue.json` 222 (78 approved + 144 Held drafts, current render ids, only boards not passed on their current render); `vibe2/review_queue_next.json` 128; vibe visible 35 (Minimal 8 / Modern 12 / Luxe 15).
+State: approved room boards 282 (Modern 110 / Minimal 89 / Luxe 83); checked 215; Held 148 (144 recomposed drafts + 4) and Held-tab rows 65; needs.json 4 rows.
+RESUME (when the owner restarts BC2c): send `review_queue.json` to the independent tester → `mbr6_bc2c.py checks` / `apply` / `cards` → `mbr6.py flag`/`fix` (MBR6_FLAGGED=…) → `posters_render.py work` → `mb23r_review.py credits` → `mbr6.py cap` → `mbr6_bc2c.py held` → `needs` → vibe `compose/settle/next/render` → `vibe1_queue.py` → `mbr6_bc2c.py queue`. Passed Held drafts need an approve step (not built). mbr6b has ₹122.40 left.

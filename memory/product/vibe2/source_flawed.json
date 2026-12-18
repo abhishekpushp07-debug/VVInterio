@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T12:00:08.919093+00:00",
- "boards": 25,
+ "at": "2026-12-18T12:56:01.636990+00:00",
+ "boards": 28,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -10,6 +10,14 @@
    "picture_id": "740510bdc57f",
    "reason": "source picture flawed",
    "flaw": "background window shows a sloped grey roof of a low-rise house (Nordic house view)"
+  },
+  {
+   "board": "VB-MB-005",
+   "source_code": "MB-005",
+   "room": "Kids room",
+   "picture_id": "ba28aa3d4559",
+   "reason": "source picture flawed",
+   "flaw": "plush teddy with face; low-rise houses in window"
   },
   {
    "board": "VB-MB-008",
@@ -66,6 +74,14 @@
    "picture_id": "682cee995b35",
    "reason": "source picture flawed",
    "flaw": "low floor: neighbouring building at eye level"
+  },
+  {
+   "board": "VB-MB-137",
+   "source_code": "MB-137",
+   "room": "Study",
+   "picture_id": "87871f170e5a",
+   "reason": "source picture flawed",
+   "flaw": "Apple iMac logo, titled books; low floor street and trees"
   },
   {
    "board": "VB-MB-165",
@@ -130,6 +146,14 @@
    "picture_id": "158c274a0878",
    "reason": "source picture flawed",
    "flaw": "low floor villa study: trees and house at eye level"
+  },
+  {
+   "board": "VB-MB-218",
+   "source_code": "MB-218",
+   "room": "Dining",
+   "picture_id": "071c67edc335",
+   "reason": "source picture flawed",
+   "flaw": "low floor: trees at eye level through window"
   },
   {
    "board": "VB-MB-221",

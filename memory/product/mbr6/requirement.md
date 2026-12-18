@@ -25,6 +25,7 @@ Room boards are *inspiration* (a look, a sofa, a palette); vibe posters are "you
 - **Tier B — "foreign home" cues, reject on VIBE posters only; on room boards allowed unless the cue dominates the picture:** radiators/heaters, Schuko sockets, European casements/tilt-turn/bay windows, window views of low-rise/tiled-roof houses, palms or hills seen through a window, exposed brick, Nordic styling. Dominant = the cue is the focal element or takes a large part of the frame (an exposed-brick feature wall, an attic with sloped ceiling, a big radiator in front).
 - Rejections carry a scope: `all` (Tier A) or `vibe_only` (Tier B). Earlier rejections made for Tier B reasons become `vibe_only`.
 - REQ-1589 [always] The system shall store each rejection with scope `all` or `vibe_only`, and room boards shall exclude only `all`-scoped pictures and dominant Tier B cues.
+- REQ-1590 [always] MBR6b portrait/square AI images shall run only on switch `mbr6b` (default OFF, auto-OFF) with a hard cap of ₹800 (CTO, after needs could not be filled by landscape AI photos).
 
 ## Functional requirements
 - REQ-1580 [always] The system shall pre-flag every picture on approved room boards that matches the checklist word filter, tags or known-rejected ids.

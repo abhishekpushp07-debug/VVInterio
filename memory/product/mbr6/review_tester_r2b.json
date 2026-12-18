@@ -1,0 +1,703 @@
+[
+ {
+  "board": "MB-068",
+  "render_id": "MB-068-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-069",
+  "render_id": "MB-069-v8-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook r2 (right, upper)",
+    "picture_id": "357fdfc1ef2b",
+    "slot": "r2",
+    "tier": "A",
+    "reason": "framed b&w portrait of a person and a beach photo with people on the wall"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-070",
+  "render_id": "MB-070-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1 product card",
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "Pooja cabinet / mandir unit product card (asset df02be10-a88b-5754-8145-aceafd758de6) - item belongs to the Pooja room"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "r3",
+    "picture_id": "9d36cf4fac7c",
+    "tier": "B",
+    "note": "Western loft kitchen with columns and tall windows - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-071",
+  "render_id": "MB-071-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay flat (large centre)",
+    "picture_id": "b2ade1821d48",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "living room with TV unit and coffee tables - wrong room for Kids room"
+   },
+   {
+    "position": "flatlay r1 (bottom-left)",
+    "picture_id": "a905d1727d01",
+    "slot": "r1",
+    "tier": "B-dominant",
+    "reason": "attic room with sloped ceiling and roof windows is the main thing in the picture"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-072",
+  "render_id": "MB-072-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay bottom-right (hero)",
+    "picture_id": "7d9a15341ad6",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "Apple logo readable on iMac chin"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-074",
+  "render_id": "MB-074-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r3",
+    "picture_id": "055f572d647e",
+    "tier": "B",
+    "note": "forest seen through window - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-076",
+  "render_id": "MB-076-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid r3 (right, middle)",
+    "picture_id": "8db2643bf49b",
+    "slot": "r3",
+    "tier": "A",
+    "reason": "large framed print of a woman's face"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-077",
+  "render_id": "MB-077-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-078",
+  "render_id": "MB-078-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat (large left)",
+    "picture_id": "e199ade4632f",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "readable text print on the wall"
+   },
+   {
+    "position": "washi f1 product card",
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "Pooja cabinet / mandir unit product card (asset df02be10-a88b-5754-8145-aceafd758de6) - item belongs to the Pooja room"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-079",
+  "render_id": "MB-079-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1 product card",
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "Pooja cabinet / mandir unit product card (asset df02be10-a88b-5754-8145-aceafd758de6) - item belongs to the Pooja room"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "7fc8b4f5df4c",
+    "tier": "A-minor",
+    "note": "small faint LG logo on fridge - check at print size"
+   }
+  ]
+ },
+ {
+  "board": "MB-081",
+  "render_id": "MB-081-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi r1 (bottom-left)",
+    "picture_id": "350da545d407",
+    "slot": "r1",
+    "tier": "A",
+    "reason": "pinned photo of people and a text plaque on the desk wall"
+   },
+   {
+    "position": "washi f1 product card",
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "Pooja cabinet / mandir unit product card (asset df02be10-a88b-5754-8145-aceafd758de6) - item belongs to the Pooja room"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-082",
+  "render_id": "MB-082-v4-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "fcfb30f11fa2",
+    "tier": "B",
+    "note": "European entrance door with glazed panel, Nordic panelling - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-084",
+  "render_id": "MB-084-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b2",
+    "picture_id": "ad1dd550fdd9",
+    "tier": "B",
+    "note": "dark bath with mirror ball and twin round mirrors - showroom-like, borderline"
+   }
+  ]
+ },
+ {
+  "board": "MB-085",
+  "render_id": "MB-085-v5-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-085-v4-flatlay-f1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-088",
+  "render_id": "MB-088-v5-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-088-v4-flatlay-f1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-091",
+  "render_id": "MB-091-v6-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-092",
+  "render_id": "MB-092-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-095",
+  "render_id": "MB-095-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-096",
+  "render_id": "MB-096-v7-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "d01c6a51bb88",
+    "tier": "B",
+    "note": "European casement window - not dominant"
+   },
+   {
+    "slot": "hero",
+    "picture_id": "f79524ceaa92",
+    "tier": "B",
+    "note": "stained-glass windows, pedestal sink - Western heritage styling"
+   }
+  ]
+ },
+ {
+  "board": "MB-097",
+  "render_id": "MB-097-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi r1 (bottom-left)",
+    "picture_id": "1ba933b263b7",
+    "slot": "r1",
+    "tier": "A",
+    "reason": "house porch / exterior with exposed brick and stone facade and garden as the room itself"
+   },
+   {
+    "position": "washi f1 product card",
+    "picture_id": "asset 82750090-cb44-5c56-949e-3f490c4ee0b1",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "TV unit / sideboard product card on a Balcony board - item belongs to Living"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "fe0b1e8eaea7",
+    "tier": "B",
+    "note": "US-style condo terrace with fireplace and BBQ grill, skyline - foreign but not a flaw"
+   }
+  ]
+ },
+ {
+  "board": "MB-098",
+  "render_id": "MB-098-v6-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-099",
+  "render_id": "MB-099-v5-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-100",
+  "render_id": "MB-100-v5-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "6a4a0e369e31",
+    "tier": "B",
+    "note": "Nordic rustic dining, low-rise coloured house through window - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-101",
+  "render_id": "MB-101-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "f8593efdea40",
+    "tier": "B",
+    "note": "Schuko-style sockets on backsplash, small"
+   },
+   {
+    "slot": "b3",
+    "picture_id": "c3ea1e7d3bf9",
+    "tier": "B",
+    "note": "plank sloped ceiling - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-103",
+  "render_id": "MB-103-v4-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b3",
+    "picture_id": "a695a4179514",
+    "tier": "B",
+    "note": "study desk in a teen bedroom corner"
+   }
+  ]
+ },
+ {
+  "board": "MB-104",
+  "render_id": "MB-104-v4-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "c26fef75c93a",
+    "tier": "B",
+    "note": "European entrance door (also MB-016)"
+   }
+  ]
+ },
+ {
+  "board": "MB-105",
+  "render_id": "MB-105-v6-arch_grid",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-105-v5-arch_grid-f1-t1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-106",
+  "render_id": "MB-106-v5-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-106-v4-flatlay-f1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-107",
+  "render_id": "MB-107-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid hero (large left)",
+    "picture_id": "52566e0bfcc7",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "two TVs in one room (side wall and back wall)"
+   },
+   {
+    "position": "arch_grid b3 (bottom-right)",
+    "picture_id": "5b8e4436685e",
+    "slot": "b3",
+    "tier": "A",
+    "reason": "decorative bird figurines on the coffee table"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-109",
+  "render_id": "MB-109-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-110",
+  "render_id": "MB-110-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "9c41e4d769b0",
+    "tier": "B",
+    "note": "Nordic kitchen styling - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-112",
+  "render_id": "MB-112-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r3",
+    "picture_id": "8b66db25a71e",
+    "tier": "B",
+    "note": "European wooden casement onto trees"
+   }
+  ]
+ },
+ {
+  "board": "MB-117",
+  "render_id": "MB-117-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay bottom-right (hero)",
+    "picture_id": "c4e088665091",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "large framed portrait print of a woman's face"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-119",
+  "render_id": "MB-119-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay bottom-right (hero)",
+    "picture_id": "b0674b332fe0",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "framed portrait of a man and a religious-figure painting; museum-like period room"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-121",
+  "render_id": "MB-121-v5-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-121-v4-flatlay-f1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-125",
+  "render_id": "MB-125-v8-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "vv-b5856b57-cca",
+    "tier": "B",
+    "note": "open living-dining with TV - dining table clear, fine"
+   }
+  ]
+ },
+ {
+  "board": "MB-126",
+  "render_id": "MB-126-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-128",
+  "render_id": "MB-128-v6-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "asset 8c2860aa-3162-561c-afe8-9038590861bf",
+    "tier": "B",
+    "note": "chest-of-drawers product card - plausible in a study"
+   },
+   {
+    "slot": "flat",
+    "picture_id": "96e15905f580",
+    "tier": "B",
+    "note": "arched window with low-rise building view - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-129",
+  "render_id": "MB-129-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b2 (bottom-middle)",
+    "picture_id": "d89a959732de",
+    "slot": "b2",
+    "tier": "A",
+    "reason": "sculpture/statue on a plinth at the corridor end and a bust-like object at left - gallery look"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-130",
+  "render_id": "MB-130-v6-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-130-v5-flatlay-f1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-132",
+  "render_id": "MB-132-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b1 (bottom-left)",
+    "picture_id": "3c8af4d9bfd2",
+    "slot": "b1",
+    "tier": "B-dominant",
+    "reason": "double-height glazing onto a garden is the main thing in the picture (same picture failed on MB-020)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-133",
+  "render_id": "MB-133-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r2",
+    "picture_id": "ca6fbacd84bd",
+    "tier": "B",
+    "note": "glass shower box inside the bedroom - hotel-ish, not dominant"
+   },
+   {
+    "slot": "r3",
+    "picture_id": "9e67bd853212",
+    "tier": "B",
+    "note": "framed horse print - animal, not a person"
+   }
+  ]
+ },
+ {
+  "board": "MB-134",
+  "render_id": "MB-134-v6-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook hero (large centre)",
+    "picture_id": "357fdfc1ef2b",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "framed b&w portrait of a person and beach photo with people (same picture as MB-069 r2)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-135",
+  "render_id": "MB-135-v7-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "asset ed3b8c45-2103-5b65-b551-edcfa533349f",
+    "tier": "B",
+    "note": "Windsor chair product card - plausible"
+   }
+  ]
+ },
+ {
+  "board": "MB-137",
+  "render_id": "MB-137-v6-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "asset ed3b8c45-2103-5b65-b551-edcfa533349f",
+    "tier": "B",
+    "note": "Windsor chair product card - plausible in a study"
+   }
+  ]
+ },
+ {
+  "board": "MB-138",
+  "render_id": "MB-138-v4-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "fcfb30f11fa2",
+    "tier": "B",
+    "note": "European door with glazed panel, Nordic panelling - not dominant"
+   },
+   {
+    "slot": "f1",
+    "picture_id": "asset ed3b8c45-2103-5b65-b551-edcfa533349f",
+    "tier": "B",
+    "note": "Windsor chair product card - plausible foyer chair"
+   }
+  ]
+ },
+ {
+  "board": "MB-140",
+  "render_id": "MB-140-v7-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b3 (bottom-right)",
+    "picture_id": "199c43ad154e",
+    "slot": "b3",
+    "tier": "B-dominant",
+    "reason": "exposed-brick loft with cast-iron column dominates the picture"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "b2",
+    "picture_id": "68f16ced2e21",
+    "tier": "B",
+    "note": "towel radiator, small"
+   }
+  ]
+ },
+ {
+  "board": "MB-141",
+  "render_id": "MB-141-v5-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-141-v4-flatlay; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-143",
+  "render_id": "MB-143-v4-arch_grid",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-143-v3-arch_grid-f1-t1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-145",
+  "render_id": "MB-145-v4-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-145-v3-flatlay-f1; not reviewed"
+  ]
+ }
+]

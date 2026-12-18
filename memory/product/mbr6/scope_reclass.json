@@ -1,8 +1,8 @@
 {
- "at": "2026-12-18T11:56:13.607812+00:00",
+ "at": "2026-12-18T12:54:22.796093+00:00",
  "counts": {
-  "all": 613,
-  "vibe_only": 156
+  "all": 663,
+  "vibe_only": 158
  },
  "rule": "vibe_only = Tier B reason with no Tier A word; unclear \u2192 all",
  "sample_vibe_only": [
@@ -119,11 +119,11 @@
    "scope": "vibe_only"
   },
   {
-   "reason": "New York cast-iron loft bathroom (columns, brick tenement view)",
+   "reason": "window view: low-rise independent houses",
    "scope": "vibe_only"
   },
   {
-   "reason": "window view: low-rise independent houses",
+   "reason": "New York-style brick loft bedroom with factory windows, not an Indian apartment",
    "scope": "vibe_only"
   }
  ]

@@ -1,0 +1,52 @@
+{
+ "made": [
+  {
+   "board": "MB-003",
+   "slot": "flat",
+   "need": "780\u00d71240 px",
+   "shape": "portrait",
+   "picture_id": "5ab8504be263",
+   "w": 1073,
+   "h": 1600,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-013",
+   "slot": "flat",
+   "need": "1040\u00d71200 px",
+   "shape": "square",
+   "picture_id": "148cff7ef304",
+   "w": 1600,
+   "h": 1600,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-019",
+   "slot": "flat",
+   "need": "1040\u00d71200 px",
+   "shape": "square",
+   "picture_id": "0eef908382a9",
+   "w": 1600,
+   "h": 1600,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-039",
+   "slot": "flat",
+   "need": "780\u00d71240 px",
+   "shape": "portrait",
+   "picture_id": "f600c04ebbc8",
+   "w": 1073,
+   "h": 1600,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 24.64,
+  "cap_inr": 800.0,
+  "calls": 4,
+  "images": 4,
+  "per_image_inr": 6.16
+ },
+ "at": "2026-12-18T12:37:45.120905+00:00"
+}

@@ -1,0 +1,42 @@
+{
+ "made": [
+  {
+   "board": "MB-413",
+   "slot": "r3",
+   "need": "600\u00d7600 px",
+   "shape": "square",
+   "picture_id": "0ac4b6fada52",
+   "w": 1600,
+   "h": 1600,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-500",
+   "slot": "r2",
+   "need": "624\u00d7508 px",
+   "shape": "landscape",
+   "picture_id": "7cdd774af51e",
+   "w": 1600,
+   "h": 1073,
+   "inr": 6.16
+  },
+  {
+   "board": "MB-401",
+   "slot": "flat",
+   "need": "500\u00d7400 px",
+   "shape": "landscape",
+   "picture_id": "402bccf9e211",
+   "w": 1600,
+   "h": 1073,
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 677.6,
+  "cap_inr": 800.0,
+  "calls": 110,
+  "images": 110,
+  "per_image_inr": 6.16
+ },
+ "at": "2026-12-18T12:48:28.259888+00:00"
+}

@@ -146,7 +146,7 @@ def _vibe2_calls():
     from pymongo import MongoClient
     from dotenv import dotenv_values
     env = dotenv_values("/app/backend/.env")
-    return MongoClient(env["MONGO_URL"])[env["DB_NAME"]].ai_calls.count_documents({"kind": {"$in": ["vibe2_image", "vibe3_image", "mbr6_image"]}})  # REQ-1546: vibe3 too; REQ-1584: mbr6
+    return MongoClient(env["MONGO_URL"])[env["DB_NAME"]].ai_calls.count_documents({"kind": {"$in": ["vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}})  # REQ-1546: vibe3 too; REQ-1584: mbr6; BC2c: mbr6b
 
 
 VIBE2_AT_START = _vibe2_calls()  # VIBE2 (REQ-1540): tests can never call the vibe2 image path, even with VV_ALLOW_PAID_TESTS=1

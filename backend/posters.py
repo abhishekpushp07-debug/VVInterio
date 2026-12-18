@@ -117,7 +117,8 @@ async def candidates(b, live):
         f = x.get("focal") or {}
         out["room"].append({"ref": f"picture:{x['id']}", "picture_id": x["id"], "asset_id": x.get("asset_id"), "w": w, "h": h, "caption": "", "fx": f.get("x"), "fy": f.get("y"),
                             "credit": (x.get("credit") or {}).get("text") or "", "source": x["source"], "display": x.get("display")})
-    return out
+    blocked = {x["ref"] for x in b.get("mbr6_block") or []}  # MBR6/BC2c: a picture or product card wrong for this board (another room's item) never fills its slots
+    return {k: [c for c in v if c["ref"] not in blocked] for k, v in out.items()} if blocked else out
 
 
 def fits(c, slot, tol=1.0):

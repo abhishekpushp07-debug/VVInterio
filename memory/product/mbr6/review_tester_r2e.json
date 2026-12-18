@@ -1,0 +1,691 @@
+[
+ {
+  "board": "MB-304",
+  "render_id": "MB-304-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-305",
+  "render_id": "MB-305-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-306",
+  "render_id": "MB-306-v4-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "small wooden toy animals on shelf, no faces"
+   }
+  ]
+ },
+ {
+  "board": "MB-307",
+  "render_id": "MB-307-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-311",
+  "render_id": "MB-311-v5-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "asset:8cf19666-4daa-5f3c-84b1-cea7da48aaa3",
+    "tier": "B",
+    "note": "TV unit card on bedroom board, plausible bedroom item"
+   },
+   {
+    "slot": "hero",
+    "picture_id": "628c8a4b0991",
+    "tier": "B",
+    "note": "hotel/serviced-studio feel with towel on bed, kept as note"
+   }
+  ]
+ },
+ {
+  "board": "MB-312",
+  "render_id": "MB-312-v7-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-313",
+  "render_id": "MB-313-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-315",
+  "render_id": "MB-315-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1",
+    "picture_id": "asset:8cf19666-4daa-5f3c-84b1-cea7da48aaa3",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "product card is a TV unit - living-room item on a Foyer board"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-316",
+  "render_id": "MB-316-v6-washi",
+  "verdict": "stale",
+  "live_render": "MB-316-v5-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-317",
+  "render_id": "MB-317-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-318",
+  "render_id": "MB-318-v8-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-319",
+  "render_id": "MB-319-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-320",
+  "render_id": "MB-320-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-322",
+  "render_id": "MB-322-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-322-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-324",
+  "render_id": "MB-324-v6-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-324-v5-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-325",
+  "render_id": "MB-325-v4-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-325-v3-flatlay",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-326",
+  "render_id": "MB-326-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b3",
+    "picture_id": "90bd7fc69908",
+    "slot": "b3",
+    "tier": "A",
+    "reason": "painted portrait of a child above fireplace (Western colonial parlour)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-327",
+  "render_id": "MB-327-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat",
+    "picture_id": "652ea384b692",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "museum carved four-poster with carved figures and portrait (same picture failed MB-233/MB-257 in r2d)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-328",
+  "render_id": "MB-328-v8-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b1",
+    "picture_id": "f967fbfb7155",
+    "tier": "B",
+    "note": "large Empire State Building photo mural on column; borderline, not board-dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-329",
+  "render_id": "MB-329-v4-washi",
+  "verdict": "stale",
+  "live_render": "MB-329-v3-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-333",
+  "render_id": "MB-333-v3-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "Western fireplace mantel, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-335",
+  "render_id": "MB-335-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "wood stove, small"
+   }
+  ]
+ },
+ {
+  "board": "MB-336",
+  "render_id": "MB-336-v4-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-337",
+  "render_id": "MB-337-v4-scrapbook",
+  "verdict": "stale",
+  "live_render": "MB-337-v3-scrapbook-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-338",
+  "render_id": "MB-338-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-339",
+  "render_id": "MB-339-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-340",
+  "render_id": "MB-340-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-341",
+  "render_id": "MB-341-v3-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-342",
+  "render_id": "MB-342-v3-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-342-v2-arch_grid",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-343",
+  "render_id": "MB-343-v3-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "zebra-hide rug"
+   }
+  ]
+ },
+ {
+  "board": "MB-344",
+  "render_id": "MB-344-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "exposed brick bed wall, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-345",
+  "render_id": "MB-345-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r2",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "wood stove, small"
+   }
+  ]
+ },
+ {
+  "board": "MB-346",
+  "render_id": "MB-346-v4-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "framed highland-cow print (animal, not person)"
+   }
+  ]
+ },
+ {
+  "board": "MB-347",
+  "render_id": "MB-347-v3-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-347-v2-arch_grid-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-348",
+  "render_id": "MB-348-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-349",
+  "render_id": "MB-349-v4-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b2",
+    "picture_id": "f57db9dccef0",
+    "slot": "b2",
+    "tier": "A",
+    "reason": "TV screen shows a person and readable text \"BESSIE\""
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-350",
+  "render_id": "MB-350-v4-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook hero",
+    "picture_id": "e199ade4632f",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "framed poster with readable text \"BON appetit\""
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-351",
+  "render_id": "MB-351-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-352",
+  "render_id": "MB-352-v3-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-352-v2-arch_grid-f1-t1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-353",
+  "render_id": "MB-353-v4-scrapbook",
+  "verdict": "stale",
+  "live_render": "MB-353-v3-scrapbook-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-355",
+  "render_id": "MB-355-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-357",
+  "render_id": "MB-357-v3-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-357-v2-arch_grid-t1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-358",
+  "render_id": "MB-358-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-359",
+  "render_id": "MB-359-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-360",
+  "render_id": "MB-360-v4-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "sketches of European landmarks, small"
+   }
+  ]
+ },
+ {
+  "board": "MB-361",
+  "render_id": "MB-361-v4-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat",
+    "picture_id": "91f2d7e93baa",
+    "slot": "flat",
+    "tier": "B",
+    "reason": "dominant: industrial exposed-brick loft fills the main picture; also window lettering \"E125\""
+   }
+  ],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "asset:1881d94d-5187-56fe-82cd-64fab606376e",
+    "tier": "B",
+    "note": "dining table card on kitchen board, kitchen-dining plausible"
+   }
+  ]
+ },
+ {
+  "board": "MB-362",
+  "render_id": "MB-362-v3-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "galvanised stock-tank tub"
+   }
+  ]
+ },
+ {
+  "board": "MB-363",
+  "render_id": "MB-363-v4-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-364",
+  "render_id": "MB-364-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-365",
+  "render_id": "MB-365-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-366",
+  "render_id": "MB-366-v4-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-367",
+  "render_id": "MB-367-v3-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-368",
+  "render_id": "MB-368-v5-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "asset:df02be10-a88b-5754-8145-aceafd758de6",
+    "tier": "B",
+    "note": "pooja mandir unit card on living board, plausible"
+   }
+  ]
+ },
+ {
+  "board": "MB-369",
+  "render_id": "MB-369-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-370",
+  "render_id": "MB-370-v4-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-372",
+  "render_id": "MB-372-v3-scrapbook",
+  "verdict": "stale",
+  "live_render": "MB-372-v2-scrapbook-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-373",
+  "render_id": "MB-373-v4-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook hero",
+    "picture_id": "8db2643bf49b",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "large framed black-and-white photo portrait of a woman"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-374",
+  "render_id": "MB-374-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-375",
+  "render_id": "MB-375-v5-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook b1",
+    "picture_id": "d95e058f6624",
+    "slot": "b1",
+    "tier": "A",
+    "reason": "framed photo collages of people on wall"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-376",
+  "render_id": "MB-376-v4-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-377",
+  "render_id": "MB-377-v3-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-377-v2-arch_grid-f1-t1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-378",
+  "render_id": "MB-378-v4-scrapbook",
+  "verdict": "stale",
+  "live_render": "MB-378-v3-scrapbook-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-379",
+  "render_id": "MB-379-v3-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-379-v2-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-380",
+  "render_id": "MB-380-v3-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-380-v2-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-382",
+  "render_id": "MB-382-v3-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi hero",
+    "picture_id": "ccb0622d7268",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "kachina/doll figurines and painted person on shelves; pine-forest lodge"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-384",
+  "render_id": "MB-384-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "rustic beamed farmhouse dining, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-387",
+  "render_id": "MB-387-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-388",
+  "render_id": "MB-388-v4-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-389",
+  "render_id": "MB-389-v3-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "cowhide rug"
+   }
+  ]
+ },
+ {
+  "board": "MB-390",
+  "render_id": "MB-390-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ }
+]

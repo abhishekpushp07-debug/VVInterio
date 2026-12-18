@@ -1,0 +1,728 @@
+{
+ "summary": {
+  "range": "queue 331-382 (end)",
+  "reviewed": 44,
+  "pass": 33,
+  "fail": 11,
+  "stale": 8,
+  "pass_boards": [
+   "MB-485",
+   "MB-487",
+   "MB-489",
+   "MB-493",
+   "MB-495",
+   "MB-499",
+   "MB-503",
+   "MB-507",
+   "MB-513",
+   "MB-514",
+   "MB-517",
+   "MB-518",
+   "MB-519",
+   "MB-521",
+   "MB-524",
+   "MB-528",
+   "MB-007",
+   "MB-089",
+   "MB-113",
+   "MB-136",
+   "MB-153",
+   "MB-166",
+   "MB-180",
+   "MB-213",
+   "MB-222",
+   "MB-224",
+   "MB-310",
+   "MB-356",
+   "MB-435",
+   "MB-509",
+   "MB-002",
+   "MB-011",
+   "MB-041"
+  ],
+  "fail_boards": [
+   "MB-490",
+   "MB-494",
+   "MB-501",
+   "MB-504",
+   "MB-508",
+   "MB-511",
+   "MB-005",
+   "MB-015",
+   "MB-158",
+   "MB-220",
+   "MB-262"
+  ],
+  "stale_boards": {
+   "MB-491": "MB-491-v2-arch_grid-f1-t1",
+   "MB-492": "MB-492-v2-arch_grid-f1-t1",
+   "MB-497": "MB-497-v2-arch_grid-f1-t1",
+   "MB-505": "MB-505-v2-washi-f1",
+   "MB-510": "MB-510-v2-arch_grid-f1-t1",
+   "MB-515": "MB-515-v2-arch_grid-f1-t1",
+   "MB-520": "MB-520-v2-arch_grid-f1-t1",
+   "MB-525": "MB-525-v2-arch_grid-f1-t1"
+  },
+  "flaws_by_picture": [
+   {
+    "picture_id": "73d0602a59a5",
+    "boards": [
+     "MB-490 b2"
+    ],
+    "tier": "A",
+    "reason": "framed figure painting of a woman on kitchen wall"
+   },
+   {
+    "picture_id": "77f52d13b055",
+    "boards": [
+     "MB-494 b3",
+     "MB-508 b2"
+    ],
+    "tier": "A",
+    "reason": "large painted portraits of women on wall (same picture failed MB-479 in r2f)"
+   },
+   {
+    "picture_id": "44c599435ff4",
+    "boards": [
+     "MB-494 hero"
+    ],
+    "tier": "B-dominant",
+    "reason": "exposed-brick fireplace is the focal element"
+   },
+   {
+    "picture_id": "5d90fa13eacb",
+    "boards": [
+     "MB-501 hero"
+    ],
+    "tier": "A",
+    "reason": "toy rocket with readable \"APOLLO\" lettering and flag"
+   },
+   {
+    "picture_id": "71620f96b1c6",
+    "boards": [
+     "MB-504 r3"
+    ],
+    "tier": "A",
+    "reason": "wall print with readable text \"LOVE\""
+   },
+   {
+    "picture_id": "8db2643bf49b",
+    "boards": [
+     "MB-511 r3"
+    ],
+    "tier": "A",
+    "reason": "black-and-white photo portrait of a woman"
+   },
+   {
+    "picture_id": "c6154cfb65a3",
+    "boards": [
+     "MB-511 b2"
+    ],
+    "tier": "A",
+    "reason": "framed figure art of a woman on the beach"
+   },
+   {
+    "picture_id": "3c335e126a10",
+    "boards": [
+     "MB-005 hero(flat)"
+    ],
+    "tier": "A",
+    "reason": "Apple logo on iMac"
+   },
+   {
+    "picture_id": "93a9ff4c0462",
+    "boards": [
+     "MB-005 b1(r1)"
+    ],
+    "tier": "A",
+    "reason": "teddy bear plush with face"
+   },
+   {
+    "picture_id": "0a9b3dfb17b3",
+    "boards": [
+     "MB-005 b2(r2)",
+     "MB-220 b1(r1)"
+    ],
+    "tier": "A",
+    "reason": "\"You are loved\" text print and plush bunny with face"
+   },
+   {
+    "picture_id": "f3bbfebb0d69",
+    "boards": [
+     "MB-015 r1(r2)"
+    ],
+    "tier": "A",
+    "reason": "corporate office/showroom with sculptural executive desk"
+   },
+   {
+    "picture_id": "asset:990f94dd-29a1-5463-8a34-87463bef15cc",
+    "boards": [
+     "MB-158 f1"
+    ],
+    "tier": "A",
+    "reason": "product card is a sofa - living-room item on a Kitchen board (same card failed MB-424)"
+   },
+   {
+    "picture_id": "8ff7f0f7550d",
+    "boards": [
+     "MB-220 hero(flat)"
+    ],
+    "tier": "A",
+    "reason": "teddy bear plush with face on the bed"
+   },
+   {
+    "picture_id": "d02a768227ab",
+    "boards": [
+     "MB-262 b3(hero)"
+    ],
+    "tier": "B-dominant",
+    "reason": "crop shows only exposed-brick wall and European arched steel window; bath not visible"
+   }
+  ]
+ },
+ "boards": [
+  {
+   "board": "MB-485",
+   "room": "Kitchen",
+   "render_id": "MB-485-v3-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-487",
+   "room": "Living room",
+   "render_id": "MB-487-v3-washi",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-489",
+   "room": "Dining",
+   "render_id": "MB-489-v5-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-490",
+   "room": "Kitchen",
+   "render_id": "MB-490-v3-arch_grid",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "b2",
+     "picture_id": "73d0602a59a5",
+     "tier": "A",
+     "reason": "framed figure painting of a woman on kitchen wall"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-491",
+   "render_id": "MB-491-v3-arch_grid",
+   "verdict": "stale",
+   "live_render": "MB-491-v2-arch_grid-f1-t1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-492",
+   "render_id": "MB-492-v3-arch_grid",
+   "verdict": "stale",
+   "live_render": "MB-492-v2-arch_grid-f1-t1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-493",
+   "room": "Master bedroom",
+   "render_id": "MB-493-v3-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-494",
+   "room": "Dining",
+   "render_id": "MB-494-v3-arch_grid",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "b3",
+     "picture_id": "77f52d13b055",
+     "tier": "A",
+     "reason": "large painted portraits of women on wall (same picture failed MB-479 in r2f)"
+    },
+    {
+     "slot": "hero",
+     "picture_id": "44c599435ff4",
+     "tier": "B-dominant",
+     "reason": "exposed-brick fireplace is the focal element"
+    }
+   ],
+   "notes": [
+    "bay window r1 (Tier B, non-dominant)"
+   ]
+  },
+  {
+   "board": "MB-495",
+   "room": "Kitchen",
+   "render_id": "MB-495-v3-flatlay",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": [
+    "partial exposed brick b1 (Tier B, non-dominant)"
+   ]
+  },
+  {
+   "board": "MB-497",
+   "render_id": "MB-497-v3-arch_grid",
+   "verdict": "stale",
+   "live_render": "MB-497-v2-arch_grid-f1-t1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-499",
+   "room": "Kitchen",
+   "render_id": "MB-499-v3-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-501",
+   "room": "Living room",
+   "render_id": "MB-501-v4-scrapbook",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "hero",
+     "picture_id": "5d90fa13eacb",
+     "tier": "A",
+     "reason": "toy rocket with readable \"APOLLO\" lettering and flag"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-503",
+   "room": "Dining",
+   "render_id": "MB-503-v5-scrapbook",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-504",
+   "room": "Kitchen",
+   "render_id": "MB-504-v4-scrapbook",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "r3",
+     "picture_id": "71620f96b1c6",
+     "tier": "A",
+     "reason": "wall print with readable text \"LOVE\""
+    }
+   ],
+   "notes": [
+    "palms through window hero (Tier B)"
+   ]
+  },
+  {
+   "board": "MB-505",
+   "render_id": "MB-505-v3-washi",
+   "verdict": "stale",
+   "live_render": "MB-505-v2-washi-f1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-507",
+   "room": "Master bedroom",
+   "render_id": "MB-507-v3-flatlay",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-508",
+   "room": "Dining",
+   "render_id": "MB-508-v3-arch_grid",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "b2",
+     "picture_id": "77f52d13b055",
+     "tier": "A",
+     "reason": "large painted portraits of women on wall (same picture as MB-494 b3, MB-479)"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-510",
+   "render_id": "MB-510-v3-arch_grid",
+   "verdict": "stale",
+   "live_render": "MB-510-v2-arch_grid-f1-t1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-511",
+   "room": "Living room",
+   "render_id": "MB-511-v3-arch_grid",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "r3",
+     "picture_id": "8db2643bf49b",
+     "tier": "A",
+     "reason": "black-and-white photo portrait of a woman"
+    },
+    {
+     "slot": "b2",
+     "picture_id": "c6154cfb65a3",
+     "tier": "A",
+     "reason": "framed figure art of a woman on the beach"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-513",
+   "room": "Dining",
+   "render_id": "MB-513-v3-scrapbook",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-514",
+   "room": "Kitchen",
+   "render_id": "MB-514-v7-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-515",
+   "render_id": "MB-515-v3-arch_grid",
+   "verdict": "stale",
+   "live_render": "MB-515-v2-arch_grid-f1-t1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-517",
+   "room": "Master bedroom",
+   "render_id": "MB-517-v3-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": [
+    "partial exposed brick b3 (Tier B)"
+   ]
+  },
+  {
+   "board": "MB-518",
+   "room": "Dining",
+   "render_id": "MB-518-v4-scrapbook",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-519",
+   "room": "Kitchen",
+   "render_id": "MB-519-v3-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-520",
+   "render_id": "MB-520-v3-arch_grid",
+   "verdict": "stale",
+   "live_render": "MB-520-v2-arch_grid-f1-t1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-521",
+   "room": "Living room",
+   "render_id": "MB-521-v4-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": [
+    "European casements, greenery views (Tier B)"
+   ]
+  },
+  {
+   "board": "MB-524",
+   "room": "Kitchen",
+   "render_id": "MB-524-v5-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-525",
+   "render_id": "MB-525-v3-arch_grid",
+   "verdict": "stale",
+   "live_render": "MB-525-v2-arch_grid-f1-t1",
+   "status": "draft",
+   "hidden": true
+  },
+  {
+   "board": "MB-528",
+   "room": "Kitchen",
+   "render_id": "MB-528-v3-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-005",
+   "room": "Kids room",
+   "render_id": "MB-005-v4-flatlay-f1",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "hero(flat)",
+     "picture_id": "3c335e126a10",
+     "tier": "A",
+     "reason": "Apple logo on iMac"
+    },
+    {
+     "slot": "b1(r1)",
+     "picture_id": "93a9ff4c0462",
+     "tier": "A",
+     "reason": "teddy bear plush with face"
+    },
+    {
+     "slot": "b2(r2)",
+     "picture_id": "0a9b3dfb17b3",
+     "tier": "A",
+     "reason": "\"You are loved\" text print and plush bunny with face"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-007",
+   "room": "Foyer",
+   "render_id": "MB-007-v4-flatlay-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-015",
+   "room": "Study",
+   "render_id": "MB-015-v4-arch_grid-f1",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "r1(r2)",
+     "picture_id": "f3bbfebb0d69",
+     "tier": "A",
+     "reason": "corporate office/showroom with sculptural executive desk"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-089",
+   "room": "Kitchen",
+   "render_id": "MB-089-v3-flatlay-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-113",
+   "room": "Foyer",
+   "render_id": "MB-113-v4-flatlay",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-136",
+   "room": "Kids room",
+   "render_id": "MB-136-v6-washi-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-153",
+   "room": "Foyer",
+   "render_id": "MB-153-v5-flatlay",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-158",
+   "room": "Kitchen",
+   "render_id": "MB-158-v5-washi-f1",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "f1",
+     "picture_id": "asset:990f94dd-29a1-5463-8a34-87463bef15cc",
+     "tier": "A",
+     "reason": "product card is a sofa - living-room item on a Kitchen board (same card failed MB-424)"
+    }
+   ],
+   "notes": [
+    "Nordic styling / low-rise window view (Tier B)"
+   ]
+  },
+  {
+   "board": "MB-166",
+   "room": "Dining",
+   "render_id": "MB-166-v4-flatlay-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": [
+    "radiator b1, Nordic window view hero (Tier B, non-dominant)"
+   ]
+  },
+  {
+   "board": "MB-180",
+   "room": "Living room",
+   "render_id": "MB-180-v4-flatlay-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-213",
+   "room": "Foyer",
+   "render_id": "MB-213-v4-scrapbook",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-220",
+   "room": "Kids room",
+   "render_id": "MB-220-v5-flatlay-f1",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "hero(flat)",
+     "picture_id": "8ff7f0f7550d",
+     "tier": "A",
+     "reason": "teddy bear plush with face on the bed"
+    },
+    {
+     "slot": "b1(r1)",
+     "picture_id": "0a9b3dfb17b3",
+     "tier": "A",
+     "reason": "\"You are loved\" text print and plush bunny (same picture as MB-005)"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-222",
+   "room": "Foyer",
+   "render_id": "MB-222-v4-scrapbook",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-224",
+   "room": "Balcony",
+   "render_id": "MB-224-v3-washi",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": [
+    "r1 rooftop terrace and b1 deck with railing read as balcony/terrace, not house exterior - accepted"
+   ]
+  },
+  {
+   "board": "MB-262",
+   "room": "Bath",
+   "render_id": "MB-262-v4-flatlay-f1",
+   "verdict": "fail",
+   "flaws": [
+    {
+     "slot": "b3(hero)",
+     "picture_id": "d02a768227ab",
+     "tier": "B-dominant",
+     "reason": "crop shows only exposed-brick wall and European arched steel window; bath not visible"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "board": "MB-310",
+   "room": "Living room",
+   "render_id": "MB-310-v4-washi-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-356",
+   "room": "Kitchen",
+   "render_id": "MB-356-v3-scrapbook-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": [
+    "stacked-stone feature wall b1 (Tier B, non-dominant)"
+   ]
+  },
+  {
+   "board": "MB-435",
+   "room": "Kitchen",
+   "render_id": "MB-435-v2-flatlay-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": [
+    "car visible through window, small (Tier B)"
+   ]
+  },
+  {
+   "board": "MB-509",
+   "room": "Kitchen",
+   "render_id": "MB-509-v2-flatlay-f1",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-002",
+   "room": "Master bedroom",
+   "render_id": "MB-002-v6-scrapbook",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-011",
+   "room": "Master bedroom",
+   "render_id": "MB-011-v5-washi",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  },
+  {
+   "board": "MB-041",
+   "room": "Master bedroom",
+   "render_id": "MB-041-v5-arch_grid",
+   "verdict": "pass",
+   "flaws": [],
+   "notes": []
+  }
+ ]
+}

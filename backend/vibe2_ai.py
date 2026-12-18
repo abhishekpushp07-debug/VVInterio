@@ -42,15 +42,16 @@ async def guard(kind=KIND, name=SWITCH, cap=CAP_INR):
         raise AppError(402, f"Budget reached: ₹{s:.0f} spent, the next image would pass the ₹{cap:.0f} {name.upper()} cap — no call made, {name} switched OFF")
 
 
-async def gen(prompt, tag, kind=KIND, name=SWITCH, cap=CAP_INR):
+async def gen(prompt, tag, kind=KIND, name=SWITCH, cap=CAP_INR, canvas=None):
     """One image (bytes). A failed call is logged at the same ₹ estimate (the provider may still bill it)."""
-    from emergentintegrations.llm.chat import LlmChat, UserMessage
+    from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
     await guard(kind, name, cap)
     t, inr = time.time(), per_image()
     try:
         chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=uuid.uuid4().hex,
                        system_message="You make photoreal interior photographs of Indian apartments.").with_model("gemini", MODEL).with_params(modalities=["image", "text"])
-        _, imgs = await chat.send_message_multimodal_response(UserMessage(text=prompt))
+        msg = UserMessage(text=prompt, file_contents=[ImageContent(canvas)]) if canvas else UserMessage(text=prompt)  # BC2c: a blank canvas sets the output shape
+        _, imgs = await chat.send_message_multimodal_response(msg)
         if not imgs:
             raise RuntimeError("no image returned")
         await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": kind, "model": MODEL, "ok": True, "cost_inr": inr, "ms": int(1000 * (time.time() - t)), "detail": tag[:300], "at": now_iso()})

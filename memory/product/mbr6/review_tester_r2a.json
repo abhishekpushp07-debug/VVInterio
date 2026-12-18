@@ -1,0 +1,563 @@
+[
+ {
+  "board": "MB-001",
+  "render_id": "MB-001-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r2",
+    "picture_id": "d886274e2d7f",
+    "tier": "B",
+    "note": "radiator under window + low-rise European block view - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-004",
+  "render_id": "MB-004-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-008",
+  "render_id": "MB-008-v6-arch_grid",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-008-v5-arch_grid-f1-t1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-009",
+  "render_id": "MB-009-v5-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-009-v4-flatlay-f1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-010",
+  "render_id": "MB-010-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b1",
+    "picture_id": "9118f7300712",
+    "tier": "B",
+    "note": "black-framed full-height glazing onto trees - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-012",
+  "render_id": "MB-012-v8-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat (large left)",
+    "picture_id": "11c74d2015f0",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "framed print with readable text \"STORERRO\u2026\" on the sideboard"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "238778cd2c3c",
+    "tier": "B",
+    "note": "rustic stone-walled room with hills through window - partial exposed stone, not dominant"
+   },
+   {
+    "slot": "r3",
+    "picture_id": "63d57d2c3e91",
+    "tier": "B",
+    "note": "arched casement with garden view"
+   }
+  ]
+ },
+ {
+  "board": "MB-013",
+  "render_id": "MB-013-v7-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat (large left)",
+    "picture_id": "ddece5ef4458",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "large framed print of polo riders on horseback - figure art of people"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "r2",
+    "picture_id": "3c030fed61b0",
+    "tier": "B",
+    "note": "Schuko-style socket at skirting, small"
+   }
+  ]
+ },
+ {
+  "board": "MB-016",
+  "render_id": "MB-016-v7-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "c26fef75c93a",
+    "tier": "B",
+    "note": "European entrance door with small glazed panel"
+   },
+   {
+    "slot": "f1",
+    "picture_id": "5188a081-0ecb-52ff-b232-a0f079b4fa1f",
+    "tier": "B",
+    "note": "dining-chair product card on a Foyer board - plausible as foyer chair; template f1 product slot is shared by MB-012/013/016"
+   }
+  ]
+ },
+ {
+  "board": "MB-020",
+  "render_id": "MB-020-v10-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook b1 (centre-bottom)",
+    "picture_id": "3c8af4d9bfd2",
+    "slot": "b1",
+    "tier": "B-dominant",
+    "reason": "double-height villa living room with full glass wall onto a garden courtyard and a fireplace - foreign villa cue is the whole picture"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-021",
+  "render_id": "MB-021-v8-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-022",
+  "render_id": "MB-022-v7-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook r2 (right, upper)",
+    "picture_id": "21aa7a73d186",
+    "slot": "r2",
+    "tier": "B-dominant",
+    "reason": "European bay window with white casements is the focal element of the frame"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "32fb06723108",
+    "tier": "B",
+    "note": "open casements with palms outside - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-023",
+  "render_id": "MB-023-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-024",
+  "render_id": "MB-024-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-026",
+  "render_id": "MB-026-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-028",
+  "render_id": "MB-028-v9-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "d01c6a51bb88",
+    "tier": "B",
+    "note": "European casement bathroom; fish ornaments on sill (not figures of people)"
+   }
+  ]
+ },
+ {
+  "board": "MB-030",
+  "render_id": "MB-030-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1 product card",
+    "picture_id": "fd8733c4-8ce3-522c-a174-fcf552b1ec9b",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "office-chair product card on a Living room board (wrong room product cut-out; same flaw r1 flagged on MB-038)"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "r2",
+    "picture_id": "d886274e2d7f",
+    "tier": "B",
+    "note": "radiator + low-rise European buildings (same picture as MB-001 r2) - not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-031",
+  "render_id": "MB-031-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-032",
+  "render_id": "MB-032-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b2 (bottom-middle)",
+    "picture_id": "21aa7a73d186",
+    "slot": "b2",
+    "tier": "B-dominant",
+    "reason": "European bay window with white casements and ceiling rose dominates (same picture as MB-022 r2)"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "b1",
+    "picture_id": "9acb3f802822",
+    "tier": "B",
+    "note": "Nordic kitchen-diner; abstract line print at right edge looks like a face profile - ambiguous, check at crop size"
+   },
+   {
+    "slot": "b3",
+    "picture_id": "a2fd4d94454a",
+    "tier": "B",
+    "note": "European window"
+   }
+  ]
+ },
+ {
+  "board": "MB-033",
+  "render_id": "MB-033-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-038",
+  "render_id": "MB-038-v6-washi",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is approved, credited MB-038-v7-washi; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-043",
+  "render_id": "MB-043-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b3",
+    "picture_id": "cd3740d3c41c",
+    "tier": "B",
+    "note": "window view of low-rise house with tiled roof"
+   }
+  ]
+ },
+ {
+  "board": "MB-044",
+  "render_id": "MB-044-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-045",
+  "render_id": "MB-045-v5-flatlay",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-045-v4-flatlay-f1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-047",
+  "render_id": "MB-047-v6-arch_grid",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-047-v5-arch_grid-f1-t1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-048",
+  "render_id": "MB-048-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1 product card",
+    "picture_id": "1881d94d-5187-56fe-82cd-64fab606376e",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "dining-table product card on a Living room board (wrong room product cut-out)"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "r2",
+    "picture_id": "5bb8e87064f5",
+    "tier": "B",
+    "note": "sliding doors onto a lawn/garden view (view only)"
+   }
+  ]
+ },
+ {
+  "board": "MB-050",
+  "render_id": "MB-050-v5-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook hero (large centre)",
+    "picture_id": "b78f98499770",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "heritage/museum-style banquet room: painted frescoed ceiling, crystal chandelier, gilt figurine sconces, period display - reads as palace/hotel/showroom, not a home"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-051",
+  "render_id": "MB-051-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r2",
+    "picture_id": "b5a1b96ccde0",
+    "tier": "B",
+    "note": "highland-cow print (animal, not person); European kitchen"
+   }
+  ]
+ },
+ {
+  "board": "MB-053",
+  "render_id": "MB-053-v4-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-054",
+  "render_id": "MB-054-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1 product card",
+    "picture_id": "1881d94d-5187-56fe-82cd-64fab606376e",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "dining-table product card on a Foyer board (wrong room product cut-out)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-056",
+  "render_id": "MB-056-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-058",
+  "render_id": "MB-058-v4-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-059",
+  "render_id": "MB-059-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b3",
+    "picture_id": "dc1142bf93f5",
+    "tier": "B",
+    "note": "dated baroque CGI bedroom with gilt chairs and slippers - hotel-ish, borderline"
+   },
+   {
+    "slot": "b2",
+    "picture_id": "9c4a2c92ae30",
+    "tier": "B",
+    "note": "hotel-room style bed panel"
+   }
+  ]
+ },
+ {
+  "board": "MB-060",
+  "render_id": "MB-060-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid r2 (top-right)",
+    "picture_id": "357fdfc1ef2b",
+    "slot": "r2",
+    "tier": "A",
+    "reason": "framed VOGUE magazine-cover print with a woman's face (person + readable text)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-061",
+  "render_id": "MB-061-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-062",
+  "render_id": "MB-062-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat (large left)",
+    "picture_id": "6dc88efa3215",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "plush teddy bear and dolls with faces on the shelf"
+   },
+   {
+    "position": "washi f1 product card",
+    "picture_id": "66a71318-b961-533f-b527-d4529c4dbce4",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "dining-table product card on a Kids room board (wrong room product cut-out)"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "90d9879caac6",
+    "tier": "B",
+    "note": "wooden animal toy figures (not people)"
+   }
+  ]
+ },
+ {
+  "board": "MB-063",
+  "render_id": "MB-063-v8-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat (large left)",
+    "picture_id": "8bf6d0d27cda",
+    "slot": "flat",
+    "tier": "B-dominant",
+    "reason": "attic nook with sloped ceiling filling the frame (Nordic attic), laptop on folding chair desk"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "66a71318-b961-533f-b527-d4529c4dbce4",
+    "tier": "B",
+    "note": "dining-table product card on a Study board - usable as desk, borderline"
+   }
+  ]
+ },
+ {
+  "board": "MB-064",
+  "render_id": "MB-064-v4-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi r2 (right, lower)",
+    "picture_id": "d89a959732de",
+    "slot": "r2",
+    "tier": "A",
+    "reason": "black horse-head bust/statue on the console - figurine/bust"
+   },
+   {
+    "position": "washi f1 product card",
+    "picture_id": "66a71318-b961-533f-b527-d4529c4dbce4",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "dining-table product card on a Foyer board (wrong room product cut-out)"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "flat",
+    "picture_id": "fcfb30f11fa2",
+    "tier": "B",
+    "note": "Nordic entrance with tongue-and-groove wall - not dominant"
+   },
+   {
+    "slot": "r1",
+    "picture_id": "605a2958e523",
+    "tier": "B",
+    "note": "small label text in closet, not legible"
+   }
+  ]
+ },
+ {
+  "board": "MB-065",
+  "render_id": "MB-065-v6-arch_grid",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-065-v5-arch_grid-f1-t1; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-066",
+  "render_id": "MB-066-v5-scrapbook",
+  "verdict": "stale",
+  "flaws": [],
+  "notes": [
+   "queued render is not the live render: board is Held/draft (hidden), credited MB-066-v4-scrapbook; not reviewed"
+  ]
+ },
+ {
+  "board": "MB-067",
+  "render_id": "MB-067-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "r3",
+    "picture_id": "8a563adb7bcc",
+    "tier": "B",
+    "note": "CGI empty frames on stained plaster wall - industrial look, borderline CGI"
+   }
+  ]
+ }
+]

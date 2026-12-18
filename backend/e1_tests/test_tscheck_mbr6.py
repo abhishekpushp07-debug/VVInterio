@@ -69,3 +69,45 @@ def test_bc2b_rejection_scope():  # REQ-1589: every rejection has a scope; vibe 
     assert not shown & vo
     for c in D.mbr6_changes.find({"kind": "restore_tierb"}, {"_id": 0}):
         assert c["old"].get("poster") and all(x.get("reason") for x in c["changes"])
+
+
+def test_bc2c_mbr6b_switch_ledger_cap_and_never_under_tests():  # BC2c: portrait / square AI on its own switch, ledger and ₹800 cap
+    import asyncio
+    import mbr6b_ai
+    import paid_ai
+    assert (mbr6b_ai.KIND, mbr6b_ai.SWITCH, mbr6b_ai.CAP_INR) == ("mbr6b_image", "mbr6b", 800.0) and "mbr6b" in paid_ai.FEATURES
+    sw = D.paid_ai_switch.find_one({"id": "owner"}) or {}
+    assert not any(sw.get(k) for k in ("vibe2", "vibe3", "mbr3", "mbr4", "mbr5", "mbr6", "mbr6b"))
+    spent = sum(c["cost_inr"] for c in D.ai_calls.find({"kind": "mbr6b_image"}, {"cost_inr": 1}))
+    assert spent <= 800.0
+    n = D.ai_calls.count_documents({})
+    try:
+        asyncio.run(mbr6b_ai.gen("x", "test"))
+        raise AssertionError("mbr6b ran under tests")
+    except Exception as e:  # noqa: BLE001
+        assert "never made under tests" in str(e)
+    assert D.ai_calls.count_documents({}) == n
+
+
+def test_bc2c_checks_and_blocks():  # BC2c: room-board review passes stored per render; a board block never fills that board's slots
+    assert D.mbr6_checks.count_documents({"by": "tester iteration_86–92"}) >= 200
+    for b in D.boards.find({"mbr6_block": {"$exists": True}, "mb23_status": "approved"}, {"_id": 0, "code": 1, "mbr6_block": 1, "mb23_credit_render": 1}):
+        used = set(((D.poster_renders.find_one({"id": b["mb23_credit_render"]}, {"used": 1}) or {}).get("used") or {}).values())
+        assert not used & {x["ref"] for x in b["mbr6_block"]}, b["code"]
+
+
+def test_bc2c_render_bookkeeping():  # BC2c (MB-038 / MB-271): no live render newer than the board's poster; an approved board credits its current poster's render
+    for b in D.boards.find({"collection": "Board library", "mb23": True}, {"_id": 0, "code": 1, "poster": 1, "mb23_status": 1, "mb23_credit_render": 1}):
+        pv = (b.get("poster") or {}).get("version") or 0
+        assert not D.poster_renders.find_one({"board_code": b["code"], "version": {"$gt": pv}, "outdated": {"$ne": True}}), b["code"]
+        if b.get("mb23_status") == "approved":
+            assert (D.poster_renders.find_one({"id": b["mb23_credit_render"]}, {"version": 1}) or {}).get("version") == pv, b["code"]
+
+
+def test_bc2c_queue_only_unchecked_current_renders():  # BC2c: the queue lists only boards changed or never passed, each with its CURRENT render
+    import json
+    q = json.load(open("/app/memory/product/mbr6/review_queue.json"))["rows"]
+    passed = {(c["code"], c["render_id"]) for c in D.mbr6_checks.find({}, {"_id": 0})}
+    for r in q:
+        assert r["render_id"] and (r["board"], r["render_id"]) not in passed
+        assert D.poster_renders.find_one({"id": r["render_id"], "outdated": {"$ne": True}}), r

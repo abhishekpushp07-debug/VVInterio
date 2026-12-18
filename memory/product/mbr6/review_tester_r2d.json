@@ -1,0 +1,647 @@
+[
+ {
+  "board": "MB-215",
+  "render_id": "MB-215-v4-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-215-v3-arch_grid-f1-t1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-217",
+  "render_id": "MB-217-v5-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "f1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "glass crockery cabinet card on bedroom board, plausible bedroom display unit"
+   }
+  ]
+ },
+ {
+  "board": "MB-218",
+  "render_id": "MB-218-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-219",
+  "render_id": "MB-219-v8-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b3",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "showroom-style CGI kitchen with city-skyline print, allowed"
+   }
+  ]
+ },
+ {
+  "board": "MB-223",
+  "render_id": "MB-223-v5-washi",
+  "verdict": "stale",
+  "live_render": "MB-223-v4-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-225",
+  "render_id": "MB-225-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b3",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "haveli/palace painted room, borderline heritage, no figures seen"
+   },
+   {
+    "slot": "hero",
+    "picture_id": "99e6851224ce",
+    "tier": "B",
+    "note": "fireplace, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-227",
+  "render_id": "MB-227-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay flat",
+    "picture_id": "a46e6614530b",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "gilt cherub/putti figurines on wall either side of arch"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-229",
+  "render_id": "MB-229-v7-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-229-v6-flatlay",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-230",
+  "render_id": "MB-230-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-230-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-232",
+  "render_id": "MB-232-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-233",
+  "render_id": "MB-233-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b3",
+    "picture_id": "652ea384b692",
+    "slot": "b3",
+    "tier": "A",
+    "reason": "museum carved four-poster with carved figures and portrait paintings on walls"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "r1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "palace-hotel style suite, noted only"
+   }
+  ]
+ },
+ {
+  "board": "MB-234",
+  "render_id": "MB-234-v7-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi hero",
+    "picture_id": "a46e6614530b",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "gilt cherub/putti figurines on wall (same picture failed on MB-227)"
+   },
+   {
+    "position": "washi f1",
+    "picture_id": "asset:a54901bd-e01c-5e3a-9e76-2e6cb732c161",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "product card is a TV unit - living-room item on a Dining board"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-235",
+  "render_id": "MB-235-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-236",
+  "render_id": "MB-236-v6-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay hero",
+    "picture_id": "14289027147a",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "historic house-museum study; framed portrait photo of a person on shelf"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-237",
+  "render_id": "MB-237-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-238",
+  "render_id": "MB-238-v5-washi",
+  "verdict": "stale",
+  "live_render": "MB-238-v4-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-239",
+  "render_id": "MB-239-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-239-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-240",
+  "render_id": "MB-240-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-241",
+  "render_id": "MB-241-v5-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-241-v4-arch_grid-f1-t1-n1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-242",
+  "render_id": "MB-242-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "b3",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "glass dining opening onto pool/lawn/palms - large but interior, borderline"
+   },
+   {
+    "slot": "b1",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "small radiator"
+   }
+  ]
+ },
+ {
+  "board": "MB-244",
+  "render_id": "MB-244-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-245",
+  "render_id": "MB-245-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-245-v4-flatlay-f1-n1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-248",
+  "render_id": "MB-248-v5-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-250",
+  "render_id": "MB-250-v6-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook hero",
+    "picture_id": "1e6d59055325",
+    "slot": "hero",
+    "tier": "B",
+    "reason": "dominant: pine-clad chalet with snowy mountains filling the windows"
+   },
+   {
+    "position": "scrapbook b1",
+    "picture_id": "44c599435ff4",
+    "slot": "b1",
+    "tier": "B",
+    "reason": "dominant: exposed-brick chimney feature wall is the focal element"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-251",
+  "render_id": "MB-251-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-252",
+  "render_id": "MB-252-v4-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay hero",
+    "picture_id": "8ff7f0f7550d",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "doll/plush toy with face on shelf (picture already failed on MB-151 in r2c)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-254",
+  "render_id": "MB-254-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-255",
+  "render_id": "MB-255-v6-washi",
+  "verdict": "stale",
+  "live_render": "MB-255-v5-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-256",
+  "render_id": "MB-256-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "ecf5f62a1bc9",
+    "tier": "B",
+    "note": "fireplace, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-257",
+  "render_id": "MB-257-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat",
+    "picture_id": "652ea384b692",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "museum carved bed with carved figures, portraits (same as MB-233 b3)"
+   },
+   {
+    "position": "washi hero",
+    "picture_id": "97821bcbde11",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "readable cushion text \"hello there handsome\" / \"good morning gorgeous\""
+   },
+   {
+    "position": "washi r2",
+    "picture_id": "c37013ca144e",
+    "slot": "r2",
+    "tier": "A",
+    "reason": "derelict HDR bedroom, not a lived home (as MB-214 precedent)"
+   },
+   {
+    "position": "washi f1",
+    "picture_id": "asset:4bbf8035-ad17-580e-928e-29d3acefbeb5",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "product card is a chesterfield sofa - living-room item on a Master bedroom board"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-258",
+  "render_id": "MB-258-v8-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-259",
+  "render_id": "MB-259-v7-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-260",
+  "render_id": "MB-260-v7-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-260-v6-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-261",
+  "render_id": "MB-261-v4-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "plain white corridor, slightly institutional"
+   }
+  ]
+ },
+ {
+  "board": "MB-264",
+  "render_id": "MB-264-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid hero",
+    "picture_id": "121323793a90",
+    "slot": "hero",
+    "tier": "B",
+    "reason": "dominant: painted exposed-brick back wall with radiator and cottage casements fills the frame"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-265",
+  "render_id": "MB-265-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-266",
+  "render_id": "MB-266-v7-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook r2",
+    "picture_id": "21aa7a73d186",
+    "slot": "r2",
+    "tier": "B",
+    "reason": "dominant: European bay window is the focal element"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-267",
+  "render_id": "MB-267-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b3",
+    "picture_id": "ddece5ef4458",
+    "slot": "b3",
+    "tier": "A",
+    "reason": "large framed painting of horses with riders (figure art)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-269",
+  "render_id": "MB-269-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-269-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-270",
+  "render_id": "MB-270-v6-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-270-v5-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-271",
+  "render_id": "MB-271-v5-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-271-v6-arch_grid",
+  "status": "approved",
+  "hidden": false
+ },
+ {
+  "board": "MB-273",
+  "render_id": "MB-273-v5-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-273-v4-arch_grid-f1-t1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-274",
+  "render_id": "MB-274-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-276",
+  "render_id": "MB-276-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "US-style granite kitchen with arched window"
+   }
+  ]
+ },
+ {
+  "board": "MB-279",
+  "render_id": "MB-279-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-279-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-280",
+  "render_id": "MB-280-v5-washi",
+  "verdict": "stale",
+  "live_render": "MB-280-v4-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-282",
+  "render_id": "MB-282-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "tiny appliance badge, unreadable at board scale"
+   }
+  ]
+ },
+ {
+  "board": "MB-288",
+  "render_id": "MB-288-v7-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-291",
+  "render_id": "MB-291-v7-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-292",
+  "render_id": "MB-292-v7-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-293",
+  "render_id": "MB-293-v4-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-293-v3-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-294",
+  "render_id": "MB-294-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi hero",
+    "picture_id": "90bd7fc69908",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "portrait painting of a child above fireplace"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-295",
+  "render_id": "MB-295-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-296",
+  "render_id": "MB-296-v9-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi flat",
+    "picture_id": "d95e058f6624",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "framed photo collage with people (person in red) on wall"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-297",
+  "render_id": "MB-297-v9-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-298",
+  "render_id": "MB-298-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-299",
+  "render_id": "MB-299-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-299-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-300",
+  "render_id": "MB-300-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-301",
+  "render_id": "MB-301-v6-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-301-v5-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-303",
+  "render_id": "MB-303-v7-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ }
+]

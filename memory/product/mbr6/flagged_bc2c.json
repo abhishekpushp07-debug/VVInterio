@@ -1,0 +1,945 @@
+{
+ "at": "2026-12-18T12:35:07.392351+00:00",
+ "approved_boards": 291,
+ "flagged_pictures": 90,
+ "flagged_boards": 75,
+ "known_rejected": 88,
+ "word_filter": 0,
+ "source_flawed_boards": [
+  "MB-003",
+  "MB-008",
+  "MB-022",
+  "MB-038",
+  "MB-065",
+  "MB-066",
+  "MB-121",
+  "MB-125",
+  "MB-165",
+  "MB-167",
+  "MB-171",
+  "MB-176",
+  "MB-179",
+  "MB-196",
+  "MB-197",
+  "MB-212",
+  "MB-221",
+  "MB-238",
+  "MB-259",
+  "MB-272",
+  "MB-273",
+  "MB-337",
+  "MB-345",
+  "MB-498",
+  "MB-515"
+ ],
+ "source_flawed_approved": [
+  "MB-022",
+  "MB-038",
+  "MB-125",
+  "MB-212",
+  "MB-259",
+  "MB-345"
+ ],
+ "rows": [
+  {
+   "board": "MB-005",
+   "room": "Kids room",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "3c335e126a10",
+   "reasons": [
+    "known rejected: A: Apple logo on iMac (MB-005 hero(flat))"
+   ]
+  },
+  {
+   "board": "MB-005",
+   "room": "Kids room",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "93a9ff4c0462",
+   "reasons": [
+    "known rejected: A: teddy bear plush with face (MB-005 b1(r1))"
+   ]
+  },
+  {
+   "board": "MB-005",
+   "room": "Kids room",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "0a9b3dfb17b3",
+   "reasons": [
+    "known rejected: A: \"You are loved\" text print and plush bunny (same picture as MB-005) (MB-220 b1(r1))"
+   ]
+  },
+  {
+   "board": "MB-012",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "11c74d2015f0",
+   "reasons": [
+    "known rejected: A: framed print with readable text \"STORERRO\u2026\" on the sideboard (MB-012 flat)"
+   ]
+  },
+  {
+   "board": "MB-013",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "ddece5ef4458",
+   "reasons": [
+    "known rejected: A: large framed painting of horses with riders (figure art) (MB-267 b3)"
+   ]
+  },
+  {
+   "board": "MB-015",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "f3bbfebb0d69",
+   "reasons": [
+    "known rejected: A: corporate office/showroom with sculptural executive desk (MB-015 r1(r2))"
+   ]
+  },
+  {
+   "board": "MB-020",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "3c8af4d9bfd2",
+   "reasons": [
+    "known rejected: B-dominant: double-height glazing onto a garden is the main thing in the picture (same picture failed on MB-020) (MB-132 b1)"
+   ]
+  },
+  {
+   "board": "MB-022",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "21aa7a73d186",
+   "reasons": [
+    "known rejected: B: dominant: European bay window is the focal element (MB-266 r2)"
+   ]
+  },
+  {
+   "board": "MB-032",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "21aa7a73d186",
+   "reasons": [
+    "known rejected: B: dominant: European bay window is the focal element (MB-266 r2)"
+   ]
+  },
+  {
+   "board": "MB-050",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "b78f98499770",
+   "reasons": [
+    "known rejected: A: heritage/museum-style banquet room: painted frescoed ceiling, crystal chandelier, gilt figurine sconces, period display - reads as palace/hotel/showroom, not a home (MB-050 hero)"
+   ]
+  },
+  {
+   "board": "MB-058",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "52566e0bfcc7",
+   "reasons": [
+    "known rejected: A: two TVs in one room (side wall and back wall) (MB-107 hero)"
+   ]
+  },
+  {
+   "board": "MB-060",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "357fdfc1ef2b",
+   "reasons": [
+    "known rejected: A: framed b&w portrait of a person and beach photo with people (same picture as MB-069 r2) (MB-134 hero)"
+   ]
+  },
+  {
+   "board": "MB-062",
+   "room": "Kids room",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "6dc88efa3215",
+   "reasons": [
+    "known rejected: A: plush teddy bear and dolls with faces on the shelf (MB-062 flat)"
+   ]
+  },
+  {
+   "board": "MB-063",
+   "room": "Study",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "8bf6d0d27cda",
+   "reasons": [
+    "known rejected: B-dominant: attic nook with sloped ceiling filling the frame (Nordic attic), laptop on folding chair desk (MB-063 flat)"
+   ]
+  },
+  {
+   "board": "MB-064",
+   "room": "Foyer",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "d89a959732de",
+   "reasons": [
+    "known rejected: A: sculpture/statue on a plinth at the corridor end and a bust-like object at left - gallery look (MB-129 b2)"
+   ]
+  },
+  {
+   "board": "MB-069",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "357fdfc1ef2b",
+   "reasons": [
+    "known rejected: A: framed b&w portrait of a person and beach photo with people (same picture as MB-069 r2) (MB-134 hero)"
+   ]
+  },
+  {
+   "board": "MB-071",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "b2ade1821d48",
+   "reasons": [
+    "board block: A: living room with TV unit and coffee tables - wrong room for Kids room"
+   ]
+  },
+  {
+   "board": "MB-071",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "3c335e126a10",
+   "reasons": [
+    "known rejected: A: Apple logo on iMac (MB-005 hero(flat))"
+   ]
+  },
+  {
+   "board": "MB-071",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "a905d1727d01",
+   "reasons": [
+    "known rejected: B-dominant: attic room with sloped ceiling and roof windows is the main thing in the picture (MB-071 r1)"
+   ]
+  },
+  {
+   "board": "MB-072",
+   "room": "Study",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "7d9a15341ad6",
+   "reasons": [
+    "known rejected: A: Apple logo readable on iMac chin (MB-072 hero)"
+   ]
+  },
+  {
+   "board": "MB-076",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "8db2643bf49b",
+   "reasons": [
+    "known rejected: A: black-and-white photo portrait of a woman (MB-511 r3)"
+   ]
+  },
+  {
+   "board": "MB-078",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "e199ade4632f",
+   "reasons": [
+    "known rejected: A: framed poster with readable text \"BON appetit\" (MB-350 hero)"
+   ]
+  },
+  {
+   "board": "MB-081",
+   "room": "Study",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "350da545d407",
+   "reasons": [
+    "known rejected: A: poster of cartoon monkey faces, Apple iMac and Coca-Cola style red fridge (faces/logos) (MB-203 b1)"
+   ]
+  },
+  {
+   "board": "MB-097",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "1ba933b263b7",
+   "reasons": [
+    "known rejected: A: house porch / exterior with exposed brick and stone facade and garden as the room itself (MB-097 r1)"
+   ]
+  },
+  {
+   "board": "MB-107",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "5b8e4436685e",
+   "reasons": [
+    "known rejected: A: decorative bird figurines on the coffee table (MB-107 b3)"
+   ]
+  },
+  {
+   "board": "MB-107",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "52566e0bfcc7",
+   "reasons": [
+    "known rejected: A: two TVs in one room (side wall and back wall) (MB-107 hero)"
+   ]
+  },
+  {
+   "board": "MB-117",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "c4e088665091",
+   "reasons": [
+    "known rejected: A: large framed portrait print of a woman's face (MB-117 hero)"
+   ]
+  },
+  {
+   "board": "MB-119",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "b0674b332fe0",
+   "reasons": [
+    "known rejected: A: framed portrait of a man and a religious-figure painting; museum-like period room (MB-119 hero)"
+   ]
+  },
+  {
+   "board": "MB-129",
+   "room": "Foyer",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "d89a959732de",
+   "reasons": [
+    "known rejected: A: sculpture/statue on a plinth at the corridor end and a bust-like object at left - gallery look (MB-129 b2)"
+   ]
+  },
+  {
+   "board": "MB-132",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "3c8af4d9bfd2",
+   "reasons": [
+    "known rejected: B-dominant: double-height glazing onto a garden is the main thing in the picture (same picture failed on MB-020) (MB-132 b1)"
+   ]
+  },
+  {
+   "board": "MB-134",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "357fdfc1ef2b",
+   "reasons": [
+    "known rejected: A: framed b&w portrait of a person and beach photo with people (same picture as MB-069 r2) (MB-134 hero)"
+   ]
+  },
+  {
+   "board": "MB-140",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "199c43ad154e",
+   "reasons": [
+    "known rejected: B-dominant: exposed-brick loft with cast-iron column dominates the picture (MB-140 b3)"
+   ]
+  },
+  {
+   "board": "MB-148",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "98b5eb871947",
+   "reasons": [
+    "board block: A: arch_grid b2: living room with sofa, radiator and casement bay - wrong room for Master bedroom"
+   ]
+  },
+  {
+   "board": "MB-151",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "8ff7f0f7550d",
+   "reasons": [
+    "known rejected: A: teddy bear plush with face on the bed (MB-220 hero(flat))"
+   ]
+  },
+  {
+   "board": "MB-151",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "93a9ff4c0462",
+   "reasons": [
+    "known rejected: A: teddy bear plush with face (MB-005 b1(r1))"
+   ]
+  },
+  {
+   "board": "MB-157",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "46cecac4fff3",
+   "reasons": [
+    "known rejected: A: readable \"AB\" letters pinned on corkboard (MB-174 flat)"
+   ]
+  },
+  {
+   "board": "MB-166",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "46cecac4fff3",
+   "reasons": [
+    "known rejected: A: readable \"AB\" letters pinned on corkboard (MB-174 flat)"
+   ]
+  },
+  {
+   "board": "MB-174",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "46cecac4fff3",
+   "reasons": [
+    "known rejected: A: readable \"AB\" letters pinned on corkboard (MB-174 flat)"
+   ]
+  },
+  {
+   "board": "MB-177",
+   "room": "Foyer",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "100c473e2f9b",
+   "reasons": [
+    "known rejected: A: readable \"Blue Star Line\" text poster on wall (MB-204 r1)"
+   ]
+  },
+  {
+   "board": "MB-187",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "19488391e5c6",
+   "reasons": [
+    "known rejected: B-dominant: attic bathroom with sloped ceiling dominating the frame, radiator (MB-187 flat)"
+   ]
+  },
+  {
+   "board": "MB-202",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "13361f110008",
+   "reasons": [
+    "known rejected: A: teddy bear plush with face on bunk bed (MB-202 hero)"
+   ]
+  },
+  {
+   "board": "MB-202",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "93a9ff4c0462",
+   "reasons": [
+    "known rejected: A: teddy bear plush with face (MB-005 b1(r1))"
+   ]
+  },
+  {
+   "board": "MB-202",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "8f848d0b6c1d",
+   "reasons": [
+    "known rejected: B-dominant: attic with sloped ceiling and skylights is the main thing in the picture (MB-202 r2)"
+   ]
+  },
+  {
+   "board": "MB-203",
+   "room": "Study",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "350da545d407",
+   "reasons": [
+    "known rejected: A: poster of cartoon monkey faces, Apple iMac and Coca-Cola style red fridge (faces/logos) (MB-203 b1)"
+   ]
+  },
+  {
+   "board": "MB-204",
+   "room": "Foyer",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "100c473e2f9b",
+   "reasons": [
+    "known rejected: A: readable \"Blue Star Line\" text poster on wall (MB-204 r1)"
+   ]
+  },
+  {
+   "board": "MB-208",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "677c956100ba",
+   "reasons": [
+    "known rejected: A: resort/hotel suite with infinity deck and sea sunset - hotel (MB-208 r3)"
+   ]
+  },
+  {
+   "board": "MB-211",
+   "room": "Kids room",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "9594da9d1d17",
+   "reasons": [
+    "known rejected: A: doll with face on the bookshelf (MB-211 flat)"
+   ]
+  },
+  {
+   "board": "MB-211",
+   "room": "Kids room",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "0a9b3dfb17b3",
+   "reasons": [
+    "known rejected: A: \"You are loved\" text print and plush bunny (same picture as MB-005) (MB-220 b1(r1))"
+   ]
+  },
+  {
+   "board": "MB-214",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "b1e3d0dc8d99",
+   "reasons": [
+    "known rejected: A: derelict abandoned HDR bathroom with peeling walls - not a liveable home / warped CGI-like (borderline, root may overrule) (MB-214 hero)"
+   ]
+  },
+  {
+   "board": "MB-220",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "8ff7f0f7550d",
+   "reasons": [
+    "known rejected: A: teddy bear plush with face on the bed (MB-220 hero(flat))"
+   ]
+  },
+  {
+   "board": "MB-220",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "0a9b3dfb17b3",
+   "reasons": [
+    "known rejected: A: \"You are loved\" text print and plush bunny (same picture as MB-005) (MB-220 b1(r1))"
+   ]
+  },
+  {
+   "board": "MB-227",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "a46e6614530b",
+   "reasons": [
+    "known rejected: A: gilt cherub/putti figurines on wall (same picture failed on MB-227) (MB-234 hero)"
+   ]
+  },
+  {
+   "board": "MB-233",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "652ea384b692",
+   "reasons": [
+    "known rejected: A: museum carved four-poster with carved figures and portrait (same picture failed MB-233/MB-257 in r2d) (MB-327 flat)"
+   ]
+  },
+  {
+   "board": "MB-234",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "a46e6614530b",
+   "reasons": [
+    "known rejected: A: gilt cherub/putti figurines on wall (same picture failed on MB-227) (MB-234 hero)"
+   ]
+  },
+  {
+   "board": "MB-236",
+   "room": "Study",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "14289027147a",
+   "reasons": [
+    "known rejected: A: historic house-museum study; framed portrait photo of a person on shelf (MB-236 hero)"
+   ]
+  },
+  {
+   "board": "MB-250",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "44c599435ff4",
+   "reasons": [
+    "known rejected: B-dominant: exposed-brick fireplace is the focal element (MB-494 hero)"
+   ]
+  },
+  {
+   "board": "MB-250",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "1e6d59055325",
+   "reasons": [
+    "known rejected: B: dominant: pine-clad chalet with snowy mountains filling the windows (MB-250 hero)"
+   ]
+  },
+  {
+   "board": "MB-252",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "9594da9d1d17",
+   "reasons": [
+    "known rejected: A: doll with face on the bookshelf (MB-211 flat)"
+   ]
+  },
+  {
+   "board": "MB-252",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "8ff7f0f7550d",
+   "reasons": [
+    "known rejected: A: teddy bear plush with face on the bed (MB-220 hero(flat))"
+   ]
+  },
+  {
+   "board": "MB-262",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "d02a768227ab",
+   "reasons": [
+    "known rejected: B-dominant: crop shows only exposed-brick wall and European arched steel window; bath not visible (MB-262 b3(hero))"
+   ]
+  },
+  {
+   "board": "MB-264",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "121323793a90",
+   "reasons": [
+    "known rejected: B: dominant: painted exposed-brick back wall with radiator and cottage casements fills the frame (MB-264 hero)"
+   ]
+  },
+  {
+   "board": "MB-266",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "21aa7a73d186",
+   "reasons": [
+    "known rejected: B: dominant: European bay window is the focal element (MB-266 r2)"
+   ]
+  },
+  {
+   "board": "MB-267",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "ddece5ef4458",
+   "reasons": [
+    "known rejected: A: large framed painting of horses with riders (figure art) (MB-267 b3)"
+   ]
+  },
+  {
+   "board": "MB-294",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "90bd7fc69908",
+   "reasons": [
+    "known rejected: A: painted portrait of a child above fireplace (Western colonial parlour) (MB-326 b3)"
+   ]
+  },
+  {
+   "board": "MB-296",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "d95e058f6624",
+   "reasons": [
+    "known rejected: A: framed photo collages of people on wall (MB-375 b1)"
+   ]
+  },
+  {
+   "board": "MB-310",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "5d90fa13eacb",
+   "reasons": [
+    "known rejected: A: toy rocket with readable \"APOLLO\" lettering and flag (MB-501 hero)"
+   ]
+  },
+  {
+   "board": "MB-326",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "90bd7fc69908",
+   "reasons": [
+    "known rejected: A: painted portrait of a child above fireplace (Western colonial parlour) (MB-326 b3)"
+   ]
+  },
+  {
+   "board": "MB-327",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "652ea384b692",
+   "reasons": [
+    "known rejected: A: museum carved four-poster with carved figures and portrait (same picture failed MB-233/MB-257 in r2d) (MB-327 flat)"
+   ]
+  },
+  {
+   "board": "MB-335",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "46cecac4fff3",
+   "reasons": [
+    "known rejected: A: readable \"AB\" letters pinned on corkboard (MB-174 flat)"
+   ]
+  },
+  {
+   "board": "MB-349",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "f57db9dccef0",
+   "reasons": [
+    "known rejected: A: TV screen shows a person and readable text \"BESSIE\" (same picture failed MB-349 in r2e) (MB-443 r2)"
+   ]
+  },
+  {
+   "board": "MB-350",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "e199ade4632f",
+   "reasons": [
+    "known rejected: A: framed poster with readable text \"BON appetit\" (MB-350 hero)"
+   ]
+  },
+  {
+   "board": "MB-355",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "d95e058f6624",
+   "reasons": [
+    "known rejected: A: framed photo collages of people on wall (MB-375 b1)"
+   ]
+  },
+  {
+   "board": "MB-361",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "91f2d7e93baa",
+   "reasons": [
+    "known rejected: B: dominant: industrial exposed-brick loft fills the main picture; also window lettering \"E125\" (MB-361 flat)"
+   ]
+  },
+  {
+   "board": "MB-363",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "52566e0bfcc7",
+   "reasons": [
+    "known rejected: A: two TVs in one room (side wall and back wall) (MB-107 hero)"
+   ]
+  },
+  {
+   "board": "MB-373",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "8db2643bf49b",
+   "reasons": [
+    "known rejected: A: black-and-white photo portrait of a woman (MB-511 r3)"
+   ]
+  },
+  {
+   "board": "MB-375",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "d95e058f6624",
+   "reasons": [
+    "known rejected: A: framed photo collages of people on wall (MB-375 b1)"
+   ]
+  },
+  {
+   "board": "MB-382",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "ccb0622d7268",
+   "reasons": [
+    "known rejected: A: kachina/doll figurines and painted person on shelves; pine-forest lodge (MB-382 hero)"
+   ]
+  },
+  {
+   "board": "MB-434",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "11c74d2015f0",
+   "reasons": [
+    "known rejected: A: framed print with readable text \"STORERRO\u2026\" on the sideboard (MB-012 flat)"
+   ]
+  },
+  {
+   "board": "MB-443",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "f57db9dccef0",
+   "reasons": [
+    "known rejected: A: TV screen shows a person and readable text \"BESSIE\" (same picture failed MB-349 in r2e) (MB-443 r2)"
+   ]
+  },
+  {
+   "board": "MB-479",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "77f52d13b055",
+   "reasons": [
+    "known rejected: A: large painted portraits of women on wall (same picture as MB-494 b3, MB-479) (MB-508 b2)"
+   ]
+  },
+  {
+   "board": "MB-479",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "e199ade4632f",
+   "reasons": [
+    "known rejected: A: framed poster with readable text \"BON appetit\" (MB-350 hero)"
+   ]
+  },
+  {
+   "board": "MB-489",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "11c74d2015f0",
+   "reasons": [
+    "known rejected: A: framed print with readable text \"STORERRO\u2026\" on the sideboard (MB-012 flat)"
+   ]
+  },
+  {
+   "board": "MB-490",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "73d0602a59a5",
+   "reasons": [
+    "known rejected: A: framed figure painting of a woman on kitchen wall (MB-490 b2)"
+   ]
+  },
+  {
+   "board": "MB-494",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "77f52d13b055",
+   "reasons": [
+    "known rejected: A: large painted portraits of women on wall (same picture as MB-494 b3, MB-479) (MB-508 b2)"
+   ]
+  },
+  {
+   "board": "MB-494",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "44c599435ff4",
+   "reasons": [
+    "known rejected: B-dominant: exposed-brick fireplace is the focal element (MB-494 hero)"
+   ]
+  },
+  {
+   "board": "MB-501",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "5d90fa13eacb",
+   "reasons": [
+    "known rejected: A: toy rocket with readable \"APOLLO\" lettering and flag (MB-501 hero)"
+   ]
+  },
+  {
+   "board": "MB-504",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "71620f96b1c6",
+   "reasons": [
+    "known rejected: A: wall print with readable text \"LOVE\" (MB-504 r3)"
+   ]
+  },
+  {
+   "board": "MB-508",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "77f52d13b055",
+   "reasons": [
+    "known rejected: A: large painted portraits of women on wall (same picture as MB-494 b3, MB-479) (MB-508 b2)"
+   ]
+  },
+  {
+   "board": "MB-511",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "c6154cfb65a3",
+   "reasons": [
+    "known rejected: A: framed figure art of a woman on the beach (MB-511 b2)"
+   ]
+  },
+  {
+   "board": "MB-511",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "8db2643bf49b",
+   "reasons": [
+    "known rejected: A: black-and-white photo portrait of a woman (MB-511 r3)"
+   ]
+  }
+ ]
+}

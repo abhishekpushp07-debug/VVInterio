@@ -1,0 +1,574 @@
+[
+ {
+  "board": "MB-147",
+  "render_id": "MB-147-v5-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-148",
+  "render_id": "MB-148-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid b2",
+    "picture_id": "98b5eb871947",
+    "slot": "b2",
+    "tier": "A",
+    "reason": "arch_grid b2: living room with sofa, radiator and casement bay - wrong room for Master bedroom"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-149",
+  "render_id": "MB-149-v4-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "period wood-panelled dining hall, home not hotel"
+   }
+  ]
+ },
+ {
+  "board": "MB-150",
+  "render_id": "MB-150-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "Schuko sockets on backsplash, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-151",
+  "render_id": "MB-151-v4-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi r1",
+    "picture_id": "93a9ff4c0462",
+    "slot": "r1",
+    "tier": "A",
+    "reason": "nursery with teddy bear plush (face) on shelf"
+   },
+   {
+    "position": "washi hero",
+    "picture_id": "8ff7f0f7550d",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "teddy bear plush with face on the bed"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-154",
+  "render_id": "MB-154-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-155",
+  "render_id": "MB-155-v5-washi",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-156",
+  "render_id": "MB-156-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-157",
+  "render_id": "MB-157-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay flat",
+    "picture_id": "46cecac4fff3",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "readable \"AB\" letters pinned on corkboard"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-160",
+  "render_id": "MB-160-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-161",
+  "render_id": "MB-161-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-161-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-162",
+  "render_id": "MB-162-v5-washi",
+  "verdict": "stale",
+  "live_render": "MB-162-v4-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-164",
+  "render_id": "MB-164-v5-washi",
+  "verdict": "stale",
+  "live_render": "MB-164-v4-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-167",
+  "render_id": "MB-167-v5-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-167-v4-arch_grid-f1-t1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-172",
+  "render_id": "MB-172-v7-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-174",
+  "render_id": "MB-174-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay flat",
+    "picture_id": "46cecac4fff3",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "readable \"AB\" letters pinned on corkboard"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-175",
+  "render_id": "MB-175-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-176",
+  "render_id": "MB-176-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1",
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "Pooja mandir unit product card (deity inside) - item belongs to the Pooja room"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "r3/hero",
+    "picture_id": "?",
+    "tier": "note",
+    "note": "iMac shown, no readable logo"
+   }
+  ]
+ },
+ {
+  "board": "MB-177",
+  "render_id": "MB-177-v4-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay r1",
+    "picture_id": "100c473e2f9b",
+    "slot": "r1",
+    "tier": "A",
+    "reason": "readable \"Blue Star Line\" text poster on wall"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "hero",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "Nordic foyer styling"
+   }
+  ]
+ },
+ {
+  "board": "MB-178",
+  "render_id": "MB-178-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1",
+    "picture_id": "asset df02be10-a88b-5754-8145-aceafd758de6",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "Pooja mandir unit product card - item belongs to the Pooja room"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-181",
+  "render_id": "MB-181-v6-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-182",
+  "render_id": "MB-182-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-183",
+  "render_id": "MB-183-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "sloped wood ceiling kitchen, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-185",
+  "render_id": "MB-185-v4-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-186",
+  "render_id": "MB-186-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-186-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-187",
+  "render_id": "MB-187-v6-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay flat",
+    "picture_id": "19488391e5c6",
+    "slot": "flat",
+    "tier": "B-dominant",
+    "reason": "attic bathroom with sloped ceiling dominating the frame, radiator"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-188",
+  "render_id": "MB-188-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-188-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-189",
+  "render_id": "MB-189-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-191",
+  "render_id": "MB-191-v8-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-192",
+  "render_id": "MB-192-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": [
+   {
+    "slot": "",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "wood stove and tiled-roof window view, not dominant"
+   }
+  ]
+ },
+ {
+  "board": "MB-194",
+  "render_id": "MB-194-v4-washi",
+  "verdict": "stale",
+  "live_render": "MB-194-v3-washi-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-195",
+  "render_id": "MB-195-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-196",
+  "render_id": "MB-196-v6-arch_grid",
+  "verdict": "stale",
+  "live_render": "MB-196-v5-arch_grid-f1-t1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-197",
+  "render_id": "MB-197-v4-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-197-v3-flatlay",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-198",
+  "render_id": "MB-198-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-199",
+  "render_id": "MB-199-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-200",
+  "render_id": "MB-200-v5-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-201",
+  "render_id": "MB-201-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "washi f1",
+    "picture_id": "asset 3e07fcd6-60a2-5dcc-9be3-03c0713a35b1",
+    "slot": "f1",
+    "tier": "A",
+    "reason": "upholstered L-shaped headboard with bedside tables product card - item belongs to the Bedroom"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "",
+    "picture_id": "?",
+    "tier": "B",
+    "note": "garden/banana-plant and forest window views"
+   }
+  ]
+ },
+ {
+  "board": "MB-202",
+  "render_id": "MB-202-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay r1",
+    "picture_id": "93a9ff4c0462",
+    "slot": "r1",
+    "tier": "A",
+    "reason": "teddy bear plush with face"
+   },
+   {
+    "position": "flatlay r2",
+    "picture_id": "8f848d0b6c1d",
+    "slot": "r2",
+    "tier": "B-dominant",
+    "reason": "attic with sloped ceiling and skylights is the main thing in the picture"
+   },
+   {
+    "position": "flatlay hero",
+    "picture_id": "13361f110008",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "teddy bear plush with face on bunk bed"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-203",
+  "render_id": "MB-203-v6-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook b1",
+    "picture_id": "350da545d407",
+    "slot": "b1",
+    "tier": "A",
+    "reason": "poster of cartoon monkey faces, Apple iMac and Coca-Cola style red fridge (faces/logos)"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-204",
+  "render_id": "MB-204-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay r1",
+    "picture_id": "100c473e2f9b",
+    "slot": "r1",
+    "tier": "A",
+    "reason": "readable \"Blue Star Line\" text poster on wall"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "",
+    "picture_id": "?",
+    "tier": "note",
+    "note": "framed sketch prints in hallway, no figure readable"
+   }
+  ]
+ },
+ {
+  "board": "MB-205",
+  "render_id": "MB-205-v8-scrapbook",
+  "verdict": "stale",
+  "live_render": "MB-205-v7-scrapbook-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-206",
+  "render_id": "MB-206-v5-flatlay",
+  "verdict": "stale",
+  "live_render": "MB-206-v4-flatlay-f1",
+  "status": "draft",
+  "hidden": true
+ },
+ {
+  "board": "MB-207",
+  "render_id": "MB-207-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-208",
+  "render_id": "MB-208-v6-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "scrapbook r3",
+    "picture_id": "677c956100ba",
+    "slot": "r3",
+    "tier": "A",
+    "reason": "resort/hotel suite with infinity deck and sea sunset - hotel"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "b1",
+    "picture_id": "cef7a13dbfbf",
+    "tier": "note",
+    "note": "palace jharokha alcove - borderline palace/museum"
+   }
+  ]
+ },
+ {
+  "board": "MB-209",
+  "render_id": "MB-209-v8-flatlay",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-210",
+  "render_id": "MB-210-v7-arch_grid",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-211",
+  "render_id": "MB-211-v6-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "flatlay flat",
+    "picture_id": "9594da9d1d17",
+    "slot": "flat",
+    "tier": "A",
+    "reason": "doll with face on the bookshelf"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "board": "MB-212",
+  "render_id": "MB-212-v8-scrapbook",
+  "verdict": "pass",
+  "flaws": [],
+  "notes": []
+ },
+ {
+  "board": "MB-214",
+  "render_id": "MB-214-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "position": "arch_grid hero",
+    "picture_id": "b1e3d0dc8d99",
+    "slot": "hero",
+    "tier": "A",
+    "reason": "derelict abandoned HDR bathroom with peeling walls - not a liveable home / warped CGI-like (borderline, root may overrule)"
+   }
+  ],
+  "notes": [
+   {
+    "slot": "b1",
+    "picture_id": "92cfdd90c0a3",
+    "tier": "note",
+    "note": "\"K\" mark on tap handle, tiny"
+   }
+  ]
+ }
+]
