@@ -19,7 +19,7 @@ OUT = "/app/memory/product/vibe2"
 NAME = sys.argv[1] if len(sys.argv) > 1 else "targets"  # "targets_now" after the free harvest
 MAT_ORDER = ["marble", "brass", "velvet", "fluted", "lacquer", "walnut", "teak", "oak", "rattan", "terrazzo", "stone", "concrete", "plaster", "leather", "linen", "jute",
              "tiles", "terracotta", "wallpaper", "mirror", "glass", "metal"]
-ROOM_CLASS = {"Living": "living", "Master bedroom": "master_bedroom", "Kids room": "kids", "Kitchen": "kitchen_l", "Dining": "dining"}
+ROOM_CLASS = {"Living": "living", "Master bedroom": "master_bedroom", "Kids room": "kids", "Kitchen": "kitchen_l", "Dining": "dining", "Study": "study", "Balcony": "balcony"}
 
 
 def colour(h):
@@ -59,13 +59,13 @@ def run():
         b = boards[v["source_code"]]
         lvl, pf, mf = v["level"], pal_family([x["hex"] for x in v["palette"]]), mat_family(b)
         per_board.append({"board": v["source_code"], "level": lvl, "rows": len(v["rows"]), "need": need, "source_ok": src_ok, "missing": v["missing_rooms"]})
-        if not src_ok or not 1 <= need <= 2:
+        if not src_ok or not 1 <= need <= 3:  # BC1c: AI-only rows — boards 3 rooms short count too (⅓ each)
             continue
         for room in v["missing_rooms"]:
             if room not in ROOM_CLASS:
                 continue
             t = T[(lvl, room, pf, mf)]
-            t["score"] += 1 if need == 1 else 0.5
+            t["score"] += round(1 / need, 2)
             t["need1" if need == 1 else "need2"] += 1
             t["boards"].append(v["source_code"])
             t["styles"].update(v["styles"])

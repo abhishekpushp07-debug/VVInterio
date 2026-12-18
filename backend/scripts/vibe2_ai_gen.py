@@ -18,32 +18,40 @@ from PIL import Image  # noqa: E402
 
 import pictures_quality as Q  # noqa: E402
 import vibe2_ai as A  # noqa: E402
+import vibe3_ai  # noqa: E402
+
+if len(sys.argv) > 4 and sys.argv[4] == "vibe3":  # BC1c (REQ-1546): `batch N NAME vibe3` spends on the vibe3 switch/ledger/cap
+    A = vibe3_ai
 from core import db, now_iso  # noqa: E402
 from media import make_asset  # noqa: E402
 
 OUT = "/app/memory/product/vibe2"
 LEVEL = {"royal": "luxurious, high-end finish", "modern": "modern, crisp contemporary finish", "minimal": "minimal, calm and uncluttered finish"}
 SCENE = {
-    "Kids room": ("kids", "a child's bedroom (age 6 to 10) in an Indian city apartment, unmistakably a child's room at a child's scale: a single bed (or a bunk bed) "
-                          "with playful but refined bedding, a child-height study desk with a small chair and a desk lamp, low open shelves with wooden toys, a toy box and "
-                          "plain-spined picture books, {kid_extra}, a soft play rug — refined, not an adult bedroom"),
+    "Kids room": ("kids", "a child's bedroom (age 6 to 10) in an Indian city apartment, unmistakably a child's room at a child's scale: a normal single bed on the floor (or a bunk bed) — never a loft bed or a bed raised over a desk — "
+                          "with playful but refined bedding, a child-height study desk with a small chair and a desk lamp, low open shelves with wooden toys, a toy box, "
+                          "wooden blocks and plain cloth toys without faces (no dolls), {kid_extra}, a soft play rug — refined, not an adult bedroom"),
     "Kitchen": ("kitchen_l", "a modular L-shaped kitchen in an Indian city apartment: counter with a built-in hob and chimney hood, a sink under a window, tall units, "
                              "a few brass and steel utensils, daylight — the kitchen only"),
     "Dining": ("dining", "the dining area of an Indian city apartment: a six-seater dining table with chairs, a pendant light above, a crockery unit, daylight"),
     "Living": ("living", "the living room of an Indian city apartment: {living_extra}, a coffee table, a TV wall unit with a blank screen, a rug, curtains, daylight"),
     "Master bedroom": ("master_bedroom", "the master bedroom of an Indian city apartment: a double bed with headboard, side tables with lamps, a wardrobe, curtains, calm"),
+    "Study": ("study", "a home study in an Indian city apartment: a desk with a task lamp and an ergonomic chair, closed storage units and a few plain boxes, curtains, daylight"),
+    "Balcony": ("balcony", "the balcony of a high-rise Indian city apartment: a railing with residential towers and the city skyline beyond, two compact chairs, a small table, potted plants"),
 }
 AVOID = ("No people, faces, hands or pets. No deities, idols, figurines, statues or sculptures of people or animals. No text, letters, numbers, posters with words, "
          "book titles, logos or brand names anywhere. No figurative art: plain abstract art or none. "
          "An upper-floor apartment in an Indian city: any window shows other residential towers, the city or tree-tops from high up, or has sheer curtains drawn — "
          "never a garden, lawn, palms, sea, beach, hills, forest, fields, low-rise houses or a street close below. Not a villa, hotel, showroom or café; no swimming pool. "
-         "No radiators, panel heaters, fireplaces or wood stoves; not European, Nordic or New York loft architecture; no product labels on bottles or appliances. "
+         "No radiators, towel heaters, panel heaters, fireplaces, chimney breasts or wood stoves. No exposed brick or stone walls, no loft, no sloped attic ceiling, no exposed beams, "
+         "no European casement or sash windows, no tiled roofs in the view; not European, Nordic or New York loft architecture. "
+         "No books with titles, magazines, cookbooks, brochures or papers; no dolls or toys with faces; no product labels or brand logos on bottles, hoods or appliances. "
          "Straight, undistorted lines. Not a render look: a real photograph.")
 
 
 LIVING_EXTRA = ["an L-shaped sofa in a muted rust fabric", "a three-seater sofa in olive green with two accent chairs", "a low deep-blue sofa facing a pair of armchairs",
                 "a cream boucle sofa with a terracotta lounge chair", "a charcoal sectional sofa in a corner layout", "a mustard sofa with a cane armchair"]
-KID_EXTRA = ["a window-seat reading nook with cushions", "a small climbing wall with wooden holds", "a loft bed with a play space under it", "a low art table with crayons in jars",
+KID_EXTRA = ["a window-seat reading nook with cushions", "a small climbing wall with wooden holds", "a bunk bed with a guard rail and a short ladder", "a low art table with crayons in jars",
              "a canopy over the bed", "a wall of cubby shelves with baskets"]
 VIEWS = ["eye-level wide view from the doorway", "corner view across the room toward the window", "symmetrical straight-on view", "view along the room with the window to one side"]
 
@@ -75,7 +83,7 @@ async def store(data, b, room, level, style, batch, text):
            "room_class": SCENE[room][0], "room_conf": 1.0, "style": style, "style_tags": [style], "level_fit": [level], "materials": (b.get("materials") or [])[:5],
            "tags": ["AI-made"], "ai_made": True, "kind": "ai", "palette": m["palette"], "focal": m["focal"], "phash": m["phash"], "size_class": Q.size_class(w, h), "angle": "wide",
            "licence": A.LICENCE, "credit": A.CREDIT, "status": "Candidate", "rank": 5, "batch_id": batch, "vibe2": "ai", "vibe2_board": b["code"], "vibe2_room": room,
-           "vibe2_prompt": text, "vibe2_cost_inr": A.per_image(), "created_at": now_iso()}
+           "vibe2_prompt": text, "vibe2_cost_inr": A.per_image(), "ai_ledger": A.KIND, "created_at": now_iso()}
     await db.pictures.insert_one(dict(doc))
     return doc
 

@@ -22,30 +22,30 @@ def per_image():
     return round(IMG_USD * USD_INR, 2)
 
 
-async def spend():
-    r = await db.ai_calls.aggregate([{"$match": {"kind": KIND}}, {"$group": {"_id": None, "inr": {"$sum": "$cost_inr"}, "n": {"$sum": 1}, "ok": {"$sum": {"$cond": ["$ok", 1, 0]}}}}]).to_list(1)
+async def spend(kind=KIND, cap=CAP_INR):
+    r = await db.ai_calls.aggregate([{"$match": {"kind": kind}}, {"$group": {"_id": None, "inr": {"$sum": "$cost_inr"}, "n": {"$sum": 1}, "ok": {"$sum": {"$cond": ["$ok", 1, 0]}}}}]).to_list(1)
     r = r[0] if r else {"inr": 0.0, "n": 0, "ok": 0}
-    return {"spent_inr": round(r["inr"], 2), "cap_inr": CAP_INR, "calls": r["n"], "images": r["ok"], "per_image_inr": per_image()}
+    return {"spent_inr": round(r["inr"], 2), "cap_inr": cap, "calls": r["n"], "images": r["ok"], "per_image_inr": per_image()}
 
 
-async def switch(on):
-    await db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {SWITCH: bool(on), "id": "owner", "updated_by": "VIBE2 batch", "updated_at": now_iso()}}, upsert=True)
+async def switch(on, name=SWITCH):
+    await db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {name: bool(on), "id": "owner", "updated_by": f"{name.upper()} batch", "updated_at": now_iso()}}, upsert=True)
 
 
-async def guard():
+async def guard(kind=KIND, name=SWITCH, cap=CAP_INR):
     if "pytest" in sys.modules or os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("VV_TESTS"):
-        raise AppError(423, "VIBE2: AI images are never made under tests — no call made")
-    await paid_ai.require(SWITCH)
-    s = (await spend())["spent_inr"]
-    if s + per_image() > CAP_INR:
-        await switch(False)
-        raise AppError(402, f"Budget reached: ₹{s:.0f} spent, the next image would pass the ₹{CAP_INR:.0f} VIBE2 cap — no call made, vibe2 switched OFF")
+        raise AppError(423, f"{name.upper()}: AI images are never made under tests — no call made")
+    await paid_ai.require(name)
+    s = (await spend(kind, cap))["spent_inr"]
+    if s + per_image() > cap:
+        await switch(False, name)
+        raise AppError(402, f"Budget reached: ₹{s:.0f} spent, the next image would pass the ₹{cap:.0f} {name.upper()} cap — no call made, {name} switched OFF")
 
 
-async def gen(prompt, tag):
+async def gen(prompt, tag, kind=KIND, name=SWITCH, cap=CAP_INR):
     """One image (bytes). A failed call is logged at the same ₹ estimate (the provider may still bill it)."""
     from emergentintegrations.llm.chat import LlmChat, UserMessage
-    await guard()
+    await guard(kind, name, cap)
     t, inr = time.time(), per_image()
     try:
         chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=uuid.uuid4().hex,
@@ -53,8 +53,8 @@ async def gen(prompt, tag):
         _, imgs = await chat.send_message_multimodal_response(UserMessage(text=prompt))
         if not imgs:
             raise RuntimeError("no image returned")
-        await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": KIND, "model": MODEL, "ok": True, "cost_inr": inr, "ms": int(1000 * (time.time() - t)), "detail": tag[:300], "at": now_iso()})
+        await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": kind, "model": MODEL, "ok": True, "cost_inr": inr, "ms": int(1000 * (time.time() - t)), "detail": tag[:300], "at": now_iso()})
         return base64.b64decode(imgs[0]["data"])
     except Exception as e:
-        await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": KIND, "model": MODEL, "ok": False, "cost_inr": inr, "ms": int(1000 * (time.time() - t)), "detail": f"{tag}: {e}"[:300], "at": now_iso()})
+        await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": kind, "model": MODEL, "ok": False, "cost_inr": inr, "ms": int(1000 * (time.time() - t)), "detail": f"{tag}: {e}"[:300], "at": now_iso()})
         raise

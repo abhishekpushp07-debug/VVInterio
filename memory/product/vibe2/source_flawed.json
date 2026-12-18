@@ -1,0 +1,111 @@
+{
+ "for": "BC2 room-board work (room boards not edited here)",
+ "at": "2026-12-18T09:41:27.811148+00:00",
+ "boards": 12,
+ "pictures": [
+  {
+   "board": "VB-MB-003",
+   "source_code": "MB-003",
+   "room": "Dining",
+   "picture_id": "740510bdc57f",
+   "reason": "source picture flawed",
+   "flaw": "background window shows a sloped grey roof of a low-rise house (Nordic house view)"
+  },
+  {
+   "board": "VB-MB-008",
+   "source_code": "MB-008",
+   "room": "Bath",
+   "picture_id": "4d1a72c08d74",
+   "reason": "source picture flawed",
+   "flaw": "Nordic house bathroom: sloped/angled ceiling, small frosted ground-level window, Scandinavian villa tiling - not an Indian apartment bath"
+  },
+  {
+   "board": "VB-MB-038",
+   "source_code": "MB-038",
+   "room": "Bath",
+   "picture_id": "b0e92b70c55f",
+   "reason": "source picture flawed",
+   "flaw": "black ladder towel heater reflected in mirror"
+  },
+  {
+   "board": "VB-MB-043",
+   "source_code": "MB-043",
+   "room": "Kitchen",
+   "picture_id": "ca816e42b47a",
+   "reason": "source picture flawed",
+   "flaw": "single-house villa kitchen with stone wall; window view of oak trees / garden landscape"
+  },
+  {
+   "board": "VB-MB-043",
+   "source_code": "MB-043",
+   "room": "Kitchen",
+   "picture_id": "31ec2b3c5572",
+   "reason": "source picture flawed",
+   "flaw": "brand logo text on chimney hood and microwave"
+  },
+  {
+   "board": "VB-MB-044",
+   "source_code": "MB-044",
+   "room": "Kids room",
+   "picture_id": "56cdc0e321be",
+   "reason": "source picture flawed",
+   "flaw": "rag doll (human figure toy) on shelf"
+  },
+  {
+   "board": "VB-MB-065",
+   "source_code": "MB-065",
+   "room": "Bath",
+   "picture_id": "8d9eb02e1594",
+   "reason": "source picture flawed",
+   "flaw": "American single-family-house master bath (double panel doors, side windows with trees/garden)"
+  },
+  {
+   "board": "VB-MB-066",
+   "source_code": "MB-066",
+   "room": "Balcony",
+   "picture_id": "63df3b6c99af",
+   "reason": "source picture flawed",
+   "flaw": "view dominated by open green lawn/field below skyline"
+  },
+  {
+   "board": "VB-MB-101",
+   "source_code": "MB-101",
+   "room": "Kitchen",
+   "picture_id": "94105ca2c8cc",
+   "reason": "source picture flawed",
+   "flaw": "open printed cookbook/brochure on counter"
+  },
+  {
+   "board": "VB-MB-191",
+   "source_code": "MB-191",
+   "room": "Dining",
+   "picture_id": "b0811af58f6e",
+   "reason": "source picture flawed",
+   "flaw": "white column radiator behind dining chairs"
+  },
+  {
+   "board": "VB-MB-197",
+   "source_code": "MB-197",
+   "room": "Balcony",
+   "picture_id": "63df3b6c99af",
+   "reason": "source picture flawed",
+   "flaw": "view dominated by open green lawn/field below skyline"
+  },
+  {
+   "board": "VB-MB-303",
+   "source_code": "MB-303",
+   "room": "Master bedroom",
+   "picture_id": "74a00e853779",
+   "reason": "source picture flawed",
+   "flaw": "open magazine/brochure with printed pages lying on bed"
+  },
+  {
+   "board": "VB-MB-366",
+   "source_code": "MB-366",
+   "room": "Kitchen",
+   "picture_id": "94105ca2c8cc",
+   "reason": "source picture flawed",
+   "flaw": "open printed cookbook/brochure on counter"
+  }
+ ]
+}

@@ -47,7 +47,7 @@ def is_ai(p):
 def caps(p):
     return AI_CAP, AI_LEAD_CAP  # V2.8c (root): every picture, free or AI, on ≤ 6 approved vibe boards and leading a row on ≤ 3
 MIN_ROOMS = 4
-DROPS, WV_OK = set(), set()  # BC1: (vibe id, room) rows not to fill again; pictures approved in eye review
+DROPS, WV_OK, SRC_FLAWED = set(), set(), set()  # BC1: (vibe id, room) rows not to fill again; pictures approved in eye review; BC1c: boards whose source-row picture failed
 
 
 def db():
@@ -220,12 +220,15 @@ def room_board_pics(d):
             for x in b.get("mb23_credits") or [] if x.get("picture_id")}
 
 
-def note_row_reject(d, pid, now):
+def note_row_reject(d, pid, now, reason=None):
     """BC1 rule: count a rejection against every waiting/approved board row that held this picture in a pulled-in slot;
     the 2nd one on the same board+room stops further pulls there (non-source row dropped, source row keeps its own first picture)."""
-    for vb in d.vibe_boards.find({"status": {"$in": ["composed", "approved"]}, "rows.pictures.picture_id": pid}, {"_id": 0, "id": 1, "rows": 1}):
+    for vb in d.vibe_boards.find({"status": {"$in": ["composed", "approved"]}, "rows.pictures.picture_id": pid}, {"_id": 0, "id": 1, "rows": 1, "source_code": 1}):
+        own = {x.get("picture_id") for x in (d.boards.find_one({"code": vb.get("source_code")}, {"_id": 0, "mb23_credits": 1}) or {}).get("mb23_credits") or []}
         for r in vb["rows"]:
             ids = [x["picture_id"] for x in r["pictures"]]
+            if pid in ids and r.get("source") and pid in own:  # BC1c (REQ-1545): the room board's own source picture is flawed → Needs more rooms
+                d.vibe_source_flawed.update_one({"vibe_id": vb["id"], "picture_id": pid}, {"$set": {"room": r["room"], "reason": reason, "at": now}}, upsert=True)
             if pid in ids and (not r.get("source") or ids.index(pid) > 0):
                 c = d.vibe_row_rejects.find_one_and_update({"vibe_id": vb["id"], "room": r["room"]}, {"$addToSet": {"pictures": pid}, "$set": {"at": now}},
                                                           upsert=True, return_document=True)
@@ -235,8 +238,8 @@ def note_row_reject(d, pid, now):
 
 
 def row_pic_ok(p, rb):
-    """V2.9: non-source rows take only vibe2/MBR AI photos or pictures already on an approved room board — never other harvested free pictures."""
-    return is_ai(p) or p["id"] in rb
+    """REQ-1545 (BC1c): non-source rows take only AI photos that passed review (vibe2/vibe3/MBR) — free pictures only in the board's own source row."""
+    return is_ai(p) and p.get("status") == "Approved"
 
 
 def frozen_approved(d, blocked=frozenset()):
@@ -247,7 +250,10 @@ def frozen_approved(d, blocked=frozenset()):
     vbs = list(d.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}).sort("id", 1))
     P = {p["id"]: p for p in d.pictures.find({"id": {"$in": list({p["picture_id"] for vb in vbs for r in vb["rows"] for p in r["pictures"]})}}, FIELDS)}
     rb = room_board_pics(d)
+    flawed = {x["vibe_id"] for x in d.vibe_source_flawed.find({}, {"_id": 0, "vibe_id": 1})}
     for vb in vbs:
+        if vb["id"] in flawed:
+            continue
         pics = [(p["picture_id"], i == 0) for r in vb["rows"] for i, p in enumerate(r["pictures"])]
         if any(not r.get("source") and not row_pic_ok(P.get(p["picture_id"]) or {"id": p["picture_id"]}, rb) for r in vb["rows"] for p in r["pictures"]):  # V2.9
             continue
@@ -274,7 +280,8 @@ def compose_all(d=None, codes=None, blocked=frozenset(), frozen=None):
         by_room.setdefault(p.get("room_class"), []).append(p)
     uses, out = (Counter(), Counter()), []
     rb = room_board_pics(d)
-    global DROPS, WV_OK
+    global DROPS, WV_OK, SRC_FLAWED
+    SRC_FLAWED = {x["vibe_id"] for x in d.vibe_source_flawed.find({}, {"_id": 0, "vibe_id": 1})}
     DROPS = {(x["vibe_id"], x["room"]) for x in d.vibe_row_drops.find({}, {"_id": 0, "vibe_id": 1, "room": 1})}
     WV_OK = {x["picture_id"] for x in d.vibe_picture_reviews.find({"decision": "approved"}, {"_id": 0, "picture_id": 1})}
     for vb in (frozen or {}).values():  # frozen boards keep their pictures and count first toward the usage caps; they are not recomposed or returned
@@ -314,7 +321,7 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset(), rb=Non
         return p["id"] not in used and (vid, p["id"]) not in blocked and ("*", p["id"]) not in blocked and all(ham(p.get("phash"), h) > NEAR for h in hashes if h) \
             and apartment_ok(p) and not any(same_shoot(p, q) for q in taken)
 
-    src = sorted([p for p in own if p["id"] in ok_pics and p.get("room_class") in room_set(src_room)], key=lambda p: pal_dist(palette, p.get("palette")))
+    src = [] if vid in SRC_FLAWED else sorted([p for p in own if p["id"] in ok_pics and p.get("room_class") in room_set(src_room)], key=lambda p: pal_dist(palette, p.get("palette")))
     src_pick = []
     for p in src:
         if len(src_pick) < (1 if (vid, src_room) in DROPS else 2) and fresh(p) and uses[0][p["id"]] < caps(p)[0] and (src_pick or uses[1][p["id"]] < caps(p)[1]):  # V2.8c cap covers source rows too
@@ -348,6 +355,8 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset(), rb=Non
             uses[1][p["picture_id"]] += i == 0
     gates = gates_of(rows)
     status = "composed" if len(rows) >= MIN_ROOMS and src_pick and all(gates.values()) else "needs_more_rooms"
+    if vid in SRC_FLAWED:  # BC1c (REQ-1545): its own source picture failed review — no source row, listed in vibe2/source_flawed.json
+        why[src_room] = "source picture flawed"
     if not src_pick and src_room not in missing:
         missing.insert(0, src_room)
     return {"id": f"VB-{b['code']}", "source_code": b["code"], "render_id": poster.get("id"), "title": b.get("name") or poster.get("title"), "subtitle": b.get("subtitle"),

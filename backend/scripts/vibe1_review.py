@@ -85,7 +85,7 @@ def decide(rnd, rejects):
                                                                                       "room": m["room"], "round": rnd, "by": "builder eye review (full tile size)", "at": now()}}, upsert=True)
         if why:
             D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": m["picture_id"]}, {"$set": {"reason": why, "round": rnd, "at": now()}}, upsert=True)
-            V.note_row_reject(D, m["picture_id"], now())  # BC1 two-strikes rule
+            V.note_row_reject(D, m["picture_id"], now(), why)  # BC1 two-strikes rule; BC1c source-flawed record
     D.vibe_rounds.update_one({"round": rnd}, {"$set": {"decided": True, "rejected": len(rejects), "decided_at": now()}})
     print(json.dumps({"round": rnd, "approved": len(r["pictures"]) - len(rejects), "rejected": len(rejects)}))
 

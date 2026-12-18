@@ -177,7 +177,7 @@ def reject(why):
         D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected", "reason": reason, "round": "spot",
                                                                           "by": "builder poster spot check (full resolution)", "at": now()}}, upsert=True)
         D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": pid}, {"$set": {"reason": reason, "round": "spot", "at": now()}}, upsert=True)
-        V.note_row_reject(D, pid, now())  # BC1 two-strikes rule
+        V.note_row_reject(D, pid, now(), reason)  # BC1 two-strikes rule; BC1c source-flawed record
     print({"rejected": len(why)})
 
 

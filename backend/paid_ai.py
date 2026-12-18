@@ -13,7 +13,8 @@ FEATURES = {"growth": "Growth concepts (AI specs, vision checks, images)", "pric
             "eng0_proof": "ENG0 proof — fit & render engine sample (capped ₹1,500)", "mbr3": "MBR3 — AI-made photos for held mood boards (capped ₹1,500)",
             "mbr4": "MBR4 — AI-made photos for the remaining held boards (shares MBR3's ₹1,500 cap)",
             "mbr5": "MBR5 — AI-made photos for the 29 held Master bedroom / Living / Dining / Kitchen boards (shared ₹2,100 cap)",
-            "vibe2": "VIBE2 — AI-made photos for the Home vibe gap (own ₹1,500 cap; turns itself off after each batch)"}
+            "vibe2": "VIBE2 — AI-made photos for the Home vibe gap (own ₹1,500 cap; turns itself off after each batch)",
+            "vibe3": "VIBE3 — AI-made photos for Home vibe rows, AI-only rule (own ₹1,500 cap; turns itself off after each batch)"}
 DEFAULT_ON = {"price_narrative"}  # user-triggered Selection-flow feature: on unless the Owner turns it off
 
 

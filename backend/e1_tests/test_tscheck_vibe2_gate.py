@@ -48,7 +48,7 @@ def test_pack_exports_only_checked(owner, board):
     assert VID in {b["id"] for b in owner.get("/vibe/pack").json()["boards"]}
 
 
-def test_v29_non_source_rows_only_ai_or_room_board_pictures():
+def test_req1545_non_source_rows_only_reviewed_ai_pictures():  # BC1c supersedes V2.9 room-board allowance
     import vibe1_compose as V
     rb = V.room_board_pics(DB)
     for vb in DB.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}):
@@ -56,5 +56,5 @@ def test_v29_non_source_rows_only_ai_or_room_board_pictures():
             if r.get("source"):
                 continue
             for p in r["pictures"]:
-                q = DB.pictures.find_one({"id": p["picture_id"]}, {"_id": 0, "id": 1, "kind": 1, "ai_made": 1})
+                q = DB.pictures.find_one({"id": p["picture_id"]}, {"_id": 0, "id": 1, "kind": 1, "ai_made": 1, "status": 1})
                 assert V.row_pic_ok(q, rb), (vb["id"], p["picture_id"])
