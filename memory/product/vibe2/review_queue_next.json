@@ -1,6 +1,6 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T09:58:24.694683+00:00",
+ "at": "2026-12-18T10:06:30.297380+00:00",
  "boards": [
   {
    "board": "VB-MB-012",
@@ -19,6 +19,12 @@
    "level": "Minimal",
    "title": "Neutral Minimalism",
    "render_id": "2b2de837-8c36-5960-8f21-6aa3d3523a3e"
+  },
+  {
+   "board": "VB-MB-047",
+   "level": "Minimal",
+   "title": "Warm Neutral",
+   "render_id": "9c04f3fb-b193-5b39-87b0-824a13d1c733"
   },
   {
    "board": "VB-MB-054",
@@ -55,6 +61,12 @@
    "level": "Modern",
    "title": "Industrial",
    "render_id": "3837302c-86aa-5e09-933e-9619b7301278"
+  },
+  {
+   "board": "VB-MB-074",
+   "level": "Modern",
+   "title": "Industrial",
+   "render_id": "b0107c4b-0325-5c2a-a4b2-28cbe1a3423c"
   },
   {
    "board": "VB-MB-077",
@@ -165,10 +177,28 @@
    "render_id": "dd502bb8-2d62-5bc1-8437-8b6b2f663caa"
   },
   {
+   "board": "VB-MB-205",
+   "level": "Modern",
+   "title": "Cinnamon Oak",
+   "render_id": "9abe2d34-48cb-589f-9fb5-d70e6af92855"
+  },
+  {
    "board": "VB-MB-265",
    "level": "Minimal",
    "title": "Konkan Monsoon",
    "render_id": "2e40db47-cefc-57ff-b6f4-8eebe94ab3a1"
+  },
+  {
+   "board": "VB-MB-266",
+   "level": "Minimal",
+   "title": "Konkan Monsoon",
+   "render_id": "14c3fe08-ef2b-5f9d-b190-9618d21209c0"
+  },
+  {
+   "board": "VB-MB-267",
+   "level": "Minimal",
+   "title": "Konkan Monsoon",
+   "render_id": "e670de64-b1c1-51b6-8613-d5b694ecf973"
   },
   {
    "board": "VB-MB-304",
@@ -189,6 +219,12 @@
    "render_id": "2ce796b1-b751-5bde-80f4-43ce492deadb"
   },
   {
+   "board": "VB-MB-362",
+   "level": "Modern",
+   "title": "Sage & Stone",
+   "render_id": "e01da90e-5bfe-5fd4-8bd0-239f7a19a1e5"
+  },
+  {
    "board": "VB-MB-363",
    "level": "Luxe",
    "title": "Luxury New Deco",
@@ -205,6 +241,12 @@
    "level": "Luxe",
    "title": "Luxury New Deco",
    "render_id": "bbeaab1a-b598-5a3f-a4b2-a6354c9e39db"
+  },
+  {
+   "board": "VB-MB-369",
+   "level": "Modern",
+   "title": "Industrial",
+   "render_id": "c3971c45-7171-512c-a6a9-0f0b68f12960"
   },
   {
    "board": "VB-MB-374",
@@ -229,6 +271,12 @@
    "level": "Modern",
    "title": "Warm Walnut Modern",
    "render_id": "a6f1d7de-7bb3-5e54-b22e-0630b10f4642"
+  },
+  {
+   "board": "VB-MB-411",
+   "level": "Modern",
+   "title": "Warm Walnut Modern",
+   "render_id": "e9a1092d-cfae-59d0-905c-19a6615bbbee"
   },
   {
    "board": "VB-MB-514",

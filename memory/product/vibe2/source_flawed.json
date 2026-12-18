@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T09:58:24.694683+00:00",
- "boards": 23,
+ "at": "2026-12-18T10:06:30.297380+00:00",
+ "boards": 34,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -116,6 +116,14 @@
    "flaw": "mountain/forest view, Nordic house, photo of a person reading a newspaper"
   },
   {
+   "board": "VB-MB-171",
+   "source_code": "MB-171",
+   "room": "Bath",
+   "picture_id": "b48d6376106f",
+   "reason": "source picture flawed",
+   "flaw": "European bath (Euro door handle, blinds), no Indian truth"
+  },
+  {
    "board": "VB-MB-176",
    "source_code": "MB-176",
    "room": "Study",
@@ -132,6 +140,14 @@
    "flaw": "figurative line-art body print"
   },
   {
+   "board": "VB-MB-179",
+   "source_code": "MB-179",
+   "room": "Balcony",
+   "picture_id": "f04d07b75788",
+   "reason": "source picture flawed",
+   "flaw": "ground-floor garden lawn, stone wall, books"
+  },
+  {
    "board": "VB-MB-191",
    "source_code": "MB-191",
    "room": "Dining",
@@ -146,6 +162,14 @@
    "picture_id": "63df3b6c99af",
    "reason": "source picture flawed",
    "flaw": "view dominated by open green lawn/field below skyline"
+  },
+  {
+   "board": "VB-MB-198",
+   "source_code": "MB-198",
+   "room": "Living",
+   "picture_id": "bd2604cc1b99",
+   "reason": "source picture flawed",
+   "flaw": "Western cottage living, pet cat, shelves of titled books"
   },
   {
    "board": "VB-MB-199",
@@ -172,6 +196,54 @@
    "flaw": "readable book title on side table, CGI bedroom with no window truth"
   },
   {
+   "board": "VB-MB-221",
+   "source_code": "MB-221",
+   "room": "Study",
+   "picture_id": "27b8a9053fe6",
+   "reason": "source picture flawed",
+   "flaw": "low floor: low-rise neighbour at eye level; shelves of titled books"
+  },
+  {
+   "board": "VB-MB-223",
+   "source_code": "MB-223",
+   "room": "Bath",
+   "picture_id": "01cbe6ac3a8e",
+   "reason": "source picture flawed",
+   "flaw": "hotel bathroom, no apartment truth"
+  },
+  {
+   "board": "VB-MB-224",
+   "source_code": "MB-224",
+   "room": "Balcony",
+   "picture_id": "82cdc69b6d42",
+   "reason": "source picture flawed",
+   "flaw": "low-rise houses, palms and tiled roof in view"
+  },
+  {
+   "board": "VB-MB-225",
+   "source_code": "MB-225",
+   "room": "Living",
+   "picture_id": "812cc6f85d78",
+   "reason": "source picture flawed",
+   "flaw": "exposed-brick loft + cushion with dog and titled books"
+  },
+  {
+   "board": "VB-MB-232",
+   "source_code": "MB-232",
+   "room": "Living",
+   "picture_id": "16a50d027ef6",
+   "reason": "source picture flawed",
+   "flaw": "hotel suite (desk phone, minibar)"
+  },
+  {
+   "board": "VB-MB-272",
+   "source_code": "MB-272",
+   "room": "Balcony",
+   "picture_id": "f04d07b75788",
+   "reason": "source picture flawed",
+   "flaw": "ground-floor garden lawn, stone wall, books"
+  },
+  {
    "board": "VB-MB-303",
    "source_code": "MB-303",
    "room": "Master bedroom",
@@ -188,12 +260,28 @@
    "flaw": "sea/fjord + hills view, flagpole, low-rise house"
   },
   {
+   "board": "VB-MB-325",
+   "source_code": "MB-325",
+   "room": "Balcony",
+   "picture_id": "068e1a38600d",
+   "reason": "source picture flawed",
+   "flaw": "view dominated by open green field below the skyline"
+  },
+  {
    "board": "VB-MB-366",
    "source_code": "MB-366",
    "room": "Kitchen",
    "picture_id": "94105ca2c8cc",
    "reason": "source picture flawed",
    "flaw": "open printed cookbook/brochure on counter"
+  },
+  {
+   "board": "VB-MB-515",
+   "source_code": "MB-515",
+   "room": "Bath",
+   "picture_id": "fb8f196683eb",
+   "reason": "source picture flawed",
+   "flaw": "CGI white-void bath; towel radiator reflected in mirror"
   }
  ]
 }
