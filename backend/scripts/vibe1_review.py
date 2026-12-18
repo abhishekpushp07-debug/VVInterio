@@ -1,4 +1,4 @@
-"""VB2 review by eye, resumable. Pictures are reviewed once each at the exact size they appear on a vibe board (692×461 tiles, 4 per sheet, no downscale);
+"""VB2 review by eye, resumable. Pictures are reviewed once each at the largest size and framing they get on a waiting poster (full-width 1304 px rows one per sheet, 2-up 692×461 tiles 4 per sheet; no downscale);
 a round is 60 pictures, picked to complete the most boards first. Rejects carry a reason and are never picked again anywhere.
   python scripts/vibe1_review.py next            → builds round sheets in /tmp/vb2/ + manifest
   python scripts/vibe1_review.py decide R '{"3": "people", ...}'   → records the round (every unlisted picture approved)
@@ -40,7 +40,7 @@ def fetch(aid):
 
 def next_round(n=60):
     done = reviewed()
-    boards = list(D.vibe_boards.find({"status": "composed"}, {"_id": 0, "id": 1, "rows": 1}))
+    boards = list(D.vibe_boards.find({"status": "composed"}, {"_id": 0}))
     need = {b["id"]: {p["picture_id"] for r in b["rows"] for p in r["pictures"]} - set(done) for b in boards}
     info = {p["picture_id"]: (p, r["room"], b["id"]) for b in boards for r in b["rows"] for p in r["pictures"]}
     pick = []
@@ -50,19 +50,31 @@ def next_round(n=60):
                 pick.append(pid)
     rnd = D.vibe_rounds.count_documents({}) + 1
     os.makedirs(TMP, exist_ok=True)
-    man = []
-    for s in range(0, len(pick), 4):
-        sheet = Image.new("RGB", (2 * TW + 20, 2 * (TH + STRIP)), (245, 240, 232))
+    man, boxes = [], {}
+    for b in boards:  # the largest box each picture gets on any waiting poster, so the review sees it at its poster size and framing
+        _, ops, _, _ = R.plan(b, ImageDraw.Draw(Image.new("RGB", (10, 10))))
+        for op in ops:
+            if op[0] == "pic" and op[2]["picture_id"] in pick and op[1][2] * op[1][3] > boxes.get(op[2]["picture_id"], (0, 0))[0] * boxes.get(op[2]["picture_id"], (0, 0))[1]:
+                boxes[op[2]["picture_id"]] = (op[1][2], op[1][3])
+    wide = [pid for pid in pick if boxes.get(pid, (TW, TH))[0] > TW]
+    small = [pid for pid in pick if pid not in wide]
+    sheets = [[pid] for pid in wide] + [small[k:k + 4] for k in range(0, len(small), 4)]
+    i = 0
+    for sn, group in enumerate(sheets):
+        bw, bh = (boxes[group[0]] if len(group) == 1 and group[0] in wide else (TW, TH))
+        cols = 1 if bw > TW else 2
+        sheet = Image.new("RGB", (cols * bw + (cols - 1) * 20, ((len(group) + cols - 1) // cols) * (bh + STRIP)), (245, 240, 232))
         d = ImageDraw.Draw(sheet)
-        for k, pid in enumerate(pick[s:s + 4]):
+        for k, pid in enumerate(group):
             p, room, bid = info[pid]
-            x, y = (k % 2) * (TW + 20), (k // 2) * (TH + STRIP)
-            d.text((x + 4, y + 6), f"#{s + k}  {room}  ·  {pid}  ·  {bid}", font=R.font(R.SANSB, 18), fill=(31, 26, 20))
-            sheet.paste(R.crop(fetch(p["asset_id"]), TW, TH, p.get("focal")), (x, y + STRIP))
-            man.append({"i": s + k, "picture_id": pid, "room": room, "board": bid})
-        sheet.save(f"{TMP}/r{rnd}_s{s // 4:02d}.jpg", quality=88)
+            x, y = (k % cols) * (bw + 20), (k // cols) * (bh + STRIP)
+            d.text((x + 4, y + 6), f"#{i}  {room}  ·  {pid}  ·  {bid}", font=R.font(R.SANSB, 18), fill=(31, 26, 20))
+            sheet.paste(R.crop(fetch(p["asset_id"]), bw, bh, p.get("focal")), (x, y + STRIP))
+            man.append({"i": i, "picture_id": pid, "room": room, "board": bid})
+            i += 1
+        sheet.save(f"{TMP}/r{rnd}_s{sn:02d}.jpg", quality=88)
     D.vibe_rounds.insert_one({"round": rnd, "pictures": man, "at": now(), "decided": False})
-    print(json.dumps({"round": rnd, "pictures": len(man), "sheets": (len(man) + 3) // 4}))
+    print(json.dumps({"round": rnd, "pictures": len(man), "sheets": len(sheets)}))
 
 
 def decide(rnd, rejects):

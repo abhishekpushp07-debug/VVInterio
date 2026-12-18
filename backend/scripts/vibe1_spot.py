@@ -1,7 +1,8 @@
 """VB2 poster spot check at full resolution (1400 px wide posters, never scaled down).
   python scripts/vibe1_spot.py auto              → measured checks on every approved poster (render, gates, room tags, credits, near-duplicates, balcony rows)
-  python scripts/vibe1_spot.py heads ID ...      → title bands of 3 posters per sheet (/tmp/vb2spot/heads_*.jpg)
-  python scripts/vibe1_spot.py feet ID ...       → credit footers of 4 posters per sheet
+  python scripts/vibe1_spot.py heads ID ...      → title bands stacked to 1100 px per sheet (/tmp/vb2spot/heads_*.jpg)
+  python scripts/vibe1_spot.py feet ID ...       → credit footers stacked to 1100 px per sheet
+  python scripts/vibe1_spot.py singles [ID ...]  → every distinct full-width single-picture row (16:9) cut from the posters
   python scripts/vibe1_spot.py pages ID          → the whole poster in 1400×800 full-width crops
   python scripts/vibe1_spot.py reject '{"pid": "reason"}'  → spot-check reject (never picked again anywhere); then vibe1_review.py settle
   python scripts/vibe1_spot.py rows ROOM         → every approved poster's ROOM row at poster size (e.g. Balcony)"""
@@ -79,14 +80,42 @@ def stack(parts, name):
     s.save(f"{TMP}/{name}.jpg", quality=88)
 
 
-def bands(ids, top, per, name):
-    for k in range(0, len(ids), per):
-        parts = []
-        for i in ids[k:k + per]:
-            im = poster(D.vibe_boards.find_one({"id": i}))
-            parts.append(im.crop((0, 0, im.width, 330)) if top else im.crop((0, im.height - 250, im.width, im.height)))
-        stack(parts, f"{name}_{k // per:02d}")
+def marks(vb):
+    """(end of the title block, start of the credits rule) measured from the renderer's own layout."""
+    _, ops, _, _ = R.plan(vb, R.ImageDraw.Draw(Image.new("RGB", (10, 10))))
+    labels = [r["room"].upper() for r in vb["rows"]]
+    first = next(op[1][1] for op in ops if op[0] == "text" and op[2] in labels)
+    rule = [op[1][1] for op in ops if op[0] == "line" and op[1][1] == op[1][3]][-1]
+    return first - 8, rule - 12
+
+
+def bands(ids, top, limit, name):
+    parts, k = [], 0
+    for i in ids:
+        vb = D.vibe_boards.find_one({"id": i})
+        im, (t, c) = poster(vb), marks(vb)
+        part = im.crop((0, 0, im.width, t)) if top else im.crop((0, c, im.width, im.height))
+        if parts and sum(p.height + 12 for p in parts) + part.height > limit:
+            stack(parts, f"{name}_{k:02d}")
+            parts, k = [], k + 1
+        parts.append(part)
+    stack(parts, f"{name}_{k:02d}")
     print(sorted(f for f in os.listdir(TMP) if f.startswith(name)))
+
+
+def singles(ids):
+    """Each distinct full-width single-picture row (16:9, a framing the 3:2 review tiles never showed), cut from the poster itself."""
+    seen = {}
+    for i in ids:
+        vb = D.vibe_boards.find_one({"id": i})
+        _, ops, _, _ = R.plan(vb, R.ImageDraw.Draw(Image.new("RGB", (10, 10))))
+        im = poster(vb)
+        for op in ops:
+            if op[0] == "pic" and op[1][3] < op[1][2] * 0.6 and op[2]["picture_id"] not in seen:
+                x, y, w, h = op[1]
+                seen[op[2]["picture_id"]] = i
+                im.crop((0, y - 44, im.width, y + h + 4)).save(f"{TMP}/one_{len(seen):02d}_{i}_{op[2]['picture_id']}.jpg", quality=90)
+    print(len(seen))
 
 
 def pages(i):
@@ -129,7 +158,9 @@ if __name__ == "__main__":
     elif c == "auto":
         auto()
     elif c in ("heads", "feet"):
-        bands(sys.argv[2:] or sample(), c == "heads", 3 if c == "heads" else 4, c)
+        bands(sys.argv[2:] or sample(), c == "heads", 1100, c)
+    elif c == "singles":
+        singles(sys.argv[2:] or sample())
     elif c == "pages":
         pages(sys.argv[2])
     elif c == "rows":
