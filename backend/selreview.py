@@ -229,7 +229,7 @@ async def review(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
     c = await context(fid, unit_id)
     sel = c["sel"]
     if not sel.get("chosen"):
-        return {"chosen": None, "message": "Choose an InDesign style first", "version": sel["version"]}
+        return {"chosen": None, "message": "Choose an InDesign style first", "version": sel["version"], **(await loved_and_hearts(sel))}  # INSP2 REQ-1410: hearts show before a design is chosen
     s = await snapshot(c, user)
     vers = [{k: x[k] for k in ("v", "ref", "at", "by", "pdf_hash")} | {"ist": ist(x["at"]), "template_version": x.get("template_version", "v1")} for x in sel["versions"]]
     return {**s, "version": sel["version"], "unit_id": c["u"]["id"], "versions": vers, "status": c["f"].get("status"), "next_step": NEXT if vers else None}

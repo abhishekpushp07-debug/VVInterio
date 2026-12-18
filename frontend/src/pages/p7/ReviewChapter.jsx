@@ -48,7 +48,7 @@ export default function ReviewChapter({ fid, unitId, showPrices, isOwner }) {
   const pending = useRef(null);
   useEffect(() => { if (d && rem === null) { setRem(d.remarks || ""); saved.current = d.remarks || ""; } }, [d, rem]);
   if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" />;
-  if (!d.chosen && !d.style) return <div className="py-16" data-testid="review-no-style"><h2 className="font-serif text-5xl text-ink">Choose a design first</h2></div>;
+  if (!d.chosen && !d.style) return <div className="space-y-8 py-16" data-testid="review-no-style"><h2 className="font-serif text-5xl text-ink">Choose a design first</h2><LovedAndHearts d={d} /></div>;
   const lines = (rem || "").split("\n").length;
   const tooMany = lines > 7;
   const saveRem = async () => {
