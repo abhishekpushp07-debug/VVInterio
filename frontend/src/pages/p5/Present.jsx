@@ -53,7 +53,8 @@ export default function Present() {
   useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
   const focus = (fc) => { lastFocus.current = fc || {}; return api.patch(`/present/${sid}`, { focus: fc }).catch(() => {}); };
   const inspFocus = (code) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, insp_board: code || null } }).catch(() => {});  // INSP1: the TV mirrors the opened board
-  const patch = async (body) => { try { setS((await api.patch(`/present/${sid}`, body)).data); } catch (e) { toast.error(errMsg(e)); } };
+  const live = useRef(null);  // POOL1 (a): the chapter the staff just picked, before the PATCH answers
+  const patch = async (body) => { if (body.chapter) live.current = body.chapter; try { const d = (await api.patch(`/present/${sid}`, body)).data; if (!body.chapter || d.chapter === live.current) live.current = null; setS(d); } catch (e) { live.current = null; toast.error(errMsg(e)); } };
   if (!s || !f || film === undefined) return <div className="flex min-h-screen items-center justify-center"><div className="pearl h-16 w-16 animate-pulse rounded-full" /></div>;
   const flat = f.flats.find((x) => x.unit_id === s.unit_id) || f.flats[0];
   const reloadAll = () => { loadFam(f.id); api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); };
@@ -70,7 +71,7 @@ export default function Present() {
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
         <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className="min-w-0 flex-1" />
-        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { if (s.chapter !== "inspiration") { setBack(s.chapter); patch({ chapter: "inspiration" }); } }} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
+        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
