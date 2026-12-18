@@ -5,6 +5,7 @@ import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, Photo, PrimaryButton, QuietButton } from "../../components/glass";
 import { inp, run } from "./Societies";
 import { FilterTokens } from "../../components/kit";
+import { VibeBest, VibeSection, VibeViewer } from "../vibe1/HomeVibe";
 
 const DOT = { Ready: "bg-sky", Draft: "bg-blush-edge", Missing: "bg-white ring-1 ring-forest/20" };
 
@@ -30,12 +31,18 @@ export function InDesign() {
   const [areas, setAreas] = useState(["living", "master_bedroom", "kitchen", "dining", "bedroom", "puja"]);
   const load = useCallback(() => { api.get("/indesign-styles").then((r) => setSt(r.data)); api.get("/room-recipes").then((r) => setM(r.data)); }, []);
   useEffect(() => { load(); }, [load]);
+  const [best, setBest] = useState({});
+  const [vibe, setVibe] = useState(null);
+  useEffect(() => { api.get("/vibe/best-all").then((r) => setBest(r.data.best)).catch(() => {}); }, []);
   if (!st || !m) return <div className="h-96 lg-skeleton rounded-3xl" />;
   return (
     <div className="space-y-10" data-testid="indesign-page">
       <PageHead eyebrow="Masters" title="InDesign styles" testid="indesign-title"><Chip tone="ok" data-testid="recipes-ready">{m.counts.Ready}/{m.styles.length * 20} recipes ready</Chip></PageHead>
       {st.categories.map((c) => <section key={c.code} className="space-y-3" data-testid={`indesign-cat-${c.code}`}><h2 className="display text-3xl">{c.label}</h2>
-        <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-5">{c.styles.map((s) => <StyleCard key={s.id} s={s} owner={user?.role === "Owner"} onSaved={load} />)}</div></section>)}
+        <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-5">{c.styles.map((s) => <div key={s.id} className="space-y-2"><StyleCard s={s} owner={user?.role === "Owner"} onSaved={load} />
+          <VibeBest v={best[s.id]} onOpen={setVibe} testid={`vibe-best-${s.id}`} /></div>)}</div></section>)}
+      {vibe && <VibeViewer vibe={vibe} staff onClose={() => setVibe(null)} />}
+      <VibeSection staff />
       {m.distinctness.length > 0 && <div className="rounded-2xl border border-blush-edge bg-blush p-4 text-xs" data-testid="distinctness-flags"><b>Distinctness</b>{m.distinctness.map((f) => <div key={`${f.theme}-${f.area_type}-${f.item_key}`}>{f.message}</div>)}</div>}
       <section className="space-y-3"><h2 className="display text-3xl">Room recipes</h2><p className="text-sm text-ink/60">Area type × style. Blue = Ready · pink = Draft · empty = Missing. Open a cell to edit its slots. Choose the area types to show:</p>
         <FilterTokens value={areas} onChange={setAreas} suggestions={m.rows.map((r) => r.area_type)} label={(x) => m.rows.find((r) => r.area_type === x)?.name || x} testid="recipe-area-tokens" />

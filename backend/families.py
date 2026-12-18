@@ -478,6 +478,12 @@ async def tv_extra(link, s, f):
 
 async def tv_chapter(link, s, f):
     from selection import context, customise_view, indesign_view
+    vid = (s.get("focus") or {}).get("vibe")
+    if vid:  # VIBE1: the TV shows the opened Home vibe board full screen, no staff controls
+        v = await db.vibe_boards.find_one({"id": vid, "status": "approved"}, {"_id": 0, "title": 1, "render": 1})
+        if v and (v.get("render") or {}).get("asset_id"):
+            await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": [v["render"]["asset_id"]]}})
+            return {"vibe": {"title": v["title"], "asset_id": v["render"]["asset_id"]}}
     if s["chapter"] == "review" and (s.get("focus") or {}).get("book_page"):  # BOOK1: the TV mirrors the open spread
         import book1
         b = (await book1.cached(f["id"], s.get("unit_id")))[1]

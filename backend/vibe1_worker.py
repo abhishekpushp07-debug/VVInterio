@@ -54,13 +54,13 @@ def fetcher(d):
 
 def render(d, limit):
     fetch, done = fetcher(d), 0
-    for vb in d.vibe_boards.find({"status": "composed", "render": None}, {"_id": 0}).sort("id", 1).limit(limit):
+    for vb in d.vibe_boards.find({"status": {"$in": ["composed", "approved"]}, "render": None}, {"_id": 0}).sort("id", 1).limit(limit):
         jpg, gates, meta = R.render(vb, fetch)
         asset = make_asset("vibe1", f"vibe1/{vb['id']}/{vb['sig']}", jpg, "image/jpeg", {"vibe_board": vb["id"], "label": "Home vibe board"})
         d.assets.update_one({"id": asset["id"]}, {"$setOnInsert": asset}, upsert=True)
         ok = all(gates.values())
         d.vibe_boards.update_one({"id": vb["id"]}, {"$set": {"render": {"asset_id": asset["id"], "at": now(), **meta}, "gates": {**vb["gates"], **gates},
-                                                             "status": "composed" if ok else "gate_failed"}})
+                                                             "status": vb["status"] if ok else "gate_failed"}})
         done += 1
         d.vibe_jobs.update_one({"id": "render"}, {"$set": {"done_last": done, "at": now()}}, upsert=True)
     print({"rendered": done}, flush=True)

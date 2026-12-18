@@ -10,6 +10,7 @@ import { StatusPill, Toggle } from "../../components/kit";
 import { media } from "../../lib/api";
 import { ProductImg, StaleBanner, useOpenFamily, useSelection } from "./common";
 import { useAuth } from "../../lib/auth";
+import { VibeBest, VibeSection, VibeViewer } from "../vibe1/HomeVibe";
 import { PresentGallery } from "../insp1/PresentInspiration";
 import { useViewer } from "../../components/viewer/Viewer";
 import { Credit, PicImg, picSrc } from "../id1/common";
@@ -67,7 +68,7 @@ export function Cover({ cover, tvToken, className = "", view }) {
 
 const REACT = [{ v: "love", icon: Heart, label: "Love" }, { v: "maybe", icon: HelpCircle, label: "Maybe" }, { v: "no", icon: ThumbsDown, label: "No" }];
 
-const SIM_MODES = [{ value: "all", label: "Designs" }, { value: "posters", label: "Inspiration" }];
+const SIM_MODES = [{ value: "all", label: "Designs" }, { value: "posters", label: "Inspiration" }, { value: "vibe", label: "Home vibe" }];
 const ROOM_MODE = { value: "fit", label: "Room by room" };  // FM2b-R: the fitted options per room (exact fit → shared → Similar look → sketches)
 
 // SIM2: "Made for your flat" on top, then every design best-fit first; "Only what fits" hides designs that need changes
@@ -140,13 +141,13 @@ function Tour({ s, showPrices, onRoom, focusRoom }) {
       {showPrices && r.price && <div className="text-xs font-semibold text-ink/70">{fmt(r.price)} · GST extra</div>}</div></section>)}</div>;
 }
 
-function Compare({ fid, unitId, close }) {
+function Compare({ fid, unitId, close, best, onVibe }) {
   const [d, setD] = useState(null);
   useEffect(() => { api.get(`/families/${fid}/indesign/compare`, { params: { unit_id: unitId } }).then((r) => setD(r.data)); }, [fid, unitId]);
   if (!d) return <div className="h-64 lg-skeleton rounded-3xl" />;
   return <div className="space-y-3" data-testid="compare-view"><div className="flex items-center justify-between"><div className="eyebrow">Compare · room by room</div><QuietButton onClick={close} data-testid="compare-close-btn">Close compare</QuietButton></div>
     <div className="overflow-x-auto"><div className="grid min-w-[640px] gap-3" style={{ gridTemplateColumns: `140px repeat(${d.styles.length}, minmax(0,1fr))` }}>
-      <div />{d.styles.map((s) => <div key={s.style_id} className="font-serif text-xl text-ink">{s.label ? `${s.label} · ` : ""}{s.name}</div>)}
+      <div />{d.styles.map((s) => <div key={s.style_id} className="space-y-2"><div className="font-serif text-xl text-ink">{s.label ? `${s.label} · ` : ""}{s.name}</div><VibeBest v={best?.[s.style_id]} onOpen={onVibe} testid={`compare-vibe-${s.style_id}`} /></div>)}
       {d.rooms.map((name) => [<div key={name} className="self-center text-sm font-semibold text-ink">{name}</div>,
         ...d.styles.map((s) => { const r = s.rooms.find((x) => x.name === name); return <div key={s.style_id + name} className="glass overflow-hidden rounded-2xl">{r ? r.picture ? <RoomPic r={r} s={s} className="aspect-[4/3] w-full" /> : <div className="flex aspect-[4/3] w-full items-center justify-center bg-paper-2 text-xs text-ink/50" data-testid={`compare-pictures-coming-${s.style_id}-${name}`}>Pictures coming</div> : <div className="p-4 text-xs text-ink/50">—</div>}</div>; })])}
     </div></div></div>;
@@ -162,6 +163,10 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [open, setOpen] = useState(null);
   const [room, setRoom] = useState(null);
   const [cmp, setCmp] = useState(false);
+  const [vibe, setVibe] = useState(null);  // VIBE1: the opened Home vibe board (mirrored on the TV)
+  const [vibeTv, setVibeTv] = useState(null);
+  const [best, setBest] = useState({});
+  useEffect(() => { api.get("/vibe/best-all").then((r) => setBest(r.data.best)).catch(() => {}); }, []);
   const [note, setNote] = useState("");
   const [mode, setMode] = useState(null);  // SIM2 (supersedes the FIT1 3-way toggle): Designs (all, best fit first) · Inspiration (Mood posters + World of Aesthetics)
   const [onlyFits, setOnlyFits] = useState(false);
@@ -187,7 +192,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
     api.get(`/families/${fid}/inspiration`, { params: { theme } }).then((r) => setWoa(r.data)).catch(() => {});
   }, [fid, unitId, theme]);
   const cur = open && d?.styles.find((s) => s.style_id === open);
-  useEffect(() => { onFocus({ theme, style_id: open, room_id: room, fit_mode: mode, fit_option: mode === "fit" ? fitOpt : null, woa_page: woaPage, woa_room: pf.woa_room, woa_level: pf.woa_level, poster: mode === "posters" ? pf.poster : null, poster_level: pf.poster_level }); }, [theme, open, room, mode, fitOpt, woaPage, pf]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onFocus({ theme, style_id: open, room_id: room, fit_mode: mode, fit_option: mode === "fit" ? fitOpt : null, woa_page: woaPage, woa_room: pf.woa_room, woa_level: pf.woa_level, poster: mode === "posters" ? pf.poster : null, poster_level: pf.poster_level, vibe: vibe?.id || (mode === "vibe" ? vibeTv : null) }); }, [theme, open, room, mode, fitOpt, woaPage, pf, vibe, vibeTv]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setNote(cur?.note || ""); }, [cur?.style_id, cur?.note]);
   const onHeart = unitId ? (c, on) => { const k = `${c.kind}:${c.id}`; setHearts((h) => { const n = new Set(h); if (on) n.add(k); else n.delete(k); return n; });
     op({ op: "insp_heart", value: JSON.stringify(c), note: on ? undefined : "off" }, { ok: on ? "Saved to the family's hearts" : "Heart removed" }); } : null;
@@ -217,11 +222,13 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
         {d.preparing_note && <span className="text-xs text-ink/50" data-testid="indesign-preparing-note">{d.preparing_note}</span>}
         {d.compare.length > 0 && <QuietButton onClick={() => setCmp(true)} data-testid="compare-open-btn"><Columns3 className="h-4 w-4" />Compare {d.compare.length}</QuietButton>}
       </div>
-      {cmp ? <Compare fid={fid} unitId={unitId} close={() => setCmp(false)} /> : cur ? (
+      {vibe && <VibeViewer vibe={vibe} staff onClose={() => setVibe(null)} />}
+      {cmp ? <Compare fid={fid} unitId={unitId} close={() => setCmp(false)} best={best} onVibe={setVibe} /> : cur ? (
         <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
           <div className="min-w-0 space-y-3"><QuietButton onClick={() => { setOpen(null); setRoom(null); }} data-testid="tour-back-btn">All {d.theme_label} styles</QuietButton>{cur.package_id && <div data-testid="tour-film"><LookFilmLoader key={cur.package_id} pid={cur.package_id} onState={onFilm} /></div>}<Tour s={cur} showPrices={showPrices} onRoom={setRoom} focusRoom={room} /></div>
           <aside className="glass h-fit space-y-4 rounded-[28px] p-5" data-testid="style-decisions">
             <div className="font-serif text-3xl text-ink">{cur.name}</div><Palette colors={cur.palette} />
+            <VibeBest v={best[cur.style_id]} onOpen={setVibe} testid="design-vibe-best" />
             <div className="pearl rounded-2xl p-4 text-sm text-ink/80" data-testid="why-this-style"><div className="eyebrow mb-1">Why this style</div>{cur.why}</div>
             <label className="grid gap-1 text-xs font-semibold text-ink/60">Staff note (never on TV)
               <textarea value={note} onChange={(e) => setNote(e.target.value)} onBlur={() => note !== cur.note && op({ op: "note", style_id: cur.style_id, note }, { ok: "Note saved" })} className="glass min-h-[70px] rounded-xl p-3 text-sm" data-testid="style-note-input" /></label>
@@ -231,6 +238,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
       ) : mode === "fit" && fit?.has_sizes ? <FitView fit={fit} styles={d.styles} onOption={setFitOpt}
           renderCard={(s) => <StyleCard s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />
         : mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
+        : mode === "vibe" ? <VibeSection staff onOpen={setVibeTv} />
         : mode === "posters" ? <div className="space-y-8" data-testid="inspiration-tab"><PresentGallery fam={{ id: fid, unit_id: unitId, name: famName }} role={user?.role} />
           <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} /></div>
         : <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />}
