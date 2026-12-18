@@ -135,7 +135,7 @@ async def public_share_book(token: str, response: Response):
 async def share_media(token: str, asset_id: str, variant: Literal["card", "large"] = "card"):
     from media import _serve
     s = await live(token)
-    if asset_id not in (await share_book(s))[2] and asset_id not in assets_of(await payload(s)):
+    if asset_id not in assets_of(await payload(s)) and asset_id not in (await share_book(s))[2]:  # the list page's own pictures never depend on the book
         raise AppError(404, "Image not found")
     data, mime = await _serve(asset_id, variant)
     return Response(content=data, media_type=mime, headers={"Cache-Control": "private, max-age=600", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff"})
