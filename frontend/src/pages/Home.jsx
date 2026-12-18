@@ -7,6 +7,28 @@ import { Chip, Photo, PrimaryButton, QuietButton } from "../components/glass";
 import { StartMeeting } from "../components/meeting/StartMeeting";
 import { StartHere } from "../components/nav/StartHere";
 
+const VVR = ["Owner", "Designer", "Consultant", "Front desk"];
+
+function FocusProject({ role }) {  // VV1: Focus project ON → Studio home opens on Veena Vatika first (no red outside the module)
+  const [d, setD] = useState(null);
+  useEffect(() => {
+    if (!VVR.includes(role)) return;
+    api.get("/vv/focus").then((f) => f.data.active && api.get("/vv").then((r) => setD(r.data))).catch(() => {});
+  }, [role]);
+  if (!d?.exists) return null;
+  return (
+    <Link to="/vv" data-testid="home-focus-project"
+      className="group mb-12 flex flex-wrap items-center justify-between gap-4 rounded-[26px] glass px-6 py-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_rgba(31,42,55,0.10)]">
+      <div>
+        <div className="eyebrow mb-1">Focus project</div>
+        <div className="display text-3xl" data-testid="home-focus-name">{d.project.name}</div>
+      </div>
+      <div className="flex items-center gap-4 text-sm text-ink/65"><span data-testid="home-focus-count">{d.total} of {d.target} flats added</span>
+        <ArrowUpRight className="h-5 w-5 text-brass transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></div>
+    </Link>
+  );
+}
+
 const Tile = ({ to, title, note, id, testid }) => (
   <Link to={to} data-testid={testid}
     className="group relative flex flex-col overflow-hidden rounded-3xl glass transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_rgba(31,42,55,0.10)]">
@@ -34,6 +56,7 @@ export default function Home() {
   const ref = (code) => s.refs?.find((r) => r.code === code)?.asset_id;
   return (
     <div>
+      <FocusProject role={user?.role} />
       <section className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
         <div className="animate-rise">
           <div className="eyebrow mb-4">{studio?.name} · {today}</div>

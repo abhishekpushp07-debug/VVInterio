@@ -404,3 +404,9 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | R4 | Variety cap: pictures on > 3 approved room boards → reviewed AI swaps | builder-done | (see git log) | 17 cap changes; 4 pictures still on 5 boards (mbr6/variety.json) |
 | R5 | MBR6 AI (switch mbr6, ledger mbr6_image, cap ₹800) for needs + held boards; recompose held boards for review | builder-done (awaiting tester) | (see git log) | 129 images, 116 pass; ₹794.64; 96 held boards recomposed (hidden until tester pass); 114 needs left |
 | R2 | Tester queue: changed boards first | ready for tester | (see git log) | mbr6/review_queue.json 386 (367 changed first); vibe2/review_queue_next.json 109 |
+
+### P31 · VV1 — Veena Vatika foundation (red module) · [requirement](vv1/requirement.md) · journeys [vv1/journeys.md](vv1/journeys.md) · handoff [vv1/handoff.md](vv1/handoff.md)
+| Pocket | Scope | Status | Commit | Evidence |
+|---|---|---|---|---|
+| 1.1 | Stabilise paused BC2c (commit, resume point in mbr6/handoff.md, all AI switches OFF) | done | aa24063 | mbr6/vibe tests green; mbr6b ₹677.60 OFF |
+| 1.2–1.25 | Red module /vv (REQ-1600..1617): create project + 6 towers with targets, tower cards "x of target", tower page by floor, Add flat, Paste codes preview, duplicates, over-target confirm, edit / remove (refuse if used), bulk flat type, search, tower + project walkthrough (Auto walk / Gallery, bad-link warning), Recent changes + Undo 30 days, Focus project switch, roles | builder-done (tester iteration_93 + fix) | (see git log) | e1_tests/test_tscheck_vv1.py 11 passed; vv1/guard_diff_before_after_tests.json unchanged; screenshots vv1/shot_*.jpeg |

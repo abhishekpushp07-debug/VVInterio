@@ -47,6 +47,9 @@ import FlatForm from "./pages/sim/FlatForm";
 import UnusedPictures from "./pages/pool1/UnusedPictures";
 import AssetLibrary from "./pages/asset1/AssetLibrary";
 import Quotations, { QuotationPage } from "./pages/cus/Quotations";
+import VeenaVatika from "./pages/vv/VeenaVatika";
+import VvTower from "./pages/vv/VvTower";
+import FocusProject from "./pages/vv/FocusProject";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
 import FlatPlans from "./pages/cus/FlatPlans";
 import MoneySettings from "./pages/cus/MoneySettings";
@@ -153,6 +156,9 @@ export default function StaffRoutes() {
         <Route path="studio/fit/:lid" element={<FitOptions />} />
         <Route path="studio/fit/:lid/session" element={<RenderSession />} />
         <Route path="studio/fit-spend" element={<FitSpend />} />
+        <Route path="vv" element={<VeenaVatika />} />
+        <Route path="vv/towers/:tid" element={<VvTower />} />
+        <Route path="settings/focus-project" element={<FocusProject />} />
         <Route path="add/societies" element={<SimSocieties />} />
         <Route path="add/plans" element={<FlatPlans />} />
         <Route path="settings/payments" element={<MoneySettings />} />

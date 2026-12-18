@@ -1,0 +1,158 @@
+{
+ "sites": {
+  "added": 3,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "15aa87223a04",
+    "40d6440020a8",
+    "9e8a966aeb58"
+   ]
+  }
+ },
+ "towers": {
+  "added": 15,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "26fc6ffb22d0",
+    "3777f7d92e9b",
+    "39dca13d24ce",
+    "3c9db650cad0",
+    "3d64d8a87ebc",
+    "51d47ff958d4",
+    "74bd0b184c02",
+    "b3fc870bdeb3",
+    "bc4b9f985548",
+    "c351a8ddb4b4"
+   ]
+  }
+ },
+ "floors": {
+  "added": 15,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "1f5e3d4cdbb2",
+    "2667dc0c5ea7",
+    "707585a55c6b",
+    "743afa5a0478",
+    "7a96692f5206",
+    "7ee31f1ef686",
+    "8e20b1b303f0",
+    "9b3c8e47fe9b",
+    "a4fa30d39d83",
+    "a9b49d03b0d5"
+   ]
+  }
+ },
+ "units": {
+  "added": 18,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "18aa6f650c91",
+    "4464fe03e820",
+    "52600c64328b",
+    "5def31153439",
+    "5f915cca9fe0",
+    "614fc46728dc",
+    "6ef89b6671ed",
+    "8160f5380c2b",
+    "81f3ca648813",
+    "97b73bd08877"
+   ]
+  }
+ },
+ "projects": {
+  "added": 2,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "5df524f04a88",
+    "749e842aece4"
+   ]
+  }
+ },
+ "families": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "present_sessions": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "meetings": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "selections": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "sel_shares": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "boards": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "selection_pdfs": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "book1_books": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "tours": {
+  "added": 0,
+  "removed": 0,
+  "changed": 1,
+  "ids": {
+   "changed": [
+    "tour1-atelier"
+   ]
+  }
+ },
+ "tour_links": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "layouts": {
+  "added": 7,
+  "removed": 0,
+  "changed": 0,
+  "ids": {
+   "added": [
+    "69b197294aae",
+    "7c20f3fa956f",
+    "87cee4e99f02",
+    "b6cb4e4afcbc",
+    "cf5399e9114a",
+    "dfca98506d82",
+    "tscheck-tour1-type"
+   ]
+  }
+ },
+ "quotations": {
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ }
+}

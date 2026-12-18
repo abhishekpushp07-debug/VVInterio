@@ -3,11 +3,13 @@ import { Package, FolderKanban, Calculator, FileText, PhoneCall, BookOpen, Shape
 const DESK = ["Owner", "Consultant", "Front desk"];
 const FAM = ["Owner", "Consultant", "Front desk", "Designer"];
 const ADV = ["Owner", "Designer"];
+const VVR = ["Owner", "Designer", "Consultant", "Front desk"];
 
 // owner: Owner-only entry; roles: allowed roles; everyone: shown locked to non-owners
 export const GROUPS = [
   { id: "today", label: "Today", items: [
     { to: "/studio/home", label: "Studio home", icon: Home, end: true, id: "home" },
+    { to: "/vv", label: "Veena Vatika", icon: Building2, id: "veena-vatika", roles: VVR },  // VV1: the red module (red only inside it)
     { to: "/visits/today", label: "Front desk · Today", icon: ConciergeBell, id: "front-desk", roles: DESK },
     { to: "/visits/calendar", label: "Visit calendar", icon: CalendarDays, id: "visit-calendar", roles: DESK },
     { to: "/leads?today=1", label: "Follow-ups", icon: BellRing, id: "follow-ups", roles: DESK },
@@ -75,6 +77,7 @@ export const GROUPS = [
     { to: "/settings/payments", label: "Payments & agreement", icon: IndianRupee, id: "cus2-settings", roles: ["Owner"] },
     { to: "/settings/picture-coverage", label: "Picture coverage", icon: Wallet, id: "picture-coverage", owner: true },
     { to: "/studio/demo", label: "Demo data", icon: Database, id: "demo-data", owner: true },
+    { to: "/settings/focus-project", label: "Focus project", icon: Compass, id: "focus-project", owner: true },
   ] },
   { id: "data", label: "Data & growth", items: [
     { to: "/import", label: "Import", icon: DownloadCloud, id: "import", owner: true },

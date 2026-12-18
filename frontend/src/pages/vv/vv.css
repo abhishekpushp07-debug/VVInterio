@@ -1,0 +1,46 @@
+/* VV1: the Veena Vatika module's red accent — scoped to .vv so red never appears outside the module (Q-1603) */
+.vv {
+  --vv-red: #B3261E;
+  --vv-red-deep: #8C1D18;
+  --vv-red-ink: #5E1410;
+  --vv-red-tint: #FBEDEB;
+  --vv-red-edge: rgba(179, 38, 30, 0.18);
+}
+.vv-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08)), var(--vv-red-deep);
+  color: #fff;
+  box-shadow: 0 14px 36px rgba(140, 29, 24, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.vv-btn {
+  background: var(--vv-red);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(179, 38, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.vv-btn:hover:not(:disabled) { background: var(--vv-red-deep); transform: translateY(-1px); }
+.vv-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.vv-quiet {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--vv-red-ink);
+  border: 1px solid var(--vv-red-edge);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.vv-quiet:hover:not(:disabled) { background: var(--vv-red-tint); transform: translateY(-1px); }
+.vv-tab-on { background: var(--vv-red); color: #fff; }
+.vv-tint { background: var(--vv-red-tint); color: var(--vv-red-ink); border-color: var(--vv-red-edge); }
+.vv-text { color: var(--vv-red); }
+.vv-track { background: rgba(179, 38, 30, 0.10); }
+.vv-fill { background: var(--vv-red); transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.vv-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.vv-card:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(140, 29, 24, 0.12); }
+.vv-flat {
+  border: 1px solid rgba(31, 42, 55, 0.12);
+  background: rgba(255, 255, 255, 0.8);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.vv-flat:hover { transform: translateY(-1px); border-color: var(--vv-red-edge); }
+.vv-flat[data-on="true"] { background: var(--vv-red-tint); border-color: var(--vv-red); }
+.vv input:focus-visible, .vv textarea:focus-visible, .vv button:focus-visible { outline: 2px solid var(--vv-red); outline-offset: 2px; }
+@keyframes vv-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.vv-rise { animation: vv-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .vv-rise, .vv-fill, .vv-card, .vv-btn { animation: none; transition: none; } }

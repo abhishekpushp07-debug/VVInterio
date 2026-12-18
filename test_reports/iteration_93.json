@@ -1,0 +1,49 @@
+{
+  "summary": "VV1 Veena Vatika frontend UI test on live preview, using only the tscheck project 65077c9485f5 (vv-create-btn was never clicked). Almost every requested flow works. One real bug: the over-target 'Add anyway' confirm (vv-over-confirm) saves the flats on the server, but the screen never updates. This affects both Paste codes and Add flat.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "flats.jsx useOverConfirm (shared by PasteCodes and AddFlat)", "issue": "Clicking 'Add anyway' sends confirm_over=true and the server adds the flats. Checked in Orion: the API showed 49, then 50 after adding 150. But the promise resolves null, so there is no success toast, onAdded() is never called, the counter stays at '0 of 48', the paste dialog stays open showing 'Add 49 flats', and the Add flat input keeps '150'. A user would think it failed and try again.", "selector": "[data-testid=vv-over-confirm]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Tower page / module home Recent changes", "issues": ["The floating Live Helper button (helper-open-btn, fixed bottom-right, z-40) covers the right edge of the Undo button (vv-undo-*) when the row is near the bottom of the viewport. elementFromPoint returned helper-open-btn. Add bottom padding to the module, or offset the changes list."]},
+      {"screen": "Tower rename", "issues": ["Saving an empty or blank tower name shows the generic toast 'Some fields are missing or invalid'. A message like 'Name can't be empty' would be clearer."]}
+    ]
+  },
+  "passed_flows": [
+    "Owner nav 'Veena Vatika' -> /vv: red header, 'Set up the project' card with 6 tiles (Aqua 48, Marine 144, Olive 144, Pearl 72, Aries 72, Orion 48)",
+    "/vv?project=65077c9485f5: six tower cards with 0 of 48/144/144/72/72/48; project inline rename and restore, with 'Name saved' toast",
+    "Aqua: Add 101 -> chip under 'Floor 1', counter '1 of 48'; re-adding ' 101 ' -> 'Already added'",
+    "Paste 102,103,101,1203,X?,G01 -> preview shows 4 new / 1 already added / 1 unreadable; toggle turns 'Add 4' into 'Add 5'; adding gives Ground / Floor 1 / Floor 12 / Floor not set and '6 of 48'",
+    "Orion: pasting 49 codes shows vv-over-dialog 'Orion would have 49 of 48 — add anyway?'; Cancel adds none (counter 0, paste dialog stays open); Add flat over target shows 'Orion already has 49 of 48 — add anyway?'",
+    "Search 1203 filters to that flat; no-match message works; edit 1203->1204 saved; renaming 102->1204 refused 'Already added'; changing a floor via edit works; Remove flat works and the counter drops",
+    "Select flats + Select floor + type L02 -> chips show L02, toast '3 flats → L02'",
+    "Olive walkthrough http://bad.example -> warning \"Couldn't open this link — check it\"; Auto walk href ends ?view=walk&auto=1, Gallery href ends ?view=gallery; tower card shows 'Check the walkthrough link'; project walkthrough behaves the same",
+    "Recent changes show text, who and when; Undo on a paste removed the remaining flats and the counter came back (Aqua 6->1, Orion 49->1)",
+    "Aries -> 'Aries Tower' -> 'Aries'",
+    "/settings/focus-project: switch toggles off and on with toasts and stays after reload; left ON; shows 'project isn't created yet' note",
+    "Consultant and Front desk: vv-view-only badge on home and tower page; no add, paste, select, rename or walkthrough inputs; chips don't open edit; /vv shows 'The Owner hasn't created Veena Vatika yet'",
+    "Designer: full edit controls, no Create button",
+    "Estimator: no nav item; /vv, ?project= and the tower page all show vv-no-access",
+    "No VV red on Studio home, /families or /families?present=1. The only reddish colours there are existing status dots and demo chips. The sidebar active pill looks the same as on other pages"
+  ],
+  "test_report_links": [],
+  "action_items": [
+    "Fix useOverConfirm in frontend/src/pages/vv/flats.jsx. RCA: AlertDialogAction closes the dialog after its onClick, which fires onOpenChange(false). That runs `ask?.no()` using the stale `ask` from the closure, which resolves the promise with null before send(true) finishes. Fix: keep a settled flag in the promise (e.g. let done=false; yes: done=true then send; no: if(done) return), or stop calling no() from onOpenChange when the action was clicked (for example, use a ref). Then retest the Orion 49-code paste confirm and the Add flat confirm.",
+    "Keep the Live Helper button from covering the Undo buttons in Recent changes (add bottom padding to .vv or similar)",
+    "Optional: guard /settings/focus-project for non-Owner roles. Estimator can open it and sees the switch, though it is disabled."
+  ],
+  "critical_code_review_comments": [
+    "flats.jsx useOverConfirm: double resolution between the onOpenChange and onClick handlers (the bug above). Cancel also calls no() twice, which does no harm.",
+    "VvTower search filters with x.code.includes(k) on the uppercased query. This works because codes are stored uppercased.",
+    "AddFlat keeps the typed code in the input after a failed duplicate add. That is fine but worth knowing."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (covered by e1_tests)", "frontend": "~93% (1 HIGH bug in the confirm-over-target success path)"},
+  "seed_data_creation": "None. All flats created in tscheck towers Aqua and Orion were removed afterwards (counts back to 0). Saved walkthrough links remain on the test project: Olive = http://bad.example, project = https://example.com/tour. Focus project left ON.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use only tscheck project 65077c9485f5 and its towers. Never click vv-create-btn. Retest vv-over-confirm: paste 101..149 in Orion (9031d0ba9e1c), confirm, and expect a toast, '49 of 48', and the dialog to close. Undo afterwards to clean up.",
+  "rca of the issue": "Reproduced on Orion: paste 101..149 -> Add 49 -> vv-over-confirm. The server log shows 'Pasted 49 flats into Orion' and GET shows count 49, but the UI still shows '0 of 48' with the dialog open. Cause: Radix AlertDialogAction runs onClick (ask.yes -> setAsk(null), send(true)) and then closes, which calls onOpenChange(false) -> stale ask.no() -> resolve(null) first, so the caller sees r=null and skips the toast and reload."
+}

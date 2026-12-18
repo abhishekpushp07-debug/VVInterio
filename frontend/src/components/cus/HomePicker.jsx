@@ -49,7 +49,13 @@ export function HomePicker({ onPick, familyId, testid = "home-picker" }) {
   const [flats, setFlats] = useState(null);
   const [q, setQ] = useState("");
   const [adding, setAdding] = useState(false);
-  useEffect(() => { api.get("/cus/places/societies").then((r) => setSocs(r.data.societies)).catch((e) => toast.error(errMsg(e))); }, []);
+  useEffect(() => {
+    Promise.all([api.get("/cus/places/societies"), api.get("/vv/focus").catch(() => ({ data: {} }))]).then(([r, f]) => {
+      const fs = f.data.active ? r.data.societies.find((x) => x.id === f.data.site_id) : null;  // VV1: Focus project ON → Veena Vatika first and chosen
+      setSocs(fs ? [fs, ...r.data.societies.filter((x) => x.id !== fs.id)] : r.data.societies);
+      if (fs) setSoc((cur) => cur || fs.id);
+    }).catch((e) => toast.error(errMsg(e)));
+  }, []);
   useEffect(() => {
     setTower(""); setTowers(null); setFlats(null); setAdding(false);
     if (soc && soc !== NA) api.get(`/cus/places/societies/${soc}/towers`).then((r) => setTowers(r.data.towers)).catch((e) => toast.error(errMsg(e)));
