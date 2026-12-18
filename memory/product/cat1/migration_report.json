@@ -1,11 +1,11 @@
 {
- "links": 81715,
- "usage_rows": 81588,
- "at": "2026-12-17T23:58:15.326661+00:00",
+ "links": 81567,
+ "usage_rows": 81440,
+ "at": "2026-12-18T00:08:25.637377+00:00",
  "unmapped_values": 20,
  "unmapped_refs": 1161,
- "ignored_values": 14,
- "ignored_refs": 1815,
+ "ignored_values": 15,
+ "ignored_refs": 1963,
  "guard": {
   "collections": [
    "pictures",
@@ -363,6 +363,16 @@
    },
    {
     "group": "styles",
+    "value": "minimal-1",
+    "fields": [
+     "fit_cards.style",
+     "pictures.style_tags"
+    ],
+    "count": 148,
+    "reason": "Ignored: internal design ids"
+   },
+   {
+    "group": "styles",
     "value": "minimal-4",
     "fields": [
      "fit_cards.style"
@@ -455,79 +465,79 @@
  },
  "category_coverage": {
   "Bed": {
+   "fit_card.presence": 477,
+   "item.family": 179,
    "fit_card.bed_type": 1218,
    "eng0_picture.category": 618,
-   "picture.presence (fit card)": 441,
-   "item.family": 179,
-   "fit_card.presence": 477
+   "picture.presence (fit card)": 441
   },
   "Crockery": {
-   "fit_card.presence": 578,
-   "item.family": 116,
+   "picture.presence (fit card)": 551,
    "eng0_picture.category": 5,
-   "picture.presence (fit card)": 551
+   "item.family": 116,
+   "fit_card.presence": 578
   },
   "Decor": {
    "item.family": 111
   },
   "Dining": {
-   "eng0_picture.category": 3,
-   "item.family": 156
+   "item.family": 156,
+   "eng0_picture.category": 3
   },
   "Dresser": {
    "item.family": 30
   },
   "False ceiling": {
-   "fit_card.ceiling_type": 2479,
-   "fit_card.presence": 499,
-   "picture.presence (fit card)": 459,
-   "eng0_picture.category": 900,
+   "item.family": 325,
    "fit_card.room": 98,
    "fit_card.room_class": 98,
    "picture.room_class": 3920,
-   "item.family": 325
+   "eng0_picture.category": 900,
+   "fit_card.ceiling_type": 2479,
+   "fit_card.presence": 499,
+   "picture.presence (fit card)": 459
   },
   "Kitchen": {
+   "eng0_picture.category": 191,
    "item.family": 91,
-   "fit_card.kitchen_shape": 560,
-   "eng0_picture.category": 191
+   "fit_card.kitchen_shape": 560
   },
   "Pooja": {
-   "eng0_picture.category": 14,
-   "item.family": 48
+   "item.family": 48,
+   "eng0_picture.category": 14
   },
   "Shoe rack": {
    "item.family": 49
   },
   "Sofa": {
-   "fit_card.sofa_type": 1835,
+   "fit_card.presence": 643,
+   "item.family": 54,
    "eng0_picture.category": 133,
    "picture.presence (fit card)": 641,
-   "item.family": 54,
-   "fit_card.presence": 643
+   "fit_card.sofa_type": 1835
   },
   "Storage": {
-   "eng0_picture.category": 538,
    "fit_card.storage_type": 1605,
-   "item.family": 72
+   "item.family": 72,
+   "eng0_picture.category": 538
   },
   "Study": {
    "item.family": 91,
    "eng0_picture.category": 15
   },
   "TV unit": {
-   "picture.room_class": 493,
+   "picture.presence (fit card)": 290,
+   "fit_card.room_class": 75,
    "fit_card.presence": 296,
    "item.family": 48,
-   "picture.presence (fit card)": 290,
-   "fit_card.room_class": 75
+   "picture.room_class": 493
   },
   "Wardrobe": {
-   "fit_card.presence": 533,
-   "fit_card.room_class": 75,
    "picture.room_class": 880,
    "item.family": 62,
-   "picture.presence (fit card)": 470
+   "picture.presence (fit card)": 470,
+   "fit_card.room_class": 75,
+   "fit_card.presence": 533
   }
  },
  "boards_with_category": {
@@ -544,9 +554,9 @@
  },
  "usage_by_kind": {
   "eng0_picture": 5043,
-  "picture": 44308,
-  "fit_card": 29747,
+  "picture": 44307,
   "board": 1058,
+  "fit_card": 29600,
   "item": 1432
  }
 }

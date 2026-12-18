@@ -78,6 +78,13 @@ async def seed():
             t = {"id": tag_id("styles", name)}
             added += 1
         await db.tags.update_one({"id": t["id"]}, {"$addToSet": {"aliases": norm(sl)}})
+    design_id = IGNORE[("fit_cards", "style")][0]
+    async for t in db.tags.find({"group": "styles", "seeded": True, "archived_at": None, "name": {"$regex": "^[a-z0-9]+(-[a-z0-9]+)*$"}}, {"_id": 0, "id": 1, "name": 1}):
+        if design_id.match(t["name"]):  # iteration_83: a numbered design id is not a style; its links go to Ignored
+            await db.tags.update_one({"id": t["id"]}, {"$set": {"archived_at": now_iso(), "archived_reason": "internal design id"}})
+            await db.tag_usage.delete_many({"tag_id_seed": t["id"]})
+        else:  # a slug seeded as a name gets its display name; the slug stays an alias
+            await db.tags.update_one({"id": t["id"]}, {"$set": {"name": t["name"].replace("-", " ").title()}, "$addToSet": {"aliases": norm(t["name"])}})
     await db.tags.create_index("id", unique=True)
     return f"CAT1 tags: +{added} (groups {len(GROUPS)})"
 
@@ -374,7 +381,8 @@ async def undo(hid: str, user=Depends(OWNER)):
 
 # C1.5 migration: every existing tag value → tag_usage (kind, ref_id, field, value → tag_id). Writes ONLY tag_usage / tag_unmapped; existing documents are never touched.
 ROOM_AS_CATEGORY = {"ceiling": "False ceiling", "tv wall": "TV unit", "wardrobe wall": "Wardrobe"}
-IGNORE = {("fit_cards", "style"): (re.compile(r"^(minimal|modern|royal|general)-\d+$"), "Ignored: internal design ids")}  # root: only numbered design ids; anything else unmatched → Unmapped, never hidden
+_DESIGN_ID = (re.compile(r"^(minimal|modern|royal|general)-\d+$"), "Ignored: internal design ids")
+IGNORE = {("fit_cards", "style"): _DESIGN_ID, ("pictures", "style_tags"): _DESIGN_ID}  # root: only numbered design ids; anything else unmatched → Unmapped, never hidden
 STYLE_SLUGS = {"sage-stone": "Sage & Stone", "neutral-minimal": "Neutral Minimalism", "monochrome": "Modern Monochrome", "indian-contemporary": "Contemporary Indian",
                "new-deco": "Luxury New Deco", "indo-boho": "Indo Boho", "chettinad": "Chettinad Heritage"}  # C1.16: fit style slugs that ARE styles → alias on the style tag
 TYPE_FIELDS = {"bed_type": "Bed", "storage_type": "Storage", "sofa_type": "Sofa", "ceiling_type": "False ceiling", "kitchen_shape": "Kitchen"}
@@ -482,7 +490,7 @@ async def migrate():
                 for v in (vals if isinstance(vals, list) else [vals]):
                     if v in (None, "", "None"):
                         continue
-                    hit = lookup(ix, g, f, v)
+                    hit = [] if (col, f) in IGNORE and IGNORE[(col, f)][0].match(str(v)) else lookup(ix, g, f, v)  # design ids never map, even if a tag is named like one
                     if hit is None:
                         continue
                     sv = v.get("v") if isinstance(v, dict) else v

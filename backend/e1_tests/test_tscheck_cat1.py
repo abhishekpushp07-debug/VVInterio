@@ -71,7 +71,7 @@ def test_c15_migration_no_loss_guard_and_live_labels():
     assert r["guard"]["changed"] == [] and r["usage_rows"] > 70000  # no existing document written
     assert r["unmapped_values"] == len(r["unmapped"]) and all(set(u["fields"]) <= {"items.family", "asset_cards.card.kind"} for u in r["unmapped"])  # C1.17: only item families / media kinds with no category; never hidden
     ig = r["ignored"]
-    assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 14 and all(u["fields"] == ["fit_cards.style"] and re.match(r"^(minimal|modern|royal|general)-\d+$", u["value"]) for u in ig["values"])  # C1.16: numbered design ids only
+    assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 15 and all(set(u["fields"]) <= {"fit_cards.style", "pictures.style_tags"} and re.match(r"^(minimal|modern|royal|general)-\d+$", u["value"]) for u in ig["values"])  # C1.16: numbered design ids only
     o = client_for("owner@vvinterio.test")
     assert all(set(u["fields"]) <= {"items.family", "asset_cards.card.kind"} for u in o.get("/tags/unmapped").json())
     assert {u["value"] for u in o.get("/tags/ignored").json()} == {u["value"] for u in ig["values"]} >= {"modern-1", "royal-5"}

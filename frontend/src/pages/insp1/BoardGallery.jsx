@@ -55,7 +55,7 @@ export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canRepo
       <GlassSearch value={f.q} onChange={set("q")} placeholder="Search style, title or mood" testid="insp-search" className="min-w-[220px] flex-1" />
       {c && <><Select label="Room" value={f.room} onChange={set("room")} opts={liveOpts(d.live?.room, c.room)} testid="insp-room" />
         <Select label="Style" value={f.style} onChange={set("style")} opts={liveOpts(d.live?.style, c.style)} testid="insp-style" />
-        {d.live?.category && <Select label="Category" value={f.category} onChange={set("category")} opts={d.live.category.map((r) => [r.value, c.category?.[r.value] || 0, r.name])} testid="insp-category" />}
+        {d.live?.category && <Select label="Category" value={f.category} onChange={set("category")} opts={[...d.live.category].sort((a, b) => !(c.category?.[a.value]) - !(c.category?.[b.value])).map((r) => [r.value, c.category?.[r.value] || 0, r.name])} testid="insp-category" />}
         <Select label="Colour" value={f.colour} onChange={set("colour")} opts={Object.entries(c.colour).map(([v, n]) => [v, n])} testid="insp-colour" /></>}
       <Segmented value={f.sort} onChange={set("sort")} options={SORTS} testid="insp-sort" /></div>}
     {!tv && c && <div className="flex flex-wrap items-center gap-2" data-testid="insp-levels">
