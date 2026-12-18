@@ -348,6 +348,10 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | BK1.4 | FM5 share link `/s/:token` shows the read-only book (`/api/public/share/{token}/book`, media `variant=large` only for its assets), List view ↔ old page; 410 when revoked | builder-done | f23b82f | iteration_90 |
 | BK1.5 | Tests `e1_tests/test_tscheck_book1.py` (7) + 3 renders in `book1/renders/` | builder-done | 9b0c828 | 7/7 |
 | BK1.6 | iteration_90 fixes: real errors (404 Family not found), shared 20 s book cache for TV/share with expiry, sticky page-turn bar | builder-done | a8b2579 | 19/19 (7 E1 + 12 tester); tscheck archived (--all) |
+| BK1.7 | Root iteration_70 HIGH: book crashed for any family with hearts (read h["id"]). Hearts now read from selection.insp_hearts (+ loved design pictures) with .get fallbacks; poster shown whole with "You loved"; captions capitalised; washrooms rotate design pictures | builder-done | 1b478b6 | all 4 paths 200 for a hearts family |
+| BK1.8 | Root MEDIUM: share page shows a calm "Your book is taking a moment" + Try again / See the list (no silent fallback); list-page pictures never depend on the book (hero fixed) | builder-done | f89cf0c | route-forced failure → retry loads |
+| BK1.9 | Tests on a family WITH hearts (UI payloads: 6 pool over 3 rooms, 2 roomless, 2 Specific, 1 WoA board) + renders 06-living-with-hearts, 13-balcony-loved-board, 16-inspirations-you-loved | builder-done | 478704f | 8/8; every page eye-checked at 150 dpi |
+| BK1.10 | iteration_91: room hearts capped at what the spread shows, overflow → "loved" + "and N more"; archived Specific leaves the book; retry "Trying…"; share list titles capitalised; test proves no heart is dropped | builder-done | 3ad84a9 | 35/35 (8 E1 + 15 iter91 + 12 iter90); tscheck archived |
   - The Summary hearts now carry `img`, so a hearted linked library photo shows its picture (checked by API).
   - A picture placed via Unused shows once, as the home's picture, in other flats.
   - Search ignores empty room and style values, so 'none' no longer matches.

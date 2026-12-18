@@ -1,6 +1,6 @@
 # BOOK1 handoff — "Your beautiful home as imagined" (P27)
 
-Status: built, BK1.1–BK1.6 builder-done; tester iteration_90: backend 11/12 → fixed → 19/19, frontend 100%. Awaiting root independent retest.
+Status: BK1.1–BK1.10 builder-done. Root iteration_70 FAILED (hearts crash, share fallback) → fixed BK1.7–BK1.10; tester iteration_91 100% (then its 2 minor findings fixed); 35/35 tests. Awaiting root independent retest.
 
 ## What exists
 - `backend/book1.py` — `GET /api/book/families/{fid}` (pages) and `/pdf` (A4 landscape). Front roles (Owner/Designer/Consultant/Front desk) read; signed-out 401.
@@ -17,7 +17,13 @@ Status: built, BK1.1–BK1.6 builder-done; tester iteration_90: backend 11/12 �
 
 ## Human checks
 - Q-1440: every page of the 17-page test book viewed at full size (150 dpi). Library originals are 750–1400 px, so the large room picture prints at ~120–200 dpi: sharp on screen and fine at A4, below 300 dpi offset quality. Better originals = better print.
-- Hearts page with real hearts was not eye-checked (test family had none); layout is a 3-column grid.
+- Hearts book (11 real-picture hearts, family 166a0fc77485, archived) eye-checked page by page at 150 dpi, incl. Inspirations you loved and a board-only Balcony.
 
 ## Renders for the Owner
-- `book1/renders/01-cover.png`, `03-master-bedroom.png`, `13-balcony-next.png`
+- `book1/renders/01-cover.png`, `03-master-bedroom.png`, `13-balcony-next.png` (no hearts)
+- `book1/renders/06-living-with-hearts.png`, `16-inspirations-you-loved.png`, `13-balcony-loved-board.png` (family with hearts)
+
+## Hearts rules
+- Source: selection.insp_hearts (key kind:id) + pic_reactions love. Room: Specific → its CAT1 room; pool picture → pool row room; poster → board room (code or render_id); else room name.
+- A spread shows 4 hearts (5 when the room has no design picture); extras and roomless hearts go to Inspirations you loved (9 + 'and N more').
+- Archived Specific pictures leave the book. Share/TV reuse a book cached 20 s (share 120 s).
