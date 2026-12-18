@@ -48,3 +48,5 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 ## Root decisions (18 Dec, after VB4)
 - CGI rule for remaining rounds (round 1 not re-opened): polished photo-real renders are acceptable; reject white-void, plastic/game-like renders, warped geometry and cut-outs.
 - WoA boards: World of Aesthetics → Inspiration boards (/boards, INSP1) and Present → Inspiration → WoA → Boards tab (insp2/WoaInMeeting.jsx line 42) both use insp1 BoardGallery → BoardViewer, which carries "See the whole home". Verified on /boards: MB-099 shows it and opens the vibe viewer; Escape closes only the vibe viewer; MB-206 shows none. Product/photo cards untouched.
+
+- Round 2 (18 Dec, CGI rule: photo-real renders OK): 60 pictures → 26 approved, 34 rejected. After settle: 6 approved boards, 88 composed waiting, 329 Needs more rooms.
