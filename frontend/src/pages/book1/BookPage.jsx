@@ -44,7 +44,8 @@ export function BookPage({ p, img, himg }) {
         {k === "palette" && <><Head p={p} />{p.swatches.length ? <Swatches sw={p.swatches} big /> : <Gentle note="Your colours appear here once rooms are designed" />}
           {p.materials.length > 0 && <p className="mt-8 text-sm text-[#7A7065]">{p.materials.join(" · ")}</p>}</>}
         {k === "loved" && <><Head p={p} />{p.hearts.length ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3">{p.hearts.map((h, i) => <figure key={i} className="space-y-1.5" data-testid={`book-loved-${i}`}>
-          <div className="aspect-[4/3] overflow-hidden rounded-[12px]"><Pic src={himg(h)} alt={h.title} /></div><figcaption className="text-xs text-[#7A7065]">{h.title}</figcaption></figure>)}</div> : <Gentle note={p.note} testid="book-loved-empty" />}</>}
+          <div className="aspect-[4/3] overflow-hidden rounded-[12px]"><Pic src={himg(h)} alt={h.title} /></div><figcaption className="text-xs text-[#7A7065]">{h.title}</figcaption></figure>)}</div> : <Gentle note={p.note} testid="book-loved-empty" />}
+          {p.more > 0 && <p className="mt-5 font-serif text-lg italic text-[#7A7065]" data-testid="book-loved-more">and {p.more} more you loved</p>}</>}
         {k === "closing" && <div className="grid min-h-[420px] place-items-center text-center"><div className="space-y-3"><p className="font-serif text-4xl sm:text-5xl">{p.title}</p><p className="text-sm text-[#7A7065]">{p.contact}</p></div></div>}
       </div>}
     {k !== "cover" && <footer className="flex justify-between px-7 pb-5 text-[10px] uppercase tracking-[0.2em] text-[#7A7065] sm:px-12"><span>Your beautiful home as imagined</span><span data-testid="book-page-number">{p.n} / {p.total}</span></footer>}

@@ -53,12 +53,14 @@ async def heart_rooms(hearts):
         if r["kind"] == "board":
             boards[r.get("code")] = boards[r.get("render_id")] = r
     sids = [h.get("id") for h in hearts if h.get("kind") == "specific"]
-    spec = {x["id"]: x async for x in db.spec_items.find({"id": {"$in": sids}}, {"_id": 0, "id": 1, "room_id": 1, "asset_id": 1})}
+    spec = {x["id"]: x async for x in db.spec_items.find({"id": {"$in": sids}}, {"_id": 0, "id": 1, "room_id": 1, "asset_id": 1, "archived_at": 1})}
     out = []
     for h in hearts:
         hid, kind = str(h.get("id") or ""), h.get("kind")
         if kind == "specific":
-            sp = spec.get(hid) or {}
+            sp = spec.get(hid)
+            if not sp or sp.get("archived_at"):  # an archived (or gone) Specific picture leaves the book
+                continue
             k, aid = (sp.get("room_id") or "").removeprefix("tg-roo-") or None, h.get("asset_id") or sp.get("asset_id")
         elif kind == "poster":
             r = boards.get(hid) or boards.get(hid.split("-v")[0]) or {}
@@ -108,8 +110,6 @@ async def build(fid, unit_id, user):
     for r in rooms:
         s = by_name.get(r["name"]) or {}
         k = key_of(r.get("area_type") or r["name"])
-        mine = [h for h in hearts if h["room_key"] and k and same(h["room_key"], k) and h["key"] not in used][:6]
-        used |= {h["key"] for h in mine}
         raw = ((s.get("palette") or {}).get("colours") if isinstance(s.get("palette"), dict) else s.get("palette")) or (s.get("board") or {}).get("roles") or []
         pal = [{"hex": x.get("hex"), "name": x.get("name")} if isinstance(x, dict) else {"hex": x, "name": None} for x in raw or [] if (x.get("hex") if isinstance(x, dict) else x)]
         mat = (s.get("board") or {}).get("material_direction")
@@ -118,8 +118,11 @@ async def build(fid, unit_id, user):
         near = sorted(((SKEY.get(rk, rk), v) for rk, v in srooms.items()), key=lambda t: t[0] != k)
         opts = [spic[x] for rk, v in near if k and same(rk, k) for x in v if x in spic] if s else []
         scene = next((x for x in opts if x not in seen), opts[0] if opts else None)  # two washrooms get different pictures when the design has them
-        seen.add(scene)  # the chosen design's own picture of this room
-        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": scene or (s.get("pictures") or [None])[0], "hearts": [card(h) for h in mine]
+        seen.add(scene)
+        design = scene or (s.get("pictures") or [None])[0]
+        mine = [h for h in hearts if h["room_key"] and k and same(h["room_key"], k) and h["key"] not in used][:4 if design else 5]  # exactly what the spread shows; the rest go to "loved"
+        used |= {h["key"] for h in mine}
+        page = {"kind": "room", "title": r["name"], "size": size_of(r), "design": design, "hearts": [card(h) for h in mine]
                 + [{"title": x["title"], "asset_id": x["asset"]} for x in s.get("cards") or [] if x.get("asset") and x["asset"] not in (s.get("pictures") or [])[:0 if scene else 1]][:4 - min(len(mine), 4)],
                 "board": (s.get("board") or {}).get("name"), "mood": s.get("mood_words") or "", "swatches": pal, "materials": mat, "items": s.get("items") or []}
         page["empty"] = not (page["design"] or page["hearts"] or page["items"])
@@ -128,7 +131,7 @@ async def build(fid, unit_id, user):
         pages.append(page)
     pages.append({"kind": "palette", "title": "Your palette", "swatches": swatches[:12], "materials": materials[:6], "style": (snap.get("style") or {}).get("label")})
     rest = [h for h in hearts if h["key"] not in used]
-    pages.append({"kind": "loved", "title": "Inspirations you loved", "hearts": [card(h) for h in rest[:9]],
+    pages.append({"kind": "loved", "title": "Inspirations you loved", "hearts": [card(h) for h in rest[:9]], "more": max(len(rest) - 9, 0),
                   "note": None if rest else "Hearts you add in the meeting appear here"})
     st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}  # the studio's own details from Settings, nothing invented
     pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": pages[0]["family"]})

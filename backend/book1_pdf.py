@@ -216,6 +216,10 @@ def page(c, b, p, cache):
             if im:
                 cover_img(c, im, x, y, gw, gh, 8)
             text(c, (h.get("title") or "")[:60], x, y - 13, "BkSans", 7.5, MUTED, gw)
+        if p.get("more"):
+            c.setFont("BkSerifIt", 11)
+            c.setFillColorRGB(*MUTED)
+            c.drawRightString(W - M, H - 86, f"and {p['more']} more you loved")
     elif k == "closing":
         c.setFont("BkSerif", 30)
         c.setFillColorRGB(*INK)

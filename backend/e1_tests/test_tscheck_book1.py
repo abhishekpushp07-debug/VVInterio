@@ -16,7 +16,11 @@ from spec1_helpers import cat, up
 PRICE = re.compile(r"₹|\bprice|\bGST\b|\bMRP\b|\brate\b|\bamount\b|\bRs\.?\s*\d|\blakh", re.I)
 
 
+SENT = []
+
+
 def heart(o, fid, value):
+    SENT.append((value.get("title") or "").strip().lower())
     h = o.get(f"/insp2/families/{fid}/hearts").json()
     r = o.patch(f"/families/{fid}/selection", json={"unit_id": h["unit_id"], "version": h["version"], "op": "insp_heart", "value": json.dumps(value)})
     assert r.status_code == 200, r.text
@@ -34,8 +38,9 @@ def F(owner):
         if x["kind"] == "picture" and x.get("room"):
             by_room.setdefault(x["room"], []).append(x)
     rooms = [r for r in by_room if len(by_room[r]) >= 2][:3]
+    by_room[rooms[0]] = by_room[rooms[0]][:1] + [x for x in pool if x.get("room") == rooms[0]][1:6]  # one room gets 6 hearts: 4 on the spread, the rest on "loved"
     assert len(rooms) == 3, by_room.keys()
-    picks = [x for r in rooms for x in by_room[r][:2]]
+    picks = by_room[rooms[0]][:6] + [x for r in rooms[1:] for x in by_room[r][:2]]
     loose = [x for x in owner.get(f"/pool/flats/{unit}", params={"per": 96, "page": 1, "view": "pictures"}).json()["items"] + pool if not x.get("room")][:2]
     assert len(loose) == 2
     for x in picks + loose:  # PoolTab.heartPick
@@ -46,7 +51,7 @@ def F(owner):
         heart(owner, f["id"], {"kind": "specific", "id": it["id"], "title": f"tscheck book1 {name.lower()}", "asset_id": it["asset_id"]})
     b = owner.get(f"/pool/flats/{unit}", params={"per": 24, "view": "boards"}).json()["items"][0]  # WoA poster heart: id = board code
     heart(owner, f["id"], {"kind": "poster", "id": b["code"], "title": b["title"], "asset_id": b["asset_id"], "source": "Poster Studio", "room": b.get("room")})
-    f.update(unit=unit, rooms=rooms, n_hearts=11)
+    f.update(unit=unit, rooms=rooms, n_hearts=len(SENT))
     yield f
     for i in spec_ids:  # the test flat is shared: archive its tscheck Specific pictures (restorable)
         owner.post(f"/spec/items/{i}/archive")
@@ -140,9 +145,10 @@ def test_roles(F):
 def test_hearts_land_in_rooms_and_loved(F, B):
     pages = B["pages"]
     in_rooms = sum(len([h for h in p["hearts"] if h.get("title", "").lower().startswith("tscheck book1")]) for p in pages if p["kind"] == "room")
-    assert in_rooms == 2  # both Specific pictures sit on their room spreads
+    assert in_rooms >= 1  # Specific pictures sit on their room spreads (a full room sends extras to "loved")
     loved = next(p for p in pages if p["kind"] == "loved")
     titles = [h["title"] for p in pages for h in p.get("hearts") or []]
     assert loved["hearts"] and loved["note"] is None
-    assert len([t for t in titles]) >= F["n_hearts"] - 1
+    shown = {t.lower() for t in titles}
+    assert all(t in shown for t in SENT), [t for t in SENT if t not in shown]  # no heart is ever dropped
     assert all(h.get("asset_id") or h.get("img") for p in pages for h in p.get("hearts") or [])

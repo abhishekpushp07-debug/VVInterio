@@ -28,7 +28,8 @@ export default function SharePage() {
   const [book, setBook] = useState(null);
   const [list, setList] = useState(false);
   const [bookErr, setBookErr] = useState(false);
-  const loadBook = useCallback(() => { setBookErr(false); axios.get(`${BASE}/api/public/share/${token}/book`).then((r) => setBook(r.data)).catch(() => setBookErr(true)); }, [token]);
+  const [trying, setTrying] = useState(false);
+  const loadBook = useCallback(() => { setTrying(true); axios.get(`${BASE}/api/public/share/${token}/book`).then((r) => { setBook(r.data); setBookErr(false); }).catch(() => setBookErr(true)).finally(() => setTrying(false)); }, [token]);
   useEffect(() => { loadBook(); }, [loadBook]);
   useNoIndex();
   useEffect(() => { axios.get(`${BASE}/api/public/share/${token}`).then((r) => setD(r.data)).catch(() => setGone(true)); }, [token]);
@@ -39,7 +40,7 @@ export default function SharePage() {
   if (bookErr && !list) return <main className="grid min-h-screen place-items-center bg-[#EFE9DF] px-6" data-testid="share-book-error">  {/* BOOK1: a calm retry, never a silent switch */}
     <div className="max-w-md space-y-4 text-center"><p className="font-serif text-3xl text-[#2B2620]">Your book is taking a moment</p>
       <p className="text-[#2B2620]/65">Please try again. Your saved designs are still here.</p>
-      <div className="flex justify-center gap-3"><button type="button" onClick={loadBook} className="rounded-full bg-[#1F1A14] px-5 py-2 text-sm text-[#F7F3EC] hover:bg-black" data-testid="share-book-retry-btn">Try again</button>
+      <div className="flex justify-center gap-3"><button type="button" onClick={loadBook} disabled={trying} className="rounded-full bg-[#1F1A14] px-5 py-2 text-sm text-[#F7F3EC] hover:bg-black disabled:opacity-60" data-testid="share-book-retry-btn">{trying ? "Trying…" : "Try again"}</button>
         <button type="button" onClick={() => setList(true)} className="rounded-full border border-[#C9BBA6] px-5 py-2 text-sm text-[#2B2620] hover:bg-white" data-testid="share-book-list-btn">See the list</button></div></div></main>;
   if (book && !list) return <main className="min-h-screen bg-[#EFE9DF] px-4 py-8 sm:px-10" data-testid="share-book">  {/* BOOK1: the read-only book */}
     <BookReader book={book} img={big} himg={(h) => (h?.asset_id ? big(h.asset_id) : h?.img || null)} onList={() => setList(true)} />
@@ -55,7 +56,7 @@ export default function SharePage() {
         {x.palette?.length > 0 && <div className="flex gap-1.5 pt-1">{x.palette.map((h) => <span key={h} className="h-5 w-5 rounded-full border border-black/5" style={{ background: h }} />)}</div>}</Card>)}</div>
         : <p className="text-[#2B2620]/60" data-testid="share-no-designs">No designs saved yet.</p>}</section>
     {d.hearts.length > 0 && <section className="mx-auto mt-10 max-w-5xl space-y-4"><h2 className="text-lg font-semibold text-[#2B2620]">Pictures you hearted</h2>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{d.hearts.map((h, i) => <Card key={i} src={img(token, h.image)} title={h.title || "Inspiration"} testid={`share-heart-${i}`} />)}</div></section>}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{d.hearts.map((h, i) => <Card key={i} src={img(token, h.image)} title={h.title ? h.title[0].toUpperCase() + h.title.slice(1) : "Inspiration"} testid={`share-heart-${i}`} />)}</div></section>}
     <footer className="mx-auto mt-12 max-w-5xl text-xs text-[#2B2620]/50">Private link · works until {new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "long" })}</footer>
   </main>;
 }

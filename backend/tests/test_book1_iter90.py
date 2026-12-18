@@ -12,7 +12,7 @@ from pymongo import MongoClient
 
 BASE = dotenv_values("/app/frontend/.env")["REACT_APP_BACKEND_URL"].rstrip("/") + "/api"
 PW = dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]
-FID = "a07bb4094215"  # tscheck-book1 Sharma family (Balcony empty)
+FID = None  # set by the autouse fixture: a fresh tscheck family (a07bb4094215 was archived)
 PRICE = re.compile(r"₹|\bprices?\b|\bGST\b|\bMRP\b|\brate\b|\bamount\b|\bRs\.?\s*\d|\blakh|\bcost\b|\bINR\b", re.I)
 EMPTY = "We'll design this room together next"
 
@@ -23,6 +23,17 @@ def sess(email="owner@vvinterio.test"):
     assert r.status_code == 200, r.text
     s.headers["Authorization"] = f"Bearer {r.json()['token']}"
     return s
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _fresh_family():
+    """iter91: a fresh tscheck family on C-1102 (Balcony deferred, minimal-1 chosen)."""
+    global FID
+    import httpx
+    from test_book1_hearts_iter91 import p7_family
+    r = httpx.post(f"{BASE}/auth/login", json={"email": "owner@vvinterio.test", "password": PW}, timeout=30)
+    c = httpx.Client(base_url=BASE, headers={"Authorization": f"Bearer {r.json()['token']}"}, timeout=180)
+    FID = p7_family(c, "tscheck-iter90 regression")["id"]
 
 
 @pytest.fixture(scope="module")
