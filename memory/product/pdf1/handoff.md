@@ -16,3 +16,6 @@ Builder notes for P24 (plan_master.md). Read requirement.md and journeys.md firs
 - The worker log is at /tmp/pdf1/worker.log. Jobs are resumed at boot (`pdf1.boot_resume`).
 - Rights: reading the PDF list on a place and downloading the original are open to staff (REQ-1390). Upload, the review set, candidate images, crop and add are Owner/Designer only.
 - Open: the Owner's real ~30 MB catalogue (Q-1381/1382 by eye).
+- PD1.7 (a936d15) and PD1.8 (2396763) fix tester iterations 85 and 86: Unicode download names, atomic Add, worker spawn race (`ensure()`), Run again, 30-day purge at boot, cut-off Adds released at boot.
+- Tester suites: `tests/test_pdf1_catalogue_public.py` (public URL, includes a 200 MB upload), `tests/test_pdf1_iter86_fixes.py`, and the probe `tests/pdf1_worker_window_probe.py 2.8 2.9 3.0 3.1`.
+- Known limit: the object store has no delete, so the files of purged candidates stay in storage.
