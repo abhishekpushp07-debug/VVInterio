@@ -1,0 +1,26 @@
+{
+  "iteration": 106,
+  "phase": "pre4",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Audit: 'heart + replace + undo' writes 4 rows (heart, replaced, heart, undo), not 3. GET /api/card1/efe5eaf582ae/audit showed undo / heart product:ec10c28878ad / replaced product:0170f15472ca / heart product:0170f15472ca. The second heart and its 'replaced' row are both written for one replace. Please decide whether the spec's '3 entries' or the build is right."},
+    {"type": "note", "severity": "low", "detail": "A meeting reopens with the room and category filters it was left on. That is by design, but checks have to reset the filters first. When a room chip is tapped, the old cards stay tappable for a moment while the new list loads. A heart tapped in that moment uses the old room, which produced '♥ Living room · Look' on a first try. A user tapping fast could hit this too."},
+    {"type": "improvement", "severity": "low", "detail": "In Summary > 'Your picks', the thumbnails for the Pearl sofa and both boards came out blank in the screenshot at 1280 px. The labels showed correctly: 'From Pearl …', 'Look · World …', 'World of Aes…'."},
+    {"type": "note", "severity": "info", "detail": "Coverage with no test projects included has 0 rows, because no real VV project has pictures yet. With 'Include test projects' on, the uitest PRE4 Aqua/Model A rows are shown."},
+    {"type": "note", "severity": "info", "detail": "I did not run the fixture --drop on the briefing fixture (A efe5eaf582ae / B 3e0c79912202); the builder still has to run it. The backend test drops and reseeds its own 'tscheck PRE4' fixture, so dropping is covered there. The briefing fixture family A now holds hearts from these checks: Pearl sofa in Living room, MB-002 as the Bedroom 2 look, MB-011 for Whole home."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "All PRE4 API criteria (labels, dedupe, filters/lazy, heart/replace/undo, WoA look, TV mirror, coverage Owner-only/Consultant 403, family B isolation)", "name": "backend/e1_tests/test_tscheck_pre4.py", "lane": "backend", "status": "passed", "evidence": "8 passed in 14.05s"},
+    {"criterion": "JRN-1439/1440 tabs + labels", "name": "pre4-tabs-labels", "lane": "browser", "status": "passed", "evidence": "Sofa row has card product:0170f15472ca labelled 'From Pearl · Model P' and 'Pool' labels are present; WoA cards are labelled 'World of Aesthetics' and show no ₹ or prices"},
+    {"criterion": "JRN-1441/1442 heart with category", "name": "pre4-heart-replace-undo", "lane": "browser", "status": "passed", "evidence": "Sheet opens with the Living room toggle on and heart-cat-sofa pressed; Save shows '♥ Living room'; a pool picture with no category keeps Save disabled until a category is picked"},
+    {"criterion": "JRN-1443/1444 replace + look", "name": "pre4-woa-look-whole", "lane": "browser", "status": "passed", "evidence": "Replace shows 'Replaced · Undo' and Undo brings back '♥ Living room' (checked in pre4-heart-replace-undo); MB-002 shows '♥ Bedroom 2 · Look'; MB-011 shows '♥ Whole home'"},
+    {"criterion": "JRN-1445/1446/1447 picks, filters, ranking", "name": "pre4-picks-filters-ranking", "lane": "browser", "status": "passed", "evidence": "Unfiltered, the first row is the Sofa row; Kitchen + Wardrobe shows '4 ideas' in 1 row (2 Pearl, 2 Pool); Summary 'Your picks' lists Living room / Bedroom 2 / Whole home with source labels and no ₹"},
+    {"criterion": "JRN-1448/1449 dedupe + lazy rows", "name": "pre4-dedupe-lazy-rows", "lane": "browser", "status": "passed", "evidence": "Sofa row shows 12 cards, then 'Show all (n)' loads more than 12; exactly 1 'From Orion · Model O' card"},
+    {"criterion": "JRN-1450 TV", "name": "pre4-tv-mirror", "lane": "browser", "status": "passed", "evidence": "Paired TV followed the tab change, the Kitchen room filter, the switch to World of Aesthetics and the opened card (tv-viewer), each within 2.5 s; TV text has no ₹, price, Model A or flat codes"},
+    {"criterion": "JRN-1451/1455 coverage + audit", "name": "pre4-coverage-owner", "lane": "browser", "status": "passed", "evidence": "Owner goes /vv -> Coverage and sees a table with Total / Used by flats / Shown in Inspirational and the uitest PRE4 Model A row; Consultant gets 403 from GET /api/vv/coverage; the audit has 4 rows (see note)"},
+    {"criterion": "JRN-1452/1453/1454/1456 safety + devices", "name": "pre4-safety-devices", "lane": "browser", "status": "passed", "evidence": "'Where files landed' starts with test files off and shows 'Show test files (740)'; at 390 and 1024 px there is no sideways scroll and all heart, room and category targets are at least 44 px. Real-family hearts and fixture drop are covered by the backend test (test_isolation_family_b and the drop in its fixture)"}
+  ]
+}

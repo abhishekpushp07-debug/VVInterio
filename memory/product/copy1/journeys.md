@@ -1,0 +1,22 @@
+# COPY1 journeys (all earlier journeys stay valid)
+
+- JRN-1476 · steps: Owner opens fixture Model A (Aqua) → "Copy…" · expected: dialog with source "Model A · Aqua", "Everything / Choose", targets picker, mode "Link" selected.
+- JRN-1477 · steps: Consultant opens the same model · expected: no Copy button or "View only"; POST to the copy API returns 403.
+- JRN-1478 · steps: Choose → Living room → 3 patterns + Sofa category; targets Model P (Pearl), Model O (Orion); Preview · expected: per-target counts (add/replace/skip) for patterns and products.
+- JRN-1479 · steps: Model O has "living  room" and no "Sofa" category · expected: Living room maps automatically; a mapping row for Sofa offers target category / "Create new" / "Skip".
+- JRN-1480 · steps: Apply in Link mode · expected: progress "2/2 targets"; both models show the items; counts equal the preview.
+- JRN-1481 · steps: edit a linked pattern's title at the source · expected: new title shows in Model P and Model O.
+- JRN-1482 · steps: Copy mode for the Sofa category to Model P, then edit a sofa's name in Model P · expected: Model A's sofa unchanged; stored bytes count unchanged (same sha256 reused).
+- JRN-1483 · steps: Copy a pattern Model P already has, with "Replace" · expected: old item archived (restorable), new one active; with "Skip" nothing changes; with "Add alongside" both present.
+- JRN-1484 · steps: Undo the Replace batch · expected: added items gone, archived item restored, history shows "Undone".
+- JRN-1485 · steps: try Undo on a batch older than 30 days (test clock) · expected: "Undo expired".
+- JRN-1486 · steps: Everything from Model A to all 144 flats of a fixture tower · expected: finishes within 30 s with progress; preview counts match.
+- JRN-1487 · steps: one target fails mid-batch (test) · expected: others finish; failed target listed with "Retry"; Retry completes it.
+- JRN-1488 · steps: open a product's "Used in" · expected: lists models, towers and flat count, correct after the batches.
+- JRN-1489 · steps: "Move to tower" on a Model A pattern · expected: every model and flat in Aqua inherits it; "Move down" to Model A restores the earlier scope; both undoable.
+- JRN-1490 · steps: open a flat with no model → "Copy from…" Model P · expected: flat shows Model P's chosen content.
+- JRN-1491 · steps: before/after any batch, check a family with hearts and a confirmed version on an affected flat · expected: selections, versions, book and share unchanged (same sha256).
+- JRN-1492 · steps: pick a uitest model and a real project as targets together · expected: "Test and real projects can't be mixed"; nothing applied.
+- JRN-1493 · steps: target the real Veena Vatika (if it exists) · expected: Apply disabled until "Veena Vatika" is typed (check with a stub/test flag; do not apply to real data).
+- JRN-1494 · steps: open Copy history · expected: each batch shows who, when, source → targets, counts, mode, Undo state; audit entries exist.
+- JRN-1495 · steps: open the dialog at 1024 and 390 px · expected: no overlaps or sideways scroll; targets ≥ 44 px.

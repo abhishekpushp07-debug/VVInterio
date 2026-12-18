@@ -1,0 +1,23 @@
+{
+  "passed": 4,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "fixture_policy_blocked", "severity": "high", "detail": "The briefing asked me to re-seed uitest_rel1/pre5/card1 fixtures. My rules forbid running seed scripts, so I did not run them. Speed (JRN-1496/1497), 528-flat load (JRN-1498), plural/navigation polish (JRN-1503-1505) and the Present 2.0 end-to-end regression need a fixture VV flat. The main agent should seed the fixtures, leave them in place and pass their ids/tokens, then ask for a retest."},
+    {"type": "stale_checks", "severity": "medium", "detail": "pre1-regression-share-book-present and book1-share-pages-content fail. Their share tokens now return 410/404 because the fixtures were dropped. This is a data-state problem, not an app bug. Re-seed, then re-run them."},
+    {"type": "privacy_audit_partial", "severity": "medium", "detail": "rel1_audits.py privacy found no price, cross-family, flat-code or secret content. All findings are 404/410 statuses on fixture routes that were dropped. The check that the VV share page shows the tower but no flat code was not re-confirmed."},
+    {"type": "suite_not_run", "severity": "medium", "detail": "I did not run the chunked full backend suite (8 GB pod, time). Only the new REL1 roles test ran."}
+  ],
+  "retest_needed": true,
+  "checks": [
+    {"criterion": "JRN-1501 roles", "name": "test_tscheck_rel1_roles.py", "lane": "backend", "status": "passed", "evidence": "18 passed: 17 write routes (vv projects/towers/flats/models/confirm/apply-model, vv copy preview/apply/undo, sim copy, card1 confirm/heart, storage mirror, sync sources/import): signed-out 401, out-of-list role 403. GET /api/health 200, /api/openapi.json 200"},
+    {"criterion": "JRN-1499/1500/1502 audits", "name": "rel1_audits.py lightness/privacy/roles/ai-diff", "lane": "backend", "status": "passed", "evidence": "duplicated_stored_files_live 0; privacy: 0 price/cross-family/flat-code/secret findings (only 404/410 on dropped fixtures); roles: 807 route-methods, 56 public; paid_ai_calls_added 0"},
+    {"criterion": "JRN-1506/1507/1508 docs + deploy check", "name": "production_pack.md / signoff.md review", "lane": "backend", "status": "passed", "evidence": "production_pack lists new indexes, one-time share display change, settings OFF table (Experience, Supabase trial, Mirror, paid AI), Veena Vatika module, rollback section; signoff.md has 22 items; health/openapi 200; nothing deployed"},
+    {"criterion": "JRN-1509/1510 safety (Supabase)", "name": "supabase trial status probe", "lane": "backend", "status": "passed", "evidence": "GET /storage/supabase/trial status=running ends 25 Dec 2026; health bucket_limit null, mirror false"},
+    {"criterion": "Regression smoke / ingress", "name": "rel1-signin-vv-studio-loads", "lane": "browser", "status": "passed", "evidence": "Owner sign-in via preview ingress, /vv renders in ~1.1 s"},
+    {"criterion": "JRN-1496/1497 speed + images", "name": "n/a", "lane": "browser", "status": "blocked", "evidence": "needs fixture VV flat (not seeded per fixture policy)"},
+    {"criterion": "JRN-1498 528-flat load", "name": "n/a", "lane": "backend", "status": "blocked", "evidence": "needs the 528-flat fixture"},
+    {"criterion": "JRN-1503/1504/1505 polish + navigation", "name": "n/a", "lane": "browser", "status": "blocked", "evidence": "needs copy/coverage fixture data"},
+    {"criterion": "Regression smoke Present 2.0 + BOOK1 share", "name": "pre1-regression-share-book-present / book1-share-pages-content", "lane": "browser", "status": "blocked", "evidence": "share tokens 410/404 because the fixtures were dropped; share-page / book-reader not rendered"}
+  ]
+}

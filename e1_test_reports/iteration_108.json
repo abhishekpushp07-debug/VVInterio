@@ -1,0 +1,27 @@
+{
+  "phase": "copy1",
+  "passed": 7,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "high",
+      "title": "Copying to a few individual flats of a shared model changes every flat on that model",
+      "evidence": "test_tscheck_copy1_qa.py::test_few_flats_only_change_those — POST /api/vv/copy/apply mode=copy targets=[2 flats of Model T] -> 200; an unselected Model T flat's /vv/flats/{id}/pack products went 0 -> 300. Cause: copy1.expand() turns every flat into its model (declared spec deviation). Neither the UI nor the API can target only certain flats. The acceptance matrix asks for this gap to be reported clearly."
+    }
+  ],
+  "action_items": [
+    {"type": "note", "detail": "The old persisted check pre5-carryovers-devices points at a stale /present/193310c12b82 and fails waiting for the Inspiration button. It was replaced by copy1-pre5-family-c-summary-picks for family C. The TV hub ♥ chip overlap was not checked visually in this pass."},
+    {"type": "note", "detail": "Fixture tscheck COPY1UI (project 95bc3cce4e0d) was created for the UI checks and left in place on purpose. The backend QA fixtures drop themselves."}
+  ],
+  "checks": [
+    {"criterion": "ALL COPY1 API (roles 403, preview==apply, mapping, link/copy zero bytes, replace/undo, expired, history+audit, home, move, guards, family sha)", "name": "e1_tests/test_tscheck_copy1.py", "lane": "backend", "status": "passed", "evidence": "7 passed in 14.19s"},
+    {"criterion": "JRN-1486/1487 bulk + failure (few flats)", "name": "test_tscheck_copy1_qa.py::test_few_flats_only_change_those", "lane": "backend", "status": "failed", "evidence": "unselected flat products 0 -> 300"},
+    {"criterion": "JRN-1481/1482 Copy-mode target edit leaves source", "name": "test_tscheck_copy1_qa.py::test_copy_mode_target_edit_leaves_source", "lane": "backend", "status": "passed", "evidence": "PATCH /vv/patterns/{target} 200; source title unchanged"},
+    {"criterion": "JRN-1487 forced failing target + retry", "name": "test_tscheck_copy1_qa.py::test_forced_failure_then_retry", "lane": "backend", "status": "passed", "evidence": "Model O soft-deleted mid-batch -> batch failed with Model P done and Model O failed; POST /batches/{id}/retry 200 -> all targets done"},
+    {"criterion": "JRN-1478/1479/1480 preview, mapping, apply", "name": "copy-model-a-to-o-preview-apply", "lane": "browser", "status": "passed", "evidence": "Everything/Choose and Link shown; preview row 'Model O 7 3 30 300 ...'; mapping panel shown; Apply -> Done, Undo visible"},
+    {"criterion": "JRN-1476/1477 roles", "name": "copy1-consultant-view-only", "lane": "browser", "status": "passed", "evidence": "Consultant on model page sees 'View only' and no copy-open-model; the API returns 403 (backend test_roles)"},
+    {"criterion": "JRN-1495 dialog at 390/1024", "name": "copy1-dialog-390-no-overflow", "lane": "browser", "status": "passed", "evidence": "no sideways scroll; every target/mode/what button is at least 44px at 390 and 1024"},
+    {"criterion": "PRE5 carry-over family C Summary picks", "name": "copy1-pre5-family-c-summary-picks", "lane": "browser", "status": "passed", "evidence": "/present/4d174b9d5ddf Summary 'Your picks' shows 3 images, all loaded"}
+  ]
+}

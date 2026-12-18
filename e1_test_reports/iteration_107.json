@@ -1,0 +1,27 @@
+{
+  "phase": "pre5",
+  "mode": "generate",
+  "passed": 10,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Carry-over JRN-1473: when the room chip changes, the old grid is hidden until the new room loads, so no stale card can be tapped. The 'One moment — loading this room' toast never appeared because there was nothing stale to tap. My page.route delay did not match the request (delayed=0), so the slow-network case was not forced. The guard code exists in InspoBrowse.jsx:56."},
+    {"type": "note", "severity": "low", "detail": "Summary 'Your picks' thumbnails were not checked. Once a version is confirmed, Summary shows the frozen book and no PicksStrip, and family B has no picks, so no 'Your picks' strip was rendered."},
+    {"type": "improvement", "severity": "low", "detail": "TV hub tiles: the ♥ chip overlaps the item title text (e.g. 'Pearl sofa', 'Cushion 8311'). Tile images take a moment to load through ingress (they returned 200 image/webp and loaded within 15s)."},
+    {"type": "note", "severity": "low", "detail": "The builder's backend test test_older_family_with_card1_selections_gains_chapter briefly inserts a card1_selections row on BOOK1 and deletes it in a finally block. The tester did not author it. Book JSON, PDF page count and share for BOOK1 still match the baseline (checked after it ran)."},
+    {"type": "note", "severity": "low", "detail": "Tester re-ran the builder's fixture uitest_pre5_fixture.py, which drops and re-creates only 'uitest PRE5' rows. Present URLs are now A /present/193310c12b82 and B /present/62ff711cd72c. The browser checks hard-code these, so after a re-seed update the session ids in the pre5-* checks. Family A now has v1+v2 from the tester's run."}
+  ],
+  "checks": [
+    {"criterion": "JRN-1457/1458/1459 hub", "name": "pre5-hub-lists-spaces", "lane": "browser", "status": "passed", "evidence": "8 spaces in order Living room..Balcony; Whole home section on top; '2 to choose · Hob (Kitchen), Wardrobe (Master bedroom)'; ♥/Default/Not chosen chips; source labels 'From Pearl · Model P', 'Pool'; no ₹"},
+    {"criterion": "JRN-1457/1458/1459 hub", "name": "test_tscheck_pre5.py::test_hub_spaces_states_sources_whole_and_missing", "lane": "backend", "status": "passed", "evidence": "GET /api/card1/{sid}/hub 200; builder-authored suite 7 passed in 20.6s"},
+    {"criterion": "JRN-1460/1461 Options round-trip", "name": "pre5-options-roundtrip", "lane": "browser", "status": "passed", "evidence": "Pattern Options -> p3-pattern + 'Back to Choose items'; hearted pattern:a060d6a56c0e (was ba564944c2e6); back -> hub Living room in viewport, hub API pattern key updated; Sofa Options -> p3-row-b5601b9358b2 in viewport, aria-expanded=true"},
+    {"criterion": "JRN-1462/1463/1468 Confirm", "name": "pre5-confirm-v1-v2", "lane": "browser", "status": "passed", "evidence": "Sheet lists Hob; Keep choosing -> versions count unchanged; Confirm anyway -> 'v1 confirmed', 'Download book (PDF)' downloads 'Your selections v1.pdf'; Summary shows 'Download book (PDF)'"},
+    {"criterion": "JRN-1462/1463/1468 Confirm", "name": "test_tscheck_pre5.py::test_confirm_rules_and_access", "lane": "backend", "status": "passed", "evidence": "POST /card1/{sid}/confirm {} -> 409 fields [Kitchen · Hob, Master bedroom · Wardrobe]; signed-out -> 401; estimator -> 403; 0 versions created"},
+    {"criterion": "JRN-1464 book PDF quality", "name": "pdf-render-v2 (pdftoppm review of /api/card1/193310c12b82/versions/2/pdf)", "lane": "backend", "status": "passed", "evidence": "12 pages: cover with Hindi 'आपका सुंदर घर, जैसा सोचा', Your home, Whole home board, one page per space with large uncropped images, names, size/finish lines, 'Still to choose: Hob/Wardrobe', closing page; no ₹; no stretched/blank/overflowing pages"},
+    {"criterion": "JRN-1465/1466/1467 versions + share", "name": "test_tscheck_pre5.py::test_v1_frozen_changed_v2_share_and_audit", "lane": "backend", "status": "passed", "evidence": "v1 snapshot + pdf sha256 unchanged after v2; share book version==2; family B share pending='Your selections will appear here after confirmation'. UI (pre5-confirm-v1-v2): 'Changed since v1' -> Confirm -> 'v2 confirmed'; Versions -> v1 still downloads"},
+    {"criterion": "JRN-1469/1470 TV + isolation", "name": "pre5-tv-hub-and-isolation", "lane": "browser", "status": "passed", "evidence": "TV tv-hub visible about 182ms after chapter change; badge 'v2 confirmed'; Living room + Default; no Options/Confirm controls; images 200 image/webp, all loaded; family B hub has no A picks or version badge; B Summary shows 'Your selections will appear here after confirmation'"},
+    {"criterion": "JRN-1471/1472 older families", "name": "test_tscheck_pre5_older_baseline.py", "lane": "backend", "status": "passed", "evidence": "BOOK1 7211078ba654: book JSON sha256 (date stripped) == baseline 392dc6a1abe8...; PDF pages 17 == baseline; share 200; no 'selections' page. Builder test for older-with-selections chapter passed"},
+    {"criterion": "JRN-1473/1474/1475 carry-overs + devices", "name": "pre5-carryovers-devices", "lane": "browser", "status": "passed", "evidence": "During room switch, 0 grid hearts visible, so no stale tap is possible. Hub at 390/1024/1920: scroll overflow 0, 0 visible buttons under 44px. Summary 'Your picks' strip not rendered for a confirmed flat (see action_items)"}
+  ]
+}

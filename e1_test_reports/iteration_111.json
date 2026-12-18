@@ -1,0 +1,25 @@
+{
+  "iteration": 111,
+  "mode": "retest",
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "item": "JRN-1496/1497 image budget not fully measured: the 60-card grid first-screen byte total read 0 from content-length (images cached/chunked), and the Family R Inspirational tab had no clickable card, so 'viewer original never upscaled' and Back-from-viewer could not be exercised. Chapter/sub-tab timings and TV state are measured."},
+    {"type": "note", "severity": "low", "item": "Speed readiness = click until no loading/skeleton testids. Sub-tabs measured ~815 ms p75 (under 1000 but above the 500 ms Plan); chapters 61-218 ms."},
+    {"type": "note", "severity": "low", "item": "GET /api/vv/coverage hides test_only projects by default. The REL1 fixture appears only with include_tests=true (the UI 'tests' toggle). That's by design. All 6 towers are listed."},
+    {"type": "info", "severity": "low", "item": "PRE5 A confirmed in the e2e check (v1). Its share MglStn_... now renders v1. No copy batch applied (preview only). No seeded rows edited."},
+    {"type": "info", "severity": "low", "item": "Stale pre1/book1 share checks were replaced by rel1-older-share-book-renders (DPbMC2...) and rel1-family-r-share-privacy (zK_-...). The old checks pre1-regression-share-book-present and book1-share-pages-content still point at dropped tokens and should be retired."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1498 528-flat load", "name": "test_tscheck_rel1_load.py", "lane": "backend", "status": "passed", "evidence": "3 passed. p75 over 50 calls each, 200 OK for pack / inspo / hub / POST /vv/copy/preview (Aqua→5 models), all ≤800 ms. GET /vv/coverage?include_tests=true lists Aqua, Marine, Olive, Pearl, Aries, Orion. TV state p75 ≤2 s."},
+    {"criterion": "Privacy re-confirm", "name": "rel1_audits.py privacy", "lane": "backend", "status": "passed", "evidence": "responses_checked 23, findings []"},
+    {"criterion": "Regression smoke (roles)", "name": "test_tscheck_rel1_roles.py", "lane": "backend", "status": "passed", "evidence": "18 passed in 3.2s"},
+    {"criterion": "JRN-1496/1497 speed + images", "name": "rel1-present-speed-1024", "lane": "browser", "status": "passed", "evidence": "Family R at 1024 px, warm p75 (5 trials): welcome 80, flat 82, indesign 61, inspiration 132, customise 124, review 218 ms; sub-tabs pattern 819, specific 812, inspirational 816, woa 819 ms (all ≤1000). Image bytes not measured (see note)."},
+    {"criterion": "JRN-1503/1504/1505 polish + navigation", "name": "rel1-polish-coverage-back-nav", "lane": "browser", "status": "passed", "evidence": "Coverage with the tests toggle shows uitest REL1 and all 6 towers, with no '1 flats' / 'n flat' text. The copy preview API labels read '144 flats' / '72 flats' / '48 flats'; history has no bad plurals. Every chapter and sub-tab is reachable in 1-2 taps. Viewer Back was not exercised (no card)."},
+    {"criterion": "Privacy re-confirm", "name": "rel1-family-r-share-privacy", "lane": "browser", "status": "passed", "evidence": "/s/zK_-... renders 'uitest REL1 · Marine', 'Your selections · v1'. No '101' and no ₹ on the page."},
+    {"criterion": "Regression smoke", "name": "rel1-pre5a-e2e-confirm-share", "lane": "browser", "status": "passed", "evidence": "PRE5 A Welcome → Your home → InDesign → Inspiration (Pattern/Specific/Inspirational/WoA) → Choose items → Confirm → 'v1 confirmed' → download 'Your selections v1.pdf' → /s/MglStn_... shows 'uitest PRE5 · Aqua', 1 of 12, no ₹."},
+    {"criterion": "Regression smoke (older share)", "name": "rel1-older-share-book-renders", "lane": "browser", "status": "passed", "evidence": "/s/DPbMC2... renders the book 1 of 17 for TSCHECK-BOOK1 family (Green Meadows · C-1102). 0 broken images, no ₹."}
+  ]
+}

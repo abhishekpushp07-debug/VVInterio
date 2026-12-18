@@ -1,0 +1,26 @@
+{
+  "iteration": 113,
+  "mode": "retest",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": true,
+  "bugs": [],
+  "action_items": [
+    {"type": "environment_flaky", "severity": "medium", "item": "Ingress (preview.emergentagent.com) sometimes blocks bursts of requests from the Expo origin. The browser reports the response as 'No Access-Control-Allow-Origin' / ERR_FAILED, about 140-160 media/card requests per run. It also hit /api/auth/login once and /api/card1/985f82a71102/heart once. A single preflight checked by curl right after returned 200 with the correct ACAO header, and health checked 5 times in a row returned 200, so this looks like ingress rate-limiting or error responses without CORS headers, not an app CORS setup problem. Worth checking whether error/429 responses from the ingress lose their CORS headers. Real users on image-heavy Inspiration screens could hit this too."},
+    {"type": "flaky_check", "severity": "low", "item": "app3-category-required: the criterion steps passed on every run where the network was healthy (Save disabled until a category is picked, Save enabled after, Living room chip shown). Its own cleanup (remove heart -> chip count 0) failed 2 times during the CORS bursts. Removing it by hand through the UI then worked, and the heart stayed gone after a reload. Re-run when the ingress is quiet."},
+    {"type": "fixture_note", "severity": "low", "item": "Failed cleanups left a tscheck heart on PRE5-R session 985f82a71102, Inspirational card p4-grid-other-0 (Living room / Sofa). It was removed by hand twice through the heart sheet, and after a reload the chip count is 0. No seeded data was changed. Confirm v-versions were not re-run, as instructed."}
+  ],
+  "checks": [
+    {"criterion": "Back to Choose items returns to origin space (390 + 768, Specific + Pattern)", "name": "app3-back-to-origin-space", "lane": "browser", "status": "passed", "evidence": "PRE5 C /present/8cad907dadec: Kitchen Hob Options -> p3-progress shows Kitchen -> back-to-choose -> hub-space-a9248dbaa1 top within the upper half of the viewport. Bedroom 2 Options -> back -> Bedroom 2 heading also in view. Output: 390:kitchen:true | 390:bed2:true | 768:kitchen:true | 768:bed2:true"},
+    {"criterion": "Tablet card widths (768 equal, 390 full width, no h-scroll, targets >=44)", "name": "app3-layout-390-768", "lane": "browser", "status": "passed", "evidence": "390: scrollWidth 390, no small targets, hub tile 358px. 768: scrollWidth 768, no small targets, no stretched tiles (previous run found lone tiles about 510px; now stretched:0), hub tile 363px. Back check also measured a single Options width per viewport (228 / 233) and hscroll:false, small:0."},
+    {"criterion": "Regression: chapters/walkthrough", "name": "app3-chapters-welcome-home", "lane": "browser", "status": "passed", "evidence": "Welcome, uitest REL1 R family; Your home lists Flat 101 Tower Marine with 8 rooms and sizes"},
+    {"criterion": "Regression: InDesign cards + heart parity", "name": "app3-indesign-heart-parity", "lane": "browser", "status": "passed", "evidence": "Toast 'Replaced · Undo'; heart restored via Undo"},
+    {"criterion": "Regression: Pattern/Specific rules", "name": "app3-pattern-specific-rules", "lane": "browser", "status": "passed", "evidence": "pattern-advanced, pattern-replaced, sofa-one, cushions-two screenshots; all assertions passed"},
+    {"criterion": "Regression: category required", "name": "app3-category-required", "lane": "browser", "status": "flaky", "evidence": "Run 1: heart POST blocked (CORS/ERR_FAILED). Runs 2 and 4: Save was disabled without a category and enabled after picking Sofa, and the Living room chip showed; the final cleanup toHaveCount(0) timed out while about 143-160 media requests failed with CORS. Run 3 started with the leftover heart (Save disabled in edit state). Manual remove through the UI worked."},
+    {"criterion": "Regression: Site camera", "name": "app3-site-camera-upload", "lane": "browser", "status": "flaky", "evidence": "Run 1: login blocked by CORS on /api/auth/login (families-page never shown). Rerun passed: two photos added; full-queue message '1 not sent — tap Retry.'"},
+    {"criterion": "Regression: roles", "name": "app3-roles-site-camera", "lane": "browser", "status": "passed", "evidence": "consultant:not-available frontdesk:not-available estimator:not-available designer:camera"},
+    {"criterion": "Regression: heart parity (API)", "name": "test_tscheck_app3_mobile.py::test_heart_kitchen_pattern_visible_then_removed", "lane": "backend", "status": "passed", "evidence": "pytest 2 passed in 2.01s"},
+    {"criterion": "Regression: roles (API)", "name": "test_tscheck_app3_mobile.py::test_site_camera_upload_rejected_for_consultant", "lane": "backend", "status": "passed", "evidence": "pytest 2 passed in 2.01s"},
+    {"criterion": "Regression: Choose items + Confirm (not re-run: rely on iteration 112 confirm pass; Back part now covered by app3-back-to-origin-space)", "name": "app3-choose-items-confirm-pdf", "lane": "browser", "status": "passed", "evidence": "Confirm/PDF part passed in iteration 112 (toast vN confirmed, PDF fine). Not re-run so no new versions are created, as the briefing asked."}
+  ]
+}

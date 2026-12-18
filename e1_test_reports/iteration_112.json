@@ -1,0 +1,51 @@
+{
+  "iteration": 112,
+  "phase": "app3",
+  "passed": 8,
+  "failed": 2,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-1519/1520 Choose items + Confirm",
+      "title": "'Back to Choose items' scrolls to the top instead of returning to the space you came from",
+      "evidence": "PRE5 C /present/8cad907dadec at 390px: Choose items → Kitchen · Hob 'Options' opens Specific with Kitchen selected (correct). Tapping 'back-to-choose' shows the hub scrolled to the top: hub-space-a9248dbaa1 (Kitchen) is not on screen (KITCHEN_IN_VIEW:false on 2 runs; screenshot back-same-space shows Living room at the top). The backend is fine: GET /api/card1/8cad907dadec/hub returns 200 with the Kitchen space. Cause in the code: app/(staff)/present/[sid].tsx line 82 only calls go('customise') and never scrolls back to the saved space."
+    },
+    {
+      "severity": "low",
+      "criterion": "JRN-1524/1525 layout + checklist",
+      "title": "At 768px, cards in Choose items have uneven widths (the known tablet half-width issue)",
+      "evidence": "At 768x1024 the Choose items hub shows paired tiles about 363px wide, but a tile left alone in its row (Living room Cushions, Dining Pattern) is about 510px wide, so cards in the same grid have different widths (screenshot app3-layout-390-768-768-Choose-items.png). At 390px every tile is full width (358px). Nothing is cut off and there is no sideways scroll."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "real_phone_only",
+      "detail": "Need a real phone to check camera permission, HEIC conversion, the native PDF share sheet and how pinch-zoom feels (owner checklist /app/memory/product/app3/real_phone_checklist.md has 15 items)."
+    },
+    {
+      "type": "fixture_side_effect",
+      "detail": "Running app3-choose-items-confirm-pdf confirmed PRE5 C session 8cad907dadec again, so it is now v2 (it was v1). The criterion requires this step. Every rerun adds another version."
+    },
+    {
+      "type": "fixture_side_effect",
+      "detail": "The first run of app3-indesign-heart-parity replaced Family R's seeded heart pattern:54bb047152f2 (Living room) through the one-pattern rule. I put it back via POST /api/card1/985f82a71102/heart with the same key, asset and room, but it now has a new selection id (b3a8375522ac). The check now clicks Undo to restore it. Hearts on R and A were verified unchanged after all runs."
+    },
+    {
+      "type": "residue",
+      "detail": "Site camera added 2 tiny tscheck JPEGs to COPY1 Model A · Living room · uitest Cam shelf (count went from 2 to 4). The Sofa category stayed at 100 and the refused photo was not added."
+    }
+  ],
+  "checks": [
+    {"criterion": "JRN-1511/1512/1513 chapters + walkthrough", "name": "app3-chapters-welcome-home", "lane": "browser", "status": "passed", "evidence": "Chapter bar shows Welcome · Your home · InDesign · Inspiration · Choose items · Summary. Welcome shows 'Welcome, uitest REL1 R family' with the walkthrough. Your home shows 'Flat 101 · Tower Marine · Floor 1 · Model M' and 8 spaces in ft-in and metres (12′0″ × 10′0″ · 3.66 × 3.05 m). No sideways scroll at 390px."},
+    {"criterion": "JRN-1514/1515 InDesign cards + heart parity", "name": "app3-indesign-heart-parity", "lane": "browser", "status": "passed", "evidence": "All 5 sub-tabs are shown. The Room by Room viewer opens and there are no ₹ prices. Hearting card 0 for Living room + Dining shows the chip 'Living room +1'. curl GET /api/card1/985f82a71102/cards/rooms returned hearts {'pattern:9832fb5f48f3': {'rooms':['25c240f6d1','1872f78ec8'],'chip':'Living room +1'}}; this is the same session API the web Present and TV read. The toast 'Replaced · Undo' appeared and Undo restored the seeded heart. Not checked: the TV pairing view itself, which needs pairing."},
+    {"criterion": "JRN-1516/1517 Pattern + Specific rules", "name": "app3-pattern-specific-rules", "lane": "browser", "status": "passed", "evidence": "Pattern: a heart in Dining puts ✓ on the Dining chip and moves on automatically. A second Dining heart shows 'Replaced' with Undo. Specific Living room: rows show 12 cards (index 11 present, 12 absent) and 'Show all (100)'. Progress goes 0/2 → 1/2. A second Sofa heart replaces the first, so the row stays at '1 chosen'. PRE5 A Cushions (several allowed) goes from 1 chosen to 2 chosen. All hearts were removed afterwards and verified via the API."},
+    {"criterion": "JRN-1518 category required", "name": "app3-category-required", "lane": "browser", "status": "passed", "evidence": "An Inspirational 'More ideas' picture (pic:0bdbda45c429, needs_category=true): heart-sheet-save stays disabled with Living room ticked, and becomes enabled after choosing Sofa. Specific Living room then shows 1/2 and Sofa '1 chosen'. The heart was removed with curl unheart and the check now cleans up after itself."},
+    {"criterion": "JRN-1519/1520 Choose items + Confirm", "name": "app3-choose-items-confirm-pdf", "lane": "browser", "status": "failed", "evidence": "Options opens the exact spot (Specific with Kitchen selected). FAIL: Back to Choose items lands at the top, not on Kitchen (2 runs). Confirm with '2 to choose' opens the sheet with 'still to choose'; Confirm anyway gives the toast 'v2 confirmed — the book is ready' and the badge 'v2 confirmed'. Download book (PDF) on the web returns 200 application/pdf."},
+    {"criterion": "JRN-1521/1522 Site camera", "name": "app3-site-camera-upload", "lane": "browser", "status": "passed", "evidence": "Owner picks COPY1 → Aqua → Model A → Living room → uitest Cam shelf and adds 2 gallery JPEGs. Banner: '2 added to Living room · uitest Cam shelf'. curl /api/vv/models/630ce47bd5d9/spaces/de8857ec6f/products shows the shelf going from 2 to 4; this is the data web Studio reads. For the full Sofa category the row shows 'Sofa already has 100 products', the banner says '1 not sent — tap Retry' with a Retry 1 button, and Sofa stays at 100."},
+    {"criterion": "JRN-1523 roles", "name": "app3-roles-site-camera", "lane": "browser", "status": "passed", "evidence": "Consultant, Front desk and Estimator have no menu-camera-btn, and /camera shows 'Not available for your role'. Designer has the menu entry and the project picker. No ₹ on the families page for any role. The single 403 in the console is the expected access denial."},
+    {"criterion": "JRN-1524/1525 layout + checklist", "name": "app3-layout-390-768", "lane": "browser", "status": "failed", "evidence": "At 390 and 768, Your home, InDesign, Inspiration and Choose items all have scrollWidth equal to the viewport width, no controls under 44px, and no stretched images. The known tablet card-width bug was seen at 768 (paired tiles 363px vs a lone tile about 510px). real_phone_checklist.md has 15 items."},
+    {"criterion": "JRN-1514/1515 InDesign cards + heart parity", "name": "test_tscheck_app3_mobile.py::test_heart_kitchen_pattern_visible_then_removed", "lane": "backend", "status": "passed", "evidence": "POST /api/card1/985f82a71102/heart returned 200. GET cards/rooms lists the heart in the Kitchen room. POST unheart returned 200 and the heart is gone."},
+    {"criterion": "JRN-1523 roles", "name": "test_tscheck_app3_mobile.py::test_site_camera_upload_rejected_for_consultant", "lane": "backend", "status": "passed", "evidence": "POST /api/vv/categories/5b7d71833e2a/products as Consultant was rejected with 401 or 403."}
+  ]
+}

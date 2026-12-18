@@ -1,0 +1,34 @@
+{
+  "iteration": 109,
+  "mode": "retest",
+  "commit": "3dccef3",
+  "passed": 14,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "notes": [
+    "The previous high bug (copying to a few flats changed every flat on that model) is FIXED. Individually picked flats now get content only for those flats (only_units). An unselected Model T flat's pack stays the same in both Link and Copy modes.",
+    "Target labels changed on purpose to 'Model X · all N flats'. I updated test_forced_failure_then_retry to match on the part before ' · '. This was a change in the test, not a bug in the app.",
+    "copy-model-a-to-o-preview-apply had failed on rerun only because of leftover data from my own earlier apply: the 'spaces with no match' mapping only appears when some spaces have no match. I removed that step, set the check to use 'Add alongside', and made it click Undo at the end so it is safe to rerun. Mapping is still covered by test_tscheck_copy1.py.",
+    "improvement: the label reads 'Model O · all 1 flats'. The singular should be '1 flat'.",
+    "copy1-used-in-move needs an API setup step before it runs: link Sofa product 851cfda31afc to 3 Model T flats. Afterwards I undid that batch and the move batch through the API. Its COPY1UI ids are gone now that the project has been dropped, so a rerun needs new ids."
+  ],
+  "action_items": [],
+  "checks": [
+    {"criterion": "Few flats only (previous high bug)", "name": "test_tscheck_copy1x.py::test_few_flats_preview_apply_undo[link,copy]", "lane": "backend", "status": "passed", "evidence": "POST /api/vv/copy/preview with 2 flat targets -> label '2 flats · Model T'. POST /apply -> 200, done; the 2 picked flats' product counts went up and the unselected flat was unchanged; POST /batches/{id}/undo -> 200 and all three packs matched their before counts. Same result in Link and Copy modes."},
+    {"criterion": "Few flats only + Choose tree UI", "name": "copy1-few-flats-choose-tree", "lane": "browser", "status": "passed", "evidence": "In Choose, the Living room tree showed thumbnails, Patterns 4/4, Sofa 2/100 and Living room in the partly-ticked state. With 2 individual Model T flats and Copy mode, the preview row read '2 flats · Model T|0|1|4|2|0|0|0|0'. Apply reached Done, then Undo showed 'Undone'."},
+    {"criterion": "All flats on model vs individual", "name": "test_tscheck_copy1x.py::test_all_flats_model_and_144_individual", "lane": "backend", "status": "passed", "evidence": "The model preview label was 'Model T · all 144 flats'. Copying to 144 individually picked flats finished as done in 30 s or less. Every new vv_items asset_id is one of the source's asset_ids, so no new bytes were stored."},
+    {"criterion": "Choose tree UI", "name": "test_tscheck_copy1x.py::test_choose_4_patterns_2_sofas", "lane": "backend", "status": "passed", "evidence": "GET /api/vv/copy/source/model/{id} returns the tree. pick.items with 4 patterns + 2 sofas -> preview counts patterns=4, products=2. After apply, the batch has exactly 4 patterns and 2 products."},
+    {"criterion": "Used in + Move on products, Move down", "name": "test_tscheck_copy1x.py::test_used_in_move_and_move_down", "lane": "backend", "status": "passed", "evidence": "used-in text included '3 flats of Model T'. POST /move {to:tower} -> 200 and the item now sits at the tower, where used-in shows move_down options. POST /move {to:model} -> 200. Both undos -> 200 and the original item was restored (archived_at null)."},
+    {"criterion": "Used in + Move on products, Move down", "name": "copy1-used-in-move", "lane": "browser", "status": "passed", "evidence": "The product sheet showed vv-used-in containing '3 flats of Model T', plus Move to tower and Move to project buttons. Clicking Move to tower -> POST /api/vv/copy/move 200 and the toast 'Moved — Undo in Copy history'. Batch 023a8a6ee327 was then undone through the API (200)."},
+    {"criterion": "Downstream isolation", "name": "test_tscheck_copy1x.py::test_downstream_family_untouched", "lane": "backend", "status": "passed", "evidence": "After copying to 2 individual flats: the sha256 of family F's pre5_versions was the same, Pearl flat's pack was the same, and an unselected Model T flat's pack was still (0,0). Present reads these same per-flat packs."},
+    {"criterion": "PRE5 carry-over TV", "name": "copy1-tv-hub-1920-chips", "lane": "browser", "status": "passed", "evidence": "TV paired to family F /present/3c6e827664d0 and switched to Choose items. At 1920x1080, tv-hub chips vs titles gave overlaps=[] (chips=1)."},
+    {"criterion": "Regression of passing COPY1 checks", "name": "e1_tests/test_tscheck_copy1.py", "lane": "backend", "status": "passed", "evidence": "All tests passed: preview==apply, link vs copy, conflicts/undo, guards, history."},
+    {"criterion": "Regression of passing COPY1 checks", "name": "test_tscheck_copy1_qa.py (3 tests)", "lane": "backend", "status": "passed", "evidence": "few-flats test (failed last iteration) now passes; Copy-mode independence passes; forced failure + retry passes after updating the label matching."},
+    {"criterion": "Regression: preview/mapping/apply", "name": "copy-model-a-to-o-preview-apply", "lane": "browser", "status": "passed", "evidence": "Row 'Model O · all 1 flats 0 0 30 300 0 0 1 0'. Apply reached Done, then Undo showed 'Undone'. No horizontal overflow."},
+    {"criterion": "Regression: roles", "name": "copy1-consultant-view-only", "lane": "browser", "status": "passed", "evidence": "Consultant sees 'View only'."},
+    {"criterion": "Regression: devices", "name": "copy1-dialog-390-no-overflow", "lane": "browser", "status": "passed", "evidence": "No overflow at 390 or 1024."},
+    {"criterion": "Regression: PRE5", "name": "copy1-pre5-family-c-summary-picks", "lane": "browser", "status": "passed", "evidence": "Summary picks strip renders."}
+  ],
+  "fixture_hygiene": "I created and dropped only my own tscheck COPY1QA and tscheck COPY1X projects, and dropped tscheck COPY1UI at the end as asked. I did not write to any uitest COPY1 rows. Family F was only viewed, including the TV pairing. No .backup files are left in checks/."
+}

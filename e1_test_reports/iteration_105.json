@@ -1,0 +1,23 @@
+{
+  "iteration": 105,
+  "mode": "retest",
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "detail": "Previous bugs PRE3-B1 (TV mirror of tab/space) and PRE3-B2 (Specific chip progress stale) are fixed in fb57743."},
+    {"type": "note", "detail": "The checks still pointed at the old fixture ids. I remapped every session, space, category and card id to the new fixture (A 9321f1969c0e, B 78346302ca1f). The meeting now resumes the last tab and space, so the checks first click the Pattern tab and the Living room chip."},
+    {"type": "note", "detail": "The archived-sofa 'No longer available' pick on fixture A is used up. The specific-rows check replaces that sofa heart (allow_several=false), so Choose items/Summary can no longer show it. This was covered in iteration 104. To check it again, re-seed the fixture."},
+    {"type": "note", "detail": "Not exercised directly: the Specific chip progress updating on un-heart or Undo (only the hearting path to 2/3 was checked live). Also not re-verified: the older non-VV family's Choose items/Summary pages; only its Inspiration fallback was checked."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "Backend pre3 API (inspo/heart/unheart/present)", "name": "test_tscheck_pre3.py", "lane": "backend", "status": "passed", "evidence": "8 passed in 12.05s"},
+    {"criterion": "PRE3-B1 / JRN-1433 TV mirror", "name": "pre3-tv-mirror-inspiration", "lane": "browser", "status": "passed", "evidence": "Paired TV. Opening a card shows tv-viewer within 4s and closing removes it. After Specific + Dining the TV reads 'SPECIFIC Dining · Nothing here yet' within 2.5s. After Living room it shows 'Living room ♥ Living room ♥ Living room ♥ Living room +1'. No staff toggles shown on the TV. On reopen the meeting came back on the Specific tab and Dining space (resume works)."},
+    {"criterion": "PRE3-B2 / JRN-1423 progress", "name": "pre3-specific-rows-rules", "lane": "browser", "status": "passed", "evidence": "After hearting Sofa + 2 Cushions, chip p3-chip-specific-fe8feddad8 reads 'Living room 2/3' without a reload. Rows Tiles 100|Sofa 2|Cushions 3, show-all 100, Replaced·Undo, and the hearted-only filter all pass."},
+    {"criterion": "Default badges + JRN-1437 No details yet + Toggles + Choose items/Summary", "name": "pre3-picks-archived-details", "lane": "browser", "status": "passed", "evidence": "Auto-advance row 44px and Hearted-only row 44px. Untitled sofa details: 'No details yet | Living room · Sofa | Model'. After hearting a cushion, 2 Default badges remain in Specific and the Pattern grid still has 1 Default. Choose items shows 'YOUR PICKS' and 'The full list for this home is coming soon'. Summary shows 'YOUR PICKS' and 'book for this home is coming soon'. The pick image loaded (300px). 4XX [] (excluding auth/me)."},
+    {"criterion": "Regression: tabs/chips/pattern rules", "name": "pre3-pattern-tab-hearts", "lane": "browser", "status": "passed", "evidence": "Shows 4 tabs and 8 chips, each with DEFAULT. Heart with auto-advance works, replace/Undo works."},
+    {"criterion": "Regression: empty/fallback/isolation", "name": "pre3-empty-isolation-fallback", "lane": "browser", "status": "passed", "evidence": "Flat B shows its own spaces and no ♥. BOOK1 non-VV shows 'Patterns for this home are coming soon'."},
+    {"criterion": "Regression: devices", "name": "pre3-devices-no-overflow", "lane": "browser", "status": "passed", "evidence": "1024/390/1920: no horizontal overflow and no tap targets under 44px. One 400 console entry seen in this check, unattributed; the dedicated 4xx capture on Choose items/Summary was empty."}
+  ]
+}

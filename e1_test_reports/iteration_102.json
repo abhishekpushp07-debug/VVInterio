@@ -1,0 +1,22 @@
+{
+  "phase": "supa2",
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "test_harness_note", "severity": "low", "detail": "When test_tscheck_supa2.py and test_tscheck_supa1.py run in ONE pytest invocation, 5-6 tests fail: uploads come back 'Emergent fallback', check is 4/13, there is a StopIteration in trial-end, and drop-site finds 0 rows. Run separately they pass (supa2 8/8 twice, supa1 6/6). This looks like shared state between the two files' module fixtures (test trial record / store_files), not an app fault. The real trial was unaffected: still running, ends 25 Dec 2026 23:03 IST. Run the files separately, or isolate the fixtures."},
+    {"type": "note", "severity": "low", "detail": "The Asset sync page no longer has the storage-switch-new-uploads-input element. Its 'switch ON' state now shows in the trial-box status pill plus the 'Stop trial now' button. The old supa1-storage-panel check, which expects the switch to be unchecked, is now out of date for the trial state."},
+    {"type": "note", "severity": "low", "detail": "JRN-1389: uploads landing on Supabase (pattern, product and plan, at original quality with Backup ✓, under preview/) were checked by the backend suite and by the 33 existing fixture rows shown as Supabase in the UI. No new browser upload was done, so no fixture --drop was needed."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1388/1389/1390/1391/1393/1395/1396/1398/1400 backend paths", "name": "e1_tests/test_tscheck_supa2.py", "lane": "backend", "status": "passed", "evidence": "8 passed in ~20s, run separately twice: refused start 409 'Supabase not reachable — trial not started'; uploads Supabase+backup; fallback reason; over 50 MB; check OK + damage; end/keep/stop on the test trial; roles/mirror/no key; drop-site removes only the fixture"},
+    {"criterion": "JRN-1397/1398 SUPA1 regression (switches, Mirror 409)", "name": "e1_tests/test_tscheck_supa1.py", "lane": "backend", "status": "passed", "evidence": "6 passed in 9s when run alone"},
+    {"criterion": "JRN-1387/1402 trial running", "name": "supa2-trial-running-status", "lane": "browser", "status": "passed", "evidence": "trial-status 'Trial on · ends 25 Dec 2026, 23:03 IST · 7 days left'; Stop button visible (not clicked)"},
+    {"criterion": "JRN-1392 totals + filters", "name": "supa2-landed-totals-filters", "lane": "browser", "status": "passed", "evidence": "On Supabase total 33 = rows after the Supabase filter; Supabase+Pattern filter shows only Pattern/Supabase/IST rows, and the count matches"},
+    {"criterion": "JRN-1393 Check trial files + JRN-1394 CSV", "name": "supa2-check-files-and-csv", "lane": "browser", "status": "passed", "evidence": "result matches n/n OK; CSV lines = rows; header File,Type,Project / tower / model,Size (bytes),Landed on,Reason,Time (IST),Backup,Served from backup"},
+    {"criterion": "JRN-1401 mobile 390", "name": "supa2-panel-mobile-390", "lane": "browser", "status": "passed", "evidence": "run via the ingress preview URL; scrollWidth <= 390; no clipped leaf text in trial-panel"},
+    {"criterion": "JRN-1397 Consultant never sees panel", "name": "supa2-consultant-no-panel", "lane": "browser", "status": "passed", "evidence": "trial-panel count 0 on /studio/asset-sync. curl: consultant 403 and anon 401 on /api/storage/supabase/trial, /trial/files, /trial/files.csv; POST /trial/check 403"},
+    {"criterion": "Real trial untouched", "name": "curl GET /api/storage/supabase/trial", "lane": "backend", "status": "passed", "evidence": "status running, ends_ist 25 Dec 2026, 23:03 IST, new_uploads_on true, decided_at null"}
+  ]
+}

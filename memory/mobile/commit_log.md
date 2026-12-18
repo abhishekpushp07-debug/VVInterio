@@ -36,3 +36,17 @@
   - Seg chips (chapter bar and every chip row): tap selects on onPress, plus a release fallback when a few px of drift made the horizontal scroller cancel the press (no double fire, a real drag still scrolls); aria-selected exposed
   - Present go(): latest tap wins (late PATCH answers can't revert the chapter)
 - **Files modified**: src/auth.tsx, src/ui.tsx, src/spec/Sites.tsx, app/(staff)/families/index.tsx, app/(staff)/spec/[kind]/[pid].tsx, app/(staff)/present/[sid].tsx
+
+## Iteration 3 — APP3 Present 2.0 parity + Site camera
+- **Commit**: ef0702a
+- **Date**: 2026-12-18T23:29Z
+- **Changes**: New Present chapter set (Welcome/Your home/InDesign/Inspiration/Choose items/Summary); InDesign sub-tabs with universal cards, viewer, CARD1 heart sheet + Replaced·Undo; Inspiration Pattern/Specific/Inspirational/WoA; Choose items hub with Options deep-link, Confirm sheet, version badge, PDF book; Summary picks + book; Site camera (Owner/Designer) to PAT1/PROD1 multipart with JPEG conversion and Retry; WebFrame onError.
+- **Files modified**: app/(staff)/present/[sid].tsx, app/(staff)/camera.tsx, app/(staff)/families/index.tsx, src/p2/{cards,views,meeting}.tsx, src/WebFrame(.web).tsx, src/spec/Sites.tsx, src/toast.tsx, yarn.lock
+- **Web files referenced**: frontend/src/present2/{Welcome,HomeDetails,InDesignShell,InspirationShell,InspoBrowse,PicksStrip,VvSummary}.jsx, present2/cards/{Card,CardGrid,HeartSheet}.jsx, pages/p5/{Present,Stage}.jsx
+
+## Iteration 3.1 — APP3 fix round 1 (iteration_112 report)
+- **Commit**: 313316c
+- **Date**: 2026-12-18T23:39Z
+- **Changes**: Options saves origin space/category; Back to Choose items scrolls the hub so that space is at the top (onLayout of hub + space, scrollTo once). Hub and Summary cards use fixed column widths (1 col <700, 2 cols ≥700, 3 cols ≥1100), so a lone card keeps the column width.
+- **Files modified**: app/(staff)/present/[sid].tsx, src/p2/meeting.tsx
+- **Web files referenced**: none new
