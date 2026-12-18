@@ -36,7 +36,8 @@ SCENE = {
 AVOID = ("No people, faces, hands or pets. No deities, idols, figurines, statues or sculptures of people or animals. No text, letters, numbers, posters with words, "
          "book titles, logos or brand names anywhere. No figurative art: plain abstract art or none. "
          "An upper-floor apartment in an Indian city: any window shows other residential towers, the city or tree-tops from high up, or has sheer curtains drawn — "
-         "never a garden, lawn, palms, sea, beach, hills, forest, fields or single houses. Not a villa, hotel, showroom or café; no swimming pool. "
+         "never a garden, lawn, palms, sea, beach, hills, forest, fields, low-rise houses or a street close below. Not a villa, hotel, showroom or café; no swimming pool. "
+         "No radiators, panel heaters, fireplaces or wood stoves; not European, Nordic or New York loft architecture; no product labels on bottles or appliances. "
          "Straight, undistorted lines. Not a render look: a real photograph.")
 
 

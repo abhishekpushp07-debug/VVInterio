@@ -62,7 +62,7 @@ def _spend(kinds):
 
 
 def test_spend_and_switches(owner):
-    assert _spend(["vibe2_image"]) == 899.36  # V2.4c total; V2.5/V2.9 spent nothing
+    assert _spend(["vibe2_image"]) == 997.92 <= 1500  # BC1b batch7 total; hard cap ₹1,500
     assert _spend(["mbr3_image", "mbr4_image", "mbr5_image"]) == 1983.52
     sw = owner.get("/paid-ai").json()["switches"]
     assert not any(sw[k] for k in ("vibe2", "mbr3", "mbr4", "mbr5"))
