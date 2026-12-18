@@ -5,6 +5,7 @@
   python scripts/vibe1_spot.py singles [ID ...]  → every distinct full-width single-picture row (16:9) cut from the posters
   python scripts/vibe1_spot.py pages ID          → the whole poster in 1400×800 full-width crops
   python scripts/vibe1_spot.py reject '{"pid": "reason"}'  → spot-check reject (never picked again anywhere); then vibe1_review.py settle
+  python scripts/vibe1_spot.py rows ROOM [ID ...] (V2.5: only these posters)
   python scripts/vibe1_spot.py rows ROOM         → every approved poster's ROOM row at poster size (e.g. Balcony)"""
 import json
 import os
@@ -127,8 +128,10 @@ def pages(i):
     print(im.size, (im.height + 799) // 800)
 
 
-def rows(room):
+def rows(room, only=None):
     for vb in approved():
+        if only and vb["id"] not in only:
+            continue
         if not any(r["room"] == room for r in vb["rows"]):
             continue
         H, ops, _, _ = R.plan(vb, R.ImageDraw.Draw(Image.new("RGB", (10, 10))))
@@ -167,4 +170,4 @@ if __name__ == "__main__":
     elif c == "pages":
         pages(sys.argv[2])
     elif c == "rows":
-        rows(sys.argv[2])
+        rows(sys.argv[2], sys.argv[3:] or None)
