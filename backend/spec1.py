@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from core import AppError, db, now_iso
 from media import make_asset
+from meetings import KINDS
 from routes_studio import roles_only
 from sim1 import LIVE, code_of
 
@@ -229,5 +230,82 @@ async def restore(iid: str, user=Depends(WRITE)):
     return await out({**it, "archived_at": None})
 
 
-async def resolve(fid, with_hidden=False):  # S1.3
-    return []
+def label(it, p, names):
+    if it["place_kind"] == "flat":
+        return "From this home" if p["personal"] else "From this flat"
+    return f"From tower {names.get(it['place_id'], '')}".strip() if it["place_kind"] == "tower" else f"From project {names.get(it['place_id'], '')}".strip()
+
+
+async def resolve(fid, with_hidden=False):
+    """S1.3: a flat's items — its own, its tower's and its project's (meetings.KINDS: flat before tower before project). A photo placed twice shows once,
+    from its most specific place. Items hidden from this flat are dropped (or, with_hidden, kept and marked for the flat page's restore switch)."""
+    p = await place("flat", fid)
+    ors = [{"place_kind": "flat", "place_id": fid}]
+    if not p["personal"]:
+        ors += [{"place_kind": "project", "place_id": p["site_id"]}] + ([{"place_kind": "tower", "place_id": p["tower_id"]}] if p["tower_id"] else [])
+    names = {p["site_id"]: p["society"], p["tower_id"]: p["tower"]}
+    cats, rooms = await tags_of("categories"), await tags_of("rooms")
+    rows = [i async for i in db.spec_items.find({"$or": ors, "archived_at": None}, {"_id": 0})]
+    rows.sort(key=lambda i: i["created_at"], reverse=True)
+    rows.sort(key=lambda i: KINDS[i["place_kind"]])
+    seen, res = set(), []
+    for i in rows:
+        hidden = fid in (i.get("hidden_flats") or [])
+        if (hidden and not with_hidden) or i["sha256"] in seen:
+            continue
+        if not hidden:
+            seen.add(i["sha256"])
+        res.append({**await out(i, cats, rooms), "from": label(i, p, names), "hidden": hidden})
+    return res
+
+
+@router.get("/flats/{fid}/resolved", summary="SPEC1: one flat's Specific pictures after inheritance, dedupe and hides, grouped by category and room (CAT1 order) — for INSP2 and the mobile app")
+async def resolved(fid: str, user=Depends(READ)):
+    p = await place("flat", fid)
+    cats, rooms = await tags_of("categories"), await tags_of("rooms")
+    groups = {}
+    for x in await resolve(fid):
+        g = groups.setdefault(x["category_id"], {"category_id": x["category_id"], "category": x["category"], "order": (cats.get(x["category_id"]) or {}).get("order", 10 ** 6), "rooms": {}})
+        g["rooms"].setdefault(x["room_id"], {"room_id": x["room_id"], "room": x["room"], "order": (rooms.get(x["room_id"]) or {}).get("order", 10 ** 6), "items": []})["items"].append(x)
+    out_ = sorted(groups.values(), key=lambda g: (g["order"], g["category"]))
+    for g in out_:
+        g["rooms"] = sorted(g["rooms"].values(), key=lambda r: (r["order"], r["room"]))
+    return {"flat": p, "count": sum(len(r["items"]) for g in out_ for r in g["rooms"]), "groups": out_}
+
+
+async def scope_flats(it):
+    q = {"flat": {"id": it["place_id"]}, "tower": {"tower_id": it["place_id"]}, "project": {"site_id": it["place_id"]}}[it["place_kind"]]
+    return [u async for u in db.units.find({**q, **LIVE}, {"_id": 0})]
+
+
+@router.get("/items/{iid}/flats", summary="SPEC1: 'Shown in N flats' — every flat the item reaches, by tower, hidden ones marked")
+async def item_flats(iid: str, user=Depends(READ)):
+    it = await item(iid)
+    units = await scope_flats(it)
+    towers = {t["id"]: t async for t in db.towers.find({"id": {"$in": list({u.get("tower_id") for u in units})}}, {"_id": 0, "id": 1, "code": 1, "hidden": 1})}
+    hid, by = set(it.get("hidden_flats") or []), {}
+    for u in units:
+        t = towers.get(u.get("tower_id")) or {}
+        g = by.setdefault(t.get("id"), {"tower_id": t.get("id"), "tower": "Homes" if t.get("hidden") else f"Tower {t.get('code', '')}", "code": t.get("code") or "", "flats": []})
+        g["flats"].append({"id": u["id"], "code": code_of(u, t), "hidden": u["id"] in hid})
+    rows = sorted(by.values(), key=lambda g: g["code"])
+    for g in rows:
+        g["flats"].sort(key=lambda f: (len(f["code"]), f["code"]))
+    return {"item_id": iid, "total": len(units), "shown_in": sum(1 for u in units if u["id"] not in hid), "towers": rows}
+
+
+class HideIn(BaseModel):
+    flats: List[str] = Field(min_length=1, max_length=2000)
+    hidden: bool = True
+
+
+@router.post("/items/{iid}/hide", summary="SPEC1: 'Hide from flats…' — hide (or restore, hidden=false) one item for the chosen flats only; never deletes it")
+async def hide(iid: str, b: HideIn, user=Depends(WRITE)):
+    it = await item(iid)
+    ok = {u["id"] for u in await scope_flats(it)}
+    bad = [f for f in b.flats if f not in ok]
+    if bad:
+        raise AppError(400, f"{len(bad)} of the chosen flats don't get this picture")
+    op = {"$addToSet": {"hidden_flats": {"$each": b.flats}}} if b.hidden else {"$pull": {"hidden_flats": {"$in": b.flats}}}
+    await db.spec_items.update_one({"id": iid}, {**op, "$set": {"updated_at": now_iso()}})
+    return await item_flats(iid, user)
