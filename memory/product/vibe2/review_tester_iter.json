@@ -1,0 +1,269 @@
+[
+ {
+  "board": "VB-MB-054",
+  "render_id": "63e03eeb-0936-530b-bce1-df452d9d6a5a",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-067",
+  "render_id": "ef2798f7-0e23-545d-9ae0-6c27bfa5d0c0",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "976879187747",
+    "reason": "Western open loft with tall factory-style windows; not an Indian apartment"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "d0229253e112",
+    "reason": "European flat kitchen with ornate cornice/crown moulding; non-Indian (Western/Nordic) apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-072",
+  "render_id": "b50b0493-946e-5b0d-b9dc-bbf6a64ac2f5",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Study",
+    "picture_id": "5099ceddf84e",
+    "reason": "Nordic flat (panel heater, European doors, baroque gilt mirror, many book spines); non-Indian (Western/Nordic) apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-081",
+  "render_id": "2885762f-e4bf-5c06-aea5-1a1c000f64db",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "33c9c14fa01e",
+    "reason": "European period flat: ceiling rosette, crown moulding, tall sash windows; non-Indian (Western/Nordic) apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-132",
+  "render_id": "cfc5458b-e682-5827-a072-8359da5d14fe",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "976879187747",
+    "reason": "Western open loft with tall factory-style windows; not an Indian apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-137",
+  "render_id": "8205d54f-8d17-5da7-8ecd-062d5c146058",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Study",
+    "picture_id": "a0373fa0305a",
+    "reason": "window view onto a close low-rise building at low floor"
+   },
+   {
+    "row": "Study",
+    "picture_id": "6872ebb08714",
+    "reason": "window view onto a close low-rise building at low floor"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-140",
+  "render_id": "d5c4b298-1ace-594a-81e6-d901e6f740d6",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-066",
+  "render_id": "247d48b4-6a67-5082-b50a-63da8677a4a2",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Balcony",
+    "picture_id": "f4cc33fe6ce4",
+    "reason": "balcony view over low-rise houses, lawns and palm trees"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-367",
+  "render_id": "61dd2a29-a73f-5258-be4d-505cccc50fb8",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "cee39effdf6e",
+    "reason": "readable product label on bottle ('FACIAL OIL')"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-007",
+  "render_id": "f28201b0-0482-5f71-bba8-a8cba13c4318",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Foyer",
+    "picture_id": "3ce172224516",
+    "reason": "Scandinavian timber single house interior (panelled wood walls, cat-flap door); not an Indian apartment"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "d0229253e112",
+    "reason": "European flat kitchen with ornate cornice; non-Indian (Western/Nordic) apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-008",
+  "render_id": "c9f1ab61-8a74-546a-940a-7998b4504038",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "25967f52736a",
+    "reason": "near-identical to the other kitchen 39cae76ec117 on the same poster (same layout, cabinets, lantern)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-011",
+  "render_id": "9a02fab6-8aab-5f9a-955e-8d097582726f",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-012",
+  "render_id": "9410140e-1943-5d7b-9674-70b4ba4b8880",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "6fad99a1ce9a",
+    "reason": "Scandinavian house with wood-burning stove; non-Indian (Western/Nordic) apartment"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "6231b5392a4b",
+    "reason": "readable text on planters ('AVIA'); CGI"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-024",
+  "render_id": "18c12e0f-346d-53c7-9aa1-bde41cc6d66e",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "c376b41b857c",
+    "reason": "window view of low-rise houses with tiled roof; children's drawings of people (figure art) and dolls"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-030",
+  "render_id": "36403f4d-3609-53ef-9905-4f9a07f925d9",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "2cbe5af6d1df",
+    "reason": "Western flat (parquet, US sockets, framed foreign city-skyline print); non-Indian (Western/Nordic) apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-038",
+  "render_id": "0f23b4f3-e35e-5897-ae59-f743ebb0306e",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "bcd1bb3d1afa",
+    "reason": "warped CGI bathroom (odd dark glass slab, unreal lighting); Western"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-039",
+  "render_id": "5c0f9c3b-c233-5a72-b706-198a7f5185e0",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Balcony",
+    "picture_id": "9583c0e536b5",
+    "reason": "foreign high-rise balcony with BBQ grill over sea/lake view"
+   },
+   {
+    "row": "Master bedroom",
+    "picture_id": "bd53d2bb6f9e",
+    "reason": "European flat (IKEA-style, radiator-era doors); non-Indian (Western/Nordic) apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-040",
+  "render_id": "cd3958d2-5986-5c03-a677-019792573937",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "00adf4d8204b",
+    "reason": "European period flat: ornate cornice, radiator, brick street building outside; non-Indian (Western/Nordic) apartment"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-160",
+  "render_id": "e0ba0998-77aa-5aaf-9402-5015849f5c76",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Study",
+    "picture_id": "5099ceddf84e",
+    "reason": "Nordic flat (panel heater, European doors, gilt mirror); non-Indian (Western/Nordic) apartment"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "0bcf0fe8b970",
+    "reason": "white loft bed + grey armchair Western room; reads teen/adult, not a child's room"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "4ff30178de30",
+    "reason": "near-identical to kitchen 624b6efe9163 on same poster"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "121e2f23b9a3",
+    "reason": "near-identical to dining 746b8db4c2fa on same poster"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-162",
+  "render_id": "9effb425-4014-5ef5-945d-5201b855ee06",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "561ecc8b2c1b",
+    "reason": "Nordic bathroom with readable Aesop bottle labels"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "0bcf0fe8b970",
+    "reason": "white loft bed + grey armchair Western room; reads teen/adult, not a child's room"
+   }
+  ]
+ }
+]

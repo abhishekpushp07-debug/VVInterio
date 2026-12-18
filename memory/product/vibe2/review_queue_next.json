@@ -1,0 +1,108 @@
+{
+ "for": "next independent tester pass (whole poster, full resolution)",
+ "at": "2026-12-19",
+ "boards": [
+  {
+   "board": "VB-MB-003",
+   "level": "minimal",
+   "render_id": "12bc4416-c0a3-574d-a662-9114c4a56c25",
+   "render_h": 4101
+  },
+  {
+   "board": "VB-MB-005",
+   "level": "minimal",
+   "render_id": "c83886fc-fbef-581a-aec8-b8aea431f5ba",
+   "render_h": 4460
+  },
+  {
+   "board": "VB-MB-008",
+   "level": "minimal",
+   "render_id": "89c2ded1-6cc0-576c-b78b-a051156ec824",
+   "render_h": 4173
+  },
+  {
+   "board": "VB-MB-012",
+   "level": "minimal",
+   "render_id": "6e556193-a619-5c38-95f3-421edf51f6db",
+   "render_h": 4338
+  },
+  {
+   "board": "VB-MB-022",
+   "level": "minimal",
+   "render_id": "7e7492b9-095d-5c0a-9a1d-e76c3bb5ffbb",
+   "render_h": 3630
+  },
+  {
+   "board": "VB-MB-030",
+   "level": "minimal",
+   "render_id": "9e1e93c3-f41d-5783-be40-852a458d7171",
+   "render_h": 3343
+  },
+  {
+   "board": "VB-MB-038",
+   "level": "minimal",
+   "render_id": "75a8b4c6-344e-5417-b4c5-2b5a184737c6",
+   "render_h": 3862
+  },
+  {
+   "board": "VB-MB-066",
+   "level": "royal",
+   "render_id": "7cc1dcc1-9bf5-5fbe-bba4-c43aa8facce1",
+   "render_h": 5645
+  },
+  {
+   "board": "VB-MB-067",
+   "level": "modern",
+   "render_id": "951d2542-dfb0-5be5-8865-ad878b7cb3d5",
+   "render_h": 3664
+  },
+  {
+   "board": "VB-MB-071",
+   "level": "modern",
+   "render_id": "ca950b4e-2c08-5608-80d7-30c6e2d53d42",
+   "render_h": 4444
+  },
+  {
+   "board": "VB-MB-081",
+   "level": "modern",
+   "render_id": "2885762f-e4bf-5c06-aea5-1a1c000f64db",
+   "render_h": 5144
+  },
+  {
+   "board": "VB-MB-099",
+   "level": "royal",
+   "render_id": "137dadd3-e83a-5822-a53f-78c63cd539d5",
+   "render_h": 4625
+  },
+  {
+   "board": "VB-MB-105",
+   "level": "royal",
+   "render_id": "0c395f1a-585f-5e4e-b161-3b5e47997cf0",
+   "render_h": 4338
+  },
+  {
+   "board": "VB-MB-132",
+   "level": "modern",
+   "render_id": "db691f02-cbd9-57ae-95f5-a0771062fe19",
+   "render_h": 3917
+  },
+  {
+   "board": "VB-MB-137",
+   "level": "modern",
+   "render_id": "ca79cb6d-13cd-56fa-be5c-0925fb15c4b1",
+   "render_h": 4697
+  },
+  {
+   "board": "VB-MB-162",
+   "level": "minimal",
+   "render_id": "2260a9c7-e978-50fd-b42b-dc5b7ad1e126",
+   "render_h": 3917
+  },
+  {
+   "board": "VB-MB-367",
+   "level": "royal",
+   "render_id": "bbeaab1a-b598-5a3f-a4b2-a6354c9e39db",
+   "render_h": 3377
+  }
+ ]
+}
