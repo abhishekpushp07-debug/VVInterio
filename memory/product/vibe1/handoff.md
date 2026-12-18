@@ -70,3 +70,4 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - Content-gap export regenerated: needs_more_rooms.csv (349 boards, 1278 rows) + summary.
 - Renders: renders/VB-MB-033-minimal-approved.jpg (Neutral Minimalism), VB-MB-053-modern-approved.jpg (Sage & Stone), VB-MB-107-luxe-approved.jpg (Champagne Luxe).
 - Guard before → now: 0 changed; ledger 1810 / ₹1,983.52. Vibe tests 14/14. /api/health and /api/openapi.json return 200. tscheck archived (incl. d4830d34e868, 4fc5cb1ce60a, 8fc9f6973a9c).
+- Round 6 (18 Dec): 60 pictures → 27 approved, 33 rejected. After settle: 57 approved boards, 16 composed waiting, 350 Needs more rooms.
