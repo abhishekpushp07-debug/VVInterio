@@ -40,13 +40,15 @@ export const HeartBtn = ({ on, onClick, testid, label = "Favourite" }) => (
 export function useSelection(fid, unitId, path) {
   const [data, setData] = useState(null);
   const [stale, setStale] = useState(false);
+  const [error, setError] = useState(null);
   const ver = useRef(0);
   const load = useCallback(async () => {
     if (!fid || !path) return;
     const r = await api.get(`/families/${fid}/${path}`, { params: { unit_id: unitId || undefined } });
-    ver.current = r.data.version; setData(r.data); setStale(false);
+    ver.current = r.data.version; setData(r.data); setStale(false); setError(null);
   }, [fid, unitId, path]);
-  useEffect(() => { load().catch((e) => toast.error(errMsg(e))); }, [load]);
+  // PRE1: a flat that is not set up yet (400) shows a calm inline state, not an endless placeholder + toast
+  useEffect(() => { load().catch((e) => { setError(errMsg(e)); if (e.response?.status !== 400) toast.error(errMsg(e)); }); }, [load]);
   const queue = useRef(Promise.resolve());
   // same-device writes run one after another, each with the version left by the previous one
   const send = useCallback(async (body, { ok, undo } = {}) => {
@@ -68,7 +70,7 @@ export function useSelection(fid, unitId, path) {
     queue.current = run.catch(() => null);
     return run;
   }, [send]);
-  return { data, load, op, stale, ver };
+  return { data, load, op, stale, ver, error };
 }
 
 export const StaleBanner = ({ stale, reload }) => stale ? (

@@ -159,7 +159,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [film, setFilm] = useState(null);
   const closeFilm = () => { setFilm(null); onFilm && onFilm({ package_id: null, playing: false, pos: 0 }); };
   const [theme, setTheme] = useState("minimal");
-  const { data: d, op, stale, load } = useSelection(fid, unitId, unitId ? `indesign?theme=${theme}${showPrices ? "&prices=true" : ""}` : null);
+  const { data: d, op, stale, load, error } = useSelection(fid, unitId, unitId ? `indesign?theme=${theme}${showPrices ? "&prices=true" : ""}` : null);
   const [open, setOpen] = useState(null);
   const [room, setRoom] = useState(null);
   const [cmp, setCmp] = useState(false);
@@ -204,6 +204,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
     <p className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</p>
     {mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
       : mode === "posters" ? <PresentGallery fam={{ id: fid, unit_id: null, name: famName }} role={user?.role} /> : <p className="pearl rounded-2xl p-4 text-sm text-ink/75" data-testid="indesign-no-flat">{fit.message}</p>}</div>;
+  if (!d && error && mode !== "posters") return <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid="indesign-no-flat-type">{error}</p>;
   if (!d) return <div className="grid gap-4 md:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="aspect-[3/4] lg-skeleton rounded-[26px]" />)}</div>;
   return (
     <div className="space-y-5" data-testid="chapter-indesign">

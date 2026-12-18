@@ -36,9 +36,10 @@ function Row({ r, op, focus, active }) {
 }
 
 export default function ColoursChapter({ fid, unitId, theme, onFocus }) {
-  const { data: d, op, stale, load } = useSelection(fid, unitId, `colours${theme ? `?theme=${theme}` : ""}`);
+  const { data: d, op, stale, load, error } = useSelection(fid, unitId, `colours${theme ? `?theme=${theme}` : ""}`);
   const [act, setAct] = useState(null);
   useEffect(() => { onFocus({ theme }); }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!d && error) return <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid="colours-no-flat">{error}</p>;
   if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" data-testid="colours-loading" />;
   const focus = (x) => { setAct(`${x.room_id}:${x.board}`); onFocus({ ...x, theme }); };
   return <div className="space-y-8" data-testid="chapter-colours">
