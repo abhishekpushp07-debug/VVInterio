@@ -1,6 +1,6 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T10:06:30.297380+00:00",
+ "at": "2026-12-18T10:13:44.253871+00:00",
  "boards": [
   {
    "board": "VB-MB-012",
@@ -105,6 +105,12 @@
    "render_id": "5b059212-7f04-5481-a1d7-3d721fd87938"
   },
   {
+   "board": "VB-MB-103",
+   "level": "Luxe",
+   "title": "Ivory Neo-classical",
+   "render_id": "612015d2-a255-5d3d-89de-4cc0edd4ea81"
+  },
+  {
    "board": "VB-MB-105",
    "level": "Luxe",
    "title": "Ivory Neo-classical",
@@ -177,6 +183,12 @@
    "render_id": "dd502bb8-2d62-5bc1-8437-8b6b2f663caa"
   },
   {
+   "board": "VB-MB-196",
+   "level": "Minimal",
+   "title": "Rice Paper Minimal",
+   "render_id": "06e909b6-6c5d-5966-b6d5-5cf974aaab5b"
+  },
+  {
    "board": "VB-MB-205",
    "level": "Modern",
    "title": "Cinnamon Oak",
@@ -217,6 +229,12 @@
    "level": "Modern",
    "title": "Mumbai Art Deco",
    "render_id": "2ce796b1-b751-5bde-80f4-43ce492deadb"
+  },
+  {
+   "board": "VB-MB-347",
+   "level": "Minimal",
+   "title": "Wabi-Sabi",
+   "render_id": "4115ab3a-076c-55ba-ab48-48c8fb1d118d"
   },
   {
    "board": "VB-MB-362",

@@ -5,49 +5,6 @@
    "room": "Kids room",
    "palette_family": "dark mustard",
    "material_family": "brass",
-   "score": 9.420000000000002,
-   "boards_need_1": 1,
-   "boards_need_2": 25,
-   "styles": [
-    "modern-2",
-    "royal-3",
-    "sage-stone"
-   ],
-   "boards": [
-    "MB-225",
-    "MB-227",
-    "MB-228",
-    "MB-229",
-    "MB-256",
-    "MB-257",
-    "MB-258",
-    "MB-259",
-    "MB-260",
-    "MB-262",
-    "MB-294",
-    "MB-296",
-    "MB-297",
-    "MB-299",
-    "MB-300",
-    "MB-301",
-    "MB-462",
-    "MB-463",
-    "MB-465",
-    "MB-466",
-    "MB-482",
-    "MB-485",
-    "MB-507",
-    "MB-508",
-    "MB-509",
-    "MB-510"
-   ],
-   "rank": 1
-  },
-  {
-   "level": "royal",
-   "room": "Master bedroom",
-   "palette_family": "dark mustard",
-   "material_family": "brass",
    "score": 8.260000000000002,
    "boards_need_1": 1,
    "boards_need_2": 22,
@@ -57,10 +14,11 @@
     "sage-stone"
    ],
    "boards": [
-    "MB-225",
+    "MB-227",
     "MB-228",
     "MB-229",
     "MB-256",
+    "MB-257",
     "MB-258",
     "MB-259",
     "MB-260",
@@ -68,29 +26,28 @@
     "MB-294",
     "MB-296",
     "MB-297",
-    "MB-298",
     "MB-299",
     "MB-300",
     "MB-301",
     "MB-462",
+    "MB-463",
     "MB-465",
     "MB-466",
-    "MB-482",
     "MB-485",
-    "MB-508",
+    "MB-507",
     "MB-509",
     "MB-510"
    ],
-   "rank": 2
+   "rank": 1
   },
   {
    "level": "royal",
    "room": "Living",
    "palette_family": "dark mustard",
    "material_family": "brass",
-   "score": 7.4300000000000015,
-   "boards_need_1": 0,
-   "boards_need_2": 22,
+   "score": 7.600000000000001,
+   "boards_need_1": 1,
+   "boards_need_2": 20,
    "styles": [
     "modern-2",
     "royal-3",
@@ -116,20 +73,19 @@
     "MB-466",
     "MB-485",
     "MB-507",
-    "MB-508",
     "MB-509",
     "MB-510"
    ],
-   "rank": 3
+   "rank": 2
   },
   {
    "level": "royal",
    "room": "Dining",
    "palette_family": "dark mustard",
    "material_family": "brass",
-   "score": 7.260000000000001,
+   "score": 6.930000000000001,
    "boards_need_1": 0,
-   "boards_need_2": 22,
+   "boards_need_2": 21,
    "styles": [
     "modern-2",
     "sage-stone",
@@ -153,9 +109,45 @@
     "MB-463",
     "MB-465",
     "MB-466",
-    "MB-482",
     "MB-485",
     "MB-507",
+    "MB-509",
+    "MB-510"
+   ],
+   "rank": 3
+  },
+  {
+   "level": "royal",
+   "room": "Master bedroom",
+   "palette_family": "dark mustard",
+   "material_family": "brass",
+   "score": 6.6000000000000005,
+   "boards_need_1": 0,
+   "boards_need_2": 20,
+   "styles": [
+    "modern-2",
+    "royal-3",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-228",
+    "MB-229",
+    "MB-256",
+    "MB-258",
+    "MB-259",
+    "MB-260",
+    "MB-262",
+    "MB-294",
+    "MB-296",
+    "MB-297",
+    "MB-298",
+    "MB-299",
+    "MB-300",
+    "MB-301",
+    "MB-462",
+    "MB-465",
+    "MB-466",
+    "MB-485",
     "MB-509",
     "MB-510"
    ],
@@ -166,16 +158,15 @@
    "room": "Kitchen",
    "palette_family": "dark mustard",
    "material_family": "brass",
-   "score": 6.770000000000001,
+   "score": 5.61,
    "boards_need_1": 0,
-   "boards_need_2": 20,
+   "boards_need_2": 17,
    "styles": [
     "modern-2",
     "royal-3",
     "royal-1"
    ],
    "boards": [
-    "MB-227",
     "MB-229",
     "MB-256",
     "MB-257",
@@ -191,21 +182,19 @@
     "MB-462",
     "MB-463",
     "MB-466",
-    "MB-482",
     "MB-507",
-    "MB-508",
     "MB-510"
    ],
    "rank": 5
   },
   {
    "level": "royal",
-   "room": "Master bedroom",
+   "room": "Kids room",
    "palette_family": "dark deep plum",
    "material_family": "marble",
-   "score": 2.81,
+   "score": 2.31,
    "boards_need_1": 0,
-   "boards_need_2": 8,
+   "boards_need_2": 7,
    "styles": [
     "modern-2",
     "royal-4",
@@ -216,7 +205,6 @@
     "MB-119",
     "MB-120",
     "MB-121",
-    "MB-382",
     "MB-384",
     "MB-397",
     "MB-401"
@@ -225,102 +213,31 @@
   },
   {
    "level": "royal",
-   "room": "Master bedroom",
-   "palette_family": "light terracotta",
+   "room": "Kids room",
+   "palette_family": "dark deep plum",
    "material_family": "brass",
-   "score": 2.65,
+   "score": 2.31,
    "boards_need_1": 0,
    "boards_need_2": 7,
    "styles": [
-    "minimal-2",
-    "sage-stone",
-    "royal-3"
+    "modern-2",
+    "modern-4",
+    "modern-5"
    ],
    "boards": [
-    "MB-211",
-    "MB-212",
-    "MB-213",
-    "MB-452",
-    "MB-454",
-    "MB-455",
-    "MB-456"
+    "MB-125",
+    "MB-128",
+    "MB-130",
+    "MB-326",
+    "MB-402",
+    "MB-526",
+    "MB-528"
    ],
    "rank": 7
   },
   {
    "level": "royal",
-   "room": "Kids room",
-   "palette_family": "light mustard",
-   "material_family": "marble",
-   "score": 2.4800000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 7,
-   "styles": [
-    "modern-1",
-    "minimal-2",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-232",
-    "MB-234",
-    "MB-237",
-    "MB-238",
-    "MB-239",
-    "MB-470",
-    "MB-471"
-   ],
-   "rank": 8
-  },
-  {
-   "level": "royal",
-   "room": "Kitchen",
-   "palette_family": "dark deep plum",
-   "material_family": "marble",
-   "score": 2.48,
-   "boards_need_1": 0,
-   "boards_need_2": 7,
-   "styles": [
-    "modern-2",
-    "royal-4",
-    "warm-neutral"
-   ],
-   "boards": [
-    "MB-117",
-    "MB-119",
-    "MB-121",
-    "MB-382",
-    "MB-384",
-    "MB-397",
-    "MB-401"
-   ],
-   "rank": 9
-  },
-  {
-   "level": "royal",
-   "room": "Kitchen",
-   "palette_family": "light terracotta",
-   "material_family": "brass",
-   "score": 2.32,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "royal-3",
-    "minimal-2",
-    "sage-stone"
-   ],
-   "boards": [
-    "MB-211",
-    "MB-212",
-    "MB-213",
-    "MB-452",
-    "MB-454",
-    "MB-456"
-   ],
-   "rank": 10
-  },
-  {
-   "level": "royal",
-   "room": "Kids room",
+   "room": "Master bedroom",
    "palette_family": "dark deep plum",
    "material_family": "marble",
    "score": 2.31,
@@ -340,31 +257,7 @@
     "MB-397",
     "MB-401"
    ],
-   "rank": 11
-  },
-  {
-   "level": "royal",
-   "room": "Kids room",
-   "palette_family": "dark deep plum",
-   "material_family": "brass",
-   "score": 2.31,
-   "boards_need_1": 0,
-   "boards_need_2": 7,
-   "styles": [
-    "modern-2",
-    "modern-4",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-125",
-    "MB-128",
-    "MB-130",
-    "MB-326",
-    "MB-402",
-    "MB-526",
-    "MB-528"
-   ],
-   "rank": 12
+   "rank": 8
   },
   {
    "level": "royal",
@@ -388,122 +281,7 @@
     "MB-526",
     "MB-528"
    ],
-   "rank": 13
-  },
-  {
-   "level": "royal",
-   "room": "Dining",
-   "palette_family": "light mustard",
-   "material_family": "marble",
-   "score": 2.1500000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "minimal-2",
-    "modern-1",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-232",
-    "MB-237",
-    "MB-238",
-    "MB-239",
-    "MB-470",
-    "MB-471"
-   ],
-   "rank": 14
-  },
-  {
-   "level": "royal",
-   "room": "Kitchen",
-   "palette_family": "light mustard",
-   "material_family": "marble",
-   "score": 2.1500000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-1",
-    "minimal-2",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-232",
-    "MB-234",
-    "MB-237",
-    "MB-238",
-    "MB-239",
-    "MB-471"
-   ],
-   "rank": 15
-  },
-  {
-   "level": "royal",
-   "room": "Dining",
-   "palette_family": "dark deep plum",
-   "material_family": "marble",
-   "score": 2.15,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-2",
-    "royal-4",
-    "warm-neutral"
-   ],
-   "boards": [
-    "MB-117",
-    "MB-120",
-    "MB-121",
-    "MB-382",
-    "MB-397",
-    "MB-401"
-   ],
-   "rank": 16
-  },
-  {
-   "level": "royal",
-   "room": "Dining",
-   "palette_family": "light terracotta",
-   "material_family": "brass",
-   "score": 2.15,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "minimal-2",
-    "sage-stone",
-    "minimal-4"
-   ],
-   "boards": [
-    "MB-211",
-    "MB-212",
-    "MB-213",
-    "MB-452",
-    "MB-455",
-    "MB-456"
-   ],
-   "rank": 17
-  },
-  {
-   "level": "royal",
-   "room": "Living",
-   "palette_family": "light terracotta",
-   "material_family": "brass",
-   "score": 2.15,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "minimal-2",
-    "sage-stone",
-    "minimal-4"
-   ],
-   "boards": [
-    "MB-211",
-    "MB-212",
-    "MB-213",
-    "MB-454",
-    "MB-455",
-    "MB-456"
-   ],
-   "rank": 18
+   "rank": 9
   },
   {
    "level": "royal",
@@ -526,7 +304,30 @@
     "MB-526",
     "MB-528"
    ],
-   "rank": 19
+   "rank": 10
+  },
+  {
+   "level": "royal",
+   "room": "Kitchen",
+   "palette_family": "dark deep plum",
+   "material_family": "marble",
+   "score": 1.9800000000000002,
+   "boards_need_1": 0,
+   "boards_need_2": 6,
+   "styles": [
+    "modern-2",
+    "royal-4",
+    "warm-neutral"
+   ],
+   "boards": [
+    "MB-117",
+    "MB-119",
+    "MB-121",
+    "MB-384",
+    "MB-397",
+    "MB-401"
+   ],
+   "rank": 11
   },
   {
    "level": "royal",
@@ -549,16 +350,60 @@
     "MB-402",
     "MB-526"
    ],
-   "rank": 20
+   "rank": 12
   },
   {
    "level": "royal",
-   "room": "Living",
+   "room": "Dining",
+   "palette_family": "dark deep plum",
+   "material_family": "marble",
+   "score": 1.6500000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "modern-2",
+    "royal-4",
+    "warm-neutral"
+   ],
+   "boards": [
+    "MB-117",
+    "MB-120",
+    "MB-121",
+    "MB-397",
+    "MB-401"
+   ],
+   "rank": 13
+  },
+  {
+   "level": "royal",
+   "room": "Dining",
+   "palette_family": "light terracotta",
+   "material_family": "brass",
+   "score": 1.6500000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "minimal-4",
+    "minimal-2",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-211",
+    "MB-212",
+    "MB-213",
+    "MB-455",
+    "MB-456"
+   ],
+   "rank": 14
+  },
+  {
+   "level": "royal",
+   "room": "Kids room",
    "palette_family": "light mustard",
    "material_family": "marble",
-   "score": 1.9800000000000002,
+   "score": 1.6500000000000001,
    "boards_need_1": 0,
-   "boards_need_2": 6,
+   "boards_need_2": 5,
    "styles": [
     "modern-1",
     "modern-5",
@@ -568,34 +413,10 @@
     "MB-234",
     "MB-237",
     "MB-238",
-    "MB-239",
     "MB-470",
     "MB-471"
    ],
-   "rank": 21
-  },
-  {
-   "level": "royal",
-   "room": "Master bedroom",
-   "palette_family": "light mustard",
-   "material_family": "marble",
-   "score": 1.9800000000000002,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-1",
-    "modern-5",
-    "minimal-2"
-   ],
-   "boards": [
-    "MB-234",
-    "MB-237",
-    "MB-238",
-    "MB-239",
-    "MB-470",
-    "MB-471"
-   ],
-   "rank": 22
+   "rank": 15
   },
   {
    "level": "royal",
@@ -617,7 +438,116 @@
     "MB-384",
     "MB-401"
    ],
-   "rank": 23
+   "rank": 16
+  },
+  {
+   "level": "royal",
+   "room": "Living",
+   "palette_family": "light terracotta",
+   "material_family": "brass",
+   "score": 1.6500000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "minimal-4",
+    "minimal-2",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-211",
+    "MB-212",
+    "MB-213",
+    "MB-455",
+    "MB-456"
+   ],
+   "rank": 17
+  },
+  {
+   "level": "royal",
+   "room": "Living",
+   "palette_family": "light mustard",
+   "material_family": "marble",
+   "score": 1.6500000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "modern-1",
+    "modern-5",
+    "minimal-2"
+   ],
+   "boards": [
+    "MB-234",
+    "MB-237",
+    "MB-238",
+    "MB-470",
+    "MB-471"
+   ],
+   "rank": 18
+  },
+  {
+   "level": "royal",
+   "room": "Master bedroom",
+   "palette_family": "light terracotta",
+   "material_family": "brass",
+   "score": 1.6500000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "minimal-4",
+    "minimal-2",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-211",
+    "MB-212",
+    "MB-213",
+    "MB-455",
+    "MB-456"
+   ],
+   "rank": 19
+  },
+  {
+   "level": "royal",
+   "room": "Master bedroom",
+   "palette_family": "light mustard",
+   "material_family": "marble",
+   "score": 1.6500000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "modern-1",
+    "modern-5",
+    "minimal-2"
+   ],
+   "boards": [
+    "MB-234",
+    "MB-237",
+    "MB-238",
+    "MB-470",
+    "MB-471"
+   ],
+   "rank": 20
+  },
+  {
+   "level": "royal",
+   "room": "Dining",
+   "palette_family": "light mustard",
+   "material_family": "marble",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-1",
+    "minimal-2",
+    "modern-4"
+   ],
+   "boards": [
+    "MB-237",
+    "MB-238",
+    "MB-470",
+    "MB-471"
+   ],
+   "rank": 21
   },
   {
    "level": "royal",
@@ -638,7 +568,7 @@
     "MB-527",
     "MB-529"
    ],
-   "rank": 24
+   "rank": 22
   },
   {
    "level": "royal",
@@ -659,7 +589,7 @@
     "MB-455",
     "MB-456"
    ],
-   "rank": 25
+   "rank": 23
   },
   {
    "level": "royal",
@@ -679,6 +609,48 @@
     "MB-329",
     "MB-527",
     "MB-529"
+   ],
+   "rank": 24
+  },
+  {
+   "level": "royal",
+   "room": "Kitchen",
+   "palette_family": "light terracotta",
+   "material_family": "brass",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "minimal-4",
+    "royal-3",
+    "royal-5"
+   ],
+   "boards": [
+    "MB-211",
+    "MB-212",
+    "MB-213",
+    "MB-456"
+   ],
+   "rank": 25
+  },
+  {
+   "level": "royal",
+   "room": "Kitchen",
+   "palette_family": "light mustard",
+   "material_family": "marble",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-1",
+    "modern-5",
+    "royal-1"
+   ],
+   "boards": [
+    "MB-234",
+    "MB-237",
+    "MB-238",
+    "MB-471"
    ],
    "rank": 26
   },
@@ -1016,189 +988,162 @@
    "rank": 45
   },
   {
-   "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark sage",
-   "material_family": "brass",
-   "score": 5.8100000000000005,
-   "boards_need_1": 2,
-   "boards_need_2": 10,
-   "styles": [
-    "modern-2",
-    "sage-stone",
-    "modern-4"
-   ],
-   "boards": [
-    "MB-219",
-    "MB-220",
-    "MB-221",
-    "MB-222",
-    "MB-223",
-    "MB-224",
-    "MB-432",
-    "MB-435",
-    "MB-457",
-    "MB-458",
-    "MB-460",
-    "MB-461"
-   ],
-   "rank": 46
-  },
-  {
    "level": "minimal",
-   "room": "Living",
+   "room": "Master bedroom",
    "palette_family": "light sage",
    "material_family": "brass",
-   "score": 5.3100000000000005,
-   "boards_need_1": 3,
-   "boards_need_2": 7,
+   "score": 2.9800000000000004,
+   "boards_need_1": 1,
+   "boards_need_2": 6,
    "styles": [
-    "modern-1",
+    "minimal-4",
     "scandinavian",
-    "modern-4"
-   ],
-   "boards": [
-    "MB-266",
-    "MB-267",
-    "MB-271",
-    "MB-272",
-    "MB-340",
-    "MB-445",
-    "MB-488",
-    "MB-489",
-    "MB-490",
-    "MB-491"
-   ],
-   "rank": 47
-  },
-  {
-   "level": "modern",
-   "room": "Living",
-   "palette_family": "dark sage",
-   "material_family": "brass",
-   "score": 5.15,
-   "boards_need_1": 2,
-   "boards_need_2": 8,
-   "styles": [
-    "modern-2",
-    "sage-stone",
     "modern-1"
    ],
    "boards": [
-    "MB-219",
-    "MB-220",
-    "MB-221",
-    "MB-222",
-    "MB-223",
-    "MB-224",
-    "MB-435",
-    "MB-458",
-    "MB-460",
-    "MB-461"
-   ],
-   "rank": 48
-  },
-  {
-   "level": "modern",
-   "room": "Master bedroom",
-   "palette_family": "dark sage",
-   "material_family": "brass",
-   "score": 4.8100000000000005,
-   "boards_need_1": 2,
-   "boards_need_2": 8,
-   "styles": [
-    "modern-2",
-    "sage-stone",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-220",
-    "MB-221",
-    "MB-222",
-    "MB-223",
-    "MB-224",
-    "MB-432",
-    "MB-435",
-    "MB-457",
-    "MB-460",
-    "MB-461"
-   ],
-   "rank": 49
-  },
-  {
-   "level": "minimal",
-   "room": "Master bedroom",
-   "palette_family": "light sage",
-   "material_family": "brass",
-   "score": 4.640000000000001,
-   "boards_need_1": 2,
-   "boards_need_2": 8,
-   "styles": [
-    "scandinavian",
-    "modern-1",
-    "japandi"
-   ],
-   "boards": [
-    "MB-267",
     "MB-271",
-    "MB-272",
     "MB-338",
     "MB-340",
     "MB-442",
     "MB-445",
-    "MB-489",
     "MB-490",
     "MB-491"
    ],
-   "rank": 50
+   "rank": 46
   },
   {
    "level": "minimal",
    "room": "Kitchen",
    "palette_family": "light sage",
    "material_family": "brass",
-   "score": 4.3100000000000005,
-   "boards_need_1": 2,
-   "boards_need_2": 7,
+   "score": 2.6500000000000004,
+   "boards_need_1": 1,
+   "boards_need_2": 5,
+   "styles": [
+    "minimal-4",
+    "sage-stone",
+    "scandinavian"
+   ],
+   "boards": [
+    "MB-271",
+    "MB-338",
+    "MB-340",
+    "MB-442",
+    "MB-488",
+    "MB-491"
+   ],
+   "rank": 47
+  },
+  {
+   "level": "minimal",
+   "room": "Living",
+   "palette_family": "light sage",
+   "material_family": "brass",
+   "score": 2.6500000000000004,
+   "boards_need_1": 1,
+   "boards_need_2": 5,
+   "styles": [
+    "modern-1",
+    "minimal-4",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-271",
+    "MB-340",
+    "MB-445",
+    "MB-488",
+    "MB-490",
+    "MB-491"
+   ],
+   "rank": 48
+  },
+  {
+   "level": "modern",
+   "room": "Living",
+   "palette_family": "dark sage",
+   "material_family": "brass",
+   "score": 2.65,
+   "boards_need_1": 1,
+   "boards_need_2": 5,
    "styles": [
     "modern-2",
     "sage-stone",
     "scandinavian"
    ],
    "boards": [
-    "MB-266",
-    "MB-271",
-    "MB-272",
-    "MB-338",
-    "MB-340",
-    "MB-442",
-    "MB-488",
-    "MB-489",
-    "MB-491"
+    "MB-220",
+    "MB-222",
+    "MB-435",
+    "MB-458",
+    "MB-460",
+    "MB-461"
+   ],
+   "rank": 49
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "dark sage",
+   "material_family": "brass",
+   "score": 2.49,
+   "boards_need_1": 1,
+   "boards_need_2": 4,
+   "styles": [
+    "minimal-4",
+    "japandi",
+    "minimal-1"
+   ],
+   "boards": [
+    "MB-220",
+    "MB-222",
+    "MB-432",
+    "MB-458",
+    "MB-461"
+   ],
+   "rank": 50
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark mustard",
+   "material_family": "brass",
+   "score": 2.31,
+   "boards_need_1": 0,
+   "boards_need_2": 7,
+   "styles": [
+    "modern-2",
+    "sage-stone",
+    "minimal-1"
+   ],
+   "boards": [
+    "MB-143",
+    "MB-145",
+    "MB-202",
+    "MB-203",
+    "MB-412",
+    "MB-447",
+    "MB-451"
    ],
    "rank": 51
   },
   {
    "level": "modern",
-   "room": "Master bedroom",
+   "room": "Kids room",
    "palette_family": "dark mustard",
    "material_family": "brass",
-   "score": 4.3100000000000005,
-   "boards_need_1": 1,
-   "boards_need_2": 9,
+   "score": 2.31,
+   "boards_need_1": 0,
+   "boards_need_2": 7,
    "styles": [
     "modern-2",
-    "royal-1",
-    "minimal-1"
+    "sage-stone",
+    "minimal-2"
    ],
    "boards": [
-    "MB-142",
+    "MB-143",
     "MB-145",
-    "MB-198",
     "MB-200",
-    "MB-202",
     "MB-203",
-    "MB-205",
     "MB-412",
     "MB-447",
     "MB-451"
@@ -1206,51 +1151,47 @@
    "rank": 52
   },
   {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark mustard",
+   "level": "minimal",
+   "room": "Kids room",
+   "palette_family": "light sage",
    "material_family": "brass",
-   "score": 3.8100000000000005,
-   "boards_need_1": 1,
-   "boards_need_2": 8,
+   "score": 2.31,
+   "boards_need_1": 0,
+   "boards_need_2": 7,
    "styles": [
-    "modern-2",
-    "sage-stone",
-    "scandinavian"
+    "japandi",
+    "minimal-4",
+    "modern-2"
    ],
    "boards": [
-    "MB-143",
-    "MB-198",
-    "MB-200",
-    "MB-202",
-    "MB-203",
-    "MB-205",
-    "MB-412",
-    "MB-447",
-    "MB-451"
+    "MB-338",
+    "MB-340",
+    "MB-442",
+    "MB-445",
+    "MB-488",
+    "MB-490",
+    "MB-491"
    ],
    "rank": 53
   },
   {
    "level": "modern",
-   "room": "Kids room",
+   "room": "Kitchen",
    "palette_family": "dark mustard",
    "material_family": "brass",
-   "score": 3.3100000000000005,
+   "score": 2.31,
    "boards_need_1": 0,
-   "boards_need_2": 9,
+   "boards_need_2": 7,
    "styles": [
     "modern-2",
-    "royal-1",
-    "sage-stone"
+    "sage-stone",
+    "royal-3"
    ],
    "boards": [
-    "MB-142",
     "MB-143",
-    "MB-145",
     "MB-200",
+    "MB-202",
     "MB-203",
-    "MB-205",
     "MB-412",
     "MB-447",
     "MB-451"
@@ -1259,402 +1200,57 @@
   },
   {
    "level": "modern",
-   "room": "Kids room",
-   "palette_family": "dark sage",
-   "material_family": "brass",
-   "score": 2.9800000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 8,
-   "styles": [
-    "modern-2",
-    "scandinavian",
-    "sage-stone"
-   ],
-   "boards": [
-    "MB-219",
-    "MB-221",
-    "MB-222",
-    "MB-432",
-    "MB-435",
-    "MB-457",
-    "MB-460",
-    "MB-461"
-   ],
-   "rank": 55
-  },
-  {
-   "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light sage",
-   "material_family": "brass",
-   "score": 2.97,
-   "boards_need_1": 0,
-   "boards_need_2": 9,
-   "styles": [
-    "scandinavian",
-    "minimal-4",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-271",
-    "MB-338",
-    "MB-340",
-    "MB-442",
-    "MB-445",
-    "MB-488",
-    "MB-489",
-    "MB-490",
-    "MB-491"
-   ],
-   "rank": 56
-  },
-  {
-   "level": "modern",
    "room": "Master bedroom",
-   "palette_family": "light terracotta",
-   "material_family": "brass",
-   "score": 2.8200000000000003,
-   "boards_need_1": 1,
-   "boards_need_2": 5,
-   "styles": [
-    "modern-5",
-    "scandinavian",
-    "monochrome"
-   ],
-   "boards": [
-    "MB-153",
-    "MB-306",
-    "MB-420",
-    "MB-430",
-    "MB-511",
-    "MB-515"
-   ],
-   "rank": 57
-  },
-  {
-   "level": "modern",
-   "room": "Dining",
    "palette_family": "dark mustard",
    "material_family": "brass",
-   "score": 2.8100000000000005,
+   "score": 2.31,
    "boards_need_1": 0,
-   "boards_need_2": 8,
+   "boards_need_2": 7,
    "styles": [
     "modern-2",
     "minimal-1",
-    "sage-stone"
+    "minimal-2"
    ],
    "boards": [
-    "MB-142",
-    "MB-143",
     "MB-145",
+    "MB-200",
     "MB-202",
     "MB-203",
     "MB-412",
     "MB-447",
     "MB-451"
    ],
-   "rank": 58
-  },
-  {
-   "level": "modern",
-   "room": "Living",
-   "palette_family": "dark mustard",
-   "material_family": "brass",
-   "score": 2.4800000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 7,
-   "styles": [
-    "modern-2",
-    "sage-stone",
-    "scandinavian"
-   ],
-   "boards": [
-    "MB-143",
-    "MB-145",
-    "MB-200",
-    "MB-202",
-    "MB-203",
-    "MB-205",
-    "MB-451"
-   ],
-   "rank": 59
+   "rank": 55
   },
   {
    "level": "modern",
    "room": "Master bedroom",
-   "palette_family": "dark deep plum",
-   "material_family": "brass",
-   "score": 2.4800000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 7,
-   "styles": [
-    "modern-2",
-    "royal-1",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-248",
-    "MB-250",
-    "MB-251",
-    "MB-254",
-    "MB-310",
-    "MB-315",
-    "MB-477"
-   ],
-   "rank": 60
-  },
-  {
-   "level": "modern",
-   "room": "Living",
-   "palette_family": "light terracotta",
-   "material_family": "brass",
-   "score": 2.3200000000000003,
-   "boards_need_1": 1,
-   "boards_need_2": 4,
-   "styles": [
-    "scandinavian",
-    "modern-2",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-153",
-    "MB-306",
-    "MB-420",
-    "MB-430",
-    "MB-515"
-   ],
-   "rank": 61
-  },
-  {
-   "level": "minimal",
-   "room": "Dining",
-   "palette_family": "light sage",
-   "material_family": "brass",
-   "score": 2.31,
-   "boards_need_1": 0,
-   "boards_need_2": 7,
-   "styles": [
-    "minimal-4",
-    "scandinavian",
-    "japandi"
-   ],
-   "boards": [
-    "MB-271",
-    "MB-338",
-    "MB-442",
-    "MB-445",
-    "MB-488",
-    "MB-490",
-    "MB-491"
-   ],
-   "rank": 62
-  },
-  {
-   "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark deep plum",
-   "material_family": "brass",
-   "score": 2.1500000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-2",
-    "royal-1",
-    "minimal-2"
-   ],
-   "boards": [
-    "MB-248",
-    "MB-251",
-    "MB-254",
-    "MB-310",
-    "MB-315",
-    "MB-477"
-   ],
-   "rank": 63
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark deep plum",
-   "material_family": "brass",
-   "score": 2.1500000000000004,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-2",
-    "modern-5",
-    "royal-1"
-   ],
-   "boards": [
-    "MB-248",
-    "MB-250",
-    "MB-254",
-    "MB-310",
-    "MB-315",
-    "MB-477"
-   ],
-   "rank": 64
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
    "palette_family": "dark sage",
    "material_family": "brass",
-   "score": 2.15,
+   "score": 2.1500000000000004,
    "boards_need_1": 0,
    "boards_need_2": 6,
    "styles": [
-    "minimal-2",
-    "royal-4",
-    "modern-2"
+    "minimal-1",
+    "modern-2",
+    "sage-stone"
    ],
    "boards": [
     "MB-220",
     "MB-222",
     "MB-432",
-    "MB-457",
-    "MB-458",
+    "MB-435",
+    "MB-460",
     "MB-461"
    ],
-   "rank": 65
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark charcoal",
-   "material_family": "fluted",
-   "score": 2.0,
-   "boards_need_1": 2,
-   "boards_need_2": 0,
-   "styles": [
-    "minimal-2",
-    "minimal-5",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-074",
-    "MB-369"
-   ],
-   "rank": 66
-  },
-  {
-   "level": "modern",
-   "room": "Living",
-   "palette_family": "dark charcoal",
-   "material_family": "fluted",
-   "score": 2.0,
-   "boards_need_1": 2,
-   "boards_need_2": 0,
-   "styles": [
-    "minimal-2",
-    "minimal-5",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-074",
-    "MB-369"
-   ],
-   "rank": 67
-  },
-  {
-   "level": "modern",
-   "room": "Kids room",
-   "palette_family": "dark deep plum",
-   "material_family": "brass",
-   "score": 1.9800000000000002,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-2",
-    "royal-1",
-    "modern-3"
-   ],
-   "boards": [
-    "MB-250",
-    "MB-251",
-    "MB-254",
-    "MB-310",
-    "MB-315",
-    "MB-477"
-   ],
-   "rank": 68
-  },
-  {
-   "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light pink",
-   "material_family": "brass",
-   "score": 1.9800000000000002,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-1",
-    "minimal-4",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-288",
-    "MB-291",
-    "MB-292",
-    "MB-293",
-    "MB-504",
-    "MB-505"
-   ],
-   "rank": 69
-  },
-  {
-   "level": "minimal",
-   "room": "Living",
-   "palette_family": "light pink",
-   "material_family": "brass",
-   "score": 1.9800000000000002,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-1",
-    "minimal-4",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-288",
-    "MB-291",
-    "MB-292",
-    "MB-293",
-    "MB-504",
-    "MB-505"
-   ],
-   "rank": 70
-  },
-  {
-   "level": "minimal",
-   "room": "Master bedroom",
-   "palette_family": "light pink",
-   "material_family": "brass",
-   "score": 1.9800000000000002,
-   "boards_need_1": 0,
-   "boards_need_2": 6,
-   "styles": [
-    "modern-1",
-    "minimal-4",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-288",
-    "MB-291",
-    "MB-292",
-    "MB-293",
-    "MB-504",
-    "MB-505"
-   ],
-   "rank": 71
+   "rank": 56
   },
   {
    "level": "modern",
    "room": "Dining",
    "palette_family": "light terracotta",
    "material_family": "brass",
-   "score": 1.82,
+   "score": 1.99,
    "boards_need_1": 0,
    "boards_need_2": 5,
    "styles": [
@@ -1669,95 +1265,212 @@
     "MB-430",
     "MB-511"
    ],
-   "rank": 72
+   "rank": 57
   },
   {
    "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark charcoal",
-   "material_family": "brass",
-   "score": 1.6600000000000001,
-   "boards_need_1": 1,
-   "boards_need_2": 2,
-   "styles": [
-    "modern-1",
-    "modern-4",
-    "royal-4"
-   ],
-   "boards": [
-    "MB-282",
-    "MB-368",
-    "MB-499"
-   ],
-   "rank": 73
-  },
-  {
-   "level": "minimal",
-   "room": "Dining",
-   "palette_family": "light neutral",
-   "material_family": "brass",
-   "score": 1.6600000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 4,
-   "styles": [
-    "minimal-4",
-    "modern-1",
-    "modern-2"
-   ],
-   "boards": [
-    "MB-343",
-    "MB-344",
-    "MB-346",
-    "MB-347"
-   ],
-   "rank": 74
-  },
-  {
-   "level": "modern",
-   "room": "Kids room",
-   "palette_family": "dark charcoal",
-   "material_family": "brass",
-   "score": 1.6600000000000001,
-   "boards_need_1": 1,
-   "boards_need_2": 2,
-   "styles": [
-    "modern-1",
-    "modern-4",
-    "royal-4"
-   ],
-   "boards": [
-    "MB-282",
-    "MB-368",
-    "MB-499"
-   ],
-   "rank": 75
-  },
-  {
-   "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light neutral",
-   "material_family": "brass",
-   "score": 1.6600000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 4,
-   "styles": [
-    "minimal-4",
-    "modern-1",
-    "modern-2"
-   ],
-   "boards": [
-    "MB-343",
-    "MB-344",
-    "MB-346",
-    "MB-347"
-   ],
-   "rank": 76
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
+   "room": "Master bedroom",
    "palette_family": "light terracotta",
    "material_family": "brass",
+   "score": 1.99,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "modern-5",
+    "scandinavian",
+    "monochrome"
+   ],
+   "boards": [
+    "MB-153",
+    "MB-306",
+    "MB-420",
+    "MB-430",
+    "MB-511"
+   ],
+   "rank": 58
+  },
+  {
+   "level": "minimal",
+   "room": "Dining",
+   "palette_family": "light sage",
+   "material_family": "brass",
+   "score": 1.9800000000000002,
+   "boards_need_1": 0,
+   "boards_need_2": 6,
+   "styles": [
+    "japandi",
+    "minimal-4",
+    "scandinavian"
+   ],
+   "boards": [
+    "MB-338",
+    "MB-442",
+    "MB-445",
+    "MB-488",
+    "MB-490",
+    "MB-491"
+   ],
+   "rank": 59
+  },
+  {
+   "level": "minimal",
+   "room": "Kids room",
+   "palette_family": "light pink",
+   "material_family": "brass",
+   "score": 1.9800000000000002,
+   "boards_need_1": 0,
+   "boards_need_2": 6,
+   "styles": [
+    "modern-1",
+    "minimal-4",
+    "modern-5"
+   ],
+   "boards": [
+    "MB-288",
+    "MB-291",
+    "MB-292",
+    "MB-293",
+    "MB-504",
+    "MB-505"
+   ],
+   "rank": 60
+  },
+  {
+   "level": "modern",
+   "room": "Living",
+   "palette_family": "dark mustard",
+   "material_family": "brass",
+   "score": 1.9800000000000002,
+   "boards_need_1": 0,
+   "boards_need_2": 6,
+   "styles": [
+    "modern-2",
+    "sage-stone",
+    "minimal-1"
+   ],
+   "boards": [
+    "MB-143",
+    "MB-145",
+    "MB-200",
+    "MB-202",
+    "MB-203",
+    "MB-451"
+   ],
+   "rank": 61
+  },
+  {
+   "level": "minimal",
+   "room": "Living",
+   "palette_family": "light pink",
+   "material_family": "brass",
+   "score": 1.9800000000000002,
+   "boards_need_1": 0,
+   "boards_need_2": 6,
+   "styles": [
+    "modern-1",
+    "minimal-4",
+    "modern-5"
+   ],
+   "boards": [
+    "MB-288",
+    "MB-291",
+    "MB-292",
+    "MB-293",
+    "MB-504",
+    "MB-505"
+   ],
+   "rank": 62
+  },
+  {
+   "level": "minimal",
+   "room": "Master bedroom",
+   "palette_family": "light pink",
+   "material_family": "brass",
+   "score": 1.9800000000000002,
+   "boards_need_1": 0,
+   "boards_need_2": 6,
+   "styles": [
+    "modern-1",
+    "minimal-4",
+    "modern-5"
+   ],
+   "boards": [
+    "MB-288",
+    "MB-291",
+    "MB-292",
+    "MB-293",
+    "MB-504",
+    "MB-505"
+   ],
+   "rank": 63
+  },
+  {
+   "level": "modern",
+   "room": "Kids room",
+   "palette_family": "dark sage",
+   "material_family": "brass",
+   "score": 1.8200000000000003,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "minimal-1",
+    "modern-2",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-222",
+    "MB-432",
+    "MB-435",
+    "MB-460",
+    "MB-461"
+   ],
+   "rank": 64
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark charcoal",
+   "material_family": "brass",
+   "score": 1.6600000000000001,
+   "boards_need_1": 1,
+   "boards_need_2": 2,
+   "styles": [
+    "modern-1",
+    "modern-4",
+    "royal-4"
+   ],
+   "boards": [
+    "MB-282",
+    "MB-368",
+    "MB-499"
+   ],
+   "rank": 65
+  },
+  {
+   "level": "modern",
+   "room": "Kids room",
+   "palette_family": "dark charcoal",
+   "material_family": "brass",
+   "score": 1.6600000000000001,
+   "boards_need_1": 1,
+   "boards_need_2": 2,
+   "styles": [
+    "modern-1",
+    "modern-4",
+    "royal-4"
+   ],
+   "boards": [
+    "MB-282",
+    "MB-368",
+    "MB-499"
+   ],
+   "rank": 66
+  },
+  {
+   "level": "minimal",
+   "room": "Kitchen",
+   "palette_family": "light sage",
+   "material_family": "plaster",
    "score": 1.6600000000000001,
    "boards_need_1": 1,
    "boards_need_2": 2,
@@ -1767,11 +1480,53 @@
     "modern-2"
    ],
    "boards": [
-    "MB-153",
-    "MB-306",
-    "MB-515"
+    "MB-196",
+    "MB-443",
+    "MB-446"
    ],
-   "rank": 77
+   "rank": 67
+  },
+  {
+   "level": "minimal",
+   "room": "Living",
+   "palette_family": "light sage",
+   "material_family": "plaster",
+   "score": 1.6600000000000001,
+   "boards_need_1": 1,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "minimal-4",
+    "modern-2"
+   ],
+   "boards": [
+    "MB-196",
+    "MB-443",
+    "MB-446"
+   ],
+   "rank": 68
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark sage",
+   "material_family": "brass",
+   "score": 1.6500000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 5,
+   "styles": [
+    "modern-2",
+    "sage-stone",
+    "scandinavian"
+   ],
+   "boards": [
+    "MB-220",
+    "MB-222",
+    "MB-435",
+    "MB-460",
+    "MB-461"
+   ],
+   "rank": 69
   },
   {
    "level": "modern",
@@ -1793,29 +1548,7 @@
     "MB-478",
     "MB-481"
    ],
-   "rank": 78
-  },
-  {
-   "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark terracotta",
-   "material_family": "linen",
-   "score": 1.6500000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 5,
-   "styles": [
-    "modern-2",
-    "indian-contemporary",
-    "minimal-2"
-   ],
-   "boards": [
-    "MB-274",
-    "MB-277",
-    "MB-279",
-    "MB-493",
-    "MB-496"
-   ],
-   "rank": 79
+   "rank": 70
   },
   {
    "level": "minimal",
@@ -1837,29 +1570,29 @@
     "MB-504",
     "MB-505"
    ],
-   "rank": 80
+   "rank": 71
   },
   {
    "level": "modern",
    "room": "Kids room",
-   "palette_family": "dark terracotta",
-   "material_family": "linen",
+   "palette_family": "dark deep plum",
+   "material_family": "brass",
    "score": 1.6500000000000001,
    "boards_need_1": 0,
    "boards_need_2": 5,
    "styles": [
     "modern-2",
-    "indian-contemporary",
-    "minimal-2"
+    "modern-3",
+    "royal-1"
    ],
    "boards": [
-    "MB-274",
-    "MB-277",
-    "MB-279",
-    "MB-493",
-    "MB-496"
+    "MB-250",
+    "MB-251",
+    "MB-254",
+    "MB-310",
+    "MB-315"
    ],
-   "rank": 81
+   "rank": 72
   },
   {
    "level": "modern",
@@ -1881,29 +1614,7 @@
     "MB-478",
     "MB-481"
    ],
-   "rank": 82
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark terracotta",
-   "material_family": "linen",
-   "score": 1.6500000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 5,
-   "styles": [
-    "modern-2",
-    "indian-contemporary",
-    "minimal-2"
-   ],
-   "boards": [
-    "MB-274",
-    "MB-277",
-    "MB-279",
-    "MB-493",
-    "MB-496"
-   ],
-   "rank": 83
+   "rank": 73
   },
   {
    "level": "minimal",
@@ -1925,7 +1636,7 @@
     "MB-293",
     "MB-505"
    ],
-   "rank": 84
+   "rank": 74
   },
   {
    "level": "modern",
@@ -1947,225 +1658,90 @@
     "MB-478",
     "MB-481"
    ],
-   "rank": 85
+   "rank": 75
   },
   {
    "level": "modern",
-   "room": "Living",
-   "palette_family": "dark terracotta",
-   "material_family": "linen",
+   "room": "Master bedroom",
+   "palette_family": "dark deep plum",
+   "material_family": "brass",
    "score": 1.6500000000000001,
    "boards_need_1": 0,
    "boards_need_2": 5,
    "styles": [
     "modern-2",
-    "indian-contemporary",
-    "minimal-2"
+    "modern-3",
+    "royal-1"
    ],
    "boards": [
-    "MB-274",
-    "MB-277",
-    "MB-279",
-    "MB-493",
-    "MB-496"
+    "MB-250",
+    "MB-251",
+    "MB-254",
+    "MB-310",
+    "MB-315"
    ],
-   "rank": 86
-  },
-  {
-   "level": "minimal",
-   "room": "Dining",
-   "palette_family": "light mustard",
-   "material_family": "brass",
-   "score": 1.4900000000000002,
-   "boards_need_1": 0,
-   "boards_need_2": 4,
-   "styles": [
-    "minimal-2",
-    "scandinavian",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-047",
-    "MB-353",
-    "MB-356",
-    "MB-357"
-   ],
-   "rank": 87
-  },
-  {
-   "level": "minimal",
-   "room": "Master bedroom",
-   "palette_family": "light mustard",
-   "material_family": "brass",
-   "score": 1.4900000000000002,
-   "boards_need_1": 0,
-   "boards_need_2": 4,
-   "styles": [
-    "minimal-2",
-    "scandinavian",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-047",
-    "MB-353",
-    "MB-356",
-    "MB-357"
-   ],
-   "rank": 88
+   "rank": 76
   },
   {
    "level": "modern",
-   "room": "Kids room",
+   "room": "Living",
    "palette_family": "light terracotta",
    "material_family": "brass",
    "score": 1.49,
    "boards_need_1": 0,
    "boards_need_2": 4,
    "styles": [
-    "modern-5",
     "scandinavian",
-    "monochrome"
+    "modern-2",
+    "modern-5"
    ],
    "boards": [
     "MB-153",
+    "MB-306",
     "MB-420",
-    "MB-430",
-    "MB-511"
+    "MB-430"
    ],
-   "rank": 89
+   "rank": 77
   },
   {
-   "level": "modern",
+   "level": "minimal",
    "room": "Dining",
-   "palette_family": "light sage",
-   "material_family": "velvet",
+   "palette_family": "light neutral",
+   "material_family": "brass",
    "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
    "styles": [
-    "minimal-4",
-    "industrial",
-    "warm-neutral"
+    "minimal-1",
+    "indian-contemporary",
+    "minimal-4"
    ],
    "boards": [
-    "MB-359",
-    "MB-362"
+    "MB-344",
+    "MB-346",
+    "MB-347"
    ],
-   "rank": 90
+   "rank": 78
   },
   {
-   "level": "modern",
+   "level": "minimal",
    "room": "Kids room",
-   "palette_family": "light sage",
-   "material_family": "velvet",
+   "palette_family": "light neutral",
+   "material_family": "brass",
    "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
-   "styles": [
-    "minimal-4",
-    "industrial",
-    "warm-neutral"
-   ],
-   "boards": [
-    "MB-359",
-    "MB-362"
-   ],
-   "rank": 91
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "light terracotta",
-   "material_family": "velvet",
-   "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
    "styles": [
     "minimal-1",
-    "minimal-2",
+    "indian-contemporary",
     "minimal-4"
    ],
    "boards": [
-    "MB-171",
-    "MB-431"
+    "MB-344",
+    "MB-346",
+    "MB-347"
    ],
-   "rank": 92
-  },
-  {
-   "level": "minimal",
-   "room": "Kitchen",
-   "palette_family": "light terracotta",
-   "material_family": "stone",
-   "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
-   "styles": [
-    "indian-contemporary",
-    "modern-1",
-    "royal-4"
-   ],
-   "boards": [
-    "MB-325",
-    "MB-525"
-   ],
-   "rank": 93
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "light sage",
-   "material_family": "velvet",
-   "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
-   "styles": [
-    "minimal-4",
-    "industrial",
-    "warm-neutral"
-   ],
-   "boards": [
-    "MB-359",
-    "MB-362"
-   ],
-   "rank": 94
-  },
-  {
-   "level": "modern",
-   "room": "Living",
-   "palette_family": "light terracotta",
-   "material_family": "velvet",
-   "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
-   "styles": [
-    "minimal-1",
-    "minimal-2",
-    "minimal-4"
-   ],
-   "boards": [
-    "MB-171",
-    "MB-431"
-   ],
-   "rank": 95
-  },
-  {
-   "level": "minimal",
-   "room": "Living",
-   "palette_family": "light terracotta",
-   "material_family": "stone",
-   "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
-   "styles": [
-    "indian-contemporary",
-    "modern-1",
-    "royal-4"
-   ],
-   "boards": [
-    "MB-325",
-    "MB-525"
-   ],
-   "rank": 96
+   "rank": 79
   },
   {
    "level": "minimal",
@@ -2185,13 +1761,13 @@
     "MB-346",
     "MB-347"
    ],
-   "rank": 97
+   "rank": 80
   },
   {
-   "level": "modern",
+   "level": "minimal",
    "room": "Master bedroom",
-   "palette_family": "light terracotta",
-   "material_family": "velvet",
+   "palette_family": "light sage",
+   "material_family": "plaster",
    "score": 1.33,
    "boards_need_1": 1,
    "boards_need_2": 1,
@@ -2201,29 +1777,10 @@
     "minimal-4"
    ],
    "boards": [
-    "MB-171",
-    "MB-431"
+    "MB-196",
+    "MB-446"
    ],
-   "rank": 98
-  },
-  {
-   "level": "minimal",
-   "room": "Master bedroom",
-   "palette_family": "light terracotta",
-   "material_family": "stone",
-   "score": 1.33,
-   "boards_need_1": 1,
-   "boards_need_2": 1,
-   "styles": [
-    "indian-contemporary",
-    "modern-1",
-    "royal-4"
-   ],
-   "boards": [
-    "MB-325",
-    "MB-525"
-   ],
-   "rank": 99
+   "rank": 81
   },
   {
    "level": "modern",
@@ -2244,7 +1801,49 @@
     "MB-378",
     "MB-379"
    ],
-   "rank": 100
+   "rank": 82
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark deep plum",
+   "material_family": "brass",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-2",
+    "minimal-1",
+    "modern-1"
+   ],
+   "boards": [
+    "MB-251",
+    "MB-254",
+    "MB-310",
+    "MB-315"
+   ],
+   "rank": 83
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark terracotta",
+   "material_family": "linen",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-2",
+    "modern-5",
+    "indian-contemporary"
+   ],
+   "boards": [
+    "MB-274",
+    "MB-277",
+    "MB-493",
+    "MB-496"
+   ],
+   "rank": 84
   },
   {
    "level": "modern",
@@ -2265,7 +1864,7 @@
     "MB-517",
     "MB-520"
    ],
-   "rank": 101
+   "rank": 85
   },
   {
    "level": "modern",
@@ -2286,7 +1885,7 @@
     "MB-378",
     "MB-379"
    ],
-   "rank": 102
+   "rank": 86
   },
   {
    "level": "modern",
@@ -2307,7 +1906,28 @@
     "MB-478",
     "MB-481"
    ],
-   "rank": 103
+   "rank": 87
+  },
+  {
+   "level": "modern",
+   "room": "Kids room",
+   "palette_family": "dark terracotta",
+   "material_family": "linen",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-2",
+    "modern-5",
+    "indian-contemporary"
+   ],
+   "boards": [
+    "MB-274",
+    "MB-277",
+    "MB-493",
+    "MB-496"
+   ],
+   "rank": 88
   },
   {
    "level": "modern",
@@ -2328,7 +1948,49 @@
     "MB-517",
     "MB-520"
    ],
-   "rank": 104
+   "rank": 89
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "dark deep plum",
+   "material_family": "brass",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-2",
+    "modern-3",
+    "scandinavian"
+   ],
+   "boards": [
+    "MB-250",
+    "MB-254",
+    "MB-310",
+    "MB-315"
+   ],
+   "rank": 90
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "dark terracotta",
+   "material_family": "linen",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-2",
+    "modern-5",
+    "indian-contemporary"
+   ],
+   "boards": [
+    "MB-274",
+    "MB-277",
+    "MB-493",
+    "MB-496"
+   ],
+   "rank": 91
   },
   {
    "level": "modern",
@@ -2349,7 +2011,7 @@
     "MB-517",
     "MB-520"
    ],
-   "rank": 105
+   "rank": 92
   },
   {
    "level": "modern",
@@ -2370,7 +2032,28 @@
     "MB-254",
     "MB-315"
    ],
-   "rank": 106
+   "rank": 93
+  },
+  {
+   "level": "modern",
+   "room": "Living",
+   "palette_family": "dark terracotta",
+   "material_family": "linen",
+   "score": 1.32,
+   "boards_need_1": 0,
+   "boards_need_2": 4,
+   "styles": [
+    "modern-2",
+    "modern-5",
+    "indian-contemporary"
+   ],
+   "boards": [
+    "MB-274",
+    "MB-277",
+    "MB-493",
+    "MB-496"
+   ],
+   "rank": 94
   },
   {
    "level": "modern",
@@ -2391,7 +2074,7 @@
     "MB-517",
     "MB-520"
    ],
-   "rank": 107
+   "rank": 95
   },
   {
    "level": "modern",
@@ -2412,362 +2095,374 @@
     "MB-255",
     "MB-481"
    ],
-   "rank": 108
+   "rank": 96
   },
   {
    "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light sage",
-   "material_family": "plaster",
+   "room": "Dining",
+   "palette_family": "light charcoal",
+   "material_family": "fluted",
    "score": 1.1600000000000001,
    "boards_need_1": 0,
    "boards_need_2": 3,
    "styles": [
-    "minimal-1",
-    "minimal-4",
-    "modern-2"
+    "modern-1",
+    "modern-5",
+    "minimal-1"
    ],
    "boards": [
-    "MB-196",
-    "MB-443",
-    "MB-446"
+    "MB-185",
+    "MB-438",
+    "MB-441"
+   ],
+   "rank": 97
+  },
+  {
+   "level": "minimal",
+   "room": "Dining",
+   "palette_family": "light charcoal",
+   "material_family": "brass",
+   "score": 1.1600000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
+   "styles": [
+    "modern-4",
+    "monochrome",
+    "scandinavian"
+   ],
+   "boards": [
+    "MB-333",
+    "MB-336",
+    "MB-440"
+   ],
+   "rank": 98
+  },
+  {
+   "level": "modern",
+   "room": "Kids room",
+   "palette_family": "light terracotta",
+   "material_family": "brass",
+   "score": 1.1600000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
+   "styles": [
+    "modern-5",
+    "modern-2",
+    "royal-3"
+   ],
+   "boards": [
+    "MB-153",
+    "MB-420",
+    "MB-511"
+   ],
+   "rank": 99
+  },
+  {
+   "level": "minimal",
+   "room": "Kids room",
+   "palette_family": "light charcoal",
+   "material_family": "fluted",
+   "score": 1.1600000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
+   "styles": [
+    "modern-1",
+    "modern-5",
+    "minimal-1"
+   ],
+   "boards": [
+    "MB-185",
+    "MB-438",
+    "MB-441"
+   ],
+   "rank": 100
+  },
+  {
+   "level": "minimal",
+   "room": "Kids room",
+   "palette_family": "light charcoal",
+   "material_family": "brass",
+   "score": 1.1600000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
+   "styles": [
+    "modern-4",
+    "monochrome",
+    "scandinavian"
+   ],
+   "boards": [
+    "MB-333",
+    "MB-336",
+    "MB-440"
+   ],
+   "rank": 101
+  },
+  {
+   "level": "minimal",
+   "room": "Kitchen",
+   "palette_family": "light charcoal",
+   "material_family": "fluted",
+   "score": 1.1600000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
+   "styles": [
+    "modern-1",
+    "modern-5",
+    "minimal-1"
+   ],
+   "boards": [
+    "MB-185",
+    "MB-438",
+    "MB-441"
+   ],
+   "rank": 102
+  },
+  {
+   "level": "minimal",
+   "room": "Master bedroom",
+   "palette_family": "light charcoal",
+   "material_family": "brass",
+   "score": 1.1600000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 3,
+   "styles": [
+    "modern-4",
+    "monochrome",
+    "scandinavian"
+   ],
+   "boards": [
+    "MB-333",
+    "MB-336",
+    "MB-440"
+   ],
+   "rank": 103
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark terracotta",
+   "material_family": "brass",
+   "score": 1.0,
+   "boards_need_1": 1,
+   "boards_need_2": 0,
+   "styles": [
+    "indian-contemporary",
+    "indo-boho",
+    "minimal-2"
+   ],
+   "boards": [
+    "MB-273"
+   ],
+   "rank": 104
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark charcoal",
+   "material_family": "marble",
+   "score": 1.0,
+   "boards_need_1": 1,
+   "boards_need_2": 0,
+   "styles": [
+    "minimal-1",
+    "modern-1",
+    "modern-4"
+   ],
+   "boards": [
+    "MB-376"
+   ],
+   "rank": 105
+  },
+  {
+   "level": "minimal",
+   "room": "Kids room",
+   "palette_family": "light blue",
+   "material_family": "oak",
+   "score": 1.0,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "minimal-4",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-423",
+    "MB-426"
+   ],
+   "rank": 106
+  },
+  {
+   "level": "modern",
+   "room": "Kids room",
+   "palette_family": "dark charcoal",
+   "material_family": "stone",
+   "score": 1.0,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "modern-5"
+   ],
+   "boards": [
+    "MB-498",
+    "MB-500"
+   ],
+   "rank": 107
+  },
+  {
+   "level": "minimal",
+   "room": "Kitchen",
+   "palette_family": "light blue",
+   "material_family": "oak",
+   "score": 1.0,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "minimal-4",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-423",
+    "MB-426"
+   ],
+   "rank": 108
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "dark charcoal",
+   "material_family": "stone",
+   "score": 1.0,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "modern-5"
+   ],
+   "boards": [
+    "MB-498",
+    "MB-500"
    ],
    "rank": 109
   },
   {
    "level": "minimal",
-   "room": "Kitchen",
-   "palette_family": "light mustard",
-   "material_family": "brass",
-   "score": 1.1600000000000001,
+   "room": "Living",
+   "palette_family": "light blue",
+   "material_family": "oak",
+   "score": 1.0,
    "boards_need_1": 0,
-   "boards_need_2": 3,
+   "boards_need_2": 2,
    "styles": [
-    "minimal-2",
-    "royal-1",
-    "scandinavian"
+    "minimal-1",
+    "minimal-4",
+    "sage-stone"
    ],
    "boards": [
-    "MB-047",
-    "MB-353",
-    "MB-357"
+    "MB-423",
+    "MB-426"
    ],
    "rank": 110
   },
   {
-   "level": "minimal",
-   "room": "Kitchen",
-   "palette_family": "light sage",
-   "material_family": "plaster",
-   "score": 1.1600000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
+   "level": "modern",
+   "room": "Master bedroom",
+   "palette_family": "dark terracotta",
+   "material_family": "brass",
+   "score": 1.0,
+   "boards_need_1": 1,
+   "boards_need_2": 0,
    "styles": [
-    "minimal-1",
-    "minimal-4",
-    "modern-2"
+    "indian-contemporary",
+    "indo-boho",
+    "minimal-2"
    ],
    "boards": [
-    "MB-196",
-    "MB-443",
-    "MB-446"
+    "MB-273"
    ],
    "rank": 111
   },
   {
    "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark terracotta",
-   "material_family": "brass",
-   "score": 1.1600000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
+   "room": "Master bedroom",
+   "palette_family": "dark charcoal",
+   "material_family": "marble",
+   "score": 1.0,
+   "boards_need_1": 1,
+   "boards_need_2": 0,
    "styles": [
-    "modern-2",
-    "sage-stone",
-    "indian-contemporary"
+    "minimal-1",
+    "modern-1",
+    "modern-4"
    ],
    "boards": [
-    "MB-273",
-    "MB-492",
-    "MB-494"
+    "MB-376"
    ],
    "rank": 112
   },
   {
    "level": "minimal",
-   "room": "Living",
-   "palette_family": "light mustard",
+   "room": "Dining",
+   "palette_family": "light terracotta",
    "material_family": "brass",
-   "score": 1.1600000000000001,
+   "score": 0.99,
    "boards_need_1": 0,
    "boards_need_2": 3,
    "styles": [
+    "scandinavian",
     "minimal-2",
-    "monochrome",
-    "scandinavian"
+    "modern-1"
    ],
    "boards": [
-    "MB-047",
-    "MB-356",
-    "MB-357"
+    "MB-320",
+    "MB-521",
+    "MB-524"
    ],
    "rank": 113
   },
   {
    "level": "minimal",
-   "room": "Living",
-   "palette_family": "light sage",
-   "material_family": "plaster",
-   "score": 1.1600000000000001,
+   "room": "Dining",
+   "palette_family": "light mustard",
+   "material_family": "brass",
+   "score": 0.99,
    "boards_need_1": 0,
    "boards_need_2": 3,
    "styles": [
-    "minimal-1",
-    "minimal-4",
-    "modern-2"
+    "minimal-2",
+    "modern-2",
+    "scandinavian"
    ],
    "boards": [
-    "MB-196",
-    "MB-443",
-    "MB-446"
+    "MB-353",
+    "MB-356",
+    "MB-357"
    ],
    "rank": 114
   },
   {
-   "level": "modern",
-   "room": "Master bedroom",
-   "palette_family": "dark terracotta",
+   "level": "minimal",
+   "room": "Kids room",
+   "palette_family": "light terracotta",
    "material_family": "brass",
-   "score": 1.1600000000000001,
+   "score": 0.99,
    "boards_need_1": 0,
    "boards_need_2": 3,
    "styles": [
-    "modern-2",
-    "sage-stone",
-    "indian-contemporary"
+    "scandinavian",
+    "minimal-2",
+    "modern-1"
    ],
    "boards": [
-    "MB-273",
-    "MB-492",
-    "MB-494"
+    "MB-320",
+    "MB-521",
+    "MB-524"
    ],
    "rank": 115
-  },
-  {
-   "level": "minimal",
-   "room": "Master bedroom",
-   "palette_family": "light neutral",
-   "material_family": "brass",
-   "score": 1.1600000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-1",
-    "minimal-2",
-    "minimal-4"
-   ],
-   "boards": [
-    "MB-343",
-    "MB-346",
-    "MB-347"
-   ],
-   "rank": 116
-  },
-  {
-   "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light blue",
-   "material_family": "oak",
-   "score": 1.0,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-1",
-    "minimal-4",
-    "sage-stone"
-   ],
-   "boards": [
-    "MB-423",
-    "MB-426"
-   ],
-   "rank": 117
-  },
-  {
-   "level": "minimal",
-   "room": "Kitchen",
-   "palette_family": "light blue",
-   "material_family": "oak",
-   "score": 1.0,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-1",
-    "minimal-4",
-    "sage-stone"
-   ],
-   "boards": [
-    "MB-423",
-    "MB-426"
-   ],
-   "rank": 118
-  },
-  {
-   "level": "minimal",
-   "room": "Living",
-   "palette_family": "light blue",
-   "material_family": "oak",
-   "score": 1.0,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-1",
-    "minimal-4",
-    "sage-stone"
-   ],
-   "boards": [
-    "MB-423",
-    "MB-426"
-   ],
-   "rank": 119
-  },
-  {
-   "level": "modern",
-   "room": "Master bedroom",
-   "palette_family": "dark charcoal",
-   "material_family": "fluted",
-   "score": 1.0,
-   "boards_need_1": 1,
-   "boards_need_2": 0,
-   "styles": [
-    "minimal-2",
-    "minimal-5",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-074"
-   ],
-   "rank": 120
-  },
-  {
-   "level": "minimal",
-   "room": "Dining",
-   "palette_family": "light charcoal",
-   "material_family": "fluted",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-1",
-    "modern-5",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-185",
-    "MB-438",
-    "MB-441"
-   ],
-   "rank": 121
-  },
-  {
-   "level": "minimal",
-   "room": "Dining",
-   "palette_family": "light terracotta",
-   "material_family": "brass",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "scandinavian",
-    "minimal-2",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-320",
-    "MB-521",
-    "MB-524"
-   ],
-   "rank": 122
-  },
-  {
-   "level": "minimal",
-   "room": "Dining",
-   "palette_family": "light charcoal",
-   "material_family": "brass",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-4",
-    "monochrome",
-    "scandinavian"
-   ],
-   "boards": [
-    "MB-333",
-    "MB-336",
-    "MB-440"
-   ],
-   "rank": 123
-  },
-  {
-   "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light charcoal",
-   "material_family": "fluted",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-1",
-    "modern-5",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-185",
-    "MB-438",
-    "MB-441"
-   ],
-   "rank": 124
-  },
-  {
-   "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light terracotta",
-   "material_family": "brass",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "scandinavian",
-    "minimal-2",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-320",
-    "MB-521",
-    "MB-524"
-   ],
-   "rank": 125
-  },
-  {
-   "level": "minimal",
-   "room": "Kids room",
-   "palette_family": "light charcoal",
-   "material_family": "brass",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-4",
-    "monochrome",
-    "scandinavian"
-   ],
-   "boards": [
-    "MB-333",
-    "MB-336",
-    "MB-440"
-   ],
-   "rank": 126
   },
   {
    "level": "minimal",
@@ -2787,7 +2482,7 @@
     "MB-356",
     "MB-357"
    ],
-   "rank": 127
+   "rank": 116
   },
   {
    "level": "modern",
@@ -2807,47 +2502,7 @@
     "MB-378",
     "MB-379"
    ],
-   "rank": 128
-  },
-  {
-   "level": "minimal",
-   "room": "Kitchen",
-   "palette_family": "light charcoal",
-   "material_family": "fluted",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-1",
-    "modern-5",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-185",
-    "MB-438",
-    "MB-441"
-   ],
-   "rank": 129
-  },
-  {
-   "level": "minimal",
-   "room": "Living",
-   "palette_family": "light charcoal",
-   "material_family": "fluted",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-1",
-    "modern-5",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-185",
-    "MB-438",
-    "MB-441"
-   ],
-   "rank": 130
+   "rank": 117
   },
   {
    "level": "modern",
@@ -2867,27 +2522,7 @@
     "MB-089",
     "MB-378"
    ],
-   "rank": 131
-  },
-  {
-   "level": "modern",
-   "room": "Master bedroom",
-   "palette_family": "dark terracotta",
-   "material_family": "linen",
-   "score": 0.99,
-   "boards_need_1": 0,
-   "boards_need_2": 3,
-   "styles": [
-    "modern-2",
-    "modern-5",
-    "minimal-1"
-   ],
-   "boards": [
-    "MB-277",
-    "MB-279",
-    "MB-496"
-   ],
-   "rank": 132
+   "rank": 118
   },
   {
    "level": "minimal",
@@ -2907,185 +2542,33 @@
     "MB-521",
     "MB-524"
    ],
-   "rank": 133
+   "rank": 119
   },
   {
    "level": "minimal",
    "room": "Master bedroom",
-   "palette_family": "light charcoal",
+   "palette_family": "light mustard",
    "material_family": "brass",
    "score": 0.99,
    "boards_need_1": 0,
    "boards_need_2": 3,
    "styles": [
-    "modern-4",
-    "monochrome",
+    "minimal-2",
+    "modern-2",
     "scandinavian"
    ],
    "boards": [
-    "MB-333",
-    "MB-336",
-    "MB-440"
+    "MB-353",
+    "MB-356",
+    "MB-357"
    ],
-   "rank": 134
-  },
-  {
-   "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark deep brown",
-   "material_family": "brass",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-2",
-    "minimal-4",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-136",
-    "MB-411"
-   ],
-   "rank": 135
-  },
-  {
-   "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark terracotta",
-   "material_family": "brass",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "indian-contemporary",
-    "indo-boho",
-    "minimal-2"
-   ],
-   "boards": [
-    "MB-273",
-    "MB-492"
-   ],
-   "rank": 136
-  },
-  {
-   "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark charcoal",
-   "material_family": "stone",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-1",
-    "minimal-2",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-498",
-    "MB-500"
-   ],
-   "rank": 137
-  },
-  {
-   "level": "modern",
-   "room": "Kids room",
-   "palette_family": "dark charcoal",
-   "material_family": "stone",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-1",
-    "minimal-2",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-498",
-    "MB-500"
-   ],
-   "rank": 138
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark deep brown",
-   "material_family": "brass",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-2",
-    "minimal-4",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-136",
-    "MB-411"
-   ],
-   "rank": 139
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark charcoal",
-   "material_family": "stone",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-1",
-    "minimal-2",
-    "modern-5"
-   ],
-   "boards": [
-    "MB-498",
-    "MB-500"
-   ],
-   "rank": 140
-  },
-  {
-   "level": "modern",
-   "room": "Living",
-   "palette_family": "dark deep brown",
-   "material_family": "brass",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-2",
-    "minimal-4",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-136",
-    "MB-411"
-   ],
-   "rank": 141
-  },
-  {
-   "level": "modern",
-   "room": "Master bedroom",
-   "palette_family": "dark deep brown",
-   "material_family": "brass",
-   "score": 0.8300000000000001,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-2",
-    "minimal-4",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-136",
-    "MB-411"
-   ],
-   "rank": 142
+   "rank": 120
   },
   {
    "level": "minimal",
-   "room": "Master bedroom",
-   "palette_family": "light sage",
-   "material_family": "plaster",
+   "room": "Dining",
+   "palette_family": "light deep green",
+   "material_family": "velvet",
    "score": 0.8300000000000001,
    "boards_need_1": 0,
    "boards_need_2": 2,
@@ -3095,10 +2578,86 @@
     "minimal-4"
    ],
    "boards": [
-    "MB-196",
-    "MB-446"
+    "MB-349",
+    "MB-352"
    ],
-   "rank": 143
+   "rank": 121
+  },
+  {
+   "level": "minimal",
+   "room": "Kids room",
+   "palette_family": "light deep green",
+   "material_family": "velvet",
+   "score": 0.8300000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "minimal-4"
+   ],
+   "boards": [
+    "MB-349",
+    "MB-352"
+   ],
+   "rank": 122
+  },
+  {
+   "level": "minimal",
+   "room": "Living",
+   "palette_family": "light deep green",
+   "material_family": "velvet",
+   "score": 0.8300000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "minimal-4"
+   ],
+   "boards": [
+    "MB-349",
+    "MB-352"
+   ],
+   "rank": 123
+  },
+  {
+   "level": "minimal",
+   "room": "Master bedroom",
+   "palette_family": "light charcoal",
+   "material_family": "fluted",
+   "score": 0.8300000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "modern-1",
+    "modern-5",
+    "modern-4"
+   ],
+   "boards": [
+    "MB-185",
+    "MB-441"
+   ],
+   "rank": 124
+  },
+  {
+   "level": "minimal",
+   "room": "Master bedroom",
+   "palette_family": "light neutral",
+   "material_family": "brass",
+   "score": 0.8300000000000001,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "minimal-1",
+    "modern-1",
+    "sage-stone"
+   ],
+   "boards": [
+    "MB-346",
+    "MB-347"
+   ],
+   "rank": 125
   },
   {
    "level": "modern",
@@ -3117,7 +2676,7 @@
     "MB-151",
     "MB-418"
    ],
-   "rank": 144
+   "rank": 126
   },
   {
    "level": "minimal",
@@ -3136,7 +2695,7 @@
     "MB-241",
     "MB-473"
    ],
-   "rank": 145
+   "rank": 127
   },
   {
    "level": "minimal",
@@ -3155,26 +2714,7 @@
     "MB-348",
     "MB-351"
    ],
-   "rank": 146
-  },
-  {
-   "level": "minimal",
-   "room": "Dining",
-   "palette_family": "light deep green",
-   "material_family": "velvet",
-   "score": 0.66,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "minimal-1",
-    "minimal-2",
-    "minimal-4"
-   ],
-   "boards": [
-    "MB-349",
-    "MB-352"
-   ],
-   "rank": 147
+   "rank": 128
   },
   {
    "level": "minimal",
@@ -3193,7 +2733,7 @@
     "MB-443",
     "MB-446"
    ],
-   "rank": 148
+   "rank": 129
   },
   {
    "level": "minimal",
@@ -3212,7 +2752,7 @@
     "MB-241",
     "MB-473"
    ],
-   "rank": 149
+   "rank": 130
   },
   {
    "level": "minimal",
@@ -3231,7 +2771,7 @@
     "MB-242",
     "MB-243"
    ],
-   "rank": 150
+   "rank": 131
   },
   {
    "level": "minimal",
@@ -3250,45 +2790,26 @@
     "MB-348",
     "MB-351"
    ],
-   "rank": 151
+   "rank": 132
   },
   {
    "level": "minimal",
    "room": "Kids room",
-   "palette_family": "light deep green",
-   "material_family": "velvet",
+   "palette_family": "light sage",
+   "material_family": "plaster",
    "score": 0.66,
    "boards_need_1": 0,
    "boards_need_2": 2,
    "styles": [
     "minimal-1",
-    "minimal-2",
-    "minimal-4"
+    "minimal-4",
+    "modern-2"
    ],
    "boards": [
-    "MB-349",
-    "MB-352"
+    "MB-443",
+    "MB-446"
    ],
-   "rank": 152
-  },
-  {
-   "level": "modern",
-   "room": "Kids room",
-   "palette_family": "dark terracotta",
-   "material_family": "brass",
-   "score": 0.66,
-   "boards_need_1": 0,
-   "boards_need_2": 2,
-   "styles": [
-    "modern-2",
-    "sage-stone",
-    "scandinavian"
-   ],
-   "boards": [
-    "MB-492",
-    "MB-494"
-   ],
-   "rank": 153
+   "rank": 133
   },
   {
    "level": "modern",
@@ -3307,7 +2828,22 @@
     "MB-151",
     "MB-418"
    ],
-   "rank": 154
+   "rank": 134
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "light terracotta",
+   "material_family": "brass",
+   "score": 0.66,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [],
+   "boards": [
+    "MB-153",
+    "MB-306"
+   ],
+   "rank": 135
   },
   {
    "level": "minimal",
@@ -3326,26 +2862,26 @@
     "MB-241",
     "MB-473"
    ],
-   "rank": 155
+   "rank": 136
   },
   {
    "level": "minimal",
    "room": "Kitchen",
-   "palette_family": "light deep green",
-   "material_family": "velvet",
+   "palette_family": "light mustard",
+   "material_family": "brass",
    "score": 0.66,
    "boards_need_1": 0,
    "boards_need_2": 2,
    "styles": [
-    "minimal-1",
     "minimal-2",
-    "minimal-4"
+    "modern-2",
+    "royal-1"
    ],
    "boards": [
-    "MB-349",
-    "MB-352"
+    "MB-353",
+    "MB-357"
    ],
-   "rank": 156
+   "rank": 137
   },
   {
    "level": "modern",
@@ -3364,7 +2900,7 @@
     "MB-089",
     "MB-379"
    ],
-   "rank": 157
+   "rank": 138
   },
   {
    "level": "modern",
@@ -3383,7 +2919,7 @@
     "MB-151",
     "MB-418"
    ],
-   "rank": 158
+   "rank": 139
   },
   {
    "level": "minimal",
@@ -3402,7 +2938,7 @@
     "MB-241",
     "MB-473"
    ],
-   "rank": 159
+   "rank": 140
   },
   {
    "level": "minimal",
@@ -3421,7 +2957,7 @@
     "MB-242",
     "MB-243"
    ],
-   "rank": 160
+   "rank": 141
   },
   {
    "level": "minimal",
@@ -3440,7 +2976,7 @@
     "MB-320",
     "MB-524"
    ],
-   "rank": 161
+   "rank": 142
   },
   {
    "level": "minimal",
@@ -3459,45 +2995,45 @@
     "MB-336",
     "MB-440"
    ],
-   "rank": 162
+   "rank": 143
   },
   {
    "level": "minimal",
    "room": "Living",
-   "palette_family": "light deep green",
-   "material_family": "velvet",
+   "palette_family": "light mustard",
+   "material_family": "brass",
    "score": 0.66,
    "boards_need_1": 0,
    "boards_need_2": 2,
    "styles": [
-    "minimal-1",
     "minimal-2",
-    "minimal-4"
+    "modern-2",
+    "monochrome"
    ],
    "boards": [
-    "MB-349",
-    "MB-352"
+    "MB-356",
+    "MB-357"
    ],
-   "rank": 163
+   "rank": 144
   },
   {
    "level": "minimal",
-   "room": "Master bedroom",
+   "room": "Living",
    "palette_family": "light charcoal",
    "material_family": "fluted",
    "score": 0.66,
    "boards_need_1": 0,
    "boards_need_2": 2,
    "styles": [
-    "modern-1",
-    "modern-5",
-    "modern-4"
+    "minimal-1",
+    "minimal-5",
+    "modern-1"
    ],
    "boards": [
-    "MB-185",
+    "MB-438",
     "MB-441"
    ],
-   "rank": 164
+   "rank": 145
   },
   {
    "level": "minimal",
@@ -3516,7 +3052,26 @@
     "MB-242",
     "MB-243"
    ],
-   "rank": 165
+   "rank": 146
+  },
+  {
+   "level": "modern",
+   "room": "Master bedroom",
+   "palette_family": "dark terracotta",
+   "material_family": "linen",
+   "score": 0.66,
+   "boards_need_1": 0,
+   "boards_need_2": 2,
+   "styles": [
+    "modern-2",
+    "modern-5",
+    "rajasthani"
+   ],
+   "boards": [
+    "MB-277",
+    "MB-496"
+   ],
+   "rank": 147
   },
   {
    "level": "modern",
@@ -3535,7 +3090,7 @@
     "MB-316",
     "MB-520"
    ],
-   "rank": 166
+   "rank": 148
   },
   {
    "level": "minimal",
@@ -3554,7 +3109,7 @@
     "MB-348",
     "MB-351"
    ],
-   "rank": 167
+   "rank": 149
   },
   {
    "level": "modern",
@@ -3573,133 +3128,61 @@
     "MB-368",
     "MB-499"
    ],
-   "rank": 168
+   "rank": 150
   },
   {
    "level": "modern",
    "room": "Dining",
-   "palette_family": "dark sage",
-   "material_family": "rattan",
+   "palette_family": "dark charcoal",
+   "material_family": "stone",
    "score": 0.5,
    "boards_need_1": 0,
    "boards_need_2": 1,
    "styles": [
     "indian-contemporary",
     "indo-boho",
-    "modern-1"
+    "industrial"
    ],
    "boards": [
-    "MB-179"
+    "MB-498"
    ],
-   "rank": 169
-  },
-  {
-   "level": "modern",
-   "room": "Dining",
-   "palette_family": "dark charcoal",
-   "material_family": "marble",
-   "score": 0.5,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "minimal-1",
-    "modern-1",
-    "modern-4"
-   ],
-   "boards": [
-    "MB-376"
-   ],
-   "rank": 170
-  },
-  {
-   "level": "modern",
-   "room": "Kids room",
-   "palette_family": "dark charcoal",
-   "material_family": "marble",
-   "score": 0.5,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "minimal-1",
-    "modern-1",
-    "modern-4"
-   ],
-   "boards": [
-    "MB-376"
-   ],
-   "rank": 171
-  },
-  {
-   "level": "modern",
-   "room": "Kitchen",
-   "palette_family": "dark sage",
-   "material_family": "rattan",
-   "score": 0.5,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "indian-contemporary",
-    "indo-boho",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-179"
-   ],
-   "rank": 172
+   "rank": 151
   },
   {
    "level": "modern",
    "room": "Living",
-   "palette_family": "dark sage",
-   "material_family": "rattan",
-   "score": 0.5,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "indian-contemporary",
-    "indo-boho",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-179"
-   ],
-   "rank": 173
-  },
-  {
-   "level": "modern",
-   "room": "Master bedroom",
-   "palette_family": "dark sage",
-   "material_family": "rattan",
-   "score": 0.5,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "indian-contemporary",
-    "indo-boho",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-179"
-   ],
-   "rank": 174
-  },
-  {
-   "level": "modern",
-   "room": "Master bedroom",
    "palette_family": "dark charcoal",
-   "material_family": "marble",
+   "material_family": "stone",
    "score": 0.5,
    "boards_need_1": 0,
    "boards_need_2": 1,
    "styles": [
     "minimal-1",
-    "modern-1",
-    "modern-4"
+    "minimal-2",
+    "minimal-5"
    ],
    "boards": [
-    "MB-376"
+    "MB-500"
    ],
-   "rank": 175
+   "rank": 152
+  },
+  {
+   "level": "minimal",
+   "room": "Master bedroom",
+   "palette_family": "light deep green",
+   "material_family": "velvet",
+   "score": 0.5,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "indian-contemporary",
+    "minimal-1",
+    "minimal-2"
+   ],
+   "boards": [
+    "MB-352"
+   ],
+   "rank": 153
   },
   {
    "level": "minimal",
@@ -3717,7 +3200,39 @@
    "boards": [
     "MB-426"
    ],
-   "rank": 176
+   "rank": 154
+  },
+  {
+   "level": "modern",
+   "room": "Master bedroom",
+   "palette_family": "dark charcoal",
+   "material_family": "stone",
+   "score": 0.5,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "minimal-5"
+   ],
+   "boards": [
+    "MB-500"
+   ],
+   "rank": 155
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "dark deep brown",
+   "material_family": "brass",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [],
+   "boards": [
+    "MB-136"
+   ],
+   "rank": 156
   },
   {
    "level": "minimal",
@@ -3735,7 +3250,7 @@
    "boards": [
     "MB-243"
    ],
-   "rank": 177
+   "rank": 157
   },
   {
    "level": "minimal",
@@ -3753,7 +3268,7 @@
    "boards": [
     "MB-337"
    ],
-   "rank": 178
+   "rank": 158
   },
   {
    "level": "minimal",
@@ -3771,7 +3286,25 @@
    "boards": [
     "MB-342"
    ],
-   "rank": 179
+   "rank": 159
+  },
+  {
+   "level": "modern",
+   "room": "Dining",
+   "palette_family": "light sage",
+   "material_family": "velvet",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "industrial",
+    "minimal-4",
+    "warm-neutral"
+   ],
+   "boards": [
+    "MB-359"
+   ],
+   "rank": 160
   },
   {
    "level": "minimal",
@@ -3789,7 +3322,7 @@
    "boards": [
     "MB-425"
    ],
-   "rank": 180
+   "rank": 161
   },
   {
    "level": "modern",
@@ -3807,7 +3340,7 @@
    "boards": [
     "MB-431"
    ],
-   "rank": 181
+   "rank": 162
   },
   {
    "level": "minimal",
@@ -3825,7 +3358,7 @@
    "boards": [
     "MB-525"
    ],
-   "rank": 182
+   "rank": 163
   },
   {
    "level": "minimal",
@@ -3843,7 +3376,7 @@
    "boards": [
     "MB-337"
    ],
-   "rank": 183
+   "rank": 164
   },
   {
    "level": "minimal",
@@ -3861,7 +3394,25 @@
    "boards": [
     "MB-342"
    ],
-   "rank": 184
+   "rank": 165
+  },
+  {
+   "level": "modern",
+   "room": "Kids room",
+   "palette_family": "light sage",
+   "material_family": "velvet",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "industrial",
+    "minimal-4",
+    "warm-neutral"
+   ],
+   "boards": [
+    "MB-359"
+   ],
+   "rank": 166
   },
   {
    "level": "modern",
@@ -3879,7 +3430,7 @@
    "boards": [
     "MB-418"
    ],
-   "rank": 185
+   "rank": 167
   },
   {
    "level": "minimal",
@@ -3897,7 +3448,7 @@
    "boards": [
     "MB-425"
    ],
-   "rank": 186
+   "rank": 168
   },
   {
    "level": "modern",
@@ -3915,7 +3466,7 @@
    "boards": [
     "MB-431"
    ],
-   "rank": 187
+   "rank": 169
   },
   {
    "level": "minimal",
@@ -3933,7 +3484,21 @@
    "boards": [
     "MB-525"
    ],
-   "rank": 188
+   "rank": 170
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "dark deep brown",
+   "material_family": "brass",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [],
+   "boards": [
+    "MB-136"
+   ],
+   "rank": 171
   },
   {
    "level": "minimal",
@@ -3951,25 +3516,7 @@
    "boards": [
     "MB-242"
    ],
-   "rank": 189
-  },
-  {
-   "level": "minimal",
-   "room": "Kitchen",
-   "palette_family": "light charcoal",
-   "material_family": "brass",
-   "score": 0.33,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "japandi",
-    "minimal-1",
-    "modern-3"
-   ],
-   "boards": [
-    "MB-333"
-   ],
-   "rank": 190
+   "rank": 172
   },
   {
    "level": "minimal",
@@ -3987,7 +3534,7 @@
    "boards": [
     "MB-337"
    ],
-   "rank": 191
+   "rank": 173
   },
   {
    "level": "minimal",
@@ -4005,25 +3552,7 @@
    "boards": [
     "MB-342"
    ],
-   "rank": 192
-  },
-  {
-   "level": "minimal",
-   "room": "Kitchen",
-   "palette_family": "light neutral",
-   "material_family": "brass",
-   "score": 0.33,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "minimal-2",
-    "minimal-4",
-    "modern-1"
-   ],
-   "boards": [
-    "MB-343"
-   ],
-   "rank": 193
+   "rank": 174
   },
   {
    "level": "minimal",
@@ -4041,7 +3570,43 @@
    "boards": [
     "MB-348"
    ],
-   "rank": 194
+   "rank": 175
+  },
+  {
+   "level": "minimal",
+   "room": "Kitchen",
+   "palette_family": "light deep green",
+   "material_family": "velvet",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "minimal-3"
+   ],
+   "boards": [
+    "MB-349"
+   ],
+   "rank": 176
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "light sage",
+   "material_family": "velvet",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "industrial",
+    "minimal-4",
+    "warm-neutral"
+   ],
+   "boards": [
+    "MB-359"
+   ],
+   "rank": 177
   },
   {
    "level": "modern",
@@ -4059,7 +3624,25 @@
    "boards": [
     "MB-368"
    ],
-   "rank": 195
+   "rank": 178
+  },
+  {
+   "level": "modern",
+   "room": "Kitchen",
+   "palette_family": "light terracotta",
+   "material_family": "velvet",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "minimal-4"
+   ],
+   "boards": [
+    "MB-431"
+   ],
+   "rank": 179
   },
   {
    "level": "minimal",
@@ -4077,7 +3660,39 @@
    "boards": [
     "MB-521"
    ],
-   "rank": 196
+   "rank": 180
+  },
+  {
+   "level": "minimal",
+   "room": "Kitchen",
+   "palette_family": "light terracotta",
+   "material_family": "stone",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "minimal-4"
+   ],
+   "boards": [
+    "MB-525"
+   ],
+   "rank": 181
+  },
+  {
+   "level": "modern",
+   "room": "Living",
+   "palette_family": "dark deep brown",
+   "material_family": "brass",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [],
+   "boards": [
+    "MB-136"
+   ],
+   "rank": 182
   },
   {
    "level": "minimal",
@@ -4095,7 +3710,7 @@
    "boards": [
     "MB-337"
    ],
-   "rank": 197
+   "rank": 183
   },
   {
    "level": "minimal",
@@ -4113,7 +3728,7 @@
    "boards": [
     "MB-342"
    ],
-   "rank": 198
+   "rank": 184
   },
   {
    "level": "minimal",
@@ -4131,7 +3746,7 @@
    "boards": [
     "MB-351"
    ],
-   "rank": 199
+   "rank": 185
   },
   {
    "level": "modern",
@@ -4149,7 +3764,7 @@
    "boards": [
     "MB-359"
    ],
-   "rank": 200
+   "rank": 186
   },
   {
    "level": "minimal",
@@ -4167,25 +3782,25 @@
    "boards": [
     "MB-425"
    ],
-   "rank": 201
+   "rank": 187
   },
   {
    "level": "modern",
    "room": "Living",
-   "palette_family": "dark terracotta",
-   "material_family": "brass",
+   "palette_family": "light terracotta",
+   "material_family": "velvet",
    "score": 0.33,
    "boards_need_1": 0,
    "boards_need_2": 1,
    "styles": [
-    "modern-2",
-    "modern-3",
-    "modern-4"
+    "minimal-1",
+    "minimal-2",
+    "minimal-4"
    ],
    "boards": [
-    "MB-494"
+    "MB-431"
    ],
-   "rank": 202
+   "rank": 188
   },
   {
    "level": "modern",
@@ -4203,12 +3818,12 @@
    "boards": [
     "MB-499"
    ],
-   "rank": 203
+   "rank": 189
   },
   {
-   "level": "modern",
+   "level": "minimal",
    "room": "Living",
-   "palette_family": "dark charcoal",
+   "palette_family": "light terracotta",
    "material_family": "stone",
    "score": 0.33,
    "boards_need_1": 0,
@@ -4216,12 +3831,26 @@
    "styles": [
     "minimal-1",
     "minimal-2",
-    "minimal-5"
+    "minimal-4"
    ],
    "boards": [
-    "MB-500"
+    "MB-525"
    ],
-   "rank": 204
+   "rank": 190
+  },
+  {
+   "level": "modern",
+   "room": "Master bedroom",
+   "palette_family": "dark deep brown",
+   "material_family": "brass",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [],
+   "boards": [
+    "MB-136"
+   ],
+   "rank": 191
   },
   {
    "level": "modern",
@@ -4237,7 +3866,7 @@
    "boards": [
     "MB-151"
    ],
-   "rank": 205
+   "rank": 192
   },
   {
    "level": "minimal",
@@ -4255,7 +3884,7 @@
    "boards": [
     "MB-337"
    ],
-   "rank": 206
+   "rank": 193
   },
   {
    "level": "minimal",
@@ -4273,25 +3902,7 @@
    "boards": [
     "MB-342"
    ],
-   "rank": 207
-  },
-  {
-   "level": "minimal",
-   "room": "Master bedroom",
-   "palette_family": "light deep green",
-   "material_family": "velvet",
-   "score": 0.33,
-   "boards_need_1": 0,
-   "boards_need_2": 1,
-   "styles": [
-    "indian-contemporary",
-    "minimal-1",
-    "minimal-2"
-   ],
-   "boards": [
-    "MB-352"
-   ],
-   "rank": 208
+   "rank": 194
   },
   {
    "level": "minimal",
@@ -4309,12 +3920,30 @@
    "boards": [
     "MB-425"
    ],
-   "rank": 209
+   "rank": 195
   },
   {
    "level": "modern",
    "room": "Master bedroom",
-   "palette_family": "dark charcoal",
+   "palette_family": "light terracotta",
+   "material_family": "velvet",
+   "score": 0.33,
+   "boards_need_1": 0,
+   "boards_need_2": 1,
+   "styles": [
+    "minimal-1",
+    "minimal-2",
+    "minimal-4"
+   ],
+   "boards": [
+    "MB-431"
+   ],
+   "rank": 196
+  },
+  {
+   "level": "minimal",
+   "room": "Master bedroom",
+   "palette_family": "light terracotta",
    "material_family": "stone",
    "score": 0.33,
    "boards_need_1": 0,
@@ -4322,12 +3951,12 @@
    "styles": [
     "minimal-1",
     "minimal-2",
-    "minimal-5"
+    "minimal-4"
    ],
    "boards": [
-    "MB-500"
+    "MB-525"
    ],
-   "rank": 210
+   "rank": 197
   }
  ],
  "boards": [
@@ -4592,19 +4221,6 @@
    ]
   },
   {
-   "board": "MB-047",
-   "level": "minimal",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
-   "missing": [
-    "Living",
-    "Master bedroom",
-    "Kitchen",
-    "Dining"
-   ]
-  },
-  {
    "board": "MB-048",
    "level": "modern",
    "rows": 4,
@@ -4725,18 +4341,6 @@
    "source_ok": false,
    "missing": [
     "Study"
-   ]
-  },
-  {
-   "board": "MB-074",
-   "level": "modern",
-   "rows": 3,
-   "need": 1,
-   "source_ok": true,
-   "missing": [
-    "Living",
-    "Master bedroom",
-    "Kitchen"
    ]
   },
   {
@@ -5165,13 +4769,12 @@
   {
    "board": "MB-142",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
-    "Master bedroom",
-    "Kids room",
-    "Dining"
+    "Living",
+    "Master bedroom"
    ]
   },
   {
@@ -5369,25 +4972,25 @@
   {
    "board": "MB-166",
    "level": "modern",
-   "rows": 3,
-   "need": 1,
+   "rows": 2,
+   "need": 2,
    "source_ok": false,
    "missing": [
     "Dining",
-    "Living"
+    "Living",
+    "Master bedroom"
    ]
   },
   {
    "board": "MB-169",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": false,
    "missing": [
     "Study",
     "Living",
     "Master bedroom",
-    "Kitchen",
     "Dining"
    ]
   },
@@ -5396,11 +4999,11 @@
    "level": "modern",
    "rows": 3,
    "need": 1,
-   "source_ok": true,
+   "source_ok": false,
    "missing": [
+    "Bath",
     "Living",
-    "Master bedroom",
-    "Kitchen"
+    "Master bedroom"
    ]
   },
   {
@@ -5464,14 +5067,13 @@
   {
    "board": "MB-179",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
+    "Balcony",
     "Living",
-    "Master bedroom",
-    "Kitchen",
-    "Dining"
+    "Master bedroom"
    ]
   },
   {
@@ -5517,11 +5119,10 @@
   {
    "board": "MB-185",
    "level": "minimal",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": true,
    "missing": [
-    "Living",
     "Master bedroom",
     "Kids room",
     "Kitchen",
@@ -5564,26 +5165,24 @@
   {
    "board": "MB-195",
    "level": "minimal",
-   "rows": 2,
-   "need": 2,
+   "rows": 3,
+   "need": 1,
    "source_ok": false,
    "missing": [
     "Foyer",
     "Living",
-    "Master bedroom",
-    "Kitchen"
+    "Master bedroom"
    ]
   },
   {
    "board": "MB-196",
    "level": "minimal",
-   "rows": 2,
-   "need": 2,
+   "rows": 3,
+   "need": 1,
    "source_ok": true,
    "missing": [
     "Living",
     "Master bedroom",
-    "Kids room",
     "Kitchen"
    ]
   },
@@ -5604,10 +5203,10 @@
    "level": "modern",
    "rows": 3,
    "need": 1,
-   "source_ok": true,
+   "source_ok": false,
    "missing": [
-    "Master bedroom",
-    "Kitchen"
+    "Living",
+    "Master bedroom"
    ]
   },
   {
@@ -5636,14 +5235,13 @@
   {
    "board": "MB-201",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": false,
    "missing": [
     "Kitchen",
     "Living",
-    "Master bedroom",
-    "Kids room"
+    "Master bedroom"
    ]
   },
   {
@@ -5685,19 +5283,6 @@
     "Master bedroom",
     "Kitchen",
     "Dining"
-   ]
-  },
-  {
-   "board": "MB-205",
-   "level": "modern",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
-   "missing": [
-    "Living",
-    "Master bedroom",
-    "Kids room",
-    "Kitchen"
    ]
   },
   {
@@ -5815,14 +5400,13 @@
   {
    "board": "MB-215",
    "level": "royal",
-   "rows": 0,
-   "need": 4,
+   "rows": 1,
+   "need": 3,
    "source_ok": false,
    "missing": [
     "Balcony",
     "Living",
     "Master bedroom",
-    "Kids room",
     "Kitchen",
     "Dining"
    ]
@@ -5830,13 +5414,12 @@
   {
    "board": "MB-217",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
+   "rows": 3,
+   "need": 1,
    "source_ok": false,
    "missing": [
     "Master bedroom",
-    "Living",
-    "Dining"
+    "Living"
    ]
   },
   {
@@ -5854,13 +5437,12 @@
   {
    "board": "MB-219",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
-    "Living",
-    "Kids room",
-    "Dining"
+    "Kitchen",
+    "Living"
    ]
   },
   {
@@ -5879,14 +5461,13 @@
   {
    "board": "MB-221",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
+    "Study",
     "Living",
-    "Master bedroom",
-    "Kids room",
-    "Dining"
+    "Master bedroom"
    ]
   },
   {
@@ -5908,11 +5489,11 @@
    "level": "modern",
    "rows": 3,
    "need": 1,
-   "source_ok": true,
+   "source_ok": false,
    "missing": [
+    "Bath",
     "Living",
-    "Master bedroom",
-    "Dining"
+    "Master bedroom"
    ]
   },
   {
@@ -5920,11 +5501,11 @@
    "level": "modern",
    "rows": 3,
    "need": 1,
-   "source_ok": true,
+   "source_ok": false,
    "missing": [
+    "Balcony",
     "Living",
-    "Master bedroom",
-    "Dining"
+    "Master bedroom"
    ]
   },
   {
@@ -5932,22 +5513,21 @@
    "level": "royal",
    "rows": 3,
    "need": 1,
-   "source_ok": true,
+   "source_ok": false,
    "missing": [
-    "Master bedroom",
-    "Kids room"
+    "Living",
+    "Master bedroom"
    ]
   },
   {
    "board": "MB-227",
    "level": "royal",
-   "rows": 2,
-   "need": 2,
+   "rows": 3,
+   "need": 1,
    "source_ok": true,
    "missing": [
     "Living",
-    "Kids room",
-    "Kitchen"
+    "Kids room"
    ]
   },
   {
@@ -5995,13 +5575,12 @@
   {
    "board": "MB-232",
    "level": "royal",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
-    "Kids room",
-    "Kitchen",
-    "Dining"
+    "Living",
+    "Kitchen"
    ]
   },
   {
@@ -6091,10 +5670,11 @@
   {
    "board": "MB-239",
    "level": "royal",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Balcony",
     "Living",
     "Master bedroom",
     "Kids room",
@@ -6203,13 +5783,12 @@
   {
    "board": "MB-248",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
-    "Master bedroom",
-    "Kitchen",
-    "Dining"
+    "Living",
+    "Master bedroom"
    ]
   },
   {
@@ -6396,43 +5975,18 @@
    "source_ok": false,
    "missing": [
     "Living",
-    "Kitchen"
-   ]
-  },
-  {
-   "board": "MB-266",
-   "level": "minimal",
-   "rows": 3,
-   "need": 1,
-   "source_ok": true,
-   "missing": [
-    "Living",
-    "Kitchen"
-   ]
-  },
-  {
-   "board": "MB-267",
-   "level": "minimal",
-   "rows": 3,
-   "need": 1,
-   "source_ok": true,
-   "missing": [
-    "Living",
     "Master bedroom"
    ]
   },
   {
    "board": "MB-269",
    "level": "minimal",
-   "rows": 0,
-   "need": 4,
+   "rows": 3,
+   "need": 1,
    "source_ok": false,
    "missing": [
     "Study",
-    "Living",
     "Master bedroom",
-    "Kids room",
-    "Kitchen",
     "Dining"
    ]
   },
@@ -6452,20 +6006,6 @@
   {
    "board": "MB-271",
    "level": "minimal",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
-   "missing": [
-    "Living",
-    "Master bedroom",
-    "Kids room",
-    "Kitchen",
-    "Dining"
-   ]
-  },
-  {
-   "board": "MB-272",
-   "level": "minimal",
    "rows": 3,
    "need": 1,
    "source_ok": true,
@@ -6476,14 +6016,25 @@
    ]
   },
   {
+   "board": "MB-272",
+   "level": "minimal",
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
+   "missing": [
+    "Balcony",
+    "Living",
+    "Master bedroom"
+   ]
+  },
+  {
    "board": "MB-273",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
+   "rows": 3,
+   "need": 1,
    "source_ok": true,
    "missing": [
     "Master bedroom",
-    "Kitchen",
     "Dining"
    ]
   },
@@ -6531,10 +6082,11 @@
   {
    "board": "MB-279",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Bath",
     "Living",
     "Master bedroom",
     "Kids room",
@@ -6545,12 +6097,11 @@
   {
    "board": "MB-280",
    "level": "modern",
-   "rows": 3,
-   "need": 1,
+   "rows": 4,
+   "need": 0,
    "source_ok": false,
    "missing": [
-    "Living",
-    "Dining"
+    "Living"
    ]
   },
   {
@@ -6932,11 +6483,11 @@
    "level": "minimal",
    "rows": 3,
    "need": 1,
-   "source_ok": true,
+   "source_ok": false,
    "missing": [
+    "Balcony",
     "Living",
-    "Master bedroom",
-    "Kitchen"
+    "Master bedroom"
    ]
   },
   {
@@ -6996,13 +6547,12 @@
   {
    "board": "MB-333",
    "level": "minimal",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": true,
    "missing": [
     "Master bedroom",
     "Kids room",
-    "Kitchen",
     "Dining"
    ]
   },
@@ -7114,10 +6664,11 @@
   {
    "board": "MB-343",
    "level": "minimal",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Living",
     "Master bedroom",
     "Kids room",
     "Kitchen",
@@ -7232,14 +6783,13 @@
   {
    "board": "MB-352",
    "level": "minimal",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": true,
    "missing": [
     "Living",
     "Master bedroom",
     "Kids room",
-    "Kitchen",
     "Dining"
    ]
   },
@@ -7349,18 +6899,6 @@
    ]
   },
   {
-   "board": "MB-362",
-   "level": "modern",
-   "rows": 3,
-   "need": 1,
-   "source_ok": true,
-   "missing": [
-    "Kids room",
-    "Kitchen",
-    "Dining"
-   ]
-  },
-  {
    "board": "MB-364",
    "level": "royal",
    "rows": 1,
@@ -7397,28 +6935,16 @@
    ]
   },
   {
-   "board": "MB-369",
-   "level": "modern",
-   "rows": 3,
-   "need": 1,
-   "source_ok": true,
-   "missing": [
-    "Living",
-    "Kitchen"
-   ]
-  },
-  {
    "board": "MB-370",
    "level": "modern",
-   "rows": 0,
-   "need": 4,
+   "rows": 1,
+   "need": 3,
    "source_ok": false,
    "missing": [
     "Dining",
     "Living",
     "Master bedroom",
-    "Kids room",
-    "Kitchen"
+    "Kids room"
    ]
   },
   {
@@ -7438,14 +6964,12 @@
   {
    "board": "MB-373",
    "level": "modern",
-   "rows": 0,
-   "need": 4,
+   "rows": 2,
+   "need": 2,
    "source_ok": false,
    "missing": [
     "Living",
     "Master bedroom",
-    "Kids room",
-    "Kitchen",
     "Dining"
    ]
   },
@@ -7466,27 +6990,25 @@
   {
    "board": "MB-376",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
+   "rows": 3,
+   "need": 1,
    "source_ok": true,
    "missing": [
     "Master bedroom",
-    "Kids room",
     "Dining"
    ]
   },
   {
    "board": "MB-377",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": false,
    "missing": [
     "Bath",
     "Master bedroom",
     "Kids room",
-    "Kitchen",
-    "Dining"
+    "Kitchen"
    ]
   },
   {
@@ -7532,13 +7054,12 @@
   {
    "board": "MB-382",
    "level": "royal",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
-    "Master bedroom",
-    "Kitchen",
-    "Dining"
+    "Living",
+    "Master bedroom"
    ]
   },
   {
@@ -7750,19 +7271,6 @@
    ]
   },
   {
-   "board": "MB-411",
-   "level": "modern",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
-   "missing": [
-    "Living",
-    "Master bedroom",
-    "Kitchen",
-    "Dining"
-   ]
-  },
-  {
    "board": "MB-412",
    "level": "modern",
    "rows": 1,
@@ -7897,27 +7405,25 @@
   {
    "board": "MB-429",
    "level": "modern",
-   "rows": 0,
-   "need": 4,
+   "rows": 1,
+   "need": 3,
    "source_ok": false,
    "missing": [
     "Dining",
     "Living",
     "Master bedroom",
-    "Kids room",
     "Kitchen"
    ]
   },
   {
    "board": "MB-430",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": true,
    "missing": [
     "Living",
     "Master bedroom",
-    "Kids room",
     "Dining"
    ]
   },
@@ -7938,14 +7444,13 @@
   {
    "board": "MB-432",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": true,
    "missing": [
     "Master bedroom",
     "Kids room",
-    "Kitchen",
-    "Dining"
+    "Kitchen"
    ]
   },
   {
@@ -8154,25 +7659,23 @@
   {
    "board": "MB-452",
    "level": "royal",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
-    "Master bedroom",
-    "Kitchen",
-    "Dining"
+    "Living",
+    "Master bedroom"
    ]
   },
   {
    "board": "MB-454",
    "level": "royal",
-   "rows": 2,
-   "need": 2,
-   "source_ok": true,
+   "rows": 3,
+   "need": 1,
+   "source_ok": false,
    "missing": [
-    "Living",
-    "Master bedroom",
-    "Kitchen"
+    "Dining",
+    "Master bedroom"
    ]
   },
   {
@@ -8205,10 +7708,11 @@
   {
    "board": "MB-457",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Living",
     "Master bedroom",
     "Kids room",
     "Kitchen",
@@ -8218,13 +7722,12 @@
   {
    "board": "MB-458",
    "level": "modern",
-   "rows": 2,
-   "need": 2,
+   "rows": 3,
+   "need": 1,
    "source_ok": true,
    "missing": [
     "Living",
-    "Kitchen",
-    "Dining"
+    "Kitchen"
    ]
   },
   {
@@ -8406,10 +7909,11 @@
   {
    "board": "MB-477",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Living",
     "Master bedroom",
     "Kids room",
     "Kitchen",
@@ -8474,10 +7978,11 @@
   {
    "board": "MB-482",
    "level": "royal",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Living",
     "Master bedroom",
     "Kids room",
     "Kitchen",
@@ -8500,14 +8005,13 @@
   {
    "board": "MB-487",
    "level": "minimal",
-   "rows": 0,
-   "need": 4,
+   "rows": 1,
+   "need": 3,
    "source_ok": false,
    "missing": [
     "Living",
     "Master bedroom",
     "Kids room",
-    "Kitchen",
     "Dining"
    ]
   },
@@ -8527,10 +8031,11 @@
   {
    "board": "MB-489",
    "level": "minimal",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Dining",
     "Living",
     "Master bedroom",
     "Kids room",
@@ -8567,10 +8072,11 @@
   {
    "board": "MB-492",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Living",
     "Master bedroom",
     "Kids room",
     "Kitchen",
@@ -8593,10 +8099,11 @@
   {
    "board": "MB-494",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Dining",
     "Living",
     "Master bedroom",
     "Kids room",
@@ -8670,15 +8177,14 @@
   {
    "board": "MB-500",
    "level": "modern",
-   "rows": 1,
-   "need": 3,
+   "rows": 2,
+   "need": 2,
    "source_ok": true,
    "missing": [
     "Living",
     "Master bedroom",
     "Kids room",
-    "Kitchen",
-    "Dining"
+    "Kitchen"
    ]
   },
   {
@@ -8752,10 +8258,11 @@
   {
    "board": "MB-508",
    "level": "royal",
-   "rows": 1,
-   "need": 3,
-   "source_ok": true,
+   "rows": 0,
+   "need": 4,
+   "source_ok": false,
    "missing": [
+    "Dining",
     "Living",
     "Master bedroom",
     "Kids room",
@@ -8804,12 +8311,11 @@
   {
    "board": "MB-513",
    "level": "modern",
-   "rows": 3,
-   "need": 1,
+   "rows": 4,
+   "need": 0,
    "source_ok": false,
    "missing": [
-    "Dining",
-    "Kitchen"
+    "Dining"
    ]
   },
   {
@@ -8817,11 +8323,11 @@
    "level": "modern",
    "rows": 3,
    "need": 1,
-   "source_ok": true,
+   "source_ok": false,
    "missing": [
+    "Bath",
     "Living",
-    "Master bedroom",
-    "Kitchen"
+    "Master bedroom"
    ]
   },
   {

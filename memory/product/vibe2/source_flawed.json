@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T10:06:30.297380+00:00",
- "boards": 34,
+ "at": "2026-12-18T10:13:44.253871+00:00",
+ "boards": 42,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -50,6 +50,22 @@
    "picture_id": "56cdc0e321be",
    "reason": "source picture flawed",
    "flaw": "rag doll (human figure toy) on shelf"
+  },
+  {
+   "board": "VB-MB-062",
+   "source_code": "MB-062",
+   "room": "Kids room",
+   "picture_id": "55227701004e",
+   "reason": "source picture flawed",
+   "flaw": "low floor (low-rise across at eye level) + plush bunny with face"
+  },
+  {
+   "board": "VB-MB-062",
+   "source_code": "MB-062",
+   "room": "Kids room",
+   "picture_id": "90d9879caac6",
+   "reason": "source picture flawed",
+   "flaw": "palms in view at tree level (low floor)"
   },
   {
    "board": "VB-MB-065",
@@ -148,6 +164,22 @@
    "flaw": "ground-floor garden lawn, stone wall, books"
   },
   {
+   "board": "VB-MB-185",
+   "source_code": "MB-185",
+   "room": "Study",
+   "picture_id": "d2c4d22e176a",
+   "reason": "source picture flawed",
+   "flaw": "low floor: trees at eye level; shelves of titled books"
+  },
+  {
+   "board": "VB-MB-185",
+   "source_code": "MB-185",
+   "room": "Study",
+   "picture_id": "4eacf480baf7",
+   "reason": "source picture flawed",
+   "flaw": "low floor, tiled-roof house in view; shelves of titled books"
+  },
+  {
    "board": "VB-MB-191",
    "source_code": "MB-191",
    "room": "Dining",
@@ -236,12 +268,28 @@
    "flaw": "hotel suite (desk phone, minibar)"
   },
   {
+   "board": "VB-MB-271",
+   "source_code": "MB-271",
+   "room": "Bath",
+   "picture_id": "3b53cc2c794d",
+   "reason": "source picture flawed",
+   "flaw": "US bath: text sign (Relax breathe smile), US sockets"
+  },
+  {
    "board": "VB-MB-272",
    "source_code": "MB-272",
    "room": "Balcony",
    "picture_id": "f04d07b75788",
    "reason": "source picture flawed",
    "flaw": "ground-floor garden lawn, stone wall, books"
+  },
+  {
+   "board": "VB-MB-273",
+   "source_code": "MB-273",
+   "room": "Living",
+   "picture_id": "141642929f36",
+   "reason": "source picture flawed",
+   "flaw": "HOME text doormat, boho house foyer"
   },
   {
    "board": "VB-MB-303",
@@ -274,6 +322,38 @@
    "picture_id": "94105ca2c8cc",
    "reason": "source picture flawed",
    "flaw": "open printed cookbook/brochure on counter"
+  },
+  {
+   "board": "VB-MB-376",
+   "source_code": "MB-376",
+   "room": "Kitchen",
+   "picture_id": "1a206cea854a",
+   "reason": "source picture flawed",
+   "flaw": "Australian single-house kitchen, louvre windows"
+  },
+  {
+   "board": "VB-MB-432",
+   "source_code": "MB-432",
+   "room": "Living",
+   "picture_id": "304c69865963",
+   "reason": "source picture flawed",
+   "flaw": "low floor: mid-rise building and trees at eye level; titled books in TV unit"
+  },
+  {
+   "board": "VB-MB-458",
+   "source_code": "MB-458",
+   "room": "Master bedroom",
+   "picture_id": "952378ed3659",
+   "reason": "source picture flawed",
+   "flaw": "ground-floor garden view"
+  },
+  {
+   "board": "VB-MB-498",
+   "source_code": "MB-498",
+   "room": "Master bedroom",
+   "picture_id": "0e07b2c71afc",
+   "reason": "source picture flawed",
+   "flaw": "attic with skylights + radiator"
   },
   {
    "board": "VB-MB-515",
