@@ -63,10 +63,10 @@ export async function api<T = any>(path: string, { method = "GET", body, params 
 }
 
 // Multipart upload to the existing documents API (Object Storage on the backend; no base64 anywhere).
-export async function upload<T = any>(path: string, file: LocalFile, fields: Record<string, string>): Promise<T> {
+export async function upload<T = any>(path: string, file: LocalFile, fields: Record<string, string>, field = "file"): Promise<T> {
   let res: Response;
   try {
-    res = (await uploadForm(`${BASE}/api${path}`, { files: { file }, fields, headers: authHeaders() })) as unknown as Response;
+    res = (await uploadForm(`${BASE}/api${path}`, { files: { [field]: file }, fields, headers: authHeaders() })) as unknown as Response;
   } catch {
     throw new ApiError(0, OFFLINE, { offline: true });
   }

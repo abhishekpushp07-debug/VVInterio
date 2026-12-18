@@ -5,6 +5,7 @@ import { abs, api, errMsg, mediaUrl, picUri } from "@/src/api";
 import { AuthImage } from "@/src/AuthImage";
 import { makeStyles } from "@/src/theme";
 import { Banner, Btn, Card, F, Loading, Pill, Seg, ToggleRow, type Tone } from "@/src/ui";
+import { VibeCard, vibeBestAll } from "@/src/vibe";
 
 // pages/p6/InDesignChapter.jsx (SIM2 Designs + FM2b-R "Room by room") with components/space/Space.jsx (SPACE1).
 // Never asks for prices (no `prices=true`) and never renders a price field.
@@ -17,7 +18,7 @@ export const Palette = ({ colors = [] }: { colors?: string[] }) => {
   return <View style={s.palette}>{colors.map((c) => <View key={c} style={[s.dot, { backgroundColor: c }]} />)}</View>;
 };
 
-function StyleCard({ st, open, onOpen }: { st: any; open: boolean; onOpen: () => void }) {
+function StyleCard({ st, open, onOpen, vibe }: { st: any; open: boolean; onOpen: () => void; vibe?: any }) {
   const s = useStyles();
   const cover = st.hero ? picUri(st.hero, "card") : mediaUrl(st.rooms?.[0]?.cover?.products?.[0], "card");
   return (
@@ -33,6 +34,7 @@ function StyleCard({ st, open, onOpen }: { st: any; open: boolean; onOpen: () =>
       <Text style={s.muted} numberOfLines={2}>{st.story?.[0]}</Text>
       {(st.fit?.lines || []).slice(0, 2).map((l: string) => <Text key={l} style={s.warn}>{l}</Text>)}
       <Palette colors={st.palette} />
+      <VibeCard v={vibe} testID={`design-vibe-best-${st.style_id}`} />
       {st.prepared && <Btn kind="quiet" label={open ? "Hide the look" : "See the look for my flat"} onPress={onOpen} testID={`style-look-${st.style_id}`} />}
       {open && st.rooms.map((r: any) => (
         <View key={r.room_id} style={s.tourRoom} testID={`tour-room-${r.room_id}`}>
@@ -106,6 +108,8 @@ export function DesignsChapter({ fid, unitId }: { fid: string; unitId?: string }
   const [fit, setFit] = useState<any>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [err, setErr] = useState("");
+  const [best, setBest] = useState<Record<string, any>>({});
+  useEffect(() => { vibeBestAll().then(setBest); }, []);
   useEffect(() => {
     if (!unitId) return;
     setD(null); setErr("");
@@ -124,7 +128,7 @@ export function DesignsChapter({ fid, unitId }: { fid: string; unitId?: string }
       {d.preparing && <Banner tone="blue" text="Getting designs ready…" testID="designs-preparing" />}
       {fit && !fit.has_sizes && fit.hint ? <Text style={s.muted} testID="fit-staff-hint">Staff only: {fit.hint}</Text> : null}
       {mode === "fit" && fit?.has_sizes ? <RoomByRoom fit={fit} />
-        : styles.map((st: any) => <StyleCard key={st.style_id} st={st} open={open === st.style_id} onOpen={() => setOpen(open === st.style_id ? null : st.style_id)} />)}
+        : styles.map((st: any) => <StyleCard key={st.style_id} st={st} vibe={best[st.style_id]} open={open === st.style_id} onOpen={() => setOpen(open === st.style_id ? null : st.style_id)} />)}
     </View>
   );
 }

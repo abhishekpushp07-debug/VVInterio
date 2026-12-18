@@ -1,8 +1,10 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, ScrollView, Text, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
+import { BookChapter } from "@/src/book/Book";
+import { InspirationChapter } from "@/src/insp/Inspiration";
 import { ChooseItems, Colours, Summary, Welcome, YourHome } from "@/src/present/chapters";
 import { DesignsChapter } from "@/src/present/Designs";
 import { Screen } from "@/src/screen";
@@ -11,9 +13,9 @@ import { makeStyles } from "@/src/theme";
 import { useToast } from "@/src/toast";
 import { Banner, Btn, F, IconBtn, Loading, Seg } from "@/src/ui";
 
-// pages/p5/Stage.jsx CHAPTERS (SIM2 — one plain chapter bar; keys unchanged so the TV and saved sessions follow)
+// pages/p5/Stage.jsx CHAPTERS (INSP2 adds Inspiration between Designs and Colours; SIM2 — one plain chapter bar; keys unchanged so the TV and saved sessions follow)
 export const CHAPTERS = [
-  { key: "welcome", title: "Welcome" }, { key: "flat", title: "Your home" }, { key: "indesign", title: "Designs" },
+  { key: "welcome", title: "Welcome" }, { key: "flat", title: "Your home" }, { key: "indesign", title: "Designs" }, { key: "inspiration", title: "Inspiration" },
   { key: "moodboards", title: "Colours" }, { key: "customise", title: "Choose items" }, { key: "review", title: "Summary" },
 ];
 
@@ -39,9 +41,15 @@ export default function Present() {
     api("/films").then((r) => setFilm(r.films.find((x: any) => x.welcome) || null)).catch(() => setFilm(null));
   }, [sid]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Latest tap wins: an older PATCH answering late must never put the bar back on the previous chapter
+  const last = useRef(0);
   const go = useCallback(async (chapter: string) => {
-    setP((x: any) => ({ ...x, chapter }));
-    try { setP(await api(`/present/${sid}`, { method: "PATCH", body: { chapter } })); } catch (e) { toast(errMsg(e), "error"); }
+    const n = ++last.current;
+    setP((x: any) => (x.chapter === chapter ? x : { ...x, chapter }));
+    try {
+      const r = await api(`/present/${sid}`, { method: "PATCH", body: { chapter } });
+      if (n === last.current) setP(r);
+    } catch (e) { if (n === last.current) toast(errMsg(e), "error"); }
   }, [sid, toast]);
   const finish = async () => { try { setEnd(await api(`/present/${sid}/end`, { method: "POST" })); } catch (e) { toast(errMsg(e), "error"); } };
 
@@ -72,7 +80,8 @@ export default function Present() {
         {p.chapter === "indesign" && <DesignsChapter fid={f.id} unitId={flat?.unit_id} />}
         {p.chapter === "moodboards" && <Colours fid={f.id} unitId={flat?.unit_id} />}
         {p.chapter === "customise" && <ChooseItems fid={f.id} unitId={flat?.unit_id} />}
-        {p.chapter === "review" && <Summary fid={f.id} unitId={flat?.unit_id} />}
+        {p.chapter === "inspiration" && <InspirationChapter fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} flatRooms={flat?.rooms || []} />}
+        {p.chapter === "review" && (flat?.unit_id ? <BookChapter fid={f.id} unitId={flat.unit_id} ListView={() => <Summary fid={f.id} unitId={flat.unit_id} />} /> : <Summary fid={f.id} unitId={flat?.unit_id} />)}
         {next && <Btn kind="quiet" icon="arrow-right" label={`Next: ${next.title}`} onPress={() => go(next.key)} testID="present-next-btn" full />}
       </ScrollView>
       <ShareSheet open={sheet === "share"} onClose={() => setSheet(null)} fid={f.id} unitId={flat?.unit_id} />

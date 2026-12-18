@@ -1,0 +1,63 @@
+{
+  "iteration": 75,
+  "phase": "app2",
+  "mode": "generate",
+  "passed": 12,
+  "failed": 1,
+  "criteria_count": 8,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-1114/1116/1117 roles, money, touch (REQ-1520)",
+      "title": "Estimator cannot open Site photos at all: they get a red error, not the read-only view with 'Only Owner or Designer can add photos'",
+      "evidence": "Browser app2-roles-money-touch-360 at 360x740, signed in as estimator@vvinterio.test: Menu > Site photos shows the red banner 'Only the owner, consultants, designers or front desk can manage families' and 'Nothing here yet.' (screenshot app2-roles-money-touch-360-estimator-sites.png). Backend check: GET /api/meetings/projects -> 403 'Only the owner, consultants, designers or front desk can manage families'; GET /api/meetings/towers/2a94f379da4c/flats -> 403; GET /api/spec/flat/9544700e8afc -> 403 'Only studio staff can see specific pictures'. Consultant and Front desk get the expected read-only card on TS1-101 in the same run.",
+      "fix_hint": "Either let the Estimator role read /meetings/projects, /meetings/towers/{id}/flats and GET /spec/{kind}/{pid} (keeping can_edit false), or give the phone a separate read-only path for the Estimator."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "note",
+      "detail": "Viewer 'swipe' was tested with the Next/Previous buttons and zoom with the Zoom in button. Real touch swipe and pinch on a device need a person to check. The same applies to camera, camera-permission refusal, HEIC, WhatsApp hand-off and the PDF share sheet (spec_deviations)."
+    },
+    {
+      "type": "note",
+      "detail": "TS1-101 has no flat type, so GET /families/{fid}/indesign returns 400 'This flat has no flat type yet' and hearts can't be saved for a family on TS1-101 (hearts version stays null). Hearts, book, chapters and Home vibe checks therefore use their own tscheck families on Green Meadows C-1102 (5c8e99951de3). Site photo uploads use TS1-101."
+    },
+    {
+      "type": "note",
+      "detail": "Something outside these tests archived the tscheck family I made for the browser checks (tscheck-app2ui-b50310, 3f1df5f8ca48) about a minute after it was created. Its timeline has no entry for this; another builder or cleanup job probably did it. Every browser check now creates its own family on each run."
+    },
+    {
+      "type": "note",
+      "detail": "Large-image resizing happens on the phone (expo-image-manipulator). The server keeps a PNG at 4000x3000 when one is posted to it directly. So the 'JPEG, long edge <=3000' rule was checked in the browser lane: a 4000x3000 upload made in the app was stored as image/jpeg at 3000x2250."
+    },
+    {
+      "type": "note",
+      "detail": "When uploads stop partway, the app stops after the first offline failures and leaves the remaining photos 'Ready' (here: 2 added, 2 not sent, 1 ready, button 'Retry 3'). Retry then sent the 3 and the server had exactly 5, with no duplicates."
+    },
+    {
+      "type": "improvement",
+      "detail": "Possible flake: at 360x740, tapping the 'Designs' chapter chip sometimes did not change chapter on the first tap. The check now retries the tap; it passed after that."
+    }
+  ],
+  "checks": [
+    {"criterion": "JRN-1100/1101 chapters + Specific tab", "name": "app2-chapters-specific", "lane": "browser", "status": "passed", "evidence": "Consultant, fresh tscheck-app2c family on C-1102: chapter bar = Welcome|Your home|Designs|Inspiration|Colours|Choose items|Summary. Specific grouped 'Master bedroom 3 pictures > WARDROBE > tscheck app2c ... wardrobe / Made for this flat'. No ₹."},
+    {"criterion": "JRN-1102/1103 Inspirational + WoA + viewer", "name": "app2-inspirational-woa-viewer", "lane": "browser", "status": "passed", "evidence": "First 6 thumbnails loaded in 1364-1372 ms. All/Boards/Pictures toggled; Room=Kitchen labels only 'VV library · Kitchen'. Pool viewer full screen 390x844, Next 1->2, zoom in. WoA Master bedroom = 58 boards, all labelled Master bedroom. MB-011 viewer shows see-whole-home-MB-011; MB-206 has no 'See the whole home'."},
+    {"criterion": "JRN-1104/1105 hearts", "name": "app2-hearts-reach-book", "lane": "browser", "status": "passed", "evidence": "PATCH /selection 200 x3. GET /api/book/families/{fid} pages: room:Master bedroom:specific:'Tscheck app2ui wardrobe', room:Balcony:poster:'Goan Coastal Porch', room:Foyer:picture:'A long hallway...'. With /selection blocked: 'Couldn't save — try again' shown and the heart label stays 'Heart'."},
+    {"criterion": "JRN-1104/1106/1108/1116 hearts→book, share, PDF, no ₹ (API)", "name": "test_tscheck_app2_book.py", "lane": "backend", "status": "passed", "evidence": "PATCH /families/{fid}/selection insp_heart 200 (specific + pool picture). GET /book/families/{fid} 200 with both hearts and no ₹. POST /families/{fid}/shares 200. GET /book/.../pdf 200 %PDF. Designer and Front desk book 200 with no ₹. Share revoked."},
+    {"criterion": "JRN-1106/1107/1108 book", "name": "app2-book-share-pdf", "lane": "browser", "status": "passed", "evidence": "Forced 500 shows 'Your book is taking a moment' with Try again and See the list; Try again loads cover 'Your beautiful home as imagined'. Next: indicator ' 2 of ', dot 2 on. List view and Book view toggle. No ₹. Share: POST /shares 200, link /s/<token>, popup api.whatsapp.com/send?text=... PDF 200 application/pdf. Link revoked afterwards."},
+    {"criterion": "JRN-1109 Home vibe on design", "name": "app2-design-home-vibe", "lane": "browser", "status": "passed", "evidence": "Designer > Designs: card 'HOME VIBE | Japandi | 5 rooms · the whole home'. Tap opens vibe-viewer 390x844; image 358x1389 (tall); scrolled to 'PHOTO CREDITS | Master bedroom: AberrantRealities · Pixabay...'. No ₹. Close works. First run failed only because the test was case-sensitive (CSS uppercase); fixed in the test."},
+    {"criterion": "JRN-1110/1111/1113 site photo upload", "name": "app2-site-photos-upload-retry", "lane": "browser", "status": "passed", "evidence": "Designer: Menu > Site photos > MAS1 Proof — Second project > Tower TS1 > 101. Gallery picked 3 photos, Wardrobe + Master bedroom: '3 photos added to TS1-101'. /spec/flats/9544700e8afc/resolved shows all 3 as Wardrobe/Master bedroom/'From this flat'. The 4000x3000 photo was stored as image/jpeg 3000x2250. Archived afterwards."},
+    {"criterion": "JRN-1110/1111 upload + tower inheritance (API)", "name": "test_tscheck_app2_upload.py::test_flat_upload_three_wardrobe_master + test_tower_upload_inherits", "lane": "backend", "status": "passed", "evidence": "Designer POST /spec/flat/9544700e8afc/photos (3 files) 200; resolved category=Wardrobe room=Master bedroom. Owner POST /spec/tower/2a94f379da4c/photos 200; TS1-101 resolved from='From tower TS1'. Archived."},
+    {"criterion": "JRN-1112 upload retry integrity", "name": "app2-site-photos-upload-retry (batch 2)", "lane": "browser", "status": "passed", "evidence": "5 photos, uploads after the 2nd aborted: '2 photos added to TS1-101. 2 not sent — you're offline... Tap Retry.', button Retry 3. After unblock + Retry: '3 photos added'. GET /spec/flat/9544700e8afc has exactly 5 tscheck-app2r-<sfx> items."},
+    {"criterion": "JRN-1112 retry integrity (API)", "name": "test_tscheck_app2_upload.py::test_retry_integrity_five_distinct", "lane": "backend", "status": "passed", "evidence": "5 distinct photos sent 2 + 3, then one sent photo re-sent: server merges the duplicate and keeps exactly 5 distinct ids."},
+    {"criterion": "JRN-1114 roles cannot upload (API)", "name": "test_tscheck_app2_upload.py::test_consultant_frontdesk_estimator_cannot_upload", "lane": "backend", "status": "passed", "evidence": "Consultant/Front desk: GET /spec/flat can_edit=false; POST photos 403. Estimator: GET 403 and POST 403. Uploads are refused correctly, but see the bug: the Estimator can't view either."},
+    {"criterion": "JRN-1114/1116/1117 roles, money, touch", "name": "app2-roles-money-touch-360", "lane": "browser", "status": "failed", "evidence": "At 360x740: Consultant and Front desk Site photos TS1-101 show 'Only Owner or Designer can add photos' with no upload controls (pass). Consultant 'Deal & payments' shows ₹ (pass). Front desk and Designer: no ₹ on the family page, any of the 7 chapters, the Home vibe viewer or the book (pass). No visible control under 44x44 and no stretched images (pass). Estimator Site photos: 403 error banner instead of the read-only view (FAIL, see bug)."},
+    {"criterion": "environment", "name": "api-probe", "lane": "backend", "status": "passed", "evidence": "GET http://localhost:8001/api/openapi.json 200"}
+  ],
+  "fixtures": {
+    "created": "tscheck-app2*, tscheck-app2ui/app2h/app2b/app2v/app2m/app2c families on C-1102 (each browser run makes its own); tscheck spec pictures on TS1-101 and C-1102",
+    "cleanup": "Spec pictures made by the checks and tests are archived (POST /spec/items/{iid}/archive). Share links made by tscheck-app2* families are revoked. Seeded data was not changed."
+  }
+}

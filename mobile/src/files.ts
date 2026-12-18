@@ -28,8 +28,12 @@ const asFile = (a: ImagePicker.ImagePickerAsset, i: number): LocalFile => ({
   uri: a.uri, mimeType: a.mimeType || "image/jpeg", name: a.fileName || `site-photo-${Date.now()}-${i}.jpg`,
 });
 
-// REQ-1176: camera refused → say how to allow it and offer the gallery instead
 export async function pickPhotos(source: "camera" | "gallery", onGallery: () => void): Promise<LocalFile[]> {
+  return (await pickAssets(source, onGallery)).map(asFile);
+}
+
+// REQ-1176 / REQ-1521: camera refused → say how to allow it and offer the gallery instead
+export async function pickAssets(source: "camera" | "gallery", onGallery: () => void): Promise<ImagePicker.ImagePickerAsset[]> {
   if (source === "camera") {
     const p = await ImagePicker.requestCameraPermissionsAsync();
     if (!p.granted) {
@@ -42,9 +46,9 @@ export async function pickPhotos(source: "camera" | "gallery", onGallery: () => 
       ]);
       return [];
     }
-    const r = await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.7 });
-    return r.canceled ? [] : r.assets.map(asFile);
+    const r = await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.9 });
+    return r.canceled ? [] : r.assets;
   }
-  const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.7, allowsMultipleSelection: true, selectionLimit: 10 });
-  return r.canceled ? [] : r.assets.map(asFile);
+  const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.9, allowsMultipleSelection: true, selectionLimit: 20 });
+  return r.canceled ? [] : r.assets;
 }

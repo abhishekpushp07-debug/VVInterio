@@ -66,3 +66,9 @@ export const useAuth = () => useContext(AuthCtx) as Ctx;
 export const canMoney = (role?: string) => ["Owner", "Consultant"].includes(role || "");
 export const canQuote = (role?: string) => ["Owner", "Consultant", "Estimator"].includes(role || "");
 export const canLibrary = (role?: string) => ["Owner", "Designer"].includes(role || "");
+// REQ-1523: studio pictures (/meetings/*, /spec/*) are readable only by the backend's `front` roles (families.py roles_only).
+// Estimator, Publisher and the finance roles get 403 there, so the app hides Site photos for them.
+export const SITE_READ_ROLES = ["Owner", "Consultant", "Front desk", "Designer"];
+export const SITE_EDIT_ROLES = ["Owner", "Designer"];
+export const canReadSites = (role?: string) => SITE_READ_ROLES.includes(role || "");
+export const canEditSites = (role?: string) => SITE_EDIT_ROLES.includes(role || "");

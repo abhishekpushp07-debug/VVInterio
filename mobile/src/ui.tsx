@@ -1,7 +1,7 @@
 // VV design language on the phone: calm neutrals, sky-blue primary, baby-pink selection,
 // blue / amber / red for statuses only (no green), 44+ px touch targets everywhere.
 import { Feather } from "@expo/vector-icons";
-import type { ComponentProps, PropsWithChildren, ReactNode } from "react";
+import { useRef, type ComponentProps, type PropsWithChildren, type ReactNode } from "react";
 import {
   ActivityIndicator, Pressable, ScrollView, StyleProp, Switch, Text, TextInput, View, ViewStyle, type TextInputProps,
 } from "react-native";
@@ -54,13 +54,25 @@ export function Pill({ label, tone = "neutral", testID }: { label: string; tone?
 }
 
 type Opt = { value: string; label: string };
+// One tap always selects: inside a horizontal scroller a few pixels of finger drift can make the scroller take the
+// gesture and cancel `onPress`. `onPress` still selects; if it was cancelled, the release selects too unless the
+// finger really travelled (a scroll). Never fires twice for one tap.
+type PEv = { nativeEvent: any };
+const pt = (e: PEv) => { const n = e.nativeEvent || {}; const x = n.pageX ?? n.clientX ?? n.changedTouches?.[0]?.pageX; const y = n.pageY ?? n.clientY ?? n.changedTouches?.[0]?.pageY; return typeof x === "number" && typeof y === "number" ? { x, y } : null; };
 export function Seg({ value, options, onChange, testID }: { value: string; options: Opt[]; onChange: (v: string) => void; testID: string }) {
   const s = useStyles();
+  const tap = useRef<{ p: { x: number; y: number } | null; fired: boolean }>({ p: null, fired: false });
+  const press = (v: string) => { if (!tap.current.fired) { tap.current.fired = true; onChange(v); } };
+  const release = (v: string, e: PEv) => {
+    const start = tap.current.p, end = pt(e);
+    setTimeout(() => { if (start && end && Math.abs(end.x - start.x) < 16 && Math.abs(end.y - start.y) < 16) press(v); }, 0);
+  };
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.segRow} testID={testID}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.segRow} testID={testID} keyboardShouldPersistTaps="handled">
       {options.map((o) => (
-        <Pressable key={o.value} testID={`${testID}-${o.value || "all"}`} accessibilityRole="tab" accessibilityState={{ selected: value === o.value }}
-          onPress={() => onChange(o.value)} style={({ pressed }) => [s.seg, value === o.value && s.segOn, pressed && s.pressed]}>
+        <Pressable key={o.value} testID={`${testID}-${o.value || "all"}`} accessibilityRole="tab" accessibilityState={{ selected: value === o.value }} aria-selected={value === o.value}
+          onPressIn={(e) => { tap.current = { p: pt(e), fired: false }; }} onPress={() => press(o.value)} onPressOut={(e) => release(o.value, e)}
+          hitSlop={{ top: 4, bottom: 4 }} style={({ pressed }) => [s.seg, value === o.value && s.segOn, pressed && s.pressed]}>
           <Text style={[s.segText, value === o.value && s.segTextOn]}>{o.label}</Text>
         </Pressable>
       ))}
