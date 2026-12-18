@@ -1,6 +1,6 @@
 import { Component, Suspense, lazy, useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
-import { setMediaBase } from "../experience/paths";
+import { mediaReachable, setMediaBase } from "../experience/paths";
 import SiteShell from "./SiteShell";
 import { NotFound } from "./Pages";
 
@@ -31,7 +31,11 @@ export default function ExperienceGate() {
     fetch(`${API}/api/public/site?lang=en`).then((r) => (r.ok ? r.json() : {})).then((d) => {
       const e = d.experience || {};
       if ("media_base" in e) setMediaBase(e.media_base);
-      setX({ mode: ["marine", "all"].includes(e.mode) ? e.mode : "off", tour: !e.media_base && /^https:\/\//.test(e.tour_url || "") ? e.tour_url : "" });
+      const mode = ["marine", "all"].includes(e.mode) ? e.mode : "off";
+      const tour = /^https:\/\//.test(e.tour_url || "") ? e.tour_url : "";
+      // VV's own library first; the hosted tour link is only a fallback when that library can't be reached (or no media base is set)
+      if (e.media_base && tour && mode !== "off") mediaReachable().then((ok) => setX({ mode, tour: ok ? "" : tour }));
+      else setX({ mode, tour: e.media_base ? "" : tour });
     }).catch(() => setX({ mode: "off" }));
   }, []);
   useEffect(() => {
