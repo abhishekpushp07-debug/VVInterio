@@ -28,7 +28,8 @@ _down = {"until": 0.0, "why": None}
 TEST = contextvars.ContextVar("supa1_test", default=False)  # set by server middleware for local test requests only
 ENVF = contextvars.ContextVar("supa1_env", default="other")  # SUPA2: preview/ or live/ folder, from the request host
 NOW = contextvars.ContextVar("supa1_now", default=None)  # SUPA2 test clock (tests only)
-TEST_DOWN = contextvars.ContextVar("supa1_down", default=False)  # SUPA2: tests simulate Supabase refusing writes
+TEST_DOWN = contextvars.ContextVar("supa1_down", default=False)
+TEST_NS = contextvars.ContextVar("supa1_ns", default="")  # test namespace: parallel test files never share a trial record or rows  # SUPA2: tests simulate Supabase refusing writes
 _lim = {"at": 0.0, "v": None}
 
 
@@ -126,7 +127,7 @@ async def _usage(c: httpx.AsyncClient) -> dict:
     return {"top_level_entries": len(rows), "bytes_top_level": sum(((x.get("metadata") or {}).get("size") or 0) for x in rows)}
 
 
-async def health(verify=False) -> dict:
+async def health(verify=False, probe=True) -> dict:
     if not configured():
         return {"configured": False, "connected": False, "message": "Supabase keys are not set"}
     st = await db.supa1_state.find_one({"id": "state"}, {"_id": 0}) or {}
@@ -138,9 +139,11 @@ async def health(verify=False) -> dict:
             b = await ensure_bucket(c)
             out = {"configured": True, "connected": True, "bucket": b, "latency_ms": ms, "edge": (ping.headers.get("cf-ray") or "-").rsplit("-", 1)[-1],
                    "project_ref": ping.headers.get("sb-project-ref")}
-            if verify or not st.get("file_limit_bytes") or st.get("project_ref") != project_ref():  # a new project may have another plan
+            if (verify and probe) or not st.get("file_limit_bytes") or st.get("project_ref") != project_ref():  # a new project may have another plan
                 st = {"id": "state", "file_limit_bytes": await probe_limit(c), "probed_at": now_iso(), "project_ref": project_ref()}
                 _lim["at"] = 0.0
+                await db.supa1_state.update_one({"id": "state"}, {"$set": st}, upsert=True)
+            if verify:
                 out["round_trip"] = await round_trip(c)
                 st["round_trip"] = out["round_trip"]
                 await db.supa1_state.update_one({"id": "state"}, {"$set": st}, upsert=True)
@@ -188,8 +191,8 @@ async def get_health(user=Depends(owner)):
 
 
 @router.post("/verify", summary="Owner: create/verify the private bucket, re-probe the plan's per-file limit, tiny tscheck/ round trip")
-async def post_verify(user=Depends(owner)):
-    return await health(verify=True)
+async def post_verify(probe: bool = True, user=Depends(owner)):
+    return await health(verify=True, probe=probe)
 
 
 # ---------- U2 adapter: one place that writes and reads asset files on either store ----------
@@ -276,7 +279,7 @@ def _tus(key, fpath, mime, size):
 
 def _record(area, key, rec, size, sha, mime):
     _sdb.store_files.insert_one({"id": uuid.uuid4().hex, "area": area, "key": key, **rec, "bytes": size, "sha256": sha, "mime": mime,
-                                 "env": ENVF.get(), "created_at": now().isoformat()})
+                                 "env": ENVF.get(), "created_at": now().isoformat(), **({"test_ns": TEST_NS.get() or None} if TEST.get() else {})})
     return rec
 
 
@@ -297,7 +300,7 @@ def now():
 
 
 def trial_id() -> str:
-    return "trial:tscheck" if TEST.get() else "trial"  # tests never touch the real trial
+    return (f"trial:tscheck:{TEST_NS.get()}" if TEST_NS.get() else "trial:tscheck") if TEST.get() else "trial"  # tests never touch the real trial
 
 
 def trial_status(tr: dict | None) -> str | None:

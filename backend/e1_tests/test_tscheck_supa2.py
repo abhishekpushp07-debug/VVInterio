@@ -50,13 +50,14 @@ def _cleanup():
         for c in ("vv_items", "vv_categories", "units", "floors", "towers", "vv1_log", "models"):
             db[c].delete_many({"site_id": s["id"]})
         db.sites.delete_one({"id": s["id"]})
-    db.supa1_state.delete_one({"id": "trial:tscheck"})
+    db.supa1_state.delete_one({"id": "trial:tscheck:supa2"})
 
 
 @pytest.fixture(scope="module")
 def fx():
     _cleanup()
     o = client_for("owner@vvinterio.test")
+    o.headers["X-VV-Test-Ns"] = "supa2"  # own test trial + rows, so parallel test files never collide
     p = o.post("/vv/projects", json={"name": NAME}).json()
     aq = next(t["id"] for t in p["towers"] if t["name"] == "Aqua")
     o.post(f"/vv/towers/{aq}/paste", json={"text": "101"})
@@ -91,8 +92,7 @@ def test_start_refused_when_unreachable_then_starts(fx):
     t = o.post("/storage/supabase/trial/start", headers=at(T0)).json()
     assert t["status"] == "running" and t["days_left"] == 7 and t["new_uploads_on"]
     assert datetime.fromisoformat(t["ends_at"]) - datetime.fromisoformat(t["started_at"]) == timedelta(days=7) and "IST" in t["ends_ist"]
-    real = client_for("owner@vvinterio.test")  # the real (non-test) trial is a different record
-    assert supa1._sdb.supa1_state.find_one({"id": "trial"}) is None or real.get("/storage/supabase/trial").status_code == 200
+    assert supa1._sdb.supa1_state.find_one({"id": "trial:tscheck:supa2"})["status"] == "running"  # its own test record, never the real trial
 
 
 def test_uploads_land_on_supabase_with_backup_and_folders(fx):
@@ -123,7 +123,7 @@ def test_uploads_land_on_supabase_with_backup_and_folders(fx):
 
 def test_fallback_and_over_limit_rows(fx):
     pattern(fx, 3, {**DOWN, **at(T0 + timedelta(hours=2))})
-    tok = supa1.TEST.set(True)
+    tok, ns = supa1.TEST.set(True), supa1.TEST_NS.set("supa2")
     lim = dict(supa1._lim)
     supa1._lim.update(at=time.time(), v=10)
     try:
@@ -134,6 +134,7 @@ def test_fallback_and_over_limit_rows(fx):
     finally:
         supa1._lim.update(lim)
         supa1.TEST.reset(tok)
+        supa1.TEST_NS.reset(ns)
     d = files(fx, at(T0 + timedelta(hours=3)))
     fb = [r for r in d["rows"] if r["landed"] == "Emergent fallback"]
     assert fb and all("unreachable" in r["reason"] for r in fb) and all(r["backup"] is None for r in fb)
@@ -213,11 +214,11 @@ def test_roles_mirror_off_marine_unchanged_and_no_key():
 def test_drop_site_deletes_only_that_fixture(fx):
     o = fx["o"]
     mine = supa1._sdb.store_files.count_documents({"area": {"$regex": f"^mod1:{fx['mid']}/"}})
-    other = supa1._sdb.store_files.count_documents({"area": "sync1:marine", "key": {"$regex": "^tscheck/"}})
+    other = supa1._sdb.store_files.count_documents({"area": "sync1:marine", "key": {"$regex": "^tscheck/"}, "test_ns": "supa2"})
     assert mine > 0 and other > 0
     assert o.post(f"/storage/supabase/trial/drop-site/{fx['site']}").json()["deleted_records"] > 0
     assert supa1._sdb.store_files.count_documents({"area": {"$regex": f"^mod1:{fx['mid']}/"}}) == 0
-    assert supa1._sdb.store_files.count_documents({"area": "sync1:marine", "key": {"$regex": "^tscheck/"}}) == other
+    assert supa1._sdb.store_files.count_documents({"area": "sync1:marine", "key": {"$regex": "^tscheck/"}, "test_ns": "supa2"}) == other
     real = supa1._sdb.sites.find_one({"vv1": True, "test_only": {"$ne": True}}, {"_id": 0, "id": 1})
     if real:
         assert o.post(f"/storage/supabase/trial/drop-site/{real['id']}").status_code == 400

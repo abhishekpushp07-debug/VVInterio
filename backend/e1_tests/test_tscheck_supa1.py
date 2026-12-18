@@ -31,12 +31,14 @@ def tagged():
     tok = supa1.TEST.set(True)
     yield
     supa1.TEST.reset(tok)
-    supa1.sweep_tests()
-    supa1._sdb.store_files.delete_many({"key": {"$regex": "^tscheck/"}})
+    mine = [r["key"] for r in supa1._sdb.store_files.find({"key": {"$regex": f"^tscheck/.*/t/{RUN}/"}, "store": "supabase"}, {"key": 1})]
+    if mine:  # only this file's own objects + records (parallel test files keep theirs)
+        supa1._s.delete(f"{supa1._base()}/object/vv-assets", json={"prefixes": mine}, headers=supa1._h(), timeout=60)
+    supa1._sdb.store_files.delete_many({"key": {"$regex": f"^tscheck/.*/t/{RUN}/"}})
 
 
 def test_verify_bucket_limit_and_no_key_leak():
-    r = client_for("owner@vvinterio.test").post("/storage/supabase/verify")
+    r = client_for("owner@vvinterio.test").post("/storage/supabase/verify?probe=0")  # no limit re-probe: it briefly changes the bucket limit
     assert r.status_code == 200, r.text
     d = r.json()
     assert d["connected"] and d["bucket"]["id"] == "vv-assets" and d["bucket"]["public"] is False and d["bucket"]["bucket_limit"] is None

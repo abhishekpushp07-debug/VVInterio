@@ -99,6 +99,8 @@ def landed(r: dict) -> str:
 async def _rows(since: str | None) -> list[dict]:
     q = {"created_at": {"$gte": since or "9999"}}
     q["key"] = {"$regex": f"^{supa1.TEST_PREFIX}"} if supa1.TEST.get() else {"$not": {"$regex": f"^{supa1.TEST_PREFIX}"}}
+    if supa1.TEST.get():
+        q["test_ns"] = supa1.TEST_NS.get() or None
     rows = [r async for r in db.store_files.find(q, {"_id": 0}).sort("created_at", -1).limit(5000)]
     aids = {m.group(1) for r in rows if (m := _AID.search(r["key"]))}
     items = {i["asset_id"]: i async for i in db.vv_items.find({"asset_id": {"$in": list(aids)}}, {"_id": 0, "asset_id": 1, "kind": 1, "file": 1, "site_id": 1, "tower_id": 1, "owner_kind": 1, "owner_id": 1, "from_pdf": 1})}
@@ -176,6 +178,8 @@ async def check(user=Depends(owner)):
     t = await trial()
     q = {"store": "supabase", "created_at": {"$gte": t["started_at"] or "9999"},
          "key": {"$regex": f"^{supa1.TEST_PREFIX}"} if supa1.TEST.get() else {"$not": {"$regex": f"^{supa1.TEST_PREFIX}"}}}
+    if supa1.TEST.get():
+        q["test_ns"] = supa1.TEST_NS.get() or None
     recs = [r async for r in db.store_files.find(q, {"_id": 0})]
     bad = []
     for r in recs:

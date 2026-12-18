@@ -122,6 +122,7 @@ async def supa1_test_tag(request: Request, call_next):  # SUPA1: local test runs
             from datetime import datetime
             supa1.NOW.set(datetime.fromisoformat(request.headers["x-vv-test-now"]))
         supa1.TEST_DOWN.set(request.headers.get("x-vv-test-supabase") == "down")
+        supa1.TEST_NS.set(request.headers.get("x-vv-test-ns") or "")
     return await call_next(request)
 
 
