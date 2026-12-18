@@ -103,18 +103,20 @@ def bands(ids, top, limit, name):
     print(sorted(f for f in os.listdir(TMP) if f.startswith(name)))
 
 
-def singles(ids):
-    """Each distinct full-width single-picture row (16:9, a framing the 3:2 review tiles never showed), cut from the poster itself."""
-    seen = {}
+def singles(ids, skip=()):
+    """Each distinct full-width picture (16:9 single rows and 3:2 source heroes, larger than the review tiles), cut from the poster itself."""
+    seen, skip = {}, set(skip)
     for i in ids:
         vb = D.vibe_boards.find_one({"id": i})
         _, ops, _, _ = R.plan(vb, R.ImageDraw.Draw(Image.new("RGB", (10, 10))))
         im = poster(vb)
         for op in ops:
-            if op[0] == "pic" and op[1][3] < op[1][2] * 0.6 and op[2]["picture_id"] not in seen:
+            if op[0] == "pic" and op[1][2] > 700 and op[2]["picture_id"] not in seen and (op[2]["picture_id"], op[1][3]) not in skip:
                 x, y, w, h = op[1]
-                seen[op[2]["picture_id"]] = i
+                seen[op[2]["picture_id"]] = (i, h)
                 im.crop((0, y - 44, im.width, y + h + 4)).save(f"{TMP}/one_{len(seen):02d}_{i}_{op[2]['picture_id']}.jpg", quality=90)
+    old = json.load(open(f"{TMP}/seen.json")) if os.path.exists(f"{TMP}/seen.json") else []
+    json.dump(old + [[k, v[1]] for k, v in seen.items()], open(f"{TMP}/seen.json", "w"))
     print(len(seen))
 
 
@@ -160,7 +162,8 @@ if __name__ == "__main__":
     elif c in ("heads", "feet"):
         bands(sys.argv[2:] or sample(), c == "heads", 1100, c)
     elif c == "singles":
-        singles(sys.argv[2:] or sample())
+        skip = {tuple(x) for x in json.load(open(f"{TMP}/seen.json"))} if os.path.exists(f"{TMP}/seen.json") else set()
+        singles(sys.argv[2:] or sample(), skip)
     elif c == "pages":
         pages(sys.argv[2])
     elif c == "rows":

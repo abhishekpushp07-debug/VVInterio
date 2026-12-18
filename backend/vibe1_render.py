@@ -17,11 +17,37 @@ def font(name, size):
 SERIF, ITAL, SANS, SANSB = "Cormorant_Garamond_wght_500.ttf", "Cormorant_Garamond_ital_wght_1_500.ttf", "Manrope_wght_400.ttf", "Manrope_wght_600.ttf"
 
 
+CJK = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"  # glyphs Manrope/Cormorant lack (e.g. a Chinese photographer name in a credit)
+
+
+def runs(text, f):
+    """Split text into (segment, font) runs; characters beyond Latin Extended use the CJK fallback when it exists."""
+    out = []
+    for ch in text:
+        ff = ImageFont.truetype(CJK, f.size) if ord(ch) > 0x24F and os.path.exists(CJK) else f
+        if out and out[-1][1].path == ff.path:
+            out[-1][0] += ch
+        else:
+            out.append([ch, ff])
+    return out
+
+
+def tlen(d, text, f):
+    return sum(d.textlength(t, font=ff) for t, ff in runs(text, f))
+
+
+def draw_text(d, xy, text, f, fill):
+    x, y = xy
+    for t, ff in runs(text, f):
+        d.text((x, y), t, font=ff, fill=fill)
+        x += d.textlength(t, font=ff)
+
+
 def wrap(d, text, f, width):
     lines, cur = [], ""
     for w in (text or "").split():
         t = f"{cur} {w}".strip()
-        if d.textlength(t, font=f) <= width or not cur:
+        if tlen(d, t, f) <= width or not cur:
             cur = t
         else:
             lines.append(cur)
@@ -145,7 +171,7 @@ def render(vb, fetch):
     for op in ops:
         k = op[0]
         if k == "text":
-            d.text(op[1], op[2], font=op[3], fill=op[4])
+            draw_text(d, op[1], op[2], op[3], op[4])
         elif k == "line":
             d.line(op[1], fill=LINE, width=2)
         elif k == "dot":
