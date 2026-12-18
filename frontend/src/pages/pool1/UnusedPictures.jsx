@@ -46,13 +46,13 @@ export default function UnusedPictures() {
   const load = useCallback(() => api.get("/pool/unused", { params: { page, per: 48 } }).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [page]);
   useEffect(() => { load(); }, [load]);
   return <div className="space-y-6" data-testid="unused-page">
-    <PageHead eyebrow="Studio" title="Unused pictures" subtitle={d && !d.error ? `${d.total} approved pictures not on any board, design or Specific place yet` : ""} testid="unused-head" />
-    {d?.error && <p className="text-sm text-ink/60" data-testid="unused-error">{d.error}</p>}
+    <PageHead eyebrow="Studio" title="Unused pictures" testid="unused-head"><p className="text-sm text-ink/60" data-testid="unused-count">{d && !d.error ? `${d.total} approved pictures not on any board, design or Specific place yet` : ""}</p></PageHead>
+    {d?.error && <p className="text-sm text-ink/60" data-testid="unused-error">Unused pictures are for the owner and designers.</p>}
     {d && !d.error && <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">{d.items.map((x) => <li key={x.id} className="glass overflow-hidden rounded-[20px]" data-testid={`unused-${x.id}`}>
       <img src={src(x.thumb)} alt={x.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
       <div className="space-y-1 p-3"><div className="line-clamp-2 text-sm text-ink">{x.title}</div>
         <div className="text-xs text-ink/55" data-testid={`unused-${x.id}-meta`}>{[x.categories.map((c) => c.name).join(", ") || "No category", x.room || "No room", x.label].join(" · ")}</div>
-        <QuietButton onClick={() => setPick(x)} data-testid={`unused-${x.id}-add`}><MapPin className="h-4 w-4" />Add to a place…</QuietButton></div></li>)}</ul>}
+        <QuietButton onClick={() => setPick(x)} className="whitespace-nowrap text-xs" data-testid={`unused-${x.id}-add`}><MapPin className="h-4 w-4" />Add to place…</QuietButton></div></li>)}</ul>}
     {d && !d.error && d.total > 48 && <div className="flex justify-center gap-2"><QuietButton disabled={!page} onClick={() => setPage(page - 1)} data-testid="unused-prev">Previous</QuietButton>
       <span className="self-center text-sm text-ink/60">Page {page + 1} of {Math.ceil(d.total / 48)}</span><QuietButton disabled={(page + 1) * 48 >= d.total} onClick={() => setPage(page + 1)} data-testid="unused-next">Next</QuietButton></div>}
     {pick && <PlaceDialog pic={pick} tags={tags} onClose={() => setPick(null)} onDone={() => { setPick(null); load(); }} />}

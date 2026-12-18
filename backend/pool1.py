@@ -67,12 +67,14 @@ async def signature():
         db.pictures.count_documents({"status": {"$in": SHOWN}}), latest("pictures", "decided_at"), db.pictures.count_documents({"reuse_blocked": {"$exists": True}}),
         db.boards.count_documents({"mb23_status": "approved"}), latest("boards", "mb23_review.at"), db.boards.count_documents({"hidden": True}),
         db.spec_items.count_documents({"archived_at": None}), latest("spec_items", "updated_at"), latest("spec_items", "archived_at"),
-        db.items.count_documents({"status": "approved"}), db.asset_cards.count_documents({"status": {"$ne": "draft"}})))
+        db.items.count_documents({"status": "approved"}), latest("items", "updated_at"), db.asset_cards.count_documents({"status": {"$ne": "draft"}, "archived_at": None}),
+        latest("asset_cards", "updated_at"), db.pictures.count_documents({"test_only": True}), latest("pictures", "updated_at")))
 
 
 async def ensure_indexes():
     for c, k in (("pictures", "status"), ("pictures", "decided_at"), ("pictures", "reuse_blocked"), ("boards", "mb23_status"), ("boards", "mb23_review.at"),
-                 ("spec_items", "updated_at"), ("spec_items", "archived_at"), ("items", "status"), ("tag_usage", "ref_id")):
+                 ("spec_items", "updated_at"), ("spec_items", "archived_at"), ("items", "status"), ("items", "updated_at"), ("pictures", "updated_at"),
+                 ("pictures", "test_only"), ("asset_cards", "updated_at"), ("tag_usage", "ref_id")):
         await db[c].create_index(k)
     return "POOL1 indexes ready"
 
@@ -182,12 +184,14 @@ async def flat_pool(fid):
     ids, shas = set(docs), {d.get("sha256") for d in docs.values()}
     hs = [d["phash"] for d in docs.values() if d.get("phash")]
     origins = {(d.get("origin") or {}).get("picture") for d in docs.values()} - {None}
+    rows = await base_rows()
+    placed = {r["origin_picture"] for r in rows if r["source"] == "home" and r.get("origin_picture") and r["id"] not in ids and not (r["private"] and not in_scope(r, p, fid))}
     out = []
-    for r in await base_rows():
+    for r in rows:
         if r["source"] == "home":
             if r["id"] in ids or r.get("sha256") in shas or (r["private"] and not in_scope(r, p, fid)) or (r["phash"] and any(dist(r["phash"], h) <= NEAR for h in hs)):
                 continue
-        elif r["kind"] == "picture" and r["id"] in origins:
+        elif r["kind"] == "picture" and (r["id"] in origins or r["id"] in placed):  # a library picture placed somewhere shows once, as that home's picture
             continue
         out.append(r)
     return dedupe([r for r in out if r["source"] == "home"]) + [r for r in out if r["source"] != "home"], p
@@ -250,7 +254,7 @@ async def pool(fid: str, family_id: Optional[str] = None, view: Literal["all", "
         g = {**f, skip: None} if skip else f
         return ((view == "all" or (view == "boards") == (r["kind"] == "board")) and (not g["category"] or g["category"] in r["categories"])
                 and (not g["room"] or r["room_name"] == g["room"]) and (not g["style"] or r["style_name"] == g["style"]) and (not g["level"] or r["level"] == g["level"])
-                and (not g["source"] or r["source"] == g["source"]) and (not ql or ql in f"{r['title']} {r['room_name']} {r['style_name']}".lower()))
+                and (not g["source"] or r["source"] == g["source"]) and (not ql or ql in " ".join(x for x in (r["title"], r["room_name"], r["style_name"]) if x).lower()))
 
     def facet(key, vals):
         c = {}

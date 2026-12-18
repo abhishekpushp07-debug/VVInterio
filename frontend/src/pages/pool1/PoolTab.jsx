@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Heart, Tv, X } from "lucide-react";
 import { toast } from "sonner";
@@ -45,15 +45,19 @@ function PoolViewer({ x, fam, sid, onClose, onHeart }) {
 export function PoolTab({ fam, role, sid, onViewing }) {
   const [view, setView] = useState("all");
   const [f, setF] = useState({});
+  const [typed, setTyped] = useState("");
   const [q, setQ] = useState("");
+  useEffect(() => { const t = setTimeout(() => setQ(typed.trim()), 300); return () => clearTimeout(t); }, [typed]);  // debounce search
+  const seq = useRef(0);
   const [d, setD] = useState(null);
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState(null);
   const load = useCallback((pg) => {
     if (!fam.unit_id) return setD({ total: 0, counts: {}, category_ids: [] });
+    const n = ++seq.current;
     api.get(`/pool/flats/${fam.unit_id}`, { params: { family_id: fam.id, view, page: pg, per: 24, q: q || undefined, ...f } })
-      .then((r) => { setD(r.data); setItems((xs) => (pg ? [...xs, ...r.data.items] : r.data.items)); setPage(pg); }).catch((e) => toast.error(errMsg(e)));
+      .then((r) => { if (n !== seq.current) return; setD(r.data); setItems((xs) => (pg ? [...xs, ...r.data.items] : r.data.items)); setPage(pg); }).catch((e) => toast.error(errMsg(e)));
   }, [fam.unit_id, fam.id, view, f, q]);
   useEffect(() => { if (view !== "boards") load(0); }, [load, view]);
   const set = (k, v) => setF((o) => ({ ...o, [k]: o[k] === v ? undefined : v }));
@@ -63,7 +67,7 @@ export function PoolTab({ fam, role, sid, onViewing }) {
   return <div className="space-y-5" data-testid="pool-tab">
     <div className="flex flex-wrap items-center gap-2">{VIEWS.map(([k, l]) => <button key={k} type="button" onClick={() => setView(k)} data-testid={`pool-view-${k}`}
       className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${view === k ? "bg-ink text-paper" : "text-ink/65 hover:bg-white/60"}`}>{l}</button>)}
-      {view !== "boards" && <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pictures" className="ml-auto h-10 w-56 rounded-full border border-ink/15 bg-white/70 px-4 text-sm" data-testid="pool-search" />}</div>
+      {view !== "boards" && <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Search pictures" className="ml-auto h-10 w-56 rounded-full border border-ink/15 bg-white/70 px-4 text-sm" data-testid="pool-search" />}</div>
     {view === "boards" ? <PresentGallery fam={fam} role={role} onViewing={onViewing} /> : <>
       {d && <div className="space-y-2" data-testid="pool-filters">{GROUPS.map(([k, l]) => Object.keys(d.counts?.[k] || {}).length > 0 && <div key={k} className="flex items-center gap-2 overflow-x-auto pb-1" data-testid={`pool-chips-${k}`}>
         <span className="w-16 shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/45">{l}</span>
