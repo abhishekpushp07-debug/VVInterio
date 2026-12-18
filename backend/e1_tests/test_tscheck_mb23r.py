@@ -90,8 +90,8 @@ def test_m4_rights():
 
 
 def test_m5_m6_originals_and_spend(owner):
-    assert db.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image"]}}) == 1488  # MBR3 (P15) + MBR4 (P16) spend under their shared ₹1,500 cap
-    s = sum(x.get("cost_inr") or 0 for x in db.ai_calls.find({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image"]}}, {"cost_inr": 1}))
+    assert db.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image"]}}) == 1488  # own ledgers (VIBE2/3, MBR6) excluded;  # MBR3 (P15) + MBR4 (P16) spend under their shared ₹1,500 cap
+    s = sum(x.get("cost_inr") or 0 for x in db.ai_calls.find({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image"]}}, {"cost_inr": 1}))
     assert round(s, 2) == 1446.05
     orig = list(db.boards.find({"mb23": {"$ne": True}, "code": {"$not": {"$regex": "^tscheck"}}}, {"updated_at": 1, "code": 1}))
     print("originals", len(orig))

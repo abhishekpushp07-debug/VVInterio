@@ -401,3 +401,6 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 |---|---|---|---|---|
 | R1 | Pre-flag approved room boards: known-rejected pictures (VIBE rejects + Rejected/reuse-blocked), checklist word filter (room-aware), 48 source_flawed boards | builder-done | (see git log) | mbr6/flagged.json: 1,103 flagged pictures on 402 of 423 boards (856 known-rejected, 406 word-filter; overlap) |
 | R3a | Replace flaws with reviewed AI photos only (same room/level, palette ≤ PAL_MAX, ≤3 boards each); else Held + needs; niced renders; logged + restorable (mbr6_changes, `mbr6.py restore`) | builder-done (awaiting tester) | (see git log) | passes 1–4: 271 boards changed, 133 Held, 325 needs (mbr6/needs.json); 0 known flaws left on approved boards |
+| R4 | Variety cap: pictures on > 3 approved room boards → reviewed AI swaps | builder-done | (see git log) | 17 cap changes; 4 pictures still on 5 boards (mbr6/variety.json) |
+| R5 | MBR6 AI (switch mbr6, ledger mbr6_image, cap ₹800) for needs + held boards; recompose held boards for review | builder-done (awaiting tester) | (see git log) | 129 images, 116 pass; ₹794.64; 96 held boards recomposed (hidden until tester pass); 114 needs left |
+| R2 | Tester queue: changed boards first | ready for tester | (see git log) | mbr6/review_queue.json 386 (367 changed first); vibe2/review_queue_next.json 109 |

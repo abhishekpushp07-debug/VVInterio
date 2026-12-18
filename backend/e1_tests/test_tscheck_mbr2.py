@@ -88,7 +88,8 @@ def test_pack_v8_add_only_approved(mdb):
     assert boards and all(b.get("mb23_status") == "approved" for b in boards)
     toggled = {b["code"] for b in mdb.boards.find({"mb23_review.reason": {"$regex": "^tscheck"}}, {"code": 1})}  # a parallel test may briefly un-approve one
     hidden_by_fix = {f["code"] for f in p.get("fixes") or [] if f["doc"].get("mb23_status") != "approved"}  # v15: MB-216 stays as its shipped row; a guarded fix hides it
-    assert {b["code"] for b in boards} - toggled - hidden_by_fix == {b["code"] for b in mdb.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1})} - toggled
+    mbr6_held = {b["code"] for b in mdb.boards.find({"mbr6": {"$regex": "^held"}}, {"code": 1})}  # MBR6 (BC2): held in preview; the pack refresh ships it later
+    assert {b["code"] for b in boards} - toggled - hidden_by_fix - mbr6_held == {b["code"] for b in mdb.boards.find({"mb23": True, "mb23_status": "approved"}, {"code": 1})} - toggled
     assert {r["id"] for r in p["collections"]["poster_renders"]} >= {b["mb23_credit_render"] for b in boards}  # add-only: shipped renders kept
     proof = json.load(open("/app/memory/product/mbr2/pack_proof.json"))
     assert proof["upgrade_existing_changed"] == 0 and proof["upgrade_existing_missing"] == 0 and proof["fresh_dup_ids"] == 0 == proof["upgrade_dup_ids"]

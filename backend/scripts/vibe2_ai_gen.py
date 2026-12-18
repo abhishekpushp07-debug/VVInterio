@@ -49,7 +49,7 @@ AVOID = ("No people, faces, hands or pets. No deities, idols, figurines, statues
          "book titles, logos or brand names anywhere. No figurative art: plain abstract art or none. "
          "An apartment on the 20th floor or higher in an Indian city: any window shows only other tall residential towers and sky (the ground, trees below and any low buildings are not visible), or has sheer curtains drawn — "
          "never a garden, lawn, palms, sea, beach, hills, forest, fields, low-rise houses or a street close below; no pitched, tiled or red roofs anywhere in the view, no European buildings. Not a villa, hotel, showroom or café; no swimming pool. "
-         "No radiators, towel heaters, panel heaters, fireplaces, chimney breasts, wood-burning stoves or flue pipes. No photographer, camera, person or office reflected in windows, mirrors or glass. No European (Schuko) round sockets — Indian modular switches and sockets only. Not a hotel: no toiletry trays, amenity bottles or stacked hotel towels. No red-brick European terraced houses in the view. No exposed brick or stone walls, no loft, no sloped attic ceiling, no exposed beams, "
+         "No radiators, towel heaters, panel heaters, fireplaces, chimney breasts, wood-burning stoves or flue pipes. No photographer, camera, person or office reflected in windows, mirrors or glass. No European (Schuko) round sockets — Indian modular switches and sockets only. Not a hotel: no toiletry trays, amenity bottles or stacked hotel towels. Exactly one of each fixture: one WC, one TV, one bed per bedroom — never duplicated or merged furniture. No red-brick European terraced houses in the view. No exposed brick or stone walls, no loft, no sloped attic ceiling, no exposed beams, "
          "no European casement or sash windows, no tiled roofs in the view; not European, Nordic or New York loft architecture. "
          "No books on shelves, no books with titles, magazines, cookbooks, brochures or papers; no dolls or toys with faces; no product labels or brand logos on bottles, hoods or appliances. "
          "Straight, undistorted lines. Not a render look: a real photograph.")
@@ -120,8 +120,14 @@ def mbr6_jobs(n):
     for r in rows:
         per.setdefault(r["board"], []).append(r)
     room = {"Living room": "Living"}
+
+    def fill(r):  # a 1600×893 AI photo can fill the slot (≤ 25 % upscale, crop allowed)
+        if r["need"] == "compose" or room.get(r["room"], r["room"]) not in SCENE:
+            return False
+        w, h = (int(x) for x in r["need"].replace(" px", "").split("×"))
+        return h * 0.8 <= 893 and w * 0.8 <= min(1600, 893 * w / h)
     out = []
-    for code, rs in sorted(per.items(), key=lambda kv: (len(kv[1]), kv[0])):
+    for code, rs in sorted(((c, rs) for c, rs in per.items() if all(fill(r) for r in rs)), key=lambda kv: (len(kv[1]), kv[0])):
         for r in rs:
             rm = room.get(r["room"], r["room"])
             if rm not in SCENE:

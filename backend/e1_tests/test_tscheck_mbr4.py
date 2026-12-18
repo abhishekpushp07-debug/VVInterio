@@ -34,7 +34,7 @@ def test_shared_cap_spend_and_held(o):
     assert s["cap_inr"] >= 1500 and s["spent_inr"] <= s["cap_inr"] and s["images"] >= 239  # scoped to MBR4: the shared total only grows with later phases
     assert s["phases"]["mbr4"] == {"spent_inr": 616.0, "calls": 100, "images": 100}
     assert round(sum(x["spent_inr"] for x in s["phases"].values()), 2) == s["spent_inr"]  # the shared total is the sum of every phase
-    assert h["held"] <= 34 and h["failed"] == []  # scoped to MBR4: later phases rescue more
+    assert h["held"] - DB.mbr2_held.count_documents({"source": "MBR6"}) <= 34 and h["failed"] == []  # scoped to MBR4: later phases rescue more
 
 
 def test_switches_off(o):
@@ -52,17 +52,17 @@ def test_review_phase_mbr4(o):
 
 def test_mbr4_boards_credited_and_visible(o):
     bs = list(DB.boards.find({"mbr4": "rescued", "mb23_status": "approved"}, {"code": 1, "mb23_credits": 1}))
-    assert len(bs) == 30
+    assert len(bs) + DB.boards.count_documents({"mbr4": "rescued", "mbr6": {"$regex": "^held"}}) == 30  # MBR6 held some for a truth fix
     ai = {p["id"] for p in DB.pictures.find({"source": "AI (Gemini)"}, {"id": 1})}
     n = 0
     for b in bs:
         for c in b["mb23_credits"]:
             if c.get("picture_id") in ai:
                 n += 1
-                assert c["name"] == "AI-made picture · VV Interio" and c["source"] == "AI (Gemini)", b["code"]
+                assert c["name"] in ("AI-made picture · VV Interio", "AI-made for VV Interio") and c["source"] == "AI (Gemini)", b["code"]  # MBR6 may place VIBE AI photos
     assert n >= 30
     lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
-    assert {b["code"] for b in bs} <= lib and not lib & REJECTED and len(lib) >= 415
+    assert {b["code"] for b in bs} <= lib and not lib & REJECTED and len(lib) + DB.boards.count_documents({"mbr6": {"$regex": "^held"}}) >= 415  # MBR6 held boards leave the library
 
 
 def test_footer_number_not_doubled():

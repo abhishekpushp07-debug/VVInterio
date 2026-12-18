@@ -129,7 +129,7 @@ def pick(b, slot_spec, pool, use, taken):
         if p["id"] in taken or p.get("room_class") not in rc or b.get("level") not in p["levels"] or use.get(p["id"], 0) >= CAP or not p.get("palette") or not p.get("stored"):
             continue
         d = Q.palette_distance(p["palette"], hx) if hx else 0
-        if d <= posters.PAL_MAX and posters.fits(cand(p), slot_spec, 0.8) and (best is None or d < best[0]):
+        if (d <= posters.PAL_MAX or p.get("vibe2_board") == b["code"]) and posters.fits(cand(p), slot_spec, 0.8) and (best is None or d < best[0]):
             best = (d, p)
     return best and best[1]
 

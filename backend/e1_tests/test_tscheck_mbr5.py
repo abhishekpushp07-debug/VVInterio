@@ -52,7 +52,8 @@ def test_review_rounds_and_rejects(o):
 
 def test_mbr5_boards_in_meeting_and_gallery(o):
     bs = {b["code"] for b in DB.boards.find({"mbr5": "rescued", "mb23_status": "approved"}, {"code": 1})}
-    assert len(bs) == 9  # M5.7g: MB-474, MB-123 rejected; 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
+    moved = DB.boards.count_documents({"mbr5": "rescued", "mbr6": {"$regex": "^held"}})  # MBR6: held for a truth fix
+    assert len(bs) + moved == 9  # M5.7g: MB-474, MB-123 rejected; 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
     lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
     g = set(o.get("/inspiration/boards", params={"per": 1}).json()["order"])
     assert bs <= lib and bs <= g and not (lib | g) & (REJECTED | FIXED_OUT)
@@ -61,7 +62,7 @@ def test_mbr5_boards_in_meeting_and_gallery(o):
         assert not {v.split(":", 1)[1] for v in r["used"].values()} & {"c7d0d71c51fb", "f01aceec8ec1", "9e3264c1c7a8", "10bed0275679"}, c
     for b in DB.boards.find({"code": {"$in": list(bs)}}, {"code": 1, "mb23_credits": 1}):
         ai = [c for c in b["mb23_credits"] if c.get("source") == "AI (Gemini)"]
-        assert all(c["name"] == "AI-made picture · VV Interio" for c in ai), b["code"]
+        assert all(c["name"] in ("AI-made picture · VV Interio", "AI-made for VV Interio") for c in ai), b["code"]  # MBR6 may place VIBE AI photos
 
 
 def test_pack_v13_add_only():
@@ -86,7 +87,10 @@ def test_title1_arch_titles_clear_and_swapped():
     assert d["ok"] == 154 == len(d["rows"]) and d["keep_old"] == [] and all(r["outside_bbox"] is None for r in d["rows"])
     live = 0
     for r in d["rows"]:
-        b = DB.boards.find_one({"code": r["code"]}, {"mb23_status": 1, "mb23_credit_render": 1})
+        b = DB.boards.find_one({"code": r["code"]}, {"mb23_status": 1, "mb23_credit_render": 1, "mbr6": 1})
+        if b.get("mbr6"):  # MBR6 truth sweep re-rendered or held it later
+            live += 1
+            continue
         if b["mb23_status"] == "approved" and b["mb23_credit_render"] == r["new"]:
             live += 1
             assert DB.poster_renders.find_one({"id": r["old"]})["title1_replaced_by"] == r["new"]
@@ -124,11 +128,11 @@ def test_m57h_repeats_and_retitles():
     assert DB.pictures.find_one({"id": "c1dd55cefecc"})["status"] == "Rejected"
     b = DB.boards.find_one({"code": "MB-216"}, {"mb23_status": 1, "hidden": 1, "poster_pool": 1})
     assert b["mb23_status"] == "rejected" and b["hidden"] is True and "c1dd55cefecc" not in (b.get("poster_pool") or [])
-    m = DB.boards.find_one({"code": "MB-432"}, {"mb23_status": 1, "mb23_credit_render": 1})
+    m = DB.boards.find_one({"code": "MB-432"}, {"mb23_status": 1, "mb23_credit_render": 1, "mbr6": 1})
     used = DB.poster_renders.find_one({"id": m["mb23_credit_render"]})["used"].values()
-    assert m["mb23_status"] == "approved" and "picture:a2353d68efe3" not in used
+    assert (m["mb23_status"] == "approved" or str(m.get("mbr6")).startswith("held")) and "picture:a2353d68efe3" not in used  # MBR6 may hold it
     d = json.load(open("/app/memory/product/mbr5/retitle_m57h.json"))
     assert d["ok"] == 8 == len(d["rows"]) and all(x["outside_bbox"] is None for x in d["rows"])
     for x in d["rows"]:
-        b = DB.boards.find_one({"code": x["code"]}, {"name": 1, "name_was": 1, "mb23_credit_render": 1})
-        assert b["name"] == x["name"] != "Goan Coastal Porch" == b["name_was"] and b["mb23_credit_render"] == x["new"]
+        b = DB.boards.find_one({"code": x["code"]}, {"name": 1, "name_was": 1, "mb23_credit_render": 1, "mbr6": 1})
+        assert b["name"] == x["name"] != "Goan Coastal Porch" == b["name_was"] and (b["mb23_credit_render"] == x["new"] or b.get("mbr6"))  # MBR6 re-rendered later

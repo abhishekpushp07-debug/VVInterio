@@ -17,7 +17,7 @@ def test_no_spend(h):
     assert r.status_code == 200, r.text
     sw = r.json()["switches"]
     assert sw["mbr3"] is False and sw["mbr4"] is False and sw["mbr5"] is False
-    assert DB.ai_calls.count_documents({"kind": {"$nin": ["vibe2_image", "vibe3_image"]}}) == 1810  # VIBE2/VIBE3 spend on their own ledger kinds and caps
+    assert DB.ai_calls.count_documents({"kind": {"$nin": ["vibe2_image", "vibe3_image", "mbr6_image"]}}) == 1810  # VIBE2/VIBE3 spend on their own ledger kinds and caps
     assert sw["vibe2"] is False
     cost = round(sum(x.get("cost_inr") or 0 for x in DB.ai_calls.find({"kind": {"$in": ["mbr3_image", "mbr4_image", "mbr5_image"]}}, {"cost_inr": 1})), 2)  # shared cap figure
     print("COST", cost)
