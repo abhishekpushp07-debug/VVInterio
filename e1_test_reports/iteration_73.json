@@ -1,0 +1,24 @@
+{
+  "iteration": 73,
+  "phase": "book1",
+  "mode": "retest",
+  "passed": 8,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Old checks book1-share-pages-content / book1-tv-mirrors-book / share-book-* point at earlier revoked fixtures (8aa4823cc5e1 etc.); they were superseded by book1-share-images-load and book1-tv-images-follow on fixture 0092ff339db0 and not re-run."},
+    {"type": "note", "severity": "low", "detail": "Share book JSON does not expose sp-/pic: keys or 'MB-206' code; content criterion verified by titles/kinds/asset ids (Living specific 'Tscheck book1 sofa idea' asset 3411ab07..., loved page 'White bath towel on white wooden cabinet', Balcony poster 'Cinnamon Oak' shown as 'YOU LOVED Cinnamon Oak'). Picture hearts without asset_id load from images.unsplash.com directly."},
+    {"type": "note", "severity": "low", "detail": "Created and revoked one extra share link ZVkAloFd... on family 0092ff339db0 for the revoke test (residue; fixture token untouched)."}
+  ],
+  "checks": [
+    {"criterion": "Share book images load (previous HIGH)", "name": "test_tscheck_book1_retest73.py::test_all_book_images_200", "lane": "backend", "status": "passed", "evidence": "GET /api/public/share/33o8.../media/{id}?variant=large -> 200 for every asset id in /book (previous 26/27 404 fixed)"},
+    {"criterion": "Share book images load (previous HIGH)", "name": "book1-share-images-load", "lane": "browser", "status": "passed", "evidence": "Signed out /s/33o8...; walked 17 pages; 0 non-200 /media/ responses, 0 broken <img>; no ₹; p13 'Balcony YOU LOVED Cinnamon Oak'"},
+    {"criterion": "Share link privacy", "name": "test_tscheck_book1_retest73.py::test_privacy_foreign_asset_404_and_no_prices", "lane": "backend", "status": "passed", "evidence": "foreign asset ids via token -> 404; no ₹/price keys in book JSON"},
+    {"criterion": "TV book images", "name": "book1-tv-images-follow", "lane": "browser", "status": "passed", "evidence": "Paired TV for 0092ff339db0; TV followed all 15 page turns (Your home..Inspirations you loved); 0 media errors, 0 broken imgs"},
+    {"criterion": "Book content for hearts fixture", "name": "test_tscheck_book1_retest73.py::test_hearts_fixture_content", "lane": "backend", "status": "passed", "evidence": "Living has kind=specific sofa idea; loved page has towel picture; Balcony hearts == [poster Cinnamon Oak]; no 'wardrobe idea'; room hearts all have kind, pieces list separate"},
+    {"criterion": "Share link survives test runs", "name": "test_tscheck_book1.py + hearts_sdet + overflow", "lane": "backend", "status": "passed", "evidence": "17 passed in 30.6s; afterwards GET /api/public/share/33o8.../book -> 200 (not 410)"},
+    {"criterion": "Regression: PDF and revoke", "name": "PDF probe (GET /api/book/families/0092ff339db0/pdf)", "lane": "backend", "status": "passed", "evidence": "200, 17 pages 841.9x595.3pt (A4 landscape), 'n / 17' on pages 2-17, no ₹; POST /shares/{id}/revoke -> 200"},
+    {"criterion": "Regression: PDF and revoke", "name": "book1-revoked-link-inactive", "lane": "browser", "status": "passed", "evidence": "/s/ZVkAloFd... (separately created, revoked) shows 'no longer active'; API 410"}
+  ]
+}

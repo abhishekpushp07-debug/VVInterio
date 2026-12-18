@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="10" time="65.824" timestamp="2026-12-18T02:04:31.602319+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_pool1_review" name="test_structure_labels_no_price" time="14.181" /><testcase classname="tests.test_pool1_review" name="test_q1420_coverage" time="6.169" /><testcase classname="tests.test_pool1_review" name="test_q1421_leaks_five_flats" time="30.253" /><testcase classname="tests.test_pool1_review" name="test_hidden_to_pool" time="0.977" /><testcase classname="tests.test_pool1_review" name="test_cache_invalidation_on_spec_change" time="0.850" /><testcase classname="tests.test_pool1_review" name="test_filter_counts_match" time="2.468" /><testcase classname="tests.test_pool1_review" name="test_search_null_room_not_matched" time="0.289"><failure message="AssertionError: search 'none' matches cards whose room/style is null (f-string renders None)&#10;assert 1157 &lt; (3868 / 10)">O = &lt;httpx.Client object at 0xfa88ffbd7fd0&gt;
+W = {'sid': 'f99bf88ad792', 'towers': {'T1': '0a3f642b3463'}, 'flats': {'T1': {'101': 'd8e2aa1a4f87', '201': '35811bcdc99f'}}, 'tower_items': ['sp-981c0dfb57f3', 'sp-2d5500ab38bd', 'sp-d74a9a2f3c11'], ...}
+
+    def test_search_null_room_not_matched(O, W):
+        tot = O.get(f"/pool/flats/{W['unit']}", params={"per": 1}).json()["all"]
+        t = O.get(f"/pool/flats/{W['unit']}", params={"q": "none", "per": 1}).json()["total"]
+        print("q=none total", t, "of", tot)
+&gt;       assert t &lt; tot / 10, "search 'none' matches cards whose room/style is null (f-string renders None)"
+E       AssertionError: search 'none' matches cards whose room/style is null (f-string renders None)
+E       assert 1157 &lt; (3868 / 10)
+
+tests/test_pool1_review.py:179: AssertionError</failure></testcase><testcase classname="tests.test_pool1_review" name="test_bad_params" time="0.191" /><testcase classname="tests.test_pool1_review" name="test_unused_roles_and_add" time="9.318"><failure message="AssertionError: assert not ('pic:a29ae9245a02' in {'board:MB-001', 'board:MB-002', 'board:MB-003', 'board:MB-004', 'board:MB-005', 'board:MB-007', ...} and 'spec:sp-1b9a82d905b2' in {'board:MB-001', 'board:MB-002', 'board:MB-003', 'board:MB-004', 'board:MB-005', 'board:MB-007', ...})">O = &lt;httpx.Client object at 0xfa88ffbd7fd0&gt;
+W = {'sid': 'f99bf88ad792', 'towers': {'T1': '0a3f642b3463'}, 'flats': {'T1': {'101': 'd8e2aa1a4f87', '201': '35811bcdc99f'}}, 'tower_items': ['sp-981c0dfb57f3', 'sp-2d5500ab38bd', 'sp-d74a9a2f3c11'], ...}
+
+    def test_unused_roles_and_add(O, W):
+        assert client("consultant@vvinterio.test").get("/pool/unused").status_code == 403
+        assert client("frontdesk@vvinterio.test").get("/pool/unused").status_code == 403
+        assert client("designer@vvinterio.test").get("/pool/unused", params={"per": 1}).status_code == 200
+        u = O.get("/pool/unused", params={"per": 5}).json()
+        print("unused total", u["total"])
+        assert 500 &lt; u["total"] &lt; 1000
+        x = u["items"][0]
+        tid = W["other"]["towers"]["T1"]
+        r = O.post(f"/pool/unused/{x['id']}/place", json={"kind": "tower", "place_id": tid, "category_id": x["category_id"] or cat(O, "Sofa")["id"]})
+        assert r.status_code == 200, r.text
+        it = r.json()
+        W["created"].append(it["id"])
+        assert O.get("/pool/unused", params={"per": 1}).json()["total"] == u["total"] - 1
+        fl = W["other"]["flats"]["T1"]["101"]
+        res = O.get(f"/spec/flats/{fl}/resolved").json()
+        assert it["id"] in {i["id"] for g in res["groups"] for rr in g["rooms"] for i in rr["items"]}
+        # in a different flat the picture must appear once only (library pic and its new Specific copy are the same image)
+        keys = {i["key"] for i in all_pool(O, W["unit"])[0]}
+        print("both pic and spec in other flat:", f"pic:{x['id']}" in keys, f"spec:{it['id']}" in keys)
+&gt;       assert not (f"pic:{x['id']}" in keys and f"spec:{it['id']}" in keys)
+E       AssertionError: assert not ('pic:a29ae9245a02' in {'board:MB-001', 'board:MB-002', 'board:MB-003', 'board:MB-004', 'board:MB-005', 'board:MB-007', ...} and 'spec:sp-1b9a82d905b2' in {'board:MB-001', 'board:MB-002', 'board:MB-003', 'board:MB-004', 'board:MB-005', 'board:MB-007', ...})
+
+tests/test_pool1_review.py:209: AssertionError</failure></testcase><testcase classname="tests.test_pool1_review" name="test_speed_warm" time="0.771" /></testsuite></testsuites>

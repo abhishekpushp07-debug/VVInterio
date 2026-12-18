@@ -1,0 +1,40 @@
+{
+  "summary": "SPEC1 Specific pictures + C1.19 CAT1 tested end-to-end. Backend: E1 suite (8/8 pass, localhost) + new T1 public-URL suite tests/test_spec1_specific_pictures.py (15/15 pass, -n 0): multi upload with .txt / >25MB / .heic refused with plain reasons (HEIC message mentions HEIC + JPG), 'Choose a category' 400, room default = category.rooms[0], private=false, thumb 200, invalid level/room/caption>200 rejected, unknown tower 404; inheritance project→6 flats, tower→its 3 flats only, same bytes on tower+flat shown once 'From this flat'; hide/restore with shown_in + hidden marks, out-of-scope flat 400; PATCH (category change resets room), bulk, archive → archived list, restore, restore non-archived 409; personal homes (tower/project upload 400, 'From this home', not on other homes); consultant + frontdesk 403 on upload/PATCH/hide/archive/bulk, 200 on GET place + resolved (can_edit=false); designer writes; signed-out 401; /tags/unmapped [] ; /tags/ignored 22 (15 design ids + 7 media kinds); 9 new categories + Studio room; guard.json changed==[]. UI (Owner): tower panel 12-file pick (10 JPG + txt + heic), bulk Wardrobe applied to all rows (room Master bedroom), refused rows show reasons, 10 cards 'Wardrobe · Master bedroom' / 'Shown in 3 flats'; Q-1362 select-all → Hide from flats… → 101+201 → Save = 9 taps (≤12) → 'Shown in 1 flat', dialog marks hidden flats; edit dialog (category/level/caption/private) saves; single-item hide picker pre-ticks hidden flats and unticking restores; archive/restore via archived toggle; items bulk bar category; flat page inherited 'From tower T1', hide-here eye toggles '· hidden here' and back; flat own upload of same bytes dedupes inherited (10→9); society page panel. Consultant: tower/flat/society show spec-readonly-page, note ends 'View only.', no upload/edit/archive/hide/select controls, flats dialog has no Hide button. Tags studio Ignored tab shows both headings.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/spec/flats/{fid}/resolved (spec1.resolve)", "issue": "Same photo on project AND tower: hiding the tower copy from a flat makes the project copy (same sha256) reappear in that flat labelled 'From project …'. resolve() only adds non-hidden rows to `seen`, so the hidden item stops deduping its less-specific twin. User intent 'hide this picture from flat X' is not honoured. Reproduced in test_hide_dedupe_leak_probe (prints LEAK True). Decide: either treat a hide as hiding the photo (add sha to seen even when hidden) or document it."},
+      {"endpoint": "POST /api/spec/items/bulk", "issue": "Not atomic: ids=[valid, 'sp-doesnotexist'] returns 404 but the valid item was already updated (level changed to minimal). Validate all ids first (find with $in) before writing."},
+      {"endpoint": "PATCH /api/spec/items/{id}, POST /hide", "issue": "Allowed on archived items (no check) — low impact."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SpecUploader", "issue": "Upload button counts non-photo files (.txt, .heic) as ready ('Upload 12 photos' for 10 JPG + txt + heic); they are refused only after upload. Client could pre-refuse non-image types / HEIC when d.heic=false.", "selector": "[data-testid='spec-tower-upload-upload']", "priority": "LOW"},
+      {"component": "FlatsDialog (project item)", "issue": "Flat pick/flat testids use only the flat code (spec-flats-pick-101) so a project item spanning T1 and T2 renders duplicate data-testids; include tower code.", "selector": "[data-testid^='spec-flats-pick-']", "priority": "LOW"},
+      {"component": "FlatsDialog multi-item mode", "issue": "With several pictures selected, nothing is pre-ticked and saving with no ticks toasts 'Shown in every flat' while making no API call (existing hides stay).", "selector": "[data-testid='spec-items-bulk-hide']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Specific pictures", "issues": ["Category dropdown includes a leftover test category 'tscheck-Jhula 4d52b3' (CAT1 test residue in the live categories list)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_spec1_specific_pictures.py", "/app/backend/tests/spec1_ui_fixture.py", "/app/test_reports/pytest/spec1_results.xml", "/app/backend/e1_tests/test_tscheck_spec1.py"],
+  "action_items": [
+    "Decide/fix hide + dedupe interaction in spec1.resolve (hidden tower copy lets identical project copy reappear)",
+    "Make /api/spec/items/bulk validate all ids before updating",
+    "Optional: pre-refuse non-image/HEIC files client-side; make spec-flats-pick testids unique per tower; archive the leftover 'tscheck-Jhula' category"
+  ],
+  "critical_code_review_comments": [
+    "spec1.resolve: `if not hidden: seen.add(sha)` causes the hide leak above",
+    "spec1.bulk: per-id item() raises 404 mid-loop after earlier writes",
+    "edit/hide do not reject archived items",
+    "out() calls shown_count per item (one units query per item) — N+1 on large towers; fine for MVP"
+  ],
+  "updated_files": ["/app/backend/tests/test_spec1_specific_pictures.py", "/app/backend/tests/spec1_ui_fixture.py"],
+  "success_rate": {"backend": "100% (23/23 incl. E1 suite; 2 probes surfaced minor issues)", "frontend": "100% of requested flows"},
+  "seed_data_creation": "Societies tscheck-t1spec-* (5ae7092da05c) and tscheck-t1ui-611c2 (78cca9b090d5) with T1-T2 x 101/201/301, plus one tscheck-home-* personal home; all Specific pictures created were archived. I accidentally ran scripts/spec1_guard.py once (it ignores --help): it rewrote guard.json, still changed == [], and may have added its own tscheck society.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with `pytest tests/test_spec1_specific_pictures.py -n 0`. UI fixture: python tests/spec1_ui_fixture.py (prints ids, writes /tmp/spec1ui/*.jpg). Readonly panel testid prefix is 'spec-panel' (SpecReadOnly does not pass a testid). Don't run POST /api/tags/migrate."
+}

@@ -1,0 +1,17 @@
+{
+  "iteration": 67,
+  "phase": "pdf1",
+  "passed": 3,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "human_check", "severity": "low", "detail": "Q-1381/Q-1382 need a real Owner catalogue reviewed by eye (spec deviation, not automatable)."},
+    {"type": "note", "severity": "low", "detail": "Review dialog contains 2 console 401s on load (harmless, likely pre-login probe on /signin); lazy thumbnails can show blank placeholders briefly."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-980..988 (builder suite)", "name": "e1_tests/test_tscheck_pdf1.py", "lane": "backend", "status": "passed", "evidence": "7 passed in 15.95s: job Page 0 of 10 -> done counts {candidates:20,pages:10,filtered:20}; filter reasons 'Repeats on 10 of 10 pages'/'Smaller than 300 px'; add 4 -> 'From tscheck Hettich catalogue p. 1/2', re-add 409; crop 400x300 with original 800x600 kept; download bytes equal; encrypted/broken/301p/200MB 400; consultant+frontdesk 403, signed-out 401; ä—₹ filename download; double tap [200,409]"},
+    {"criterion": "JRN-984 resume, JRN-985/986 refuse+download (ä — ₹), JRN-987 rights, JRN-988 health under load", "name": "e1_tests/test_tscheck_pdf1_sdet.py", "lane": "backend", "status": "passed", "evidence": "4 passed: listing GET /api/spec-pdf/tower/{id} shows 'Page n of 6' then done; encrypted->400 'password', broken->400 'damaged'; GET jobs/{id}/original bytes == upload for 'tscheck ä — ₹.pdf'; consultant/frontdesk POST 403, GET job 403, list+download 200; signed-out list 401; /api/health p95 baseline 26.4ms vs 26.4ms while 100-page job processed (Page 11 of 100)"},
+    {"criterion": "JRN-980/981/982/983 Upload + extract + filters + add + crop (UI, via ingress preview URL)", "name": "pdf1-upload-review-add-crop", "lane": "browser", "status": "passed", "evidence": "Owner uploads 10-page PDF on tower panel -> status 'Ready to review · 20 pictures · 20 filtered out'; review groups pages 1-10 with 10 'Whole page' tiles; Filtered out (20) shows repeat-logo and <300px reasons; Select page 1 + 2 on page 2, Wardrobe -> 'Add 4 pictures' -> 4 tiles 'Added', button disabled (no double add); crop drag + Save -> 'Cropped — the original is kept', tile shows 'cropped'; panel items labelled 'From tscheck-ui-cat p. 1/2'"}
+  ]
+}

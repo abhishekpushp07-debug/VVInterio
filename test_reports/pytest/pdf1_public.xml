@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="30.721" timestamp="2026-12-18T01:01:27.737305+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_pdf1_catalogue_public" name="test_upload_progress_filters" time="5.978" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_candidate_images" time="0.913" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_add" time="2.679" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_crop" time="1.263" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_download" time="0.927" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_download_non_ascii_name" time="0.389"><failure message="AssertionError: (500, '{&quot;error&quot;:{&quot;status&quot;:500,&quot;code&quot;:&quot;server_error&quot;,&quot;message&quot;:&quot;Something went wrong. Quote the reference to support&quot;,&quot;reference&quot;:&quot;VV-BF5BE0A230B9&quot;}}')&#10;assert (500 == 200)&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">owner = &lt;httpx.Client object at 0xfced05db0450&gt;
+S = {'sid': 'eaa34ed14c23', 'towers': {'T1': '889bccb55e44', 'T2': '9d42246a5fce'}, 'flats': {'T1': '5d06999f6c3d', 'T2': ...f-30a4e1f96997', 'place_kind': 'tower', 'place_id': '889bccb55e44', 'name': 'tscheck Hettich catalogue.pdf', ...}, ...}
+
+    def test_download_non_ascii_name(owner, S):
+        small = make_pdf(pages=1)
+        r = owner.post(f"/spec-pdf/tower/{S['towers']['T2']}", files={"file": ("tscheck Häfele — 2026 catalogue.pdf", small, "application/pdf")})
+        assert r.status_code == 200, r.text
+        S["job2"] = r.json()
+        r = owner.get(f"/spec-pdf/jobs/{S['job2']['id']}/original")
+&gt;       assert r.status_code == 200 and r.content == small, (r.status_code, r.text[:200])
+E       AssertionError: (500, '{"error":{"status":500,"code":"server_error","message":"Something went wrong. Quote the reference to support","reference":"VV-BF5BE0A230B9"}}')
+E       assert (500 == 200)
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/test_pdf1_catalogue_public.py:173: AssertionError</failure></testcase><testcase classname="tests.test_pdf1_catalogue_public" name="test_refusals" time="0.911" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_refusal_over_200mb_public" time="8.837" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_bad_place" time="0.337" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_flat_and_project_upload" time="4.328" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_rights" time="3.757" /></testsuite></testsuites>

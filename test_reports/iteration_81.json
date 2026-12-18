@@ -1,0 +1,34 @@
+{
+  "summary": "CAT1 retest after iteration_80. Requested suite: 15/15 pass (tests/test_cat1_tags_api.py + e1_tests/test_tscheck_cat1.py, -n 0), including the two bug probes test_undo_delete_name_collision and test_delete_room_used_by_category. New probe file: 3 of 4 pass. Confirmed working: undo of delete returns 409 on a name clash; undo of merge works (the alias on the kept tag is not treated as a clash); deleting a used non-fit room returns 409 '1 categories use this room (…)'; merging a room re-points categories.rooms; export categories_by_room has no archived or raw-id keys; the rename undo chain (older first returns 409 'Undo the newer change to this tag first'; aliases never hold the tag's own name); history skip/limit paging (capped at 500). UI on /studio/tags as Owner: history shows 'rooms reordered' / 'categories reordered' and 'undid merge of X' / 'undid rename of X'; 'Show older' (tag-history-more) is shown at 101 rows and loads 201; the merge confirm text is correct; dismissing it leaves the tag live and the select reset; accepting merges; Undo in history restores the tag. Designer sees the page read-only (no add/merge/rename/delete/reorder/undo controls). Signed-out 401 and Designer/Consultant 403 on every write still hold. One minor bug: undoing a room merge restores the original room but leaves the kept room on the category as well.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/tags/history/{hid}/undo (merge of a room)", "issue": "Undo re-adds the merged-away room to categories_repointed but does not pull the kept room that merge added. Category rooms [Loft] → merge into Keep → [Keep] → undo → [Keep, Loft], so it is not restored exactly. The merge must record which categories did not already have the kept room, and undo must $pull it from only those categories."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/studio/tags Tag history", "issues": ["Rows with an Undo button are about twice as tall as rows without one (undone/undo entries), so the list's vertical rhythm is uneven. Use a fixed row height or a smaller Undo button."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_cat1_tags_api.py", "/app/backend/e1_tests/test_tscheck_cat1.py", "/app/backend/tests/test_cat1_iter81_probes.py", "/app/test_reports/pytest/cat1_iter81.xml"],
+  "action_items": [
+    "Room merge undo: also remove the kept room from the categories that the merge added it to (skip categories that already had it before the merge). Probe: tests/test_cat1_iter81_probes.py::test_room_merge_undo_restores_exact_rooms",
+    "Optional: even out the Tag history row heights"
+  ],
+  "critical_code_review_comments": [
+    "cat1.py undo(): for a merge, aliases_added are pulled twice (once before check_name and again at line ~322). This is harmless but redundant.",
+    "cat1.py merge(): categories_repointed does not record whether the kept room was already present, so undo cannot be exact (see the minor bug above).",
+    "e1_tests/test_tscheck_cat1.py::test_c1_fixes_iteration_80 merges a tscheck room into rooms[1] (the real 'Master bedroom' tag) and relies on undo to pull the alias again. An earlier aborted run (cbab16) left alias 'tscheck loft cbab16' on Master bedroom. T1 undid that merge via the API, which restored the real tag. Merging into a second tscheck room instead would never touch real tags.",
+    "History 'Show older' appears when h.length >= n, so it also shows when there are exactly n rows in total (it then loads nothing new). This is minor."
+  ],
+  "updated_files": ["/app/backend/tests/test_cat1_tags_api.py (cleanup archives in reverse order, so a category is archived before its room; before this the room delete returned 409 and left tscheck-Loft live)", "/app/backend/tests/test_cat1_iter81_probes.py (new)"],
+  "success_rate": {"backend": "95% (18/19 incl. probes)", "frontend": "100%"},
+  "seed_data_creation": "Only tscheck- tags were created, and all are archived. The tag_usage rows with kind=tscheck were removed. Leftovers from earlier runs were cleaned: tscheck-Loft bca463 (live room) and tscheck-Loft cbab16 (merge undone, then archived; this removed the stray alias from real tag tg-roo-master). Verified at the end: 0 live tscheck tags, 0 real tags with tscheck aliases or rooms. POST /api/tags/migrate was not run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python3 -m pytest tests/test_cat1_tags_api.py e1_tests/test_tscheck_cat1.py tests/test_cat1_iter81_probes.py -n 0. The only expected failure until fixed is test_room_merge_undo_restores_exact_rooms. Segmented tabs: click with locator('[data-testid=tags-view]').get_by_text('Tag history', exact=True), because the options are not role=button. Merge confirm: register page.once('dialog') before select_option on tag-merge-{id}.",
+  "test_credentials": "owner@ / designer@ / consultant@vvinterio.test, password VVstudio#2026 (from /app/memory/test_credentials.md)"
+}

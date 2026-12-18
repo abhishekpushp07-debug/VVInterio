@@ -1,0 +1,24 @@
+{
+  "iteration": 63,
+  "phase": "mbr5-fix",
+  "passed": 6,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "improvements": [
+    {"severity": "low", "item": "MB-364 (Luxury New Deco, Master bedroom): the subtitle 'modern living' in the lower-left text block sits within a few px of the mood words 'glamorous · refined' at native 2160x2700 size. Nearly touching, no overlap. Polish only."}
+  ],
+  "notes": [
+    "MB-363's framed art is a still life with a tiny artist-signature mark you can't read. MB-392's art is giraffes (animals, not people). MB-432's coffee-table blueprint has no text you can read. All acceptable.",
+    "Arch boards checked: MB-359, MB-001, MB-219, MB-004, MB-031, MB-044. Title and subtitle stay about 55-65px clear of the first arch swatch. MB-219 wraps onto 2 lines cleanly with the subtitle below."
+  ],
+  "action_items": [],
+  "checks": [
+    {"criterion": "Full-res content: 9 MBR5 boards", "name": "manual-native-crop-inspection", "lane": "backend", "status": "passed", "evidence": "GET /api/media/{asset}/original -> 2160x2700 for MB-200,348,359,363,364,365,384,392,432. Each board cut into 4 native 1080x1350 crops, with zooms on art, plaques and blueprints. Every main photo is a home room of the named kind. No people or deity figures, no readable text or logos, no commercial interiors. No failing boards."},
+    {"criterion": "Arch titles fit", "name": "manual-arch-title-crops + test_tscheck_mbr5.py::test_title1_arch_titles_clear_and_swapped", "lane": "backend", "status": "passed", "evidence": "Native crops (0,0,1400,600) of 6 arch boards show no touching or overlap. The existing title-fit test passes."},
+    {"criterion": "Retitles", "name": "test_tscheck_mbr5.py::test_m57h_repeats_and_retitles + GET /api/inspiration/boards/{code}", "lane": "backend", "status": "passed", "evidence": "MB-240 Living 'Goan Coastal Living', 241 Bedroom, 242 Dining, 243 Kitchen, 244 Study, 245 Foyer, MB-472 Living, MB-473 'Goan Coastal Bedroom'. MB-247 Balcony keeps 'Goan Coastal Porch'."},
+    {"criterion": "Counts + gating", "name": "test_tscheck_mbr5_sdet.py::test_jrn912_counts", "lane": "backend", "status": "passed", "evidence": "GET /api/inspiration/boards total=423. Rejected codes are absent from the gallery order and from the posters of family 1741ed7d2279. GET /api/inspiration/boards/MB-512 returns no board."},
+    {"criterion": "Counts + gating / Retitles (UI)", "name": "mbr5-gallery-count-retitles", "lane": "browser", "status": "passed", "evidence": "/boards shows insp-count '423 boards'. Searching 'Goan Coastal' shows MB-240 'Goan Coastal Living', MB-247 'Goan Coastal Porch' and MB-473 'Goan Coastal Bedroom'. MB-512 card count is 0."},
+    {"criterion": "Spend safety", "name": "test_tscheck_mbr5_sdet.py::test_jrn913_spend_safety (+ mbr5 suite, 15 passed)", "lane": "backend", "status": "passed", "evidence": "ai_calls count == 1810. GET /api/paid-ai switches mbr3=false, mbr4=false, mbr5=false."}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "summary": "Short check of CAT1 C1.16 (narrower ignore rule, 7 named fit styles) and C1.17 (category coverage). Everything requested passes. Requested regression set: 45 passed (-n 0). New read-only probe file: 6/6 passed. Results: GET /api/tags/ignored returns 14 values, all matching ^(minimal|modern|royal|general)-\\d+$ (modern-1..5, royal-1..5, minimal-2..5). All 7 named styles are in the Styles group with their slug aliases, and ?q=indo boho finds Indo Boho (tg-sty-indo-boho, alias 'indo boho'). GET /api/tags/unmapped lists 20 values: 13 item families plus 7 asset kinds, none hidden. In migration_report.json, guard.changed == [] across 16 collections (items and asset_cards included) and boards_with_category is 350 of 423. The /api/inspiration/boards counts.category values match exactly: Crockery 230, False ceiling 163, TV unit 134, Sofa 121, Wardrobe 116, Bed 68. ?category=tg-cat-wardrobe gives total 116. UI as Owner at 1920x1080: on /boards the insp-category select lists categories with counts, and choosing Sofa shows '121 boards of 423' and filters the grid. On /studio/tags the tabs read 'Unmapped (20)' and 'Ignored (14)' with 20 and 14 rows, and the Styles group shows Indo Boho (15 uses, 'also: indo boho'). I did not run POST /api/tags/migrate, edit the backend, or create any data.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/tags?group=styles (data quality)", "issue": "The Styles group holds tags named with raw slugs: 'minimal-1' (147 fit_card + 1 picture links), 'indian-traditional', 'kerala' and 'rajasthani' (created 2026-12-17T22:49:23 by the tag seed from existing style values). 'minimal-1' is itself a numbered design id. A tag with that exact name exists, so it gets linked instead of ignored, which is why only 14 values are ignored (minimal-2..5 but not minimal-1). This matches the plan's count of 14, but the Owner sees an internal id as a Style tag. Consider aliasing minimal-1 to its base style (or archiving it) and giving the other three proper display names (e.g. Indian Traditional, Kerala, Rajasthani), with the slug kept as an alias."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/boards Category select", "issues": ["12 categories with no boards are still listed with '(0)' (Kitchen, Study, Pooja, Dining, Shoe rack, Dresser, Lighting, Wall panel, Flooring, Curtains, Decor, Storage). Consider hiding the zero-count options or sorting them last."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_cat1_c116_c117_iter83.py", "/app/test_reports/pytest/iter83_cat1.xml"],
+  "action_items": [
+    "Optional: tidy the slug-named Style tags (minimal-1, indian-traditional, kerala, rajasthani). Alias or archive minimal-1, since it is a numbered design id.",
+    "Optional: hide or sort last the zero-count options in the gallery Category select."
+  ],
+  "critical_code_review_comments": [
+    "cat1.py is 590 lines, under the 700-line limit. IGNORE is narrowed to fit_cards.style with the numbered-id regex only, which is correct. Because tag name matching runs before the ignore check, a seeded tag named like a design id ('minimal-1') takes priority over the ignore rule. Decide whether that is intended."
+  ],
+  "updated_files": ["/app/backend/tests/test_cat1_c116_c117_iter83.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. All checks were read-only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Category facet is keyed by tag id (tg-cat-*). /api/tags returns {groups:[{id,tags:[]}]}. Probe file tests/test_cat1_c116_c117_iter83.py is read-only and also reads migration_report.json."
+}

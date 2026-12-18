@@ -1,0 +1,27 @@
+{
+  "iteration": 72, "phase": "book1", "mode": "retest",
+  "passed": 10, "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {"severity": "high", "title": "Share book: design-piece pictures 404 (broken images on every room page of /s/:token)",
+     "evidence": "GET /api/public/share/{token}/media/{piece_asset_id}?variant=large -> 404 {code:not_found,'Image not found'} for 26/27 assets listed in pages[].pieces (e.g. e4c63fd7-d52d-584f-8164-0159a3fc121b 'Green Verde Alpi Marble Round Table'); same asset via staff GET /api/media/e4c63fd7.../large -> 200. Heart and design assets -> 200. Browser: 26x 'Failed to load resource 404' on /s/IuJFOFo4IETGXw1iu9Chg_8AUJTa-Yfn. Likely cause: share.py share_media allows only assets_of(payload) + book1.cached(...)[2]; the book's asset set no longer includes the new `pieces` field after hearts/pieces split. Check TV media path (tvMedia) for the same gap.",
+     "file": "backend/share.py:share_media / book1 cached asset list"}
+  ],
+  "action_items": [
+    {"type": "note", "severity": "medium", "detail": "Briefing share token 0-PpeayqZ98fU5fR2HCeZiu7CrT0YsCq (family 8291a7e5ba30) was revoked at 03:26:08 by e1_tests/conftest.py session teardown (archive_residue.run revokes share_links of every 'tscheck' family) when the existing book1 pytest suites ran. Not an app bug, but any pytest run kills the fixture's share link. I re-ran book1_fixture.py (allowed by briefing): family 8aa4823cc5e1, token IuJFOFo4IETGXw1iu9Chg_8AUJTa-Yfn, used for the browser checks — it was revoked again by my later pytest run. Re-run the fixture before re-running share browser checks; consider excluding 'tscheck-book1 tester' from teardown or having browser checks create their own share."},
+    {"type": "note", "severity": "low", "detail": "PDF room pages carry heart pictures without captions, so heart titles (e.g. 'Tscheck book1 sofa idea') are not in PDF text; archived-exclusion in PDF verified only by absence of 'wardrobe idea' text. Old share-book-with-hearts / share-book-readonly-list-view checks point at revoked tokens and were not re-run."}
+  ],
+  "checks": [
+    {"criterion": "Regression: existing book1 suites (hearts_sdet, overflow, book1)", "name": "test_tscheck_book1_hearts_sdet.py + test_tscheck_book1_overflow.py + test_tscheck_book1.py", "lane": "backend", "status": "passed", "evidence": "15 passed in 25.7s"},
+    {"criterion": "Pool picture hearted with no room", "name": "test_tscheck_book1_retest72.py::test_pool_loose_heart_on_loved_page", "lane": "backend", "status": "passed", "evidence": "GET /api/book/families/8291a7e5ba30 200; page16 kind=loved hearts=['White bath towel on white wooden cabinet'] (pictures 2476d44d6cfe)"},
+    {"criterion": "Specific picture heart", "name": "test_tscheck_book1_retest72.py::test_specific_heart_on_living", "lane": "backend", "status": "passed", "evidence": "page6 Living hearts includes kind=specific asset 772511eb… (= sp-275c3e22c993) 'Tscheck book1 sofa idea'"},
+    {"criterion": "Loved board on room with no design picture", "name": "test_tscheck_book1_retest72.py::test_balcony_loved_board", "lane": "backend", "status": "passed", "evidence": "page13 Balcony design=null hearts=[{kind:poster,title:'Cinnamon Oak',asset 8ef30495…}]"},
+    {"criterion": "Archived Specific excluded", "name": "test_tscheck_book1_retest72.py::test_archived_specific_excluded_json_share_pdf", "lane": "backend", "status": "passed", "evidence": "asset 8b3a6471… / 'wardrobe idea' absent from book JSON, share book JSON and PDF text (17 pages)"},
+    {"criterion": "Room hearts are only real hearts", "name": "test_tscheck_book1_retest72.py::test_room_hearts_have_kind_pieces_separate", "lane": "backend", "status": "passed", "evidence": "every room heart has kind; pieces list separate (Living hearts=3, pieces=1)"},
+    {"criterion": "Clean titles", "name": "test_tscheck_book1_retest72.py::test_clean_titles", "lane": "backend", "status": "passed", "evidence": "titles sentence-case, <=80 chars, no appended words"},
+    {"criterion": "Share book images (pieces) load", "name": "test_tscheck_book1_retest72.py::test_share_media_serves_design_pieces", "lane": "backend", "status": "failed", "evidence": "26/27 piece images 404 on /api/public/share/{t}/media/{id}"},
+    {"criterion": "Pool/Specific/Balcony/Archived/spread order on share book UI", "name": "book1-share-pages-content", "lane": "browser", "status": "passed", "evidence": "p6 alts: hearts (Brown wooden…, Stylish…, Tscheck book1 sofa idea) before piece Green Verde Alpi; p13 'You loved Cinnamon Oak'; p16 White bath towel…; no 'wardrobe idea'. 26 console 404s (piece images) -> bug above"},
+    {"criterion": "TV mirror", "name": "book1-tv-mirrors-book", "lane": "browser", "status": "passed", "evidence": "Present (family 8aa4823cc5e1) > Summary book page 6 -> TV tv-book shows Living; next -> Dining (within 20s)"},
+    {"criterion": "Share 'taking a moment' state", "name": "book1-share-taking-a-moment", "lane": "browser", "status": "passed", "evidence": "route 500 -> 'Your book is taking a moment' + Try again + See the list; unroute, Try again -> 'Trying…' -> book-reader visible"}
+  ]
+}

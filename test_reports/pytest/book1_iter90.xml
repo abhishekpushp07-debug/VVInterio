@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="12" time="22.897" timestamp="2026-12-18T02:47:53.991898+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_book1_iter90" name="test_book_structure" time="3.235" /><testcase classname="tests.test_book1_iter90" name="test_book_unit_param" time="0.262" /><testcase classname="tests.test_book1_iter90" name="test_book_no_prices" time="0.002" /><testcase classname="tests.test_book1_iter90" name="test_book_unknown_family_404" time="0.115"><failure message="AssertionError: 400 {&quot;error&quot;:{&quot;status&quot;:400,&quot;code&quot;:&quot;bad_request&quot;,&quot;message&quot;:&quot;Link a flat to this family to make its book&quot;,&quot;reference&quot;:&quot;VV-85313EF3C9F3&quot;}}&#10;assert 400 == 404&#10; +  where 400 = &lt;Response [400]&gt;.status_code">O = &lt;requests.sessions.Session object at 0xfcd7ef828210&gt;
+
+    def test_book_unknown_family_404(O):
+        r = O.get(f"{BASE}/book/families/nosuchfamily0", timeout=30)
+&gt;       assert r.status_code == 404, f"{r.status_code} {r.text}"
+E       AssertionError: 400 {"error":{"status":400,"code":"bad_request","message":"Link a flat to this family to make its book","reference":"VV-85313EF3C9F3"}}
+E       assert 400 == 404
+E        +  where 400 = &lt;Response [400]&gt;.status_code
+
+tests/test_book1_iter90.py:66: AssertionError</failure></testcase><testcase classname="tests.test_book1_iter90" name="test_book_pdf" time="4.105" /><testcase classname="tests.test_book1_iter90" name="test_frozen_selection_pdf_identical" time="9.337" /><testcase classname="tests.test_book1_iter90" name="test_tv_mirror" time="1.701" /><testcase classname="tests.test_book1_iter90" name="test_share_book" time="1.488" /><testcase classname="tests.test_book1_iter90" name="test_signed_out_401" time="0.282" /><testcase classname="tests.test_book1_iter90" name="test_other_roles" time="1.914" /><testcase classname="tests.test_book1_iter90" name="test_pool_interleave" time="0.158"><failure message="AssertionError: ['picture', 'picture', 'board', 'picture', 'picture', 'picture', ...]&#10;assert 6 &lt;= 4">O = &lt;requests.sessions.Session object at 0xfcd7ef828210&gt;
+BK = {'title': 'Your beautiful home as imagined', 'title_hi': 'आपका सुंदर घर, जैसा सोचा', 'family': 'tscheck-book1 Sharma family', 'unit_id': '5c8e99951de3', ...}
+
+    def test_pool_interleave(O, BK):
+        d = O.get(f"{BASE}/pool/flats/{BK['unit_id']}", timeout=120).json()
+        kinds = [x["kind"] for x in d["items"][:60]]
+        nb = kinds.count("board")
+&gt;       assert 6 &lt;= nb &lt;= 14, kinds
+E       AssertionError: ['picture', 'picture', 'board', 'picture', 'picture', 'picture', ...]
+E       assert 6 &lt;= 4
+
+tests/test_book1_iter90.py:149: AssertionError</failure></testcase><testcase classname="tests.test_book1_iter90" name="test_picture_title_fix" time="0.088" /></testsuite></testsuites>

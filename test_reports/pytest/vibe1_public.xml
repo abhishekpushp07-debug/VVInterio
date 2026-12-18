@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="11.630" timestamp="2026-12-18T04:07:34.751425+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_vibe1_public" name="test_boards_list" time="2.186" /><testcase classname="tests.test_vibe1_public" name="test_filters" time="0.768" /><testcase classname="tests.test_vibe1_public" name="test_detail" time="1.021" /><testcase classname="tests.test_vibe1_public" name="test_best_all" time="0.169" /><testcase classname="tests.test_vibe1_public" name="test_by_board_codes" time="0.239" /><testcase classname="tests.test_vibe1_public" name="test_move_rights_and_undo" time="2.036" /><testcase classname="tests.test_vibe1_public" name="test_report_and_reports" time="0.589" /><testcase classname="tests.test_vibe1_public" name="test_pack_add_only" time="0.502" /><testcase classname="tests.test_vibe1_public" name="test_pack_import_bad_id" time="0.091"><failure message="AssertionError: 500&#10;assert 500 in (200, 400, 422)&#10; +  where 500 = &lt;Response [500]&gt;.status_code">own = &lt;requests.sessions.Session object at 0xfc70fc005310&gt;
+
+    def test_pack_import_bad_id(own):
+        r = own.post(f"{BASE}/vibe/pack/import", json={"boards": [{"id": None, "title": "tscheck"}]})
+&gt;       assert r.status_code in (200, 400, 422), r.status_code
+E       AssertionError: 500
+E       assert 500 in (200, 400, 422)
+E        +  where 500 = &lt;Response [500]&gt;.status_code
+
+test_vibe1_public.py:150: AssertionError</failure></testcase><testcase classname="tests.test_vibe1_public" name="test_signed_out" time="1.760" /><testcase classname="tests.test_vibe1_public" name="test_tv_mirror" time="2.185" /></testsuite></testsuites>

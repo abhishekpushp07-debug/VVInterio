@@ -1,0 +1,47 @@
+{
+  "summary": "M5.7 independent check (MBR5 content fix). Done without paid AI, without backend edits and without creating data. API: 7 of 7 pytest checks pass. Gallery total, all and order are each 426, with no duplicate codes. Signed-out requests get 401. All 12 rejected boards (MB-512, 190, 506, 383, 407, 427, 448, 449, 459, 483, 428, 404) are missing from the gallery order, return 404 on /inspiration/boards/{code}, and are missing from the family Board library. The Board library has 426 entries out of 506 posters. All 11 approved MBR5 boards are present in both. MB-474 has title 'Goan Coastal Dining' and room Dining in the gallery and the Board library. In the DB it has name 'Goan Coastal Dining' and name_was 'Goan Coastal Porch'. The MB-474 PDF returns 200. Paid-AI switches mbr3, mbr4 and mbr5 are false. ai_calls is 1810, unchanged. UI (owner, /boards > Room boards): count '426 boards'. The Luxe level filter gives '125 boards of 426' and Show all resets it. Searching 'Goan Coastal' shows the MB-474 card titled 'Goan Coastal Dining'. Searching 'MB-506' gives 0. The viewer opens MB-348 with its title, palette, story and 'Picture credits (8)', and it closes. VISUAL: I viewed all 11 approved MBR5 boards plus MB-001, MB-219 and MB-216 from /api/media/{asset}/original at 2160x2700. I looked at native-resolution 1080x1350 tiles and zoomed into suspect areas; nothing was downscaled. Title vs arch: MB-359, MB-001, MB-123, MB-219 (two-line wrap), MB-363 and MB-365 all have the title clear of the first arch, about 60px or more apart. Content: one likely flaw, MB-474. One borderline, MB-123. The other observations are minor.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Inspiration gallery grid", "issues": ["Thumbnails below the fold show as blank pale cards while lazy images load. In the first screenshot, 2 of 6 cards in row 1 were still blank after a 3 s wait. Cosmetic."]},
+      {"screen": "arch_grid posters (MB-001, MB-359, MB-365, MB-363)", "issues": ["The first arch swatch (Snow, Chalk or Ivory) is almost invisible on the cream poster background. This is not an overlap, just low contrast on the first swatch."]}
+    ]
+  },
+  "visual_review_fullres": {
+    "likely_flaw": [
+      {"board": "MB-474", "slot": "r1 (Chris Light, Wikimedia, Victorian dining room)", "issue": "This is a house-museum room, not a home. Zoomed at native resolution (crop x1080-1240, y560-660), there is an exhibit panel at the left edge with photos mounted on grey board, and a framed black-and-white archival photo that appears to show people. It reads as a public or museum interior and is also off-style for 'Goan Coastal Dining'. The builder review called it 'period-house dining room, pass'."}
+    ],
+    "borderline": [
+      {"board": "MB-123", "slot": "second-row photo (bamboo-stick backdrop, several display sofas, purple sofa edge, magazine and records)", "issue": "Reads like a furniture showroom or display set rather than a home living room. There is also a small brass figurine on the hero shelf (about 40px, at x850-900, y860-910) that cannot be identified and could be read as a seated idol."},
+      {"board": "MB-432", "slot": "hero (world-map mural living room)", "issue": "The wall AC unit carries a faint brand logo about 25px wide at 2160 width (it looks like 'Haier'). It is barely legible."}
+    ],
+    "observations_not_flaws": [
+      "MB-392: framed art of giraffes wearing sunglasses (animal character art, no humans). Whimsical for 'Champagne Luxe'.",
+      "MB-363 and MB-365: the yellow landscape painting in the shared attic photo has two thin vertical shapes. They are most likely trees or posts, and at native resolution they are not identifiable as figures.",
+      "MB-359: a plush teddy-bear toy sits in the foreground of a master-bedroom photo.",
+      "MB-364: small boat silhouette in a framed seascape, no person. Subtitle and mood-word lines are tight.",
+      "Cross-board repetition within MBR5: the ShakibaArt 3D living render is on MB-363, MB-392 and MB-432. The AI beach-house living room is on MB-392 and MB-432. The butterfly-chair and bar-stool photos are on MB-348 and MB-363. The attic dining photo is on MB-363 and MB-365. The AI city-view bedroom is on MB-359 and MB-364.",
+      "MB-001 (not MBR5): a small dark 'Thinker'-style human-figure sculpture sits on the plywood shelf in the hero (a sculpture, not framed art).",
+      "MB-384: the framed wall piece in the Wilfredo Rodriguez photo is a decorative sampler with no legible text. The palette shows no maroon in the photos (style-palette mismatch, minor).",
+      "MB-200 and MB-348: clean."
+    ],
+    "mb216_open_question": "The current MB-216 render (MB-216-v4-flatlay-f1) does NOT show c1dd55cefecc. That picture is only in MB-216's poster_pool. The credits list luz91827 and AestheticPix, not Engin_Akyurt, and the hero is a high-rise apartment living room. A scan of the credits of all 426 gallery boards found no approved board that displays c1dd55cefecc. Separately, MB-216 shows a Western Christmas-tree fireplace scene, which is off-style for 'Kerala Teak Courtyard' (no figures or text seen in the viewed tiles).",
+    "quality_bar": "1 likely flaw (MB-474) plus 1 borderline (MB-123) out of 11 approved MBR5 boards. On a strict reading that is above the bar of 2 flawed boards per 60."
+  },
+  "test_report_links": ["/app/backend/e1_tests/test_tscheck_m57_t1.py", "/app/backend/e1_tests/tscheck_fetch_m57.py", "/app/test_reports/pytest/m57_t1.xml"],
+  "action_items": [
+    "Root decision: MB-474 r1 (Chris Light Victorian dining) is a house-museum room with an exhibit panel and an archival framed photo that appears to show people. Recompose MB-474 without that picture, with no spend, and tag it reuse_blocked.",
+    "Root decision: MB-123 second-row photo looks like a furniture showroom display. Consider recomposing it without that photo.",
+    "Optional: reduce repeated pictures across MBR5 boards (ShakibaArt render on 3 boards, beach-house AI on 2 boards).",
+    "Optional: the MB-432 hero AC logo is borderline. Accept it, or crop it out on the next recompose."
+  ],
+  "critical_code_review_comments": ["No backend code reviewed or changed (out of scope by request). The handoff says approved MB-216 'uses' c1dd55cefecc, but it is only in MB-216's poster_pool and not in the displayed render. Make sure reuse_blocked is honoured by any future recompose of MB-216 from its pool."],
+  "updated_files": ["/app/backend/e1_tests/test_tscheck_m57_t1.py (new)", "/app/backend/e1_tests/tscheck_fetch_m57.py (new, read-only downloader)"],
+  "success_rate": {"backend": "100% (7/7)", "frontend": "100% of UI flows tested; content: 1 likely flaw + 1 borderline of 11 MBR5 boards"},
+  "seed_data_creation": "None. No data was created, edited or deleted. No boards were approved or rejected. No switches were toggled.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Full-resolution renders come from /api/media/{asset_id}/original (2160x2700). The gallery's 'large' is 1280x1600. Gallery paging: use the 'order' field (all codes); per is capped at 120. Run with: cd /app/backend && python -m pytest e1_tests/test_tscheck_m57_t1.py -n 0. The full e1 suite was not re-run, as requested."
+}

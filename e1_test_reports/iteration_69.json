@@ -1,0 +1,24 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-1020: 'All' view mixes boards and pictures in data (423 boards in 3868), but the first board appears at index 98, so the first screen (24 cards) shows only pictures. If boards should show on the first screen, interleave them."},
+    {"type": "note", "severity": "low", "detail": "PL1.7 600px thumbnail for linked Unsplash not retested (spec deviation, as briefed)."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1022/1023 Coverage", "name": "test_tscheck_pool1.py::test_coverage_set_difference", "lane": "backend", "status": "passed", "evidence": "GET /api/pool/flats/{fid} paged: keys unique == total, missing=0 after pHash dedupe, own Specific excluded, no ₹"},
+    {"criterion": "JRN-1023 No leaks", "name": "test_tscheck_pool1.py::test_leak_sweep_five_flats", "lane": "backend", "status": "passed", "evidence": "5 flats swept; drafts / non-approved boards (MB-512) / blocked pictures: leaks=0"},
+    {"criterion": "JRN-1025 Other homes label", "name": "test_tscheck_pool1.py::test_other_home_label_and_staff_only_place", "lane": "backend", "status": "passed", "evidence": "label 'From another VV home'; society name only in staff.place"},
+    {"criterion": "JRN-1026 Private", "name": "test_tscheck_pool1.py::test_private_on_then_restored", "lane": "backend", "status": "passed", "evidence": "PATCH /api/spec/items/{id} private true -> gone from pool; restored false -> back"},
+    {"criterion": "JRN-1024 Hidden moves to pool", "name": "test_tscheck_pool1.py::test_hidden_specific_moves_to_pool", "lane": "backend", "status": "passed", "evidence": "POST /api/spec/items/{id}/hide -> item appears in pool source=home; unhide -> leaves"},
+    {"criterion": "JRN-1027 Heart", "name": "test_tscheck_pool1.py::test_heart_pool_picture_into_summary", "lane": "backend", "status": "passed", "evidence": "PATCH /families/{id}/selection insp_heart 200; hearted=true; in /review hearts"},
+    {"criterion": "JRN-1020/1021 Filters", "name": "test_tscheck_pool1.py::test_filters_counts_and_views", "lane": "backend", "status": "passed", "evidence": "counts groups present; wardrobe+library total == counts.source.library; views filter kinds; top 12 family rooms"},
+    {"criterion": "JRN-1028 Unused", "name": "test_tscheck_pool1.py::test_unused_add_to_place", "lane": "backend", "status": "passed", "evidence": "consultant 403; POST /pool/unused/{id}/place tower -> item; total -1"},
+    {"criterion": "JRN-1029 Speed + no prices / JRN-1027 linked library heart", "name": "test_tscheck_pool1_sdet.py", "lane": "backend", "status": "passed", "evidence": "per=24 200 <3s, no ₹; credited library photo heart appears in /review hearts with image ref"},
+    {"criterion": "JRN-1020/1021/1029 Tab + filters + speed", "name": "pool1-tab-filters-speed", "lane": "browser", "status": "passed", "evidence": "Present > Inspiration > Inspirational: All selected by default; 24 cards in 2341ms; first 12 Living/Master bedroom; Wardrobe then VV library chips pressed, counts updated; no ₹"},
+    {"criterion": "JRN-1025/1027 Other home + staff line + heart -> Summary", "name": "pool1-other-home-heart-summary", "lane": "browser", "status": "passed", "evidence": "card 'From another VV home · Living', no society name on card/viewer label; pool-viewer-staff shows tscheck society; Hearted; Summary shows title with loaded image"},
+    {"criterion": "JRN-1028 Unused add to place", "name": "pool1-unused-add-to-place", "lane": "browser", "status": "passed", "evidence": "/studio/unused 752 items; a29ae9245a02 added to tscheck tower, row removed; not duplicated in other flat pool (keys unique). Created spec item sp-a44a748d3b19 archived afterwards"}
+  ]
+}

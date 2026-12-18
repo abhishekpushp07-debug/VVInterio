@@ -1,0 +1,50 @@
+{
+  "summary": "VIBE1 (VB3/VB4) Home vibe boards tested end to end on the public URL. Backend: E1's 14 tests pass, and my new public-URL suite passes 10 of 11. The one failure is pack/import returning 500 when a board's id is null. Checked: the list shows only approved + rendered boards (1 board, VB-MB-099 'Ivory Neo-classical', royal, from Master bedroom); facets work; the note 'More home vibes coming' shows; all 4 filters work and bogus values give 0; detail returns 404 for VB-MB-206 and unknown ids; best-all maps royal-* to VB-MB-099 and minimal/modern to null; best-match goes away while the board is moved to modern; by-board/codes are correct (['MB-099']); move is 403 for Consultant and Front desk, 400 for the same level, 422 for a bad level; Designer and Owner get 200, Undo restores, and a second Undo gives 400; report works for any staff, gives 404 for an unknown id and 422 when over 280 chars; reports is Owner-only; the pack is add-only (re-importing an existing id with a changed title gives added 0 and the doc is unchanged), and Designer gets 403 on pack and import; every /api/vibe GET/POST gives 401 signed out; TV mirror gives a vibe {title, asset_id}, a 200 on media large with the token (rejected without it), and the vibe clears when cleared; a non-approved vibe id in focus is ignored; no price words in any vibe or TV response. Frontend: /indesign Home vibe section (count '1 of 1 home vibe', 4 filters, vibe-coming), and vibe-card opens a portal full-screen opaque viewer (z-200, bg #F4EFE8) with img, move select (Owner/Designer only, hidden for Consultant), Report (prompt → toast), credits, close and Escape. UI Move → toast Undo restored the level to royal. 24 vibe-best-royal-* cards show only on royal designs. Present: the 'Home vibe' segmented mode shows the section; opening a card mirrors focus.vibe=VB-MB-099 and closing clears it; Luxe royal-1 detail shows design-vibe-best (it also mirrors), minimal-1 has none; Compare shows only compare-vibe-royal-1. /tv renders tv-vibe as an image only, with 0 buttons. Board library Boards tab (529 boards): see-whole-home-MB-099 is the only one and opens the viewer; the existing Move-to card form still opens. The Present Inspiration board viewer shows See the whole home on MB-099 only (not on MB-098).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/vibe/pack/import", "issue": "Returns 500 (AttributeError) when a board has \"id\": null. v.get('id', '') returns None, then .startswith fails. Use (v.get('id') or '') and validate with Pydantic."},
+      {"endpoint": "POST /api/vibe/boards/{id}/move, /report", "issue": "Lookup is by id only, without the APPROVED filter, so Designer/Owner can move (change the level of) and staff can report boards that are not approved or not rendered (e.g. VB-MB-206). Seen in code review; I did not run it because unreviewed boards must not be changed."},
+      {"endpoint": "POST /api/vibe/moves/{mid}/undo", "issue": "Undo does not check that the board is still at m['new']. Undoing an older move after a newer one silently overwrites the newer level."},
+      {"endpoint": "GET /api/public/tv/state", "issue": "When focus.vibe is set and a stale session.viewer (photo viewer) is also present, the state returns both, and Tv.jsx draws the fixed z-50 tv-viewer overlay over tv-vibe. I reproduced it: the TV showed a Luxe living photo instead of the vibe board until viewer {} was sent. The vibe should win, by skipping the viewer when out has vibe."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Present InDesignChapter mode Segmented", "issue": "With 'Home vibe' mode active, the segmented control highlights 'Inspiration' instead of 'Home vibe'. Line 215: value={mode === 'all' || mode === 'fit' ? mode : 'posters'} maps 'vibe' to 'posters'. Add the vibe case. Line 202 (no-flat branch) has the same mapping.", "selector": "[data-testid='indesign-mode']", "priority": "MEDIUM"},
+      {"component": "VibeViewer opened from insp1 BoardViewer / PostersView overlay", "issue": "Pressing Escape in the vibe viewer also closes the Inspiration board viewer underneath, because both window keydown listeners fire. ArrowLeft/Right also go to the next board under the open vibe viewer. Stop propagation or ignore keys while the vibe viewer is open.", "selector": "[data-testid='vibe-viewer'], [data-testid='insp-viewer']", "priority": "LOW"},
+      {"component": "VibeViewer on tablet/mobile (<1024px)", "issue": "The layout stacks, so the close button (vibe-viewer-close), Move and Report sit below the very tall poster (y≈1360px at 390w). On a tablet there is no Escape key and tapping the image does not close, so staff must scroll the whole poster to find the controls. Make the close button sticky or fixed at the top-right.", "selector": "[data-testid='vibe-viewer-close']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "VB4 'See the whole home' in WoA poster overlay", "issue": "SeeWholeHome was added to PostersView (FitViews.jsx line 117), but PostersView is not rendered anywhere (dead code). WoaView (World of Aesthetics) uses the shared photo viewer with pixabay/unsplash cards and has no board codes, so the button never appears there. Only the Inspiration board viewer (insp1 BoardViewer) and the Board library actually show it.", "affected_selectors": ["[data-testid^='see-whole-home-']", "[data-testid='poster-open']"]}
+    ],
+    "design_issues": [
+      {"screen": "Home vibe naming", "issues": ["The same level has three names: the rendered poster says 'HOME VIBE · ROYAL', the viewer and level filter say 'Premium', and the Present level tab says 'Luxe'.", "The colour facet labels Ivory Neo-classical as 'Blues & teals' (board_family is driven by the ink-navy swatch), which reads wrong to staff.", "In credits, one entry is a bare numeric Pixabay user id ('Dining: 23555986')."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vibe1_public.py", "/app/backend/e1_tests/test_tscheck_vibe1_api.py", "/app/backend/e1_tests/test_tscheck_vibe1.py", "/app/test_reports/pytest/vibe1_public.xml"],
+  "action_items": [
+    "Fix the Present indesign-mode Segmented value so 'Home vibe' is highlighted when mode === 'vibe' (InDesignChapter.jsx lines 202 and 215)",
+    "Make the VibeViewer close button reachable on tablet/mobile (sticky/fixed top-right)",
+    "Stop Escape/Arrow keys in VibeViewer from reaching the underlying BoardViewer/poster overlay",
+    "pack/import: handle a null or missing id without a 500 (validate the board model)",
+    "move/report: limit to approved + rendered boards (APPROVED filter)",
+    "TV: when focus.vibe is set, leave out the stale session.viewer so the vibe is not covered",
+    "SeeWholeHome in PostersView is dead code: either mount PostersView or drop the WoA requirement and document it",
+    "Optional: unify the Royal/Premium/Luxe naming and review the colour_family of VB-MB-099"
+  ],
+  "critical_code_review_comments": [
+    "vibe1.py pack_import trusts raw dicts (boards: list[dict]). The Owner can insert any status (including approved) with no schema check; validate the required fields (id, source_code, status, render).",
+    "undo has no stale-state guard; move/report do not use APPROVED.",
+    "HomeVibe.jsx report(): cancelling window.prompt still sends a report with note null. Cancel should abort, and window.prompt should be replaced with an in-app dialog.",
+    "HomeVibe.jsx: the toast Undo onClick has no .catch, so a failed undo gives no feedback. After a move the viewer still shows the old level in the eyebrow and Move options, because vibe is a prop and is not refreshed.",
+    "SeeWholeHome on the Present BoardViewer/poster overlay does not pass onOpen, so a vibe opened there is not mirrored to the TV (only the Designs → Home vibe mode, Studio, design aside and Compare mirror). That may be intended, but it is inconsistent."
+  ],
+  "updated_files": ["/app/backend/tests/test_vibe1_public.py (new)"],
+  "success_rate": {"backend": "96% (25/26 incl. E1's 14; 1 minor 500 on bad pack id)", "frontend": "88% (all requested flows work; Segmented highlight bug, mobile close reachability, Escape double-close, WoA overlay button unreachable)"},
+  "seed_data_creation": "Created a tscheck family 'tscheck-T1-vibe ab515' (fid 7109497e7bad, Present session 6984f392c7f2, TV token claimed; compare set on royal-1 and minimal-1). E1's test run also created a tscheck-vibe1 family. Every vibe move I made was undone; VB-MB-099 is level royal, status approved; status counts unchanged (approved 1, composed 112, needs_more_rooms 310). My test reports were deleted by id/note. No vibe statuses were changed and no paid AI was used.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Studio InDesign route is /indesign (not /studio/indesign); Board library is /studio/board-library → Boards tab. Present level tabs are Minimal/Modern/Luxe; open a design with style-look-{style_id} (style-open-* opens the photo viewer). TV: set localStorage vv_tv_token, then /tv. Run backend tests with `pytest -n 0 /app/backend/tests/test_vibe1_public.py` (public URL). Do not approve or reject vibe boards.",
+  "rca of the issue": "Segmented highlight: SIM2 collapsed every non-'all'/'fit' mode into 'posters' (so 'woa' highlights Inspiration); VIBE1 added the 'vibe' mode without extending the mapping. TV overlay: tv_extra appends session.viewer after tv_chapter returns the vibe; Tv.jsx renders tv-viewer as a fixed overlay above Stage. pack 500: v.get('id', '') returns None when the key exists with a null value."
+}

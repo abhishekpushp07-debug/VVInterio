@@ -1,0 +1,35 @@
+{
+  "summary": "Retest of the 4 root iteration_64 CAT1 failures. All 4 now PASS in the API and the UI. Requested regression run: 33/33 passed (test_tscheck_cat1, test_cat1_tags_api, test_cat1_iter81_probes, test_tscheck_insp1, test_tscheck_insp1_gallery_filters, -n 0). New public-URL suite tests/test_cat1_retest_iter64.py: 10/11 passed. The one failure is a LOW gap: Bed has 1836 uses but its usage panel has 0 picture thumbnails. Checked: (1) GET /inspiration/boards has categories[] on every row, counts.category facet, live.category equal to the Owner's /tags categories order and names. A new tscheck category shows at once (<5s) and a rename shows the new name. (2) POST /tags/assign as Owner 200; consultant 403; picture doc byte-identical before and after (DB check); only a tag_usage manual row is written; ?category=<id> includes the credited approved board and counts it; history has 'assign' with can_undo, and Undo removes the link; tag_id null clears it; room tag gives 400; unknown picture gives 404. (3) Fit-room delete (kitchen, living) returns 409 with the exact text 'This room is used for fitting designs. Rename it instead.'; the Studio Delete on Kitchen shows the same toast and opens no delete panel. (4) All 18 category rows show 'N uses' equal to /tags/counts (0 mismatches). Tapping Wardrobe opens tag-usage-panel with 60 thumbnails, 60 of them loaded. Root decision: /tags/unmapped [] and /tags/ignored 21 entries, all with reason 'Ignored: internal design ids'. Tabs read 'Unmapped (0)' and 'Ignored (21)'; migration_report ignored.list ok and guard.changed == []. UI: /boards insp-category lists 18 live categories in live order with counts; picking TV unit filters 423 to 8 boards. On /studio/assets, Move to… on a picture card has move-category-{id} listing a new tscheck category; picking it shows the toast 'Category set: tscheck-UI Bar …' and persists.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/tags/{tid}/usage", "issue": "Categories whose picture uses are only eng0_pictures (Bed 618 + 1218 fit_card, Sofa, Kitchen, Storage, Study, Pooja, Dining, Crockery) return no thumb_url. eng0_pictures have only 'path' (vv-interio/eng0/ai/<id>.jpg), no asset_id or display.thumb. So the Bed usage panel shows 0 thumbnails and a text list 'eng0 picture 0032ab441f6c · …'. JRN-940 wants picture thumbnails for pictures using the tag."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BoardGallery", "issue": "Category is left out of the 'filtered' flag and the Show all reset (BoardGallery.jsx:51 and :66). With only a category picked, the count reads '8 boards' with no 'of 423', there is no Show all button, and Show all does not clear the category.", "selector": "[data-testid=insp-count], [data-testid=insp-show-all]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_cat1_retest_iter64.py", "/app/test_reports/pytest/cat1_retest.xml", "/app/test_reports/pytest/cat1_retest_iter64.xml"],
+  "action_items": [
+    "LOW: BoardGallery: include f.category in `filtered` and reset category: '' in Show all",
+    "LOW: Usage panel thumbnails for eng0_pictures: give them a thumb_url from their storage 'path' (or an asset_id), so Bed, Sofa, Kitchen etc. show pictures"
+  ],
+  "critical_code_review_comments": [
+    "Data coverage: only 8 of 423 approved boards carry any category (all TV unit). The gallery Category filter shows 'Bed (0)', 'Wardrobe (0)', etc. for 17 of 18 categories. Board categories come only from credited pictures' tag_usage, and pictures map categories only via the room_class aliases (tv wall, wardrobe wall, ceiling). Expected until Owners use Move to…, but the filter is nearly empty today.",
+    "cat1.IGNORE sends EVERY unmapped fit_cards.style value to Ignored, not only numbered design ids. 7 of the 21 are named styles (sage-stone, neutral-minimal, monochrome, indian-contemporary, new-deco, indo-boho, chettinad). Root accepted 21, but a real new style on a fit card would be hidden silently.",
+    "Undo of an 'assign' history row blindly restores h.before, with no 'newer change first' guard (tid check only covers rename/edit/delete/merge). Undoing an older assign overwrites a newer category on the same picture.",
+    "categories_of: manual wins over migrated. Clearing (tag_id null) deletes the manual row, so migrated categories come back. There is no way to set 'no category' on a picture that has migrated ones.",
+    "Existing e1_tests test_c114 clears the picture's category in finally with tag_id null without checking for a prior manual category. It would wipe a real Owner assignment on that picture.",
+    "CategoryPick and UsagePanel GETs have no .catch: a failed load leaves the select hidden or the skeleton showing forever."
+  ],
+  "updated_files": ["/app/backend/tests/test_cat1_retest_iter64.py"],
+  "success_rate": {"backend": "43/44 (98%)", "frontend": "100% of the requested UI checks passed (2 low UX gaps noted)"},
+  "seed_data_creation": "Only tscheck- categories (created via POST /api/tags, then archived with {untag:true}). Picture category assignments were cleared with tag_id null. Verified afterwards: 0 live tscheck tags, 0 tag_usage rows on tscheck tags, 0 manual category rows. No migrate run, no backend edits.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Root iteration_64's 4 failures (JRN-941/943 gallery and Move to… categories, JRN-946 wording in API and UI, JRN-940 counts) are fixed. tests/test_cat1_retest_iter64.py runs against the public URL with DB checks. test_bed_usage_has_picture_thumbnails fails until eng0_pictures get thumbnails. UI routes: /boards (insp-category), /studio/tags (tag-count-*, tag-usage-panel-*, tags-view), /studio/assets (move-to-{pid} → move-form/move-category-{pid})."
+}

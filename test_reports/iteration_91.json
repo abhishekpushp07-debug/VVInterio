@@ -1,0 +1,37 @@
+{
+  "summary": "Retested the BOOK1 hearts crash fix against the public URL, with hearts sent as the exact UI payloads. Fresh tscheck family with a chosen design: 6 PoolTab pool pictures across Living, Dining and Kitchen, 2 pool pictures with no room, 2 INSP2 Specific uploads (Sofa, Wardrobe) and 1 WoA poster (board code). Second fresh family with no design: 1 INSP1 BoardGallery poster heart (render_id, 'title · room'). Third fresh family with no hearts. Results: GET /api/book/families/{fid}, GET /api/book/families/{fid}/pdf, GET /api/public/share/{token}/book and TV state with focus.book_page all return 200 with no prices. Room hearts land on their own room spreads. Specific hearts land on Master bedroom and Living. Roomless hearts land on 'Inspirations you loved'. A board heart on a room with no design shows the whole poster with 'You loved <title>' in the UI and 'YOU LOVED' in the PDF. Every PDF page is A4 landscape (842x595), and every room or loved page that has pictures contains images. Removing a heart takes it out of the book. Frozen selection PDF bytes are unchanged. Signed out gets 401. UI: Present > Summary book turns pages with ArrowLeft/ArrowRight, the buttons and the dots. The TV mirror follows the open spread (Living, then Balcony with the poster) and all its pictures load. Share page /s/{token} for family 166a0fc77485: the book shows with no broken pictures and no Download button. List view shows 11 hearts, no broken pictures and no prices, and 'Book view' goes back to the book. With /book forced to fail by route interception: share-book-error shows, retry while still failing keeps the error, retry after recovery loads the book, and share-book-list-btn opens the list, where 'Book view' then loads the book. One medium bug: the 5th and 6th hearts in a room are never shown.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/book/families/{fid} (book1.build) + BookPage.jsx / book1_pdf.py", "issue": "build() gives each room up to 6 hearts (mine[:6]) and marks them used, so they never reach 'Inspirations you loved'. BookPage (rest.slice(0,4)) and the PDF (rest[:4]) show only 4 small pictures, so hearts 5 and 6 of a room with a design are silently dropped. A room without a design shows 1 main + 4, so the 6th is dropped. The family never sees them anywhere in the book."},
+      {"endpoint": "GET /api/book/families/{fid} loved page", "issue": "rest[:9]: a 10th or later roomless heart is silently dropped. There is no 'and N more' line."},
+      {"endpoint": "book1.cached (share 120s, TV 20s)", "issue": "A heart added during the meeting appears on the share-link book up to 2 minutes late, while the share list view is live. Not a bug, but worth knowing."},
+      {"endpoint": "book1.heart_rooms", "issue": "The Specific lookup does not filter archived spec_items, so an archived Specific picture stays in the book and stays servable through share media."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Share page list view", "issues": ["Heart titles appear lowercase ('a kitchen with white cabinets'), while the book capitalises the same titles."]},
+      {"screen": "Share book error", "issues": ["Try again shows no loading state. If the call fails again the screen looks unchanged, so the tap seems to do nothing."]},
+      {"screen": "Public /s/ page", "issues": ["GET /api/auth/me returns 401 twice on load: console noise from the global auth provider on a public page."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_book1_hearts_iter91.py", "/app/backend/tests/test_book1_iter90.py", "/app/test_reports/pytest/iter91_hearts.xml", "/app/test_reports/pytest/iter90_regression.xml"],
+  "action_items": [
+    "BOOK1: stop dropping room hearts beyond 4. Cap mine at the number actually shown (4, or 5 when the room has no design), or show every heart in the UI and PDF. Overflow hearts should go to 'Inspirations you loved'.",
+    "Optional: add an 'and N more' line on the loved page when there are more than 9 hearts. Capitalise heart titles on the share list. Add a loading state to share-book-retry-btn."
+  ],
+  "critical_code_review_comments": [
+    "book1.build line 111 (mine[:6]) does not match BookPage.jsx line 22 and book1_pdf.py (rest[:4]), so hearts are lost.",
+    "share.share_media checks the list payload before building the book (short-circuit `and`), so list pictures no longer depend on the book. Correct.",
+    "hearts_of/heart_rooms use .get everywhere and read selection.insp_hearts + pic_reactions(love). No KeyError paths seen."
+  ],
+  "updated_files": ["/app/backend/tests/test_book1_hearts_iter91.py (new)", "/app/backend/tests/test_book1_iter90.py (FID now a fresh tscheck family made by an autouse fixture, since a07bb4094215 was archived)"],
+  "success_rate": {"backend": "100% (15/15 new + 12/12 iter90 regression)", "frontend": "100% of tested flows"},
+  "seed_data_creation": "Created by the tests: families 'tscheck-iter91 hearts xxxxx' and 'tscheck-iter90 regression'. Both are confirmed by the frozen-PDF test, so they cannot be deleted. The no-design and plain families were soft-deleted. 2 Specific pictures on C-1102 were archived (200). A new present session (b728ee4fcf5e) and TV pairing were made for family 166a0fc77485.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: cd /app/backend && python -m pytest tests/test_book1_hearts_iter91.py tests/test_book1_iter90.py -n0 -W ignore. test_book1_iter90 imports p7_family from test_book1_hearts_iter91, because importing e1_tests/p7_helpers clashes with conftest. Family 166a0fc77485 with share token g0FYO8666w2UYRDwq-VWLnP8mqj4kAqh is a good UI fixture: 17 pages, Living is page 6, Balcony poster is page 13, loved is page 16. TV token goes in localStorage 'vv_tv_token'."
+}

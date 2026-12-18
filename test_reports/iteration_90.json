@@ -1,0 +1,33 @@
+{
+  "summary": "BOOK1 + POOL1 small fixes tested end to end against the public URL. Backend: new tests/test_book1_iter90.py 11/12 pass (book structure in flat order with Balcony empty and the note 'We'll design this room together next'; unit_id param; no price words in JSON, PDF, TV or share; 17-page A4 landscape 842x595 PDF with attachment header; frozen selection PDF bytes and sha256 unchanged; TV mirror including clamp and clear; share book plus media allow-list (404 / 422 / 410); 401 when signed out; consultant, designer and frontdesk get 200; POOL1 board interleave with stable paging; picture 819f4b71c619 title and name_was). E1 test_tscheck_book1.py 7/7 pass, POOL1 regressions (test_pool1_review.py + test_tscheck_pool1.py) 18/18 pass. Frontend (Playwright): in Present Summary the book reader works with next, prev, dots and ArrowRight/ArrowLeft. Prev is disabled on page 1 and next on page 17. focus.book_page follows the open page (3, 13) and becomes null on List view. Download book saves the right file. List view shows ReviewChapter, and Book view returns to page 1. The TV paired via localStorage shows tv-book and follows the page turned in Present (Master bedroom, 1402px large image), and tv-book goes away when the chapter changes. /s/:token shows share-book with no download button, keys turn pages, List view (share-page) and share-book-view-btn work, revoking shows share-gone. At 390px the pages stack with no horizontal overflow. PDF render checked by eye: editorial, calm, no prices.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/book/families/{fid}", "issue": "book1.book() catches every AppError and raises AppError(e.status_code if hasattr(e,'status_code') else 400, 'Link a flat to this family to make its book'). AppError stores `.status`, not `.status_code`, so every error becomes 400 and the real message is lost. An unknown family returns 400 'Link a flat…' instead of 404 'Family not found'. Fix: use e.status, and only replace the message when the error really is 'no flat linked'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Present Summary book at 1920x1080", "issues": ["Room pages with many chosen items (e.g. Master bedroom with 6 items + 'and 7 more') are taller than the viewport. The prev/next arrows and dots end up below the fold, so in the meeting the user must scroll to reach the arrow buttons (keys and swipe still work). Consider capping the spread height or making the nav sticky."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_book1_iter90.py", "/app/test_reports/pytest/book1_iter90.xml", "/app/backend/e1_tests/test_tscheck_book1.py"],
+  "action_items": [
+    "book1.py book(): use e.status (AppError has no status_code) and keep real 404s, e.g. unknown family -> 404, not 400 'Link a flat…'",
+    "Optional: keep book nav reachable without scrolling on tall room spreads (sticky nav or capped height)"
+  ],
+  "critical_code_review_comments": [
+    "book1.py:121-124 error rewrap bug (see minor issue)",
+    "share.py share_book caches in a process-local dict BOOKS keyed by share id with no size bound. It is fine for a single worker, but entries are never evicted after expiry (memory slowly grows with share links).",
+    "share_media calls payload(s) (several DB reads) on every image request before checking the book cache. Checking the cached book assets first would save DB reads for book pages.",
+    "families.py tv_chapter rebuilds the whole book (snapshot + base_rows) on every TV poll while book_page is set. Consider caching it like share_book."
+  ],
+  "updated_files": ["/app/backend/tests/test_book1_iter90.py"],
+  "success_rate": {"backend": "92% (11/12; plus E1 7/7 and POOL1 18/18)", "frontend": "100%"},
+  "seed_data_creation": "On the tscheck family a07bb4094215: new Present sessions (0b96e7900f7c plus 2 more from tests/E1 tests), and 2 share links, both revoked (one is cbb03bc2cddf). POST /confirm was called once (it kept SEL-2026-09406-v1). Present session 4ab10a9f27b0 is no longer active, because creating a new Present on the family replaces the old one. No seeded data was changed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest -n 0 tests/test_book1_iter90.py (public URL). Pool paging is per=24, so use per=96 to see the first 60. For the TV UI, set localStorage 'vv_tv_token' after POST /present/{sid}/tv + /public/tv/claim, then open /tv. Make a fresh Present session with POST /families/a07bb4094215/present + PATCH chapter=review, because older session ids end."
+}

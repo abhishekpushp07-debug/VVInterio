@@ -1,0 +1,14 @@
+{
+  "summary": "M5.7g re-check after iteration_77. This was a short check: no paid AI, no backend edits, no data created or changed, no approvals or rejections. API: e1_tests/test_tscheck_m57_t1.py -n 0 passed 7 of 7. The gallery's total, all and order are each 424, with 424 unique codes. Signed-out requests get 401. All 14 rejects (the 12 earlier ones plus MB-474 and MB-123) are missing from the gallery order and return 404 on /api/inspiration/boards/{code}. They are also missing from the family Board library. The 9 approved MBR5 boards are present and return 200. Extra read-only checks: the family posters list has 504 entries, of which 424 are 'Board library', 24 are 'Editorial' and 56 have no collection. In the DB, MB-474 has name 'Goan Coastal Dining' and name_was 'Goan Coastal Porch'. MB-474 and MB-123 both have mb23_status 'rejected', hidden true, and an mb23_review with decision 'rejected', a reason and round 5. Paid-AI switches mbr3, mbr4 and mbr5 are false, and ai_calls is 1810, unchanged. UI (owner, /boards > Room boards): the count shows '424 boards'. Searching 'Goan Coastal' shows '9 boards of 424' with no MB-474 card. The 9 results (MB-240 to MB-247, MB-472, MB-473) are all titled 'Goan Coastal Porch'.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/e1_tests/test_tscheck_m57_t1.py", "/app/backend/e1_tests/t1_m57g_extra.py"],
+  "action_items": [],
+  "critical_code_review_comments": ["Not a defect, and existing behaviour outside this fix: 9 boards are titled 'Goan Coastal Porch' although their rooms are Dining, Foyer, Kitchen, Living and Balcony. Root may want to look at the titles if 'Porch' was the reason MB-474 was renamed."],
+  "updated_files": ["/app/backend/e1_tests/t1_m57g_extra.py (new, read-only diagnostic script)"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The approved count is now 424. MB-474 and MB-123 are rejected and hidden, with the reason in mb23_review. ai_calls is 1810. UI testids: insp-count, insp-search (input inside), insp-card-{code}, insp-title-{code}. Route /boards."
+}

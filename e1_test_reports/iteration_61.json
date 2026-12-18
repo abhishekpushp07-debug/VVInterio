@@ -1,0 +1,23 @@
+{
+  "phase": "mbr5",
+  "passed": 4,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {"severity": "medium", "criterion": "JRN-911", "title": "MB-512 Mumbai Art Deco: framed art with a human figure", "evidence": "Large render MB-512 (2152x3044, from /api/posters/renders/{id}/pdf): tile r2 (master bedroom with orange throw) has a framed print of a seated woman silhouette above the bed. Breaks the 'no people/figures in framed art' rule."},
+    {"severity": "medium", "criterion": "JRN-911", "title": "MB-190 Rice Paper Minimal: Creation-of-Adam hands art + title clipped", "evidence": "Full-res tile b3: framed Michelangelo 'Creation of Adam' sketch of two human hands over the bed. The title 'RICE PAPER MINIMAL' runs under the first arch swatch, so the foot of the last L is hidden and it reads 'MINIMAI' at full size."},
+    {"severity": "medium", "criterion": "JRN-911", "title": "MB-506 Mysore Sandalwood: main photo is a cafe lounge with text and figure art", "evidence": "Full-res hero: commercial cafe or lobby seating with a 'Paris CAFE' wall clock (text), a large framed figurative print (human form) on the left and a face profile on the right. It is not a home living room and does not fit 'Mysore Sandalwood / Indian craft'. Tile r5 also shows a text poster ('kuu-li vi-i-vy'). The title's last letter D touches the first swatch."}
+  ],
+  "action_items": [
+    {"type": "note", "detail": "MB-474 'Goan Coastal Porch' is shown on a Dining board. The room is right, but the word 'Porch' in the title does not fit a dining room. Product call."},
+    {"type": "note", "detail": "Recurring template issue in the arch-swatch layout: long titles run into the first swatch (MB-190 clipped, MB-506/MB-359/MB-123/MB-407 touching). Ask the builder to check the title width on that template."},
+    {"type": "note", "detail": "Boards viewed at full res (2152px wide): MB-190, 506, 384, 200, 474, 512, 123, 348, 359, 363, 364, 365, 383, 392, 407. Passed: 384, 200, 474 (see note), 123, 348, 359, 363, 364, 365, 383, 392, 407. The other 6 mbr5 boards were rendered but not viewed (/tmp/mbr5eye)."}
+  ],
+  "checks": [
+    {"criterion": "JRN-910/912/913 + Review (API)", "name": "test_tscheck_mbr5_sdet.py", "lane": "backend", "status": "passed", "evidence": "5 passed (plus the builder's test_tscheck_mbr5.py, 6 passed). GET /api/mb23/held: held 11, failed [], 1983.52 of cap 2100, calls 139/100/83. /api/inspiration/boards total 436. Present Board library 436. MB-428 and MB-404 absent. Switches mbr3/4/5 False. ai_calls 1810 before and after the tests. MBR5 rounds 15/1 and 6/1."},
+    {"criterion": "JRN-910 Held + spend; Review tab", "name": "mbr5-held-tab-spend", "lane": "browser", "status": "passed", "evidence": "Held count 11, '₹1,984 of ₹2,100', 'MBR3 139 + MBR4 100 + MBR5 83', failed 0. Review MBR5 phase: round 1 15 approved · 1 rejected, round 2 6 approved · 1 rejected."},
+    {"criterion": "JRN-912 Counts (gallery)", "name": "mbr5-gallery-436", "lane": "browser", "status": "passed", "evidence": "insp-count '436 boards'. Searching MB-428 gives 0 boards."},
+    {"criterion": "JRN-913 Spend safety", "name": "test_tscheck_mbr5_sdet.py::test_jrn913_spend_safety", "lane": "backend", "status": "passed", "evidence": "GET /api/paid-ai switches mbr3/mbr4/mbr5 False. ai_calls count 1810, unchanged."},
+    {"criterion": "JRN-911 Content by eye at full resolution", "name": "manual-full-res-review (PyMuPDF render of /api/posters/renders/{id}/pdf at 2152px)", "lane": "backend", "status": "failed", "evidence": "15 boards viewed, 3 failed: MB-512 (seated-woman framed art), MB-190 (Creation-of-Adam hands art; title clipped to 'MINIMAI'), MB-506 (cafe hero with 'Paris CAFE' text and figure art). AI credit text 'AI-made picture · VV Interio' is correct on all 21 mbr5 boards."}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "iteration": 70,
+  "phase": "book1",
+  "passed": 3,
+  "failed": 4,
+  "bugs": [
+    {
+      "severity": "high",
+      "title": "The book returns 500 as soon as the family has any inspiration heart (KeyError 'id' in book1.heart_rooms)",
+      "evidence": "The SDET test hearted 6 pool pictures across 3 rooms plus 2 non-room pictures, using the same payload PoolTab.jsx sends ({kind:'picture', id:'pic:..', picture_id, title, asset_id, img}). Result: GET /api/book/families/35d0c0990a95 -> 500 {code:server_error, reference VV-47CD3CF1553F}. GET /api/book/families/{fid}/pdf -> connection reset. GET /api/public/share/{token}/book -> 500. Traceback in backend.err.log: book1.py line 46 in heart_rooms, `rows.get(h[\"id\"])` raises KeyError: 'id'. Cause: selreview.loved_and_hearts (line 317) builds each heart as {kind,title,asset_id,picture_id,img} and drops 'id'. Line 43 has the same problem for kind=='specific'. The builder's test_tscheck_book1.py passes only because its family has no hearts (the handoff confirms this).",
+      "fix_hint": "Keep 'id' in loved_and_hearts' heart dicts, or use h.get('id') in heart_rooms (lines 43 and 46)."
+    },
+    {
+      "severity": "medium",
+      "title": "The share page quietly falls back to the old list view when the book fails",
+      "evidence": "Signed out, /s/EBEmITjZMfiCnf0c00_Py52Ecece0R4u (family with hearts): the book reader never appears and there are 3 console 500s. The page shows 'Your saved designs' with no Book view button, and the design hero picture is broken. Screenshot: share-book-with-hearts-failure.png. This follows from the bug above."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "blocked_by_bug",
+      "detail": "JRN-1046: rendering the PDF pages and checking blank areas, clipping and the 'Inspirations you loved' page with real hearts could not be done because the book with hearts returns 500. Re-run test_tscheck_book1_hearts_sdet.py::test_pdf_pages_render_sane after the fix. It saves page PNGs to /tmp/book_sdet_NN.png and prints the blank ratio for each page."
+    },
+    {
+      "type": "note",
+      "detail": "The share page's List view toggle has no book-view-btn testid. The button is found by its name 'Book view'."
+    }
+  ],
+  "retest_needed": true,
+  "checks": [
+    {"criterion": "JRN-1040/1041/1042/1043/1046/1047/1045/1048 regression (book for a family with no hearts)", "name": "test_tscheck_book1.py (builder)", "lane": "backend", "status": "passed", "evidence": "7 passed: structure and flat order, empty rooms show 'We'll design this room together next', PDF 842x595 with no prices, frozen Selection PDF sha unchanged, TV mirrors book_page, share and revoke 410, roles 401"},
+    {"criterion": "JRN-1040/1041/1042/1043 Cover + order + room spreads with hearts in 3 rooms + 2 non-room hearts", "name": "test_tscheck_book1_hearts_sdet.py::test_cover_order_and_room_hearts", "lane": "backend", "status": "failed", "evidence": "GET /api/book/families/35d0c0990a95 -> 500 (KeyError 'id', book1.py:46); body has no 'pages'"},
+    {"criterion": "JRN-1044 Live update", "name": "test_tscheck_book1_hearts_sdet.py::test_live_update_new_heart", "lane": "backend", "status": "failed", "evidence": "After a new heart, GET /api/book/families/{fid} -> 500, KeyError 'pages'"},
+    {"criterion": "JRN-1046 PDF with real hearts", "name": "test_tscheck_book1_hearts_sdet.py::test_pdf_pages_render_sane", "lane": "backend", "status": "failed", "evidence": "GET /api/book/families/{fid}/pdf -> httpx.ReadError connection reset (same crash)"},
+    {"criterion": "JRN-1048 Share book with hearts", "name": "test_tscheck_book1_hearts_sdet.py::test_share_revoked", "lane": "backend", "status": "failed", "evidence": "GET /api/public/share/{token}/book -> 500"},
+    {"criterion": "JRN-1048/1049 Signed-out share: read-only book, List view toggle, revoked link, no ₹ (family with no hearts, via the preview ingress)", "name": "share-book-readonly-list-view", "lane": "browser", "status": "passed", "evidence": "book-cover-title = 'Your beautiful home as imagined'; next page shows '2 of'; no download button; no ₹ in the page text; List view -> 'Book view' toggle; revoked link shows 'no longer active' (410)"},
+    {"criterion": "JRN-1048 Signed-out share book for a family with hearts", "name": "share-book-with-hearts", "lane": "browser", "status": "failed", "evidence": "book-reader is never shown; console shows 500 x3; the page falls back to the list view and the hero picture is broken"}
+  ]
+}

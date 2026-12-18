@@ -1,0 +1,45 @@
+{
+  "summary": "POOL1 Inspirational pool review. Backend: E1 suites pass with -n 0 (test_tscheck_pool1 8/8, test_tscheck_insp2 6/6, test_tscheck_spec1 8/8). My own suite tests/test_pool1_review.py ran against the PUBLIC URL: 10/12 pass. These pass: API structure (total 3,868; 423 boards, 3,143 library, 301 AI, 5 home), only the 4 generic labels, no ₹, place names only in staff.place, none of this flat's Specific; Q-1420 independent DB set difference (pictures + FM4 items + approved boards + asset cards + live non-private SPEC1) gives missing=0 and extra=0; Q-1421 sweep of 5 flats gives 0 leaks (including another place's Private item while it is on); Private on/off (restored to false, 0 live private items after the run); Hidden→pool→restore; cache invalidation after a PATCH of category; chip counts match the filtered totals; views boards (423) + pictures add up to all; family rooms first; 422 on a bad view/source; Unused roles (Consultant and Front desk get 403, Designer 200); add-to-place then archive (Unused total 752 → 751 → 752); API warm 0.12 s. Two backend failures: (1) the same image appears twice in other flats after 'Add to a place' and (2) search 'none' matches about 1,157 cards. UI (Playwright): item (a) reads 'Back to Designs' after the fast tap. Inspirational tab, views, chips with counts, chip filter (aria-pressed), search, 'Show more · N left' (3848→3824), Boards view (insp-gallery) and the viewer (title, label, credit, staff line only on home items) all work. Heart shows the 'Saved to …' toast and the card shows hearted. TV on sets viewer {asset_id, caption} and TV off clears it. Unused page: Designer nav item, 48 cards per page, meta, dialog society→tower→flat plus tags, save shows the toast and the card leaves; the item shows on the /add/towers panel (Select all 4). The Consultant has no nav item and sees an error on the page. Speed: 24 cards in 0.3–0.84 s at 1366 and 0.32 s at 390×844 (3 trials each). Specific tab still renders. One UI failure: in the Summary, a hearted linked library photo (no VV asset) shows a blank tile.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/families/{id}/review (selreview.py loved_and_hearts line ~317)", "issue": "The hearts list drops the 'img' field, so a hearted linked library photo (asset_id None, e.g. picture 99d77c20b81a 'brown wooden round table with chairs') comes back as {asset_id: None, picture_id} with no image. ReviewChapter's h.img fallback can't work. pres2.op_insp_heart does store img (an https URL). Fix: add \"img\": v.get(\"img\") to the hearts dict in selreview.loved_and_hearts.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/pool/flats/{fid} (pool1.flat_pool / build)", "issue": "After 'Add to a place…', other flats show the same image twice: the library picture (pic:a29ae9245a02) and its new SPEC1 copy (spec:…, origin.picture = a29ae9245a02, pHash 1–2 bits apart). The origin and pHash dedupe only runs against this flat's own shown Specific and among home rows. Fix: in flat_pool, drop pic:X when a live home row's origin_picture == X (or dedupe home and library rows together by pHash)."},
+      {"endpoint": "GET /api/pool/flats/{fid}?q=none", "issue": "Search builds f\"{title} {room_name} {style_name}\", so a null room or style becomes the text 'None'. q=none matches 1,157 of 3,868 cards. Fix: join only non-null parts."},
+      {"endpoint": "pool1.signature()", "issue": "The signature doesn't move when a picture's credit or test_only changes, when an asset card is archived (it only counts status != draft), or when an approved FM4 item's hero_asset changes. In those cases the pool stays stale for up to 900 s."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ReviewChapter Summary 'Pictures you hearted'", "issue": "A hearted library photo with no VV asset shows a blank tile. The root cause is in the backend (img missing from the review API).", "selector": "[data-testid=review-heart-1]", "priority": "HIGH"},
+      {"component": "UnusedPictures PageHead", "issue": "subtitle prop ('752 approved pictures not on any board…') is passed but PageHead only accepts {eyebrow,title,children,testid}, so the count never renders", "selector": "[data-testid=unused-head]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Pool search", "issue": "The search input fires a request on every keystroke with no debounce or stale-response guard, so a late response can overwrite newer results.", "affected_selectors": ["[data-testid=pool-search]"]}
+    ],
+    "design_issues": [
+      {"screen": "/studio/unused cards", "issues": ["The 'Add to a place…' button text wraps onto 2 lines inside the pill at 1366 width (5 columns)", "The Consultant sees 'Only the owner or a designer can change specific pictures' just for viewing the page, which reads oddly"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pool1_review.py", "/app/test_reports/pytest/pool1_review.xml", "/app/backend/e1_tests/test_tscheck_pool1.py"],
+  "action_items": [
+    "selreview.loved_and_hearts: include img in the hearts so Summary shows linked library photos",
+    "pool1.flat_pool: when a live SPEC1 home row has origin_picture X, drop pic:X (or pHash-dedupe home rows against library rows) so a picture added via Unused isn't shown twice in other flats",
+    "pool1.pool search: build the haystack from non-null parts only (q='none' matches 1,157 cards today)",
+    "UnusedPictures: render the count subtitle (PageHead has no subtitle prop; pass it as children)",
+    "Optional: add credit/test_only/asset_card archive to pool1.signature; debounce pool-search"
+  ],
+  "critical_code_review_comments": [
+    "pool1.build runs spec_phash on items without a phash during the cached rebuild. It reads storage per item, so the first rebuild after many uploads can be slow (only 32/325 items have phash today).",
+    "pool1.pool: staff=True for every caller. That's fine because families never call this API, but if a family-facing or public endpoint ever reuses card(), staff.place would leak.",
+    "PoolTab heartPick fetches the hearts version on every heart (2 requests). That's acceptable."
+  ],
+  "updated_files": ["/app/backend/tests/test_pool1_review.py"],
+  "success_rate": {"backend": "83% (10/12 own tests; E1 suites 22/22)", "frontend": "~93% (14/15 flows; only the Summary image for a linked library heart fails)"},
+  "seed_data_creation": "tscheck worlds only: society tscheck-spec1-insp2-f1a029 (fam 09e3363c3482, unit cd09f9b67e2f, session 944412e8d5bf), plus pytest worlds tscheck-spec1-TEST_poolrev / insp2-*. All SPEC1 items created via Unused were archived (sp-6b1214567e83, plus the pytest one). The Private flag was restored to false (0 live private). Hearts were added on the tscheck family only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest -n 0 /app/backend/tests/test_pool1_review.py (public URL). Expected failures until fixed: test_search_null_room_not_matched and test_unused_roles_and_add (duplicate pic + spec copy). The Summary-img bug needs a UI check: heart a library card with no asset_id (source library, e.g. Unsplash display-only), open present-chapters-review and confirm review-heart-N has an img. Item (a) and Q-1423 speed pass.",
+  "rca of the issue": "Summary blank tile: pres2.op_insp_heart stores img, but selreview.loved_and_hearts builds hearts with only kind/title/asset_id/picture_id, so the img is lost before it reaches ReviewChapter. Duplicate after Add to a place: build() adds SPEC1 rows after dedupe(rows), and flat_pool only drops a picture via `origins` from this flat's own shown Specific. Other flats keep both pic:X and spec:Y (Hamming distance 2). Search 'none': str(None) gets interpolated into the search haystack."
+}

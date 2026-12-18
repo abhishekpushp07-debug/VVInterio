@@ -1,0 +1,23 @@
+{
+ "iteration": 64, "phase": "cat1", "passed": 7, "failed": 4, "retest_needed": true,
+ "checks": [
+  {"criterion":"JRN-940 Page","name":"test_tscheck_cat1_tags.py::test_jrn940_page_groups","lane":"backend","status":"passed","evidence":"GET /api/tags 200: groups categories,rooms,styles,materials,colours; Bed/Wardrobe/False ceiling/TV unit/Kitchen with rooms; GET /tags/{bed}/usage count>0"},
+  {"criterion":"JRN-940/941/942/943 Page+Add+Rename (UI)","name":"cat1-owner-page-add-rename","lane":"browser","status":"passed","evidence":"5 group tabs, 5 seed categories visible with room lists; added 'tscheck Bar unit <s>' (Living,Dining), duplicate refused (409 toast), renamed to 'tscheck Home bar <s>' in place (same row id). NOTE: rows show rooms but NO usage counts (count only appears inside Delete panel)"},
+  {"criterion":"JRN-941/942 Add","name":"test_tscheck_cat1_tags.py::test_jrn941_942_add_and_validation","lane":"backend","status":"failed","evidence":"POST /tags 200; dup 409; no-room 400 OK. But GET /api/inspiration/boards live = {room:10, style:40} only — new category absent from gallery filters; INSP1 Move to… offers room/section only"},
+  {"criterion":"JRN-943 Rename","name":"test_tscheck_cat1_tags.py::test_jrn943_rename_keeps_id_alias","lane":"backend","status":"failed","evidence":"PATCH /tags/{id} 200, id unchanged, old name in aliases OK; renamed label not in /inspiration/boards live (no category filter exists)"},
+  {"criterion":"JRN-944 Delete with move + Undo","name":"test_tscheck_cat1_tags.py::test_jrn944_delete_move_undo","lane":"backend","status":"passed","evidence":"POST /tags/{id}/delete {move_to: Wardrobe} 200 moved=3; Wardrobe usage +3; history delete undo 200 restores 3 and Wardrobe back to baseline"},
+  {"criterion":"JRN-945 Merge","name":"test_tscheck_cat1_tags.py::test_jrn945_merge","lane":"backend","status":"passed","evidence":"merge 200 moved=2; B usage 2; GET /tags?q=<A name> returns only B"},
+  {"criterion":"JRN-946 Protected room","name":"test_tscheck_cat1_tags.py::test_jrn946_protected_room","lane":"backend","status":"failed","evidence":"POST /tags/tg-roo-kitchen/delete 409 but message 'This room is used by the fit engine. You can rename it, but not delete it.' (spec REQ-1346: 'This room is used for fitting designs. Rename it instead.')"},
+  {"criterion":"JRN-946 Protected room (UI)","name":"cat1-kitchen-room-protected","lane":"browser","status":"failed","evidence":"Delete on Kitchen row shows toast with fit-engine wording (hard-coded TagsStudio.jsx:54), spec text not found; row remains"},
+  {"criterion":"JRN-947/949 Migration + order","name":"test_tscheck_cat1_tags.py::test_jrn947_949_migration_and_order","lane":"backend","status":"passed","evidence":"migration_report guard.changed=[], unmapped_values=21 == GET /tags/unmapped; reorder tscheck tag to top 200, first in GET /tags; original order restored"},
+  {"criterion":"JRN-948 Rights","name":"test_tscheck_cat1_tags.py::test_jrn948_rights","lane":"backend","status":"passed","evidence":"signed-out GET 401; designer GET 200, POST 403; consultant POST 403 and GET 403"},
+  {"criterion":"JRN-948 Rights (UI)","name":"cat1-designer-read-only","lane":"browser","status":"passed","evidence":"Designer sees 'Read only — only the Owner changes tags.', no add form, no rename/merge/delete/reorder/undo controls"}
+ ],
+ "bugs": [
+  {"severity":"high","criterion":"JRN-941/943","title":"Categories are not offered in Inspiration gallery filters or Move to…","evidence":"GET /api/inspiration/boards?per=1 -> live keys ['room','style'] only; new/renamed tscheck category absent. CardActions Move to… has room+section selects only. REQ-1349 / JRN-941 expect pick in Move to… and gallery filters"},
+  {"severity":"medium","criterion":"JRN-946","title":"Protected room message wording differs from spec","evidence":"409 message 'This room is used by the fit engine. You can rename it, but not delete it.' (cat1.py:113 FIT_ROOM_MSG and TagsStudio.jsx:54) vs required 'This room is used for fitting designs. Rename it instead.'"},
+  {"severity":"low","criterion":"JRN-940","title":"Category rows show no usage counts on the page","evidence":"Screenshot cat1-owner-page-add-rename-page.png: rows show name, aliases, rooms; usage count only fetched in Delete panel"}
+ ],
+ "action_items": [],
+ "notes": "Gallery-order part of JRN-949 not verifiable since categories are not a gallery filter; verified via /api/tags order. Existing /app/backend/tests/test_cat1_tags_api.py asserts the old fit-engine wording and will need updating with the fix. All fixtures tscheck-, archived; tag_usage kind=tscheck rows removed."
+}

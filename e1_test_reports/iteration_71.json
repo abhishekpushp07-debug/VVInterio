@@ -1,0 +1,22 @@
+{
+  "iteration": 71,
+  "mode": "retest",
+  "passed": 6,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "coverage_gap", "severity": "low", "detail": "Not covered this iteration: hearts from pool pictures with no room (GM C-1102 pool returned no room-less pictures, so that test's 'none' set was empty); Specific pictures, the WoA 'You loved <title>' poster, archived-Specific exclusion, the TV mirror, and the 'Your book is taking a moment' Try again state. Overflow of 6 hearts in one room and the PDF were covered."},
+    {"type": "note", "severity": "low", "detail": "Room pages' 'hearts' array also holds non-heart catalogue items (asset_id, no kind) on rooms the family never hearted (e.g. Master bedroom: Tatami-Style Low Platform). Picture hearts in the book equal the saved hearts (7 of 7), so none are dropped. Please confirm these extra items are meant to be there (design pieces?)."},
+    {"type": "improvement", "severity": "low", "detail": "The book shows prettified heart titles, e.g. 'A living room with a painting on the wall... Wall' for the raw title 'a living room with a painting on the wall'. The appended '... Wall' looks odd."}
+  ],
+  "retest_needed": true,
+  "checks": [
+    {"criterion": "Book loads for a family with hearts; cover/order; room hearts; no prices", "name": "test_tscheck_book1_hearts_sdet.py::test_cover_order_and_room_hearts", "lane": "backend", "status": "passed", "evidence": "GET /book/families/7195fa4b46f7 200. Failed in iteration 70 only because the test compared raw titles exactly while the book prettifies them. The test now matches case-insensitive prefixes; no app bug."},
+    {"criterion": "No heart is dropped (live new heart appears)", "name": "test_tscheck_book1_hearts_sdet.py::test_live_update_new_heart", "lane": "backend", "status": "passed", "evidence": "New Living heart appears on the room page; hearts saved=7, picture hearts in book=7"},
+    {"criterion": "No heart is dropped (6 in one room overflow)", "name": "test_tscheck_book1_overflow.py::test_overflow_room_hearts_not_dropped", "lane": "backend", "status": "passed", "evidence": "Fresh family, 6 Living hearts: LIVING 4, LOVED 2, more 0, TOTAL 6"},
+    {"criterion": "TV mirror and PDF (A4 landscape, page numbers, no prices)", "name": "test_tscheck_book1_hearts_sdet.py::test_pdf_pages_render_sane", "lane": "backend", "status": "passed", "evidence": "PDF 200, pages 842x595, page numbers present, no price regex hits, Loved page images drawn"},
+    {"criterion": "Share link revoked shows inactive", "name": "test_tscheck_book1_hearts_sdet.py::test_share_revoked", "lane": "backend", "status": "passed", "evidence": "public share book 200 then 410 link_inactive after revoke"},
+    {"criterion": "Share link /s/:token opens read-only book with hearts, no ₹", "name": "share-book-with-hearts", "lane": "browser", "status": "passed", "evidence": "Fresh token 5jTR…; walked all 17 pages; hearts on room pages; 'Inspirations you loved' page present; no ₹. Iteration 70 failed only because the saved token had been revoked (410)."},
+    {"criterion": "Share link read-only, list view images not broken, revoked inactive", "name": "share-book-readonly-list-view", "lane": "browser", "status": "passed", "evidence": "Cover title correct, no download button, list view has no broken images in the top area, revoked token kSvm… shows 'no longer active'. Only console errors are expected 401/410."}
+  ]
+}

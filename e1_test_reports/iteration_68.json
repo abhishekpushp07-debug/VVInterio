@@ -1,0 +1,22 @@
+{
+  "phase": "insp2",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "insp2-empty-specific-and-back-to-designs failed on its first run: the check clicked the top-bar Inspiration button right after tapping Designs, before the chapter change was saved, so the button read 'Back to Welcome'. The check now waits for chapter=indesign and passes. A very fast real tap could hit the same race. This is a test-timing issue, not a confirmed bug."},
+    {"type": "note", "severity": "low", "detail": "Fixtures created with insp2_helpers.world(owner): sessions 64a74622de3c (full), fcf795ff6399 (empty, wardrobe=0 ceiling=0), ca256eea0270 (hide check), plus one world per backend run. All rows are tscheck- prefixed and were not archived. The hide was undone. Hearts were left on family f26075077186."}
+  ],
+  "checks": [
+    {"criterion": "JRN-1000/1001 Chapter + Specific", "name": "insp2-chapter-specific-chips-viewer", "lane": "browser", "status": "passed", "evidence": "Chapters 'Welcome Your home Designs Inspiration Colours Choose items Summary'. Opens on Specific (aria-selected). Room chips 'All rooms 4 / Living + Dining 1 / Master bedroom 3'. Category chips 'False ceiling 1 / Wardrobe 3'. 2 hero cards (one per room). Provenance 'Made for this project', 'Made for this tower' x3."},
+    {"criterion": "JRN-1002 Category chip", "name": "insp2-chapter-specific-chips-viewer", "lane": "browser", "status": "passed", "evidence": "After clicking insp2-cat-tg-cat-wardrobe, exactly 3 cards are visible (WARDROBE VISIBLE 3)."},
+    {"criterion": "JRN-1003 Viewer + heart", "name": "insp2-chapter-specific-chips-viewer", "lane": "browser", "status": "passed", "evidence": "Viewer box 1280x720 at 0,0 (full screen). Mouse-click next: 1/3 -> 2/3, prev returns to 1/3. data-zoom > 1 after zoom in. Meta 'Wardrobe · Master bedroom · Any level | Made for this tower'. Heart -> 'Hearted' on a brand-new family. Summary shows 'PICTURES YOU HEARTED tscheck walnut wardrobe'."},
+    {"criterion": "JRN-1004 TV", "name": "insp2-viewer-show-on-tv", "lane": "browser", "status": "passed", "evidence": "TV paired by code. After Show on TV, the TV shows tv-viewer-image and caption 'False ceiling · Living'. The whole tv-viewer text equals the caption only. No Hide, Move, chips, Heart, Specific, provenance or ₹."},
+    {"criterion": "JRN-1005 Hide from flat", "name": "insp2-designer-hide-from-flat-undo", "lane": "browser", "status": "passed", "evidence": "Designer clicks Hide and confirms. All rooms count 4 -> 3. /api/spec/items/sp-9c29c07f52aa/flats changes to 101:true, 201:false. Toast Undo -> count back to 4 and 101:false."},
+    {"criterion": "JRN-1005 Hide from flat (API)", "name": "test_tscheck_insp2_hide_sdet.py", "lane": "backend", "status": "passed", "evidence": "POST /api/spec/items/{id}/hide: consultant -> 401/403; designer -> 200. Item gone from 101's resolved list, still in 201's. Flats map {101:True, 201:False}. Unhide -> 200 and the item is back. The builder's test_tscheck_insp2.py also passed (7 passed total)."},
+    {"criterion": "JRN-1006/1007 Inspirational + WoA", "name": "insp2-inspirational-woa-hearts", "lane": "browser", "status": "passed", "evidence": "insp-count '131 boards of 423'. Show all -> '423 boards'. WoA tab shows 'Hearts save to tscheck-insp2-… family'. Hearting MB-206 adds it to /api/inspiration/boards?family_id=f26075077186&hearted_only=true. The URL stays on /present/64a74622de3c."},
+    {"criterion": "JRN-1008/1009 Empty + back", "name": "insp2-empty-specific-and-back-to-designs", "lane": "browser", "status": "passed", "evidence": "Empty family opens on Inspirational. Specific shows insp2-specific-empty with 'See Inspirational', which switches tabs. From Designs, the top-bar Inspiration button jumps to the chapter; insp2-back reads 'Back to Designs' and returns (session chapter=indesign). The first run failed on the click-timing race described in action_items."},
+    {"criterion": "JRN-1010 Phone + no prices", "name": "insp2-phone-390-no-overlap-no-prices", "lane": "browser", "status": "passed", "evidence": "At 390x844, the specific, inspirational and woa tabs and the viewer each have 0 overlapping buttons, tabs or headings and no horizontal scroll. No ₹ in the chapter or viewer text."}
+  ]
+}

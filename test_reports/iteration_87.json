@@ -1,0 +1,34 @@
+{
+  "summary": "INSP2 (Inspiration chapter in Present). Backend: test_tscheck_insp2.py 6/6 pass; pres*/sim2/insp1*/p7* suites 51 passed, 3 skipped. UI (1366x768 + 390x844) with my own world() (fam 16c413a89c48 / session 65ad8978a3d8; empty fam 6454c4a9696e / session 8307f55d3f80). Working: chapter order; phone 4 + 3 grid with no truncation or overlap; Specific opens first; room groups in the flat's order (Living + Dining, then Master bedroom); hero width 1286 px at 1366; provenance lines; chips with counts; Wardrobe filter shows 3; viewer pos, arrow keys, swipe, zoom buttons and wheel (data-zoom changes), meta, provenance; TV mirror shows only picture + caption, clears on toggle-off and on close, and TV still follows Designs/Colours; designer hide → confirm → only flat 101 hidden → Undo restores; consultant sees only Show on TV + heart; Move to… PATCH works (level and room); Inspirational pre-filtered (131 of 423) and Show all gives 423; WoA sub-tabs, 'Hearts save to', item heart → favourites, board heart → Summary hearts, item link opens a new tab; empty state and its button; back chip 'Back to Designs' / 'Back to Colours'; Q-1400 under 0.7 s per tab across 3 trials; no ₹ anywhere. FOUND 2 BUGS: (1) a family's FIRST Specific heart always fails; (2) the viewer's Next/Prev arrow buttons don't respond to real mouse clicks.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "InspirationChapter.jsx heart()", "issue": "`if (!h.version) return toast.error('Link a flat to this family to save hearts')`. A new family's selection has version 0, and 0 is falsy, so the first Specific heart from the viewer always shows 'Link a flat…' and nothing is saved. Seen on a fresh world(): GET /api/insp2/families/{fid}/hearts returned {unit_id:'9a71…', version:0}. After I bumped the version through the API, hearts worked (toast 'Saved to <family>', and the picture showed in Summary review-hearts). Fix: check `h.unit_id == null` / `h.version == null` instead. INSP1 board hearts are not affected.", "selector": "[data-testid=insp2-viewer-heart]", "priority": "HIGH"},
+      {"component": "SpecViewer.jsx prev/next buttons", "issue": "The insp2-viewer-prev and insp2-viewer-next buttons sit inside insp2-viewer-stage. The stage's onPointerDown calls e.currentTarget.setPointerCapture(). Chromium then sends the click to the stage, not the button, so real mouse clicks do nothing: position stayed at '2 / 4' after 3 clicks, while a dispatched click event moved it to 3 / 4. Arrow keys and swipe work. This breaks desktop and tablet (≥640 px) mouse users. Fix: skip capture/swipe when e.target.closest('button') matches, or move the buttons out of the stage, or call stopPropagation on the buttons' onPointerDown.", "selector": "[data-testid=insp2-viewer-next], [data-testid=insp2-viewer-prev]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Viewer staff row", "issues": ["The active 'Move to…' button (on state, bg-paper) looks washed out at 1366: grey text on a light grey pill, low contrast"]},
+      {"screen": "Phone chapter bar", "issues": ["'Choose items' is shortened to 'Items' on the phone (SHORT map). Fine if that's intended, but the spec text says 'Choose items'", "'End meeting' wraps onto 2 lines at 390 px (looks like a pre-existing issue)"]},
+      {"screen": "Viewer meta for an uncaptioned picture", "issues": ["For an uncaptioned picture, the caption falls back to 'False ceiling · Living' and the meta line is empty. Consider showing the level or room in meta anyway"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/e1_tests/test_tscheck_insp2.py", "/app/backend/e1_tests/t1_insp2_world.py"],
+  "action_items": [
+    "Fix the version-0 check in InspirationChapter.jsx heart() (use null checks)",
+    "Fix the viewer prev/next buttons being swallowed by pointer capture on insp2-viewer-stage",
+    "Optional: raise the contrast of the on state of the viewer Btn ('Move to…'/'On the TV')"
+  ],
+  "critical_code_review_comments": [
+    "InspirationChapter heart() makes an extra GET /hearts before every PATCH. That's fine for the version, but hearts never re-sync with hearts made in other tabs while the chapter stays mounted",
+    "SpecViewer useZoom: pointer capture is applied to every pointerdown on the stage, including on child buttons. That is the root cause of bug 2",
+    "matchRoom fuzzy fallback (first word): a picture moved to 'Bedroom' still groups under 'Master bedroom'. Acceptable, but it may mis-group 'Bedroom 2' versus 'Master bedroom'"
+  ],
+  "updated_files": ["/app/backend/e1_tests/t1_insp2_world.py (new helper: prints 2 tscheck worlds)"],
+  "success_rate": {"backend": "100%", "frontend": "~88% (2 of ~17 checks failed)"},
+  "seed_data_creation": "Two tscheck worlds via world(): fam 16c413a89c48 (session 65ad8978a3d8, unit 9a71874a6789, items sp-ff9738d0aa8b / sp-97485e25d4fa / sp-3dc9a54b6c86 / sp-d0f371f9e309), and an empty fam 6454c4a9696e (session 8307f55d3f80). sp-ff9738d0aa8b was moved to room 'Bedroom' during the Move test and not reverted. Hearts left on the tscheck families. pytest also created its own tscheck worlds.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Login via page.request.post('/api/auth/login') sets the cookie. For the TV: POST /api/present/{sid}/tv, then /api/public/tv/claim, then set localStorage vv_tv_token on /tv. To reproduce bug 1, use a fresh world() and heart a picture in the Specific viewer → 'Link a flat…' toast. To reproduce bug 2, page.click on insp2-viewer-next → pos does not change.",
+  "rca of the issue": "Bug 1: selection.version starts at 0 and the falsy check rejects it. Bug 2: setPointerCapture on the stage moves the click target from the child button to the stage."
+}

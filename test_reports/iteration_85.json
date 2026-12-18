@@ -1,0 +1,44 @@
+{
+  "summary": "PDF1 (catalogue PDFs → Specific pictures) tested end to end. E1 suite e1_tests/test_tscheck_pdf1.py: 6/6 pass (localhost). New public-URL suite tests/test_pdf1_catalogue_public.py: 10/11 pass. Checked: upload → queued job 'Page 0 of 10'; progress goes up (seen Page 2…10) and finishes in about 4 s; counts {20,10,20}; per-page [embedded, embedded, page]; the exact filter reasons; thumb/card/original (original 800×600, page image 1240 px wide at 150 dpi); Add needs a category (400); empty ids → 422; unknown id → 404; already-added id → 409 and nothing is added; level/room saved; origin labels 'From <title> p. N'; resolved for T1 flats only; crop: outside → 400, negative → 422, an empty body clears it, card is cropped, the added asset is 400×300 and the candidate original stays 800×600; download bytes match for owner and consultant; refusals (password-protected, damaged, not a PDF, 301 pages, and a 200 MB+ file through the public ingress → 400 'larger than 200 MB'), with no job created; flat and project uploads work; rights (consultant/frontdesk 403 on upload, job, add, crop and images; 200 on the list and download; signed-out 401; designer can review and add). Load re-check: a 100-page job finished in 42 s, and /api/health p95 was 97 ms before vs 92 ms during (no increase). UI (Owner, /add/towers/{tid}): a PDF and a photo picked together → PDF row text, 'Upload 1 photo + 1 PDF', the photo uploaded with a category (SPEC1 regression OK), PDF list status Waiting → Processing · Page n of 10 → Ready to review · 20 pictures · 20 filtered out; Review dialog Pictures (20) / Filtered out (20); page select-all picks 2 photos (not the whole page); 'Add 4 pictures'; no category → toast; Add → '4 pictures added' and 4 Added badges; overall select-all → 16; Filtered out shows the 20 reasons; crop drag → crop box → Save → 'Cropped — the original is kept', tile '· cropped' → added (asset 400×300); tower cards show origin labels p.1/p.2/p.3. Resume (JRN-984): left the page at 'Page 4 of 40' and came back to 'Processing · Page 21 of 40', which turned into Ready to review on its own. One bug found: downloading a PDF whose file name has non-Latin-1 characters fails with a 500.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/spec-pdf/jobs/{id}/original", "issue": "Returns 500 when the uploaded file name has a non-Latin-1 character (for example 'tscheck Häfele — 2026 catalogue.pdf', where the em dash fails). Content-Disposition is built as filename=\"{name}\" and Starlette encodes headers as latin-1, so it raises UnicodeEncodeError (seen in backend.err.log). Catalogue names with ₹, em dashes, Hindi or curly quotes can never be downloaded. A double quote in the name would also break the header.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "pdf1.spawn / worker exit", "issue": "Race: the worker exits once claim() returns None. If a job is queued in the gap after the last claim but before the process ends, _proc.poll() is still None, spawn() is skipped, and the job stays 'queued' until the next upload or a backend restart. A crashed worker that leaves a stale 'running' job is also picked up again only by the next spawn or boot."},
+      {"endpoint": "POST /api/spec-pdf/jobs/{id}/add", "issue": "The 'already added' check is not atomic (read, then create the items, then update the status). Two quick clicks or requests can add the same candidate twice. Use a conditional update_one({id, status:{$ne:'added'}}) to claim each candidate first."},
+      {"endpoint": "worker", "issue": "/tmp/pdf1/worker.log shows an earlier job failed after the object store returned 500 five times (x453/card.webp). The retry is in place; the job shows 'Stopped · Processing stopped: HTTPError. Upload the PDF again.' That's fine, but there is no Retry button, so the user must upload the file again."},
+      {"endpoint": "30-day keep", "issue": "expires_at only closes the review. Nothing deletes the unpicked candidate objects or rows after 30 days, so storage keeps growing. Check this is intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Download PDF (any role)", "issue": "Clicking Download on a PDF whose name has non-ASCII characters shows the backend 500 (see backend critical).", "affected_selectors": ["spec-tower-pdfs-{jobId}-download"]}
+    ],
+    "design_issues": [
+      {"screen": "Specific pictures uploader", "issues": ["The picker button still says 'Choose photos' although it now accepts PDFs; 'Choose photos or PDFs' would be clearer."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pdf1_catalogue_public.py", "/app/backend/tests/pdf1_health_check.py", "/app/backend/tests/pdf1_ui_prep.py", "/app/backend/e1_tests/test_tscheck_pdf1.py", "/app/test_reports/pytest/pdf1_public.xml"],
+  "action_items": [
+    "Fix the Content-Disposition in pdf1.original: send an ASCII fallback plus RFC 5987 filename*=UTF-8''<quoted name> (urllib.parse.quote), and strip or escape double quotes. Add a test with a non-ASCII name.",
+    "Make Add atomic per candidate (a conditional update claims each one before create_item), so a double click can't create duplicates.",
+    "Close the spawn/exit race: after claim() returns None, have the worker check again once (or have spawn also check that nothing is queued while the worker is alive), and/or run a periodic boot_resume-style sweep.",
+    "Optional: rename the 'Choose photos' button to mention PDFs; add a cleanup for expired candidates."
+  ],
+  "critical_code_review_comments": [
+    "pdf1.original: Content-Disposition with a raw unicode file name → UnicodeEncodeError 500 (reproduced).",
+    "pdf1.add: check-then-act race on status 'added'.",
+    "pdf1.spawn: a module-level _proc is per API process. With several uvicorn workers each can spawn its own worker; claim() is atomic, so this is safe but not 'one at a time'.",
+    "upload_pdf buffers up to 200 MB in RAM per request (fine for an MVP). The 200 MB refusal works through the ingress.",
+    "Crop with an empty body clears the crop as required; a body of {} gives 422 (fine)."
+  ],
+  "updated_files": ["/app/backend/tests/test_pdf1_catalogue_public.py", "/app/backend/tests/pdf1_health_check.py", "/app/backend/tests/pdf1_ui_prep.py"],
+  "success_rate": {"backend": "95% (21/22 incl. E1 suite; 1 fail = non-ASCII download)", "frontend": "100% of tested PDF1 UI flows"},
+  "seed_data_creation": "tscheck societies created via /api/sim (no delete endpoint exists): tscheck-pdf1-t1-*, tscheck-pdf1-load-*, tscheck-pdf1-ui-b2f46 (sid 552e72f1fbf5, towers bbeef25e4b02 / ef60213c4b5a, flat affa530b53b5), plus E1-suite tscheck-spec1-pdf-*. Each has PDF jobs and SPEC1 items only on those tscheck places. No seeded data was touched; tags/migrate was not run.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_pdf1_catalogue_public.py -n 0 (public URL, about 30 s, includes a 200 MB upload) and e1_tests/test_tscheck_pdf1.py -n 0. test_download_non_ascii_name is the regression test for the Content-Disposition bug. Consultants can't open /add/towers pages in the UI (SPEC1 staff routes), so consultant download was checked through the API only. The UI test needs pdf1_ui_prep.py to create a tower and the /tmp PDFs.",
+  "rca of the issue": "Download 500: pdf1.py line 117 sets headers={'Content-Disposition': f'attachment; filename=\"{j[\"name\"]}\"'}. Starlette's Response encodes header values as latin-1, so U+2014 raises UnicodeEncodeError. Repro: upload 'tscheck Häfele — 2026 catalogue.pdf', then GET /jobs/{id}/original → 500 (backend.err.log: 'latin-1' codec can't encode character '\\u2014'). Fix: filename=\"<ascii fallback>\"; filename*=UTF-8''{quote(name)}."
+}

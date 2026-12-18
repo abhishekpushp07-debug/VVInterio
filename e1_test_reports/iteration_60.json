@@ -1,0 +1,21 @@
+{
+  "phase": "insp1",
+  "passed": 7,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "There is no archive endpoint I could find in openapi (only PATCH /api/families/{fid}). The tscheck family 'tscheck-insp1-*' (fid a5340a323c3e) and its meeting were left in place as residue in the tscheck namespace."},
+    {"type": "note", "severity": "low", "detail": "Summary hearts were checked through the API only (GET /inspiration/boards?family_id&hearted_only=true lists the hearted MB-206; the existing pytest checks /families/{fid}/posters hearts). The Summary chapter tab is greyed out until a design is chosen, so the hearts card was not checked on screen."},
+    {"type": "note", "severity": "low", "detail": "Recently moved and GET /cards/moves are only for the Owner. The Designer's Recently moved entry is covered by the Owner-side assertion in test_board_move_label_only_and_undo."}
+  ],
+  "checks": [
+    {"criterion": "JRN-890/891/892/893/895/896/897/903-906/899 API (gallery, present preset+hearts, move rights, board move+undo, picture 409/confirm placements unchanged, reports dismiss/move)", "name": "backend/e1_tests/test_tscheck_insp1.py", "lane": "backend", "status": "passed", "evidence": "9 passed in 6.60s (existing suite, not modified)"},
+    {"criterion": "JRN-890/891/892 filters match + jaipur + no held/draft codes + signed-out 401", "name": "backend/e1_tests/test_tscheck_insp1_gallery_filters.py", "lane": "backend", "status": "passed", "evidence": "3 passed. GET /inspiration/boards total 415; room=Living room&style=Jaipur&level=royal: every board matches; q=jaipur total 13; no held/rejected/draft codes in order[] under 5 filters; signed out: /inspiration/boards 401, /cards/rooms 401. Note: per>100 returns 422."},
+    {"criterion": "JRN-890-893/895-897 gallery, filters, viewer, tabs, sidebar", "name": "insp1-owner-gallery-viewer-tabs", "lane": "browser", "status": "passed", "evidence": "WoA→Inspiration boards: '415 boards'; Living room→'70 boards of 415'; +Luxe→'19 boards of 415' and all 19 cards say Living room·Luxe; search jaipur→'13 boards of 415'; viewer shows zoom/palette/story/credits; position 1 of 13→2 of 13→1 of 13; Home vibe 'Coming soon'; Colours swatches; Board library is in the Owner sidebar"},
+    {"criterion": "JRN-900/901/902 Present Inspiration + TV", "name": "insp1-present-inspiration-tv", "lane": "browser", "status": "passed", "evidence": "tscheck family meeting: Inspiration on Your home is preset to the family rooms ('219 boards of 415'), no ₹; heart MB-206 → hearted_only lists it; with the TV paired, opening the board shows tv-inspiration with no Move/Tell the studio/filters; closing clears the TV; on Designs, Show all → '415 boards'"},
+    {"criterion": "JRN-903/904 Designer move + Undo", "name": "insp1-designer-move-undo-mb206", "lane": "browser", "status": "passed", "evidence": "Designer sidebar has Board library; Move to… Study → toast 'Moved to Study', GET board room=Study and listed under room=Study; toast Undo → 200 and room is Balcony again"},
+    {"criterion": "JRN-905 Report → Owner dismiss", "name": "insp1-estimator-report-owner-dismiss", "lane": "browser", "status": "passed", "evidence": "Estimator sees no Move button; 'Wrong room? Tell the studio' with Study sent; Owner Board library → Reported cards shows the report with Study; Dismiss removes it; status=dismissed; MB-206 still Balcony"},
+    {"criterion": "JRN-906 Consultant rights", "name": "insp1-consultant-no-move", "lane": "browser", "status": "passed", "evidence": "Consultant: no Board library link and no move-to button, only the report button; POST /api/cards/move → 403 (Front desk 403 is covered by the backend suite)"}
+  ]
+}

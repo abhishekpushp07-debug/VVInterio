@@ -1,0 +1,41 @@
+{
+  "summary": "CAT1 categories & tags tested on backend and frontend. I wrote a new pytest file, /app/backend/tests/test_cat1_tags_api.py, with 10 tests. 8 pass. The 2 that fail are edge-case probes and each one shows a real bug. These tests passed: the read endpoints (5 groups in order, 17 seed categories each with at least one room, fit_room flags, export categories_by_room); every write endpoint returns 401 when signed out and 403 for Designer and Consultant (7 endpoints); add validation (409 on a duplicate name or an alias of the old name, 400 on no rooms, on a bad room id and on a bad group); a rename keeps the id, adds the old name as an alias, and ?q= finds the tag by its old name; rename undo works and a second undo returns 409; delete of a tag in use returns 409 'N pictures use…'; move_to a tag in another group returns 400; delete with untag and then undo restores usage; deleting a deleted tag returns 409; delete or merge of a fit room returns 409 with the exact message; merge moves usage, the old name finds the kept tag, and undo restores usage and pulls the added aliases; reorder rejects a partial id list with 400; the migration report has guard.changed==[] over 14 collections and 73,700 usage rows; /unmapped lists 21 values, all fit_cards.style; Bed usage count is above 0 and /of/{kind}/{ref} shows the live name; /inspiration/boards and /cards/rooms live.* lists match the old string sets, in tag order. UI as Owner: the sidebar 'Categories & tags' link opens /studio/tags. I checked all tabs, group tabs, add (with a room), rename (alias shown), up/down reorder, delete (no usage), Tag history Undo, merge via select, delete of the merged-into tag and the Unmapped(21) tab. UI as Designer: the page is read-only (no add form and no edit, delete, merge, up/down or undo buttons; 18 rows readable). The /boards Room and Style selects follow the live order and names. Real tags were byte-identical before and after (Mongo snapshot diff). All tscheck tags are archived and the tscheck usage rows are removed. POST /migrate was not run (only its 401/403 rights were checked).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/tags/history/{id}/undo (action=delete|merge)", "issue": "The undo does not re-check the name. Repro: add 'X', delete it, add a new 'X', then undo the first delete. Result: two live tags named 'X' in one group. This breaks the 'names are unique within a group' rule. Fix: call check_name(group, before.name, skip=tid) before un-archiving and return 409 on a clash, as the rename undo already does."},
+      {"endpoint": "POST /api/tags/{room_id}/delete (non-fit room) + GET /api/tags/export", "issue": "Deleting a room that a category still uses is allowed. The category keeps the archived room id, and the export's categories_by_room then shows the raw id as a key (e.g. 'tg-roo-tscheck-loft-…': ['tscheck-Loft bed …']). Merging a room has the same problem: category.rooms is not re-pointed to the kept room. Fix: block the delete or remove/re-point the room id in categories.rooms (and restore it on undo), or at least filter archived rooms out of the export."},
+      {"endpoint": "POST /api/tags/history/{id}/undo (rename)", "issue": "After a rename undo the tag keeps its own current name in aliases (e.g. name 'tscheck-Hammock x', aliases ['tscheck hammock x']). The UI then shows 'also: <its own name>'. Fix: $pull norm(before.name) from aliases on rename undo."},
+      {"endpoint": "GET /api/tags/history", "issue": "Hard limit of 200 rows with no paging. Older entries that are still inside the 30-day window can no longer be seen or undone from the UI. Test runs also leave a lot of tscheck noise in the Owner's history."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/studio/tags Tag history", "issues": ["'reorder' and 'undo' rows show only the bare action word. There is no group or before → after detail, and no note of which change was undone. The requirement asks for who / when / action / before / after.", "The history list renders up to 200 rows with no paging or filter by tag."]},
+      {"screen": "/studio/tags rows", "issues": ["'Merge into…' is a plain select that merges as soon as an option is picked, with no confirm step. A misclick merges a real tag; Undo exists but a confirm would be safer.", "Each row's Merge select lists every tag of the group, so the DOM is large for Colours (62 tags) and Styles (44 tags)."]},
+      {"screen": "/boards gallery", "issues": ["Info only: the Room select now shows the live name 'Living' where it used to show 'Living room', because the select follows the live tag name. The filter value is still 'Living room'. This is as designed but visible to users."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_cat1_tags_api.py", "/app/test_reports/pytest/pytest_cat1_t1.xml"],
+  "action_items": [
+    "Undo of delete/merge: re-check name uniqueness (409 on a clash) so a group cannot end up with two live tags of the same name",
+    "Delete/merge of a non-fit room: handle categories that still reference it (block, or re-point/remove the id and restore it on undo); filter archived room ids out of /tags/export categories_by_room",
+    "Rename undo: pull the restored name from the tag's own aliases",
+    "Tag history UI: show detail for reorder (group) and undo (what was undone); consider paging beyond 200 rows",
+    "Optional: add a confirm step before 'Merge into…' runs"
+  ],
+  "critical_code_review_comments": [
+    "cat1.undo: the rename undo $sets h.before but leaves the alias added by the rename, and an older rename undone after a newer rename silently overwrites the newer name. Consider allowing undo only of the latest change per tag, or warning.",
+    "cat1.reorder undo restores the 'before' orders only for the ids recorded then. Tags added after that keep their order values, which can now collide.",
+    "cat1.delete_tag/merge take no lock or transaction. Concurrent reorders and undos race, as the known 1 parallel race in e1 shows. test_c16 picks 'the latest reorder in rooms', which can pick another run's entry.",
+    "cat1.live() calls index(), which scans the whole tags collection on every /inspiration/boards and /cards/rooms request. Fine at about 155 tags; worth caching if the list grows."
+  ],
+  "updated_files": ["/app/backend/tests/test_cat1_tags_api.py"],
+  "success_rate": {"backend": "80% (8/10; the 2 failures are confirmed edge-case bugs)", "frontend": "100% of tested flows"},
+  "seed_data_creation": "Only tscheck-* tags, all archived at the end. The tag_usage kind='tscheck' rows were removed. Real tags were verified unchanged with a Mongo snapshot diff. Tag history now holds the tscheck entries (cannot be removed by design).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python3 -m pytest tests/test_cat1_tags_api.py -n 0. test_undo_delete_name_collision and test_delete_room_used_by_category are bug probes and should pass once they are fixed. In the UI, rows contain the names of every other tag inside the merge select options, so find a tag id with [data-testid^=tag-name-] filtered by text, not by row text. Do not run POST /api/tags/migrate (about 90 s)."
+}

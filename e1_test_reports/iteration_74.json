@@ -1,0 +1,23 @@
+{
+  "iteration": 74,
+  "phase": "vibe1",
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-931 (Present -> Inspiration -> WoA boards 'See the whole home'): no separate browser check was run. Present uses the same BoardViewer/SeeWholeHome component (shown when not on the TV), the /boards browser check passed with it, and the API test test_see_whole_home_only_where_approved passed."},
+    {"type": "note", "severity": "low", "detail": "The figure 1,983.52 is the MBR3+MBR4+MBR5 shared-cap spend (mbr3_image 856.24 + mbr4_image 616.00 + mbr5_image 511.28). The sum of every ai_calls row is 3,429.57. The new test asserts 1,983.52 on the shared-cap kinds and 1810 on the total call count."},
+    {"type": "note", "severity": "low", "detail": "Test residue (tscheck- namespace): consultant-created families tscheck-vibe1-* (d4830d34e868, 4fc5cb1ce60a, 8fc9f6973a9c), each with compare selections. They were not archived. VB-MB-099 was moved to Modern and then undone in the UI; it is confirmed back at level 'royal' (Luxe)."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-929/930/931/933/934/922 vibe API (only reviewed listed, filters, credits, unreviewed 404, best match, see-whole-home, move/undo/report rights, pack add-only, TV mirror, signed-out)", "name": "backend/e1_tests/test_tscheck_vibe1_api.py + test_tscheck_vibe1.py", "lane": "backend", "status": "passed", "evidence": "14 passed in 5.06s (composer rules, coverage names missing rooms, coverage rights, filters, detail credits, move/undo rights, pack import add-only)"},
+    {"criterion": "JRN-925 no spend, nothing changed", "name": "backend/e1_tests/test_tscheck_vibe1_nospend.py", "lane": "backend", "status": "passed", "evidence": "GET /api/paid-ai 200, mbr3/mbr4/mbr5 false; ai_calls count 1810; mbr3+4+5 spend 1983.52; GET /api/inspiration/boards/MB-099 200. 2 passed"},
+    {"criterion": "JRN-930 See the whole home on /boards; MB-206 has no button", "name": "vibe-see-whole-home-boards", "lane": "browser", "status": "passed", "evidence": "MB-206 viewer: see-whole-home-MB-206 count 0; MB-099 viewer: button opens vibe-viewer 'Ivory Neo-classical', tall poster image loaded (1400x5139)"},
+    {"criterion": "JRN-929 InDesign Home vibe section + JRN-921 full screen + JRN-922 credits", "name": "vibe-indesign-section-filters", "lane": "browser", "status": "passed", "evidence": "'1 of 1 home vibe', 1 card, 'More home vibes coming'. Level, style, room and colour filters keep VB-MB-099. Credits show 5 rows (nexahomes, tuanarch87, GraphixMade, mgattorna, 'Pixabay contributor' for the numeric id 23555986), each with Pixabay Content License. The poster was checked by eye: Master bedroom (2 photos), Living, Kitchen and Dining rows, materials, palette, mood words and story. No photo ids repeat."},
+    {"criterion": "JRN-934 Move/Report roles", "name": "vibe-move-undo-report-roles", "lane": "browser", "status": "passed", "evidence": "Owner: Move to Modern POST 200, label 'Home vibe · Modern', Undo 200, back to 'Luxe' (curl level=royal). Consultant: Report visible, no Move select; dismissing the prompt sent no POST /report."},
+    {"criterion": "JRN-933 best match on designs (Present detail + compare)", "name": "vibe-present-tv-best-match", "lane": "browser", "status": "passed", "evidence": "royal-1 detail design-vibe-best shows 'Ivory Neo-classical'; minimal-1 detail has none; compare shows compare-vibe-royal-1 and no block for minimal-1 or modern-1. API best-all: royal-1..5 -> VB-MB-099, minimal/modern -> null"},
+    {"criterion": "JRN-932 Present Home vibe + TV", "name": "vibe-present-tv-best-match", "lane": "browser", "status": "passed", "evidence": "Present -> Designs -> Home vibe -> VB-MB-099 opens vibe-viewer. The paired TV shows tv-vibe with the image only (visible body text is empty) and no move, report or credits controls."},
+    {"criterion": "JRN-933 best match in Studio InDesign", "name": "backend best-all + InDesign VibeBest", "lane": "backend", "status": "passed", "evidence": "GET /api/vibe/best-all 200: 72 styles, royal-* -> VB-MB-099, minimal-*/modern-* -> null (no fallback)"}
+  ]
+}

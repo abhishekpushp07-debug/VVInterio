@@ -1,0 +1,18 @@
+{
+  "summary": "M5.7h short check (read-only, no paid AI, no approve/reject, no toggles, no backend edits). Backend 17/17 pass: the existing test_tscheck_m57_t1.py (7, expects 423) plus a new test_t1_m57h.py (10). Gallery total=423 with 423 unique codes; MB-216 and the 14 earlier rejects return 404 and are absent from the gallery and the family library; MB-432 is present (approved, credit render MB-432-v6-flatlay). All 8 retitles are correct in the API, the library and the DB (name_was='Goan Coastal Porch', credit render ends -n1, render 2160x2700); MB-247 stays 'Goan Coastal Porch'. c1dd55cefecc is Rejected; MB-216 is rejected, hidden, and c1dd is not in its pool. Switches mbr3/4/5 are false and ai_calls=1810. Visual at native pixels: all 8 new titles are clean, unclipped and don't overlap anything (MB-241/MB-473 wrap by template design; MB-472 title right edge x=1295, 41px from the blue swatch at x=1336, the same as the old render). MB-432 v6 quadrants: no brand logos, people, deity figures or legible photo text; the only text is title, subtitle, swatch names, credits and the VV INTERIO / MB-432 mark. UI as owner: /boards > Room boards shows '423 boards', no MB-216 card; searching 'Goan Coastal' gives '9 boards of 423' with the new titles, and the card thumbnails show the -n1 renders.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/e1_tests/test_t1_m57h.py", "/app/backend/e1_tests/test_tscheck_m57_t1.py", "/app/test_reports/pytest/pytest_m57h.xml"],
+  "action_items": [
+    "ROOT DECISION (not a defect of this pocket): the rule 'no picture on more than 3 approved boards' is still broken for older boards. My independent count from the credited renders' `used` maps: 85 pictures on >3 approved boards, max 7. This matches repeats_m57h.json. MBR5 boards max is 2, and 25f9dce1331b is on exactly MB-363 and MB-392."
+  ],
+  "critical_code_review_comments": [
+    "board.poster_pool is a candidate list, not what is on the board. 25f9dce1331b is still in the poster_pool of MB-058 and MB-348 but not in their rendered `used` map. Any repeat check or future recompose that reads poster_pool could re-place it and push it over the limit. Consider removing it from those pools, or making the recomposer respect the 3-board cap."
+  ],
+  "updated_files": ["/app/backend/e1_tests/test_t1_m57h.py (new, read-only tests)"],
+  "success_rate": {"backend": "100% (17/17)", "frontend": "100%"},
+  "seed_data_creation": "None. No data was created or changed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Count is 423. Run: cd /app/backend && python -m pytest e1_tests/test_tscheck_m57_t1.py e1_tests/test_t1_m57h.py -n 0. For repeat checks, use poster_renders[id=board.mb23_credit_render].used (values 'picture:<id>'), not poster_pool. Render originals: /api/media/{poster_renders.asset_id}/original. Title masks are in mbr5/retitle_m57h.json. Native crops saved under /tmp/v (ephemeral)."
+}
