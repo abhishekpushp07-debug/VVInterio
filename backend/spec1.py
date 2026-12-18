@@ -111,7 +111,8 @@ async def out(it, cats=None, rooms=None):
     c, r = cats.get(it["category_id"]) or {}, rooms.get(it["room_id"]) or {}
     return {k: it.get(k) for k in ("id", "place_kind", "place_id", "asset_id", "name", "category_id", "room_id", "level", "caption", "private", "archived_at", "created_at", "updated_at")} | {
         "category": c.get("name") or "(archived category)", "room": r.get("name") or "(archived room)", "level_label": LEVELS.get(it.get("level"), "Any"),
-        "hidden_flats": it.get("hidden_flats") or [], "shown_in": await shown_count(it), "thumb": f"/api/media/{it['asset_id']}/thumb", "card": f"/api/media/{it['asset_id']}/card"}
+        "hidden_flats": it.get("hidden_flats") or [], "origin": it.get("origin"),
+        "origin_label": f"From {it['origin']['pdf_name']} p. {it['origin']['page']}" if it.get("origin") else None, "shown_in": await shown_count(it), "thumb": f"/api/media/{it['asset_id']}/thumb", "card": f"/api/media/{it['asset_id']}/card"}
 
 
 @router.post("/{kind}/{pid}/photos", summary="SPEC1: upload many photos to a project / tower / flat at once — category required (CAT1), room defaults to its first room; bad files are refused with a plain reason, the rest upload")
@@ -130,19 +131,23 @@ async def upload(kind: str, pid: str, files: List[UploadFile] = File(...), categ
         if reason:
             refused.append({"name": name, "reason": reason})
             continue
-        iid = f"sp-{uuid.uuid4().hex[:12]}"
         try:
-            asset = await run_in_threadpool(make_asset, "spec1", f"spec1/{kind}/{pid}/{iid}", data, mime, {"spec_item": iid, "place": f"{kind}:{pid}", "name": name})
+            items.append(await create_item(p, user, data, mime, name, category_id, room_id, level, caption))
         except Exception:
             refused.append({"name": name, "reason": f"{name} could not be stored — the picture store is not answering; try again"})
-            continue
-        await db.assets.update_one({"id": asset["id"]}, {"$setOnInsert": asset}, upsert=True)
-        it = {"id": iid, "place_kind": kind, "place_id": pid, "site_id": p["site_id"], "tower_id": p["tower_id"], "asset_id": asset["id"], "sha256": asset["sha256"], "name": name,
-              "category_id": category_id, "room_id": room_id, "level": level, "caption": caption.strip(), "private": False, "hidden_flats": [], "archived_at": None,
-              "created_by": user.get("email"), "created_at": now_iso(), "updated_at": now_iso()}
-        await db.spec_items.insert_one(dict(it))
-        items.append(await out(it))
     return {"items": items, "refused": refused}
+
+
+async def create_item(p, user, data, mime, name, category_id, room_id, level, caption, origin=None):
+    """One Specific item on place p (tags already checked); origin = {pdf_job, pdf_name, page} for PDF1 pictures."""
+    iid = f"sp-{uuid.uuid4().hex[:12]}"
+    asset = await run_in_threadpool(make_asset, "spec1", f"spec1/{p['kind']}/{p['id']}/{iid}", data, mime, {"spec_item": iid, "place": f"{p['kind']}:{p['id']}", "name": name})
+    await db.assets.update_one({"id": asset["id"]}, {"$setOnInsert": asset}, upsert=True)
+    it = {"id": iid, "place_kind": p["kind"], "place_id": p["id"], "site_id": p["site_id"], "tower_id": p["tower_id"], "asset_id": asset["id"], "sha256": asset["sha256"], "name": name,
+          "category_id": category_id, "room_id": room_id, "level": level, "caption": (caption or "").strip(), "private": False, "hidden_flats": [], "archived_at": None,
+          "origin": origin, "created_by": user.get("email"), "created_at": now_iso(), "updated_at": now_iso()}
+    await db.spec_items.insert_one(dict(it))
+    return await out(it)
 
 
 @router.get("/{kind}/{pid}", summary="SPEC1: the Specific pictures placed on this project / tower / flat, plus archived ones still restorable (30 days); on a flat also what it inherits")
