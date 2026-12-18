@@ -71,11 +71,11 @@ def privacy():
                         bad.append("secret")
                     if bad:
                         found.append({"route": p.split("{")[0], "coll": coll, "issues": bad})
-        if os.path.exists("/tmp/rel1fx.json"):
+        if os.path.exists("/app/.vv_local/rel1/fx.json"):
             sys.path.insert(0, os.path.join(HERE, "e1_tests"))
             from conftest import client_for
 
-            fx = json.load(open("/tmp/rel1fx.json"))
+            fx = json.load(open("/app/.vv_local/rel1/fx.json"))
             o, sid, code = client_for("owner@vvinterio.test"), fx["session"], "101"
             liv = fx["spaces_marine"]["Living room"]
             surfaces = [("tv", lambda: c.get(f"{API}/public/tv/state", params={"token": fx["tv"]}), True), ("share", lambda: c.get(f"{API}/public/share/{fx['share']}"), True),
@@ -151,7 +151,7 @@ def roles():
     return {"route_methods": len(rows), "public": sum(1 for x in rows if x[2] == "public"), "public_non_get": len(public_writes)}
 
 
-def load(fx_path="/tmp/rel1fx.json", n=50):
+def load(fx_path="/app/.vv_local/rel1/fx.json", n=50):
     sys.path.insert(0, os.path.join(HERE, "e1_tests"))
     import time
 
@@ -213,9 +213,9 @@ def _ai():
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "ai-snap":
-        open("/tmp/rel1_ai_snap", "w").write(str(_ai()))
+        open("/app/.vv_local/rel1/ai_snap", "w").write(str(_ai()))
         print(json.dumps({"paid_ai_calls": _ai()}))
     elif cmd == "ai-diff":
-        print(json.dumps({"paid_ai_calls_added": _ai() - int(open("/tmp/rel1_ai_snap").read())}))
+        print(json.dumps({"paid_ai_calls_added": _ai() - int(open("/app/.vv_local/rel1/ai_snap").read())}))
     else:
         print(json.dumps({"lightness": lightness, "privacy": privacy, "roles": roles, "load": load, "probe": probe}[cmd](), indent=1))

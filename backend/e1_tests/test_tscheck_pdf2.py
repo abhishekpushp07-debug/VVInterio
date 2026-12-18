@@ -151,7 +151,7 @@ def test_add_products_once_dup_and_limit(ctx, owner, mdb):  # REQ-1753 (JRN-1322
 def test_undo_reopens_pdf_pictures(ctx, owner):  # iteration_98: Undo of a PDF add lets those pictures be added again
     jid = ctx["jobs"]["sort"]
     row = next(c for c in owner.get(f"/vv/projects/{ctx['sid']}/changes").json()["changes"] if c["text"].startswith("Centre table: 1 product added from cat14.pdf") and c["can_undo"])
-    assert "1 products removed" in owner.post(f"/vv/changes/{row['id']}/undo").json()["message"]
+    assert "1 product removed" in owner.post(f"/vv/changes/{row['id']}/undo").json()["message"]
     back = [c for c in cards(owner.get(f"/vv/pdfs/{jid}").json()) if c["pick"]["category"] == "Centre table" and c["status"] == "candidate"]
     assert back and back[0]["item_id"] is None
     assert owner.post(f"/vv/pdfs/{jid}/add", json={"ids": [back[0]["id"]]}).json()["added"] == 1

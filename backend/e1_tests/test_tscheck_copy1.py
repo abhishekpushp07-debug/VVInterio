@@ -63,9 +63,9 @@ def test_preview_mapping_and_144_flats_copy_zero_bytes(fx):
     p = o.post("/vv/copy/preview", json=b).json()
     assert time.time() - t0 < 3
     rows = {r["label"]: r for r in p["targets"]}
-    assert set(rows) == {"144 flats · Model T", "Model O · all 1 flats"}  # 144 picked flats = one flat-level target (only those flats)
+    assert set(rows) == {"144 flats · Model T", "Model O · all 1 flat"}  # 144 picked flats = one flat-level target (only those flats)
     assert rows["144 flats · Model T"]["counts"]["spaces"] == 0 and rows["144 flats · Model T"]["counts"]["products"] == 300  # Living room + Master bedroom only (no new spaces for some flats)
-    rows["Model O"] = rows.pop("Model O · all 1 flats")
+    rows["Model O"] = rows.pop("Model O · all 1 flat")
     rows["Model T"] = rows.pop("144 flats · Model T")
     assert rows["Model O"]["counts"]["spaces"] == 7  # "living  room" = "Living room"; the other 7 spaces are new
     assert rows["Model O"]["counts"]["categories"] == 3 and rows["Model O"]["counts"]["products"] == 300 and rows["Model O"]["counts"]["patterns"] == 30

@@ -61,9 +61,10 @@ async def seed():
     for c in sorted({t["category"] for t in json.load(open(SEED_JSON)).get("optionTypes", []) if t.get("category")}):
         if norm(c) not in seen:
             rows.append(("categories", c, c, [], {"rooms": [tag_id("rooms", r) for r in ALL]}))
-    dist = {"styles": sorted(set(await db.pictures.distinct("style_tags")) | set(await db.boards.distinct("style", {"mb23": True}))),
-            "materials": sorted(set(await db.pictures.distinct("materials")) | set(await db.fit_cards.distinct("materials"))),
-            "colours": sorted(set(await db.fit_cards.distinct("colours")))}
+    strs = lambda *xs: sorted({v for x in xs for v in x if isinstance(v, str)})  # noqa: E731 — REL1: a picture with style_tags: null made boot warn
+    dist = {"styles": strs(await db.pictures.distinct("style_tags"), await db.boards.distinct("style", {"mb23": True})),
+            "materials": strs(await db.pictures.distinct("materials"), await db.fit_cards.distinct("materials")),
+            "colours": strs(await db.fit_cards.distinct("colours"))}
     rows += [(g, v, v, [], {}) for g, vals in dist.items() for v in vals if isinstance(v, str) and v.strip()]
     order, added = {}, 0
     for g, key, name, aliases, extra in rows:
