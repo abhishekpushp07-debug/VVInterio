@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Download, FileText } from "lucide-react";
-import { api, BASE } from "../../lib/api";
+import { toast } from "sonner";
+import { api, BASE, errMsg } from "../../lib/api";
 import { QuietButton } from "../glass";
 import { PdfReview } from "./PdfReview";
 
@@ -27,6 +28,7 @@ export function PdfList({ kind, id, tags, canEdit, bump, onAdded, testid }) {
         {(j.status === "running" || j.status === "queued") && <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink/10"><div className="h-full bg-brass transition-[width] duration-500" style={{ width: `${(100 * (j.page || 0)) / j.pages}%` }} data-testid={`${testid}-${j.id}-progress`} /></div>}
       </div>
       <a href={`${BASE}${j.download}`} className="inline-flex items-center gap-1 text-xs font-semibold text-ink/70 underline" data-testid={`${testid}-${j.id}-download`}><Download className="h-3.5 w-3.5" />Download</a>
+      {canEdit && j.status === "failed" && <QuietButton onClick={() => api.post(`/spec-pdf/jobs/${j.id}/retry`).then(load).catch((e) => toast.error(errMsg(e)))} data-testid={`${testid}-${j.id}-retry`}>Run again</QuietButton>}
       {canEdit && j.status === "done" && !j.expired && <QuietButton onClick={() => setOpen(j.id)} data-testid={`${testid}-${j.id}-review`}>Review</QuietButton>}
     </li>)}</ul>
     {open && <PdfReview jid={open} tags={tags} onClose={close} onAdded={() => { load(); onAdded(); }} />}

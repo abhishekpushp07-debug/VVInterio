@@ -129,7 +129,7 @@ def claim():
 
 
 def main():
-    while (j := claim()):
+    while (j := claim() or (time.sleep(3) or claim())):  # one late look, so a job queued as we finish isn't left waiting
         try:
             process(j)
         except Exception as e:  # the job shows a plain failure; the worker goes on to the next one

@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import uuid
+from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
@@ -60,7 +61,24 @@ def spawn():
                              stdout=open(os.path.join(TMP, "worker.log"), "a"), stderr=subprocess.STDOUT)
 
 
+async def purge_expired():
+    """After 30 days a review set closes: its unpicked candidates go (added pictures and the original PDF stay)."""
+    ids = [j["id"] async for j in db.pdf_jobs.find({"expires_at": {"$lt": now_iso()}, "purged_at": None}, {"id": 1})]
+    if ids:
+        await db.pdf_candidates.delete_many({"job_id": {"$in": ids}, "status": {"$ne": "added"}})
+        await db.pdf_jobs.update_many({"id": {"$in": ids}}, {"$set": {"purged_at": now_iso()}})
+    return len(ids)
+
+
+async def nudge(q):
+    """A job still queued 10 s after upload means no worker took it (one had just exited) — start one."""
+    old = (datetime.now(timezone.utc) - timedelta(seconds=10)).isoformat()
+    if await db.pdf_jobs.find_one({**q, "status": "queued", "created_at": {"$lt": old}, "archived_at": None}, {"_id": 1}):
+        spawn()
+
+
 async def boot_resume():
+    await purge_expired()
     stale = (datetime.now(timezone.utc) - timedelta(seconds=STALE_S)).isoformat()
     n = await db.pdf_jobs.count_documents({"$or": [{"status": "queued"}, {"status": "running", "heartbeat": {"$lt": stale}}], "archived_at": None})
     if n:
@@ -114,7 +132,8 @@ async def job(jid):
 async def original(jid: str, user=Depends(spec1.READ)):
     j = await job(jid)
     data, _ = await run_in_threadpool(get_object, j["pdf_path"])
-    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{j["name"]}"'})
+    ascii_name = j["name"].encode("ascii", "ignore").decode().replace('"', "").replace("\\", "") or "catalogue.pdf"
+    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(j['name'])}"})
 
 
 def cand_out(c):
@@ -124,6 +143,7 @@ def cand_out(c):
 @router.get("/jobs/{jid}", summary="PDF1: one PDF's job — progress while it runs; when done, the review set by page (candidates and 'Filtered out')")
 async def job_page(jid: str, user=Depends(spec1.WRITE)):
     j = await job(jid)
+    await nudge({"id": jid})
     res = {"job": job_out(j), "pages": []}
     if j["status"] != "done" or job_out(j)["expired"]:
         return res
@@ -138,6 +158,7 @@ async def job_page(jid: str, user=Depends(spec1.WRITE)):
 @router.get("/{kind}/{pid}", summary="PDF1: 'PDFs on this place' — every PDF uploaded here with its progress or review state")
 async def place_pdfs(kind: str, pid: str, user=Depends(spec1.READ)):
     await spec1.place(kind, pid)
+    await nudge({"place_kind": kind, "place_id": pid})
     return {"pdfs": [job_out(j) async for j in db.pdf_jobs.find({"place_kind": kind, "place_id": pid, "archived_at": None}, {"_id": 0}).sort("created_at", -1)]}
 
 
@@ -208,15 +229,38 @@ async def add(jid: str, b: AddIn, user=Depends(spec1.WRITE)):
     cs = {c["id"]: c async for c in db.pdf_candidates.find({"id": {"$in": b.ids}, "job_id": jid}, {"_id": 0})}
     if len(cs) != len(set(b.ids)):
         raise AppError(404, "Some of the chosen pictures are not in this PDF — nothing was added")
-    if any(c["status"] == "added" for c in cs.values()):
+    ids, mine = list(dict.fromkeys(b.ids)), []
+    for cid in ids:  # claim each candidate first, so a double tap can't add it twice
+        if (await db.pdf_candidates.update_one({"id": cid, "status": {"$nin": ["added", "adding"]}}, {"$set": {"status": "adding", "was": cs[cid]["status"]}})).modified_count:
+            mine.append(cid)
+    if len(mine) != len(ids):
+        await release(mine, cs)
         raise AppError(409, "Some of the chosen pictures were already added — nothing was added")
     items = []
-    for cid in dict.fromkeys(b.ids):
-        c = cs[cid]
-        data, mime = await run_in_threadpool(get_object, c["paths"]["original"])
-        if c.get("crop"):
-            data, mime = await run_in_threadpool(cropped, data, c["crop"]), "image/jpeg"
-        it = await spec1.create_item(p, user, data, mime, f"{j['title']} p{c['page']}", category_id, room_id, level, b.caption, {"pdf_job": jid, "pdf_name": j["title"], "page": c["page"], "candidate": cid})
-        await db.pdf_candidates.update_one({"id": cid}, {"$set": {"status": "added", "item_id": it["id"], "added_at": now_iso()}})
-        items.append(it)
+    try:
+        for cid in ids:
+            c = cs[cid]
+            data, mime = await run_in_threadpool(get_object, c["paths"]["original"])
+            if c.get("crop"):
+                data, mime = await run_in_threadpool(cropped, data, c["crop"]), "image/jpeg"
+            it = await spec1.create_item(p, user, data, mime, f"{j['title']} p{c['page']}", category_id, room_id, level, b.caption, {"pdf_job": jid, "pdf_name": j["title"], "page": c["page"], "candidate": cid})
+            await db.pdf_candidates.update_one({"id": cid}, {"$set": {"status": "added", "item_id": it["id"], "added_at": now_iso()}})
+            items.append(it)
+    finally:
+        await release([cid for cid in ids if cid not in {i["origin"]["candidate"] for i in items}], cs)
     return {"items": items}
+
+
+async def release(ids, cs):
+    for cid in ids:
+        await db.pdf_candidates.update_one({"id": cid, "status": "adding"}, {"$set": {"status": cs[cid]["status"]}})
+
+
+@router.post("/jobs/{jid}/retry", summary="PDF1: run a stopped PDF again (the stored original is reused — no new upload)")
+async def retry(jid: str, user=Depends(spec1.WRITE)):
+    j = await job(jid)
+    if j["status"] != "failed":
+        raise AppError(409, "Only a stopped PDF can be run again")
+    await db.pdf_jobs.update_one({"id": jid}, {"$set": {"status": "queued", "error": None, "page": 0}})
+    spawn()
+    return job_out({**j, "status": "queued", "error": None, "page": 0})

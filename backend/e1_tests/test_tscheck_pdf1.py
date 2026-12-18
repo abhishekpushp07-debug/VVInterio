@@ -120,3 +120,21 @@ def test_load_report():
     assert r["health"]["p95_increase_ms"] < 500  # Q-1383
     assert r["p40"]["seconds"] < 120  # Q-1380
     assert r["guard"]["changed"] == []
+
+
+def test_iteration85_fixes(owner, S):
+    from concurrent.futures import ThreadPoolExecutor
+    from urllib.parse import quote
+    t = S["towers"]["T2"]
+    name = 'tscheck Häfele — 2026 ₹ catalogue.pdf'
+    small = make_pdf(pages=2, seed=9)
+    j = owner.post(f"/spec-pdf/tower/{t}", files={"file": (name, small, "application/pdf")}).json()
+    r = owner.get(f"/spec-pdf/jobs/{j['id']}/original")
+    assert r.status_code == 200 and r.content == small and quote(name) in r.headers["content-disposition"]  # non-Latin-1 names download
+    d = wait(owner, j["id"])
+    assert owner.post(f"/spec-pdf/jobs/{j['id']}/retry").status_code == 409  # only a stopped PDF runs again
+    cid, w = d["pages"][0]["candidates"][0]["id"], cat(owner, "Bed")["id"]
+    with ThreadPoolExecutor(2) as ex:
+        codes = sorted(f.result().status_code for f in [ex.submit(owner.post, f"/spec-pdf/jobs/{j['id']}/add", json={"ids": [cid], "category_id": w}) for _ in range(2)])
+    assert codes == [200, 409]  # a double tap adds once
+    assert sum(1 for x in resolved_ids(owner, S["flats"]["T2"]["101"]).values() if (x.get("origin") or {}).get("candidate") == cid) == 1

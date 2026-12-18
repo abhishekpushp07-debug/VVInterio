@@ -85,7 +85,7 @@ export function SpecUploader({ kind, id, tags, heic, onDone, testid }) {
       className={`flex flex-wrap items-center gap-3 rounded-2xl border-2 border-dashed p-4 transition-colors duration-200 ${over ? "border-brass bg-brass/10" : "border-ink/15"}`} data-testid={`${testid}-drop`}>
       <ImagePlus className="h-6 w-6 text-brass" />
       <span className="flex-1 text-sm text-ink/70">Drop photos or catalogue PDFs here, or pick several at once. JPG, PNG or WebP up to 25 MB; PDFs up to 200 MB and 300 pages.</span>
-      <QuietButton type="button" onClick={() => pick.current?.click()} data-testid={`${testid}-pick`}><Upload className="h-4 w-4" />Choose photos</QuietButton>
+      <QuietButton type="button" onClick={() => pick.current?.click()} data-testid={`${testid}-pick`}><Upload className="h-4 w-4" />Choose photos or PDFs</QuietButton>
       <input ref={pick} type="file" multiple accept="image/*,.heic,.heif,application/pdf,.pdf" className="hidden" onChange={(e) => { add(e.target.files); e.target.value = ""; }} data-testid={`${testid}-input`} />
     </div>
     {rows.length > 0 && <>
