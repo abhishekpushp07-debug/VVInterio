@@ -30,14 +30,18 @@ SCENE = {
     "Kitchen": ("kitchen_l", "a modular L-shaped kitchen in an Indian city apartment: counter with a built-in hob and chimney hood, a sink under a window, tall units, "
                              "a few brass and steel utensils, daylight — the kitchen only"),
     "Dining": ("dining", "the dining area of an Indian city apartment: a six-seater dining table with chairs, a pendant light above, a crockery unit, daylight"),
-    "Living": ("living", "the living room of an Indian city apartment: sofa with cushions, a coffee table, a TV wall unit with a blank screen, a rug, curtains, daylight"),
+    "Living": ("living", "the living room of an Indian city apartment: {living_extra}, a coffee table, a TV wall unit with a blank screen, a rug, curtains, daylight"),
     "Master bedroom": ("master_bedroom", "the master bedroom of an Indian city apartment: a double bed with headboard, side tables with lamps, a wardrobe, curtains, calm"),
 }
-AVOID = ("No people, faces, hands or pets. No deities, idols or religious objects. No text, letters, numbers, posters with words, logos or brand names anywhere. "
-         "No figurative art: plain abstract art or none. Inside an apartment — not a villa, hotel, showroom or café; no swimming pool. "
+AVOID = ("No people, faces, hands or pets. No deities, idols, figurines, statues or sculptures of people or animals. No text, letters, numbers, posters with words, "
+         "book titles, logos or brand names anywhere. No figurative art: plain abstract art or none. "
+         "An upper-floor apartment in an Indian city: any window shows other residential towers, the city or tree-tops from high up, or has sheer curtains drawn — "
+         "never a garden, lawn, palms, sea, beach, hills, forest, fields or single houses. Not a villa, hotel, showroom or café; no swimming pool. "
          "Straight, undistorted lines. Not a render look: a real photograph.")
 
 
+LIVING_EXTRA = ["an L-shaped sofa in a muted rust fabric", "a three-seater sofa in olive green with two accent chairs", "a low deep-blue sofa facing a pair of armchairs",
+                "a cream boucle sofa with a terracotta lounge chair", "a charcoal sectional sofa in a corner layout", "a mustard sofa with a cane armchair"]
 KID_EXTRA = ["a window-seat reading nook with cushions", "a small climbing wall with wooden holds", "a loft bed with a play space under it", "a low art table with crayons in jars",
              "a canopy over the bed", "a wall of cubby shelves with baskets"]
 VIEWS = ["eye-level wide view from the doorway", "corner view across the room toward the window", "symmetrical straight-on view", "view along the room with the window to one side"]
@@ -46,7 +50,7 @@ VIEWS = ["eye-level wide view from the doorway", "corner view across the room to
 def prompt(b, room, level, t=None, k=0):
     roles = ", ".join(f"{r['name']} {r['hex']}" for r in (b.get("mb23_palette") or b.get("roles") or []) if isinstance(r, dict) and r.get("hex"))
     mats = ", ".join((b.get("materials") or [])[:5])
-    scene = SCENE[room][1].replace("{kid_extra}", KID_EXTRA[k % len(KID_EXTRA)])
+    scene = SCENE[room][1].replace("{kid_extra}", KID_EXTRA[k % len(KID_EXTRA)]).replace("{living_extra}", LIVING_EXTRA[k % len(LIVING_EXTRA)])
     fam = f" The look is {t['palette_family']} with {t['material_family']} as the hero material — do not default to ivory, gold and navy." if t else ""
     return (f"Photoreal interior photograph, landscape 16:9, {VIEWS[k % len(VIEWS)]}, natural light. {scene}. Style: {b.get('name')} — {LEVEL[level]}. "
             f"Materials to show clearly: {mats}. Colour palette (keep it dominant, in these exact colours): {roles}.{fam} A real home in India. {AVOID}")
@@ -78,7 +82,13 @@ async def store(data, b, room, level, style, batch, text):
 def targets(n):
     d = json.load(open(f"{OUT}/targets_now.json" if os.path.exists(f"{OUT}/targets_now.json") else f"{OUT}/targets.json"))
     need = {b["board"]: b["need"] for b in d["boards"]}
-    ts = sorted([r for r in d["targets"] if r["room"] in SCENE], key=lambda r: -r["score"] * (2 if r["level"] == "royal" else 1))  # boards unlocked, Luxe weighted ×2
+    dropped = set()
+    for f, k in (("v27_boards.json", "dropped"), ("v28_boards.json", "dropped_v28")):
+        if os.path.exists(f"{OUT}/{f}"):
+            dropped |= {x.replace("VB-", "") for x in json.load(open(f"{OUT}/{f}")).get(k, [])}
+    order = {"Kids room": 0, "Dining": 1, "Kitchen": 2}
+    ts = sorted([r for r in d["targets"] if r["room"] in SCENE],  # V2.4 cont.: boards dropped in V2.7/V2.8 first, then Luxe, Kids, Dining, Kitchen; by boards unlocked
+                key=lambda r: (-sum(1 for c in r["boards"] if c in dropped), r["level"] != "royal", order.get(r["room"], 3), -r["score"]))
     out = []
     for r in ts:
         r["boards"].sort(key=lambda c: need.get(c, 9))  # prompt from a board that needs just this one room
