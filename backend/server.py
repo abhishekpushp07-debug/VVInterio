@@ -50,6 +50,7 @@ import pres2  # noqa: E402
 import insp1  # noqa: E402
 import cardmove  # noqa: E402
 import cat1  # noqa: E402
+import spec1  # noqa: E402
 import pres3  # noqa: E402
 import pres4  # noqa: E402
 import mas1  # noqa: E402
@@ -186,6 +187,7 @@ app.include_router(pres2.router)
 app.include_router(insp1.router)
 app.include_router(cardmove.router)
 app.include_router(cat1.router)
+app.include_router(spec1.router)
 app.include_router(pres3.router)
 app.include_router(pres4.router)
 app.include_router(mas1.router)
