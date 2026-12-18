@@ -20,7 +20,7 @@ staff = Depends(current_user)
 front = roles_only(["Owner", "Consultant", "Front desk", "Designer"], "Only the owner, consultants, designers or front desk can manage families")
 film_admin = roles_only(["Owner", "Designer"], "Only the owner or a designer can manage films")
 STATUSES = ["New", "In meeting", "Selected", "Confirmed"]
-CHAPTERS = ["welcome", "flat", "indesign", "customise", "moodboards", "review"]
+CHAPTERS = ["welcome", "flat", "indesign", "inspiration", "customise", "moodboards", "review"]  # INSP2: + inspiration (between Designs and Colours)
 EXPIRED = "This code has expired — ask your designer for a new one"
 NOT_PLAYABLE = "This video can't be played here — set it to Unlisted or Public with embedding allowed"
 

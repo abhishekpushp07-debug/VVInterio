@@ -16,7 +16,7 @@ import ColoursChapter from "../p7/ColoursChapter";
 import ReviewChapter from "../p7/ReviewChapter";
 import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
-import { PresentInspiration } from "../insp1/PresentInspiration";
+import InspirationChapter from "../insp2/InspirationChapter";
 
 export default function Present() {
   useArea("present");
@@ -31,7 +31,7 @@ export default function Present() {
   const { user } = useAuth();
   const famId = useRef(null);
   const [compact, setCompact] = useState(false);
-  const [insp, setInsp] = useState(false);
+  const [back, setBack] = useState(null);  // INSP2: the chapter staff jumped from with the top-bar Inspiration button
   const lastFocus = useRef({});
   useEffect(() => {  // PRES1: on phones the header folds to the chapter bar while scrolling, so the cards stay visible
     const on = () => setCompact(window.innerWidth < 768 && window.scrollY > 60);
@@ -69,17 +69,18 @@ export default function Present() {
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
-        <ChapterBar value={s.chapter} onChange={(c) => patch({ chapter: c })} chapters={CHAPTERS} className="min-w-0 flex-1" />
-        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => setInsp(true)} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
+        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className="min-w-0 flex-1" />
+        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { if (s.chapter !== "inspiration") { setBack(s.chapter); patch({ chapter: "inspiration" }); } }} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
-      {insp && <PresentInspiration fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} role={user?.role} onViewing={inspFocus} onClose={() => { setInsp(false); inspFocus(null); }} />}
       {tv?.paired && <div className="pearl fixed bottom-6 left-6 z-30 flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold" data-testid="tv-connected-pill">TV connected
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn-pill">End TV session</QuietButton></div>}
       {tv && !tv.paired && <div className="pearl fixed bottom-6 left-6 z-30 w-80 space-y-2 rounded-[26px] p-5" data-testid="tv-code-card"><div className="flex items-center justify-between"><span className="eyebrow">On the TV open /tv and enter</span><button type="button" onClick={() => setTv(null)} aria-label="Close"><X className="h-4 w-4" /></button></div>
         <div className="font-serif text-5xl tracking-[0.2em] text-ink" data-testid="tv-code">{tv.code}</div><p className="text-xs text-ink/55">Valid for {tv.minutes} minutes.</p>
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn">End TV session</QuietButton></div>}
+      {s.chapter === "inspiration" && <main className="mx-auto mt-8 max-w-[1500px]"><InspirationChapter fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} flatRooms={(flat?.rooms || []).filter((r) => r.scope !== "out")} role={user?.role} sid={sid} onViewing={inspFocus}
+        back={back && back !== "inspiration" ? { title: CHAPTERS.find((c) => c.key === back)?.title, onBack: () => { inspFocus(null); patch({ chapter: back }); setBack(null); } } : null} /></main>}
       {s.chapter === "indesign" && <main className="mt-8"><InDesignChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} onFocus={focus} onFilm={(st) => api.post(`/present/${sid}/film`, st).catch(() => {})} /></main>}
       {!flat && ["customise", "moodboards", "review"].includes(s.chapter) && <main className="mx-auto mt-10 max-w-2xl space-y-4" data-testid={`chapter-${s.chapter}-no-flat`}>
         <h1 className="font-serif text-5xl text-ink">{CHAPTERS.find((c) => c.key === s.chapter)?.title}</h1>
@@ -89,7 +90,7 @@ export default function Present() {
       {flat && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
       {flat && s.chapter === "review" && <main className="mt-8"><ReviewChapter fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} isOwner={["Owner", "Estimator"].includes(user?.role)} /></main>}
       {s.chapter === "flat" && <main className="mt-8"><YourFlat f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
-      {!["indesign", "customise", "moodboards", "review", "flat"].includes(s.chapter) && <main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
+      {!["indesign", "inspiration", "customise", "moodboards", "review", "flat"].includes(s.chapter) && <main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
         <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>
         {!s.phone_only && <aside className={`glass h-fit space-y-4 rounded-[28px] p-5 ${s.chapter === "welcome" ? "mx-auto w-full max-w-[1200px]" : ""}`} data-testid="present-decisions"><div className="eyebrow">Decisions</div>
           {s.chapter === "flat" ? (flat?.rooms || []).filter((r) => r.scope !== "out").map((r) => <div key={r.room_id} className="flex items-center justify-between gap-2 text-sm" data-testid={`decide-room-${r.room_id}`}><span className="font-semibold text-ink">{r.name}</span>

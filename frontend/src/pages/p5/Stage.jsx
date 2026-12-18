@@ -55,6 +55,7 @@ export const CHAPTERS = [
   { key: "welcome", title: "Welcome" },
   { key: "flat", title: "Your home" },  // SIM2: one plain chapter bar (keys unchanged so the TV and saved sessions follow)
   { key: "indesign", title: "Designs" },
+  { key: "inspiration", title: "Inspiration" },  // INSP2: between Designs and Colours
   { key: "moodboards", title: "Colours" },
   { key: "customise", title: "Choose items" },
   { key: "review", title: "Summary" },
@@ -126,6 +127,8 @@ export function Stage({ s, onPlay, tvToken }) {
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} />;
   if (ch.key === "customise" && s.customise) return <TvCustomise v={s.customise} t={tvToken} />;
+  if (ch.key === "inspiration") return <div key="inspiration" className="flex min-h-[50vh] flex-col items-start justify-center gap-4" data-testid="tv-chapter-inspiration">
+    <Reveal text="Inspiration for your home" className="text-6xl xl:text-7xl" /></div>;  // INSP2: a picture opened with Show on TV arrives through the viewer mirror
   if (ch.key === "welcome") return <div key="welcome" className="space-y-8" data-testid="chapter-welcome"><BrandLogo className="h-14 sm:h-16" testid="welcome-brand-logo" /><Reveal text={s.guest ? "Welcome" : `Welcome, ${s.family}`} className="text-5xl sm:text-6xl xl:text-7xl" />
     {s.flat && <p className="text-lg text-ink/60" data-testid="welcome-flat-line">{[s.flat.project, s.flat.label && `Flat ${s.flat.label}`, s.flat.flat_type?.bhk].filter(Boolean).join(" · ")}</p>}
     {s.welcome_film ? <CinemaPlayer film={s.welcome_film} onPlay={onPlay} playing={!!s.play?.welcome_playing} tv={!!tvToken} testid="welcome-film" /> : <WelcomeTableau tv={!!tvToken} />}</div>;
