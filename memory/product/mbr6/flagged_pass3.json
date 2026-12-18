@@ -1,0 +1,371 @@
+{
+ "at": "2026-12-18T11:07:36.196038+00:00",
+ "approved_boards": 294,
+ "flagged_pictures": 28,
+ "flagged_boards": 24,
+ "known_rejected": 28,
+ "word_filter": 0,
+ "source_flawed_boards": [
+  "MB-003",
+  "MB-008",
+  "MB-038",
+  "MB-043",
+  "MB-044",
+  "MB-062",
+  "MB-065",
+  "MB-066",
+  "MB-079",
+  "MB-101",
+  "MB-121",
+  "MB-125",
+  "MB-128",
+  "MB-154",
+  "MB-165",
+  "MB-167",
+  "MB-171",
+  "MB-176",
+  "MB-179",
+  "MB-185",
+  "MB-191",
+  "MB-192",
+  "MB-196",
+  "MB-197",
+  "MB-198",
+  "MB-199",
+  "MB-207",
+  "MB-212",
+  "MB-217",
+  "MB-221",
+  "MB-225",
+  "MB-232",
+  "MB-238",
+  "MB-259",
+  "MB-272",
+  "MB-273",
+  "MB-303",
+  "MB-317",
+  "MB-320",
+  "MB-337",
+  "MB-366",
+  "MB-369",
+  "MB-391",
+  "MB-447",
+  "MB-458",
+  "MB-498",
+  "MB-514",
+  "MB-515"
+ ],
+ "source_flawed_approved": [
+  "MB-043",
+  "MB-044",
+  "MB-062",
+  "MB-079",
+  "MB-101",
+  "MB-125",
+  "MB-128",
+  "MB-154",
+  "MB-185",
+  "MB-191",
+  "MB-192",
+  "MB-198",
+  "MB-199",
+  "MB-207",
+  "MB-212",
+  "MB-217",
+  "MB-221",
+  "MB-225",
+  "MB-232",
+  "MB-259",
+  "MB-303",
+  "MB-317",
+  "MB-320",
+  "MB-366",
+  "MB-369",
+  "MB-391",
+  "MB-447",
+  "MB-458",
+  "MB-514"
+ ],
+ "rows": [
+  {
+   "board": "MB-012",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "2c3f86c75368",
+   "reasons": [
+    "known rejected: Goan ground-floor house dining: palms and courtyard"
+   ]
+  },
+  {
+   "board": "MB-068",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "0693a535d026",
+   "reasons": [
+    "known rejected: low floor: trees at eye level"
+   ]
+  },
+  {
+   "board": "MB-068",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "4d6c1300e13a",
+   "reasons": [
+    "known rejected: low floor: neighbouring building and trees at eye level"
+   ]
+  },
+  {
+   "board": "MB-119",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "682cee995b35",
+   "reasons": [
+    "known rejected: low floor: neighbouring building at eye level"
+   ]
+  },
+  {
+   "board": "MB-125",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "682cee995b35",
+   "reasons": [
+    "known rejected: low floor: neighbouring building at eye level"
+   ]
+  },
+  {
+   "board": "MB-126",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "82d3ee98fbe3",
+   "reasons": [
+    "known rejected: low floor: neighbour terrace at eye level"
+   ]
+  },
+  {
+   "board": "MB-128",
+   "room": "Study",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "1e8ed17800e4",
+   "reasons": [
+    "known rejected: shelves of titled books"
+   ]
+  },
+  {
+   "board": "MB-128",
+   "room": "Study",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "158c274a0878",
+   "reasons": [
+    "known rejected: low floor villa study: trees and house at eye level"
+   ]
+  },
+  {
+   "board": "MB-137",
+   "room": "Study",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "853132ef24cd",
+   "reasons": [
+    "known rejected: shelves of titled books; low floor"
+   ]
+  },
+  {
+   "board": "MB-203",
+   "room": "Study",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "1e8ed17800e4",
+   "reasons": [
+    "known rejected: shelves of titled books"
+   ]
+  },
+  {
+   "board": "MB-203",
+   "room": "Study",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "853132ef24cd",
+   "reasons": [
+    "known rejected: shelves of titled books; low floor"
+   ]
+  },
+  {
+   "board": "MB-212",
+   "room": "Study",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "158c274a0878",
+   "reasons": [
+    "known rejected: low floor villa study: trees and house at eye level"
+   ]
+  },
+  {
+   "board": "MB-219",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "1cff9dcdc1a2",
+   "reasons": [
+    "known rejected: palms at eye level (ground-floor house)"
+   ]
+  },
+  {
+   "board": "MB-221",
+   "room": "Study",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "853132ef24cd",
+   "reasons": [
+    "known rejected: shelves of titled books; low floor"
+   ]
+  },
+  {
+   "board": "MB-229",
+   "room": "Study",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "158c274a0878",
+   "reasons": [
+    "known rejected: low floor villa study: trees and house at eye level"
+   ]
+  },
+  {
+   "board": "MB-234",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "682cee995b35",
+   "reasons": [
+    "known rejected: low floor: neighbouring building at eye level"
+   ]
+  },
+  {
+   "board": "MB-259",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "82d3ee98fbe3",
+   "reasons": [
+    "known rejected: low floor: neighbour terrace at eye level"
+   ]
+  },
+  {
+   "board": "MB-296",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "ec0e05b27638",
+   "reasons": [
+    "known rejected: low floor: trees and a house at eye level"
+   ]
+  },
+  {
+   "board": "MB-303",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "0693a535d026",
+   "reasons": [
+    "known rejected: low floor: trees at eye level"
+   ]
+  },
+  {
+   "board": "MB-303",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "4d6c1300e13a",
+   "reasons": [
+    "known rejected: low floor: neighbouring building and trees at eye level"
+   ]
+  },
+  {
+   "board": "MB-328",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "82d3ee98fbe3",
+   "reasons": [
+    "known rejected: low floor: neighbour terrace at eye level"
+   ]
+  },
+  {
+   "board": "MB-340",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "2c3f86c75368",
+   "reasons": [
+    "known rejected: Goan ground-floor house dining: palms and courtyard"
+   ]
+  },
+  {
+   "board": "MB-364",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "4d6c1300e13a",
+   "reasons": [
+    "known rejected: low floor: neighbouring building and trees at eye level"
+   ]
+  },
+  {
+   "board": "MB-369",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "0693a535d026",
+   "reasons": [
+    "known rejected: low floor: trees at eye level"
+   ]
+  },
+  {
+   "board": "MB-384",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "2c3f86c75368",
+   "reasons": [
+    "known rejected: Goan ground-floor house dining: palms and courtyard"
+   ]
+  },
+  {
+   "board": "MB-391",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "ecb34aaf961e",
+   "reasons": [
+    "known rejected: towel radiators + bathtub, European bath"
+   ]
+  },
+  {
+   "board": "MB-450",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "1cff9dcdc1a2",
+   "reasons": [
+    "known rejected: palms at eye level (ground-floor house)"
+   ]
+  },
+  {
+   "board": "MB-460",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "1cff9dcdc1a2",
+   "reasons": [
+    "known rejected: palms at eye level (ground-floor house)"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T10:49:30.180360+00:00",
- "boards": 48,
+ "at": "2026-12-18T11:14:09.345900+00:00",
+ "boards": 23,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -28,38 +28,6 @@
    "flaw": "black ladder towel heater reflected in mirror"
   },
   {
-   "board": "VB-MB-043",
-   "source_code": "MB-043",
-   "room": "Kitchen",
-   "picture_id": "ca816e42b47a",
-   "reason": "source picture flawed",
-   "flaw": "single-house villa kitchen with stone wall; window view of oak trees / garden landscape"
-  },
-  {
-   "board": "VB-MB-043",
-   "source_code": "MB-043",
-   "room": "Kitchen",
-   "picture_id": "31ec2b3c5572",
-   "reason": "source picture flawed",
-   "flaw": "brand logo text on chimney hood and microwave"
-  },
-  {
-   "board": "VB-MB-044",
-   "source_code": "MB-044",
-   "room": "Kids room",
-   "picture_id": "56cdc0e321be",
-   "reason": "source picture flawed",
-   "flaw": "rag doll (human figure toy) on shelf"
-  },
-  {
-   "board": "VB-MB-062",
-   "source_code": "MB-062",
-   "room": "Kids room",
-   "picture_id": "90d9879caac6",
-   "reason": "source picture flawed",
-   "flaw": "palms in view at tree level (low floor)"
-  },
-  {
    "board": "VB-MB-065",
    "source_code": "MB-065",
    "room": "Bath",
@@ -76,22 +44,6 @@
    "flaw": "view dominated by open green lawn/field below skyline"
   },
   {
-   "board": "VB-MB-079",
-   "source_code": "MB-079",
-   "room": "Kitchen",
-   "picture_id": "93d474d1e8c2",
-   "reason": "source picture flawed",
-   "flaw": "Nordic/European flat kitchen (Schuko wall socket, Scandinavian fittings); non-Indian look"
-  },
-  {
-   "board": "VB-MB-101",
-   "source_code": "MB-101",
-   "room": "Kitchen",
-   "picture_id": "94105ca2c8cc",
-   "reason": "source picture flawed",
-   "flaw": "open printed cookbook/brochure on counter"
-  },
-  {
    "board": "VB-MB-121",
    "source_code": "MB-121",
    "room": "Study",
@@ -103,25 +55,9 @@
    "board": "VB-MB-125",
    "source_code": "MB-125",
    "room": "Dining",
-   "picture_id": "5f684a9fc3ac",
+   "picture_id": "682cee995b35",
    "reason": "source picture flawed",
-   "flaw": "cluttered snapshot: cables, clothes, barn timber wall"
-  },
-  {
-   "board": "VB-MB-128",
-   "source_code": "MB-128",
-   "room": "Study",
-   "picture_id": "bf8c47e327ec",
-   "reason": "source picture flawed",
-   "flaw": "palms below + neighbouring building at eye level (low floor)"
-  },
-  {
-   "board": "VB-MB-154",
-   "source_code": "MB-154",
-   "room": "Bath",
-   "picture_id": "576ac35b32c3",
-   "reason": "source picture flawed",
-   "flaw": "photographer figure reflected in shower glass"
+   "flaw": "low floor: neighbouring building at eye level"
   },
   {
    "board": "VB-MB-165",
@@ -164,30 +100,6 @@
    "flaw": "ground-floor garden lawn, stone wall, books"
   },
   {
-   "board": "VB-MB-185",
-   "source_code": "MB-185",
-   "room": "Study",
-   "picture_id": "d2c4d22e176a",
-   "reason": "source picture flawed",
-   "flaw": "low floor: trees at eye level; shelves of titled books"
-  },
-  {
-   "board": "VB-MB-191",
-   "source_code": "MB-191",
-   "room": "Dining",
-   "picture_id": "b0811af58f6e",
-   "reason": "source picture flawed",
-   "flaw": "white column radiator behind dining chairs"
-  },
-  {
-   "board": "VB-MB-192",
-   "source_code": "MB-192",
-   "room": "Kitchen",
-   "picture_id": "cfa2136e7a84",
-   "reason": "source picture flawed",
-   "flaw": "wood-burning stove with black chimney flue; rural European view"
-  },
-  {
    "board": "VB-MB-196",
    "source_code": "MB-196",
    "room": "Bath",
@@ -204,68 +116,20 @@
    "flaw": "view dominated by open green lawn/field below skyline"
   },
   {
-   "board": "VB-MB-198",
-   "source_code": "MB-198",
-   "room": "Living",
-   "picture_id": "bd2604cc1b99",
-   "reason": "source picture flawed",
-   "flaw": "Western cottage living, pet cat, shelves of titled books"
-  },
-  {
-   "board": "VB-MB-199",
-   "source_code": "MB-199",
-   "room": "Master bedroom",
-   "picture_id": "5c6a90ceaf5a",
-   "reason": "source picture flawed",
-   "flaw": "ground-floor garden with oak tree, stone house wall"
-  },
-  {
-   "board": "VB-MB-207",
-   "source_code": "MB-207",
-   "room": "Living",
-   "picture_id": "adbf6bbbd7f0",
-   "reason": "source picture flawed",
-   "flaw": "Western living, figurative face painting, books"
-  },
-  {
    "board": "VB-MB-212",
    "source_code": "MB-212",
    "room": "Study",
-   "picture_id": "204d307dfb17",
+   "picture_id": "158c274a0878",
    "reason": "source picture flawed",
-   "flaw": "low floor: street wires and low-rise at eye level; shelves of books"
-  },
-  {
-   "board": "VB-MB-217",
-   "source_code": "MB-217",
-   "room": "Master bedroom",
-   "picture_id": "b055a5632409",
-   "reason": "source picture flawed",
-   "flaw": "readable book title on side table, CGI bedroom with no window truth"
+   "flaw": "low floor villa study: trees and house at eye level"
   },
   {
    "board": "VB-MB-221",
    "source_code": "MB-221",
    "room": "Study",
-   "picture_id": "326e5feae3cd",
+   "picture_id": "853132ef24cd",
    "reason": "source picture flawed",
-   "flaw": "palm trees outside study window"
-  },
-  {
-   "board": "VB-MB-225",
-   "source_code": "MB-225",
-   "room": "Living",
-   "picture_id": "812cc6f85d78",
-   "reason": "source picture flawed",
-   "flaw": "exposed-brick loft + cushion with dog and titled books"
-  },
-  {
-   "board": "VB-MB-232",
-   "source_code": "MB-232",
-   "room": "Living",
-   "picture_id": "16a50d027ef6",
-   "reason": "source picture flawed",
-   "flaw": "hotel suite (desk phone, minibar)"
+   "flaw": "shelves of titled books; low floor"
   },
   {
    "board": "VB-MB-238",
@@ -279,9 +143,9 @@
    "board": "VB-MB-259",
    "source_code": "MB-259",
    "room": "Kitchen",
-   "picture_id": "e857df6543b6",
+   "picture_id": "82d3ee98fbe3",
    "reason": "source picture flawed",
-   "flaw": "portrait photo of a man on shelf + wine labels + rural field view"
+   "flaw": "low floor: neighbour terrace at eye level"
   },
   {
    "board": "VB-MB-272",
@@ -300,30 +164,6 @@
    "flaw": "HOME text doormat, boho house foyer"
   },
   {
-   "board": "VB-MB-303",
-   "source_code": "MB-303",
-   "room": "Master bedroom",
-   "picture_id": "74a00e853779",
-   "reason": "source picture flawed",
-   "flaw": "open magazine/brochure with printed pages lying on bed"
-  },
-  {
-   "board": "VB-MB-317",
-   "source_code": "MB-317",
-   "room": "Living",
-   "picture_id": "720e17c971f1",
-   "reason": "source picture flawed",
-   "flaw": "sea/fjord + hills view, flagpole, low-rise house"
-  },
-  {
-   "board": "VB-MB-320",
-   "source_code": "MB-320",
-   "room": "Kitchen",
-   "picture_id": "730f7375f003",
-   "reason": "source picture flawed",
-   "flaw": "Nordic kitchen, Electrolux label"
-  },
-  {
    "board": "VB-MB-337",
    "source_code": "MB-337",
    "room": "Bath",
@@ -332,60 +172,12 @@
    "flaw": "readable brand text (Aesop bottle labels) on vanity; Nordic bathroom"
   },
   {
-   "board": "VB-MB-366",
-   "source_code": "MB-366",
-   "room": "Kitchen",
-   "picture_id": "94105ca2c8cc",
-   "reason": "source picture flawed",
-   "flaw": "open printed cookbook/brochure on counter"
-  },
-  {
-   "board": "VB-MB-369",
-   "source_code": "MB-369",
-   "room": "Master bedroom",
-   "picture_id": "a345ea1f120b",
-   "reason": "source picture flawed",
-   "flaw": "window view of red-brick European terrace buildings; European bedroom"
-  },
-  {
-   "board": "VB-MB-391",
-   "source_code": "MB-391",
-   "room": "Bath",
-   "picture_id": "5a8eb9fc315b",
-   "reason": "source picture flawed",
-   "flaw": "black wall-mounted heated towel radiator; Nordic bathroom"
-  },
-  {
-   "board": "VB-MB-447",
-   "source_code": "MB-447",
-   "room": "Living",
-   "picture_id": "77fdfe6f9c51",
-   "reason": "source picture flawed",
-   "flaw": "ground-floor street view; record sleeves"
-  },
-  {
-   "board": "VB-MB-458",
-   "source_code": "MB-458",
-   "room": "Master bedroom",
-   "picture_id": "952378ed3659",
-   "reason": "source picture flawed",
-   "flaw": "ground-floor garden view"
-  },
-  {
    "board": "VB-MB-498",
    "source_code": "MB-498",
    "room": "Master bedroom",
    "picture_id": "0e07b2c71afc",
    "reason": "source picture flawed",
    "flaw": "attic with skylights + radiator"
-  },
-  {
-   "board": "VB-MB-514",
-   "source_code": "MB-514",
-   "room": "Kitchen",
-   "picture_id": "d0229253e112",
-   "reason": "source picture flawed",
-   "flaw": "European flat kitchen with ornate cornice, parquet, freestanding fridge; non-Indian apartment"
   },
   {
    "board": "VB-MB-515",

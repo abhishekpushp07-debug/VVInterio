@@ -1,0 +1,5208 @@
+{
+ "at": "2026-12-18T11:13:45.255752+00:00",
+ "rows": [
+  {
+   "board": "MB-003",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "740510bdc57f",
+   "reason": "known rejected: background window shows a sloped grey roof of a low-rise house (Nordic house view)",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-008",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "4d1a72c08d74",
+   "reason": "known rejected: Nordic house bathroom: sloped/angled ceiling, small frosted ground-level window, Scandinavian villa tiling - not an Indian apartment bath",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-008",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "561ecc8b2c1b",
+   "reason": "known rejected: tester iteration_79: Nordic bathroom with readable Aesop bottle labels",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-008",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "b67b4306133b",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-008",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "866c48a9105a",
+   "reason": "known rejected: dated: old patterned tiles, awkward stair view",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-009",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "d969bc3f4696",
+   "reason": "known rejected: V2.7 apartment truth: walled garden patio",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-019",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "9583c0e536b5",
+   "reason": "known rejected: tester iteration_79: foreign high-rise balcony with BBQ grill over a sea/lake view",
+   "palette": [
+    "#F1EBDF",
+    "#9AA58E",
+    "#4E5B4A",
+    "#C08A64",
+    "#B89068",
+    "#2D2B28"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-040",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "861c2ac2561e",
+   "reason": "commercial/people/text words: 'salon'",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-045",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "8e2a81e8cea8",
+   "reason": "known rejected: readable text (MORIAN), face photo",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-047",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "a9f739d4706e",
+   "reason": "known rejected: dated faux-plaster bath",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-047",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "5f0d599028c5",
+   "reason": "known rejected: awkward top-down crop; readable towel text",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-047",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "b85cb71a71af",
+   "reason": "known rejected: dated bath: lizard mosaic, border tiles",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-047",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "b064015f5d17",
+   "reason": "known rejected: dated floral tiles",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-047",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "62331ceb2f15",
+   "reason": "known rejected: readable SAMSUNG logo on the washing machine",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-047",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "276d1ed6ce08",
+   "reason": "known rejected: toilet-forward wide angle; labels",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-065",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "72ea472487a1",
+   "reason": "known rejected: awkward close-up: basin and shower",
+   "palette": [
+    "#F4EFE6",
+    "#D9C6AA",
+    "#A99A86",
+    "#7C6A5A",
+    "#1F3B33"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-066",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "d7d96823d40f",
+   "reason": "known rejected: sea view + lawn, ground-floor terrace",
+   "palette": [
+    "#F4EFE6",
+    "#D9C6AA",
+    "#A99A86",
+    "#7C6A5A",
+    "#1F3B33"
+   ],
+   "need": "500\u00d7400 px"
+  },
+  {
+   "board": "MB-066",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "63df3b6c99af",
+   "reason": "known rejected: view dominated by open green lawn/field below skyline",
+   "palette": [
+    "#F4EFE6",
+    "#D9C6AA",
+    "#A99A86",
+    "#7C6A5A",
+    "#1F3B33"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-085",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "fd708420ce63",
+   "reason": "known rejected: Balcony rule: house lawn patio with garden, not an apartment balcony or terrace",
+   "palette": [
+    "#F4F4F2",
+    "#C7C7C4",
+    "#4A4B4D",
+    "#1E1E1F",
+    "#B39561"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-085",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "56c37f8ca39b",
+   "reason": "not-an-apartment words: 'mansion'",
+   "palette": [
+    "#F4F4F2",
+    "#C7C7C4",
+    "#4A4B4D",
+    "#1E1E1F",
+    "#B39561"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-085",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "8478b9b1fc90",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F4F4F2",
+    "#C7C7C4",
+    "#4A4B4D",
+    "#1E1E1F",
+    "#B39561"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-086",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "1c066228afeb",
+   "reason": "known rejected: V2.7 apartment truth: window onto forest hill",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-086",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "1b5e4527b592",
+   "reason": "known rejected: ordinary realtor living: TV, remotes, papers on the table",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-086",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "37d5fe618837",
+   "reason": "known rejected: CGI white void",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-088",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "9d394a7e53f5",
+   "reason": "known rejected: ordinary rental with wall AC unit",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-089",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "93d474d1e8c2",
+   "reason": "known rejected: Nordic/European flat kitchen (Schuko wall socket, Scandinavian fittings); non-Indian look",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-105",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "47345fc44719",
+   "reason": "known rejected: basin close-up, ordinary",
+   "palette": [
+    "#F5F0E6",
+    "#E8E1D4",
+    "#C4A46B",
+    "#9E9A94",
+    "#25304A"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-105",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "592c2c464a96",
+   "reason": "known rejected: dated bath",
+   "palette": [
+    "#F5F0E6",
+    "#E8E1D4",
+    "#C4A46B",
+    "#9E9A94",
+    "#25304A"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-105",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "6c17a4a2f486",
+   "reason": "known rejected: ordinary bath, clutter",
+   "palette": [
+    "#F5F0E6",
+    "#E8E1D4",
+    "#C4A46B",
+    "#9E9A94",
+    "#25304A"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-106",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "7df84469508d",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#F5F0E6",
+    "#E8E1D4",
+    "#C4A46B",
+    "#9E9A94",
+    "#25304A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-120",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "e857df6543b6",
+   "reason": "known rejected: portrait photo of a man on shelf + wine labels + rural field view",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-121",
+   "room": "Study",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "f2c7a9a52bb4",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-130",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "b0e92b70c55f",
+   "reason": "known rejected: black ladder towel heater reflected in mirror",
+   "palette": [
+    "#EFE6D6",
+    "#5A2E4A",
+    "#3A1F33",
+    "#5E3F2C",
+    "#B8955A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-130",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "12a5e304d567",
+   "reason": "CGI/render words: '3d'",
+   "palette": [
+    "#EFE6D6",
+    "#5A2E4A",
+    "#3A1F33",
+    "#5E3F2C",
+    "#B8955A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-131",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "3a315370235e",
+   "reason": "not-an-apartment words: 'lake'",
+   "palette": [
+    "#EFE6D6",
+    "#5A2E4A",
+    "#3A1F33",
+    "#5E3F2C",
+    "#B8955A"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-131",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "18a4c5b86935",
+   "reason": "known rejected: Balcony rule: villa infinity-pool deck, not an apartment balcony or terrace; not-an-apartment words: 'villa'",
+   "palette": [
+    "#EFE6D6",
+    "#5A2E4A",
+    "#3A1F33",
+    "#5E3F2C",
+    "#B8955A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-141",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "518c3b475494",
+   "reason": "known rejected: tiled-roof low-rise houses and palms in the balcony view",
+   "palette": [
+    "#F2EEE7",
+    "#B3A595",
+    "#5C3F2C",
+    "#3B3B3B",
+    "#B39050"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-141",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "25f9858e2cad",
+   "reason": "known rejected: low floor over a ground-level lawn with palms",
+   "palette": [
+    "#F2EEE7",
+    "#B3A595",
+    "#5C3F2C",
+    "#3B3B3B",
+    "#B39050"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-141",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "1708ebb41a0c",
+   "reason": "known rejected: deity idols on the wall shelf; ground-level lawn in the view",
+   "palette": [
+    "#F2EEE7",
+    "#B3A595",
+    "#5C3F2C",
+    "#3B3B3B",
+    "#B39050"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-142",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "489e2ca16a1d",
+   "reason": "known rejected: readable text: cushion, calendar, letter blocks",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-142",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "1b5e4527b592",
+   "reason": "known rejected: ordinary realtor living: TV, remotes, papers on the table",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-143",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "667725412256",
+   "reason": "known rejected: CGI white-void render",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-143",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "b848f53ec119",
+   "reason": "known rejected: Nordic studio flat, figurative crucifix-style art",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-143",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "e206359437ae",
+   "reason": "not-an-apartment words: 'cabin'",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-143",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "ccdccd2a0dba",
+   "reason": "commercial/people/text words: 'store'",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-145",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "db14c73400a7",
+   "reason": "commercial/people/text words: 'sign'",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-145",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "57e08a8c91be",
+   "reason": "commercial/people/text words: 'sign'",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-152",
+   "room": "Study",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "f1f9cf768878",
+   "reason": "known rejected: study window: low floor beside tiled-roof houses",
+   "palette": [
+    "#F1E8DA",
+    "#D9BE97",
+    "#B8633F",
+    "#C48B3A",
+    "#7A4A33"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-152",
+   "room": "Study",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "f2c7a9a52bb4",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#F1E8DA",
+    "#D9BE97",
+    "#B8633F",
+    "#C48B3A",
+    "#7A4A33"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-161",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "dc444b8cff86",
+   "reason": "known rejected: V2.7 apartment truth: house staircase foyer",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-162",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "6a42d3aa74bf",
+   "reason": "known rejected: ordinary rental bath",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-162",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "b67b4306133b",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-162",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "cae3980cc48e",
+   "reason": "known rejected: attic bathroom under a sloped roof with a skylight",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-164",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "fe1f8884d359",
+   "reason": "known rejected: V2.7 apartment truth: house with hillside view",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "1128\u00d7600 px"
+  },
+  {
+   "board": "MB-164",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "8fe7e56146af",
+   "reason": "known rejected: ordinary, dated",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-165",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "0bffd97c4bf1",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-165",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "d7bad79ae497",
+   "reason": "known rejected: figure line-art print (nude)",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-165",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "21fa6496f65f",
+   "reason": "known rejected: mountain/forest view, Nordic house, photo of a person reading a newspaper",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-165",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "33ce450635b2",
+   "reason": "known rejected: face line-art print",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-165",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "12fef61c3ccb",
+   "reason": "known rejected: ordinary, cluttered",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-167",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "93d474d1e8c2",
+   "reason": "known rejected: Nordic/European flat kitchen (Schuko wall socket, Scandinavian fittings); non-Indian look",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-167",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "77958e541cb1",
+   "reason": "known rejected: awkward crop, stair rail in the foreground",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-169",
+   "room": "Study",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "0876fe274621",
+   "reason": "known rejected: cluttered, ordinary",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-169",
+   "room": "Study",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "1817c9804a4e",
+   "reason": "known rejected: bare, ordinary",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-169",
+   "room": "Study",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "7d208868a88d",
+   "reason": "not-an-apartment words: 'mountains'",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-171",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "b48d6376106f",
+   "reason": "known rejected: European bath (Euro door handle, blinds), no Indian truth",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-171",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "624a4a18ef1b",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-171",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "dca3f5dbce91",
+   "reason": "known rejected: ordinary bath, radiator crop",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-171",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "56130fa4e75b",
+   "reason": "known rejected: ordinary rental bath",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-176",
+   "room": "Study",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "31699b6b48f0",
+   "reason": "known rejected: window view onto a close low-rise building at low floor",
+   "palette": [
+    "#EFE5D3",
+    "#C9A06B",
+    "#6E7046",
+    "#A65A35",
+    "#7A4F35"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-179",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "3a315370235e",
+   "reason": "not-an-apartment words: 'lake'",
+   "palette": [
+    "#EFE5D3",
+    "#C9A06B",
+    "#6E7046",
+    "#A65A35",
+    "#7A4F35"
+   ],
+   "need": "840\u00d71120 px"
+  },
+  {
+   "board": "MB-179",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "f04d07b75788",
+   "reason": "known rejected: ground-floor garden lawn, stone wall, books",
+   "palette": [
+    "#EFE5D3",
+    "#C9A06B",
+    "#6E7046",
+    "#A65A35",
+    "#7A4F35"
+   ],
+   "need": "712\u00d7580 px"
+  },
+  {
+   "board": "MB-179",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "f86db783a2d8",
+   "reason": "known rejected: apartment truth: backyard patio pergola with a fence",
+   "palette": [
+    "#EFE5D3",
+    "#C9A06B",
+    "#6E7046",
+    "#A65A35",
+    "#7A4F35"
+   ],
+   "need": "500\u00d7400 px"
+  },
+  {
+   "board": "MB-179",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "f3fde5606278",
+   "reason": "known rejected: rooftop terrace garden (hedges, olive tree), not an apartment balcony",
+   "palette": [
+    "#EFE5D3",
+    "#C9A06B",
+    "#6E7046",
+    "#A65A35",
+    "#7A4F35"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-179",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "d969bc3f4696",
+   "reason": "known rejected: V2.7 apartment truth: walled garden patio",
+   "palette": [
+    "#EFE5D3",
+    "#C9A06B",
+    "#6E7046",
+    "#A65A35",
+    "#7A4F35"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-186",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "3ce172224516",
+   "reason": "known rejected: tester iteration_79: Scandinavian timber single-house interior (panelled wood walls, cat-flap door)",
+   "palette": [
+    "#F1F0EC",
+    "#BDBAB4",
+    "#D2BB99",
+    "#86837E",
+    "#3C3D3F"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-186",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "462435ef3655",
+   "reason": "known rejected: V2.7 apartment truth (borderline = reject): tropical house foyer onto a garden terrace",
+   "palette": [
+    "#F1F0EC",
+    "#BDBAB4",
+    "#D2BB99",
+    "#86837E",
+    "#3C3D3F"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-188",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "77552e9f19c4",
+   "reason": "known rejected: readable building signage",
+   "palette": [
+    "#F1F0EC",
+    "#BDBAB4",
+    "#D2BB99",
+    "#86837E",
+    "#3C3D3F"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-188",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "0e069e1adf0e",
+   "reason": "CGI/render words: '3d'",
+   "palette": [
+    "#F1F0EC",
+    "#BDBAB4",
+    "#D2BB99",
+    "#86837E",
+    "#3C3D3F"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-188",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "56c37f8ca39b",
+   "reason": "not-an-apartment words: 'mansion'",
+   "palette": [
+    "#F1F0EC",
+    "#BDBAB4",
+    "#D2BB99",
+    "#86837E",
+    "#3C3D3F"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-188",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "0f342798b8b5",
+   "reason": "known rejected: low-floor balcony over a car park; readable book title on the table",
+   "palette": [
+    "#F1F0EC",
+    "#BDBAB4",
+    "#D2BB99",
+    "#86837E",
+    "#3C3D3F"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-194",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "5099ceddf84e",
+   "reason": "known rejected: tester iteration_79: Nordic flat with a panel heater, European doors, gilt mirror, many book spines",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-194",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "1817c9804a4e",
+   "reason": "known rejected: bare, ordinary",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-195",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "3ce172224516",
+   "reason": "known rejected: tester iteration_79: Scandinavian timber single-house interior (panelled wood walls, cat-flap door)",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-196",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "90e5e64a430c",
+   "reason": "known rejected: readable brand text (Aesop bottle labels) on vanity; Nordic bathroom",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-196",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "639ebb08d684",
+   "reason": "known rejected: Nordic bath: panelled ceiling, tilt window",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-197",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "33c9d4275d7c",
+   "reason": "commercial/people/text words: 'portrait'",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-197",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "63df3b6c99af",
+   "reason": "known rejected: view dominated by open green lawn/field below skyline",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-197",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "f86db783a2d8",
+   "reason": "known rejected: apartment truth: backyard patio pergola with a fence",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-197",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "9583c0e536b5",
+   "reason": "known rejected: tester iteration_79: foreign high-rise balcony with BBQ grill over a sea/lake view",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-205",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "7ecd253f544a",
+   "reason": "known rejected: mirror reflects a commercial office corridor (frosted-glass partition, office downlights) with a dark round shape at bottom-left (possible photographer); showroom washroom, not a home",
+   "palette": [
+    "#F3EADB",
+    "#A5643A",
+    "#9C4A2E",
+    "#C49A6C",
+    "#4E3529"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-205",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "12a5e304d567",
+   "reason": "CGI/render words: '3d'",
+   "palette": [
+    "#F3EADB",
+    "#A5643A",
+    "#9C4A2E",
+    "#C49A6C",
+    "#4E3529"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-206",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "18a4c5b86935",
+   "reason": "known rejected: Balcony rule: villa infinity-pool deck, not an apartment balcony or terrace; not-an-apartment words: 'villa'",
+   "palette": [
+    "#F3EADB",
+    "#A5643A",
+    "#9C4A2E",
+    "#C49A6C",
+    "#4E3529"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-206",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "d969bc3f4696",
+   "reason": "known rejected: V2.7 apartment truth: walled garden patio",
+   "palette": [
+    "#F3EADB",
+    "#A5643A",
+    "#9C4A2E",
+    "#C49A6C",
+    "#4E3529"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-215",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "f86db783a2d8",
+   "reason": "known rejected: apartment truth: backyard patio pergola with a fence",
+   "palette": [
+    "#E8C9B8",
+    "#F4ECDF",
+    "#C9776A",
+    "#A8844C",
+    "#5A3426"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-215",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "0f342798b8b5",
+   "reason": "known rejected: low-floor balcony over a car park; readable book title on the table",
+   "palette": [
+    "#E8C9B8",
+    "#F4ECDF",
+    "#C9776A",
+    "#A8844C",
+    "#5A3426"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-223",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "3f81668dea80",
+   "reason": "commercial/people/text words: 'buddha'",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-223",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "3d4dee1ea120",
+   "reason": "known rejected: Nordic bath at ground level (car outside window)",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-223",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "01cbe6ac3a8e",
+   "reason": "known rejected: hotel bathroom, no apartment truth",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-224",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "82cdc69b6d42",
+   "reason": "known rejected: low-rise houses, palms and tiled roof in view",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "1128\u00d7600 px"
+  },
+  {
+   "board": "MB-224",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "c62289ede198",
+   "reason": "known rejected: palm trees in the balcony view",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-224",
+   "room": "Balcony",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "e5ce3ccfe8b6",
+   "reason": "known rejected: European tilt-turn window, ground-floor terrace",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-228",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "31ec2b3c5572",
+   "reason": "known rejected: brand logo text on chimney hood and microwave",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-230",
+   "room": "Foyer",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "36415140faef",
+   "reason": "known rejected: V2.5 spot check: readable book titles (KINFOLK, HOMEBODY)",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-238",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "cccb43e350ef",
+   "reason": "known rejected: portrait photo in frame + labelled bottles",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "1128\u00d7600 px"
+  },
+  {
+   "board": "MB-238",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "66b40a8564aa",
+   "reason": "known rejected: close-up, not a room view",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-238",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "01cbe6ac3a8e",
+   "reason": "known rejected: hotel bathroom, no apartment truth",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-238",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "8d9eb02e1594",
+   "reason": "known rejected: American single-family-house master bath (double panel doors, side windows with trees/garden)",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-239",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "7df84469508d",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-239",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "f04d07b75788",
+   "reason": "known rejected: ground-floor garden lawn, stone wall, books",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-241",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "b055a5632409",
+   "reason": "known rejected: readable book title on side table, CGI bedroom with no window truth",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-241",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "3c586a006452",
+   "reason": "known rejected: game-like CGI, shoes on the floor",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-245",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "db7547e9f46b",
+   "reason": "commercial/people/text words: 'shop'",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-245",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "80aad96c58c5",
+   "reason": "CGI/render words: 'rendering'",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-245",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "d1691fbdfc64",
+   "reason": "loft/brick/heater/European words: 'loft'",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-247",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "f3fde5606278",
+   "reason": "known rejected: rooftop terrace garden (hedges, olive tree), not an apartment balcony",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-247",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "e0a1d3436232",
+   "reason": "known rejected: awkward tilted crop, plastic chairs, ordinary",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-247",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "e5ce3ccfe8b6",
+   "reason": "known rejected: European tilt-turn window, ground-floor terrace",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-253",
+   "room": "Study",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "24e0d5c94606",
+   "reason": "known rejected: desk close-up, not a room view",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-253",
+   "room": "Study",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "2edb7abbc591",
+   "reason": "known rejected: dated floral wallpaper and sewing clutter",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-255",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "576ac35b32c3",
+   "reason": "known rejected: photographer figure reflected in shower glass",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-255",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "5635fb087064",
+   "reason": "known rejected: dated travertine bath",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-255",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "01cbe6ac3a8e",
+   "reason": "known rejected: hotel bathroom, no apartment truth",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-260",
+   "room": "Study",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "f2c7a9a52bb4",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#F2EDE4",
+    "#7A2438",
+    "#C6A055",
+    "#B08F4F",
+    "#2F2420"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-260",
+   "room": "Study",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "bf8c47e327ec",
+   "reason": "known rejected: palms below + neighbouring building at eye level (low floor)",
+   "palette": [
+    "#F2EDE4",
+    "#7A2438",
+    "#C6A055",
+    "#B08F4F",
+    "#2F2420"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-269",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "7d208868a88d",
+   "reason": "not-an-apartment words: 'mountains'",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-270",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "095b2144843b",
+   "reason": "known rejected: bare/ordinary foyer",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-272",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "4bbfe29cc771",
+   "reason": "known rejected: CGI render with a cat",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-272",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "e0a1d3436232",
+   "reason": "known rejected: awkward tilted crop, plastic chairs, ordinary",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-272",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "f04d07b75788",
+   "reason": "known rejected: ground-floor garden lawn, stone wall, books",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-272",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "9583c0e536b5",
+   "reason": "known rejected: tester iteration_79: foreign high-rise balcony with BBQ grill over a sea/lake view",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-273",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "861c2ac2561e",
+   "reason": "commercial/people/text words: 'salon'",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-273",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "19e331dbbecc",
+   "reason": "known rejected: no window/apartment truth, Western boho; small readable label",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-277",
+   "room": "Study",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "c21d4669b907",
+   "reason": "known rejected: low floor: neighbouring low-rise at eye level; shelves of books",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-277",
+   "room": "Study",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "204d307dfb17",
+   "reason": "known rejected: low floor: street wires and low-rise at eye level; shelves of books",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-279",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "d35ff2b485cc",
+   "reason": "not-an-apartment words: 'garden'",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-279",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "2b3d4f232542",
+   "reason": "known rejected: figurative line-art body print",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-280",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "3d12fc4b2165",
+   "reason": "known rejected: dark and cluttered, wall AC",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-293",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "d969bc3f4696",
+   "reason": "known rejected: V2.7 apartment truth: walled garden patio",
+   "palette": [
+    "#EFE4C4",
+    "#C25A7C",
+    "#4F7F94",
+    "#4A4A48",
+    "#C9B79D"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-293",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "e0a1d3436232",
+   "reason": "known rejected: awkward tilted crop, plastic chairs, ordinary",
+   "palette": [
+    "#EFE4C4",
+    "#C25A7C",
+    "#4F7F94",
+    "#4A4A48",
+    "#C9B79D"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-299",
+   "room": "Study",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "5b7172c35d3c",
+   "reason": "known rejected: low-floor tree view; record sleeves with printed labels",
+   "palette": [
+    "#E9D9BF",
+    "#9E2F3A",
+    "#C4A05A",
+    "#B89350",
+    "#4E2E22"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-299",
+   "room": "Study",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "296f84779f2c",
+   "reason": "known rejected: ground-floor garden view: lawn and palms",
+   "palette": [
+    "#E9D9BF",
+    "#9E2F3A",
+    "#C4A05A",
+    "#B89350",
+    "#4E2E22"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-301",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "953abea16c66",
+   "reason": "known rejected: Nordic bath: European panelled door and floor-heating thermostat",
+   "palette": [
+    "#E9D9BF",
+    "#9E2F3A",
+    "#C4A05A",
+    "#B89350",
+    "#4E2E22"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-301",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "276d1ed6ce08",
+   "reason": "known rejected: toilet-forward wide angle; labels",
+   "palette": [
+    "#E9D9BF",
+    "#9E2F3A",
+    "#C4A05A",
+    "#B89350",
+    "#4E2E22"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-316",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "b67b4306133b",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1ECE3",
+    "#33476F",
+    "#A43C33",
+    "#C8C8C6",
+    "#6F5238"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-316",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "47345fc44719",
+   "reason": "known rejected: basin close-up, ordinary",
+   "palette": [
+    "#F1ECE3",
+    "#33476F",
+    "#A43C33",
+    "#C8C8C6",
+    "#6F5238"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-316",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "2b3d4f232542",
+   "reason": "known rejected: figurative line-art body print",
+   "palette": [
+    "#F1ECE3",
+    "#33476F",
+    "#A43C33",
+    "#C8C8C6",
+    "#6F5238"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-322",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "5099ceddf84e",
+   "reason": "known rejected: tester iteration_79: Nordic flat with a panel heater, European doors, gilt mirror, many book spines",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-322",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "7d208868a88d",
+   "reason": "not-an-apartment words: 'mountains'",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-324",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "624a4a18ef1b",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-324",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "2f5c69d9fc91",
+   "reason": "known rejected: people photos, clutter",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-325",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "068e1a38600d",
+   "reason": "known rejected: view dominated by open green field below the skyline",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-329",
+   "room": "Study",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "5b7172c35d3c",
+   "reason": "known rejected: low-floor tree view; record sleeves with printed labels",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-337",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "7b4a8fb60ea1",
+   "reason": "known rejected: ordinary, washing machine",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "712\u00d7580 px"
+  },
+  {
+   "board": "MB-337",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "90e5e64a430c",
+   "reason": "known rejected: readable brand text (Aesop bottle labels) on vanity; Nordic bathroom",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "500\u00d7400 px"
+  },
+  {
+   "board": "MB-337",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "6a42d3aa74bf",
+   "reason": "known rejected: ordinary rental bath",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-337",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "866c48a9105a",
+   "reason": "known rejected: dated: old patterned tiles, awkward stair view",
+   "palette": [
+    "#F5F2EC",
+    "#D9C2A0",
+    "#E6DCCB",
+    "#BEBAB3",
+    "#3E3F41"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-342",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "afc656f71ff3",
+   "reason": "known rejected: floor close-up of a dated bath with cracked tiles",
+   "palette": [
+    "#F1EBDF",
+    "#9AA58E",
+    "#4E5B4A",
+    "#C08A64",
+    "#B89068",
+    "#2D2B28"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-342",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "bcd1bb3d1afa",
+   "reason": "known rejected: tester iteration_79: warped CGI bathroom (odd dark glass slab, unreal lighting); CGI/render words: '3d'",
+   "palette": [
+    "#F1EBDF",
+    "#9AA58E",
+    "#4E5B4A",
+    "#C08A64",
+    "#B89068",
+    "#2D2B28"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-347",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "81e118937f27",
+   "reason": "known rejected: dated ordinary bath; door fills half the frame",
+   "palette": [
+    "#EDE6DA",
+    "#D8CAB5",
+    "#A8998A",
+    "#8A7E72",
+    "#6A5040"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-347",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "60b1d19096f9",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#EDE6DA",
+    "#D8CAB5",
+    "#A8998A",
+    "#8A7E72",
+    "#6A5040"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-347",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "d245942bce7f",
+   "reason": "known rejected: ordinary guest-house bath: GUEST BOX toiletries, shower curtain, toilet-forward",
+   "palette": [
+    "#EDE6DA",
+    "#D8CAB5",
+    "#A8998A",
+    "#8A7E72",
+    "#6A5040"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-352",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "b442d35c33dc",
+   "reason": "known rejected: ordinary toilet-forward bath; toilet roll, product bottles",
+   "palette": [
+    "#F2EFEA",
+    "#CFC6BA",
+    "#A39C93",
+    "#6B4E3A",
+    "#2F4B3F"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-353",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "e6036e2c579b",
+   "reason": "commercial/people/text words: 'restaurant'",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "712\u00d7580 px"
+  },
+  {
+   "board": "MB-353",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "b77dfea9b543",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "500\u00d7400 px"
+  },
+  {
+   "board": "MB-353",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "00adf4d8204b",
+   "reason": "known rejected: tester iteration_79: European period flat with a radiator and a brick street building outside",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-357",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "0c6d3a08a646",
+   "reason": "known rejected: ordinary toilet-forward bath; towel, open shelves",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-357",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "b85cb71a71af",
+   "reason": "known rejected: dated bath: lizard mosaic, border tiles",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-357",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "495a4103e661",
+   "reason": "known rejected: dated, dog-print cushions",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-357",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "2f5bcaa77264",
+   "reason": "known rejected: dated beige bath",
+   "palette": [
+    "#F3EBDD",
+    "#E0CDB0",
+    "#CBAE88",
+    "#A87C52",
+    "#B8913F"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-367",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "98343f36b1a8",
+   "reason": "known rejected: V2.8b view through window/door: window onto forest tree trunks",
+   "palette": [
+    "#F4EFE6",
+    "#D9C6AA",
+    "#A99A86",
+    "#7C6A5A",
+    "#1F3B33"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-372",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "efa5df89e3e1",
+   "reason": "known rejected: awkward angle, toilet at edge",
+   "palette": [
+    "#B6B3AE",
+    "#6E6C69",
+    "#38393B",
+    "#8C5530",
+    "#9A4A2C"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-372",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "bc9f30cc2733",
+   "reason": "known rejected: odd top-down angle; not-an-apartment words: 'garden'",
+   "palette": [
+    "#B6B3AE",
+    "#6E6C69",
+    "#38393B",
+    "#8C5530",
+    "#9A4A2C"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-377",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "a80aaab7fe32",
+   "reason": "known rejected: ordinary/clutter: toilet-forward, brushes",
+   "palette": [
+    "#F4F4F2",
+    "#C7C7C4",
+    "#4A4B4D",
+    "#1E1E1F",
+    "#B39561"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-377",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "5291fcb75fc3",
+   "reason": "known rejected: dated: laminate counter, shower curtain",
+   "palette": [
+    "#F4F4F2",
+    "#C7C7C4",
+    "#4A4B4D",
+    "#1E1E1F",
+    "#B39561"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-377",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "550f336bf9fd",
+   "reason": "CGI/render words: '3d'",
+   "palette": [
+    "#F4F4F2",
+    "#C7C7C4",
+    "#4A4B4D",
+    "#1E1E1F",
+    "#B39561"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-378",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "22849374ca90",
+   "reason": "known rejected: readable book titles (CHANEL, \u2026 DESIGN) on the coffee table",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "500\u00d7400 px"
+  },
+  {
+   "board": "MB-378",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "c4ee0ae13330",
+   "reason": "known rejected: white-void studio shot, not a living room",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-378",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "41c6d19e12f2",
+   "reason": "known rejected: CGI white-void render",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-379",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "e7460b5ca6bf",
+   "reason": "known rejected: vignette only (mirror + shelf), not a master bedroom",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-379",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "fa83e7e5e34c",
+   "reason": "not-an-apartment words: 'mountain'",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-380",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "514fe960ac6f",
+   "reason": "known rejected: styled vignette, not a room view",
+   "palette": [
+    "#F3EEE3",
+    "#9B6A42",
+    "#2F4A78",
+    "#D99A2B",
+    "#B9603E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-396",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "b53d31340613",
+   "reason": "known rejected: odd layout, reflection, dated",
+   "palette": [
+    "#F4EEE4",
+    "#D8C3A0",
+    "#B98A6E",
+    "#7D7A78",
+    "#5A4638"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-396",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "495a4103e661",
+   "reason": "known rejected: dated, dog-print cushions",
+   "palette": [
+    "#F4EEE4",
+    "#D8C3A0",
+    "#B98A6E",
+    "#7D7A78",
+    "#5A4638"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-397",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "aed6f05af128",
+   "reason": "known rejected: awkward close-up: coffee cup and a printed book box (text)",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-398",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "b4ca1d9356e8",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-398",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "6142a3cf8dbc",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-398",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "b9a27a4a8643",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-398",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "91446dc942db",
+   "reason": "known rejected: dated, rose petals on the bed",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-398",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "601ed2042383",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-400",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "924b82acb5fc",
+   "reason": "loft/brick/heater/European words: 'loft'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-400",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "50fd4a258bab",
+   "reason": "loft/brick/heater/European words: 'brick wall'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-400",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "3b28e05c10e6",
+   "reason": "known rejected: plastic CGI, dated",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-400",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "30a1448c6715",
+   "reason": "known rejected: V2.8b view through window/door: forest outside the kitchen window",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-401",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "3f81668dea80",
+   "reason": "commercial/people/text words: 'buddha'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "840\u00d71120 px"
+  },
+  {
+   "board": "MB-401",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "e0185b4ddcd2",
+   "reason": "known rejected: institutional US accessible bathroom (grab bars, US socket), not a home",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "712\u00d7580 px"
+  },
+  {
+   "board": "MB-401",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "335c27158bfc",
+   "reason": "known rejected: exposed stone wall + towel radiator",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "500\u00d7400 px"
+  },
+  {
+   "board": "MB-401",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "0ea13a11f040",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-401",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "8b71d066cd6f",
+   "reason": "known rejected: hotel bathroom (hotel toiletry tray, stacked hotel towels, hotel bench); not a home",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-411",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "6c17a4a2f486",
+   "reason": "known rejected: ordinary bath, clutter",
+   "palette": [
+    "#F2EEE7",
+    "#B3A595",
+    "#5C3F2C",
+    "#3B3B3B",
+    "#B39050"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-411",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "7062cc8b890a",
+   "reason": "known rejected: toilet-forward, brush and bin",
+   "palette": [
+    "#F2EEE7",
+    "#B3A595",
+    "#5C3F2C",
+    "#3B3B3B",
+    "#B39050"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-412",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "071acf466a66",
+   "reason": "known rejected: dated, ordinary",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-412",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "c4ee0ae13330",
+   "reason": "known rejected: white-void studio shot, not a living room",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-415",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "cfa2136e7a84",
+   "reason": "known rejected: wood-burning stove with black chimney flue; rural European view",
+   "palette": [
+    "#F1E9D9",
+    "#A0673A",
+    "#C9962E",
+    "#2E6E70",
+    "#B8592E"
+   ],
+   "need": "500\u00d7400 px"
+  },
+  {
+   "board": "MB-423",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "12fef61c3ccb",
+   "reason": "known rejected: ordinary, cluttered",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-423",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "1bf33ee00ef8",
+   "reason": "known rejected: readable text (LOVE)",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-426",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "496f2e8a352b",
+   "reason": "known rejected: awkward close-up: basin detail with candle",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-426",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "cae3980cc48e",
+   "reason": "known rejected: attic bathroom under a sloped roof with a skylight",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-426",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "7b4a8fb60ea1",
+   "reason": "known rejected: ordinary, washing machine",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-426",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "b442d35c33dc",
+   "reason": "known rejected: ordinary toilet-forward bath; toilet roll, product bottles",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-426",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "54833bf3572b",
+   "reason": "known rejected: European period-building bathroom (old double casement windows, European socket) - not an Indian apartment bath",
+   "palette": [
+    "#F4F3EF",
+    "#C7D9E3",
+    "#7FA3B8",
+    "#B9A891",
+    "#283B55"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-429",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "04d1a04abd15",
+   "reason": "commercial/people/text words: 'office'",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-429",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "721d9f2c3f44",
+   "reason": "known rejected: white-void render",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-429",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "d29c4e8ea1f0",
+   "reason": "known rejected: office/cafe: whiteboard, many cafe tables",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-429",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "9c3c3f896197",
+   "reason": "known rejected: awkward close-up: table crop",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-430",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "a20a6804f39e",
+   "reason": "known rejected: spot check: readable fridge logo",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-430",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "cfa2136e7a84",
+   "reason": "known rejected: wood-burning stove with black chimney flue; rural European view",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-431",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "38cf66d7b8ec",
+   "reason": "known rejected: radiator + attic skylight bath",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-431",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "33951a779719",
+   "reason": "known rejected: awkward close-up: tap detail",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-431",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "854aae4a3eef",
+   "reason": "known rejected: American bath: text sign (Be thankful\u2026), garden view",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-431",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "56130fa4e75b",
+   "reason": "known rejected: ordinary rental bath",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-431",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "cae3980cc48e",
+   "reason": "known rejected: attic bathroom under a sloped roof with a skylight",
+   "palette": [
+    "#F7F3EE",
+    "#F0CFCF",
+    "#C9D8E6",
+    "#F1DFA6",
+    "#A8A6A5"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-432",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "304c69865963",
+   "reason": "known rejected: low floor: mid-rise building and trees at eye level; titled books in TV unit",
+   "palette": [
+    "#EFE5D3",
+    "#C9A06B",
+    "#6E7046",
+    "#A65A35",
+    "#7A4F35"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-441",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "ae5651f52918",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1F0EC",
+    "#BDBAB4",
+    "#D2BB99",
+    "#86837E",
+    "#3C3D3F"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-446",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "dca3f5dbce91",
+   "reason": "known rejected: ordinary bath, radiator crop",
+   "palette": [
+    "#FAF6EC",
+    "#EDE6D8",
+    "#D7CBB6",
+    "#B9B2A6",
+    "#6F6B4E"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-451",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "7ecd253f544a",
+   "reason": "known rejected: mirror reflects a commercial office corridor (frosted-glass partition, office downlights) with a dark round shape at bottom-left (possible photographer); showroom washroom, not a home",
+   "palette": [
+    "#F3EADB",
+    "#A5643A",
+    "#9C4A2E",
+    "#C49A6C",
+    "#4E3529"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-451",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "576ac35b32c3",
+   "reason": "known rejected: photographer figure reflected in shower glass",
+   "palette": [
+    "#F3EADB",
+    "#A5643A",
+    "#9C4A2E",
+    "#C49A6C",
+    "#4E3529"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-452",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "10c21f96cd45",
+   "reason": "known rejected: CGI white-void product scene",
+   "palette": [
+    "#E8C9B8",
+    "#F4ECDF",
+    "#C9776A",
+    "#A8844C",
+    "#5A3426"
+   ],
+   "need": "1128\u00d7600 px"
+  },
+  {
+   "board": "MB-452",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "da16bc43c2c7",
+   "reason": "known rejected: dated, cluttered, figure artwork",
+   "palette": [
+    "#E8C9B8",
+    "#F4ECDF",
+    "#C9776A",
+    "#A8844C",
+    "#5A3426"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-452",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "a621b8e4d8f9",
+   "reason": "known rejected: Japanese tatami room with readable calligraphy scroll",
+   "palette": [
+    "#E8C9B8",
+    "#F4ECDF",
+    "#C9776A",
+    "#A8844C",
+    "#5A3426"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-452",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "e49a42de6875",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#E8C9B8",
+    "#F4ECDF",
+    "#C9776A",
+    "#A8844C",
+    "#5A3426"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-461",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "2142a54a0120",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-461",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "3d4dee1ea120",
+   "reason": "known rejected: Nordic bath at ground level (car outside window)",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-461",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "336fbc25e522",
+   "reason": "not-an-apartment words: 'farmhouse'",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-461",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "4d1a72c08d74",
+   "reason": "known rejected: Nordic house bathroom: sloped/angled ceiling, small frosted ground-level window, Scandinavian villa tiling - not an Indian apartment bath",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-461",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "ac935d8c23f4",
+   "reason": "known rejected: dark, blurred snapshot; no room read",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-462",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "19e331dbbecc",
+   "reason": "known rejected: no window/apartment truth, Western boho; small readable label",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-462",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "89f820f2adb7",
+   "reason": "not-an-apartment words: 'cottage'",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-463",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "d25c1d0a8b1c",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-463",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "ccdccd2a0dba",
+   "reason": "commercial/people/text words: 'store'",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-466",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "0ea13a11f040",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-466",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "336fbc25e522",
+   "reason": "not-an-apartment words: 'farmhouse'",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-467",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "0b945d13e4f4",
+   "reason": "known rejected: dated (wrought iron, beige tiles)",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "1128\u00d7600 px"
+  },
+  {
+   "board": "MB-467",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "29d911f1909c",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-467",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "b9316fc7d4b9",
+   "reason": "known rejected: V2.7 apartment truth: countryside villa (same scene as db6bcd921677)",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-467",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "36b836a03f46",
+   "reason": "known rejected: ordinary, dated white leather set",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-468",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "706945916b71",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-471",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "248e71e6eeb9",
+   "reason": "not-an-apartment words: 'estate'",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-471",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "60b1d19096f9",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-471",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "66b40a8564aa",
+   "reason": "known rejected: close-up, not a room view",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-471",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "6e8268a04f2e",
+   "reason": "known rejected: dim/awkward: narrow dark bath, bin at edge",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-471",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "8b71d066cd6f",
+   "reason": "known rejected: hotel bathroom (hotel toiletry tray, stacked hotel towels, hotel bench); not a home",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-471",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "bc9f30cc2733",
+   "reason": "known rejected: odd top-down angle; not-an-apartment words: 'garden'",
+   "palette": [
+    "#F3EFE8",
+    "#D08A3C",
+    "#7C8773",
+    "#B9975B",
+    "#5C4030"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-473",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "e319b70558c3",
+   "reason": "known rejected: planoplan logo watermark (CGI render); CGI/render words: '3D'",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "1128\u00d7600 px"
+  },
+  {
+   "board": "MB-473",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "eaddce564f5c",
+   "reason": "known rejected: warped wide-angle, dim vignette",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-473",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "0a83fc758f3e",
+   "reason": "known rejected: figure artwork",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-477",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "885047a0447d",
+   "reason": "known rejected: V2.7 apartment truth: villa-scale living",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-477",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "cb2b5f43d44a",
+   "reason": "known rejected: figure painting (dancer); dated, old CRT TV, wide-angle warp",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "600\u00d7600 px"
+  },
+  {
+   "board": "MB-481",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "8b71d066cd6f",
+   "reason": "known rejected: hotel bathroom (hotel toiletry tray, stacked hotel towels, hotel bench); not a home",
+   "palette": [
+    "#E6D3B3",
+    "#B98B5E",
+    "#3E4E7A",
+    "#A4673F",
+    "#7A5236"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-482",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "c4ee0ae13330",
+   "reason": "known rejected: white-void studio shot, not a living room",
+   "palette": [
+    "#F2EDE4",
+    "#7A2438",
+    "#C6A055",
+    "#B08F4F",
+    "#2F2420"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-482",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "e8a430f5e1e3",
+   "reason": "known rejected: CGI render, sash window; CGI/render words: '3d'",
+   "palette": [
+    "#F2EDE4",
+    "#7A2438",
+    "#C6A055",
+    "#B08F4F",
+    "#2F2420"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-482",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "0a7c70d9ee0d",
+   "reason": "known rejected: marble fireplace surround + shelves of titled books",
+   "palette": [
+    "#F2EDE4",
+    "#7A2438",
+    "#C6A055",
+    "#B08F4F",
+    "#2F2420"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-482",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "0b945d13e4f4",
+   "reason": "known rejected: dated (wrought iron, beige tiles)",
+   "palette": [
+    "#F2EDE4",
+    "#7A2438",
+    "#C6A055",
+    "#B08F4F",
+    "#2F2420"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-488",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "77c4b3baf8c0",
+   "reason": "commercial/people/text words: 'person'",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-488",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "02d5c54d8081",
+   "reason": "known rejected: apartment truth: single houses through the window; dated",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-488",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "cc782c20ab9b",
+   "reason": "known rejected: clutter: bag in the foreground, robe on the door",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-491",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "3b5cdc3e9fb8",
+   "reason": "known rejected: awkward crop: bare tiles, pillows, product bottles",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-491",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "33951a779719",
+   "reason": "known rejected: awkward close-up: tap detail",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-491",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "953abea16c66",
+   "reason": "known rejected: Nordic bath: European panelled door and floor-heating thermostat",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-491",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "866c48a9105a",
+   "reason": "known rejected: dated: old patterned tiles, awkward stair view",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-491",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "a80aaab7fe32",
+   "reason": "known rejected: ordinary/clutter: toilet-forward, brushes",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-492",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "e2da317c85c0",
+   "reason": "known rejected: ground-floor garden view, Western boho cottage",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-492",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "aed6f05af128",
+   "reason": "known rejected: awkward close-up: coffee cup and a printed book box (text)",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-492",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "812cc6f85d78",
+   "reason": "known rejected: exposed-brick loft + cushion with dog and titled books",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-496",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "953abea16c66",
+   "reason": "known rejected: Nordic bath: European panelled door and floor-heating thermostat",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-496",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "60b1d19096f9",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-496",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "b0e92b70c55f",
+   "reason": "known rejected: black ladder towel heater reflected in mirror",
+   "palette": [
+    "#EFE6DA",
+    "#B5603F",
+    "#9C3B2E",
+    "#A6844E",
+    "#6A4A32"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-497",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "370d939f0506",
+   "reason": "known rejected: figure prints + Buddha-head bust + readable book spines + brick",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-497",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "4c1840e47942",
+   "reason": "known rejected: cluttered, readable letter sign",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-497",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "794b6ae6d081",
+   "reason": "commercial/people/text words: 'family'",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-498",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "0e07b2c71afc",
+   "reason": "known rejected: attic with skylights + radiator",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-498",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "fa83e7e5e34c",
+   "reason": "not-an-apartment words: 'mountain'",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-498",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "63a667407595",
+   "reason": "known rejected: game-like CGI",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-498",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "60777d399297",
+   "reason": "known rejected: New York brick loft bedroom (factory window, NYC street print), not an Indian apartment; loft/brick/heater/European words: 'brick wall'",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-500",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "6f9fbb0978c6",
+   "reason": "known rejected: face: portrait photo on the vanity; perfume labels",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-500",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "ae5651f52918",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-500",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "9f1a7a6687db",
+   "reason": "known rejected: CGI: plastic render, readable product labels, clutter",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-500",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "335c27158bfc",
+   "reason": "known rejected: exposed stone wall + towel radiator",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-500",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "6e8268a04f2e",
+   "reason": "known rejected: dim/awkward: narrow dark bath, bin at edge",
+   "palette": [
+    "#F1EFEA",
+    "#9A6A44",
+    "#5E6670",
+    "#3F3F40",
+    "#6B4A30"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-505",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "b85cb71a71af",
+   "reason": "known rejected: dated bath: lizard mosaic, border tiles",
+   "palette": [
+    "#EFE4C4",
+    "#C25A7C",
+    "#4F7F94",
+    "#4A4A48",
+    "#C9B79D"
+   ],
+   "need": "820\u00d7876 px"
+  },
+  {
+   "board": "MB-505",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "cd4ba6ae799b",
+   "reason": "known rejected: towel radiator, European bath",
+   "palette": [
+    "#EFE4C4",
+    "#C25A7C",
+    "#4F7F94",
+    "#4A4A48",
+    "#C9B79D"
+   ],
+   "need": "628\u00d7492 px"
+  },
+  {
+   "board": "MB-505",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "5291fcb75fc3",
+   "reason": "known rejected: dated: laminate counter, shower curtain",
+   "palette": [
+    "#EFE4C4",
+    "#C25A7C",
+    "#4F7F94",
+    "#4A4A48",
+    "#C9B79D"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-510",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "276d1ed6ce08",
+   "reason": "known rejected: toilet-forward wide angle; labels",
+   "palette": [
+    "#E9D9BF",
+    "#9E2F3A",
+    "#C4A05A",
+    "#B89350",
+    "#4E2E22"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-510",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "013977c90d33",
+   "reason": "known rejected: Nordic apartment bathroom (Schuko socket by mirror, European tiled wet room); non-Indian look",
+   "palette": [
+    "#E9D9BF",
+    "#9E2F3A",
+    "#C4A05A",
+    "#B89350",
+    "#4E2E22"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-510",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "7ecd253f544a",
+   "reason": "known rejected: mirror reflects a commercial office corridor (frosted-glass partition, office downlights) with a dark round shape at bottom-left (possible photographer); showroom washroom, not a home",
+   "palette": [
+    "#E9D9BF",
+    "#9E2F3A",
+    "#C4A05A",
+    "#B89350",
+    "#4E2E22"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-515",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b2",
+   "picture_id": "90e5e64a430c",
+   "reason": "known rejected: readable brand text (Aesop bottle labels) on vanity; Nordic bathroom",
+   "palette": [
+    "#EFE7D8",
+    "#9BB8C4",
+    "#D07A5E",
+    "#B6B8BA",
+    "#6A4733"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-515",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "b3",
+   "picture_id": "fb8f196683eb",
+   "reason": "known rejected: CGI white-void bath; towel radiator reflected in mirror",
+   "palette": [
+    "#EFE7D8",
+    "#9BB8C4",
+    "#D07A5E",
+    "#B6B8BA",
+    "#6A4733"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-515",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "866c48a9105a",
+   "reason": "known rejected: dated: old patterned tiles, awkward stair view",
+   "palette": [
+    "#EFE7D8",
+    "#9BB8C4",
+    "#D07A5E",
+    "#B6B8BA",
+    "#6A4733"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-516",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "flat",
+   "picture_id": "29d911f1909c",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#F1ECE3",
+    "#33476F",
+    "#A43C33",
+    "#C8C8C6",
+    "#6F5238"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-516",
+   "room": "Living room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "4e9f5c8f1aad",
+   "reason": "known rejected: open magazine showing a person on the coffee table; figure-like black sculpture",
+   "palette": [
+    "#F1ECE3",
+    "#33476F",
+    "#A43C33",
+    "#C8C8C6",
+    "#6F5238"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-520",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "2f5c69d9fc91",
+   "reason": "known rejected: people photos, clutter",
+   "palette": [
+    "#F1ECE3",
+    "#33476F",
+    "#A43C33",
+    "#C8C8C6",
+    "#6F5238"
+   ],
+   "need": "1280\u00d71040 px"
+  },
+  {
+   "board": "MB-520",
+   "room": "Bath",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "81e118937f27",
+   "reason": "known rejected: dated ordinary bath; door fills half the frame",
+   "palette": [
+    "#F1ECE3",
+    "#33476F",
+    "#A43C33",
+    "#C8C8C6",
+    "#6F5238"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-522",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "a4670186d58d",
+   "reason": "commercial/people/text words: 'hotel'",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-522",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "bd53d2bb6f9e",
+   "reason": "known rejected: tester iteration_79: European IKEA-style flat with radiator-era doors",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "560\u00d7600 px"
+  },
+  {
+   "board": "MB-525",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "3b5cdc3e9fb8",
+   "reason": "known rejected: awkward crop: bare tiles, pillows, product bottles",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-525",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "cd4ba6ae799b",
+   "reason": "known rejected: towel radiator, European bath",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-525",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "90e5e64a430c",
+   "reason": "known rejected: readable brand text (Aesop bottle labels) on vanity; Nordic bathroom",
+   "palette": [
+    "#E8E1D3",
+    "#8E8A84",
+    "#A2473A",
+    "#B5B3AE",
+    "#B29A7A"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-526",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "0a7c70d9ee0d",
+   "reason": "known rejected: marble fireplace surround + shelves of titled books",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-526",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "22849374ca90",
+   "reason": "known rejected: readable book titles (CHANEL, \u2026 DESIGN) on the coffee table",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-526",
+   "room": "Living room",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "c88790f9a2a9",
+   "reason": "known rejected: furniture showroom: text wall art (Life/You), price tags, brochure",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-527",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "c4b386e1c967",
+   "reason": "known rejected: readable book spines; figurine statues on the shelves",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-527",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "b2",
+   "picture_id": "63a667407595",
+   "reason": "known rejected: game-like CGI",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "552\u00d7844 px"
+  },
+  {
+   "board": "MB-527",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "b3",
+   "picture_id": "cbe849a51788",
+   "reason": "CGI/render words: '3d'",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "568\u00d7844 px"
+  },
+  {
+   "board": "MB-527",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "486300ca23a9",
+   "reason": "known rejected: Nordic house: tiled roof in view",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-527",
+   "room": "Master bedroom",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "3c586a006452",
+   "reason": "known rejected: game-like CGI, shoes on the floor",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "624\u00d7508 px"
+  },
+  {
+   "board": "MB-529",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "e0185b4ddcd2",
+   "reason": "known rejected: institutional US accessible bathroom (grab bars, US socket), not a home",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-529",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "7ecd253f544a",
+   "reason": "known rejected: mirror reflects a commercial office corridor (frosted-glass partition, office downlights) with a dark round shape at bottom-left (possible photographer); showroom washroom, not a home",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-529",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r1",
+   "picture_id": "6114a03eaa1d",
+   "reason": "known rejected: hotel bathroom (bathrobes, amenities)",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-529",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "ac935d8c23f4",
+   "reason": "known rejected: dark, blurred snapshot; no room read",
+   "palette": [
+    "#F3EEE6",
+    "#5E6E66",
+    "#8E2A3A",
+    "#B49052",
+    "#4C2A20"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-038",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "275e88b7843a",
+   "reason": "known rejected: low floor: palm trees at eye level through window",
+   "palette": [
+    "#F2EFEA",
+    "#CFC6BA",
+    "#A39C93",
+    "#6B4E3A",
+    "#2F4B3F"
+   ],
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-271",
+   "room": "Bath",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "275e88b7843a",
+   "reason": "known rejected: low floor: palm trees at eye level through window",
+   "palette": [
+    "#E3DDD2",
+    "#8C9496",
+    "#7A8A5C",
+    "#7E7F80",
+    "#A88E70"
+   ],
+   "need": "768\u00d7844 px"
+  },
+  {
+   "board": "MB-119",
+   "room": "Dining",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "682cee995b35",
+   "reason": "known rejected: low floor: neighbouring building at eye level",
+   "palette": [
+    "#F1F0EC",
+    "#24467E",
+    "#1A2440",
+    "#B8913F",
+    "#5E4030"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-221",
+   "room": "Study",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "853132ef24cd",
+   "reason": "known rejected: shelves of titled books; low floor",
+   "palette": [
+    "#EDE2CF",
+    "#8A5A35",
+    "#6E7F4E",
+    "#B08A48",
+    "#4A2E1C"
+   ],
+   "need": "840\u00d71120 px"
+  },
+  {
+   "board": "MB-229",
+   "room": "Study",
+   "level": "royal",
+   "slot": "hero",
+   "picture_id": "158c274a0878",
+   "reason": "known rejected: low floor villa study: trees and house at eye level",
+   "palette": [
+    "#F2E9D8",
+    "#A3402F",
+    "#C98F3A",
+    "#9C7A3C",
+    "#5B3A22"
+   ],
+   "need": "620\u00d7380 px"
+  },
+  {
+   "board": "MB-391",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "ecb34aaf961e",
+   "reason": "known rejected: towel radiators + bathtub, European bath",
+   "palette": [
+    "#F5F0E6",
+    "#E8E1D4",
+    "#C4A46B",
+    "#9E9A94",
+    "#25304A"
+   ],
+   "need": "624\u00d7508 px"
+  }
+ ]
+}

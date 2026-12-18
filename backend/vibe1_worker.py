@@ -42,6 +42,9 @@ def compose(d):
             doc["render"] = None
             doc["poster_checked_at"] = doc["poster_checked_render"] = None  # V2.9: a recomposed board must be checked again
         d.vibe_boards.update_one({"id": vb["id"]}, {"$set": doc, "$setOnInsert": {"created_at": now()}}, upsert=True)
+    live = {b["code"] for b in d.boards.find({"collection": "Board library", "mb23_status": "approved", "hidden": {"$ne": True}}, {"_id": 0, "code": 1})}
+    n["source_held"] = d.vibe_boards.update_many({"source_code": {"$nin": list(live)}, "status": {"$ne": "source_held"}},  # MBR6: its room board is Held — hidden, kept for restore
+                                                 {"$set": {"status": "source_held", "poster_checked_at": None, "poster_checked_render": None, "held_at": now()}}).modified_count
     print(n, flush=True)
 
 

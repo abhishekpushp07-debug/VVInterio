@@ -20,6 +20,9 @@ import pictures_quality as Q  # noqa: E402
 import vibe2_ai as A  # noqa: E402
 import vibe3_ai  # noqa: E402
 
+if len(sys.argv) > 4 and sys.argv[4] == "mbr6":  # BC2 (REQ-1584): `batch N NAME mbr6` makes room-board needs on the mbr6 switch/ledger/cap
+    import mbr6_ai
+    A = mbr6_ai
 if len(sys.argv) > 4 and sys.argv[4] == "vibe3":  # BC1c (REQ-1546): `batch N NAME vibe3` spends on the vibe3 switch/ledger/cap
     A = vibe3_ai
 from core import db, now_iso  # noqa: E402
@@ -36,6 +39,9 @@ SCENE = {
     "Dining": ("dining", "the dining area of an Indian city apartment: a six-seater dining table with chairs, a pendant light above, a crockery unit, daylight"),
     "Living": ("living", "the living room of an Indian city apartment: {living_extra}, a coffee table, a TV wall unit with a blank screen, a rug, curtains, daylight"),
     "Master bedroom": ("master_bedroom", "the master bedroom of an Indian city apartment: a double bed with headboard, side tables with lamps, a wardrobe, curtains, calm"),
+    "Bath": ("bath", "the bathroom of an Indian city apartment: a vanity with a counter basin and a plain mirror, a glass-partitioned shower with a health faucet beside the WC, "
+                     "a high ventilator window or an exhaust fan, anti-skid floor tiles, a copper lota and a folded cotton towel; no bathtub, no towel radiator, no hotel toiletry trays or labelled bottles"),
+    "Foyer": ("foyer", "the entrance foyer of an Indian city apartment: the main door with a digital lock, a shoe cabinet with a seat, a console with a bowl, a plain mirror, an urli with flowers"),
     "Study": ("study", "a home study in an Indian city apartment: a desk with a task lamp and an ergonomic chair, closed storage units and a few plain boxes, curtains, daylight"),
     "Balcony": ("balcony", "the balcony of a high-rise Indian city apartment: a railing with residential towers and the city skyline beyond, two compact chairs, a small table, potted plants"),
 }
@@ -107,6 +113,24 @@ def targets(n):
     return out[:n]
 
 
+def mbr6_jobs(n):
+    """BC2: room-board needs — held boards with the fewest missing pictures first (each image unlocks the most boards); the board's own palette and materials."""
+    rows = json.load(open("/app/memory/product/mbr6/needs.json"))["rows"]
+    per = {}
+    for r in rows:
+        per.setdefault(r["board"], []).append(r)
+    room = {"Living room": "Living"}
+    out = []
+    for code, rs in sorted(per.items(), key=lambda kv: (len(kv[1]), kv[0])):
+        for r in rs:
+            rm = room.get(r["room"], r["room"])
+            if rm not in SCENE:
+                continue
+            out.append({"rank": len(out) + 1, "level": r["level"], "room": rm, "palette_family": "exactly the board palette above",
+                        "material_family": "the first listed material", "styles": [], "boards": [code], "slot": r["slot"]})
+    return out[:n]
+
+
 def vibe3_jobs(n):
     """BC1c: board bundles — boards closest to unlocking (fewest rooms short, own source row OK) get each missing room made from their own palette/materials."""
     import vibe2_targets as T
@@ -158,4 +182,4 @@ if __name__ == "__main__":
     if c == "poc":
         asyncio.run(run(targets(10), "vibe2_poc", "ai_poc"))
     elif c == "batch":
-        asyncio.run(run((vibe3_jobs if A.KIND == "vibe3_image" else targets)(int(sys.argv[2])), f"vibe2_{sys.argv[3]}", sys.argv[3]))
+        asyncio.run(run({"vibe3_image": vibe3_jobs, "mbr6_image": mbr6_jobs}.get(A.KIND, targets)(int(sys.argv[2])), f"vibe2_{sys.argv[3]}", sys.argv[3]))

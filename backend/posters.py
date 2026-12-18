@@ -111,7 +111,7 @@ async def candidates(b, live):
     rows = [x async for x in db.pictures.find(q, {"_id": 0, "emb": 0, "phash": 0}).sort([("rank", 1), ("room_conf", -1)])]
     if hexes:  # ID2: off-palette pictures never fill a poster slot; closest palette first
         dist = {x["id"]: Q.palette_distance(x["palette"], hexes) if x.get("palette") else 1 for x in rows}
-        rows = sorted([x for x in rows if dist[x["id"]] <= PAL_MAX], key=lambda x: dist[x["id"]])
+        rows = sorted([x for x in rows if dist[x["id"]] <= PAL_MAX or (x.get("kind") == "ai" and x.get("vibe2_board") == b.get("code"))], key=lambda x: dist[x["id"]])  # MBR6: an AI photo made from this board's palette fits it
     for x in rows:
         w, h = (x["stored"]["w"], x["stored"]["h"]) if x.get("stored") else (min(2000, x["width"]), round(x["height"] * min(1, 2000 / x["width"])))
         f = x.get("focal") or {}

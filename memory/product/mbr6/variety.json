@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-18T11:06:08.687590+00:00",
+ "over_cap_pictures": 5,
+ "changed": [
+  "MB-420"
+ ],
+ "left": [
+  {
+   "board": "MB-227",
+   "slot": "r1",
+   "picture_id": "6a4a0e369e31",
+   "room": "Dining",
+   "level": "royal"
+  },
+  {
+   "board": "MB-333",
+   "slot": "hero",
+   "picture_id": "31c3787570ad",
+   "room": "Living room",
+   "level": "minimal"
+  },
+  {
+   "board": "MB-335",
+   "slot": "hero",
+   "picture_id": "46cecac4fff3",
+   "room": "Dining",
+   "level": "minimal"
+  },
+  {
+   "board": "MB-425",
+   "slot": "hero",
+   "picture_id": "fb87cd9b5e3c",
+   "room": "Kitchen",
+   "level": "minimal"
+  },
+  {
+   "board": "MB-518",
+   "slot": "hero",
+   "picture_id": "6a4a0e369e31",
+   "room": "Dining",
+   "level": "modern"
+  }
+ ]
+}

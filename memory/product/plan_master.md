@@ -395,3 +395,9 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | V2.7 | Content truth after iteration_77 FAIL: 8 root rejects, apartment-truth rule (every row) + same-shoot check, eye pass of 126 non-AI pictures, recompose, 30-poster spot check, BOOK1 fixture kept by sweeps | builder-done (awaiting retest) | (see git log) | 70 approved (Minimal 35 · Modern 18 · Luxe 17), 353 Needs more rooms; 51 dropped; 1 flaw found + fixed |
 | V2.8 | iteration_78 fixes: 3 rejects, window/door eye pass of 71 non-AI pictures (9 rejects), variety cap for all pictures (6 boards / 3 leads incl. source rows) | builder-done (V2.4 cont. + V2.5 pending) | (see git log) | 44 approved (Minimal 18 · Modern 11 · Luxe 15), 379 Needs more rooms |
 
+
+### P30 · BC2 / MBR6 — room inspiration boards truth sweep · [requirement](mbr6/requirement.md) · handoff [mbr6/handoff.md](mbr6/handoff.md)
+| Pocket | Scope | Status | Commit | Evidence |
+|---|---|---|---|---|
+| R1 | Pre-flag approved room boards: known-rejected pictures (VIBE rejects + Rejected/reuse-blocked), checklist word filter (room-aware), 48 source_flawed boards | builder-done | (see git log) | mbr6/flagged.json: 1,103 flagged pictures on 402 of 423 boards (856 known-rejected, 406 word-filter; overlap) |
+| R3a | Replace flaws with reviewed AI photos only (same room/level, palette ≤ PAL_MAX, ≤3 boards each); else Held + needs; niced renders; logged + restorable (mbr6_changes, `mbr6.py restore`) | builder-done (awaiting tester) | (see git log) | passes 1–4: 271 boards changed, 133 Held, 325 needs (mbr6/needs.json); 0 known flaws left on approved boards |

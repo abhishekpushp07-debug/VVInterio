@@ -1,0 +1,17 @@
+# MBR6 / BC2 handoff — room inspiration boards truth sweep
+
+## Tools
+- `backend/scripts/mbr6.py` — `flag` (R1, env `MBR6_FLAGGED` names the output), `fix` (R3a), `cap` (R4), `unhold` (R5), `queue` (R2), `restore CODE`.
+- Every change writes `mbr6_changes` {code, kind replace|cap|held:flaw|held_done, old {poster, poster_pool, mb23_credits, mb23_credit_render, mb23_status, hidden, mb23_hold}, changes [{slot, old_picture, new_picture, reason}], new_render}. `restore CODE` puts the old fields back (latest change first); old renders stay in poster_renders/storage, so the old credited render is current again.
+- Replacement rule: AI photo (VIBE2/VIBE3/MBR), status Approved, not in vibe_rejects/Rejected/reuse-blocked; room class of the board's room; board level in its level_fit/made-for board level; palette ≤ posters.PAL_MAX (an AI photo made for this board skips the palette gate — posters.candidates + pick); fits the slot; ≤ 3 approved room boards. Free pictures are never added. All picture slots are pinned (`poster.slots`), version bumped, render job queued; renders via `nice -n 10 python posters_render.py work`; then `MB_CODES=... python scripts/mb23r_review.py credits`.
+- Held (REQ-1583, conservative): any flawed slot without a truthful replacement → `mb23_status` draft, `hidden`, `mb23_hold` "MBR6: …", `mbr6_needs` [{slot, picture_id, reason, palette, need px}]. Its vibe board goes to status `source_held` (vibe1_worker compose), kept for restore.
+- Room-aware word filter (`FINE`): "home office", "family room", breakfast/bar stools, child/kids/baby/nursery/girl/boy on Kids rooms, office on Study, patio/terrace/garden on Balcony, spa on Bath are not flaws.
+
+## R1 + R3a (2026-12-18)
+- R1: 1,103 flagged pictures on 402 of 423 approved boards (856 known-rejected, 406 word-filter hits — mostly hotel 93, people/text words; overlap). flagged.json rebuilt from the change log after pass 2 overwrote it; later passes in flagged_pass2/3/4.json.
+- R3a pass 1: 275 changed, 127 Held (319 needs). Vibe recompose pulled 32 not-yet-vibe-reviewed pictures into source rows → round 120: 25 pass, 7 rejected (low floors, Goan house, attic) → pass 2: 15 changed, 2 Held. R4 cap: 16 + 1 changed. Source_flawed refresh: 35 records fixed by MBR6 (moved to `mbr6_source_fixed`), 19 → 23 vibe boards remain source_flawed. Rounds 125–130: 6/18 pass → passes 3–4: 22 changed, 4 Held.
+- END: approved room boards 290 (was 423); 271 changed (new renders, credits updated); 133 Held; needs.json 325 rows (Bath 134, Living 48, Balcony 45, Master bedroom 40, Study 22, Kitchen 14, Foyer 9, Dining 7 …); 0 known-rejected pictures on approved boards (test). Variety: 4 pictures still on 5 boards (no fitting AI replacement) → mbr6/variety.json `left`.
+- Vibe effect: 133 vibe boards → source_held; visible vibe boards 53 → 43 (Luxe 16 · Modern 15 · Minimal 12 — 10 lost because their room board is Held); approved vibe boards 152 (was 56: room boards' AI pictures fill source rows); vibe2/review_queue_next.json 109.
+- R2: mbr6/review_queue.json — 290 approved boards, the 271 changed first (board + current render id). Not self-checked.
+- Guards: vibe1 guard bc1e2_after→mbr6_r3a designs 0, choices 0, selection_pdfs 0 changed (boards/poster_renders changed by design). mbr2 guard non_library 0. AI spend 0 (MBR ₹1,983.52). 46 vibe+mbr6 tests pass; health/openapi 200.
+- Production: these are preview-DB changes; the prod pack is not rebuilt in this pocket.

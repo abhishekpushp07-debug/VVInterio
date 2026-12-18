@@ -16,12 +16,17 @@ import vibe1_compose as V  # noqa: E402
 
 @pytest.fixture(scope="module")
 def VBS():
-    return list(DB.vibe_boards.find({}, {"_id": 0}))
+    return list(DB.vibe_boards.find({"status": {"$ne": "source_held"}}, {"_id": 0}))  # MBR6: boards whose room board is Held are kept aside
 
 
 def test_one_vibe_board_per_approved_board(VBS):
     codes = {b["code"] for b in DB.boards.find({"collection": "Board library", "mb23_status": "approved", "hidden": {"$ne": True}}, {"code": 1})}
     assert {v["source_code"] for v in VBS} == codes and len(VBS) == len(codes)
+
+
+def test_source_held_only_for_held_room_boards():
+    live = {b["code"] for b in DB.boards.find({"collection": "Board library", "mb23_status": "approved", "hidden": {"$ne": True}}, {"code": 1})}
+    assert not [v["id"] for v in DB.vibe_boards.find({"status": "source_held"}, {"id": 1, "source_code": 1}) if v["source_code"] in live]
 
 
 def test_composed_boards_meet_the_rules(VBS):
@@ -48,7 +53,7 @@ def test_needs_more_rooms_named_and_unpublished(owner, VBS):
     j = owner.get("/vibe/coverage").json()
     needs = [v for v in VBS if v["status"] == "needs_more_rooms"]
     assert len(j["needs_more_rooms"]) == len(needs) and all(x["missing_rooms"] for x in j["needs_more_rooms"])
-    assert sum(j["counts"].values()) == len(VBS)
+    assert sum(v for k, v in j["counts"].items() if k != "source_held") == len(VBS)  # MBR6: held room boards' vibe boards are kept aside
     assert not any(v.get("review") and v["review"].get("decision") == "approved" for v in needs)
 
 

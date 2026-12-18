@@ -1,0 +1,60 @@
+{
+ "at": "2026-12-18T11:13:44.120962+00:00",
+ "approved_boards": 290,
+ "flagged_pictures": 2,
+ "flagged_boards": 2,
+ "known_rejected": 2,
+ "word_filter": 0,
+ "source_flawed_boards": [
+  "MB-003",
+  "MB-008",
+  "MB-038",
+  "MB-065",
+  "MB-066",
+  "MB-121",
+  "MB-125",
+  "MB-165",
+  "MB-167",
+  "MB-171",
+  "MB-176",
+  "MB-179",
+  "MB-196",
+  "MB-197",
+  "MB-212",
+  "MB-221",
+  "MB-238",
+  "MB-259",
+  "MB-272",
+  "MB-273",
+  "MB-337",
+  "MB-498",
+  "MB-515"
+ ],
+ "source_flawed_approved": [
+  "MB-125",
+  "MB-212",
+  "MB-259"
+ ],
+ "rows": [
+  {
+   "board": "MB-440",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "0b48d0f5c56f",
+   "reasons": [
+    "known rejected: European showroom kitchen: labelled bottles, low tree-level window, no Indian apartment truth"
+   ]
+  },
+  {
+   "board": "MB-524",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "0b48d0f5c56f",
+   "reasons": [
+    "known rejected: European showroom kitchen: labelled bottles, low tree-level window, no Indian apartment truth"
+   ]
+  }
+ ]
+}
