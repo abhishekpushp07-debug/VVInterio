@@ -1,432 +1,120 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T10:30:12.740956+00:00",
+ "at": "2026-12-18T10:42:27.910792+00:00",
  "boards": [
-  {
-   "board": "VB-MB-012",
-   "level": "Minimal",
-   "title": "Japandi",
-   "render_id": "0499e420-f053-5ca4-b2d6-e15fdc522ba4"
-  },
   {
    "board": "VB-MB-024",
    "level": "Minimal",
    "title": "Wabi-Sabi",
-   "render_id": "c8002381-9c7d-554d-bdc2-551a2f6683a2"
-  },
-  {
-   "board": "VB-MB-030",
-   "level": "Minimal",
-   "title": "Neutral Minimalism",
-   "render_id": "2b2de837-8c36-5960-8f21-6aa3d3523a3e"
-  },
-  {
-   "board": "VB-MB-047",
-   "level": "Minimal",
-   "title": "Warm Neutral",
-   "render_id": "9c04f3fb-b193-5b39-87b0-824a13d1c733"
+   "render_id": "04409ccf-96ff-5400-8504-041ebe76dd6b"
   },
   {
    "board": "VB-MB-054",
    "level": "Modern",
    "title": "Sage & Stone",
-   "render_id": "64d141c9-6cee-5052-8b30-bb2116b70afc"
+   "render_id": "9dadf5db-6f14-5ae0-806c-b6420997b1fe"
+  },
+  {
+   "board": "VB-MB-058",
+   "level": "Luxe",
+   "title": "Luxury New Deco",
+   "render_id": "27677b94-aad0-5703-90cc-cb71817d1495"
   },
   {
    "board": "VB-MB-059",
    "level": "Luxe",
    "title": "Luxury New Deco",
-   "render_id": "9e9026c9-15c4-5961-a9e5-f687d280b05b"
-  },
-  {
-   "board": "VB-MB-063",
-   "level": "Luxe",
-   "title": "Luxury New Deco",
-   "render_id": "c1ce0a07-b4d7-5a09-9a96-0de15c9b0fc8"
-  },
-  {
-   "board": "VB-MB-067",
-   "level": "Modern",
-   "title": "Industrial",
-   "render_id": "e2e1bfc9-8ce8-51bb-a4fb-85b0bd8b4ee8"
+   "render_id": "78425d3f-6e28-5e91-a166-045a8cf65982"
   },
   {
    "board": "VB-MB-068",
    "level": "Modern",
    "title": "Industrial",
-   "render_id": "8e5753e3-81df-52f7-8096-f6659c7ce280"
-  },
-  {
-   "board": "VB-MB-069",
-   "level": "Modern",
-   "title": "Industrial",
-   "render_id": "3837302c-86aa-5e09-933e-9619b7301278"
-  },
-  {
-   "board": "VB-MB-074",
-   "level": "Modern",
-   "title": "Industrial",
-   "render_id": "b0107c4b-0325-5c2a-a4b2-28cbe1a3423c"
-  },
-  {
-   "board": "VB-MB-077",
-   "level": "Modern",
-   "title": "Modern Monochrome",
-   "render_id": "756113b0-dc97-52cd-a844-a7bbaac0524b"
+   "render_id": "2d883d2c-22d9-5051-ba91-91654a559634"
   },
   {
    "board": "VB-MB-079",
    "level": "Modern",
    "title": "Modern Monochrome",
-   "render_id": "4c639068-c73d-5b9f-8e61-18bc8fe15331"
-  },
-  {
-   "board": "VB-MB-081",
-   "level": "Modern",
-   "title": "Modern Monochrome",
-   "render_id": "cd239c2c-0d36-509a-8ce8-548b70cf3f93"
+   "render_id": "4305e3d8-8734-5999-b196-96f98db39322"
   },
   {
    "board": "VB-MB-084",
    "level": "Modern",
    "title": "Modern Monochrome",
-   "render_id": "fce6a4c2-85e7-50bb-b2c2-a23da273dd99"
-  },
-  {
-   "board": "VB-MB-096",
-   "level": "Luxe",
-   "title": "Maroon & Gold Heritage",
-   "render_id": "161faf5c-6572-5e68-b7dd-a63764fccc86"
+   "render_id": "45082c0d-cafc-5f4f-9f83-3f9850fb3699"
   },
   {
    "board": "VB-MB-099",
    "level": "Luxe",
    "title": "Ivory Neo-classical",
-   "render_id": "5b059212-7f04-5481-a1d7-3d721fd87938"
+   "render_id": "eb67e32f-c4fb-5587-be83-f7b83f960509"
   },
   {
-   "board": "VB-MB-103",
-   "level": "Luxe",
-   "title": "Ivory Neo-classical",
-   "render_id": "612015d2-a255-5d3d-89de-4cc0edd4ea81"
-  },
-  {
-   "board": "VB-MB-105",
-   "level": "Luxe",
-   "title": "Ivory Neo-classical",
-   "render_id": "607d1291-1d64-58a9-8cd9-235e0dc7ed23"
-  },
-  {
-   "board": "VB-MB-112",
-   "level": "Luxe",
-   "title": "Champagne Luxe",
-   "render_id": "25f89e43-270a-5b10-ba82-5149deeaf23f"
-  },
-  {
-   "board": "VB-MB-120",
-   "level": "Luxe",
-   "title": "Sapphire Hall",
-   "render_id": "7c8ef8bc-ea04-589f-ba97-dcbe95df0d18"
-  },
-  {
-   "board": "VB-MB-130",
-   "level": "Luxe",
-   "title": "Plum Library",
-   "render_id": "57776c63-0a3c-5421-92b4-cd7ebc0cd82f"
-  },
-  {
-   "board": "VB-MB-132",
+   "board": "VB-MB-134",
    "level": "Modern",
    "title": "Warm Walnut Modern",
-   "render_id": "db691f02-cbd9-57ae-95f5-a0771062fe19"
+   "render_id": "4ca2775d-0749-5d8c-981c-8ec67badfd38"
   },
   {
    "board": "VB-MB-137",
    "level": "Modern",
    "title": "Warm Walnut Modern",
-   "render_id": "ca79cb6d-13cd-56fa-be5c-0925fb15c4b1"
+   "render_id": "b132ae89-b27e-5a3b-896f-0c2ef918987c"
   },
   {
    "board": "VB-MB-140",
    "level": "Modern",
    "title": "Warm Walnut Modern",
-   "render_id": "dbf22792-f9df-5028-abe5-ed47943f5955"
-  },
-  {
-   "board": "VB-MB-150",
-   "level": "Modern",
-   "title": "Terracotta Earth",
-   "render_id": "ba7942df-64d4-5d84-84c9-43f72ec9705a"
+   "render_id": "7ef4877c-fed4-5dd6-9347-887cc81edd9d"
   },
   {
    "board": "VB-MB-152",
    "level": "Modern",
    "title": "Terracotta Earth",
-   "render_id": "98055508-c46a-5966-a680-6db26f2da8f3"
-  },
-  {
-   "board": "VB-MB-154",
-   "level": "Modern",
-   "title": "Terracotta Earth",
-   "render_id": "8811fb32-82a3-5bcc-92c5-cfd79fb4f5f2"
-  },
-  {
-   "board": "VB-MB-164",
-   "level": "Modern",
-   "title": "Soft Pastel Modern",
-   "render_id": "2ffde031-3c19-548c-8d69-3427a4b4b976"
-  },
-  {
-   "board": "VB-MB-167",
-   "level": "Modern",
-   "title": "Soft Pastel Modern",
-   "render_id": "b939a06b-ad30-5786-9a43-83154266a20e"
-  },
-  {
-   "board": "VB-MB-174",
-   "level": "Modern",
-   "title": "Rattan Boho",
-   "render_id": "d61dc04f-39d4-557a-a0ff-bce2f5022cb6"
-  },
-  {
-   "board": "VB-MB-178",
-   "level": "Modern",
-   "title": "Rattan Boho",
-   "render_id": "6319ff41-778b-5672-9055-c42445274854"
+   "render_id": "df4379ef-75d3-5f14-bcf2-7fdf7ea5adb1"
   },
   {
    "board": "VB-MB-187",
    "level": "Minimal",
    "title": "Concrete Calm",
-   "render_id": "f635058a-f768-5605-a401-17d36b952a55"
-  },
-  {
-   "board": "VB-MB-189",
-   "level": "Minimal",
-   "title": "Rice Paper Minimal",
-   "render_id": "9b8be169-72fe-5a50-a5d7-6e0b05ac6ab0"
-  },
-  {
-   "board": "VB-MB-192",
-   "level": "Minimal",
-   "title": "Rice Paper Minimal",
-   "render_id": "d05cc2e6-7dcc-5880-952d-76b139738162"
-  },
-  {
-   "board": "VB-MB-194",
-   "level": "Minimal",
-   "title": "Rice Paper Minimal",
-   "render_id": "dd502bb8-2d62-5bc1-8437-8b6b2f663caa"
-  },
-  {
-   "board": "VB-MB-196",
-   "level": "Minimal",
-   "title": "Rice Paper Minimal",
-   "render_id": "06e909b6-6c5d-5966-b6d5-5cf974aaab5b"
-  },
-  {
-   "board": "VB-MB-205",
-   "level": "Modern",
-   "title": "Cinnamon Oak",
-   "render_id": "9abe2d34-48cb-589f-9fb5-d70e6af92855"
-  },
-  {
-   "board": "VB-MB-211",
-   "level": "Luxe",
-   "title": "Jaipur Pink City",
-   "render_id": "2b2bcbd6-06c5-5b52-98c4-295f0e453bed"
-  },
-  {
-   "board": "VB-MB-221",
-   "level": "Modern",
-   "title": "Kerala Teak Courtyard",
-   "render_id": "fd16c059-398b-55c3-9371-7f1fe788f1e9"
+   "render_id": "297d4106-96c2-5fe7-a7ce-649038c90a4c"
   },
   {
    "board": "VB-MB-223",
    "level": "Modern",
    "title": "Kerala Teak Courtyard",
-   "render_id": "42a05e70-b234-5107-b919-b25437767355"
-  },
-  {
-   "board": "VB-MB-224",
-   "level": "Modern",
-   "title": "Kerala Teak Courtyard",
-   "render_id": "2764e5d7-9c63-5b58-b9e4-c3eb688c8ea6"
-  },
-  {
-   "board": "VB-MB-234",
-   "level": "Luxe",
-   "title": "Mughal Garden",
-   "render_id": "8ca45637-96ee-5334-b291-4f8d4bf14cca"
-  },
-  {
-   "board": "VB-MB-237",
-   "level": "Luxe",
-   "title": "Mughal Garden",
-   "render_id": "b5111591-db21-581a-906d-3cd5991c4ec3"
-  },
-  {
-   "board": "VB-MB-260",
-   "level": "Luxe",
-   "title": "Banarasi Silk Luxe",
-   "render_id": "1561f3eb-5ddc-5511-ae45-04337a8e3344"
-  },
-  {
-   "board": "VB-MB-265",
-   "level": "Minimal",
-   "title": "Konkan Monsoon",
-   "render_id": "2e40db47-cefc-57ff-b6f4-8eebe94ab3a1"
-  },
-  {
-   "board": "VB-MB-266",
-   "level": "Minimal",
-   "title": "Konkan Monsoon",
-   "render_id": "14c3fe08-ef2b-5f9d-b190-9618d21209c0"
-  },
-  {
-   "board": "VB-MB-267",
-   "level": "Minimal",
-   "title": "Konkan Monsoon",
-   "render_id": "e670de64-b1c1-51b6-8613-d5b694ecf973"
-  },
-  {
-   "board": "VB-MB-271",
-   "level": "Minimal",
-   "title": "Konkan Monsoon",
-   "render_id": "7a61d628-81b7-56fd-b83f-0feb5b620a35"
-  },
-  {
-   "board": "VB-MB-274",
-   "level": "Modern",
-   "title": "Bengal Terracotta",
-   "render_id": "8e50aae0-d52b-576a-aaf9-90f4db38a2af"
+   "render_id": "36250a0e-6340-5f15-8f21-6f4e99e06dfa"
   },
   {
    "board": "VB-MB-304",
    "level": "Modern",
    "title": "Mumbai Art Deco",
-   "render_id": "cdd9750b-70f0-58f2-96eb-5bed884982e7"
-  },
-  {
-   "board": "VB-MB-305",
-   "level": "Modern",
-   "title": "Mumbai Art Deco",
-   "render_id": "a44a0573-9c07-5da5-83ab-9addd5119e19"
-  },
-  {
-   "board": "VB-MB-307",
-   "level": "Modern",
-   "title": "Mumbai Art Deco",
-   "render_id": "2ce796b1-b751-5bde-80f4-43ce492deadb"
+   "render_id": "28a20e4a-a51d-5e5b-8776-0b4159c38581"
   },
   {
    "board": "VB-MB-325",
    "level": "Minimal",
    "title": "Ladakh Stone & Wool",
-   "render_id": "c6fdf2b8-f90f-5726-b94b-03e3a4cab06f"
-  },
-  {
-   "board": "VB-MB-337",
-   "level": "Minimal",
-   "title": "Scandinavian",
-   "render_id": "f7242a06-17de-5270-8ff2-297101e4e14d"
-  },
-  {
-   "board": "VB-MB-338",
-   "level": "Minimal",
-   "title": "Japandi",
-   "render_id": "9fad2d82-b4c0-52f2-8b7e-28f039d95ae4"
+   "render_id": "bbb7f9a2-08b9-5068-a529-d16f34cb39c1"
   },
   {
    "board": "VB-MB-347",
    "level": "Minimal",
    "title": "Wabi-Sabi",
-   "render_id": "4115ab3a-076c-55ba-ab48-48c8fb1d118d"
-  },
-  {
-   "board": "VB-MB-352",
-   "level": "Minimal",
-   "title": "Neutral Minimalism",
-   "render_id": "22fdb385-edf7-52da-9d57-abab14c61c22"
-  },
-  {
-   "board": "VB-MB-362",
-   "level": "Modern",
-   "title": "Sage & Stone",
-   "render_id": "e01da90e-5bfe-5fd4-8bd0-239f7a19a1e5"
-  },
-  {
-   "board": "VB-MB-363",
-   "level": "Luxe",
-   "title": "Luxury New Deco",
-   "render_id": "d469d65a-521a-59c0-ad17-2c9a67296bc7"
-  },
-  {
-   "board": "VB-MB-365",
-   "level": "Luxe",
-   "title": "Luxury New Deco",
-   "render_id": "7cf6ff1d-c26f-50a6-aed4-4a3f1b23dfa8"
-  },
-  {
-   "board": "VB-MB-367",
-   "level": "Luxe",
-   "title": "Luxury New Deco",
-   "render_id": "bbeaab1a-b598-5a3f-a4b2-a6354c9e39db"
-  },
-  {
-   "board": "VB-MB-369",
-   "level": "Modern",
-   "title": "Industrial",
-   "render_id": "c3971c45-7171-512c-a6a9-0f0b68f12960"
+   "render_id": "1d712863-99c0-5859-a6ae-02d863c62c1f"
   },
   {
    "board": "VB-MB-374",
    "level": "Modern",
    "title": "Modern Monochrome",
-   "render_id": "870d2dfa-13ec-5e77-8e8f-03e112d22cc7"
-  },
-  {
-   "board": "VB-MB-391",
-   "level": "Luxe",
-   "title": "Ivory Neo-classical",
-   "render_id": "d5fdb214-7313-5da3-86a9-fbdc7bc66967"
+   "render_id": "fdb5fb9f-1e90-5086-8d37-ffe7d120169a"
   },
   {
    "board": "VB-MB-393",
    "level": "Luxe",
    "title": "Champagne Luxe",
-   "render_id": "90248ab9-333f-5e57-a434-0cf5f8f0923f"
-  },
-  {
-   "board": "VB-MB-408",
-   "level": "Modern",
-   "title": "Warm Walnut Modern",
-   "render_id": "a6f1d7de-7bb3-5e54-b22e-0630b10f4642"
-  },
-  {
-   "board": "VB-MB-411",
-   "level": "Modern",
-   "title": "Warm Walnut Modern",
-   "render_id": "e9a1092d-cfae-59d0-905c-19a6615bbbee"
-  },
-  {
-   "board": "VB-MB-432",
-   "level": "Modern",
-   "title": "Rattan Boho",
-   "render_id": "9c30f71d-458b-511e-9a41-efdab5f293cd"
-  },
-  {
-   "board": "VB-MB-511",
-   "level": "Modern",
-   "title": "Mumbai Art Deco",
-   "render_id": "37351eb2-12ff-5b8b-9127-576e616c6a0a"
-  },
-  {
-   "board": "VB-MB-514",
-   "level": "Modern",
-   "title": "Mumbai Art Deco",
-   "render_id": "e416ce61-cc64-5dec-a447-b66f2625c738"
+   "render_id": "9c269aad-56dc-5d9d-bd77-c600382aee4c"
   }
  ]
 }

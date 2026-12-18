@@ -1,0 +1,210 @@
+[
+ {
+  "board": "VB-MB-012",
+  "render_id": "0499e420-f053-5ca4-b2d6-e15fdc522ba4",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-024",
+  "render_id": "c8002381-9c7d-554d-bdc2-551a2f6683a2",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "22398367c25b",
+    "reason": "window view of red tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-030",
+  "render_id": "2b2de837-8c36-5960-8f21-6aa3d3523a3e",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-047",
+  "render_id": "9c04f3fb-b193-5b39-87b0-824a13d1c733",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-054",
+  "render_id": "64d141c9-6cee-5052-8b30-bb2116b70afc",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "dcd13289daba",
+    "reason": "window view of tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-059",
+  "render_id": "9e9026c9-15c4-5961-a9e5-f687d280b05b",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "a2341e4823aa",
+    "reason": "teddy bear plush with face on desk (plus small animal figurines)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-063",
+  "render_id": "c1ce0a07-b4d7-5a09-9a96-0de15c9b0fc8",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-067",
+  "render_id": "e2e1bfc9-8ce8-51bb-a4fb-85b0bd8b4ee8",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-068",
+  "render_id": "8e5753e3-81df-52f7-8096-f6659c7ce280",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "190c92a16c8b",
+    "reason": "exposed brick wall (Western loft look)"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "790a24998f7f",
+    "reason": "exposed brick wall (Western loft look)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-069",
+  "render_id": "3837302c-86aa-5e09-933e-9619b7301278",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-074",
+  "render_id": "b0107c4b-0325-5c2a-a4b2-28cbe1a3423c",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "190c92a16c8b",
+    "reason": "exposed brick wall (Western loft look)"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "790a24998f7f",
+    "reason": "exposed brick wall (Western loft look)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-077",
+  "render_id": "756113b0-dc97-52cd-a844-a7bbaac0524b",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-079",
+  "render_id": "4c639068-c73d-5b9f-8e61-18bc8fe15331",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "dcd13289daba",
+    "reason": "window view of tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-081",
+  "render_id": "cd239c2c-0d36-509a-8ce8-548b70cf3f93",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-084",
+  "render_id": "fce6a4c2-85e7-50bb-b2c2-a23da273dd99",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "dcd13289daba",
+    "reason": "window view of tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-096",
+  "render_id": "161faf5c-6572-5e68-b7dd-a63764fccc86",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-099",
+  "render_id": "5b059212-7f04-5481-a1d7-3d721fd87938",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kids room",
+    "picture_id": "a2341e4823aa",
+    "reason": "teddy bear plush with face on desk (plus small animal figurines)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-103",
+  "render_id": "612015d2-a255-5d3d-89de-4cc0edd4ea81",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-105",
+  "render_id": "607d1291-1d64-58a9-8cd9-235e0dc7ed23",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-112",
+  "render_id": "25f89e43-270a-5b10-ba82-5149deeaf23f",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-120",
+  "render_id": "7c8ef8bc-ea04-589f-ba97-dcbe95df0d18",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-130",
+  "render_id": "57776c63-0a3c-5421-92b4-cd7ebc0cd82f",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-132",
+  "render_id": "db691f02-cbd9-57ae-95f5-a0771062fe19",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-137",
+  "render_id": "ca79cb6d-13cd-56fa-be5c-0925fb15c4b1",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "76832b7b3b12",
+    "reason": "white column radiator beside sofa"
+   }
+  ]
+ }
+]

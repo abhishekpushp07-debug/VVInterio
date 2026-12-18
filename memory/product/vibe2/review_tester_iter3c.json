@@ -1,0 +1,232 @@
+[
+ {
+  "board": "VB-MB-271",
+  "render_id": "7a61d628-81b7-56fd-b83f-0feb5b620a35",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-274",
+  "render_id": "8e50aae0-d52b-576a-aaf9-90f4db38a2af",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-304",
+  "render_id": "cdd9750b-70f0-58f2-96eb-5bed884982e7",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "76832b7b3b12",
+    "reason": "white column radiator beside sofa (known)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-305",
+  "render_id": "a44a0573-9c07-5da5-83ab-9addd5119e19",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "5b0cffbdbbd9",
+    "reason": "European galley kitchen/apartment (wood-floor hallway, induction, knife strip); non-Indian look"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-307",
+  "render_id": "2ce796b1-b751-5bde-80f4-43ce492deadb",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-325",
+  "render_id": "c6fdf2b8-f90f-5726-b94b-03e3a4cab06f",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "749c55cd4c3e",
+    "reason": "window view of red tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-337",
+  "render_id": "f7242a06-17de-5270-8ff2-297101e4e14d",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-338",
+  "render_id": "9fad2d82-b4c0-52f2-8b7e-28f039d95ae4",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Living",
+    "picture_id": "7c0211ccccfb",
+    "reason": "Nordic apartment with corner fireplace and glazed winter balcony; non-Indian"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-347",
+  "render_id": "4115ab3a-076c-55ba-ab48-48c8fb1d118d",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "749c55cd4c3e",
+    "reason": "window view of red tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-352",
+  "render_id": "22fdb385-edf7-52da-9d57-abab14c61c22",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-362",
+  "render_id": "e01da90e-5bfe-5fd4-8bd0-239f7a19a1e5",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-363",
+  "render_id": "d469d65a-521a-59c0-ad17-2c9a67296bc7",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-365",
+  "render_id": "7cf6ff1d-c26f-50a6-aed4-4a3f1b23dfa8",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-367",
+  "render_id": "bbeaab1a-b598-5a3f-a4b2-a6354c9e39db",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "5a8eb9fc315b",
+    "reason": "black wall-mounted heated towel radiator; Nordic bathroom"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-369",
+  "render_id": "c3971c45-7171-512c-a6a9-0f0b68f12960",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Master bedroom",
+    "picture_id": "a345ea1f120b",
+    "reason": "window view of red-brick European terrace buildings; European bedroom"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "190c92a16c8b",
+    "reason": "exposed brick wall (Western loft look) (known)"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "790a24998f7f",
+    "reason": "exposed brick wall (Western loft look) (known)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-374",
+  "render_id": "870d2dfa-13ec-5e77-8e8f-03e112d22cc7",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "dcd13289daba",
+    "reason": "window view of tiled-roof low-rise houses (known)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-391",
+  "render_id": "d5fdb214-7313-5da3-86a9-fbdc7bc66967",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "5a8eb9fc315b",
+    "reason": "black wall-mounted heated towel radiator; Nordic bathroom"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-393",
+  "render_id": "90248ab9-333f-5e57-a434-0cf5f8f0923f",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Master bedroom",
+    "picture_id": "a345ea1f120b",
+    "reason": "window view of red-brick European terrace buildings; European bedroom"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-408",
+  "render_id": "a6f1d7de-7bb3-5e54-b22e-0630b10f4642",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Master bedroom",
+    "picture_id": "a345ea1f120b",
+    "reason": "window view of red-brick European terrace buildings; European bedroom"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-411",
+  "render_id": "e9a1092d-cfae-59d0-905c-19a6615bbbee",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-432",
+  "render_id": "9c30f71d-458b-511e-9a41-efdab5f293cd",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-511",
+  "render_id": "37351eb2-12ff-5b8b-9127-576e616c6a0a",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-514",
+  "render_id": "e416ce61-cc64-5dec-a447-b66f2625c738",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "d0229253e112",
+    "reason": "European flat kitchen with ornate cornice, parquet, freestanding fridge; non-Indian apartment"
+   },
+   {
+    "row": "Kitchen",
+    "picture_id": "5b0cffbdbbd9",
+    "reason": "European galley kitchen/apartment (wood-floor hallway, induction, knife strip); non-Indian look"
+   },
+   {
+    "row": "Living",
+    "picture_id": "76832b7b3b12",
+    "reason": "white column radiator beside sofa (known)"
+   }
+  ]
+ }
+]

@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T10:30:12.740956+00:00",
- "boards": 38,
+ "at": "2026-12-18T10:42:27.910792+00:00",
+ "boards": 44,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -108,6 +108,14 @@
    "flaw": "palms below + neighbouring building at eye level (low floor)"
   },
   {
+   "board": "VB-MB-154",
+   "source_code": "MB-154",
+   "room": "Bath",
+   "picture_id": "576ac35b32c3",
+   "reason": "source picture flawed",
+   "flaw": "photographer figure reflected in shower glass"
+  },
+  {
    "board": "VB-MB-165",
    "source_code": "MB-165",
    "room": "Master bedroom",
@@ -156,6 +164,14 @@
    "flaw": "white column radiator behind dining chairs"
   },
   {
+   "board": "VB-MB-192",
+   "source_code": "MB-192",
+   "room": "Kitchen",
+   "picture_id": "cfa2136e7a84",
+   "reason": "source picture flawed",
+   "flaw": "wood-burning stove with black chimney flue; rural European view"
+  },
+  {
    "board": "VB-MB-197",
    "source_code": "MB-197",
    "room": "Balcony",
@@ -202,6 +218,14 @@
    "picture_id": "b055a5632409",
    "reason": "source picture flawed",
    "flaw": "readable book title on side table, CGI bedroom with no window truth"
+  },
+  {
+   "board": "VB-MB-221",
+   "source_code": "MB-221",
+   "room": "Study",
+   "picture_id": "326e5feae3cd",
+   "reason": "source picture flawed",
+   "flaw": "palm trees outside study window"
   },
   {
    "board": "VB-MB-225",
@@ -284,6 +308,22 @@
    "flaw": "open printed cookbook/brochure on counter"
   },
   {
+   "board": "VB-MB-369",
+   "source_code": "MB-369",
+   "room": "Master bedroom",
+   "picture_id": "a345ea1f120b",
+   "reason": "source picture flawed",
+   "flaw": "window view of red-brick European terrace buildings; European bedroom"
+  },
+  {
+   "board": "VB-MB-391",
+   "source_code": "MB-391",
+   "room": "Bath",
+   "picture_id": "5a8eb9fc315b",
+   "reason": "source picture flawed",
+   "flaw": "black wall-mounted heated towel radiator; Nordic bathroom"
+  },
+  {
    "board": "VB-MB-447",
    "source_code": "MB-447",
    "room": "Living",
@@ -306,6 +346,14 @@
    "picture_id": "0e07b2c71afc",
    "reason": "source picture flawed",
    "flaw": "attic with skylights + radiator"
+  },
+  {
+   "board": "VB-MB-514",
+   "source_code": "MB-514",
+   "room": "Kitchen",
+   "picture_id": "d0229253e112",
+   "reason": "source picture flawed",
+   "flaw": "European flat kitchen with ornate cornice, parquet, freestanding fridge; non-Indian apartment"
   },
   {
    "board": "VB-MB-515",

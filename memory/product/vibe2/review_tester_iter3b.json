@@ -1,0 +1,225 @@
+[
+ {
+  "board": "VB-MB-140",
+  "render_id": "dbf22792-f9df-5028-abe5-ed47943f5955",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Master bedroom",
+    "picture_id": "4b2dc1ec2b82",
+    "reason": "window view of red tiled-roof low-rise bungalows"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "4cb9c2fbe04d",
+    "reason": "window view of red tiled-roof low-rise houses (plus small plush toy on shelf)"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "1d034a901bab",
+    "reason": "window view of red tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-150",
+  "render_id": "ba7942df-64d4-5d84-84c9-43f72ec9705a",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "cfa2136e7a84",
+    "reason": "wood-burning stove with black chimney flue; rural European view"
+   },
+   {
+    "row": "Master bedroom",
+    "picture_id": "4b2dc1ec2b82",
+    "reason": "window view of red tiled-roof low-rise bungalows"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-152",
+  "render_id": "98055508-c46a-5966-a680-6db26f2da8f3",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Master bedroom",
+    "picture_id": "4b2dc1ec2b82",
+    "reason": "window view of red tiled-roof low-rise bungalows"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-154",
+  "render_id": "8811fb32-82a3-5bcc-92c5-cfd79fb4f5f2",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "576ac35b32c3",
+    "reason": "photographer figure reflected in shower glass"
+   },
+   {
+    "row": "Master bedroom",
+    "picture_id": "4b2dc1ec2b82",
+    "reason": "window view of red tiled-roof low-rise bungalows"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-164",
+  "render_id": "2ffde031-3c19-548c-8d69-3427a4b4b976",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-167",
+  "render_id": "b939a06b-ad30-5786-9a43-83154266a20e",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-174",
+  "render_id": "d61dc04f-39d4-557a-a0ff-bce2f5022cb6",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-178",
+  "render_id": "6319ff41-778b-5672-9055-c42445274854",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-187",
+  "render_id": "f635058a-f768-5605-a401-17d36b952a55",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "22398367c25b",
+    "reason": "window view of red tiled-roof low-rise houses (known)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-189",
+  "render_id": "9b8be169-72fe-5a50-a5d7-6e0b05ac6ab0",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-192",
+  "render_id": "d05cc2e6-7dcc-5880-952d-76b139738162",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "cfa2136e7a84",
+    "reason": "wood-burning stove with black chimney flue; rural European view"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-194",
+  "render_id": "dd502bb8-2d62-5bc1-8437-8b6b2f663caa",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-196",
+  "render_id": "06e909b6-6c5d-5966-b6d5-5cf974aaab5b",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-205",
+  "render_id": "9abe2d34-48cb-589f-9fb5-d70e6af92855",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-211",
+  "render_id": "2b2bcbd6-06c5-5b52-98c4-295f0e453bed",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-221",
+  "render_id": "fd16c059-398b-55c3-9371-7f1fe788f1e9",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Study",
+    "picture_id": "326e5feae3cd",
+    "reason": "palm trees outside study window"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "4cb9c2fbe04d",
+    "reason": "window view of red tiled-roof low-rise houses (plus small plush toy on shelf)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-223",
+  "render_id": "42a05e70-b234-5107-b919-b25437767355",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "576ac35b32c3",
+    "reason": "photographer figure reflected in shower glass"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-224",
+  "render_id": "2764e5d7-9c63-5b58-b9e4-c3eb688c8ea6",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Balcony",
+    "picture_id": "2411bb5eca9b",
+    "reason": "palm trees in balcony view (plus potted palms)"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-234",
+  "render_id": "8ca45637-96ee-5334-b291-4f8d4bf14cca",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-237",
+  "render_id": "b5111591-db21-581a-906d-3cd5991c4ec3",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-260",
+  "render_id": "1561f3eb-5ddc-5511-ae45-04337a8e3344",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-265",
+  "render_id": "2e40db47-cefc-57ff-b6f4-8eebe94ab3a1",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-266",
+  "render_id": "14c3fe08-ef2b-5f9d-b190-9618d21209c0",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-267",
+  "render_id": "e670de64-b1c1-51b6-8613-d5b694ecf973",
+  "verdict": "pass",
+  "flaws": []
+ }
+]

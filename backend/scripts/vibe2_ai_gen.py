@@ -43,7 +43,7 @@ AVOID = ("No people, faces, hands or pets. No deities, idols, figurines, statues
          "book titles, logos or brand names anywhere. No figurative art: plain abstract art or none. "
          "An apartment on the 20th floor or higher in an Indian city: any window shows only other tall residential towers and sky (the ground, trees below and any low buildings are not visible), or has sheer curtains drawn — "
          "never a garden, lawn, palms, sea, beach, hills, forest, fields, low-rise houses or a street close below; no pitched, tiled or red roofs anywhere in the view, no European buildings. Not a villa, hotel, showroom or café; no swimming pool. "
-         "No radiators, towel heaters, panel heaters, fireplaces, chimney breasts or wood stoves. No exposed brick or stone walls, no loft, no sloped attic ceiling, no exposed beams, "
+         "No radiators, towel heaters, panel heaters, fireplaces, chimney breasts, wood-burning stoves or flue pipes. No photographer, camera or person reflected in windows, mirrors or glass. No red-brick European terraced houses in the view. No exposed brick or stone walls, no loft, no sloped attic ceiling, no exposed beams, "
          "no European casement or sash windows, no tiled roofs in the view; not European, Nordic or New York loft architecture. "
          "No books on shelves, no books with titles, magazines, cookbooks, brochures or papers; no dolls or toys with faces; no product labels or brand logos on bottles, hoods or appliances. "
          "Straight, undistorted lines. Not a render look: a real photograph.")

@@ -35,6 +35,8 @@ More boards, especially Luxe, get a whole-home vibe poster by adding truthful, w
 - REQ-1542 [always] The system shall not place two photos of the same scene (same shoot or near-identical image) on one poster. (from iteration_77)
 - REQ-1543 [always] The system shall show a vibe board anywhere (Home vibe section, best match, "See the whole home", Present, mobile) only after its whole current render passed a full-resolution check; any re-render clears that check. (V2.9, root CTO decision after V2.5)
 - REQ-1544 [always] Non-source rows shall use only AI photos or library pictures already on approved MB room boards. (V2.9)
+- REQ-1545 [always] Non-source rows shall use only AI photos that passed review (supersedes REQ-1544's library-picture allowance); free pictures appear only in a board's own source row. (BC1c, after iteration_80: 22 of 23 posters failed, mostly on free pictures)
+- REQ-1546 [always] VIBE3 AI photos run on their own switch `vibe3` and ledger kind `vibe3_image` with a hard cap of ₹1,500 (CTO, under owner's "bigger limit" approval).
 - Note: both AI credit wordings ("AI-made picture · VV Interio" on older MBR photos, "AI-made for VV Interio" on VIBE2) are accepted.
 
 ## Quality
