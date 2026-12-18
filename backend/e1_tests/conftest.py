@@ -92,7 +92,7 @@ def pytest_sessionfinish(session):
     load_dotenv("/app/backend/.env")
     sys.path.insert(0, "/app/backend")
     import archive_residue
-    archive_residue.run(MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]])
+    archive_residue.run(MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]], keep_fixtures=True)  # BK1.12: a tester's book1_fixture link stays live
 
 
 def new_cat(c, name, **kw):

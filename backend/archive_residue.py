@@ -10,8 +10,12 @@ from pymongo import MongoClient
 RX = {"$regex": "tscheck", "$options": "i"}
 
 
-def run(db=None, before=None):
-    """before (ISO time): only records created before it — a mid-run call must not archive another test worker's in-flight data."""
+FIXTURE = {"$regex": "^tscheck-book1 tester", "$options": "i"}  # BK1.12: families made by e1_tests/book1_fixture.py for an independent tester
+
+
+def run(db=None, before=None, keep_fixtures=False):
+    """before (ISO time): only records created before it — a mid-run call must not archive another test worker's in-flight data.
+    keep_fixtures: pytest's session end leaves book1_fixture families (and their share links / meetings) live; scripts/archive_tscheck.py still archives them."""
     if db is None:
         load_dotenv("/app/backend/.env")
         db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
@@ -19,9 +23,10 @@ def run(db=None, before=None):
     tag = {"archived": True, "archived_at": at, "archived_reason": "test residue (tscheck)"}
     # the Mongo _id carries the insert time, whatever format a collection uses for created_at
     old = {"_id": {"$lt": ObjectId.from_datetime(datetime.fromisoformat(before))}} if before else {}
+    keep = {"$nor": [{"name": FIXTURE}, {"family.name": FIXTURE}]} if keep_fixtures else {}
     lids = [x["id"] for x in db.enquiries.find({"name": RX, "archived": {"$ne": True}, **old}, {"id": 1})]
     out = {"leads": db.enquiries.update_many({"id": {"$in": lids}}, {"$set": tag}).modified_count,
-           "families": db.projects.update_many({"$and": [{"kind": "family", "$or": [{"name": RX}, {"family.name": RX}], "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count,
+           "families": db.projects.update_many({"$and": [{"kind": "family", "$or": [{"name": RX}, {"family.name": RX}], "archived": {"$ne": True}}, old, keep]}, {"$set": tag}).modified_count,
            "visits": db.visits.update_many({"$and": [{"$or": [{"name": RX}, {"lead_id": {"$in": lids}}, {"status": "Expired", "name": ""}], "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count}
     out["societies"] = db.sites.update_many({"$and": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}, "archived": {"$ne": True}}, old]}, {"$set": {**tag, "show_on_website": False}}).modified_count
     tsites = [x["id"] for x in db.sites.find({"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"id": 1})]  # SPEC1: tscheck societies' specific pictures
@@ -32,7 +37,7 @@ def run(db=None, before=None):
     out["pdf_jobs"] = db.pdf_jobs.update_many({"id": {"$in": tjobs}}, {"$set": tag}).modified_count
     out["pdf_candidates"] = db.pdf_candidates.update_many({"job_id": {"$in": tjobs}, "archived": {"$ne": True}}, {"$set": {"archived": True, "archived_reason": tag["archived_reason"]}}).modified_count
     out["flat_types"] = db.layouts.update_many({"$and": [{"name": RX, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
-    test_fams = [x["id"] for x in db.projects.find({"kind": "family", "$or": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"family.name": RX}]}, {"id": 1})]
+    test_fams = [x["id"] for x in db.projects.find({"$and": [{"kind": "family", "$or": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"family.name": RX}]}, keep]}, {"id": 1})]
     out["share_links"] = db.share_links.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": {"$ne": True}}, old]}, {"$set": tag, "$min": {"revoked_at": at}}).modified_count
     notes = 0  # tscheck meeting notes leave the Timeline but are kept in timeline_archived
     for p in db.projects.find({"timeline.text": RX}, {"id": 1, "timeline": 1}):

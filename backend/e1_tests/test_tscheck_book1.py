@@ -177,3 +177,37 @@ def test_room_hearts_are_only_real_hearts(B):
     assert any(p.get("pieces") for p in B["pages"] if p["kind"] == "room")
     raw = [p for p in B["pages"] for h in p.get("hearts") or [] if h["title"] and h["title"][0].islower()]
     assert not raw
+
+
+def book_assets(bk):
+    out = set()
+    for p in bk["pages"]:
+        out |= {x for x in (p.get("hero"), p.get("plan"), p.get("design")) if x}
+        out |= {h["asset_id"] for h in (p.get("hearts") or []) + (p.get("pieces") or []) if h.get("asset_id")}
+    return out
+
+
+def test_every_share_book_image_loads_and_nothing_else(owner, F):
+    s = owner.post(f"/families/{F['id']}/shares", json={}).json()
+    bk = httpx.get(f"{BASE}/public/share/{s['token']}/book", timeout=60).json()
+    ids = book_assets(bk)
+    assert any(p.get("pieces") for p in bk["pages"]) and len(ids) > 10
+    bad = [a for a in ids if httpx.get(f"{BASE}/public/share/{s['token']}/media/{a}", params={"variant": "large"}, timeout=60).status_code != 200]
+    assert not bad, bad
+    other = owner.get("/pool/flats/" + F["unit"], params={"per": 96, "page": 1, "view": "boards"}).json()["items"]
+    stranger = next(x["asset_id"] for x in other if x.get("asset_id") and x["asset_id"] not in ids)
+    assert httpx.get(f"{BASE}/public/share/{s['token']}/media/{stranger}", params={"variant": "large"}).status_code == 404
+
+
+def test_every_tv_book_image_loads(owner, F, B):
+    sid = owner.post(f"/families/{F['id']}/present", json={}).json()["id"]
+    code = owner.post(f"/present/{sid}/tv").json()["code"]
+    tok = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}).json()["token"]
+    bad = []
+    for p in B["pages"]:
+        owner.patch(f"/present/{sid}", json={"chapter": "review", "focus": {"book_page": p["n"]}})
+        st = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=60).json()["book"]
+        for a in book_assets({"pages": [st]}):
+            if httpx.get(f"{BASE}/public/tv/media/{a}/large", params={"token": tok}, timeout=60).status_code != 200:
+                bad.append((p["n"], a))
+    assert not bad, bad

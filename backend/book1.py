@@ -170,7 +170,7 @@ async def cached(fid, unit_id, ttl=20):
 def assets_of(book):
     out = set()
     for p in book["pages"]:
-        out |= {x for x in (p.get("hero"), p.get("plan"), p.get("design")) if x} | {h["asset_id"] for h in p.get("hearts") or [] if h.get("asset_id")}
+        out |= {x for x in (p.get("hero"), p.get("plan"), p.get("design")) if x} | {h["asset_id"] for h in (p.get("hearts") or []) + (p.get("pieces") or []) if h.get("asset_id")}
     return out
 
 
