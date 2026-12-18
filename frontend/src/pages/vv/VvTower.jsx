@@ -10,12 +10,13 @@ import { ModelSelect, Models, liveModels } from "./models";
 import { SharedPatterns } from "./patternRows";
 import { SharedProducts } from "./products";
 import { CopyButton } from "./copy1";
+import { plural } from "../../components/TrashButton";
 
 function ApplyModel({ tid, ids, models, onDone }) {
   const [mid, setMid] = useState("");
   const go = async () => {
     const t0 = performance.now();
-    try { const r = await api.post(`/vv/towers/${tid}/apply-model`, { ids, model_id: mid === "none" ? null : mid }); toast.success(`${r.data.updated} flats → ${r.data.model || "No model"}`); onDone(t0); }
+    try { const r = await api.post(`/vv/towers/${tid}/apply-model`, { ids, model_id: mid === "none" ? null : mid }); toast.success(`${plural(r.data.updated, "flat")} → ${r.data.model || "No model"}`); onDone(t0); }
     catch (er) { toast.error(errMsg(er)); }
   };
   return <span className="flex items-center gap-2">
@@ -30,7 +31,7 @@ function TypeBar({ tid, ids, types, models, onDone, onClear }) {
   const [ft, setFt] = useState("");
   const apply = async (e) => {
     e.preventDefault();
-    try { const r = await api.post(`/vv/towers/${tid}/flat-type`, { ids, flat_type: ft }); toast.success(`${r.data.updated} flats → ${r.data.flat_type || "no type"}`); setFt(""); onDone(); }
+    try { const r = await api.post(`/vv/towers/${tid}/flat-type`, { ids, flat_type: ft }); toast.success(`${plural(r.data.updated, "flat")} → ${r.data.flat_type || "no type"}`); setFt(""); onDone(); }
     catch (er) { toast.error(errMsg(er)); }
   };
   return <form onSubmit={apply} className="vv-tint vv-rise sticky top-3 z-20 mb-6 flex flex-wrap items-center gap-3 rounded-[20px] border px-5 py-3" data-testid="vv-type-bar">

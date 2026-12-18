@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../../com
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle } from "../../components/ui/alert-dialog";
 import { Switch } from "../../components/ui/switch";
 import { VvButton, VvQuiet, cx, errCode } from "./kit";
+import { plural } from "../../components/TrashButton";
 
 /* "<Tower> already has N of N — add anyway?" before passing the target (REQ-1607) */
 export function useOverConfirm() {
@@ -67,7 +68,7 @@ export function PasteCodes({ tid, open, onOpenChange, onAdded }) {
     setBusy(true);
     try {
       const r = await run((over) => api.post(`/vv/towers/${tid}/paste`, { text, include_unreadable: unread, confirm_over: over }));
-      if (r) { toast.success(`${r.data.added} flats added · ${r.data.count} of ${r.data.target}`); setText(""); setPv(null); onOpenChange(false); onAdded(); }
+      if (r) { toast.success(`${plural(r.data.added, "flat")} added · ${r.data.count} of ${r.data.target}`); setText(""); setPv(null); onOpenChange(false); onAdded(); }
     } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
   return <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) setPv(null); }}>

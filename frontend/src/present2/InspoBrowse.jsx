@@ -7,6 +7,17 @@ import { Overlays, chipFor, useHearts } from "./InspirationShell";
 
 // PRE4 — Inspirational (pool + "From other homes") and World of Aesthetics as CARD1 cards by category: room chips, category toggles, lazy rows.
 const FIRST = 12;
+const STEP = 4;  // REL1: rows mount a few at a time as the list scrolls, so the first screen paints fast and stays light
+
+function More({ onMore }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) onMore(); }, { rootMargin: "600px" });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, [onMore]);
+  return <div ref={ref} className="h-24 animate-pulse rounded-3xl bg-paper-2" data-testid="p4-more" />;
+}
 const pill = (on) => `flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${on ? "bg-ink text-white" : "bg-white/60 text-ink/75 hover:bg-white"}`;
 
 function useBrowse(sid, tab, init, patch) {
@@ -56,6 +67,9 @@ export function InspoBrowse({ sid, tab, patch, init, onDone }) {
   const h = { ...h0, setSheet: (c) => { if (c && !b.ready) { toast("One moment — loading this room"); return; } h0.setSheet(c); } };  // never a heart for the previous room
   useEffect(() => { h0.setSheet(null); }, [room, cat]);  // eslint-disable-line react-hooks/exhaustive-deps
   const flat = useMemo(() => (d?.groups || []).flatMap((g) => g.cards), [d]);
+  const [shown, setShown] = useState(STEP);
+  useEffect(() => { setShown(STEP); }, [room, cat, tab]);
+  const more = useCallback(() => setShown((n) => n + STEP), []);
   const all = (g) => api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined, group: g.id } })
     .then((r) => setD((x) => ({ ...x, groups: x.groups.map((y) => (y.id === g.id ? r.data.groups.find((z) => z.id === g.id) || y : y)) }))).catch((e) => toast.error(errMsg(e)));
   if (!d) return <div className="space-y-3" data-testid="p4-loading">{[0, 1].map((i) => <div key={i} className="h-48 animate-pulse rounded-3xl bg-paper-2" />)}</div>;
@@ -66,7 +80,8 @@ export function InspoBrowse({ sid, tab, patch, init, onDone }) {
     <p className="text-xs text-ink/50" data-testid="p4-count">{d.total} {d.total === 1 ? "idea" : "ideas"}</p>
     {d.error && <p className="text-sm text-ink/55" data-testid="p4-error">{d.error}</p>}
     {!d.groups.length ? <p className="text-sm text-ink/55" data-testid="p4-empty">Nothing here yet</p>
-      : d.groups.map((g) => <Row key={g.id} g={g} d={d} h={h} onAll={() => all(g)} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
+      : d.groups.slice(0, shown).map((g) => <Row key={g.id} g={g} d={d} h={h} onAll={() => all(g)} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
+    {d.groups.length > shown && <More onMore={more} />}
     <Overlays h={h} list={flat.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }))} d={d} current={d.room || d.all_spaces[0]?.id} chipOf={chipFor(d)} cats={cats} />
   </section>;
 }

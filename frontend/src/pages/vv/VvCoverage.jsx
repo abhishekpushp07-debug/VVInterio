@@ -18,7 +18,7 @@ export default function VvCoverage() {
           <th className="pr-3 text-right">Total</th><th className="pr-3 text-right">Used by flats</th><th className="text-right">Shown in Inspirational</th></tr></thead>
         <tbody>{d.rows.map((r, i) => <tr key={i} className="border-t border-ink/10" data-testid={`vv-coverage-row-${i}`}><td className="py-2.5 pr-3">{r.project || "—"}</td><td className="pr-3">{r.tower || "—"}</td>
           <td className="pr-3">{r.model}</td><td className="pr-3 text-right tabular-nums">{r.total}</td><td className="pr-3 text-right tabular-nums">{r.used_by_flats}</td><td className="text-right tabular-nums">{r.shown_in_inspirational}</td></tr>)}
-          {!d.rows.length && <tr><td colSpan={6} className="py-6 text-ink/55" data-testid="vv-coverage-empty">No pictures yet.</td></tr>}</tbody>
+          {!d.rows.length && <tr><td colSpan={6} className="py-6 text-ink/55" data-testid="vv-coverage-empty">No pictures yet</td></tr>}</tbody>
         <tfoot><tr className="border-t-2 border-ink/20 font-semibold" data-testid="vv-coverage-totals"><td className="py-2.5" colSpan={3}>All</td><td className="pr-3 text-right">{d.totals.total}</td>
           <td className="pr-3 text-right">{d.totals.used_by_flats}</td><td className="text-right">{d.totals.shown_in_inspirational}</td></tr></tfoot>
       </table></div>}

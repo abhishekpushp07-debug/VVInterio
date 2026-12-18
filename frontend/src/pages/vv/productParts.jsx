@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription } from "../../compone
 import { Switch } from "../../components/ui/switch";
 import { VvButton, VvQuiet, cx } from "./kit";
 import { UsedIn } from "./copy1";
+import { plural } from "../../components/TrashButton";
 
 const STEP = 24;
 const field = "glass min-h-[44px] rounded-2xl px-4 text-sm text-ink";
@@ -59,7 +60,7 @@ export function BulkBar({ ids, onDone, onCancel }) {
   const apply = async () => {
     const body = Object.fromEntries(Object.entries(v).filter(([, x]) => String(x).trim() !== "").map(([k, x]) => [k, ["w", "d", "h"].includes(k) ? num(x) : x]));
     if (!Object.keys(body).length) { toast.error("Fill at least one field"); return; }
-    try { await api.post("/vv/products/bulk", { ids: [...ids], set: body }); toast.success(`${ids.size} products updated`); onDone(); } catch (e) { toast.error(errMsg(e)); }
+    try { await api.post("/vv/products/bulk", { ids: [...ids], set: body }); toast.success(`${plural(ids.size, "product")} updated`); onDone(); } catch (e) { toast.error(errMsg(e)); }
   };
   return <div className="vv-tint mb-3 grid gap-2 rounded-2xl border p-3 sm:grid-cols-[repeat(6,minmax(0,1fr))_auto]" data-testid="vv-bulk-bar">
     {["material", "finish", "notes"].map((k) => <input key={k} value={v[k]} onChange={set(k)} placeholder={k[0].toUpperCase() + k.slice(1)} className={field} data-testid={`vv-bulk-${k}`} />)}

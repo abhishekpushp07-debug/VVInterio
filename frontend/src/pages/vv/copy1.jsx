@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { Copy, History, RotateCcw } from "lucide-react";
 import { api, errMsg, media } from "../../lib/api";
+import { plural } from "../../components/TrashButton";
 
 // COPY1 — the Copy dialog (Owner / Designer): what → where → Link or Copy → conflicts → Preview → Apply with progress, Retry, Undo.
 const pill = (on) => `min-h-[44px] rounded-full px-4 text-sm font-semibold transition-colors ${on ? "bg-ink text-white" : "bg-white/70 text-ink/75 hover:bg-white"}`;
@@ -28,9 +29,9 @@ function Targets({ t, sel, setSel, source, onlyHomes }) {
     {t.homes.length ? t.homes.slice(0, 60).map((h) => <Row key={h.id} k={`home:${h.id}`} title={`Home ${h.code}`} sub={h.tower} />) : <p className="text-sm text-ink/55">Every flat has a model.</p>}</div>;
   return <div className="grid gap-4 sm:grid-cols-2">
     <div className="space-y-1.5"><p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/45">All flats on a model</p>
-      {t.models.filter((m) => !(source?.kind === "model" && source.id === m.id)).map((m) => <Row key={m.id} k={`model:${m.id}`} title={`${m.name} · all ${m.flats} flats`} sub={m.tower} />)}</div>
+      {t.models.filter((m) => !(source?.kind === "model" && source.id === m.id)).map((m) => <Row key={m.id} k={`model:${m.id}`} title={`${m.name} · all ${plural(m.flats, "flat")}`} sub={m.tower} />)}</div>
     <div className="space-y-1.5"><p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/45">Shared (tower / project)</p>
-      {t.towers.map((x) => <Row key={x.id} k={`tower:${x.id}`} title={`All flats in ${x.name}`} sub={`${x.flats} flats · shared`} />)}
+      {t.towers.map((x) => <Row key={x.id} k={`tower:${x.id}`} title={`All flats in ${x.name}`} sub={`${plural(x.flats, "flat")} · shared`} />)}
       <Row k={`project:${t.project.id}`} title={`${t.project.name} (whole project)`} sub="all towers" />
       {t.homes.length > 0 && <p className="pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/45">Independent homes</p>}
       {t.homes.slice(0, 40).map((h) => <Row key={h.id} k={`home:${h.id}`} title={`Home ${h.code}`} sub={h.tower} />)}</div>

@@ -8,6 +8,7 @@ import { AddPictures } from "./patterns";
 import { PdfDrop } from "./pdfDrop";
 import { ArchivedProducts, BulkBar, ProductGrid, ProductSheet } from "./productParts";
 import { InlineName, VvButton, VvQuiet, cx } from "./kit";
+import { plural } from "../../components/TrashButton";
 
 /* "Add product categories": the space's suggestions as toggles (on) + "Add another" */
 export function AddCategories({ suggestions, existing, onAdd, testid }) {
@@ -48,7 +49,7 @@ function Head({ c, i, n, canEdit, onMove, reload, onPick, picking, pdf }) {
       <button onClick={() => setAsk(true)} className="grid h-8 w-8 place-items-center rounded-full bg-white/70 text-ink/60" aria-label="Remove category" data-testid={`vv-prod-remove-${t}`}><Trash2 className="h-3.5 w-3.5" /></button>
     </span>}
     <AlertDialog open={ask} onOpenChange={setAsk}><AlertDialogContent className="vv" data-testid="vv-prod-remove-dialog">
-      <AlertDialogTitle>Remove {c.name}{c.count ? ` and its ${c.count} products` : ""}?</AlertDialogTitle>
+      <AlertDialogTitle>Remove {c.name}{c.count ? ` and its ${plural(c.count, "product")}` : ""}?</AlertDialogTitle>
       <AlertDialogDescription>{c.count ? "The products are archived; Undo in Recent changes for 30 days." : "You can undo this in Recent changes."}</AlertDialogDescription>
       <AlertDialogFooter><AlertDialogCancel data-testid="vv-prod-remove-cancel">Keep</AlertDialogCancel><AlertDialogAction onClick={remove} data-testid="vv-prod-remove-confirm">Remove</AlertDialogAction></AlertDialogFooter>
     </AlertDialogContent></AlertDialog>

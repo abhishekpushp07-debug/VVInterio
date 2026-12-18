@@ -96,7 +96,7 @@ async def payload(s):
         f = await db.projects.find_one({"id": s["family_id"]}, {"_id": 0, "name": 1})
         nm = await present2.names(s["unit_id"])
         name = ((f or {}).get("name") or "").replace(" family", "")
-        return {"family": f"{name.split(' ')[-1] if name else 'Your'} family", "flat": " · ".join(x for x in (nm.get("tower"), nm.get("code")) if x), "project": nm.get("project"),
+        return {"family": f"{name.split(' ')[-1] if name else 'Your'} family", "flat": nm.get("tower") or "", "project": nm.get("project"),
                 "flat_type": None, "designs": [], "hearts": [], "expires_at": s["expires_at"], "vv": True}
     c = await SEL.context(s["family_id"], s["unit_id"])
     sel, f = c["sel"], c["f"]

@@ -14,10 +14,24 @@ PIC = "a5cb641179fd"  # AI kids photo credited on approved boards
 MINE = {"moves": [], "reports": []}
 
 
+def board():
+    """REL1: a live approved gallery board that is not in Study now (the library changes; MB-206 is no longer approved)."""
+    if "board" not in MINE:
+        rows = client_for("owner@vvinterio.test").get("/inspiration/boards", params={"per": 120}).json()["boards"]
+        MINE["board"] = next(b["code"] for b in rows if b["room"] != "Study")
+    return MINE["board"]
+
+
+def to_room():
+    return "Study"
+
+
 @pytest.fixture(scope="module")
 def o():
     c = client_for("owner@vvinterio.test")
     yield c
+    for m in DB.card_moves.find({"id": {"$in": MINE["moves"]}, "undone_at": None}, {"_id": 0, "id": 1}):  # REL1: a failed run never leaves a live card moved
+        c.post(f"/cards/moves/{m['id']}/undo")
     DB.card_moves.delete_many({"id": {"$in": MINE["moves"]}})
     DB.card_reports.delete_many({"id": {"$in": MINE["reports"]}})
 
@@ -93,18 +107,18 @@ def test_move_rights():
 
 
 def test_board_move_label_only_and_undo(o, d):
-    before = DB.boards.find_one({"code": "MB-206"}, {"_id": 0})
-    r = d.post("/cards/move", json={"kind": "board", "id": "MB-206", "room": "Study"})
-    assert r.status_code == 200 and r.json()["message"] == "Moved to Study", r.text
+    before, room = DB.boards.find_one({"code": board()}, {"_id": 0}), to_room()
+    r = d.post("/cards/move", json={"kind": "board", "id": board(), "room": room})
+    assert r.status_code == 200 and r.json()["message"] == f"Moved to {room}", r.text
     m = r.json()["move"]
     MINE["moves"].append(m["id"])
     assert m["old"] == {"hero_room": before["hero_room"]} and m["by"] and m["at"]
-    after = DB.boards.find_one({"code": "MB-206"}, {"_id": 0})
+    after = DB.boards.find_one({"code": board()}, {"_id": 0})
     assert {k for k in set(before) | set(after) if before.get(k) != after.get(k)} == {"hero_room"}
-    assert o.get("/inspiration/boards/MB-206").json()["room"] == "Study"
+    assert o.get(f"/inspiration/boards/{board()}").json()["room"] == room
     assert any(x["id"] == m["id"] for x in o.get("/cards/moves").json()["moves"])
     assert d.post(f"/cards/moves/{m['id']}/undo").status_code == 200
-    assert DB.boards.find_one({"code": "MB-206"}, {"_id": 0}) == before
+    assert DB.boards.find_one({"code": board()}, {"_id": 0}) == before
     assert d.post(f"/cards/moves/{m['id']}/undo").status_code == 400
 
 
@@ -128,14 +142,15 @@ def test_picture_move_asks_then_keeps_placements(o):
 
 def test_reports_dismiss_and_move(o):
     e = client_for("estimator@vvinterio.test")
-    r1 = e.post("/cards/report", json={"kind": "board", "id": "MB-206", "suggested_room": "Study"}).json()["report"]
-    r2 = client_for("frontdesk@vvinterio.test").post("/cards/report", json={"kind": "board", "id": "MB-206"}).json()["report"]
+    room = to_room()
+    r1 = e.post("/cards/report", json={"kind": "board", "id": board(), "suggested_room": room}).json()["report"]
+    r2 = client_for("frontdesk@vvinterio.test").post("/cards/report", json={"kind": "board", "id": board()}).json()["report"]
     MINE["reports"] += [r1["id"], r2["id"]]
     assert {r1["id"], r2["id"]} <= {x["id"] for x in o.get("/cards/reports").json()["reports"]}
     assert o.post(f"/cards/reports/{r2['id']}", json={"action": "dismiss"}).json()["message"] == "Report dismissed"
     res = o.post(f"/cards/reports/{r1['id']}", json={"action": "move"}).json()
     MINE["moves"].append(res["move"]["id"])
-    assert res["message"] == "Moved to Study" and res["move"]["report_id"] == r1["id"]
+    assert res["message"] == f"Moved to {room}" and res["move"]["report_id"] == r1["id"]
     assert o.post(f"/cards/moves/{res['move']['id']}/undo").status_code == 200
     st = {x["id"]: x["status"] for x in o.get("/cards/reports", params={"status": "all"}).json()["reports"]}
     assert st[r1["id"]] == "moved" and st[r2["id"]] == "dismissed"

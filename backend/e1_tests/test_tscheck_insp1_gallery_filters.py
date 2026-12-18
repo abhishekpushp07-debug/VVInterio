@@ -7,7 +7,7 @@ from fm2_helpers import DB
 def test_filters_match_and_search():
     o = client_for("owner@vvinterio.test")
     allr = o.get("/inspiration/boards", params={"per": 100}).json()
-    assert allr["total"] >= 415
+    assert 0 < allr["total"] <= DB.boards.count_documents({"mb23_status": "approved"})  # REL1: live — the gallery is the approved library boards with a render
     p = {"room": "Living room", "style": "Jaipur Pink City", "level": "royal", "per": 100}
     r = o.get("/inspiration/boards", params=p).json()
     assert 0 < r["total"] < allr["total"] and len(r["boards"]) == r["total"]

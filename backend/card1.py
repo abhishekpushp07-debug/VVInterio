@@ -137,7 +137,7 @@ async def ping(sid, key):
 
 # ---------- cards per sub-tab ----------
 def card(key, kind, title, aid=None, thumb=None, large=None, room_id=None, details=None, **extra):
-    return {"key": key, "kind": kind, "title": title, "img": thumb or media(aid, "card"), "large": large or media(aid, "original"), "asset_id": aid,
+    return {"key": key, "kind": kind, "title": title, "img": thumb or media(aid, "card"), "large": large or media(aid, "original"), "original": aid and media(aid, "original"), "asset_id": aid,
             "room_id": room_id, "details": {k: v for k, v in (details or {}).items() if v}, **extra}
 
 

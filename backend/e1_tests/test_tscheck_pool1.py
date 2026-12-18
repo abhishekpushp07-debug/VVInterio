@@ -46,7 +46,7 @@ def test_coverage_set_difference(owner, W):
                                                                       "credit": {"$nin": [None, {}]}}, {"_id": 0, "id": 1, "phash": 1})}
     want.update({f"item:{i['id']}": None for i in DB.items.find({"status": "approved", "hero_asset": {"$nin": [None, ""]}}, {"_id": 0, "id": 1})})
     shown = {i for g in owner.get(f"/spec/flats/{W['unit']}/resolved").json()["groups"] for r in g["rooms"] for i in [x["id"] for x in r["items"]]}
-    want.update({f"spec:{s['id']}": None for s in DB.spec_items.find({"archived_at": None, "private": {"$ne": True}}, {"_id": 0, "id": 1}) if s["id"] not in shown})
+    want.update({f"spec:{s['id']}": s.get("phash") for s in DB.spec_items.find({"archived_at": None, "private": {"$ne": True}}, {"_id": 0, "id": 1, "phash": 1}) if s["id"] not in shown})  # REL1: home pictures dedupe by pHash too (repeat test uploads of one photo)
     boards = owner.get("/inspiration/boards", params={"per": 1}).json()["all"]
     assert sum(k.startswith("board:") for k in keys) == boards
     have = set(keys)

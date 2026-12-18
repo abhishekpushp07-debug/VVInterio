@@ -27,6 +27,10 @@ BAD_LINK = "Couldn't open this link — check it"
 UNDO_DAYS = 30
 
 
+def plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
 def norm(code):
     return re.sub(r"\s+", "", code or "").upper()
 

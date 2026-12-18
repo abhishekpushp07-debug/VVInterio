@@ -96,7 +96,7 @@ async def target_state(kind, tid, units=None):
             raise AppError(404, "Model not found")
         n = await db.units.count_documents({"model_id": tid})
         q, site, tower = {"owner_kind": "model", "owner_id": tid}, m["site_id"], m["tower_id"]
-        label = f"{len(units)} flat{'s' if len(units) != 1 else ''} · {m['name']}" if kind == "flats" else f"{m['name']} · all {n} flats"
+        label = f"{vv1.plural(len(units), 'flat')} · {m['name']}" if kind == "flats" else f"{m['name']} · all {vv1.plural(n, 'flat')}"
         spaces = {key(s["name"]): s["id"] for s in m.get("spaces") or []}
         if kind == "flats":  # REQ-1957: only what all these flats already see counts as "already there"
             us = set(units)
@@ -427,7 +427,7 @@ async def used_in(iid: str, user=Depends(vv1.viewer)):
             m = await db.models.find_one({"id": r["owner_id"]}, {"_id": 0, "name": 1, "tower_id": 1})
             t = await db.towers.find_one({"id": (m or {}).get("tower_id")}, {"_id": 0, "name": 1})
             if r.get("only_units"):  # a flat-level addition
-                models.append(f"{len(r['only_units'])} flats of {(m or {}).get('name')} ({(t or {}).get('name')})")
+                models.append(f"{vv1.plural(len(r['only_units']), 'flat')} of {(m or {}).get('name')} ({(t or {}).get('name')})")
                 flats |= set(r["only_units"])
                 continue
             models.append(f"{(m or {}).get('name')} ({(t or {}).get('name')})")
@@ -437,7 +437,7 @@ async def used_in(iid: str, user=Depends(vv1.viewer)):
             towers.append((t or {}).get("name"))
             q = {"tower_id": r["owner_id"]} if r["owner_kind"] == "tower" else {"site_id": r["owner_id"]}
             flats |= {u["id"] async for u in db.units.find({**q, "model_id": {"$nin": [None, ""]}}, {"_id": 0, "id": 1})}
-    parts = models + towers + [f"{len(flats)} flats"]
+    parts = models + towers + [vv1.plural(len(flats), "flat")]
     down = []
     if x["owner_kind"] in ("tower", "project"):  # Move down: pin to one model of that tower / project
         q = {"tower_id": x["owner_id"]} if x["owner_kind"] == "tower" else {"site_id": x["owner_id"]}

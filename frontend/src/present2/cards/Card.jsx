@@ -36,11 +36,20 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [go, onClose]);
+  const [full, setFull] = useState(null);  // REL1: the large copy opens at once, then the original replaces it once loaded (never upscaled)
+  useEffect(() => {
+    setFull(null);
+    if (!c?.original || c.original === (c.large || c.img)) return undefined;
+    const im = new Image();
+    im.onload = () => setFull(c.original);
+    im.src = src(c.original);
+    return () => { im.onload = null; };
+  }, [c?.original, c?.large, c?.img]);
   if (!c) return null;
   const chip = chipOf(c);
   return <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0E1114]/95" role="dialog" aria-label="Large view" data-testid="card-viewer"
     onTouchStart={(e) => { touch.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (touch.current ?? 0); if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
-    {c.large || c.img ? <img src={src(c.large || c.img)} alt={c.title || ""} className="max-h-[92vh] max-w-[94vw] object-contain" draggable={false} data-testid="card-viewer-img" />
+    {c.large || c.img ? <img src={src(full || c.large || c.img)} alt={c.title || ""} className="max-h-[92vh] max-w-[94vw] object-contain" draggable={false} data-original={full || c.original === (c.large || c.img) ? "true" : "false"} data-testid="card-viewer-img" />
       : <div className="h-[60vh] w-[80vw] overflow-hidden rounded-2xl"><Swatches list={c.swatches || []} /></div>}
     <button type="button" onClick={onClose} className={`${round} absolute right-4 top-4`} aria-label="Close" data-testid="card-viewer-close"><X className="h-5 w-5" /></button>
     {list.length > 1 && <><button type="button" onClick={() => go(-1)} className={`${round} absolute left-3 top-1/2 -translate-y-1/2`} aria-label="Previous" data-testid="card-viewer-prev"><ChevronLeft className="h-5 w-5" /></button>

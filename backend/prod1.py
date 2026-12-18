@@ -124,10 +124,10 @@ async def undo_items(x, user):
         if x.get("cat_id"):
             await db.vv_categories.update_one({"id": x["cat_id"]}, {"$set": {"archived_at": None, "archived_by": None}})
         r = await db.vv_items.update_many({"id": {"$in": ids}, "deleted_at": None}, {"$set": {"archived_at": None, "archived_by": None}})
-        return {"products": r.modified_count, "message": f"Undone — {'category and ' if x.get('cat_id') else ''}{r.modified_count} products restored"}
+        return {"products": r.modified_count, "message": f"Undone — {'category and ' if x.get('cat_id') else ''}{vv1.plural(r.modified_count, 'product')} restored"}
     r = await db.vv_items.update_many({"id": {"$in": ids}, "deleted_at": None}, {"$set": {"deleted_at": now_iso(), "deleted_by": user["name"], "deleted_by_undo": x["id"]}})
     await db.pdf_candidates.update_many({"item_id": {"$in": ids}, "status": "added"}, {"$set": {"status": "candidate", "item_id": None}})  # PDF2: picture can be added again
-    return {"products": r.modified_count, "message": f"Undone — {r.modified_count} products removed"}
+    return {"products": r.modified_count, "message": f"Undone — {vv1.plural(r.modified_count, 'product')} removed"}
 
 
 mod1.CHECK_HOOKS.append(check_rows)
@@ -282,7 +282,7 @@ async def remove_cat(cid: str, user=Depends(vv1.editor)):
     at = now_iso()
     await db.vv_items.update_many({"id": {"$in": ids}}, {"$set": {"archived_at": at, "archived_by": user["name"]}})
     await db.vv_categories.update_one({"id": cid}, {"$set": {"archived_at": at, "archived_by": user["name"]}})
-    await vv1.log(c["site_id"], "products", f"Removed {c['name']} and its {len(ids)} products", user, c.get("tower_id"), item_ids=ids, cat_id=cid, undo="remove_cat", undo_until=until(), **mk(c))
+    await vv1.log(c["site_id"], "products", f"Removed {c['name']} and its {vv1.plural(len(ids), 'product')}", user, c.get("tower_id"), item_ids=ids, cat_id=cid, undo="remove_cat", undo_until=until(), **mk(c))
     return {"removed": c["name"], "products": len(ids)}
 
 
@@ -391,7 +391,7 @@ async def bulk(b: BulkIn, user=Depends(vv1.editor)):
         raise AppError(404, "Product not found")
     prev = {x["id"]: {k: x.get(k) for k in upd} for x in xs}
     await db.vv_items.update_many({"id": {"$in": list(prev)}}, {"$set": {**upd, "updated_at": now_iso(), "updated_by": user["name"]}})
-    await vv1.log(xs[0]["site_id"], "products", f"Bulk edit of {len(xs)} products: {', '.join(upd)}", user, xs[0].get("tower_id"), item_ids=list(prev), prev=prev, undo="bulk",
+    await vv1.log(xs[0]["site_id"], "products", f"Bulk edit of {vv1.plural(len(xs), 'product')}: {', '.join(upd)}", user, xs[0].get("tower_id"), item_ids=list(prev), prev=prev, undo="bulk",
                   undo_until=until(), **mk(xs[0]))
     return {"updated": len(xs)}
 
