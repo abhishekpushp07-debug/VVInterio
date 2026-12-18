@@ -42,6 +42,10 @@ async def space_sets(m, archived=False):
         own.setdefault(x["space_id"], []).append(x)
     async for x in db.vv_items.find({**q, "$or": [{"owner_kind": "tower", "owner_id": m["tower_id"]}, {"owner_kind": "project", "owner_id": m["site_id"]}]}, {"_id": 0}).sort("order", 1):
         shared.setdefault((x["owner_kind"], x["space_key"]), []).append(x)
+    import copy1
+    for d in (own, shared):  # COPY1: linked items show their source's current picture + details
+        for k in d:
+            d[k] = await copy1.resolve_links(d[k])
     defaults = m.get("pattern_defaults") or {}
     out = {}
     for s in sorted(m.get("spaces") or [], key=lambda s: s["order"]):

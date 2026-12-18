@@ -8,6 +8,7 @@ import { Spaces } from "./spaces";
 import { ModelPatterns } from "./patternRows";
 import { ModelProducts } from "./products";
 import { ModelPdfs } from "./pdfDrop";
+import { CopyButton } from "./copy1";
 
 function Walk({ m, onSaved }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -96,7 +97,7 @@ export default function VvModel() {
   if (!m) return null;
   const rename = async (name) => { try { setM((await api.patch(`/vv/models/${mid}`, { name })).data); toast.success("Name saved"); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   const badge = <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold" data-testid="vv-model-status">{m.archived ? "Archived" : m.status === "confirmed" ? "Confirmed" : "Draft"}</span>;
-  return <VvShell back={`/vv/towers/${m.tower.id}`} title={<InlineName value={m.name} canEdit={m.can_edit} onSave={rename} testid="vv-model-name" />} sub={`${m.tower.name} · from flat ${m.ref_code}`} viewOnly={!m.can_edit} right={badge} testid="vv-model-page">
+  return <VvShell back={`/vv/towers/${m.tower.id}`} title={<InlineName value={m.name} canEdit={m.can_edit} onSave={rename} testid="vv-model-name" />} sub={`${m.tower.name} · from flat ${m.ref_code}`} viewOnly={!m.can_edit} right={<div className="flex flex-wrap items-center justify-end gap-2">{badge}<CopyButton kind="model" id={m.id} siteId={m.site_id} canEdit={m.can_edit} /></div>} testid="vv-model-page">
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <Spaces key={m.spaces.map((s) => s.id).join()} m={m} onSaved={setM} />

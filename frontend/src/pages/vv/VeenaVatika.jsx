@@ -6,6 +6,7 @@ import { api, errMsg } from "../../lib/api";
 import { Changes, InlineName, Progress, VvButton, VvShell, WalkLink, cx } from "./kit";
 import { SharedPatterns } from "./patternRows";
 import { SharedProducts } from "./products";
+import { CopyButton, CopyHistoryLink } from "./copy1";
 
 const PLAN = [["Aqua", 48], ["Marine", 144], ["Olive", 144], ["Pearl", 72], ["Aries", 72], ["Orion", 48]];
 
@@ -65,7 +66,7 @@ export default function VeenaVatika() {
   const rename = async (name) => { try { await api.patch(`/vv/projects/${d.project.id}`, { name }); toast.success("Name saved"); load(); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   return (
     <VvShell title={<InlineName value={d.project.name} canEdit={d.can_edit} onSave={rename} testid="vv-project-name" />} sub={`${d.total} of ${d.target} flats added`} viewOnly={!d.can_edit}
-      right={d.is_owner && <CoverageLink />}>
+      right={<div className="flex flex-wrap gap-2">{d.is_owner && <CoverageLink />}{d.can_edit && <CopyHistoryLink />}{d.can_edit && <CopyButton kind="project" id={d.project.id} siteId={d.project.id} canEdit label="Copy project…" />}</div>}>
       <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" data-testid="vv-towers">{d.towers.map((t, i) => <TowerCard key={t.id} t={t} i={i} />)}</section>
       <section className="mt-10 max-w-3xl">
         <WalkLink key={d.walkthrough?.url || "none"} walk={d.walkthrough} canEdit={d.can_edit} path={`/vv/projects/${d.project.id}/walkthrough`} onSaved={load} testid="vv-project-walk" />

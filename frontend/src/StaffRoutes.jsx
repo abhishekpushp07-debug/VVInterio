@@ -52,6 +52,7 @@ import VvTower from "./pages/vv/VvTower";
 import VvModel from "./pages/vv/VvModel";
 import VvPdf from "./pages/vv/VvPdf";
 import VvCoverage from "./pages/vv/VvCoverage";
+import VvCopyHistory from "./pages/vv/VvCopyHistory";
 import FocusProject from "./pages/vv/FocusProject";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
 import FlatPlans from "./pages/cus/FlatPlans";
@@ -165,6 +166,7 @@ export default function StaffRoutes() {
         <Route path="vv/models/:mid" element={<VvModel />} />
         <Route path="vv/pdfs/:jid" element={<VvPdf />} />
         <Route path="vv/coverage" element={<VvCoverage />} />
+        <Route path="vv/copy-history" element={<VvCopyHistory />} />
         <Route path="settings/focus-project" element={<FocusProject />} />
         <Route path="add/societies" element={<SimSocieties />} />
         <Route path="add/plans" element={<FlatPlans />} />

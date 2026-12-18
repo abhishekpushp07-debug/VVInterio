@@ -9,6 +9,7 @@ import { AddFlat, EditFlat, PasteCodes } from "./flats";
 import { ModelSelect, Models, liveModels } from "./models";
 import { SharedPatterns } from "./patternRows";
 import { SharedProducts } from "./products";
+import { CopyButton } from "./copy1";
 
 function ApplyModel({ tid, ids, models, onDone }) {
   const [mid, setMid] = useState("");
@@ -85,7 +86,8 @@ export default function VvTower() {
   const rename = async (name) => { try { await api.patch(`/vv/towers/${tid}`, { name }); toast.success("Name saved"); load(); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   return (
     <VvShell back={d.project.test ? `/vv?project=${d.project.id}` : "/vv"} title={<InlineName value={t.name} canEdit={d.can_edit} onSave={rename} testid="vv-tower-name" />} sub={d.project.name} viewOnly={!d.can_edit}
-      right={<div className="min-w-[160px] text-right"><div className="text-sm font-semibold" data-testid="vv-tower-counter">{t.count} of {t.target}</div><div className="mt-1.5 rounded-full bg-white/20"><Progress count={t.count} target={t.target} /></div></div>}>
+      right={<div className="flex flex-wrap items-center justify-end gap-3"><CopyButton kind="tower" id={t.id} siteId={d.project.id} canEdit={d.can_edit} />
+        {d.can_edit && <CopyButton kind="home" home siteId={d.project.id} canEdit label="Copy from…" />}<div className="min-w-[160px] text-right"><div className="text-sm font-semibold" data-testid="vv-tower-counter">{t.count} of {t.target}</div><div className="mt-1.5 rounded-full bg-white/20"><Progress count={t.count} target={t.target} /></div></div></div>}>
       <div className="mb-8 flex flex-wrap items-center gap-3">
         <label className="glass flex min-h-[44px] items-center gap-2 rounded-2xl px-4"><Search className="h-4 w-4 text-ink/40" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search code" className="w-32 bg-transparent text-sm text-ink outline-none" data-testid="vv-search" /></label>
