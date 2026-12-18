@@ -28,6 +28,9 @@ def run(db=None, before=None):
     tunits = [x["id"] for x in db.units.find({"site_id": "personal-homes", "label": RX}, {"id": 1})]
     out["spec_items"] = db.spec_items.update_many({"$and": [{"$or": [{"site_id": {"$in": tsites}}, {"place_id": {"$in": tunits}}], "archived_at": None}, old]}, {"$set": tag}).modified_count
     out["tags"] = db.tags.update_many({"$and": [{"name": {"$regex": "^tscheck", "$options": "i"}, "archived_at": None}, old]}, {"$set": {"archived_at": at, "archived_reason": "test residue (tscheck)"}}).modified_count  # CAT1 test tags
+    tjobs = [x["id"] for x in db.pdf_jobs.find({"$or": [{"site_id": {"$in": tsites}}, {"place_id": {"$in": tunits}}], "archived_at": None}, {"id": 1})]  # PDF1 review sets + PDFs
+    out["pdf_jobs"] = db.pdf_jobs.update_many({"id": {"$in": tjobs}}, {"$set": tag}).modified_count
+    out["pdf_candidates"] = db.pdf_candidates.update_many({"job_id": {"$in": tjobs}, "archived": {"$ne": True}}, {"$set": {"archived": True, "archived_reason": tag["archived_reason"]}}).modified_count
     out["flat_types"] = db.layouts.update_many({"$and": [{"name": RX, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
     test_fams = [x["id"] for x in db.projects.find({"kind": "family", "$or": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"family.name": RX}]}, {"id": 1})]
     out["share_links"] = db.share_links.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": {"$ne": True}}, old]}, {"$set": tag, "$min": {"revoked_at": at}}).modified_count

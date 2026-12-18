@@ -1,0 +1,92 @@
+{
+ "p100": {
+  "id": "pdf-b315470a25d4",
+  "status": "done",
+  "pages": 100,
+  "seconds": 39.6,
+  "counts": {
+   "candidates": 200,
+   "pages": 100,
+   "filtered": 200
+  },
+  "mb": 7.5
+ },
+ "health": {
+  "baseline_p95_ms": 24.7,
+  "during_p95_ms": 24.1,
+  "calls_during": 174,
+  "p95_increase_ms": -0.6
+ },
+ "p40": {
+  "trials": [
+   {
+    "id": "pdf-df49d854d58c",
+    "status": "done",
+    "pages": 40,
+    "seconds": 16.9,
+    "counts": {
+     "candidates": 80,
+     "pages": 40,
+     "filtered": 80
+    },
+    "mb": 3.0
+   },
+   {
+    "id": "pdf-843fc22196ac",
+    "status": "done",
+    "pages": 40,
+    "seconds": 16.5,
+    "counts": {
+     "candidates": 80,
+     "pages": 40,
+     "filtered": 80
+    },
+    "mb": 3.0
+   },
+   {
+    "id": "pdf-f9c2925008cd",
+    "status": "done",
+    "pages": 40,
+    "seconds": 18.2,
+    "counts": {
+     "candidates": 80,
+     "pages": 40,
+     "filtered": 80
+    },
+    "mb": 3.0
+   }
+  ],
+  "seconds": 18.2
+ },
+ "guard": {
+  "collections": [
+   "films",
+   "film_links",
+   "tours",
+   "tour_links",
+   "plan_files",
+   "present_sessions",
+   "meetings",
+   "fit_cur",
+   "fit_data",
+   "fit_flat",
+   "fit_layouts",
+   "fit_rooms",
+   "fit_cards",
+   "fit_kits",
+   "slot_claims",
+   "placements",
+   "units",
+   "towers",
+   "floors",
+   "sites",
+   "layouts",
+   "pictures",
+   "boards",
+   "tag_usage"
+  ],
+  "changed": [],
+  "excluded": "the load check's own new tscheck society"
+ },
+ "note": "Generated tscheck PDFs (2 photos + banner + icon per page). A real ~30 MB vendor catalogue is the Owner's human check."
+}

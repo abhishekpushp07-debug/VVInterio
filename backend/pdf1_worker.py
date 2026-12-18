@@ -60,11 +60,22 @@ def picture(doc, xref):
     return data, mime, img
 
 
+def put(path, data, mime):
+    """The object store sometimes answers 500 under load — retry any failure a few times before the job stops."""
+    for attempt in range(5):
+        try:
+            return put_object(path, data, mime)
+        except Exception:
+            if attempt == 4:
+                raise
+            time.sleep(1.5 * (attempt + 1))
+
+
 def store(pool, base, data, mime, img):
     ext = mime.split("/")[1]
     paths = {"original": f"{base}/original.{ext}", "card": f"{base}/card.webp", "thumb": f"{base}/thumb.webp"}
-    futs = [pool.submit(put_object, paths["original"], data, mime), pool.submit(put_object, paths["card"], webp(img, 1024, 78), "image/webp"),
-            pool.submit(put_object, paths["thumb"], webp(img, 320, 66), "image/webp")]
+    futs = [pool.submit(put, paths["original"], data, mime), pool.submit(put, paths["card"], webp(img, 1024, 78), "image/webp"),
+            pool.submit(put, paths["thumb"], webp(img, 320, 66), "image/webp")]
     return paths, futs
 
 
