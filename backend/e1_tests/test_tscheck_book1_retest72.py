@@ -4,12 +4,19 @@ import re
 
 import fitz
 import httpx
+import pytest
 
 BASE = "http://localhost:8001/api"
-FID, TOKEN = "8291a7e5ba30", "0-PpeayqZ98fU5fR2HCeZiu7CrT0YsCq"
-LIVE_SP_ASSET = "772511eb-7b31-57df-9295-5298e1699d2a"   # sp-275c3e22c993
-ARCH_SP_ASSET = "8b3a6471-3c34-5a05-9be2-0fb44ce50acc"   # sp-ac8bfa576a57
-LOOSE_TITLE = "white bath towel on white wooden cabinet"  # pic:2476d44d6cfe
+FID = TOKEN = LIVE_SP_ASSET = ARCH_SP_ASSET = LOOSE_TITLE = BALCONY = None  # set from a live tscheck family (book1_fixture.make), not a deleted briefing family
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _live_family():
+    global FID, TOKEN, LIVE_SP_ASSET, ARCH_SP_ASSET, LOOSE_TITLE, BALCONY
+    from book1_fixture import make
+    d = make()
+    FID, TOKEN, LIVE_SP_ASSET, ARCH_SP_ASSET = d["family_id"], d["share_token"], d["live_specific_asset"], d["archived_specific_asset"]
+    LOOSE_TITLE, BALCONY = d["loose_title"].lower(), d["balcony_title"]
 
 
 def _h():
@@ -38,7 +45,7 @@ def test_specific_heart_on_living():
 def test_balcony_loved_board():
     p = _book()[12]
     assert p["title"] == "Balcony" and p["design"] is None
-    assert [h["kind"] for h in p["hearts"]] == ["poster"] and p["hearts"][0]["title"] == "Cinnamon Oak"
+    assert [h["kind"] for h in p["hearts"]] == ["poster"] and p["hearts"][0]["title"] == BALCONY
 
 
 def test_archived_specific_excluded_json_share_pdf():
@@ -50,7 +57,7 @@ def test_archived_specific_excluded_json_share_pdf():
     pdf = httpx.get(f"{BASE}/book/families/{FID}/pdf", headers=_h(), timeout=180)
     assert pdf.status_code == 200
     txt = "".join(pg.get_text() for pg in fitz.open(stream=io.BytesIO(pdf.content), filetype="pdf")).lower()
-    assert "wardrobe idea" not in txt and "cinnamon oak" in txt
+    assert "wardrobe idea" not in txt and BALCONY.lower() in txt
 
 
 def test_room_hearts_have_kind_pieces_separate():

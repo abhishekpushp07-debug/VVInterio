@@ -1,8 +1,17 @@
 """Retest 73: fixture share token book images, privacy, content, survival."""
 import json, re, httpx
+import pytest
 
 BASE = "http://localhost:8001/api"
-TOK = "33o8SUnnshdqt9LrZF7tRHhov13nE29G"
+TOK = BALCONY = None  # a live tscheck family's share (book1_fixture.make)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _live_family():
+    global TOK, BALCONY
+    from book1_fixture import make
+    d = make()
+    TOK, BALCONY = d["share_token"], d["balcony_title"]
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 
 
@@ -38,7 +47,7 @@ def test_hearts_fixture_content():
     loved = [p for p in pages if p["kind"] == "loved"][0]
     assert any(h["title"].lower() == "white bath towel on white wooden cabinet" for h in loved["hearts"])
     bal = by["Balcony"]["hearts"]
-    assert [h["kind"] for h in bal] == ["poster"] and bal[0]["title"] == "Cinnamon Oak"
+    assert [h["kind"] for h in bal] == ["poster"] and bal[0]["title"] == BALCONY
     assert "wardrobe idea" not in json.dumps(pages).lower()
     for p in pages:
         if p["kind"] == "room":

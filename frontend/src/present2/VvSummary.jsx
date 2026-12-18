@@ -18,6 +18,7 @@ export function VvSummary({ sid, onPage, fallback }) {
     <div className="grid min-h-[280px] place-items-center rounded-[20px] border border-dashed border-[#C9BBA6]"><p className="px-6 text-center font-serif text-2xl italic text-[#7A7065] sm:text-3xl" data-testid="vv-summary-pending-note">Your selections will appear here after confirmation</p></div></main>;
   const dl = async () => { setBusy(true); try { await downloadVersion(sid, n, book?.family); } catch { toast.error("Couldn't download — try again"); } finally { setBusy(false); } };
   return <main className="mt-8 space-y-4" data-testid="vv-summary">
+    <PicksStrip sid={sid} testid="p3-picks-summary" />
     <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-end gap-2"><Badge v={d.version} /><Versions sid={sid} d={d} name={book?.family} /></div>
     {book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onPage} onDownload={dl} downloading={busy} downloadLabel="Download book (PDF)" />
       : <div className="mx-auto aspect-[297/210] max-w-[1180px] animate-pulse rounded-[6px] bg-[#EFE8DC]" />}

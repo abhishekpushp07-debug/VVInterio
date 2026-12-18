@@ -1,7 +1,7 @@
 """PRE5 UI fixture: 'uitest PRE5' — VV flat A (Aqua · Model A, 8 spaces; Living room Sofa ×3 + Cushions ×2 (allow several); Kitchen "Hob" and
 Master bedroom "Wardrobe" with no products → "Not chosen"), Pearl · Model P ("Pearl sofa"), family B on Pearl's flat. Family A has picks from
 Pattern (Living room), Specific (Cushions), Inspirational (Pearl sofa → Living room Sofa; a pool picture → Study), WoA (a board as Bedroom 2's look,
-another for the Whole home). Older family = BOOK1 (7211078ba654), untouched. Uploads stay on Emergent (localhost).
+another for the Whole home). Family C (same flat, unconfirmed) has Pearl sofa + 2 WoA boards. Older family = BOOK1 (7211078ba654), untouched. Uploads stay on Emergent (localhost).
   cd /app/backend && python e1_tests/uitest_pre5_fixture.py        → resets, prints Present URLs
   cd /app/backend && python e1_tests/uitest_pre5_fixture.py --drop → removes it (its versions + PDFs records too)"""
 import json
@@ -66,7 +66,11 @@ def make(name=NAME):
     boards = next(g for g in o.get(f"/card1/{sa}/woa", params={"category": "boards"}).json()["groups"] if g["id"] == "boards")["cards"]
     heart(o, sa, boards[0], [spa["Bedroom 2"]], look=True)
     heart(o, sa, boards[1], whole=True)
-    return {"project": p["project"]["id"], "A": {"family": fa, "present": f"/present/{sa}", "session": sa}, "B": {"family": fb, "present": f"/present/{sb}", "session": sb},
+    fc, sc = family(o, f"{name} C", ua)  # unconfirmed: Pearl sofa + two WoA boards → "Your picks" thumbnails in Summary
+    heart(o, sc, ps, [liv], category_name="Sofa")
+    heart(o, sc, boards[0], [spa["Bedroom 2"]], look=True)
+    heart(o, sc, boards[1], whole=True)
+    return {"project": p["project"]["id"], "C": {"family": fc, "present": f"/present/{sc}", "session": sc}, "A": {"family": fa, "present": f"/present/{sa}", "session": sa}, "B": {"family": fb, "present": f"/present/{sb}", "session": sb},
             "older": BOOK1, "spaces_A": spa, "pearl_sofa": ps["key"], "boards": [boards[0]["key"], boards[1]["key"]]}
 
 
