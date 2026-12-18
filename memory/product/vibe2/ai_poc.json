@@ -1,0 +1,154 @@
+{
+ "picked": [
+  {
+   "picture_id": "b32c4701a34d",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-107"
+   ]
+  },
+  {
+   "picture_id": "a3a63cbc134d",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-058"
+   ]
+  },
+  {
+   "picture_id": "a2341e4823aa",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-100"
+   ]
+  },
+  {
+   "picture_id": "45bcd5c7e51d",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-058"
+   ]
+  },
+  {
+   "picture_id": "2387625773f7",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-107"
+   ]
+  },
+  {
+   "picture_id": "7d80b87f1329",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-100"
+   ]
+  },
+  {
+   "picture_id": "b90b14b1264a",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-101"
+   ]
+  },
+  {
+   "picture_id": "87f66f297b94",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-064"
+   ]
+  },
+  {
+   "picture_id": "a4778c431449",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-392"
+   ]
+  },
+  {
+   "picture_id": "5612450fbbd7",
+   "room": "Living",
+   "boards": [
+    "VB-MB-064"
+   ]
+  }
+ ],
+ "made": [
+  {
+   "target": 1,
+   "board": "MB-107",
+   "room": "Kids room",
+   "picture_id": "b32c4701a34d",
+   "inr": 6.16
+  },
+  {
+   "target": 2,
+   "board": "MB-058",
+   "room": "Kids room",
+   "picture_id": "a3a63cbc134d",
+   "inr": 6.16
+  },
+  {
+   "target": 3,
+   "board": "MB-100",
+   "room": "Kids room",
+   "picture_id": "a2341e4823aa",
+   "inr": 6.16
+  },
+  {
+   "target": 4,
+   "board": "MB-058",
+   "room": "Kitchen",
+   "picture_id": "45bcd5c7e51d",
+   "inr": 6.16
+  },
+  {
+   "target": 5,
+   "board": "MB-107",
+   "room": "Kitchen",
+   "picture_id": "2387625773f7",
+   "inr": 6.16
+  },
+  {
+   "target": 6,
+   "board": "MB-100",
+   "room": "Kitchen",
+   "picture_id": "7d80b87f1329",
+   "inr": 6.16
+  },
+  {
+   "target": 7,
+   "board": "MB-101",
+   "room": "Dining",
+   "picture_id": "b90b14b1264a",
+   "inr": 6.16
+  },
+  {
+   "target": 8,
+   "board": "MB-064",
+   "room": "Dining",
+   "picture_id": "87f66f297b94",
+   "inr": 6.16
+  },
+  {
+   "target": 9,
+   "board": "MB-392",
+   "room": "Dining",
+   "picture_id": "a4778c431449",
+   "inr": 6.16
+  },
+  {
+   "target": 10,
+   "board": "MB-064",
+   "room": "Living",
+   "picture_id": "5612450fbbd7",
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 61.6,
+  "cap_inr": 1500.0,
+  "calls": 10,
+  "images": 10,
+  "per_image_inr": 6.16
+ },
+ "at": "2026-12-18T05:56:04.948651+00:00"
+}
