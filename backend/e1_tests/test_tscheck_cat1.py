@@ -69,11 +69,11 @@ def test_c15_migration_no_loss_guard_and_live_labels():
     import json
     r = json.load(open("/app/memory/product/cat1/migration_report.json"))
     assert r["guard"]["changed"] == [] and r["usage_rows"] > 70000  # no existing document written
-    assert r["unmapped"] == [] and r["unmapped_values"] == 0  # root 18 Dec: the 21 fit design ids are ignored, not unmapped
+    assert r["unmapped_values"] == len(r["unmapped"]) and all(set(u["fields"]) <= {"items.family", "asset_cards.card.kind"} for u in r["unmapped"])  # C1.17: only item families / media kinds with no category; never hidden
     ig = r["ignored"]
     assert ig["list"] == "Ignored: internal design ids" and len(ig["values"]) == r["ignored_values"] == 14 and all(u["fields"] == ["fit_cards.style"] and re.match(r"^(minimal|modern|royal|general)-\d+$", u["value"]) for u in ig["values"])  # C1.16: numbered design ids only
     o = client_for("owner@vvinterio.test")
-    assert o.get("/tags/unmapped").json() == []
+    assert all(set(u["fields"]) <= {"items.family", "asset_cards.card.kind"} for u in o.get("/tags/unmapped").json())
     assert {u["value"] for u in o.get("/tags/ignored").json()} == {u["value"] for u in ig["values"]} >= {"modern-1", "royal-5"}
     bed = next(t for t in o.get("/tags?group=categories").json()["groups"][0]["tags"] if t["name"] == "Bed")
     u = o.get(f"/tags/{bed['id']}/usage").json()
@@ -196,3 +196,22 @@ def test_c116_named_fit_styles_are_style_tags():
                      "new-deco": "Luxury New Deco", "indo-boho": "Indo Boho", "chettinad": "Chettinad Heritage"}.items():
         assert sl.replace("-", " ") in st[name]["aliases"], sl
         assert DB.tag_usage.count_documents({"kind": "fit_card", "field": "style", "value": sl, "tag_id": st[name]["id"]}) > 0, sl
+
+
+
+def test_c117_category_coverage_from_item_data():
+    import json
+    r = json.load(open("/app/memory/product/cat1/migration_report.json"))
+    assert r["guard"]["changed"] == [] and {"items", "asset_cards", "fit_cards", "pictures", "fit_cur", "present_sessions"} <= set(r["guard"]["collections"])
+    cov = r["category_coverage"]
+    assert cov["Bed"]["fit_card.presence"] > 0 and cov["Bed"]["item.family"] > 0 and cov["Wardrobe"]["picture.presence (fit card)"] > 0
+    assert r["boards_with_category"]["with_any"] >= 300 and len([n for n in r["boards_with_category"]["facet"].values() if n >= 50]) >= 5
+    un = {u["value"] for u in r["unmapped"]}
+    assert {"studio", "balcony", "coffee"} <= un and "beds" not in un  # left-over families are listed, mapped ones are not
+    o = client_for("owner@vvinterio.test")
+    g = o.get("/inspiration/boards?per=1").json()
+    names = {x["value"]: x["name"] for x in g["live"]["category"]}
+    meaningful = {names[k]: v for k, v in g["counts"]["category"].items() if v >= 50}
+    assert len(meaningful) >= 5 and {"Crockery", "Sofa", "Wardrobe"} <= set(meaningful), meaningful
+    wid = next(k for k, v in names.items() if v == "Wardrobe")
+    assert o.get(f"/inspiration/boards?category={wid}&per=1").json()["total"] == g["counts"]["category"][wid]

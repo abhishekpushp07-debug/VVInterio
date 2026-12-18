@@ -157,7 +157,7 @@ class TestCountsIgnored:
         assert [x for x in u["examples"] if x.get("thumb_url")], f"Bed: {u['count']} uses, 0 thumbnails"
 
     def test_unmapped_empty_ignored_21(self, o):
-        assert o.get(f"{BASE_URL}/tags/unmapped").json() == []
+        assert all(set(u["fields"]) <= {"items.family", "asset_cards.card.kind"} for u in o.get(f"{BASE_URL}/tags/unmapped").json())  # C1.17
         ig = o.get(f"{BASE_URL}/tags/ignored").json()
         assert len(ig) == 14 and all(x["reason"] == "Ignored: internal design ids" for x in ig)
         rep = json.load(open("/app/memory/product/cat1/migration_report.json"))

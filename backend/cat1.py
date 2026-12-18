@@ -410,6 +410,65 @@ def lookup(ix, group, field, v):
     return []
 
 
+# C1.17 category coverage from item data we already hold (synonyms; links only, never a rewrite)
+PRESENCE_CATEGORY = {"bed": "Bed", "wardrobe": "Wardrobe", "sofa": "Sofa", "tv_unit": "TV unit", "crockery": "Crockery", "ceiling_feature": "False ceiling"}
+PRESENCE_MIN = 0.5  # the ASSET1 item classifier's score for "this item is in the picture"
+FAMILY_CATEGORY = {"falseceiling": "False ceiling", "headboard": "Bed", "bframe": "Bed", "beds": "Bed", "mattresses": "Bed", "studychair": "Study", "desk": "Study",
+                   "crockery": "Crockery", "trolley": "Crockery", "dbench": "Dining", "dining": "Dining", "banquette": "Dining", "sofas": "Sofa",
+                   "wardrobes": "Wardrobe", "loftwardrobes": "Wardrobe", "shoe": "Shoe rack", "media": "TV unit", "mandir": "Pooja", "dresser": "Dresser",
+                   "display": "Storage", "utilitycabinet": "Storage", "balconycabinet": "Storage", "smartstorage": "Kitchen", "kitchenrun": "Kitchen", "pantry": "Kitchen",
+                   "appliance": "Kitchen", "cornercabinet": "Kitchen", "sinkcabinet": "Kitchen", "pillows": "Decor", "blanketthrows": "Decor", "sheetsduvets": "Decor",
+                   "bedspreads": "Decor", "bedrunners": "Decor", "slipcovers": "Decor", "sofacushions": "Decor"}
+
+
+async def coverage(ix, ops, unmapped):
+    from pymongo import UpdateOne
+    cat = lambda name: ix.get(("categories", norm(name)))  # noqa: E731
+    pics = {p["id"] async for p in db.pictures.find({}, {"_id": 0, "id": 1})}
+    n = 0
+
+    def link(kind, ref, field, value, tid):
+        ops.append(UpdateOne({"kind": kind, "ref_id": ref, "field": field, "value": value, "tag_id_seed": tid},
+                             {"$setOnInsert": {"kind": kind, "ref_id": ref, "field": field, "value": value, "tag_id_seed": tid, "tag_id": tid, "at": now_iso()}}, upsert=True))
+
+    def miss(field, value):
+        u = unmapped.setdefault(f"categories|{value}", {"group": "categories", "value": value, "fields": set(), "count": 0})
+        u["fields"].add(field)
+        u["count"] += 1
+    async for f in db.fit_cards.find({"presence": {"$exists": True}}, {"_id": 0, "id": 1, "presence": 1}):
+        for item, p in (f.get("presence") or {}).items():
+            if not isinstance(p, (int, float)) or p < PRESENCE_MIN:
+                continue
+            tid = cat(PRESENCE_CATEGORY.get(item, item))
+            if not tid:
+                miss("fit_cards.presence", item)
+                continue
+            link("fit_card", f["id"], "presence", item, tid)
+            if f["id"] in pics:  # the fit option picture is a library picture: boards using it inherit the category
+                link("picture", f["id"], "presence (fit card)", item, tid)
+                n += 1
+            n += 1
+    async for i in db.items.find({}, {"_id": 0, "id": 1, "family": 1}):
+        tid = cat(FAMILY_CATEGORY.get(i.get("family"), i.get("family") or ""))
+        if tid:
+            link("item", i["id"], "family", i["family"], tid)
+            n += 1
+        elif i.get("family"):
+            miss("items.family", i["family"])
+    async for a in db.asset_cards.find({}, {"_id": 0, "id": 1, "card": 1}):
+        k = (a.get("card") or {}).get("kind") if isinstance(a.get("card"), dict) else None
+        tid = cat(k) if k else None
+        if tid:
+            link("asset_card", a["id"], "card.kind", k, tid)
+            n += 1
+        elif k:
+            miss("asset_cards.card.kind", k)
+    if len(ops) >= 1:
+        await db.tag_usage.bulk_write(ops, ordered=False)
+        ops.clear()
+    return n
+
+
 async def migrate():
     from pymongo import UpdateOne
     ix, ops, unmapped, ignored, n = await index(), [], {}, {}, 0
@@ -444,6 +503,7 @@ async def migrate():
                     if len(ops) >= 2000:
                         await db.tag_usage.bulk_write(ops, ordered=False)
                         ops = []
+    n += await coverage(ix, ops, unmapped)
     if ops:
         await db.tag_usage.bulk_write(ops, ordered=False)
     res = {"links": n, "usage_rows": await db.tag_usage.count_documents({}), "at": now_iso()}
