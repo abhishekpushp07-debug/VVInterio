@@ -163,7 +163,12 @@ def regional_ok(p, board_text):
     return all(w.lower()[:5] in board_text for w in REGIONAL.findall(pic_text(p)))
 
 
+NOT_BALCONY = re.compile(r"\b(pool|poolside|villa|resort|lawn|backyard|yard|exterior|facade|fa\u00e7ade|driveway|courtyard|estate)\b", re.I)
+
+
 def fits_row(p, room):
+    if room == "Balcony" and NOT_BALCONY.search(pic_text(p)):  # an apartment balcony or terrace, never a villa pool deck, resort garden or house exterior
+        return False
     return not white_void(p) and not CGI.search(pic_text(p)) and p.get("angle") != "detail" and caption_room_ok(p, room) and num(p.get("room_conf"), 1) >= 0.7
 
 

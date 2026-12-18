@@ -1,0 +1,136 @@
+"""VB2 poster spot check at full resolution (1400 px wide posters, never scaled down).
+  python scripts/vibe1_spot.py auto              → measured checks on every approved poster (render, gates, room tags, credits, near-duplicates, balcony rows)
+  python scripts/vibe1_spot.py heads ID ...      → title bands of 3 posters per sheet (/tmp/vb2spot/heads_*.jpg)
+  python scripts/vibe1_spot.py feet ID ...       → credit footers of 4 posters per sheet
+  python scripts/vibe1_spot.py pages ID          → the whole poster in 1400×800 full-width crops
+  python scripts/vibe1_spot.py reject '{"pid": "reason"}'  → spot-check reject (never picked again anywhere); then vibe1_review.py settle
+  python scripts/vibe1_spot.py rows ROOM         → every approved poster's ROOM row at poster size (e.g. Balcony)"""
+import json
+import os
+import random
+import sys
+from itertools import combinations
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from vibe1_review import D, R, fetch, now  # noqa: E402
+
+TMP = "/tmp/vb2spot"
+os.makedirs(TMP, exist_ok=True)
+ROOM_CLASS = {"Living": "living", "Master bedroom": "bedroom", "Kids room": "kids", "Kitchen": "kitchen", "Dining": "dining",
+              "Study": "study", "Pooja": "pooja", "Balcony": "balcony", "Bath": "bath", "Foyer": "foyer"}
+
+
+def room_ok(room, rc):
+    want = ROOM_CLASS.get(room)
+    return not want or not rc or rc == want or rc.startswith(want + "_") or (want == "bedroom" and rc == "master_bedroom")
+
+
+def approved():
+    return list(D.vibe_boards.find({"status": "approved"}, {"_id": 0}).sort("id", 1))
+
+
+def poster(vb):
+    return fetch(vb["render"]["asset_id"])
+
+
+def dhash(img):
+    a = np.asarray(img.convert("L").resize((17, 16)), dtype=np.int16)
+    return (a[:, 1:] > a[:, :-1]).flatten()
+
+
+def sample():
+    b = approved()
+    random.Random(28).shuffle(b)
+    royal = [x for x in b if x["level"] == "royal"]
+    rest = [x for x in b if x["level"] != "royal"]
+    return sorted([x["id"] for x in (royal + rest)[:60]])
+
+
+def auto():
+    out = []
+    for vb in approved():
+        pics = [(r["room"], p) for r in vb["rows"] for p in r["pictures"]]
+        f = []
+        if not (vb.get("render") or {}).get("asset_id"):
+            f.append("no render")
+        f += [f"gate {k}" for k, v in (vb.get("gates") or {}).items() if not v]
+        f += [f"no credit {p['picture_id']}" for _, p in pics if not R.credit_line(p).strip()]
+        f += [f"{room} row holds a {p.get('room_class')} picture {p['picture_id']}" for room, p in pics
+              if not room_ok(room, p.get("room_class"))]
+        hs = {p["picture_id"]: dhash(fetch(p["asset_id"])) for _, p in pics}
+        f += [f"near-duplicate {a}/{b} ({int((hs[a] != hs[b]).sum())})" for a, b in combinations(hs, 2) if (hs[a] != hs[b]).sum() <= 10]
+        out.append({"id": vb["id"], "level": vb["level"], "title": vb["title"], "rooms": [r["room"] for r in vb["rows"]],
+                    "balcony": [p["picture_id"] for r in vb["rows"] if r["room"] == "Balcony" for p in r["pictures"]], "flags": f})
+    json.dump(out, open(f"{TMP}/auto.json", "w"), indent=1)
+    print(json.dumps({"approved": len(out), "flagged": [o for o in out if o["flags"]], "with_balcony": [o["id"] for o in out if o["balcony"]],
+                      "sample60": sample()}))
+
+
+def stack(parts, name):
+    h = sum(p.height for p in parts) + 12 * (len(parts) - 1)
+    s = Image.new("RGB", (max(p.width for p in parts), h), (40, 40, 40))
+    y = 0
+    for p in parts:
+        s.paste(p, (0, y))
+        y += p.height + 12
+    s.save(f"{TMP}/{name}.jpg", quality=88)
+
+
+def bands(ids, top, per, name):
+    for k in range(0, len(ids), per):
+        parts = []
+        for i in ids[k:k + per]:
+            im = poster(D.vibe_boards.find_one({"id": i}))
+            parts.append(im.crop((0, 0, im.width, 330)) if top else im.crop((0, im.height - 250, im.width, im.height)))
+        stack(parts, f"{name}_{k // per:02d}")
+    print(sorted(f for f in os.listdir(TMP) if f.startswith(name)))
+
+
+def pages(i):
+    im = poster(D.vibe_boards.find_one({"id": i}))
+    for k, y in enumerate(range(0, im.height, 800)):
+        im.crop((0, y, im.width, min(y + 800, im.height))).save(f"{TMP}/{i}_{k}.jpg", quality=90)
+    print(im.size, (im.height + 799) // 800)
+
+
+def rows(room):
+    for vb in approved():
+        if not any(r["room"] == room for r in vb["rows"]):
+            continue
+        H, ops, _, _ = R.plan(vb, R.ImageDraw.Draw(Image.new("RGB", (10, 10))))
+        y0 = y1 = None
+        cur = None
+        for op in ops:
+            if op[0] == "text" and op[2] in [r["room"].upper() for r in vb["rows"]]:
+                cur = op[2]
+            if op[0] == "pic" and cur == room.upper():
+                y0 = op[1][1] - 44 if y0 is None else y0
+                y1 = op[1][1] + op[1][3]
+        im = poster(vb)
+        im.crop((0, y0, im.width, y1)).save(f"{TMP}/row_{room}_{vb['id']}.jpg", quality=90)
+    print(sorted(f for f in os.listdir(TMP) if f.startswith(f"row_{room}")))
+
+
+def reject(why):
+    for pid, reason in why.items():
+        D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected", "reason": reason, "round": "spot",
+                                                                          "by": "builder poster spot check (full resolution)", "at": now()}}, upsert=True)
+        D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": pid}, {"$set": {"reason": reason, "round": "spot", "at": now()}}, upsert=True)
+    print({"rejected": len(why)})
+
+
+if __name__ == "__main__":
+    c = sys.argv[1]
+    if c == "reject":
+        reject(json.loads(sys.argv[2]))
+    elif c == "auto":
+        auto()
+    elif c in ("heads", "feet"):
+        bands(sys.argv[2:] or sample(), c == "heads", 3 if c == "heads" else 4, c)
+    elif c == "pages":
+        pages(sys.argv[2])
+    elif c == "rows":
+        rows(sys.argv[2])
