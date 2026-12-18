@@ -127,7 +127,7 @@ async def _rows(since: str | None) -> list[dict]:
         if it and it.get("owner_kind") == "model":
             mod = models.get(it["owner_id"])
         src = it or mod or {}
-        place = " · ".join(x for x in (sites.get(src.get("site_id")), towers.get(src.get("tower_id")), (mod or {}).get("name") and f"Model {mod['name']}",
+        place = " · ".join(x for x in (sites.get(src.get("site_id")), towers.get(src.get("tower_id")), (mod or {}).get("name") and (mod["name"] if mod["name"].lower().startswith("model") else f"Model {mod['name']}"),
                                        r["area"].split(":", 1)[1] if r["area"].startswith("sync1:") else None) if x)
         lo = landed(r)
         out.append({"id": r["id"], "name": name, "type": typ, "place": place or "—", "bytes": r["bytes"], "landed": lo, "reason": r.get("reason"),

@@ -5,7 +5,7 @@ import { api, errMsg } from "../../lib/api";
 
 // SUPA2 — 7-day Supabase uploads trial + "Where files landed" (Owner only).
 const pill = "glass inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-transform hover:-translate-y-px disabled:opacity-40";
-const mb = (n) => `${((n || 0) / 1e6).toFixed(n > 1e6 ? 1 : 2)} MB`;
+const mb = (n) => (n || 0) < 1e6 ? `${Math.max(n ? 1 : 0, Math.round((n || 0) / 1e3))} KB` : `${(n / 1e6).toFixed(1)} MB`;
 const TONE = { Supabase: "bg-emerald-100 text-emerald-900", "Emergent fallback": "bg-amber-100 text-amber-900", "Emergent – over 50 MB": "bg-sky-100 text-sky-900", Emergent: "bg-paper-2 text-ink/70" };
 
 function TrialBox({ t, connected, act }) {
