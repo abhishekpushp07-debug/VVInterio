@@ -102,3 +102,6 @@ Read first: requirement.md, journeys.md, ../vibe1/handoff.md. Guard snapshot bef
 ## BC1a (19 Dec) — V2.10 resumed after the deploy pause
 - MOVE2 M1 WIP parked in memory/product/move2/wip (server.py reverted, not wired).
 - Passed: Modern VB-MB-082, 070, 068. Reject: 926b8fa349ba (rooftop amenity terrace over a US skyline — not an Indian apartment balcony) → VB-MB-009 to Needs more rooms.
+- Also passed: Modern VB-MB-053 · Minimal 013 · Luxe 065.
+- END OF BC1 SESSION: VISIBLE 19 — Luxe 8 · Modern 7 · Minimal 4; hidden (approved-unchecked) 30; Needs more rooms 374 (bc1_boards.json). BC1b (AI batches) not started — vibe2 still ₹899.36 of ₹1,500 (₹600.64 left), switch OFF; mbr3/4/5 OFF; MBR ₹1,983.52; guard bc1_before → bc1_after 0 changed; BOOK1 live; vibe tests 33/33; 0 stale checks.
+- Resume queue: Modern 054 067 069 071 072 081 137 140 141 · Minimal 001 003 005 007 008 011 012 022 024 030 038 039 040 041 160 162 · Luxe 059 063 066 365 367. Then BC1b (AI on Needs-more-rooms targets; every newly approved board needs its own whole-poster check before it shows).
