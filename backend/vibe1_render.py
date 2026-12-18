@@ -119,17 +119,9 @@ def plan(vb, measure):
             boxes.append((M, y, M + inner, y + h))
             y += h + GAP
         y += 28
-    if vb.get("material_kit") or vb.get("materials"):
+    if vb.get("materials"):  # names only: the source boards' swatch tiles often contradict them (VB5)
         ops.append(("text", (M, y), "MATERIALS", font(SANSB, 22), INK))
         y += 44
-        kit = vb.get("material_kit") or []
-        if kit:
-            n = min(len(kit), 6)
-            s = (inner - (n - 1) * GAP) // n
-            for i, a in enumerate(kit[:n]):
-                ops.append(("asset", (M + i * (s + GAP), y, s, s), a))
-                boxes.append((M + i * (s + GAP), y, M + i * (s + GAP) + s, y + s))
-            y += s + 14
         mats = " · ".join(vb.get("materials") or [])
         for ln in wrap(measure, mats, font(SANS, 24), inner):
             ops.append(("text", (M, y), ln, font(SANS, 24), MUTED))
