@@ -3,7 +3,7 @@
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { WebView } from "react-native-webview";
 
-export function WebFrame({ src, testID, onLoad }: { src: string; title: string; testID: string; onLoad?: () => void }) {
+export function WebFrame({ src, testID, onLoad, onError }: { src: string; title: string; testID: string; onLoad?: () => void; onError?: () => void }) {
   return (
     <WebView
       testID={testID}
@@ -18,6 +18,8 @@ export function WebFrame({ src, testID, onLoad }: { src: string; title: string; 
       setSupportMultipleWindows={false}
       startInLoadingState
       onLoadEnd={onLoad}
+      onError={onError}
+      onHttpError={(e) => { if (e.nativeEvent.statusCode >= 400) onError?.(); }}
       renderLoading={() => <View style={styles.loading}><ActivityIndicator color="#1F74B3" /></View>}
     />
   );

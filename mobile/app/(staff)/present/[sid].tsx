@@ -3,20 +3,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, ScrollView, Text, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
-import { BookChapter } from "@/src/book/Book";
-import { InspirationChapter } from "@/src/insp/Inspiration";
-import { ChooseItems, Colours, Summary, Welcome, YourHome } from "@/src/present/chapters";
-import { DesignsChapter } from "@/src/present/Designs";
+import { canReadSites, useAuth } from "@/src/auth";
+import { ChooseHub, Home2, Summary2, Welcome2 } from "@/src/p2/meeting";
+import { InDesign, Inspiration } from "@/src/p2/views";
 import { Screen } from "@/src/screen";
 import { NoteSheet, ShareSheet } from "@/src/sheets";
 import { makeStyles } from "@/src/theme";
 import { useToast } from "@/src/toast";
 import { Banner, Btn, F, IconBtn, Loading, Seg } from "@/src/ui";
 
-// pages/p5/Stage.jsx CHAPTERS (INSP2 adds Inspiration between Designs and Colours; SIM2 — one plain chapter bar; keys unchanged so the TV and saved sessions follow)
+// pages/p5/Stage.jsx CHAPTERS — Present 2.0 (PRE1; Colours lives in InDesign; — one plain chapter bar; keys unchanged so the TV and saved sessions follow)
 export const CHAPTERS = [
-  { key: "welcome", title: "Welcome" }, { key: "flat", title: "Your home" }, { key: "indesign", title: "Designs" }, { key: "inspiration", title: "Inspiration" },
-  { key: "moodboards", title: "Colours" }, { key: "customise", title: "Choose items" }, { key: "review", title: "Summary" },
+  { key: "welcome", title: "Welcome" }, { key: "flat", title: "Your home" }, { key: "indesign", title: "InDesign" },
+  { key: "inspiration", title: "Inspiration" }, { key: "customise", title: "Choose items" }, { key: "review", title: "Summary" },
 ];
 
 // pages/p5/Present.jsx — light Present on a phone or tablet. No prices anywhere.
@@ -31,6 +30,11 @@ export default function Present() {
   const [sheet, setSheet] = useState<"share" | "note" | null>(null);
   const [end, setEnd] = useState<any>(null);
   const [err, setErr] = useState("");
+  const { user } = useAuth();
+  const [back, setBack] = useState(false);  // PRE5: "Back to Choose items" after an Options deep link
+  const [inspo, setInspo] = useState<{ sub?: string; space?: string; cat?: string } | null>(null);
+  const [inspoKey, setInspoKey] = useState(0);
+  const sub = useCallback((body: Record<string, unknown>) => { api(`/present/${sid}`, { method: "PATCH", body }).catch(() => {}); }, [sid]);  // the TV follows tab + space
 
   useEffect(() => {
     api(`/present/${sid}`).then(async (r) => {
@@ -75,13 +79,15 @@ export default function Present() {
       )}
       <View style={s.bar}><Seg value={p.chapter} onChange={go} testID="chapter-bar" options={CHAPTERS.map((c) => ({ value: c.key, label: c.title }))} /></View>
       <ScrollView contentContainerStyle={s.body} testID={`chapter-scroll-${p.chapter}`}>
-        {p.chapter === "welcome" && <Welcome f={f} flat={flat} film={film} />}
-        {p.chapter === "flat" && <YourHome f={f} flat={flat} />}
-        {p.chapter === "indesign" && <DesignsChapter fid={f.id} unitId={flat?.unit_id} />}
-        {p.chapter === "moodboards" && <Colours fid={f.id} unitId={flat?.unit_id} />}
-        {p.chapter === "customise" && <ChooseItems fid={f.id} unitId={flat?.unit_id} />}
-        {p.chapter === "inspiration" && <InspirationChapter fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} flatRooms={flat?.rooms || []} />}
-        {p.chapter === "review" && (flat?.unit_id ? <BookChapter fid={f.id} unitId={flat.unit_id} ListView={() => <Summary fid={f.id} unitId={flat.unit_id} />} /> : <Summary fid={f.id} unitId={flat?.unit_id} />)}
+        {back && p.chapter === "inspiration" && <Btn kind="quiet" icon="arrow-left" label="Back to Choose items" onPress={() => { setBack(false); go("customise"); }} testID="back-to-choose" />}
+        {p.chapter === "welcome" && <Welcome2 sid={sid} family={f.name} />}
+        {p.chapter === "flat" && <Home2 sid={sid} />}
+        {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} />}
+        {p.chapter === "inspiration" && <Inspiration key={inspoKey} sid={sid} init={inspo || { sub: p.sub, space: p.focus?.p3_space }} onSub={(k) => sub({ sub: k })} />}
+        {p.chapter === "customise" && <ChooseHub sid={sid} canConfirm={canReadSites(user?.role)} onOptions={(k, space, cat) => {
+          setInspo({ sub: k, space, cat }); setInspoKey((n) => n + 1); setBack(true); sub({ sub: k, focus: { p3_space: space, p3_cat: cat } }); go("inspiration");
+        }} />}
+        {p.chapter === "review" && <Summary2 sid={sid} />}
         {next && <Btn kind="quiet" icon="arrow-right" label={`Next: ${next.title}`} onPress={() => go(next.key)} testID="present-next-btn" full />}
       </ScrollView>
       <ShareSheet open={sheet === "share"} onClose={() => setSheet(null)} fid={f.id} unitId={flat?.unit_id} />

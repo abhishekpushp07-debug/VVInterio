@@ -5,7 +5,7 @@ import { FlatList, Pressable, RefreshControl, Text, TextInput, View } from "reac
 import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { api, errMsg } from "@/src/api";
-import { canLibrary, canMoney, canReadSites, useAuth } from "@/src/auth";
+import { canEditSites, canLibrary, canMoney, canReadSites, useAuth } from "@/src/auth";
 import { STATUS_TONE, startPresent } from "@/src/family";
 import { Screen, TopBar } from "@/src/screen";
 import { makeStyles, useTheme } from "@/src/theme";
@@ -71,6 +71,7 @@ export default function Families() {
       <TopBar title="Families" eyebrow={`${user?.name} · ${user?.role_label || user?.role}`} right={right} testID="families-title" />
       {menu && (
         <View style={s.menu} testID="families-menu">
+          {canEditSites(user?.role) && <Btn kind="quiet" icon="aperture" label="Site camera" testID="menu-camera-btn" onPress={() => { setMenu(false); router.push("/camera"); }} full />}
           {canReadSites(user?.role) && <Btn kind="quiet" icon="camera" label="Site photos" testID="menu-sites-btn" onPress={() => { setMenu(false); router.push("/sites"); }} full />}
           {canLibrary(user?.role) && <Btn kind="quiet" icon="film" label="Films & walkthroughs library" testID="menu-library-btn" onPress={() => { setMenu(false); router.push("/library"); }} full />}
           <Btn kind="quiet" icon="log-out" label="Sign out" testID="menu-signout-btn" onPress={async () => { await logout(); router.replace("/signin"); }} full />

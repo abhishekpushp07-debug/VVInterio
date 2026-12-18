@@ -812,6 +812,16 @@
     "@eslint/core" "^0.15.1"
     levn "^0.4.1"
 
+"@expo-google-fonts/cormorant-garamond@0.4.1":
+  version "0.4.1"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/cormorant-garamond/-/cormorant-garamond-0.4.1.tgz#b748835a4c36e2ebe4ac042441d37feefc3affb6"
+  integrity sha512-e8J4Cn13K1txygamg50n3odLUsYP7Ck28XOGobMi7uDsWvFmp/jgK0qcALqJTlmi9NczSWUNdERxcLauHCBa/Q==
+
+"@expo-google-fonts/manrope@0.4.3":
+  version "0.4.3"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/manrope/-/manrope-0.4.3.tgz#1b7ec5b47558aba4951f1b58b1ecda4a49ed9efa"
+  integrity sha512-Jvu9AYoSfjum1maq5JT01OLj1xlr90/tmb+6beHRhL1bC/lYzXMrieH6PzACP7YcE03PT9/Ks9l0WphoLEV/wg==
+
 "@expo-google-fonts/material-symbols@^0.4.1":
   version "0.4.41"
   resolved "https://registry.yarnpkg.com/@expo-google-fonts/material-symbols/-/material-symbols-0.4.41.tgz#6cd0d8dd26370eb7ae311925c0e23b16f281ddcc"
@@ -891,7 +901,7 @@
   dependencies:
     node-forge "^1.4.0"
 
-"@expo/config-plugins@~58.0.14":
+"@expo/config-plugins@^58.0.14", "@expo/config-plugins@~58.0.14":
   version "58.0.14"
   resolved "https://registry.yarnpkg.com/@expo/config-plugins/-/config-plugins-58.0.14.tgz#0b8fd64240a8a724820993f347c03418ed058e06"
   integrity sha512-2R96Wy16bE3tty+LibRcYQf/0EuX1UvlmdlQfcsE1YuGiBzjAAX0pUATzys+J8+V7iSmohRITAWNOrjR/42yFQ==
@@ -1201,6 +1211,11 @@
   version "9.3.2"
   resolved "https://registry.yarnpkg.com/@expo/sudo-prompt/-/sudo-prompt-9.3.2.tgz#0fd2813402a42988e49145cab220e25bea74b308"
   integrity sha512-HHQigo3rQWKMDzYDLkubN5WQOYXJJE2eNqIQC2axC2iO3mHdwnIR7FgZVvHWtBwAdzBgAP0ECp8KqS8TiMKvgw==
+
+"@expo/vector-icons@^15.0.2":
+  version "15.1.1"
+  resolved "https://registry.yarnpkg.com/@expo/vector-icons/-/vector-icons-15.1.1.tgz#4b1d2c60493c0b0536972f0a5babd5f5c85b48f4"
+  integrity sha512-Iu2VkcoI5vygbtYngm7jb4ifxElNVXQYdDrYkT7UCEIiKLeWnQY0wf2ZhHZ+Wro6Sc5TaumpKUOqDRpLi5rkvw==
 
 "@expo/ws-tunnel@^2.0.1":
   version "2.0.1"
@@ -1514,6 +1529,11 @@
   integrity sha512-gvRvjR5JAaUZF8tv2Kcq/Gbt3JHwbKFYfmb445rhOj6NUMx3qPLixmDx5pZAyb9at1bYvJ4/eTUipU5aki45xw==
   dependencies:
     merge-options "^3.0.4"
+
+"@react-native-community/netinfo@12.0.1":
+  version "12.0.1"
+  resolved "https://registry.yarnpkg.com/@react-native-community/netinfo/-/netinfo-12.0.1.tgz#fec75f4093c27778479d8927b4f51f133b8a13a4"
+  integrity sha512-P/3caXIvfYSJG8AWJVefukg+ZGRPs+M4Lp3pNJtgcTYoJxCjWrKQGNnCkj/Cz//zWa/avGed0i/wzm0T8vV2IQ==
 
 "@react-native/asset-utils@0.88.2":
   version "0.88.2"
@@ -3223,6 +3243,11 @@ expo-blur@58.0.6:
   resolved "https://registry.yarnpkg.com/expo-blur/-/expo-blur-58.0.6.tgz#107ca3a55f0c8cb2456ddff09edd5e52b62e3081"
   integrity sha512-gjcw+pBi/15Qy9L0vD6n+KbEbutz6owvrjbYr+74kSaNgj0DEf2qJ7cEU3EJ8/f8KcZss0/7sUWWO9FtBEg+Wg==
 
+expo-clipboard@~58.0.4:
+  version "58.0.4"
+  resolved "https://registry.yarnpkg.com/expo-clipboard/-/expo-clipboard-58.0.4.tgz#0e26322b86bd66bac3bc2556c0d54a5259cff46a"
+  integrity sha512-b2eEJMwdWXLTrmrkg/otsmL2OV6s9D90tytSNBsY87UswrWf6JwxcB2OaWegyUWD9XnvtBVNeVK7lej0zZh+5A==
+
 expo-constants@58.0.16, expo-constants@~58.0.16:
   version "58.0.16"
   resolved "https://registry.yarnpkg.com/expo-constants/-/expo-constants-58.0.16.tgz#8a9a3290752dda7fec501f3e5c1bb752e9a72aa9"
@@ -3255,6 +3280,25 @@ expo-haptics@58.0.8:
   version "58.0.8"
   resolved "https://registry.yarnpkg.com/expo-haptics/-/expo-haptics-58.0.8.tgz#f884ca7951b44414858f2c913095c2a9fb36f69c"
   integrity sha512-hxW9LoJQhAJ4hRlGx0DZ10ncs2NFqC/0nfKSnGy1PcpH6e8dJ4/oJO9eOcAG/vFg8k5oonbZkWL7RK9G3729Tg==
+
+expo-image-loader@~58.0.3:
+  version "58.0.3"
+  resolved "https://registry.yarnpkg.com/expo-image-loader/-/expo-image-loader-58.0.3.tgz#a67add1a5a6545429ebefb3a5dc76c185964ad1a"
+  integrity sha512-zlHudxC8OObyqCHmvdxJqURI7886KJ0cUJyn7R/a8FOD9fP837xKDN+u4SIt7XsSSVPNXzMd4Y7mN0pmup8NGA==
+
+expo-image-manipulator@~58.0.16:
+  version "58.0.16"
+  resolved "https://registry.yarnpkg.com/expo-image-manipulator/-/expo-image-manipulator-58.0.16.tgz#26470fef16774729a1d21a3761eafc00e274cf3f"
+  integrity sha512-KY4Y4GjyaPuvRrZWQ2qDDPC0+q4xOpz9rydrK8/jexU+zwCMHsQGalOPjFwZrC0QhvGxfvvG9H/Qwv6Yh9vlOg==
+  dependencies:
+    expo-image-loader "~58.0.3"
+
+expo-image-picker@~58.0.10:
+  version "58.0.10"
+  resolved "https://registry.yarnpkg.com/expo-image-picker/-/expo-image-picker-58.0.10.tgz#060fb7abef9d322439666e5c590684d77ed7677c"
+  integrity sha512-yqQC9UYMWSUxk6U0jaS1vE1w+b9Ru0FJmQ3KjUf9Q9oVg5xBxmg8+Ts+usazMAuPoskNIXJ++VZ+uK6br9yUGQ==
+  dependencies:
+    expo-image-loader "~58.0.3"
 
 expo-image@58.0.19:
   version "58.0.19"
@@ -3358,6 +3402,15 @@ expo-server@^58.1.1:
   resolved "https://registry.yarnpkg.com/expo-server/-/expo-server-58.1.1.tgz#3a61352d254ebb5b01d40f1adbce025cc75b24b4"
   integrity sha512-8ide8YcjOorxVBgTDokQwtq0u3etk/a01pixnosN3SdNVNerDsx3EwoQM47WYUSEn7KEQFh8r85auyvYRkbyQQ==
 
+expo-sharing@~58.0.24:
+  version "58.0.24"
+  resolved "https://registry.yarnpkg.com/expo-sharing/-/expo-sharing-58.0.24.tgz#19e27fb167e977eea2e44df9005035767d7240c2"
+  integrity sha512-Wn4zdt+2l2uoKI7k/BZc3INnWdXjOg2ig4W2Sh6dd7PFpVI/e7dADjX/XpyjcDMqFyfPZKOObpEPsvqvV+41fQ==
+  dependencies:
+    "@expo/config-plugins" "^58.0.14"
+    "@expo/config-types" "^58.0.3"
+    "@expo/plist" "^0.10.2"
+
 expo-splash-screen@58.0.15:
   version "58.0.15"
   resolved "https://registry.yarnpkg.com/expo-splash-screen/-/expo-splash-screen-58.0.15.tgz#f5ba9eedfd9b7db830e151643edfdf21d2f3c98b"
@@ -3387,6 +3440,11 @@ expo-system-ui@58.0.7:
   dependencies:
     "@react-native/normalize-colors" "0.88.1"
     debug "^4.3.2"
+
+expo-video@~58.0.14:
+  version "58.0.14"
+  resolved "https://registry.yarnpkg.com/expo-video/-/expo-video-58.0.14.tgz#6d083f8c23d9b6c090de02c43626babc8fd69378"
+  integrity sha512-PYB85kvyvTN8E40TUOgHTI+nucp9O2aFYf4IULZUE71l0iW+YmXIAcp+ZwsLuMSYtdt5QRPqdpdvbyXWeEZLPw==
 
 expo-web-browser@58.1.0:
   version "58.1.0"

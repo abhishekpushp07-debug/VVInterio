@@ -60,12 +60,12 @@ export function SitesBrowser({ level }: { level: "projects" | "towers" | "flats"
 }
 
 // REQ-1523: a calm note instead of the backend's 403 banner
-export function NotForRole() {
+export function NotForRole({ title = "Site photos", note = "Site photos are for the Owner, Designers, Consultants and Front desk." }: { title?: string; note?: string }) {
   const s = useStyles();
   return (
     <Screen testID="sites-not-for-role">
-      <TopBar title="Site photos" back />
-      <View style={s.body}><Card testID="sites-not-available"><Text style={s.title}>Not available for your role</Text><Text style={s.sub}>Site photos are for the Owner, Designers, Consultants and Front desk.</Text></Card></View>
+      <TopBar title={title} back />
+      <View style={s.body}><Card testID="sites-not-available"><Text style={s.title}>Not available for your role</Text><Text style={s.sub}>{note}</Text></Card></View>
     </Screen>
   );
 }

@@ -1,0 +1,176 @@
+// PRE1 InDesign sub-tabs + PRE3/PRE4 Inspiration (Pattern · Specific · Inspirational · World of Aesthetics) on the phone.
+// Mirrors present2/InDesignShell, cards/CardGrid, InspirationShell and InspoBrowse: same endpoints and params.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Text, View } from "react-native";
+
+import { api, errMsg } from "@/src/api";
+import { makeStyles } from "@/src/theme";
+import { Btn, F, Loading, Seg, ToggleRow } from "@/src/ui";
+import { CardList, useCardHearts, type Card } from "./cards";
+
+export const SUBS = [["designs", "Designs"], ["inspiration", "Inspiration"], ["vibe", "Home Vibe"], ["rooms", "Room by Room"], ["colours", "Colours"]];
+export const TABS = [["pattern", "Pattern"], ["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
+const FIRST = 12;
+const opts = (x: string[][]) => x.map(([value, label]) => ({ value, label }));
+
+function Msg({ text, testID }: { text: string; testID: string }) {
+  const s = useStyles();
+  return <Text style={s.muted} testID={testID}>{text}</Text>;
+}
+
+// /card1/{sid}/cards/{tab}?room=
+function CardTab({ sid, tab }: { sid: string; tab: string }) {
+  const [room, setRoom] = useState<string | null>(null);
+  const [d, setD] = useState<any>(null);
+  const h = useCardHearts(sid);
+  useEffect(() => {
+    setD(null);
+    api(`/card1/${sid}/cards/${tab}`, { params: { room: room || undefined } }).then((r) => { setD(r); h.setHearts(r.hearts); }).catch((e) => setD({ cards: [], spaces: [], message: errMsg(e) }));
+  }, [sid, tab, room]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!d) return <Loading testID={`cards-loading-${tab}`} />;
+  return (
+    <View style={{ gap: 12 }} testID={`cards-${tab}`}>
+      {tab === "rooms" && d.spaces.length > 0 && <Seg value={room || d.room} onChange={setRoom} testID="cards-room" options={d.spaces.map((x: any) => ({ value: x.id, label: x.name }))} />}
+      {d.message ? <Msg text={d.message} testID={`cards-message-${tab}`} /> : !d.cards.length ? <Msg text="Nothing here yet." testID={`cards-empty-${tab}`} /> : null}
+      <CardList cards={d.cards} hearts={h.hearts} spaces={d.spaces} current={tab === "rooms" ? room || d.room : undefined} onSave={h.save} onRemove={h.remove} testID={`cards-grid-${tab}`} />
+    </View>
+  );
+}
+
+export function InDesign({ sid, sub, onSub }: { sid: string; sub?: string; onSub: (k: string) => void }) {
+  const [tab, setTab] = useState(SUBS.some(([k]) => k === sub) ? sub! : "designs");
+  return (
+    <View style={{ gap: 14 }} testID="p2-indesign">
+      <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p2-sub" options={opts(SUBS)} />
+      <CardTab key={tab} sid={sid} tab={tab} />
+    </View>
+  );
+}
+
+// /card1/{sid}/inspo?space= — Pattern and Specific
+function useInspo(sid: string, init?: string | null) {
+  const [space, setSpace] = useState<string | null>(init || null);
+  const [d, setD] = useState<any>(null);
+  const load = useCallback((sp?: string | null) => api(`/card1/${sid}/inspo`, { params: { space: sp || undefined } }).then(setD).catch((e) => setD({ vv: false, error: errMsg(e) })), [sid]);
+  useEffect(() => { load(space); }, [load, space]);
+  return { d, setD, space: space || d?.space?.id, setSpace, load };
+}
+
+function Chips({ d, cur, onPick, mode }: { d: any; cur: string; onPick: (id: string) => void; mode: string }) {
+  return <Seg value={cur} onChange={onPick} testID={`p3-chips-${mode}`} options={d.spaces.map((c: any) => ({ value: c.id,
+    label: `${c.name}${mode === "pattern" ? (c.pattern ? "  ✓" : c.default_pattern ? "  Default" : "") : `  ${c.chosen}/${c.categories}`}` }))} />;
+}
+
+function PatternView({ sid, init }: { sid: string; init?: string | null }) {
+  const { d, setD, space, setSpace, load } = useInspo(sid, init);
+  const [auto, setAuto] = useState(true);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const h = useCardHearts(sid, {}, () => load(space));
+  useEffect(() => { if (d?.hearts) h.setHearts(d.hearts); }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  if (!d) return <Loading testID="p3-loading" />;
+  if (!d.vv) return <Msg text={d.error || "Patterns appear when the flat has a VV model."} testID="p3-no-vv" />;
+  const love = async (c: Card) => {
+    if (h.hearts[c.key]) return h.remove(c);
+    await h.save(c, { rooms: [space], whole: false });
+    const i = d.spaces.findIndex((x: any) => x.id === space);
+    if (auto && i < d.spaces.length - 1) timer.current = setTimeout(() => setSpace(d.spaces[i + 1].id), 600);  // Auto-advance
+  };
+  return (
+    <View style={{ gap: 12 }} testID="p3-pattern">
+      <Chips d={d} cur={space} onPick={setSpace} mode="pattern" />
+      <ToggleRow label="Auto-advance" value={auto} onChange={setAuto} testID="p3-auto-toggle" />
+      {!d.space.patterns.length ? <Msg text="Nothing here yet" testID="p3-empty" />
+        : <CardList cards={d.space.patterns} hearts={h.hearts} spaces={d.all_spaces || d.spaces} current={space} onSave={h.save} onRemove={h.remove}
+          onHeartDirect={(c) => { love(c).catch((e) => setD((x: any) => ({ ...x, err: errMsg(e) }))); }} testID="p3-pattern-grid" />}
+    </View>
+  );
+}
+
+function CatRow({ r, h, only, spaces, space }: { r: any; h: ReturnType<typeof useCardHearts>; only: boolean; spaces: any[]; space: string }) {
+  const s = useStyles();
+  const [open, setOpen] = useState(true);
+  const [all, setAll] = useState(false);
+  const list = r.cards.filter((c: Card) => !only || h.hearts[c.key]);
+  const n = list.filter((c: Card) => h.hearts[c.key]).length;
+  return (
+    <View style={{ gap: 8 }} testID={`p3-row-${r.id}`}>
+      <Btn kind="plain" icon={open ? "chevron-down" : "chevron-right"} label={`${r.name} · ${n ? `${n} chosen` : "Default"}${r.allow_several ? " · several" : ""}`} onPress={() => setOpen(!open)} testID={`p3-row-toggle-${r.id}`} style={s.rowHead} />
+      {open && <CardList cards={all ? list : list.slice(0, FIRST)} hearts={h.hearts} spaces={spaces} current={space} onSave={h.save} onRemove={h.remove} testID={`p3-row-grid-${r.id}`} />}
+      {open && !all && list.length > FIRST && <Btn kind="quiet" label={`Show all (${list.length})`} onPress={() => setAll(true)} testID={`p3-row-all-${r.id}`} />}
+    </View>
+  );
+}
+
+function SpecificView({ sid, init, cat }: { sid: string; init?: string | null; cat?: string | null }) {
+  const s = useStyles();
+  const { d, space, setSpace, load } = useInspo(sid, init);
+  const [only, setOnly] = useState(false);
+  const h = useCardHearts(sid, {}, () => load(space));
+  useEffect(() => { if (d?.hearts) h.setHearts(d.hearts); }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!d) return <Loading testID="p3-loading" />;
+  if (!d.vv) return <Msg text={d.error || "Specific pictures appear when the flat has a VV model."} testID="p3-no-vv" />;
+  const sp = d.spaces.find((x: any) => x.id === space);
+  const rows = cat ? [...d.space.categories].sort((a: any, b: any) => (a.id === cat ? -1 : b.id === cat ? 1 : 0)) : d.space.categories;
+  return (
+    <View style={{ gap: 12 }} testID="p3-specific">
+      <Chips d={d} cur={space} onPick={setSpace} mode="specific" />
+      {sp && <Text style={s.progress} testID="p3-progress">{sp.chosen}/{sp.categories} chosen in {sp.name}</Text>}
+      <ToggleRow label="Hearted only" value={only} onChange={setOnly} testID="p3-hearted-only-toggle" />
+      {!rows.length ? <Msg text="Nothing here yet" testID="p3-empty" /> : rows.map((r: any) => <CatRow key={`${space}-${r.id}`} r={r} h={h} only={only} spaces={d.all_spaces || d.spaces} space={space} />)}
+    </View>
+  );
+}
+
+// PRE4 /card1/{sid}/{inspirational|woa}?room&category(&group for Show all) — source labels only, category picker when unknown
+function Browse({ sid, tab }: { sid: string; tab: string }) {
+  const [room, setRoom] = useState("");
+  const [cat, setCat] = useState("");
+  const [d, setD] = useState<any>(null);
+  const [full, setFull] = useState<Record<string, Card[]>>({});
+  const h = useCardHearts(sid);
+  useEffect(() => {
+    setD(null); setFull({});
+    api(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined } }).then((r) => { setD(r); h.setHearts(r.hearts || {}); }).catch((e) => setD({ groups: [], rooms: [], categories: [], message: errMsg(e) }));
+  }, [sid, tab, room, cat]); // eslint-disable-line react-hooks/exhaustive-deps
+  const all = (g: any) => api(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined, group: g.id } })
+    .then((r) => setFull((x) => ({ ...x, [g.id]: r.groups?.find((y: any) => y.id === g.id)?.cards || r.groups?.[0]?.cards || [] }))).catch(() => {});
+  if (!d) return <Loading testID={`p4-loading-${tab}`} />;
+  const cats = (d.flat_categories || []).map((x: any) => x.name || x);
+  return (
+    <View style={{ gap: 12 }} testID={`p4-${tab}`}>
+      <Seg value={room} onChange={setRoom} testID={`p4-room-${tab}`} options={[{ value: "", label: "All rooms" }, ...(d.rooms || []).map((r: any) => ({ value: r.id, label: `${r.name} ${r.count ?? ""}`.trim() }))]} />
+      {(d.categories || []).length > 0 && <Seg value={cat} onChange={setCat} testID={`p4-cat-${tab}`} options={[{ value: "", label: "All categories" }, ...d.categories.map((r: any) => ({ value: r.id, label: `${r.name} ${r.count ?? ""}`.trim() }))]} />}
+      {d.message ? <Msg text={d.message} testID={`p4-message-${tab}`} /> : null}
+      {(d.groups || []).map((g: any) => {
+        const cards = full[g.id] || g.cards;
+        return (
+          <View key={g.id} style={{ gap: 8 }} testID={`p4-group-${g.id}`}>
+            <Text style={{ fontFamily: F.serif, fontSize: 24, color: "#1F2A37" }}>{g.name} <Text style={{ fontFamily: F.sans, fontSize: 13, color: "#5B6676" }}>{g.count}</Text></Text>
+            <CardList cards={cards} hearts={h.hearts} spaces={d.all_spaces || []} current={room || null} cats={cats} onSave={h.save} onRemove={h.remove} testID={`p4-grid-${g.id}`} />
+            {!full[g.id] && g.count > g.cards.length && <Btn kind="quiet" label={`Show all (${g.count})`} onPress={() => all(g)} testID={`p4-all-${g.id}`} />}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+export function Inspiration({ sid, init, onSub }: { sid: string; init?: { sub?: string; space?: string | null; cat?: string | null }; onSub: (k: string, space?: string | null) => void }) {
+  const [tab, setTab] = useState(TABS.some(([k]) => k === init?.sub) ? init!.sub! : "pattern");
+  useEffect(() => { api(`/card1/${sid}/inspirational`, { params: { warm: true } }).catch(() => {}); }, [sid]);  // PRE4: Inspirational opens fast
+  return (
+    <View style={{ gap: 14 }} testID="p3-inspiration">
+      <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p3-tabs" options={opts(TABS)} />
+      {tab === "pattern" && <PatternView sid={sid} init={init?.space} />}
+      {tab === "specific" && <SpecificView sid={sid} init={init?.space} cat={init?.cat} />}
+      {(tab === "inspirational" || tab === "woa") && <Browse key={tab} sid={sid} tab={tab} />}
+    </View>
+  );
+}
+
+const useStyles = makeStyles((c) => ({
+  muted: { fontFamily: F.sans, fontSize: 14, color: c.muted, paddingVertical: 12 },
+  progress: { fontFamily: F.semi, fontSize: 14, color: c.onSurfaceSecondary },
+  rowHead: { alignSelf: "flex-start", paddingHorizontal: 4 },
+}));

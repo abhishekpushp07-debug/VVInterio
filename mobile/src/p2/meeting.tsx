@@ -1,0 +1,199 @@
+// PRE1 Welcome (resolved walkthrough, Auto walk) + Your home (this flat only, Gallery mode); PRE5 Choose items hub + Confirm + book; Summary.
+import { useCallback, useEffect, useState } from "react";
+import { Linking, Modal, Pressable, Text, View } from "react-native";
+
+import { abs, api, BASE, errMsg, mediaUrl } from "@/src/api";
+import { AuthImage } from "@/src/AuthImage";
+import { openFile } from "@/src/files";
+import { makeStyles } from "@/src/theme";
+import { useToast } from "@/src/toast";
+import { Banner, Btn, F, Loading, Pill } from "@/src/ui";
+import { WebFrame } from "@/src/WebFrame";
+
+// VV-hosted (our own site / *.chatgpt.site walkthroughs) open in the app; anything else in the system browser
+const url = (u?: string | null) => (u ? (u.startsWith("/") ? `${BASE}${u}` : u) : "");
+const vvHosted = (u: string) => u.startsWith(BASE) || /\.chatgpt\.site\//.test(u) || /vv-interio/.test(u);
+
+export function Walk({ w, mode, testID }: { w: any; mode: "auto" | "gallery"; testID: string }) {
+  const s = useStyles();
+  const [failed, setFailed] = useState(false);
+  const [skip, setSkip] = useState(false);
+  if (!w) return <Text style={s.muted} testID={`${testID}-none`}>No walkthrough for this flat yet.</Text>;
+  const src = url(w[mode] || w.gallery || w.auto || w.fallback);
+  if (skip) return null;
+  if (failed || !src) return (
+    <View style={{ gap: 8 }} testID={`${testID}-failed`}>
+      <Banner tone="amber" text="Walkthrough unavailable — continue" testID={`${testID}-unavailable`} />
+      <Btn kind="quiet" label="Continue" onPress={() => setSkip(true)} testID={`${testID}-continue`} />
+    </View>
+  );
+  if (!vvHosted(src)) return <Btn icon="external-link" label={`Open ${w.label || "walkthrough"}`} onPress={() => Linking.openURL(src).catch(() => setFailed(true))} testID={`${testID}-external`} />;
+  return (
+    <View style={s.frame} testID={testID}>
+      <WebFrame src={src} title={w.label || "Walkthrough"} testID={`${testID}-web`} onError={() => setFailed(true)} />
+    </View>
+  );
+}
+
+export function Welcome2({ sid, family }: { sid: string; family: string }) {
+  const s = useStyles();
+  const [d, setD] = useState<any>(null);
+  useEffect(() => { api(`/present2/${sid}/welcome`).then(setD).catch(() => setD({})); }, [sid]);
+  return (
+    <View style={{ gap: 14 }} testID="p2-welcome">
+      <Text style={s.hero}>Welcome, {family}</Text>
+      {!d ? <Loading /> : <>
+        <Text style={s.lead}>{[d.project, d.tower].filter(Boolean).join(" · ")}</Text>
+        <Walk w={d.walkthrough} mode="auto" testID="p2-welcome-walk" />
+      </>}
+    </View>
+  );
+}
+
+export function Home2({ sid }: { sid: string }) {
+  const s = useStyles();
+  const [d, setD] = useState<any>(null);
+  useEffect(() => { api(`/present2/${sid}/home`).then(setD).catch((e) => setD({ error: errMsg(e) })); }, [sid]);
+  if (!d) return <Loading />;
+  if (d.error) return <Banner tone="red" text={d.error} testID="p2-home-error" />;
+  return (
+    <View style={{ gap: 14 }} testID="p2-home">
+      <Text style={s.hero} testID="p2-home-code">Flat {d.code}</Text>
+      <Text style={s.lead} testID="p2-home-line">{[d.tower && `Tower ${d.tower}`, d.floor, d.model].filter(Boolean).join(" · ")}</Text>
+      <View style={s.spaces} testID="p2-home-spaces">
+        {d.spaces.map((x: any, i: number) => <View key={x.name} style={s.space} testID={`p2-home-space-${i}`}><Text style={s.name}>{x.name}</Text><Text style={s.muted}>{x.size}</Text></View>)}
+      </View>
+      {["2d", "3d"].map((k) => d.plans?.[k] && <AuthImage key={k} uri={abs(d.plans[k].url || d.plans[k]) || mediaUrl(d.plans[k].asset_id, "large")} style={s.plan} fit="contain" alt={`${k} plan`} testID={`p2-home-plan-${k}`} />)}
+      <Walk w={d.walkthrough} mode="gallery" testID="p2-home-walk" />
+    </View>
+  );
+}
+
+const STATE: Record<string, [string, "pink" | "neutral" | "red"]> = { picked: ["♥", "pink"], default: ["Default", "neutral"], missing: ["Not chosen", "red"] };
+
+function Tile({ it, name, onOptions, testID }: { it: any; name: string; onOptions?: () => void; testID: string }) {
+  const s = useStyles();
+  const img = it.img ? abs(it.img) : it.asset_id ? mediaUrl(it.asset_id, "card") : null;
+  return (
+    <View style={s.tile} testID={testID}>
+      <View style={s.tileImg}>{img && it.state !== "missing" ? <AuthImage uri={img} style={{ width: "100%", height: "100%" }} fit="contain" alt={it.title} /> : <Text style={s.muted}>Nothing yet</Text>}</View>
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={s.small}>{name}</Text>
+        <Text style={s.name} numberOfLines={1}>{it.state === "missing" ? "Not chosen" : it.title}</Text>
+        <Pill label={STATE[it.state]?.[0] || it.state} tone={STATE[it.state]?.[1] || "neutral"} testID={`${testID}-state`} />
+        {onOptions && <Btn kind="plain" label="Options" onPress={onOptions} testID={`${testID}-options`} style={{ alignSelf: "flex-start", paddingHorizontal: 0 }} />}
+      </View>
+    </View>
+  );
+}
+
+const pdf = (sid: string, n: number) => openFile(`/card1/${sid}/versions/${n}/pdf`, `VV-book-v${n}.pdf`);
+
+export function ChooseHub({ sid, canConfirm, onOptions }: { sid: string; canConfirm: boolean; onOptions: (sub: string, space: string, cat?: string) => void }) {
+  const s = useStyles();
+  const toast = useToast();
+  const [d, setD] = useState<any>(null);
+  const [sheet, setSheet] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(() => api(`/card1/${sid}/hub`).then(setD).catch((e) => setD({ error: errMsg(e) })), [sid]);
+  useEffect(() => { load(); }, [load]);
+  if (!d) return <Loading testID="hub-loading" />;
+  if (d.error) return <View style={{ gap: 12 }}><Banner tone="amber" text={d.error} testID="hub-error" /><Btn kind="quiet" icon="refresh-cw" label="Try again" onPress={() => { setD(null); load(); }} testID="hub-retry" /></View>;
+  if (!d.vv) return <Banner tone="amber" text="Choose items appears when the flat has a VV model." testID="hub-no-vv" />;
+  const confirm = async () => {
+    setBusy(true);
+    try { const r = await api(`/card1/${sid}/confirm`, { method: "POST", body: { anyway: true } }); setD(r); setSheet(false); toast(`v${r.version.n} confirmed — the book is ready`); }
+    catch (e) { toast(errMsg(e), "error"); } finally { setBusy(false); }
+  };
+  const v = d.version;
+  return (
+    <View style={{ gap: 14 }} testID="hub">
+      <View style={s.top}>
+        {v && <Pill tone={v.changed ? "amber" : "blue"} label={v.changed ? `Changed since v${v.n}` : `v${v.n} confirmed`} testID="hub-version" />}
+        <Text style={s.lead} testID="hub-missing">{d.n_missing ? `${d.n_missing} to choose` : "Everything has a pick or a default"}</Text>
+      </View>
+      <View style={s.actions}>
+        {canConfirm && <Btn icon="check" label="Confirm" onPress={() => setSheet(true)} testID="hub-confirm" />}
+        {v && <Btn kind="quiet" icon="download" label="Download book (PDF)" onPress={() => pdf(sid, v.n).catch((e) => toast(errMsg(e), "error"))} testID="hub-pdf" />}
+      </View>
+      {d.spaces.map((sp: any) => (
+        <View key={sp.id} style={{ gap: 8 }} testID={`hub-space-${sp.id}`}>
+          <Text style={s.title}>{sp.name} <Text style={s.muted}>{sp.size}</Text></Text>
+          <View style={s.tiles}>
+            {sp.looks?.map((l: any, i: number) => <View key={`l${i}`} style={s.cell}><Tile it={{ ...l, state: "picked" }} name="Look" testID={`hub-${sp.id}-look-${i}`} /></View>)}
+            <View style={s.cell}><Tile it={sp.pattern} name="Pattern" testID={`hub-${sp.id}-pattern`} onOptions={() => onOptions("pattern", sp.id)} /></View>
+            {sp.categories.flatMap((c: any) => (c.items.length ? c.items : [{ state: "missing", title: c.name }]).map((it: any, i: number) => (
+              <View key={`${c.id}${i}`} style={s.cell}><Tile it={it} name={c.name} testID={`hub-${sp.id}-cat-${c.id}-${i}`} onOptions={i === 0 ? () => onOptions("specific", sp.id, c.id) : undefined} /></View>)))}
+          </View>
+        </View>
+      ))}
+      <Modal visible={sheet} transparent animationType="slide" onRequestClose={() => setSheet(false)}>
+        <View style={s.dim}>
+          <View style={s.sheet} testID="hub-confirm-sheet">
+            <Text style={s.title}>{d.n_missing ? `${d.n_missing} still to choose` : "Confirm these choices?"}</Text>
+            {d.missing.map((m: any) => <Text key={`${m.space}${m.category_id}`} style={s.muted}>{m.space} · {m.category}</Text>)}
+            <Btn label={busy ? "Making the book…" : d.n_missing ? "Confirm anyway" : "Confirm"} onPress={confirm} loading={busy} testID="hub-confirm-go" full />
+            <Btn kind="quiet" label="Keep choosing" onPress={() => setSheet(false)} testID="hub-keep-choosing" full />
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+}
+
+export function Summary2({ sid }: { sid: string }) {
+  const s = useStyles();
+  const toast = useToast();
+  const [sel, setSel] = useState<any[] | null>(null);
+  const [hub, setHub] = useState<any>(null);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    api(`/card1/${sid}/selections`).then((r) => setSel(r.selections)).catch((e) => { setSel([]); setErr(errMsg(e)); });
+    api(`/card1/${sid}/hub`).then(setHub).catch((e) => { setHub({}); setErr(errMsg(e)); });
+  }, [sid]);
+  if (!sel || !hub) return <Loading />;
+  const rooms = [...new Set(sel.map((x) => x.room || "Whole home"))];
+  return (
+    <View style={{ gap: 16 }} testID="p2-summary">
+      <Text style={s.hero}>Your picks</Text>
+      {!!err && <Banner tone="amber" text={err} testID="p2-summary-error" />}
+      {!sel.length && !err && <Text style={s.muted} testID="p2-summary-empty">No picks yet — defaults are used.</Text>}
+      {rooms.map((r) => (
+        <View key={r} style={{ gap: 8 }} testID={`p2-summary-room-${r}`}>
+          <Text style={s.title}>{r}</Text>
+          <View style={s.tiles}>{sel.filter((x) => (x.room || "Whole home") === r).map((x) => (
+            <View key={x.id} style={s.cell}><Tile it={{ ...x, state: "picked" }} name={x.category || (x.kind === "pattern" ? "Pattern" : x.kind)} testID={`p2-pick-${x.id}`} /></View>))}</View>
+        </View>
+      ))}
+      {(hub.versions || []).length > 0 && <Text style={s.title}>Your book</Text>}
+      {[...(hub.versions || [])].reverse().map((v: any) => (
+        <Pressable key={v.n} style={s.ver} onPress={() => pdf(sid, v.n).catch((e) => toast(errMsg(e), "error"))} accessibilityRole="button" testID={`p2-version-${v.n}`}>
+          <Text style={s.name}>v{v.n} · {new Date(v.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · {v.pages} pages</Text>
+          <Text style={[s.small, { color: "#17628D" }]}>Download book (PDF)</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+const useStyles = makeStyles((c) => ({
+  hero: { fontFamily: F.serif, fontSize: 36, lineHeight: 40, color: c.onSurface },
+  lead: { fontFamily: F.sans, fontSize: 15, color: c.muted },
+  title: { fontFamily: F.serif, fontSize: 24, color: c.onSurface },
+  name: { fontFamily: F.semi, fontSize: 15, color: c.onSurface },
+  muted: { fontFamily: F.sans, fontSize: 13, color: c.muted },
+  small: { fontFamily: F.bold, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase", color: c.muted },
+  frame: { height: 460, borderRadius: 22, overflow: "hidden", borderWidth: 1, borderColor: c.border },
+  spaces: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  space: { flexGrow: 1, minWidth: 160, padding: 14, borderRadius: 18, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border, gap: 2 },
+  plan: { width: "100%", aspectRatio: 4 / 3, borderRadius: 18, backgroundColor: c.surfaceTertiary },
+  top: { flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" },
+  actions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  tiles: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -5 },
+  cell: { width: "100%", maxWidth: 520, padding: 5, flexGrow: 1, flexBasis: 300 },
+  tile: { flexDirection: "row", gap: 12, padding: 10, borderRadius: 18, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border },
+  tileImg: { width: 96, height: 96, borderRadius: 12, backgroundColor: "#F3EFE8", alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  dim: { flex: 1, backgroundColor: "rgba(31,42,55,0.3)", justifyContent: "flex-end" },
+  sheet: { backgroundColor: c.surface, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, gap: 10, width: "100%", maxWidth: 520, alignSelf: "center" },
+  ver: { minHeight: 56, padding: 14, borderRadius: 18, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border, gap: 2 },
+}));
