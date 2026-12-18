@@ -24,8 +24,9 @@ from media import make_asset  # noqa: E402
 OUT = "/app/memory/product/vibe2"
 LEVEL = {"royal": "luxurious, high-end finish", "modern": "modern, crisp contemporary finish", "minimal": "minimal, calm and uncluttered finish"}
 SCENE = {
-    "Kids room": ("kids", "a child's bedroom (age 5 to 10) in an Indian city apartment: a single or bunk bed with playful bedding, a child-height study desk and chair, "
-                          "low open shelves with plain toys and plain-spined picture books, a soft rug, plain walls — unmistakably a kid's room, not an adult bedroom"),
+    "Kids room": ("kids", "a child's bedroom (age 6 to 10) in an Indian city apartment, unmistakably a child's room at a child's scale: a single bed (or a bunk bed) "
+                          "with playful but refined bedding, a child-height study desk with a small chair and a desk lamp, low open shelves with wooden toys, a toy box and "
+                          "plain-spined picture books, {kid_extra}, a soft play rug — refined, not an adult bedroom"),
     "Kitchen": ("kitchen_l", "a modular L-shaped kitchen in an Indian city apartment: counter with a built-in hob and chimney hood, a sink under a window, tall units, "
                              "a few brass and steel utensils, daylight — the kitchen only"),
     "Dining": ("dining", "the dining area of an Indian city apartment: a six-seater dining table with chairs, a pendant light above, a crockery unit, daylight"),
@@ -37,11 +38,17 @@ AVOID = ("No people, faces, hands or pets. No deities, idols or religious object
          "Straight, undistorted lines. Not a render look: a real photograph.")
 
 
-def prompt(b, room, level):
+KID_EXTRA = ["a window-seat reading nook with cushions", "a small climbing wall with wooden holds", "a loft bed with a play space under it", "a low art table with crayons in jars",
+             "a canopy over the bed", "a wall of cubby shelves with baskets"]
+VIEWS = ["eye-level wide view from the doorway", "corner view across the room toward the window", "symmetrical straight-on view", "view along the room with the window to one side"]
+
+
+def prompt(b, room, level, t=None, k=0):
     roles = ", ".join(f"{r['name']} {r['hex']}" for r in (b.get("mb23_palette") or b.get("roles") or []) if isinstance(r, dict) and r.get("hex"))
     mats = ", ".join((b.get("materials") or [])[:5])
-    return (f"Photoreal interior photograph, landscape 16:9, eye-level wide view, natural light. {SCENE[room][1]}. Style: {b.get('name')} — {LEVEL[level]}. "
-            f"Materials to show clearly: {mats}. Colour palette (keep it dominant): {roles}. A real home in India. {AVOID}")
+    fam = f" The look is {t['palette_family']} with {t['material_family']} as the hero material — do not default to ivory, gold and navy." if t else ""
+    return (f"Photoreal interior photograph, landscape 16:9, {VIEWS[k % len(VIEWS)]}, natural light. {SCENE[room][1].replace("{kid_extra}", KID_EXTRA[k % len(KID_EXTRA)])}. Style: {b.get('name')} — {LEVEL[level]}. "
+            f"Materials to show clearly: {mats}. Colour palette (keep it dominant, in these exact colours): {roles}.{fam} A real home in India. {AVOID}")
 
 
 async def store(data, b, room, level, style, batch, text):
@@ -70,17 +77,20 @@ async def store(data, b, room, level, style, batch, text):
 def targets(n):
     d = json.load(open(f"{OUT}/targets_now.json" if os.path.exists(f"{OUT}/targets_now.json") else f"{OUT}/targets.json"))
     need = {b["board"]: b["need"] for b in d["boards"]}
-    out = [r for r in d["targets"] if r["room"] in SCENE][:n]
-    for r in out:
+    ts = sorted([r for r in d["targets"] if r["room"] in SCENE], key=lambda r: -r["score"] * (2 if r["level"] == "royal" else 1))  # boards unlocked, Luxe weighted ×2
+    out = []
+    for r in ts:
         r["boards"].sort(key=lambda c: need.get(c, 9))  # prompt from a board that needs just this one room
-    return out
+        for j in range(min(3, max(1, round(r["score"] / 5)))):  # an AI photo serves ≤ 6 boards: big targets get up to 3 photos, each from a different board
+            out.append({**r, "boards": r["boards"][j % len(r["boards"]):] + r["boards"][:j % len(r["boards"])]})
+    return out[:n]
 
 
-async def make(r, batch):
+async def make(r, batch, k=0):
     b = await db.boards.find_one({"code": r["boards"][0]}, {"_id": 0})
     vb = await db.vibe_boards.find_one({"source_code": b["code"]}, {"_id": 0, "styles": 1}) or {}
     style = next((s for s in r["styles"] if s in (vb.get("styles") or [])), (vb.get("styles") or r["styles"] or [None])[0])
-    text = prompt(b, r["room"], r["level"])
+    text = prompt(b, r["room"], r["level"], r, k)
     try:
         data = await A.gen(text, f"{batch} {b['code']} {r['room']}")
     except Exception as e:  # noqa: BLE001
@@ -94,7 +104,7 @@ async def run(jobs, batch, name):
     out = []
     try:
         for k in range(0, len(jobs), 4):
-            out += await asyncio.gather(*(make(r, batch) for r in jobs[k:k + 4]))
+            out += await asyncio.gather(*(make(r, batch, k + j) for j, r in enumerate(jobs[k:k + 4])))
             print(json.dumps({"done": len(out), "last": out[-1]}), flush=True)
             if any("Budget reached" in x.get("error", "") for x in out):
                 break

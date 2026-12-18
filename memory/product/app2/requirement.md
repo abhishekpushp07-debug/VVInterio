@@ -36,7 +36,8 @@ Staff can run the newer meeting flow on a phone or tablet (Inspiration chapter, 
 - REQ-1517 [always] The app shall convert every photo to JPEG (long edge ≤ 3000 px) before upload. (interpreted)
 - REQ-1518 [event] When an upload finishes, the app shall show "N photos added to <place>" and the new photos in the list.
 - REQ-1519 [unwanted] If an upload fails or the network drops, then the app shall keep the unsent photos with "Retry" and never create duplicates on retry.
-- REQ-1520 [state] While the user is Consultant, Front desk or Estimator, the app shall show Site photos read-only with "Only Owner or Designer can add photos".
+- REQ-1520 [state] While the user is Consultant or Front desk, the app shall show Site photos read-only with "Only Owner or Designer can add photos".
+- REQ-1523 [state] While the user's role cannot read studio pictures on the backend (Estimator, Publisher, finance roles), the app shall hide the Site photos menu entry. (interpreted — backend permissions are deliberately unchanged; supersedes the Estimator part of REQ-1520)
 - REQ-1521 [unwanted] If camera permission is refused, then the app shall offer the gallery and explain how to allow the camera.
 - REQ-1522 [always] The app shall leave web behaviour, data and every backend contract unchanged.
 

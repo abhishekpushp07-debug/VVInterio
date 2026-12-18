@@ -47,6 +47,9 @@ superseded: [] — APP1's six-chapter Present journey is extended with Inspirati
 - id: JRN-1114
   steps: Consultant and Front desk open Site photos.
   expected: Read-only with "Only Owner or Designer can add photos"; no add button.
+- id: JRN-1118
+  steps: Estimator and Publisher open the app menu.
+  expected: No Site photos entry; no error banner anywhere. (interpreted)
 - id: JRN-1115
   steps: Refuse camera permission when adding a site photo.
   expected: The gallery is offered with a note on how to allow the camera.

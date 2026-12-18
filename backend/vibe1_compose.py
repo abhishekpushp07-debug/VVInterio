@@ -37,6 +37,15 @@ MIN_COHERENCE = 1
 REGIONAL = re.compile(r"\b(japan\w*|tatami|shoji|zen|chinese|oriental|moroccan|arabic|victorian|farmhouse|rustic|tropical|mediterranean|cottage|nautical|coastal|boho|bohemian)\b", re.I)
 MAX_PAL = 0.15  # palette closeness cap (ΔE/100, share-weighted): a white kitchen does not join a cinnamon board
 CAP, LEAD_CAP = 20, 8  # spread usage: a photo appears on at most 20 vibe boards and leads a row on at most 8
+AI_CAP, AI_LEAD_CAP = 6, 3  # VIBE2 (root): an AI-made photo on at most 6 vibe boards, leading a row on at most 3 — Luxe boards must not look alike
+
+
+def is_ai(p):
+    return p.get("kind") == "ai" or bool(p.get("ai_made"))
+
+
+def caps(p):
+    return (AI_CAP, AI_LEAD_CAP) if is_ai(p) else (CAP, LEAD_CAP)
 MIN_ROOMS = 4
 
 
@@ -100,7 +109,7 @@ def gate_pic(p):
 
 FIELDS = {"_id": 0, "id": 1, "status": 1, "credit": 1, "licence": 1, "source": 1, "landing_url": 1, "asset_id": 1, "stored": 1, "quality": 1, "people_clip": 1, "odd_clip": 1,
           "dated_clip": 1, "not_room": 1, "room_conf": 1, "room_class": 1, "title": 1, "tags": 1, "palette": 1, "phash": 1, "style": 1, "level_fit": 1, "reuse_blocked": 1,
-          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1}
+          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1, "kind": 1, "ai_made": 1}
 
 
 def load(d):
@@ -177,12 +186,20 @@ def room_set(name):
 
 
 def frozen_approved(d, blocked=frozenset()):
-    """VIBE2: approved vibe boards stay exactly as reviewed unless a review rejects one of their pictures (then they recompose)."""
-    out = {}
-    for vb in d.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}):
-        ids = [p["picture_id"] for r in vb["rows"] for p in r["pictures"]]
-        if not any(("*", i) in blocked or (vb["id"], i) in blocked for i in ids):
-            out[vb["id"]] = vb
+    """VIBE2: approved vibe boards stay exactly as reviewed unless a review rejects one of their pictures, or keeping them would put an
+    AI-made photo over its cap (6 boards / 3 leads) — those recompose."""
+    out, ai = {}, {p["id"] for p in d.pictures.find({"$or": [{"kind": "ai"}, {"ai_made": True}]}, {"_id": 0, "id": 1})}
+    use, lead = Counter(), Counter()
+    for vb in d.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}).sort("id", 1):
+        pics = [(p["picture_id"], i == 0) for r in vb["rows"] for i, p in enumerate(r["pictures"])]
+        if any(("*", i) in blocked or (vb["id"], i) in blocked for i, _ in pics):
+            continue
+        if any(i in ai and (use[i] >= AI_CAP or (first and lead[i] >= AI_LEAD_CAP)) for i, first in pics):
+            continue
+        for i, first in pics:
+            use[i] += 1
+            lead[i] += first
+        out[vb["id"]] = vb
     return out
 
 
@@ -244,12 +261,12 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset()):
     for room, classes in ROWS:
         if room == src_room:
             continue
-        cand = [p for c in classes for p in by_room.get(c, ()) if p.get("style") in styles and fresh(p) and uses[0][p["id"]] < CAP
+        cand = [p for c in classes for p in by_room.get(c, ()) if p.get("style") in styles and fresh(p) and uses[0][p["id"]] < caps(p)[0]
                 and level_ok(p, level, styles) and fits_row(p, room) and regional_ok(p, btxt) and coherence(p, fams, sname) >= MIN_COHERENCE and pal_dist(palette, p.get("palette")) <= MAX_PAL]
         cand.sort(key=lambda p: -0.08 * min(coherence(p, fams, sname), 4) + pal_dist(palette, p.get("palette")) + 0.03 * uses[0][p["id"]] + (0.03 if p.get("status") != "Approved" else 0) - (0.02 if level in (p.get("level_fit") or []) else 0))
         pick = []
         for p in cand:
-            if len(pick) < 2 and fresh(p) and (pick or uses[1][p["id"]] < LEAD_CAP):
+            if len(pick) < 2 and fresh(p) and (pick or uses[1][p["id"]] < caps(p)[1]):
                 take(p)
                 pick.append(p)
         if pick:
