@@ -6,7 +6,7 @@ export function matchRoom(flatRooms, tagName) {
   const names = flatRooms.map((r) => norm(r.name));
   let i = names.findIndex((n) => n === t);
   if (i < 0) i = names.findIndex((n) => n.startsWith(t) || t.startsWith(n));
-  if (i < 0) i = names.findIndex((n) => n.split(" ").includes(t.split(" ")[0]));
+  if (i < 0) i = names.findIndex((n) => n.split(" ").includes(t.split(" ")[0]) && (n.startsWith("master") === t.startsWith("master")));  // "Bedroom" never lands in "Master bedroom"
   return i;
 }
 

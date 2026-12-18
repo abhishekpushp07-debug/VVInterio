@@ -17,11 +17,12 @@ export default function InspirationChapter({ fam, flatRooms, role, sid, back, on
   const load = useCallback(() => (fam.unit_id ? api.get(`/spec/flats/${fam.unit_id}/resolved`).then((r) => r.data) : Promise.resolve({ count: 0, groups: [] }))
     .catch(() => ({ count: 0, groups: [] })).then((d) => { setRes(d); setTab((t) => t || (d.count ? "specific" : "inspirational")); }), [fam.unit_id]);
   const loadHearts = useCallback(() => api.get(`/insp2/families/${fam.id}/hearts`, { params: { unit_id: fam.unit_id } }).then((r) => setHearts(new Set(r.data.keys))).catch(() => {}), [fam.id, fam.unit_id]);
-  useEffect(() => { load(); loadHearts(); }, [load, loadHearts]);
+  useEffect(() => { load(); }, [load]);
+  useEffect(() => { loadHearts(); }, [loadHearts, tab]);  // hearts made in WoA / Inspirational show when coming back
   const heart = async (x, on) => {
     try {
       const h = (await api.get(`/insp2/families/${fam.id}/hearts`, { params: { unit_id: fam.unit_id } })).data;
-      if (!h.version) return toast.error("Link a flat to this family to save hearts");
+      if (h.version == null || !h.unit_id) return toast.error("Link a flat to this family to save hearts");  // a new selection starts at version 0
       await api.patch(`/families/${fam.id}/selection`, { unit_id: h.unit_id, version: h.version, op: "insp_heart", note: on ? undefined : "off",
         value: JSON.stringify({ kind: "specific", id: x.id, title: captionOf(x), asset_id: x.asset_id }) });
       setHearts((s) => { const n = new Set(s); if (on) n.add(`specific:${x.id}`); else n.delete(`specific:${x.id}`); return n; });

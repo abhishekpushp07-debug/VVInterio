@@ -8,7 +8,7 @@ import { TagSelects, useSpecTags } from "../../components/spec1/TagSelects";
 import { captionOf, provenance } from "./specGroups";
 
 const Btn = ({ onClick, label, children, testid, on }) => <button type="button" onClick={onClick} aria-label={label} title={label} data-testid={testid}
-  className={`flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${on ? "bg-paper text-ink" : "bg-white/10 text-paper hover:bg-white/20"}`}>{children}</button>;
+  className={`flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${on ? "bg-[#F6F1E8] text-[#1F1A14]" : "bg-white/10 text-paper hover:bg-white/20"}`}>{children}</button>;
 
 function useZoom(key) {
   const [z, setZ] = useState(1);
@@ -19,7 +19,7 @@ function useZoom(key) {
   const clamp = (v) => Math.min(4, Math.max(1, v));
   const handlers = {
     onWheel: (e) => setZ((v) => clamp(v * (e.deltaY < 0 ? 1.15 : 0.87))),
-    onPointerDown: (e) => { e.currentTarget.setPointerCapture(e.pointerId); pts.current.set(e.pointerId, [e.clientX, e.clientY]); last.current = { x: e.clientX, y: e.clientY, d: null, sx: e.clientX }; },
+    onPointerDown: (e) => { if (e.target.closest("button")) return; e.currentTarget.setPointerCapture(e.pointerId); pts.current.set(e.pointerId, [e.clientX, e.clientY]); last.current = { x: e.clientX, y: e.clientY, d: null, sx: e.clientX }; },
     onPointerMove: (e) => {
       if (!pts.current.has(e.pointerId)) return;
       pts.current.set(e.pointerId, [e.clientX, e.clientY]);
@@ -77,7 +77,7 @@ export function SpecViewer({ items, index, hearts, onHeart, onClose, sid, unitId
     <div className="space-y-3 px-4 pb-5 pt-3 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0"><div className="font-serif text-2xl sm:text-3xl" data-testid="insp2-viewer-caption">{captionOf(x)}</div>
-          <div className="mt-1 text-sm text-paper/65" data-testid="insp2-viewer-meta">{[x.caption && x.category, x.caption && x.room, x.level !== "any" && x.level_label].filter(Boolean).join(" · ")}</div>
+          <div className="mt-1 text-sm text-paper/65" data-testid="insp2-viewer-meta">{[x.caption && x.category, x.caption && x.room, x.level !== "any" ? x.level_label : "Any level"].filter(Boolean).join(" · ")}</div>
           <div className="text-xs text-paper/50" data-testid="insp2-viewer-provenance">{provenance(x)}</div></div>
         <Btn on={hearted} onClick={() => onHeart(x, !hearted)} label={hearted ? "Remove heart" : "Heart"} testid="insp2-viewer-heart"><Heart className="h-4 w-4" fill={hearted ? "#e11d48" : "none"} color={hearted ? "#e11d48" : "currentColor"} />{hearted ? "Hearted" : "Heart"}</Btn>
       </div>
