@@ -389,5 +389,6 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | V2.1 | Gap targets ranked by boards unlocked, Luxe first | builder-done | (see git log) | targets.json/csv: 104 targets over 297 boards |
 | V2.2 | Free harvest (Pixabay/Openverse/Wikimedia) + VIBE1 pre-filter + eye review at poster crop | builder-done | (see git log) | 160 candidates → 5 usable → 1 approved; approved boards frozen; 50 approved (+7 Modern) |
 | V2.3 | AI POC: own switch vibe2 / ledger vibe2_image / ₹1,500 cap, test-proof; 10 images on top targets | builder-done (awaiting go) | (see git log) | 9/10 pass, ₹61.60; Luxe 1 → 22; 71 approved; samples vibe2/poc/ |
-| V2.4 | AI batches to the cap (≤6 boards / ≤3 leads per AI photo, varied prompts) | in progress | (see git log) | batch 1: 22/24 pass; 84 approved (Luxe 15); ₹209.44 |
-
+| V2.4 | AI batches to the cap (≤6 boards / ≤3 leads per AI photo, varied prompts) | partial (2 batches; resumable) | (see git log) | 57/59 pass in batches 1–2; ₹431.20 of ₹1,500 total |
+| V2.5 | Recompose, gates, vibe rounds 21–28, full-res spot check of 60 | builder-done | (see git log) | 120 approved (Minimal 53 · Modern 43 · Luxe 24), 303 Needs more rooms; 5 flawed pictures found + fixed, 0 known left |
+| V2.6 | Report | builder-done | (see git log) | renders vibe2/renders/*-vibe2.jpg |

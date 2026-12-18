@@ -48,7 +48,7 @@ def next_round(n=60):
         for pid in sorted(need[bid]):
             if pid not in pick and len(pick) < n:
                 pick.append(pid)
-    rnd = D.vibe_rounds.count_documents({}) + 1
+    rnd = max([r["round"] for r in D.vibe_rounds.find({}, {"round": 1}) if isinstance(r.get("round"), int)] or [0]) + 1  # never reuse a round number
     os.makedirs(TMP, exist_ok=True)
     man, boxes = [], {}
     for b in boards:  # the largest box each picture gets on any waiting poster, so the review sees it at its poster size and framing

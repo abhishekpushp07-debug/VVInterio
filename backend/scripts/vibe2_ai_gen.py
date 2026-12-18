@@ -46,8 +46,9 @@ VIEWS = ["eye-level wide view from the doorway", "corner view across the room to
 def prompt(b, room, level, t=None, k=0):
     roles = ", ".join(f"{r['name']} {r['hex']}" for r in (b.get("mb23_palette") or b.get("roles") or []) if isinstance(r, dict) and r.get("hex"))
     mats = ", ".join((b.get("materials") or [])[:5])
+    scene = SCENE[room][1].replace("{kid_extra}", KID_EXTRA[k % len(KID_EXTRA)])
     fam = f" The look is {t['palette_family']} with {t['material_family']} as the hero material — do not default to ivory, gold and navy." if t else ""
-    return (f"Photoreal interior photograph, landscape 16:9, {VIEWS[k % len(VIEWS)]}, natural light. {SCENE[room][1].replace("{kid_extra}", KID_EXTRA[k % len(KID_EXTRA)])}. Style: {b.get('name')} — {LEVEL[level]}. "
+    return (f"Photoreal interior photograph, landscape 16:9, {VIEWS[k % len(VIEWS)]}, natural light. {scene}. Style: {b.get('name')} — {LEVEL[level]}. "
             f"Materials to show clearly: {mats}. Colour palette (keep it dominant, in these exact colours): {roles}.{fam} A real home in India. {AVOID}")
 
 
