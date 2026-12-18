@@ -69,3 +69,9 @@ def test_v25_one_teepee_kids_room_per_poster():
 def test_v25_marked_twins_never_share_a_poster():
     import vibe1_compose as V
     assert V.same_shoot({"id": "a", "twins": ["b"]}, {"id": "b"}) and V.same_shoot({"id": "b"}, {"id": "a", "twins": ["b"]})
+
+
+def test_v25_western_lofts_out_but_loft_beds_ok():
+    import vibe1_compose as V
+    assert not V.apartment_ok({"title": "living room, loft, factory windows", "tags": []})
+    assert V.apartment_ok({"title": "kids room with a loft bed", "tags": []})

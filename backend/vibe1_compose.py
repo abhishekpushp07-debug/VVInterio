@@ -180,9 +180,12 @@ SAME_SHOOT_PAL = 0.09
 MOTIF = re.compile(r"\bteepee\b", re.I)  # V2.5: one AI concept (teepee kids room) at most once per poster
 
 
+WESTERN_LOFT = re.compile(r"\b(loft(?![- ]?beds?)|exposed brick|brick walls?|factory windows?|soho|tribeca|new york|nyc|brooklyn|manhattan|fire escapes?)\b", re.I)  # V2.5: New York lofts are not Indian apartments
+
+
 def apartment_ok(p):
     """V2.7 apartment truth (every row): VV homes are Indian apartments — no villas, lodges, gardens/lawns, sea/hill views, restaurants. AI photos are prompted as apartments."""
-    return is_ai(p) or not NOT_APARTMENT.search(pic_text(p))
+    return is_ai(p) or not (NOT_APARTMENT.search(pic_text(p)) or WESTERN_LOFT.search(pic_text(p)))
 
 
 def hexes(p):
