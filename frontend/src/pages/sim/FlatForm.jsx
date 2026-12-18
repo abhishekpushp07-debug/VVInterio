@@ -9,6 +9,7 @@ import { Uploads, archive } from "../../components/sim/Uploads";
 import { PresentButton } from "../../components/sim/PresentButton";
 import { Suggested } from "../../components/asset1/Suggested";
 import { useAuth } from "../../lib/auth";
+import { SpecificPanel, SpecReadOnly } from "../../components/spec1/SpecificPanel";
 import { PlanSelect, RoomsEditor, roomsBody, withKeys } from "../../components/sim/RoomsEditor";
 
 const floorOf = (c) => { const s = (c || "").toUpperCase(); if (/^(G|UG|LG)/.test(s)) return 0; const d = s.replace(/\D/g, ""); return d.length >= 3 ? parseInt(d.slice(0, -2), 10) : 0; };
@@ -37,6 +38,7 @@ export default function FlatForm() {
   useEffect(() => { if (!fid) api.get("/cus/plans").then((r) => setPlans(r.data.plans)).catch(() => {}); }, [fid]);
   useEffect(() => { if (!fid || !d || d.ready) return undefined; const t = setTimeout(refresh, 4000); return () => clearTimeout(t); }, [fid, d, refresh]);  // status only — never resets what is being typed
   if (!d) return <div className="p-8"><LgBubbles label="Loading flat" /></div>;
+  if (d.error && fid && ["Consultant", "Front desk"].includes(user?.role)) return <SpecReadOnly kind="flat" id={fid} />;
   if (d.error) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="sim-no-access">{d.error.replace(/\.?$/, ".")} Ask the Owner or a Designer.</p>;
   const touch = (x) => { edited.current = true; setRooms(x); };
   const save = async (scope) => {
@@ -82,6 +84,7 @@ export default function FlatForm() {
     {fid && <>
       <Suggested fid={fid} owner={user?.role === "Owner"} />
       <Uploads kind="flat" id={fid} flatId={fid} items={d.own} inherited={d.inherited} onChange={refresh} note="Tower and society uploads show here automatically; hide any of them for this flat only." testid="sim-flat-uploads" />
+      <SpecificPanel kind="flat" id={fid} testid="spec-flat" />
       <div className="glass flex flex-wrap items-center gap-2 rounded-[24px] p-5" data-testid="sim-copy">
         <span className="text-sm font-semibold text-ink/70">Copy to flats</span>
         <input value={copy} onChange={(e) => setCopy(e.target.value)} placeholder="403, 503–1503 step 100" className="glass min-h-[44px] min-w-[220px] flex-1 rounded-full px-4 text-sm" data-testid="sim-copy-codes" />

@@ -7,6 +7,10 @@ import { LgBubbles } from "../../components/kit";
 import { PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { Uploads, archive } from "../../components/sim/Uploads";
 import { PresentButton } from "../../components/sim/PresentButton";
+import { SpecificPanel, SpecReadOnly } from "../../components/spec1/SpecificPanel";
+import { useAuth } from "../../lib/auth";
+
+const VIEWER = ["Consultant", "Front desk"];  // SPEC1: they see the Specific pictures, view only
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const Field = ({ label, ...p }) => <label className="block text-sm text-ink/70"><span className="mb-1 block font-semibold">{label}</span>
@@ -44,6 +48,7 @@ export function Societies() {
 
 export function Society() {
   const { sid } = useParams();
+  const { user } = useAuth();
   const [d, setD] = useState(null);
   const [adding, setAdding] = useState(false);
   const [edit, setEdit] = useState(false);
@@ -51,7 +56,7 @@ export function Society() {
   const load = useCallback(() => api.get(`/sim/societies/${sid}`).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [sid]);
   useEffect(() => { load(); }, [load]);
   if (!d) return <div className="p-8"><LgBubbles label="Loading society" /></div>;
-  if (d.error) return <NoAccess msg={d.error} />;
+  if (d.error) return VIEWER.includes(user?.role) ? <SpecReadOnly kind="project" id={sid} /> : <NoAccess msg={d.error} />;
   const home = d.society.builtin && d.towers.find((t) => t.hidden);
   if (home) return <Navigate to={`/add/towers/${home.id}`} replace />;  // CUS1: Beautiful personal homes has no tower step
   const add = async (v) => { try { const r = await api.post(`/sim/societies/${sid}/towers`, v); const sk = r.data.skipped.length ? `${r.data.skipped.join(", ")} ${r.data.skipped.length === 1 ? "is" : "are"} already there` : "";
@@ -69,18 +74,20 @@ export function Society() {
       <div className="font-serif text-2xl text-ink">{t.hidden ? "Homes without a tower" : `Tower ${t.code}`}</div><div className="text-xs text-ink/55">{plural(t.flats, "flat")}</div></Link>)}
       {!d.towers.length && <p className="text-sm text-ink/60">No towers yet — add one or a range like T1–T6.</p>}</div>
     <Uploads kind="project" id={sid} items={d.uploads} onChange={load} note="Applies to all towers and flats in this society" testid="sim-society-uploads" />
+    <SpecificPanel kind="project" id={sid} testid="spec-society" />
   </div>;
 }
 
 export function Tower() {
   const { tid } = useParams();
+  const { user } = useAuth();
   const [d, setD] = useState(null);
   const [edit, setEdit] = useState(false);
   const nav = useNavigate();
   const load = useCallback(() => api.get(`/sim/towers/${tid}`).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [tid]);
   useEffect(() => { load(); }, [load]);
   if (!d) return <div className="p-8"><LgBubbles label="Loading tower" /></div>;
-  if (d.error) return <NoAccess msg={d.error} />;
+  if (d.error) return VIEWER.includes(user?.role) ? <SpecReadOnly kind="tower" id={tid} /> : <NoAccess msg={d.error} />;
   const rename = async (v) => { try { await api.patch(`/sim/towers/${tid}`, v); setEdit(false); load(); } catch (e) { toast.error(errMsg(e)); } };
   const hidden = d.tower.hidden;
   return <div className="space-y-6" data-testid="sim-tower-page">
@@ -98,5 +105,6 @@ export function Tower() {
       <div className="flex justify-end border-t border-white/60 px-3 py-2"><PresentButton unitId={f.id} code={f.code} small /></div></div>)}
       {!d.flats.length && <p className="text-sm text-ink/60">No flats yet.</p>}</div>
     <Uploads kind="tower" id={tid} items={d.uploads} onChange={load} note={hidden ? "Applies to all homes here" : "Applies to all flats in this tower"} testid="sim-tower-uploads" />
+    <SpecificPanel kind="tower" id={tid} testid="spec-tower" />
   </div>;
 }
