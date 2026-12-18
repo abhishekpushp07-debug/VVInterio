@@ -11,7 +11,7 @@ Builder notes for P23 (see plan_master.md). Read requirement.md and journeys.md 
 - Rights: write Owner/Designer; read also Consultant/Front desk; signed-out 401.
 
 ## Status (18 Dec, builder)
-- S1.1–S1.7 built and committed (62680c6, b030517, e4aee4d, 63debf7, d770c3a). Tester iteration_84: 100%; all its findings were fixed in S1.7.
+- SP1.1–SP1.7 (commits tagged [S1.x]) built and committed (62680c6, b030517, e4aee4d, 63debf7, d770c3a). Tester iteration_84: 100%; all its findings were fixed in SP1.7.
 - Guard: `python scripts/spec1_guard.py` → spec1/guard.json, 24 collections, 0 changed. It creates its own tscheck society, so run `python archive_residue.py` afterwards.
 - Tests: `pytest -n 0 e1_tests/test_tscheck_spec1.py tests/test_spec1_specific_pictures.py` (23).
 - For INSP2 / mobile: GET `/api/spec/flats/{fid}/resolved` → `{flat, count, groups:[{category_id, category, rooms:[{room_id, room, items:[{id, asset_id, thumb, card, level, caption, private, from, …}]}]}]}`.

@@ -1,7 +1,7 @@
 {
  "links": 82687,
  "usage_rows": 82560,
- "at": "2026-12-18T00:19:17.468608+00:00",
+ "at": "2026-12-18T00:31:16.823842+00:00",
  "unmapped_values": 0,
  "unmapped_refs": 0,
  "ignored_values": 22,
@@ -64,12 +64,12 @@
     "1226f51575551d75"
    ],
    "fit_layouts": [
-    279,
-    "9be1d7edcb69bf5c"
+    285,
+    "189a08e71e870743"
    ],
    "fit_rooms": [
-    167,
-    "a3ee2e65916bb145"
+    168,
+    "ce904408376ce6b3"
    ],
    "fit_kits": [
     183,
@@ -130,12 +130,12 @@
     "1226f51575551d75"
    ],
    "fit_layouts": [
-    279,
-    "9be1d7edcb69bf5c"
+    285,
+    "189a08e71e870743"
    ],
    "fit_rooms": [
-    167,
-    "a3ee2e65916bb145"
+    168,
+    "ce904408376ce6b3"
    ],
    "fit_kits": [
     183,
@@ -162,7 +162,11 @@
  "unmapped": [],
  "ignored": {
   "list": "Ignored: internal design ids",
-  "decision": "root 18 Dec: fit_cards.style slugs (modern-1\u20265, royal-1\u20265\u2026) are internal design ids, not tags",
+  "lists": [
+   "Ignored: internal design ids",
+   "Ignored: media types (asset cards hold no item type)"
+  ],
+  "decision": "root 18 Dec: fit_cards.style slugs (modern-1\u20265, royal-1\u20265\u2026) are internal design ids, not tags; C1.19: asset_cards kinds are media types, not items",
   "values": [
    {
     "group": "styles",
@@ -373,11 +377,11 @@
    "item.family": 12
   },
   "Bed": {
-   "item.family": 179,
-   "picture.presence (fit card)": 441,
-   "fit_card.bed_type": 1218,
+   "fit_card.presence": 477,
    "eng0_picture.category": 618,
-   "fit_card.presence": 477
+   "fit_card.bed_type": 1218,
+   "picture.presence (fit card)": 441,
+   "item.family": 179
   },
   "Bedside table": {
    "item.family": 42
@@ -395,78 +399,78 @@
    "item.family": 54
   },
   "Crockery": {
-   "fit_card.presence": 578,
-   "eng0_picture.category": 5,
+   "item.family": 116,
    "picture.presence (fit card)": 551,
-   "item.family": 116
+   "eng0_picture.category": 5,
+   "fit_card.presence": 578
   },
   "Decor": {
    "item.family": 111
   },
   "Dining": {
-   "eng0_picture.category": 3,
-   "item.family": 156
+   "item.family": 156,
+   "eng0_picture.category": 3
   },
   "Dresser": {
    "item.family": 30
   },
   "False ceiling": {
-   "eng0_picture.category": 900,
-   "fit_card.presence": 499,
-   "picture.presence (fit card)": 459,
-   "fit_card.ceiling_type": 2479,
-   "item.family": 325,
-   "picture.room_class": 3920,
+   "fit_card.room_class": 98,
    "fit_card.room": 98,
-   "fit_card.room_class": 98
+   "picture.room_class": 3920,
+   "item.family": 325,
+   "fit_card.ceiling_type": 2479,
+   "picture.presence (fit card)": 459,
+   "fit_card.presence": 499,
+   "eng0_picture.category": 900
   },
   "Kitchen": {
-   "fit_card.kitchen_shape": 560,
+   "eng0_picture.category": 191,
    "item.family": 91,
-   "eng0_picture.category": 191
+   "fit_card.kitchen_shape": 560
   },
   "Ottoman": {
    "item.family": 52
   },
   "Pooja": {
-   "item.family": 48,
-   "eng0_picture.category": 14
+   "eng0_picture.category": 14,
+   "item.family": 48
   },
   "Shoe rack": {
    "item.family": 49
   },
   "Sofa": {
-   "eng0_picture.category": 133,
-   "picture.presence (fit card)": 641,
+   "item.family": 54,
    "fit_card.sofa_type": 1835,
    "fit_card.presence": 643,
-   "item.family": 54
+   "eng0_picture.category": 133,
+   "picture.presence (fit card)": 641
   },
   "Soft furnishing": {
    "item.family": 24
   },
   "Storage": {
-   "eng0_picture.category": 538,
    "fit_card.storage_type": 1605,
-   "item.family": 72
+   "item.family": 72,
+   "eng0_picture.category": 538
   },
   "Study": {
    "eng0_picture.category": 15,
    "item.family": 91
   },
   "TV unit": {
+   "fit_card.presence": 296,
    "item.family": 48,
-   "picture.room_class": 493,
-   "picture.presence (fit card)": 290,
    "fit_card.room_class": 75,
-   "fit_card.presence": 296
+   "picture.presence (fit card)": 290,
+   "picture.room_class": 493
   },
   "Wardrobe": {
-   "fit_card.room_class": 75,
    "picture.room_class": 880,
-   "fit_card.presence": 533,
+   "picture.presence (fit card)": 470,
    "item.family": 62,
-   "picture.presence (fit card)": 470
+   "fit_card.room_class": 75,
+   "fit_card.presence": 533
   }
  },
  "boards_with_category": {
