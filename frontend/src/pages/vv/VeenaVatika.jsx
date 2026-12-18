@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { Changes, InlineName, Progress, VvButton, VvShell, WalkLink, cx } from "./kit";
 import { SharedPatterns } from "./patternRows";
+import { SharedProducts } from "./products";
 
 const PLAN = [["Aqua", 48], ["Marine", 144], ["Olive", 144], ["Pearl", 72], ["Aries", 72], ["Orion", 48]];
 
@@ -69,6 +70,7 @@ export default function VeenaVatika() {
         <WalkLink key={d.walkthrough?.url || "none"} walk={d.walkthrough} canEdit={d.can_edit} path={`/vv/projects/${d.project.id}/walkthrough`} onSaved={load} testid="vv-project-walk" />
       </section>
       <SharedPatterns kind="project" oid={d.project.id} stamp={tick} />
+      <SharedProducts kind="project" oid={d.project.id} stamp={tick} />
       <ProjectChanges sid={d.project.id} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} stamp={d.total} />
     </VvShell>
   );

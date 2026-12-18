@@ -120,7 +120,7 @@ async def shared_patterns(kind: str, oid: str, user=Depends(vv1.viewer)):
 
 
 # ---------- upload ----------
-def read_image(name, data):
+def read_image(name, data, source="pat1", label="Pattern"):
     """Blocking: refuse HEIC / non-pictures, then Object Storage original + thumbnails."""
     from PIL import Image
     from media import make_asset
@@ -135,7 +135,7 @@ def read_image(name, data):
     mime = {"jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}.get(fmt)
     if not mime:
         return None, "Save it as JPG" if fmt in ("heif", "heic") else "Not a picture"
-    return make_asset("pat1", f"pat1/{uid()}", data, mime, {"label": "Pattern", "file": name}), None
+    return make_asset(source, f"{source}/{uid()}", data, mime, {"label": label, "file": name}), None
 
 
 async def store(files):

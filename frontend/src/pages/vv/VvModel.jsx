@@ -6,6 +6,7 @@ import { api, errMsg, media } from "../../lib/api";
 import { Changes, InlineName, VvButton, VvQuiet, VvShell, cx } from "./kit";
 import { Spaces } from "./spaces";
 import { ModelPatterns } from "./patternRows";
+import { ModelProducts } from "./products";
 
 function Walk({ m, onSaved }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -70,7 +71,7 @@ function Side({ m, onSaved, reload }) {
   return <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
     <section className="glass rounded-[24px] p-6" data-testid="vv-checklist">
       <ul className="space-y-2.5">{m.checklist.map((c) => <li key={c.key} className={cx("flex items-center gap-2.5 text-sm", c.ok ? "text-ink/70" : "text-ink")} data-testid={`vv-check-${c.key}`}>
-        {c.ok ? <Check className="h-4 w-4 vv-text" /> : c.attention ? <AlertTriangle className="h-4 w-4 vv-text" /> : <Circle className="h-4 w-4 text-ink/30" />}{c.ok ? { spaces: "Spaces", walkthrough: "Walkthrough", gallery: "Gallery", plan2d: "2D plan", plan3d: "3D plan", patterns: "Patterns" }[c.key] || c.key : c.missing}</li>)}</ul>
+        {c.ok ? <Check className="h-4 w-4 vv-text" /> : c.attention ? <AlertTriangle className="h-4 w-4 vv-text" /> : <Circle className="h-4 w-4 text-ink/30" />}{c.ok ? { spaces: "Spaces", walkthrough: "Walkthrough", gallery: "Gallery", plan2d: "2D plan", plan3d: "3D plan", patterns: "Patterns", products: "Products" }[c.key] || c.key : c.missing}</li>)}</ul>
       {m.can_edit && m.status !== "confirmed" && <VvButton className="mt-5 w-full" onClick={() => act(() => api.post(`/vv/models/${m.id}/confirm`), "Confirmed")} data-testid="vv-model-confirm">Confirm</VvButton>}
     </section>
     <section className="glass rounded-[24px] p-6" data-testid="vv-model-used">
@@ -99,6 +100,7 @@ export default function VvModel() {
       <div className="space-y-6">
         <Spaces key={m.spaces.map((s) => s.id).join()} m={m} onSaved={setM} />
         <ModelPatterns key={`p${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
+        <ModelProducts key={`r${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} />
         <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} />
         <section className="glass rounded-[24px] p-6" data-testid="vv-model-plans"><h2 className="mb-4 text-base font-semibold md:text-lg">Plans</h2>

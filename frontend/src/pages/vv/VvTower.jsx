@@ -8,6 +8,7 @@ import { Changes, InlineName, Progress, VvButton, VvQuiet, VvShell, WalkLink } f
 import { AddFlat, EditFlat, PasteCodes } from "./flats";
 import { ModelSelect, Models, liveModels } from "./models";
 import { SharedPatterns } from "./patternRows";
+import { SharedProducts } from "./products";
 
 function ApplyModel({ tid, ids, models, onDone }) {
   const [mid, setMid] = useState("");
@@ -109,6 +110,7 @@ export default function VvTower() {
         </aside>
       </div>
       <SharedPatterns kind="tower" oid={tid} onChange={load} stamp={tick} />
+      <SharedProducts kind="tower" oid={tid} onChange={load} stamp={tick} />
       <Changes rows={d.changes} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} />
       {d.can_edit && <PasteCodes tid={tid} open={paste} onOpenChange={setPaste} onAdded={load} />}
       {edit && <EditFlat key={edit.id} flat={edit} onClose={() => setEdit(null)} onSaved={load} />}

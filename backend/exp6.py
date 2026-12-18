@@ -109,7 +109,8 @@ def cached(doc):
     return p
 
 
-@router.api_route("/marine/{file:path}", methods=["GET", "HEAD"], summary="EXP6: a Marine library file from Object Storage — manifest MIME (model/gltf-binary for .glb), Range 206, ETag, long cache")
+@router.head("/marine/{file:path}", operation_id="exp6_media_head", include_in_schema=False)
+@router.get("/marine/{file:path}", summary="EXP6: a Marine library file from Object Storage — manifest MIME (model/gltf-binary for .glb), Range 206, ETag, long cache")
 async def media(file: str, request: Request):
     from starlette.concurrency import run_in_threadpool
     doc = await db.exp_media.find_one({"file": file.split("/")[-1], "status": "stored"}, {"_id": 0})

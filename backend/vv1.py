@@ -416,12 +416,15 @@ async def project_walk(sid: str, b: LinkIn, user=Depends(editor)):
 
 
 # ---------- recent changes + undo ----------
+UNDO_HOOKS = {}  # log kind → async fn(log row, user) → {"message": …} (PROD1 "products")
+
+
 async def changes(site_id, tower_id=None):
     since = (datetime.now(timezone.utc) - timedelta(days=UNDO_DAYS)).isoformat()
     q = {"site_id": site_id, "at": {"$gte": since}, **({"tower_id": tower_id} if tower_id else {})}
     now = now_iso()
     return [{"id": x["id"], "kind": x["kind"], "text": x["text"], "by": x["by"], "at": x["at"], "undone_at": x.get("undone_at"),
-             "can_undo": x["kind"] in ("paste", "apply", "patterns") and not x.get("undone_at") and x.get("undo_until", "") > now}
+             "can_undo": x["kind"] in ("paste", "apply", "patterns", *UNDO_HOOKS) and not x.get("undone_at") and x.get("undo_until", "") > now}
             async for x in db.vv1_log.find(q, {"_id": 0}).sort("at", -1).limit(30)]
 
 
@@ -434,12 +437,17 @@ async def project_changes(sid: str, user=Depends(viewer)):
 @router.post("/changes/{cid}/undo", summary="VV1: undo a bulk add (paste) within 30 days — flats used since stay")
 async def undo(cid: str, user=Depends(editor)):
     x = await db.vv1_log.find_one({"id": cid}, {"_id": 0})
-    if not x or x["kind"] not in ("paste", "apply", "patterns"):
+    if not x or x["kind"] not in ("paste", "apply", "patterns", *UNDO_HOOKS):
         raise AppError(404, "Nothing to undo")
     if x.get("undone_at"):
         raise AppError(409, "Already undone")
     if x.get("undo_until", "") < now_iso():
         raise AppError(409, "Undo is only possible for 30 days")
+    if x["kind"] in UNDO_HOOKS:  # later phases (PROD1 "products") plug their own undo in
+        r = await UNDO_HOOKS[x["kind"]](x, user)
+        await db.vv1_log.update_one({"id": cid}, {"$set": {"undone_at": now_iso(), "undone_by": user["name"]}})
+        await log(x["site_id"], "undo", f"Undid: {x['text']}", user, x.get("tower_id"))
+        return {"removed": 0, "kept": 0, **r}
     if x["kind"] == "patterns":  # PAT1: a bulk pattern upload is removed / an archive restored
         import pat1
         n = await pat1.undo_items(x, user)
