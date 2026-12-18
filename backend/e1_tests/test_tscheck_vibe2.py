@@ -64,3 +64,8 @@ def test_v25_one_teepee_kids_room_per_poster():
     import vibe1_compose as V
     a = {"room_class": "kids", "vibe2_prompt": "a kids room with a play teepee", "credit": {"name": "AI-made for VV Interio"}}
     assert V.same_shoot(a, dict(a)) and not V.same_shoot(a, {**a, "vibe2_prompt": "bunk bed"})
+
+
+def test_v25_marked_twins_never_share_a_poster():
+    import vibe1_compose as V
+    assert V.same_shoot({"id": "a", "twins": ["b"]}, {"id": "b"}) and V.same_shoot({"id": "b"}, {"id": "a", "twins": ["b"]})

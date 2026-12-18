@@ -109,7 +109,7 @@ def gate_pic(p):
 
 FIELDS = {"_id": 0, "id": 1, "status": 1, "credit": 1, "licence": 1, "source": 1, "landing_url": 1, "asset_id": 1, "stored": 1, "quality": 1, "people_clip": 1, "odd_clip": 1,
           "dated_clip": 1, "not_room": 1, "room_conf": 1, "room_class": 1, "title": 1, "tags": 1, "palette": 1, "phash": 1, "style": 1, "level_fit": 1, "reuse_blocked": 1,
-          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1, "kind": 1, "ai_made": 1, "vibe2_prompt": 1}
+          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1, "kind": 1, "ai_made": 1, "vibe2_prompt": 1, "twins": 1}
 
 
 def load(d):
@@ -192,6 +192,8 @@ def hexes(p):
 def same_shoot(p, q):
     """V2.7: two photos of one room/shoot (same photographer, near-identical colours) never sit on one poster."""
     a, b = (p.get("credit") or {}).get("name"), (q.get("credit") or {}).get("name")
+    if q.get("id") in (p.get("twins") or []) or p.get("id") in (q.get("twins") or []):  # V2.5: eye-review marked near-identical scenes
+        return True
     if p.get("room_class") == q.get("room_class") and MOTIF.search(p.get("vibe2_prompt") or "") and MOTIF.search(q.get("vibe2_prompt") or ""):
         return True
     return (bool(a) and a == b and not is_ai(p) and not is_ai(q) and p.get("room_class") == q.get("room_class")
