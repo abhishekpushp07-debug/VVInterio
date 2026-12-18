@@ -61,10 +61,11 @@ export default function VeenaVatika() {
   useEffect(() => { load(); }, [load]);
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!d) return null;
-  if (!d.exists) return <VvShell title="Veena Vatika" sub="528 flats across six towers" viewOnly={!d.can_edit}><Create isOwner={d.is_owner} onDone={load} /></VvShell>;
+  if (!d.exists) return <VvShell title="Veena Vatika" sub="528 flats across six towers" viewOnly={!d.can_edit} right={d.is_owner && <CoverageLink />}><Create isOwner={d.is_owner} onDone={load} /></VvShell>;
   const rename = async (name) => { try { await api.patch(`/vv/projects/${d.project.id}`, { name }); toast.success("Name saved"); load(); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   return (
-    <VvShell title={<InlineName value={d.project.name} canEdit={d.can_edit} onSave={rename} testid="vv-project-name" />} sub={`${d.total} of ${d.target} flats added`} viewOnly={!d.can_edit}>
+    <VvShell title={<InlineName value={d.project.name} canEdit={d.can_edit} onSave={rename} testid="vv-project-name" />} sub={`${d.total} of ${d.target} flats added`} viewOnly={!d.can_edit}
+      right={d.is_owner && <CoverageLink />}>
       <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" data-testid="vv-towers">{d.towers.map((t, i) => <TowerCard key={t.id} t={t} i={i} />)}</section>
       <section className="mt-10 max-w-3xl">
         <WalkLink key={d.walkthrough?.url || "none"} walk={d.walkthrough} canEdit={d.can_edit} path={`/vv/projects/${d.project.id}/walkthrough`} onSaved={load} testid="vv-project-walk" />
@@ -74,6 +75,10 @@ export default function VeenaVatika() {
       <ProjectChanges sid={d.project.id} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} stamp={d.total} />
     </VvShell>
   );
+}
+
+function CoverageLink() {  // PRE4: Owner-only "Nothing wasted" report
+  return <Link to="/vv/coverage" className="flex min-h-[44px] items-center rounded-full bg-white/15 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/25" data-testid="vv-coverage-link">Coverage</Link>;
 }
 
 function ProjectChanges({ sid, canEdit, onUndone, stamp }) {

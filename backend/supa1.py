@@ -325,6 +325,8 @@ def _route(size, area=""):
     lim = file_limit()
     if not switches()["new_uploads"] and area != "tscheck":
         return OFF
+    if ENVF.get() == "local" and not TEST.get():  # PRE4: fixture / script uploads via localhost never clutter the owner's trial
+        return OFF
     if not configured():
         return "Supabase is not configured"
     if lim and size > lim:

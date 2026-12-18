@@ -110,7 +110,7 @@ def test_r1_tv_follows_tab_and_space_and_reopen_restores(fx):
     s = o.get(f"/present/{sa}").json()
     assert s["sub"] == "specific" and s["focus"]["p3_space"] == d["spaces"][0]["id"]  # reopening resumes tab + space
     o.patch(f"/present/{sa}", json={"sub": "woa"})
-    assert "p3" not in httpx.get(f"{BASE}/public/tv/state", params={"token": tok}).json()  # existing tabs keep their TV view
+    assert httpx.get(f"{BASE}/public/tv/state", params={"token": tok}).json()["p3"]["tab"] == "World of Aesthetics"  # PRE4 supersedes: WoA mirrors too
     o.post(f"/present/{sa}/tv/end")
 
 

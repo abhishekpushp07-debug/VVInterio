@@ -1,0 +1,65 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { api, errMsg } from "../lib/api";
+import { Card } from "./cards/Card";
+import { Overlays, chipFor, useHearts } from "./InspirationShell";
+
+// PRE4 — Inspirational (pool + "From other homes") and World of Aesthetics as CARD1 cards by category: room chips, category toggles, lazy rows.
+const FIRST = 12;
+const pill = (on) => `flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${on ? "bg-ink text-white" : "bg-white/60 text-ink/75 hover:bg-white"}`;
+
+function useBrowse(sid, tab, init, patch) {
+  const [room, setRoom] = useState(init?.sub === tab ? init.room || null : null);
+  const [cat, setCat] = useState(init?.sub === tab ? init.cat || null : null);
+  const [d, setD] = useState(null);
+  const load = useCallback(() => api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined } })
+    .then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e), groups: [], rooms: [], categories: [], hearts: {} })), [sid, tab, room, cat]);
+  useEffect(() => { setD(null); load(); }, [load]);
+  useEffect(() => { patch?.({ sub: tab, focus: { p3_room: room, p3_cat: cat } }); }, [tab, room, cat]);  // eslint-disable-line react-hooks/exhaustive-deps -- the TV follows
+  return { d, setD, room, setRoom, cat, setCat, load };
+}
+
+function Filters({ b }) {
+  const { d, room, setRoom, cat, setCat } = b;
+  return <div className="space-y-2">
+    <div className="flex gap-2 overflow-x-auto pb-1" data-testid="p4-rooms">
+      <button type="button" onClick={() => setRoom(null)} className={pill(!room)} data-testid="p4-room-all">All rooms</button>
+      {d.rooms.map((x) => <button key={x.id} type="button" onClick={() => setRoom(room === x.id ? null : x.id)} className={pill(room === x.id)} data-testid={`p4-room-${x.id}`}>
+        {x.name}<span className="text-[11px] opacity-60">{x.count}</span></button>)}</div>
+    <div className="flex gap-2 overflow-x-auto pb-1" data-testid="p4-cats">{d.categories.map((x) => <button key={x.id} type="button" aria-pressed={cat === x.id} onClick={() => setCat(cat === x.id ? null : x.id)}
+      className={`flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${cat === x.id ? "border-ink bg-ink text-white" : "border-ink/15 text-ink/70"}`} data-testid={`p4-cat-${x.id}`}>
+      {x.name}<span className="opacity-60">{x.count}</span></button>)}</div>
+  </div>;
+}
+
+function Row({ g, d, h, onOpen, onAll }) {
+  const [open, setOpen] = useState(true);
+  return <div className="space-y-2" data-testid={`p4-row-${g.id}`}>
+    <button type="button" onClick={() => setOpen(!open)} className="flex min-h-[44px] w-full items-center justify-between text-left" aria-expanded={open} data-testid={`p4-row-toggle-${g.id}`}>
+      <span className="text-sm font-semibold text-ink">{g.name} <span className="font-normal text-ink/45">{g.count}</span></span>{open ? <ChevronUp className="h-4 w-4 text-ink/50" /> : <ChevronDown className="h-4 w-4 text-ink/50" />}</button>
+    {open && <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6" data-testid={`p4-row-grid-${g.id}`}>
+      {g.cards.map((c) => <Card key={c.key} c={{ ...c, hearted: !!d.hearts[c.key] }} chip={d.hearts[c.key] ? `♥ ${d.hearts[c.key].chip}` : null} onOpen={() => onOpen(c)} onInfo={() => h.setInfo(c)} onHeart={() => h.setSheet(c)} />)}</div>}
+    {open && g.count > g.cards.length && <button type="button" onClick={onAll} className="min-h-[44px] text-xs font-semibold text-ink/60 underline-offset-4 hover:underline" data-testid={`p4-row-all-${g.id}`}>Show all ({g.count})</button>}
+  </div>;
+}
+
+export function InspoBrowse({ sid, tab, patch, init, onDone }) {
+  const b = useBrowse(sid, tab, { sub: init?.sub, room: init?.room, cat: init?.cat }, patch);
+  const { d, setD, room, cat } = b;
+  const h = useHearts(sid, d, setD, patch);
+  const flat = useMemo(() => (d?.groups || []).flatMap((g) => g.cards), [d]);
+  const all = (g) => api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined, group: g.id } })
+    .then((r) => setD((x) => ({ ...x, groups: x.groups.map((y) => (y.id === g.id ? r.data.groups.find((z) => z.id === g.id) || y : y)) }))).catch((e) => toast.error(errMsg(e)));
+  if (!d) return <div className="space-y-3" data-testid="p4-loading">{[0, 1].map((i) => <div key={i} className="h-48 animate-pulse rounded-3xl bg-paper-2" />)}</div>;
+  if (!d.error && !d.vv) return onDone(d);  // older (non-VV) flats keep the existing Inspiration chapter
+  const cats = [...new Set([...(d.flat_categories || []), ...d.categories.map((x) => x.name).filter((x) => x !== "More ideas" && x !== "Boards" && x !== "Patterns")])].slice(0, 16);
+  return <section className="space-y-5" data-testid={`p4-${tab}`}>
+    <Filters b={b} />
+    <p className="text-xs text-ink/50" data-testid="p4-count">{d.total} {d.total === 1 ? "idea" : "ideas"}</p>
+    {d.error && <p className="text-sm text-ink/55" data-testid="p4-error">{d.error}</p>}
+    {!d.groups.length ? <p className="text-sm text-ink/55" data-testid="p4-empty">Nothing here yet</p>
+      : d.groups.map((g) => <Row key={g.id} g={g} d={d} h={h} onAll={() => all(g)} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
+    <Overlays h={h} list={flat.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }))} d={d} current={room || d.all_spaces[0]?.id} chipOf={chipFor(d)} cats={cats} />
+  </section>;
+}

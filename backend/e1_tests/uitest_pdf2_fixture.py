@@ -25,6 +25,7 @@ db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 def drop():
     for s in db.sites.find({"vv1": True, "test_only": True, "name": NAME}):
         sid = s["id"]
+        client_for("owner@vvinterio.test").post(f"/storage/supabase/trial/drop-site/{sid}")  # PRE4: only this fixture's Supabase files + records
         jids = [j["id"] for j in db.pdf_jobs.find({"site_id": sid})]
         aids = [x["asset_id"] for x in db.vv_items.find({"site_id": sid}, {"asset_id": 1}) if x.get("asset_id")]
         db.assets.delete_many({"id": {"$in": aids}, "source": {"$in": ["pat1", "prod1"]}})

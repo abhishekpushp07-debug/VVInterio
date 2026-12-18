@@ -2,6 +2,7 @@
 selections (own collection `card1_selections`), selection rules (one pattern per space; one product per category per space unless
 "allow several"), Undo for 10 s. Earlier hearts (sels.<unit>.insp_hearts, favourites) are READ as selections — never rewritten;
 new hearts of inspiration kinds are mirrored into insp_hearts so the book / share / Summary keep showing every loved item."""
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Literal, Optional
@@ -72,7 +73,7 @@ def summary(rows):
         by.setdefault(r["key"], []).append(r)
     out = {}
     for k, rs in by.items():
-        names = ["Whole home" if not r.get("room_id") else r.get("room") or r["room_id"] for r in rs]
+        names = ["Whole home" if not r.get("room_id") else (r.get("room") or r["room_id"]) + (" · Look" if r.get("look") else "") for r in rs]
         whole = "Whole home" in names
         if all(r.get("unavailable") for r in rs):
             out[k] = {"rooms": [r.get("room_id") for r in rs], "chip": "No longer available", "unavailable": True}
@@ -245,7 +246,7 @@ async def get_selections(sid: str, user=Depends(front)):
 
 class HeartIn(BaseModel):
     key: str = Field(..., max_length=200)
-    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product"]
+    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product", "item"]
     title: str = ""
     asset_id: Optional[str] = None
     img: Optional[str] = None
@@ -253,6 +254,27 @@ class HeartIn(BaseModel):
     whole: bool = False
     category_id: Optional[str] = None
     allow_several: bool = False
+    category_name: Optional[str] = Field(None, max_length=80, description="PRE4: product category by name — matched to each chosen room's category")
+    look: bool = Field(False, description="PRE4: a board / vibe saved as the room's look")
+    source: Optional[str] = Field(None, max_length=80, description="PRE4: Pool · From <tower> · <model> · World of Aesthetics")
+
+
+async def audit(user, fid, action, key, title, rooms):
+    """PRE4 REQ-1920: who, family, item, room, time — for every heart / replace / remove / undo."""
+    await db.card1_audit.insert_one({"id": uuid.uuid4().hex[:12], "action": action, "by": user["name"], "user_id": user.get("id"), "family_id": fid, "key": key,
+                                     "title": (title or "")[:120], "rooms": rooms, "at": now_iso()})
+
+
+def cat_key(n):
+    k = re.sub(r"[^a-z0-9]+", " ", (n or "").lower()).strip()
+    return k[:-1] if k.endswith("s") and not k.endswith("ss") else k
+
+
+async def room_cats(uid):
+    """PRE4: this flat's product categories per space (MOD1 pack)."""
+    p = await present2.unit_pack(uid)
+    return {sp["id"]: [{"id": c["id"], "name": c["name"], "allow_several": bool(c.get("allow_several"))} for c in sp.get("categories") or []]
+            for sp in (p or {}).get("spaces", {}).get("list") or []}
 
 
 @router.post("/{sid}/heart", summary="CARD1: Save ♥ — one selection per chosen room (or Whole home); pattern / product rules replace with Undo")
@@ -265,20 +287,32 @@ async def heart(sid: str, b: HeartIn, user=Depends(front)):
     names = {x["id"]: x["name"] for x in await flat_spaces(fid, uid, user)}
     if any(r not in names for r in b.rooms):
         raise AppError(400, "That room is not in this flat", fields=["rooms"])
+    if b.look and b.kind not in WHOLE_KINDS:
+        raise AppError(400, "Only boards, home vibes and designs can be a room's look")
     prev = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
     targets = [None] if b.whole else list(dict.fromkeys(b.rooms))
+    rc = await room_cats(uid) if b.category_name and not b.category_id else {}
+    cat = {}  # room → (category_id, allow_several): the flat's own category of that name, else a named one
+    for room in targets:
+        if b.category_id or not b.category_name:
+            cat[room] = (b.category_id, b.allow_several)
+        else:
+            m = next((c for c in rc.get(room, []) if cat_key(c["name"]) == cat_key(b.category_name)), None)
+            cat[room] = (m["id"], m["allow_several"]) if m else (f"name:{cat_key(b.category_name)}", False)
     drop, replaced = {r["id"] for r in prev if r["key"] == b.key}, []
     for room in targets:
+        cid, several = cat[room]
         for r in prev:
             if r["key"] == b.key or r.get("room_id") != room:
                 continue
-            if (b.kind == "pattern" and r["kind"] == "pattern") or (b.kind == "product" and r["kind"] == "product" and r.get("category_id") == b.category_id and not b.allow_several):
+            if (b.kind == "pattern" and r["kind"] == "pattern") or (cid and r.get("category_id") == cid and not several) or (b.look and r.get("look")):
                 drop.add(r["id"])
                 replaced.append(r)
     at = now_iso()
     new = [{"id": uuid.uuid4().hex[:12], "family_id": fid, "unit_id": uid, "key": b.key, "kind": b.kind, "title": b.title[:120], "asset_id": b.asset_id,
             "img": b.img if str(b.img or "").startswith(("http", "/api/")) else None, "room_id": room, "room": names.get(room) if room else "Whole home",
-            "category_id": b.category_id, "at": at, "by": user["name"], "session_id": sid} for room in targets]
+            "category_id": cat[room][0], "category": b.category_name, "look": b.look or None, "source": b.source, "at": at, "by": user["name"], "session_id": sid}
+           for room in targets]
     m = await mirror(fid, uid, b.key, True, b.model_dump())
     mo = [await mirror(fid, uid, r["key"], False) for r in replaced if not any(x["key"] == r["key"] and x["id"] not in drop for x in prev)]
     if drop:
@@ -286,6 +320,9 @@ async def heart(sid: str, b: HeartIn, user=Depends(front)):
     await db.card1_selections.insert_many([dict(x) for x in new])
     undo = await _undo(fid, uid, prev, [m, *mo])
     await ping(sid, b.key)
+    for r in replaced:
+        await audit(user, fid, "replaced", r["key"], r.get("title"), [r.get("room") or "Whole home"])
+    await audit(user, fid, "heart", b.key, b.title, [x["room"] for x in new])
     return {**(await state(fid, uid)), "replaced": [r.get("title") or r["key"] for r in replaced], "undo_id": undo}
 
 
@@ -305,9 +342,11 @@ async def unheart(sid: str, b: KeyIn, user=Depends(front)):
     s, fid, uid = await ctx(sid)
     prev = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
     m = await mirror(fid, uid, b.key, False)
+    gone = [r for r in prev if r["key"] == b.key]
     await db.card1_selections.delete_many({"family_id": fid, "unit_id": uid, "key": b.key})
     undo = await _undo(fid, uid, prev, [m])
     await ping(sid, b.key)
+    await audit(user, fid, "remove", b.key, (gone[0] if gone else {}).get("title"), [r.get("room") or "Whole home" for r in gone])
     return {**(await state(fid, uid)), "undo_id": undo}
 
 
@@ -328,7 +367,14 @@ async def undo(sid: str, b: UndoIn, user=Depends(front)):
         await unmirror(fid, uid, m)
     await db.card1_undo.delete_one({"id": u["id"]})
     await ping(sid, None)
+    await audit(user, fid, "undo", None, None, sorted({r.get("room") or "Whole home" for r in u["prev"]}))
     return await state(fid, uid)
+
+
+@router.get("/{sid}/audit", summary="PRE4: this family's heart / replace / remove / undo log (who, item, room, time)")
+async def audit_list(sid: str, limit: int = Query(50, ge=1, le=500), user=Depends(front)):
+    s, fid, uid = await ctx(sid)
+    return {"entries": [r async for r in db.card1_audit.find({"family_id": fid}, {"_id": 0, "user_id": 0}).sort("at", -1).limit(limit)]}
 
 
 # ---------- PRE3: Inspiration chapter — Pattern → Specific (VV flats) ----------
@@ -359,7 +405,7 @@ async def inspo(sid: str, space: Optional[str] = None, user=Depends(front)):
         pat = next((r["key"] for r in mine if r["kind"] == "pattern"), None)
         dflt = next((f"pattern:{x['id']}" for x in sp.get("patterns") or [] if x.get("default")), None)
         cats = sp.get("categories") or []
-        done = {r.get("category_id") for r in mine if r["kind"] == "product"}
+        done = {r.get("category_id") for r in mine if r.get("category_id")}  # PRE4: Inspirational / WoA picks count too
         chips.append({"id": sp["id"], "name": sp["name"], "patterns": len(sp.get("patterns") or []), "pattern": pat, "default_pattern": dflt,
                       "categories": len(cats), "chosen": sum(1 for c in cats if c["id"] in done)})
     cur = next((x for x in lst if x["id"] == space), lst[0])
@@ -370,6 +416,10 @@ async def inspo(sid: str, space: Optional[str] = None, user=Depends(front)):
     rows = []
     for c in cur.get("categories") or []:
         cs = [product_card(x, c, cur) for x in c.get("products") or []]
+        have = {x["key"] for x in cs}
+        cs = [card(r["key"], r["kind"], r.get("title") or "", r.get("asset_id"), r.get("img"), room_id=cur["id"], category_id=c["id"], source=r.get("source"),
+                   details={"name": r.get("title"), "room": f"{cur['name']} · {c['name']}", "source": r.get("source")})  # PRE4: a pick made in Inspirational / WoA
+              for r in live if r.get("room_id") == cur["id"] and r.get("category_id") == c["id"] and r["key"] not in have] + cs
         for x in cs:
             x["show_default"] = bool(x.pop("default", False)) and not any(r.get("category_id") == c["id"] and r.get("room_id") == cur["id"] for r in live)
         rows.append({"id": c["id"], "name": c["name"], "allow_several": bool(c.get("allow_several")), "cards": cs})
@@ -382,6 +432,12 @@ LABEL = {"pattern": "Pattern", "specific": "Specific"}
 
 async def tv_inspo(s):
     """PRE3 TV: tab name + space name + that space's cards with ♥ (no prices, no staff hints, no details)."""
+    if s["sub"] in ("inspirational", "woa"):
+        import pre4
+        try:
+            return await pre4.tv(s)
+        except AppError:
+            return {"tab": s["sub"], "space": None, "cards": []}
     uid = await present2.unit_of(s["id"])
     p = await present2.unit_pack(uid) if uid else None
     lst = (p or {}).get("spaces", {}).get("list") or []

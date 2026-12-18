@@ -16,7 +16,9 @@ export function Card({ c, chip, onOpen, onInfo, onHeart }) {
       {c.img ? <img src={src(c.img)} alt={c.title || ""} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         : c.swatches ? <Swatches list={c.swatches} /> : <span className="block h-full w-full bg-paper-2" />}
     </button>
-    {chip && <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm" data-testid={`card-chip-${c.key}`}>{chip}</span>}
+    {(chip || c.source) && <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 flex flex-col items-start gap-1">
+      {chip && <span className="max-w-full truncate rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm" data-testid={`card-chip-${c.key}`}>{chip}</span>}
+      {c.source && <span className="max-w-full truncate rounded-full bg-white/75 px-2 py-0.5 text-[10px] text-ink/70 backdrop-blur" data-testid={`card-source-${c.key}`}>{c.source}</span>}</div>}
     <div className="absolute bottom-2 right-2 flex gap-1.5">
       <button type="button" onClick={onInfo} className={round} aria-label="View details" data-testid={`card-info-${c.key}`}><Info className="h-4 w-4" /></button>
       <button type="button" onClick={onHeart} className={`${round} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label={c.hearted ? "Loved — change rooms or remove" : "Heart"} aria-pressed={!!c.hearted} data-testid={`card-heart-${c.key}`}>

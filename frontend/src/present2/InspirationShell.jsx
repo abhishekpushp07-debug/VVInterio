@@ -6,6 +6,7 @@ import { Toggle } from "../components/kit";
 import InspirationChapter from "../pages/insp2/InspirationChapter";
 import { Card, Details, Viewer, src } from "./cards/Card";
 import { HeartSheet } from "./cards/HeartSheet";
+import { InspoBrowse } from "./InspoBrowse";
 
 // PRE3 — Inspiration chapter: Pattern · Specific (new, VV flats) · Inspirational · World of Aesthetics (existing, unchanged).
 const TABS = [["pattern", "Pattern"], ["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
@@ -32,14 +33,14 @@ function Chips({ d, cur, onPick, mode }) {
   })}</div>;
 }
 
-function useHearts(sid, d, setD, patch, after) {
+export function useHearts(sid, d, setD, patch, after) {
   const [view, setView] = useState(null);
   const [info, setInfo] = useState(null);
   const [sheet, setSheet] = useState(null);
   const set = (h) => setD((x) => ({ ...x, hearts: h }));
   const undoable = (r, msg) => toast(msg, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/card1/${sid}/undo`, { undo_id: r.data.undo_id }).then((u) => { set(u.data.hearts); after?.(); }).catch((e) => toast.error(errMsg(e))) } });
   const save = async (c, sel) => {
-    const r = await api.post(`/card1/${sid}/heart`, { key: c.key, kind: c.kind, title: c.title, asset_id: c.asset_id, category_id: c.category_id, allow_several: c.allow_several, ...sel });
+    const r = await api.post(`/card1/${sid}/heart`, { key: c.key, kind: c.kind, title: c.title, asset_id: c.asset_id, img: c.img, source: c.source, category_id: c.category_id, allow_several: c.allow_several, ...sel });
     set(r.data.hearts);
     after?.();
     if (r.data.replaced.length) undoable(r, "Replaced · Undo");
@@ -50,16 +51,16 @@ function useHearts(sid, d, setD, patch, after) {
   return { view, setView, info, setInfo, sheet, setSheet, save, remove, mirror };
 }
 
-function Overlays({ h, list, d, current, chipOf }) {
+export function Overlays({ h, list, d, current, chipOf, cats }) {
   return <>
     {h.view !== null && <Viewer list={list} index={h.view} onIndex={(i) => { h.setView(i); h.mirror(list[i]); }} onClose={() => { h.setView(null); h.mirror(null); }} chipOf={chipOf} onHeart={(c) => h.setSheet(c)} />}
     {h.info && <Details c={{ ...h.info, hearted: !!d.hearts[h.info.key] }} staff onClose={() => h.setInfo(null)} onRefile={() => { h.setSheet(h.info); h.setInfo(null); }} />}
-    {h.sheet && <HeartSheet c={h.sheet} spaces={d.all_spaces} current={current} saved={d.hearts[h.sheet.key]} onSave={async (sel) => { await h.save(h.sheet, sel); h.setSheet(null); }}
+    {h.sheet && <HeartSheet c={h.sheet} cats={cats} spaces={d.all_spaces} current={current} saved={d.hearts[h.sheet.key]} onSave={async (sel) => { await h.save(h.sheet, sel); h.setSheet(null); }}
       onRemove={() => h.remove(h.sheet).then(() => h.setSheet(null)).catch((e) => toast.error(errMsg(e)))} onClose={() => h.setSheet(null)} />}
   </>;
 }
 
-const chipFor = (d) => (c) => (d.hearts[c.key] ? `♥ ${d.hearts[c.key].chip}` : c.show_default ? "Default" : null);
+export const chipFor = (d) => (c) => (d.hearts[c.key] ? `♥ ${d.hearts[c.key].chip}` : c.show_default ? "Default" : null);
 const Empty = () => <p className="text-sm text-ink/55" data-testid="p3-empty">Nothing here yet<span className="block text-xs text-ink/40" data-testid="p3-empty-staff">Staff: add them in VV Projects → the model's spaces.</span></p>;
 
 function PatternView({ sid, patch, onDone, init }) {
@@ -121,7 +122,8 @@ function SpecificView({ sid, patch, onDone, init }) {
 
 export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, init }) {
   const [tab, setTab] = useState(() => (TABS.some(([k]) => k === init?.sub) ? init.sub : "pattern"));  // reopening a meeting resumes its tab + space
-  const pick = (k) => { setTab(k); if (k === "inspirational" || k === "woa") patch?.({ sub: k }); };
+  const pick = (k) => setTab(k);
+  useEffect(() => { api.get(`/card1/${sid}/inspirational`, { params: { warm: true } }).catch(() => {}); }, [sid]);  // PRE4: Inspirational opens fast
   const [legacy, setLegacy] = useState(false);
   const fallback = <InspirationChapter fam={fam} flatRooms={flatRooms} role={role} sid={sid} onViewing={onViewing} />;
   if (legacy) return <div data-testid="p3-legacy"><p className="mb-5 text-sm text-ink/55" data-testid="p3-coming-soon">Patterns for this home are coming soon</p>{fallback}</div>;
@@ -131,6 +133,6 @@ export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, 
       className={`-mb-px min-h-[44px] shrink-0 border-b-2 pb-3 font-serif text-lg transition-colors duration-200 ${tab === k ? "border-ink text-ink" : "border-transparent text-ink/45 hover:text-ink/75"}`}>{l}</button>)}</div>
     {tab === "pattern" && <PatternView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
     {tab === "specific" && <SpecificView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
-    {(tab === "inspirational" || tab === "woa") && <InspirationChapter key={tab} fam={fam} flatRooms={flatRooms} role={role} sid={sid} onViewing={onViewing} forceTab={tab} />}
+    {(tab === "inspirational" || tab === "woa") && <InspoBrowse key={tab} tab={tab} sid={sid} patch={patch} init={init} onDone={toLegacy} />}
   </div>;
 }

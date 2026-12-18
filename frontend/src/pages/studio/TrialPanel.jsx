@@ -53,8 +53,9 @@ export function TrialPanel({ connected }) {
   const [more, setMore] = useState(200);
   const [check, setCheck] = useState(null);
   const [busy, setBusy] = useState(false);
-  const load = useCallback(() => Promise.all([api.get("/storage/supabase/trial"), api.get("/storage/supabase/trial/files")])
-    .then(([a, b]) => { setT(a.data); setD(b.data); }).catch((e) => toast.error(errMsg(e))), []);
+  const [tests, setTests] = useState(false);  // PRE4: env 'local' fixture / script uploads stay hidden unless asked for
+  const load = useCallback(() => Promise.all([api.get("/storage/supabase/trial"), api.get("/storage/supabase/trial/files", { params: { test: tests || undefined } })])
+    .then(([a, b]) => { setT(a.data); setD(b.data); }).catch((e) => toast.error(errMsg(e))), [tests]);
   useEffect(() => { load(); }, [load]);
   const act = (what, body) => { setBusy(true); api.post(`/storage/supabase/trial/${what}`, body).then(load).catch((e) => toast.error(errMsg(e))).finally(() => setBusy(false)); };
   const runCheck = () => { setBusy(true); api.post("/storage/supabase/trial/check").then((r) => { setCheck(r.data); load(); }).catch((e) => toast.error(errMsg(e))).finally(() => setBusy(false)); };
@@ -82,6 +83,8 @@ export function TrialPanel({ connected }) {
           <option value="">All places</option>{d.landed_on.map((x) => <option key={x}>{x}</option>)}</select>
         <select value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })} className="glass min-h-[40px] max-w-full rounded-full px-3 text-xs" data-testid="landed-filter-type">
           <option value="">All types</option>{d.types.map((x) => <option key={x}>{x}</option>)}</select>
+        <label className="flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs text-ink/65" data-testid="landed-show-tests">
+          <input type="checkbox" checked={tests} onChange={(e) => setTests(e.target.checked)} className="h-4 w-4 accent-ink" data-testid="landed-show-tests-input" />Show test files{!tests && d.test_hidden ? ` (${d.test_hidden})` : ""}</label>
         <span className="text-xs text-ink/60" data-testid="landed-count">{rows.length} of {d.total} files</span>
       </div>
       <ul className="text-ink" data-testid="landed-list">

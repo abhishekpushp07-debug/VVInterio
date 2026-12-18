@@ -7,6 +7,7 @@ export function TvInspo({ p, token }) {
       <h1 className="font-serif text-6xl text-ink" data-testid="tv-p3-space">{p.space || "Your home"}</h1></header>
     {p.cards.length ? <div className="grid grid-cols-3 gap-5 xl:grid-cols-4" data-testid="tv-p3-grid">{p.cards.map((c) => <figure key={c.key} className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#EFE9E0]" data-testid={`tv-p3-card-${c.key}`}>
       {c.asset_id && <img src={`${BASE}/api/public/tv/media/${c.asset_id}/card?token=${token}`} alt="" className="h-full w-full object-cover" />}
+      {c.label && <span className="absolute bottom-3 left-3 rounded-full bg-white/80 px-3 py-1 text-xs text-ink/70" data-testid={`tv-p3-label-${c.key}`}>{c.label}</span>}
       {c.hearted && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-[#A2384B]" data-testid={`tv-p3-heart-${c.key}`}>♥ {c.chip}</span>}
     </figure>)}</div> : <p className="text-2xl text-ink/50" data-testid="tv-p3-empty">Nothing here yet</p>}
   </section>;

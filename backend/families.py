@@ -529,7 +529,7 @@ async def tv_chapter(link, s, f):
         ids = {x["asset_id"] for x in ([p["plan2d"]] if p.get("plan2d") else []) + (p.get("views3d") or [])}
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(ids | set(link.get("assets") or []))}})
         return {"your_flat": yf}
-    if s["chapter"] == "inspiration" and s.get("sub") in ("pattern", "specific"):  # PRE3: the TV follows the tab + space chip
+    if s["chapter"] == "inspiration" and s.get("sub") in ("pattern", "specific", "inspirational", "woa"):  # PRE3/PRE4: the TV follows the tab + space chip
         import card1
         p3 = await card1.tv_inspo(s)
         ids = sorted({c["asset_id"] for c in p3["cards"] if c.get("asset_id")} | ({(s.get("viewer") or {})["asset_id"]} if (s.get("viewer") or {}).get("asset_id") else set()))

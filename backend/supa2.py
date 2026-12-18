@@ -134,7 +134,7 @@ async def _rows(since: str | None) -> list[dict]:
         lo = landed(r)
         out.append({"id": r["id"], "name": name, "type": typ, "place": place or "—", "bytes": r["bytes"], "landed": lo, "reason": r.get("reason"),
                     "at": r["created_at"], "at_ist": ist(r["created_at"]), "backup": bool(r.get("emergent_path")) if lo == "Supabase" else None,
-                    "served_from_backup": bool(r.get("served_from_backup")), "key": r["key"]})
+                    "served_from_backup": bool(r.get("served_from_backup")), "key": r["key"], "test": r.get("env") == "local"})
     return out
 
 
@@ -147,11 +147,13 @@ def _totals(rows):
 
 
 @router.get("/files", summary="Owner: Where files landed since the trial started, newest first, with totals; filter by landed-on and type")
-async def files(landed_on: str | None = Query(None), type: str | None = Query(None), user=Depends(owner)):
-    rows = await _rows((await trial())["started_at"])
+async def files(landed_on: str | None = Query(None), type: str | None = Query(None), test: bool = Query(False, description="PRE4: include env 'local' test uploads"),
+                user=Depends(owner)):
+    every = await _rows((await trial())["started_at"])
+    rows = [r for r in every if test or supa1.TEST.get() or not r["test"]]  # SUPA2's own tests read their tscheck/ rows
     tot = _totals(rows)
     shown = [r for r in rows if (not landed_on or r["landed"] == landed_on) and (not type or r["type"] == type)]
-    return {"total": len(rows), "count": len(shown), "totals": tot, "rows": shown, "types": TYPES, "landed_on": LANDED}
+    return {"total": len(rows), "count": len(shown), "totals": tot, "rows": shown, "types": TYPES, "landed_on": LANDED, "test_hidden": 0 if test else len(every) - len(rows)}
 
 
 @router.get("/files.csv", summary="Owner: the full Where files landed list as CSV")
