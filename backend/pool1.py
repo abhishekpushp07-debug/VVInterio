@@ -226,6 +226,16 @@ def lvl(v):
     return {"luxe": "royal"}.get(v, v) if v in ("minimal", "modern", "royal", "luxe") else None
 
 
+def mix(hit, top=60, every=6):
+    """POOL1 (a): All view — about 1 board in every 6 cards across the first screens, each list keeping its family-room ranking."""
+    boards, pics = [r for r in hit if r["kind"] == "board"], [r for r in hit if r["kind"] != "board"]
+    out = []
+    while (boards or pics) and len(out) < top:
+        out.append(boards.pop(0) if (len(out) % every == 2 and boards) or not pics else pics.pop(0))
+    pos = {id(r): i for i, r in enumerate(hit)}
+    return out + sorted(boards + pics, key=lambda r: pos[id(r)])
+
+
 def same_room(a, keys):
     return a in keys or (a in BED and keys & BED)
 
@@ -270,6 +280,8 @@ async def pool(fid: str, family_id: Optional[str] = None, view: Literal["all", "
                         c[v] = c.get(v, 0) + 1
         return dict(sorted(c.items(), key=lambda kv: -kv[1]))
     hit = [r for r in rows if ok(r)]
+    if view == "all" and not any(f.values()) and not ql:
+        hit = mix(hit)
     counts = {"category": {cnames.get(k, k): n for k, n in facet("category", lambda r: r["categories"]).items()}, "room": facet("room", lambda r: [r["room_name"]]),
               "style": facet("style", lambda r: [r["style_name"]]), "level": facet("level", lambda r: [r["level"]]), "source": facet("source", lambda r: [r["source"]])}
     hearts, codes = set(), set()
