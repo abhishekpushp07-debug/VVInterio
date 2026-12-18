@@ -27,6 +27,7 @@ def run(db=None, before=None):
     tsites = [x["id"] for x in db.sites.find({"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"id": 1})]  # SPEC1: tscheck societies' specific pictures
     tunits = [x["id"] for x in db.units.find({"site_id": "personal-homes", "label": RX}, {"id": 1})]
     out["spec_items"] = db.spec_items.update_many({"$and": [{"$or": [{"site_id": {"$in": tsites}}, {"place_id": {"$in": tunits}}], "archived_at": None}, old]}, {"$set": tag}).modified_count
+    out["tags"] = db.tags.update_many({"$and": [{"name": {"$regex": "^tscheck", "$options": "i"}, "archived_at": None}, old]}, {"$set": {"archived_at": at, "archived_reason": "test residue (tscheck)"}}).modified_count  # CAT1 test tags
     out["flat_types"] = db.layouts.update_many({"$and": [{"name": RX, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
     test_fams = [x["id"] for x in db.projects.find({"kind": "family", "$or": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"family.name": RX}]}, {"id": 1})]
     out["share_links"] = db.share_links.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": {"$ne": True}}, old]}, {"$set": tag, "$min": {"revoked_at": at}}).modified_count

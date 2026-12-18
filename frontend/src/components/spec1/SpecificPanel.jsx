@@ -44,7 +44,7 @@ export function SpecificPanel({ kind, id, testid = "spec-panel" }) {
       <div><div className="eyebrow">Specific pictures</div><p className="text-xs text-ink/60" data-testid={`${testid}-note`}>{d.place.personal && kind !== "flat" ? "Add pictures on each home." : NOTE[kind]}{!edit && " View only."}</p></div>
       {edit && d.items.length > 0 && <button type="button" className="text-xs underline text-ink/60" onClick={() => setSel(new Set(d.items.map((x) => x.id)))} data-testid={`${testid}-select-all`}>Select all ({d.items.length})</button>}
     </div>
-    {edit && !(d.place.personal && kind !== "flat") && <SpecUploader kind={kind} id={id} tags={tags} onDone={load} testid={`${testid}-upload`} />}
+    {edit && !(d.place.personal && kind !== "flat") && <SpecUploader kind={kind} id={id} tags={tags} heic={d.heic} onDone={load} testid={`${testid}-upload`} />}
     {sel.size > 0 && <BulkBar ids={[...sel]} tags={tags} kind={kind} onHide={() => setDlg({ ids: [...sel], mode: "hide" })} onDone={load} clear={() => setSel(new Set())} />}
     {d.items.length ? <Grid testid={`${testid}-items`}>{d.items.map((it, i) => card(it, i, "item", edit ? { sel: sel.has(it.id), onSel: (on) => pick(it.id, on) } : {}))}</Grid>
       : <p className="text-sm text-ink/55" data-testid={`${testid}-empty`}>No pictures placed here yet.</p>}

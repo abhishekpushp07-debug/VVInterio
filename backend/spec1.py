@@ -166,10 +166,12 @@ class EditIn(BaseModel):
     private: Optional[bool] = None
 
 
-async def item(iid):
+async def item(iid, live=False):
     it = await db.spec_items.find_one({"id": iid}, {"_id": 0})
     if not it:
         raise AppError(404, "Specific picture not found")
+    if live and it.get("archived_at"):
+        raise AppError(409, "This picture is archived — restore it first")
     return it
 
 
@@ -190,7 +192,7 @@ async def patch_of(b: EditIn, it):
 
 @router.patch("/items/{iid}", summary="SPEC1: edit category, room, level, caption or the 'Private to this place' flag — every flat shows the change at once")
 async def edit(iid: str, b: EditIn, user=Depends(WRITE)):
-    it = await item(iid)
+    it = await item(iid, live=True)
     s = await patch_of(b, it)
     await db.spec_items.update_one({"id": iid}, {"$set": s})
     return await out({**it, **s})
@@ -202,9 +204,12 @@ class BulkIn(EditIn):
 
 @router.post("/items/bulk", summary="SPEC1: set category, room or level on many Specific pictures at once")
 async def bulk(b: BulkIn, user=Depends(WRITE)):
+    its = {i["id"]: i async for i in db.spec_items.find({"id": {"$in": b.ids}, "archived_at": None}, {"_id": 0})}
+    if len(its) != len(set(b.ids)):
+        raise AppError(404, f"{len(set(b.ids)) - len(its)} of the chosen pictures are gone or archived — nothing was changed")
     done = []
-    for iid in b.ids:
-        it = await item(iid)
+    for iid in dict.fromkeys(b.ids):
+        it = its[iid]
         s = await patch_of(b, it)
         await db.spec_items.update_one({"id": iid}, {"$set": s})
         done.append(await out({**it, **s}))
@@ -251,10 +256,11 @@ async def resolve(fid, with_hidden=False):
     seen, res = set(), []
     for i in rows:
         hidden = fid in (i.get("hidden_flats") or [])
-        if (hidden and not with_hidden) or i["sha256"] in seen:
+        if i["sha256"] in seen:
             continue
-        if not hidden:
-            seen.add(i["sha256"])
+        seen.add(i["sha256"])  # a hide hides the photo here: its less specific twin stays away too
+        if hidden and not with_hidden:
+            continue
         res.append({**await out(i, cats, rooms), "from": label(i, p, names), "hidden": hidden})
     return res
 
@@ -301,7 +307,7 @@ class HideIn(BaseModel):
 
 @router.post("/items/{iid}/hide", summary="SPEC1: 'Hide from flats…' — hide (or restore, hidden=false) one item for the chosen flats only; never deletes it")
 async def hide(iid: str, b: HideIn, user=Depends(WRITE)):
-    it = await item(iid)
+    it = await item(iid, live=True)
     ok = {u["id"] for u in await scope_flats(it)}
     bad = [f for f in b.flats if f not in ok]
     if bad:

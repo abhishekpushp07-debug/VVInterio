@@ -26,7 +26,7 @@ function Row({ r, tags, onChange, onDrop, testid }) {
 }
 
 // SPEC1: pick or drop many photos, set category / room / level for the selection, upload with a progress bar each
-export function SpecUploader({ kind, id, tags, onDone, testid }) {
+export function SpecUploader({ kind, id, tags, heic, onDone, testid }) {
   const [rows, setRows] = useState([]);
   const [bulk, setBulk] = useState({ category_id: "", room_id: "", level: "any" });
   const [busy, setBusy] = useState(false);
@@ -34,9 +34,12 @@ export function SpecUploader({ kind, id, tags, onDone, testid }) {
   const pick = useRef(null);
   const patch = (key, p) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...p } : r)));
   const add = (files) => setRows((rs) => [...rs, ...[...files].map((f) => {
-    const big = f.size > 25 * MB;
+    const isHeic = /\.(heic|heif)$/i.test(f.name) || /hei[cf]/.test(f.type);
+    const why = f.size > 25 * MB ? `${f.name} is larger than 25 MB` : isHeic && !heic ? `${f.name} is a HEIC photo, which this studio can't convert yet — save it as JPG and upload again`
+      : !isHeic && !/^image\//.test(f.type) ? `${f.name} is not a photo — use JPG, PNG or WebP` : "";
+    const big = !!why;
     return { key: `p${++seq}`, file: f, name: f.name, url: /^image\/(jpeg|png|webp)/.test(f.type) ? URL.createObjectURL(f) : null, sel: !big, pct: 0, caption: "",
-      ...bulk, status: big ? "refused" : "ready", reason: big ? `${f.name} is larger than 25 MB` : "" };
+      ...bulk, status: big ? "refused" : "ready", reason: why };
   })]);
   const setSel = (p) => { setBulk((b) => ({ ...b, ...p })); setRows((rs) => rs.map((r) => (r.sel && r.status === "ready" ? { ...r, ...p } : r))); };
   const ready = rows.filter((r) => r.status === "ready");
