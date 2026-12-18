@@ -40,6 +40,11 @@ def room_key(v):
     return "living" if "drawing" in v else v.replace(" ", "_") or None
 
 
+def small(u):
+    """Linked Unsplash photos: a 600 px grid thumb instead of the 2000 px original (the viewer keeps the large one)."""
+    return re.sub(r"([?&])w=\d+", r"\1w=600", u) if "images.unsplash.com" in (u or "") else u
+
+
 def num(v):
     """Quality is a number on fit cards and a {score, …} dict on some pictures."""
     if isinstance(v, dict):
@@ -131,7 +136,7 @@ async def build():
             continue
         f = fit.get(p["id"]) or {}
         rows.append({"key": f"pic:{p['id']}", "kind": "picture", "source": "ai" if ai else "library", "id": p["id"], "title": p.get("title") or "VV library picture",
-                     "asset_id": p.get("asset_id"), "thumb": f"{src}/card" if src else disp, "large": f"{src}/large" if src else disp,
+                     "asset_id": p.get("asset_id"), "thumb": f"{src}/card" if src else small(disp), "large": f"{src}/large" if src else disp,
                      "room_key": room_key(p.get("room_class")), "style": f.get("style") or p.get("style"), "level": f.get("level"), "categories": sorted(pcat.get(p["id"], ())),
                      "quality": num(f.get("quality")) or num(p.get("quality")) or 0.5, "fresh": p.get("decided_at") or p.get("created_at") or "", "phash": p.get("phash"),
                      "credit": (p.get("credit") or {}).get("text") or (p.get("credit") or {}).get("name"), "staff": {"source": p.get("source")}})
