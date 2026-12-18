@@ -70,6 +70,7 @@ export default function VvTower() {
   const [picking, setPicking] = useState(false);
   const [sel, setSel] = useState(new Set());
   const [rows, setRows] = useState(false);
+  const [tick, setTick] = useState(0);
   const load = useCallback(() => api.get(`/vv/towers/${tid}`).then((r) => setD(r.data)).catch((e) => setErr(errMsg(e))), [tid]);
   useEffect(() => { load(); }, [load]);
   const floors = useMemo(() => {
@@ -107,8 +108,8 @@ export default function VvTower() {
           <WalkLink key={t.walkthrough?.url || "none"} walk={t.walkthrough} canEdit={d.can_edit} path={`/vv/towers/${tid}/walkthrough`} onSaved={load} testid="vv-tower-walk" />
         </aside>
       </div>
-      <SharedPatterns kind="tower" oid={tid} onChange={load} />
-      <Changes rows={d.changes} canEdit={d.can_edit} onUndone={load} />
+      <SharedPatterns kind="tower" oid={tid} onChange={load} stamp={tick} />
+      <Changes rows={d.changes} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} />
       {d.can_edit && <PasteCodes tid={tid} open={paste} onOpenChange={setPaste} onAdded={load} />}
       {edit && <EditFlat key={edit.id} flat={edit} onClose={() => setEdit(null)} onSaved={load} />}
     </VvShell>

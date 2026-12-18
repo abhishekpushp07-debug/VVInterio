@@ -53,6 +53,7 @@ function TowerCard({ t, i }) {
 export default function VeenaVatika() {
   const [d, setD] = useState(null);
   const [err, setErr] = useState("");
+  const [tick, setTick] = useState(0);
   const pid = useSearchParams()[0].get("project");  // a tscheck test project opens with ?project=<id>; the module normally shows the real Veena Vatika
   const load = useCallback(() => (pid ? api.get(`/vv/projects/${pid}`).then((r) => ({ data: { ...r.data, exists: true } })) : api.get("/vv"))
     .then((r) => setD(r.data)).catch((e) => setErr(errMsg(e))), [pid]);
@@ -67,8 +68,8 @@ export default function VeenaVatika() {
       <section className="mt-10 max-w-3xl">
         <WalkLink key={d.walkthrough?.url || "none"} walk={d.walkthrough} canEdit={d.can_edit} path={`/vv/projects/${d.project.id}/walkthrough`} onSaved={load} testid="vv-project-walk" />
       </section>
-      <SharedPatterns kind="project" oid={d.project.id} />
-      <ProjectChanges sid={d.project.id} canEdit={d.can_edit} onUndone={load} stamp={d.total} />
+      <SharedPatterns kind="project" oid={d.project.id} stamp={tick} />
+      <ProjectChanges sid={d.project.id} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} stamp={d.total} />
     </VvShell>
   );
 }

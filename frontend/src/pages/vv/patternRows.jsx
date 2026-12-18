@@ -6,11 +6,11 @@ import { AddPictures, Archived, Details, Grid } from "./patterns";
 import { cx } from "./kit";
 
 /* PAT1 on the model page: one row per space — "2 / 10", Add patterns, image-only cards with ⓘ */
-export function ModelPatterns({ mid, onChange }) {
+export function ModelPatterns({ mid, onChange, stamp }) {
   const [d, setD] = useState(null);
   const [open, setOpen] = useState(null);
   const load = useCallback(() => api.get(`/vv/models/${mid}/patterns`).then((r) => setD(r.data)).catch(() => {}), [mid]);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); }, [load, stamp]);
   const done = () => { load(); onChange(); };
   if (!d || !d.spaces.length) return null;
   const order = (sid) => (ids) => api.put(`/vv/models/${mid}/spaces/${sid}/order`, { ids }).then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e)));
@@ -32,12 +32,12 @@ export function ModelPatterns({ mid, onChange }) {
 }
 
 /* Shared patterns on a tower or the project, by space name ("From tower" / "From project" on matching model spaces) */
-export function SharedPatterns({ kind, oid, onChange }) {
+export function SharedPatterns({ kind, oid, onChange, stamp }) {
   const [d, setD] = useState(null);
   const [show, setShow] = useState(false);
   const [open, setOpen] = useState(null);
   const fetch = useCallback(() => api.get(`/vv/shared/${kind}/${oid}/patterns`).then((r) => setD(r.data)).catch(() => {}), [kind, oid]);
-  useEffect(() => { fetch(); }, [fetch]);
+  useEffect(() => { fetch(); }, [fetch, stamp]);  // stamp changes after an Undo on the page
   const load = () => { fetch(); onChange && onChange(); };  // Recent changes on the page follow
   if (!d) return null;
   const n = d.spaces.reduce((a, s) => a + s.count, 0);

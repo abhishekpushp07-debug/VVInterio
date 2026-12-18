@@ -98,7 +98,7 @@ export default function VvModel() {
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <Spaces key={m.spaces.map((s) => s.id).join()} m={m} onSaved={setM} />
-        <ModelPatterns key={`p${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} />
+        <ModelPatterns key={`p${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} />
         <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} />
         <section className="glass rounded-[24px] p-6" data-testid="vv-model-plans"><h2 className="mb-4 text-base font-semibold md:text-lg">Plans</h2>
