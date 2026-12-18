@@ -232,6 +232,8 @@ app.include_router(pat1.router)
 app.include_router(prod1.router)
 app.include_router(pdf2.router)
 app.include_router(sync1.router)
+import supa1  # noqa: E402
+app.include_router(supa1.router)
 app.include_router(present2.router)
 app.include_router(exp6.router)
 app.include_router(cus1.router)
