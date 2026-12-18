@@ -105,3 +105,6 @@ Read first: requirement.md, journeys.md, ../vibe1/handoff.md. Guard snapshot bef
 - Also passed: Modern VB-MB-053 · Minimal 013 · Luxe 065.
 - END OF BC1 SESSION: VISIBLE 19 — Luxe 8 · Modern 7 · Minimal 4; hidden (approved-unchecked) 30; Needs more rooms 374 (bc1_boards.json). BC1b (AI batches) not started — vibe2 still ₹899.36 of ₹1,500 (₹600.64 left), switch OFF; mbr3/4/5 OFF; MBR ₹1,983.52; guard bc1_before → bc1_after 0 changed; BOOK1 live; vibe tests 33/33; 0 stale checks.
 - Resume queue: Modern 054 067 069 071 072 081 137 140 141 · Minimal 001 003 005 007 008 011 012 022 024 030 038 039 040 041 160 162 · Luxe 059 063 066 365 367. Then BC1b (AI on Needs-more-rooms targets; every newly approved board needs its own whole-poster check before it shows).
+
+## BC1a continued (19 Dec, next session)
+- Passed: Minimal VB-MB-022, 041. Reject: c62289ede198 (palm trees in the balcony view) → VB-MB-141 recomposed; pulled-in balcony pictures rounds 72–74 all rejected (518c3b475494 tiled-roof houses + palms; 25f9858e2cad low floor over a lawn with palms; 1708ebb41a0c deity idols on the shelf + lawn). VB-MB-141 is left `composed` with 1 more pulled-in balcony waiting in `vibe1_review.py next` (hidden; review it first next session).
