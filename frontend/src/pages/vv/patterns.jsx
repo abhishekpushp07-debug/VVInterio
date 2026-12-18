@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Archive, Info, RotateCcw, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg, media } from "../../lib/api";
@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription } from "../../compone
 import { Switch } from "../../components/ui/switch";
 import { VvButton, VvQuiet, cx } from "./kit";
 import { bothUnits } from "./spaces";
+import { UsedIn } from "./copy1";
 
 export const sayRefused = (r) => (r.refused || []).forEach((x) => toast.error(`${x.name}: ${x.reason}`));
 
@@ -60,16 +61,6 @@ export function Archived({ items, canEdit, onDone }) {
   </div>;
 }
 
-function UsedIn({ id, canMove, onMoved }) {  // COPY1 REQ-1967 + Move to tower / project
-  const [u, setU] = useState(null);
-  useEffect(() => { api.get(`/vv/copy/used-in/${id}`).then((r) => setU(r.data)).catch(() => setU(null)); }, [id]);
-  const move = (to) => api.post(`/vv/copy/move/${id}`, { to }).then(() => { toast.success(`Moved to the ${to} — Undo in Copy history`); onMoved(); }).catch((e) => toast.error(errMsg(e)));
-  if (!u) return null;
-  return <div className="mt-3 space-y-2"><p className="text-xs text-ink/60" data-testid="vv-used-in">{u.text}</p>
-    {canMove && <div className="flex flex-wrap gap-2"><button type="button" onClick={() => move("tower")} className="min-h-[44px] rounded-full border border-forest/20 px-4 text-xs font-semibold" data-testid="vv-move-tower">Move to tower</button>
-      <button type="button" onClick={() => move("project")} className="min-h-[44px] rounded-full border border-forest/20 px-4 text-xs font-semibold" data-testid="vv-move-project">Move to project</button></div>}</div>;
-}
-
 export function Details({ c, space, flats, canEdit, onMark, onClose, onDone, shared }) {
   const [title, setTitle] = useState(c.title);
   const [notes, setNotes] = useState(c.notes);
@@ -84,7 +75,7 @@ export function Details({ c, space, flats, canEdit, onMark, onClose, onDone, sha
       <SheetTitle className="text-base font-semibold">{space?.name}</SheetTitle>
       <SheetDescription data-testid="vv-pattern-sheet-meta">{[space && bothUnits(space.size || {}), c.label].filter(Boolean).join(" · ")}</SheetDescription>
       {c.from_pdf && <p className="mt-1 text-xs font-semibold text-ink/55" data-testid="vv-pattern-from-pdf">From {c.from_pdf}</p>}
-      <UsedIn id={c.id} canMove={canEdit && !shared} onMoved={onDone} />
+      <UsedIn id={c.id} canEdit={canEdit} onMoved={onDone} />
       {shared && <p className="vv-tint mt-4 rounded-2xl border px-4 py-3 text-xs font-semibold" data-testid="vv-pattern-shared-note">{c.label} — edit it on the {c.source === "tower" ? "tower page" : "project page"}</p>}
       {canEdit && !shared ? <form className="mt-4 grid gap-3" onSubmit={(e) => { e.preventDefault(); run(() => api.patch(`/vv/patterns/${c.id}`, { title, notes }), "Saved"); }}>
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title, e.g. L-shaped sofa, TV in front" maxLength={120} className="glass min-h-[44px] rounded-2xl px-4 text-sm text-ink" data-testid="vv-pattern-title" />

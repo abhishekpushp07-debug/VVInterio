@@ -63,7 +63,10 @@ def test_preview_mapping_and_144_flats_copy_zero_bytes(fx):
     p = o.post("/vv/copy/preview", json=b).json()
     assert time.time() - t0 < 3
     rows = {r["label"]: r for r in p["targets"]}
-    assert set(rows) == {"Model T", "Model O"}  # 144 flats on one model = one target
+    assert set(rows) == {"144 flats · Model T", "Model O · all 1 flats"}  # 144 picked flats = one flat-level target (only those flats)
+    assert rows["144 flats · Model T"]["counts"]["spaces"] == 0 and rows["144 flats · Model T"]["counts"]["products"] == 300  # Living room + Master bedroom only (no new spaces for some flats)
+    rows["Model O"] = rows.pop("Model O · all 1 flats")
+    rows["Model T"] = rows.pop("144 flats · Model T")
     assert rows["Model O"]["counts"]["spaces"] == 7  # "living  room" = "Living room"; the other 7 spaces are new
     assert rows["Model O"]["counts"]["categories"] == 3 and rows["Model O"]["counts"]["products"] == 300 and rows["Model O"]["counts"]["patterns"] == 30
     assert {u["name"] for u in rows["Model O"]["unmatched"]} == {"Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Kids room", "Study", "Balcony"}
@@ -71,7 +74,7 @@ def test_preview_mapping_and_144_flats_copy_zero_bytes(fx):
     r = o.post("/vv/copy/apply", json=b).json()
     done, secs = wait(o, r["id"])
     assert done["status"] == "done" and secs < 30 and done["progress"] == "2/2 targets"
-    assert {t["label"]: t["counts"] for t in done["targets"]} == {k: v["counts"] for k, v in rows.items()}  # preview == apply
+    assert sorted(t["counts"].items() for t in done["targets"]) == sorted(v["counts"].items() for v in rows.values())  # preview == apply
     assert db.assets.count_documents({}) == assets0 and db.store_files.count_documents({}) == files0  # zero new bytes
     src = {x["sha"] for x in db.vv_items.find({"owner_id": fx["model_A"], "deleted_at": None})}
     got = {x["sha"] for x in db.vv_items.find({"owner_id": fx["model_O"], "copy_batch": r["id"]})}
@@ -170,3 +173,24 @@ def test_guards_test_real_and_typed_confirmation(fx):
 
 def test_family_data_untouched(fx):
     assert fam_hash(fx["family"]) == fx["fam0"]
+
+
+def test_two_flats_of_a_shared_model_only(fx):
+    o = fx["o"]
+    new = sorted(u["id"] for u in db.units.find({"model_id": fx["model_T"]}))[:3]  # three flats on shared Model T
+    pick, other = new[:2], new[2]
+    base = {f: o.get(f"/vv/flats/{f}/pack").json() for f in new}
+    count = lambda pk: sum(len(c["products"]) for s in pk["spaces"]["list"] for c in s.get("categories") or []) + sum(len(s.get("patterns") or []) for s in pk["spaces"]["list"])  # noqa: E731
+    b = body(fx, [{"kind": "flat", "id": f} for f in pick], mode="copy", pick={"spaces": ["bedroom 2"]})
+    b["source_id"] = fx["model_P"]
+    b["pick"] = {"spaces": ["living room"]}
+    p = o.post("/vv/copy/preview", json=b).json()["targets"]
+    assert [r["label"] for r in p] == ["2 flats · Model T"] and p[0]["units"] == 2
+    r = o.post("/vv/copy/apply", json=b).json()
+    d, _ = wait(o, r["id"])
+    assert d["targets"][0]["counts"] == p[0]["counts"]
+    after = {f: o.get(f"/vv/flats/{f}/pack").json() for f in new}
+    assert count(after[other]) == count(base[other])  # the unselected flat on the same model is untouched
+    assert all(count(after[f]) > count(base[f]) for f in pick)
+    o.post(f"/vv/copy/batches/{r['id']}/undo")
+    assert all(count(o.get(f"/vv/flats/{f}/pack").json()) == count(base[f]) for f in new)

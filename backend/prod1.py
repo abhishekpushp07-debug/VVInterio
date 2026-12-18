@@ -44,11 +44,13 @@ def card(x, source="model", default=False):
     size = " × ".join(ftin(x.get(k)) or "–" for k in ("w", "d", "h")) if any(x.get(k) for k in ("w", "d", "h")) else ""
     return {"id": x["id"], "asset_id": x["asset_id"], "cat_id": x["cat_id"], **{k: x.get(k) or ("" if k not in ("w", "d", "h") else None) for k in FIELDS},
             "size_ft": size, "source": source, "label": SRC[source], "default": default, "order": x.get("order", 0), "hidden_units": x.get("hidden_units") or [],
-            "archived_at": x.get("archived_at"), "from_pdf": x.get("from_pdf")}
+            "archived_at": x.get("archived_at"), "from_pdf": x.get("from_pdf"),
+            **({"only_units": x["only_units"], "label": f"Only {len(x['only_units'])} flat{'s' if len(x['only_units']) != 1 else ''}"} if x.get("only_units") else {})}
 
 
 def cat_out(c):
-    return {"id": c["id"], "name": c["name"], "order": c.get("order", 0), "allow_several": bool(c.get("allow_several")), "owner_kind": c["owner_kind"], "min": MIN, "max": MAX}
+    return {"id": c["id"], "name": c["name"], "order": c.get("order", 0), "allow_several": bool(c.get("allow_several")), "owner_kind": c["owner_kind"], "min": MIN, "max": MAX,
+            **({"only_units": c["only_units"]} if c.get("only_units") else {})}
 
 
 async def gather(m, archived=False):
@@ -106,8 +108,9 @@ async def pack_rows(u, m, out):
     sets = await model_sets(m)
     for s in out["spaces"]["list"]:
         s["categories"] = [{"id": c["id"], "name": c["name"], "allow_several": c["allow_several"], "order": c["order"],
-                            "products": [{k: v for k, v in p.items() if k != "hidden_units"} for p in c["items"] if u["id"] not in p["hidden_units"]]}
-                           for c in sets.get(s["id"], [])]
+                            "products": [{k: v for k, v in p.items() if k not in ("hidden_units", "only_units")} for p in c["items"]
+                                         if u["id"] not in p["hidden_units"] and u["id"] in (p.get("only_units") or [u["id"]])]}
+                           for c in sets.get(s["id"], []) if u["id"] in (c.get("only_units") or [u["id"]])]  # COPY1: flat-level additions
 
 
 async def undo_items(x, user):

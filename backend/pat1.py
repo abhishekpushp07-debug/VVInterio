@@ -31,7 +31,7 @@ def key(name):
 def card(x, source="model", default=False):
     return {"id": x["id"], "asset_id": x["asset_id"], "title": x.get("title") or "", "notes": x.get("notes") or "", "source": source, "label": SRC[source],
             "default": default, "order": x.get("order", 0), "hidden_units": x.get("hidden_units") or [], "archived_at": x.get("archived_at"),
-            "from_pdf": x.get("from_pdf")}
+            "from_pdf": x.get("from_pdf"), **({"only_units": x["only_units"], "label": f"Only {len(x['only_units'])} flat{'s' if len(x['only_units']) != 1 else ''}"} if x.get("only_units") else {})}
 
 
 async def space_sets(m, archived=False):
@@ -74,7 +74,8 @@ async def pack_rows(u, m, out):
         return
     sets = await space_sets(m)
     for s in out["spaces"]["list"]:
-        s["patterns"] = [{k: v for k, v in c.items() if k != "hidden_units"} for c in sets.get(s["id"], []) if u["id"] not in c["hidden_units"]]
+        s["patterns"] = [{k: v for k, v in c.items() if k not in ("hidden_units", "only_units")} for c in sets.get(s["id"], [])
+                         if u["id"] not in c["hidden_units"] and u["id"] in (c.get("only_units") or [u["id"]])]  # COPY1: flat-level additions
 
 
 mod1.CHECK_HOOKS.append(check_rows)

@@ -83,19 +83,30 @@ def choose(groups, pick):
 
 
 # ---------- targets ----------
-async def target_state(kind, tid):
+async def target_state(kind, tid, units=None):
     """What the target already has: spaces (key → id), categories ((space key, cat key) → doc), item shas / link sources per (space key[, cat key])."""
     if kind == "home":
         u = await vv1.flat(tid)
         if u.get("model_id"):
             raise AppError(400, f"{u['number']} already has a model — copy into the model")
         return {"kind": kind, "id": tid, "site_id": u["site_id"], "tower_id": u["tower_id"], "label": f"Home {u['number']}", "spaces": {}, "cats": {}, "have": {}, "new_model": True}
-    if kind == "model":
+    if kind in ("model", "flats"):
         m = await db.models.find_one({"id": tid, "deleted_at": None}, {"_id": 0})
         if not m:
             raise AppError(404, "Model not found")
-        q, site, tower, label = {"owner_kind": "model", "owner_id": tid}, m["site_id"], m["tower_id"], m["name"]
+        n = await db.units.count_documents({"model_id": tid})
+        q, site, tower = {"owner_kind": "model", "owner_id": tid}, m["site_id"], m["tower_id"]
+        label = f"{len(units)} flat{'s' if len(units) != 1 else ''} · {m['name']}" if kind == "flats" else f"{m['name']} · all {n} flats"
         spaces = {key(s["name"]): s["id"] for s in m.get("spaces") or []}
+        if kind == "flats":  # REQ-1957: only what all these flats already see counts as "already there"
+            us = set(units)
+            sees = lambda d: not (us & set(d.get("hidden_units") or [])) and (not d.get("only_units") or us <= set(d["only_units"]))  # noqa: E731
+            cats = {(c["space_key"], c["cat_key"]): c async for c in db.vv_categories.find({**q, **LIVEQ}, {"_id": 0}) if sees(c)}
+            have = {}
+            async for x in db.vv_items.find({**q, **LIVEQ}, {"_id": 0, "id": 1, "kind": 1, "space_key": 1, "cat_key": 1, "sha": 1, "link_of": 1, "hidden_units": 1, "only_units": 1}):
+                if sees(x):
+                    have.setdefault((x["space_key"], x.get("cat_key") if x["kind"] == "product" else "patterns"), []).append(x)
+            return {"kind": kind, "id": tid, "units": list(units), "site_id": site, "tower_id": tower, "label": label, "spaces": spaces, "cats": cats, "have": have, "flat_only": True}
     else:
         t = await vv1.tower(tid) if kind == "tower" else None
         site, tower = (t["site_id"], tid) if t else ((await vv1.project(tid))["id"], None)
@@ -118,9 +129,14 @@ def plan(groups, t, mapping, conflict, links, plans):
         if sk == "skip":
             ops["skip"] += [x["id"] for x in g["patterns"]] + [x["id"] for c in g["categories"] for x in c["products"]]
             continue
+        if t.get("flat_only") and sk not in t["spaces"]:  # a space can't be added for some flats of a model only → Skip unless mapped
+            if g["key"] not in mapping:
+                ops["unmatched"].append({"name": g["name"], "key": g["key"], "default": "skip"})
+            ops["skip"] += [x["id"] for x in g["patterns"]] + [x["id"] for c in g["categories"] for x in c["products"]]
+            continue
         if sk == "new" or (not shared and sk not in t["spaces"] and not t.get("new_model")):
             if sk != "new" and g["key"] not in mapping:
-                ops["unmatched"].append({"name": g["name"], "key": g["key"]})
+                ops["unmatched"].append({"name": g["name"], "key": g["key"], "default": "new"})
             sk = g["key"]
         if not shared and sk not in t["spaces"]:
             ops["spaces"].append({"name": g["name"], "key": sk, "size": g["size"]})
@@ -136,7 +152,7 @@ def plan(groups, t, mapping, conflict, links, plans):
             if same and conflict == "replace":
                 ops["replace"] += [h["id"] for h in same]
             ops["add"].append({"src": x, "space_key": sk, "cat_key": None if ck == "patterns" else ck})
-    ops["links"] = int(bool(links and (links.get("walk") or links.get("gallery")) and t["kind"] in ("model", "home", "tower", "project")))
+    ops["links"] = int(bool(links and (links.get("walk") or links.get("gallery")) and t["kind"] in ("model", "home", "tower", "project")))  # not for a few flats of a model
     ops["plans"] = len(plans) if plans and t["kind"] in ("model", "home") else 0
     return ops
 
@@ -154,8 +170,9 @@ class Pick(BaseModel):
 
 
 class Target(BaseModel):
-    kind: Literal["model", "tower", "project", "home", "flat"]
+    kind: Literal["model", "tower", "project", "home", "flat", "flats"]
     id: str
+    units: Optional[List[str]] = None
 
 
 class CopyIn(BaseModel):
@@ -172,23 +189,27 @@ class CopyIn(BaseModel):
 
 
 async def expand(targets):
-    """Flats → their model (several flats on one model = one target); flats with no model → an independent home."""
-    out, seen = [], set()
+    """Individually picked flats → flat-level content for just those flats (grouped per model); a flat with no model → an independent home.
+    Only an explicit model / tower target reaches every flat on it (REQ-1956)."""
+    out, seen, groups = [], set(), {}
     for t in targets:
         if t.kind == "flat":
             u = await vv1.flat(t.id)
-            t = Target(kind="model", id=u["model_id"]) if u.get("model_id") else Target(kind="home", id=t.id)
+            if u.get("model_id"):
+                groups.setdefault(u["model_id"], []).append(u["id"])
+                continue
+            t = Target(kind="home", id=t.id)
         if (t.kind, t.id) not in seen:
             seen.add((t.kind, t.id))
             out.append(t)
-    return out
+    return out + [Target(kind="flats", id=m, units=sorted(set(us))) for m, us in groups.items()]
 
 
 async def prepare(b):
     groups, links, plans, src_site = await source_groups(b.source_kind, b.source_id)
     groups = choose(groups, b.pick)
     targets = await expand(b.targets)
-    states = [await target_state(t.kind, t.id) for t in targets]
+    states = [await target_state(t.kind, t.id, t.units) for t in targets]
     sites = {s["id"]: s async for s in db.sites.find({"id": {"$in": list({src_site, *[s["site_id"] for s in states]})}}, {"_id": 0, "id": 1, "name": 1, "test_only": 1})}
     if len({bool(s.get("test_only")) for s in sites.values()}) > 1:
         raise AppError(400, "Test and real projects can't be mixed")
@@ -202,14 +223,14 @@ async def preview(b: CopyIn, user=Depends(vv1.editor)):
     rows = []
     for t in states:
         ops = plan(groups, t, b.mapping, b.conflict, links, plans)
-        rows.append({"kind": t["kind"], "id": t["id"], "label": t["label"], "counts": counts(ops), "unmatched": ops["unmatched"],
-                     "spaces": sorted(t["spaces"]) if t["kind"] == "model" else []})
+        rows.append({"kind": t["kind"], "id": t["id"], "label": t["label"], "counts": counts(ops), "unmatched": ops["unmatched"], "units": len(t.get("units") or []),
+                     "spaces": sorted(t["spaces"]) if t["kind"] in ("model", "flats") else []})
     tot = {k: sum(r["counts"][k] for r in rows) for k in rows[0]["counts"]} if rows else {}
     return {"targets": rows, "totals": tot, "needs_confirm": REAL if real else None, "source_spaces": [{"key": g["key"], "name": g["name"]} for g in groups]}
 
 
 async def apply_one(batch, t, groups, links, plans, b, user):
-    st = await target_state(t["kind"], t["id"]) if not t.get("new_model") else t
+    st = await target_state(t["kind"], t["id"], t.get("units")) if not t.get("new_model") else t
     ops = plan(groups, st, b["mapping"], b["conflict"], links, plans)
     rec = {"items": [], "cats": [], "spaces": [], "archived": [], "model": None, "walk": None, "plans": None, "gallery_prev": None}
     at, shared = now_iso(), st["kind"] in ("tower", "project")
@@ -223,7 +244,8 @@ async def apply_one(batch, t, groups, links, plans, b, user):
         await db.units.update_one({"id": u["id"]}, {"$set": {"model_id": mid}})
         rec["model"] = {"id": mid, "unit_id": u["id"]}
         st = {**st, "kind": "model", "id": mid}
-    owner = {"owner_kind": st["kind"], "owner_id": st["id"]}
+    owner = {"owner_kind": "model" if st["kind"] == "flats" else st["kind"], "owner_id": st["id"]}
+    only = {"only_units": st["units"]} if st["kind"] == "flats" else {}
     spaces = dict(st["spaces"])
     if not shared and ops["spaces"]:
         m = await db.models.find_one({"id": st["id"]}, {"_id": 0, "spaces": 1})
@@ -239,7 +261,7 @@ async def apply_one(batch, t, groups, links, plans, b, user):
         cats[(c["space_key"], c["cat_key"])] = cid
         cdocs.append({"id": cid, **owner, "space_id": None if shared else spaces.get(c["space_key"]), "space_key": c["space_key"], "site_id": st["site_id"], "tower_id": st["tower_id"],
                       "name": c["name"], "cat_key": c["cat_key"], "order": 100 + len(cdocs), "allow_several": c["allow_several"], "archived_at": None, "deleted_at": None,
-                      "created_by": user["name"], "created_at": at, "copy_batch": batch["id"]})
+                      "created_by": user["name"], "created_at": at, "copy_batch": batch["id"], **only})
     if cdocs:
         await db.vv_categories.insert_many(cdocs)
         rec["cats"] = [c["id"] for c in cdocs]
@@ -251,7 +273,7 @@ async def apply_one(batch, t, groups, links, plans, b, user):
         x = a["src"]
         d = {k: x.get(k) for k in FIELDS} | {"id": uid(), "kind": x["kind"], **owner, "space_id": None if shared else spaces.get(a["space_key"]), "space_key": a["space_key"],
                                              "site_id": st["site_id"], "tower_id": st["tower_id"], "order": 1000 + i, "hidden_units": [], "archived_at": None, "deleted_at": None,
-                                             "created_by": user["name"], "created_at": at, "copy_batch": batch["id"], "copied_from": x["id"]}
+                                             "created_by": user["name"], "created_at": at, "copy_batch": batch["id"], "copied_from": x["id"], **only}
         if b["mode"] == "link":
             d["link_of"] = x.get("link_of") or x["id"]
         if a["cat_key"]:
@@ -285,7 +307,7 @@ async def run(bid, b, user, only=None):
         if only and t["key"] not in only:
             continue
         try:
-            st = await target_state(t["kind"], t["id"])
+            st = await target_state(t["kind"], t["id"], t.get("units"))
             c, rec = await apply_one(batch, st, groups, links, plans, b, user)
             await db.copy_batches.update_one({"id": bid, "targets.key": t["key"]}, {"$set": {"targets.$.status": "done", "targets.$.counts": c, "targets.$.rec": rec, "targets.$.error": None},
                                                                                    "$inc": {"done": 1}})
@@ -309,7 +331,7 @@ async def apply(b: CopyIn, user=Depends(vv1.editor)):
     if b.source_kind == "model":
         srcl = (await db.models.find_one({"id": b.source_id}, {"name": 1}) or {}).get("name", srcl)
     bid = uid()
-    targets = [{"key": f"{t['kind']}:{t['id']}", "kind": t["kind"], "id": t["id"], "label": t["label"], "status": "queued", "counts": None, "rec": None, "error": None} for t in states]
+    targets = [{"key": f"{t['kind']}:{t['id']}", "kind": t["kind"], "id": t["id"], "units": t.get("units"), "label": t["label"], "status": "queued", "counts": None, "rec": None, "error": None} for t in states]
     await db.copy_batches.insert_one({"id": bid, "site_id": states[0]["site_id"] if states else None, "by": user["name"], "at": now_iso(), "source_label": srcl,
                                       "undo_until": (datetime.now(timezone.utc) + timedelta(days=30)).isoformat(), "status": "running", "done": 0, "total": len(targets),
                                       "targets": targets, "spec": b.model_dump(), "mode": b.mode, "undone_at": None})
@@ -398,12 +420,16 @@ async def used_in(iid: str, user=Depends(vv1.viewer)):
     if not x:
         raise AppError(404, "Item not found")
     root = x.get("link_of") or iid
-    rows = [r async for r in db.vv_items.find({"$or": [{"id": root}, {"link_of": root}], "deleted_at": None, "archived_at": None}, {"_id": 0, "owner_kind": 1, "owner_id": 1, "tower_id": 1, "site_id": 1})]
+    rows = [r async for r in db.vv_items.find({"$or": [{"id": root}, {"link_of": root}], "deleted_at": None, "archived_at": None}, {"_id": 0, "owner_kind": 1, "owner_id": 1, "tower_id": 1, "site_id": 1, "only_units": 1})]
     models, towers, flats = [], [], set()
     for r in rows:
         if r["owner_kind"] == "model":
             m = await db.models.find_one({"id": r["owner_id"]}, {"_id": 0, "name": 1, "tower_id": 1})
             t = await db.towers.find_one({"id": (m or {}).get("tower_id")}, {"_id": 0, "name": 1})
+            if r.get("only_units"):  # a flat-level addition
+                models.append(f"{len(r['only_units'])} flats of {(m or {}).get('name')} ({(t or {}).get('name')})")
+                flats |= set(r["only_units"])
+                continue
             models.append(f"{(m or {}).get('name')} ({(t or {}).get('name')})")
             flats |= {u["id"] async for u in db.units.find({"model_id": r["owner_id"]}, {"_id": 0, "id": 1})}
         else:
@@ -412,7 +438,11 @@ async def used_in(iid: str, user=Depends(vv1.viewer)):
             q = {"tower_id": r["owner_id"]} if r["owner_kind"] == "tower" else {"site_id": r["owner_id"]}
             flats |= {u["id"] async for u in db.units.find({**q, "model_id": {"$nin": [None, ""]}}, {"_id": 0, "id": 1})}
     parts = models + towers + [f"{len(flats)} flats"]
-    return {"models": models, "shared": towers, "flats": len(flats), "text": "Used in: " + ", ".join(p for p in parts if p)}
+    down = []
+    if x["owner_kind"] in ("tower", "project"):  # Move down: pin to one model of that tower / project
+        q = {"tower_id": x["owner_id"]} if x["owner_kind"] == "tower" else {"site_id": x["owner_id"]}
+        down = [{"id": m["id"], "name": m["name"]} async for m in db.models.find({**q, "deleted_at": None, "private": {"$ne": True}}, {"_id": 0, "id": 1, "name": 1})]
+    return {"models": models, "shared": towers, "flats": len(flats), "text": "Used in: " + ", ".join(p for p in parts if p), "owner_kind": x["owner_kind"], "move_down": down}
 
 
 class MoveIn(BaseModel):
@@ -461,7 +491,18 @@ async def targets(site_id: str, user=Depends(vv1.viewer)):
         per[u.get("model_id")] = per.get(u.get("model_id"), 0) + 1
     models = [{"id": m["id"], "name": m["name"], "tower": tw.get(m["tower_id"]), "flats": per.get(m["id"], 0)}
               async for m in db.models.find({"site_id": site_id, "deleted_at": None, "private": {"$ne": True}}, {"_id": 0, "id": 1, "name": 1, "tower_id": 1})]
+    mname = {m["id"]: m["name"] for m in models}
     return {"project": {"id": s["id"], "name": s["name"], "test": bool(s.get("test_only"))}, "models": models,
             "towers": [{"id": k, "name": v, "flats": sum(1 for u in flats if u["tower_id"] == k)} for k, v in tw.items()],
             "homes": [{"id": u["id"], "code": u["number"], "tower": tw.get(u["tower_id"])} for u in flats if not u.get("model_id")][:300],
+            "flats": [{"id": u["id"], "code": u["number"], "tower": tw.get(u["tower_id"]), "model": mname.get(u.get("model_id"))} for u in sorted(flats, key=lambda u: (tw.get(u["tower_id"]) or "", u["number"])) if u.get("model_id")][:800],
             "can_edit": user["role"] in ("Owner", "Designer")}
+
+
+@router.get("/source/{kind}/{sid}", summary="COPY1: the source as a tree for 'Choose' — spaces → categories → patterns / products (ids, names, pictures), with counts")
+async def source(kind: Literal["flat", "model", "tower", "project"], sid: str, user=Depends(vv1.editor)):
+    groups, links, plans, _ = await source_groups(kind, sid)
+    it = lambda x: {"id": x["id"], "name": x.get("name") or x.get("title") or x.get("file") or "", "asset_id": x.get("asset_id")}  # noqa: E731
+    return {"spaces": [{"key": g["key"], "name": g["name"], "patterns": [it(x) for x in g["patterns"]],
+                        "categories": [{"key": c["key"], "name": c["name"], "products": [it(x) for x in c["products"]]} for c in g["categories"]]} for g in groups],
+            "links": bool(links.get("walk") or links.get("gallery")), "plans": len(plans)}
