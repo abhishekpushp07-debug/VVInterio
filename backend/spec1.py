@@ -112,7 +112,8 @@ async def out(it, cats=None, rooms=None):
     return {k: it.get(k) for k in ("id", "place_kind", "place_id", "asset_id", "name", "category_id", "room_id", "level", "caption", "private", "archived_at", "created_at", "updated_at")} | {
         "category": c.get("name") or "(archived category)", "room": r.get("name") or "(archived room)", "level_label": LEVELS.get(it.get("level"), "Any"),
         "hidden_flats": it.get("hidden_flats") or [], "origin": it.get("origin"),
-        "origin_label": f"From {it['origin']['pdf_name']} p. {it['origin']['page']}" if it.get("origin") else None, "shown_in": await shown_count(it), "thumb": f"/api/media/{it['asset_id']}/thumb", "card": f"/api/media/{it['asset_id']}/card"}
+        "origin_label": (lambda o: f"From {o['pdf_name']} p. {o['page']}" if o.get("pdf_name") else None)(
+            it.get("origin") or {}), "shown_in": await shown_count(it), "thumb": f"/api/media/{it['asset_id']}/thumb", "card": f"/api/media/{it['asset_id']}/card"}
 
 
 @router.post("/{kind}/{pid}/photos", summary="SPEC1: upload many photos to a project / tower / flat at once — category required (CAT1), room defaults to its first room; bad files are refused with a plain reason, the rest upload")
@@ -143,9 +144,11 @@ async def create_item(p, user, data, mime, name, category_id, room_id, level, ca
     iid = f"sp-{uuid.uuid4().hex[:12]}"
     asset = await run_in_threadpool(make_asset, "spec1", f"spec1/{p['kind']}/{p['id']}/{iid}", data, mime, {"spec_item": iid, "place": f"{p['kind']}:{p['id']}", "name": name})
     await db.assets.update_one({"id": asset["id"]}, {"$setOnInsert": asset}, upsert=True)
+    from pdf1_filters import phash  # POOL1: stored so the pool can dedupe by look without re-reading the picture
+    ph = await run_in_threadpool(lambda: phash(Image.open(io.BytesIO(data))))
     it = {"id": iid, "place_kind": p["kind"], "place_id": p["id"], "site_id": p["site_id"], "tower_id": p["tower_id"], "asset_id": asset["id"], "sha256": asset["sha256"], "name": name,
           "category_id": category_id, "room_id": room_id, "level": level, "caption": (caption or "").strip(), "private": False, "hidden_flats": [], "archived_at": None,
-          "origin": origin, "created_by": user.get("email"), "created_at": now_iso(), "updated_at": now_iso()}
+          "origin": origin, "phash": ph, "created_by": user.get("email"), "created_at": now_iso(), "updated_at": now_iso()}
     await db.spec_items.insert_one(dict(it))
     return await out(it)
 

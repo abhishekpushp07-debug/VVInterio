@@ -53,6 +53,7 @@ import cat1  # noqa: E402
 import spec1  # noqa: E402
 import pdf1  # noqa: E402
 import insp2  # noqa: E402
+import pool1  # noqa: E402
 import pres3  # noqa: E402
 import pres4  # noqa: E402
 import mas1  # noqa: E402
@@ -192,6 +193,7 @@ app.include_router(cat1.router)
 app.include_router(spec1.router)
 app.include_router(pdf1.router)
 app.include_router(insp2.router)
+app.include_router(pool1.router)
 app.include_router(pres3.router)
 app.include_router(pres4.router)
 app.include_router(mas1.router)
@@ -238,7 +240,7 @@ async def startup():
                 ("phase 4 seeds", seed_p4.seed_phase4), ("phase 4B seeds", seed_p4b.seed_phase4b), ("v4 ledger", seed_plan_v4),
                 ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("designs catalogue (ID2)", designs.boot), ("resume editorial", editorial.resume_on_startup),
                 ("research topics", research.seed), ("Beautiful personal homes (CUS1)", cus1.boot), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
-                ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe), ("InDesign looks for every flat type (HOT1)", looks.prepare_all), ("Fitted options for every flat type (FIT1)", fit.build_all), ("picture queue worker (FM2b)", fm2b.start_worker), ("CAT1 categories and tags (seed, insert only)", cat1.seed), ("CAT1 tag links (writes only tag_usage)", cat1.boot_migrate), ("PDF1 resume queued PDF jobs", pdf1.boot_resume)])
+                ("lead scheduler", leads.setup), ("visit scheduler", visits.setup), ("image store probe", boot.storage_probe), ("InDesign looks for every flat type (HOT1)", looks.prepare_all), ("Fitted options for every flat type (FIT1)", fit.build_all), ("picture queue worker (FM2b)", fm2b.start_worker), ("CAT1 categories and tags (seed, insert only)", cat1.seed), ("CAT1 tag links (writes only tag_usage)", cat1.boot_migrate), ("PDF1 resume queued PDF jobs", pdf1.boot_resume), ("POOL1 indexes", pool1.ensure_indexes)])
 
 
 @app.on_event("shutdown")
