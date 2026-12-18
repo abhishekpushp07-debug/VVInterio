@@ -387,4 +387,5 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | Pocket | Scope | Status | Commit | Evidence |
 |---|---|---|---|---|
 | V2.1 | Gap targets ranked by boards unlocked, Luxe first | builder-done | (see git log) | targets.json/csv: 104 targets over 297 boards |
+| V2.2 | Free harvest (Pixabay/Openverse/Wikimedia) + VIBE1 pre-filter + eye review at poster crop | builder-done | (see git log) | 160 candidates → 5 usable → 1 approved; approved boards frozen; 50 approved (+7 Modern) |
 

@@ -168,6 +168,7 @@ Build cycles (each has its own requirement.md + journeys.md, written right befor
 - Cycle 14 → Plan phases 29–30 (production, procurement, site execution, aftercare)
 - Cycle 15 → Plan phases 31–32 (offices, dashboard, messaging, security, go-live)
 - INSPIRATION PROGRAMME (Owner, 18 Dec 2026): Present gets an Inspiration chapter after Designs, with Specific / Inspirational / World of Aesthetics tabs. Specific = Owner category uploads (photos + PDFs) at project, tower and flat, inherited, with multi-flat hide. Inspirational = every other approved asset, so no data is wasted. Easy dataset copying flat↔flat, project↔project and for independent homes. Home vibe boards for every board inside InDesign. 10 phases, ~152 pockets → [plan_inspiration.md](plan_inspiration.md)
+- Progress (19 Dec 2026): CAT1, SPEC1, PDF1, INSP2, POOL1, BOOK1 (iteration_73), VIBE1 (iteration_74; 43 approved vibe boards) DONE. Owner (19 Dec): "AI-made photos with a bigger limit" for the vibe photo gap; next order "Mobile app catch-up first, then Tidy-up tools, Copy a home's setup, fix room-board swatches"; full CTO authority, no questions. Owner-approved order now: **APP2a mobile catch-up** ([app2/requirement](app2/requirement.md)) ∥ **VIBE2 AI photo fill** ([vibe2/requirement](vibe2/requirement.md), new ₹1,500 cap set by CTO) → MOVE2 tidy-up → COPY1 + HOME1 → SWATCH1 room-board swatches → release regression.
 
 Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updates the in-app ledger only for pockets that were actually tested.
 
