@@ -44,3 +44,7 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - Level names: minimal / modern / royal shown as Minimal / Modern / Luxe everywhere (poster eyebrow "HOME VIBE · LUXE" from the re-render).
 - WoA (World of Aesthetics) has no room-board cards (its cards are product/photo items), so "See the whole home" lives on the room boards in Present Inspiration, the Studio gallery and the Board library.
 - Known: colour family facet uses insp1.board_family (accent-driven): Ivory Neo-classical reads "Blues & teals" because its accent is ink navy.
+
+## Root decisions (18 Dec, after VB4)
+- CGI rule for remaining rounds (round 1 not re-opened): polished photo-real renders are acceptable; reject white-void, plastic/game-like renders, warped geometry and cut-outs.
+- WoA boards: World of Aesthetics → Inspiration boards (/boards, INSP1) and Present → Inspiration → WoA → Boards tab (insp2/WoaInMeeting.jsx line 42) both use insp1 BoardGallery → BoardViewer, which carries "See the whole home". Verified on /boards: MB-099 shows it and opens the vibe viewer; Escape closes only the vibe viewer; MB-206 shows none. Product/photo cards untouched.
