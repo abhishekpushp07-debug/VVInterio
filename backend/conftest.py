@@ -48,7 +48,44 @@ def _body(kw):
     return d.encode() if isinstance(d, str) else d if isinstance(d, bytes) else None
 
 
+def _tag_local(url, headers):
+    if "localhost:8001" in str(url) or "127.0.0.1:8001" in str(url):
+        headers["X-VV-Test"] = "tscheck"  # SUPA1: the server writes this run's Supabase files under tscheck/
+
+
+def _supa1_sweep():
+    """SUPA1: remove this run's Supabase test objects (server deletes under tscheck/ only)."""
+    try:
+        import httpx
+        from dotenv import dotenv_values
+        pw = dotenv_values("/app/backend/.env").get("SEED_STAFF_PASSWORD")
+        t = httpx.post("http://localhost:8001/api/auth/login", json={"email": "owner@vvinterio.test", "password": pw}, timeout=30).json().get("token")
+        if t:
+            httpx.post("http://localhost:8001/api/storage/supabase/sweep-tests", headers={"Authorization": f"Bearer {t}"}, timeout=120)
+    except Exception:  # noqa: BLE001 — cleanup must never fail a run
+        pass
+
+
 def pytest_configure(config):
+    import httpx as _hx
+    import requests as _rq
+    _rs = _rq.Session.request
+
+    def _rtag(self, method, url, *a, **kw):
+        kw["headers"] = dict(kw.get("headers") or {})
+        _tag_local(url, kw["headers"])
+        return _rs(self, method, url, *a, **kw)
+    _rq.Session.request = _rtag
+    for _cls in (_hx.Client, _hx.AsyncClient):
+        _orig = _cls.send
+
+        def _wrap(o):
+            def s(self, request, *a, **kw):
+                if "localhost:8001" in str(request.url) or "127.0.0.1:8001" in str(request.url):
+                    request.headers["X-VV-Test"] = "tscheck"
+                return o(self, request, *a, **kw)
+            return s
+        _cls.send = _wrap(_orig)
     if ALLOW:
         return
     import urllib.request
@@ -154,6 +191,8 @@ VIBE2_AT_START = _vibe2_calls()  # VIBE2 (REQ-1540): tests can never call the vi
 
 
 def pytest_sessionfinish(session):
+    if not hasattr(session.config, "workerinput"):
+        _supa1_sweep()
     if not hasattr(session.config, "workerinput") and _vibe2_calls() > VIBE2_AT_START:
         session.exitstatus = 1
         print(f"\nVIBE2: tests added vibe2_image ai_calls rows ({_vibe2_calls() - VIBE2_AT_START}) — failing the run")

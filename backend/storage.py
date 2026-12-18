@@ -49,6 +49,9 @@ def put_object(path: str, data: bytes, content_type: str) -> dict:
 
 
 def get_object(path: str) -> tuple[bytes, str]:
+    if path.startswith("sb://"):  # SUPA1: files saved on Supabase Storage (path says where the file lives)
+        import supa1
+        return supa1.read(path)
     try:
         resp = _session.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": storage_key()}, timeout=60)
     except requests.exceptions.ConnectionError:  # QA1: the storage host sometimes drops a pooled connection — one retry

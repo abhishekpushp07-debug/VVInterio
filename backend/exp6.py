@@ -235,9 +235,17 @@ def cached(doc):
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, doc["sha256"])
     if not os.path.exists(p):
-        data, _ = get_object(doc["path"])
-        if hashlib.sha256(data).hexdigest() != doc["sha256"]:
-            raise AppError(502, "Stored file is damaged")
+        data = None
+        for src in [x for x in (doc.get("sb_path"), doc["path"]) if x]:  # SUPA1: verified Supabase copy first, Emergent copy as fallback
+            try:
+                got, _ = get_object(src)
+            except Exception:  # noqa: BLE001 — try the next store
+                continue
+            if hashlib.sha256(got).hexdigest() == doc["sha256"]:
+                data = got
+                break
+        if data is None:
+            raise AppError(502, "Stored file is damaged or its store is not answering")
         tmp = p + ".part"
         with open(tmp, "wb") as fh:
             fh.write(data)

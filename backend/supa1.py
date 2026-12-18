@@ -1,12 +1,17 @@
 """SUPA1 — Supabase Storage for assets (REQ-1820..1827). Pocket 1: connection check, private bucket create/verify, plan per-file limit.
 The service-role key is read from env by name, used only in request headers here, never returned, logged or sent to a browser (REQ-1825)."""
+import base64
+import contextvars
 import hashlib
 import os
 import time
 import uuid
 
 import httpx
-from fastapi import APIRouter, Depends
+import requests
+from fastapi import APIRouter, BackgroundTasks, Depends
+from pydantic import BaseModel
+from pymongo import MongoClient
 
 from core import AppError, db, now_iso, owner_only
 
@@ -15,6 +20,13 @@ owner = owner_only("Only the owner can manage asset storage")
 BUCKET = "vv-assets"
 TEST_PREFIX = "tscheck/"
 MB = 1024 * 1024
+SB = "sb://"
+CHUNK = 6 * MB  # Supabase resumable (TUS) uploads take 6 MB chunks
+_sdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]  # sync client: adapter calls run in threadpools
+_s = requests.Session()
+_down = {"until": 0.0, "why": None}
+TEST = contextvars.ContextVar("supa1_test", default=False)  # set by server middleware for local test requests only
+_lim = {"at": 0.0, "v": None}
 
 
 def configured() -> bool:
@@ -34,7 +46,7 @@ def _client(timeout=20) -> httpx.AsyncClient:
     return httpx.AsyncClient(base_url=_base(), headers=_h(), timeout=timeout)
 
 
-def _err(r: httpx.Response) -> str:
+def _err(r) -> str:
     try:
         j = r.json()
         return f"{r.status_code} {j.get('error') or ''} {j.get('message') or ''}".strip()
@@ -51,7 +63,7 @@ async def ensure_bucket(c: httpx.AsyncClient) -> dict:
             raise AppError(502, f"Supabase refused to create the bucket: {_err(r2)}")
         created, r = True, await c.get(f"/bucket/{BUCKET}")
     if r.status_code != 200:
-        raise AppError(502, f"Supabase bucket check failed: {_err(r)}")
+        raise AppError(502, _why(r))
     b = r.json()
     if b.get("public"):  # private is the rule; never leave the bucket public
         await c.put(f"/bucket/{BUCKET}", json={"public": False, "file_size_limit": b.get("file_size_limit")})
@@ -118,20 +130,53 @@ async def health(verify=False) -> dict:
     try:
         async with _client() as c:
             t = time.perf_counter()
-            b = await ensure_bucket(c)
+            ping = await c.get(f"/bucket/{BUCKET}")
             ms = round((time.perf_counter() - t) * 1000)
-            out = {"configured": True, "connected": True, "bucket": b, "latency_ms": ms}
-            if verify or not st.get("file_limit_bytes"):
-                st = {"id": "state", "file_limit_bytes": await probe_limit(c), "probed_at": now_iso()}
+            b = await ensure_bucket(c)
+            out = {"configured": True, "connected": True, "bucket": b, "latency_ms": ms, "edge": (ping.headers.get("cf-ray") or "-").rsplit("-", 1)[-1],
+                   "project_ref": ping.headers.get("sb-project-ref")}
+            if verify or not st.get("file_limit_bytes") or st.get("project_ref") != project_ref():  # a new project may have another plan
+                st = {"id": "state", "file_limit_bytes": await probe_limit(c), "probed_at": now_iso(), "project_ref": project_ref()}
+                _lim["at"] = 0.0
                 out["round_trip"] = await round_trip(c)
                 st["round_trip"] = out["round_trip"]
                 await db.supa1_state.update_one({"id": "state"}, {"$set": st}, upsert=True)
             out["usage"] = await _usage(c)
     except (httpx.HTTPError, AppError) as e:
-        return {"configured": True, "connected": False, "message": f"Supabase unreachable: {getattr(e, 'message', None) or type(e).__name__}", "file_limit_bytes": st.get("file_limit_bytes")}
+        why = getattr(e, "message", None) or f"Supabase unreachable: {type(e).__name__}"
+        return {"configured": True, "connected": False, "message": why, "file_limit_bytes": st.get("file_limit_bytes"), **(await _panel(st))}
     lim = st.get("file_limit_bytes")
     big = [{"collection": d["collection"], "file": d["file"], "bytes": d["bytes"]} async for d in db.exp_media.find({"status": {"$ne": "failed"}, "bytes": {"$gt": lim or 0}}, {"_id": 0, "collection": 1, "file": 1, "bytes": 1})] if lim else []
-    return {**out, "file_limit_bytes": lim, "file_limit_mb": lim and round(lim / MB, 2), "probed_at": st.get("probed_at"), "round_trip": out.get("round_trip") or st.get("round_trip"), "too_large_stay_on_emergent": big}
+    return {**out, **(await _panel(st)), "file_limit_bytes": lim, "file_limit_mb": lim and round(lim / MB, 2), "probed_at": st.get("probed_at"), "round_trip": out.get("round_trip") or st.get("round_trip"), "too_large_stay_on_emergent": big}
+
+
+async def _panel(st) -> dict:
+    st = await db.supa1_state.find_one({"id": "state"}, {"_id": 0}) or st
+    jobs = [j async for j in db.supa1_jobs.find({}, {"_id": 0, "items": 0}).sort("started_at", -1).limit(5)]
+    _sw["at"] = 0.0
+    return {"switches": switches(), "project_ref_from_url": project_ref(), "store_usage": await usage_by_store(), "warning": st.get("last_warning"), "fallbacks": st.get("fallbacks", 0), "writes_paused": not available() and configured(),
+            "mirror_jobs": jobs, "region": None, "region_note": "Supabase's storage API does not report the project region; it shows in the dashboard → Project Settings → General"}
+
+
+class SwitchIn(BaseModel):
+    new_uploads: bool | None = None
+    mirror: bool | None = None
+
+
+@router.put("/switches", summary="Owner: turn new uploads to Supabase / Mirror on or off (both start off)")
+async def put_switches(b: SwitchIn, user=Depends(owner)):
+    upd = {k: v for k, v in b.model_dump().items() if v is not None}
+    await db.supa1_state.update_one({"id": "switches"}, {"$set": {**upd, "by": user["name"], "at": now_iso()}}, upsert=True)
+    _sw["at"] = 0.0
+    return switches()
+
+
+@router.post("/sweep-tests", summary="Owner: delete test objects under tscheck/ only (called at the end of test runs)")
+async def post_sweep(user=Depends(owner)):
+    from starlette.concurrency import run_in_threadpool
+    n = await run_in_threadpool(sweep_tests)
+    await db.store_files.delete_many({"key": {"$regex": f"^{TEST_PREFIX}"}})
+    return {"deleted": n}
 
 
 @router.get("/health", summary="Owner: Supabase connection, private bucket vv-assets, plan per-file limit, usage (never returns the key)")
@@ -142,3 +187,279 @@ async def get_health(user=Depends(owner)):
 @router.post("/verify", summary="Owner: create/verify the private bucket, re-probe the plan's per-file limit, tiny tscheck/ round trip")
 async def post_verify(user=Depends(owner)):
     return await health(verify=True)
+
+
+# ---------- U2 adapter: one place that writes and reads asset files on either store ----------
+def sb_path(key: str) -> str:
+    return f"{SB}{BUCKET}/{key}"
+
+
+def project_ref() -> str | None:
+    """The Supabase project these two keys point at (from SUPABASE_URL alone) — moving project = change the keys + re-run Mirror."""
+    u = os.environ.get("SUPABASE_URL") or ""
+    return u.split("//", 1)[-1].split(".", 1)[0] or None
+
+
+def store_of(path: str | None) -> str:
+    return "supabase" if (path or "").startswith(SB) else "emergent"
+
+
+def file_limit() -> int | None:
+    if time.time() - _lim["at"] > 60:
+        st = _sdb.supa1_state.find_one({"id": "state"}, {"_id": 0, "file_limit_bytes": 1, "project_ref": 1}) or {}
+        _lim.update(at=time.time(), v=st.get("file_limit_bytes") if st.get("project_ref") == project_ref() else None)  # limits are per project
+    return _lim["v"]
+
+
+def available() -> bool:
+    return configured() and time.time() >= _down["until"]
+
+
+def mark_down(why: str):
+    """REQ-1824: Supabase refused / unreachable → writes go to Emergent for 60 s and Studio shows the reason."""
+    _down.update(until=time.time() + 60, why=why)
+    _sdb.supa1_state.update_one({"id": "state"}, {"$set": {"last_warning": {"at": now_iso(), "message": why}}, "$inc": {"fallbacks": 1}}, upsert=True)
+
+
+def _why(e) -> str:
+    if isinstance(e, requests.Response):
+        msg = _err(e)
+        return "The Supabase key does not match SUPABASE_URL's project (signature verification failed)" if "signature verification failed" in (e.text or "") else f"Supabase refused: {msg}"
+    return f"Supabase unreachable: {type(e).__name__}"
+
+
+def _put_small(key, data, mime):
+    r = _s.post(f"{_base()}/object/{BUCKET}/{key}", data=data, headers=_h({"Content-Type": mime, "x-upsert": "true", "cache-control": "31536000"}), timeout=300)
+    if r.status_code != 200:
+        raise _Refused(r)
+
+
+class _Refused(Exception):
+    def __init__(self, r):
+        super().__init__(_why(r))
+        self.r = r
+
+
+def _tus(key, fpath, mime, size):
+    """Resumable upload: on a dropped chunk ask the server for its offset and continue (never re-sends from zero)."""
+    meta = ",".join(f"{k} {base64.b64encode(v.encode()).decode()}" for k, v in
+                    {"bucketName": BUCKET, "objectName": key, "contentType": mime, "cacheControl": "31536000"}.items())
+    tus = {"Tus-Resumable": "1.0.0"}
+    r = _s.post(f"{_base()}/upload/resumable", headers=_h({**tus, "Upload-Length": str(size), "Upload-Metadata": meta, "x-upsert": "true"}), timeout=60)
+    if r.status_code != 201:
+        raise _Refused(r)
+    loc = r.headers["Location"]
+    off, tries = 0, 0
+    with open(fpath, "rb") as fh:
+        while off < size:
+            fh.seek(off)
+            try:
+                r = _s.patch(loc, data=fh.read(CHUNK), headers=_h({**tus, "Upload-Offset": str(off), "Content-Type": "application/offset+octet-stream"}), timeout=300)
+                if r.status_code == 204:
+                    off = int(r.headers["Upload-Offset"])
+                    continue
+                if r.status_code in (400, 401, 403, 413):
+                    raise _Refused(r)
+            except requests.RequestException:
+                pass
+            tries += 1
+            if tries > 6:
+                raise RuntimeError("Supabase resumable upload kept failing")
+            time.sleep(2 * tries)
+            off = int(_s.head(loc, headers=_h(tus), timeout=60).headers.get("Upload-Offset", off))
+
+
+def _record(area, key, rec, size, sha, mime):
+    _sdb.store_files.insert_one({"id": uuid.uuid4().hex, "area": area, "key": key, **rec, "bytes": size, "sha256": sha, "mime": mime, "created_at": now_iso()})
+    return rec
+
+
+OFF = "off"
+_sw = {"at": 0.0, "v": {}}
+
+
+def switches() -> dict:
+    """Owner switches, both OFF by default: new uploads to Supabase, Mirror. Off = everything stays on Emergent exactly as before."""
+    if time.time() - _sw["at"] > 10:
+        st = _sdb.supa1_state.find_one({"id": "switches"}, {"_id": 0}) or {}
+        _sw.update(at=time.time(), v={"new_uploads": bool(st.get("new_uploads")), "mirror": bool(st.get("mirror"))})
+    return _sw["v"]
+
+
+def _route(size, area=""):
+    lim = file_limit()
+    if not switches()["new_uploads"] and area != "tscheck":
+        return OFF
+    if not configured():
+        return "Supabase is not configured"
+    if lim and size > lim:
+        return f"Over the Supabase plan's {lim // MB} MB per-file limit — kept on Emergent"
+    if not available():
+        return _down["why"] or "Supabase unavailable"
+    return None
+
+
+def put_bytes(key: str, data: bytes, mime: str, area: str) -> dict:
+    """Blocking. New VV asset files go to Supabase; Emergent when over the plan limit or Supabase refuses / is unreachable."""
+    from storage import APP_NAME, put_object
+    key = TEST_PREFIX + key if TEST.get() and not key.startswith(TEST_PREFIX) else key  # tests never write outside tscheck/
+    sha = hashlib.sha256(data).hexdigest()
+    why = _route(len(data), area)
+    if not why:
+        try:
+            _put_small(key, data, mime)
+        except (_Refused, requests.RequestException) as e:
+            why = str(e) if isinstance(e, _Refused) else _why(e)
+            mark_down(why)
+    if why == OFF:
+        return _record(area, key, {"store": "emergent", "bucket": None, "path": put_object(f"{APP_NAME}/{key}", data, mime)["path"]}, len(data), sha, mime)
+    res = put_object(f"{APP_NAME}/{key}", data, mime)  # Emergent copy always kept: fallback + lets Mirror move files to a new project
+    if not why:
+        return _record(area, key, {"store": "supabase", "bucket": BUCKET, "path": sb_path(key), "project_ref": project_ref(), "emergent_path": res["path"]}, len(data), sha, mime)
+    return _record(area, key, {"store": "emergent", "bucket": None, "path": res["path"], "reason": why}, len(data), sha, mime)
+
+
+def put_file(key: str, fpath: str, mime: str, area: str, sha: str | None = None) -> dict:
+    """Blocking, for large files on disk: resumable on Supabase above 6 MB; same fallback rules as put_bytes."""
+    import exp6
+    from storage import APP_NAME
+    key = TEST_PREFIX + key if TEST.get() and not key.startswith(TEST_PREFIX) else key
+    size = os.path.getsize(fpath)
+    why = _route(size, "tscheck" if area.startswith("mirror:") or area == "tscheck" else area)
+    if not why:
+        try:
+            if size <= CHUNK:
+                with open(fpath, "rb") as fh:
+                    _put_small(key, fh.read(), mime)
+            else:
+                _tus(key, fpath, mime, size)
+        except (_Refused, requests.RequestException, RuntimeError) as e:
+            why = str(e) if isinstance(e, _Refused) else _why(e)
+            mark_down(why)
+    if why == OFF:
+        return _record(area, key, {"store": "emergent", "bucket": None, "path": exp6.put_file(fpath, f"{APP_NAME}/{key}", mime)["path"]}, size, sha, mime)
+    if not why and area.startswith("mirror:"):  # Mirror: the Emergent copy already exists
+        return _record(area, key, {"store": "supabase", "bucket": BUCKET, "path": sb_path(key), "project_ref": project_ref()}, size, sha, mime)
+    res = exp6.put_file(fpath, f"{APP_NAME}/{key}", mime)
+    if not why:
+        return _record(area, key, {"store": "supabase", "bucket": BUCKET, "path": sb_path(key), "project_ref": project_ref(), "emergent_path": res["path"]}, size, sha, mime)
+    return _record(area, key, {"store": "emergent", "bucket": None, "path": res["path"], "reason": why}, size, sha, mime)
+
+
+def read(path: str, fallback=True) -> tuple[bytes, str]:
+    """Blocking read of an sb://bucket/key path (storage.get_object routes here); Emergent copy when Supabase can't answer."""
+    from storage import get_object
+    rec = _sdb.store_files.find_one({"path": path}, {"_id": 0, "emergent_path": 1, "project_ref": 1}, sort=[("created_at", -1)]) if fallback else None
+    bucket, key = path[len(SB):].split("/", 1)
+    if configured() and (not rec or rec.get("project_ref") in (None, project_ref())):
+        try:
+            r = _s.get(f"{_base()}/object/{bucket}/{key}", headers=_h(), timeout=120)
+            if r.status_code == 200:
+                return r.content, r.headers.get("Content-Type", "application/octet-stream")
+            if r.status_code not in (400, 404) or "not_found" not in r.text and "not found" not in r.text.lower():  # a missing object is not an outage
+                mark_down(_why(r))
+        except requests.RequestException as e:
+            mark_down(_why(e))
+    if rec and rec.get("emergent_path"):
+        return get_object(rec["emergent_path"])
+    raise RuntimeError("Supabase read failed and no Emergent copy exists")
+
+
+def asset_put(area: str):
+    """media.make_asset hook: catalogue derivatives of VV module uploads land on Supabase."""
+    from storage import APP_NAME
+    return lambda path, data, mime: put_bytes(path.removeprefix(f"{APP_NAME}/"), data, mime, area)
+
+
+# ---------- U4 Mirror a collection (Marine): copy once, verify, switch reads only when verified ----------
+def _mirror(job_id: str, collection: str):
+    import exp6
+    q = {"status": "stored", **({"collection": {"$in": [None, "marine"]}} if collection == "marine" else {"collection": collection})}
+    items, counts = [], {"mirrored": 0, "already": 0, "kept_on_emergent": 0, "failed": 0}
+    for d in list(_sdb.exp_media.find(q, {"_id": 0})):
+        row = {"file": d["file"], "bytes": d["bytes"]}
+        try:
+            if (d.get("sb_path") and d.get("sb_project") == project_ref()) or (store_of(d.get("path")) == "supabase" and not d.get("sb_path")):
+                counts["already"] += 1
+                row["result"] = "already on Supabase"
+            elif (why := _route(d["bytes"], "tscheck")):
+                counts["kept_on_emergent" if "limit" in why else "failed"] += 1
+                row.update(result="kept on Emergent" if "limit" in why else "failed", reason=why)
+                _sdb.exp_media.update_one({"file": d["file"], "sha256": d["sha256"], "status": "stored"}, {"$set": {"store": "emergent", "store_note": why}})
+            else:
+                key = f"exp/{collection}/{d['sha256']}/{d['file']}"
+                same = _sdb.exp_media.find_one({"sha256": d["sha256"], "sb_path": {"$ne": None}, "sb_project": project_ref()}, {"_id": 0, "sb_path": 1})
+                if same:
+                    sp = same["sb_path"]
+                else:
+                    rec = put_file(key, exp6.cached(d), d["mime"], f"mirror:{collection}", d["sha256"])
+                    if rec["store"] != "supabase":
+                        raise RuntimeError(rec.get("reason") or "not stored on Supabase")
+                    sp = rec["path"]
+                data, _ = read(sp, fallback=False)  # verify the Supabase copy itself before any read switches (Q-1820)
+                if len(data) != d["bytes"] or hashlib.sha256(data).hexdigest() != d["sha256"]:
+                    raise RuntimeError("Supabase copy differs from its sha256 — reads stay on Emergent")
+                upd = {"store": "supabase", "bucket": BUCKET, "sb_path": sp, "sb_project": project_ref(), "mirrored_at": now_iso()}
+                _sdb.exp_media.update_one({"file": d["file"], "sha256": d["sha256"], "status": "stored"}, {"$set": upd, "$unset": {"store_note": ""}})
+                _sdb.sync_versions.update_many({"sha256": d["sha256"]}, {"$set": {"sb_path": sp, "sb_project": project_ref()}})
+                counts["mirrored"] += 1
+                row["result"] = "mirrored"
+        except Exception as e:  # noqa: BLE001 — one file failing never stops the rest; its reads stay on Emergent
+            counts["failed"] += 1
+            row.update(result="failed", reason=str(e)[:200])
+        items.append(row)
+        _sdb.supa1_jobs.update_one({"id": job_id}, {"$set": {"items": items, "counts": counts}})
+    _sdb.supa1_jobs.update_one({"id": job_id}, {"$set": {"status": "done", "finished_at": now_iso(), "items": items, "counts": counts}})
+
+
+@router.post("/mirror/{collection}", summary="Owner: Mirror a collection to Supabase (copy once by sha256, verify, switch reads; Emergent copy kept)")
+async def post_mirror(collection: str, bg: BackgroundTasks, user=Depends(owner)):
+    if not switches()["mirror"]:
+        raise AppError(409, "Mirror is switched off (Owner decision: no existing assets are copied to Supabase for now)")
+    if await db.supa1_jobs.find_one({"collection": collection, "status": "running"}, {"_id": 1}):
+        raise AppError(409, "A mirror of this collection is already running")
+    if not await db.exp_media.count_documents({"status": "stored", **({"collection": {"$in": [None, "marine"]}} if collection == "marine" else {"collection": collection})}):
+        raise AppError(404, "No such collection in the asset library")
+    h = await health()
+    if not h.get("connected"):
+        raise AppError(409, h.get("message") or "Supabase is not connected")
+    job = {"id": uuid.uuid4().hex[:12], "collection": collection, "status": "running", "by": user["name"], "started_at": now_iso(), "items": [], "counts": {}}
+    await db.supa1_jobs.insert_one(dict(job))
+    from starlette.concurrency import run_in_threadpool
+    bg.add_task(run_in_threadpool, _mirror, job["id"], collection)
+    return job
+
+
+@router.get("/mirror/{collection}", summary="Owner: the latest mirror job of a collection (progress and per-file results)")
+async def get_mirror(collection: str, user=Depends(owner)):
+    return await db.supa1_jobs.find_one({"collection": collection}, {"_id": 0}, sort=[("started_at", -1)]) or {}
+
+
+async def usage_by_store() -> dict:
+    out = {}
+    async for g in db.store_files.aggregate([{"$match": {"key": {"$not": {"$regex": f"^{TEST_PREFIX}"}}}}, {"$group": {"_id": "$store", "files": {"$sum": 1}, "bytes": {"$sum": "$bytes"}, "fallbacks": {"$sum": {"$cond": [{"$ifNull": ["$reason", False]}, 1, 0]}}}}]):
+        out[g["_id"]] = {"files": g["files"], "bytes": g["bytes"], "fallbacks": g["fallbacks"]}
+    lib = {}
+    async for g in db.exp_media.aggregate([{"$match": {"status": "stored"}}, {"$group": {"_id": {"$cond": [{"$ifNull": ["$sb_path", False]}, "supabase", {"$cond": [{"$eq": [{"$substrCP": ["$path", 0, 5]}, SB]}, "supabase", "emergent"]}]}, "files": {"$sum": 1}, "bytes": {"$sum": "$bytes"}}}]):
+        lib[g["_id"]] = {"files": g["files"], "bytes": g["bytes"]}
+    return {"new_writes": out, "asset_library": lib}
+
+
+def sweep_tests() -> int:
+    """Delete every object under tscheck/ (the only prefix this phase may ever delete). Returns how many were removed."""
+    if not configured():
+        return 0
+    gone, stack = 0, [TEST_PREFIX.rstrip("/")]
+    while stack:
+        pre = stack.pop()
+        r = _s.post(f"{_base()}/object/list/{BUCKET}", json={"prefix": pre, "limit": 1000, "offset": 0}, headers=_h(), timeout=60)
+        if r.status_code != 200:
+            return gone
+        files = []
+        for x in r.json():
+            (files if x.get("id") else stack).append(f"{pre}/{x['name']}")
+        files = [f for f in files if f.startswith(TEST_PREFIX)]
+        if files:
+            _s.delete(f"{_base()}/object/{BUCKET}", json={"prefixes": files}, headers=_h(), timeout=60)
+            gone += len(files)
+    return gone

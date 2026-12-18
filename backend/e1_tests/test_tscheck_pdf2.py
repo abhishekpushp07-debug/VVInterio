@@ -207,7 +207,8 @@ def test_ai_estimate_then_mocked_run_and_cap(ctx, owner, mdb):  # REQ-1754/1755/
         one = plan[0]["est"]
         b = await pdf2_ai.run(big, {"name": "tscheck"}, call=fake, cap=one * 1.5)
         return a, b, one
-    a, b, one = asyncio.run(go())
+    loop = pdf2_ai.db.client.get_io_loop()  # Motor stays bound to the first loop used in this process
+    a, b, one = asyncio.run(go()) if loop.is_closed() else loop.run_until_complete(go())
     assert a["status"] == "done" and a["calls"] >= 1 and a["pictures"] >= 1 and all(n <= 4 for _, n in seen[:a["calls"]])
     assert b["status"] == "stopped" and b["calls"] == 1 and b["message"] == f"Stopped at ${one * 1.5:.2f} for this PDF"
     assert b["spent"] <= one * 1.5

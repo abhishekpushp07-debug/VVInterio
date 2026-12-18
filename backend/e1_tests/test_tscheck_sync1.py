@@ -133,6 +133,8 @@ def test_fake_source_flow(col, mdb):  # JRN-1342/1343/1344/1346, Q-1780/1781
     me = {"name": "tscheck"}
 
     async def go():
+        import supa1
+        supa1.TEST.set(True)  # SUPA1: direct engine calls write under tscheck/ like test requests do
         out = {}
         s = await sync1.add_source(sync1.SourceIn(collection=col, name="Test source", manifest_url=f.url), me, allow_local=True)
         out["source"] = s

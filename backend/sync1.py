@@ -293,7 +293,6 @@ async def blob_for(sha):
 
 
 async def run_import(imp_id, src, chk, user):
-    from storage import APP_NAME
     os.makedirs(WORK, exist_ok=True)
     os.makedirs(exp6.CACHE, exist_ok=True)
     sess = requests.Session()
@@ -313,8 +312,8 @@ async def run_import(imp_id, src, chk, user):
             if not path:
                 tmp = os.path.join(WORK, f"{imp_id}-{r['sha256'][:16]}")
                 await run_in_threadpool(download, sess, r["url"] or (urls_for(src, r) or [""])[0], tmp, r)
-                key = f"{APP_NAME}/sync/blobs/{r['sha256']}"
-                path = (await run_in_threadpool(exp6.put_file, tmp, key, r["mime"]))["path"]
+                import supa1  # SUPA1: new imports go to Supabase (resumable; Emergent when over the plan limit or unreachable)
+                path = (await run_in_threadpool(supa1.put_file, f"sync/blobs/{r['sha256']}", tmp, r["mime"], f"sync1:{src['collection']}", r["sha256"]))["path"]
                 os.replace(tmp, os.path.join(exp6.CACHE, r["sha256"]))
                 how, nbytes = "stored", nbytes + r["bytes"]
             v = (await db.sync_versions.find_one({"collection": src["collection"], "file": r["file"], "sha256": r["sha256"]}, {"_id": 0, "v": 1}) or {}).get("v")
@@ -344,7 +343,9 @@ async def make_current(collection, file, v):
     await db.sync_versions.update_one({"collection": collection, "file": file, "v": v}, {"$set": {"current": True}})
     await db.exp_media.update_one({"collection": collection, "file": file}, {"$set": {"collection": collection, "file": file, "path": x["path"], "bytes": x["bytes"], "sha256": x["sha256"],
                                                                                        "mime": x["mime"], "stable_id": x["stable_id"], "status": "stored", "version": v,
-                                                                                       "source_url": x.get("source_url"), "reason": None}}, upsert=True)
+                                                                                       "source_url": x.get("source_url"), "reason": None,
+                                                                                       "store": "supabase" if (x.get("sb_path") or x["path"].startswith("sb://")) else "emergent",
+                                                                                       "sb_path": x.get("sb_path"), "sb_project": x.get("sb_project")}}, upsert=True)  # SUPA1: the record says where the file lives
 
 
 async def approve(src, chk_id, user, wait=False):

@@ -137,7 +137,8 @@ def read_image(name, data, source="pat1", label="Pattern"):
     mime = {"jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}.get(fmt)
     if not mime:
         return None, "Save it as JPG" if fmt in ("heif", "heic") else "Not a picture"
-    return make_asset(source, f"{source}/{uid()}", data, mime, {"label": label, "file": name}), None
+    import supa1
+    return make_asset(source, f"{source}/{uid()}", data, mime, {"label": label, "file": name}, put=supa1.asset_put(source)), None
 
 
 async def store(files):

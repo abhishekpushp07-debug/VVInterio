@@ -191,15 +191,15 @@ async def gallery(mid: str, b: GalleryIn, user=Depends(vv1.editor)):
 def plan_files(name, data, ct, key):
     """Blocking: the original in Object Storage + an image asset with thumbnails (a PDF's first page is drawn for the thumbnail)."""
     from media import make_asset
-    from storage import APP_NAME, put_object
+    import supa1
     ext = name.rsplit(".", 1)[-1].lower()
-    path = put_object(f"{APP_NAME}/mod1/{key}/{uuid.uuid4().hex[:8]}.{ext}", data, ct)["path"]
+    path = supa1.put_bytes(f"mod1/{key}/{uuid.uuid4().hex[:8]}.{ext}", data, ct, "mod1")["path"]  # SUPA1: Supabase (Emergent fallback)
     img, mime = data, ct
     if ext == "pdf":
         import pymupdf
         doc = pymupdf.open(stream=data, filetype="pdf")
         img, mime = doc[0].get_pixmap(dpi=110).tobytes("png"), "image/png"
-    return path, make_asset("mod1", f"mod1/{key}", img, mime, {"label": "Model plan", "file": name})
+    return path, make_asset("mod1", f"mod1/{key}", img, mime, {"label": "Model plan", "file": name}, put=supa1.asset_put("mod1"))
 
 
 @router.post("/models/{mid}/plans/{kind}", summary="MOD1: upload the 2D or 3D plan (image or PDF, max 25 MB) to Object Storage with thumbnails")

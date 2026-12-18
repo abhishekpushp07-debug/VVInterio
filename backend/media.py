@@ -14,7 +14,7 @@ VARIANTS = {"thumb": (320, 320, 66), "card": (640, 640, 70), "large": (1600, 160
 EXT = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png"}
 
 
-def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict) -> dict:
+def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict, put=None) -> dict:
     """Blocking: hash, derive, upload. Returns the asset document."""
     sha = hashlib.sha256(data).hexdigest()
     asset_id = stable_id("asset", source_key, sha)
@@ -23,8 +23,9 @@ def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict)
     img = ImageOps.exif_transpose(img)
     w, h = img.size
     base = f"{APP_NAME}/catalogue/{source}/{asset_id}"
-    orig = put_object(f"{base}/original.{EXT.get(mime, 'bin')}", data, mime)
-    variants = {"original": {"path": orig["path"], "w": w, "h": h, "bytes": len(data), "mime": mime}}
+    put = put or put_object  # SUPA1: VV module uploads pass supa1.asset_put → Supabase
+    orig = put(f"{base}/original.{EXT.get(mime, 'bin')}", data, mime)
+    variants = {"original": {"path": orig["path"], "w": w, "h": h, "bytes": len(data), "mime": mime, "store": "supabase" if orig["path"].startswith("sb://") else "emergent"}}
     rgb = img.convert("RGB") if img.mode not in ("RGB", "RGBA") else img
     for name, (mw, mh, q) in VARIANTS.items():
         d = rgb.copy()
@@ -32,8 +33,8 @@ def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict)
         buf = io.BytesIO()
         d.save(buf, "WEBP", quality=q, method=4)
         blob = buf.getvalue()
-        res = put_object(f"{base}/{name}.webp", blob, "image/webp")
-        variants[name] = {"path": res["path"], "w": d.size[0], "h": d.size[1], "bytes": len(blob), "mime": "image/webp"}
+        res = put(f"{base}/{name}.webp", blob, "image/webp")
+        variants[name] = {"path": res["path"], "w": d.size[0], "h": d.size[1], "bytes": len(blob), "mime": "image/webp", "store": "supabase" if res["path"].startswith("sb://") else "emergent"}
     return {"id": asset_id, "source": source, "source_key": source_key, "sha256": sha, "mime": mime,
             "width": w, "height": h, "variants": variants, "audience": "Private", "meta": meta,
             "status": "stored", "created_at": now_iso()}

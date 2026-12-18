@@ -111,6 +111,14 @@ app = FastAPI(title="VV Interio Studio API", version="phase-4", openapi_url="/ap
 
 
 @app.middleware("http")
+async def supa1_test_tag(request: Request, call_next):  # SUPA1: local test runs (127.0.0.1 only) write under tscheck/ in Supabase
+    if request.headers.get("x-vv-test") == "tscheck" and request.client and request.client.host in ("127.0.0.1", "::1"):
+        import supa1
+        supa1.TEST.set(True)
+    return await call_next(request)
+
+
+@app.middleware("http")
 async def correlation(request: Request, call_next):
     request.state.ref = "VV-" + uuid.uuid4().hex[:12].upper()
     response = await call_next(request)
