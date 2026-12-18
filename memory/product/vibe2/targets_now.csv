@@ -1,177 +1,169 @@
 rank,level,room,palette_family,material_family,score,boards_need_1,boards_need_2,styles,boards
-1,royal,Dining,dark mustard,brass,6.2700000000000005,0,19,modern-2 royal-3 sage-stone,MB-229 MB-256 MB-257 MB-259 MB-260 MB-294 MB-297 MB-298 MB-299 MB-300 MB-301 MB-462 MB-463 MB-465 MB-466 MB-485 MB-507 MB-509 MB-510
-2,royal,Kids room,dark mustard,brass,6.2700000000000005,0,19,modern-2 royal-3 sage-stone,MB-229 MB-256 MB-257 MB-258 MB-259 MB-260 MB-294 MB-297 MB-299 MB-300 MB-301 MB-462 MB-463 MB-465 MB-466 MB-485 MB-507 MB-509 MB-510
-3,royal,Living,dark mustard,brass,5.61,0,17,modern-2 royal-3 sage-stone,MB-229 MB-257 MB-258 MB-259 MB-260 MB-297 MB-298 MB-299 MB-300 MB-301 MB-463 MB-465 MB-466 MB-485 MB-507 MB-509 MB-510
-4,royal,Master bedroom,dark mustard,brass,5.61,0,17,modern-2 royal-3 sage-stone,MB-229 MB-256 MB-258 MB-259 MB-260 MB-294 MB-297 MB-298 MB-299 MB-300 MB-301 MB-462 MB-465 MB-466 MB-485 MB-509 MB-510
-5,royal,Kitchen,dark mustard,brass,4.95,0,15,modern-2 royal-3 warm-neutral,MB-229 MB-256 MB-257 MB-258 MB-260 MB-294 MB-298 MB-299 MB-300 MB-301 MB-462 MB-463 MB-466 MB-507 MB-510
-6,royal,Master bedroom,dark deep plum,marble,1.6600000000000001,1,2,royal-4 sage-stone minimal-1,MB-120 MB-384 MB-401
-7,royal,Dining,dark deep plum,marble,1.33,1,1,minimal-1 modern-1 modern-2,MB-120 MB-401
-8,royal,Dining,light terracotta,brass,1.32,0,4,minimal-2 sage-stone royal-3,MB-212 MB-213 MB-455 MB-456
+1,royal,Master bedroom,dark mustard,brass,7.130000000000001,3,12,modern-2 royal-3 sage-stone,MB-229 MB-256 MB-258 MB-294 MB-297 MB-298 MB-299 MB-300 MB-301 MB-462 MB-465 MB-466 MB-485 MB-509 MB-510
+2,royal,Living,dark mustard,brass,6.960000000000001,3,12,modern-2 sage-stone royal-3,MB-229 MB-257 MB-258 MB-297 MB-298 MB-299 MB-300 MB-301 MB-463 MB-465 MB-466 MB-485 MB-507 MB-509 MB-510
+3,royal,Kids room,dark mustard,brass,5.960000000000001,2,12,sage-stone modern-2 royal-3,MB-256 MB-257 MB-297 MB-299 MB-300 MB-301 MB-462 MB-463 MB-465 MB-466 MB-485 MB-507 MB-509 MB-510
+4,royal,Dining,dark mustard,brass,5.790000000000001,1,14,modern-2 sage-stone royal-3,MB-229 MB-294 MB-297 MB-298 MB-299 MB-300 MB-301 MB-462 MB-463 MB-465 MB-466 MB-485 MB-507 MB-509 MB-510
+5,royal,Kitchen,dark mustard,brass,3.4700000000000006,0,10,modern-2 royal-3 sage-stone,MB-294 MB-298 MB-299 MB-300 MB-301 MB-462 MB-463 MB-466 MB-507 MB-510
+6,royal,Living,light terracotta,brass,1.83,1,2,minimal-2 sage-stone minimal-1,MB-213 MB-455 MB-456
+7,royal,Master bedroom,light terracotta,brass,1.83,1,2,minimal-2 sage-stone minimal-1,MB-213 MB-455 MB-456
+8,royal,Kitchen,light terracotta,brass,1.33,1,1,chettinad minimal-2 new-deco,MB-213 MB-456
 9,royal,Dining,dark deep plum,velvet,1.32,0,4,modern-5 royal-4 sage-stone,MB-327 MB-329 MB-527 MB-529
-10,royal,Kids room,light terracotta,brass,1.32,0,4,minimal-2 sage-stone royal-3,MB-212 MB-213 MB-455 MB-456
-11,royal,Kids room,light mustard,marble,1.32,0,4,modern-1 modern-5 royal-1,MB-234 MB-237 MB-238 MB-471
-12,royal,Kids room,dark deep plum,velvet,1.32,0,4,modern-5 royal-4 sage-stone,MB-327 MB-329 MB-527 MB-529
-13,royal,Kitchen,light mustard,marble,1.32,0,4,modern-1 modern-5 royal-1,MB-234 MB-237 MB-238 MB-471
-14,royal,Kitchen,dark deep plum,velvet,1.32,0,4,modern-5 royal-4 sage-stone,MB-327 MB-329 MB-527 MB-529
-15,royal,Living,light terracotta,brass,1.32,0,4,minimal-2 sage-stone royal-3,MB-212 MB-213 MB-455 MB-456
-16,royal,Living,light mustard,marble,1.32,0,4,modern-1 modern-5 royal-1,MB-234 MB-237 MB-238 MB-471
-17,royal,Living,dark deep plum,velvet,1.32,0,4,modern-5 royal-4 sage-stone,MB-327 MB-329 MB-527 MB-529
-18,royal,Master bedroom,light terracotta,brass,1.32,0,4,minimal-2 sage-stone royal-3,MB-212 MB-213 MB-455 MB-456
-19,royal,Master bedroom,light mustard,marble,1.32,0,4,modern-1 modern-5 royal-1,MB-234 MB-237 MB-238 MB-471
-20,royal,Dining,light mustard,marble,0.99,0,3,modern-1 minimal-2 minimal-5,MB-237 MB-238 MB-471
-21,royal,Dining,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
-22,royal,Kids room,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
-23,royal,Kitchen,light terracotta,brass,0.99,0,3,royal-3 royal-5 chettinad,MB-212 MB-213 MB-456
-24,royal,Kitchen,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
-25,royal,Master bedroom,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
-26,royal,Kids room,dark deep plum,marble,0.66,0,2,royal-4 sage-stone royal-1,MB-384 MB-401
-27,royal,Kitchen,dark deep plum,marble,0.66,0,2,royal-4 sage-stone royal-1,MB-384 MB-401
-28,royal,Living,dark deep plum,marble,0.66,0,2,royal-4 sage-stone royal-1,MB-384 MB-401
-29,royal,Master bedroom,dark deep plum,velvet,0.66,0,2,modern-2 modern-1 modern-4,MB-329 MB-529
-30,royal,Dining,light deep brown,marble,0.33,0,1,,MB-113
-31,royal,Dining,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
-32,royal,Kids room,light deep brown,marble,0.33,0,1,,MB-113
-33,royal,Kids room,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
-34,royal,Kitchen,light deep brown,marble,0.33,0,1,,MB-113
-35,royal,Kitchen,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
-36,royal,Living,light deep brown,marble,0.33,0,1,,MB-113
-37,royal,Living,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
-38,royal,Master bedroom,light deep brown,marble,0.33,0,1,,MB-113
-39,modern,Kids room,dark mustard,brass,2.9800000000000004,1,6,modern-2 sage-stone minimal-2,MB-143 MB-145 MB-200 MB-203 MB-412 MB-447 MB-451
-40,modern,Master bedroom,dark mustard,brass,2.9800000000000004,1,6,modern-2 minimal-1 minimal-2,MB-145 MB-200 MB-202 MB-203 MB-412 MB-447 MB-451
-41,modern,Dining,dark sage,brass,2.3200000000000003,1,4,modern-2 sage-stone scandinavian,MB-220 MB-222 MB-435 MB-460 MB-461
-42,modern,Living,dark sage,brass,2.3200000000000003,1,4,modern-2 sage-stone scandinavian,MB-220 MB-222 MB-435 MB-460 MB-461
-43,modern,Master bedroom,dark sage,brass,2.3200000000000003,1,4,modern-2 sage-stone scandinavian,MB-220 MB-222 MB-435 MB-460 MB-461
-44,modern,Dining,dark mustard,brass,1.9800000000000002,0,6,modern-2 sage-stone minimal-1,MB-143 MB-145 MB-202 MB-203 MB-412 MB-451
-45,modern,Kitchen,dark mustard,brass,1.9800000000000002,0,6,modern-2 sage-stone indian-contemporary,MB-143 MB-200 MB-202 MB-203 MB-412 MB-451
-46,modern,Living,dark mustard,brass,1.9800000000000002,0,6,modern-2 sage-stone minimal-1,MB-143 MB-145 MB-200 MB-202 MB-203 MB-451
-47,minimal,Dining,light sage,brass,1.6500000000000001,0,5,japandi minimal-1 minimal-4,MB-442 MB-445 MB-488 MB-490 MB-491
-48,modern,Kids room,dark deep plum,brass,1.6500000000000001,0,5,modern-2 modern-3 royal-1,MB-250 MB-251 MB-254 MB-310 MB-315
-49,minimal,Kids room,light sage,brass,1.6500000000000001,0,5,japandi minimal-1 minimal-4,MB-442 MB-445 MB-488 MB-490 MB-491
-50,modern,Master bedroom,dark deep plum,brass,1.6500000000000001,0,5,modern-2 modern-3 royal-1,MB-250 MB-251 MB-254 MB-310 MB-315
-51,minimal,Living,light charcoal,brass,1.33,1,1,modern-1 modern-4 monochrome,MB-336 MB-440
-52,minimal,Master bedroom,light charcoal,brass,1.33,1,1,modern-1 modern-4 monochrome,MB-336 MB-440
-53,modern,Dining,light terracotta,brass,1.32,0,4,scandinavian modern-2 modern-5,MB-153 MB-306 MB-420 MB-430
-54,modern,Dining,dark deep plum,brass,1.32,0,4,modern-2 minimal-1 modern-1,MB-251 MB-254 MB-310 MB-315
-55,modern,Dining,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
-56,minimal,Dining,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
-57,modern,Dining,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
-58,minimal,Kids room,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
-59,modern,Kids room,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
-60,modern,Kitchen,dark deep plum,brass,1.32,0,4,modern-2 modern-3 scandinavian,MB-250 MB-254 MB-310 MB-315
-61,modern,Kitchen,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
-62,modern,Kitchen,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
-63,modern,Living,light terracotta,brass,1.32,0,4,scandinavian modern-2 modern-5,MB-153 MB-306 MB-420 MB-430
-64,modern,Living,dark deep plum,brass,1.32,0,4,modern-2 modern-3 royal-1,MB-250 MB-251 MB-254 MB-315
-65,modern,Living,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
-66,minimal,Living,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
-67,modern,Living,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
-68,minimal,Living,light sage,brass,1.32,0,4,japandi minimal-1 minimal-4,MB-445 MB-488 MB-490 MB-491
-69,modern,Master bedroom,light terracotta,brass,1.32,0,4,scandinavian modern-2 modern-5,MB-153 MB-306 MB-420 MB-430
-70,modern,Master bedroom,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
-71,minimal,Master bedroom,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
-72,minimal,Master bedroom,light sage,brass,1.32,0,4,minimal-4 scandinavian japandi,MB-442 MB-445 MB-490 MB-491
-73,minimal,Dining,light charcoal,oak,1.0,1,0,minimal-1 minimal-2 minimal-4,MB-337
-74,modern,Kids room,dark charcoal,stone,1.0,1,0,minimal-1 minimal-2 minimal-5,MB-500
-75,minimal,Living,light charcoal,oak,1.0,1,0,minimal-1 minimal-2 minimal-4,MB-337
-76,modern,Living,dark charcoal,stone,1.0,1,0,minimal-1 minimal-2 minimal-5,MB-500
-77,minimal,Master bedroom,light charcoal,oak,1.0,1,0,minimal-1 minimal-2 minimal-4,MB-337
-78,modern,Master bedroom,dark charcoal,stone,1.0,1,0,minimal-1 minimal-2 minimal-5,MB-500
-79,modern,Dining,dark deep navy,brass,0.99,0,3,modern-2 japandi minimal-1,MB-086 MB-089 MB-379
-80,modern,Dining,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
-81,minimal,Dining,light mustard,brass,0.99,0,3,minimal-2 modern-2 scandinavian,MB-353 MB-356 MB-357
-82,modern,Kids room,dark deep navy,brass,0.99,0,3,modern-2 japandi minimal-1,MB-086 MB-089 MB-379
-83,modern,Kids room,light terracotta,brass,0.99,0,3,scandinavian modern-2 modern-5,MB-153 MB-420 MB-430
-84,modern,Kids room,dark sage,brass,0.99,0,3,modern-2 royal-3 sage-stone,MB-222 MB-435 MB-460
-85,modern,Kids room,dark deep plum,stone,0.99,0,3,modern-2 chettinad minimal-1,MB-253 MB-255 MB-481
-86,modern,Kids room,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
-87,minimal,Kids room,light mustard,brass,0.99,0,3,minimal-2 modern-2 scandinavian,MB-353 MB-356 MB-357
-88,modern,Kitchen,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
-89,minimal,Kitchen,light pink,brass,0.99,0,3,modern-1 royal-4 sage-stone,MB-291 MB-293 MB-505
-90,minimal,Kitchen,light sage,brass,0.99,0,3,minimal-1 japandi minimal-4,MB-442 MB-488 MB-491
-91,modern,Living,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
-92,minimal,Master bedroom,light mustard,brass,0.99,0,3,minimal-2 modern-2 scandinavian,MB-353 MB-356 MB-357
-93,modern,Dining,light terracotta,rattan,0.66,0,2,minimal-4 indian-contemporary indo-boho,MB-151 MB-418
-94,minimal,Dining,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
-95,modern,Dining,dark charcoal,brass,0.66,0,2,modern-1 modern-3 modern-4,MB-368 MB-499
-96,minimal,Dining,light charcoal,fluted,0.66,0,2,minimal-1 minimal-5 modern-1,MB-438 MB-441
-97,minimal,Dining,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
-98,minimal,Dining,light terracotta,brass,0.66,0,2,sage-stone scandinavian minimal-5,MB-521 MB-524
-99,minimal,Kids room,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
-100,minimal,Kids room,dark blue,brass,0.66,0,2,minimal-2 modern-2 modern-3,MB-242 MB-243
-101,modern,Kids room,dark charcoal,brass,0.66,0,2,modern-1 modern-3 modern-4,MB-368 MB-499
-102,minimal,Kids room,light charcoal,fluted,0.66,0,2,minimal-1 minimal-5 modern-1,MB-438 MB-441
-103,minimal,Kids room,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
-104,minimal,Kids room,light terracotta,brass,0.66,0,2,sage-stone scandinavian minimal-5,MB-521 MB-524
-105,modern,Kitchen,dark deep navy,brass,0.66,0,2,japandi modern-2 indian-contemporary,MB-086 MB-379
-106,modern,Kitchen,light terracotta,rattan,0.66,0,2,minimal-4 indian-contemporary indo-boho,MB-151 MB-418
-107,modern,Kitchen,light terracotta,brass,0.66,0,2,,MB-153 MB-306
-108,modern,Kitchen,dark sage,brass,0.66,0,2,minimal-4,MB-220 MB-222
-109,minimal,Kitchen,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
-110,minimal,Kitchen,light mustard,brass,0.66,0,2,minimal-2 modern-2 royal-1,MB-353 MB-357
-111,minimal,Kitchen,light charcoal,fluted,0.66,0,2,minimal-1 minimal-5 modern-1,MB-438 MB-441
-112,minimal,Kitchen,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
-113,modern,Living,dark deep navy,brass,0.66,0,2,modern-2 sage-stone minimal-1,MB-089 MB-379
-114,modern,Living,light terracotta,rattan,0.66,0,2,minimal-4 indian-contemporary indo-boho,MB-151 MB-418
-115,minimal,Living,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
-116,minimal,Living,dark blue,brass,0.66,0,2,minimal-2 modern-2 modern-3,MB-242 MB-243
-117,minimal,Living,light mustard,brass,0.66,0,2,minimal-2 modern-2 monochrome,MB-356 MB-357
-118,minimal,Living,light charcoal,fluted,0.66,0,2,minimal-1 minimal-5 modern-1,MB-438 MB-441
-119,minimal,Living,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
-120,modern,Master bedroom,dark deep navy,brass,0.66,0,2,minimal-1 modern-2 scandinavian,MB-086 MB-089
-121,minimal,Master bedroom,dark blue,brass,0.66,0,2,minimal-2 modern-2 modern-3,MB-242 MB-243
-122,modern,Master bedroom,dark terracotta,linen,0.66,0,2,modern-2 modern-5 rajasthani,MB-277 MB-496
-123,modern,Master bedroom,dark deep plum,linen,0.66,0,2,minimal-2 minimal-4 modern-2,MB-316 MB-520
-124,modern,Master bedroom,dark charcoal,brass,0.66,0,2,modern-1 modern-3 modern-4,MB-368 MB-499
-125,minimal,Master bedroom,light terracotta,brass,0.66,0,2,sage-stone scandinavian minimal-5,MB-521 MB-524
-126,modern,Dining,dark deep brown,brass,0.33,0,1,,MB-136
-127,minimal,Dining,dark blue,brass,0.33,0,1,minimal-2 minimal-3 minimal-4,MB-243
-128,minimal,Dining,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
-129,minimal,Dining,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
-130,minimal,Dining,light deep green,brass,0.33,0,1,minimal-1 minimal-2 modern-1,MB-348
-131,minimal,Dining,light deep green,velvet,0.33,0,1,minimal-1 minimal-2 minimal-3,MB-349
-132,modern,Dining,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
-133,minimal,Dining,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
-134,modern,Dining,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
-135,minimal,Dining,light charcoal,brass,0.33,0,1,japandi minimal-3 modern-1,MB-440
-136,minimal,Dining,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
-137,minimal,Kids room,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
-138,minimal,Kids room,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
-139,minimal,Kids room,light deep green,brass,0.33,0,1,minimal-1 minimal-2 modern-1,MB-348
-140,minimal,Kids room,light deep green,velvet,0.33,0,1,minimal-1 minimal-2 minimal-3,MB-349
-141,modern,Kids room,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
-142,modern,Kids room,light terracotta,rattan,0.33,0,1,indian-contemporary indo-boho japandi,MB-418
-143,minimal,Kids room,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
-144,modern,Kids room,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
-145,minimal,Kids room,light charcoal,brass,0.33,0,1,japandi minimal-3 modern-1,MB-440
-146,minimal,Kids room,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
-147,modern,Kitchen,dark deep brown,brass,0.33,0,1,,MB-136
-148,minimal,Kitchen,dark blue,brass,0.33,0,1,minimal-2 modern-2 modern-3,MB-242
-149,minimal,Kitchen,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
-150,minimal,Kitchen,light deep green,brass,0.33,0,1,minimal-1 minimal-2 modern-1,MB-348
-151,minimal,Kitchen,light deep green,velvet,0.33,0,1,minimal-1 minimal-2 minimal-3,MB-349
-152,modern,Kitchen,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
-153,modern,Kitchen,dark charcoal,brass,0.33,0,1,industrial minimal-5 modern-1,MB-368
-154,modern,Kitchen,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
-155,minimal,Kitchen,light terracotta,brass,0.33,0,1,minimal-5 modern-5 neutral-minimal,MB-521
-156,minimal,Kitchen,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
-157,modern,Living,dark deep brown,brass,0.33,0,1,,MB-136
-158,minimal,Living,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
-159,minimal,Living,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
-160,minimal,Living,light deep green,velvet,0.33,0,1,minimal-1 minimal-2 minimal-3,MB-349
-161,modern,Living,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
-162,minimal,Living,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
-163,modern,Living,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
-164,modern,Living,dark charcoal,brass,0.33,0,1,modern-1 modern-3 modern-4,MB-499
-165,minimal,Living,light terracotta,brass,0.33,0,1,minimal-2 minimal-3 modern-1,MB-524
-166,minimal,Living,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
-167,modern,Master bedroom,dark deep brown,brass,0.33,0,1,,MB-136
-168,modern,Master bedroom,light terracotta,rattan,0.33,0,1,minimal-4,MB-151
-169,minimal,Master bedroom,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
-170,minimal,Master bedroom,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
-171,minimal,Master bedroom,light deep green,brass,0.33,0,1,minimal-1 minimal-2 modern-1,MB-348
-172,minimal,Master bedroom,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
-173,modern,Master bedroom,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
-174,minimal,Master bedroom,light charcoal,fluted,0.33,0,1,minimal-1 minimal-5 modern-1,MB-441
-175,minimal,Master bedroom,light sage,plaster,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-446
-176,minimal,Master bedroom,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
+10,royal,Kids room,dark deep plum,velvet,1.32,0,4,modern-5 royal-4 sage-stone,MB-327 MB-329 MB-527 MB-529
+11,royal,Kitchen,dark deep plum,velvet,1.32,0,4,modern-5 royal-4 sage-stone,MB-327 MB-329 MB-527 MB-529
+12,royal,Living,dark deep plum,velvet,1.32,0,4,modern-5 royal-4 sage-stone,MB-327 MB-329 MB-527 MB-529
+13,royal,Dining,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
+14,royal,Kids room,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
+15,royal,Kitchen,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
+16,royal,Master bedroom,dark deep plum,brass,0.99,0,3,modern-2 modern-5 modern-4,MB-326 MB-402 MB-526
+17,royal,Dining,light terracotta,brass,0.8300000000000001,0,2,minimal-1 minimal-2 minimal-4,MB-213 MB-455
+18,royal,Kids room,dark deep plum,marble,0.66,0,2,royal-4 sage-stone royal-1,MB-384 MB-401
+19,royal,Kitchen,dark deep plum,marble,0.66,0,2,royal-4 sage-stone royal-1,MB-384 MB-401
+20,royal,Living,dark deep plum,marble,0.66,0,2,royal-4 sage-stone royal-1,MB-384 MB-401
+21,royal,Master bedroom,dark deep plum,velvet,0.66,0,2,modern-2 modern-1 modern-4,MB-329 MB-529
+22,royal,Master bedroom,dark deep plum,marble,0.66,0,2,royal-4 sage-stone royal-1,MB-384 MB-401
+23,royal,Dining,light deep brown,marble,0.33,0,1,,MB-113
+24,royal,Dining,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
+25,royal,Dining,dark deep plum,marble,0.33,0,1,minimal-1 minimal-2 minimal-5,MB-401
+26,royal,Kids room,light deep brown,marble,0.33,0,1,,MB-113
+27,royal,Kids room,light terracotta,brass,0.33,0,1,,MB-213
+28,royal,Kids room,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
+29,royal,Kitchen,light deep brown,marble,0.33,0,1,,MB-113
+30,royal,Kitchen,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
+31,royal,Living,light deep brown,marble,0.33,0,1,,MB-113
+32,royal,Living,light deep green,marble,0.33,0,1,sage-stone warm-neutral,MB-364
+33,royal,Master bedroom,light deep brown,marble,0.33,0,1,,MB-113
+34,modern,Kitchen,dark mustard,brass,1.9800000000000002,0,6,modern-2 sage-stone indian-contemporary,MB-143 MB-200 MB-202 MB-203 MB-412 MB-451
+35,minimal,Dining,light sage,brass,1.8200000000000003,0,5,japandi minimal-1 minimal-4,MB-442 MB-445 MB-488 MB-490 MB-491
+36,minimal,Kids room,light sage,brass,1.8200000000000003,0,5,japandi minimal-1 minimal-4,MB-442 MB-445 MB-488 MB-490 MB-491
+37,modern,Dining,dark sage,brass,1.82,0,5,modern-2 sage-stone scandinavian,MB-220 MB-222 MB-435 MB-460 MB-461
+38,modern,Living,dark sage,brass,1.82,0,5,modern-2 sage-stone scandinavian,MB-220 MB-222 MB-435 MB-460 MB-461
+39,modern,Master bedroom,dark sage,brass,1.82,0,5,modern-2 sage-stone scandinavian,MB-220 MB-222 MB-435 MB-460 MB-461
+40,modern,Dining,dark mustard,brass,1.6500000000000001,0,5,modern-2 sage-stone indian-contemporary,MB-143 MB-202 MB-203 MB-412 MB-451
+41,modern,Kids room,dark mustard,brass,1.6500000000000001,0,5,modern-2 sage-stone indian-contemporary,MB-143 MB-200 MB-203 MB-412 MB-451
+42,modern,Living,dark mustard,brass,1.6500000000000001,0,5,modern-2 minimal-4 sage-stone,MB-143 MB-200 MB-202 MB-203 MB-451
+43,modern,Master bedroom,dark mustard,brass,1.6500000000000001,0,5,modern-2 royal-1 minimal-1,MB-200 MB-202 MB-203 MB-412 MB-451
+44,minimal,Master bedroom,light sage,brass,1.4900000000000002,0,4,minimal-4 scandinavian japandi,MB-442 MB-445 MB-490 MB-491
+45,minimal,Kids room,light deep green,velvet,1.33,1,1,minimal-1 minimal-2 minimal-4,MB-349 MB-352
+46,minimal,Living,light deep green,velvet,1.33,1,1,minimal-1 minimal-2 minimal-4,MB-349 MB-352
+47,modern,Dining,light terracotta,brass,1.32,0,4,scandinavian modern-2 modern-5,MB-153 MB-306 MB-420 MB-430
+48,modern,Dining,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
+49,minimal,Dining,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
+50,modern,Dining,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
+51,minimal,Kids room,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
+52,modern,Kids room,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
+53,modern,Kitchen,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
+54,modern,Kitchen,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
+55,modern,Living,light terracotta,brass,1.32,0,4,scandinavian modern-2 modern-5,MB-153 MB-306 MB-420 MB-430
+56,modern,Living,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
+57,minimal,Living,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
+58,modern,Living,dark deep plum,linen,1.32,0,4,minimal-4 modern-5 royal-1,MB-311 MB-316 MB-517 MB-520
+59,minimal,Living,light sage,brass,1.32,0,4,japandi minimal-1 minimal-4,MB-445 MB-488 MB-490 MB-491
+60,modern,Master bedroom,light terracotta,brass,1.32,0,4,scandinavian modern-2 modern-5,MB-153 MB-306 MB-420 MB-430
+61,modern,Master bedroom,dark deep plum,stone,1.32,0,4,modern-2 chettinad minimal-1,MB-252 MB-253 MB-255 MB-481
+62,minimal,Master bedroom,light pink,brass,1.32,0,4,modern-1 monochrome royal-4,MB-291 MB-293 MB-504 MB-505
+63,modern,Kitchen,dark sage,brass,1.1600000000000001,0,3,minimal-4 minimal-1 minimal-2,MB-220 MB-222 MB-461
+64,modern,Kids room,dark charcoal,fluted,1.0,1,0,minimal-2 minimal-5 modern-1,MB-074
+65,modern,Living,dark charcoal,fluted,1.0,1,0,minimal-2 minimal-5 modern-1,MB-074
+66,modern,Master bedroom,dark charcoal,fluted,1.0,1,0,minimal-2 minimal-5 modern-1,MB-074
+67,minimal,Master bedroom,light deep green,velvet,1.0,1,0,indian-contemporary minimal-1 minimal-2,MB-352
+68,modern,Dining,dark deep navy,brass,0.99,0,3,modern-2 japandi minimal-1,MB-086 MB-089 MB-379
+69,modern,Dining,dark deep plum,brass,0.99,0,3,indian-contemporary modern-2 modern-3,MB-254 MB-310 MB-315
+70,modern,Dining,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
+71,modern,Kids room,dark deep navy,brass,0.99,0,3,modern-2 japandi minimal-1,MB-086 MB-089 MB-379
+72,modern,Kids room,light terracotta,brass,0.99,0,3,scandinavian modern-2 modern-5,MB-153 MB-420 MB-430
+73,modern,Kids room,dark sage,brass,0.99,0,3,modern-2 royal-3 sage-stone,MB-222 MB-435 MB-460
+74,modern,Kids room,dark deep plum,stone,0.99,0,3,modern-2 chettinad minimal-1,MB-253 MB-255 MB-481
+75,modern,Kids room,dark deep plum,brass,0.99,0,3,indian-contemporary modern-2 modern-3,MB-254 MB-310 MB-315
+76,modern,Kids room,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
+77,modern,Kitchen,dark deep plum,brass,0.99,0,3,indian-contemporary modern-2 modern-3,MB-254 MB-310 MB-315
+78,modern,Kitchen,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
+79,minimal,Kitchen,light pink,brass,0.99,0,3,modern-1 royal-4 sage-stone,MB-291 MB-293 MB-505
+80,modern,Living,dark terracotta,linen,0.99,0,3,modern-5 modern-2 warm-neutral,MB-277 MB-493 MB-496
+81,modern,Master bedroom,dark deep plum,brass,0.99,0,3,indian-contemporary modern-2 modern-3,MB-254 MB-310 MB-315
+82,modern,Dining,light terracotta,rattan,0.66,0,2,minimal-4 indian-contemporary indo-boho,MB-151 MB-418
+83,minimal,Dining,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
+84,minimal,Dining,light mustard,brass,0.66,0,2,minimal-2 modern-2 monochrome,MB-356 MB-357
+85,modern,Dining,dark charcoal,brass,0.66,0,2,modern-1 modern-3 modern-4,MB-368 MB-499
+86,minimal,Dining,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
+87,minimal,Dining,light terracotta,brass,0.66,0,2,sage-stone scandinavian minimal-5,MB-521 MB-524
+88,minimal,Kids room,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
+89,minimal,Kids room,dark blue,brass,0.66,0,2,minimal-2 modern-2 modern-3,MB-242 MB-243
+90,minimal,Kids room,light mustard,brass,0.66,0,2,minimal-2 modern-2 monochrome,MB-356 MB-357
+91,modern,Kids room,dark charcoal,brass,0.66,0,2,modern-1 modern-3 modern-4,MB-368 MB-499
+92,minimal,Kids room,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
+93,minimal,Kids room,light terracotta,brass,0.66,0,2,sage-stone scandinavian minimal-5,MB-521 MB-524
+94,modern,Kitchen,dark deep navy,brass,0.66,0,2,japandi modern-2 indian-contemporary,MB-086 MB-379
+95,modern,Kitchen,light terracotta,rattan,0.66,0,2,minimal-4 indian-contemporary indo-boho,MB-151 MB-418
+96,modern,Kitchen,light terracotta,brass,0.66,0,2,,MB-153 MB-306
+97,minimal,Kitchen,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
+98,minimal,Kitchen,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
+99,minimal,Kitchen,light sage,brass,0.66,0,2,minimal-1 minimal-5 modern-5,MB-488 MB-491
+100,modern,Living,dark deep navy,brass,0.66,0,2,modern-2 sage-stone minimal-1,MB-089 MB-379
+101,modern,Living,light terracotta,rattan,0.66,0,2,minimal-4 indian-contemporary indo-boho,MB-151 MB-418
+102,minimal,Living,dark blue,rattan,0.66,0,2,japandi minimal-1 minimal-4,MB-241 MB-473
+103,minimal,Living,dark blue,brass,0.66,0,2,minimal-2 modern-2 modern-3,MB-242 MB-243
+104,modern,Living,dark deep plum,brass,0.66,0,2,indian-contemporary minimal-1 modern-2,MB-254 MB-315
+105,minimal,Living,light mustard,brass,0.66,0,2,minimal-2 modern-2 monochrome,MB-356 MB-357
+106,minimal,Living,light sage,plaster,0.66,0,2,minimal-1 minimal-4 modern-2,MB-443 MB-446
+107,modern,Master bedroom,dark deep navy,brass,0.66,0,2,minimal-1 modern-2 scandinavian,MB-086 MB-089
+108,minimal,Master bedroom,dark blue,brass,0.66,0,2,minimal-2 modern-2 modern-3,MB-242 MB-243
+109,modern,Master bedroom,dark terracotta,linen,0.66,0,2,modern-2 modern-5 rajasthani,MB-277 MB-496
+110,modern,Master bedroom,dark deep plum,linen,0.66,0,2,minimal-2 minimal-4 modern-2,MB-316 MB-520
+111,minimal,Master bedroom,light mustard,brass,0.66,0,2,minimal-2 modern-2 monochrome,MB-356 MB-357
+112,modern,Master bedroom,dark charcoal,brass,0.66,0,2,modern-1 modern-3 modern-4,MB-368 MB-499
+113,minimal,Master bedroom,light terracotta,brass,0.66,0,2,sage-stone scandinavian minimal-5,MB-521 MB-524
+114,minimal,Dining,light deep green,brass,0.5,0,1,minimal-1 minimal-2 modern-1,MB-348
+115,minimal,Kids room,light deep green,brass,0.5,0,1,minimal-1 minimal-2 modern-1,MB-348
+116,minimal,Master bedroom,light deep green,brass,0.5,0,1,minimal-1 minimal-2 modern-1,MB-348
+117,modern,Dining,dark deep brown,brass,0.33,0,1,,MB-136
+118,minimal,Dining,dark blue,brass,0.33,0,1,minimal-2 minimal-3 minimal-4,MB-243
+119,minimal,Dining,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
+120,minimal,Dining,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
+121,minimal,Dining,light deep green,velvet,0.33,0,1,minimal-1 minimal-2 minimal-3,MB-349
+122,modern,Dining,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
+123,minimal,Dining,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
+124,modern,Dining,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
+125,minimal,Dining,light charcoal,brass,0.33,0,1,japandi minimal-3 modern-1,MB-440
+126,minimal,Dining,light charcoal,fluted,0.33,0,1,minimal-1 minimal-5 modern-1,MB-441
+127,minimal,Dining,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
+128,minimal,Kids room,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
+129,minimal,Kids room,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
+130,modern,Kids room,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
+131,modern,Kids room,light terracotta,rattan,0.33,0,1,indian-contemporary indo-boho japandi,MB-418
+132,minimal,Kids room,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
+133,modern,Kids room,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
+134,minimal,Kids room,light charcoal,brass,0.33,0,1,japandi minimal-3 modern-1,MB-440
+135,minimal,Kids room,light charcoal,fluted,0.33,0,1,minimal-1 minimal-5 modern-1,MB-441
+136,minimal,Kids room,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
+137,modern,Kitchen,dark deep brown,brass,0.33,0,1,,MB-136
+138,minimal,Kitchen,dark blue,brass,0.33,0,1,minimal-2 modern-2 modern-3,MB-242
+139,minimal,Kitchen,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
+140,minimal,Kitchen,light deep green,velvet,0.33,0,1,minimal-1 minimal-2 minimal-3,MB-349
+141,minimal,Kitchen,light mustard,brass,0.33,0,1,minimal-2 modern-2 monochrome,MB-357
+142,modern,Kitchen,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
+143,modern,Kitchen,dark charcoal,brass,0.33,0,1,industrial minimal-5 modern-1,MB-368
+144,modern,Kitchen,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
+145,minimal,Kitchen,light charcoal,fluted,0.33,0,1,minimal-1 minimal-5 modern-1,MB-441
+146,minimal,Kitchen,light terracotta,brass,0.33,0,1,minimal-5 modern-5 neutral-minimal,MB-521
+147,minimal,Kitchen,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
+148,modern,Living,dark deep brown,brass,0.33,0,1,,MB-136
+149,minimal,Living,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
+150,minimal,Living,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
+151,modern,Living,light sage,velvet,0.33,0,1,industrial minimal-4 warm-neutral,MB-359
+152,minimal,Living,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
+153,modern,Living,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
+154,minimal,Living,light charcoal,brass,0.33,0,1,japandi minimal-3 modern-1,MB-440
+155,minimal,Living,light charcoal,fluted,0.33,0,1,minimal-1 minimal-5 modern-1,MB-441
+156,modern,Living,dark charcoal,brass,0.33,0,1,modern-1 modern-3 modern-4,MB-499
+157,minimal,Living,light terracotta,brass,0.33,0,1,minimal-2 minimal-3 modern-1,MB-524
+158,minimal,Living,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525
+159,modern,Master bedroom,dark deep brown,brass,0.33,0,1,,MB-136
+160,modern,Master bedroom,light terracotta,rattan,0.33,0,1,minimal-4,MB-151
+161,minimal,Master bedroom,light sage,fluted,0.33,0,1,minimal-2 minimal-4 modern-3,MB-342
+162,minimal,Master bedroom,light neutral,brass,0.33,0,1,minimal-1 minimal-3 modern-1,MB-346
+163,minimal,Master bedroom,light blue,brass,0.33,0,1,minimal-3 minimal-4 modern-1,MB-425
+164,modern,Master bedroom,light terracotta,velvet,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-431
+165,minimal,Master bedroom,light charcoal,brass,0.33,0,1,japandi minimal-3 modern-1,MB-440
+166,minimal,Master bedroom,light charcoal,fluted,0.33,0,1,minimal-1 minimal-5 modern-1,MB-441
+167,minimal,Master bedroom,light sage,plaster,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-446
+168,minimal,Master bedroom,light terracotta,stone,0.33,0,1,minimal-1 minimal-2 minimal-4,MB-525

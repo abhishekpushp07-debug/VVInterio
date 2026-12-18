@@ -181,7 +181,7 @@ SAME_SHOOT_PAL = 0.09
 MOTIF = re.compile(r"\bteepee\b", re.I)  # V2.5: one AI concept (teepee kids room) at most once per poster
 
 
-WESTERN_LOFT = re.compile(r"\b(loft(?![- ]?beds?)|exposed brick|brick walls?|factory windows?|soho|tribeca|new york|nyc|brooklyn|manhattan|fire escapes?|radiators?|panel heaters?|wall heaters?|chimney breasts?|wood[- ]?burning stoves?|flues?|stove ?pipes?|brick terraces?|terraced (?:houses?|homes?|streets?)|row houses?|log burners?)\b", re.I)  # V2.5 lofts; BC1 cold-climate heating is not an Indian apartment
+WESTERN_LOFT = re.compile(r"\b(loft(?![- ]?beds?)|exposed brick|brick walls?|factory windows?|soho|tribeca|new york|nyc|brooklyn|manhattan|fire escapes?|radiators?|panel heaters?|wall heaters?|chimney breasts?|wood[- ]?burning stoves?|flues?|stove ?pipes?|schuko|european sockets?|hotel (?:rooms?|bathrooms?|suites?|towels?|toiletr(?:y|ies))|toiletry trays?|amenity trays?|office (?:corridors?|spaces?)|brick terraces?|terraced (?:houses?|homes?|streets?)|row houses?|log burners?)\b", re.I)  # V2.5 lofts; BC1 cold-climate heating is not an Indian apartment
 
 
 def apartment_ok(p):

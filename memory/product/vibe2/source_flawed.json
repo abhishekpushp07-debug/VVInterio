@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T10:42:27.910792+00:00",
- "boards": 44,
+ "at": "2026-12-18T10:49:30.180360+00:00",
+ "boards": 48,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -76,6 +76,14 @@
    "flaw": "view dominated by open green lawn/field below skyline"
   },
   {
+   "board": "VB-MB-079",
+   "source_code": "MB-079",
+   "room": "Kitchen",
+   "picture_id": "93d474d1e8c2",
+   "reason": "source picture flawed",
+   "flaw": "Nordic/European flat kitchen (Schuko wall socket, Scandinavian fittings); non-Indian look"
+  },
+  {
    "board": "VB-MB-101",
    "source_code": "MB-101",
    "room": "Kitchen",
@@ -124,6 +132,14 @@
    "flaw": "mountain/forest view, Nordic house, photo of a person reading a newspaper"
   },
   {
+   "board": "VB-MB-167",
+   "source_code": "MB-167",
+   "room": "Kitchen",
+   "picture_id": "93d474d1e8c2",
+   "reason": "source picture flawed",
+   "flaw": "Nordic/European flat kitchen (Schuko wall socket, Scandinavian fittings); non-Indian look"
+  },
+  {
    "board": "VB-MB-171",
    "source_code": "MB-171",
    "room": "Bath",
@@ -170,6 +186,14 @@
    "picture_id": "cfa2136e7a84",
    "reason": "source picture flawed",
    "flaw": "wood-burning stove with black chimney flue; rural European view"
+  },
+  {
+   "board": "VB-MB-196",
+   "source_code": "MB-196",
+   "room": "Bath",
+   "picture_id": "90e5e64a430c",
+   "reason": "source picture flawed",
+   "flaw": "readable brand text (Aesop bottle labels) on vanity; Nordic bathroom"
   },
   {
    "board": "VB-MB-197",
@@ -298,6 +322,14 @@
    "picture_id": "730f7375f003",
    "reason": "source picture flawed",
    "flaw": "Nordic kitchen, Electrolux label"
+  },
+  {
+   "board": "VB-MB-337",
+   "source_code": "MB-337",
+   "room": "Bath",
+   "picture_id": "90e5e64a430c",
+   "reason": "source picture flawed",
+   "flaw": "readable brand text (Aesop bottle labels) on vanity; Nordic bathroom"
   },
   {
    "board": "VB-MB-366",

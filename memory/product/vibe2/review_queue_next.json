@@ -1,120 +1,24 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T10:42:27.910792+00:00",
+ "at": "2026-12-18T10:49:30.180360+00:00",
  "boards": [
   {
-   "board": "VB-MB-024",
-   "level": "Minimal",
-   "title": "Wabi-Sabi",
-   "render_id": "04409ccf-96ff-5400-8504-041ebe76dd6b"
-  },
-  {
-   "board": "VB-MB-054",
-   "level": "Modern",
-   "title": "Sage & Stone",
-   "render_id": "9dadf5db-6f14-5ae0-806c-b6420997b1fe"
-  },
-  {
-   "board": "VB-MB-058",
-   "level": "Luxe",
-   "title": "Luxury New Deco",
-   "render_id": "27677b94-aad0-5703-90cc-cb71817d1495"
-  },
-  {
-   "board": "VB-MB-059",
-   "level": "Luxe",
-   "title": "Luxury New Deco",
-   "render_id": "78425d3f-6e28-5e91-a166-045a8cf65982"
-  },
-  {
-   "board": "VB-MB-068",
-   "level": "Modern",
-   "title": "Industrial",
-   "render_id": "2d883d2c-22d9-5051-ba91-91654a559634"
-  },
-  {
-   "board": "VB-MB-079",
+   "board": "VB-MB-077",
    "level": "Modern",
    "title": "Modern Monochrome",
-   "render_id": "4305e3d8-8734-5999-b196-96f98db39322"
+   "render_id": "5c152e5d-7416-5472-9121-11d3fb82987f"
   },
   {
-   "board": "VB-MB-084",
+   "board": "VB-MB-205",
    "level": "Modern",
-   "title": "Modern Monochrome",
-   "render_id": "45082c0d-cafc-5f4f-9f83-3f9850fb3699"
+   "title": "Cinnamon Oak",
+   "render_id": "db6cf7a5-3ad4-5d6e-817b-005a65ef36b0"
   },
   {
-   "board": "VB-MB-099",
-   "level": "Luxe",
-   "title": "Ivory Neo-classical",
-   "render_id": "eb67e32f-c4fb-5587-be83-f7b83f960509"
-  },
-  {
-   "board": "VB-MB-134",
-   "level": "Modern",
-   "title": "Warm Walnut Modern",
-   "render_id": "4ca2775d-0749-5d8c-981c-8ec67badfd38"
-  },
-  {
-   "board": "VB-MB-137",
-   "level": "Modern",
-   "title": "Warm Walnut Modern",
-   "render_id": "b132ae89-b27e-5a3b-896f-0c2ef918987c"
-  },
-  {
-   "board": "VB-MB-140",
-   "level": "Modern",
-   "title": "Warm Walnut Modern",
-   "render_id": "7ef4877c-fed4-5dd6-9347-887cc81edd9d"
-  },
-  {
-   "board": "VB-MB-152",
-   "level": "Modern",
-   "title": "Terracotta Earth",
-   "render_id": "df4379ef-75d3-5f14-bcf2-7fdf7ea5adb1"
-  },
-  {
-   "board": "VB-MB-187",
+   "board": "VB-MB-336",
    "level": "Minimal",
-   "title": "Concrete Calm",
-   "render_id": "297d4106-96c2-5fe7-a7ce-649038c90a4c"
-  },
-  {
-   "board": "VB-MB-223",
-   "level": "Modern",
-   "title": "Kerala Teak Courtyard",
-   "render_id": "36250a0e-6340-5f15-8f21-6f4e99e06dfa"
-  },
-  {
-   "board": "VB-MB-304",
-   "level": "Modern",
-   "title": "Mumbai Art Deco",
-   "render_id": "28a20e4a-a51d-5e5b-8776-0b4159c38581"
-  },
-  {
-   "board": "VB-MB-325",
-   "level": "Minimal",
-   "title": "Ladakh Stone & Wool",
-   "render_id": "bbb7f9a2-08b9-5068-a529-d16f34cb39c1"
-  },
-  {
-   "board": "VB-MB-347",
-   "level": "Minimal",
-   "title": "Wabi-Sabi",
-   "render_id": "1d712863-99c0-5859-a6ae-02d863c62c1f"
-  },
-  {
-   "board": "VB-MB-374",
-   "level": "Modern",
-   "title": "Modern Monochrome",
-   "render_id": "fdb5fb9f-1e90-5086-8d37-ffe7d120169a"
-  },
-  {
-   "board": "VB-MB-393",
-   "level": "Luxe",
-   "title": "Champagne Luxe",
-   "render_id": "9c269aad-56dc-5d9d-bd77-c600382aee4c"
+   "title": "Scandinavian",
+   "render_id": "32502616-be0b-57c4-a78e-b095d92693d0"
   }
  ]
 }

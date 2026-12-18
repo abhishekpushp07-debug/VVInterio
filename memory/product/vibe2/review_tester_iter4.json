@@ -1,0 +1,174 @@
+[
+ {
+  "board": "VB-MB-024",
+  "render_id": "04409ccf-96ff-5400-8504-041ebe76dd6b",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-054",
+  "render_id": "9dadf5db-6f14-5ae0-806c-b6420997b1fe",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-058",
+  "render_id": "27677b94-aad0-5703-90cc-cb71817d1495",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-059",
+  "render_id": "78425d3f-6e28-5e91-a166-045a8cf65982",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-068",
+  "render_id": "2d883d2c-22d9-5051-ba91-91654a559634",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-079",
+  "render_id": "4305e3d8-8734-5999-b196-96f98db39322",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Kitchen",
+    "picture_id": "93d474d1e8c2",
+    "reason": "Nordic/European flat kitchen (Schuko wall socket, Scandinavian fittings); non-Indian look"
+   },
+   {
+    "row": "Kids room",
+    "picture_id": "b811409824b8",
+    "reason": "window view shows red/orange tiled-roof low-rise houses"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-084",
+  "render_id": "45082c0d-cafc-5f4f-9f83-3f9850fb3699",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "90e5e64a430c",
+    "reason": "readable brand text (Aesop bottle labels) on vanity; Nordic bathroom"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-099",
+  "render_id": "eb67e32f-c4fb-5587-be83-f7b83f960509",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-134",
+  "render_id": "4ca2775d-0749-5d8c-981c-8ec67badfd38",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "eeda1a83ddfa",
+    "reason": "Nordic/European flat (Schuko sockets, steel-glass doors, oak strip floor); round mirror reflects a figurative framed print"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-137",
+  "render_id": "b132ae89-b27e-5a3b-896f-0c2ef918987c",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-140",
+  "render_id": "7ef4877c-fed4-5dd6-9347-887cc81edd9d",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "7ecd253f544a",
+    "reason": "mirror reflects a commercial office corridor (frosted-glass partition, office downlights) with a dark round shape at bottom-left (possible photographer); showroom washroom, not a home"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-152",
+  "render_id": "df4379ef-75d3-5f14-bcf2-7fdf7ea5adb1",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-187",
+  "render_id": "297d4106-96c2-5fe7-a7ce-649038c90a4c",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "013977c90d33",
+    "reason": "Nordic apartment bathroom (Schuko socket by mirror, European tiled wet room); non-Indian look"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-223",
+  "render_id": "36250a0e-6340-5f15-8f21-6f4e99e06dfa",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "7ecd253f544a",
+    "reason": "mirror reflects a commercial office corridor (frosted-glass partition, office downlights) with a dark round shape at bottom-left (possible photographer); showroom washroom, not a home"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-304",
+  "render_id": "28a20e4a-a51d-5e5b-8776-0b4159c38581",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Dining",
+    "picture_id": "eeda1a83ddfa",
+    "reason": "Nordic/European flat (Schuko sockets, steel-glass doors, oak strip floor); round mirror reflects a figurative framed print"
+   },
+   {
+    "row": "Dining",
+    "picture_id": "594723dd40f8",
+    "reason": "standing human figure visible in the mirror-panel reflection; smart-fridge screen with app UI"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-325",
+  "render_id": "bbb7f9a2-08b9-5068-a529-d16f34cb39c1",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-347",
+  "render_id": "1d712863-99c0-5859-a6ae-02d863c62c1f",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "row": "Bath",
+    "picture_id": "8b71d066cd6f",
+    "reason": "hotel bathroom (hotel toiletry tray, stacked hotel towels, hotel bench); not a home"
+   }
+  ]
+ },
+ {
+  "board": "VB-MB-374",
+  "render_id": "fdb5fb9f-1e90-5086-8d37-ffe7d120169a",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "VB-MB-393",
+  "render_id": "9c269aad-56dc-5d9d-bd77-c600382aee4c",
+  "verdict": "pass",
+  "flaws": []
+ }
+]
