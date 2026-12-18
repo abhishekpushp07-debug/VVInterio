@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T09:41:27.811148+00:00",
- "boards": 12,
+ "at": "2026-12-18T09:49:47.364432+00:00",
+ "boards": 17,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -76,6 +76,30 @@
    "flaw": "open printed cookbook/brochure on counter"
   },
   {
+   "board": "VB-MB-112",
+   "source_code": "MB-112",
+   "room": "Study",
+   "picture_id": "40ac28d312de",
+   "reason": "source picture flawed",
+   "flaw": "low floor: neighbouring low-rise at eye level; raw concrete wall"
+  },
+  {
+   "board": "VB-MB-152",
+   "source_code": "MB-152",
+   "room": "Study",
+   "picture_id": "fced359ff29a",
+   "reason": "source picture flawed",
+   "flaw": "low floor view; shelves of books with printed covers/figures"
+  },
+  {
+   "board": "VB-MB-176",
+   "source_code": "MB-176",
+   "room": "Study",
+   "picture_id": "834aa9d8d08b",
+   "reason": "source picture flawed",
+   "flaw": "low floor: neighbouring building at eye level across a garden"
+  },
+  {
    "board": "VB-MB-191",
    "source_code": "MB-191",
    "room": "Dining",
@@ -90,6 +114,22 @@
    "picture_id": "63df3b6c99af",
    "reason": "source picture flawed",
    "flaw": "view dominated by open green lawn/field below skyline"
+  },
+  {
+   "board": "VB-MB-207",
+   "source_code": "MB-207",
+   "room": "Living",
+   "picture_id": "adbf6bbbd7f0",
+   "reason": "source picture flawed",
+   "flaw": "Western living, figurative face painting, books"
+  },
+  {
+   "board": "VB-MB-217",
+   "source_code": "MB-217",
+   "room": "Master bedroom",
+   "picture_id": "b055a5632409",
+   "reason": "source picture flawed",
+   "flaw": "readable book title on side table, CGI bedroom with no window truth"
   },
   {
    "board": "VB-MB-303",

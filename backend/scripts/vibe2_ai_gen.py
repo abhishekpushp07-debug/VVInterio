@@ -30,7 +30,7 @@ LEVEL = {"royal": "luxurious, high-end finish", "modern": "modern, crisp contemp
 SCENE = {
     "Kids room": ("kids", "a child's bedroom (age 6 to 10) in an Indian city apartment, unmistakably a child's room at a child's scale: a normal single bed on the floor (or a bunk bed) — never a loft bed or a bed raised over a desk — "
                           "with playful but refined bedding, a child-height study desk with a small chair and a desk lamp, low open shelves with wooden toys, a toy box, "
-                          "wooden blocks and plain cloth toys without faces (no dolls), {kid_extra}, a soft play rug — refined, not an adult bedroom"),
+                          "wooden blocks, wooden vehicles and stacking toys only (no soft toys, plush animals, teddy bears or dolls of any kind), {kid_extra}, a soft play rug — refined, not an adult bedroom"),
     "Kitchen": ("kitchen_l", "a modular L-shaped kitchen in an Indian city apartment: counter with a built-in hob and chimney hood, a sink under a window, tall units, "
                              "a few brass and steel utensils, daylight — the kitchen only"),
     "Dining": ("dining", "the dining area of an Indian city apartment: a six-seater dining table with chairs, a pendant light above, a crockery unit, daylight"),
@@ -42,10 +42,10 @@ SCENE = {
 AVOID = ("No people, faces, hands or pets. No deities, idols, figurines, statues or sculptures of people or animals. No text, letters, numbers, posters with words, "
          "book titles, logos or brand names anywhere. No figurative art: plain abstract art or none. "
          "An upper-floor apartment in an Indian city: any window shows other residential towers, the city or tree-tops from high up, or has sheer curtains drawn — "
-         "never a garden, lawn, palms, sea, beach, hills, forest, fields, low-rise houses or a street close below. Not a villa, hotel, showroom or café; no swimming pool. "
+         "never a garden, lawn, palms, sea, beach, hills, forest, fields, low-rise houses or a street close below; no pitched, tiled or red roofs anywhere in the view, no European buildings. Not a villa, hotel, showroom or café; no swimming pool. "
          "No radiators, towel heaters, panel heaters, fireplaces, chimney breasts or wood stoves. No exposed brick or stone walls, no loft, no sloped attic ceiling, no exposed beams, "
          "no European casement or sash windows, no tiled roofs in the view; not European, Nordic or New York loft architecture. "
-         "No books with titles, magazines, cookbooks, brochures or papers; no dolls or toys with faces; no product labels or brand logos on bottles, hoods or appliances. "
+         "No books on shelves, no books with titles, magazines, cookbooks, brochures or papers; no dolls or toys with faces; no product labels or brand logos on bottles, hoods or appliances. "
          "Straight, undistorted lines. Not a render look: a real photograph.")
 
 
@@ -97,12 +97,30 @@ def targets(n):
             dropped |= {x.replace("VB-", "") for x in json.load(open(f"{OUT}/{f}")).get(k, [])}
     order = {"Kids room": 0, "Dining": 1, "Kitchen": 2}
     ts = sorted([r for r in d["targets"] if r["room"] in SCENE],  # V2.4 cont.: boards dropped in V2.7/V2.8 first, then Luxe, Kids, Dining, Kitchen; by boards unlocked
-                key=lambda r: (-sum(1 for c in r["boards"] if c in dropped), r["level"] != "royal", order.get(r["room"], 3), -r["score"]))
+                key=lambda r: (-r["score"], r["level"] != "royal", order.get(r["room"], 3)) if A.KIND == "vibe3_image"  # BC1c: by boards unlocked under the AI-only rule
+                else (-sum(1 for c in r["boards"] if c in dropped), r["level"] != "royal", order.get(r["room"], 3), -r["score"]))
     out = []
     for r in ts:
         r["boards"].sort(key=lambda c: need.get(c, 9))  # prompt from a board that needs just this one room
         for j in range(min(3, max(1, round(r["score"] / 5)))):  # an AI photo serves ≤ 6 boards: big targets get up to 3 photos, each from a different board
             out.append({**r, "boards": r["boards"][j % len(r["boards"]):] + r["boards"][:j % len(r["boards"])]})
+    return out[:n]
+
+
+def vibe3_jobs(n):
+    """BC1c: board bundles — boards closest to unlocking (fewest rooms short, own source row OK) get each missing room made from their own palette/materials."""
+    import vibe2_targets as T
+    d = json.load(open(f"{OUT}/targets_now.json"))
+    fam = {c: (t["palette_family"], t["material_family"]) for t in d["targets"] for c in t["boards"]}
+    order = {"Kids room": 0, "Dining": 1, "Kitchen": 2, "Living": 3, "Master bedroom": 4}
+    bs = sorted([b for b in d["boards"] if b["source_ok"] and 1 <= b["need"] <= 3], key=lambda b: (b["need"], b["level"] != "royal", b["board"]))
+    out = []
+    for b in bs:
+        rooms = sorted([r for r in b["missing"] if r in SCENE and r in T.ROOM_CLASS], key=lambda r: order.get(r, 9))[:b["need"]]
+        if len(rooms) < b["need"]:
+            continue
+        pf, mf = fam.get(b["board"], ("light neutral", "plain"))
+        out += [{"rank": len(out) + 1, "level": b["level"], "room": r, "palette_family": pf, "material_family": mf, "styles": [], "boards": [b["board"]]} for r in rooms]
     return out[:n]
 
 
@@ -140,4 +158,4 @@ if __name__ == "__main__":
     if c == "poc":
         asyncio.run(run(targets(10), "vibe2_poc", "ai_poc"))
     elif c == "batch":
-        asyncio.run(run(targets(int(sys.argv[2])), f"vibe2_{sys.argv[3]}", sys.argv[3]))
+        asyncio.run(run((vibe3_jobs if A.KIND == "vibe3_image" else targets)(int(sys.argv[2])), f"vibe2_{sys.argv[3]}", sys.argv[3]))

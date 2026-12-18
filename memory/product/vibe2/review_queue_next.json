@@ -1,6 +1,6 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T09:41:27.811148+00:00",
+ "at": "2026-12-18T09:49:47.364432+00:00",
  "boards": [
   {
    "board": "VB-MB-012",
@@ -121,6 +121,12 @@
    "level": "Modern",
    "title": "Soft Pastel Modern",
    "render_id": "2ffde031-3c19-548c-8d69-3427a4b4b976"
+  },
+  {
+   "board": "VB-MB-174",
+   "level": "Modern",
+   "title": "Rattan Boho",
+   "render_id": "d61dc04f-39d4-557a-a0ff-bce2f5022cb6"
   },
   {
    "board": "VB-MB-189",
