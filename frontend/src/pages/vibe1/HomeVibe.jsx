@@ -46,7 +46,7 @@ export function VibeViewer({ vibe, onClose, staff }) {
         {vibe.story && <p className="font-serif text-lg text-ink/80">{vibe.story}</p>}
         {staff && <div className="flex flex-wrap gap-2" data-testid="vibe-staff-actions">
           {canMove && <select defaultValue="" onChange={(e) => { if (e.target.value) move(e.target.value); e.target.value = ""; }} className="glass h-11 rounded-full px-4 text-sm" data-testid="vibe-move-select">
-            <option value="" disabled>Move to…</option>{LEVELS.filter((x) => x[0] !== level).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>}
+            <option value="" disabled>Re-file (staff)</option>{LEVELS.filter((x) => x[0] !== level).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>}
           <button type="button" onClick={report} className="glass inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm" data-testid="vibe-report-btn"><Flag className="h-4 w-4" />Report</button></div>}
         {d && <details className="text-xs text-ink/60" data-testid="vibe-credits"><summary className="cursor-pointer font-semibold">Photo credits</summary>
           <ul className="mt-2 space-y-1">{d.rows.flatMap((r) => r.pictures.map((p) => <li key={p.picture_id}>{r.room}: {who(p.credit)}{p.licence?.label ? ` · ${p.licence.label}` : p.source ? ` · ${p.source}` : ""}</li>))}</ul></details>}

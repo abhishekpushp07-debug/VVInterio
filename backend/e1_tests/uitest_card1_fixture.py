@@ -1,0 +1,82 @@
+"""CARD1 UI fixture: 'uitest CARD1' — VV flat with patterns (default) + products (normal 'Sofa' and allow-several 'Cushions') in Living room / Dining,
+family A on flat 101 (fresh), family B on flat 102 (isolation), plus the existing BOOK1 family (pre-existing hearts, never changed here).
+  cd /app/backend && python e1_tests/uitest_card1_fixture.py        → resets, prints Present URLs
+  cd /app/backend && python e1_tests/uitest_card1_fixture.py --drop → removes it (selections, sessions, families, project; BOOK1 untouched)"""
+import io
+import json
+import os
+import random
+import sys
+
+from dotenv import load_dotenv
+from PIL import Image
+from pymongo import MongoClient
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
+from conftest import client_for  # noqa: E402
+
+NAME = "uitest CARD1"
+BOOK1 = "7211078ba654"
+db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+
+
+def pics(n, seed):
+    out = []
+    for i in range(n):
+        random.seed(seed + i)
+        b = io.BytesIO()
+        Image.new("RGB", (900, 1100), (random.randint(60, 220), random.randint(60, 220), random.randint(60, 220))).save(b, "JPEG")
+        out.append(("files", (f"{NAME.split()[1].lower()}-{seed + i}.jpg", b.getvalue(), "image/jpeg")))
+    return out
+
+
+def drop(name=NAME):
+    o = client_for("owner@vvinterio.test")
+    for s in db.sites.find({"vv1": True, "test_only": True, "name": name}):
+        sid = s["id"]
+        o.post(f"/storage/supabase/trial/drop-site/{sid}")
+        units = [u["id"] for u in db.units.find({"site_id": sid})]
+        fams = [f["id"] for f in db.projects.find({"kind": "family", "flats.unit_id": {"$in": units}})]
+        sess = [x["id"] for x in db.present_sessions.find({"family_id": {"$in": fams}})]
+        for c, q in (("card1_selections", {"family_id": {"$in": fams}}), ("card1_undo", {"family_id": {"$in": fams}}), ("tv_links", {"session_id": {"$in": sess}}),
+                     ("present_sessions", {"id": {"$in": sess}}), ("projects", {"id": {"$in": fams}, "kind": "family"})):
+            db[c].delete_many(q)
+        for c in ("vv_items", "vv_categories", "units", "floors", "towers", "vv1_log", "models"):
+            db[c].delete_many({"site_id": sid})
+        db.sites.delete_one({"id": sid})
+
+
+def make(name=NAME):
+    o = client_for("owner@vvinterio.test")
+    p = o.post("/vv/projects", json={"name": name}).json()
+    aq = next(t["id"] for t in p["towers"] if t["name"] == "Aqua")
+    o.post(f"/vv/towers/{aq}/paste", json={"text": "101\n102"})
+    fl = {x["code"]: x["id"] for f in o.get(f"/vv/towers/{aq}").json()["floors"] for x in f["flats"]}
+    m = o.post(f"/vv/towers/{aq}/models", json={"ref_unit_id": fl["101"]}).json()
+    m = o.put(f"/vv/models/{m['id']}/spaces", json={"spaces": [{"name": "Living room", "size_l": 14, "size_w": 11}, {"name": "Dining", "size_l": 10, "size_w": 9}]}).json()
+    sp = {s["name"]: s["id"] for s in m["spaces"]}
+    for n, s in sp.items():
+        o.post(f"/vv/models/{m['id']}/spaces/{s}/patterns", files=pics(3, 100 if n == "Living room" else 200))
+    cats = o.post(f"/vv/models/{m['id']}/spaces/{sp['Living room']}/categories", json={"names": ["Sofa", "Cushions"]}).json()["categories"]
+    cid = {c["name"]: c["id"] for c in cats}
+    o.patch(f"/vv/categories/{cid['Cushions']}", json={"allow_several": True})
+    for n, seed in (("Sofa", 300), ("Cushions", 400)):
+        o.post(f"/vv/categories/{cid[n]}/products", files=pics(3, seed))
+    first = next(i for i in db.vv_items.find({"site_id": p["project"]["id"], "kind": "product", "cat_id": cid["Sofa"]}).sort("order", 1))
+    o.patch(f"/vv/products/{first['id']}", json={"name": "Linen sofa", "w": 210, "d": 90, "h": 80, "material": "Linen", "finish": "Natural", "notes": "Three-seater"})
+    out = {"project": p["project"]["id"], "families": {}}
+    for case, code in (("A", "101"), ("B", "102")):
+        f = o.post("/families", json={"name": f"{name} {case}", "mobile": f"9{random.SystemRandom().randint(100000000, 999999999)}", "unit_id": fl[code], "consent": True}).json()
+        fid = f.get("id") or f.get("family", {}).get("id")
+        s = o.post(f"/families/{fid}/present").json()
+        assert "id" in s, (f, s)
+        out["families"][case] = {"family": fid, "flat": code, "present": f"/present/{s['id']}", "session": s["id"]}
+    s = o.post(f"/families/{BOOK1}/present").json()  # resumes BOOK1's meeting; its hearts are only read
+    out["families"]["BOOK1"] = {"family": BOOK1, "present": f"/present/{s['id']}", "session": s["id"], "share": "/share/iUFCyTjSnL9tFYaOJQ6uLMTIKDFyiPBk"}
+    return out
+
+
+if __name__ == "__main__":
+    drop()
+    print(json.dumps({"dropped": NAME}) if "--drop" in sys.argv else json.dumps(make(), indent=1))

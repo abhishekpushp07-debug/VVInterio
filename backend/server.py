@@ -252,6 +252,8 @@ import supa1  # noqa: E402
 app.include_router(supa1.router)
 import supa2  # noqa: E402
 app.include_router(supa2.router)
+import card1  # noqa: E402
+app.include_router(card1.router)
 app.include_router(present2.router)
 app.include_router(exp6.router)
 app.include_router(cus1.router)

@@ -59,6 +59,7 @@ export default function Tv() {
       <TvTour tour={s.tour} />
       {(s.viewer?.asset_id || s.viewer?.src) && <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#FBF8F3] p-[4vh]" data-testid="tv-viewer">
         <img src={s.viewer.src || `${BASE}/api/public/tv/media/${s.viewer.asset_id}/large?token=${token}`} alt={s.viewer.caption} className="max-h-[82vh] max-w-full rounded-3xl object-contain shadow-[0_30px_80px_rgba(31,42,55,0.18)]" data-testid="tv-viewer-image" />
+        {s.viewer.hearted && <div className="rounded-full bg-white/90 px-5 py-2 text-xl font-semibold text-[#A2384B] shadow" data-testid="tv-viewer-heart">♥ {s.viewer.chip}</div>}
         <div className="text-center">{s.viewer.label && <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#17628D]">{s.viewer.label}</div>}<div className="font-serif text-4xl text-ink" data-testid="tv-viewer-caption">{s.viewer.caption}</div>
           {s.viewer.credit && <div className="mt-1 text-sm text-ink/55" data-testid="tv-viewer-credit">{s.viewer.credit}</div>}</div>
       </div>}

@@ -87,7 +87,7 @@ export default function Present() {
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn">End TV session</QuietButton></div>}
       {s.chapter === "inspiration" && <main className="mx-auto mt-8 max-w-[1500px]"><InspirationChapter fam={{ id: f.id, name: f.name, unit_id: flat?.unit_id }} flatRooms={(flat?.rooms || []).filter((r) => r.scope !== "out")} role={user?.role} sid={sid} onViewing={inspFocus}
         back={back && back !== "inspiration" ? { title: CHAPTERS.find((c) => c.key === back)?.title, onBack: () => { inspFocus(null); patch({ chapter: back }); setBack(null); } } : null} /></main>}
-      {s.chapter === "indesign" && <InDesignShell sub={s.sub} onSub={(k) => patch({ sub: k })} flat={flat} fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} onFocus={focus} onFilm={(st) => api.post(`/present/${sid}/film`, st).catch(() => {})} />}
+      {s.chapter === "indesign" && <InDesignShell sid={sid} patch={patch} sub={s.sub} onSub={(k) => patch({ sub: k })} flat={flat} fid={f.id} unitId={flat?.unit_id} showPrices={s.show_prices} onFocus={focus} onFilm={(st) => api.post(`/present/${sid}/film`, st).catch(() => {})} />}
       {!flat && ["customise", "moodboards", "review"].includes(s.chapter) && <main className="mx-auto mt-10 max-w-2xl space-y-4" data-testid={`chapter-${s.chapter}-no-flat`}>
         <h1 className="font-serif text-5xl text-ink">{CHAPTERS.find((c) => c.key === s.chapter)?.title}</h1>
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>

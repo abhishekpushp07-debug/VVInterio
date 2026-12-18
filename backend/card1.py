@@ -1,0 +1,322 @@
+"""CARD1 — Universal card + Heart = select (REQ-1848..1870). Present 2.0 backend: one image-card list per InDesign sub-tab, per-room
+selections (own collection `card1_selections`), selection rules (one pattern per space; one product per category per space unless
+"allow several"), Undo for 10 s. Earlier hearts (sels.<unit>.insp_hearts, favourites) are READ as selections — never rewritten;
+new hearts of inspiration kinds are mirrored into insp_hearts so the book / share / Summary keep showing every loved item."""
+import uuid
+from datetime import datetime, timedelta, timezone
+from typing import Literal, Optional
+
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel, Field
+
+import pool1
+import pres2
+import present2
+import selection as SEL
+import vibe1
+from core import AppError, db, now_iso
+from families import front, session
+
+router = APIRouter(prefix="/api/card1", tags=["CARD1 universal card + heart"])
+INSP_KINDS = ("poster", "picture", "starter", "specific")  # kinds the book reads from insp_hearts
+WHOLE_KINDS = ("design", "poster", "vibe", "colour")  # designs, boards, home vibes, colours may be "Whole home"
+UNDO_S = 10
+TABS = Literal["designs", "inspiration", "vibe", "rooms", "colours"]
+
+
+async def ctx(sid):
+    s = await session(sid)
+    uid = await present2.unit_of(sid)
+    if not s.get("family_id") or not uid:
+        raise AppError(400, "Link a family flat to this meeting first")
+    return s, s["family_id"], uid
+
+
+def media(aid, v="card"):
+    return f"/api/media/{aid}/{v}" if aid else None
+
+
+async def flat_spaces(fid, uid, user):
+    """This flat's spaces: MOD1 pack (flat → model → tower → project) for VV flats, else the in-scope rooms of its flat type."""
+    p = await present2.unit_pack(uid)
+    lst = (p or {}).get("spaces", {}).get("list") or []
+    if lst:
+        return [{"id": x["id"], "name": x["name"], "patterns": x.get("patterns") or [], "categories": x.get("categories") or []} for x in lst]
+    try:
+        col = await pres2.family_colours(fid, unit_id=uid, user=user)
+    except AppError:
+        return []
+    return [{"id": r["room_id"], "name": r["room"], "patterns": [], "categories": []} for r in col["rooms"]]
+
+
+async def selections(fid, uid):
+    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0}).sort("at", 1)]
+    have = {r["key"] for r in rows}
+    f = await db.projects.find_one({"id": fid}, {"_id": 0, f"sels.{uid}.insp_hearts": 1, f"sels.{uid}.favourites": 1})
+    sel = ((f or {}).get("sels") or {}).get(uid) or {}
+    for k, v in (sel.get("insp_hearts") or {}).items():  # REQ-1865: earlier hearts are selections (Whole home when no room saved)
+        if k not in have:
+            rows.append({"id": f"legacy:{k}", "key": k, "kind": v.get("kind"), "title": v.get("title"), "asset_id": v.get("asset_id"), "img": v.get("img"),
+                         "room_id": v.get("room_id"), "room": v.get("room") or "Whole home", "legacy": True, "at": v.get("at")})
+    for x in sel.get("favourites") or []:
+        k = f"item:{x['item_key']}"
+        if k not in have:
+            rows.append({"id": f"legacy-fav:{x['id']}", "key": k, "kind": "item", "room_id": x.get("room_id"), "room": x.get("room_id") or "Whole home", "legacy": True, "at": x.get("at")})
+    return rows
+
+
+def summary(rows):
+    """key → {rooms, chip}: "Living room", "Living room +2" or "Whole home"."""
+    by = {}
+    for r in rows:
+        by.setdefault(r["key"], []).append(r)
+    out = {}
+    for k, rs in by.items():
+        names = ["Whole home" if not r.get("room_id") else r.get("room") or r["room_id"] for r in rs]
+        whole = "Whole home" in names
+        out[k] = {"rooms": [r.get("room_id") for r in rs], "chip": "Whole home" if whole else names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")}
+    return out
+
+
+async def state(fid, uid, spaces=None):
+    rows = await selections(fid, uid)
+    return {"selections": rows, "hearts": summary(rows)}
+
+
+async def mirror(fid, uid, key, on, card=None):
+    """Keep insp_hearts (what the book / share / Summary read) in step for inspiration kinds. Returns how to undo it."""
+    kind = key.split(":", 1)[0]
+    if kind not in INSP_KINDS:
+        return None
+    try:
+        c = await SEL.context(fid, uid)
+    except AppError:  # no flat type: the book has nothing to read anyway
+        return None
+    sel = c["sel"]
+    h = sel.setdefault("insp_hearts", {})
+    if on and key not in h:
+        cid = key.split(":", 1)[1]
+        h[key] = {"kind": kind, "id": cid, "title": ((card or {}).get("title") or "")[:120], "asset_id": (card or {}).get("asset_id"),
+                  "picture_id": cid.split(":", 1)[1] if cid.startswith("pic:") else None,
+                  "img": (card or {}).get("img") if str((card or {}).get("img") or "").startswith("http") else None, "at": now_iso(), "by": "CARD1"}
+        await SEL.write(fid, uid, sel["version"], sel)
+        return {"added": key}
+    if not on and key in h:
+        old = h.pop(key)
+        await SEL.write(fid, uid, sel["version"], sel)
+        return {"removed": {key: old}}
+    return None
+
+
+async def unmirror(fid, uid, m):
+    if not m:
+        return
+    c = await SEL.context(fid, uid)
+    sel = c["sel"]
+    h = sel.setdefault("insp_hearts", {})
+    if m.get("added"):
+        h.pop(m["added"], None)
+    for k, v in (m.get("removed") or {}).items():
+        h[k] = v
+    await SEL.write(fid, uid, sel["version"], sel)
+
+
+async def ping(sid, key):
+    """TV: bump the session so the paired TV re-reads ♥ state on its next poll (≤ 1 s)."""
+    await db.present_sessions.update_one({"id": sid}, {"$set": {"card1_at": now_iso(), "card1_key": key}, "$inc": {"seq": 1}})
+
+
+# ---------- cards per sub-tab ----------
+def card(key, kind, title, aid=None, thumb=None, large=None, room_id=None, details=None, **extra):
+    return {"key": key, "kind": kind, "title": title, "img": thumb or media(aid, "card"), "large": large or media(aid, "original"), "asset_id": aid,
+            "room_id": room_id, "details": {k: v for k, v in (details or {}).items() if v}, **extra}
+
+
+def dims(it):
+    """PROD1 sizes are W × D × H cm: shown in ft-in (its size_ft) and m."""
+    cm = [x for x in (it.get("w"), it.get("d"), it.get("h")) if x]
+    if not cm:
+        return None
+    m = " × ".join(f"{x / 100:.2f}" for x in cm) + " m"
+    return f"{it['size_ft']} · {m}" if it.get("size_ft") else m
+
+
+async def tab_cards(tab, fid, uid, user, room=None, theme=None, page=0):
+    if tab == "designs":
+        d = await SEL.indesign(fid, theme=theme or "minimal", unit_id=uid, prices=False, user=user)
+        out = []
+        for s in d["styles"]:
+            cov = next((r.get("cover") for r in s.get("rooms") or [] if r.get("cover")), None) or {}
+            aid = cov.get("asset_id") or (cov.get("reference") or {}).get("asset_id")
+            out.append(card(f"design:{s['style_id']}", "design", s["name"], aid, details={"name": s["name"], "notes": " ".join(s.get("story") or [])[:400], "source": s.get("label")}))
+        return out
+    if tab == "inspiration":
+        p = await pool1.pool(uid, family_id=fid, view="all", category=None, room=None, style=None, level=None, source=None, q=None, page=page, per=60, user=user)
+        out = []
+        for x in p["items"]:
+            if x.get("kind") == "board" and x.get("code"):
+                k, kind = f"poster:{x['code']}", "poster"
+            elif x.get("source") == "home":
+                k, kind = f"specific:{x['id']}", "specific"
+            else:
+                k, kind = f"picture:{x['key']}", "picture"
+            out.append(card(k, kind, x.get("title") or "", x.get("asset_id"), x.get("thumb"), x.get("large"),
+                            details={"name": x.get("title"), "room": x.get("room"), "source": x.get("label") or x.get("source")}))
+        return out
+    if tab == "vibe":
+        v = await vibe1.boards(level=None, style=None, room=None, colour=None, user=user)
+        return [card(f"vibe:{x['id']}", "vibe", x["title"], x.get("asset_id"), x.get("thumb_url"), x.get("large_url"),
+                     details={"name": f"{x['title']} — {x.get('subtitle') or ''}".strip(" —"), "notes": " · ".join(x.get("mood_words") or []), "source": x.get("style")}) for x in v["items"]]
+    sp = await flat_spaces(fid, uid, user)
+    if tab == "colours":
+        col = await pres2.family_colours(fid, unit_id=uid, user=user)
+        out, seen = [], set()
+        for r in col["rooms"]:
+            for b in r.get("boards") or []:
+                if b["code"] in seen:
+                    continue
+                seen.add(b["code"])
+                out.append(card(f"colour:{b['code']}", "colour", b.get("title") or b.get("name"), b.get("asset_id"), room_id=r["room_id"],
+                                swatches=[c["hex"] for c in b.get("colours") or []][:6],
+                                details={"name": b.get("title") or b.get("name"), "notes": ", ".join(c["name"] for c in b.get("colours") or []), "room": r["room"]}))
+        return out
+    # rooms: the boards of one room + (VV flats) its patterns and products with the walkthrough defaults
+    rid = room or (sp[0]["id"] if sp else None)
+    s = next((x for x in sp if x["id"] == rid), None)
+    out = []
+    if s:
+        for pt in s["patterns"]:
+            out.append(card(f"pattern:{pt['id']}", "pattern", pt.get("name") or pt.get("file") or "Pattern", pt.get("asset_id"), room_id=rid, default=bool(pt.get("default")),
+                            details={"name": pt.get("name"), "room": s["name"], "notes": pt.get("notes"), "source": pt.get("label")}))
+        for c in s["categories"]:
+            for pr in c.get("products") or []:
+                out.append(card(f"product:{pr['id']}", "product", pr.get("name") or "Product", pr.get("asset_id"), room_id=rid, category_id=c["id"],
+                                allow_several=bool(c.get("allow_several")), default=bool(pr.get("default")), category=c["name"],
+                                details={"name": pr.get("name"), "room": f"{s['name']} · {c['name']}", "size": dims(pr), "material": pr.get("material"),
+                                         "finish": pr.get("finish"), "notes": pr.get("notes"), "source": pr.get("label") or pr.get("brand")}))
+    try:
+        col = await pres2.family_colours(fid, unit_id=uid, user=user)
+        r = next((x for x in col["rooms"] if x["room_id"] == rid or x["room"] == (s or {}).get("name")), None)
+        for b in (r or {}).get("boards") or []:
+            out.append(card(f"poster:{b['code']}", "poster", b.get("title") or b.get("name"), b.get("asset_id"), room_id=rid,
+                            details={"name": b.get("title") or b.get("name"), "room": r["room"], "source": "Mood board"}))
+    except AppError:
+        pass
+    return out
+
+
+@router.get("/{sid}/cards/{tab}", summary="CARD1: image-only cards of one InDesign sub-tab (no prices), this flat's spaces, and the family's ♥ state")
+async def get_cards(sid: str, tab: TABS, room: Optional[str] = None, theme: Optional[str] = None, page: int = Query(0, ge=0), user=Depends(front)):
+    s, fid, uid = await ctx(sid)
+    try:
+        cards = await tab_cards(tab, fid, uid, user, room=room, theme=theme, page=page)
+        msg = None
+    except AppError as e:
+        cards, msg = [], e.message
+    sp = await flat_spaces(fid, uid, user)
+    st = await state(fid, uid)
+    if tab == "inspiration" and page == 0:  # hearted pictures first, wherever they sit in the pool
+        have = {c["key"] for c in cards}
+        cards = [card(r["key"], r["kind"], r.get("title") or "", r.get("asset_id"), r.get("img"), r.get("img"), details={"name": r.get("title")})
+                 for r in st["selections"] if r["kind"] in ("picture", "specific", "poster") and r["key"] not in have
+                 and (r.get("img") or r.get("asset_id")) and not have.add(r["key"])] + cards
+    used = {r.get("room_id") for r in st["selections"]}
+    for c in cards:  # REQ-1864: the "In walkthrough" item shows Default while its space has nothing hearted
+        c["show_default"] = bool(c.pop("default", False)) and c.get("room_id") not in used
+        c["hearted"] = c["key"] in st["hearts"]
+    return {"tab": tab, "room": room or (sp[0]["id"] if tab == "rooms" and sp else None), "cards": cards, "message": msg,
+            "spaces": [{"id": x["id"], "name": x["name"]} for x in sp], "hearts": st["hearts"]}
+
+
+@router.get("/{sid}/selections", summary="CARD1: this family's selections for this flat (new + earlier hearts read as selections)")
+async def get_selections(sid: str, user=Depends(front)):
+    s, fid, uid = await ctx(sid)
+    return {**(await state(fid, uid)), "unit_id": uid}
+
+
+class HeartIn(BaseModel):
+    key: str = Field(..., max_length=200)
+    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product"]
+    title: str = ""
+    asset_id: Optional[str] = None
+    img: Optional[str] = None
+    rooms: list[str] = []
+    whole: bool = False
+    category_id: Optional[str] = None
+    allow_several: bool = False
+
+
+@router.post("/{sid}/heart", summary="CARD1: Save ♥ — one selection per chosen room (or Whole home); pattern / product rules replace with Undo")
+async def heart(sid: str, b: HeartIn, user=Depends(front)):
+    s, fid, uid = await ctx(sid)
+    if not b.rooms and not b.whole:
+        raise AppError(400, "Choose a room or Whole home")
+    if b.whole and b.kind not in WHOLE_KINDS:
+        raise AppError(400, "Only designs, boards, home vibes and colours can be for the whole home")
+    names = {x["id"]: x["name"] for x in await flat_spaces(fid, uid, user)}
+    if any(r not in names for r in b.rooms):
+        raise AppError(400, "That room is not in this flat", fields=["rooms"])
+    prev = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
+    targets = [None] if b.whole else list(dict.fromkeys(b.rooms))
+    drop, replaced = {r["id"] for r in prev if r["key"] == b.key}, []
+    for room in targets:
+        for r in prev:
+            if r["key"] == b.key or r.get("room_id") != room:
+                continue
+            if (b.kind == "pattern" and r["kind"] == "pattern") or (b.kind == "product" and r["kind"] == "product" and r.get("category_id") == b.category_id and not b.allow_several):
+                drop.add(r["id"])
+                replaced.append(r)
+    at = now_iso()
+    new = [{"id": uuid.uuid4().hex[:12], "family_id": fid, "unit_id": uid, "key": b.key, "kind": b.kind, "title": b.title[:120], "asset_id": b.asset_id,
+            "img": b.img if str(b.img or "").startswith(("http", "/api/")) else None, "room_id": room, "room": names.get(room) if room else "Whole home",
+            "category_id": b.category_id, "at": at, "by": user["name"], "session_id": sid} for room in targets]
+    m = await mirror(fid, uid, b.key, True, b.model_dump())
+    mo = [await mirror(fid, uid, r["key"], False) for r in replaced if not any(x["key"] == r["key"] and x["id"] not in drop for x in prev)]
+    if drop:
+        await db.card1_selections.delete_many({"id": {"$in": list(drop)}})
+    await db.card1_selections.insert_many([dict(x) for x in new])
+    undo = await _undo(fid, uid, prev, [m, *mo])
+    await ping(sid, b.key)
+    return {**(await state(fid, uid)), "replaced": [r.get("title") or r["key"] for r in replaced], "undo_id": undo}
+
+
+async def _undo(fid, uid, prev, mirrors):
+    u = {"id": uuid.uuid4().hex[:12], "family_id": fid, "unit_id": uid, "prev": prev, "mirrors": [x for x in mirrors if x],
+         "expires_at": (datetime.now(timezone.utc) + timedelta(seconds=UNDO_S + 3)).isoformat()}  # 3 s grace for the network
+    await db.card1_undo.insert_one(dict(u))
+    return u["id"]
+
+
+class KeyIn(BaseModel):
+    key: str = Field(..., max_length=200)
+
+
+@router.post("/{sid}/unheart", summary="CARD1: un-heart — removes only this item's selections (and its earlier heart)")
+async def unheart(sid: str, b: KeyIn, user=Depends(front)):
+    s, fid, uid = await ctx(sid)
+    prev = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
+    m = await mirror(fid, uid, b.key, False)
+    await db.card1_selections.delete_many({"family_id": fid, "unit_id": uid, "key": b.key})
+    undo = await _undo(fid, uid, prev, [m])
+    await ping(sid, b.key)
+    return {**(await state(fid, uid)), "undo_id": undo}
+
+
+class UndoIn(BaseModel):
+    undo_id: str
+
+
+@router.post("/{sid}/undo", summary="CARD1: Undo within 10 s — restores the exact previous selection")
+async def undo(sid: str, b: UndoIn, user=Depends(front)):
+    s, fid, uid = await ctx(sid)
+    u = await db.card1_undo.find_one({"id": b.undo_id, "family_id": fid, "unit_id": uid}, {"_id": 0})
+    if not u or u["expires_at"] < datetime.now(timezone.utc).isoformat():
+        raise AppError(409, "Undo has expired")
+    await db.card1_selections.delete_many({"family_id": fid, "unit_id": uid})
+    if u["prev"]:
+        await db.card1_selections.insert_many([dict(x) for x in u["prev"]])
+    for m in reversed(u["mirrors"]):
+        await unmirror(fid, uid, m)
+    await db.card1_undo.delete_one({"id": u["id"]})
+    await ping(sid, None)
+    return await state(fid, uid)

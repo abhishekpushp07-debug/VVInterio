@@ -83,7 +83,7 @@ export function SpecViewer({ items, index, hearts, onHeart, onClose, sid, unitId
       </div>
       <div className="flex flex-wrap gap-2 border-t border-white/10 pt-3" data-testid="insp2-viewer-staff">
         <Btn on={tv} onClick={() => { if (tv) mirror(null); setTv(!tv); }} label="Show on TV" testid="insp2-viewer-tv"><Tv className="h-4 w-4" />{tv ? "On the TV" : "Show on TV"}</Btn>
-        {canEdit && <Btn on={move} onClick={() => setMove(!move)} label="Move to…" testid="insp2-viewer-move"><FolderInput className="h-4 w-4" />Move to…</Btn>}
+        {canEdit && <Btn on={move} onClick={() => setMove(!move)} label="Re-file (staff)" testid="insp2-viewer-move"><FolderInput className="h-4 w-4" />Re-file (staff)</Btn>}
         {canEdit && <Btn onClick={() => setAsk(true)} label="Hide from this flat" testid="insp2-viewer-hide"><EyeOff className="h-4 w-4" />Hide from this flat</Btn>}
       </div>
       {move && tags && <div className="rounded-2xl bg-paper p-3 text-ink" data-testid="insp2-viewer-move-panel"><TagSelects tags={tags} value={x} onChange={moveTo} testid="insp2-move" /></div>}

@@ -377,7 +377,8 @@ async def patch_present(sid: str, b: PresentPatch, user=Depends(front)):
     if "viewer" in upd:  # mirror only an image id, a caption and an AI label — never prices, notes or contact details
         v = upd["viewer"] or {}
         lab = v.get("label") if v.get("label") in ("AI concept — VV Interio", "AI visualisation") else None
-        upd["viewer"] = {"asset_id": str(v.get("asset_id"))[:64], "caption": str(v.get("caption") or "")[:140], "label": lab} if v.get("asset_id") else \
+        ck = {"key": str(v["key"])[:200]} if v.get("key") else {}  # CARD1: which card is open, so the TV can show its ♥
+        upd["viewer"] = {"asset_id": str(v.get("asset_id"))[:64], "caption": str(v.get("caption") or "")[:140], "label": lab, **ck} if v.get("asset_id") else \
             {"picture_id": str(v.get("picture_id"))[:64], "caption": str(v.get("caption") or "")[:140], "label": lab} if v.get("picture_id") else None  # ID3.12: a design picture
     if "tour" in upd:  # FM1: only a library walkthrough id + room name; the TV builds the address itself (no family data)
         v = upd["tour"] or {}
@@ -481,7 +482,13 @@ async def tv_extra(link, s, f):
         out["tour"] = {"title": t["title"], "room": room and room["name"], "src": (room or t)["src"], "embed_ok": t["embed"].get("ok", False)}
     v = {} if out.get("vibe") else (s.get("viewer") or {})  # VIBE1: an open Home vibe board wins over a stale photo viewer
     if v.get("asset_id") and await db.assets.find_one({"id": v["asset_id"]}, {"_id": 1}):
-        out["viewer"] = v
+        out["viewer"] = {**v}
+        if v.get("key") and s.get("family_id"):  # CARD1: ♥ state of the open card (room chip only — no prices, no notes)
+            import card1
+            import present2
+            h = card1.summary(await card1.selections(s["family_id"], await present2.unit_of(s["id"]))).get(v["key"])
+            out["viewer"].update(hearted=bool(h), chip=(h or {}).get("chip"))
+        out["viewer"].pop("key", None)
         await db.tv_links.update_one({"token": link["token"]}, {"$addToSet": {"assets": v["asset_id"]}})
     elif v.get("picture_id"):  # ID3.12: TV follows the open design picture — Unsplash hotlinked with credit, stored copies via the TV allow-list
         p = await db.pictures.find_one({"id": v["picture_id"], "status": {"$in": ["Approved", "Pre-approved"]}, "reported": {"$ne": True}},
