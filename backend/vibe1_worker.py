@@ -62,8 +62,10 @@ def render(d, limit):
         d.assets.update_one({"source_key": key}, {"$setOnInsert": asset}, upsert=True)
         asset = d.assets.find_one({"source_key": key}, {"_id": 0, "id": 1})
         ok = all(gates.values())
-        d.vibe_boards.update_one({"id": vb["id"]}, {"$set": {"render": {"asset_id": asset["id"], "at": now(), **meta}, "gates": {**vb["gates"], **gates},
-                                                             "status": vb["status"] if ok else "gate_failed"}})
+        st = {"render": {"asset_id": asset["id"], "at": now(), **meta}, "gates": {**vb["gates"], **gates}}
+        if not ok:
+            st["status"] = "gate_failed"
+        d.vibe_boards.update_one({"id": vb["id"], "sig": vb["sig"]}, {"$set": st})  # never writes a stale status; a recomposed board (new sig) is left for the next run
         done += 1
         d.vibe_jobs.update_one({"id": "render"}, {"$set": {"done_last": done, "at": now()}}, upsert=True)
     print({"rendered": done}, flush=True)

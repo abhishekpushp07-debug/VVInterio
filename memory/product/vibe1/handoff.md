@@ -51,3 +51,12 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 
 - Round 2 (18 Dec, CGI rule: photo-real renders OK): 60 pictures → 26 approved, 34 rejected. After settle: 6 approved boards, 88 composed waiting, 329 Needs more rooms.
 - Round 3 (18 Dec): 60 pictures → 34 approved, 26 rejected. After settle: 13 approved boards, 65 composed waiting, 345 Needs more rooms. Stopped here (session budget); resume with `next` (round 4).
+
+## Session status (18 Dec, end of round 3) — RESUME HERE
+- Reviewed 180 pictures in total over rounds 1–3: 89 approved, 91 rejected. By kind: dated/ordinary/bare/dim 25 · clutter/pets 15 · awkward crop/close-up/warped 15 · faces/figures 11 · CGI (white-void/plastic/game-like) 10 · readable text/signage 8 · hotel/showroom/office 6 · off-look 1.
+- Boards: 13 approved (Luxe 8, Minimal 5, Modern 0), 65 composed waiting for review, 345 Needs more rooms.
+- Content-gap export regenerated: needs_more_rooms.csv (345 boards, 1248 missing-room rows) + summary (Kids room ~110 per level is the biggest gap).
+- Worker fix: render no longer writes a stale status. It only sets gate_failed, and only when the board's sig is unchanged. (Before, a render started before a settle wrote back old statuses once; settle re-run fixed it.)
+- Renders saved: renders/VB-MB-033-minimal-approved.jpg, VB-MB-059-luxe-approved.jpg, VB-MB-107-luxe-approved.jpg (no Modern board approved yet).
+- Not done yet: rounds 4+ (~110 unreviewed pictures on the 65 waiting boards, more as boards recompose), then the full-resolution poster spot check of approved boards (≤2 flawed per 60).
+- Guard before → now: 0 changed; ledger 1810 / ₹1,983.52. Vibe tests 14/14. tscheck archived (incl. d4830d34e868, 4fc5cb1ce60a, 8fc9f6973a9c).
