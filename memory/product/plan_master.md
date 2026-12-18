@@ -420,3 +420,11 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | Pocket | Scope | Status | Commit | Evidence |
 |---|---|---|---|---|
 | 3.x | `vv_items` (kind pattern; product-ready) per model space 3–10 incl. shared, HEIC / not-a-picture refusals, details sheet, exactly one In walkthrough (else First pattern), reorder / replace / archive / restore, hide per flat, shared tower / project patterns by space name, MOD1 checklist hook (Confirm < 3 refused; confirmed → Needs attention), pack hook, Recent changes + Undo 30 days | builder-done (tester iteration_96 26/27 + fixes) | (see git log) | e1_tests/test_tscheck_pat1.py 6 passed (+ VV1 11, MOD1 8); 10 × ~3 MB JPG < 20 s; pack 8×10 < 0.3 s; guard pat1_before→after unchanged (incl. spec_items, assets) |
+| 3.x.1 | PAT1.x: Shared patterns refresh on Undo (tower + project pages); stable `uitest` fixture `python backend/e1_tests/uitest_pat1_fixture.py` (`--drop` removes) | Done | 8abaee3 | iteration_95 8/9 → fixed |
+
+### P34 · EXP6 — Marine 006 merge + media library · [requirement](exp6/requirement.md) · journeys [exp6/journeys.md](exp6/journeys.md) · reply [exp/reply_006.md](exp/reply_006.md)
+| Pocket | Scope | Status | Commit | Evidence |
+|---|---|---|---|---|
+| X1 | 006 merge: rotation.diff → controls.js (hunk 2 by hand, newer suspendWalk kept), help.diff → index.jsx, help.css + compact.css appended once after 005 short.css (REQ-1700..1703) | Done | (this commit) | rotation, Help/Escape/focus, 8 short layouts 0 <44 / 0 overlaps |
+| X2 | `backend/exp6.py` niced, resumable importer (manifest sha256 + bytes) → Object Storage; `GET/HEAD /api/exp/media/marine/<file>` MIME, 206, ETag/304, long cache; preview mediaBase only (REQ-1704..1707) | Done (55/61; 2 MP4 not on origin, 4 PDFs differ) | (this commit) | test_tscheck_exp6 5/5; import_report.json; E4 loaded views PASS |
+| X3 | reply_006.md for the owner to pass to ChatGPT | Done | (this commit) | memory/product/exp/reply_006.md |

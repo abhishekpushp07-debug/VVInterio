@@ -294,8 +294,18 @@ export function wire({
   listen(document, 'visibilitychange', () => {
     if (document.hidden) headerBlur();
   });
-  listen(window, 'resize', redraw);
-  const size = typeof ResizeObserver === 'function' ? new ResizeObserver(redraw) : null;
+  // A rotation changes the coordinate system even if the platform lost no pointer.
+  let wide = canvas.clientWidth >= canvas.clientHeight;
+  function resize() {
+    if (canvas.clientWidth && canvas.clientHeight) {
+      const next = canvas.clientWidth >= canvas.clientHeight;
+      if (next !== wide && (stickId !== null || fingers.size || hotkeys.size)) release();
+      wide = next;
+    }
+    redraw();
+  }
+  listen(window, 'resize', resize);
+  const size = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
   size?.observe(host);
   try {
     render(false);
@@ -312,6 +322,7 @@ export function wire({
   }
   return {
     dispose,
+    releaseInput: release,
     suspendWalk() {
       // No canvas, pointer ownership or renderer state is transferred.
       dispose();

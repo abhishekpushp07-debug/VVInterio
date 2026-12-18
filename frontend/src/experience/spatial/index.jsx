@@ -229,7 +229,23 @@ export default function Spatial({
     setHelp(false);
     onRoom(slugs[i]);
   }
-  function chooseHelp() {
+  const panel = useRef(null);
+  const opener = useRef(null);
+  React.useLayoutEffect(() => {
+    if (!help || !ready) return;
+    const node = panel.current;
+    const prior = opener.current;
+    node.showModal();
+    node.querySelector('button')?.focus({ preventScroll: true });
+    return () => {
+      if (node.open) node.close();
+      if (prior?.isConnected && (document.activeElement === document.body || node.contains(document.activeElement)))
+        prior.focus({ preventScroll: true });
+    };
+  }, [help, ready]);
+  function chooseHelp(event) {
+    opener.current = event.currentTarget;
+    controller.current?.releaseInput?.();
     if (playing) controller.current?.toggleGuide();
     setHint(false);
     setHelp(!help);
@@ -361,8 +377,16 @@ export default function Spatial({
           </div>
         )}
         {help && (
-          <aside className="vx-sp-help vx-sp-sheet" aria-label="Controls">
+          <dialog ref={panel} className="vx-sp-help vx-sp-sheet" aria-label={orbit ? 'Model controls' : 'Walking controls'}
+            onCancel={(e) => { e.preventDefault(); setHelp(false); }}
+            onKeyDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              if (e.target !== e.currentTarget) return;
+              const r = e.currentTarget.getBoundingClientRect();
+              if (e.clientX < r.left || e.clientX >= r.right || e.clientY < r.top || e.clientY >= r.bottom) setHelp(false);
+            }}>
             <Tool name="Close controls" icon={X} action={() => setHelp(false)} />
+            <div className="vx-sp-copy" tabIndex={0} role="region" aria-label="Control instructions">
             <strong>{orbit ? 'Explore the model' : 'Inside Marine'}</strong>
             <p>
               {orbit
@@ -377,7 +401,8 @@ export default function Spatial({
                     ? 'Auto walk makes a circuit from your current room. Dragging the view returns control to you.'
                     : 'The guide is unavailable. You can still walk manually.')}
             </p>
-          </aside>
+            </div>
+          </dialog>
         )}
       </div>
     </section>

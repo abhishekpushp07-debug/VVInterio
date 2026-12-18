@@ -1,0 +1,1800 @@
+{
+  "schemaVersion": 2,
+  "collection": "marine",
+  "revision": 2,
+  "brand": "VV Interio",
+  "title": "Marine",
+  "pagePath": "/experience/marine",
+  "rooms": [
+    {
+      "roomId": "living",
+      "name": "Living room",
+      "dimensions": "12′0″ × 11′6″",
+      "areaSqFt": 131.0,
+      "pagePath": "/experience/marine/rooms/living"
+    },
+    {
+      "roomId": "dining",
+      "name": "Dining area",
+      "dimensions": "8′7″ × 9′4″",
+      "areaSqFt": 74.81,
+      "pagePath": "/experience/marine/rooms/dining"
+    },
+    {
+      "roomId": "kitchen",
+      "name": "Kitchen",
+      "dimensions": "8′0″ × 6′0″",
+      "areaSqFt": 45.53,
+      "pagePath": "/experience/marine/rooms/kitchen"
+    },
+    {
+      "roomId": "guest",
+      "name": "Guest bedroom",
+      "dimensions": "10′2″ × 10′5″",
+      "areaSqFt": 106.02,
+      "pagePath": "/experience/marine/rooms/guest"
+    },
+    {
+      "roomId": "balcony",
+      "name": "Balcony",
+      "dimensions": "3′3″ × 10′5″",
+      "areaSqFt": 33.91,
+      "pagePath": "/experience/marine/rooms/balcony"
+    },
+    {
+      "roomId": "master",
+      "name": "Master bedroom",
+      "dimensions": "10′1″ × 12′5″",
+      "areaSqFt": 136.38,
+      "pagePath": "/experience/marine/rooms/master"
+    },
+    {
+      "roomId": "ensuite",
+      "name": "Ensuite",
+      "dimensions": "3′10″ × 7′0″",
+      "areaSqFt": 26.91,
+      "pagePath": "/experience/marine/rooms/ensuite"
+    },
+    {
+      "roomId": "common",
+      "name": "Common bath",
+      "dimensions": "3′10″ × 7′0″",
+      "areaSqFt": 26.8,
+      "pagePath": "/experience/marine/rooms/common"
+    }
+  ],
+  "assetCount": 41,
+  "fileCount": 61,
+  "totalBytes": 184382924,
+  "assets": [
+    {
+      "assetId": "marine-room-living-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "living",
+      "level": "minimal",
+      "title": "Living room · 360°",
+      "caption": "Explore living room in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/living",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-living-pano-day",
+          "version": 1,
+          "file": "d0.jpg",
+          "bytes": 852544,
+          "sha256": "8495e983854dcb0d49fb0bfa09c849e723e34cbdefe55973a273254d9d60df2b",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/living",
+          "caption": "Living room · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-living-pano-night",
+          "version": 1,
+          "file": "n0.jpg",
+          "bytes": 805077,
+          "sha256": "098fdb2d27dc34a19796b4be0eba0c2bf33cfd46bc9cd1490ddf8341a2810ba9",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/living?light=night",
+          "caption": "Living room · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-living-pano-poster",
+          "version": 1,
+          "file": "poster0.jpg",
+          "bytes": 371259,
+          "sha256": "2392bbe0f4280e592f3e2eca82ce1c02687aa82a0410df63ced7181c494965e2",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/living",
+          "caption": "Living room · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-living-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "living",
+      "level": "minimal",
+      "title": "Living room · False ceiling",
+      "caption": "A recessed perimeter cove surrounds an asymmetric cluster of three ivory pendant shades over the coffee table.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/living?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-living-ceiling-original",
+          "version": 1,
+          "file": "c0.jpg",
+          "bytes": 276889,
+          "sha256": "2bdb8ebb5c301cc65e1eeccef5c6c547f9d0b0339b5e19532869256eb3ef2f88",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/living?detail=ceiling",
+          "caption": "A recessed perimeter cove surrounds an asymmetric cluster of three ivory pendant shades over the coffee table.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-living-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "living",
+      "level": "minimal",
+      "title": "Living room · Storage",
+      "caption": "Four reeded sage drawers float beneath the screen, with a separate three-door shoe cabinet and a mirror along the entry wall.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/living?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-living-storage-original",
+          "version": 1,
+          "file": "s0.jpg",
+          "bytes": 369044,
+          "sha256": "24df5ed599555344ac28f4c35bc9641bb003da476336703ade684ea0114ab4cf",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/living?detail=storage",
+          "caption": "Four reeded sage drawers float beneath the screen, with a separate three-door shoe cabinet and a mirror along the entry wall.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-living-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "living",
+      "level": "minimal",
+      "title": "Living room · Interior concept",
+      "caption": "A curved ivory sofa faces a pale oak media wall, with a low travertine table and a moss green stool softening the seating group.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/living",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-living-gallery-original",
+          "version": 1,
+          "file": "gallery0.jpg",
+          "bytes": 541117,
+          "sha256": "52f77513b0faff05d26aa33380eca39ef9ee8ba896eee3a08aa949c28124b6c0",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/living",
+          "caption": "A curved ivory sofa faces a pale oak media wall, with a low travertine table and a moss green stool softening the seating group.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-dining-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "dining",
+      "level": "minimal",
+      "title": "Dining area · 360°",
+      "caption": "Explore dining area in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/dining",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-dining-pano-day",
+          "version": 1,
+          "file": "d1.jpg",
+          "bytes": 862440,
+          "sha256": "1ab32a26eb2473badabe675fd367f5967e3a68975a51afdb70c511100df08423",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/dining",
+          "caption": "Dining area · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-dining-pano-night",
+          "version": 1,
+          "file": "n1.jpg",
+          "bytes": 796114,
+          "sha256": "3765b9e93709bc2afb3acd3bc1c5ad08af9e668cef4df59b991c9f8671a6b770",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/dining?light=night",
+          "caption": "Dining area · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-dining-pano-poster",
+          "version": 1,
+          "file": "poster1.jpg",
+          "bytes": 332534,
+          "sha256": "eafd0986158cb045838361c94514d595045019ac7aa83e28d019a37908341ce5",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/dining",
+          "caption": "Dining area · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-dining-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "dining",
+      "level": "minimal",
+      "title": "Dining area · False ceiling",
+      "caption": "An opal light hangs over the table from a shallow ceiling tray, with four downlights near the perimeter.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/dining?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-dining-ceiling-original",
+          "version": 1,
+          "file": "c1.jpg",
+          "bytes": 241555,
+          "sha256": "3f2186bbf1774984386157e41ee4838121d8b117a31f6f3b29c3c4f8bd90df76",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/dining?detail=ceiling",
+          "caption": "An opal light hangs over the table from a shallow ceiling tray, with four downlights near the perimeter.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-dining-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "dining",
+      "level": "minimal",
+      "title": "Dining area · Storage",
+      "caption": "A pair of oak doors and three recessed shelves keep everyday tableware within reach of the kitchen.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/dining?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-dining-storage-original",
+          "version": 1,
+          "file": "s1.jpg",
+          "bytes": 288745,
+          "sha256": "cdf1c4bab48178906a0b73fff91dd4ac1b51e64e1bb7e73e635ee0a1d714b34c",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/dining?detail=storage",
+          "caption": "A pair of oak doors and three recessed shelves keep everyday tableware within reach of the kitchen.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-dining-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "dining",
+      "level": "minimal",
+      "title": "Dining area · Interior concept",
+      "caption": "Four cane chairs gather around an ivory oval table below the window, beside a clay-toned crockery niche.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/dining",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-dining-gallery-original",
+          "version": 1,
+          "file": "gallery1.jpg",
+          "bytes": 510000,
+          "sha256": "0dc009e54391d4cb2f31e0faeb35c7fc38b5e120abfb01c8403b794046ead75d",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/dining",
+          "caption": "Four cane chairs gather around an ivory oval table below the window, beside a clay-toned crockery niche.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-kitchen-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "kitchen",
+      "level": "minimal",
+      "title": "Kitchen · 360°",
+      "caption": "Explore kitchen in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/kitchen",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-kitchen-pano-day",
+          "version": 1,
+          "file": "d2.jpg",
+          "bytes": 779414,
+          "sha256": "4154f0e472b3ef99057198a309024f13aee9cdf22023e995d3688b6a52049a26",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/kitchen",
+          "caption": "Kitchen · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-kitchen-pano-night",
+          "version": 1,
+          "file": "n2.jpg",
+          "bytes": 721641,
+          "sha256": "b06eacfc3d873fd6ed5df835b8b49eac8ec78297e9526ee4c1922f94aac04c93",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/kitchen?light=night",
+          "caption": "Kitchen · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-kitchen-pano-poster",
+          "version": 1,
+          "file": "poster2.jpg",
+          "bytes": 247382,
+          "sha256": "3d9d3643d186a3e2f51147e3ca570221b2583205980e35c1d098a09fe72eb802",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/kitchen",
+          "caption": "Kitchen · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-kitchen-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "kitchen",
+      "level": "minimal",
+      "title": "Kitchen · False ceiling",
+      "caption": "A warm ceiling recess follows the corner column, with six inset spots over the work area.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/kitchen?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-kitchen-ceiling-original",
+          "version": 1,
+          "file": "c2.jpg",
+          "bytes": 226201,
+          "sha256": "bdfb1f1c4949c9a6e362f4494b41fe8b7eef7fe6ee7b22c91df85ba9a9aa914a",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/kitchen?detail=ceiling",
+          "caption": "A warm ceiling recess follows the corner column, with six inset spots over the work area.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-kitchen-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "kitchen",
+      "level": "minimal",
+      "title": "Kitchen · Storage",
+      "caption": "A panelled fridge, deep drawers and tall cupboards leave two lit oak displays for cups and pantry jars.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/kitchen?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-kitchen-storage-original",
+          "version": 1,
+          "file": "s2.jpg",
+          "bytes": 265178,
+          "sha256": "6cc6a20f8d960f8e4bf472b102fdc46395b8cf8dd43766246bcf196d74c76949",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/kitchen?detail=storage",
+          "caption": "A panelled fridge, deep drawers and tall cupboards leave two lit oak displays for cups and pantry jars.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-kitchen-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "kitchen",
+      "level": "minimal",
+      "title": "Kitchen · Interior concept",
+      "caption": "Soft apricot cabinets wrap around an ivory marble counter, with a window above the sink and a flush hob on the return.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/kitchen",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-kitchen-gallery-original",
+          "version": 1,
+          "file": "gallery2.jpg",
+          "bytes": 375893,
+          "sha256": "6c9bea83b82b39b392f1a3bab40586f2e967103a57e901affb1f68c9a4daa099",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/kitchen",
+          "caption": "Soft apricot cabinets wrap around an ivory marble counter, with a window above the sink and a flush hob on the return.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-guest-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "guest",
+      "level": "minimal",
+      "title": "Guest bedroom · 360°",
+      "caption": "Explore guest bedroom in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/guest",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-guest-pano-day",
+          "version": 1,
+          "file": "d3.jpg",
+          "bytes": 718674,
+          "sha256": "930b5c4ab54dd09bc429bc6624e90645925e0de8b17cdc788aaf10ae437df942",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/guest",
+          "caption": "Guest bedroom · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-guest-pano-night",
+          "version": 1,
+          "file": "n3.jpg",
+          "bytes": 642977,
+          "sha256": "2272acd6a5e8b68283c65724e0f5cf9c97d6caf5557cd353b3e53e1af5b98cae",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/guest?light=night",
+          "caption": "Guest bedroom · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-guest-pano-poster",
+          "version": 1,
+          "file": "poster3.jpg",
+          "bytes": 368681,
+          "sha256": "09ba0c6e845e3c731b4c0cb92eb2bb6b0a7af8ec0385e4e8b10fcbb7ec4598b3",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/guest",
+          "caption": "Guest bedroom · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-guest-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "guest",
+      "level": "minimal",
+      "title": "Guest bedroom · False ceiling",
+      "caption": "A fine gypsum recess traces the room, framing a short charcoal track and a ribbed bedside lantern.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/guest?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-guest-ceiling-original",
+          "version": 1,
+          "file": "c3.jpg",
+          "bytes": 294232,
+          "sha256": "23ce183372491a130fc4488b0c228033dbf025fdc7cae9ee32d076a5add13521",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/guest?detail=ceiling",
+          "caption": "A fine gypsum recess traces the room, framing a short charcoal track and a ribbed bedside lantern.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-guest-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "guest",
+      "level": "minimal",
+      "title": "Guest bedroom · Storage",
+      "caption": "Twin wardrobe sliders conceal hanging space and shelves, with overhead cupboards, two desk drawers and a floating bedside drawer.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/guest?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-guest-storage-original",
+          "version": 1,
+          "file": "s3.jpg",
+          "bytes": 271918,
+          "sha256": "74318e25096a782791fc80bcf80dffe31ce6938b60fbd79295b0faa857dee2ab",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/guest?detail=storage",
+          "caption": "Twin wardrobe sliders conceal hanging space and shelves, with overhead cupboards, two desk drawers and a floating bedside drawer.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-guest-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "guest",
+      "level": "minimal",
+      "title": "Guest bedroom · Interior concept",
+      "caption": "A whitewashed brick wall softens the charcoal writing nook, with powder-grey layers on the double bed and a glazed opening to the balcony.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/guest",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-guest-gallery-original",
+          "version": 1,
+          "file": "gallery3.jpg",
+          "bytes": 506172,
+          "sha256": "6a7b84c5b9ae193a7b80fe239165349f46f570feafe23c6c5629e56ed9712b70",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/guest",
+          "caption": "A whitewashed brick wall softens the charcoal writing nook, with powder-grey layers on the double bed and a glazed opening to the balcony.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-balcony-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "balcony",
+      "level": "minimal",
+      "title": "Balcony · 360°",
+      "caption": "Explore balcony in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/balcony",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-balcony-pano-day",
+          "version": 1,
+          "file": "d4.jpg",
+          "bytes": 954748,
+          "sha256": "ed72e7039f269c041af56f72950a4904fe44bd850c10444d2d7d30fa282af2ce",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/balcony",
+          "caption": "Balcony · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-balcony-pano-night",
+          "version": 1,
+          "file": "n4.jpg",
+          "bytes": 818930,
+          "sha256": "4c8b53e5bde21884e8a9486ba0dff9eb82a21b34e8cc59ab3cfcfadcf2728ac2",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/balcony?light=night",
+          "caption": "Balcony · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-balcony-pano-poster",
+          "version": 1,
+          "file": "poster4.jpg",
+          "bytes": 310665,
+          "sha256": "5dd4a7aa85b994d92b154da4c333766cb514469436607a76b56a7629632da413",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/balcony",
+          "caption": "Balcony · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-balcony-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "balcony",
+      "level": "minimal",
+      "title": "Balcony · False ceiling",
+      "caption": "An oak toned aluminium soffit follows the long axis with two spots and a slim concealed line of light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/balcony?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-balcony-ceiling-original",
+          "version": 1,
+          "file": "c4.jpg",
+          "bytes": 357975,
+          "sha256": "31ba2f56fa1e9e2d718cf96b418d7a596508b232023afa85f4b8ae8477ad7d2a",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/balcony?detail=ceiling",
+          "caption": "An oak toned aluminium soffit follows the long axis with two spots and a slim concealed line of light.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-balcony-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "balcony",
+      "level": "minimal",
+      "title": "Balcony · Storage",
+      "caption": "Lift the removable seat cushion to reach a lined, vented deck box sized for garden tools and loose seat pads.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/balcony?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-balcony-storage-original",
+          "version": 1,
+          "file": "s4.jpg",
+          "bytes": 370080,
+          "sha256": "b971d165eb64ccadb91a2ad9d198754b23f5c026f7cd3932bd875cc751177c36",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/balcony?detail=storage",
+          "caption": "Lift the removable seat cushion to reach a lined, vented deck box sized for garden tools and loose seat pads.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-balcony-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "balcony",
+      "level": "minimal",
+      "title": "Balcony · Interior concept",
+      "caption": "A slim olive bench sits against warm timber slats with a stone café table, small pots and an opal reading light.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/balcony",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-balcony-gallery-original",
+          "version": 1,
+          "file": "gallery4.jpg",
+          "bytes": 695916,
+          "sha256": "dfe2e706db6b5c1bb8032796e4eaa6bf0dfaad79acbe2f9c9294d3f256ba406b",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/balcony",
+          "caption": "A slim olive bench sits against warm timber slats with a stone café table, small pots and an opal reading light.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-master-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "master",
+      "level": "minimal",
+      "title": "Master bedroom · 360°",
+      "caption": "Explore master bedroom in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/master",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-master-pano-day",
+          "version": 1,
+          "file": "d5.jpg",
+          "bytes": 776092,
+          "sha256": "12fe8754d5f485bb4bc9f6c7509b52498fc71d9e2ee9d2d76ed7cf54433a98d7",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/master",
+          "caption": "Master bedroom · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-master-pano-night",
+          "version": 1,
+          "file": "n5.jpg",
+          "bytes": 675591,
+          "sha256": "396d49280280b2e20bc5beb7b5ce014beb2b5a195253c62a243bc5dde4caa150",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/master?light=night",
+          "caption": "Master bedroom · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-master-pano-poster",
+          "version": 1,
+          "file": "poster5.jpg",
+          "bytes": 296038,
+          "sha256": "de61a47655607b7059371b4ba6ba107be9da8311a809714824de36da71bdcc2c",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/master",
+          "caption": "Master bedroom · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-master-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "master",
+      "level": "minimal",
+      "title": "Master bedroom · False ceiling",
+      "caption": "An inset gypsum tray frames the flax drum light, with warm edge lighting and a separate recessed spot over the entrance.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/master?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-master-ceiling-original",
+          "version": 1,
+          "file": "c5.jpg",
+          "bytes": 274500,
+          "sha256": "068d62319cb9087332b70b251394265b006e49fcf7921e6b99056fd4f3462358",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/master?detail=ceiling",
+          "caption": "An inset gypsum tray frames the flax drum light, with warm edge lighting and a separate recessed spot over the entrance.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-master-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "master",
+      "level": "minimal",
+      "title": "Master bedroom · Storage",
+      "caption": "A four-panel oak wardrobe uses sliding doors opposite the bed, with separate loft doors and a pair of two-drawer bedside chests.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/master?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-master-storage-original",
+          "version": 1,
+          "file": "s5.jpg",
+          "bytes": 278365,
+          "sha256": "11d4bbc4cb771f698ffcbf9a48043104cb9565eb654ceb2c85bc76db8887767b",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/master?detail=storage",
+          "caption": "A four-panel oak wardrobe uses sliding doors opposite the bed, with separate loft doors and a pair of two-drawer bedside chests.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-master-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "master",
+      "level": "minimal",
+      "title": "Master bedroom · Interior concept",
+      "caption": "A wide sepia landscape sits above the ivory upholstered bed. Jute, pale oak and two stoneware lamps bring warmth to the room.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/master",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-master-gallery-original",
+          "version": 1,
+          "file": "gallery5.jpg",
+          "bytes": 581864,
+          "sha256": "abc2bd80db6a7d608a03214127413533f99646892089e385f976a5bcc48da199",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/master",
+          "caption": "A wide sepia landscape sits above the ivory upholstered bed. Jute, pale oak and two stoneware lamps bring warmth to the room.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-ensuite-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "ensuite",
+      "level": "minimal",
+      "title": "Ensuite · 360°",
+      "caption": "Explore ensuite in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/ensuite",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-ensuite-pano-day",
+          "version": 1,
+          "file": "d6.jpg",
+          "bytes": 860708,
+          "sha256": "f509f8fd3e583980ec5b00836360c5f4cbda6f8ea378c45240eb86c2e02e586a",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/ensuite",
+          "caption": "Ensuite · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-ensuite-pano-night",
+          "version": 1,
+          "file": "n6.jpg",
+          "bytes": 774913,
+          "sha256": "fc99e547c883ad6e16af4017a7789241e53d9cc56487254b6dd9df53150d5301",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/ensuite?light=night",
+          "caption": "Ensuite · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-ensuite-pano-poster",
+          "version": 1,
+          "file": "poster6.jpg",
+          "bytes": 367334,
+          "sha256": "5b36415baf0d78f4a1785f9d9d3a38fabc42625faa5388107e4594435416f839",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/ensuite",
+          "caption": "Ensuite · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-ensuite-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "ensuite",
+      "level": "minimal",
+      "title": "Ensuite · False ceiling",
+      "caption": "A narrow wash of light grazes the vanity wall, while three sealed spots sit flush with the moisture-resistant ceiling.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/ensuite?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-ensuite-ceiling-original",
+          "version": 1,
+          "file": "c6.jpg",
+          "bytes": 360032,
+          "sha256": "32d69f4c43a17d7ebc0f0f24b74dd95a4fe840a2e1f4d09f85e9fa7928a722a0",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/ensuite?detail=ceiling",
+          "caption": "A narrow wash of light grazes the vanity wall, while three sealed spots sit flush with the moisture-resistant ceiling.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-ensuite-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "ensuite",
+      "level": "minimal",
+      "title": "Ensuite · Storage",
+      "caption": "The floating vanity pairs two oak drawers with a slim stone ledge and an illuminated shower shelf.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/ensuite?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-ensuite-storage-original",
+          "version": 1,
+          "file": "s6.jpg",
+          "bytes": 319138,
+          "sha256": "89cf5cb882b93234aff1fd02d718634e1864363fceb4648599dfb5703dd4894f",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/ensuite?detail=storage",
+          "caption": "The floating vanity pairs two oak drawers with a slim stone ledge and an illuminated shower shelf.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-ensuite-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "ensuite",
+      "level": "minimal",
+      "title": "Ensuite · Interior concept",
+      "caption": "Pale limestone, warm brass and a tall capsule mirror bring a spa-like calm to the compact ensuite.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/ensuite",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-ensuite-gallery-original",
+          "version": 1,
+          "file": "gallery6.jpg",
+          "bytes": 482706,
+          "sha256": "b1632e9b61f1663d8b989ab509f73bdf19139080579b787cbff99055b40dd362",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/ensuite",
+          "caption": "Pale limestone, warm brass and a tall capsule mirror bring a spa-like calm to the compact ensuite.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-common-pano",
+      "collection": "marine",
+      "kind": "pano",
+      "roomId": "common",
+      "level": "minimal",
+      "title": "Common bath · 360°",
+      "caption": "Explore common bath in daylight and evening light.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/common",
+      "variants": [
+        {
+          "variantId": "day",
+          "stableVariantId": "marine-room-common-pano-day",
+          "version": 1,
+          "file": "d7.jpg",
+          "bytes": 818131,
+          "sha256": "4d668866341f2a6e262c35f955a0173d56bb73ec0c84e1138bef794ea44bdb82",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/common",
+          "caption": "Common bath · daylight 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "night",
+          "stableVariantId": "marine-room-common-pano-night",
+          "version": 1,
+          "file": "n7.jpg",
+          "bytes": 747490,
+          "sha256": "7e16c5ba03ec0a377dd62dd71d2e46793e65a9a6b921f691f37ded060e235f96",
+          "mime": "image/jpeg",
+          "role": "alternative",
+          "pagePath": "/experience/marine/rooms/common?light=night",
+          "caption": "Common bath · evening 360°",
+          "credit": "VV Interio · Marine",
+          "width": 4096,
+          "height": 2048,
+          "previousFiles": []
+        },
+        {
+          "variantId": "poster",
+          "stableVariantId": "marine-room-common-pano-poster",
+          "version": 1,
+          "file": "poster7.jpg",
+          "bytes": 323356,
+          "sha256": "d5298b3134b8debf7dd9c811194628dba6c7e7005123c64ad10ddb494c170aeb",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/rooms/common",
+          "caption": "Common bath · furnished view",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-common-ceiling",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "common",
+      "level": "minimal",
+      "title": "Common bath · False ceiling",
+      "caption": "A narrow wash of light grazes the vanity wall, while three sealed spots sit flush with the moisture-resistant ceiling.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/common?detail=ceiling",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-common-ceiling-original",
+          "version": 1,
+          "file": "c7.jpg",
+          "bytes": 319144,
+          "sha256": "7636a4fffdffb9c4fc8416a5623ef1d015cf0167fad2ebb90914f6d255612376",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/common?detail=ceiling",
+          "caption": "A narrow wash of light grazes the vanity wall, while three sealed spots sit flush with the moisture-resistant ceiling.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-common-storage",
+      "collection": "marine",
+      "kind": "image",
+      "roomId": "common",
+      "level": "minimal",
+      "title": "Common bath · Storage",
+      "caption": "Two ribbed oak drawers hold daily essentials, with a towel ledge and a separate shower shelf.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/rooms/common?detail=storage",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-common-storage-original",
+          "version": 1,
+          "file": "s7.jpg",
+          "bytes": 302939,
+          "sha256": "2503dd4dcccac12b028031874760cce5a8250a93178255438450be9052b20402",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/rooms/common?detail=storage",
+          "caption": "Two ribbed oak drawers hold daily essentials, with a towel ledge and a separate shower shelf.",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-room-common-gallery",
+      "collection": "marine",
+      "kind": "gallery",
+      "roomId": "common",
+      "level": "minimal",
+      "title": "Common bath · Interior concept",
+      "caption": "Sage stone, a rounded rectangular mirror and graphite fittings frame the compact basin beside a clear glass shower.",
+      "credit": "VV Interio · Marine · AI concept",
+      "pagePath": "/experience/marine/gallery/common",
+      "variants": [
+        {
+          "variantId": "original",
+          "stableVariantId": "marine-room-common-gallery-original",
+          "version": 1,
+          "file": "gallery7.jpg",
+          "bytes": 399721,
+          "sha256": "94a05e620af94c6827c95ed4f30ed78f9dab7a877e247b37149856c644de5d50",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/gallery/common",
+          "caption": "Sage stone, a rounded rectangular mirror and graphite fittings frame the compact basin beside a clear glass shower.",
+          "credit": "VV Interio · Marine · AI concept",
+          "width": 1536,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-plan-furnished",
+      "collection": "marine",
+      "kind": "plan",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Furnished plan",
+      "caption": "Furnished plan from above",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/plan?style=furnished",
+      "variants": [
+        {
+          "variantId": "furnished",
+          "stableVariantId": "marine-plan-furnished-furnished",
+          "version": 1,
+          "file": "plan.jpg",
+          "bytes": 593333,
+          "sha256": "c16c77957ab453b57c90e1e24aa6eb51bec7d748e0d0d14c6181b82a24296bd5",
+          "mime": "image/jpeg",
+          "role": "primary",
+          "pagePath": "/experience/marine/plan?style=furnished",
+          "caption": "Furnished plan from above",
+          "credit": "VV Interio · Marine",
+          "width": 2600,
+          "height": 2020,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-model-cutaway",
+      "collection": "marine",
+      "kind": "model",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Furnished cutaway",
+      "caption": "Open-top model of the home",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/model",
+      "variants": [
+        {
+          "variantId": "cutaway",
+          "stableVariantId": "marine-model-cutaway-cutaway",
+          "version": 1,
+          "file": "residence.glb",
+          "bytes": 14277676,
+          "sha256": "a3caada5934c23f4663bdbb2fab844987d4e794943ada29942d2126c0fca4e2a",
+          "mime": "model/gltf-binary",
+          "role": "primary",
+          "pagePath": "/experience/marine/model",
+          "caption": "Open-top model of the home",
+          "credit": "VV Interio · Marine",
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-walkthrough",
+      "collection": "marine",
+      "kind": "walkthrough",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Walk through Marine",
+      "caption": "Free walk and guided route through eight spaces.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/walk",
+      "variants": [
+        {
+          "variantId": "scene",
+          "stableVariantId": "marine-walkthrough-scene",
+          "version": 1,
+          "file": "walk.glb",
+          "bytes": 16577848,
+          "sha256": "e2c131c52c490af5d1a099e3686f5974962037d5ffce0a8b9357c62e3278ed9c",
+          "mime": "model/gltf-binary",
+          "role": "primary",
+          "pagePath": "/experience/marine/walk",
+          "caption": "Furnished apartment at eye level",
+          "credit": "VV Interio · Marine",
+          "previousFiles": []
+        },
+        {
+          "variantId": "route",
+          "stableVariantId": "marine-walkthrough-route",
+          "version": 1,
+          "file": "route.json",
+          "bytes": 22184,
+          "sha256": "5f21cc366b3cf54f6ae43852d2b7e6f31d75109d7243f4818b35e625de6b5ed9",
+          "mime": "application/json",
+          "role": "supporting",
+          "pagePath": "/experience/marine/walk?auto=1",
+          "caption": "Guided walking path",
+          "credit": "VV Interio · Marine",
+          "previousFiles": []
+        },
+        {
+          "variantId": "mask",
+          "stableVariantId": "marine-walkthrough-mask",
+          "version": 1,
+          "file": "walkmap.png",
+          "bytes": 4774,
+          "sha256": "e475e9d8d32d92c3fa7367e44717c8b4234e8716a0c54eaa241afe316df7ae3d",
+          "mime": "image/png",
+          "role": "supporting",
+          "pagePath": "/experience/marine/walk",
+          "caption": "Navigable floor area",
+          "credit": "VV Interio · Marine",
+          "width": 1300,
+          "height": 1010,
+          "previousFiles": []
+        },
+        {
+          "variantId": "sky",
+          "stableVariantId": "marine-walkthrough-sky",
+          "version": 1,
+          "file": "sky.jpg",
+          "bytes": 365472,
+          "sha256": "ef0a78846e6cad528dcbb4b932cbcec12d6852055101ac930c6a3a573cb7ed2a",
+          "mime": "image/jpeg",
+          "role": "supporting",
+          "pagePath": "/experience/marine/walk",
+          "caption": "Exterior daylight environment",
+          "credit": "VV Interio · Marine",
+          "width": 2048,
+          "height": 1024,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-film",
+      "collection": "marine",
+      "kind": "film",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Marine walkthrough",
+      "caption": "A three-minute tour of eight rooms, furniture, storage and ceilings.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/film",
+      "variants": [
+        {
+          "variantId": "1080p",
+          "stableVariantId": "marine-film-1080p",
+          "version": 1,
+          "file": "Marine-1080p.mp4",
+          "bytes": 83956951,
+          "sha256": "ba19581b8992ee5ba2b376d46c18816eb16b5571fc26afe2ecd253e2970c87fa",
+          "mime": "video/mp4",
+          "role": "primary",
+          "pagePath": "/experience/marine/film",
+          "caption": "Marine walkthrough · 1080p",
+          "credit": "VV Interio · Marine",
+          "width": 1920,
+          "height": 1080,
+          "downloadPagePath": "/experience/marine/downloads?file=Marine-1080p.mp4",
+          "previousFiles": [],
+          "durationSeconds": 180
+        },
+        {
+          "variantId": "720p",
+          "stableVariantId": "marine-film-720p",
+          "version": 1,
+          "file": "Marine-720p.mp4",
+          "bytes": 22821470,
+          "sha256": "82cc6e7ed5b1c6fee3a90de50365a23727219fb3efbe735d36447830d6badbce",
+          "mime": "video/mp4",
+          "role": "alternative",
+          "pagePath": "/experience/marine/film",
+          "caption": "Marine walkthrough · 720p",
+          "credit": "VV Interio · Marine",
+          "width": 1280,
+          "height": 720,
+          "downloadPagePath": "/experience/marine/downloads?file=Marine-720p.mp4",
+          "previousFiles": [],
+          "durationSeconds": 180
+        }
+      ],
+      "retired": false,
+      "durationSeconds": 180,
+      "cues": [
+        {
+          "t": 0,
+          "part": "intro",
+          "roomId": null,
+          "title": "Measured plan",
+          "pagePath": "/experience/marine/film"
+        },
+        {
+          "t": 10,
+          "part": "r",
+          "roomId": "living",
+          "title": "Living room · Room",
+          "pagePath": "/experience/marine/film?room=living"
+        },
+        {
+          "t": 19,
+          "part": "s",
+          "roomId": "living",
+          "title": "Living room · Storage",
+          "pagePath": "/experience/marine/film?room=living&part=s"
+        },
+        {
+          "t": 23,
+          "part": "c",
+          "roomId": "living",
+          "title": "Living room · Ceiling",
+          "pagePath": "/experience/marine/film?room=living&part=c"
+        },
+        {
+          "t": 30,
+          "part": "r",
+          "roomId": "dining",
+          "title": "Dining area · Room",
+          "pagePath": "/experience/marine/film?room=dining"
+        },
+        {
+          "t": 39,
+          "part": "s",
+          "roomId": "dining",
+          "title": "Dining area · Storage",
+          "pagePath": "/experience/marine/film?room=dining&part=s"
+        },
+        {
+          "t": 43,
+          "part": "c",
+          "roomId": "dining",
+          "title": "Dining area · Ceiling",
+          "pagePath": "/experience/marine/film?room=dining&part=c"
+        },
+        {
+          "t": 50,
+          "part": "r",
+          "roomId": "kitchen",
+          "title": "Kitchen · Room",
+          "pagePath": "/experience/marine/film?room=kitchen"
+        },
+        {
+          "t": 59,
+          "part": "s",
+          "roomId": "kitchen",
+          "title": "Kitchen · Storage",
+          "pagePath": "/experience/marine/film?room=kitchen&part=s"
+        },
+        {
+          "t": 63,
+          "part": "c",
+          "roomId": "kitchen",
+          "title": "Kitchen · Ceiling",
+          "pagePath": "/experience/marine/film?room=kitchen&part=c"
+        },
+        {
+          "t": 70,
+          "part": "r",
+          "roomId": "guest",
+          "title": "Guest bedroom · Room",
+          "pagePath": "/experience/marine/film?room=guest"
+        },
+        {
+          "t": 79,
+          "part": "s",
+          "roomId": "guest",
+          "title": "Guest bedroom · Storage",
+          "pagePath": "/experience/marine/film?room=guest&part=s"
+        },
+        {
+          "t": 83,
+          "part": "c",
+          "roomId": "guest",
+          "title": "Guest bedroom · Ceiling",
+          "pagePath": "/experience/marine/film?room=guest&part=c"
+        },
+        {
+          "t": 90,
+          "part": "r",
+          "roomId": "balcony",
+          "title": "Balcony · Room",
+          "pagePath": "/experience/marine/film?room=balcony"
+        },
+        {
+          "t": 99,
+          "part": "s",
+          "roomId": "balcony",
+          "title": "Balcony · Storage",
+          "pagePath": "/experience/marine/film?room=balcony&part=s"
+        },
+        {
+          "t": 103,
+          "part": "c",
+          "roomId": "balcony",
+          "title": "Balcony · Ceiling",
+          "pagePath": "/experience/marine/film?room=balcony&part=c"
+        },
+        {
+          "t": 110,
+          "part": "r",
+          "roomId": "master",
+          "title": "Master bedroom · Room",
+          "pagePath": "/experience/marine/film?room=master"
+        },
+        {
+          "t": 119,
+          "part": "s",
+          "roomId": "master",
+          "title": "Master bedroom · Storage",
+          "pagePath": "/experience/marine/film?room=master&part=s"
+        },
+        {
+          "t": 123,
+          "part": "c",
+          "roomId": "master",
+          "title": "Master bedroom · Ceiling",
+          "pagePath": "/experience/marine/film?room=master&part=c"
+        },
+        {
+          "t": 130,
+          "part": "r",
+          "roomId": "ensuite",
+          "title": "Ensuite · Room",
+          "pagePath": "/experience/marine/film?room=ensuite"
+        },
+        {
+          "t": 139,
+          "part": "s",
+          "roomId": "ensuite",
+          "title": "Ensuite · Storage",
+          "pagePath": "/experience/marine/film?room=ensuite&part=s"
+        },
+        {
+          "t": 143,
+          "part": "c",
+          "roomId": "ensuite",
+          "title": "Ensuite · Ceiling",
+          "pagePath": "/experience/marine/film?room=ensuite&part=c"
+        },
+        {
+          "t": 150,
+          "part": "r",
+          "roomId": "common",
+          "title": "Common bath · Room",
+          "pagePath": "/experience/marine/film?room=common"
+        },
+        {
+          "t": 159,
+          "part": "s",
+          "roomId": "common",
+          "title": "Common bath · Storage",
+          "pagePath": "/experience/marine/film?room=common&part=s"
+        },
+        {
+          "t": 163,
+          "part": "c",
+          "roomId": "common",
+          "title": "Common bath · Ceiling",
+          "pagePath": "/experience/marine/film?room=common&part=c"
+        },
+        {
+          "t": 170,
+          "part": "plan",
+          "roomId": null,
+          "title": "Furnished plan",
+          "pagePath": "/experience/marine/film?part=plan"
+        }
+      ],
+      "posterStableVariantId": "marine-room-living-pano-poster"
+    },
+    {
+      "assetId": "marine-pdf-directory",
+      "collection": "marine",
+      "kind": "pdf",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Tour directory",
+      "caption": "Quick links to the rooms, drawings and film.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/downloads?file=Marine_Start_Here.pdf",
+      "variants": [
+        {
+          "variantId": "pdf",
+          "stableVariantId": "marine-pdf-directory-pdf",
+          "version": 1,
+          "file": "Marine_Start_Here.pdf",
+          "bytes": 953507,
+          "sha256": "001b1755c23e2511a6a308fd0ef3f59ae70908bccf74158afec9de38d874d582",
+          "mime": "application/pdf",
+          "role": "primary",
+          "pagePath": "/experience/marine/downloads?file=Marine_Start_Here.pdf",
+          "caption": "Tour directory",
+          "credit": "VV Interio · Marine",
+          "pages": 1,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-pdf-interiors",
+      "collection": "marine",
+      "kind": "pdf",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Interiors book",
+      "caption": "Room concepts, finishes and furnished views.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/downloads?file=VV_Interio_Marine_Interiors.pdf",
+      "variants": [
+        {
+          "variantId": "pdf",
+          "stableVariantId": "marine-pdf-interiors-pdf",
+          "version": 1,
+          "file": "VV_Interio_Marine_Interiors.pdf",
+          "bytes": 12344765,
+          "sha256": "3e799df506583d22ae8fc3a20b6ce630b6b480ebcd0c70fbd24df75620e0c7c6",
+          "mime": "application/pdf",
+          "role": "primary",
+          "pagePath": "/experience/marine/downloads?file=VV_Interio_Marine_Interiors.pdf",
+          "caption": "Interiors book",
+          "credit": "VV Interio · Marine",
+          "pages": 20,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-pdf-details",
+      "collection": "marine",
+      "kind": "pdf",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Ceilings & storage",
+      "caption": "Built-in storage, lighting and overhead details.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/downloads?file=VV_Interio_Marine_Details.pdf",
+      "variants": [
+        {
+          "variantId": "pdf",
+          "stableVariantId": "marine-pdf-details-pdf",
+          "version": 1,
+          "file": "VV_Interio_Marine_Details.pdf",
+          "bytes": 7745190,
+          "sha256": "ac356ff45dde1aa9b9ce4ad822a778959b9591c6f3c1fceae2712913e5e7ffb6",
+          "mime": "application/pdf",
+          "role": "primary",
+          "pagePath": "/experience/marine/downloads?file=VV_Interio_Marine_Details.pdf",
+          "caption": "Ceilings & storage",
+          "credit": "VV Interio · Marine",
+          "pages": 10,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-pdf-interactive-plan",
+      "collection": "marine",
+      "kind": "pdf",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Interactive floor plan",
+      "caption": "An A3 drawing with room links and dimensions.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/downloads?file=Marine_360_Plan.pdf",
+      "variants": [
+        {
+          "variantId": "pdf",
+          "stableVariantId": "marine-pdf-interactive-plan-pdf",
+          "version": 1,
+          "file": "Marine_360_Plan.pdf",
+          "bytes": 296819,
+          "sha256": "022da5c7712faec4018979eb5ebba15c7f73951aa15642487b42cb20e622b13a",
+          "mime": "application/pdf",
+          "role": "primary",
+          "pagePath": "/experience/marine/downloads?file=Marine_360_Plan.pdf",
+          "caption": "Interactive floor plan",
+          "credit": "VV Interio · Marine",
+          "pages": 1,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    },
+    {
+      "assetId": "marine-pdf-measured-plan",
+      "collection": "marine",
+      "kind": "pdf",
+      "roomId": null,
+      "level": "minimal",
+      "title": "Measured floor plan",
+      "caption": "A clean A3 drawing in feet and metres.",
+      "credit": "VV Interio · Marine",
+      "pagePath": "/experience/marine/downloads?file=Marine_Plan.pdf",
+      "variants": [
+        {
+          "variantId": "pdf",
+          "stableVariantId": "marine-pdf-measured-plan-pdf",
+          "version": 1,
+          "file": "Marine_Plan.pdf",
+          "bytes": 290878,
+          "sha256": "a471a46923060224a2dc5bff03f0f4794b9d2e4e7639b3afa272c1b70bedfb1e",
+          "mime": "application/pdf",
+          "role": "primary",
+          "pagePath": "/experience/marine/downloads?file=Marine_Plan.pdf",
+          "caption": "Measured floor plan",
+          "credit": "VV Interio · Marine",
+          "pages": 1,
+          "previousFiles": []
+        }
+      ],
+      "retired": false
+    }
+  ]
+}

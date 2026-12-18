@@ -1,0 +1,144 @@
+{
+ "origin": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/",
+ "folders_tried": [
+  "",
+  "views/",
+  "media/",
+  "films/",
+  "film/",
+  "docs/",
+  "downloads/",
+  "models/",
+  "assets/",
+  "data/",
+  "plan/",
+  "pdf/",
+  "gallery/",
+  "details/",
+  "movie/"
+ ],
+ "stored": [
+  {
+   "file": "gallery0.jpg",
+   "from": "gallery/0.jpg",
+   "bytes": 541117
+  },
+  {
+   "file": "gallery1.jpg",
+   "from": "gallery/1.jpg",
+   "bytes": 510000
+  },
+  {
+   "file": "gallery2.jpg",
+   "from": "gallery/2.jpg",
+   "bytes": 375893
+  },
+  {
+   "file": "gallery3.jpg",
+   "from": "gallery/3.jpg",
+   "bytes": 506172
+  },
+  {
+   "file": "gallery4.jpg",
+   "from": "gallery/4.jpg",
+   "bytes": 695916
+  },
+  {
+   "file": "gallery5.jpg",
+   "from": "gallery/5.jpg",
+   "bytes": 581864
+  },
+  {
+   "file": "gallery6.jpg",
+   "from": "gallery/6.jpg",
+   "bytes": 482706
+  },
+  {
+   "file": "gallery7.jpg",
+   "from": "gallery/7.jpg",
+   "bytes": 399721
+  }
+ ],
+ "skipped": [
+  "d0.jpg",
+  "n0.jpg",
+  "poster0.jpg",
+  "c0.jpg",
+  "s0.jpg",
+  "d1.jpg",
+  "n1.jpg",
+  "poster1.jpg",
+  "c1.jpg",
+  "s1.jpg",
+  "d2.jpg",
+  "n2.jpg",
+  "poster2.jpg",
+  "c2.jpg",
+  "s2.jpg",
+  "d3.jpg",
+  "n3.jpg",
+  "poster3.jpg",
+  "c3.jpg",
+  "s3.jpg",
+  "d4.jpg",
+  "n4.jpg",
+  "poster4.jpg",
+  "c4.jpg",
+  "s4.jpg",
+  "d5.jpg",
+  "n5.jpg",
+  "poster5.jpg",
+  "c5.jpg",
+  "s5.jpg",
+  "d6.jpg",
+  "n6.jpg",
+  "poster6.jpg",
+  "c6.jpg",
+  "s6.jpg",
+  "d7.jpg",
+  "n7.jpg",
+  "poster7.jpg",
+  "c7.jpg",
+  "s7.jpg",
+  "plan.jpg",
+  "residence.glb",
+  "walk.glb",
+  "route.json",
+  "walkmap.png",
+  "sky.jpg",
+  "Marine_Plan.pdf"
+ ],
+ "failed": [
+  {
+   "file": "Marine-1080p.mp4",
+   "reason": "not found under any folder"
+  },
+  {
+   "file": "Marine-720p.mp4",
+   "reason": "not found under any folder"
+  },
+  {
+   "file": "Marine_Start_Here.pdf",
+   "reason": "Marine_Start_Here.pdf: bytes/sha256 mismatch (956820 bytes, manifest 953507)"
+  },
+  {
+   "file": "VV_Interio_Marine_Interiors.pdf",
+   "reason": "VV_Interio_Marine_Interiors.pdf: bytes/sha256 mismatch (12415541 bytes, manifest 12344765)"
+  },
+  {
+   "file": "VV_Interio_Marine_Details.pdf",
+   "reason": "VV_Interio_Marine_Details.pdf: bytes/sha256 mismatch (7783996 bytes, manifest 7745190)"
+  },
+  {
+   "file": "Marine_360_Plan.pdf",
+   "reason": "Marine_360_Plan.pdf: bytes/sha256 mismatch (302470 bytes, manifest 296819)"
+  }
+ ],
+ "totals": {
+  "manifest": 61,
+  "stored_now": 8,
+  "already": 47,
+  "failed": 6,
+  "in_library": 55
+ }
+}
