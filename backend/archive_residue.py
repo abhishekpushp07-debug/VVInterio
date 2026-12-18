@@ -2,7 +2,7 @@
 
 from bson import ObjectId
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
 from pymongo import MongoClient
@@ -28,7 +28,8 @@ def run(db=None, before=None, keep_fixtures=False):
     out = {"leads": db.enquiries.update_many({"id": {"$in": lids}}, {"$set": tag}).modified_count,
            "families": db.projects.update_many({"$and": [{"kind": "family", "$or": [{"name": RX}, {"family.name": RX}], "archived": {"$ne": True}}, old, keep]}, {"$set": tag}).modified_count,
            "visits": db.visits.update_many({"$and": [{"$or": [{"name": RX}, {"lead_id": {"$in": lids}}, {"status": "Expired", "name": ""}], "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count}
-    out["societies"] = db.sites.update_many({"$and": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}, "archived": {"$ne": True}}, old]}, {"$set": {**tag, "show_on_website": False}}).modified_count
+    fresh = {"$or": [{"vv1": {"$ne": True}}, {"created_at": {"$lt": (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()}}]}  # PAT1: a VV test project made in the last hour may be in use by a UI tester
+    out["societies"] = db.sites.update_many({"$and": [{"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}, "archived": {"$ne": True}}, old, fresh]}, {"$set": {**tag, "show_on_website": False}}).modified_count
     tsites = [x["id"] for x in db.sites.find({"name": {"$regex": "^(tscheck|TEST )", "$options": "i"}}, {"id": 1})]  # SPEC1: tscheck societies' specific pictures
     tunits = [x["id"] for x in db.units.find({"site_id": "personal-homes", "label": RX}, {"id": 1})]
     out["spec_items"] = db.spec_items.update_many({"$and": [{"$or": [{"site_id": {"$in": tsites}}, {"place_id": {"$in": tunits}}], "archived_at": None}, old]}, {"$set": tag}).modified_count

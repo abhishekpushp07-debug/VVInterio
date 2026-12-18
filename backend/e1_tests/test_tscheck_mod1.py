@@ -98,7 +98,7 @@ def test_walk_gallery_plans_checklist(ctx, owner):  # REQ-1636 / REQ-1637 (JRN-1
     f = owner.get(f"/vv/models/{mid}/plans/3d/file")
     assert f.status_code == 200 and f.content[:4] == b"%PDF"
     assert owner.post(f"/vv/models/{mid}/plans/2d", files={"file": ("x.exe", b"MZ", "application/octet-stream")}).status_code == 400
-    assert all(c["ok"] for c in m["checklist"])
+    assert all(c["ok"] for c in m["checklist"] if not c["key"].startswith("patterns"))  # PAT1 rows are tested in test_tscheck_pat1
 
 
 def test_confirm_needs_a_space(ctx, owner):  # REQ-1638 (JRN-1224)
@@ -107,7 +107,10 @@ def test_confirm_needs_a_space(ctx, owner):  # REQ-1638 (JRN-1224)
     r = owner.post(f"/vv/models/{m['id']}/confirm")
     assert r.status_code == 409 and r.json()["error"]["message"] == "Add at least one space first"
     owner.put(f"/vv/models/{m['id']}/spaces", json={"spaces": [{"name": "Living room"}]})
-    assert owner.post(f"/vv/models/{m['id']}/confirm").json()["status"] == "confirmed"
+    r = owner.post(f"/vv/models/{m['id']}/confirm")  # PAT1 plugs in: every space needs 3 patterns
+    assert r.status_code == 409 and r.json()["error"]["message"] == "Living room: 0 of min 3 patterns"
+    mdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    mdb.models.update_one({"id": m["id"]}, {"$set": {"status": "confirmed"}})
     ctx["m108"] = m["id"]
 
 

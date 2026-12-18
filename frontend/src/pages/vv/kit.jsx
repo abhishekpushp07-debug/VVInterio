@@ -90,7 +90,7 @@ const when = (iso) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata
 
 export function Changes({ rows, canEdit, onUndone, testid = "vv-changes" }) {
   const undo = async (id) => {
-    try { const r = await api.post(`/vv/changes/${id}/undo`); toast.success(r.data.back !== undefined ? `Undone — ${r.data.back} flat${r.data.back === 1 ? "" : "s"} back` : `Undone — ${r.data.removed} removed${r.data.kept ? `, ${r.data.kept} kept (in use)` : ""}`); onUndone(); }
+    try { const r = await api.post(`/vv/changes/${id}/undo`); toast.success(r.data.patterns !== undefined ? `Undone — ${r.data.patterns} pattern${r.data.patterns === 1 ? "" : "s"} ${r.data.restored ? "restored" : "removed"}` : r.data.back !== undefined ? `Undone — ${r.data.back} flat${r.data.back === 1 ? "" : "s"} back` : `Undone — ${r.data.removed} removed${r.data.kept ? `, ${r.data.kept} kept (in use)` : ""}`); onUndone(); }
     catch (er) { toast.error(errMsg(er)); }
   };
   if (!rows?.length) return null;

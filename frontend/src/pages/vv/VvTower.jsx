@@ -7,6 +7,7 @@ import { api, errMsg } from "../../lib/api";
 import { Changes, InlineName, Progress, VvButton, VvQuiet, VvShell, WalkLink } from "./kit";
 import { AddFlat, EditFlat, PasteCodes } from "./flats";
 import { ModelSelect, Models, liveModels } from "./models";
+import { SharedPatterns } from "./patternRows";
 
 function ApplyModel({ tid, ids, models, onDone }) {
   const [mid, setMid] = useState("");
@@ -106,6 +107,7 @@ export default function VvTower() {
           <WalkLink key={t.walkthrough?.url || "none"} walk={t.walkthrough} canEdit={d.can_edit} path={`/vv/towers/${tid}/walkthrough`} onSaved={load} testid="vv-tower-walk" />
         </aside>
       </div>
+      <SharedPatterns kind="tower" oid={tid} onChange={load} />
       <Changes rows={d.changes} canEdit={d.can_edit} onUndone={load} />
       {d.can_edit && <PasteCodes tid={tid} open={paste} onOpenChange={setPaste} onAdded={load} />}
       {edit && <EditFlat key={edit.id} flat={edit} onClose={() => setEdit(null)} onSaved={load} />}

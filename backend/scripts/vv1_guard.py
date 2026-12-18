@@ -13,7 +13,7 @@ load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 OUT = "/app/memory/product/vv1"
 COLLS = ("sites", "towers", "floors", "units", "projects", "families", "present_sessions", "meetings", "selections", "sel_shares", "boards", "selection_pdfs",
-         "book1_books", "tours", "tour_links", "layouts", "quotations")
+         "book1_books", "tours", "tour_links", "layouts", "quotations", "spec_items", "assets")
 
 
 def snap(name):

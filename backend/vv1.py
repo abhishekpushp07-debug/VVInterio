@@ -142,7 +142,7 @@ class ProjectIn(BaseModel):
 
 @router.post("/projects", summary="VV1: Create Veena Vatika — the project (site kind development) with towers Aqua 48 · Marine 144 · Olive 144 · Pearl 72 · Aries 72 · Orion 48; no flats")
 async def create(b: ProjectIn, user=Depends(owner)):
-    test = b.name.strip().lower().startswith("tscheck")
+    test = b.name.strip().lower().startswith(("tscheck", "uitest"))  # "uitest …" = a UI tester project that archive_residue never sweeps mid-test
     if not test and await main_project():
         raise AppError(409, "Veena Vatika already exists")
     s = {"id": uid(), "kind": "development", "name": b.name.strip(), "aliases": ["VV"] if not test else [], "city": "", "status": "Active", "vv1": True, "focus": not test,
@@ -421,7 +421,7 @@ async def changes(site_id, tower_id=None):
     q = {"site_id": site_id, "at": {"$gte": since}, **({"tower_id": tower_id} if tower_id else {})}
     now = now_iso()
     return [{"id": x["id"], "kind": x["kind"], "text": x["text"], "by": x["by"], "at": x["at"], "undone_at": x.get("undone_at"),
-             "can_undo": x["kind"] in ("paste", "apply") and not x.get("undone_at") and x.get("undo_until", "") > now}
+             "can_undo": x["kind"] in ("paste", "apply", "patterns") and not x.get("undone_at") and x.get("undo_until", "") > now}
             async for x in db.vv1_log.find(q, {"_id": 0}).sort("at", -1).limit(30)]
 
 
@@ -434,12 +434,18 @@ async def project_changes(sid: str, user=Depends(viewer)):
 @router.post("/changes/{cid}/undo", summary="VV1: undo a bulk add (paste) within 30 days — flats used since stay")
 async def undo(cid: str, user=Depends(editor)):
     x = await db.vv1_log.find_one({"id": cid}, {"_id": 0})
-    if not x or x["kind"] not in ("paste", "apply"):
+    if not x or x["kind"] not in ("paste", "apply", "patterns"):
         raise AppError(404, "Nothing to undo")
     if x.get("undone_at"):
         raise AppError(409, "Already undone")
     if x.get("undo_until", "") < now_iso():
         raise AppError(409, "Undo is only possible for 30 days")
+    if x["kind"] == "patterns":  # PAT1: a bulk pattern upload is removed / an archive restored
+        import pat1
+        n = await pat1.undo_items(x, user)
+        await db.vv1_log.update_one({"id": cid}, {"$set": {"undone_at": now_iso(), "undone_by": user["name"]}})
+        await log(x["site_id"], "undo", f"Undid: {x['text']}", user, x.get("tower_id"))
+        return {"removed": 0, "kept": 0, "patterns": n, "restored": x.get("undo") == "archive", "count": await count(x["tower_id"]) if x.get("tower_id") else None}
     if x["kind"] == "apply":  # MOD1: a bulk model apply goes back to each flat's previous model (flats changed since are left alone)
         import mod1
         back = await mod1.undo_apply(x, user)

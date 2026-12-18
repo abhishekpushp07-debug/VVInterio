@@ -35,8 +35,17 @@ CHECKS = [
 ]
 
 
-def checklist(m):
-    return [{"key": c["key"], "ok": c["ok"](m), "missing": c["missing"], "required": c["required"]} for c in CHECKS]
+CHECK_HOOKS = []  # async fn(model) → extra checklist rows (PAT1 patterns per space; Phase 4 products)
+PACK_HOOKS = []  # async fn(unit, model, pack) → adds to a flat's resolved pack (PAT1 patterns per space)
+
+
+async def checklist(m):
+    rows = [{"key": c["key"], "ok": c["ok"](m), "missing": c["missing"], "required": c["required"]} for c in CHECKS]
+    for h in CHECK_HOOKS:
+        rows += await h(m)
+    if m.get("status") == "confirmed":  # a confirmed model never un-confirms; failing rules show as "Needs attention"
+        rows = [{**r, "missing": f"Needs attention · {r['missing']}", "attention": True} if r["required"] and not r["ok"] else r for r in rows]
+    return rows
 
 
 async def model(mid):
@@ -73,7 +82,7 @@ async def model_out(m, user=None, full=True):
     t = await vv1.tower(m["tower_id"])
     return {**out, "spaces": sorted(m.get("spaces") or [], key=lambda s: s["order"]), "used": sorted((u["number"] for u in used), key=lambda c: (len(c), c)),
             "walkthrough": walk_out(m.get("walkthrough")), "gallery_url": m.get("gallery_url"), "plan2d": plan_out(m.get("plan2d"), m["id"], "2d"),
-            "plan3d": plan_out(m.get("plan3d"), m["id"], "3d"), "checklist": checklist(m), "tower": {"id": t["id"], "name": t["name"]}, "suggestions": SUGGEST,
+            "plan3d": plan_out(m.get("plan3d"), m["id"], "3d"), "checklist": await checklist(m), "tower": {"id": t["id"], "name": t["name"]}, "suggestions": SUGGEST,
             "modes": [{"key": k, "label": v[0]} for k, v in MODES.items()], "can_edit": bool(user and user["role"] in ("Owner", "Designer")),
             "changes": [c for c in await vv1.changes(m["site_id"], m["tower_id"]) if m["name"] in c["text"] or m["id"] in c.get("text", "")][:15]}
 
@@ -238,7 +247,7 @@ async def plan_file(mid: str, kind: str, user=Depends(vv1.viewer)):
 @router.post("/models/{mid}/confirm", summary="MOD1: Confirm — needs every required checklist row (Phase 2: at least one space)")
 async def confirm(mid: str, user=Depends(vv1.editor)):
     m = await model(mid)
-    miss = [c for c in checklist(m) if c["required"] and not c["ok"]]
+    miss = [c for c in await checklist(m) if c["required"] and not c["ok"]]
     if miss:
         raise AppError(409, miss[0]["missing"], code="incomplete")
     await touch(m, {"status": "confirmed", "confirmed_at": now_iso(), "confirmed_by": user["name"]}, user, f"Confirmed {m['name']}")
@@ -339,5 +348,8 @@ async def pack(fid: str, user=Depends(vv1.viewer)):
         p = p or ((await plan_at("project", "site_id", u["site_id"], kind)) and {**await plan_at("project", "site_id", u["site_id"], kind), "source": "project"})
         plans[kind] = p
     sp = ({"list": u["vv_spaces"], "source": "flat"} if u.get("vv_spaces") else {"list": sorted(m.get("spaces") or [], key=lambda s: s["order"]), "source": "model"} if m else {"list": [], "source": None})
-    return {"flat": {"id": fid, "code": u["number"], "tower_id": u["tower_id"]}, "model": {"id": m["id"], "name": m["name"], "status": m["status"], "archived": bool(m.get("archived"))} if m else None,
+    out = {"flat": {"id": fid, "code": u["number"], "tower_id": u["tower_id"]}, "model": {"id": m["id"], "name": m["name"], "status": m["status"], "archived": bool(m.get("archived"))} if m else None,
             "walkthrough": w, "gallery": g, "plans": plans, "spaces": sp}
+    for h in PACK_HOOKS:
+        await h(u, m, out)
+    return out

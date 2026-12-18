@@ -78,6 +78,7 @@ import fm2b  # noqa: E402
 import sim1  # noqa: E402
 import vv1  # noqa: E402
 import mod1  # noqa: E402
+import pat1  # noqa: E402
 import cus1  # noqa: E402
 import cus2  # noqa: E402
 import cus3  # noqa: E402
@@ -222,6 +223,7 @@ app.include_router(fm2b.pub)
 app.include_router(sim1.router)
 app.include_router(vv1.router)
 app.include_router(mod1.router)
+app.include_router(pat1.router)
 app.include_router(cus1.router)
 app.include_router(cus2.router)
 app.include_router(cus3.router)

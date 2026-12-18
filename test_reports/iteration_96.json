@@ -1,0 +1,44 @@
+{
+  "summary": "PAT1 Patterns per space — frontend E2E on LIVE preview, project 'uitest PAT1' 138e3e5b2258 only (Model 101 654cf37aa98d, tower Aqua d4ceb51bd209). vv-create-btn never clicked. Everything requested was tested: upload (multi, HEIC, txt, 11th refused), details sheet (meta, title/notes saved and still there after reload), exactly one 'In walkthrough' per space with the 'First pattern' fallback, reorder arrows (still in place after reload), Replace picture (keeps title + mark), Archive → Archived (1) → Restore, checklist rows + Confirm refused with first missing row, fill to 3 → Confirmed, archive a Dining pattern → stays Confirmed with 'Needs attention · Dining: 2 of min 3 patterns', shared tower patterns → 'From tower' on the model's Dining (4/10), project home has vv-shared-project, hide per flat (pack for 103 leaves the pattern out, 102 keeps it, toggling back restores it), tower Recent changes Undo for 'Kitchen: 3 patterns added' (Kitchen goes to 0/10 and the model stays Confirmed with Needs attention), roles (consultant and front desk are view-only in the UI and get 403 from the API; estimator sees vv-no-access). 26 of 27 checks passed. Found one wrong toast text, plus a few UX and design issues.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/vv/changes/{id}/undo (kind patterns)", "issue": "Returns back=n (vv1.py line 448), so the frontend Changes toast shows 'Undone — 3 flats back' after undoing a pattern upload. Should return/say e.g. 'Undone — 3 patterns removed' (or '1 pattern restored' for an archive undo)."},
+      {"endpoint": "POST /api/vv/shared/{kind}/{oid}/patterns", "issue": "The 'have' count only counts the tower/project's own shared items. If a model space is already at 10 (e.g. Living room 10/10), the tower can still add shared Living room patterns ('0 / 10 · Add patterns' on the tower), but space_sets cuts them off with [:MAX], so they never show on that model and nobody is told. Consider a warning or a note that says how many show per model."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Changes (kit.jsx) undo toast", "issue": "After undoing 'Kitchen: 3 patterns added' the toast says 'Undone — 3 flats back'. It should talk about patterns.", "selector": "[data-testid^=vv-undo-]", "priority": "MEDIUM"},
+      {"component": "Card (patterns.jsx) on mobile 390px", "issue": "The 'From tower' / 'From project' label at top-left is clipped behind the ⓘ button at top-right ('From tow…') in the 3-column grid.", "selector": "[data-testid^=vv-pattern-source-]", "priority": "LOW"},
+      {"component": "Card reorder arrows", "issue": "The arrows only appear on hover (opacity-0 group-hover), so touch/tablet users cannot reorder. Also the last card's right arrow is not disabled (clicking it does nothing), while the first card's left arrow is disabled.", "selector": "[data-testid^=vv-pattern-right-]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Tower shared upload → tower Recent changes", "issue": "SharedPatterns onDone only reloads the shared list. The tower page's Recent changes does not show 'Dining: 2 patterns added' (with Undo) until the page is reloaded.", "affected_selectors": ["[data-testid=vv-changes]", "[data-testid^=vv-shared-add-]"]},
+      {"flow": "Shared pattern opened from the model page", "issue": "The ⓘ sheet for a 'From tower' card on the model page still shows Save, the In walkthrough switch, Replace, Archive and the flat chips. Archiving or editing there changes the tower's shared item for every model in the tower, and the sheet gives no warning. Confirm this is intended, or make shared cards read-only on the model page except for the In walkthrough mark and the hide-per-flat chips.", "affected_selectors": ["[data-testid=vv-pattern-archive]", "[data-testid=vv-pattern-save]"]}
+    ],
+    "design_issues": [
+      {"screen": "Model checklist", "issues": ["The 'Needs attention · …' row uses the same grey empty circle as the optional rows ('No walkthrough yet'), so it does not stand out on a Confirmed model. Consider a warning colour or icon."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix the pattern undo toast: return 'removed'/'restored' counts for kind 'patterns' in vv1.undo, or handle the 'patterns' field in kit.jsx Changes, instead of 'N flats back'.",
+    "Reload the tower Recent changes after a shared-pattern upload or archive (pass the tower's load to SharedPatterns onDone).",
+    "Decide whether 'From tower' / 'From project' cards opened on the model page may be edited or archived; if they may, warn that the change affects every model.",
+    "On mobile, stop the source label and the ⓘ button overlapping; make the reorder arrows reachable without hover; disable the right arrow on the last card.",
+    "Optional: warn when a shared upload goes past what a matching model space can show (10 in total)."
+  ],
+  "critical_code_review_comments": [
+    "vv1.py undo for 'patterns' returns back=n and the frontend reads 'back' as flats.",
+    "pat1.space_sets silently drops shared items past MAX for each space; the shared upload limit ignores how full the model spaces are.",
+    "patterns.jsx Details: the title/notes state is set only when the sheet mounts (the key is open.id+open.asset_id from the stale 'open' object). This works now, but it relies on 'open' not being updated.",
+    "Details.flip calls onDone (reloads the whole model's patterns) on every chip click. Acceptable, but heavy."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (pytest covered by main agent); consultant upload/patch spot-check 403 OK", "frontend": "96% (26/27 checks; the undo toast text is wrong)"},
+  "seed_data_creation": "On uitest PAT1 (138e3e5b2258), Model 101: added 6 Living room patterns (now 10/10); added 3 Kitchen patterns, then undid them through Recent changes (Kitchen 0/10); added 3 each to Dining, Master bedroom, Bedroom 2, Guest/Child room, Study, Balconies; archived 1 Dining pattern (still archived); added 2 tower-shared Dining patterns on Aqua. Model 101 is now Confirmed (it was Draft) and shows Needs attention · Kitchen. No other project was touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Model 101 654cf37aa98d is now Confirmed. Kitchen is at 0 because of the undo, Dining has 2 own + 2 from tower + 1 archived, Living room is 10/10. Flat 104 is not on Model 101 (used_by is 101–103), so there is no vv-pattern-flat-104 chip; that part of the brief is expected not to apply. Test images were generated in /tmp/pimg with PIL. Login is via signin-email-input / signin-password-input / signin-form submit."
+}
