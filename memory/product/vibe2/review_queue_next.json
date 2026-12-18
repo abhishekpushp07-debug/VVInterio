@@ -1,6 +1,6 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T10:22:46.460815+00:00",
+ "at": "2026-12-18T10:30:12.740956+00:00",
  "boards": [
   {
    "board": "VB-MB-012",
@@ -121,6 +121,12 @@
    "level": "Luxe",
    "title": "Champagne Luxe",
    "render_id": "25f89e43-270a-5b10-ba82-5149deeaf23f"
+  },
+  {
+   "board": "VB-MB-120",
+   "level": "Luxe",
+   "title": "Sapphire Hall",
+   "render_id": "7c8ef8bc-ea04-589f-ba97-dcbe95df0d18"
   },
   {
    "board": "VB-MB-130",
@@ -249,6 +255,24 @@
    "render_id": "2764e5d7-9c63-5b58-b9e4-c3eb688c8ea6"
   },
   {
+   "board": "VB-MB-234",
+   "level": "Luxe",
+   "title": "Mughal Garden",
+   "render_id": "8ca45637-96ee-5334-b291-4f8d4bf14cca"
+  },
+  {
+   "board": "VB-MB-237",
+   "level": "Luxe",
+   "title": "Mughal Garden",
+   "render_id": "b5111591-db21-581a-906d-3cd5991c4ec3"
+  },
+  {
+   "board": "VB-MB-260",
+   "level": "Luxe",
+   "title": "Banarasi Silk Luxe",
+   "render_id": "1561f3eb-5ddc-5511-ae45-04337a8e3344"
+  },
+  {
    "board": "VB-MB-265",
    "level": "Minimal",
    "title": "Konkan Monsoon",
@@ -301,6 +325,12 @@
    "level": "Minimal",
    "title": "Ladakh Stone & Wool",
    "render_id": "c6fdf2b8-f90f-5726-b94b-03e3a4cab06f"
+  },
+  {
+   "board": "VB-MB-337",
+   "level": "Minimal",
+   "title": "Scandinavian",
+   "render_id": "f7242a06-17de-5270-8ff2-297101e4e14d"
   },
   {
    "board": "VB-MB-338",

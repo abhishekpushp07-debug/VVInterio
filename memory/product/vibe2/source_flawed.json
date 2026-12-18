@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T10:22:46.460815+00:00",
- "boards": 34,
+ "at": "2026-12-18T10:30:12.740956+00:00",
+ "boards": 38,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -188,6 +188,14 @@
    "flaw": "Western living, figurative face painting, books"
   },
   {
+   "board": "VB-MB-212",
+   "source_code": "MB-212",
+   "room": "Study",
+   "picture_id": "204d307dfb17",
+   "reason": "source picture flawed",
+   "flaw": "low floor: street wires and low-rise at eye level; shelves of books"
+  },
+  {
    "board": "VB-MB-217",
    "source_code": "MB-217",
    "room": "Master bedroom",
@@ -210,6 +218,22 @@
    "picture_id": "16a50d027ef6",
    "reason": "source picture flawed",
    "flaw": "hotel suite (desk phone, minibar)"
+  },
+  {
+   "board": "VB-MB-238",
+   "source_code": "MB-238",
+   "room": "Bath",
+   "picture_id": "cccb43e350ef",
+   "reason": "source picture flawed",
+   "flaw": "portrait photo in frame + labelled bottles"
+  },
+  {
+   "board": "VB-MB-259",
+   "source_code": "MB-259",
+   "room": "Kitchen",
+   "picture_id": "e857df6543b6",
+   "reason": "source picture flawed",
+   "flaw": "portrait photo of a man on shelf + wine labels + rural field view"
   },
   {
    "board": "VB-MB-272",
@@ -258,6 +282,14 @@
    "picture_id": "94105ca2c8cc",
    "reason": "source picture flawed",
    "flaw": "open printed cookbook/brochure on counter"
+  },
+  {
+   "board": "VB-MB-447",
+   "source_code": "MB-447",
+   "room": "Living",
+   "picture_id": "77fdfe6f9c51",
+   "reason": "source picture flawed",
+   "flaw": "ground-floor street view; record sleeves"
   },
   {
    "board": "VB-MB-458",
