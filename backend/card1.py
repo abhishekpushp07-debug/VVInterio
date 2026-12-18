@@ -228,9 +228,10 @@ async def get_cards(sid: str, tab: TABS, room: Optional[str] = None, theme: Opti
         cards = [card(r["key"], r["kind"], r.get("title") or "", r.get("asset_id"), r.get("img"), r.get("img"), details={"name": r.get("title")})
                  for r in st["selections"] if r["kind"] in ("picture", "specific", "poster") and r["key"] not in have
                  and (r.get("img") or r.get("asset_id")) and not have.add(r["key"])] + cards
-    used = {r.get("room_id") for r in st["selections"]}
-    for c in cards:  # REQ-1864: the "In walkthrough" item shows Default while its space has nothing hearted
-        c["show_default"] = bool(c.pop("default", False)) and c.get("room_id") not in used
+    sels = [r for r in st["selections"] if not r.get("unavailable")]
+    for c in cards:  # REQ-1864: Default while nothing of its own kind (pattern / that product category) is hearted in its space
+        same = [r for r in sels if r.get("room_id") == c.get("room_id") and r["kind"] == c["kind"] and (c["kind"] != "product" or r.get("category_id") == c.get("category_id"))]
+        c["show_default"] = bool(c.pop("default", False)) and not same
         c["hearted"] = c["key"] in st["hearts"]
     return {"tab": tab, "room": room or (sp[0]["id"] if tab == "rooms" and sp else None), "cards": cards, "message": msg,
             "spaces": [{"id": x["id"], "name": x["name"]} for x in sp], "hearts": st["hearts"]}
@@ -363,7 +364,7 @@ async def inspo(sid: str, space: Optional[str] = None, user=Depends(front)):
                       "categories": len(cats), "chosen": sum(1 for c in cats if c["id"] in done)})
     cur = next((x for x in lst if x["id"] == space), lst[0])
     pats = [pattern_card(x, cur) for x in cur.get("patterns") or []]
-    used = {r.get("room_id") for r in live}
+    used = {r.get("room_id") for r in live if r["kind"] == "pattern"}  # a hearted product never hides the pattern default
     for c in pats:
         c["show_default"] = bool(c.pop("default", False)) and cur["id"] not in used
     rows = []
@@ -374,3 +375,24 @@ async def inspo(sid: str, space: Optional[str] = None, user=Depends(front)):
         rows.append({"id": c["id"], "name": c["name"], "allow_several": bool(c.get("allow_several")), "cards": cs})
     return {"vv": True, "spaces": chips, "space": {"id": cur["id"], "name": cur["name"], "patterns": pats, "categories": rows},
             "all_spaces": [{"id": x["id"], "name": x["name"]} for x in lst], "hearts": st["hearts"]}
+
+
+LABEL = {"pattern": "Pattern", "specific": "Specific"}
+
+
+async def tv_inspo(s):
+    """PRE3 TV: tab name + space name + that space's cards with ♥ (no prices, no staff hints, no details)."""
+    uid = await present2.unit_of(s["id"])
+    p = await present2.unit_pack(uid) if uid else None
+    lst = (p or {}).get("spaces", {}).get("list") or []
+    sp = next((x for x in lst if x["id"] == (s.get("focus") or {}).get("p3_space")), lst[0] if lst else None)
+    if not sp:
+        return {"tab": LABEL[s["sub"]], "space": None, "cards": []}
+    h = summary(await selections(s["family_id"], uid)) if s.get("family_id") else {}
+    if s["sub"] == "pattern":
+        items = [(f"pattern:{x['id']}", x.get("asset_id")) for x in sp.get("patterns") or []]
+    else:
+        items = [(f"product:{x['id']}", x.get("asset_id")) for c in sp.get("categories") or [] for x in (c.get("products") or [])[:12]]
+    cards = [{"key": k, "asset_id": a, "hearted": k in h, "chip": (h.get(k) or {}).get("chip")} for k, a in items]
+    cards.sort(key=lambda c: not c["hearted"])
+    return {"tab": LABEL[s["sub"]], "space": sp["name"], "cards": cards[:24]}

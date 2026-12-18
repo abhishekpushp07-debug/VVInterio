@@ -59,6 +59,8 @@ def make(name=NAME):
     fb, sb = family(o, f"{name} B", ub)
     sofa = list(db.vv_items.find({"site_id": p["project"]["id"], "kind": "product", "cat_id": cats["Sofa"]}).sort("order", 1))
     o.patch(f"/vv/products/{sofa[0]['id']}", json={"name": "Linen sofa", "w": 210, "d": 90, "h": 80, "material": "Linen", "finish": "Natural"})
+    o.patch(f"/vv/products/{sofa[1]['id']}", json={"name": "", "material": "", "finish": "", "notes": ""})  # "No details yet" (room + source only)
+    db.vv_items.update_one({"id": sofa[1]["id"]}, {"$set": {"name": "", "w": None, "d": None, "h": None}})
     o.post(f"/card1/{sa}/heart", json={"key": f"product:{sofa[2]['id']}", "kind": "product", "title": "Old sofa", "asset_id": sofa[2].get("asset_id"),
                                        "category_id": cats["Sofa"], "rooms": [spa["Living room"]]})
     o.post(f"/vv/products/{sofa[2]['id']}/archive", json={"archived": True})

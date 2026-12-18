@@ -11,12 +11,15 @@ import { HeartSheet } from "./cards/HeartSheet";
 const TABS = [["pattern", "Pattern"], ["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
 const FIRST = 12;
 
-function useInspo(sid) {
-  const [space, setSpace] = useState(null);
+function useInspo(sid, init, patch, tab) {
+  const [space, setSpace] = useState(init || null);
   const [d, setD] = useState(null);
   const load = useCallback((sp) => api.get(`/card1/${sid}/inspo`, { params: { space: sp || undefined } }).then((r) => setD(r.data)).catch((e) => setD({ vv: false, error: errMsg(e) })), [sid]);
   useEffect(() => { load(space); }, [load, space]);
-  return { d, setD, space: space || d?.space?.id, setSpace, load };
+  const cur = space || d?.space?.id;
+  useEffect(() => { if (cur) patch?.({ sub: tab, focus: { p3_space: cur } }); }, [cur]);  // eslint-disable-line react-hooks/exhaustive-deps -- the TV follows tab + space
+  const recount = () => api.get(`/card1/${sid}/inspo`, { params: { space: cur } }).then((r) => setD(r.data)).catch(() => {});
+  return { d, setD, space: cur, setSpace, load, recount };
 }
 
 function Chips({ d, cur, onPick, mode }) {
@@ -29,19 +32,20 @@ function Chips({ d, cur, onPick, mode }) {
   })}</div>;
 }
 
-function useHearts(sid, d, setD, patch) {
+function useHearts(sid, d, setD, patch, after) {
   const [view, setView] = useState(null);
   const [info, setInfo] = useState(null);
   const [sheet, setSheet] = useState(null);
   const set = (h) => setD((x) => ({ ...x, hearts: h }));
-  const undoable = (r, msg) => toast(msg, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/card1/${sid}/undo`, { undo_id: r.data.undo_id }).then((u) => set(u.data.hearts)).catch((e) => toast.error(errMsg(e))) } });
+  const undoable = (r, msg) => toast(msg, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/card1/${sid}/undo`, { undo_id: r.data.undo_id }).then((u) => { set(u.data.hearts); after?.(); }).catch((e) => toast.error(errMsg(e))) } });
   const save = async (c, sel) => {
     const r = await api.post(`/card1/${sid}/heart`, { key: c.key, kind: c.kind, title: c.title, asset_id: c.asset_id, category_id: c.category_id, allow_several: c.allow_several, ...sel });
     set(r.data.hearts);
+    after?.();
     if (r.data.replaced.length) undoable(r, "Replaced · Undo");
     return r;
   };
-  const remove = async (c) => { const r = await api.post(`/card1/${sid}/unheart`, { key: c.key }); set(r.data.hearts); undoable(r, "Removed · Undo"); };
+  const remove = async (c) => { const r = await api.post(`/card1/${sid}/unheart`, { key: c.key }); set(r.data.hearts); after?.(); undoable(r, "Removed · Undo"); };
   const mirror = (c) => patch?.({ viewer: c ? { asset_id: c.asset_id, caption: c.title, key: c.key } : {} });
   return { view, setView, info, setInfo, sheet, setSheet, save, remove, mirror };
 }
@@ -58,28 +62,27 @@ function Overlays({ h, list, d, current, chipOf }) {
 const chipFor = (d) => (c) => (d.hearts[c.key] ? `♥ ${d.hearts[c.key].chip}` : c.show_default ? "Default" : null);
 const Empty = () => <p className="text-sm text-ink/55" data-testid="p3-empty">Nothing here yet<span className="block text-xs text-ink/40" data-testid="p3-empty-staff">Staff: add them in VV Projects → the model's spaces.</span></p>;
 
-function PatternView({ sid, patch, onDone }) {
-  const { d, setD, space, setSpace, load } = useInspo(sid);
+function PatternView({ sid, patch, onDone, init }) {
+  const { d, setD, space, setSpace, recount } = useInspo(sid, init, patch, "pattern");
   const [auto, setAuto] = useState(true);
-  const h = useHearts(sid, d, setD, patch);
+  const h = useHearts(sid, d, setD, patch, recount);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
   if (!d) return <div className="h-64 animate-pulse rounded-3xl bg-paper-2" data-testid="p3-loading" />;
   if (!d.vv) return onDone(d);
   const cards = d.space.patterns.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }));
   const love = async (c) => {
-    if (d.hearts[c.key]) { await h.remove(c); return load(space); }
+    if (d.hearts[c.key]) return h.remove(c);
     await h.save(c, { rooms: [space], whole: false });
-    load(space);
     const i = d.spaces.findIndex((x) => x.id === space);
     if (auto && i < d.spaces.length - 1) timer.current = setTimeout(() => setSpace(d.spaces[i + 1].id), 600);  // Auto-advance
   };
   return <section className="space-y-5" data-testid="p3-pattern">
     <div className="flex flex-wrap items-center justify-between gap-3"><Chips d={d} cur={space} onPick={setSpace} mode="pattern" />
-      <label className="flex items-center gap-2 text-xs text-ink/60" data-testid="p3-auto">Auto-advance<Toggle checked={auto} onChange={setAuto} label="Auto-advance" testid="p3-auto-toggle" /></label></div>
+      <label className="flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs text-ink/60" data-testid="p3-auto">Auto-advance<Toggle checked={auto} onChange={setAuto} label="Auto-advance" testid="p3-auto-toggle" /></label></div>
     {!cards.length ? <Empty /> : <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" data-testid="p3-pattern-grid">
       {cards.map((c, i) => <Card key={c.key} c={c} chip={chipFor(d)(c)} onOpen={() => { h.setView(i); h.mirror(c); }} onInfo={() => h.setInfo(c)} onHeart={() => love(c).catch((e) => toast.error(errMsg(e)))} />)}</div>}
-    <Overlays h={{ ...h, save: async (c, sel) => { const r = await h.save(c, sel); load(space); return r; } }} list={cards} d={d} current={space} chipOf={chipFor(d)} />
+    <Overlays h={h} list={cards} d={d} current={space} chipOf={chipFor(d)} />
   </section>;
 }
 
@@ -98,17 +101,17 @@ function Row({ r, d, h, only, onOpen }) {
   </div>;
 }
 
-function SpecificView({ sid, patch, onDone }) {
-  const { d, setD, space, setSpace } = useInspo(sid);
+function SpecificView({ sid, patch, onDone, init }) {
+  const { d, setD, space, setSpace, recount } = useInspo(sid, init, patch, "specific");
   const [only, setOnly] = useState(false);
-  const h = useHearts(sid, d, setD, patch);
+  const h = useHearts(sid, d, setD, patch, recount);
   const flat = useMemo(() => (d?.space?.categories || []).flatMap((r) => r.cards), [d]);
   if (!d) return <div className="h-64 animate-pulse rounded-3xl bg-paper-2" data-testid="p3-loading" />;
   if (!d.vv) return onDone(d);
   const top = d.space.patterns.find((c) => d.hearts[c.key]) || d.space.patterns.find((c) => c.show_default);
   return <section className="space-y-5" data-testid="p3-specific">
     <div className="flex flex-wrap items-center justify-between gap-3"><Chips d={d} cur={space} onPick={setSpace} mode="specific" />
-      <label className="flex items-center gap-2 text-xs text-ink/60" data-testid="p3-hearted-only">Hearted only<Toggle checked={only} onChange={setOnly} label="Hearted only" testid="p3-hearted-only-toggle" /></label></div>
+      <label className="flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs text-ink/60" data-testid="p3-hearted-only">Hearted only<Toggle checked={only} onChange={setOnly} label="Hearted only" testid="p3-hearted-only-toggle" /></label></div>
     {top && <div className="flex items-center gap-3" data-testid="p3-top-pattern"><img src={src(top.img)} alt="" className="h-14 w-14 rounded-2xl object-cover" />
       <span className="text-xs text-ink/55">{d.hearts[top.key] ? "Chosen pattern" : "Default pattern"}</span></div>}
     {!d.space.categories.length ? <Empty /> : d.space.categories.map((r) => <Row key={r.id} r={r} d={d} h={h} only={only} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
@@ -116,17 +119,18 @@ function SpecificView({ sid, patch, onDone }) {
   </section>;
 }
 
-export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing }) {
-  const [tab, setTab] = useState("pattern");
+export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, init }) {
+  const [tab, setTab] = useState(() => (TABS.some(([k]) => k === init?.sub) ? init.sub : "pattern"));  // reopening a meeting resumes its tab + space
+  const pick = (k) => { setTab(k); if (k === "inspirational" || k === "woa") patch?.({ sub: k }); };
   const [legacy, setLegacy] = useState(false);
   const fallback = <InspirationChapter fam={fam} flatRooms={flatRooms} role={role} sid={sid} onViewing={onViewing} />;
   if (legacy) return <div data-testid="p3-legacy"><p className="mb-5 text-sm text-ink/55" data-testid="p3-coming-soon">Patterns for this home are coming soon</p>{fallback}</div>;
   const toLegacy = () => { setTimeout(() => setLegacy(true)); return null; };
   return <div data-testid="p3-inspiration">
-    <div className="mb-6 flex gap-6 overflow-x-auto border-b border-ink/10" role="tablist" data-testid="p3-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} data-testid={`p3-tab-${k}`}
+    <div className="mb-6 flex gap-6 overflow-x-auto border-b border-ink/10" role="tablist" data-testid="p3-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => pick(k)} data-testid={`p3-tab-${k}`}
       className={`-mb-px min-h-[44px] shrink-0 border-b-2 pb-3 font-serif text-lg transition-colors duration-200 ${tab === k ? "border-ink text-ink" : "border-transparent text-ink/45 hover:text-ink/75"}`}>{l}</button>)}</div>
-    {tab === "pattern" && <PatternView sid={sid} patch={patch} onDone={toLegacy} />}
-    {tab === "specific" && <SpecificView sid={sid} patch={patch} onDone={toLegacy} />}
+    {tab === "pattern" && <PatternView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
+    {tab === "specific" && <SpecificView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
     {(tab === "inspirational" || tab === "woa") && <InspirationChapter key={tab} fam={fam} flatRooms={flatRooms} role={role} sid={sid} onViewing={onViewing} forceTab={tab} />}
   </div>;
 }

@@ -323,7 +323,7 @@ class PresentPatch(BaseModel):
     focus: Optional[dict] = Field(default=None, description="What the tablet is looking at: theme, style_id, room_id, item_key (TV follows)")
     viewer: Optional[dict] = Field(default=None, description="Shared image viewer on the tablet: {asset_id, caption, label} mirrored on the TV; {} closes it")
     tour: Optional[dict] = Field(default=None, description="FM1 Show on TV: {tour_id, room} opens that walkthrough full screen on the TV; {} closes it")
-    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours)$", description="PRE1: InDesign sub-tab (TV follows)")
+    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|pattern|specific|inspirational|woa)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
     walk: Optional[str] = Field(default=None, pattern="^(auto|gallery|fallback|unavailable)$", description="PRE1: Welcome / Your home walkthrough mode (TV follows)")
 
 
@@ -529,6 +529,13 @@ async def tv_chapter(link, s, f):
         ids = {x["asset_id"] for x in ([p["plan2d"]] if p.get("plan2d") else []) + (p.get("views3d") or [])}
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(ids | set(link.get("assets") or []))}})
         return {"your_flat": yf}
+    if s["chapter"] == "inspiration" and s.get("sub") in ("pattern", "specific"):  # PRE3: the TV follows the tab + space chip
+        import card1
+        p3 = await card1.tv_inspo(s)
+        ids = sorted({c["asset_id"] for c in p3["cards"] if c.get("asset_id")} | ({(s.get("viewer") or {})["asset_id"]} if (s.get("viewer") or {}).get("asset_id") else set()))
+        if (link.get("assets") or []) != ids:
+            await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": ids}})
+        return {"p3": p3}
     if s["chapter"] not in ("indesign", "customise", "moodboards", "review") or not f.get("flats"):
         return {}
     try:

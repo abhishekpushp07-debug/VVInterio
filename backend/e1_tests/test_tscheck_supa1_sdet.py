@@ -52,7 +52,10 @@ def test_switches_off_mirror_409_no_supabase_records():
     assert d["switches"] == {"new_uploads": False, "mirror": False}
     r = c.post("/storage/supabase/mirror/marine")
     assert r.status_code == 409, r.text
-    assert _db().store_files.count_documents({"store": "supabase", "key": {"$not": {"$regex": "^tscheck/"}}}) == 0
+    sb = {"store": "supabase", "key": {"$not": {"$regex": "^tscheck/"}}}
+    assert _db().store_files.count_documents({**sb, "area": "marine"}) == 0  # Mirror never ran
+    # SUPA2: the owner's preview trial puts new uploads in Supabase — each one keeps its Emergent backup
+    assert _db().store_files.count_documents({**sb, "emergent_path": {"$in": [None, ""]}}) == 0
 
 
 def test_marine_media_serving():

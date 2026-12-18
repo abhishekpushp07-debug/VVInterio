@@ -90,3 +90,48 @@ def test_isolation_and_roles(fx):
     b = inspo(fx, "B")
     assert b["hearts"] == {}
     assert httpx.get(f"{BASE}/card1/{fx['A']['session']}/inspo", timeout=30).status_code == 401
+
+
+def test_r1_tv_follows_tab_and_space_and_reopen_restores(fx):
+    o, sa = fx["o"], fx["A"]["session"]
+    d = inspo(fx)
+    sp = d["spaces"][1]
+    tok = httpx.post(f"{BASE}/public/tv/claim", json={"code": o.post(f"/present/{sa}/tv").json()["code"]}).json()["token"]
+    t0 = time.time()
+    assert o.patch(f"/present/{sa}", json={"chapter": "inspiration", "sub": "pattern", "focus": {"p3_space": sp["id"]}}).status_code == 200
+    tv = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}).json()
+    assert time.time() - t0 < 2 and tv["p3"]["tab"] == "Pattern" and tv["p3"]["space"] == sp["name"] and len(tv["p3"]["cards"]) == 3
+    assert "staff" not in str(tv["p3"]).lower() and "price" not in str(tv["p3"]).lower()
+    img = httpx.get(f"{BASE}/public/tv/media/{tv['p3']['cards'][0]['asset_id']}/card", params={"token": tok})
+    assert img.status_code == 200
+    o.patch(f"/present/{sa}", json={"sub": "specific", "focus": {"p3_space": d["spaces"][0]["id"]}})
+    tv = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}).json()
+    assert tv["p3"]["tab"] == "Specific" and tv["p3"]["space"] == "Living room" and len(tv["p3"]["cards"]) > 12
+    s = o.get(f"/present/{sa}").json()
+    assert s["sub"] == "specific" and s["focus"]["p3_space"] == d["spaces"][0]["id"]  # reopening resumes tab + space
+    o.patch(f"/present/{sa}", json={"sub": "woa"})
+    assert "p3" not in httpx.get(f"{BASE}/public/tv/state", params={"token": tok}).json()  # existing tabs keep their TV view
+    o.post(f"/present/{sa}/tv/end")
+
+
+def test_r3_product_heart_keeps_pattern_default_and_r4_no_details(fx):
+    d = inspo(fx)
+    liv = d["spaces"][0]["id"]
+    sofa = next(r for r in d["space"]["categories"] if r["name"] == "Sofa")
+    cush = next(r for r in d["space"]["categories"] if r["name"] == "Cushions")
+    heart(fx, cush["cards"][1], liv)
+    d = inspo(fx)
+    if not any(c["key"] in d["hearts"] for c in d["space"]["patterns"]):
+        assert any(c["show_default"] for c in d["space"]["patterns"])  # a hearted product never hides the default pattern
+    sofa2 = next(r for r in d["space"]["categories"] if r["name"] == "Sofa")
+    if not any(c["key"] in d["hearts"] and not d["hearts"][c["key"]].get("unavailable") for c in sofa2["cards"]):
+        assert any(c["show_default"] for c in sofa2["cards"])  # nor another category's default
+    assert d["spaces"][0]["chosen"] >= 1
+    bare = [c for c in sofa["cards"] if not any(c["details"].get(k) for k in ("name", "size", "material", "finish", "notes"))]
+    assert bare, "fixture must include a no-details item"
+    fx["o"].post(f"/card1/{fx['A']['session']}/unheart", json={"key": cush["cards"][1]["key"]})
+
+
+def test_r6_vv_flat_has_no_flat_type(fx):
+    f = fx["o"].get(f"/families/{fx['A']['family']}").json()
+    assert not f["flats"][0].get("flat_type")  # Present shows picks inline for Choose items / Summary instead of calling these

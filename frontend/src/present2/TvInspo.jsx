@@ -1,0 +1,13 @@
+import { BASE } from "../lib/api";
+
+// PRE3 TV: the Inspiration tab + space the tablet is on, with that space's cards (no prices, no staff hints).
+export function TvInspo({ p, token }) {
+  return <section className="mx-auto max-w-[1700px] space-y-8" data-testid="tv-p3">
+    <header><div className="text-xs font-bold uppercase tracking-[0.2em] text-[#17628D]" data-testid="tv-p3-tab">{p.tab}</div>
+      <h1 className="font-serif text-6xl text-ink" data-testid="tv-p3-space">{p.space || "Your home"}</h1></header>
+    {p.cards.length ? <div className="grid grid-cols-3 gap-5 xl:grid-cols-4" data-testid="tv-p3-grid">{p.cards.map((c) => <figure key={c.key} className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#EFE9E0]" data-testid={`tv-p3-card-${c.key}`}>
+      {c.asset_id && <img src={`${BASE}/api/public/tv/media/${c.asset_id}/card?token=${token}`} alt="" className="h-full w-full object-cover" />}
+      {c.hearted && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-[#A2384B]" data-testid={`tv-p3-heart-${c.key}`}>♥ {c.chip}</span>}
+    </figure>)}</div> : <p className="text-2xl text-ink/50" data-testid="tv-p3-empty">Nothing here yet</p>}
+  </section>;
+}
