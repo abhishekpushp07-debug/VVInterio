@@ -36,6 +36,7 @@ export function SpecItem({ it, tags, canEdit, sel, onSel, onFlats, onHide, onCha
       <div className="flex flex-wrap gap-1"><Chip data-testid={`${testid}-category`}>{it.category} · {it.room}</Chip>{it.level !== "any" && <Chip tone="sky" data-testid={`${testid}-level`}>{it.level_label}</Chip>}
         {it.private && <Chip data-testid={`${testid}-private`}>Private</Chip>}</div>
       {it.caption && <p className="text-sm text-ink/75" data-testid={`${testid}-caption`}>{it.caption}</p>}
+      {it.origin_label && <p className="text-xs text-ink/55" data-testid={`${testid}-origin`}>{it.origin_label}</p>}
       {it.from && <p className="text-xs font-semibold text-ink/55" data-testid={`${testid}-from`}>{it.from}{it.hidden ? " · hidden here" : ""}</p>}
       <div className="flex items-center justify-between gap-1">
         {!archived && !it.from ? <button type="button" onClick={onFlats} className="text-xs font-semibold text-brass underline" data-testid={`${testid}-shown`}>Shown in {it.shown_in} flat{it.shown_in === 1 ? "" : "s"}</button> : <span />}

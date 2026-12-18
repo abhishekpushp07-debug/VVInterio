@@ -128,7 +128,7 @@ async def job_page(jid: str, user=Depends(spec1.WRITE)):
     if j["status"] != "done" or job_out(j)["expired"]:
         return res
     by = {}
-    async for c in db.pdf_candidates.find({"job_id": jid}, {"_id": 0}).sort([("page", 1), ("kind", -1), ("order", 1)]):
+    async for c in db.pdf_candidates.find({"job_id": jid}, {"_id": 0}).sort([("page", 1), ("kind", 1), ("order", 1)]):  # photos first, the whole-page image last
         g = by.setdefault(c["page"], {"page": c["page"], "candidates": [], "filtered": []})
         g["filtered" if c["status"] == "filtered" else "candidates"].append(cand_out(c))
     res["pages"] = list(by.values())
