@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T11:13:45.255752+00:00",
+ "at": "2026-12-18T11:55:07.907840+00:00",
  "rows": [
   {
    "board": "MB-003",
@@ -464,54 +464,6 @@
     "#7A4F35"
    ],
    "need": "600\u00d7600 px"
-  },
-  {
-   "board": "MB-224",
-   "room": "Balcony",
-   "level": "modern",
-   "slot": "hero",
-   "picture_id": "82cdc69b6d42",
-   "reason": "known rejected: low-rise houses, palms and tiled roof in view",
-   "palette": [
-    "#EDE2CF",
-    "#8A5A35",
-    "#6E7F4E",
-    "#B08A48",
-    "#4A2E1C"
-   ],
-   "need": "1128\u00d7600 px"
-  },
-  {
-   "board": "MB-224",
-   "room": "Balcony",
-   "level": "modern",
-   "slot": "flat",
-   "picture_id": "c62289ede198",
-   "reason": "known rejected: palm trees in the balcony view",
-   "palette": [
-    "#EDE2CF",
-    "#8A5A35",
-    "#6E7F4E",
-    "#B08A48",
-    "#4A2E1C"
-   ],
-   "need": "1040\u00d71200 px"
-  },
-  {
-   "board": "MB-224",
-   "room": "Balcony",
-   "level": "modern",
-   "slot": "r2",
-   "picture_id": "e5ce3ccfe8b6",
-   "reason": "known rejected: European tilt-turn window, ground-floor terrace",
-   "palette": [
-    "#EDE2CF",
-    "#8A5A35",
-    "#6E7F4E",
-    "#B08A48",
-    "#4A2E1C"
-   ],
-   "need": "628\u00d7492 px"
   },
   {
    "board": "MB-228",
@@ -1778,22 +1730,6 @@
    "need": "620\u00d7380 px"
   },
   {
-   "board": "MB-119",
-   "room": "Dining",
-   "level": "royal",
-   "slot": "flat",
-   "picture_id": "682cee995b35",
-   "reason": "known rejected: low floor: neighbouring building at eye level",
-   "palette": [
-    "#F1F0EC",
-    "#24467E",
-    "#1A2440",
-    "#B8913F",
-    "#5E4030"
-   ],
-   "need": "780\u00d71240 px"
-  },
-  {
    "board": "MB-221",
    "room": "Study",
    "level": "modern",
@@ -1810,20 +1746,69 @@
    "need": "840\u00d71120 px"
   },
   {
-   "board": "MB-413",
-   "room": "Master bedroom",
-   "level": "modern",
-   "slot": "hero",
-   "picture_id": null,
-   "reason": "earlier held (MBR5): not enough distinct on-style photos of this room",
+   "board": "MB-019",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "8478b9b1fc90",
+   "reason": "known rejected: garden dome with readable 'YEAR' sign and a spirit-house shrine; commercial/people/text words: 'hotel'",
    "palette": [
-    "#F1E9D9",
-    "#A0673A",
-    "#C9962E",
-    "#2E6E70",
-    "#B8592E"
+    "#F1EBDF",
+    "#9AA58E",
+    "#4E5B4A",
+    "#C08A64",
+    "#B89068",
+    "#2D2B28"
    ],
-   "need": "840\u00d71120 px"
+   "need": "1040\u00d71200 px"
+  },
+  {
+   "board": "MB-039",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "24c4ac9df567",
+   "reason": "known rejected: painted ground-floor house porch (same as MB-009)",
+   "palette": [
+    "#F2EFEA",
+    "#CFC6BA",
+    "#A39C93",
+    "#6B4E3A",
+    "#2F4B3F"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-243",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "17581c6ee1c4",
+   "reason": "known rejected: framed print of horses with riders (people); Nordic house with garden view",
+   "palette": [
+    "#F4F1EA",
+    "#6E93A8",
+    "#B96A4B",
+    "#45474A",
+    "#8B6A4C"
+   ],
+   "need": "780\u00d71240 px"
+  },
+  {
+   "board": "MB-286",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "271a1305431c",
+   "reason": "known rejected: villa living room with fireplace and a garden at ground level",
+   "palette": [
+    "#EFE4C4",
+    "#C25A7C",
+    "#4F7F94",
+    "#4A4A48",
+    "#C9B79D"
+   ],
+   "need": "1040\u00d71200 px"
   }
  ]
 }

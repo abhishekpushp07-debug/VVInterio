@@ -1,28 +1,23 @@
 {
  "for": "independent tester whole-board native review (not self-checked)",
- "at": "2026-12-18T11:42:20.633213+00:00",
- "changed_first": 367,
+ "at": "2026-12-18T12:00:10.936534+00:00",
+ "changed_first": 363,
  "boards": [
   {
    "board": "MB-001",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-001-v5-arch_grid",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-002",
-   "room": "Master bedroom",
-   "level": "minimal",
-   "render_id": "MB-002-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-004",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-004-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-004-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-008",
@@ -30,7 +25,8 @@
    "level": "minimal",
    "render_id": "MB-008-v6-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-009",
@@ -38,177 +34,152 @@
    "level": "minimal",
    "render_id": "MB-009-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-010",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-010-v6-scrapbook",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-011",
-   "room": "Master bedroom",
-   "level": "minimal",
-   "render_id": "MB-011-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-012",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-012-v7-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-012-v8-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-013",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-013-v6-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-013-v7-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-016",
    "room": "Foyer",
    "level": "minimal",
-   "render_id": "MB-016-v6-washi",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-017",
-   "room": "Pooja",
-   "level": "minimal",
-   "render_id": "MB-017-v3-flatlay",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-019",
-   "room": "Balcony",
-   "level": "minimal",
-   "render_id": "MB-019-v4-washi",
+   "render_id": "MB-016-v7-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "tester_passed": false
   },
   {
    "board": "MB-020",
    "room": "Living room",
    "level": "minimal",
-   "render_id": "MB-020-v7-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-020-v10-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-021",
    "room": "Master bedroom",
    "level": "minimal",
-   "render_id": "MB-021-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-021-v8-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-022",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-022-v6-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-022-v7-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-023",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-023-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-023-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-024",
    "room": "Kids room",
    "level": "minimal",
-   "render_id": "MB-024-v4-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-024-v5-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-026",
    "room": "Foyer",
    "level": "minimal",
-   "render_id": "MB-026-v5-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-026-v6-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-028",
    "room": "Bath",
    "level": "minimal",
-   "render_id": "MB-028-v8-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-028-v9-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-030",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-030-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-031",
    "room": "Master bedroom",
    "level": "minimal",
-   "render_id": "MB-031-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-031-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-032",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-032-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-032-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-033",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-033-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-033-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-038",
    "room": "Bath",
    "level": "minimal",
-   "render_id": "MB-038-v7-washi",
+   "render_id": "MB-038-v6-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
-  },
-  {
-   "board": "MB-039",
-   "room": "Balcony",
-   "level": "minimal",
-   "render_id": "MB-039-v4-flatlay",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-041",
-   "room": "Master bedroom",
-   "level": "minimal",
-   "render_id": "MB-041-v5-arch_grid",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-042",
-   "room": "Dining",
-   "level": "minimal",
-   "render_id": "MB-042-v5-flatlay",
-   "changed_in_mbr6": true
+   "tester_passed": false
   },
   {
    "board": "MB-043",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-043-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-043-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-044",
    "room": "Kids room",
    "level": "minimal",
-   "render_id": "MB-044-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-044-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-045",
@@ -216,7 +187,8 @@
    "level": "minimal",
    "render_id": "MB-045-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-047",
@@ -224,98 +196,112 @@
    "level": "minimal",
    "render_id": "MB-047-v6-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-048",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-048-v6-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-050",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-050-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-051",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-051-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-053",
    "room": "Study",
    "level": "modern",
    "render_id": "MB-053-v4-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-054",
    "room": "Foyer",
    "level": "modern",
-   "render_id": "MB-054-v4-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-054-v5-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-056",
    "room": "Bath",
    "level": "modern",
    "render_id": "MB-056-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-058",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-058-v4-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-059",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-059-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-060",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-060-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-061",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-061-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-062",
    "room": "Kids room",
    "level": "royal",
-   "render_id": "MB-062-v4-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-062-v5-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-063",
    "room": "Study",
    "level": "royal",
-   "render_id": "MB-063-v7-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-063-v8-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-064",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-064-v4-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-065",
@@ -323,7 +309,8 @@
    "level": "royal",
    "render_id": "MB-065-v6-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-066",
@@ -331,105 +318,120 @@
    "level": "royal",
    "render_id": "MB-066-v5-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-067",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-067-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-068",
    "room": "Master bedroom",
    "level": "modern",
-   "render_id": "MB-068-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-068-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-069",
    "room": "Dining",
    "level": "modern",
-   "render_id": "MB-069-v6-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-069-v8-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-070",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-070-v5-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-070-v6-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-071",
    "room": "Kids room",
    "level": "modern",
    "render_id": "MB-071-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-072",
    "room": "Study",
    "level": "modern",
    "render_id": "MB-072-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-074",
    "room": "Bath",
    "level": "modern",
-   "render_id": "MB-074-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-074-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-076",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-076-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-077",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-077-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-078",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-078-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-079",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-079-v5-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-079-v6-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-081",
    "room": "Study",
    "level": "modern",
    "render_id": "MB-081-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-082",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-082-v4-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-084",
    "room": "Bath",
    "level": "modern",
    "render_id": "MB-084-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-085",
@@ -437,7 +439,8 @@
    "level": "modern",
    "render_id": "MB-085-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-088",
@@ -445,92 +448,96 @@
    "level": "modern",
    "render_id": "MB-088-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
-  },
-  {
-   "board": "MB-089",
-   "room": "Kitchen",
-   "level": "modern",
-   "render_id": "MB-089-v4-flatlay",
-   "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-091",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-091-v6-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-092",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-092-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-095",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-095-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-096",
    "room": "Bath",
    "level": "royal",
-   "render_id": "MB-096-v6-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-096-v7-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-097",
    "room": "Balcony",
    "level": "royal",
-   "render_id": "MB-097-v4-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-097-v5-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-098",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-098-v6-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-099",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-099-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-100",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-100-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-101",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-101-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-101-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-103",
    "room": "Study",
    "level": "royal",
    "render_id": "MB-103-v4-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-104",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-104-v4-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-105",
@@ -538,7 +545,8 @@
    "level": "royal",
    "render_id": "MB-105-v6-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-106",
@@ -546,42 +554,56 @@
    "level": "royal",
    "render_id": "MB-106-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-107",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-107-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-109",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-109-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-110",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-110-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-112",
    "room": "Study",
    "level": "royal",
-   "render_id": "MB-112-v4-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-112-v5-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-117",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-117-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
+  },
+  {
+   "board": "MB-119",
+   "room": "Dining",
+   "level": "royal",
+   "render_id": "MB-119-v5-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-121",
@@ -589,35 +611,40 @@
    "level": "royal",
    "render_id": "MB-121-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-125",
    "room": "Dining",
    "level": "royal",
-   "render_id": "MB-125-v7-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-125-v8-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-126",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-126-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-126-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-128",
    "room": "Study",
    "level": "royal",
-   "render_id": "MB-128-v5-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-128-v6-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-129",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-129-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-130",
@@ -625,56 +652,64 @@
    "level": "royal",
    "render_id": "MB-130-v6-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-132",
    "room": "Living room",
    "level": "modern",
-   "render_id": "MB-132-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-132-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-133",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-133-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-134",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-134-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-135",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-135-v6-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-135-v7-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-137",
    "room": "Study",
    "level": "modern",
-   "render_id": "MB-137-v5-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-137-v6-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-138",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-138-v4-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-140",
    "room": "Bath",
    "level": "modern",
-   "render_id": "MB-140-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-140-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-141",
@@ -682,7 +717,8 @@
    "level": "modern",
    "render_id": "MB-141-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-143",
@@ -690,7 +726,8 @@
    "level": "modern",
    "render_id": "MB-143-v4-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-145",
@@ -698,77 +735,88 @@
    "level": "modern",
    "render_id": "MB-145-v4-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-147",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-147-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-148",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-148-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-149",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-149-v4-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-150",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-150-v6-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-151",
    "room": "Kids room",
    "level": "modern",
    "render_id": "MB-151-v4-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-154",
    "room": "Bath",
    "level": "modern",
-   "render_id": "MB-154-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-154-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-155",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-155-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-156",
    "room": "Master bedroom",
    "level": "minimal",
    "render_id": "MB-156-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-157",
    "room": "Dining",
    "level": "minimal",
    "render_id": "MB-157-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-160",
    "room": "Study",
    "level": "minimal",
-   "render_id": "MB-160-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-160-v6-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-161",
@@ -776,7 +824,8 @@
    "level": "minimal",
    "render_id": "MB-161-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-162",
@@ -784,7 +833,8 @@
    "level": "minimal",
    "render_id": "MB-162-v5-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-164",
@@ -792,7 +842,8 @@
    "level": "modern",
    "render_id": "MB-164-v5-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-167",
@@ -800,28 +851,32 @@
    "level": "modern",
    "render_id": "MB-167-v5-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-172",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-172-v7-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-174",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-174-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-175",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-175-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-175-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-176",
@@ -829,49 +884,55 @@
    "level": "modern",
    "render_id": "MB-176-v5-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "tester_passed": false
   },
   {
    "board": "MB-177",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-177-v4-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-178",
    "room": "Bath",
    "level": "modern",
-   "render_id": "MB-178-v5-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-178-v6-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-181",
    "room": "Master bedroom",
    "level": "minimal",
    "render_id": "MB-181-v6-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-182",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-182-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-182-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-183",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-183-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-185",
    "room": "Study",
    "level": "minimal",
    "render_id": "MB-185-v4-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-186",
@@ -879,14 +940,16 @@
    "level": "minimal",
    "render_id": "MB-186-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-187",
    "room": "Bath",
    "level": "minimal",
    "render_id": "MB-187-v6-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-188",
@@ -894,28 +957,32 @@
    "level": "minimal",
    "render_id": "MB-188-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-189",
    "room": "Living room",
    "level": "minimal",
-   "render_id": "MB-189-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-189-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-191",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-191-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-191-v8-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-192",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-192-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-192-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-194",
@@ -923,15 +990,16 @@
    "level": "minimal",
    "render_id": "MB-194-v4-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-195",
    "room": "Foyer",
    "level": "minimal",
-   "render_id": "MB-195-v4-scrapbook",
+   "render_id": "MB-195-v5-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "tester_passed": false
   },
   {
    "board": "MB-196",
@@ -939,7 +1007,8 @@
    "level": "minimal",
    "render_id": "MB-196-v6-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-197",
@@ -947,56 +1016,64 @@
    "level": "minimal",
    "render_id": "MB-197-v4-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-198",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-198-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-199",
    "room": "Master bedroom",
    "level": "modern",
-   "render_id": "MB-199-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-199-v5-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-200",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-200-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-201",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-201-v6-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-202",
    "room": "Kids room",
    "level": "modern",
    "render_id": "MB-202-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-203",
    "room": "Study",
    "level": "modern",
    "render_id": "MB-203-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-204",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-204-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-205",
@@ -1004,7 +1081,8 @@
    "level": "modern",
    "render_id": "MB-205-v8-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-206",
@@ -1012,56 +1090,64 @@
    "level": "modern",
    "render_id": "MB-206-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-207",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-207-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-208",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-208-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-209",
    "room": "Dining",
    "level": "royal",
-   "render_id": "MB-209-v7-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-209-v8-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-210",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-210-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-210-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-211",
    "room": "Kids room",
    "level": "royal",
-   "render_id": "MB-211-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-211-v6-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-212",
    "room": "Study",
    "level": "royal",
-   "render_id": "MB-212-v7-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-212-v8-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-214",
    "room": "Bath",
    "level": "royal",
    "render_id": "MB-214-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-215",
@@ -1069,28 +1155,32 @@
    "level": "royal",
    "render_id": "MB-215-v4-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-217",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-217-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-218",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-218-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-219",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-219-v7-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-219-v8-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-223",
@@ -1098,21 +1188,24 @@
    "level": "modern",
    "render_id": "MB-223-v5-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-225",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-225-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-227",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-227-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-229",
@@ -1120,7 +1213,8 @@
    "level": "royal",
    "render_id": "MB-229-v7-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-230",
@@ -1128,49 +1222,56 @@
    "level": "royal",
    "render_id": "MB-230-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-232",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-232-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-233",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-233-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-234",
    "room": "Dining",
    "level": "royal",
-   "render_id": "MB-234-v6-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-234-v7-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-235",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-235-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-235-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-236",
    "room": "Study",
    "level": "royal",
    "render_id": "MB-236-v6-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-237",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-237-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-238",
@@ -1178,7 +1279,8 @@
    "level": "royal",
    "render_id": "MB-238-v5-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-239",
@@ -1186,14 +1288,16 @@
    "level": "royal",
    "render_id": "MB-239-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-240",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-240-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-241",
@@ -1201,28 +1305,24 @@
    "level": "minimal",
    "render_id": "MB-241-v5-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-242",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-242-v5-flatlay",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-243",
-   "room": "Kitchen",
-   "level": "minimal",
-   "render_id": "MB-243-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-242-v6-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-244",
    "room": "Study",
    "level": "minimal",
-   "render_id": "MB-244-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-244-v6-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-245",
@@ -1230,42 +1330,48 @@
    "level": "minimal",
    "render_id": "MB-245-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-248",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-248-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-250",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-250-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-251",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-251-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-251-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-252",
    "room": "Kids room",
    "level": "modern",
-   "render_id": "MB-252-v3-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-252-v4-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-254",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-254-v6-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-255",
@@ -1273,35 +1379,40 @@
    "level": "modern",
    "render_id": "MB-255-v6-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-256",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-256-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-257",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-257-v6-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-258",
    "room": "Dining",
    "level": "royal",
-   "render_id": "MB-258-v7-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-258-v8-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-259",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-259-v6-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-259-v7-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-260",
@@ -1309,42 +1420,48 @@
    "level": "royal",
    "render_id": "MB-260-v7-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-261",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-261-v4-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-264",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-264-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-265",
    "room": "Master bedroom",
    "level": "minimal",
    "render_id": "MB-265-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-266",
    "room": "Dining",
    "level": "minimal",
    "render_id": "MB-266-v7-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-267",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-267-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-269",
@@ -1352,7 +1469,8 @@
    "level": "minimal",
    "render_id": "MB-269-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-270",
@@ -1360,15 +1478,16 @@
    "level": "minimal",
    "render_id": "MB-270-v6-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-271",
    "room": "Bath",
    "level": "minimal",
-   "render_id": "MB-271-v6-arch_grid",
+   "render_id": "MB-271-v5-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "tester_passed": false
   },
   {
    "board": "MB-273",
@@ -1376,21 +1495,24 @@
    "level": "modern",
    "render_id": "MB-273-v5-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-274",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-274-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-276",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-276-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-279",
@@ -1398,7 +1520,8 @@
    "level": "modern",
    "render_id": "MB-279-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-280",
@@ -1406,42 +1529,40 @@
    "level": "modern",
    "render_id": "MB-280-v5-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-282",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-282-v5-flatlay",
-   "changed_in_mbr6": true
-  },
-  {
-   "board": "MB-286",
-   "room": "Living room",
-   "level": "minimal",
-   "render_id": "MB-286-v6-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-288",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-288-v5-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-288-v7-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-291",
    "room": "Foyer",
    "level": "minimal",
-   "render_id": "MB-291-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-291-v7-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-292",
    "room": "Bath",
    "level": "minimal",
-   "render_id": "MB-292-v6-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-292-v7-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-293",
@@ -1449,42 +1570,48 @@
    "level": "minimal",
    "render_id": "MB-293-v4-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-294",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-294-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-295",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-295-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-296",
    "room": "Dining",
    "level": "royal",
-   "render_id": "MB-296-v8-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-296-v9-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-297",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-297-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-297-v9-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-298",
    "room": "Kids room",
    "level": "royal",
-   "render_id": "MB-298-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-298-v6-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-299",
@@ -1492,14 +1619,16 @@
    "level": "royal",
    "render_id": "MB-299-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-300",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-300-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-301",
@@ -1507,63 +1636,80 @@
    "level": "royal",
    "render_id": "MB-301-v6-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-303",
    "room": "Master bedroom",
    "level": "modern",
-   "render_id": "MB-303-v6-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-303-v7-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-304",
    "room": "Dining",
    "level": "modern",
-   "render_id": "MB-304-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-304-v6-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-305",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-305-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-305-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
+  },
+  {
+   "board": "MB-306",
+   "room": "Kids room",
+   "level": "modern",
+   "render_id": "MB-306-v4-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-307",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-307-v6-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-311",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-311-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-312",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-312-v7-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-313",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-313-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-315",
    "room": "Foyer",
    "level": "modern",
-   "render_id": "MB-315-v4-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-315-v5-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-316",
@@ -1571,35 +1717,40 @@
    "level": "modern",
    "render_id": "MB-316-v6-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-317",
    "room": "Living room",
    "level": "minimal",
-   "render_id": "MB-317-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-317-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-318",
    "room": "Master bedroom",
    "level": "minimal",
-   "render_id": "MB-318-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-318-v8-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-319",
    "room": "Dining",
    "level": "minimal",
    "render_id": "MB-319-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-320",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-320-v6-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-322",
@@ -1607,7 +1758,8 @@
    "level": "minimal",
    "render_id": "MB-322-v5-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-324",
@@ -1615,7 +1767,8 @@
    "level": "minimal",
    "render_id": "MB-324-v6-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-325",
@@ -1623,28 +1776,32 @@
    "level": "minimal",
    "render_id": "MB-325-v4-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-326",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-326-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-327",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-327-v5-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-328",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-328-v6-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-328-v8-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-329",
@@ -1652,28 +1809,32 @@
    "level": "royal",
    "render_id": "MB-329-v4-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-333",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-333-v3-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-335",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-335-v4-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-335-v5-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-336",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-336-v3-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-336-v4-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-337",
@@ -1681,35 +1842,40 @@
    "level": "minimal",
    "render_id": "MB-337-v4-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-338",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-338-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-339",
    "room": "Master bedroom",
    "level": "minimal",
    "render_id": "MB-339-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-340",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-340-v5-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-340-v6-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-341",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-341-v3-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-342",
@@ -1717,35 +1883,40 @@
    "level": "minimal",
    "render_id": "MB-342-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-343",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-343-v3-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-344",
    "room": "Master bedroom",
    "level": "minimal",
    "render_id": "MB-344-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-345",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-345-v4-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-345-v5-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-346",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-346-v4-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-347",
@@ -1753,35 +1924,40 @@
    "level": "minimal",
    "render_id": "MB-347-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-348",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-348-v5-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-349",
    "room": "Master bedroom",
    "level": "minimal",
    "render_id": "MB-349-v4-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-350",
    "room": "Dining",
    "level": "minimal",
    "render_id": "MB-350-v4-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-351",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-351-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-352",
@@ -1789,7 +1965,8 @@
    "level": "minimal",
    "render_id": "MB-352-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-353",
@@ -1797,14 +1974,16 @@
    "level": "minimal",
    "render_id": "MB-353-v4-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-355",
    "room": "Dining",
    "level": "minimal",
    "render_id": "MB-355-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-357",
@@ -1812,70 +1991,80 @@
    "level": "minimal",
    "render_id": "MB-357-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-358",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-358-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-359",
    "room": "Master bedroom",
    "level": "modern",
-   "render_id": "MB-359-v5-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-359-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-360",
    "room": "Dining",
    "level": "modern",
-   "render_id": "MB-360-v3-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-360-v4-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-361",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-361-v3-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-361-v4-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-362",
    "room": "Bath",
    "level": "modern",
    "render_id": "MB-362-v3-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-363",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-363-v4-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-364",
    "room": "Master bedroom",
    "level": "royal",
-   "render_id": "MB-364-v4-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-364-v5-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-365",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-365-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-366",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-366-v4-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-367",
@@ -1883,28 +2072,31 @@
    "level": "royal",
    "render_id": "MB-367-v3-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "tester_passed": false
   },
   {
    "board": "MB-368",
    "room": "Living room",
    "level": "modern",
-   "render_id": "MB-368-v3-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-368-v5-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-369",
    "room": "Master bedroom",
    "level": "modern",
-   "render_id": "MB-369-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-369-v6-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-370",
    "room": "Dining",
    "level": "modern",
-   "render_id": "MB-370-v3-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-370-v4-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-372",
@@ -1912,35 +2104,40 @@
    "level": "modern",
    "render_id": "MB-372-v3-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-373",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-373-v4-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-374",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-374-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-375",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-375-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-376",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-376-v3-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-376-v4-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-377",
@@ -1948,7 +2145,8 @@
    "level": "modern",
    "render_id": "MB-377-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-378",
@@ -1956,7 +2154,8 @@
    "level": "modern",
    "render_id": "MB-378-v4-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-379",
@@ -1964,7 +2163,8 @@
    "level": "modern",
    "render_id": "MB-379-v3-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-380",
@@ -1972,49 +2172,56 @@
    "level": "modern",
    "render_id": "MB-380-v3-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-382",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-382-v3-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-384",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-384-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-387",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-387-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-388",
    "room": "Master bedroom",
    "level": "royal",
-   "render_id": "MB-388-v3-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-388-v4-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-389",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-389-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-390",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-390-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-390-v5-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-391",
@@ -2022,35 +2229,39 @@
    "level": "royal",
    "render_id": "MB-391-v4-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "tester_passed": false
   },
   {
    "board": "MB-392",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-392-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-393",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-393-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-394",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-394-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-395",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-395-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-396",
@@ -2058,7 +2269,8 @@
    "level": "royal",
    "render_id": "MB-396-v4-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-397",
@@ -2066,7 +2278,8 @@
    "level": "royal",
    "render_id": "MB-397-v3-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-400",
@@ -2074,42 +2287,48 @@
    "level": "royal",
    "render_id": "MB-400-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-402",
    "room": "Living room",
    "level": "royal",
    "render_id": "MB-402-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-403",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-403-v3-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-408",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-408-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-409",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-409-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-410",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-410-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-411",
@@ -2117,7 +2336,8 @@
    "level": "modern",
    "render_id": "MB-411-v3-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-412",
@@ -2125,7 +2345,8 @@
    "level": "modern",
    "render_id": "MB-412-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-415",
@@ -2133,35 +2354,39 @@
    "level": "modern",
    "render_id": "MB-415-v4-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "tester_passed": false
   },
   {
    "board": "MB-417",
    "room": "Living room",
    "level": "modern",
-   "render_id": "MB-417-v3-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-417-v4-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-418",
    "room": "Master bedroom",
    "level": "modern",
-   "render_id": "MB-418-v3-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-418-v4-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-420",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-420-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-422",
    "room": "Living room",
    "level": "minimal",
-   "render_id": "MB-422-v3-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-422-v4-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-423",
@@ -2169,21 +2394,24 @@
    "level": "minimal",
    "render_id": "MB-423-v4-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-424",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-424-v3-washi",
-   "changed_in_mbr6": true
+   "render_id": "MB-424-v4-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-425",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-425-v4-scrapbook",
-   "changed_in_mbr6": true
+   "render_id": "MB-425-v5-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-429",
@@ -2191,7 +2419,8 @@
    "level": "modern",
    "render_id": "MB-429-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-430",
@@ -2199,42 +2428,48 @@
    "level": "modern",
    "render_id": "MB-430-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-434",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-434-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-437",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-437-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-438",
    "room": "Master bedroom",
    "level": "minimal",
    "render_id": "MB-438-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-439",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-439-v3-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-439-v4-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-440",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-440-v4-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-441",
@@ -2242,35 +2477,40 @@
    "level": "minimal",
    "render_id": "MB-441-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-442",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-442-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-443",
    "room": "Master bedroom",
    "level": "minimal",
-   "render_id": "MB-443-v3-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-443-v4-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-444",
    "room": "Dining",
    "level": "minimal",
    "render_id": "MB-444-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-445",
    "room": "Kitchen",
    "level": "minimal",
-   "render_id": "MB-445-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-445-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-446",
@@ -2278,21 +2518,24 @@
    "level": "minimal",
    "render_id": "MB-446-v3-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-447",
    "room": "Living room",
    "level": "modern",
-   "render_id": "MB-447-v3-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-447-v4-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-450",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-450-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-450-v5-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-451",
@@ -2300,7 +2543,8 @@
    "level": "modern",
    "render_id": "MB-451-v3-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-452",
@@ -2308,49 +2552,56 @@
    "level": "royal",
    "render_id": "MB-452-v3-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-454",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-454-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-455",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-455-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-455-v5-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-456",
    "room": "Bath",
    "level": "royal",
    "render_id": "MB-456-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-457",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-457-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-458",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-458-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-460",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-460-v4-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-460-v5-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-461",
@@ -2358,7 +2609,8 @@
    "level": "modern",
    "render_id": "MB-461-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-463",
@@ -2366,14 +2618,16 @@
    "level": "royal",
    "render_id": "MB-463-v3-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-465",
    "room": "Kitchen",
    "level": "royal",
-   "render_id": "MB-465-v3-flatlay",
-   "changed_in_mbr6": true
+   "render_id": "MB-465-v4-flatlay",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-466",
@@ -2381,7 +2635,8 @@
    "level": "royal",
    "render_id": "MB-466-v3-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-468",
@@ -2389,28 +2644,32 @@
    "level": "royal",
    "render_id": "MB-468-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-469",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-469-v4-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-470",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-470-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-472",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-472-v4-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-477",
@@ -2418,28 +2677,32 @@
    "level": "modern",
    "render_id": "MB-477-v3-scrapbook",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-478",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-478-v3-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-479",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-479-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-480",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-480-v3-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-481",
@@ -2447,7 +2710,8 @@
    "level": "modern",
    "render_id": "MB-481-v3-flatlay",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-482",
@@ -2455,35 +2719,40 @@
    "level": "royal",
    "render_id": "MB-482-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-485",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-485-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-487",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-487-v3-washi",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-489",
    "room": "Dining",
    "level": "minimal",
-   "render_id": "MB-489-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-489-v5-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-490",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-490-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-491",
@@ -2491,7 +2760,8 @@
    "level": "minimal",
    "render_id": "MB-491-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-492",
@@ -2499,28 +2769,32 @@
    "level": "modern",
    "render_id": "MB-492-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-493",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-493-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-494",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-494-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-495",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-495-v3-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-497",
@@ -2528,28 +2802,40 @@
    "level": "modern",
    "render_id": "MB-497-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-499",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-499-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-501",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-501-v4-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-503",
    "room": "Dining",
    "level": "minimal",
    "render_id": "MB-503-v5-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
+  },
+  {
+   "board": "MB-504",
+   "room": "Kitchen",
+   "level": "minimal",
+   "render_id": "MB-504-v4-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-505",
@@ -2557,21 +2843,24 @@
    "level": "minimal",
    "render_id": "MB-505-v3-washi",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-507",
    "room": "Master bedroom",
    "level": "royal",
    "render_id": "MB-507-v3-flatlay",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-508",
    "room": "Dining",
    "level": "royal",
    "render_id": "MB-508-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-510",
@@ -2579,28 +2868,32 @@
    "level": "royal",
    "render_id": "MB-510-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-511",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-511-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-513",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-513-v3-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-514",
    "room": "Kitchen",
    "level": "modern",
-   "render_id": "MB-514-v4-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-514-v7-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-515",
@@ -2608,28 +2901,32 @@
    "level": "modern",
    "render_id": "MB-515-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-517",
    "room": "Master bedroom",
    "level": "modern",
    "render_id": "MB-517-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-518",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-518-v4-scrapbook",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-519",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-519-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-520",
@@ -2637,21 +2934,24 @@
    "level": "modern",
    "render_id": "MB-520-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-521",
    "room": "Living room",
    "level": "minimal",
-   "render_id": "MB-521-v3-arch_grid",
-   "changed_in_mbr6": true
+   "render_id": "MB-521-v4-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-524",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-524-v5-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-525",
@@ -2659,147 +2959,192 @@
    "level": "minimal",
    "render_id": "MB-525-v3-arch_grid",
    "changed_in_mbr6": true,
-   "held_for_review": true
+   "held_for_review": true,
+   "tester_passed": false
   },
   {
    "board": "MB-528",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-528-v3-arch_grid",
-   "changed_in_mbr6": true
+   "changed_in_mbr6": true,
+   "tester_passed": false
   },
   {
    "board": "MB-005",
    "room": "Kids room",
    "level": "minimal",
    "render_id": "MB-005-v4-flatlay-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-007",
    "room": "Foyer",
    "level": "minimal",
    "render_id": "MB-007-v4-flatlay-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-015",
    "room": "Study",
    "level": "minimal",
    "render_id": "MB-015-v4-arch_grid-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
+  },
+  {
+   "board": "MB-089",
+   "room": "Kitchen",
+   "level": "modern",
+   "render_id": "MB-089-v3-flatlay-f1",
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-113",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-113-v4-flatlay",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-136",
    "room": "Kids room",
    "level": "modern",
    "render_id": "MB-136-v6-washi-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-153",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-153-v5-flatlay",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-158",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-158-v5-washi-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-166",
    "room": "Dining",
    "level": "modern",
    "render_id": "MB-166-v4-flatlay-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-180",
    "room": "Living room",
    "level": "minimal",
    "render_id": "MB-180-v4-flatlay-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-213",
    "room": "Foyer",
    "level": "royal",
    "render_id": "MB-213-v4-scrapbook",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-220",
    "room": "Kids room",
    "level": "modern",
    "render_id": "MB-220-v5-flatlay-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-222",
    "room": "Foyer",
    "level": "modern",
    "render_id": "MB-222-v4-scrapbook",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
+  },
+  {
+   "board": "MB-224",
+   "room": "Balcony",
+   "level": "modern",
+   "render_id": "MB-224-v3-washi",
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-262",
    "room": "Bath",
    "level": "royal",
    "render_id": "MB-262-v4-flatlay-f1",
-   "changed_in_mbr6": false
-  },
-  {
-   "board": "MB-306",
-   "room": "Kids room",
-   "level": "modern",
-   "render_id": "MB-306-v3-washi",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-310",
    "room": "Living room",
    "level": "modern",
    "render_id": "MB-310-v4-washi-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-356",
    "room": "Kitchen",
    "level": "minimal",
    "render_id": "MB-356-v3-scrapbook-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-435",
    "room": "Kitchen",
    "level": "modern",
    "render_id": "MB-435-v2-flatlay-f1",
-   "changed_in_mbr6": false
-  },
-  {
-   "board": "MB-504",
-   "room": "Kitchen",
-   "level": "minimal",
-   "render_id": "MB-504-v2-scrapbook-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
   },
   {
    "board": "MB-509",
    "room": "Kitchen",
    "level": "royal",
    "render_id": "MB-509-v2-flatlay-f1",
-   "changed_in_mbr6": false
+   "changed_in_mbr6": false,
+   "tester_passed": false
+  },
+  {
+   "board": "MB-002",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "render_id": "MB-002-v6-scrapbook",
+   "changed_in_mbr6": true,
+   "tester_passed": true
+  },
+  {
+   "board": "MB-011",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "render_id": "MB-011-v5-washi",
+   "changed_in_mbr6": true,
+   "tester_passed": true
+  },
+  {
+   "board": "MB-041",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "render_id": "MB-041-v5-arch_grid",
+   "changed_in_mbr6": true,
+   "tester_passed": true
   }
  ]
 }

@@ -1,8 +1,14 @@
 {
- "at": "2026-12-18T11:06:08.687590+00:00",
- "over_cap_pictures": 5,
+ "at": "2026-12-18T11:54:37.927974+00:00",
+ "over_cap_pictures": 10,
  "changed": [
-  "MB-420"
+  "MB-195",
+  "MB-212",
+  "MB-328",
+  "MB-359",
+  "MB-425",
+  "MB-465",
+  "MB-504"
  ],
  "left": [
   {
@@ -24,13 +30,6 @@
    "slot": "hero",
    "picture_id": "46cecac4fff3",
    "room": "Dining",
-   "level": "minimal"
-  },
-  {
-   "board": "MB-425",
-   "slot": "hero",
-   "picture_id": "fb87cd9b5e3c",
-   "room": "Kitchen",
    "level": "minimal"
   },
   {

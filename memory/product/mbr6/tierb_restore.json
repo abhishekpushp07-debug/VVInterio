@@ -1,0 +1,856 @@
+{
+ "rule": "slots/boards changed or held only for vibe_only (Tier B) pictures got their original back unless dominant or over the cap; spot-checked 12 at poster-crop size (2 re-rejected as all: a68d82bb5ec4 text/showroom, f097a40f1ba3 dominant attic) + 1 CGI vignette",
+ "slots_restored": 97,
+ "boards_changed_back": 73,
+ "boards_back_from_held": [
+  "MB-038",
+  "MB-089",
+  "MB-119",
+  "MB-224",
+  "MB-271"
+ ],
+ "decisions": [
+  {
+   "board": "MB-020",
+   "at": "2026-12-18T11:49:18.115658+00:00",
+   "restored_slots": {
+    "r3": "1c066228afeb"
+   },
+   "replaced_ai": {
+    "r3": "b66816eaba2c"
+   }
+  },
+  {
+   "board": "MB-021",
+   "at": "2026-12-18T11:49:18.120442+00:00",
+   "restored_slots": {
+    "r2": "292e22f6dddf"
+   },
+   "replaced_ai": {
+    "r2": "47c545a39b1c"
+   }
+  },
+  {
+   "board": "MB-028",
+   "at": "2026-12-18T11:49:18.130986+00:00",
+   "restored_slots": {
+    "r1": "275e88b7843a"
+   },
+   "replaced_ai": {
+    "r1": "c4a412d31bb4"
+   }
+  },
+  {
+   "board": "MB-031",
+   "at": "2026-12-18T11:49:18.140796+00:00",
+   "restored_slots": {
+    "b1": "3d069e0202e0",
+    "b3": "bd53d2bb6f9e",
+    "b2": "292e22f6dddf"
+   },
+   "replaced_ai": {
+    "b1": "852f06f8d991",
+    "b3": "5b22a3f4922f",
+    "b2": "d75589fb08ca"
+   }
+  },
+  {
+   "board": "MB-044",
+   "at": "2026-12-18T11:49:18.152625+00:00",
+   "restored_slots": {
+    "b2": "79ab6a4af674"
+   },
+   "replaced_ai": {
+    "b2": "55a70ef87d8f"
+   }
+  },
+  {
+   "board": "MB-062",
+   "at": "2026-12-18T11:49:18.171639+00:00",
+   "restored_slots": {
+    "hero": "90d9879caac6",
+    "flat": "6dc88efa3215"
+   },
+   "replaced_ai": {
+    "hero": "5ad7b9c521c4",
+    "flat": "ff8bad996903"
+   }
+  },
+  {
+   "board": "MB-063",
+   "at": "2026-12-18T11:49:18.177715+00:00",
+   "restored_slots": {
+    "hero": "6872ebb08714"
+   },
+   "replaced_ai": {
+    "hero": "c65f0dcd7188"
+   }
+  },
+  {
+   "board": "MB-068",
+   "at": "2026-12-18T11:49:18.185936+00:00",
+   "restored_slots": {
+    "b3": "0693a535d026",
+    "r3": "4d6c1300e13a"
+   },
+   "replaced_ai": {
+    "b3": "827480d9ebcd",
+    "r3": "bc45b0813cb0"
+   }
+  },
+  {
+   "board": "MB-069",
+   "at": "2026-12-18T11:49:18.191711+00:00",
+   "restored_slots": {
+    "b1": "f097a40f1ba3"
+   },
+   "replaced_ai": {
+    "b1": "9a2e8aa1f372"
+   }
+  },
+  {
+   "board": "MB-070",
+   "at": "2026-12-18T11:49:18.197057+00:00",
+   "restored_slots": {
+    "hero": "0114068e842d"
+   },
+   "replaced_ai": {
+    "hero": "92d0d37c7ea2"
+   }
+  },
+  {
+   "board": "MB-074",
+   "at": "2026-12-18T11:49:18.204747+00:00",
+   "restored_slots": {
+    "r3": "055f572d647e"
+   },
+   "replaced_ai": {
+    "r3": "a8cddeae504f"
+   }
+  },
+  {
+   "board": "MB-079",
+   "at": "2026-12-18T11:49:18.213175+00:00",
+   "restored_slots": {
+    "hero": "93d474d1e8c2"
+   },
+   "replaced_ai": {
+    "hero": "cdef697b8ac9"
+   }
+  },
+  {
+   "board": "MB-096",
+   "at": "2026-12-18T11:49:18.227849+00:00",
+   "restored_slots": {
+    "r2": "055f572d647e"
+   },
+   "replaced_ai": {
+    "r2": "2e265c6c088f"
+   }
+  },
+  {
+   "board": "MB-112",
+   "at": "2026-12-18T11:49:18.244599+00:00",
+   "restored_slots": {
+    "hero": "f1f9cf768878",
+    "flat": "40ac28d312de"
+   },
+   "replaced_ai": {
+    "hero": "c65f0dcd7188",
+    "flat": "87871f170e5a"
+   }
+  },
+  {
+   "board": "MB-125",
+   "at": "2026-12-18T11:49:18.250777+00:00",
+   "restored_slots": {
+    "flat": "682cee995b35"
+   },
+   "replaced_ai": {
+    "flat": "5de4d5677b94"
+   }
+  },
+  {
+   "board": "MB-126",
+   "at": "2026-12-18T11:49:18.255177+00:00",
+   "restored_slots": {
+    "b1": "82d3ee98fbe3"
+   },
+   "replaced_ai": {
+    "b1": "90e00a41a067"
+   }
+  },
+  {
+   "board": "MB-128",
+   "at": "2026-12-18T11:49:18.258892+00:00",
+   "restored_slots": {
+    "hero": "bf8c47e327ec"
+   },
+   "replaced_ai": {
+    "hero": "a23d20a17b4a"
+   }
+  },
+  {
+   "board": "MB-132",
+   "at": "2026-12-18T11:49:18.265515+00:00",
+   "restored_slots": {
+    "r3": "976879187747"
+   },
+   "replaced_ai": {
+    "r3": "ab513767ea03"
+   }
+  },
+  {
+   "board": "MB-135",
+   "at": "2026-12-18T11:49:18.274122+00:00",
+   "restored_slots": {
+    "r1": "30a1448c6715"
+   },
+   "replaced_ai": {
+    "r1": "1f12587fe2a5"
+   }
+  },
+  {
+   "board": "MB-137",
+   "at": "2026-12-18T11:49:18.279334+00:00",
+   "restored_slots": {
+    "r3": "a57163ba801b"
+   },
+   "replaced_ai": {
+    "r3": "bd30ca72837e"
+   }
+  },
+  {
+   "board": "MB-140",
+   "at": "2026-12-18T11:49:18.284531+00:00",
+   "restored_slots": {
+    "b3": "199c43ad154e"
+   },
+   "replaced_ai": {
+    "b3": "b3c2206c8261"
+   }
+  },
+  {
+   "board": "MB-154",
+   "at": "2026-12-18T11:49:18.298215+00:00",
+   "restored_slots": {
+    "b3": "3d4dee1ea120",
+    "r3": "953abea16c66"
+   },
+   "replaced_ai": {
+    "b3": "a8cddeae504f",
+    "r3": "2923dd60cd28"
+   }
+  },
+  {
+   "board": "MB-175",
+   "at": "2026-12-18T11:49:18.312795+00:00",
+   "restored_slots": {
+    "hero": "8deb63dcf04f"
+   },
+   "replaced_ai": {
+    "hero": "dee44ce8a98b"
+   }
+  },
+  {
+   "board": "MB-178",
+   "at": "2026-12-18T11:49:18.317319+00:00",
+   "restored_slots": {
+    "r3": "055f572d647e"
+   },
+   "replaced_ai": {
+    "r3": "0f87aa9b3991"
+   }
+  },
+  {
+   "board": "MB-189",
+   "at": "2026-12-18T11:49:18.328218+00:00",
+   "restored_slots": {
+    "b3": "00adf4d8204b"
+   },
+   "replaced_ai": {
+    "b3": "efa23a69e15f"
+   }
+  },
+  {
+   "board": "MB-191",
+   "at": "2026-12-18T11:49:18.334215+00:00",
+   "restored_slots": {
+    "hero": "b0811af58f6e",
+    "b2": "6fad99a1ce9a",
+    "b3": "f097a40f1ba3"
+   },
+   "replaced_ai": {
+    "hero": "121e2f23b9a3",
+    "b2": "fa5d7f922fd4",
+    "b3": "eaeb34dcb188"
+   }
+  },
+  {
+   "board": "MB-192",
+   "at": "2026-12-18T11:49:18.339212+00:00",
+   "restored_slots": {
+    "b1": "cfa2136e7a84"
+   },
+   "replaced_ai": {
+    "b1": "54fe8d776291"
+   }
+  },
+  {
+   "board": "MB-209",
+   "at": "2026-12-18T11:49:18.359021+00:00",
+   "restored_slots": {
+    "flat": "ec0e05b27638"
+   },
+   "replaced_ai": {
+    "flat": "b97613010c83"
+   }
+  },
+  {
+   "board": "MB-210",
+   "at": "2026-12-18T11:49:18.364070+00:00",
+   "restored_slots": {
+    "r2": "0114068e842d"
+   },
+   "replaced_ai": {
+    "r2": "97e5cea386c1"
+   }
+  },
+  {
+   "board": "MB-211",
+   "at": "2026-12-18T11:49:18.369868+00:00",
+   "restored_slots": {
+    "flat": "9594da9d1d17",
+    "r2": "e39b86f95e8e"
+   },
+   "replaced_ai": {
+    "flat": "a7792c8c308b",
+    "r2": "b32c4701a34d"
+   }
+  },
+  {
+   "board": "MB-219",
+   "at": "2026-12-18T11:49:18.382675+00:00",
+   "restored_slots": {
+    "b1": "de16fa742f16",
+    "b2": "1cff9dcdc1a2"
+   },
+   "replaced_ai": {
+    "b1": "dc8ed850d8c6",
+    "b2": "31c9f27c983f"
+   }
+  },
+  {
+   "board": "MB-234",
+   "at": "2026-12-18T11:49:18.394789+00:00",
+   "restored_slots": {
+    "flat": "682cee995b35"
+   },
+   "replaced_ai": {
+    "flat": "0576cd468eed"
+   }
+  },
+  {
+   "board": "MB-244",
+   "at": "2026-12-18T11:49:18.406718+00:00",
+   "restored_slots": {
+    "hero": "ea95d50ddabd"
+   },
+   "replaced_ai": {
+    "hero": "714448bf859c"
+   }
+  },
+  {
+   "board": "MB-251",
+   "at": "2026-12-18T11:49:18.413825+00:00",
+   "restored_slots": {
+    "r2": "de16fa742f16"
+   },
+   "replaced_ai": {
+    "r2": "aa2d421082a6"
+   }
+  },
+  {
+   "board": "MB-252",
+   "at": "2026-12-18T11:49:18.417993+00:00",
+   "restored_slots": {
+    "flat": "9594da9d1d17",
+    "r1": "79ab6a4af674"
+   },
+   "replaced_ai": {
+    "flat": "490f43fdd672",
+    "r1": "496e53d75d0a"
+   }
+  },
+  {
+   "board": "MB-258",
+   "at": "2026-12-18T11:49:18.425538+00:00",
+   "restored_slots": {
+    "flat": "ec0e05b27638"
+   },
+   "replaced_ai": {
+    "flat": "5de4d5677b94"
+   }
+  },
+  {
+   "board": "MB-259",
+   "at": "2026-12-18T11:49:18.430377+00:00",
+   "restored_slots": {
+    "flat": "82d3ee98fbe3"
+   },
+   "replaced_ai": {
+    "flat": "db74677eba0c"
+   }
+  },
+  {
+   "board": "MB-288",
+   "at": "2026-12-18T11:49:18.448668+00:00",
+   "restored_slots": {
+    "r2": "f097a40f1ba3"
+   },
+   "replaced_ai": {
+    "r2": "c3244e48e170"
+   }
+  },
+  {
+   "board": "MB-291",
+   "at": "2026-12-18T11:49:18.453976+00:00",
+   "restored_slots": {
+    "flat": "d1691fbdfc64"
+   },
+   "replaced_ai": {
+    "flat": "4eaf3ba8994b"
+   }
+  },
+  {
+   "board": "MB-292",
+   "at": "2026-12-18T11:49:18.459344+00:00",
+   "restored_slots": {
+    "r3": "98343f36b1a8"
+   },
+   "replaced_ai": {
+    "r3": "f1df3863e767"
+   }
+  },
+  {
+   "board": "MB-296",
+   "at": "2026-12-18T11:49:18.467630+00:00",
+   "restored_slots": {
+    "r3": "ec0e05b27638"
+   },
+   "replaced_ai": {
+    "r3": "5b56bc414443"
+   }
+  },
+  {
+   "board": "MB-297",
+   "at": "2026-12-18T11:49:18.472442+00:00",
+   "restored_slots": {
+    "b2": "30a1448c6715"
+   },
+   "replaced_ai": {
+    "b2": "97e5cea386c1"
+   }
+  },
+  {
+   "board": "MB-298",
+   "at": "2026-12-18T11:49:18.477087+00:00",
+   "restored_slots": {
+    "flat": "79ab6a4af674"
+   },
+   "replaced_ai": {
+    "flat": "a7792c8c308b"
+   }
+  },
+  {
+   "board": "MB-303",
+   "at": "2026-12-18T11:49:18.481902+00:00",
+   "restored_slots": {
+    "flat": "0693a535d026",
+    "r2": "4d6c1300e13a"
+   },
+   "replaced_ai": {
+    "flat": "827480d9ebcd",
+    "r2": "d6f4f1af4f27"
+   }
+  },
+  {
+   "board": "MB-315",
+   "at": "2026-12-18T11:49:18.494345+00:00",
+   "restored_slots": {
+    "r1": "3ce172224516"
+   },
+   "replaced_ai": {
+    "r1": "aea6c267641c"
+   }
+  },
+  {
+   "board": "MB-317",
+   "at": "2026-12-18T11:49:18.498834+00:00",
+   "restored_slots": {
+    "b1": "720e17c971f1"
+   },
+   "replaced_ai": {
+    "b1": "a7c32b72328b"
+   }
+  },
+  {
+   "board": "MB-318",
+   "at": "2026-12-18T11:49:18.502438+00:00",
+   "restored_slots": {
+    "b2": "3d069e0202e0"
+   },
+   "replaced_ai": {
+    "b2": "815f89fe78b7"
+   }
+  },
+  {
+   "board": "MB-328",
+   "at": "2026-12-18T11:49:18.510196+00:00",
+   "restored_slots": {
+    "b3": "82d3ee98fbe3"
+   },
+   "replaced_ai": {
+    "b3": "e8398a38e11d"
+   }
+  },
+  {
+   "board": "MB-335",
+   "at": "2026-12-18T11:49:18.516312+00:00",
+   "restored_slots": {
+    "r2": "fa7c26110768"
+   },
+   "replaced_ai": {
+    "r2": "c3244e48e170"
+   }
+  },
+  {
+   "board": "MB-336",
+   "at": "2026-12-18T11:49:18.521840+00:00",
+   "restored_slots": {
+    "hero": "287b563ed8f8"
+   },
+   "replaced_ai": {
+    "hero": "1c5448e9d398"
+   }
+  },
+  {
+   "board": "MB-345",
+   "at": "2026-12-18T11:49:18.538320+00:00",
+   "restored_slots": {
+    "flat": "525e3bdc802f",
+    "r3": "fa7c26110768"
+   },
+   "replaced_ai": {
+    "flat": "9d5ba23d3c09",
+    "r3": "eaeb34dcb188"
+   }
+  },
+  {
+   "board": "MB-359",
+   "at": "2026-12-18T11:49:18.556696+00:00",
+   "restored_slots": {
+    "r3": "292e22f6dddf"
+   },
+   "replaced_ai": {
+    "r3": "827480d9ebcd"
+   }
+  },
+  {
+   "board": "MB-360",
+   "at": "2026-12-18T11:49:18.564157+00:00",
+   "restored_slots": {
+    "b2": "cfaa4d215567"
+   },
+   "replaced_ai": {
+    "b2": "cd3a92eaf667"
+   }
+  },
+  {
+   "board": "MB-364",
+   "at": "2026-12-18T11:49:18.573500+00:00",
+   "restored_slots": {
+    "r3": "4d6c1300e13a"
+   },
+   "replaced_ai": {
+    "r3": "2bf67d8cb04e"
+   }
+  },
+  {
+   "board": "MB-368",
+   "at": "2026-12-18T11:49:18.580939+00:00",
+   "restored_slots": {
+    "hero": "976879187747",
+    "flat": "a68d82bb5ec4"
+   },
+   "replaced_ai": {
+    "hero": "98264bd50b7c",
+    "flat": "8078fd40c4cd"
+   }
+  },
+  {
+   "board": "MB-369",
+   "at": "2026-12-18T11:49:18.587311+00:00",
+   "restored_slots": {
+    "b2": "0693a535d026"
+   },
+   "replaced_ai": {
+    "b2": "f7ed6c4e1f33"
+   }
+  },
+  {
+   "board": "MB-370",
+   "at": "2026-12-18T11:49:18.593107+00:00",
+   "restored_slots": {
+    "b2": "cfaa4d215567"
+   },
+   "replaced_ai": {
+    "b2": "fabea3713609"
+   }
+  },
+  {
+   "board": "MB-376",
+   "at": "2026-12-18T11:49:18.602778+00:00",
+   "restored_slots": {
+    "r2": "1a206cea854a"
+   },
+   "replaced_ai": {
+    "r2": "ce2c1c29ccfe"
+   }
+  },
+  {
+   "board": "MB-388",
+   "at": "2026-12-18T11:49:18.612370+00:00",
+   "restored_slots": {
+    "r3": "bd53d2bb6f9e"
+   },
+   "replaced_ai": {
+    "r3": "79cf4a2abe68"
+   }
+  },
+  {
+   "board": "MB-417",
+   "at": "2026-12-18T11:49:18.636810+00:00",
+   "restored_slots": {
+    "r2": "00adf4d8204b"
+   },
+   "replaced_ai": {
+    "r2": "2402ea3db278"
+   }
+  },
+  {
+   "board": "MB-418",
+   "at": "2026-12-18T11:49:18.642680+00:00",
+   "restored_slots": {
+    "hero": "82989c079c75"
+   },
+   "replaced_ai": {
+    "hero": "61f850d0c20e"
+   }
+  },
+  {
+   "board": "MB-424",
+   "at": "2026-12-18T11:49:18.652367+00:00",
+   "restored_slots": {
+    "r2": "fa7c26110768"
+   },
+   "replaced_ai": {
+    "r2": "c3244e48e170"
+   }
+  },
+  {
+   "board": "MB-439",
+   "at": "2026-12-18T11:49:18.663593+00:00",
+   "restored_slots": {
+    "hero": "525e3bdc802f"
+   },
+   "replaced_ai": {
+    "hero": "43c510514684"
+   }
+  },
+  {
+   "board": "MB-443",
+   "at": "2026-12-18T11:49:18.671003+00:00",
+   "restored_slots": {
+    "b2": "3d069e0202e0"
+   },
+   "replaced_ai": {
+    "b2": "db6eb9111692"
+   }
+  },
+  {
+   "board": "MB-445",
+   "at": "2026-12-18T11:49:18.678399+00:00",
+   "restored_slots": {
+    "r3": "9b6380ebfb55"
+   },
+   "replaced_ai": {
+    "r3": "54fe8d776291"
+   }
+  },
+  {
+   "board": "MB-447",
+   "at": "2026-12-18T11:49:18.683499+00:00",
+   "restored_slots": {
+    "r1": "77fdfe6f9c51"
+   },
+   "replaced_ai": {
+    "r1": "c7457f620a1c"
+   }
+  },
+  {
+   "board": "MB-450",
+   "at": "2026-12-18T11:49:18.689098+00:00",
+   "restored_slots": {
+    "r3": "1cff9dcdc1a2"
+   },
+   "replaced_ai": {
+    "r3": "4fce1eba5f78"
+   }
+  },
+  {
+   "board": "MB-455",
+   "at": "2026-12-18T11:49:18.695796+00:00",
+   "restored_slots": {
+    "b2": "1a206cea854a"
+   },
+   "replaced_ai": {
+    "b2": "d336b6eecfb8"
+   }
+  },
+  {
+   "board": "MB-460",
+   "at": "2026-12-18T11:49:18.703921+00:00",
+   "restored_slots": {
+    "r2": "1cff9dcdc1a2"
+   },
+   "replaced_ai": {
+    "r2": "31c9f27c983f"
+   }
+  },
+  {
+   "board": "MB-489",
+   "at": "2026-12-18T11:49:18.721027+00:00",
+   "restored_slots": {
+    "b1": "525e3bdc802f"
+   },
+   "replaced_ai": {
+    "b1": "c14e10e63bf1"
+   }
+  },
+  {
+   "board": "MB-514",
+   "at": "2026-12-18T11:49:18.741177+00:00",
+   "restored_slots": {
+    "b1": "d0229253e112"
+   },
+   "replaced_ai": {
+    "b1": "8ba6a192fae8"
+   }
+  },
+  {
+   "board": "MB-521",
+   "at": "2026-12-18T11:49:18.748794+00:00",
+   "restored_slots": {
+    "b1": "720e17c971f1"
+   },
+   "replaced_ai": {
+    "b1": "91c7141d1380"
+   }
+  },
+  {
+   "board": "MB-020",
+   "at": "2026-12-18T11:54:08.343583+00:00",
+   "restored_slots": {
+    "r3": "1c066228afeb"
+   },
+   "replaced_ai": {
+    "r3": "b66816eaba2c"
+   }
+  },
+  {
+   "board": "MB-044",
+   "at": "2026-12-18T11:54:08.364110+00:00",
+   "restored_slots": {
+    "b2": "79ab6a4af674"
+   },
+   "replaced_ai": {
+    "b2": "55a70ef87d8f"
+   }
+  },
+  {
+   "board": "MB-191",
+   "at": "2026-12-18T11:54:08.457329+00:00",
+   "restored_slots": {
+    "hero": "b0811af58f6e",
+    "b2": "6fad99a1ce9a"
+   },
+   "replaced_ai": {
+    "hero": "121e2f23b9a3",
+    "b2": "fa5d7f922fd4"
+   }
+  },
+  {
+   "board": "MB-297",
+   "at": "2026-12-18T11:54:08.534375+00:00",
+   "restored_slots": {
+    "b2": "30a1448c6715"
+   },
+   "replaced_ai": {
+    "b2": "97e5cea386c1"
+   }
+  },
+  {
+   "board": "MB-318",
+   "at": "2026-12-18T11:54:08.552366+00:00",
+   "restored_slots": {
+    "b2": "3d069e0202e0"
+   },
+   "replaced_ai": {
+    "b2": "815f89fe78b7"
+   }
+  },
+  {
+   "board": "MB-369",
+   "at": "2026-12-18T11:54:08.603513+00:00",
+   "restored_slots": {
+    "b2": "a345ea1f120b"
+   },
+   "replaced_ai": {
+    "b2": "0693a535d026"
+   }
+  },
+  {
+   "board": "MB-391",
+   "at": "2026-12-18T11:54:08.626123+00:00",
+   "restored_slots": {
+    "b3": "5a8eb9fc315b",
+    "r3": "05e6838c2ff2"
+   },
+   "replaced_ai": {
+    "b3": "7010caa6d537",
+    "r3": "d575738d3da0"
+   }
+  },
+  {
+   "board": "MB-445",
+   "at": "2026-12-18T11:54:08.666744+00:00",
+   "restored_slots": {
+    "r3": "9b6380ebfb55"
+   },
+   "replaced_ai": {
+    "r3": "54fe8d776291"
+   }
+  },
+  {
+   "board": "MB-514",
+   "at": "2026-12-18T11:54:08.708833+00:00",
+   "restored_slots": {
+    "b1": "d0229253e112"
+   },
+   "replaced_ai": {
+    "b1": "8ba6a192fae8"
+   }
+  }
+ ]
+}

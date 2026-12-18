@@ -251,8 +251,13 @@ def frozen_approved(d, blocked=frozenset()):
     P = {p["id"]: p for p in d.pictures.find({"id": {"$in": list({p["picture_id"] for vb in vbs for r in vb["rows"] for p in r["pictures"]})}}, FIELDS)}
     rb = room_board_pics(d)
     flawed = {x["vibe_id"] for x in d.vibe_source_flawed.find({}, {"_id": 0, "vibe_id": 1})}
+    own = {b["code"]: {x.get("picture_id") for x in b.get("mb23_credits") or []} | set(b.get("poster_pool") or [])
+           for b in d.boards.find({"code": {"$in": [vb["id"][3:] for vb in vbs]}}, {"_id": 0, "code": 1, "mb23_credits": 1, "poster_pool": 1})}
     for vb in vbs:
         if vb["id"] in flawed:
+            continue
+        src = next((r for r in vb["rows"] if r.get("source")), None)
+        if src and not all(p["picture_id"] in own.get(vb["id"][3:], ()) for p in src["pictures"]):  # MBR6/BC2b: room-board source row changed → recompose
             continue
         pics = [(p["picture_id"], i == 0) for r in vb["rows"] for i, p in enumerate(r["pictures"])]
         if any(not r.get("source") and not row_pic_ok(P.get(p["picture_id"]) or {"id": p["picture_id"]}, rb) for r in vb["rows"] for p in r["pictures"]):  # V2.9

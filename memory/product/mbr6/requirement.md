@@ -19,6 +19,13 @@ Every approved room inspiration board passes the same strict truth checklist the
 - Vibe boards whose source row changes lose their check and go back to the tester queue (REQ-1543).
 - Pockets: R1 automatic pre-flag of all pictures on approved room boards · R2 independent whole-board review in batches (pre-flagged + source_flawed first, then the rest) · R3 replace/re-render · R4 variety cap · R5 finish the 11 held · R6 re-check and close-out.
 
+## Two-tier checklist (root CTO decision after iteration_85: 26 of 30 room boards failed, mostly on "foreign home" cues)
+Room boards are *inspiration* (a look, a sofa, a palette); vibe posters are "your home" and must read as an Indian apartment.
+- **Tier A — hard flaws, reject on room boards AND vibe posters:** wrong room for the board (e.g. foyers on a Pooja board); people, faces, figure art/sketches of people, busts, figurines, statues, deities, plush toys/dolls with faces, mirror reflections of people; readable text, brand logos (BOSCH, SIEMENS, Candy, Apple…), labels, book titles, brochures, text prints; hotel/showroom/office/café, product cards or cut-outs; exteriors, villas, chalets, house porches, decks, lawns or gardens *as the room itself*; warped/white-void CGI; same scene twice; two WCs/TVs in one room; duplex staircases dominating the frame.
+- **Tier B — "foreign home" cues, reject on VIBE posters only; on room boards allowed unless the cue dominates the picture:** radiators/heaters, Schuko sockets, European casements/tilt-turn/bay windows, window views of low-rise/tiled-roof houses, palms or hills seen through a window, exposed brick, Nordic styling. Dominant = the cue is the focal element or takes a large part of the frame (an exposed-brick feature wall, an attic with sloped ceiling, a big radiator in front).
+- Rejections carry a scope: `all` (Tier A) or `vibe_only` (Tier B). Earlier rejections made for Tier B reasons become `vibe_only`.
+- REQ-1589 [always] The system shall store each rejection with scope `all` or `vibe_only`, and room boards shall exclude only `all`-scoped pictures and dominant Tier B cues.
+
 ## Functional requirements
 - REQ-1580 [always] The system shall pre-flag every picture on approved room boards that matches the checklist word filter, tags or known-rejected ids.
 - REQ-1581 [always] Every approved room board shall be reviewed whole at native resolution by the independent tester against the checklist.

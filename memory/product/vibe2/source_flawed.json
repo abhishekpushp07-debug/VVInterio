@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T11:42:18.654863+00:00",
- "boards": 23,
+ "at": "2026-12-18T12:00:08.919093+00:00",
+ "boards": 25,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -18,6 +18,14 @@
    "picture_id": "4d1a72c08d74",
    "reason": "source picture flawed",
    "flaw": "Nordic house bathroom: sloped/angled ceiling, small frosted ground-level window, Scandinavian villa tiling - not an Indian apartment bath"
+  },
+  {
+   "board": "VB-MB-022",
+   "source_code": "MB-022",
+   "room": "Dining",
+   "picture_id": "32fb06723108",
+   "reason": "source picture flawed",
+   "flaw": "low floor: palms and garden at eye level"
   },
   {
    "board": "VB-MB-038",
@@ -170,6 +178,14 @@
    "picture_id": "90e5e64a430c",
    "reason": "source picture flawed",
    "flaw": "readable brand text (Aesop bottle labels) on vanity; Nordic bathroom"
+  },
+  {
+   "board": "VB-MB-345",
+   "source_code": "MB-345",
+   "room": "Dining",
+   "picture_id": "32fb06723108",
+   "reason": "source picture flawed",
+   "flaw": "low floor: palms and garden at eye level"
   },
   {
    "board": "VB-MB-498",

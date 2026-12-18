@@ -31,6 +31,8 @@ def test_source_held_only_for_held_room_boards():
 
 def test_composed_boards_meet_the_rules(VBS):
     for v in VBS:
+        if v["status"] == "source_held":  # MBR6: room board Held → vibe board hidden, restorable
+            continue
         if v["status"] in ("needs_more_rooms",):
             assert len(v["rows"]) < V.MIN_ROOMS or not v["rows"] or v["missing_rooms"]
             continue

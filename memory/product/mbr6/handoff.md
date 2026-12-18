@@ -25,3 +25,14 @@
 - R2 review_queue.json: 386 boards — 367 changed first (271 approved changed + 96 held_done for review), then 19 unchanged approved. vibe2/review_queue_next.json: 109 vibe boards (source rows changed). Visible vibe boards 43 (Luxe 16 · Modern 15 · Minimal 12); 133 vibe boards `source_held`; vibe source_flawed 23.
 - FINAL: approved room boards 290 (Luxe 86 · Modern 109 · Minimal 95); held 37 (+11 older MBR2 holds) + 96 held_done awaiting tester; changes logged 312 replace · 17 cap · 133 held · 96 held_done; variety: 4 pictures still on 5 boards (variety.json left). Guards: designs/choices/selection_pdfs 0 changed; AI switches all OFF; mbr6 ₹794.64, vibe2/vibe3 ₹1,496.88 each, MBR3/4/5 ₹1,983.52. Tests: mbr6 (6) + vibe + mbr2/4/5 + mb23r pass (earlier-phase pinned counts adjusted for MBR6 holds/re-renders; vibe1 one-per-board flakes only in parallel with mb23r's MB-001 toggle). Health/openapi 200.
 - NOT DONE: prod pack refresh (production still has the old room boards until a pack bump + deploy); tester review of 386 + 109.
+
+## BC2b — two-tier checklist (REQ-1589), 2026-12-18
+- Every `vibe_rejects` row now has `scope`: `all` 613 / `vibe_only` 156 (re-classified by recorded reason; unsure → all; tester iter85 rows keep hand-set scope, `round: iter85|bc2b`). Summary + 30 samples: `scope_reclass.json`. Vibe composer still excludes both; room boards (mbr6 flag/fix/ai_pool) exclude only `all`; WESTERN_LOFT words no longer flag room boards.
+- Tester r1 (iteration_85) applied: Tier A → `all`; Tier B → `vibe_only`; dominant brick tile MB-042/045, MB-017 (foyers on Pooja), MB-038 (office-chair product card) → Held with needs. 4 tester passes stored in `mbr6_checks` (code+render) → queued last.
+- Re-evaluation (`mbr6.py tierb`, log kind `restore_tierb`, restorable): 97 slots on 73 approved boards got their original back; 11 Held boards fully restored to their pre-MBR6 render. Spot-check at poster-crop size re-rejected 3 originals as `all` (a68d82bb5ec4 text/showroom, f097a40f1ba3 dominant attic, CGI vignette). Log: `tierb_restore.json`.
+- Restore now marks newer renders of a restored board `outdated` (kept) so the posters list shows the credited render (MB-089).
+- `vibe1_compose.frozen_approved`: an approved vibe board whose source row no longer matches its room board recomposes (REQ-1543).
+- State: approved 295 (Modern 113 / Minimal 93 / Luxe 89); Held 128 (41 held for flaws + 87 recomposed awaiting tester), Held tab rows 52; needs 113 rows on 39 boards; 0 flags on approved boards.
+- Queues: mbr6 `review_queue.json` 382 (363 changed first, tester-passed last); vibe2 `review_queue_next.json` 121; vibe visible 41 (Minimal 10 / Modern 15 / Luxe 16); Needs more rooms 133.
+- Known gap: AI pictures with `status: Rejected` for a vibe_only reason stay excluded by `posters.candidates` on a future room recompose (they stay on current renders).
+- No AI spend (mbr6 ₹794.64/800); all switches OFF.

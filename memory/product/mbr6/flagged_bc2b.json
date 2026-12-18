@@ -1,0 +1,604 @@
+{
+ "at": "2026-12-18T11:50:41.896592+00:00",
+ "approved_boards": 299,
+ "flagged_pictures": 56,
+ "flagged_boards": 44,
+ "known_rejected": 56,
+ "word_filter": 2,
+ "source_flawed_boards": [
+  "MB-003",
+  "MB-008",
+  "MB-038",
+  "MB-065",
+  "MB-066",
+  "MB-121",
+  "MB-125",
+  "MB-165",
+  "MB-167",
+  "MB-171",
+  "MB-176",
+  "MB-179",
+  "MB-196",
+  "MB-197",
+  "MB-212",
+  "MB-221",
+  "MB-238",
+  "MB-259",
+  "MB-272",
+  "MB-273",
+  "MB-337",
+  "MB-498",
+  "MB-515"
+ ],
+ "source_flawed_approved": [
+  "MB-038",
+  "MB-125",
+  "MB-176",
+  "MB-212",
+  "MB-259"
+ ],
+ "rows": [
+  {
+   "board": "MB-004",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "c383f622b5b2",
+   "reasons": [
+    "known rejected: readable BOSCH logo on the oven"
+   ]
+  },
+  {
+   "board": "MB-012",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "84be9c1cf0fd",
+   "reasons": [
+    "known rejected: framed print with readable text 'STOREBRO...'; panelled cottage ceiling"
+   ]
+  },
+  {
+   "board": "MB-013",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "17581c6ee1c4",
+   "reasons": [
+    "known rejected: framed print of horses with riders (people); Nordic house with garden view"
+   ]
+  },
+  {
+   "board": "MB-013",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "0902550f8e14",
+   "reasons": [
+    "known rejected: house kitchen with ceiling beam, skylight and garden door"
+   ]
+  },
+  {
+   "board": "MB-016",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "33ecae1da51b",
+   "reasons": [
+    "known rejected: duplex staircase"
+   ]
+  },
+  {
+   "board": "MB-016",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "30e3a8e687d4",
+   "reasons": [
+    "known rejected: framed sketch of human figures; beamed ceiling"
+   ]
+  },
+  {
+   "board": "MB-019",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "8478b9b1fc90",
+   "reasons": [
+    "known rejected: garden dome with readable 'YEAR' sign and a spirit-house shrine",
+    "commercial/people/text words: 'hotel'"
+   ]
+  },
+  {
+   "board": "MB-019",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "f3ace7988497",
+   "reasons": [
+    "known rejected: ground-level rooftop pergola of a Mediterranean villa with tiled roofs"
+   ]
+  },
+  {
+   "board": "MB-019",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "7df84469508d",
+   "reasons": [
+    "known rejected: Swiss chalet terrace with lake, mountains and tiled-roof houses",
+    "commercial/people/text words: 'family'"
+   ]
+  },
+  {
+   "board": "MB-019",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "6e5a0dad7480",
+   "reasons": [
+    "known rejected: ground-floor house patio with shutters"
+   ]
+  },
+  {
+   "board": "MB-020",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "271a1305431c",
+   "reasons": [
+    "known rejected: villa living room with fireplace and a garden at ground level"
+   ]
+  },
+  {
+   "board": "MB-021",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "e034d00e285c",
+   "reasons": [
+    "known rejected: floor-to-ceiling glass onto a ground-level lawn"
+   ]
+  },
+  {
+   "board": "MB-022",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "b680cf7fe9c6",
+   "reasons": [
+    "known rejected: radiator panels and a classical bust (same as MB-022)"
+   ]
+  },
+  {
+   "board": "MB-023",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "954c4720b87b",
+   "reasons": [
+    "known rejected: readable SIEMENS logos on the ovens"
+   ]
+  },
+  {
+   "board": "MB-024",
+   "room": "Kids room",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "54214d1a89ae",
+   "reasons": [
+    "known rejected: readable 'FROZEN' text and a unicorn plush with a face"
+   ]
+  },
+  {
+   "board": "MB-024",
+   "room": "Kids room",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "39c9c76ba661",
+   "reasons": [
+    "known rejected: readable 'FROZEN' text and a unicorn plush with a face"
+   ]
+  },
+  {
+   "board": "MB-026",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "30e3a8e687d4",
+   "reasons": [
+    "known rejected: framed sketch of human figures; beamed ceiling"
+   ]
+  },
+  {
+   "board": "MB-032",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "b49531fdd172",
+   "reasons": [
+    "known rejected: figurative photo of two people on the wall"
+   ]
+  },
+  {
+   "board": "MB-033",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "dbcda52ade18",
+   "reasons": [
+    "known rejected: villa arches in the view, European sockets"
+   ]
+  },
+  {
+   "board": "MB-033",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "265cae08ca75",
+   "reasons": [
+    "known rejected: attic kitchen with a sloped ceiling and a skylight"
+   ]
+  },
+  {
+   "board": "MB-039",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "24c4ac9df567",
+   "reasons": [
+    "known rejected: painted ground-floor house porch (same as MB-009)"
+   ]
+  },
+  {
+   "board": "MB-039",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "ad90d2be34ac",
+   "reasons": [
+    "known rejected: colonial house veranda"
+   ]
+  },
+  {
+   "board": "MB-039",
+   "room": "Balcony",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "20b25707de29",
+   "reasons": [
+    "known rejected: colonial house veranda"
+   ]
+  },
+  {
+   "board": "MB-043",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "b2",
+   "picture_id": "4530b6deb5fa",
+   "reasons": [
+    "known rejected: readable 'Candy' brand on the oven"
+   ]
+  },
+  {
+   "board": "MB-044",
+   "room": "Kids room",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "96f386f11450",
+   "reasons": [
+    "known rejected: plush teddy bear and toy dog with faces"
+   ]
+  },
+  {
+   "board": "MB-054",
+   "room": "Foyer",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "33ecae1da51b",
+   "reasons": [
+    "known rejected: duplex staircase"
+   ]
+  },
+  {
+   "board": "MB-097",
+   "room": "Balcony",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "6e5a0dad7480",
+   "reasons": [
+    "known rejected: ground-floor house patio with shutters"
+   ]
+  },
+  {
+   "board": "MB-101",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "4530b6deb5fa",
+   "reasons": [
+    "known rejected: readable 'Candy' brand on the oven"
+   ]
+  },
+  {
+   "board": "MB-160",
+   "room": "Study",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "1edef81cfa24",
+   "reasons": [
+    "known rejected: pegboard with readable notes"
+   ]
+  },
+  {
+   "board": "MB-176",
+   "room": "Study",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "834aa9d8d08b",
+   "reasons": [
+    "known rejected: low floor: neighbouring building at eye level across a garden"
+   ]
+  },
+  {
+   "board": "MB-182",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "b3",
+   "picture_id": "b49531fdd172",
+   "reasons": [
+    "known rejected: figurative photo of two people on the wall"
+   ]
+  },
+  {
+   "board": "MB-191",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "b49531fdd172",
+   "reasons": [
+    "known rejected: figurative photo of two people on the wall"
+   ]
+  },
+  {
+   "board": "MB-195",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "c8c82b5101b3",
+   "reasons": [
+    "known rejected: bare/ordinary hallway"
+   ]
+  },
+  {
+   "board": "MB-195",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "dc444b8cff86",
+   "reasons": [
+    "known rejected: V2.7 apartment truth: house staircase foyer"
+   ]
+  },
+  {
+   "board": "MB-199",
+   "room": "Master bedroom",
+   "level": "modern",
+   "slot": "r3",
+   "picture_id": "e034d00e285c",
+   "reasons": [
+    "known rejected: floor-to-ceiling glass onto a ground-level lawn"
+   ]
+  },
+  {
+   "board": "MB-235",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "4530b6deb5fa",
+   "reasons": [
+    "known rejected: readable 'Candy' brand on the oven"
+   ]
+  },
+  {
+   "board": "MB-242",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "84be9c1cf0fd",
+   "reasons": [
+    "known rejected: framed print with readable text 'STOREBRO...'; panelled cottage ceiling"
+   ]
+  },
+  {
+   "board": "MB-243",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "17581c6ee1c4",
+   "reasons": [
+    "known rejected: framed print of horses with riders (people); Nordic house with garden view"
+   ]
+  },
+  {
+   "board": "MB-286",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "flat",
+   "picture_id": "271a1305431c",
+   "reasons": [
+    "known rejected: villa living room with fireplace and a garden at ground level"
+   ]
+  },
+  {
+   "board": "MB-291",
+   "room": "Foyer",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "30e3a8e687d4",
+   "reasons": [
+    "known rejected: framed sketch of human figures; beamed ceiling"
+   ]
+  },
+  {
+   "board": "MB-297",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "r3",
+   "picture_id": "dbcda52ade18",
+   "reasons": [
+    "known rejected: villa arches in the view, European sockets"
+   ]
+  },
+  {
+   "board": "MB-304",
+   "room": "Dining",
+   "level": "modern",
+   "slot": "r1",
+   "picture_id": "b680cf7fe9c6",
+   "reasons": [
+    "known rejected: radiator panels and a classical bust (same as MB-022)"
+   ]
+  },
+  {
+   "board": "MB-305",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "b1",
+   "picture_id": "dbcda52ade18",
+   "reasons": [
+    "known rejected: villa arches in the view, European sockets"
+   ]
+  },
+  {
+   "board": "MB-306",
+   "room": "Kids room",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "39c9c76ba661",
+   "reasons": [
+    "known rejected: readable 'FROZEN' text and a unicorn plush with a face"
+   ]
+  },
+  {
+   "board": "MB-318",
+   "room": "Master bedroom",
+   "level": "minimal",
+   "slot": "r3",
+   "picture_id": "e034d00e285c",
+   "reasons": [
+    "known rejected: floor-to-ceiling glass onto a ground-level lawn"
+   ]
+  },
+  {
+   "board": "MB-340",
+   "room": "Dining",
+   "level": "minimal",
+   "slot": "r1",
+   "picture_id": "84be9c1cf0fd",
+   "reasons": [
+    "known rejected: framed print with readable text 'STOREBRO...'; panelled cottage ceiling"
+   ]
+  },
+  {
+   "board": "MB-361",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "hero",
+   "picture_id": "0902550f8e14",
+   "reasons": [
+    "known rejected: house kitchen with ceiling beam, skylight and garden door"
+   ]
+  },
+  {
+   "board": "MB-367",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "62331ceb2f15",
+   "reasons": [
+    "known rejected: readable SAMSUNG logo on the washing machine"
+   ]
+  },
+  {
+   "board": "MB-367",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "flat",
+   "picture_id": "cee39effdf6e",
+   "reasons": [
+    "known rejected: tester iteration_79: readable product label (FACIAL OIL)"
+   ]
+  },
+  {
+   "board": "MB-367",
+   "room": "Bath",
+   "level": "royal",
+   "slot": "r2",
+   "picture_id": "5f05a6110068",
+   "reasons": [
+    "known rejected: ordinary, awkward crop (door)"
+   ]
+  },
+  {
+   "board": "MB-390",
+   "room": "Kitchen",
+   "level": "royal",
+   "slot": "b1",
+   "picture_id": "c383f622b5b2",
+   "reasons": [
+    "known rejected: readable BOSCH logo on the oven"
+   ]
+  },
+  {
+   "board": "MB-415",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "c383f622b5b2",
+   "reasons": [
+    "known rejected: readable BOSCH logo on the oven"
+   ]
+  },
+  {
+   "board": "MB-422",
+   "room": "Living room",
+   "level": "minimal",
+   "slot": "r2",
+   "picture_id": "271a1305431c",
+   "reasons": [
+    "known rejected: villa living room with fireplace and a garden at ground level"
+   ]
+  },
+  {
+   "board": "MB-445",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "b1",
+   "picture_id": "c383f622b5b2",
+   "reasons": [
+    "known rejected: readable BOSCH logo on the oven"
+   ]
+  },
+  {
+   "board": "MB-504",
+   "room": "Kitchen",
+   "level": "minimal",
+   "slot": "hero",
+   "picture_id": "17581c6ee1c4",
+   "reasons": [
+    "known rejected: framed print of horses with riders (people); Nordic house with garden view"
+   ]
+  },
+  {
+   "board": "MB-514",
+   "room": "Kitchen",
+   "level": "modern",
+   "slot": "r2",
+   "picture_id": "0902550f8e14",
+   "reasons": [
+    "known rejected: house kitchen with ceiling beam, skylight and garden door"
+   ]
+  }
+ ]
+}

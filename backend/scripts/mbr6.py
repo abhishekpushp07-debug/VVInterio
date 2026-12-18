@@ -8,6 +8,7 @@
 import asyncio
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -56,8 +57,24 @@ async def usage(boards):
     return use
 
 
+TIER_A = re.compile(r"person|people|\bman\b|woman|child figure|face|figur|bust|statue|idol|deity|doll|plush|teddy|reflect|text|logo|label|brand|title|book|brochure|magazine|"
+                    r"\bsign\b|print|photo|portrait|poster|hotel|showroom|office|caf[eé]|shop|product|cut-?out|exterior|villa|chalet|porch|deck|courtyard|warped|void|cgi|render|"
+                    r"same scene|near-identical|identical|two (?:wcs?|tvs?|beds)|duplex|stair|wrong room|not a |vignette|close-up|blur|dark|cluttered|newspaper|bottle|"
+                    r"ordinary|dated|clutter|crop|awkward|plastic|cabin|lodge|pavilion|glamp|tent|boat|"
+                    r"(?:lawn|garden|patio)(?!\s*(?:view|in (?:the )?(?:window )?view|through|below|at eye level))|attic|sloped|feature wall|brick wall|dominat", re.I)
+TIER_B = re.compile(r"radiator|heater|schuko|socket|casement|tilt|bay window|sash|tiled|red[- ]roof|roof|low[- ]rise|low floor|palms?|hills?|\bsea\b|mountain|fjord|lake|forest|"
+                    r"brick|nordic|scandinavian|european|parisian|english|american|australian|stove|flue|fireplace|chimney|eye level|trees|field|street|loft|period|parquet|cornice", re.I)
+
+
+def scope_of(reason):
+    """REQ-1589: Tier B "foreign home" reasons only → vibe_only; anything Tier A or unclear → all."""
+    r = reason or ""
+    return "vibe_only" if TIER_B.search(r) and not TIER_A.search(r) else "all"
+
+
 async def bad_ids():
-    rej = {x["picture_id"]: x.get("reason") or "rejected in VIBE review" async for x in db.vibe_rejects.find({"vibe_id": "*"}, {"_id": 0})}
+    """Room boards exclude only `all`-scoped rejections (REQ-1589)."""
+    rej = {x["picture_id"]: x.get("reason") or "rejected in VIBE review" async for x in db.vibe_rejects.find({"vibe_id": "*", "scope": {"$ne": "vibe_only"}}, {"_id": 0})}
     async for p in db.pictures.find({"$or": [{"status": "Rejected"}, {"reuse_blocked": {"$exists": True}}]}, {"_id": 0, "id": 1, "status": 1, "reject_reason": 1}):
         rej.setdefault(p["id"], p.get("reject_reason") or ("picture Rejected" if p.get("status") == "Rejected" else "reuse-blocked"))
     return rej
@@ -75,7 +92,7 @@ def word_flaw(p, room=None):
     for k in ("*", room):
         if FINE.get(k):
             t = re.sub(FINE[k], " ", t, flags=re.I)
-    for rx, why in ((V.BAD, "commercial/people/text words"), (V.WESTERN_LOFT, "loft/brick/heater/European words"), (V.NOT_APARTMENT, "not-an-apartment words"), (V.CGI, "CGI/render words")):
+    for rx, why in ((V.BAD, "commercial/people/text words"), (V.NOT_APARTMENT, "not-an-apartment words"), (V.CGI, "CGI/render words")):  # BC2b: Tier B words (WESTERN_LOFT) are vibe-only
         m = rx.search(t)
         if m:
             return f"{why}: '{m.group(0)}'"
@@ -288,6 +305,67 @@ async def change_held(b, cur, repl):
     return True
 
 
+async def tierb():
+    """BC2b step 2: slots/boards changed or held only for now-`vibe_only` pictures get their original back (logged), unless the cue is dominant
+    (dominant reasons are `all` by TIER_A) or the original would break the cap."""
+    bad, boards = await bad_ids(), await approved()
+    use = await usage(boards)
+    words = {}
+
+    async def ok(pid):
+        if not pid or pid in bad:
+            return False
+        if pid not in words:
+            words[pid] = word_flaw(await db.pictures.find_one({"id": pid}, {"_id": 0}) or {})
+        return not words[pid]
+    slots_back, boards_back, decisions = 0, [], []
+    for b in boards:
+        cur = await shown(b)
+        repl = {}
+        async for c in db.mbr6_changes.find({"code": b["code"], "kind": {"$in": ["replace", "cap"]}, "restored": False}).sort("at", 1):
+            for x in c["changes"]:
+                o = x["old_picture"]
+                if cur.get(x["slot"]) == x["new_picture"] and await ok(o) and use.get(o, 0) < CAP and o not in cur.values() and o not in repl.values():
+                    repl[x["slot"]] = o
+        if repl and await change(b, repl, lambda s: "BC2b: original restored — its flaw is Tier B (vibe_only), not dominant on a room board", "restore_tierb"):
+            for s_, o in repl.items():
+                use[o] = use.get(o, 0) + 1
+            slots_back += len(repl)
+            decisions.append({"board": b["code"], "restored_slots": repl})
+    async for b in db.boards.find({"mbr6": {"$in": ["held:flaw", "held_done"]}}, {"_id": 0}):
+        h = await db.mbr6_changes.find_one({"code": b["code"], "kind": "held:flaw", "restored": False})
+        if not h or h["old"].get("mb23_status") != "approved" or any(not n.get("picture_id") for n in h["needs"]):
+            continue
+        if all([await ok(n["picture_id"]) for n in h["needs"]]):
+            for _ in range(2 if b["mbr6"] == "held_done" else 1):
+                await restore(b["code"])
+            await db.boards.update_one({"code": b["code"]}, {"$unset": {"mbr6_review_pending": ""}, "$set": {"mbr6": "restored_tierb"}})
+            await db.mbr2_held.delete_one({"code": b["code"], "source": "MBR6"})
+            boards_back.append(b["code"])
+            decisions.append({"board": b["code"], "restored_from_held": [n["picture_id"] for n in h["needs"]]})
+    json.dump({"at": now(), "slots_restored": slots_back, "boards_from_held": boards_back, "decisions": decisions}, open(f"{OUT}/tierb_restore.json", "w"), indent=1)
+    print(json.dumps({"changed_boards_slots_restored": slots_back, "changed_boards": sum(1 for d in decisions if "restored_slots" in d), "boards_back_from_held": len(boards_back)}))
+
+
+async def reclass():
+    """BC2b step 1: scope every existing rejection by its recorded reason."""
+    from collections import Counter
+    c, sample = Counter(), []
+    async for x in db.vibe_rejects.find({}, {"_id": 1, "reason": 1, "scope": 1, "round": 1}):
+        if x.get("round") in ("iter85", "bc2b") and x.get("scope"):  # set by hand from the tester's two-tier verdict — keep
+            c[x["scope"]] += 1
+            continue
+        sc = scope_of(x.get("reason"))
+        if x.get("scope") != sc:
+            await db.vibe_rejects.update_one({"_id": x["_id"]}, {"$set": {"scope": sc, "scope_by": "BC2b reclass"}})
+        c[sc] += 1
+        if sc == "vibe_only" and len(sample) < 30 and x.get("reason") not in [s_["reason"] for s_ in sample]:
+            sample.append({"reason": x.get("reason"), "scope": sc})
+    json.dump({"at": now(), "counts": dict(c), "rule": "vibe_only = Tier B reason with no Tier A word; unclear → all", "sample_vibe_only": sample},
+              open(f"{OUT}/scope_reclass.json", "w"), indent=1)
+    print(json.dumps(dict(c)))
+
+
 async def queue():
     first = {x["code"] async for x in db.mbr6_changes.find({"restored": False, "kind": {"$in": ["replace", "cap", "held_done"]}}, {"code": 1})}
     rows = []
@@ -297,7 +375,10 @@ async def queue():
     async for b in db.boards.find({**LIB, "mb23_status": "draft", "mbr6": "held_done"}, {"_id": 0}):  # held boards ready for review (approved only after a tester pass)
         r = await posters.current_render(b)
         rows.append({"board": b["code"], "room": b.get("hero_room"), "level": b.get("level"), "render_id": (r or {}).get("id"), "changed_in_mbr6": True, "held_for_review": True})
-    rows.sort(key=lambda x: (not x["changed_in_mbr6"], x["board"]))
+    passed = {(c["code"], c["render_id"]) async for c in db.mbr6_checks.find({}, {"_id": 0})}
+    for x in rows:  # a tester pass on the current render goes last (not re-queued first); changed boards lead
+        x["tester_passed"] = (x["board"], x["render_id"]) in passed
+    rows.sort(key=lambda x: (x["tester_passed"], not x["changed_in_mbr6"], x["board"]))
     json.dump({"for": "independent tester whole-board native review (not self-checked)", "at": now(), "changed_first": sum(x["changed_in_mbr6"] for x in rows), "boards": rows},
               open(f"{OUT}/review_queue.json", "w"), indent=1)
     print(json.dumps({"queue": len(rows), "changed_first": sum(x["changed_in_mbr6"] for x in rows), "unrendered": sum(1 for x in rows if not x["render_id"])}))
@@ -310,10 +391,14 @@ async def restore(code):
         return
     o = c["old"]
     await db.boards.update_one({"code": code}, {"$set": {k: v for k, v in o.items() if v is not None}, "$unset": {"mbr6": "", "mbr6_needs": "", **({"mb23_hold": ""} if o.get("mb23_hold") is None else {})}})
+    if o.get("mb23_credit_render"):  # the poster list shows the newest render — newer renders of a restored board are marked outdated (kept, reversible)
+        cr = await db.poster_renders.find_one({"id": o["mb23_credit_render"]}, {"version": 1})
+        if cr: await db.poster_renders.update_many({"board_code": code, "version": {"$gt": cr["version"]}, "outdated": {"$ne": True}}, {"$set": {"outdated": True, "outdated_by": "MBR6 restore"}})
     await db.mbr6_changes.update_one({"_id": c["_id"]}, {"$set": {"restored": True, "restored_at": now()}})
-    print(json.dumps({"code": code, "restored": True, "kind": c["kind"], "render": o.get("mb23_credit_render")}))
+    if __name__ == "__main__" and sys.argv[1] == "restore":
+        print(json.dumps({"code": code, "restored": True, "kind": c["kind"], "render": o.get("mb23_credit_render")}))
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    asyncio.run(restore(sys.argv[2]) if cmd == "restore" else {"flag": flag, "fix": fix, "cap": cap, "queue": queue, "unhold": unhold}[cmd]())
+    asyncio.run(restore(sys.argv[2]) if cmd == "restore" else {"flag": flag, "fix": fix, "cap": cap, "queue": queue, "unhold": unhold, "reclass": reclass, "tierb": tierb}[cmd]())

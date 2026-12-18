@@ -39,8 +39,9 @@ def _shown(b):
 
 
 def test_no_known_rejected_picture_on_approved_room_boards():
-    bad = {x["picture_id"] for x in D.vibe_rejects.find({"vibe_id": "*"}, {"_id": 0, "picture_id": 1})}
-    bad |= {p["id"] for p in D.pictures.find({"status": "Rejected"}, {"_id": 0, "id": 1})}
+    vo = {x["picture_id"] for x in D.vibe_rejects.find({"vibe_id": "*", "scope": "vibe_only"}, {"_id": 0, "picture_id": 1})}
+    bad = {x["picture_id"] for x in D.vibe_rejects.find({"vibe_id": "*", "scope": {"$ne": "vibe_only"}}, {"_id": 0, "picture_id": 1})}
+    bad |= {p["id"] for p in D.pictures.find({"status": "Rejected"}, {"_id": 0, "id": 1})} - vo  # REQ-1589: room boards exclude only `all`
     hits = [(b["code"], sorted(_shown(b) & bad)) for b in D.boards.find({"collection": "Board library", "mb23_status": "approved"}, {"_id": 0, "code": 1, "mb23_credit_render": 1})
             if _shown(b) & bad]
     assert not hits, hits[:5]
@@ -58,3 +59,13 @@ def test_changes_logged_and_restorable():
 def test_held_boards_hidden_with_needs():
     for b in D.boards.find({"mbr6": "held:flaw"}, {"_id": 0, "code": 1, "mb23_status": 1, "hidden": 1, "mbr6_needs": 1, "mb23_hold": 1}):
         assert b["mb23_status"] == "draft" and b["hidden"] is True and b["mbr6_needs"] and b["mb23_hold"].startswith("MBR6")
+
+
+def test_bc2b_rejection_scope():  # REQ-1589: every rejection has a scope; vibe posters keep excluding both
+    assert D.vibe_rejects.count_documents({"scope": {"$nin": ["all", "vibe_only"]}}) == 0
+    assert D.vibe_rejects.count_documents({"scope": "vibe_only"}) > 0
+    vo = {x["picture_id"] for x in D.vibe_rejects.find({"vibe_id": "*", "scope": "vibe_only"}, {"_id": 0, "picture_id": 1})}
+    shown = {p["picture_id"] for v in D.vibe_boards.find({"status": "approved"}, {"_id": 0, "rows": 1}) for r in v["rows"] for p in r["pictures"]}
+    assert not shown & vo
+    for c in D.mbr6_changes.find({"kind": "restore_tierb"}, {"_id": 0}):
+        assert c["old"].get("poster") and all(x.get("reason") for x in c["changes"])

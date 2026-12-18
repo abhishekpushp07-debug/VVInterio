@@ -1,0 +1,130 @@
+{
+ "at": "2026-12-18T11:56:13.607812+00:00",
+ "counts": {
+  "all": 613,
+  "vibe_only": 156
+ },
+ "rule": "vibe_only = Tier B reason with no Tier A word; unclear \u2192 all",
+ "sample_vibe_only": [
+  {
+   "reason": "V2.7 apartment truth: snowy hill view",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.7 apartment truth: house with hillside view",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.7 apartment truth: window onto forest hill",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.7 apartment truth: window onto fields",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.7 apartment truth: window onto a green field",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.7 apartment truth: dining with hill/valley view",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.7 apartment truth: bath with forest view",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.8a apartment truth (iteration_78): sea view through the kitchen window",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.8b view through window/door: terrace view onto hills and water (house terrace)",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.8b view through window/door: window onto forest tree trunks",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.8b view through window/door: low-rise view: neighbouring houses among trees",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.8b view through window/door: harbour/sea view",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.8b view through window/door: palms outside the window",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "V2.8b view through window/door: forest outside the kitchen window",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: low-rise single houses with tiled roofs below the towers",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: low-rise single houses with tiled roofs",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: low-rise houses with red tiled roofs below the towers",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: palm tree at the lower left",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: red tiled-roof low-rise houses at the lower left",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: a palm tree among the tree-tops",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: red tiled-roof low-rise houses",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: red tiled-roof houses below the towers",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "New York loft: fire escapes on brick tenements in the view, not an Indian apartment",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "New York loft dining: brick tenement / fire-escape view",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "New York cast-iron loft kitchen (classical columns, arched windows), not an Indian apartment",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: low-rise tiled-roof houses",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "New York brick loft; low-rise brick rooftops and a water tower in the view",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: a wooden church/house by a lake",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "New York cast-iron loft bathroom (columns, brick tenement view)",
+   "scope": "vibe_only"
+  },
+  {
+   "reason": "window view: low-rise independent houses",
+   "scope": "vibe_only"
+  }
+ ]
+}

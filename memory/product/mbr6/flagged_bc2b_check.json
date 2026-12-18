@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-18T11:56:15.454038+00:00",
+ "approved_boards": 295,
+ "flagged_pictures": 0,
+ "flagged_boards": 0,
+ "known_rejected": 0,
+ "word_filter": 0,
+ "source_flawed_boards": [
+  "MB-003",
+  "MB-008",
+  "MB-038",
+  "MB-065",
+  "MB-066",
+  "MB-121",
+  "MB-125",
+  "MB-165",
+  "MB-167",
+  "MB-171",
+  "MB-176",
+  "MB-179",
+  "MB-196",
+  "MB-197",
+  "MB-212",
+  "MB-221",
+  "MB-238",
+  "MB-259",
+  "MB-272",
+  "MB-273",
+  "MB-337",
+  "MB-498",
+  "MB-515"
+ ],
+ "source_flawed_approved": [
+  "MB-038",
+  "MB-125",
+  "MB-176",
+  "MB-212",
+  "MB-259"
+ ],
+ "rows": []
+}

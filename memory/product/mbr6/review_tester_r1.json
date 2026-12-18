@@ -1,0 +1,448 @@
+[
+ {
+  "board": "MB-001",
+  "render_id": "MB-001-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "arch_grid top-right (r2)",
+    "picture_id": "d886274e2d7f",
+    "reason": "European flat: cast-iron radiator under the window, low-rise European buildings in the view"
+   }
+  ]
+ },
+ {
+  "board": "MB-002",
+  "render_id": "MB-002-v6-scrapbook",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "MB-004",
+  "render_id": "MB-004-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "arch_grid bottom-right (b3)",
+    "picture_id": "c383f622b5b2",
+    "reason": "readable BOSCH logo on the oven"
+   }
+  ]
+ },
+ {
+  "board": "MB-008",
+  "render_id": "MB-008-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "6af988b3ba41",
+    "reason": "European tilt-turn wooden casement windows"
+   }
+  ]
+ },
+ {
+  "board": "MB-009",
+  "render_id": "MB-009-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "centre (flat)",
+    "picture_id": "24c4ac9df567",
+    "reason": "painted ground-floor house porch with shutters and a sash window, not an apartment"
+   },
+   {
+    "slot_or_position": "bottom-left",
+    "picture_id": "r1 fd708420ce63 / r2 e69cd18fbfd8",
+    "reason": "ground-level lawn patio with sea and hillside view"
+   },
+   {
+    "slot_or_position": "bottom-right",
+    "picture_id": "r2 e69cd18fbfd8 / r1 fd708420ce63",
+    "reason": "wooden house deck with forest view, not an upper-floor balcony"
+   }
+  ]
+ },
+ {
+  "board": "MB-010",
+  "render_id": "MB-010-v6-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "bottom-middle (flat)",
+    "picture_id": "a0452bf62971",
+    "reason": "ground-floor room with black steel-glass European casements and a garden at eye level"
+   }
+  ]
+ },
+ {
+  "board": "MB-011",
+  "render_id": "MB-011-v5-washi",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "MB-012",
+  "render_id": "MB-012-v7-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "84be9c1cf0fd",
+    "reason": "framed print with readable text 'STOREBRO...'; panelled cottage ceiling"
+   }
+  ]
+ },
+ {
+  "board": "MB-013",
+  "render_id": "MB-013-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "17581c6ee1c4",
+    "reason": "framed print of horses with riders (people); Nordic house with garden view"
+   },
+   {
+    "slot_or_position": "top-right (r1)",
+    "picture_id": "51b86af5093c",
+    "reason": "European round Schuko-style wall socket"
+   },
+   {
+    "slot_or_position": "middle-right (r2)",
+    "picture_id": "0902550f8e14",
+    "reason": "house kitchen with ceiling beam, skylight and garden door"
+   }
+  ]
+ },
+ {
+  "board": "MB-016",
+  "render_id": "MB-016-v6-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "8c678d2bd7d3",
+    "reason": "Nordic house front door with glazed panes, ground-level"
+   },
+   {
+    "slot_or_position": "top-right (r1)",
+    "picture_id": "33ecae1da51b",
+    "reason": "duplex staircase into a living area, not an apartment foyer"
+   },
+   {
+    "slot_or_position": "bottom-left (r3)",
+    "picture_id": "30e3a8e687d4",
+    "reason": "framed sketch of human figures on the wall; beamed ceiling"
+   }
+  ]
+ },
+ {
+  "board": "MB-017",
+  "render_id": "MB-017-v3-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "whole board",
+    "picture_id": "-",
+    "reason": "Pooja board shows no pooja room, every picture is a foyer"
+   },
+   {
+    "slot_or_position": "bottom-left (r1)",
+    "picture_id": "33ecae1da51b",
+    "reason": "duplex staircase"
+   },
+   {
+    "slot_or_position": "footer",
+    "picture_id": "-",
+    "reason": "credit line cut off ('...To v...')"
+   }
+  ]
+ },
+ {
+  "board": "MB-019",
+  "render_id": "MB-019-v4-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "f3ace7988497",
+    "reason": "ground-level rooftop pergola of a Mediterranean villa with tiled roofs"
+   },
+   {
+    "slot_or_position": "top-right (r1)",
+    "picture_id": "7df84469508d",
+    "reason": "Swiss chalet terrace with lake, mountains and tiled-roof houses"
+   },
+   {
+    "slot_or_position": "bottom-left (r3)",
+    "picture_id": "6e5a0dad7480",
+    "reason": "ground-floor house patio with shutters"
+   },
+   {
+    "slot_or_position": "bottom-right (f1/flat)",
+    "picture_id": "8478b9b1fc90",
+    "reason": "garden dome with readable 'YEAR' sign and a spirit-house shrine"
+   }
+  ]
+ },
+ {
+  "board": "MB-020",
+  "render_id": "MB-020-v7-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "bottom-middle (flat)",
+    "picture_id": "271a1305431c",
+    "reason": "villa living room with fireplace and a garden at ground level"
+   }
+  ]
+ },
+ {
+  "board": "MB-021",
+  "render_id": "MB-021-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "bottom-middle (b2)",
+    "picture_id": "e034d00e285c",
+    "reason": "floor-to-ceiling glass onto a ground-level lawn"
+   }
+  ]
+ },
+ {
+  "board": "MB-022",
+  "render_id": "MB-022-v6-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "b680cf7fe9c6",
+    "reason": "European flat with radiator panels under the windows and a classical bust (figure)"
+   },
+   {
+    "slot_or_position": "top-right (r2)",
+    "picture_id": "21aa7a73d186",
+    "reason": "Victorian European bay window"
+   },
+   {
+    "slot_or_position": "bottom-left (b1)",
+    "picture_id": "9d5ba23d3c09",
+    "reason": "European ground-floor garden view"
+   }
+  ]
+ },
+ {
+  "board": "MB-023",
+  "render_id": "MB-023-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "954c4720b87b",
+    "reason": "readable SIEMENS logos on the ovens"
+   }
+  ]
+ },
+ {
+  "board": "MB-024",
+  "render_id": "MB-024-v4-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "bottom-left",
+    "picture_id": "54214d1a89ae or 39c9c76ba661",
+    "reason": "readable 'FROZEN' text and a unicorn plush with a face"
+   }
+  ]
+ },
+ {
+  "board": "MB-026",
+  "render_id": "MB-026-v5-scrapbook",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "30e3a8e687d4",
+    "reason": "framed sketch of human figures; beamed ceiling"
+   }
+  ]
+ },
+ {
+  "board": "MB-028",
+  "render_id": "MB-028-v8-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "vv-93318ba7-d1c",
+    "reason": "European tilt-turn casement window, freestanding-tub house bathroom"
+   }
+  ]
+ },
+ {
+  "board": "MB-030",
+  "render_id": "MB-030-v5-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "middle-right (r2)",
+    "picture_id": "d886274e2d7f",
+    "reason": "radiator plus European low-rise view (same picture as MB-001)"
+   }
+  ]
+ },
+ {
+  "board": "MB-031",
+  "render_id": "MB-031-v6-arch_grid",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "MB-032",
+  "render_id": "MB-032-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "middle-right (r3)",
+    "picture_id": "b49531fdd172",
+    "reason": "figurative photo of two people on the wall"
+   },
+   {
+    "slot_or_position": "bottom-middle (b2)",
+    "picture_id": "21aa7a73d186",
+    "reason": "Victorian European bay window"
+   },
+   {
+    "slot_or_position": "bottom-right (b3)",
+    "picture_id": "a2fd4d94454a",
+    "reason": "North American house with a floor vent"
+   }
+  ]
+ },
+ {
+  "board": "MB-033",
+  "render_id": "MB-033-v6-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "265cae08ca75",
+    "reason": "attic kitchen with a sloped ceiling and a skylight"
+   },
+   {
+    "slot_or_position": "bottom-left (b1)",
+    "picture_id": "dbcda52ade18",
+    "reason": "villa arches in the view, European sockets"
+   }
+  ]
+ },
+ {
+  "board": "MB-038",
+  "render_id": "MB-038-v7-washi",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "product card",
+    "picture_id": "-",
+    "reason": "office chair product card on a bath board (wrong room)"
+   }
+  ]
+ },
+ {
+  "board": "MB-039",
+  "render_id": "MB-039-v4-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "centre (flat)",
+    "picture_id": "24c4ac9df567",
+    "reason": "painted ground-floor house porch (same as MB-009)"
+   },
+   {
+    "slot_or_position": "bottom-middle",
+    "picture_id": "ad90d2be34ac or 20b25707de29",
+    "reason": "colonial house veranda"
+   }
+  ]
+ },
+ {
+  "board": "MB-041",
+  "render_id": "MB-041-v5-arch_grid",
+  "verdict": "pass",
+  "flaws": []
+ },
+ {
+  "board": "MB-042",
+  "render_id": "MB-042-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "centre (flat)",
+    "picture_id": "b680cf7fe9c6",
+    "reason": "radiator panels and a classical bust (same as MB-022)"
+   },
+   {
+    "slot_or_position": "texture",
+    "picture_id": "asset t-slot",
+    "reason": "red exposed-brick texture"
+   }
+  ]
+ },
+ {
+  "board": "MB-043",
+  "render_id": "MB-043-v5-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "bottom-middle (b2)",
+    "picture_id": "4530b6deb5fa",
+    "reason": "readable 'Candy' brand on the oven"
+   },
+   {
+    "slot_or_position": "bottom-right (b3)",
+    "picture_id": "cd3740d3c41c",
+    "reason": "Nordic house view through the window"
+   },
+   {
+    "slot_or_position": "middle-right (r3)",
+    "picture_id": "c55f27c0f26d",
+    "reason": "European cottage kitchen with mullioned windows"
+   }
+  ]
+ },
+ {
+  "board": "MB-044",
+  "render_id": "MB-044-v4-arch_grid",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "hero",
+    "picture_id": "96f386f11450",
+    "reason": "plush teddy bear and toy dog with faces"
+   }
+  ]
+ },
+ {
+  "board": "MB-045",
+  "render_id": "MB-045-v5-flatlay",
+  "verdict": "fail",
+  "flaws": [
+   {
+    "slot_or_position": "centre (flat)",
+    "picture_id": "0876fe274621",
+    "reason": "Apple logo on the iMac and readable book spines"
+   },
+   {
+    "slot_or_position": "texture",
+    "picture_id": "asset t-slot",
+    "reason": "red exposed-brick texture"
+   },
+   {
+    "slot_or_position": "bottom-right",
+    "picture_id": "3990e3c0f3bc or 1edef81cfa24",
+    "reason": "pegboard with readable notes"
+   }
+  ]
+ }
+]
