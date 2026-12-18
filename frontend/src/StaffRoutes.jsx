@@ -44,6 +44,7 @@ import Eng0Proof from "./pages/Eng0Proof";
 import FitOptions from "./pages/FitOptions";
 import RenderSession from "./pages/fm2b/RenderSession";
 import FlatForm from "./pages/sim/FlatForm";
+import UnusedPictures from "./pages/pool1/UnusedPictures";
 import AssetLibrary from "./pages/asset1/AssetLibrary";
 import Quotations, { QuotationPage } from "./pages/cus/Quotations";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
@@ -191,6 +192,7 @@ export default function StaffRoutes() {
             <Route path="studio/website" element={<WebsiteAdmin />} />
         <Route path="studio/moodboards" element={<BoardsAdmin />} />
         <Route path="studio/tags" element={<TagsStudio />} />
+        <Route path="studio/unused" element={<UnusedPictures />} />
         <Route path="studio/demo" element={<DemoData />} />
         <Route path="studio/pictures" element={<Curation />} />
         <Route path="studio/pictures/coverage" element={<Coverage />} />
