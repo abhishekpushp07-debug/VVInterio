@@ -21,3 +21,11 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - Rooms per composed board: 4:127 · 5:136 · 6:95 · 7:51 · 8:6. 782 distinct pictures used.
 - Planned gates over all 415: 0 edge / title-fit failures. Guard before → after: 0 changed; ledger 1810 / ₹1,983.52.
 - First eye look (MB-206): structure right; flaws the VB2 review must catch: a tatami living room on a warm-oak board, a CG white-void bedroom, a dining photo under Kitchen (room tag wrong).
+
+## VB1b — composer tightened (root review of MB-058, 18 Dec)
+- Level must match: royal/luxe boards take royal/luxe pictures, minimal → minimal, modern → modern; untagged level only with a strong style match (styles p ≥ .5).
+- Style coherence (no AI): material families from the board's materials/furniture/lighting/decor/feature wall vs the picture's detected materials + caption + tags (marble, brass, velvet, fluted, lacquer, mirror/crystal, oak, teak, walnut, linen/bouclé, jute/wool, rattan/cane, leather, stone, concrete, terrazzo, tiles, plaster, glass, wallpaper/silk, terracotta, metal); +2 when the picture was made for this very style. Minimum 1 per picture; a room that cannot meet it is dropped.
+- Palette: two-way ΔE (picture → board and every board colour → picture), cap 0.15, so a white room no longer passes a cinnamon board on its cream alone.
+- Excluded from non-source rooms: CGI / white void / cut-outs (near-white colourless share ≥ .42, or 3d/render/isolated/cut-out words), detail shots, room_conf < .7, captions naming another room (dining photo tagged kitchen), regional looks (tatami, Moroccan, farmhouse…) unless the board names them.
+- Result: 131 would compose (minimal 58 · modern 54 · royal 19), 292 Needs more rooms (missing Kids room 282 · Dining 234 · Kitchen 226 · Master bedroom 147 · Living 144). Rooms per board 4:83 · 5:40 · 6:8. 356 pictures, max 19 uses. Guard 0 changed; ledger 1810 / ₹1,983.52.
+- Renders: MB-206 (now Needs more rooms, Balcony only), MB-058 (Needs more rooms: Living, Master bedroom, Dining), MB-004, MB-033 (random minimal), MB-059 (random premium).

@@ -1,39 +1,423 @@
 {
  "boards": 423,
- "would_compose": 415,
- "needs_more_rooms": 8,
+ "would_compose": 131,
+ "needs_more_rooms": 292,
  "missing_by_room": {
-  "Living": 8,
-  "Master bedroom": 8,
-  "Kitchen": 8,
-  "Dining": 8,
-  "Kids room": 4
+  "Kids room": 282,
+  "Dining": 234,
+  "Kitchen": 226,
+  "Master bedroom": 147,
+  "Living": 144
  },
  "rooms_per_board": {
-  "4": 127,
-  "5": 136,
-  "6": 95,
-  "7": 51,
-  "8": 6
+  "4": 83,
+  "5": 40,
+  "6": 8
  },
  "by_source_room": {
-  "Living": 73,
-  "Kitchen": 73,
-  "Dining": 64,
-  "Bath": 62,
-  "Master bedroom": 58,
-  "Study": 30,
-  "Foyer": 25,
-  "Balcony": 20,
-  "Kids room": 9,
-  "Pooja": 1
+  "Bath": 24,
+  "Dining": 23,
+  "Kitchen": 22,
+  "Living": 19,
+  "Master bedroom": 17,
+  "Foyer": 10,
+  "Study": 7,
+  "Balcony": 6,
+  "Kids room": 3
  },
- "pictures_used": 782,
- "max_uses": 23,
+ "pictures_used": 356,
+ "max_uses": 19,
  "needs_more_rooms_list": [
+  {
+   "code": "MB-017",
+   "title": "Japandi",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-026",
+   "title": "Wabi-Sabi",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-040",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-041",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-042",
+   "title": "Warm Neutral",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-043",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-044",
+   "title": "Warm Neutral",
+   "missing": [
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-045",
+   "title": "Warm Neutral",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-047",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-058",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-060",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-062",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Master bedroom",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-063",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-066",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-067",
+   "title": "Industrial",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-068",
+   "title": "Industrial",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-070",
+   "title": "Industrial",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-071",
+   "title": "Industrial",
+   "missing": [
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-086",
+   "title": "Contemporary Indian",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-088",
+   "title": "Contemporary Indian",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-089",
+   "title": "Contemporary Indian",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-091",
+   "title": "Maroon & Gold Heritage",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-092",
+   "title": "Maroon & Gold Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-095",
+   "title": "Maroon & Gold Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-096",
+   "title": "Maroon & Gold Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-097",
+   "title": "Maroon & Gold Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-100",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-103",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-106",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-112",
+   "title": "Champagne Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
   {
    "code": "MB-113",
    "title": "Champagne Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-117",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-119",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-120",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-121",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-125",
+   "title": "Plum Library",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-126",
+   "title": "Plum Library",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-128",
+   "title": "Plum Library",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-129",
+   "title": "Plum Library",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-130",
+   "title": "Plum Library",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-131",
+   "title": "Plum Library",
    "missing": [
     "Living",
     "Master bedroom",
@@ -53,8 +437,377 @@
    ]
   },
   {
+   "code": "MB-142",
+   "title": "Mid-century Teak",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-143",
+   "title": "Mid-century Teak",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-145",
+   "title": "Mid-century Teak",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-147",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-148",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-149",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-150",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-151",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-152",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
    "code": "MB-153",
    "title": "Terracotta Earth",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-154",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-165",
+   "title": "Soft Pastel Modern",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-166",
+   "title": "Soft Pastel Modern",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-169",
+   "title": "Soft Pastel Modern",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-172",
+   "title": "Rattan Boho",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-174",
+   "title": "Rattan Boho",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-175",
+   "title": "Rattan Boho",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-176",
+   "title": "Rattan Boho",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-177",
+   "title": "Rattan Boho",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-178",
+   "title": "Rattan Boho",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-179",
+   "title": "Rattan Boho",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-185",
+   "title": "Concrete Calm",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-187",
+   "title": "Concrete Calm",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-189",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-191",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-192",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-194",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-195",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-196",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-197",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-198",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-199",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-201",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-203",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-206",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-207",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-208",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-209",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-210",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-211",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-212",
+   "title": "Jaipur Pink City",
    "missing": [
     "Living",
     "Master bedroom",
@@ -75,6 +828,53 @@
    ]
   },
   {
+   "code": "MB-214",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-215",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-217",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-218",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-220",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
    "code": "MB-222",
    "title": "Kerala Teak Courtyard",
    "missing": [
@@ -82,6 +882,258 @@
     "Master bedroom",
     "Kids room",
     "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-223",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-224",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-225",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-227",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-228",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-229",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-230",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-232",
+   "title": "Mughal Garden",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-233",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-234",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-235",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-236",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-237",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-238",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-239",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-240",
+   "title": "Goan Coastal Living",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-241",
+   "title": "Goan Coastal Bedroom",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-242",
+   "title": "Goan Coastal Dining",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-243",
+   "title": "Goan Coastal Kitchen",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-244",
+   "title": "Goan Coastal Study",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-245",
+   "title": "Goan Coastal Foyer",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-247",
+   "title": "Goan Coastal Porch",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-248",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-250",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-251",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
     "Dining"
    ]
   },
@@ -96,6 +1148,342 @@
    ]
   },
   {
+   "code": "MB-253",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-254",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-255",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-256",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-257",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-258",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-259",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-260",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-261",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-262",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-264",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-265",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-266",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-267",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-269",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-270",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-271",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-272",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-273",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-274",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-276",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-277",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-279",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-280",
+   "title": "Himalayan Cedar Lodge",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-282",
+   "title": "Himalayan Cedar Lodge",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-286",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-288",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-291",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-292",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-293",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-294",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-295",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-296",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-297",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
    "code": "MB-298",
    "title": "Mysore Sandalwood",
    "missing": [
@@ -106,11 +1494,1321 @@
    ]
   },
   {
+   "code": "MB-299",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-300",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-301",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-304",
+   "title": "Mumbai Art Deco",
+   "missing": [
+    "Master bedroom",
+    "Kids room"
+   ]
+  },
+  {
    "code": "MB-306",
    "title": "Mumbai Art Deco",
    "missing": [
     "Living",
     "Master bedroom",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-307",
+   "title": "Mumbai Art Deco",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-310",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-311",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-312",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-313",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-315",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-316",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-317",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-319",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-320",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-322",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-324",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-325",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-326",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-327",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-328",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-329",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-340",
+   "title": "Japandi",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-343",
+   "title": "Wabi-Sabi",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-344",
+   "title": "Wabi-Sabi",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-346",
+   "title": "Wabi-Sabi",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-348",
+   "title": "Neutral Minimalism",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-349",
+   "title": "Neutral Minimalism",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-350",
+   "title": "Neutral Minimalism",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-351",
+   "title": "Neutral Minimalism",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-352",
+   "title": "Neutral Minimalism",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-353",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-355",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-356",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-357",
+   "title": "Warm Neutral",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-358",
+   "title": "Sage & Stone",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-359",
+   "title": "Sage & Stone",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-361",
+   "title": "Sage & Stone",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-363",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-364",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-365",
+   "title": "Luxury New Deco",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-368",
+   "title": "Industrial",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-369",
+   "title": "Industrial",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-378",
+   "title": "Contemporary Indian",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-379",
+   "title": "Contemporary Indian",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-380",
+   "title": "Contemporary Indian",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-382",
+   "title": "Maroon & Gold Heritage",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-384",
+   "title": "Maroon & Gold Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-387",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-388",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-389",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-390",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-391",
+   "title": "Ivory Neo-classical",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-397",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-398",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-400",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-401",
+   "title": "Sapphire Hall",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-402",
+   "title": "Plum Library",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-403",
+   "title": "Plum Library",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-412",
+   "title": "Mid-century Teak",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-415",
+   "title": "Mid-century Teak",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-417",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-418",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-420",
+   "title": "Terracotta Earth",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-423",
+   "title": "Coastal Calm",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-430",
+   "title": "Soft Pastel Modern",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-432",
+   "title": "Rattan Boho",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-434",
+   "title": "Rattan Boho",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-435",
+   "title": "Rattan Boho",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-440",
+   "title": "Concrete Calm",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-441",
+   "title": "Concrete Calm",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-442",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-443",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-444",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-445",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-446",
+   "title": "Rice Paper Minimal",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-447",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-450",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-451",
+   "title": "Cinnamon Oak",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-452",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-454",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-455",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-456",
+   "title": "Jaipur Pink City",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-457",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-458",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-460",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-461",
+   "title": "Kerala Teak Courtyard",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-462",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-463",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-465",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-466",
+   "title": "Chettinad Heritage",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-467",
+   "title": "Mughal Garden",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-468",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-469",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-470",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-471",
+   "title": "Mughal Garden",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-472",
+   "title": "Goan Coastal Living",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-473",
+   "title": "Goan Coastal Bedroom",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-477",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-478",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-479",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-480",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-481",
+   "title": "Rajasthani Desert Sand",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-482",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-485",
+   "title": "Banarasi Silk Luxe",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-487",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-488",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-489",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-490",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-491",
+   "title": "Konkan Monsoon",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-492",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-493",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-494",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-495",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-496",
+   "title": "Bengal Terracotta",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-497",
+   "title": "Himalayan Cedar Lodge",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-498",
+   "title": "Himalayan Cedar Lodge",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-499",
+   "title": "Himalayan Cedar Lodge",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-500",
+   "title": "Himalayan Cedar Lodge",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-501",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-503",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-504",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-505",
+   "title": "Pondicherry French Quarter",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-507",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-508",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-509",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-510",
+   "title": "Mysore Sandalwood",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-514",
+   "title": "Mumbai Art Deco",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-516",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-517",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-518",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen"
+   ]
+  },
+  {
+   "code": "MB-519",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-520",
+   "title": "Kutch Mirror Craft",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-521",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-522",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-524",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-525",
+   "title": "Ladakh Stone & Wool",
+   "missing": [
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-526",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Master bedroom",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-527",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Living",
+    "Kids room",
+    "Kitchen",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-528",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
+    "Dining"
+   ]
+  },
+  {
+   "code": "MB-529",
+   "title": "Hyderabadi Nizam Pearl",
+   "missing": [
+    "Living",
+    "Master bedroom",
+    "Kids room",
     "Kitchen",
     "Dining"
    ]

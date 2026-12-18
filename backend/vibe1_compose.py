@@ -21,6 +21,21 @@ SHOWN = ("Approved", "Pre-approved")
 BAD = re.compile(r"\b(caf[eé]s?|restaurants?|hotels?|lobby|office|shops?|stores?|showrooms?|retail|bar|pub|salon|mall|exhibition|coworking|people|person|man|woman|girl|boy|child|baby|"
                  r"family|couple|face|portrait|logo|sign|text|deity|idol|god|goddess|ganesh\w*|krishna|lakshmi|shiva|hanuman|buddha|mandir|temple|church|mosque)\b", re.I)
 NEAR = 6
+FAMS = {"marble": r"marble|statuario|calacatta|nero|onyx", "brass": r"brass|gold|gilded|bronze|champagne", "velvet": r"velvet", "fluted": r"flute|fluted|reeded|ribbed|channel",
+        "lacquer": r"lacquer|gloss|high-gloss", "mirror": r"mirror|crystal|chandelier", "oak": r"\boak", "teak": r"teak|sheesham|rosewood", "walnut": r"walnut",
+        "linen": r"linen|cotton|boucl", "jute": r"jute|sisal|wool|woven|dhurrie", "rattan": r"rattan|cane|wicker|bamboo", "leather": r"leather", "stone": r"stone|travertine|limestone|slate|granite",
+        "concrete": r"concrete|cement|microcement", "terrazzo": r"terrazzo", "tiles": r"tile|encaustic|athangudi", "plaster": r"plaster|lime|limewash|venetian", "glass": r"glass",
+        "wallpaper": r"wallpaper|wallcovering|silk", "terracotta": r"terracotta|clay|brick", "metal": r"black metal|iron|steel"}
+FAMS = {k: re.compile(v, re.I) for k, v in FAMS.items()}
+LEVELS = {"royal": {"royal", "luxe"}, "luxe": {"royal", "luxe"}, "modern": {"modern"}, "minimal": {"minimal"}}
+CGI = re.compile(r"\b(3d|render(ing|ed)?|cgi|visuali[sz]ation|isolated|white background|cut ?out|mock ?up|png|clipart|vector|illustration)\b", re.I)
+ROOM_WORDS = [("Dining", r"\bdining"), ("Kitchen", r"\bkitchen"), ("Master bedroom", r"\bbed ?room|\bbed\b"), ("Bath", r"\bbath(room)?\b|\btoilet|\bshower"),
+              ("Living", r"\bliving ?room|\blounge"), ("Study", r"\bstudy\b|\bhome office|\bdesk\b"), ("Balcony", r"\bbalcon|\bterrace|\bpatio"),
+              ("Kids room", r"\bkids?\b|\bnursery|\bchild"), ("Foyer", r"\bfoyer|\bentrance|\bhallway"), ("Pooja", r"\bpooja|\bpuja")]
+ROOM_WORDS = [(r, re.compile(x, re.I)) for r, x in ROOM_WORDS]
+MIN_COHERENCE = 1
+REGIONAL = re.compile(r"\b(japan\w*|tatami|shoji|zen|chinese|oriental|moroccan|arabic|victorian|farmhouse|rustic|tropical|mediterranean|cottage|nautical|coastal|boho|bohemian)\b", re.I)
+MAX_PAL = 0.15  # palette closeness cap (ΔE/100, share-weighted): a white kitchen does not join a cinnamon board
 CAP, LEAD_CAP = 20, 8  # spread usage: a photo appears on at most 20 vibe boards and leads a row on at most 8
 MIN_ROOMS = 4
 
@@ -51,7 +66,10 @@ def pal_dist(board_hex, pic_pal):
     if not bl or not pic_pal:
         return 1.0
     tot = sum(c.get("share") or 0 for c in pic_pal) or 1
-    return sum((c.get("share") or 0) / tot * min(math.dist(lab(c["hex"]), b) for b in bl) for c in pic_pal if c.get("hex")) / 100
+    pl = [lab(c["hex"]) for c in pic_pal if c.get("hex")]
+    there = sum((c.get("share") or 0) / tot * min(math.dist(lab(c["hex"]), b) for b in bl) for c in pic_pal if c.get("hex"))
+    back = sum(min(math.dist(b, x) for x in pl) for b in bl) / len(bl)  # every board colour (cinnamon, rust…) must show up too, not just the cream
+    return (there + back) / 200
 
 
 def ham(a, b):
@@ -82,7 +100,7 @@ def gate_pic(p):
 
 FIELDS = {"_id": 0, "id": 1, "status": 1, "credit": 1, "licence": 1, "source": 1, "landing_url": 1, "asset_id": 1, "stored": 1, "quality": 1, "people_clip": 1, "odd_clip": 1,
           "dated_clip": 1, "not_room": 1, "room_conf": 1, "room_class": 1, "title": 1, "tags": 1, "palette": 1, "phash": 1, "style": 1, "level_fit": 1, "reuse_blocked": 1,
-          "test_only": 1, "focal": 1}
+          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1}
 
 
 def load(d):
@@ -92,6 +110,61 @@ def load(d):
     boards = list(d.boards.find({"collection": "Board library", "mb23_status": "approved", "hidden": {"$ne": True}}, {"_id": 0}).sort("code", 1))
     pics = {p["id"]: p for p in d.pictures.find({"status": {"$in": list(SHOWN)}}, FIELDS)}
     return boards, posters, pics
+
+
+def fams_of(text):
+    return {k for k, rx in FAMS.items() if rx.search(text or "")}
+
+
+def board_fams(b):
+    txt = " ".join([*(b.get("materials") or []), *(b.get("furniture") or []), *(b.get("lighting") or []), *(b.get("decor") or []), b.get("feature_wall") or ""])
+    return fams_of(txt)
+
+
+def pic_text(p):
+    return f"{p.get('title') or ''} {' '.join(p.get('tags') or [])} {' '.join(p.get('materials') or [])}"
+
+
+def coherence(p, fams, style_name):
+    """No-AI style coherence: material families shared with the board (picture materials + caption + tags); +2 when the picture was made for this very style."""
+    sc = len(fams & fams_of(pic_text(p)))
+    if style_name and style_name.lower() in (p.get("title") or "").lower():
+        sc += 2
+    return sc
+
+
+def level_ok(p, level, styles):
+    lv = set(p.get("level_fit") or [])
+    if lv:
+        return bool(lv & LEVELS.get(level, {level}))
+    return any(x.get("id") in styles and (x.get("p") or 0) >= 0.5 for x in p.get("styles") or [])  # untagged level: only a strong style match
+
+
+def white_void(p):
+    """CGI white void / cut-out on a blank background: most of the picture is near-white and colourless."""
+    sh = 0.0
+    for c in p.get("palette") or []:
+        if c.get("hex"):
+            L, a, b = lab(c["hex"])
+            if L >= 82 and math.hypot(a, b) <= 12:
+                sh += c.get("share") or 0
+    return sh >= 0.42
+
+
+def caption_room_ok(p, room):
+    """The caption must not name a different room than the row (a dining photo tagged kitchen is skipped)."""
+    said = {r for r, rx in ROOM_WORDS if rx.search(f"{p.get('title') or ''} {' '.join(p.get('tags') or [])}")}
+    allowed = {room} | ({"Master bedroom"} if room == "Kids room" else set())
+    return not said or bool(said & allowed)
+
+
+def regional_ok(p, board_text):
+    """A strongly regional picture (tatami, Moroccan, farmhouse…) only joins a board that names that look itself."""
+    return all(w.lower()[:5] in board_text for w in REGIONAL.findall(pic_text(p)))
+
+
+def fits_row(p, room):
+    return not white_void(p) and not CGI.search(pic_text(p)) and p.get("angle") != "detail" and caption_room_ok(p, room) and num(p.get("room_conf"), 1) >= 0.7
 
 
 def room_set(name):
@@ -122,7 +195,8 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset()):
     palette = [x.get("hex") for x in (b.get("mb23_palette") or b.get("roles") or []) if x.get("hex")][:5] or (poster.get("colours") or [])[:5]
     own_ids = [x["picture_id"] for x in b.get("mb23_credits") or [] if x.get("picture_id")] + [x for x in b.get("poster_pool") or [] if isinstance(x, str)]
     own = [pics[i] for i in dict.fromkeys(own_ids) if i in pics]
-    styles = {p.get("style") for p in own if p.get("style")}
+    sc = Counter(p.get("style") for p in own if p.get("style"))
+    styles = set(sc)  # the board's own pictures' styles
     src_room = HERO_ROOM.get(b.get("hero_room"), b.get("hero_room") or "Living")
     used, hashes, rows, missing, why = set(), [], [], [], {}
 
@@ -145,12 +219,14 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset()):
         rows.append({"room": src_room, "source": True, "pictures": [credit_of(p) for p in src_pick]})
     else:
         why[src_room] = "the board's own pictures of this room did not pass the gate"
-    level = b.get("level")
+    level, fams, sname = b.get("level"), board_fams(b), (b.get("name") or "")
+    btxt = " ".join(str(x) for x in (b.get("name"), b.get("subtitle"), b.get("story"), *(b.get("mood_words") or []), *(b.get("materials") or []))).lower()
     for room, classes in ROWS:
         if room == src_room:
             continue
-        cand = [p for c in classes for p in by_room.get(c, ()) if p.get("style") in styles and fresh(p) and uses[0][p["id"]] < CAP]
-        cand.sort(key=lambda p: pal_dist(palette, p.get("palette")) + 0.03 * uses[0][p["id"]] + (0.03 if p.get("status") != "Approved" else 0) - (0.02 if level in (p.get("level_fit") or []) else 0))
+        cand = [p for c in classes for p in by_room.get(c, ()) if p.get("style") in styles and fresh(p) and uses[0][p["id"]] < CAP
+                and level_ok(p, level, styles) and fits_row(p, room) and regional_ok(p, btxt) and coherence(p, fams, sname) >= MIN_COHERENCE and pal_dist(palette, p.get("palette")) <= MAX_PAL]
+        cand.sort(key=lambda p: -0.08 * min(coherence(p, fams, sname), 4) + pal_dist(palette, p.get("palette")) + 0.03 * uses[0][p["id"]] + (0.03 if p.get("status") != "Approved" else 0) - (0.02 if level in (p.get("level_fit") or []) else 0))
         pick = []
         for p in cand:
             if len(pick) < 2 and fresh(p) and (pick or uses[1][p["id"]] < LEAD_CAP):
