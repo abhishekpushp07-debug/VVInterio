@@ -109,7 +109,7 @@ def gate_pic(p):
 
 FIELDS = {"_id": 0, "id": 1, "status": 1, "credit": 1, "licence": 1, "source": 1, "landing_url": 1, "asset_id": 1, "stored": 1, "quality": 1, "people_clip": 1, "odd_clip": 1,
           "dated_clip": 1, "not_room": 1, "room_conf": 1, "room_class": 1, "title": 1, "tags": 1, "palette": 1, "phash": 1, "style": 1, "level_fit": 1, "reuse_blocked": 1,
-          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1, "kind": 1, "ai_made": 1}
+          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1, "kind": 1, "ai_made": 1, "vibe2_prompt": 1}
 
 
 def load(d):
@@ -177,6 +177,7 @@ NOT_BALCONY = re.compile(r"\b(pool|poolside|villa|resort|lawn|backyard|yard|exte
 
 NOT_APARTMENT = re.compile(r"\b(villa|mansion|cottage|cabin|lodge|farmhouse|(?<!real )estate|beach|seaside|ocean|lake|mountain|countryside|garden|lawn|patio|restaurant|banquet|chalet|resort)s?\b", re.I)
 SAME_SHOOT_PAL = 0.09
+MOTIF = re.compile(r"\bteepee\b", re.I)  # V2.5: one AI concept (teepee kids room) at most once per poster
 
 
 def apartment_ok(p):
@@ -191,6 +192,8 @@ def hexes(p):
 def same_shoot(p, q):
     """V2.7: two photos of one room/shoot (same photographer, near-identical colours) never sit on one poster."""
     a, b = (p.get("credit") or {}).get("name"), (q.get("credit") or {}).get("name")
+    if p.get("room_class") == q.get("room_class") and MOTIF.search(p.get("vibe2_prompt") or "") and MOTIF.search(q.get("vibe2_prompt") or ""):
+        return True
     return (bool(a) and a == b and not is_ai(p) and not is_ai(q) and p.get("room_class") == q.get("room_class")
             and pal_dist(hexes(q), p.get("palette")) <= SAME_SHOOT_PAL)
 

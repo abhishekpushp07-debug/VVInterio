@@ -58,3 +58,9 @@ def test_v28_variety_cap_all_pictures():
                 use[p["picture_id"]] += 1
                 lead[p["picture_id"]] += i == 0
     assert max(use.values()) <= 6 and max(lead.values()) <= 3
+
+
+def test_v25_one_teepee_kids_room_per_poster():
+    import vibe1_compose as V
+    a = {"room_class": "kids", "vibe2_prompt": "a kids room with a play teepee", "credit": {"name": "AI-made for VV Interio"}}
+    assert V.same_shoot(a, dict(a)) and not V.same_shoot(a, {**a, "vibe2_prompt": "bunk bed"})
