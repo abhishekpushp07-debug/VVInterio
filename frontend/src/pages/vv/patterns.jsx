@@ -73,6 +73,7 @@ export function Details({ c, space, flats, canEdit, onMark, onClose, onDone, sha
       <img src={media(c.asset_id, "card")} alt="" className="mb-4 mt-6 aspect-[4/3] w-full rounded-2xl object-cover" data-testid="vv-pattern-sheet-img" />
       <SheetTitle className="text-base font-semibold">{space?.name}</SheetTitle>
       <SheetDescription data-testid="vv-pattern-sheet-meta">{[space && bothUnits(space.size || {}), c.label].filter(Boolean).join(" · ")}</SheetDescription>
+      {c.from_pdf && <p className="mt-1 text-xs font-semibold text-ink/55" data-testid="vv-pattern-from-pdf">From {c.from_pdf}</p>}
       {shared && <p className="vv-tint mt-4 rounded-2xl border px-4 py-3 text-xs font-semibold" data-testid="vv-pattern-shared-note">{c.label} — edit it on the {c.source === "tower" ? "tower page" : "project page"}</p>}
       {canEdit && !shared ? <form className="mt-4 grid gap-3" onSubmit={(e) => { e.preventDefault(); run(() => api.patch(`/vv/patterns/${c.id}`, { title, notes }), "Saved"); }}>
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title, e.g. L-shaped sofa, TV in front" maxLength={120} className="glass min-h-[44px] rounded-2xl px-4 text-sm text-ink" data-testid="vv-pattern-title" />

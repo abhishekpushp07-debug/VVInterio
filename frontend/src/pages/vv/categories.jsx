@@ -5,6 +5,7 @@ import { api, errMsg } from "../../lib/api";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle } from "../../components/ui/alert-dialog";
 import { Switch } from "../../components/ui/switch";
 import { AddPictures } from "./patterns";
+import { PdfDrop } from "./pdfDrop";
 import { ArchivedProducts, BulkBar, ProductGrid, ProductSheet } from "./productParts";
 import { InlineName, VvButton, VvQuiet, cx } from "./kit";
 
@@ -28,7 +29,7 @@ export function AddCategories({ suggestions, existing, onAdd, testid }) {
   </div>;
 }
 
-function Head({ c, i, n, canEdit, onMove, reload, onPick, picking }) {
+function Head({ c, i, n, canEdit, onMove, reload, onPick, picking, pdf }) {
   const [ask, setAsk] = useState(false);
   const patch = async (body, ok) => { try { await api.patch(`/vv/categories/${c.id}`, body); toast.success(ok); reload(); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
   const remove = async () => { try { const r = await api.delete(`/vv/categories/${c.id}`); toast.success(`${r.data.removed} removed — Undo in Recent changes`); reload(); } catch (e) { toast.error(errMsg(e)); } };
@@ -42,6 +43,7 @@ function Head({ c, i, n, canEdit, onMove, reload, onPick, picking }) {
       <button disabled={!i} onClick={() => onMove(-1)} className="grid h-8 w-8 place-items-center rounded-full bg-white/70 disabled:opacity-30" aria-label="Move up" data-testid={`vv-prod-up-${t}`}><ArrowUp className="h-3.5 w-3.5" /></button>
       <button disabled={i === n - 1} onClick={() => onMove(1)} className="grid h-8 w-8 place-items-center rounded-full bg-white/70 disabled:opacity-30" aria-label="Move down" data-testid={`vv-prod-down-${t}`}><ArrowDown className="h-3.5 w-3.5" /></button>
       {c.count > 0 && <VvQuiet onClick={onPick} className={cx("min-h-[36px] px-3 text-xs", picking && "vv-tab-on")} data-testid={`vv-prod-select-${t}`}><CheckSquare className="h-3.5 w-3.5" />{picking ? "Done" : "Select"}</VvQuiet>}
+      {c.count < c.max && pdf && <PdfDrop mid={pdf.mid} target="products" spaceId={pdf.spaceId} catId={c.id} testid={`vv-prod-pdf-${t}`} />}
       {c.count < c.max && <AddPictures path={`/vv/categories/${c.id}/products`} onDone={reload} testid={`vv-prod-upload-${t}`} label="Add products" />}
       <button onClick={() => setAsk(true)} className="grid h-8 w-8 place-items-center rounded-full bg-white/70 text-ink/60" aria-label="Remove category" data-testid={`vv-prod-remove-${t}`}><Trash2 className="h-3.5 w-3.5" /></button>
     </span>}
@@ -54,7 +56,7 @@ function Head({ c, i, n, canEdit, onMove, reload, onPick, picking }) {
 }
 
 /* One category: header (rename, count, Allow several, order, select, add, remove), bulk bar, lazy grid, archived, details sheet */
-export function CategoryBlock({ c, i, n, canEdit, owner = "model", space, flats, onMove, reload }) {
+export function CategoryBlock({ c, i, n, canEdit, owner = "model", space, flats, onMove, reload, pdf }) {
   const [picking, setPicking] = useState(false);
   const [picked, setPicked] = useState(new Set());
   const [open, setOpen] = useState(null);
@@ -63,7 +65,7 @@ export function CategoryBlock({ c, i, n, canEdit, owner = "model", space, flats,
   const stop = () => { setPicking(false); setPicked(new Set()); };
   const cur = open && (c.items.find((x) => x.id === open.id) || open);
   return <div className="rounded-2xl border border-forest/10 bg-white/40 p-4" data-testid={`vv-prod-block-${c.name}`}>
-    <Head c={c} i={i} n={n} canEdit={canEdit} onMove={onMove} reload={reload} picking={picking} onPick={() => (picking ? stop() : setPicking(true))} />
+    <Head c={c} i={i} n={n} canEdit={canEdit} onMove={onMove} reload={reload} pdf={pdf} picking={picking} onPick={() => (picking ? stop() : setPicking(true))} />
     {picking && <BulkBar ids={new Set([...picked].filter((id) => own.some((x) => x.id === id)))} onCancel={stop} onDone={() => { stop(); reload(); }} />}
     {c.items.length ? <ProductGrid items={c.items} owner={owner} picking={picking} picked={picked} onPick={pick} open={setOpen} /> : <p className="text-xs text-ink/40">No products yet — min {c.min}</p>}
     <ArchivedProducts items={c.archived} canEdit={canEdit} onDone={reload} />

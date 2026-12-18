@@ -2,6 +2,7 @@
 An item belongs to a model's space (owner_kind model + space_id) or is shared by a tower / the project for a space name (owner_kind tower | project + space_key).
 Plugs into MOD1 through mod1.CHECK_HOOKS (min 3 per space) and mod1.PACK_HOOKS (patterns in a flat's pack); Undo through vv1.undo."""
 import asyncio
+import hashlib
 import io
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
@@ -29,7 +30,8 @@ def key(name):
 
 def card(x, source="model", default=False):
     return {"id": x["id"], "asset_id": x["asset_id"], "title": x.get("title") or "", "notes": x.get("notes") or "", "source": source, "label": SRC[source],
-            "default": default, "order": x.get("order", 0), "hidden_units": x.get("hidden_units") or [], "archived_at": x.get("archived_at")}
+            "default": default, "order": x.get("order", 0), "hidden_units": x.get("hidden_units") or [], "archived_at": x.get("archived_at"),
+            "from_pdf": x.get("from_pdf")}
 
 
 async def space_sets(m, archived=False):
@@ -139,28 +141,32 @@ def read_image(name, data, source="pat1", label="Pattern"):
 
 
 async def store(files):
-    datas = [((f.filename or "picture").strip()[:120], await f.read(mod1.MAX + 1)) for f in files]
-    res = await asyncio.gather(*(run_in_threadpool(read_image, n, d) if len(d) <= mod1.MAX else asyncio.sleep(0, (None, "Too large (max 25 MB)")) for n, d in datas))
-    return [(n, a, why) for (n, _), (a, why) in zip(datas, res)]
+    """UploadFiles, or (name, bytes, extra fields) from PDF2."""
+    datas = [f if isinstance(f, tuple) else ((f.filename or "picture").strip()[:120], await f.read(mod1.MAX + 1), {}) for f in files]
+    res = await asyncio.gather(*(run_in_threadpool(read_image, n, d) if len(d) <= mod1.MAX else asyncio.sleep(0, (None, "Too large (max 25 MB)")) for n, d, _ in datas))
+    return [(n, a, why, {**x, "sha": hashlib.sha256(d).hexdigest()}) for (n, d, x), (a, why) in zip(datas, res)]
 
 
 async def add_items(files, base, room, user, site_id, tower_id, label):
     stored = await store(files)
-    refused = [{"name": n, "reason": why} for n, _, why in stored if why]
-    good = [(n, a) for n, a, why in stored if not why]
+    refused = [{"name": n, "reason": why, "slot": i} for i, (n, _, why, _) in enumerate(stored) if why]
+    good = [(i, n, a, x) for i, (n, a, why, x) in enumerate(stored) if not why]
     keep = good[:max(0, room)]
-    refused += [{"name": n, "reason": f"{label} already has {MAX} patterns"} for n, _ in good[len(keep):]]
+    refused += [{"name": n, "reason": f"{label} already has {MAX} patterns", "slot": i} for i, n, _, _ in good[len(keep):]]
+    slots = [None] * len(stored)
     n0 = await db.vv_items.count_documents({**base, "deleted_at": None})
     docs = []
-    for i, (n, a) in enumerate(keep):
+    for i, (k, n, a, x) in enumerate(keep):
         await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
-        docs.append({"id": uid(), **base, "kind": KIND, "site_id": site_id, "tower_id": tower_id, "asset_id": a["id"], "file": n, "title": "", "notes": "",
+        slots[k] = uid()
+        docs.append({"id": slots[k], **base, "kind": KIND, "site_id": site_id, "tower_id": tower_id, "asset_id": a["id"], "file": n, "title": "", "notes": "", **x,
                      "order": n0 + i, "hidden_units": [], "archived_at": None, "deleted_at": None, "created_by": user["name"], "created_at": now_iso()})
     if docs:
         await db.vv_items.insert_many([dict(d) for d in docs])
         await vv1.log(site_id, "patterns", f"{label}: {len(docs)} pattern{'s' if len(docs) != 1 else ''} added", user, tower_id, item_ids=[d["id"] for d in docs],
+                      **({"model_id": base["owner_id"]} if base["owner_kind"] == "model" else {}),
                       undo_until=(datetime.now(timezone.utc) + timedelta(days=vv1.UNDO_DAYS)).isoformat())
-    return {"added": len(docs), "refused": refused}
+    return {"added": len(docs), "refused": refused, "slots": slots}
 
 
 @router.post("/models/{mid}/spaces/{sid}/patterns", summary="PAT1: add pictures (JPG / PNG / WebP, many at once) as patterns of a space — max 10 incl. shared; HEIC → 'Save it as JPG'")
@@ -213,7 +219,7 @@ async def details(iid: str, b: DetailsIn, user=Depends(vv1.editor)):
 @router.post("/patterns/{iid}/replace", summary="PAT1: replace a pattern's picture — keeps its title, notes, order and default mark")
 async def replace(iid: str, file: UploadFile = File(...), user=Depends(vv1.editor)):
     x = await item(iid)
-    (n, a, why), = await store([file])
+    (n, a, why, _), = await store([file])
     if why:
         raise AppError(400, why)
     await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
@@ -297,4 +303,5 @@ async def undo_items(x, user):
         r = await db.vv_items.update_many({"id": {"$in": x["item_ids"]}, "deleted_at": None}, {"$set": {"archived_at": None, "archived_by": None}})
     else:
         r = await db.vv_items.update_many({"id": {"$in": x["item_ids"]}, "deleted_at": None}, {"$set": {"deleted_at": now_iso(), "deleted_by": user["name"], "deleted_by_undo": x["id"]}})
+        await db.pdf_candidates.update_many({"item_id": {"$in": x["item_ids"]}, "status": "added"}, {"$set": {"status": "candidate", "item_id": None}})  # PDF2: picture can be added again
     return r.modified_count

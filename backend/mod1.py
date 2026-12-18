@@ -84,7 +84,7 @@ async def model_out(m, user=None, full=True):
             "walkthrough": walk_out(m.get("walkthrough")), "gallery_url": m.get("gallery_url"), "plan2d": plan_out(m.get("plan2d"), m["id"], "2d"),
             "plan3d": plan_out(m.get("plan3d"), m["id"], "3d"), "checklist": await checklist(m), "tower": {"id": t["id"], "name": t["name"]}, "suggestions": SUGGEST,
             "modes": [{"key": k, "label": v[0]} for k, v in MODES.items()], "can_edit": bool(user and user["role"] in ("Owner", "Designer")),
-            "changes": [c for c in await vv1.changes(m["site_id"], m["tower_id"]) if m["name"] in c["text"] or m["id"] in c.get("text", "")][:15]}
+            "changes": [c for c in await vv1.changes(m["site_id"], m["tower_id"]) if m["name"] in c["text"] or m["id"] in c.get("text", "") or c.get("model_id") == m["id"]][:15]}
 
 
 async def touch(m, upd, user, text):

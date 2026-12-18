@@ -28,6 +28,7 @@ PAID = [(r"/api/helper/ask$", "Live Helper", _sim),
         (r"/api/growth/waves/[^/]+/resume$", "Growth wave resume", None),
         (r"/api/growth/auto-resume/tick$", "Growth auto-resume", None),
         (r"/api/editorial/generate$", "Editorial image job", None),
+        (r"/api/vv/pdfs/[^/]+/ai/run$", "PDF2 Improve with AI", None),
         (r"/api/editorial/[^/]+/images/[^/]+/retry$", "Editorial image", lambda h, b: _hdr(h, "x-vv-force-gen-failure"))]
 
 
@@ -146,7 +147,7 @@ def _vibe2_calls():
     from pymongo import MongoClient
     from dotenv import dotenv_values
     env = dotenv_values("/app/backend/.env")
-    return MongoClient(env["MONGO_URL"])[env["DB_NAME"]].ai_calls.count_documents({"kind": {"$in": ["vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}})  # REQ-1546: vibe3 too; REQ-1584: mbr6; BC2c: mbr6b
+    return MongoClient(env["MONGO_URL"])[env["DB_NAME"]].ai_calls.count_documents({"$or": [{"kind": {"$in": ["vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}}, {"kind": "pdf_ai", "mock": {"$ne": True}}]})  # REQ-1546: vibe3 too; REQ-1584: mbr6; BC2c: mbr6b
 
 
 VIBE2_AT_START = _vibe2_calls()  # VIBE2 (REQ-1540): tests can never call the vibe2 image path, even with VV_ALLOW_PAID_TESTS=1

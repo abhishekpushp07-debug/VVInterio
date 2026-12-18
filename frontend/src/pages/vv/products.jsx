@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { AddCategories, CategoryBlock, saveOrder } from "./categories";
+import { PdfDrop } from "./pdfDrop";
 import { cx } from "./kit";
 
 /* PROD1 on the model page: space chips → that space's product categories (loaded per space) */
@@ -26,9 +27,10 @@ export function ModelProducts({ mid, onChange, stamp }) {
         {s.name}<span className="ml-1.5 opacity-60">{s.categories.length}</span>{short > 0 && <span className={cx("ml-1", s.id === sid ? "opacity-80" : "vv-text")} data-testid={`vv-prod-space-short-${s.name}`}>·{short}</span>}</button>;
     })}</div>
     {d && d.space.id === sid && <div className="space-y-4">
-      {d.can_edit && <AddCategories key={sid + cats.length} suggestions={d.space.suggestions} existing={cats.map((c) => c.name)} onAdd={add} testid="vv-prod-add-cats" />}
+      {d.can_edit && <div className="flex flex-wrap items-start gap-2"><AddCategories key={sid + cats.length} suggestions={d.space.suggestions} existing={cats.map((c) => c.name)} onAdd={add} testid="vv-prod-add-cats" />
+        <PdfDrop mid={mid} target="sort" spaceId={sid} label="Sort a PDF into categories" testid="vv-prod-pdf-sort" /></div>}
       {!cats.length && <p className="text-xs text-ink/45" data-testid="vv-prod-none">No product categories in {d.space.name} — that's fine if it needs none.</p>}
-      {cats.map((c, i) => <CategoryBlock key={c.id} c={c} i={i} n={cats.length} canEdit={d.can_edit} space={d.space} flats={d.flats} onMove={(dd) => saveOrder(cats, i, dd, reload)} reload={reload} />)}
+      {cats.map((c, i) => <CategoryBlock key={c.id} c={c} i={i} n={cats.length} canEdit={d.can_edit} space={d.space} flats={d.flats} pdf={d.can_edit ? { mid, spaceId: sid } : null} onMove={(dd) => saveOrder(cats, i, dd, reload)} reload={reload} />)}
     </div>}
   </section>;
 }

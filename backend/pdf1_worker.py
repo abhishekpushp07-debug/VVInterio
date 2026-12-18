@@ -116,6 +116,9 @@ def process(j):
     classify(cands, doc.page_count)
     if cands:
         db.pdf_candidates.insert_many(cands)
+    if j.get("pdf2"):  # PDF2 hook: page words → suggestions (pdf2_text.py)
+        import pdf2_text
+        pdf2_text.run(db, j, doc, cands)
     counts = {"candidates": sum(c["status"] == "candidate" and c["kind"] == "embedded" for c in cands), "pages": sum(c["kind"] == "page" for c in cands),
               "filtered": sum(c["status"] == "filtered" for c in cands)}
     db.pdf_jobs.update_one({"id": jid}, {"$set": {"status": "done", "counts": counts, "finished_at": now(), "heartbeat": now()}})

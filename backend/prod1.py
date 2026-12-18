@@ -44,7 +44,7 @@ def card(x, source="model", default=False):
     size = " × ".join(ftin(x.get(k)) or "–" for k in ("w", "d", "h")) if any(x.get(k) for k in ("w", "d", "h")) else ""
     return {"id": x["id"], "asset_id": x["asset_id"], "cat_id": x["cat_id"], **{k: x.get(k) or ("" if k not in ("w", "d", "h") else None) for k in FIELDS},
             "size_ft": size, "source": source, "label": SRC[source], "default": default, "order": x.get("order", 0), "hidden_units": x.get("hidden_units") or [],
-            "archived_at": x.get("archived_at")}
+            "archived_at": x.get("archived_at"), "from_pdf": x.get("from_pdf")}
 
 
 def cat_out(c):
@@ -119,12 +119,18 @@ async def undo_items(x, user):
         r = await db.vv_items.update_many({"id": {"$in": ids}, "deleted_at": None}, {"$set": {"archived_at": None, "archived_by": None}})
         return {"products": r.modified_count, "message": f"Undone — {'category and ' if x.get('cat_id') else ''}{r.modified_count} products restored"}
     r = await db.vv_items.update_many({"id": {"$in": ids}, "deleted_at": None}, {"$set": {"deleted_at": now_iso(), "deleted_by": user["name"], "deleted_by_undo": x["id"]}})
+    await db.pdf_candidates.update_many({"item_id": {"$in": ids}, "status": "added"}, {"$set": {"status": "candidate", "item_id": None}})  # PDF2: picture can be added again
     return {"products": r.modified_count, "message": f"Undone — {r.modified_count} products removed"}
 
 
 mod1.CHECK_HOOKS.append(check_rows)
 mod1.PACK_HOOKS.append(pack_rows)
 vv1.UNDO_HOOKS["products"] = undo_items
+
+
+def mk(x):
+    """Log extra so the model page's Recent changes lists (and can undo) model-owned changes."""
+    return {"model_id": x["owner_id"]} if x.get("owner_kind") == "model" else {}
 
 
 def until():
@@ -196,7 +202,7 @@ async def add_cats(base, names, user, site_id, tower_id, label):
                          "archived_at": None, "deleted_at": None, "created_by": user["name"], "created_at": now_iso()})
     if docs:
         await db.vv_categories.insert_many([dict(d) for d in docs])
-        await vv1.log(site_id, "category", f"{label}: {', '.join(d['name'] for d in docs)} added", user, tower_id)
+        await vv1.log(site_id, "category", f"{label}: {', '.join(d['name'] for d in docs)} added", user, tower_id, **mk(base))
     return len(docs)
 
 
@@ -245,7 +251,7 @@ async def edit_cat(cid: str, b: CatIn, user=Depends(vv1.editor)):
     if upd:
         await db.vv_categories.update_one({"id": cid}, {"$set": {**upd, "updated_at": now_iso(), "updated_by": user["name"]}})
         what = f"renamed {c['name']} → {upd['name']}" if "name" in upd else f"{c['name']}: Allow several {'on' if upd['allow_several'] else 'off'}"
-        await vv1.log(c["site_id"], "category", f"Category {what}", user, c.get("tower_id"))
+        await vv1.log(c["site_id"], "category", f"Category {what}", user, c.get("tower_id"), **mk(c))
     return cat_out({**c, **upd})
 
 
@@ -258,7 +264,7 @@ async def order_cats(b: OrderIn, user=Depends(vv1.editor)):
     first = await category(b.ids[0])
     for i, cid in enumerate(b.ids):
         await db.vv_categories.update_one({"id": cid, "owner_kind": first["owner_kind"], "owner_id": first["owner_id"], "space_key": first["space_key"]}, {"$set": {"order": i}})
-    await vv1.log(first["site_id"], "category", "Categories reordered", user, first.get("tower_id"))
+    await vv1.log(first["site_id"], "category", "Categories reordered", user, first.get("tower_id"), **mk(first))
     return {"ids": b.ids}
 
 
@@ -269,7 +275,7 @@ async def remove_cat(cid: str, user=Depends(vv1.editor)):
     at = now_iso()
     await db.vv_items.update_many({"id": {"$in": ids}}, {"$set": {"archived_at": at, "archived_by": user["name"]}})
     await db.vv_categories.update_one({"id": cid}, {"$set": {"archived_at": at, "archived_by": user["name"]}})
-    await vv1.log(c["site_id"], "products", f"Removed {c['name']} and its {len(ids)} products", user, c.get("tower_id"), item_ids=ids, cat_id=cid, undo="remove_cat", undo_until=until())
+    await vv1.log(c["site_id"], "products", f"Removed {c['name']} and its {len(ids)} products", user, c.get("tower_id"), item_ids=ids, cat_id=cid, undo="remove_cat", undo_until=until(), **mk(c))
     return {"removed": c["name"], "products": len(ids)}
 
 
@@ -289,40 +295,47 @@ async def store(data_list):
                                   for n, d in data_list))
 
 
-@router.post("/categories/{cid}/products", summary="PROD1: add pictures (many at once) as products of a category — max 100 incl. shared; same picture → 'Already in <Category>'")
-async def upload(cid: str, files: List[UploadFile] = File(...), user=Depends(vv1.editor)):
-    c = await category(cid)
+async def add_pictures(c, pics, user, label=None):
+    """(name, bytes, extra fields) → products of category c: duplicates 'Already in <Category>', max 100 incl. shared (also used by PDF2)."""
     have = await view_items(c)
     seen = {x.get("sha") for x in have}
     refused, fresh = [], []
-    for f in files:
-        n, d = (f.filename or "picture").strip()[:120], await f.read(mod1.MAX + 1)
+    slots = [None] * len(pics)
+    for i, (n, d, extra) in enumerate(pics):
         h = hashlib.sha256(d).hexdigest()
         if h in seen:
-            refused.append({"name": n, "reason": f"Already in {c['name']}"})
+            refused.append({"name": n, "reason": f"Already in {c['name']}", "slot": i})
             continue
         seen.add(h)
-        fresh.append((n, d, h))
+        fresh.append((i, n, d, h, extra))
     room = max(0, MAX - len(have))
-    refused += [{"name": n, "reason": f"{c['name']} already has {MAX} products"} for n, _, _ in fresh[room:]]
+    refused += [{"name": n, "reason": f"{c['name']} already has {MAX} products", "slot": i} for i, n, _, _, _ in fresh[room:]]
     fresh = fresh[:room]
-    res = await store([(n, d) for n, d, _ in fresh])
-    n0 = await db.vv_items.count_documents({**ALIVE, "cat_id": cid})
+    res = await store([(n, d) for _, n, d, _, _ in fresh])
+    n0 = await db.vv_items.count_documents({**ALIVE, "cat_id": c["id"]})
     docs = []
-    for (n, _, h), (a, why) in zip(fresh, res):
+    for (i, n, _, h, extra), (a, why) in zip(fresh, res):
         if why:
-            refused.append({"name": n, "reason": why})
+            refused.append({"name": n, "reason": why, "slot": i})
             continue
+        slots[i] = uid()
         await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
-        docs.append({"id": uid(), "kind": KIND, "owner_kind": c["owner_kind"], "owner_id": c["owner_id"], "space_id": c["space_id"], "space_key": c["space_key"], "cat_id": cid,
+        docs.append({"id": slots[i], "kind": KIND, "owner_kind": c["owner_kind"], "owner_id": c["owner_id"], "space_id": c["space_id"], "space_key": c["space_key"], "cat_id": c["id"],
                      "cat_key": c["cat_key"], "site_id": c["site_id"], "tower_id": c.get("tower_id"), "asset_id": a["id"], "sha": h, "file": n, "name": "", "w": None, "d": None,
-                     "h": None, "material": "", "finish": "", "notes": "", "brand": "", "order": n0 + len(docs), "hidden_units": [], "archived_at": None, "deleted_at": None,
-                     "created_by": user["name"], "created_at": now_iso()})
+                     "h": None, "material": "", "finish": "", "notes": "", "brand": "", **extra, "order": n0 + len(docs), "hidden_units": [], "archived_at": None,
+                     "deleted_at": None, "created_by": user["name"], "created_at": now_iso()})
     if docs:
         await db.vv_items.insert_many([dict(d) for d in docs])
-        await vv1.log(c["site_id"], "products", f"{c['name']}: {len(docs)} product{'s' if len(docs) != 1 else ''} added", user, c.get("tower_id"),
-                      item_ids=[d["id"] for d in docs], undo_until=until())
-    return {"added": len(docs), "refused": refused, "count": len(have) + len(docs)}
+        await vv1.log(c["site_id"], "products", f"{c['name']}: {len(docs)} product{'s' if len(docs) != 1 else ''} added{label or ''}", user, c.get("tower_id"),
+                      item_ids=[d["id"] for d in docs], undo_until=until(), **mk(c))
+    return {"added": len(docs), "refused": refused, "count": len(have) + len(docs), "slots": slots}
+
+
+@router.post("/categories/{cid}/products", summary="PROD1: add pictures (many at once) as products of a category — max 100 incl. shared; same picture → 'Already in <Category>'")
+async def upload(cid: str, files: List[UploadFile] = File(...), user=Depends(vv1.editor)):
+    c = await category(cid)
+    out = await add_pictures(c, [((f.filename or "picture").strip()[:120], await f.read(mod1.MAX + 1), {}) for f in files], user)
+    return {"added": out["added"], "refused": [{k: v for k, v in r.items() if k != "slot"} for r in out["refused"]], "count": out["count"]}
 
 
 async def item(iid):
@@ -352,7 +365,7 @@ async def details(iid: str, b: DetailsIn, user=Depends(vv1.editor)):
     x = await item(iid)
     upd = clean(b)
     await db.vv_items.update_one({"id": iid}, {"$set": {**upd, "updated_at": now_iso(), "updated_by": user["name"]}})
-    await vv1.log(x["site_id"], "product", f"Product details saved{': ' + upd['name'] if upd.get('name') else ''}", user, x.get("tower_id"), item_ids=[iid])
+    await vv1.log(x["site_id"], "product", f"Product details saved{': ' + upd['name'] if upd.get('name') else ''}", user, x.get("tower_id"), item_ids=[iid], **mk(x))
     return card({**x, **upd}, x["owner_kind"])
 
 
@@ -372,7 +385,7 @@ async def bulk(b: BulkIn, user=Depends(vv1.editor)):
     prev = {x["id"]: {k: x.get(k) for k in upd} for x in xs}
     await db.vv_items.update_many({"id": {"$in": list(prev)}}, {"$set": {**upd, "updated_at": now_iso(), "updated_by": user["name"]}})
     await vv1.log(xs[0]["site_id"], "products", f"Bulk edit of {len(xs)} products: {', '.join(upd)}", user, xs[0].get("tower_id"), item_ids=list(prev), prev=prev, undo="bulk",
-                  undo_until=until())
+                  undo_until=until(), **mk(xs[0]))
     return {"updated": len(xs)}
 
 
@@ -385,7 +398,7 @@ async def replace(iid: str, file: UploadFile = File(...), user=Depends(vv1.edito
         raise AppError(400, why)
     await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
     await db.vv_items.update_one({"id": iid}, {"$set": {"asset_id": a["id"], "sha": hashlib.sha256(d).hexdigest(), "file": n, "replaced_from": x["asset_id"], "updated_at": now_iso()}})
-    await vv1.log(x["site_id"], "product", f"Product picture replaced{' (' + x['name'] + ')' if x.get('name') else ''}", user, x.get("tower_id"), item_ids=[iid])
+    await vv1.log(x["site_id"], "product", f"Product picture replaced{' (' + x['name'] + ')' if x.get('name') else ''}", user, x.get("tower_id"), item_ids=[iid], **mk(x))
     return card({**x, "asset_id": a["id"]}, x["owner_kind"])
 
 
@@ -403,7 +416,7 @@ async def archive(iid: str, b: ArchiveIn, user=Depends(vv1.editor)):
     await db.vv_items.update_one({"id": iid}, {"$set": {"archived_at": now_iso() if b.archived else None, "archived_by": user["name"] if b.archived else None}})
     extra = {"undo_until": until(), "undo": "archive"} if b.archived else {}
     await vv1.log(x["site_id"], "products" if b.archived else "product", f"Product {'archived' if b.archived else 'restored'}{' (' + x['name'] + ')' if x.get('name') else ''}",
-                  user, x.get("tower_id"), item_ids=[iid], **extra)
+                  user, x.get("tower_id"), item_ids=[iid], **extra, **mk(x))
     return {"id": iid, "archived": b.archived}
 
 
@@ -418,7 +431,7 @@ async def hide(iid: str, b: HideIn, user=Depends(vv1.editor)):
     op = {"$addToSet": {"hidden_units": {"$each": b.unit_ids}}} if b.hidden else {"$pull": {"hidden_units": {"$in": b.unit_ids}}}
     await db.vv_items.update_one({"id": iid}, op)
     codes = [u["number"] async for u in db.units.find({"id": {"$in": b.unit_ids}}, {"_id": 0, "number": 1})]
-    await vv1.log(x["site_id"], "product", f"Product {'hidden from' if b.hidden else 'shown again on'} {', '.join(sorted(codes))}", user, x.get("tower_id"), item_ids=[iid])
+    await vv1.log(x["site_id"], "product", f"Product {'hidden from' if b.hidden else 'shown again on'} {', '.join(sorted(codes))}", user, x.get("tower_id"), item_ids=[iid], **mk(x))
     return card(await item(iid), x["owner_kind"])
 
 
@@ -427,7 +440,7 @@ async def order_items(cid: str, b: OrderIn, user=Depends(vv1.editor)):
     c = await category(cid)
     for i, iid in enumerate(b.ids):
         await db.vv_items.update_one({"id": iid, "cat_id": cid}, {"$set": {"order": i}})
-    await vv1.log(c["site_id"], "product", f"{c['name']}: products reordered", user, c.get("tower_id"))
+    await vv1.log(c["site_id"], "product", f"{c['name']}: products reordered", user, c.get("tower_id"), **mk(c))
     return {"ids": b.ids}
 
 
@@ -443,6 +456,6 @@ async def default(cid: str, b: DefaultIn, user=Depends(vv1.editor)):
     if b.item_id and b.item_id not in [x["id"] for x in await view_items(c)]:
         raise AppError(400, "Choose a product of this category")
     await db.models.update_one({"id": c["owner_id"]}, {"$set": {f"product_defaults.{cid}": b.item_id}})
-    await vv1.log(c["site_id"], "product", f"{c['name']}: In walkthrough product {'marked' if b.item_id else 'cleared'}", user, c.get("tower_id"))
+    await vv1.log(c["site_id"], "product", f"{c['name']}: In walkthrough product {'marked' if b.item_id else 'cleared'}", user, c.get("tower_id"), **mk(c))
     return {"cat_id": cid, "item_id": b.item_id}
 

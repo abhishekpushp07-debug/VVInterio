@@ -7,6 +7,7 @@ import { Changes, InlineName, VvButton, VvQuiet, VvShell, cx } from "./kit";
 import { Spaces } from "./spaces";
 import { ModelPatterns } from "./patternRows";
 import { ModelProducts } from "./products";
+import { ModelPdfs } from "./pdfDrop";
 
 function Walk({ m, onSaved }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -101,6 +102,7 @@ export default function VvModel() {
         <Spaces key={m.spaces.map((s) => s.id).join()} m={m} onSaved={setM} />
         <ModelPatterns key={`p${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         <ModelProducts key={`r${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
+        {m.can_edit && <ModelPdfs mid={m.id} />}
         <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} />
         <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} />
         <section className="glass rounded-[24px] p-6" data-testid="vv-model-plans"><h2 className="mb-4 text-base font-semibold md:text-lg">Plans</h2>
@@ -108,7 +110,7 @@ export default function VvModel() {
       </div>
       <Side m={m} onSaved={setM} reload={load} />
     </div>
-    <Changes rows={m.changes} canEdit={false} onUndone={load} testid="vv-model-changes" />
+    <Changes rows={m.changes} canEdit={m.can_edit} onUndone={load} testid="vv-model-changes" />
     <Link to={`/vv/towers/${m.tower.id}`} className="hidden" data-testid="vv-model-tower-link">{m.tower.name}</Link>
   </VvShell>;
 }

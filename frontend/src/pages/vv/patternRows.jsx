@@ -1,3 +1,4 @@
+import { PdfDrop } from "./pdfDrop";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
@@ -21,7 +22,7 @@ export function ModelPatterns({ mid, onChange, stamp }) {
       <div className="mb-2.5 flex items-center gap-3">
         <span className="text-sm font-semibold">{s.name}</span>
         <span className={cx("text-xs font-semibold", s.count < s.min ? "vv-text" : "text-ink/45")} data-testid={`vv-pattern-count-${s.name}`}>{s.count} / {s.max}</span>
-        {d.can_edit && s.count < s.max && <span className="ml-auto"><AddPictures path={`/vv/models/${mid}/spaces/${s.id}/patterns`} onDone={done} testid={`vv-pattern-add-${s.name}`} /></span>}
+        {d.can_edit && s.count < s.max && <span className="ml-auto flex gap-1.5"><PdfDrop mid={mid} target="patterns" spaceId={s.id} testid={`vv-pattern-pdf-${s.name}`} /><AddPictures path={`/vv/models/${mid}/spaces/${s.id}/patterns`} onDone={done} testid={`vv-pattern-add-${s.name}`} /></span>}
       </div>
       {s.items.length ? <Grid items={s.items} canEdit={d.can_edit} owner="model" onOrder={order(s.id)} open={setOpen} /> : <p className="text-xs text-ink/40">No patterns yet</p>}
       <Archived items={s.archived} canEdit={d.can_edit} onDone={done} />

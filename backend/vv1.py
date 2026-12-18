@@ -423,7 +423,7 @@ async def changes(site_id, tower_id=None):
     since = (datetime.now(timezone.utc) - timedelta(days=UNDO_DAYS)).isoformat()
     q = {"site_id": site_id, "at": {"$gte": since}, **({"tower_id": tower_id} if tower_id else {})}
     now = now_iso()
-    return [{"id": x["id"], "kind": x["kind"], "text": x["text"], "by": x["by"], "at": x["at"], "undone_at": x.get("undone_at"),
+    return [{"id": x["id"], "kind": x["kind"], "text": x["text"], "by": x["by"], "at": x["at"], "undone_at": x.get("undone_at"), "model_id": x.get("model_id"),
              "can_undo": x["kind"] in ("paste", "apply", "patterns", *UNDO_HOOKS) and not x.get("undone_at") and x.get("undo_until", "") > now}
             async for x in db.vv1_log.find(q, {"_id": 0}).sort("at", -1).limit(30)]
 

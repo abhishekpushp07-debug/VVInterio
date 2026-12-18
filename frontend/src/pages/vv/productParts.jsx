@@ -83,6 +83,7 @@ export function ProductSheet({ c, cat, space, flats, canEdit, owner = "model", o
       <img src={media(c.asset_id, "card")} alt="" className="mb-4 mt-6 aspect-[4/3] w-full rounded-2xl object-cover" data-testid="vv-product-sheet-img" />
       <SheetTitle className="text-base font-semibold" data-testid="vv-product-sheet-title">{c.name || cat?.name}</SheetTitle>
       <SheetDescription data-testid="vv-product-sheet-meta">{[space?.name, cat?.name, c.label].filter(Boolean).join(" · ")}</SheetDescription>
+      {c.from_pdf && <p className="mt-1 text-xs font-semibold text-ink/55" data-testid="vv-product-from-pdf">From {c.from_pdf}</p>}
       {c.size_ft && <p className="mt-3 text-sm font-semibold" data-testid="vv-product-size-ft">{[c.w, c.d, c.h].map((x) => x ?? "–").join(" × ")} cm · {c.size_ft}</p>}
       {shared && <p className="vv-tint mt-4 rounded-2xl border px-4 py-3 text-xs font-semibold" data-testid="vv-product-shared-note">{c.label} — edit it on the {c.source === "tower" ? "tower page" : "project page"}</p>}
       {edit ? <form className="mt-4 grid gap-3" onSubmit={save}>
