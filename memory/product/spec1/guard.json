@@ -1,0 +1,235 @@
+{
+ "collections": [
+  "films",
+  "film_links",
+  "tours",
+  "tour_links",
+  "plan_files",
+  "present_sessions",
+  "meetings",
+  "fit_cur",
+  "fit_data",
+  "fit_flat",
+  "fit_layouts",
+  "fit_rooms",
+  "fit_cards",
+  "fit_kits",
+  "slot_claims",
+  "placements",
+  "units",
+  "towers",
+  "floors",
+  "sites",
+  "layouts",
+  "pictures",
+  "boards",
+  "tag_usage"
+ ],
+ "excluded": "the guard's own new tscheck society, towers, flats and flat type",
+ "changed": [],
+ "before": {
+  "films": [
+   316,
+   "1697f895ccc2a9c6"
+  ],
+  "film_links": [
+   91,
+   "0fcee9909b9fbc90"
+  ],
+  "tours": [
+   540,
+   "b7266d8fb4a20fb1"
+  ],
+  "tour_links": [
+   94,
+   "473e709feae06b70"
+  ],
+  "plan_files": [
+   487,
+   "62372d043b3650a6"
+  ],
+  "present_sessions": [
+   2040,
+   "ce6ba3d5d46bef35"
+  ],
+  "meetings": [
+   0,
+   "e3b0c44298fc1c14"
+  ],
+  "fit_cur": [
+   77,
+   "ad7b447518e6f888"
+  ],
+  "fit_data": [
+   2,
+   "b7a102153c082370"
+  ],
+  "fit_flat": [
+   1,
+   "1226f51575551d75"
+  ],
+  "fit_layouts": [
+   300,
+   "912b223d3168368a"
+  ],
+  "fit_rooms": [
+   168,
+   "3702d73e02faf03f"
+  ],
+  "fit_cards": [
+   2786,
+   "2fca81dd92b92eef"
+  ],
+  "fit_kits": [
+   183,
+   "45fc45ad64bb32db"
+  ],
+  "slot_claims": [
+   1054,
+   "ea88c73ff5ee066e"
+  ],
+  "placements": [
+   0,
+   "e3b0c44298fc1c14"
+  ],
+  "units": [
+   1578,
+   "9ca0d5bb2f9efae9"
+  ],
+  "towers": [
+   65,
+   "8b2e59c29abd30c4"
+  ],
+  "floors": [
+   1631,
+   "776aff0d19dcee88"
+  ],
+  "sites": [
+   28,
+   "29048c371effd3c1"
+  ],
+  "layouts": [
+   121,
+   "b1a02e1025e7ca42"
+  ],
+  "pictures": [
+   32022,
+   "fe95016bd4fa9eb5"
+  ],
+  "boards": [
+   670,
+   "16142aa17261f553"
+  ],
+  "tag_usage": [
+   82560,
+   "2dd6f81031d50404"
+  ]
+ },
+ "after": {
+  "films": [
+   316,
+   "1697f895ccc2a9c6"
+  ],
+  "film_links": [
+   91,
+   "0fcee9909b9fbc90"
+  ],
+  "tours": [
+   540,
+   "b7266d8fb4a20fb1"
+  ],
+  "tour_links": [
+   94,
+   "473e709feae06b70"
+  ],
+  "plan_files": [
+   487,
+   "62372d043b3650a6"
+  ],
+  "present_sessions": [
+   2040,
+   "ce6ba3d5d46bef35"
+  ],
+  "meetings": [
+   0,
+   "e3b0c44298fc1c14"
+  ],
+  "fit_cur": [
+   77,
+   "ad7b447518e6f888"
+  ],
+  "fit_data": [
+   2,
+   "b7a102153c082370"
+  ],
+  "fit_flat": [
+   1,
+   "1226f51575551d75"
+  ],
+  "fit_layouts": [
+   300,
+   "912b223d3168368a"
+  ],
+  "fit_rooms": [
+   168,
+   "3702d73e02faf03f"
+  ],
+  "fit_cards": [
+   2786,
+   "2fca81dd92b92eef"
+  ],
+  "fit_kits": [
+   183,
+   "45fc45ad64bb32db"
+  ],
+  "slot_claims": [
+   1054,
+   "ea88c73ff5ee066e"
+  ],
+  "placements": [
+   0,
+   "e3b0c44298fc1c14"
+  ],
+  "units": [
+   1578,
+   "9ca0d5bb2f9efae9"
+  ],
+  "towers": [
+   65,
+   "8b2e59c29abd30c4"
+  ],
+  "floors": [
+   1631,
+   "776aff0d19dcee88"
+  ],
+  "sites": [
+   28,
+   "29048c371effd3c1"
+  ],
+  "layouts": [
+   121,
+   "b1a02e1025e7ca42"
+  ],
+  "pictures": [
+   32022,
+   "fe95016bd4fa9eb5"
+  ],
+  "boards": [
+   670,
+   "16142aa17261f553"
+  ],
+  "tag_usage": [
+   82560,
+   "2dd6f81031d50404"
+  ]
+ },
+ "society": "98ae3914667f",
+ "resolved_counts": {
+  "61a9e7b28ba8": 4,
+  "b98e7eb81d9e": 4,
+  "7c13a86cd4de": 4,
+  "f05650f86945": 1,
+  "a3ec310e3eb2": 1,
+  "14823d2ef44a": 1
+ }
+}

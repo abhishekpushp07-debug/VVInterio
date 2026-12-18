@@ -130,3 +130,10 @@ def test_personal_home_only_itself(owner):
     others = [f["id"] for f in owner.get(f"/sim/towers/{tid}").json()["flats"] if f["id"] != h1][:3]
     assert all(item["id"] not in resolved_ids(owner, f) for f in others)
     owner.post(f"/spec/items/{item['id']}/archive")
+
+
+def test_guard_report():
+    import json
+    g = json.load(open("/app/memory/product/spec1/guard.json"))
+    assert g["changed"] == [] and {"films", "film_links", "tour_links", "plan_files", "present_sessions", "fit_layouts", "fit_cards", "units", "placements"} <= set(g["collections"])
+    assert list(g["resolved_counts"].values()) == [4, 4, 4, 1, 1, 1]  # T1: 3 tower + project + flat 101's own, one hidden from 101; T2: the project item
