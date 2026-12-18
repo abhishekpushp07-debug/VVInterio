@@ -93,6 +93,142 @@ def run(limit=None):
     return report["totals"]
 
 
+SIX = ["Marine-720p.mp4", "Marine_360_Plan.pdf", "Marine_Start_Here.pdf", "VV_Interio_Marine_Details.pdf", "VV_Interio_Marine_Interiors.pdf", "Marine-1080p.mp4"]
+DESCRIPTOR = "Marine-1080p.source.json"
+WORK = "/tmp/exp6b"
+
+
+def fetch_to(sess, url, path, want_bytes, want_sha):
+    """Stream a URL to disk with a running sha256; raise unless bytes and sha256 match."""
+    h, n = hashlib.sha256(), 0
+    with sess.get(url, stream=True, timeout=300) as r:
+        r.raise_for_status()
+        with open(path, "wb") as fh:
+            for chunk in r.iter_content(1 << 20):
+                fh.write(chunk)
+                h.update(chunk)
+                n += len(chunk)
+    if n != want_bytes or h.hexdigest() != want_sha:
+        raise ValueError(f"{url.rsplit('/', 1)[-1]}: {n} bytes / sha256 {h.hexdigest()[:12]} — pinned {want_bytes} / {want_sha[:12]}")
+    return path
+
+
+def put_file(path, key, mime):
+    """Streamed upload of a disk file (rewound on each retry — never a half-sent body)."""
+    import time
+    import storage
+    for attempt in range(4):
+        with open(path, "rb") as fh:
+            r = storage._session.put(f"{storage.STORAGE_URL}/objects/{key}", headers={"X-Storage-Key": storage.storage_key(), "Content-Type": mime}, data=fh, timeout=600)
+        if r.status_code in (502, 503, 504) and attempt < 3:
+            time.sleep(2 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        return r.json()
+
+
+def rebuild(index_path, seg_paths, seg_sizes, out_path, want_bytes, want_sha):
+    """021 §2: index = le uint32 (records, segment bytes, output bytes) + records × (offset, length) + literal pool; segments concatenated in order."""
+    import bisect
+    import struct
+    raw = open(index_path, "rb").read()
+    count, seg_total, out_total = struct.unpack_from("<3I", raw, 0)
+    pairs = struct.unpack_from(f"<{2 * count}I", raw, 12)
+    pool = raw[12 + 8 * count:]
+    if seg_total != sum(seg_sizes) or out_total != want_bytes:
+        raise ValueError(f"index header {seg_total}/{out_total} ≠ segments {sum(seg_sizes)} / expected {want_bytes}")
+    starts = [0]
+    for b in seg_sizes:
+        starts.append(starts[-1] + b)
+    total = 0
+    for i in range(count):
+        off, ln = pairs[2 * i], pairs[2 * i + 1]
+        if (off < seg_total and off + ln > seg_total) or (off >= seg_total and off - seg_total + ln > len(pool)):
+            raise ValueError(f"record {i} range {off}+{ln} outside its source")
+        total += ln
+    if total != want_bytes:
+        raise ValueError(f"records add up to {total}, expected {want_bytes}")
+    fhs = [open(p, "rb") for p in seg_paths]
+    h = hashlib.sha256()
+    try:
+        with open(out_path, "wb") as out:
+            for i in range(count):
+                off, ln = pairs[2 * i], pairs[2 * i + 1]
+                if off >= seg_total:
+                    chunk = pool[off - seg_total:off - seg_total + ln]
+                    out.write(chunk)
+                    h.update(chunk)
+                    continue
+                while ln:  # a range may span segment files
+                    k = bisect.bisect_right(starts, off) - 1
+                    fhs[k].seek(off - starts[k])
+                    take = min(ln, starts[k + 1] - off, 1 << 20)
+                    chunk = fhs[k].read(take)
+                    out.write(chunk)
+                    h.update(chunk)
+                    off, ln = off + take, ln - take
+    finally:
+        for f in fhs:
+            f.close()
+    if os.path.getsize(out_path) != want_bytes or h.hexdigest() != want_sha:
+        raise ValueError(f"rebuilt {os.path.getsize(out_path)} bytes / {h.hexdigest()[:12]} — expected {want_bytes} / {want_sha[:12]}")
+    return out_path
+
+
+def run_six():
+    """EXP6b (021): the six missing originals only. The descriptor gives sources; bytes, sha256, MIME and stable IDs must equal the kit manifest."""
+    import shutil
+    import requests
+    from pymongo import MongoClient
+    from storage import APP_NAME
+    mdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    sess = requests.Session()
+    man = {v["file"]: v for v in files()}
+    failed_006 = {x["file"] for x in json.load(open(REPORT)).get("failed", [])}
+    if set(SIX) != failed_006:  # reply_006's list (the 006 report is left as it was)
+        raise SystemExit(f"STOP: the six names differ from reply_006's failed list: {sorted(set(SIX) ^ failed_006)}")
+    d = sess.get(ORIGIN + DESCRIPTOR, timeout=60).json()
+    entries = {e["file"]: e for e in d["directFiles"] + [d["reconstructedFile"]]}
+    if set(entries) != set(SIX):
+        raise SystemExit(f"STOP: descriptor lists {sorted(entries)}")
+    for f in SIX:
+        e, v = entries[f], man[f]
+        if (e["bytes"], e["sha256"], e["stableVariantId"], e["mime"]) != (v["bytes"], v["sha256"], v["stableVariantId"], v["mime"]):
+            raise SystemExit(f"STOP: {f} — descriptor and kit manifest disagree")
+    os.makedirs(WORK, exist_ok=True)
+    os.makedirs(CACHE, exist_ok=True)
+    out = {"source": ORIGIN, "descriptor": DESCRIPTOR, "stored": [], "skipped": [], "failed": []}
+    for f in SIX:
+        v = man[f]
+        if mdb.exp_media.find_one({"file": f, "sha256": v["sha256"], "status": "stored"}):
+            out["skipped"].append(f)
+            continue
+        try:
+            if f in [x["file"] for x in d["directFiles"]]:
+                local = fetch_to(sess, ORIGIN + f, os.path.join(WORK, f), v["bytes"], v["sha256"])
+                how = f"/{f}"
+            else:
+                rc = d["reconstruction"]
+                idx = fetch_to(sess, ORIGIN + rc["index"]["path"], os.path.join(WORK, "index.bin"), rc["index"]["bytes"], rc["index"]["sha256"])
+                segs = [fetch_to(sess, ORIGIN + sg["path"], os.path.join(WORK, f"seg{i:02d}"), sg["bytes"], sg["sha256"]) for i, sg in enumerate(rc["segments"])]
+                local = rebuild(idx, segs, [sg["bytes"] for sg in rc["segments"]], os.path.join(WORK, f), v["bytes"], v["sha256"])
+                for p in segs + [idx]:
+                    os.remove(p)
+                how = f"rebuilt from {rc['index']['path']} + {len(segs)} segments ({rc['algorithm']})"
+            path = put_file(local, f"{APP_NAME}/exp/marine/{f}", v["mime"])["path"]
+            shutil.move(local, os.path.join(CACHE, v["sha256"]))  # serve cache: the route never reloads it into memory
+            mdb.exp_media.update_one({"file": f}, {"$set": {"file": f, "path": path, "bytes": v["bytes"], "sha256": v["sha256"], "mime": v["mime"], "source_url": ORIGIN + (f if how.startswith("/") else DESCRIPTOR),
+                                                           "status": "stored", "stable_id": v["stableVariantId"], "reason": None, "how": how}}, upsert=True)
+            out["stored"].append({"file": f, "bytes": v["bytes"], "stable_id": v["stableVariantId"], "how": how})
+        except Exception as e:  # noqa: BLE001 — never store a mismatch; report it
+            out["failed"].append({"file": f, "reason": str(e)[:200]})
+    shutil.rmtree(WORK, ignore_errors=True)
+    lib = list(mdb.exp_media.find({"status": "stored"}, {"_id": 0, "bytes": 1}))
+    out["totals"] = {"stored_now": len(out["stored"]), "already": len(out["skipped"]), "failed": len(out["failed"]), "in_library": len(lib), "library_bytes": sum(x["bytes"] for x in lib)}
+    json.dump(out, open(REPORT.replace(".json", "_six.json"), "w"), indent=1)
+    return out["totals"]
+
+
 def cached(doc):
     """The stored object on local disk once (Range needs a seekable file); refetched from Object Storage when missing."""
     from storage import get_object

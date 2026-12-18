@@ -43,7 +43,17 @@ def test_if_none_match_304():
 def test_unknown_and_traversal_404():
     assert httpx.get(f"{API}/exp/media/marine/nope.jpg", timeout=30).status_code == 404
     assert httpx.get(f"{API}/exp/media/marine/..%2F..%2Fserver.py", timeout=30).status_code == 404
-    assert httpx.get(f"{API}/exp/media/marine/Marine-720p.mp4", timeout=30).status_code == 404
+
+
+
+def test_six_originals_stored_61_of_61():  # EXP6b (021): rebuilt 1080p under its stable ID, 720p + four PDFs
+    v = _variant("Marine-1080p.mp4")
+    r = httpx.head(f"{API}/exp/media/marine/Marine-1080p.mp4", timeout=60)
+    assert r.status_code == 200 and int(r.headers["content-length"]) == v["bytes"] == 83956951 and r.headers["etag"].strip('"') == v["sha256"]
+    for f in ("Marine-720p.mp4", "Marine_360_Plan.pdf", "Marine_Start_Here.pdf", "VV_Interio_Marine_Details.pdf", "VV_Interio_Marine_Interiors.pdf"):
+        assert httpx.head(f"{API}/exp/media/marine/{f}", timeout=60).headers["etag"].strip('"') == _variant(f)["sha256"]
+    d = json.loads(MANIFEST.read_text())
+    assert sum(1 for a in d["assets"] for _ in a["variants"]) == 61
 
 
 def test_production_host_media_base_stays_empty():

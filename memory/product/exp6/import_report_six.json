@@ -1,0 +1,21 @@
+{
+ "source": "https://vv-interio-marine.quick-hare-6379.chatgpt.site/",
+ "descriptor": "Marine-1080p.source.json",
+ "stored": [],
+ "skipped": [
+  "Marine-720p.mp4",
+  "Marine_360_Plan.pdf",
+  "Marine_Start_Here.pdf",
+  "VV_Interio_Marine_Details.pdf",
+  "VV_Interio_Marine_Interiors.pdf",
+  "Marine-1080p.mp4"
+ ],
+ "failed": [],
+ "totals": {
+  "stored_now": 0,
+  "already": 6,
+  "failed": 0,
+  "in_library": 61,
+  "library_bytes": 184382924
+ }
+}
