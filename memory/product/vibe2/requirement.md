@@ -31,6 +31,9 @@ More boards, especially Luxe, get a whole-home vibe poster by adding truthful, w
 - REQ-1538 [event] When new pictures are approved, the system shall recompose affected boards and send new vibe posters through the VIBE1 gates and review.
 - REQ-1539 [always] The system shall leave MB room boards, designs, families' choices, selection PDFs, books and already-approved vibe boards' pictures unchanged unless a review rejects a picture.
 - REQ-1540 [always] The system shall make no paid AI call from tests.
+- REQ-1541 [always] The system shall keep every row an Indian-apartment interior: no villa, mansion, double-height foyer, cabin/lodge, restaurant/banquet, or countryside/forest/beach/sea/lawn-garden views or patios. (from iteration_77)
+- REQ-1542 [always] The system shall not place two photos of the same scene (same shoot or near-identical image) on one poster. (from iteration_77)
+- Note: both AI credit wordings ("AI-made picture · VV Interio" on older MBR photos, "AI-made for VV Interio" on VIBE2) are accepted.
 
 ## Quality
 ```

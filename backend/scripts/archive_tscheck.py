@@ -16,8 +16,10 @@ import re  # noqa: E402
 # Only the calling run's own namespace (e.g. --ns tscheck-sim2-ab12), so parallel runs never archive each other's data; --all = every tscheck-* (manual only)
 NS = sys.argv[sys.argv.index("--ns") + 1] if "--ns" in sys.argv else ("tscheck" if "--all" in sys.argv else None)
 if not NS or not NS.lower().startswith("tscheck"):
-    sys.exit("usage: archive_tscheck.py --ns tscheck-<run-id> [--dry]   (or --all for every tscheck-* record)")
-RX = {"$regex": f"^{re.escape(NS)}", "$options": "i"}
+    sys.exit("usage: archive_tscheck.py --ns tscheck-<run-id> [--dry]   (or --all for every tscheck-* record; add --book1 to include the BOOK1 fixture)")
+# V2.7: the BOOK1 tester fixture (book1_fixture.py: "tscheck-book1 tester …" family, "tscheck book1 …" ideas) is kept by routine sweeps; archive it only with --book1
+KEEP = "" if "--book1" in sys.argv or "book1" in NS.lower() else "(?![- ]book1)"
+RX = {"$regex": f"^{re.escape(NS)}{KEEP}", "$options": "i"}
 WHO = {"name": "Tester cleanup (LG-C)", "role": "Owner"}
 DRY = "--dry" in sys.argv
 

@@ -175,6 +175,26 @@ def regional_ok(p, board_text):
 NOT_BALCONY = re.compile(r"\b(pool|poolside|villa|resort|lawn|backyard|yard|exterior|facade|fa\u00e7ade|driveway|courtyard|estate)\b", re.I)
 
 
+NOT_APARTMENT = re.compile(r"\b(villa|mansion|cottage|cabin|lodge|farmhouse|(?<!real )estate|beach|seaside|ocean|lake|mountain|countryside|garden|lawn|patio|restaurant|banquet|chalet|resort)s?\b", re.I)
+SAME_SHOOT_PAL = 0.09
+
+
+def apartment_ok(p):
+    """V2.7 apartment truth (every row): VV homes are Indian apartments — no villas, lodges, gardens/lawns, sea/hill views, restaurants. AI photos are prompted as apartments."""
+    return is_ai(p) or not NOT_APARTMENT.search(pic_text(p))
+
+
+def hexes(p):
+    return [x["hex"] if isinstance(x, dict) else x for x in p.get("palette") or []][:5]
+
+
+def same_shoot(p, q):
+    """V2.7: two photos of one room/shoot (same photographer, near-identical colours) never sit on one poster."""
+    a, b = (p.get("credit") or {}).get("name"), (q.get("credit") or {}).get("name")
+    return (bool(a) and a == b and not is_ai(p) and not is_ai(q) and p.get("room_class") == q.get("room_class")
+            and pal_dist(hexes(q), p.get("palette")) <= SAME_SHOOT_PAL)
+
+
 def fits_row(p, room):
     if room == "Balcony" and NOT_BALCONY.search(pic_text(p)):  # an apartment balcony or terrace, never a villa pool deck, resort garden or house exterior
         return False
@@ -190,9 +210,14 @@ def frozen_approved(d, blocked=frozenset()):
     AI-made photo over its cap (6 boards / 3 leads) — those recompose."""
     out, ai = {}, {p["id"] for p in d.pictures.find({"$or": [{"kind": "ai"}, {"ai_made": True}]}, {"_id": 0, "id": 1})}
     use, lead = Counter(), Counter()
-    for vb in d.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}).sort("id", 1):
+    vbs = list(d.vibe_boards.find({"status": "approved"}, {"_id": 0, "id": 1, "rows": 1}).sort("id", 1))
+    P = {p["id"]: p for p in d.pictures.find({"id": {"$in": list({p["picture_id"] for vb in vbs for r in vb["rows"] for p in r["pictures"]})}}, FIELDS)}
+    for vb in vbs:
         pics = [(p["picture_id"], i == 0) for r in vb["rows"] for i, p in enumerate(r["pictures"])]
         if any(("*", i) in blocked or (vb["id"], i) in blocked for i, _ in pics):
+            continue
+        ps = [P[i] for i, _ in pics if i in P]
+        if any(not apartment_ok(p) for p in ps) or any(same_shoot(a, b) for k, a in enumerate(ps) for b in ps[k + 1:]):  # V2.7 rules recompose old boards
             continue
         if any(i in ai and (use[i] >= AI_CAP or (first and lead[i] >= AI_LEAD_CAP)) for i, first in pics):
             continue
@@ -235,16 +260,18 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset()):
     sc = Counter(p.get("style") for p in own if p.get("style"))
     styles = set(sc)  # the board's own pictures' styles
     src_room = HERO_ROOM.get(b.get("hero_room"), b.get("hero_room") or "Living")
-    used, hashes, rows, missing, why = set(), [], [], [], {}
+    used, hashes, rows, missing, why, taken = set(), [], [], [], {}, []
 
     def take(p):
         used.add(p["id"])
         hashes.append(p.get("phash"))
+        taken.append(p)
 
     vid = f"VB-{b['code']}"
 
     def fresh(p):  # VB2 rejects: a picture rejected on this vibe board ("VB-…") or everywhere ("*") is never picked again
-        return p["id"] not in used and (vid, p["id"]) not in blocked and ("*", p["id"]) not in blocked and all(ham(p.get("phash"), h) > NEAR for h in hashes if h)
+        return p["id"] not in used and (vid, p["id"]) not in blocked and ("*", p["id"]) not in blocked and all(ham(p.get("phash"), h) > NEAR for h in hashes if h) \
+            and apartment_ok(p) and not any(same_shoot(p, q) for q in taken)
 
     src = sorted([p for p in own if p["id"] in ok_pics and p.get("room_class") in room_set(src_room)], key=lambda p: pal_dist(palette, p.get("palette")))
     src_pick = []

@@ -31,3 +31,18 @@ def test_vibe2_cap_separate_from_mbr():
     import vibe2_ai as A
     assert A.CAP_INR == 1500.0 and A.KIND == "vibe2_image" and A.KIND not in mbr3_ai.KINDS.values()
     assert A.CREDIT["name"] == "AI-made for VV Interio"
+
+
+def test_v27_apartment_truth_and_same_shoot():
+    import vibe1_compose as V
+    assert not V.apartment_ok({"title": "Villa living with garden view", "tags": []})
+    assert V.apartment_ok({"title": "Living room, real estate listing", "tags": []})
+    assert V.apartment_ok({"title": "AI-made living · Lake Blue", "kind": "ai"})
+    a = {"credit": {"name": "x"}, "room_class": "living", "palette": [{"hex": "#DDD8D0", "w": 1}]}
+    assert V.same_shoot(a, dict(a)) and not V.same_shoot(a, {**a, "room_class": "kitchen_l"})
+    d = V.db()
+    P = {p["id"]: p for p in d.pictures.find({}, V.FIELDS)}
+    for b in d.vibe_boards.find({"status": "approved"}, {"rows": 1, "id": 1}):
+        ps = [P[p["picture_id"]] for r in b["rows"] for p in r["pictures"] if p["picture_id"] in P]
+        assert all(V.apartment_ok(p) for p in ps), b["id"]
+        assert not any(V.same_shoot(x, y) for k, x in enumerate(ps) for y in ps[k + 1:]), b["id"]

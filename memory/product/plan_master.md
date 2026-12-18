@@ -392,3 +392,5 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | V2.4 | AI batches to the cap (≤6 boards / ≤3 leads per AI photo, varied prompts) | partial (2 batches; resumable) | (see git log) | 57/59 pass in batches 1–2; ₹431.20 of ₹1,500 total |
 | V2.5 | Recompose, gates, vibe rounds 21–28, full-res spot check of 60 | builder-done | (see git log) | 120 approved (Minimal 53 · Modern 43 · Luxe 24), 303 Needs more rooms; 5 flawed pictures found + fixed, 0 known left |
 | V2.6 | Report | builder-done | (see git log) | renders vibe2/renders/*-vibe2.jpg |
+| V2.7 | Content truth after iteration_77 FAIL: 8 root rejects, apartment-truth rule (every row) + same-shoot check, eye pass of 126 non-AI pictures, recompose, 30-poster spot check, BOOK1 fixture kept by sweeps | builder-done (awaiting retest) | (see git log) | 70 approved (Minimal 35 · Modern 18 · Luxe 17), 353 Needs more rooms; 51 dropped; 1 flaw found + fixed |
+
