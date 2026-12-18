@@ -21,6 +21,7 @@ db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 def drop():
     for s in db.sites.find({"vv1": True, "test_only": True, "name": NAME}):
         sid = s["id"]
+        client_for("owner@vvinterio.test").post(f"/storage/supabase/trial/drop-site/{sid}")  # SUPA2: only this fixture's Supabase files + records
         ids = [t["id"] for t in db.towers.find({"site_id": sid})] + [m["id"] for m in db.models.find({"site_id": sid})] + [u["id"] for u in db.units.find({"site_id": sid})] + [sid]
         for ln in db.tour_links.find({"target_id": {"$in": ids}, "vv1": True}):
             db.tours.delete_one({"id": ln["tour_id"], "vv1": True})

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { AlertTriangle, CloudUpload, RefreshCw } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
+import { TrialPanel } from "./TrialPanel";
 
 // SUPA1 — storage panel in Asset sync: Supabase status, bucket, plan limit, usage per store, warnings, Mirror to Supabase.
 const pill = "glass inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-transform hover:-translate-y-px disabled:opacity-40";
@@ -43,7 +44,6 @@ export function StoragePanel() {
   const load = useCallback(() => api.get("/storage/supabase/health").then((r) => setH(r.data)).catch((e) => setH({ connected: false, message: errMsg(e) })), []);
   useEffect(() => { load(); }, [load]);
   const verify = () => { setBusy(true); api.post("/storage/supabase/verify").then((r) => setH(r.data)).catch((e) => toast.error(errMsg(e))).finally(() => setBusy(false)); };
-  const toggle = (on) => { setBusy(true); api.put("/storage/supabase/switches", { new_uploads: on }).then(load).catch((e) => toast.error(errMsg(e))).finally(() => setBusy(false)); };
   if (!h) return <div className="glass h-40 animate-pulse rounded-[24px]" data-testid="storage-loading" />;
   return <section className="glass space-y-4 rounded-[24px] p-6" data-testid="storage-panel">
     <div className="flex flex-wrap items-center gap-3">
@@ -55,9 +55,7 @@ export function StoragePanel() {
     {!h.connected && h.message && <p className="text-sm text-ink/70" data-testid="storage-message">{h.message}. New files are saved on Emergent until this is fixed.</p>}
     {h.warning && <p className="flex items-start gap-2 rounded-2xl bg-amber-50 p-3 text-xs text-amber-900" data-testid="storage-warning">
       <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />Last fallback to Emergent ({h.fallbacks}×): {h.warning.message} · {new Date(h.warning.at).toLocaleString()}</p>}
-    <label className="flex items-center gap-3 text-sm text-ink/75" data-testid="storage-switch-new-uploads">
-      <input type="checkbox" checked={!!h.switches?.new_uploads} onChange={(e) => toggle(e.target.checked)} disabled={busy} className="h-4 w-4 accent-ink" data-testid="storage-switch-new-uploads-input" />
-      Save new uploads and imports to Supabase <span className="text-xs text-ink/45">({h.switches?.new_uploads ? "on — Emergent copy kept, falls back on any failure" : "off — everything saves to Emergent as before"})</span></label>
+    <TrialPanel connected={h.connected} />
     <Usage u={h.store_usage} />
     {(h.too_large_stay_on_emergent || []).length > 0 && <p className="text-xs text-ink/55" data-testid="storage-too-large">Over the plan's per-file limit, kept on Emergent: {h.too_large_stay_on_emergent.map((x) => `${x.file} (${mb(x.bytes)})`).join(", ")}</p>}
     <Mirror col="marine" connected={h.connected} on={!!h.switches?.mirror} onDone={load} />

@@ -193,13 +193,13 @@ def plan_files(name, data, ct, key):
     from media import make_asset
     import supa1
     ext = name.rsplit(".", 1)[-1].lower()
-    path = supa1.put_bytes(f"mod1/{key}/{uuid.uuid4().hex[:8]}.{ext}", data, ct, "mod1")["path"]  # SUPA1: Supabase (Emergent fallback)
+    path = supa1.put_bytes(f"mod1/{key}/{uuid.uuid4().hex[:8]}.{ext}", data, ct, f"mod1:{key}")["path"]  # SUPA1: Supabase (Emergent fallback)
     img, mime = data, ct
     if ext == "pdf":
         import pymupdf
         doc = pymupdf.open(stream=data, filetype="pdf")
         img, mime = doc[0].get_pixmap(dpi=110).tobytes("png"), "image/png"
-    return path, make_asset("mod1", f"mod1/{key}", img, mime, {"label": "Model plan", "file": name}, put=supa1.asset_put("mod1"))
+    return path, make_asset("mod1", f"mod1/{key}", img, mime, {"label": "Model plan", "file": name}, put=supa1.asset_put(f"mod1:{key}"))
 
 
 @router.post("/models/{mid}/plans/{kind}", summary="MOD1: upload the 2D or 3D plan (image or PDF, max 25 MB) to Object Storage with thumbnails")

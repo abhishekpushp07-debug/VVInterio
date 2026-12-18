@@ -26,6 +26,9 @@ _sdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]  # sync clien
 _s = requests.Session()
 _down = {"until": 0.0, "why": None}
 TEST = contextvars.ContextVar("supa1_test", default=False)  # set by server middleware for local test requests only
+ENVF = contextvars.ContextVar("supa1_env", default="other")  # SUPA2: preview/ or live/ folder, from the request host
+NOW = contextvars.ContextVar("supa1_now", default=None)  # SUPA2 test clock (tests only)
+TEST_DOWN = contextvars.ContextVar("supa1_down", default=False)  # SUPA2: tests simulate Supabase refusing writes
 _lim = {"at": 0.0, "v": None}
 
 
@@ -217,6 +220,8 @@ def available() -> bool:
 
 def mark_down(why: str):
     """REQ-1824: Supabase refused / unreachable → writes go to Emergent for 60 s and Studio shows the reason."""
+    if TEST.get():  # test requests never pause or warn the real app
+        return
     _down.update(until=time.time() + 60, why=why)
     _sdb.supa1_state.update_one({"id": "state"}, {"$set": {"last_warning": {"at": now_iso(), "message": why}}, "$inc": {"fallbacks": 1}}, upsert=True)
 
@@ -270,20 +275,47 @@ def _tus(key, fpath, mime, size):
 
 
 def _record(area, key, rec, size, sha, mime):
-    _sdb.store_files.insert_one({"id": uuid.uuid4().hex, "area": area, "key": key, **rec, "bytes": size, "sha256": sha, "mime": mime, "created_at": now_iso()})
+    _sdb.store_files.insert_one({"id": uuid.uuid4().hex, "area": area, "key": key, **rec, "bytes": size, "sha256": sha, "mime": mime,
+                                 "env": ENVF.get(), "created_at": now().isoformat()})
     return rec
+
+
+def _scoped(key: str) -> str:
+    """SUPA2: preview/ or live/ folder so environments never mix; tests additionally under tscheck/."""
+    if not key.startswith(("preview/", "live/", "local/", "other/", TEST_PREFIX)):
+        key = f"{ENVF.get()}/{key}"
+    return TEST_PREFIX + key if TEST.get() and not key.startswith(TEST_PREFIX) else key
 
 
 OFF = "off"
 _sw = {"at": 0.0, "v": {}}
 
 
+def now():
+    from datetime import datetime, timezone
+    return NOW.get() or datetime.now(timezone.utc)
+
+
+def trial_id() -> str:
+    return "trial:tscheck" if TEST.get() else "trial"  # tests never touch the real trial
+
+
+def trial_status(tr: dict | None) -> str | None:
+    """running · ended (end time passed, not yet decided) · stopped · kept_on · kept_off — computed, so the switch-back needs no timer."""
+    if not tr:
+        return None
+    if tr.get("status") == "running" and now().isoformat() >= tr["ends_at"]:
+        return "ended"
+    return tr.get("status")
+
+
 def switches() -> dict:
-    """Owner switches, both OFF by default: new uploads to Supabase, Mirror. Off = everything stays on Emergent exactly as before."""
+    """Owner switches, both OFF by default: new uploads to Supabase (= 7-day trial running or kept on), Mirror."""
     if time.time() - _sw["at"] > 10:
         st = _sdb.supa1_state.find_one({"id": "switches"}, {"_id": 0}) or {}
         _sw.update(at=time.time(), v={"new_uploads": bool(st.get("new_uploads")), "mirror": bool(st.get("mirror"))})
-    return _sw["v"]
+    tr = trial_status(_sdb.supa1_state.find_one({"id": trial_id()}, {"_id": 0}))
+    return {**_sw["v"], "new_uploads": (_sw["v"]["new_uploads"] and not TEST.get()) or tr in ("running", "kept_on")}
 
 
 def _route(size, area=""):
@@ -294,6 +326,8 @@ def _route(size, area=""):
         return "Supabase is not configured"
     if lim and size > lim:
         return f"Over the Supabase plan's {lim // MB} MB per-file limit — kept on Emergent"
+    if TEST_DOWN.get():
+        return "Supabase unreachable: test"
     if not available():
         return _down["why"] or "Supabase unavailable"
     return None
@@ -302,7 +336,7 @@ def _route(size, area=""):
 def put_bytes(key: str, data: bytes, mime: str, area: str) -> dict:
     """Blocking. New VV asset files go to Supabase; Emergent when over the plan limit or Supabase refuses / is unreachable."""
     from storage import APP_NAME, put_object
-    key = TEST_PREFIX + key if TEST.get() and not key.startswith(TEST_PREFIX) else key  # tests never write outside tscheck/
+    key = _scoped(key)  # tests never write outside tscheck/
     sha = hashlib.sha256(data).hexdigest()
     why = _route(len(data), area)
     if not why:
@@ -323,7 +357,7 @@ def put_file(key: str, fpath: str, mime: str, area: str, sha: str | None = None)
     """Blocking, for large files on disk: resumable on Supabase above 6 MB; same fallback rules as put_bytes."""
     import exp6
     from storage import APP_NAME
-    key = TEST_PREFIX + key if TEST.get() and not key.startswith(TEST_PREFIX) else key
+    key = _scoped(key)
     size = os.path.getsize(fpath)
     why = _route(size, "tscheck" if area.startswith("mirror:") or area == "tscheck" else area)
     if not why:
@@ -349,11 +383,12 @@ def put_file(key: str, fpath: str, mime: str, area: str, sha: str | None = None)
 def read(path: str, fallback=True) -> tuple[bytes, str]:
     """Blocking read of an sb://bucket/key path (storage.get_object routes here); Emergent copy when Supabase can't answer."""
     from storage import get_object
-    rec = _sdb.store_files.find_one({"path": path}, {"_id": 0, "emergent_path": 1, "project_ref": 1}, sort=[("created_at", -1)]) if fallback else None
+    rec = _sdb.store_files.find_one({"path": path}, {"_id": 0, "emergent_path": 1, "project_ref": 1, "served_from_backup": 1}, sort=[("created_at", -1)]) if fallback else None
     bucket, key = path[len(SB):].split("/", 1)
-    if configured() and (not rec or rec.get("project_ref") in (None, project_ref())):
+    if configured() and not (rec or {}).get("served_from_backup") and (not rec or rec.get("project_ref") in (None, project_ref())):
         try:
-            r = _s.get(f"{_base()}/object/{bucket}/{key}", headers=_h(), timeout=120)
+            bust = "" if fallback else f"?v={uuid.uuid4().hex[:8]}"  # integrity checks must see the stored object, never a CDN copy
+            r = _s.get(f"{_base()}/object/authenticated/{bucket}/{key}{bust}", headers=_h(), timeout=120)
             if r.status_code == 200:
                 return r.content, r.headers.get("Content-Type", "application/octet-stream")
             if r.status_code not in (400, 404) or "not_found" not in r.text and "not found" not in r.text.lower():  # a missing object is not an outage

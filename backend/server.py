@@ -112,9 +112,16 @@ app = FastAPI(title="VV Interio Studio API", version="phase-4", openapi_url="/ap
 
 @app.middleware("http")
 async def supa1_test_tag(request: Request, call_next):  # SUPA1: local test runs (127.0.0.1 only) write under tscheck/ in Supabase
+    import supa1
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(":")[0]
+    sfx = (os.environ.get("EXPERIENCE_PREVIEW_HOST_SUFFIX") or "").strip('"')
+    supa1.ENVF.set("preview" if sfx and host.endswith(sfx) else "local" if host in ("localhost", "127.0.0.1") else "live")
     if request.headers.get("x-vv-test") == "tscheck" and request.client and request.client.host in ("127.0.0.1", "::1"):
-        import supa1
         supa1.TEST.set(True)
+        if request.headers.get("x-vv-test-now"):  # SUPA2 test clock
+            from datetime import datetime
+            supa1.NOW.set(datetime.fromisoformat(request.headers["x-vv-test-now"]))
+        supa1.TEST_DOWN.set(request.headers.get("x-vv-test-supabase") == "down")
     return await call_next(request)
 
 
@@ -242,6 +249,8 @@ app.include_router(pdf2.router)
 app.include_router(sync1.router)
 import supa1  # noqa: E402
 app.include_router(supa1.router)
+import supa2  # noqa: E402
+app.include_router(supa2.router)
 app.include_router(present2.router)
 app.include_router(exp6.router)
 app.include_router(cus1.router)
