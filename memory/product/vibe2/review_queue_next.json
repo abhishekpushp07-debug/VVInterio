@@ -1,6 +1,6 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T09:49:47.364432+00:00",
+ "at": "2026-12-18T09:58:24.694683+00:00",
  "boards": [
   {
    "board": "VB-MB-012",
@@ -81,6 +81,12 @@
    "render_id": "fce6a4c2-85e7-50bb-b2c2-a23da273dd99"
   },
   {
+   "board": "VB-MB-096",
+   "level": "Luxe",
+   "title": "Maroon & Gold Heritage",
+   "render_id": "161faf5c-6572-5e68-b7dd-a63764fccc86"
+  },
+  {
    "board": "VB-MB-099",
    "level": "Luxe",
    "title": "Ivory Neo-classical",
@@ -123,10 +129,22 @@
    "render_id": "2ffde031-3c19-548c-8d69-3427a4b4b976"
   },
   {
+   "board": "VB-MB-167",
+   "level": "Modern",
+   "title": "Soft Pastel Modern",
+   "render_id": "b939a06b-ad30-5786-9a43-83154266a20e"
+  },
+  {
    "board": "VB-MB-174",
    "level": "Modern",
    "title": "Rattan Boho",
    "render_id": "d61dc04f-39d4-557a-a0ff-bce2f5022cb6"
+  },
+  {
+   "board": "VB-MB-187",
+   "level": "Minimal",
+   "title": "Concrete Calm",
+   "render_id": "f635058a-f768-5605-a401-17d36b952a55"
   },
   {
    "board": "VB-MB-189",
@@ -145,6 +163,12 @@
    "level": "Minimal",
    "title": "Rice Paper Minimal",
    "render_id": "dd502bb8-2d62-5bc1-8437-8b6b2f663caa"
+  },
+  {
+   "board": "VB-MB-265",
+   "level": "Minimal",
+   "title": "Konkan Monsoon",
+   "render_id": "2e40db47-cefc-57ff-b6f4-8eebe94ab3a1"
   },
   {
    "board": "VB-MB-304",
@@ -169,6 +193,12 @@
    "level": "Luxe",
    "title": "Luxury New Deco",
    "render_id": "d469d65a-521a-59c0-ad17-2c9a67296bc7"
+  },
+  {
+   "board": "VB-MB-365",
+   "level": "Luxe",
+   "title": "Luxury New Deco",
+   "render_id": "7cf6ff1d-c26f-50a6-aed4-4a3f1b23dfa8"
   },
   {
    "board": "VB-MB-367",
@@ -199,6 +229,12 @@
    "level": "Modern",
    "title": "Warm Walnut Modern",
    "render_id": "a6f1d7de-7bb3-5e54-b22e-0630b10f4642"
+  },
+  {
+   "board": "VB-MB-514",
+   "level": "Modern",
+   "title": "Mumbai Art Deco",
+   "render_id": "e416ce61-cc64-5dec-a447-b66f2625c738"
   }
  ]
 }

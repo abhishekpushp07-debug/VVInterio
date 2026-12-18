@@ -110,7 +110,7 @@ def gate_pic(p):
 
 FIELDS = {"_id": 0, "id": 1, "status": 1, "credit": 1, "licence": 1, "source": 1, "landing_url": 1, "asset_id": 1, "stored": 1, "quality": 1, "people_clip": 1, "odd_clip": 1,
           "dated_clip": 1, "not_room": 1, "room_conf": 1, "room_class": 1, "title": 1, "tags": 1, "palette": 1, "phash": 1, "style": 1, "level_fit": 1, "reuse_blocked": 1,
-          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1, "kind": 1, "ai_made": 1, "vibe2_prompt": 1, "twins": 1}
+          "test_only": 1, "focal": 1, "materials": 1, "styles": 1, "angle": 1, "kind": 1, "ai_made": 1, "vibe2_prompt": 1, "vibe2_board": 1, "twins": 1}
 
 
 def load(d):
@@ -337,7 +337,8 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset(), rb=Non
         if room == src_room or (vid, room) in DROPS:  # BC1: a row whose pulled-in pictures failed twice on this board is dropped
             continue
         cand = [p for c in classes for p in by_room.get(c, ()) if (rb is None or row_pic_ok(p, rb)) and p.get("style") in styles and fresh(p) and uses[0][p["id"]] < caps(p)[0]
-                and level_ok(p, level, styles) and fits_row(p, room) and regional_ok(p, btxt) and coherence(p, fams, sname) >= MIN_COHERENCE and pal_dist(palette, p.get("palette")) <= MAX_PAL
+                and level_ok(p, level, styles) and fits_row(p, room) and regional_ok(p, btxt) and coherence(p, fams, sname) >= MIN_COHERENCE
+                and (pal_dist(palette, p.get("palette")) <= MAX_PAL or (is_ai(p) and p.get("vibe2_board") == b["code"]))  # BC1c: an AI photo prompted from this board's exact palette fits it
                 and (room != "Balcony" or is_ai(p) or p["id"] in WV_OK)]  # BC1: free balconies only when already window-view approved
         cand.sort(key=lambda p: (-0.05 if room == "Balcony" and is_ai(p) else 0) - 0.08 * min(coherence(p, fams, sname), 4) + pal_dist(palette, p.get("palette")) + 0.03 * uses[0][p["id"]] + (0.03 if p.get("status") != "Approved" else 0) - (0.02 if level in (p.get("level_fit") or []) else 0))
         pick = []

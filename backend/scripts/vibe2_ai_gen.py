@@ -41,7 +41,7 @@ SCENE = {
 }
 AVOID = ("No people, faces, hands or pets. No deities, idols, figurines, statues or sculptures of people or animals. No text, letters, numbers, posters with words, "
          "book titles, logos or brand names anywhere. No figurative art: plain abstract art or none. "
-         "An upper-floor apartment in an Indian city: any window shows other residential towers, the city or tree-tops from high up, or has sheer curtains drawn — "
+         "An apartment on the 20th floor or higher in an Indian city: any window shows only other tall residential towers and sky (the ground, trees below and any low buildings are not visible), or has sheer curtains drawn — "
          "never a garden, lawn, palms, sea, beach, hills, forest, fields, low-rise houses or a street close below; no pitched, tiled or red roofs anywhere in the view, no European buildings. Not a villa, hotel, showroom or café; no swimming pool. "
          "No radiators, towel heaters, panel heaters, fireplaces, chimney breasts or wood stoves. No exposed brick or stone walls, no loft, no sloped attic ceiling, no exposed beams, "
          "no European casement or sash windows, no tiled roofs in the view; not European, Nordic or New York loft architecture. "

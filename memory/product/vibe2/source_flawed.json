@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T09:49:47.364432+00:00",
- "boards": 17,
+ "at": "2026-12-18T09:58:24.694683+00:00",
+ "boards": 23,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -84,6 +84,14 @@
    "flaw": "low floor: neighbouring low-rise at eye level; raw concrete wall"
   },
   {
+   "board": "VB-MB-148",
+   "source_code": "MB-148",
+   "room": "Master bedroom",
+   "picture_id": "e7460b5ca6bf",
+   "reason": "source picture flawed",
+   "flaw": "vignette only (mirror + shelf), not a master bedroom"
+  },
+  {
    "board": "VB-MB-152",
    "source_code": "MB-152",
    "room": "Study",
@@ -92,12 +100,36 @@
    "flaw": "low floor view; shelves of books with printed covers/figures"
   },
   {
+   "board": "VB-MB-154",
+   "source_code": "MB-154",
+   "room": "Bath",
+   "picture_id": "953abea16c66",
+   "reason": "source picture flawed",
+   "flaw": "Nordic bath: European panelled door and floor-heating thermostat"
+  },
+  {
+   "board": "VB-MB-165",
+   "source_code": "MB-165",
+   "room": "Master bedroom",
+   "picture_id": "21fa6496f65f",
+   "reason": "source picture flawed",
+   "flaw": "mountain/forest view, Nordic house, photo of a person reading a newspaper"
+  },
+  {
    "board": "VB-MB-176",
    "source_code": "MB-176",
    "room": "Study",
    "picture_id": "834aa9d8d08b",
    "reason": "source picture flawed",
    "flaw": "low floor: neighbouring building at eye level across a garden"
+  },
+  {
+   "board": "VB-MB-178",
+   "source_code": "MB-178",
+   "room": "Bath",
+   "picture_id": "2b3d4f232542",
+   "reason": "source picture flawed",
+   "flaw": "figurative line-art body print"
   },
   {
    "board": "VB-MB-191",
@@ -114,6 +146,14 @@
    "picture_id": "63df3b6c99af",
    "reason": "source picture flawed",
    "flaw": "view dominated by open green lawn/field below skyline"
+  },
+  {
+   "board": "VB-MB-199",
+   "source_code": "MB-199",
+   "room": "Master bedroom",
+   "picture_id": "5c6a90ceaf5a",
+   "reason": "source picture flawed",
+   "flaw": "ground-floor garden with oak tree, stone house wall"
   },
   {
    "board": "VB-MB-207",
@@ -138,6 +178,14 @@
    "picture_id": "74a00e853779",
    "reason": "source picture flawed",
    "flaw": "open magazine/brochure with printed pages lying on bed"
+  },
+  {
+   "board": "VB-MB-317",
+   "source_code": "MB-317",
+   "room": "Living",
+   "picture_id": "720e17c971f1",
+   "reason": "source picture flawed",
+   "flaw": "sea/fjord + hills view, flagpole, low-rise house"
   },
   {
    "board": "VB-MB-366",
