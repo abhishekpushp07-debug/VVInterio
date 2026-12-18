@@ -1,6 +1,7 @@
 """VIBE1 worker — never in the API process. Run niced: nice -n 10 python vibe1_worker.py compose | render [N]
 compose: (re)compose every approved board into db.vibe_boards, keeping reviews; a board whose pictures changed goes back to review.
 render: renders composed boards without a current render → object storage (asset) + measured gates. Resumable: each board is committed on its own."""
+import hashlib
 import io
 import os
 import sys
@@ -56,8 +57,10 @@ def render(d, limit):
     fetch, done = fetcher(d), 0
     for vb in d.vibe_boards.find({"status": {"$in": ["composed", "approved"]}, "render": None}, {"_id": 0}).sort("id", 1).limit(limit):
         jpg, gates, meta = R.render(vb, fetch)
-        asset = make_asset("vibe1", f"vibe1/{vb['id']}/{vb['sig']}", jpg, "image/jpeg", {"vibe_board": vb["id"], "label": "Home vibe board"})
-        d.assets.update_one({"id": asset["id"]}, {"$setOnInsert": asset}, upsert=True)
+        key = f"vibe1/{vb['id']}/{hashlib.sha1(jpg).hexdigest()[:16]}"  # one asset per distinct render
+        asset = make_asset("vibe1", key, jpg, "image/jpeg", {"vibe_board": vb["id"], "label": "Home vibe board"})
+        d.assets.update_one({"source_key": key}, {"$setOnInsert": asset}, upsert=True)
+        asset = d.assets.find_one({"source_key": key}, {"_id": 0, "id": 1})
         ok = all(gates.values())
         d.vibe_boards.update_one({"id": vb["id"]}, {"$set": {"render": {"asset_id": asset["id"], "at": now(), **meta}, "gates": {**vb["gates"], **gates},
                                                              "status": vb["status"] if ok else "gate_failed"}})

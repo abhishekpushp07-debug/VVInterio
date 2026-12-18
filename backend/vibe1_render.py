@@ -42,7 +42,8 @@ def crop(img, w, h, focal=None):
 
 def credit_line(c):
     cr = c.get("credit") or {}
-    who = cr.get("name") or cr.get("text") or "VV Interio"
+    who = cr.get("name") or cr.get("text") or ""
+    who = "Pixabay contributor" if not who or who.isdigit() else who
     src = (c.get("licence") or {}).get("label") or c.get("source") or ""
     return f"{who} · {src}" if src else who
 
@@ -50,7 +51,7 @@ def credit_line(c):
 def plan(vb, measure):
     """Lay out every element top-down; returns (height, ops, boxes, title_ok)."""
     ops, boxes, y, inner = [], [], M, W - 2 * M
-    eyebrow = f"HOME VIBE · {(vb.get('level') or '').upper()}"
+    eyebrow = f"HOME VIBE · {({'royal': 'LUXE'}).get(vb.get('level'), (vb.get('level') or '').upper())}"
     ops.append(("text", (M, y), eyebrow, font(SANSB, 22), MUTED))
     y += 50
     size, lines = 96, []

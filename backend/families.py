@@ -461,7 +461,7 @@ async def tv_extra(link, s, f):
         t = fm1.tour_out(tv_t)
         room = next((r for r in t["rooms"] if r["name"] == s["tour"].get("room")), None)
         out["tour"] = {"title": t["title"], "room": room and room["name"], "src": (room or t)["src"], "embed_ok": t["embed"].get("ok", False)}
-    v = s.get("viewer") or {}
+    v = {} if out.get("vibe") else (s.get("viewer") or {})  # VIBE1: an open Home vibe board wins over a stale photo viewer
     if v.get("asset_id") and await db.assets.find_one({"id": v["asset_id"]}, {"_id": 1}):
         out["viewer"] = v
         await db.tv_links.update_one({"token": link["token"]}, {"$addToSet": {"assets": v["asset_id"]}})

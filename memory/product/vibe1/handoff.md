@@ -36,3 +36,11 @@ Status: VB1 builder-done (dry run reported to root). VB2–VB4 open.
 - Round 1 (18 Dec): 60 pictures → 29 approved, 31 rejected (faces/figure art 4, dated/ordinary 13, CGI 5, hotel/showroom/office 4, readable text 2, clutter/crop/pet 3). After recompose: 1 board approved (VB-MB-099), 112 composed waiting for review, 310 Needs more rooms.
 - Content gap export: `vibe1/needs_more_rooms.csv` (310 boards, 1114 missing room rows, with eligible pictures now) and `needs_more_rooms_summary.json` (by level · room; Kids room is the biggest gap at every level).
 - Next: round 2+ (`python scripts/vibe1_review.py next`) — ~290 pictures still unreviewed on composed boards.
+
+## VB3 / VB4 (18 Dec)
+- API `backend/vibe1.py`: `/api/vibe/boards` (approved + rendered only; facets; note under 12), `/boards/{id}` (credits), `/best?style_id=`, `/best-all`, `/by-board/{code}`, `/codes`, `/boards/{id}/move` + `/moves/{mid}/undo` (Owner/Designer; approved only; undo refuses if moved again since), `/boards/{id}/report` (staff) + `/reports` (Owner), `/pack` + `/pack/import` (Owner, add-only, validated: VB- id, approved, render, rows).
+- TV: Present focus `vibe` → TV state `vibe {title, asset_id}` (beats a stale photo viewer); Stage shows the image only.
+- UI `frontend/src/pages/vibe1/HomeVibe.jsx`: VibeSection, VibeViewer (portal, full screen; keys captured; fixed close on tablets), VibeBest, SeeWholeHome. Used in Studio /indesign, Present Designs (mode "Home vibe", design aside, Compare), insp1 BoardViewer, Board library cards.
+- Level names: minimal / modern / royal shown as Minimal / Modern / Luxe everywhere (poster eyebrow "HOME VIBE · LUXE" from the re-render).
+- WoA (World of Aesthetics) has no room-board cards (its cards are product/photo items), so "See the whole home" lives on the room boards in Present Inspiration, the Studio gallery and the Board library.
+- Known: colour family facet uses insp1.board_family (accent-driven): Ivory Neo-classical reads "Blues & teals" because its accent is ink navy.

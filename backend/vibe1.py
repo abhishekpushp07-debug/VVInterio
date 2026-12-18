@@ -97,7 +97,7 @@ class MoveIn(BaseModel):
 
 @router.post("/boards/{vid}/move", summary="VIBE1: Move to… another Home vibe section (Owner, Designer). Label only; logged; Undo with /api/vibe/moves/{mid}/undo")
 async def move(vid: str, b: MoveIn, user=Depends(mover)):
-    v = await db.vibe_boards.find_one({"id": vid}, {"_id": 0, "level": 1, "title": 1})
+    v = await db.vibe_boards.find_one({"id": vid, **APPROVED}, {"_id": 0, "level": 1, "title": 1})
     if not v:
         raise AppError(404, "Home vibe board not found")
     if v["level"] == b.level:
@@ -113,7 +113,9 @@ async def undo(mid: str, user=Depends(mover)):
     m = await db.vibe_moves.find_one({"id": mid}, {"_id": 0})
     if not m or m.get("undone_at"):
         raise AppError(404 if not m else 400, "Move not found" if not m else "Already undone")
-    await db.vibe_boards.update_one({"id": m["vibe_id"]}, {"$set": {"level": m["old"]}})
+    res = await db.vibe_boards.update_one({"id": m["vibe_id"], "level": m["new"]}, {"$set": {"level": m["old"]}})
+    if not res.matched_count:
+        raise AppError(409, "The board was moved again since — undo the newer move first")
     await db.vibe_moves.update_one({"id": mid}, {"$set": {"undone_at": now_iso(), "undone_by": user["name"]}})
     return {"ok": True, "message": f"Back to {m['old'].title()}"}
 
@@ -124,7 +126,7 @@ class ReportIn(BaseModel):
 
 @router.post("/boards/{vid}/report", summary="VIBE1: Report a Home vibe board (any signed-in staff) — queued for the Owner")
 async def report(vid: str, b: ReportIn, user=Depends(current_user)):
-    v = await db.vibe_boards.find_one({"id": vid}, {"_id": 0, "title": 1})
+    v = await db.vibe_boards.find_one({"id": vid, **APPROVED}, {"_id": 0, "title": 1})
     if not v:
         raise AppError(404, "Home vibe board not found")
     r = {"id": uuid.uuid4().hex[:12], "vibe_id": vid, "title": v["title"], "note": b.note, "by": user["name"], "at": now_iso(), "status": "open"}
@@ -146,15 +148,24 @@ async def pack(user=Depends(owner)):
     return {"pack": "vibe1", "version": 1, "count": len(items), "boards": items}
 
 
+class PackBoard(BaseModel, extra="allow"):
+    id: str = Field(..., pattern=r"^VB-[A-Za-z0-9-]+$")
+    source_code: str
+    status: Literal["approved"]
+    render: dict
+    rows: list
+
+
 class PackIn(BaseModel):
-    boards: list[dict]
+    boards: list[PackBoard]
 
 
 @router.post("/pack/import", summary="VIBE1: import a Home vibe pack ADD-ONLY — boards whose id already exists are left exactly as they are (Owner)")
 async def pack_import(b: PackIn, user=Depends(owner)):
     added = 0
-    for v in b.boards:
-        if v.get("id", "").startswith("VB-") and not await db.vibe_boards.find_one({"id": v["id"]}, {"_id": 1}):
+    for pb in b.boards:
+        v = pb.model_dump()
+        if not await db.vibe_boards.find_one({"id": v["id"]}, {"_id": 1}):
             await db.vibe_boards.insert_one({**{k: x for k, x in v.items() if k != "_id"}, "imported_at": now_iso(), "imported_by": user["name"]})
             added += 1
     return {"added": added, "kept": len(b.boards) - added}

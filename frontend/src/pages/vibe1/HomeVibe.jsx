@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { Home, Flag, X } from "lucide-react";
 import { api, errMsg, BASE } from "../../lib/api";
@@ -7,7 +8,8 @@ import { useAuth } from "../../lib/auth";
 // VIBE1: Home vibe boards — the whole home in one style. Shared by Studio, Present (Designs, Inspiration) and the Board library.
 let codesP = null;
 export const vibeCodes = () => (codesP ||= api.get("/vibe/codes").then((r) => new Set(r.data.codes)).catch(() => { codesP = null; return new Set(); }));
-const LEVELS = [["minimal", "Minimal"], ["modern", "Modern"], ["royal", "Premium"]];
+const LEVELS = [["minimal", "Minimal"], ["modern", "Modern"], ["royal", "Luxe"]];  // the same names as Present's level tabs
+const who = (c) => { const n = c?.name || c?.text || ""; return /^\d+$/.test(n) || !n ? "Pixabay contributor" : n; };
 const url = (p) => (p ? `${BASE}${p}` : null);
 
 export function VibeViewer({ vibe, onClose, staff }) {
@@ -15,31 +17,40 @@ export function VibeViewer({ vibe, onClose, staff }) {
   const role = user?.role;
   const [d, setD] = useState(null);
   useEffect(() => { api.get(`/vibe/boards/${vibe.id}`).then((r) => setD(r.data)).catch((e) => { toast.error(errMsg(e)); onClose(); }); }, [vibe.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { const k = (e) => e.key === "Escape" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
+  const [level, setLevel] = useState(vibe.level);
+  useEffect(() => {  // capture phase: keys stop here, so the board viewer underneath neither closes nor pages
+    const k = (e) => { if (["Escape", "ArrowLeft", "ArrowRight"].includes(e.key)) { e.stopImmediatePropagation(); e.preventDefault(); if (e.key === "Escape") onClose(); } };
+    window.addEventListener("keydown", k, true); return () => window.removeEventListener("keydown", k, true);
+  }, [onClose]);
   const canMove = ["Owner", "Designer"].includes(role);
-  const move = async (level) => {
+  const move = async (to) => {
     try {
-      const r = await api.post(`/vibe/boards/${vibe.id}/move`, { level });
-      toast.success(r.data.message, { action: { label: "Undo", onClick: () => api.post(`/vibe/moves/${r.data.move.id}/undo`).then((u) => toast.success(u.data.message)) } });
+      const r = await api.post(`/vibe/boards/${vibe.id}/move`, { level: to });
+      setLevel(to);
+      toast.success(r.data.message, { action: { label: "Undo", onClick: () => api.post(`/vibe/moves/${r.data.move.id}/undo`).then((u) => { setLevel(r.data.move.old); toast.success(u.data.message); }).catch((e) => toast.error(errMsg(e))) } });
     } catch (e) { toast.error(errMsg(e)); }
   };
-  const report = () => api.post(`/vibe/boards/${vibe.id}/report`, { note: window.prompt("What looks wrong on this Home vibe board?") || null }).then((r) => toast.success(r.data.message)).catch((e) => toast.error(errMsg(e)));
-  return <div className="fixed inset-0 z-50 overflow-y-auto bg-[#F4EFE8]/97 p-4 sm:p-8" role="dialog" aria-label={vibe.title} data-testid="vibe-viewer" onClick={onClose}>
+  const report = () => {
+    const note = window.prompt("What looks wrong on this Home vibe board?");
+    if (note === null) return;  // cancelled: nothing is sent
+    api.post(`/vibe/boards/${vibe.id}/report`, { note: note || null }).then((r) => toast.success(r.data.message)).catch((e) => toast.error(errMsg(e)));
+  };
+  return createPortal(<div className="fixed inset-0 z-[200] overflow-y-auto bg-[#F4EFE8] p-4 sm:p-8" role="dialog" aria-label={vibe.title} data-testid="vibe-viewer" onClick={onClose}>
     <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" onClick={(e) => e.stopPropagation()}>
       <img src={url(vibe.large_url)} alt={`${vibe.title} — the whole home`} className="w-full rounded-[18px] shadow-[0_30px_80px_-40px_rgba(31,26,20,.5)]" data-testid="vibe-viewer-img" />
       <aside className="h-fit space-y-4 lg:sticky lg:top-6">
-        <div className="flex items-start justify-between gap-3"><div><p className="eyebrow">Home vibe · {LEVELS.find((x) => x[0] === vibe.level)?.[1]}</p>
+        <div className="flex items-start justify-between gap-3"><div><p className="eyebrow">Home vibe · {LEVELS.find((x) => x[0] === level)?.[1]}</p>
           <h2 className="font-serif text-4xl text-ink" data-testid="vibe-viewer-title">{vibe.title}</h2>{vibe.subtitle && <p className="font-serif text-xl italic text-ink/60">{vibe.subtitle}</p>}</div>
-          <button type="button" onClick={onClose} className="glass grid h-11 w-11 shrink-0 place-items-center rounded-full" aria-label="Close" data-testid="vibe-viewer-close"><X className="h-4 w-4" /></button></div>
+          <button type="button" onClick={onClose} className="glass fixed right-4 top-4 z-[210] grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/90 shadow lg:static lg:bg-transparent lg:shadow-none" aria-label="Close" data-testid="vibe-viewer-close"><X className="h-4 w-4" /></button></div>
         <p className="text-sm text-ink/70">{vibe.rooms.join(" · ")}</p>
         {vibe.story && <p className="font-serif text-lg text-ink/80">{vibe.story}</p>}
         {staff && <div className="flex flex-wrap gap-2" data-testid="vibe-staff-actions">
           {canMove && <select defaultValue="" onChange={(e) => { if (e.target.value) move(e.target.value); e.target.value = ""; }} className="glass h-11 rounded-full px-4 text-sm" data-testid="vibe-move-select">
-            <option value="" disabled>Move to…</option>{LEVELS.filter((x) => x[0] !== vibe.level).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>}
+            <option value="" disabled>Move to…</option>{LEVELS.filter((x) => x[0] !== level).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>}
           <button type="button" onClick={report} className="glass inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm" data-testid="vibe-report-btn"><Flag className="h-4 w-4" />Report</button></div>}
         {d && <details className="text-xs text-ink/60" data-testid="vibe-credits"><summary className="cursor-pointer font-semibold">Photo credits</summary>
-          <ul className="mt-2 space-y-1">{d.rows.flatMap((r) => r.pictures.map((p) => <li key={p.picture_id}>{r.room}: {p.credit?.name || p.credit?.text || "VV Interio"}{p.licence?.label ? ` · ${p.licence.label}` : p.source ? ` · ${p.source}` : ""}</li>))}</ul></details>}
-      </aside></div></div>;
+          <ul className="mt-2 space-y-1">{d.rows.flatMap((r) => r.pictures.map((p) => <li key={p.picture_id}>{r.room}: {who(p.credit)}{p.licence?.label ? ` · ${p.licence.label}` : p.source ? ` · ${p.source}` : ""}</li>))}</ul></details>}
+      </aside></div></div>, document.body);
 }
 
 export function VibeCard({ v, onOpen, testid }) {
