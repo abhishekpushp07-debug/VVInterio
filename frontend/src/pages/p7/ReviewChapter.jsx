@@ -102,7 +102,7 @@ function LovedAndHearts({ d }) {
   return <section className="space-y-3" data-testid="review-loved">
     {!!d.loved_designs?.length && <div><div className="eyebrow">Designs you loved</div><div className="mt-2 flex flex-wrap gap-2">{d.loved_designs.map((x) => <span key={x.style_id} className="glass rounded-full px-3 py-1.5 text-sm font-semibold text-ink" data-testid={`review-loved-${x.style_id}`}>{x.name}{x.category ? ` · ${x.category}` : ""}</span>)}</div></div>}
     {!!d.hearts?.length && <div><div className="eyebrow">Pictures you hearted</div><div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5" data-testid="review-hearts">{d.hearts.map((h, i) => <figure key={i} className="glass overflow-hidden rounded-2xl" data-testid={`review-heart-${i}`}>
-      {h.asset_id ? <img src={media(h.asset_id, "card")} alt={h.title} className="aspect-[4/3] w-full object-cover" loading="lazy" /> : <div className="aspect-[4/3] w-full bg-white/50" />}
+      {h.asset_id || h.img ? <img src={h.asset_id ? media(h.asset_id, "card") : h.img} alt={h.title} className="aspect-[4/3] w-full object-cover" loading="lazy" /> : <div className="aspect-[4/3] w-full bg-white/50" />}
       <figcaption className="truncate px-2 py-1 text-xs text-ink/70">{h.title}</figcaption></figure>)}</div></div>}
   </section>;
 }

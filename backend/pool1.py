@@ -208,6 +208,15 @@ async def family_wants(family_id, fid):
     return keys, style_key(pre.get("style")), pre.get("level")
 
 
+BED_NAME = {"bedroom": "master", "guest": "guest"}
+
+
+def lvl(v):
+    """minimal / modern / royal only — FM4 themes like "modern, royal" take their first."""
+    v = (str(v or "").split(",")[0]).strip().lower()
+    return {"luxe": "royal"}.get(v, v) if v in ("minimal", "modern", "royal", "luxe") else None
+
+
 def same_room(a, keys):
     return a in keys or (a in BED and keys & BED)
 
@@ -230,7 +239,7 @@ async def pool(fid: str, family_id: Optional[str] = None, view: Literal["all", "
     keys, want_style, want_level = await family_wants(family_id, fid)
     rnames = {t["id"].removeprefix("tg-roo-"): t["name"] async for t in db.tags.find({"group": "rooms", "archived_at": None}, {"_id": 0, "id": 1, "name": 1})}
     cnames = {t["id"]: t["name"] async for t in db.tags.find({"group": "categories", "archived_at": None}, {"_id": 0, "id": 1, "name": 1})}
-    rows = [{**r, "room_name": rnames.get(r["room_key"]) or (r["room_key"] or "").replace("_", " ").title() or None,
+    rows = [{**r, "room_name": rnames.get(r["room_key"]) or rnames.get(BED_NAME.get(r["room_key"])), "level": lvl(r["level"]),
              "style_name": (style_key(r["style"]) or "").title() or None} for r in rows]
     rows.sort(key=lambda r: str(r["fresh"] or ""), reverse=True)  # freshness breaks quality ties (stable sort)
     rows.sort(key=lambda r: (not same_room(r["room_key"], keys), not (want_style and style_key(r["style"]) == want_style or want_level and r["level"] == want_level), -r["quality"]))

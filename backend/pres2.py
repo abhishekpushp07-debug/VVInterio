@@ -122,7 +122,7 @@ async def op_insp_heart(b, c, sel, user):
     if b.note == "off":
         h.pop(key, None)
         return f"Un-hearted {v.get('title') or 'inspiration'}"
-    h[key] = {"kind": v["kind"], "id": v["id"], "title": (v.get("title") or "")[:120], "asset_id": v.get("asset_id"), "picture_id": v.get("picture_id"), "at": now_iso(), "by": user["name"]}
+    h[key] = {"kind": v["kind"], "id": v["id"], "title": (v.get("title") or "")[:120], "asset_id": v.get("asset_id"), "picture_id": v.get("picture_id"), "img": v.get("img") if str(v.get("img") or "").startswith("https://") else None, "at": now_iso(), "by": user["name"]}
     return f"Loved {v.get('title') or 'inspiration'}"
 
 

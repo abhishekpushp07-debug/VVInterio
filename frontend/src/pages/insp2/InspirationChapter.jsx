@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
-import { PresentGallery } from "../insp1/PresentInspiration";
+import { PoolTab } from "../pool1/PoolTab";
 import { SpecificTab } from "./SpecificTab";
 import { WoaInMeeting } from "./WoaInMeeting";
 import { captionOf } from "./specGroups";
@@ -42,7 +42,7 @@ export default function InspirationChapter({ fam, flatRooms, role, sid, back, on
     {!res || !tab ? <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">{[...Array(6)].map((_, i) => <div key={i} className="lg-skeleton mb-4 h-64 rounded-[22px]" />)}</div>
       : tab === "specific" ? <SpecificTab resolved={res} flatRooms={flatRooms} hearts={hearts} onHeart={heart} onEmpty={() => setTab("inspirational")}
         viewerProps={{ sid, unitId: fam.unit_id, canEdit: ["Owner", "Designer"].includes(role), onChanged: load }} />
-        : tab === "inspirational" ? <PresentGallery fam={fam} role={role} onViewing={onViewing} />
+        : tab === "inspirational" ? <PoolTab fam={fam} role={role} sid={sid} onViewing={onViewing} />
           : <WoaInMeeting role={role} />}
   </div>;
 }
