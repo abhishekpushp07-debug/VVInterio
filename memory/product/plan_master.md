@@ -342,7 +342,7 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
   - Unused shows its count, and the button fits.
   - Pool search is debounced and ignores stale responses.
 
-  The tester suite `tests/test_pool1_review.py` now uses a unique society and seed, and passes 10/10. The e1 suite passes 8/8. tscheck data archived. Awaiting root's independent check (JRN-1020–1029). |
+  The tester suite `tests/test_pool1_review.py` now uses a unique society and seed, and passes 10/10. The e1 suite passes 8/8. tscheck data archived. Tester retest iteration_89: 100% (backend 18/18, UI incl. the hearted linked photo in Summary). Follow-up PL1.7: linked Unsplash thumbs now 600 px. Data note for the Owner: picture 819f4b71c619 has a junk title ('delete, nothing, none…') and was left as is. Awaiting root's independent check (JRN-1020–1029). |
   - **Q-1420:** the DB set difference is 0, with pHash twins excepted and no key twice.
   - **Q-1421:** a sweep of 5 flats shows 0 leaks.
   - **Q-1422:** society names appear only in `staff`.
