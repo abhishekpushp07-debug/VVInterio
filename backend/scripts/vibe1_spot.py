@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from vibe1_review import D, R, fetch, now  # noqa: E402
+from vibe1_review import D, R, V, fetch, now  # noqa: E402
 
 TMP = "/tmp/vb2spot"
 os.makedirs(TMP, exist_ok=True)
@@ -165,6 +165,7 @@ def reject(why):
         D.vibe_picture_reviews.update_one({"picture_id": pid}, {"$set": {"picture_id": pid, "decision": "rejected", "reason": reason, "round": "spot",
                                                                           "by": "builder poster spot check (full resolution)", "at": now()}}, upsert=True)
         D.vibe_rejects.update_one({"vibe_id": "*", "picture_id": pid}, {"$set": {"reason": reason, "round": "spot", "at": now()}}, upsert=True)
+        V.note_row_reject(D, pid, now())  # BC1 two-strikes rule
     print({"rejected": len(why)})
 
 

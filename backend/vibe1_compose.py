@@ -47,6 +47,7 @@ def is_ai(p):
 def caps(p):
     return AI_CAP, AI_LEAD_CAP  # V2.8c (root): every picture, free or AI, on ≤ 6 approved vibe boards and leading a row on ≤ 3
 MIN_ROOMS = 4
+DROPS, WV_OK = set(), set()  # BC1: (vibe id, room) rows not to fill again; pictures approved in eye review
 
 
 def db():
@@ -219,6 +220,20 @@ def room_board_pics(d):
             for x in b.get("mb23_credits") or [] if x.get("picture_id")}
 
 
+def note_row_reject(d, pid, now):
+    """BC1 rule: count a rejection against every waiting/approved board row that held this picture in a pulled-in slot;
+    the 2nd one on the same board+room stops further pulls there (non-source row dropped, source row keeps its own first picture)."""
+    for vb in d.vibe_boards.find({"status": {"$in": ["composed", "approved"]}, "rows.pictures.picture_id": pid}, {"_id": 0, "id": 1, "rows": 1}):
+        for r in vb["rows"]:
+            ids = [x["picture_id"] for x in r["pictures"]]
+            if pid in ids and (not r.get("source") or ids.index(pid) > 0):
+                c = d.vibe_row_rejects.find_one_and_update({"vibe_id": vb["id"], "room": r["room"]}, {"$addToSet": {"pictures": pid}, "$set": {"at": now}},
+                                                          upsert=True, return_document=True)
+                if len(c.get("pictures") or []) >= 2:
+                    d.vibe_row_drops.update_one({"vibe_id": vb["id"], "room": r["room"]}, {"$set": {"source": bool(r.get("source")), "at": now,
+                                                                                                    "reason": "pulled-in picture rejected twice on this board"}}, upsert=True)
+
+
 def row_pic_ok(p, rb):
     """V2.9: non-source rows take only vibe2/MBR AI photos or pictures already on an approved room board — never other harvested free pictures."""
     return is_ai(p) or p["id"] in rb
@@ -259,6 +274,9 @@ def compose_all(d=None, codes=None, blocked=frozenset(), frozen=None):
         by_room.setdefault(p.get("room_class"), []).append(p)
     uses, out = (Counter(), Counter()), []
     rb = room_board_pics(d)
+    global DROPS, WV_OK
+    DROPS = {(x["vibe_id"], x["room"]) for x in d.vibe_row_drops.find({}, {"_id": 0, "vibe_id": 1, "room": 1})}
+    WV_OK = {x["picture_id"] for x in d.vibe_picture_reviews.find({"decision": "approved"}, {"_id": 0, "picture_id": 1})}
     for vb in (frozen or {}).values():  # frozen boards keep their pictures and count first toward the usage caps; they are not recomposed or returned
         for r in vb["rows"]:
             for i, p in enumerate(r["pictures"]):
@@ -299,7 +317,7 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset(), rb=Non
     src = sorted([p for p in own if p["id"] in ok_pics and p.get("room_class") in room_set(src_room)], key=lambda p: pal_dist(palette, p.get("palette")))
     src_pick = []
     for p in src:
-        if len(src_pick) < 2 and fresh(p) and uses[0][p["id"]] < caps(p)[0] and (src_pick or uses[1][p["id"]] < caps(p)[1]):  # V2.8c cap covers source rows too
+        if len(src_pick) < (1 if (vid, src_room) in DROPS else 2) and fresh(p) and uses[0][p["id"]] < caps(p)[0] and (src_pick or uses[1][p["id"]] < caps(p)[1]):  # V2.8c cap covers source rows too
             take(p)
             src_pick.append(p)
     if src_pick:
@@ -309,11 +327,12 @@ def compose(b, poster, pics, ok_pics, by_room, uses, blocked=frozenset(), rb=Non
     level, fams, sname = b.get("level"), board_fams(b), (b.get("name") or "")
     btxt = " ".join(str(x) for x in (b.get("name"), b.get("subtitle"), b.get("story"), *(b.get("mood_words") or []), *(b.get("materials") or []))).lower()
     for room, classes in ROWS:
-        if room == src_room:
+        if room == src_room or (vid, room) in DROPS:  # BC1: a row whose pulled-in pictures failed twice on this board is dropped
             continue
         cand = [p for c in classes for p in by_room.get(c, ()) if (rb is None or row_pic_ok(p, rb)) and p.get("style") in styles and fresh(p) and uses[0][p["id"]] < caps(p)[0]
-                and level_ok(p, level, styles) and fits_row(p, room) and regional_ok(p, btxt) and coherence(p, fams, sname) >= MIN_COHERENCE and pal_dist(palette, p.get("palette")) <= MAX_PAL]
-        cand.sort(key=lambda p: -0.08 * min(coherence(p, fams, sname), 4) + pal_dist(palette, p.get("palette")) + 0.03 * uses[0][p["id"]] + (0.03 if p.get("status") != "Approved" else 0) - (0.02 if level in (p.get("level_fit") or []) else 0))
+                and level_ok(p, level, styles) and fits_row(p, room) and regional_ok(p, btxt) and coherence(p, fams, sname) >= MIN_COHERENCE and pal_dist(palette, p.get("palette")) <= MAX_PAL
+                and (room != "Balcony" or is_ai(p) or p["id"] in WV_OK)]  # BC1: free balconies only when already window-view approved
+        cand.sort(key=lambda p: (-0.05 if room == "Balcony" and is_ai(p) else 0) - 0.08 * min(coherence(p, fams, sname), 4) + pal_dist(palette, p.get("palette")) + 0.03 * uses[0][p["id"]] + (0.03 if p.get("status") != "Approved" else 0) - (0.02 if level in (p.get("level_fit") or []) else 0))
         pick = []
         for p in cand:
             if len(pick) < 2 and fresh(p) and (pick or uses[1][p["id"]] < caps(p)[1]):

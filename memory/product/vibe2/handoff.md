@@ -111,3 +111,8 @@ Read first: requirement.md, journeys.md, ../vibe1/handoff.md. Guard snapshot bef
 - Also passed: Luxe VB-MB-059 · Modern 071.
 - END OF SESSION: VISIBLE 23 — Luxe 9 · Modern 8 · Minimal 6; hidden 27 (141 waiting on 1 pulled-in balcony picture); Needs more rooms 373 (bc1_boards.json). 0 stale checks; no AI spend (vibe2 ₹899.36, OFF); mbr3/4/5 OFF; MBR ₹1,983.52; guard bc1b_before → bc1b_after 0 changed; BOOK1 live; vibe tests 33/33.
 - Resume queue: `vibe1_review.py next` (141's balcony) first, then Modern 054 067 069 072 081 132 137 140 141 · Luxe 063 066 365 367 · Minimal 001 003 005 007 008 011 012 024 030 038 039 040 160 162. BC1b (AI) only after the queue is empty.
+
+## BC1 two-strikes rule (CTO, 19 Dec)
+- `vibe1_compose.note_row_reject` (called by `vibe1_review.py decide` and `vibe1_spot.py reject`): every rejection of a PULLED-IN picture (non-source row, or the 2nd picture of a source row) is counted per board+room in `vibe_row_rejects`; at 2 the row goes to `vibe_row_drops` — the composer then skips that non-source row (board still needs ≥4 rooms, else Needs more rooms), or keeps a source row to its own first picture only (a board can't lose its source row). Own source pictures never count.
+- Free (non-AI) Balcony pictures in non-source rows only when already on an approved room board (row_pic_ok) AND approved in the eye review (window-view rule); AI balconies get a small preference.
+- Applied to VB-MB-141: Balcony is its source row, so it keeps only its own source picture (ad90d2be34ac) and no more pulls; 141 back to approved (4 rooms), awaiting its whole-poster check. Test: test_bc1_two_strikes_drops_row_and_141_balcony_capped.

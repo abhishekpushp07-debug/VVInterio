@@ -75,3 +75,22 @@ def test_v25_western_lofts_out_but_loft_beds_ok():
     import vibe1_compose as V
     assert not V.apartment_ok({"title": "living room, loft, factory windows", "tags": []})
     assert V.apartment_ok({"title": "kids room with a loft bed", "tags": []})
+
+
+def test_bc1_two_strikes_drops_row_and_141_balcony_capped():
+    import vibe1_compose as V
+    from pymongo import MongoClient
+    d = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    vid = "VB-tscheck-strikes"
+    d.vibe_boards.insert_one({"id": vid, "status": "composed", "rows": [{"room": "Living", "source": True, "pictures": [{"picture_id": "tsk-src"}]},
+                                                                        {"room": "Dining", "source": False, "pictures": [{"picture_id": "tsk-a"}, {"picture_id": "tsk-b"}]}]})
+    try:
+        V.note_row_reject(d, "tsk-src", "t")  # the board's own source picture never counts
+        V.note_row_reject(d, "tsk-a", "t")
+        assert not d.vibe_row_drops.find_one({"vibe_id": vid})
+        V.note_row_reject(d, "tsk-b", "t")
+        assert d.vibe_row_drops.find_one({"vibe_id": vid, "room": "Dining", "source": False})
+    finally:
+        d.vibe_boards.delete_one({"id": vid}); d.vibe_row_rejects.delete_many({"vibe_id": vid}); d.vibe_row_drops.delete_many({"vibe_id": vid})
+    b = d.vibe_boards.find_one({"id": "VB-MB-141"}, {"_id": 0, "rows": 1})
+    assert [len(r["pictures"]) for r in b["rows"] if r["room"] == "Balcony"] == [1]
