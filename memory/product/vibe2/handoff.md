@@ -119,3 +119,9 @@ Read first: requirement.md, journeys.md, ../vibe1/handoff.md. Guard snapshot bef
 - Passed this session: Modern VB-MB-141 (after the balcony cap), 069 · Minimal 001 · Luxe 365. No new rejects.
 - END OF SESSION: VISIBLE 27 — Luxe 10 · Modern 10 · Minimal 7; hidden 23; Needs more rooms 373 (bc1_boards.json). 0 stale checks; no AI spend (vibe2 ₹899.36, OFF); mbr3/4/5 OFF; MBR ₹1,983.52; guard bc1c_before → bc1c_after 0 changed; BOOK1 live; vibe tests 34/34; health/openapi 200.
 - Resume queue: Modern 054 067 072 081 132 137 140 · Luxe 063 066 367 · Minimal 003 005 007 008 011 012 024 030 038 039 040 160 162. Then BC1b.
+
+## BC1a (19 Dec, session 4)
+- New `python scripts/vibe1_spot.py tall VB-…` → fewer, taller crops (side margins trimmed, each ≤1.15 MP so nothing is downscaled; ~5–6 per poster instead of 7–8). Token cost is still proportional to pixels, so it saves ~15%, not half.
+- Passed: Minimal VB-MB-003, 005 · Luxe 063 (re-checked whole after its study fix). Reject: f1f9cf768878 (study window: low floor beside tiled-roof houses) — strike 1 on 063/Study; round 76 replacement approved.
+- END OF SESSION: VISIBLE 30 — Luxe 11 · Modern 10 · Minimal 9; hidden 20; Needs more rooms 373 (bc1_boards.json). 0 stale checks; no AI spend (vibe2 ₹899.36, OFF); mbr3/4/5 OFF; MBR ₹1,983.52; guard 0 changed; BOOK1 live; vibe tests 34/34; health/openapi 200.
+- Resume queue: Modern 054 067 072 081 132 137 140 · Luxe 066 367 · Minimal 007 008 011 012 024 030 038 039 040 160 162. Then BC1b.

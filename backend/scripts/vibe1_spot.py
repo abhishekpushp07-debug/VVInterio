@@ -149,6 +149,18 @@ def rows(room, only=None):
     print(sorted(f for f in os.listdir(TMP) if f.startswith(f"row_{room}")))
 
 
+def tall(i):
+    """BC1: fewer, taller native-resolution crops — side margins trimmed (88 px), each ≤ 1.15 MP so nothing is downscaled."""
+    im = poster(D.vibe_boards.find_one({"id": i}))
+    im = im.crop((80, 0, im.width - 80, im.height))
+    step = int(1_150_000 / im.width)
+    n = 0
+    for y in range(0, im.height, step):
+        im.crop((0, y, im.width, min(im.height, y + step))).convert("RGB").save(f"/tmp/vb2spot/T_{i}_{n}.jpg", quality=90)
+        n += 1
+    print(im.size, n)
+
+
 def passed(ids):
     """V2.9: the whole current render was viewed at full resolution and passed — the board becomes visible."""
     for i in ids:
@@ -171,7 +183,9 @@ def reject(why):
 
 if __name__ == "__main__":
     c = sys.argv[1]
-    if c == "pass":
+    if c == "tall":
+        tall(sys.argv[2])
+    elif c == "pass":
         passed(sys.argv[2:])
     elif c == "reject":
         reject(json.loads(sys.argv[2]))
