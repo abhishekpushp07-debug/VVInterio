@@ -1,7 +1,7 @@
 {
  "for": "BC2 room-board work (room boards not edited here)",
- "at": "2026-12-18T10:15:09.254708+00:00",
- "boards": 30,
+ "at": "2026-12-18T10:22:46.460815+00:00",
+ "boards": 34,
  "pictures": [
   {
    "board": "VB-MB-003",
@@ -82,6 +82,30 @@
    "picture_id": "94105ca2c8cc",
    "reason": "source picture flawed",
    "flaw": "open printed cookbook/brochure on counter"
+  },
+  {
+   "board": "VB-MB-121",
+   "source_code": "MB-121",
+   "room": "Study",
+   "picture_id": "5b7172c35d3c",
+   "reason": "source picture flawed",
+   "flaw": "low-floor tree view; record sleeves with printed labels"
+  },
+  {
+   "board": "VB-MB-125",
+   "source_code": "MB-125",
+   "room": "Dining",
+   "picture_id": "5f684a9fc3ac",
+   "reason": "source picture flawed",
+   "flaw": "cluttered snapshot: cables, clothes, barn timber wall"
+  },
+  {
+   "board": "VB-MB-128",
+   "source_code": "MB-128",
+   "room": "Study",
+   "picture_id": "bf8c47e327ec",
+   "reason": "source picture flawed",
+   "flaw": "palms below + neighbouring building at eye level (low floor)"
   },
   {
    "board": "VB-MB-165",
@@ -218,6 +242,14 @@
    "picture_id": "720e17c971f1",
    "reason": "source picture flawed",
    "flaw": "sea/fjord + hills view, flagpole, low-rise house"
+  },
+  {
+   "board": "VB-MB-320",
+   "source_code": "MB-320",
+   "room": "Kitchen",
+   "picture_id": "730f7375f003",
+   "reason": "source picture flawed",
+   "flaw": "Nordic kitchen, Electrolux label"
   },
   {
    "board": "VB-MB-366",

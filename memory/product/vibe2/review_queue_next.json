@@ -1,6 +1,6 @@
 {
  "for": "next independent tester pass (whole poster, full resolution) \u2014 not self-checked",
- "at": "2026-12-18T10:15:09.254708+00:00",
+ "at": "2026-12-18T10:22:46.460815+00:00",
  "boards": [
   {
    "board": "VB-MB-012",
@@ -123,6 +123,12 @@
    "render_id": "25f89e43-270a-5b10-ba82-5149deeaf23f"
   },
   {
+   "board": "VB-MB-130",
+   "level": "Luxe",
+   "title": "Plum Library",
+   "render_id": "57776c63-0a3c-5421-92b4-cd7ebc0cd82f"
+  },
+  {
    "board": "VB-MB-132",
    "level": "Modern",
    "title": "Warm Walnut Modern",
@@ -219,6 +225,12 @@
    "render_id": "9abe2d34-48cb-589f-9fb5-d70e6af92855"
   },
   {
+   "board": "VB-MB-211",
+   "level": "Luxe",
+   "title": "Jaipur Pink City",
+   "render_id": "2b2bcbd6-06c5-5b52-98c4-295f0e453bed"
+  },
+  {
    "board": "VB-MB-221",
    "level": "Modern",
    "title": "Kerala Teak Courtyard",
@@ -261,6 +273,12 @@
    "render_id": "7a61d628-81b7-56fd-b83f-0feb5b620a35"
   },
   {
+   "board": "VB-MB-274",
+   "level": "Modern",
+   "title": "Bengal Terracotta",
+   "render_id": "8e50aae0-d52b-576a-aaf9-90f4db38a2af"
+  },
+  {
    "board": "VB-MB-304",
    "level": "Modern",
    "title": "Mumbai Art Deco",
@@ -283,6 +301,12 @@
    "level": "Minimal",
    "title": "Ladakh Stone & Wool",
    "render_id": "c6fdf2b8-f90f-5726-b94b-03e3a4cab06f"
+  },
+  {
+   "board": "VB-MB-338",
+   "level": "Minimal",
+   "title": "Japandi",
+   "render_id": "9fad2d82-b4c0-52f2-8b7e-28f039d95ae4"
   },
   {
    "board": "VB-MB-347",
@@ -361,6 +385,12 @@
    "level": "Modern",
    "title": "Rattan Boho",
    "render_id": "9c30f71d-458b-511e-9a41-efdab5f293cd"
+  },
+  {
+   "board": "VB-MB-511",
+   "level": "Modern",
+   "title": "Mumbai Art Deco",
+   "render_id": "37351eb2-12ff-5b8b-9127-576e616c6a0a"
   },
   {
    "board": "VB-MB-514",
