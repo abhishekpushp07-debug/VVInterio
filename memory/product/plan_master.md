@@ -337,7 +337,7 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | PL1.5 | Proof: Q-1420 DB set difference = 0 for test flats, Q-1421 leak sweep of 5 flats = 0, Q-1422 privacy text scan = 0, Q-1423 speed; Private toggled on/off and restored; hidden → pool; tests + tester; tscheck archived; independent check (JRN-1020–1029) | builder-done | d0cfd95 | `e1_tests/test_tscheck_pool1.py`, 8 tests:
 | PL1.6 | Act on iteration_88 (1 HIGH, 3 minor, 2 UI) | builder-done | (see git log) | **Fixes:**
 | PL1.8 | Root (a): boards mixed into All | builder-done | (see git log) | `pool1.mix()`: on the first 60 cards, every 6th slot from position 3 is a board (`..B.....B…`), and both lists keep their family-room ranking. Only applies with no filter or search. pool1 suite 8/8. |
-| PL1.9 | Root (b): junk title on picture 819f4b71c619 | builder-done | (see git log) | `scripts/pool1_title_fix.py` builds the caption from its CAT1 category and room: 'Sofa in the living'. The old title is kept in `name_was`. |
+| PL1.9 | Root (b): junk title on picture 819f4b71c619 | builder-done | (see git log) | `scripts/pool1_title_fix.py` builds the caption from its CAT1 category and room: 'Sofa in the living room'. The old title is kept in `name_was`. |
   - The Summary hearts now carry `img`, so a hearted linked library photo shows its picture (checked by API).
   - A picture placed via Unused shows once, as the home's picture, in other flats.
   - Search ignores empty room and style values, so 'none' no longer matches.
