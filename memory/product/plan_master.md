@@ -337,16 +337,17 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | PL1.5 | Proof: Q-1420 DB set difference = 0 for test flats, Q-1421 leak sweep of 5 flats = 0, Q-1422 privacy text scan = 0, Q-1423 speed; Private toggled on/off and restored; hidden → pool; tests + tester; tscheck archived; independent check (JRN-1020–1029) | builder-done | d0cfd95 | `e1_tests/test_tscheck_pool1.py`, 8 tests:
 | PL1.6 | Act on iteration_88 (1 HIGH, 3 minor, 2 UI) | builder-done | (see git log) | **Fixes:**
 | PL1.8 | Root (a): boards mixed into All | builder-done | (see git log) | `pool1.mix()`: on the first 60 cards, every 6th slot from position 3 is a board (`..B.....B…`), and both lists keep their family-room ranking. Only applies with no filter or search. pool1 suite 8/8. |
-| PL1.9 | Root (b): junk title on picture 819f4b71c619 | builder-done | (see git log) | `scripts/pool1_title_fix.py` builds the caption from its CAT1 category and room: 'Sofa in the living room'. The old title is kept in `name_was`. |
+| PL1.9 | Root (b): junk title on picture 819f4b71c619 | builder-done (iteration_90 verified) | (see git log) | `scripts/pool1_title_fix.py` builds the caption from its CAT1 category and room: 'Sofa in the living room'. The old title is kept in `name_was`. |
 
 ### P27 · BOOK1 — "Your beautiful home as imagined" → [book1/requirement.md](book1/requirement.md) · handoff [book1/handoff.md](book1/handoff.md)
 | Pocket | What | Status | Commit | Evidence |
 |---|---|---|---|---|
-| BK1.1 | Book API `GET /api/book/families/{fid}`: cover, Your home (plan + rooms with ft-in sizes), a spread per room in flat order (design picture, room hearts + chosen pictures, board, swatches, materials, chosen items) or "We'll design this room together next", Your palette, Inspirations you loved, closing. No prices | builder-done | (see git log) | p7 family: 17 pages, Balcony empty page |
-| BK1.2 | "Download book": A4 landscape PDF via reportlab (FreeSerif titles incl. Hindi, DejaVu Sans body, print-quality originals cropped to fill, JPEG q88), page numbers; frozen selection PDFs untouched | builder-done | (see git log) | 17 pages · 2.0 MB; Q-1440 eye check |
-| BK1.3 | Summary chapter shows the book in the meeting: page-turn by swipe, arrows and keys; staff "List view" switch back to the old Summary; TV mirrors the open spread | open | | |
-| BK1.4 | FM5 share link shows the read-only book (List view switch kept); no prices | open | | |
-| BK1.5 | Tests (no-price sweep, flat order, empty rooms, frozen PDF bytes identical, roles), tscheck archive, testing agent | open | | |
+| BK1.1 | Book API `GET /api/book/families/{fid}`: cover (design hero), Your home (plan + rooms, ft-in sizes), a spread per room in flat order (the chosen design's own room scene, room hearts + chosen pictures, board, swatches, materials, chosen items) or "We'll design this room together next", Your palette, Inspirations you loved, closing (studio phone/address from Settings only). No prices | builder-done | 8efe314 | p7 family: 17 pages, Balcony empty |
+| BK1.2 | "Download book": A4 landscape PDF via reportlab (FreeSerif titles incl. Hindi, DejaVu Sans body, originals cropped to fill, JPEG q88, page numbers); frozen selection PDFs untouched | builder-done | 8efe314 | 17 pages · 2.9 MB; Q-1440 eye check of every page at 150 dpi |
+| BK1.3 | Present Summary = page-turn book (swipe, arrows, keys, dots, sticky bar); "List view" ↔ old Summary; focus.book_page → TV shows the open spread (allow-listed images) | builder-done | f23b82f | tester iteration_90 UI pass |
+| BK1.4 | FM5 share link `/s/:token` shows the read-only book (`/api/public/share/{token}/book`, media `variant=large` only for its assets), List view ↔ old page; 410 when revoked | builder-done | f23b82f | iteration_90 |
+| BK1.5 | Tests `e1_tests/test_tscheck_book1.py` (7) + 3 renders in `book1/renders/` | builder-done | 9b0c828 | 7/7 |
+| BK1.6 | iteration_90 fixes: real errors (404 Family not found), shared 20 s book cache for TV/share with expiry, sticky page-turn bar | builder-done | a8b2579 | 19/19 (7 E1 + 12 tester); tscheck archived (--all) |
   - The Summary hearts now carry `img`, so a hearted linked library photo shows its picture (checked by API).
   - A picture placed via Unused shows once, as the home's picture, in other flats.
   - Search ignores empty room and style values, so 'none' no longer matches.
