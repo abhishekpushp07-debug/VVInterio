@@ -1,0 +1,574 @@
+{
+ "picked": [
+  {
+   "picture_id": "8e1a8f800779",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-374"
+   ]
+  },
+  {
+   "picture_id": "dde32b0e299f",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-187"
+   ]
+  },
+  {
+   "picture_id": "b965bd4cd741",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-189"
+   ]
+  },
+  {
+   "picture_id": "84be9c1cf0fd",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-187"
+   ]
+  },
+  {
+   "picture_id": "ed8ea40b7d1f",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-147"
+   ]
+  },
+  {
+   "picture_id": "3acc9858a2ad",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-074"
+   ]
+  },
+  {
+   "picture_id": "6d2bffa1bd9f",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-189"
+   ]
+  },
+  {
+   "picture_id": "f3518c202ca7",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-147"
+   ]
+  },
+  {
+   "picture_id": "78349de4cd41",
+   "room": "Living",
+   "boards": [
+    "VB-MB-024"
+   ]
+  },
+  {
+   "picture_id": "371946ba7709",
+   "room": "Living",
+   "boards": [
+    "VB-MB-074"
+   ]
+  },
+  {
+   "picture_id": "a362d613adf7",
+   "room": "Living",
+   "boards": [
+    "VB-MB-307"
+   ]
+  },
+  {
+   "picture_id": "a7c32b72328b",
+   "room": "Living",
+   "boards": [
+    "VB-MB-043"
+   ]
+  },
+  {
+   "picture_id": "d75589fb08ca",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-024"
+   ]
+  },
+  {
+   "picture_id": "c15ef42b1a1c",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-043"
+   ]
+  },
+  {
+   "picture_id": "4202f0346d18",
+   "room": "Living",
+   "boards": [
+    "VB-MB-374"
+   ]
+  },
+  {
+   "picture_id": "5a5caf406e46",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-074"
+   ]
+  },
+  {
+   "picture_id": "fb65ee7ce072",
+   "room": "Living",
+   "boards": [
+    "VB-MB-187"
+   ]
+  },
+  {
+   "picture_id": "bfb1c110f4e8",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-187"
+   ]
+  },
+  {
+   "picture_id": "b5d44fea9aa3",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-189"
+   ]
+  },
+  {
+   "picture_id": "e0763bd09d02",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-391"
+   ]
+  },
+  {
+   "picture_id": "ee4360f1b92b",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-101"
+   ]
+  },
+  {
+   "picture_id": "c2f3a2300d0d",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-391"
+   ]
+  },
+  {
+   "picture_id": "687e6ed305b8",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-101"
+   ]
+  },
+  {
+   "picture_id": "ab5bb1dca7a7",
+   "room": "Living",
+   "boards": [
+    "VB-MB-391"
+   ]
+  },
+  {
+   "picture_id": "c4208668a91e",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-150"
+   ]
+  },
+  {
+   "picture_id": "b3ea64d4ba59",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-026"
+   ]
+  },
+  {
+   "picture_id": "24f4847e429a",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-198"
+   ]
+  },
+  {
+   "picture_id": "0b6a4997b9fc",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-045"
+   ]
+  },
+  {
+   "picture_id": "fee89bab15c5",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-197"
+   ]
+  },
+  {
+   "picture_id": "3d8931753458",
+   "room": "Kids room",
+   "boards": [
+    "VB-MB-497"
+   ]
+  },
+  {
+   "picture_id": "c6fe3102401d",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-164"
+   ]
+  },
+  {
+   "picture_id": "1d034a901bab",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-198"
+   ]
+  },
+  {
+   "picture_id": "c3244e48e170",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-197"
+   ]
+  },
+  {
+   "picture_id": "b589a7d0187b",
+   "room": "Dining",
+   "boards": [
+    "VB-MB-346"
+   ]
+  },
+  {
+   "picture_id": "cdef697b8ac9",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-280"
+   ]
+  },
+  {
+   "picture_id": "e94245449965",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-019"
+   ]
+  },
+  {
+   "picture_id": "6a9e97151024",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-026"
+   ]
+  },
+  {
+   "picture_id": "75bb087251cc",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-045"
+   ]
+  },
+  {
+   "picture_id": "54fe8d776291",
+   "room": "Kitchen",
+   "boards": [
+    "VB-MB-197"
+   ]
+  },
+  {
+   "picture_id": "f7ed6c4e1f33",
+   "room": "Master bedroom",
+   "boards": [
+    "VB-MB-280"
+   ]
+  }
+ ],
+ "made": [
+  {
+   "target": 22,
+   "board": "MB-374",
+   "room": "Kids room",
+   "picture_id": "8e1a8f800779",
+   "inr": 6.16
+  },
+  {
+   "target": 32,
+   "board": "MB-187",
+   "room": "Kids room",
+   "picture_id": "dde32b0e299f",
+   "inr": 6.16
+  },
+  {
+   "target": 33,
+   "board": "MB-189",
+   "room": "Kids room",
+   "picture_id": "b965bd4cd741",
+   "inr": 6.16
+  },
+  {
+   "target": 28,
+   "board": "MB-187",
+   "room": "Dining",
+   "picture_id": "84be9c1cf0fd",
+   "inr": 6.16
+  },
+  {
+   "target": 7,
+   "board": "MB-147",
+   "room": "Kitchen",
+   "picture_id": "ed8ea40b7d1f",
+   "inr": 6.16
+  },
+  {
+   "target": 8,
+   "board": "MB-074",
+   "room": "Kitchen",
+   "picture_id": "3acc9858a2ad",
+   "inr": 6.16
+  },
+  {
+   "target": 38,
+   "board": "MB-189",
+   "room": "Kitchen",
+   "picture_id": "6d2bffa1bd9f",
+   "inr": 6.16
+  },
+  {
+   "target": 6,
+   "board": "MB-147",
+   "room": "Master bedroom",
+   "picture_id": "f3518c202ca7",
+   "inr": 6.16
+  },
+  {
+   "target": 9,
+   "board": "MB-024",
+   "room": "Living",
+   "picture_id": "78349de4cd41",
+   "inr": 6.16
+  },
+  {
+   "target": 10,
+   "board": "MB-074",
+   "room": "Living",
+   "picture_id": "371946ba7709",
+   "inr": 6.16
+  },
+  {
+   "target": 11,
+   "board": "MB-307",
+   "room": "Living",
+   "picture_id": "a362d613adf7",
+   "inr": 6.16
+  },
+  {
+   "target": 14,
+   "board": "MB-043",
+   "room": "Living",
+   "picture_id": "a7c32b72328b",
+   "inr": 6.16
+  },
+  {
+   "target": 15,
+   "board": "MB-024",
+   "room": "Master bedroom",
+   "picture_id": "d75589fb08ca",
+   "inr": 6.16
+  },
+  {
+   "target": 16,
+   "board": "MB-043",
+   "room": "Master bedroom",
+   "picture_id": "c15ef42b1a1c",
+   "inr": 6.16
+  },
+  {
+   "target": 25,
+   "board": "MB-374",
+   "room": "Living",
+   "picture_id": "4202f0346d18",
+   "inr": 6.16
+  },
+  {
+   "target": 27,
+   "board": "MB-074",
+   "room": "Master bedroom",
+   "picture_id": "5a5caf406e46",
+   "inr": 6.16
+  },
+  {
+   "target": 40,
+   "board": "MB-187",
+   "room": "Living",
+   "picture_id": "fb65ee7ce072",
+   "inr": 6.16
+  },
+  {
+   "target": 43,
+   "board": "MB-187",
+   "room": "Master bedroom",
+   "picture_id": "bfb1c110f4e8",
+   "inr": 6.16
+  },
+  {
+   "target": 44,
+   "board": "MB-189",
+   "room": "Master bedroom",
+   "picture_id": "b5d44fea9aa3",
+   "inr": 6.16
+  },
+  {
+   "target": 3,
+   "board": "MB-391",
+   "room": "Kids room",
+   "picture_id": "e0763bd09d02",
+   "inr": 6.16
+  },
+  {
+   "target": 2,
+   "board": "MB-101",
+   "room": "Dining",
+   "picture_id": "ee4360f1b92b",
+   "inr": 6.16
+  },
+  {
+   "target": 4,
+   "board": "MB-391",
+   "room": "Kitchen",
+   "picture_id": "c2f3a2300d0d",
+   "inr": 6.16
+  },
+  {
+   "target": 1,
+   "board": "MB-101",
+   "room": "Master bedroom",
+   "picture_id": "687e6ed305b8",
+   "inr": 6.16
+  },
+  {
+   "target": 5,
+   "board": "MB-391",
+   "room": "Living",
+   "picture_id": "ab5bb1dca7a7",
+   "inr": 6.16
+  },
+  {
+   "target": 12,
+   "board": "MB-150",
+   "room": "Kids room",
+   "picture_id": "c4208668a91e",
+   "inr": 6.16
+  },
+  {
+   "target": 20,
+   "board": "MB-026",
+   "room": "Kids room",
+   "picture_id": "b3ea64d4ba59",
+   "inr": 6.16
+  },
+  {
+   "target": 21,
+   "board": "MB-198",
+   "room": "Kids room",
+   "picture_id": "24f4847e429a",
+   "inr": 6.16
+  },
+  {
+   "target": 31,
+   "board": "MB-045",
+   "room": "Kids room",
+   "picture_id": "0b6a4997b9fc",
+   "inr": 6.16
+  },
+  {
+   "target": 34,
+   "board": "MB-197",
+   "room": "Kids room",
+   "picture_id": "fee89bab15c5",
+   "inr": 6.16
+  },
+  {
+   "target": 35,
+   "board": "MB-497",
+   "room": "Kids room",
+   "picture_id": "3d8931753458",
+   "inr": 6.16
+  },
+  {
+   "target": 18,
+   "board": "MB-164",
+   "room": "Dining",
+   "picture_id": "c6fe3102401d",
+   "inr": 6.16
+  },
+  {
+   "target": 19,
+   "board": "MB-198",
+   "room": "Dining",
+   "picture_id": "1d034a901bab",
+   "inr": 6.16
+  },
+  {
+   "target": 29,
+   "board": "MB-197",
+   "room": "Dining",
+   "picture_id": "c3244e48e170",
+   "inr": 6.16
+  },
+  {
+   "target": 30,
+   "board": "MB-346",
+   "room": "Dining",
+   "picture_id": "b589a7d0187b",
+   "inr": 6.16
+  },
+  {
+   "target": 13,
+   "board": "MB-280",
+   "room": "Kitchen",
+   "picture_id": "cdef697b8ac9",
+   "inr": 6.16
+  },
+  {
+   "target": 23,
+   "board": "MB-019",
+   "room": "Kitchen",
+   "picture_id": "e94245449965",
+   "inr": 6.16
+  },
+  {
+   "target": 36,
+   "board": "MB-026",
+   "room": "Kitchen",
+   "picture_id": "6a9e97151024",
+   "inr": 6.16
+  },
+  {
+   "target": 37,
+   "board": "MB-045",
+   "room": "Kitchen",
+   "picture_id": "75bb087251cc",
+   "inr": 6.16
+  },
+  {
+   "target": 39,
+   "board": "MB-197",
+   "room": "Kitchen",
+   "picture_id": "54fe8d776291",
+   "inr": 6.16
+  },
+  {
+   "target": 17,
+   "board": "MB-280",
+   "room": "Master bedroom",
+   "picture_id": "f7ed6c4e1f33",
+   "inr": 6.16
+  }
+ ],
+ "spend": {
+  "spent_inr": 1244.32,
+  "cap_inr": 1500.0,
+  "calls": 202,
+  "images": 201,
+  "per_image_inr": 6.16
+ },
+ "at": "2026-12-18T09:19:14.319846+00:00"
+}
