@@ -1,6 +1,6 @@
 # BOOK1 handoff — "Your beautiful home as imagined" (P27)
 
-Status: BK1.1–BK1.10 builder-done. Root iteration_70 FAILED (hearts crash, share fallback) → fixed BK1.7–BK1.10; tester iteration_91 100% (then its 2 minor findings fixed); 35/35 tests. BK1.11 (root iteration_71 notes) done. Awaiting root independent retest.
+Status: BK1.1–BK1.10 builder-done. Root iteration_70 FAILED (hearts crash, share fallback) → fixed BK1.7–BK1.10; tester iteration_91 100% (then its 2 minor findings fixed); 35/35 tests. BK1.11–BK1.12 done (iteration_71/72 notes). Awaiting root independent retest.
 
 ## What exists
 - `backend/book1.py` — `GET /api/book/families/{fid}` (pages) and `/pdf` (A4 landscape). Front roles (Owner/Designer/Consultant/Front desk) read; signed-out 401.
@@ -29,7 +29,7 @@ Status: BK1.1–BK1.10 builder-done. Root iteration_70 FAILED (hearts crash, sha
 - Archived Specific pictures leave the book. Share/TV reuse a book cached 20 s (share 120 s).
 
 ## Tester fixture (BK1.11)
-- `cd backend/e1_tests && python book1_fixture.py` → family, unit, share token. Current: family `8291a7e5ba30`, share `0-PpeayqZ98fU5fR2HCeZiu7CrT0YsCq`.
+- `cd backend/e1_tests && python book1_fixture.py` → family, unit, share token. Current: family `0092ff339db0`, share `33o8SUnnshdqt9LrZF7tRHhov13nE29G` (survives pytest runs since BK1.12; archived only by scripts/archive_tscheck.py).
 - Has: 2 Living pool hearts, 1 roomless pool heart (→ Inspirations you loved), live Specific sp-275c3e22c993 (Living), archived hearted Specific sp-ac8bfa576a57 (absent), WoA board MB-206 on Balcony (no design → "You loved Cinnamon Oak").
 - "Your book is taking a moment": no server test hook (not allowed in production). Check it client-side by blocking `/api/public/share/{token}/book` (Playwright `page.route(... fulfill(status=500))` or DevTools request blocking); Try again then loads the book.
 - Room page fields: `hearts` = the family's hearts (each has `kind`); `pieces` = the chosen design's own pieces (no `kind`); the spread shows hearts first, then pieces.
