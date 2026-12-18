@@ -45,7 +45,7 @@ def is_ai(p):
 
 
 def caps(p):
-    return (AI_CAP, AI_LEAD_CAP) if is_ai(p) else (CAP, LEAD_CAP)
+    return AI_CAP, AI_LEAD_CAP  # V2.8c (root): every picture, free or AI, on ≤ 6 approved vibe boards and leading a row on ≤ 3
 MIN_ROOMS = 4
 
 
@@ -219,7 +219,7 @@ def frozen_approved(d, blocked=frozenset()):
         ps = [P[i] for i, _ in pics if i in P]
         if any(not apartment_ok(p) for p in ps) or any(same_shoot(a, b) for k, a in enumerate(ps) for b in ps[k + 1:]):  # V2.7 rules recompose old boards
             continue
-        if any(i in ai and (use[i] >= AI_CAP or (first and lead[i] >= AI_LEAD_CAP)) for i, first in pics):
+        if any(use[i] >= AI_CAP or (first and lead[i] >= AI_LEAD_CAP) for i, first in pics):  # V2.8c: cap applies to all pictures
             continue
         for i, first in pics:
             use[i] += 1
