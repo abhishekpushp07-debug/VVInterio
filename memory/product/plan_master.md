@@ -382,3 +382,9 @@ Built in /app/mobile/ against the existing /api, with no backend changes. Client
 | VB3 | Studio → InDesign → Home vibe (count + filters level/style/room of origin/colour, 'More home vibes coming' under 12); best match on each design (Studio + Present Designs detail/compare; hidden without an approved match); Present → Designs → Home vibe full screen + TV mirror (image only) | builder-done | 73c4c10 + fixes | tester iteration_92 → fixes |
 | VB4 | "See the whole home" only where an approved vibe exists (insp1 BoardViewer — /boards, Present Inspiration and Present → Inspiration → WoA → Boards tab — and Board library cards; WoA product/photo cards untouched); Move to (Owner/Designer, Undo with stale guard) + Report (staff); add-only pack (validated) | builder-done | 5c0b233 + fixes | iteration_92 → fixes |
 | VB5 | Home vibe posters: hide Materials swatch tiles, keep names; re-render 43; swatch_mismatch.csv report (room boards unchanged) | builder-done | (see git log) | 43/43 gates pass; 299 mismatch · 124 partial · 0 match of 423 |
+
+### P29 · VIBE2 — fill the Home vibe photo gap (free repositories first, then capped AI) · [requirement](vibe2/requirement.md) (REQ-1530..1540) · handoff [vibe2/handoff.md](vibe2/handoff.md)
+| Pocket | Scope | Status | Commit | Evidence |
+|---|---|---|---|---|
+| V2.1 | Gap targets ranked by boards unlocked, Luxe first | builder-done | (see git log) | targets.json/csv: 104 targets over 297 boards |
+
