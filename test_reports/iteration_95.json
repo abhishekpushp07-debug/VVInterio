@@ -1,0 +1,27 @@
+{
+  "summary": "Retest of the iteration_94 MOD1 fixes on the tscheck project b56699ca038d at desktop size 1920x1080. All 6 fixes pass in the UI. FIX 1 (Olive 0865513bdc9d): pasted 101,102,103, created Model 101 from 101, set 102 to Model 101 with the Models dropdown, then clicked Undo on 'Pasted 3 flats into Olive'. Toast: 'Undone — 1 removed, 2 kept (in use)'. Flats 101 and 102 stayed, 103 was removed, counter showed 2 of 144. FIX 2: Remove flat 101 from its edit dialog (Models toggle off) gave the toast \"Used by Model 101 — can't remove\", and the dialog text read 'Used by Model 101'. FIX 3: bulk applied 'No model' to 101 and 102, then Undo gave 'Undone — 2 flats back'. FIX 4: the single-flat dropdown change gave the toast '102 → Model 101'. FIX 5: archived Aqua Model 101 d79b23ea21eb as owner. As consultant (View only, no selects, no undo buttons), vv-model-of-101 read 'Model 101 (archived)'. I then unarchived it as owner. FIX 6: on-chips are filled red (rgb(179,38,30), white text) and off-chips are white/grey (rgba(255,255,255,.8), grey text). 10 × 10 ft switched to m became 3.05 × 3.05, the display stayed 10′ × 10′ · 3.05 × 3.05 m, and it survived save and reload.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "spaces.jsx unit toggle (conv)", "issue": "Switching back m→ft after a ft→m switch drifts because of the 2-decimal rounding: 10 ft → 3.05 m → 10.01 ft. The display still reads 10′ × 10′. Possible fix: keep the original value, or round ft values to 1 decimal or snap to the nearest inch.", "selector": "[data-testid='vv-space-unit-ft-0']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "LOW: fix the unit round-trip drift in spaces.jsx conv (10 → 3.05 → 10.01).",
+    "NOTE: archive_residue.py (run at the end of an e1_tests session) archives every site named ^tscheck, including the MOD1 UI project b56699ca038d. That makes every /api/vv/projects|towers|models call for it return 404 'Project not found'. I had to unarchive it temporarily to test. For UI retests, re-enable it, or exempt the fixture."
+  ],
+  "critical_code_review_comments": [
+    "vv1.used() now builds names from models (ref_unit_id, or model_id of the units). This covers both the Remove and the Undo paths. Verified.",
+    "Changes undo toast now branches on r.data.back. OK.",
+    "ModelSelect view-only label now adds '(archived)'. OK."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not run (frontend-only request)", "frontend": "100% of requested fixes (6/6)"},
+  "seed_data_creation": "The tscheck site b56699ca038d had been archived by archive_residue at 14:17:57. I unarchived it for testing and then re-archived it with the original archived_at and reason. On Olive I created 3 flats, Model 101 (2cac106ac1dc) and 8 log rows. All were deleted by id, and Olive is back to 0 flats and 0 models. On Aqua, Model 101 was archived and then unarchived (final state: Draft, not archived, 1 flat). The 2 Archived/Restored log rows were deleted. Never clicked vv-create-btn.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Before UI testing, the tscheck project b56699ca038d must have archived != true (mongo sites doc), otherwise every page 404s. Aqua 8f3a79765c60 has 12 flats, and Model 101 d79b23ea21eb has flat 101 as its reference. Olive 0865513bdc9d is empty and can be used as a scratch tower."
+}

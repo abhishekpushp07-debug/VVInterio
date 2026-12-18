@@ -49,6 +49,7 @@ import AssetLibrary from "./pages/asset1/AssetLibrary";
 import Quotations, { QuotationPage } from "./pages/cus/Quotations";
 import VeenaVatika from "./pages/vv/VeenaVatika";
 import VvTower from "./pages/vv/VvTower";
+import VvModel from "./pages/vv/VvModel";
 import FocusProject from "./pages/vv/FocusProject";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
 import FlatPlans from "./pages/cus/FlatPlans";
@@ -158,6 +159,7 @@ export default function StaffRoutes() {
         <Route path="studio/fit-spend" element={<FitSpend />} />
         <Route path="vv" element={<VeenaVatika />} />
         <Route path="vv/towers/:tid" element={<VvTower />} />
+        <Route path="vv/models/:mid" element={<VvModel />} />
         <Route path="settings/focus-project" element={<FocusProject />} />
         <Route path="add/societies" element={<SimSocieties />} />
         <Route path="add/plans" element={<FlatPlans />} />

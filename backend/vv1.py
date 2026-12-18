@@ -81,6 +81,14 @@ async def used(ids):
     for coll, what in USES:
         async for x in db[coll].find({"unit_id": {"$in": list(ids)}}, {"_id": 0, "unit_id": 1, "name": 1, "family_name": 1}):
             out.setdefault(x["unit_id"], f"Used by {x.get('name') or x.get('family_name') or 'a ' + what}" if what == "family" else f"Used by a {what}")
+    names = {}  # MOD1: a model's reference flat and flats on a model are in use too (never removed by Remove or Undo)
+    async for m in db.models.find({"deleted_at": None, "$or": [{"ref_unit_id": {"$in": list(ids)}}, {"id": {"$in": [u["model_id"] async for u in db.units.find(
+            {"id": {"$in": list(ids)}, "model_id": {"$nin": [None, ""]}}, {"_id": 0, "model_id": 1})]}}]}, {"_id": 0, "id": 1, "name": 1, "ref_unit_id": 1}):
+        names[m["id"]] = m["name"]
+        if m["ref_unit_id"] in ids:
+            out.setdefault(m["ref_unit_id"], f"Used by {m['name']}")
+    async for u in db.units.find({"id": {"$in": list(ids)}, "model_id": {"$in": list(names)}}, {"_id": 0, "id": 1, "model_id": 1}):
+        out.setdefault(u["id"], f"Used by {names[u['model_id']]}")
     return out
 
 
@@ -190,19 +198,22 @@ async def edit_tower(tid: str, b: RenameIn, user=Depends(editor)):
 async def tower_page(tid: str, q: str = "", user=Depends(viewer)):
     t = await tower(tid)
     s = await project(t["site_id"])
-    flats = [u async for u in db.units.find({"tower_id": tid, **LIVE}, {"_id": 0, "id": 1, "number": 1, "floor": 1, "flat_type": 1, "created_at": 1})]
+    flats = [u async for u in db.units.find({"tower_id": tid, **LIVE}, {"_id": 0, "id": 1, "number": 1, "floor": 1, "flat_type": 1, "created_at": 1, "model_id": 1})]
     n = len(flats)
     if q.strip():
         flats = [u for u in flats if norm(q) in norm(u["number"])]
     use = await used([u["id"] for u in flats])
     groups = {}
     for u in flats:
-        groups.setdefault(u.get("floor"), []).append({"id": u["id"], "code": u["number"], "floor": u.get("floor"), "flat_type": u.get("flat_type"), "used": use.get(u["id"])})
+        groups.setdefault(u.get("floor"), []).append({"id": u["id"], "code": u["number"], "floor": u.get("floor"), "flat_type": u.get("flat_type"), "used": use.get(u["id"]),
+                                                      "model_id": u.get("model_id")})
     key = lambda f: (f is None, f if f is not None else 0)  # noqa: E731
     floors = [{"floor": f, "label": floor_label(f), "flats": sorted(v, key=lambda x: (len(x["code"]), x["code"]))} for f, v in sorted(groups.items(), key=lambda kv: key(kv[0]))]
     types = sorted({u.get("flat_type") async for u in db.units.find({"site_id": t["site_id"], "flat_type": {"$nin": [None, ""]}, **LIVE}, {"flat_type": 1})})
     return {"project": {"id": s["id"], "name": s["name"], "test": bool(s.get("test_only"))}, "tower": {**await tower_card(t), "count": n}, "floors": floors, "shown": len(flats), "flat_types": types,
-            "changes": await changes(t["site_id"], tid), "can_edit": user["role"] in ("Owner", "Designer")}
+            "changes": await changes(t["site_id"], tid), "can_edit": user["role"] in ("Owner", "Designer"),
+            "models": [{"id": m["id"], "name": m["name"], "status": m["status"], "archived": bool(m.get("archived")), "used_by": await db.units.count_documents({"model_id": m["id"], **LIVE})}
+                       async for m in db.models.find({"tower_id": tid, "deleted_at": None}, {"_id": 0, "id": 1, "name": 1, "status": 1, "archived": 1}).sort("created_at", 1)]}
 
 
 def over_msg(t, n, k):
@@ -410,7 +421,7 @@ async def changes(site_id, tower_id=None):
     q = {"site_id": site_id, "at": {"$gte": since}, **({"tower_id": tower_id} if tower_id else {})}
     now = now_iso()
     return [{"id": x["id"], "kind": x["kind"], "text": x["text"], "by": x["by"], "at": x["at"], "undone_at": x.get("undone_at"),
-             "can_undo": x["kind"] == "paste" and not x.get("undone_at") and x.get("undo_until", "") > now}
+             "can_undo": x["kind"] in ("paste", "apply") and not x.get("undone_at") and x.get("undo_until", "") > now}
             async for x in db.vv1_log.find(q, {"_id": 0}).sort("at", -1).limit(30)]
 
 
@@ -423,12 +434,18 @@ async def project_changes(sid: str, user=Depends(viewer)):
 @router.post("/changes/{cid}/undo", summary="VV1: undo a bulk add (paste) within 30 days — flats used since stay")
 async def undo(cid: str, user=Depends(editor)):
     x = await db.vv1_log.find_one({"id": cid}, {"_id": 0})
-    if not x or x["kind"] != "paste":
+    if not x or x["kind"] not in ("paste", "apply"):
         raise AppError(404, "Nothing to undo")
     if x.get("undone_at"):
         raise AppError(409, "Already undone")
     if x.get("undo_until", "") < now_iso():
         raise AppError(409, "Undo is only possible for 30 days")
+    if x["kind"] == "apply":  # MOD1: a bulk model apply goes back to each flat's previous model (flats changed since are left alone)
+        import mod1
+        back = await mod1.undo_apply(x, user)
+        await db.vv1_log.update_one({"id": cid}, {"$set": {"undone_at": now_iso(), "undone_by": user["name"]}})
+        await log(x["site_id"], "undo", f"Undid: {x['text']} ({back} back)", user, x.get("tower_id"))
+        return {"removed": 0, "kept": 0, "back": back, "count": await count(x["tower_id"])}
     use = await used(x["unit_ids"])
     gone = [i for i in x["unit_ids"] if i not in use]
     await db.units.update_many({"id": {"$in": gone}, **LIVE}, {"$set": {"deleted_at": now_iso(), "deleted_by": user["name"], "deleted_by_undo": cid}})

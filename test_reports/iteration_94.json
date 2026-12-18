@@ -1,0 +1,43 @@
+{
+  "summary": "MOD1 model flats frontend tested end-to-end on tscheck project b56699ca038d (tower Aqua 8f3a79765c60), with roles Owner, Designer, Consultant, Front desk and Estimator, at desktop size 1920x1080. Almost all requested flows pass: models strip and cards, Create model flat dialog (created Model 108), the 8 suggestion chips (all on), Add another, adding spaces, rename/reorder/remove, sizes in ft and m with the dual-unit display, saved spaces surviving a reload, the Confirm guard toast and then Confirmed, walkthrough save (Auto walk and Gallery hrefs correct, default mode kept after reload, non-https warning shown), gallery save, PNG 2D and PDF 3D upload (thumbnails render, checklist rows ticked), Models toggle and per-flat dropdowns, single-flat change, bulk apply 102-106 to Model 101 (toast, card '6 flats', 'Used by 6 flats'), the Delete refusal toast for a used model, Archive (badge Archived, model hidden from other dropdowns and bulk select, flats already on it show 'Model 101 (archived)'), Undo of the bulk apply (flats back to No model), pack API (flat 107 got walkthrough.source 'model' and gallery.source 'model' from Model 108), the role gating (Consultant/Front desk view only with plain names, Estimator sees vv-no-access) and no red on Studio home or /families. Found one HIGH data-loss bug: undoing a 'Pasted N flats' entry deletes flats even when they are assigned to a model or are a model's reference flat. I triggered it by mistake on the tscheck tower and restored all 12 flats in the DB.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/vv/changes/{cid}/undo (kind=paste)", "issue": "Undo of a paste removes flats that have a model_id or are a model's ref_unit_id. vv1.used() only checks USES collections (families etc.), not units.model_id or models.ref_unit_id. Reproduced: undoing 'Pasted 12 flats into Aqua' after models were created removed all 12 flats (toast 'Undone — 12 removed'), so Model 101/108 were left pointing at deleted flats with 0 users.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "PUT /api/vv/models/{id}/walkthrough", "issue": "Not a bug, but the brief is wrong: the link check is done on the server, and https://example.com/tour/ returns 404, so a valid https link still gets the 'Couldn't open this link — check it' warning. The warning is not specific to non-https links."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Changes (kit.jsx) undo toast", "issue": "Undoing a bulk model apply shows the toast 'Undone — 0 removed'. It should use the response field 'back', e.g. '5 flats back'.", "selector": "[data-testid^='vv-undo-']", "priority": "LOW"},
+      {"component": "ModelSelect view-only (models.jsx)", "issue": "The view-only label vv-model-of-<code> shows 'Model 101' for an archived model. Editors see 'Model 101 (archived)'. The view-only label has no archived suffix.", "selector": "[data-testid^='vv-model-of-']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Tower page single-flat model dropdown", "issue": "Changing one flat's model saves and refreshes silently, with no success toast. Bulk apply shows one. Small inconsistency.", "affected_selectors": ["vv-model-select-<code>"]}
+    ],
+    "design_issues": [
+      {"screen": "Model page Spaces suggestions", "issues": ["The on/off state of the chips is subtle: on is a thin red outline, off is a grey outline. A filled or tinted on-state would read better."]},
+      {"screen": "Model page Spaces units", "issues": ["Switching ft to m reads the same numbers in the new unit instead of converting them: 3.5 × 3 ft becomes 3.5 × 3 m. This may be intended, but users could get it wrong."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/e1_tests/test_tscheck_mod1.py"],
+  "action_items": [
+    "HIGH: in vv1.undo for kind 'paste', treat flats with units.model_id set, or referenced by models.ref_unit_id, as 'in use' (kept), or block the undo, so models never point at deleted flats.",
+    "LOW: when undoing a model apply, show a toast built from r.data.back ('N flats back').",
+    "LOW: add an '(archived)' suffix to the view-only vv-model-of-<code> label.",
+    "Optional: add a toast when a single flat's model is changed from the dropdown, and give the suggestion chips a stronger on-state."
+  ],
+  "critical_code_review_comments": [
+    "vv1.used() is the only guard in undo, and MOD1 did not add models to it. Any future module that hangs data off a unit (model_id, ref flats) needs to be included.",
+    "VvModel Side.act for Delete: on success the toast fires and then window.location.assign runs, which is fine. On error the toast shows correctly.",
+    "In spaces.jsx the Row key is s.id || s.name. Unsaved duplicate names could clash, but Suggest saves at once, so the risk is low."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not re-run (frontend-only request)", "frontend": "~95% (all requested flows pass; 1 high backend bug found via undo)"},
+  "seed_data_creation": "Created Model 108 (9c58a7540a47) with spaces, a walkthrough, a gallery link and 2D/3D plans, then deleted it via the API after testing. Bulk apply was undone. Model 101 was archived, then restored. The accidental paste undo was reverted: the 12 Aqua flats were restored in the DB (deleted_* fields unset, undone_at cleared on log 84f91fa2c4fd) and the stray 'Undid: Pasted…' log row 47b15debd8a3 was deleted. Final state: Model 101 Draft, 1 flat, 12 flats.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use only tscheck tower Aqua 8f3a79765c60. Model 101 = d79b23ea21eb. Flat ids: 101 713d1a18c626, 104 62fa2b44c377, 107 b9bc2b3513a9, 108 a12dd7b29946. On the tower page, DO NOT click the 'Pasted 12 flats' Undo (vv-undo-84f91fa2c4fd) until the paste-undo bug is fixed. To re-check the fix: assign a model to a flat, undo the paste on a throwaway TEST tower, and expect those flats to be kept. To log in again in the same browser, clear cookies first.",
+  "rca of the issue": "vv1.undo (kind paste) builds 'gone' as unit_ids not in vv1.used(ids). used() only scans USES collections for unit_id, so units with model_id, or used as a model reference flat, count as unused and get soft-deleted. Reproduce: paste flats, create a model from one, apply it to others, then click Undo on the paste row. Fix: add model checks to used() or to the undo path."
+}
