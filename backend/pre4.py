@@ -162,16 +162,24 @@ async def build(tab, sid, room=None, cat=None, group=None):
     in_room = [c for c in uniq if not sp or matches(c, sp)]
     shown = [c for c in in_room if not cat or c["group"][0] == cat]
     st = await state(fid, uid)
+    # IND2: one aisle per category id — Bed / Beds (same cat_key) merge, the WoA name wins, WoA items first, then pictures
+    names = {}
+    for c in in_room:
+        g = c["group"][0]
+        if g not in names or (c["kind"] == "item" and not names[g][1]):
+            names[g] = (c["group"][1], c["kind"] == "item")
     groups = {}
     for c in shown:
-        groups.setdefault(c["group"], []).append(c)
+        groups.setdefault(c["group"][0], []).append(c)
+    for v in groups.values():
+        v.sort(key=lambda c: c["kind"] != "item")  # stable: rank order kept inside items and inside pictures
     gcount = {}
     for c in in_room:
-        gcount[c["group"]] = gcount.get(c["group"], 0) + 1
-    out_g = [{"id": g[0], "name": g[1], "count": len(v), "cards": [clean(c, st) for c in (v if group == g[0] else v[:FIRST])]} for g, v in groups.items()]
+        gcount[c["group"][0]] = gcount.get(c["group"][0], 0) + 1
+    out_g = [{"id": g, "name": names[g][0], "count": len(v), "cards": [clean(c, st) for c in (v if group == g else v[:FIRST])]} for g, v in groups.items()]
     return {"tab": tab, "vv": bool(lst), "room": room, "category": cat, "total": len(shown),
             "rooms": [{"id": x["id"], "name": x["name"], "count": sum(1 for c in uniq if matches(c, x) and (not cat or c["group"][0] == cat))} for x in lst],
-            "categories": [{"id": g[0], "name": g[1], "count": n} for g, n in sorted(gcount.items(), key=lambda kv: -kv[1])],
+            "categories": [{"id": g, "name": names[g][0], "count": n} for g, n in sorted(gcount.items(), key=lambda kv: -kv[1])],
             "groups": out_g, "all_spaces": [{"id": x["id"], "name": x["name"]} for x in lst], "flat_categories": cats, "hearts": st["hearts"]}
 
 

@@ -121,9 +121,12 @@ async def tv_heart(fid, uid, key, last):
 
 # ---------- covers ----------
 def dedupe_covers(styles):
-    """REQ-2133/2134: one page never shows the same cover twice — a repeat falls back to the design's board collage."""
+    """REQ-2133/2134: covers are our own renders or the design's board collage — a stock / library photo (Unsplash, Pixabay …)
+    and a repeat on the same page both fall back to the collage."""
     seen = set()
     for s in styles:
+        if s.get("hero") and s["hero"].get("source") != "vv":
+            s["hero"], s["cover_fallback"] = None, "collage"
         h = s.get("hero")
         k = h and (h.get("asset_id") or h.get("id"))
         if k and k in seen:

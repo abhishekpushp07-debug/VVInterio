@@ -78,6 +78,10 @@ export function RoomHeart({ c, preset, presetName, legacy, className = "", testi
   const tid = testid || `heart-${c.key.replace(/[^a-z0-9]+/gi, "-")}`;
   const pick = async (room) => { setBusy(true); const ok = await h.save(c, room); setBusy(false); if (ok) setOpen(false); };
   const opts = [...h.spaces.map((s) => [s.id, s.name]), [WHOLE, "Whole home"]];
+  const on = (id) => saved && (roomOf(saved) === WHOLE ? id === WHOLE : saved.rooms?.includes(id));
+  const Opt = ({ id, name }) => <button type="button" disabled={busy} onClick={() => pick(id)}
+    className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold transition-colors ${id === pre ? "bg-[#A2384B]/10 text-[#A2384B] ring-1 ring-[#A2384B]/40" : "hover:bg-ink/5"}`}
+    data-testid={`${tid}-room-${id}`} data-preselected={id === pre ? "true" : "false"}>{name}{on(id) && <Heart className="h-3.5 w-3.5" fill="currentColor" />}</button>;
   return <div className={`flex flex-wrap items-center gap-1.5 ${className}`} onClick={(e) => e.stopPropagation()}>
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -86,12 +90,14 @@ export function RoomHeart({ c, preset, presetName, legacy, className = "", testi
           <Heart className="h-4 w-4" fill={filled ? "currentColor" : "none"} />{saved ? <span className="max-w-[140px] truncate" data-testid={`${tid}-chip`}>{saved.chip}</span> : legacy === "love" ? <span data-testid={`${tid}-earlier`}>Loved earlier</span> : null}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={6} className="z-[300] w-60 rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-xl" data-testid={`${tid}-picker`}>
-        <p className="px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">♥ for which room?</p>
-        <div className="max-h-[50vh] overflow-y-auto">{opts.map(([id, name]) => <button key={id} type="button" disabled={busy} onClick={() => pick(id)}
-          className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold transition-colors ${id === pre ? "bg-[#A2384B]/10 text-[#A2384B] ring-1 ring-[#A2384B]/40" : "hover:bg-ink/5"}`}
-          data-testid={`${tid}-room-${id}`} data-preselected={id === pre ? "true" : "false"}>{name}{(saved && (roomOf(saved) === WHOLE ? id === WHOLE : saved.rooms?.includes(id))) && <Heart className="h-3.5 w-3.5" fill="currentColor" />}</button>)}</div>
-        {saved && <button type="button" disabled={busy} onClick={async () => { setOpen(false); await h.remove(c); }} className="mt-1 flex min-h-[44px] w-full items-center rounded-xl px-3 text-sm text-ink/60 hover:bg-ink/5" data-testid={`${tid}-remove`}>Remove ♥</button>}
+      <PopoverContent align="start" sideOffset={6} collisionPadding={12} style={{ maxHeight: "min(var(--radix-popover-content-available-height, 80vh), 560px)" }}
+        className="z-[300] flex w-60 flex-col rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-xl" data-testid={`${tid}-picker`}>
+        <p className="shrink-0 px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">♥ for which room?</p>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-testid={`${tid}-rooms`}>{opts.filter(([id]) => id !== WHOLE).map(([id, name]) => <Opt key={id} id={id} name={name} />)}</div>
+        <div className="shrink-0 border-t border-ink/10 pt-1">{/* IND2: Whole home and Remove always in view; only the room list scrolls */}
+          <Opt id={WHOLE} name="Whole home" />
+          {saved && <button type="button" disabled={busy} onClick={async () => { setOpen(false); await h.remove(c); }} className="flex min-h-[44px] w-full items-center rounded-xl px-3 text-sm text-ink/60 hover:bg-ink/5" data-testid={`${tid}-remove`}>Remove ♥</button>}
+        </div>
       </PopoverContent>
     </Popover>
     {legacy === "maybe" && !saved && <button type="button" onClick={() => setOpen(true)} className="min-h-[32px] rounded-full bg-amber-100 px-2.5 text-[11px] font-semibold text-amber-900" data-testid={`${tid}-maybe`}>Maybe</button>}

@@ -210,7 +210,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const doOp = async (body, o) => { if (body.op === "compare" && body.value === "on" && (d?.compare.length || 0) >= 4) { toast.error("Compare up to 4 designs"); return; } return op(body, o); };
   if (!d && fit?.message) return <div className="space-y-4" data-testid="chapter-indesign">
     {!tab && <Segmented value={mode === "all" ? "all" : "posters"} onChange={setMode} testid="indesign-mode" options={SIM_MODES} />}
-    <p className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</p>
+    {!oneHeart && <p className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</p>}
     {mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
       : mode === "posters" ? <PresentGallery fam={{ id: fid, unit_id: null, name: famName }} role={user?.role} /> : <p className="pearl rounded-2xl p-4 text-sm text-ink/75" data-testid="indesign-no-flat">{fit.message}</p>}</div>;
   if (!d && error && mode !== "posters") return <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid="indesign-no-flat-type">{error}</p>;
@@ -225,7 +225,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
       {mode && <div className="flex flex-wrap items-center gap-3">
         {!tab && <Segmented value={["all", "fit", "vibe"].includes(mode) ? mode : "posters"} onChange={(m) => { setMode(m); setOpen(null); setRoom(null); setFitOpt(null); setWoaPage(0); }} testid="indesign-mode" options={fit?.has_sizes ? [...SIM_MODES, ROOM_MODE] : SIM_MODES} />}
         {mode === "all" && fit?.has_sizes && <label className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink/70" data-testid="only-fits"><Toggle checked={onlyFits} onChange={setOnlyFits} label="Only what fits" testid="only-fits-toggle" />Only what fits</label>}
-        {fit && !fit.has_sizes && fit.hint && <span className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</span>}
+        {!oneHeart && fit && !fit.has_sizes && fit.hint && <span className="text-xs font-semibold text-ink/55" data-testid="fit-staff-hint">Staff only: {fit.hint}</span>}
       </div>}
       <div className="flex flex-wrap items-center gap-3">
         <Segmented value={theme} onChange={(t) => { setTheme(t); setOpen(null); setRoom(null); }} testid="indesign-tabs" options={d.categories.map((c) => ({ value: c.code, label: c.label }))} />

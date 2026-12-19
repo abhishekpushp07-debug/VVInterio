@@ -48,7 +48,7 @@ export default function ColoursChapter({ fid, unitId, theme, onFocus, hearts }) 
     <StaleBanner stale={stale} reload={load} />
     <div className="space-y-2"><h2 className="font-serif text-4xl text-ink sm:text-5xl">Mood boards</h2>
       <p className="pearl inline-block rounded-full px-4 py-1.5 text-sm font-semibold text-ink" data-testid="colours-label">{d.label}</p>
-      {d.hint && <p className="text-xs font-semibold text-ink/55" data-testid="colours-staff-hint">Staff only: {d.hint}</p>}</div>
+      {d.hint && !hearts && <p className="text-xs font-semibold text-ink/55" data-testid="colours-staff-hint">Staff only: {d.hint}</p>}</div>
     {d.rooms.length ? d.rooms.map((r) => <Row key={r.room_id} r={r} op={op} focus={focus} active={act} hearts={hearts} />)
       : <p className="text-ink/65" data-testid="colours-no-rooms">No rooms are in scope yet. Mark rooms "Now" in Your flat.</p>}
   </div>;

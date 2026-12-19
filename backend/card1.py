@@ -155,7 +155,7 @@ async def tab_cards(tab, fid, uid, user, room=None, theme=None, page=0):
         out = []
         for s in d["styles"]:
             cov = next((r.get("cover") for r in s.get("rooms") or [] if r.get("cover")), None) or {}
-            aid = (s.get("hero") or {}).get("asset_id") or cov.get("asset_id") or next(iter(cov.get("products") or []), None)  # IND2: render / board, never a reference
+            aid = ((s.get("hero") or {}).get("source") == "vv" and s["hero"].get("asset_id")) or cov.get("asset_id") or next(iter(cov.get("products") or []), None)  # IND2: render / board, never a reference
             out.append(card(f"design:{s['style_id']}", "design", s["name"], aid, details={"name": s["name"], "notes": " ".join(s.get("story") or [])[:400], "source": s.get("label")}))
         return out
     if tab == "inspiration":  # IND2 REQ-2135: curated boards only — the raw pool lives in Inspiration → World of Aesthetics aisles
@@ -253,6 +253,12 @@ async def audit(user, fid, action, key, title, rooms):
 
 def cat_key(n):
     k = re.sub(r"[^a-z0-9]+", " ", (n or "").lower()).strip()
+    if k.endswith("ies"):  # IND2: Accessories / Accessory, Shelves / Shelf, Benches / Bench share one aisle
+        return k[:-3] + "y"
+    if k.endswith("ves"):
+        return k[:-3] + "f"
+    if k.endswith(("ches", "shes", "xes", "sses")):
+        return k[:-2]
     return k[:-1] if k.endswith("s") and not k.endswith("ss") else k
 
 

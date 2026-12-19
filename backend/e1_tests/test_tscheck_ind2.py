@@ -165,3 +165,18 @@ def test_gal1_loopback_never_in_production(o):  # REQ-2152, JRN-1624
     m = db.models.find_one({"gallery_items.0": {"$exists": True}, "deleted_at": None}, {"id": 1})
     r = o.post(f"/vv/models/{m['id']}/gallery/refresh", json={"url": "http://127.0.0.1:8765/olive/"}, headers={"X-Forwarded-Host": "vvinterio.com"})
     assert r.status_code == 422 and "Couldn't read photos" in r.json()["error"]["message"]
+
+
+def test_woa_one_aisle_per_category_and_stock_covers_out(fx, fd):  # iteration_123 (root): Bed / Beds merge, stock heroes → collage
+    import collections
+    sid = meet(fd, fx, "vv")
+    d = fd.get(f"/card1/{sid}/woa").json()
+    ids = [g["id"] for g in d["groups"]]
+    assert not [i for i, n in collections.Counter(ids).items() if n > 1]
+    assert len({c["id"] for c in d["categories"]}) == len(d["categories"])
+    for g in d["groups"]:
+        kinds = [c["kind"] for c in g["cards"]]
+        assert kinds == sorted(kinds, key=lambda k: k != "item")  # WoA items first, then pictures
+    s = fd.get(f"/families/{fx['older']['family']}/indesign", params={"theme": "minimal", "unit_id": fx["older"]["unit"]}).json()["styles"]
+    assert all((x.get("hero") or {}).get("source") in (None, "vv") for x in s)
+    assert all(x.get("cover_fallback") == "collage" for x in s if x["style_id"] in ("minimal-7", "minimal-8", "minimal-9"))
