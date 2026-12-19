@@ -50,3 +50,10 @@
 - **Changes**: Options saves origin space/category; Back to Choose items scrolls the hub so that space is at the top (onLayout of hub + space, scrollTo once). Hub and Summary cards use fixed column widths (1 col <700, 2 cols ≥700, 3 cols ≥1100), so a lone card keeps the column width.
 - **Files modified**: app/(staff)/present/[sid].tsx, src/p2/meeting.tsx
 - **Web files referenced**: none new
+
+## Iteration 4 — TST1 REQ-2016 image burst fix
+- **Commit**: 6559079
+- **Date**: 2026-12-19T08:11Z
+- **Changes**: AuthImage gains a lazy mode for grid images. It loads only within 600 px of the scroll view (IntersectionObserver on web) and goes through a shared queue (6 in flight, 80 ms between starts, 3 s pause after any failure). It retries once after 1.5 s and then shows a calm placeholder icon. On web, fetched media stays as blob URLs for the session (LRU 800), so reopening a tab sends no media requests. Used by the p2 CardTile, the insp TileGrid and Home Vibe cards; viewers and heroes stay eager.
+- **Root cause found**: the preview ingress answers bursts with 429 on the CORS preflight (no ACAO header), which shows up as CORS / ERR_FAILED. Concurrency alone was not enough; total volume and pace mattered.
+- **Files modified**: src/AuthImage.tsx, src/p2/cards.tsx, src/insp/TileGrid.tsx, src/vibe.tsx

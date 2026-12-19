@@ -1,0 +1,21 @@
+{
+  "iteration": 114,
+  "phase": "tst1",
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"severity": "low", "type": "environment", "item": "While I was testing, the backend crashed for about 1 minute: ImportError in hj1.py ('roles_only' missing from core), which comes from the concurrent Phase 13 build. During that time login through ingress returned 502 and the first Expo run failed. Once the backend came back, the rerun passed. This is not a TST1 defect, but the Phase 13 builder should make sure hj1.py imports cleanly."},
+    {"severity": "low", "type": "note", "item": "JRN-1529: the Inspirational first screen at 1024 px renders 48 cards, not 60. Transfer was 1.77 MB on the first cold run and 1.0 MB on the second, both under 2.5 MB. External Unsplash cards use w=600, which counts as the card variant."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1526 suite sample", "name": "e1_tests: tst1_cors, pres2, vibe1, p7_moodboards, ledger, pre4, cus4 (:8001)", "lane": "backend", "status": "passed", "evidence": "Run serially: tst1_cors 2 passed; pres2 4; vibe1 6; p7_moodboards 1; ledger 3; pre4 8; cus4 5 passed in 72s. retired.md lists 3 retired tests with reasons (2 in test_t1_m57h, 1 in foot1)."},
+    {"criterion": "JRN-1527 CORS on 500", "name": "test_tscheck_tst1_cors.py", "lane": "backend", "status": "passed", "evidence": "test_unhandled_500_has_cors_headers: GET /api/__tst1_boom with Origin returns 500 with access-control-allow-origin and x-correlation-id. test_handled_errors_have_cors_headers_live: 401/404 carry ACAO."},
+    {"criterion": "JRN-1528 Expo burst", "name": "tst1-expo-burst-images", "lane": "browser", "status": "passed", "evidence": "Session R /present/985f82a71102 at 390 and 768, Inspirational<->WoA x3 each: 0 failed image requests; visible images all complete after scrolling (390: 1, 768: 9); 0 stretched. First attempt failed only because the backend was down (502), see action_items."},
+    {"criterion": "JRN-1529 web image weight", "name": "tst1-web-image-weight-viewer", "lane": "browser", "status": "passed", "evidence": "1024x768, cache disabled and cleared: Inspirational first screen 48 cards, transfer 1,765,991 B on the first run and 999,594 B on the second (<= 2.5 MB); card srcs are /api/media/<id>/card or Unsplash w=600, 0 non-card."},
+    {"criterion": "JRN-1530 viewer original", "name": "tst1-web-image-weight-viewer", "lane": "browser", "status": "passed", "evidence": "3 viewer opens: /api/media/.../large natural 1280x1280 shown at 707x707; Unsplash w=2000 natural 2000x3000 shown at 471x707 (x2). Displayed size never exceeds natural size; the large/original variant is shown."},
+    {"criterion": "JRN-1531 category-required", "name": "app3-category-required", "lane": "browser", "status": "passed", "evidence": "Reran the persisted check on Expo web: PASSED, including cleanup (screenshots save-disabled and counts-in-specific)."},
+    {"criterion": "JRN-1533 safety", "name": "test_qa1_zero_spend.py + supabase trial/health", "lane": "backend", "status": "passed", "evidence": "zero_spend 3 passed. GET /api/storage/supabase/trial: status running, 7 days left. Health: bucket vv-assets bucket_limit null. My checks only read data (present views, viewer); no real family selections, versions or shares were written."}
+  ]
+}
