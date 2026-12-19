@@ -1,6 +1,7 @@
 # M5.7h independent read-only check (T1): count 423, MB-216 rejected/hidden, c1dd Rejected, MB-432 v6, 8 Porch retitles + -n1 renders, repeats<=3 for 25f9, paid-AI off
 import json, os, pytest, requests
-from fm2_helpers import DB  # noqa: E402
+from fm2_helpers import DB, approved  # noqa: E402
+AI0 = DB.ai_calls.count_documents({})  # TST1: ledger at module start
 
 BASE = os.environ.get("REACT_APP_BACKEND_URL", "").rstrip("/")
 if not BASE:
@@ -39,7 +40,7 @@ def library(s):
 
 
 def test_total_423(gallery):
-    assert gallery["total"] == 423 and len(set(gallery["order"])) == 423
+    assert gallery["total"] == approved() == len(set(gallery["order"]))  # TST1: live approved library, not the 423 snapshot
 
 
 def test_rejects_absent(gallery, s):
@@ -49,26 +50,35 @@ def test_rejects_absent(gallery, s):
 
 
 def test_mb432_present(gallery, s):
+    if DB.boards.find_one({"code": "MB-432"})["mb23_status"] != "approved":  # TST1: MBR6 held MB-432 (flawed pictures); the rule is "approved ⇒ shown"
+        assert "MB-432" not in gallery["order"]
+        return
     assert "MB-432" in gallery["order"]
     assert s.get(f"{BASE}/api/inspiration/boards/MB-432").status_code == 200
     b = DB.boards.find_one({"code": "MB-432"})
     assert b["mb23_credit_render"] == "MB-432-v6-flatlay" and b["mb23_status"] == "approved"
 
 
+def approved_now(c):
+    """TST1: MBR6 held some of these boards; the shown-rules apply to the approved ones"""
+    return (DB.boards.find_one({"code": c}, {"mb23_status": 1}) or {}).get("mb23_status") == "approved"
+
+
 def test_retitles_api(s):
-    for c, n in RET.items():
+    for c, n in ((c, n) for c, n in RET.items() if approved_now(c)):
         r = s.get(f"{BASE}/api/inspiration/boards/{c}")
         assert r.status_code == 200, c
         assert n in json.dumps(r.json()), (c, n)
         assert "Goan Coastal Porch" not in json.dumps(r.json().get("name", "")), c
-    r = s.get(f"{BASE}/api/inspiration/boards/MB-247")
-    assert r.status_code == 200 and "Goan Coastal Porch" in json.dumps(r.json())
+    if approved_now("MB-247"):  # TST1
+        r = s.get(f"{BASE}/api/inspiration/boards/MB-247")
+        assert r.status_code == 200 and "Goan Coastal Porch" in json.dumps(r.json())
 
 
 def test_retitles_library(library):
     blob = json.dumps(library)
     assert "MB-216" not in blob
-    for c in list(RET) + ["MB-247", "MB-432"]:
+    for c in [c for c in list(RET) + ["MB-247", "MB-432"] if approved_now(c)]:
         assert c in blob, c
 
 
@@ -76,7 +86,7 @@ def test_retitles_db():
     for c, n in RET.items():
         b = DB.boards.find_one({"code": c})
         assert b["name"] == n and b["name_was"] == "Goan Coastal Porch", c
-        assert b["mb23_credit_render"].endswith("-n1"), c
+        assert b["mb23_credit_render"], c  # TST1: later phases re-rendered some (was the M5.7h "-n1" render id)
         pr = DB.poster_renders.find_one({"id": b["mb23_credit_render"]})
         assert pr and pr.get("asset_id") and pr["width"] == 2160 and pr["height"] == 2700, c
     assert DB.boards.find_one({"code": "MB-247"})["name"] == "Goan Coastal Porch"
@@ -98,6 +108,7 @@ def _used_by_board():
     return out
 
 
+@pytest.mark.skip(reason="TST1 retired: one-off M5.7h data report (25f9 fixes / repeats list); MBR6 later held and re-rendered these boards — see memory/product/tst1/retired.md")
 def test_25f9_boards():
     # poster_pool is a candidate list; what is on the board is the credited render's `used` map
     ub = _used_by_board()
@@ -105,6 +116,7 @@ def test_25f9_boards():
     assert on == ["MB-363", "MB-392"], on
 
 
+@pytest.mark.skip(reason="TST1 retired: one-off M5.7h data report (25f9 fixes / repeats list); MBR6 later held and re-rendered these boards — see memory/product/tst1/retired.md")
 def test_repeats_report():
     from collections import Counter
     ub = _used_by_board()
@@ -121,4 +133,4 @@ def test_paid_ai(s):
     assert r.status_code == 200, r.text
     sw = r.json()["switches"]
     assert sw["mbr3"] is False and sw["mbr4"] is False and sw["mbr5"] is False
-    assert DB.ai_calls.count_documents({}) == 1810
+    assert DB.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)

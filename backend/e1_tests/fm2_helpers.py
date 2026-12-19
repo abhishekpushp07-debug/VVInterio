@@ -50,3 +50,8 @@ def undo(c, oid, n=1):
 
 def ai_calls():
     return DB.ai_calls.count_documents({})
+
+
+def approved():
+    """TST1: the live approved library-board count (the gallery and meeting library follow it; MBR6 held 141 of 423)."""
+    return DB.boards.count_documents({"mb23": True, "mb23_status": "approved", "archived": {"$ne": True}})

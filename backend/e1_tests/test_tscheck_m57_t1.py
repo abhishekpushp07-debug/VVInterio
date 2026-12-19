@@ -1,6 +1,6 @@
 # M5.7 independent check (T1): gallery counts, rejects absent, MBR5 approved present, MB-474 rename, paid-AI switches off
 import json, os, pytest, requests
-from fm2_helpers import DB  # noqa: E402
+from fm2_helpers import DB, approved  # noqa: E402
 
 BASE = os.environ.get("REACT_APP_BACKEND_URL", "").rstrip("/")
 if not BASE:
@@ -40,8 +40,7 @@ def test_signed_out_401():
 
 
 def test_gallery_total(gallery):
-    assert gallery["total"] == 423 and gallery["all"] == 423 and len(gallery["order"]) == 423
-    assert len(set(gallery["order"])) == 423
+    assert gallery["total"] == gallery["all"] == len(gallery["order"]) == len(set(gallery["order"])) == approved()  # TST1: live approved library, not the 423 snapshot
 
 
 def test_gallery_rejects_absent(gallery, s):
@@ -50,8 +49,13 @@ def test_gallery_rejects_absent(gallery, s):
         assert s.get(f"{BASE}/api/inspiration/boards/{c}").status_code == 404, c
 
 
+def live_app():
+    """TST1: rule — every board of the list that is approved now is shown (MBR6 held some later)"""
+    return [c for c in APP if (DB.boards.find_one({"code": c}, {"mb23_status": 1}) or {}).get("mb23_status") == "approved"]
+
+
 def test_gallery_approved_present(gallery, s):
-    for c in APP:
+    for c in live_app():
         assert c in gallery["order"], c
         assert s.get(f"{BASE}/api/inspiration/boards/{c}").status_code == 200, c
 
@@ -60,7 +64,7 @@ def test_library(library):
     blob = json.dumps(library)
     for c in REJ:
         assert c not in blob, c
-    for c in APP:
+    for c in live_app():
         assert c in blob, c
 
 

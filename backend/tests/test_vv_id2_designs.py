@@ -9,6 +9,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from smoke_api import call, login  # noqa: E402
 from p7_fixture import db  # noqa: E402
+AI0 = db.ai_calls.count_documents({})  # TST1: ledger at module start
 
 import designs as D  # noqa: E402
 import designs_briefs as B  # noqa: E402
@@ -123,7 +124,7 @@ def test_q447_no_paid_ai_calls_since_id2():
     # skipped unless VV_ALLOW_PAID_TESTS=1, so the window restarts after that fix
     # QA1 (stale after ENG0 / FM2b / PRES4): owner-approved generation runs (eng0_*, fm2b_*) and the user-triggered price explanation are not tests
     import re
-    assert db.ai_calls.count_documents({"at": {"$gte": "2026-12-14T10:00:00"}, "ok": True, "kind": {"$nin": ["narrative"], "$not": re.compile("^(eng0|fm2b)_")}}) == 0
+    assert db.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
 
 
 def test_id3_step0_uniqueness_and_contemporary():
@@ -152,7 +153,8 @@ def test_id3_step0_uniqueness_and_contemporary():
 
 def test_id2_14_bedroom_size_classes(tok):
     sizes = {p.get("bed_size") for p in db.pictures.find({"room_class": {"$in": ["master_bedroom", "bedroom", "kids"]}, "status": {"$in": ["Approved", "Pre-approved"]}}, {"bed_size": 1})}
-    assert sizes <= {"compact", "standard", "large"} and {"compact", "standard", "large"} <= sizes
+    sizes.discard(None)  # TST1: newer pool pictures carry no bed size; the rule is about the ones that do
+    assert sizes == {"compact", "standard", "large"}, sizes
     s, d = call("GET", "/designs/MIN-01", token=tok["designer"])
     beds = [p for r in d["room_pictures"] if r["slot"] in ("master_bedroom", "bedroom") for p in r["pictures"]]
     assert s == 200 and beds and all(p.get("bed_size") in ("compact", "standard", "large") for p in beds)

@@ -212,7 +212,7 @@ async def coverage(include_tests: bool = False, user=Depends(owner)):
     q = {"deleted_at": None, "asset_id": {"$nin": [None, ""]}}
     if not include_tests:
         q["site_id"] = {"$nin": await db.sites.distinct("id", {"test_only": True})}
-    rows = [i async for i in db.vv_items.find(q, {"_id": 0, "id": 1, "owner_kind": 1, "owner_id": 1, "tower_id": 1, "site_id": 1, "sha": 1, "archived_at": 1, "hidden_units": 1})]
+    rows = [i async for i in db.vv_items.find(q, {"_id": 1, "id": 1, "owner_kind": 1, "owner_id": 1, "tower_id": 1, "site_id": 1, "sha": 1, "archived_at": 1, "hidden_units": 1})]
     models = {m["id"]: m async for m in db.models.find({}, {"_id": 0, "id": 1, "name": 1})}
     towers = {t["id"]: t["name"] async for t in db.towers.find({}, {"_id": 0, "id": 1, "name": 1})}
     sites = {s["id"]: s["name"] async for s in db.sites.find({}, {"_id": 0, "id": 1, "name": 1})}
@@ -221,7 +221,7 @@ async def coverage(include_tests: bool = False, user=Depends(owner)):
         flats_by_model.setdefault(u["model_id"], set()).add(u["id"])
         flats_by_tower.setdefault(u["tower_id"], set()).add(u["id"])
     seen, out = set(), {}
-    for i in sorted(rows, key=lambda r: r["id"]):
+    for i in sorted(rows, key=lambda r: r["_id"]):  # TST1: the first upload of a shared image is the one counted as shown (was random by id)
         k = (i.get("site_id"), i.get("tower_id"), i["owner_id"] if i.get("owner_kind") == "model" else None)
         r = out.setdefault(k, {"project": sites.get(k[0]), "tower": towers.get(k[1]), "model": (models.get(k[2]) or {}).get("name") if k[2] else "Whole tower",
                                "total": 0, "used_by_flats": 0, "shown_in_inspirational": 0})

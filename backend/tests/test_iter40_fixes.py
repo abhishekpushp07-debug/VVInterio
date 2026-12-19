@@ -91,7 +91,8 @@ def test_confirm_schema_look():
     o = requests.get(f"{BASE}/openapi.json", timeout=30)
     if o.status_code != 200:
         o = requests.get(BASE.rsplit("/api", 1)[0] + "/openapi.json", timeout=30)
-    s = o.json()["components"]["schemas"]["ConfirmIn"]["properties"]["look"]
+    sch = o.json()["components"]["schemas"]
+    s = (sch.get("ConfirmIn") or sch["visits__ConfirmIn"])["properties"]["look"]  # TST1: a later phase added a second ConfirmIn, so FastAPI prefixes it
     assert "minimal-6" in s.get("description", "")
 
 

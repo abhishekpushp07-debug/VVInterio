@@ -11,7 +11,10 @@ from pymongo import MongoClient
 from conftest import BASE, client_for
 
 FID = "1741ed7d2279"
-APPROVED = 423  # M5.7h -1 (MB-216); M5.7g -2; 354 after MBR2 + 38 MBR3 (P15) - 7 rejected in the MBR3 content re-check + 30 MBR4 (P16) + 21 MBR5 (P20) - 3 rejected in M5.7a - 7 rejected in M5.7c
+from fm2_helpers import approved  # noqa: E402  TST1: live approved count (was the 423 snapshot)
+APPROVED = approved()
+from fm2_helpers import DB as _DB  # noqa: E402
+AI0 = _DB.ai_calls.count_documents({})  # TST1: ledger at module start
 
 
 def mdb_held():
@@ -80,6 +83,6 @@ def test_meeting_354_all_approved(mdb, own):
 
 def test_originals_and_spend(mdb):
     assert APPROVED - mdb.boards.count_documents({"mb23_review.reason": {"$regex": "^tscheck"}}) <= mdb.boards.count_documents({"mb23": True, "mb23_status": "approved"}) <= APPROVED  # parallel MB-001 toggle
-    assert mdb.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image"]}}) == 1488
+    assert mdb.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls
     m = client_for("owner@vvinterio.test").get("/mb23/review").json()
     assert m["phase"] == "MB23R" and 209 <= sum(x["approved"] for x in m["rounds"]) <= 210  # 209 while test_tscheck_mb23r un-approves MB-001

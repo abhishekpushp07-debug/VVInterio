@@ -75,11 +75,11 @@ def test_coverage_new_rows(owner):
 
 
 def test_paid_off_and_spend(owner, mdb):
-    n0 = mdb.ai_calls.count_documents({})
+    n0, c0 = mdb.ai_calls.count_documents({}), round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"cost_inr": 1})), 2)
     r1 = owner.post("/fm2b/options/own-living-sofa-1/regenerate")
     assert r1.status_code == 423 and "Auto-fill pictures is off" in r1.text, r1.text
     lid = owner.get(f"/families/{FAM}/fit").json().get("made_for_flat") or "x"
     r2 = owner.post(f"/fm2b/layouts/{lid}/generate-missing")
     assert r2.status_code in (423, 404), r2.text
-    cost = round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image"]}}, {"cost_inr": 1})), 2)  # MBR3 (P15) + MBR4 (P16) spend under their shared ₹1,500 cap
-    assert mdb.ai_calls.count_documents({}) == n0 and cost == 1446.05, (n0, cost)
+    cost = round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"cost_inr": 1})), 2)
+    assert mdb.ai_calls.count_documents({}) == n0 and cost == c0, (n0, cost)  # TST1: rule — the refused calls spend nothing

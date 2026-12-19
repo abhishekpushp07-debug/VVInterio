@@ -81,6 +81,11 @@ def free_starts(typ="showroom", tok=None, start=None):
     return {s["start"] for day in d["days"] for s in day["slots"]}
 
 
+def free_at(tok, ahead):
+    """TST1: free starts on that workday (live), so earlier runs' bookings never collide"""
+    return sorted(free_starts(tok=tok, start=workday(ahead).isoformat()))
+
+
 def test_q409_slot_speed_21_days():
     from smoke_api import A
     times, ses = [], requests.Session()
@@ -235,7 +240,7 @@ def test_jrn372_walkin_checkin_opens_family(tok):
 
 
 def test_jrn373_no_show_and_utilisation(tok):
-    r = book(tok, at(workday(16), "11:30"))  # a slot no other test in this module books
+    r = book(tok, free_at(tok, 16)[0])  # TST1: a slot that is free right now
     assert r.status_code == 200, r.text
     v = r.json()
     assert call("POST", f"/visits/{v['id']}/no-show", token=tok["frontdesk"])[0] == 400
@@ -285,8 +290,9 @@ def test_jrn375_q406_fifty_concurrent_one_wins(tok):
 
 def test_reminders_24h_and_2h_outbox_once(tok):
     now = datetime.now(timezone.utc)
-    v1 = book(tok, at(workday(16), "10:00")).json()
-    v2 = book(tok, at(workday(16), "13:00")).json()
+    free = free_at(tok, 17)
+    v1 = book(tok, free[0]).json()
+    v2 = book(tok, free[-1]).json()
     db.visits.update_one({"id": v1["id"]}, {"$set": {"start": (now + timedelta(hours=20)).isoformat()}})
     db.visits.update_one({"id": v2["id"]}, {"$set": {"start": (now + timedelta(minutes=90)).isoformat()}})
     assert call("POST", "/visits-tick", token=tok["consultant"])[0] == 403

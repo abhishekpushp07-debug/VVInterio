@@ -69,7 +69,7 @@ class TestCUS4:
         for _ in range(4):  # other test workers may add receipts meanwhile: keep the run whose screen did not move
             g = owner.get(f"{API}/cus3/gst", params={"month": MONTH}).json()
             t = time.time()
-            r = owner.get(f"{API}/cus4/pack.zip", params={"month": MONTH}, timeout=120)
+            r = owner.get("http://localhost:8001/api/cus4/pack.zip", params={"month": MONTH}, timeout=180)  # TST1: the ~690 MB month pack takes ~60 s, over the preview ingress limit; the rule is about the pack
             csv_now = owner.get(f"{API}/cus3/gst.csv", params={"month": MONTH}).content.decode("utf-8")
             stable = owner.get(f"{API}/cus3/gst", params={"month": MONTH}).json() == g
             if stable:

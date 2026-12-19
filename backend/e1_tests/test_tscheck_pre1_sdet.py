@@ -103,8 +103,15 @@ def test_source_url_edit_validation(o):
     assert c.patch(f"/sync/sources/{s['id']}", json={"manifest_url": "https://x.example.com/m.json"}).status_code == 403
 
 
-def test_regression_share_book(o):
-    tok = "iUFCyTjSnL9tFYaOJQ6uLMTIKDFyiPBk"
+def test_regression_share_book(fx, o):
+    tok = None  # TST1: a share made on this run's own fixture (the hardcoded token expired); flats without a type cannot share
+    for f in fx["families"].values():
+        unit = db.present_sessions.find_one({"id": f["session"]}, {"_id": 0, "unit_id": 1})["unit_id"]
+        r = o.post(f"/families/{f['family']}/shares", json={"unit_id": unit})
+        if r.status_code == 200:
+            tok = r.json()["token"]
+            break
+    assert tok
     for p in (f"/public/share/{tok}", f"/public/share/{tok}/book"):
         r = httpx.get(BASE + p, timeout=60)
         assert r.status_code == 200, (p, r.status_code)

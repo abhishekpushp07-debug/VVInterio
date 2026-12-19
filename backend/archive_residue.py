@@ -13,6 +13,14 @@ RX = {"$regex": "tscheck", "$options": "i"}
 FIXTURE = {"$regex": "^tscheck-book1 tester", "$options": "i"}  # BK1.12: families made by e1_tests/book1_fixture.py for an independent tester
 
 
+def in_use(db):
+    """TST1: test families a tester may be using — a live, unexpired share link or a meeting touched in the last 2 hours."""
+    now = datetime.now(timezone.utc)
+    live = db.share_links.distinct("family_id", {"revoked_at": None, "archived": {"$ne": True}, "expires_at": {"$gt": now.isoformat()}})
+    open_ = db.present_sessions.distinct("family_id", {"ended_at": None, "archived": {"$ne": True}, "updated_at": {"$gt": (now - timedelta(hours=2)).isoformat()}})
+    return sorted(set(live) | set(open_))
+
+
 def run(db=None, before=None, keep_fixtures=False):
     """before (ISO time): only records created before it — a mid-run call must not archive another test worker's in-flight data.
     keep_fixtures: pytest's session end leaves book1_fixture families (and their share links / meetings) live; scripts/archive_tscheck.py still archives them."""
@@ -23,7 +31,7 @@ def run(db=None, before=None, keep_fixtures=False):
     tag = {"archived": True, "archived_at": at, "archived_reason": "test residue (tscheck)"}
     # the Mongo _id carries the insert time, whatever format a collection uses for created_at
     old = {"_id": {"$lt": ObjectId.from_datetime(datetime.fromisoformat(before))}} if before else {}
-    keep = {"$nor": [{"name": FIXTURE}, {"family.name": FIXTURE}]} if keep_fixtures else {}
+    keep = {"$nor": [{"name": FIXTURE}, {"family.name": FIXTURE}, {"id": {"$in": in_use(db)}}]} if keep_fixtures else {}
     lids = [x["id"] for x in db.enquiries.find({"name": RX, "archived": {"$ne": True}, **old}, {"id": 1})]
     out = {"leads": db.enquiries.update_many({"id": {"$in": lids}}, {"$set": tag}).modified_count,
            "families": db.projects.update_many({"$and": [{"kind": "family", "$or": [{"name": RX}, {"family.name": RX}], "archived": {"$ne": True}}, old, keep]}, {"$set": tag}).modified_count,

@@ -62,7 +62,7 @@ async def seed():
         if norm(c) not in seen:
             rows.append(("categories", c, c, [], {"rooms": [tag_id("rooms", r) for r in ALL]}))
     strs = lambda *xs: sorted({v for x in xs for v in x if isinstance(v, str)})  # noqa: E731 — REL1: a picture with style_tags: null made boot warn
-    dist = {"styles": strs(await db.pictures.distinct("style_tags"), await db.boards.distinct("style", {"mb23": True})),
+    dist = {"styles": strs(await db.pictures.distinct("style_tags"), await db.boards.distinct("style", {"mb23": True, "archived": {"$ne": True}})),
             "materials": strs(await db.pictures.distinct("materials"), await db.fit_cards.distinct("materials")),
             "colours": strs(await db.fit_cards.distinct("colours"))}
     rows += [(g, v, v, [], {}) for g, vals in dist.items() for v in vals if isinstance(v, str) and v.strip()]
@@ -499,7 +499,7 @@ async def migrate():
     await db.tag_usage.create_index([("kind", 1), ("ref_id", 1), ("field", 1), ("value", 1), ("tag_id_seed", 1)], unique=True)
     await db.tag_usage.create_index("tag_id")
     for col, kind, fields in SOURCES:
-        q = {"mb23": True} if col == "boards" else {}
+        q = {"mb23": True, "archived": {"$ne": True}} if col == "boards" else {}  # TST1: archived (test) boards are not live data
         async for d in db[col].find(q, {"_id": 0, "id": 1, **{f: 1 for f in fields}}):
             for f, g in fields.items():
                 vals = d.get(f)

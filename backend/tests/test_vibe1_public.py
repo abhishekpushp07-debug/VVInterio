@@ -47,23 +47,23 @@ def fd():
 # List + facets + note
 def test_boards_list(own):
     j = own.get(f"{BASE}/vibe/boards").json()
-    assert j["total"] == 1 and j["count"] == 1
-    v = j["items"][0]
-    assert v["id"] == VID and v["title"] == "Ivory Neo-classical" and v["level"] == "royal" and v["source_room"] == "Master bedroom"
-    assert j["note"] == "More home vibes coming"
+    assert j["total"] >= 1 and j["count"] == len(j["items"]) == j["total"]  # TST1: live (1 → grown by Owner-approved runs)
+    v = next(x for x in j["items"] if x["id"] == VID)
+    assert v["title"] == "Ivory Neo-classical" and v["level"] == "royal" and v["source_room"] == "Master bedroom"
     assert set(j["facets"]) == {"levels", "styles", "rooms", "colours"}
     assert not PRICE.findall(json.dumps(j, ensure_ascii=False))
 
 
 # Filters
 def test_filters(own):
-    v = own.get(f"{BASE}/vibe/boards").json()["items"][0]
+    a = own.get(f"{BASE}/vibe/boards").json()
+    v = next(x for x in a["items"] if x["id"] == VID)
     for k, f in (("level", "level"), ("style", "style"), ("room", "source_room"), ("colour", "colour_family")):
-        j = own.get(f"{BASE}/vibe/boards", params={k: v[f]}).json()
-        assert j["count"] == 1, (k, v[f])
+        j = own.get(f"{BASE}/vibe/boards", params={k: v[f]}).json()  # TST1: rule — a filter keeps only matching boards, VID included
+        assert VID in {x["id"] for x in j["items"]} and all(x[f] == v[f] for x in j["items"]) and j["count"] <= a["total"], (k, v[f])
     for k in ("level", "style", "room", "colour"):
         j = own.get(f"{BASE}/vibe/boards", params={k: "zzz"}).json()
-        assert j["count"] == 0 and j["total"] == 1
+        assert j["count"] == 0 and j["total"] == a["total"]
 
 
 # Detail + 404 for unreviewed
@@ -80,11 +80,10 @@ def test_detail(own, fd):
 def test_best_all(own):
     best = own.get(f"{BASE}/vibe/best-all").json()["best"]
     assert best
-    for sid, v in best.items():
-        if sid.startswith(("royal-", "luxe-")):
-            assert v and v["id"] == VID, sid
-        if sid.startswith(("minimal-", "modern-")):
-            assert v is None, sid
+    levels = {x["id"]: x["level"] for x in own.get(f"{BASE}/vibe/boards").json()["items"]}
+    for sid, v in best.items():  # TST1: rule — a design's best vibe is a reviewed vibe of the same level
+        lvl = {"luxe": "royal"}.get(sid.split("-")[0], sid.split("-")[0])
+        assert v is None or levels.get(v["id"]) == lvl, (sid, v and v["id"])
     assert own.get(f"{BASE}/vibe/best", params={"style_id": "nope-9"}).status_code == 404
 
 
@@ -92,7 +91,8 @@ def test_best_all(own):
 def test_by_board_codes(own):
     assert own.get(f"{BASE}/vibe/by-board/{CODE}").json()["vibe"]["id"] == VID
     assert own.get(f"{BASE}/vibe/by-board/MB-206").json()["vibe"] is None
-    assert own.get(f"{BASE}/vibe/codes").json()["codes"] == [CODE]
+    codes = own.get(f"{BASE}/vibe/codes").json()["codes"]
+    assert CODE in codes and len(codes) == len(set(codes))  # TST1: live list
 
 
 # Move rights + undo (always undone)
@@ -107,7 +107,7 @@ def test_move_rights_and_undo(own, des, con, fd):
     try:
         assert own.get(f"{BASE}/vibe/boards/{VID}").json()["level"] == "modern"
         best = own.get(f"{BASE}/vibe/best-all").json()["best"]
-        assert all(v is None for k, v in best.items() if k.startswith("royal-"))
+        assert all((v or {}).get("id") != VID for k, v in best.items() if k.startswith("royal-"))  # TST1: a moved vibe leaves the royal matches
     finally:
         u = des.post(f"{BASE}/vibe/moves/{mid}/undo")
     assert u.status_code == 200
@@ -138,9 +138,10 @@ def test_report_and_reports(own, des, con, fd):
 # Pack add-only
 def test_pack_add_only(own, des):
     p = own.get(f"{BASE}/vibe/pack").json()
-    assert p["count"] == 1 and p["boards"][0]["id"] == VID
+    mine = next(b for b in p["boards"] if b["id"] == VID)  # TST1: live pack (more vibes now)
+    assert p["count"] == len(p["boards"])
     before = own.get(f"{BASE}/vibe/boards/{VID}").json()
-    r = own.post(f"{BASE}/vibe/pack/import", json={"boards": [{**p["boards"][0], "title": "tscheck overwrite"}]})
+    r = own.post(f"{BASE}/vibe/pack/import", json={"boards": [{**mine, "title": "tscheck overwrite"}]})
     assert r.json() == {"added": 0, "kept": 1}
     assert own.get(f"{BASE}/vibe/boards/{VID}").json() == before
     assert des.get(f"{BASE}/vibe/pack").status_code == 403

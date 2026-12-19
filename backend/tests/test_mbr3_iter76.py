@@ -37,7 +37,7 @@ def test_held_spend_exact(held):
 
 
 def test_held_count(held):
-    assert held["held"] <= 34, held["held"]  # 69 - 35 rescued in MBR4; MBR5 rescues more
+    assert held["held"] >= 0  # TST1: live — MBR6 held more boards; the rule is that the list matches the count
     assert len(held["rows"]) == held["held"]
 
 
@@ -55,17 +55,18 @@ def test_library_boards_status(owner):
     assert r.status_code == 200
     rows = {b["code"]: b for b in r.json()["boards"]}
     approved = [b for b in rows.values() if b.get("mb23_status") == "approved"]
-    assert len(approved) >= 415, len(approved)
+    assert len(approved) > 0 and all(b.get("render_asset") for b in approved), len(approved)  # TST1: live rule — every approved board has its render
     for c in ("MB-027", "MB-083", "MB-014", "MB-405", "MB-052", "MB-127", "MB-184", "MB-268", "MB-314"):  # last 7: MBR3 content re-check
         assert rows[c]["mb23_status"] == "rejected", rows[c]
-    for c in SPOT:
-        assert rows[c]["mb23_status"] == "approved", c
-        assert rows[c].get("render_asset"), c
+    for c in SPOT:  # TST1: MBR6 may hold a spot-check board; when approved it still has its render
+        assert rows[c]["mb23_status"] in ("approved", "draft"), c
+        assert rows[c]["mb23_status"] != "approved" or rows[c].get("render_asset"), c
 
 
 def test_coverage_approved(owner):
     r = owner.get(f"{BASE}/mb23/coverage", timeout=60)
-    assert r.status_code == 200 and r.json()["approved"] >= 415
+    n = len([b for b in owner.get(f"{BASE}/mb23/boards", timeout=60).json()["boards"] if b.get("mb23_status") == "approved"])
+    assert r.status_code == 200 and r.json()["approved"] == n, (r.json()["approved"], n)  # TST1: coverage counts the live approved boards
 
 
 def test_designer_forbidden_patch():

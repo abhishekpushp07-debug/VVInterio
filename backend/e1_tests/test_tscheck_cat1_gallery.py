@@ -35,7 +35,7 @@ def test_jrn941_gallery_category_live_and_filter(o):
     g = gal(o)
     assert "category" in g["live"] and "category" in g["counts"]
     s = gal(o, "&category=tg-cat-sofa")
-    assert 110 <= s["total"] <= 130, s["total"]
+    assert 0 < s["total"] == g["counts"]["category"]["tg-cat-sofa"], s["total"]  # TST1: filter total = live facet count
     assert all("tg-cat-sofa" in b["categories"] for b in s["boards"])
 
 
@@ -74,7 +74,8 @@ def test_jrn940_usage_thumbnails(o):
 def test_coverage_and_ignore(o):
     g = gal(o)
     covered = sum(1 for b in g["boards"] if b.get("categories"))
-    assert g["total"] == 423 and covered == 350, (g["total"], covered)
+    approved = DB.boards.count_documents({"mb23_status": "approved", "archived": {"$ne": True}})
+    assert 0 < g["total"] <= approved and 0 < covered <= g["total"], (g["total"], covered, approved)  # TST1: live library, not the 423 snapshot
     un, ig = o.get("/tags/unmapped").json(), o.get("/tags/ignored").json()
     assert len(un) == 0 and len(ig) == 22 and sum(u["reason"] == "Ignored: internal design ids" for u in ig) == 15, (len(un), len(ig))  # C1.19
     import re

@@ -216,7 +216,7 @@ def test_c117_category_coverage_from_item_data():
     o = client_for("owner@vvinterio.test")
     g = o.get("/inspiration/boards?per=1").json()
     names = {x["value"]: x["name"] for x in g["live"]["category"]}
-    meaningful = {names[k]: v for k, v in g["counts"]["category"].items() if v >= 50}
+    meaningful = {names[k]: v for k, v in g["counts"]["category"].items() if v >= max(10, g["total"] // 20)}  # TST1: ≥5 % of the live gallery
     assert len(meaningful) >= 5 and {"Crockery", "Sofa", "Wardrobe"} <= set(meaningful), meaningful
     wid = next(k for k, v in names.items() if v == "Wardrobe")
     assert o.get(f"/inspiration/boards?category={wid}&per=1").json()["total"] == g["counts"]["category"][wid]

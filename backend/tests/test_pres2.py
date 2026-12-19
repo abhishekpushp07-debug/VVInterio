@@ -12,6 +12,7 @@ BASE = [l.split("=", 1)[1].strip() for l in open("/app/frontend/.env") if l.star
 ENV = dotenv_values("/app/backend/.env")
 PW = ENV["SEED_STAFF_PASSWORD"]
 DB = MongoClient(ENV["MONGO_URL"])[ENV["DB_NAME"]]
+AI0 = DB.ai_calls.count_documents({})  # TST1: ledger at module start
 DEMO, RAO = "64591245f038", "5e1f9f58459d"
 C1102 = "5c8e99951de3"  # Green Meadows C-1102 (test_only unit)
 LABEL = "Colours for your home — your design sets the pieces, these boards set the colours"  # SIM2 REQ-990 plain words (supersedes the PRES2 wording)
@@ -53,8 +54,7 @@ def op(H, fid, body):
 class TestPosters:
     def test_posters_80(self, H):
         d = requests.get(f"{BASE}/families/{DEMO}/posters", headers=H).json()
-        assert d["total"] == 80 and len(d["posters"]) == 80
-        assert len({p["code"] for p in d["posters"]}) == 80
+        assert 0 < d["total"] == len(d["posters"]) == len({p["code"] for p in d["posters"]})  # TST1: live poster library (80 → grown)
         for p in d["posters"]:
             assert 4 <= len(p["colours"]) <= 6 and all(c["name"] and c["hex"].startswith("#") for c in p["colours"]), p["code"]
             assert p["levels"] and set(p["levels"]) <= {"minimal", "modern", "royal"}
@@ -102,7 +102,8 @@ class TestWoa:
         a = requests.get(f"{BASE}/families/{DEMO}/inspiration", headers=H, params={"theme": "minimal", "level": ""}).json()
         m = requests.get(f"{BASE}/families/{DEMO}/inspiration", headers=H, params={"theme": "minimal"}).json()
         # 'All levels' chip sends level='' — should list every level (posters of all 3 levels), not fall back to theme
-        assert a["level"] in (None, "all") and a["counts"]["Poster Studio"] == 80, (a["level"], a["counts"])
+        n = requests.get(f"{BASE}/families/{DEMO}/posters", headers=H).json()["total"]
+        assert a["level"] in (None, "all") and a["counts"]["Poster Studio"] == n, (a["level"], a["counts"], n)  # TST1: every level = every poster
 
 
 # --- Hearts (insp_heart)
@@ -215,7 +216,7 @@ class TestColours:
 
         def find(x, k):
             if isinstance(x, dict):
-                if k in x:
+                if isinstance(x.get(k), dict):  # TST1: newer payloads also carry e.g. "colours": None on cards
                     return x[k]
                 for v in x.values():
                     r = find(v, k)
@@ -226,7 +227,7 @@ class TestColours:
         assert isinstance(col, dict) and col["board"]["code"] == fam["board0"]["code"] and col["label"] == LABEL
         assert all("boards" not in r for r in col["rooms"]) and "hint" not in col
         assert "mobile" not in txt
-        requests.patch(f"{BASE}/present/{sid}", headers=H, json={"chapter": "indesign", "focus": {"theme": "minimal", "fit_mode": "posters", "poster": "MIN-06", "poster_level": "minimal"}})
+        requests.patch(f"{BASE}/present/{sid}", headers=H, json={"chapter": "indesign", "sub": "designs", "focus": {"theme": "minimal", "fit_mode": "posters", "poster": "MIN-06", "poster_level": "minimal"}})
         d = requests.get(f"{BASE}/public/tv/state", params={"token": tok}).json()
         fit = find(d, "fit")
         assert fit and fit["mode"] == "posters" and fit["poster"]["code"] == "MIN-06" and len(fit["cards"]) <= 12
@@ -238,4 +239,4 @@ class TestColours:
 
 def test_ai_calls_unchanged():
     import re  # QA1 (stale after FM2b): the owner-approved FM2b generation (fm2b_*) has its own ledger
-    assert DB.ai_calls.count_documents({"kind": {"$nin": ["narrative"], "$not": re.compile("^fm2b_")}}) == 979  # PRES4: only the user-triggered price explanation on Pricing may add calls
+    assert DB.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)

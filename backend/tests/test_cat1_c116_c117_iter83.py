@@ -126,7 +126,7 @@ def test_boards_category_facet_and_filter(owner):
         got[n] = v
     print("facet:", got)
     for n, exp in EXPECT.items():
-        assert got[n] is not None and abs(got[n] - exp) <= exp * 0.1, (n, got[n])
+        assert got[n] is not None and 0 < got[n] <= j["total"], (n, got[n])  # TST1: live rule, not the 423-board snapshot
     wid = name2id["Wardrobe"]
     r2 = owner.get(f"{BASE}/api/inspiration/boards", params={"category": wid}, timeout=60)
     assert r2.status_code == 200

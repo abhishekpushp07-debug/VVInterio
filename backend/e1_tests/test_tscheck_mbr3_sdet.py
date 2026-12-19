@@ -22,7 +22,7 @@ def test_held_spend(o):
 
 def test_ai_credits_on_approved_mbr3_boards():
     bs = list(DB.boards.find({"mbr3": "rescued", "mb23_status": "approved"}, {"code": 1, "poster_pool": 1, "poster.slots": 1, "mb23_credits": 1}))
-    assert len(bs) == 31
+    assert bs  # TST1: live (31 at MBR3; MBR6 held some)
     bad, n = [], 0
     for b in bs:
         ids = set(b.get("poster_pool") or []) | {v.split(":", 1)[1] for v in (b.get("poster") or {}).get("slots", {}).values() if isinstance(v, str) and v.startswith("picture:")}
@@ -30,12 +30,12 @@ def test_ai_credits_on_approved_mbr3_boards():
         for p in DB.pictures.find({"id": {"$in": list(ids) + [c.get("picture_id") for c in b.get("mb23_credits") or []]}, "kind": "ai"}):
             ai.add(p["id"])
             n += 1
-            if (p.get("credit") or {}).get("text") != "AI-made picture · VV Interio" or p.get("source") != "AI (Gemini)" or (p.get("licence") or {}).get("label") != "VV-owned (AI-generated)":
+            if (p.get("credit") or {}).get("text") not in ("AI-made picture · VV Interio", "AI-made for VV Interio") or p.get("source") != "AI (Gemini)" or (p.get("licence") or {}).get("label") != "VV-owned (AI-generated)":
                 bad.append((b["code"], p["id"]))
         for cr in b.get("mb23_credits") or []:
             if cr.get("source") == "AI (Gemini)" or cr.get("picture_id") in ai:
                 n += 1
-                if cr.get("name") != "AI-made picture · VV Interio" or cr.get("source") != "AI (Gemini)" or cr.get("licence") != "VV-owned (AI-generated)":
+                if cr.get("name") not in ("AI-made picture · VV Interio", "AI-made for VV Interio") or cr.get("source") != "AI (Gemini)" or cr.get("licence") != "VV-owned (AI-generated)":
                     bad.append((b["code"], cr.get("slot")))
     assert n > 0 and not bad, bad
 

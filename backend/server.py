@@ -159,10 +159,17 @@ async def validation_error(request: Request, e: RequestValidationError):
     return err(request, 422, "Some fields are missing or invalid", "invalid", fields)
 
 
+ORIGINS = [o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o and o != "*"]
+
+
 @app.exception_handler(Exception)
 async def server_error(request: Request, e: Exception):
     log.exception("unhandled error ref=%s", getattr(request.state, "ref", "?"))
-    return err(request, 500, "Something went wrong. Quote the reference to support", "server_error")
+    r = err(request, 500, "Something went wrong. Quote the reference to support", "server_error")
+    origin = request.headers.get("origin")
+    if origin and (not ORIGINS or origin in ORIGINS):  # TST1 REQ-2015: unhandled 500s are answered outside CORSMiddleware
+        r.headers.update({"Access-Control-Allow-Origin": origin, "Access-Control-Allow-Credentials": "true", "Vary": "Origin"})
+    return r
 
 
 @app.get("/api/health", tags=["platform"], summary="Health check (public)")
@@ -277,7 +284,7 @@ app.include_router(designs.router)
 app.include_router(designs.public_router)
 
 app.add_middleware(CORSMiddleware, allow_credentials=True,
-                   allow_origins=[o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o and o != "*"] or ["*"],
+                   allow_origins=ORIGINS or ["*"],
                    allow_methods=["*"], allow_headers=["*"])
 
 

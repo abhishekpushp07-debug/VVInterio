@@ -51,8 +51,11 @@ def test_residue_archived_not_deleted(tok):
     from datetime import datetime, timedelta, timezone
     # QA1 (isolation): archive only residue older than 10 min, so the other xdist worker's in-flight tscheck data is left alone
     cut = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
-    archive_residue.run(db, before=cut)
-    assert archive_residue.run(db, before=cut) == {"leads": 0, "families": 0, "visits": 0, "societies": 0, "flat_types": 0}
+    keep = archive_residue.in_use(db)  # TST1: fixtures in use (live share link or open meeting) are never archived
+    archive_residue.run(db, before=cut, keep_fixtures=True)
+    again = archive_residue.run(db, before=cut, keep_fixtures=True)
+    assert {k: again[k] for k in ("leads", "families", "visits", "societies", "flat_types")} == {"leads": 0, "families": 0, "visits": 0, "societies": 0, "flat_types": 0}, again
+    assert not db.projects.count_documents({"id": {"$in": keep}, "archived": True}), "a fixture in use was archived"
     assert db.enquiries.count_documents({"name": {"$regex": "tscheck", "$options": "i"}, "archived": True}) > 0
     old = {x["id"] for x in db.enquiries.find({"name": {"$regex": "tscheck", "$options": "i"}, "created_at": {"$lt": cut}}, {"id": 1})}
     assert not any(x["id"] in old for x in call("GET", "/leads", token=tok["owner"])[1]["leads"])  # archived residue is hidden from Leads

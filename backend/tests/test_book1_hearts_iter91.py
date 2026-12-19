@@ -1,4 +1,6 @@
 # BOOK1 hearts fix (iter91) — book / PDF / share book / TV for a family WITH hearts sent as the exact UI payloads, against the PUBLIC URL
+import os
+import sys
 import hashlib
 import json
 import re
@@ -303,6 +305,12 @@ def test_signed_out_401(F):
 
 
 def test_existing_hearts_family_166(O):
-    r = O.get("/book/families/166a0fc77485")
+    # TST1: family 166 no longer exists; the rule (an older hearted family's book and share have no prices) runs on a fresh BOOK1 fixture family
+    import ast
+    import subprocess
+    e1 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "e1_tests")
+    fx = ast.literal_eval(subprocess.run([sys.executable, "book1_fixture.py"], cwd=e1, capture_output=True, text=True, timeout=240).stdout.strip().splitlines()[-1])
+    r = O.get(f"/book/families/{fx['family_id']}")
     assert r.status_code == 200 and not PRICE.findall(r.text)
-    assert httpx.get(f"{BASE}/public/share/g0FYO8666w2UYRDwq-VWLnP8mqj4kAqh/book", timeout=90).status_code == 200
+    b = httpx.get(f"{BASE}/public/share/{fx['share_token']}/book", timeout=90)
+    assert b.status_code == 200 and not PRICE.findall(b.text)
