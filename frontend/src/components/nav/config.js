@@ -61,6 +61,7 @@ export const GROUPS = [
     { to: "/masters?find=1", label: "Flat search", icon: Search, id: "flat-search", roles: ADV },
     { to: "/studio/fit", label: "Fitted options", icon: Ruler, id: "fit-options", roles: ADV },
     { to: "/studio/home-jewels", label: "Home Jewels", icon: Gem, id: "home-jewels", roles: ADV },  // HJ1
+    { to: "/studio/ai", label: "AI", icon: Gem, id: "ai-settings", owner: true },  // FIX1: Settings → AI
     { to: "/studio/eng0", label: "Fit proof (ENG0)", icon: Ruler, id: "eng0-proof", owner: true, sub: true },
   ] },
   { id: "setup", label: "Studio setup", items: [

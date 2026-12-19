@@ -18,20 +18,26 @@ router = APIRouter(prefix="/api/vv", tags=["MOD1 model flats"])
 SUGGEST = ["Living room", "Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Guest/Child room", "Study", "Balconies"]
 MODES = {"auto_walk": ("Auto walk", "?view=walk&auto=1"), "gallery": ("Gallery", "?view=gallery"), "pano": ("360", "?view=pano"), "plan": ("Plan", "?view=plan")}
 PLAN_EXT = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "pdf": "application/pdf"}
+MODEL3D = {"glb": "model/gltf-binary", "gltf": "model/gltf+json"}  # FIX1: 3D plan only, stored as-is (no thumbnail)
 MAX = 25 * 1024 * 1024
+MAX3D = 50 * 1024 * 1024
+STATUS_LABEL = {"draft": "In progress", "confirmed": "Ready"}  # FIX1: stored values unchanged; words shown to people
 
 
 def _has(key):
     return lambda m: bool(m.get(key))
 
 
-# Completeness checklist: Phase 3 / 4 add their rows here (pattern / product minimums); `required` rows gate Confirm.
+# Completeness checklist: Phase 3 / 4 add their rows here (pattern / product minimums). FIX1: only the essentials (`required`) gate
+# "Mark ready" — at least one space + a walkthrough or gallery; every other row is advice shown as a plain "Still to add" line (`gap`, `target`).
 CHECKS = [
-    {"key": "spaces", "missing": "Add at least one space first", "required": True, "ok": lambda m: bool(m.get("spaces"))},
-    {"key": "walkthrough", "missing": "No walkthrough yet", "required": False, "ok": lambda m: bool((m.get("walkthrough") or {}).get("url"))},
-    {"key": "gallery", "missing": "No gallery link yet", "required": False, "ok": _has("gallery_url")},
-    {"key": "plan2d", "missing": "No 2D plan yet", "required": False, "ok": _has("plan2d")},
-    {"key": "plan3d", "missing": "No 3D plan yet", "required": False, "ok": _has("plan3d")},
+    {"key": "spaces", "missing": "Add at least one space first", "gap": "Add at least one space", "target": "spaces", "required": True, "ok": lambda m: bool(m.get("spaces"))},
+    {"key": "view", "missing": "Add a walkthrough or a gallery link first", "gap": None, "target": "walkthrough", "required": True,
+     "ok": lambda m: bool((m.get("walkthrough") or {}).get("url") or m.get("gallery_url"))},
+    {"key": "walkthrough", "missing": "No walkthrough yet", "gap": "Add a walkthrough link", "target": "walkthrough", "required": False, "ok": lambda m: bool((m.get("walkthrough") or {}).get("url"))},
+    {"key": "gallery", "missing": "No gallery link yet", "gap": "Add a gallery link", "target": "gallery", "required": False, "ok": _has("gallery_url")},
+    {"key": "plan2d", "missing": "No 2D plan yet", "gap": "Add a 2D plan", "target": "plan2d", "required": False, "ok": _has("plan2d")},
+    {"key": "plan3d", "missing": "No 3D plan yet", "gap": "Add a 3D plan", "target": "plan3d", "required": False, "ok": _has("plan3d")},
 ]
 
 
@@ -40,12 +46,17 @@ PACK_HOOKS = []  # async fn(unit, model, pack) → adds to a flat's resolved pac
 
 
 async def checklist(m):
-    rows = [{"key": c["key"], "ok": c["ok"](m), "missing": c["missing"], "required": c["required"]} for c in CHECKS]
+    rows = [{"key": c["key"], "ok": c["ok"](m), "missing": c["missing"], "gap": c["gap"], "target": c["target"], "required": c["required"]} for c in CHECKS]
     for h in CHECK_HOOKS:
         rows += await h(m)
     if m.get("status") == "confirmed":  # a confirmed model never un-confirms; failing rules show as "Needs attention"
         rows = [{**r, "missing": f"Needs attention · {r['missing']}", "attention": True} if r["required"] and not r["ok"] else r for r in rows]
     return rows
+
+
+def gaps(rows):
+    """FIX1 'Still to add' lines: every unticked row with a plain sentence (the 'view' essential is covered by the walkthrough / gallery lines)."""
+    return [{"key": r["key"], "text": r["gap"], "target": r.get("target"), "essential": r["required"]} for r in rows if not r["ok"] and r.get("gap")]
 
 
 async def model(mid):
@@ -76,13 +87,16 @@ async def model_out(m, user=None, full=True):
     used = await users_of(m["id"])
     ref = await db.units.find_one({"id": m["ref_unit_id"]}, {"_id": 0, "number": 1})
     out = {"id": m["id"], "name": m["name"], "tower_id": m["tower_id"], "site_id": m["site_id"], "ref_unit_id": m["ref_unit_id"], "ref_code": (ref or {}).get("number"),
-           "status": m["status"], "archived": bool(m.get("archived")), "flat_type": m.get("flat_type"), "used_by": len(used), "spaces": len(m.get("spaces") or [])}
+           "status": m["status"], "status_label": STATUS_LABEL.get(m["status"], m["status"]), "archived": bool(m.get("archived")), "flat_type": m.get("flat_type"),
+           "used_by": len(used), "spaces": len(m.get("spaces") or [])}
+    rows = await checklist(m)
+    out["gaps"] = len(gaps(rows))
     if not full:
         return out
     t = await vv1.tower(m["tower_id"])
     return {**out, "spaces": sorted(m.get("spaces") or [], key=lambda s: s["order"]), "used": sorted((u["number"] for u in used), key=lambda c: (len(c), c)),
             "walkthrough": walk_out(m.get("walkthrough")), "gallery_url": m.get("gallery_url"), "plan2d": plan_out(m.get("plan2d"), m["id"], "2d"),
-            "plan3d": plan_out(m.get("plan3d"), m["id"], "3d"), "checklist": await checklist(m), "tower": {"id": t["id"], "name": t["name"]}, "suggestions": SUGGEST,
+            "plan3d": plan_out(m.get("plan3d"), m["id"], "3d"), "checklist": rows, "gaps_list": gaps(rows), "can_revert": (user or {}).get("role") == "Owner", "tower": {"id": t["id"], "name": t["name"]}, "suggestions": SUGGEST,
             "modes": [{"key": k, "label": v[0]} for k, v in MODES.items()], "can_edit": bool(user and user["role"] in ("Owner", "Designer")),
             "changes": [c for c in await vv1.changes(m["site_id"], m["tower_id"]) if m["name"] in c["text"] or m["id"] in c.get("text", "") or c.get("model_id") == m["id"]][:15]}
 
@@ -188,6 +202,14 @@ async def gallery(mid: str, b: GalleryIn, user=Depends(vv1.editor)):
     return await model_out(await model(mid), user)
 
 
+def model_file(name, data, ct, key):
+    """Blocking: a GLB / GLTF 3D model stored as-is (FIX1); no thumbnail asset."""
+    import supa1
+    if name.lower().endswith(".glb") and data[:4] != b"glTF":
+        raise ValueError("not a GLB")
+    return supa1.put_bytes(f"mod1/{key}/{uuid.uuid4().hex[:8]}.{name.rsplit('.', 1)[-1].lower()}", data, ct, f"mod1:{key}")["path"], None
+
+
 def plan_files(name, data, ct, key):
     """Blocking: the original in Object Storage + an image asset with thumbnails (a PDF's first page is drawn for the thumbnail)."""
     from media import make_asset
@@ -209,19 +231,23 @@ async def upload_plan(mid: str, kind: str, file: UploadFile = File(...), user=De
     m = await model(mid)
     name = (file.filename or "plan").strip()[:120]
     ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
-    if ext not in PLAN_EXT:
-        raise AppError(400, "Use an image (PNG, JPG, WEBP) or a PDF")
-    data = await file.read(MAX + 1)
-    if len(data) > MAX:
-        raise AppError(413, "Too large (max 25 MB)")
+    glb = kind == "3d" and ext in MODEL3D
+    if ext not in PLAN_EXT and not glb:
+        raise AppError(400, "Use an image (PNG, JPG, WEBP) or a PDF" + (", or a GLB / GLTF 3D model" if kind == "3d" else ""))
+    cap = MAX3D if glb else MAX
+    data = await file.read(cap + 1)
+    if len(data) > cap:
+        raise AppError(413, f"Too large (max {cap // (1024 * 1024)} MB)")
     if not data:
         raise AppError(400, "The file is empty")
+    ct = MODEL3D[ext] if glb else PLAN_EXT[ext]
     try:
-        path, a = await run_in_threadpool(plan_files, name, data, PLAN_EXT[ext], f"{mid}/{kind}")
+        path, a = await run_in_threadpool(model_file if glb else plan_files, name, data, ct, f"{mid}/{kind}")
     except Exception:  # noqa: BLE001
         raise AppError(400, "This file couldn't be read")
-    await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
-    doc = {"name": name, "ext": ext, "path": path, "asset_id": a["id"], "content_type": PLAN_EXT[ext], "size": len(data), "at": now_iso(), "by": user["name"]}
+    if a:
+        await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
+    doc = {"name": name, "ext": ext, "path": path, "asset_id": a["id"] if a else None, "content_type": ct, "size": len(data), "at": now_iso(), "by": user["name"]}
     await touch(m, {f"plan{kind}": doc}, user, f"{m['name']}: {kind.upper()} plan {name}")
     return await model_out(await model(mid), user)
 
@@ -244,13 +270,22 @@ async def plan_file(mid: str, kind: str, user=Depends(vv1.viewer)):
 
 
 # ---------- status ----------
-@router.post("/models/{mid}/confirm", summary="MOD1: Confirm — needs every required checklist row (Phase 2: at least one space)")
+@router.post("/models/{mid}/confirm", summary="MOD1/FIX1: Mark ready — needs the essentials (a space + walkthrough or gallery); other gaps stay as advice")
 async def confirm(mid: str, user=Depends(vv1.editor)):
     m = await model(mid)
     miss = [c for c in await checklist(m) if c["required"] and not c["ok"]]
     if miss:
         raise AppError(409, miss[0]["missing"], code="incomplete")
-    await touch(m, {"status": "confirmed", "confirmed_at": now_iso(), "confirmed_by": user["name"]}, user, f"Confirmed {m['name']}")
+    await touch(m, {"status": "confirmed", "confirmed_at": now_iso(), "confirmed_by": user["name"]}, user, f"Marked {m['name']} ready")
+    return await model_out(await model(mid), user)
+
+
+@router.post("/models/{mid}/unconfirm", summary="FIX1: Owner moves a Ready model back to In progress")
+async def unconfirm(mid: str, user=Depends(vv1.editor)):
+    if user["role"] != "Owner":
+        raise AppError(403, "Only the Owner can move a model back to In progress")
+    m = await model(mid)
+    await touch(m, {"status": "draft"}, user, f"{m['name']} back to In progress")
     return await model_out(await model(mid), user)
 
 
@@ -268,10 +303,14 @@ async def archive(mid: str, b: ArchiveIn, user=Depends(vv1.editor)):
 @router.delete("/models/{mid}", summary="MOD1: delete an unused model; refused 'Used by N flats — remove it from them first' (Archive instead)")
 async def delete(mid: str, user=Depends(vv1.editor)):
     m = await model(mid)
-    n = len(await users_of(mid))
+    n = len([u for u in await users_of(mid) if u["id"] != m["ref_unit_id"]])  # FIX1: its own source flat doesn't count
     if n:
         raise AppError(409, f"Used by {n} flat{'s' if n != 1 else ''} — remove it from them first", code="in_use")
+    fams = await db.projects.count_documents({"kind": "family", "flats.unit_id": m["ref_unit_id"], "deleted_at": None})
+    if fams:
+        raise AppError(409, f"Used by {fams} famil{'ies' if fams != 1 else 'y'} — archive instead", code="in_use")
     await touch(m, {"deleted_at": now_iso()}, user, f"Deleted {m['name']}")
+    await db.units.update_one({"id": m["ref_unit_id"], "model_id": mid}, {"$set": {"model_id": None}})
     return {"deleted": m["name"]}
 
 

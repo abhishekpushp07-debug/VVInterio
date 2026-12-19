@@ -20,6 +20,7 @@ import Starter from "./pages/Starter";
 import InspirationBoards from "./pages/insp1/InspirationBoards";
 import TagsStudio from "./pages/cat1/TagsStudio";
 import HomeJewels from "./pages/hj1/HomeJewels";
+import AiSettings from "./pages/studio/AiSettings";
 import Guides from "./pages/Guides";
 import People from "./pages/People";
 import ChangePassword from "./pages/ChangePassword";
@@ -210,6 +211,7 @@ export default function StaffRoutes() {
         <Route path="studio/moodboards" element={<BoardsAdmin />} />
         <Route path="studio/tags" element={<TagsStudio />} />
         <Route path="studio/home-jewels" element={<HomeJewels />} />
+        <Route path="studio/ai" element={<AiSettings />} />
         <Route path="studio/unused" element={<UnusedPictures />} />
         <Route path="studio/demo" element={<DemoData />} />
         <Route path="studio/pictures" element={<Curation />} />

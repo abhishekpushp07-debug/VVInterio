@@ -44,6 +44,9 @@
 @keyframes vv-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .vv-rise { animation: vv-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .vv-rise, .vv-fill, .vv-card, .vv-btn { animation: none; transition: none; } }
-.vv-chip { border: 1px solid rgba(31, 42, 55, 0.14); background: rgba(255, 255, 255, 0.8); color: rgba(31, 42, 55, 0.55); transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease; }
+.vv-chip { border: 1.5px dashed rgba(31, 42, 55, 0.35); background: transparent; color: rgba(31, 42, 55, 0.75); transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease; }
 .vv-chip:hover { transform: translateY(-1px); }
 .vv-chip[data-on="true"] { background: var(--vv-red); border-color: var(--vv-red); color: #fff; }
+
+/* FIX1: "Go" from Still to add flashes the target block */
+.vv-flash { outline: 3px solid #B54708; outline-offset: 4px; border-radius: 18px; transition: outline-color 0.3s ease; }

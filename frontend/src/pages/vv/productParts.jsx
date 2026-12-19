@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Archive, Info, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { ItemActions } from "./fix1Parts";
 import { api, errMsg, media } from "../../lib/api";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "../../components/ui/sheet";
 import { Switch } from "../../components/ui/switch";
@@ -12,14 +13,15 @@ const STEP = 24;
 const field = "glass min-h-[44px] rounded-2xl px-4 text-sm text-ink";
 
 function Card({ c, owner, picking, picked, onPick, open }) {
-  return <div className={cx("group relative aspect-square overflow-hidden rounded-2xl bg-paper-2 [content-visibility:auto]", picked && "ring-2 ring-[var(--vv-red,#9b1c2c)]")} data-testid={`vv-product-${c.id}`}>
+  return <div><div className={cx("group relative aspect-square overflow-hidden rounded-2xl bg-paper-2 [content-visibility:auto]", picked && "ring-2 ring-[var(--vv-red,#9b1c2c)]")} data-testid={`vv-product-${c.id}`}>
     <img src={media(c.asset_id, "thumb")} alt={c.name || "Product"} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     {picking && c.source === owner && <button onClick={() => onPick(c.id)} className="absolute inset-0" aria-label="Select" data-testid={`vv-product-check-${c.id}`}>
       <span className={cx("absolute left-2 top-2 grid h-6 w-6 place-items-center rounded-full border-2 border-white text-[11px] font-bold text-white shadow", picked ? "vv-btn" : "bg-black/25")}>{picked ? "✓" : ""}</span></button>}
     {c.default && <span className="vv-btn absolute bottom-2 left-2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold !shadow-none" data-testid={`vv-product-default-${c.id}`}>{c.first ? "First product" : "In walkthrough"}</span>}
     {c.source !== owner && <span className={cx("absolute left-2 max-w-[calc(100%-1rem)] truncate whitespace-nowrap rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-ink/70", c.default ? "top-2 max-w-[calc(100%-3.25rem)]" : "bottom-2")} data-testid={`vv-product-source-${c.id}`}>{c.label}</span>}
     {!picking && <button onClick={() => open(c)} className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-ink/70 shadow-sm transition-transform hover:scale-105" aria-label="Details" data-testid={`vv-product-info-${c.id}`}><Info className="h-4 w-4" /></button>}
-  </div>;
+  </div>
+    {!picking && c.source === owner && <ItemActions c={c} kind="product" open={open} />}</div>;
 }
 
 /* Image-only cards that render in steps of 24 as you scroll (100 per category stays quick) */

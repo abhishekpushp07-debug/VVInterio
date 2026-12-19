@@ -15,7 +15,7 @@ export const bothUnits = (s) => {
 };
 
 function Suggest({ suggestions, onAdd }) {
-  const [on, setOn] = useState(new Set(suggestions));
+  const [on, setOn] = useState(new Set())  /* FIX1: suggestions start outlined (not added) */;
   const [extra, setExtra] = useState("");
   const [more, setMore] = useState([]);
   const flip = (n) => setOn((s) => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; });
@@ -60,7 +60,7 @@ export function Spaces({ m, onSaved }) {
   };
   const edit = (list) => { setRows(list); setDirty(true); };
   const left = m.suggestions.filter((n) => !rows.some((r) => r.name.toLowerCase() === n.toLowerCase()));
-  return <section className="glass rounded-[24px] p-6" data-testid="vv-spaces">
+  return <section id="vv-target-spaces" className="glass rounded-[24px] p-6" data-testid="vv-spaces">
     <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-base font-semibold md:text-lg">Spaces <span className="text-sm font-normal text-ink/45">{rows.length}</span></h2>
       {m.can_edit && !adding && <VvQuiet onClick={() => setAdding(true)} data-testid="vv-space-add-btn"><Plus className="h-4 w-4" />Add spaces</VvQuiet>}</div>
     {adding && <Suggest suggestions={left} onAdd={(names) => save([...rows, ...names.map((name) => ({ name, unit: "ft" }))])} />}

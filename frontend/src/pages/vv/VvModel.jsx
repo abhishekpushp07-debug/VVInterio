@@ -9,6 +9,7 @@ import { ModelPatterns } from "./patternRows";
 import { ModelProducts } from "./products";
 import { ModelPdfs } from "./pdfDrop";
 import { CopyButton } from "./copy1";
+import { RecentlyDeleted, SavedPill, StillToAdd } from "./fix1Parts";
 
 function Walk({ m, onSaved }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -19,7 +20,7 @@ function Walk({ m, onSaved }) {
     catch (er) { toast.error(errMsg(er)); }
   };
   const w = m.walkthrough;
-  return <section className="glass rounded-[24px] p-6" data-testid="vv-model-walk">
+  return <section id="vv-target-walkthrough" className="glass rounded-[24px] p-6" data-testid="vv-model-walk">
     <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Footprints className="h-4 w-4 vv-text" />Walkthrough</h2>
     {m.can_edit && <form onSubmit={save} className="space-y-3">
       <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://… walkthrough link" className="glass min-h-[44px] w-full rounded-2xl px-4 text-sm text-ink" data-testid="vv-model-walk-input" />
@@ -38,7 +39,7 @@ function Walk({ m, onSaved }) {
 function Gallery({ m, onSaved }) {
   const [url, setUrl] = useState(m.gallery_url || "");
   const save = async (e) => { e.preventDefault(); try { const r = await api.put(`/vv/models/${m.id}/gallery`, { url }); toast.success("Gallery saved"); onSaved(r.data); } catch (er) { toast.error(errMsg(er)); } };
-  return <section className="glass rounded-[24px] p-6" data-testid="vv-model-gallery">
+  return <section id="vv-target-gallery" className="glass rounded-[24px] p-6" data-testid="vv-model-gallery">
     <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Images className="h-4 w-4 vv-text" />Gallery</h2>
     {m.can_edit ? <form onSubmit={save} className="flex gap-2">
       <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://… gallery link" className="glass min-h-[44px] min-w-0 flex-1 rounded-2xl px-4 text-sm text-ink" data-testid="vv-model-gallery-input" />
@@ -57,13 +58,14 @@ function Plan({ m, kind, onSaved }) {
     const fd = new FormData(); fd.append("file", f);
     try { const r = await api.post(`/vv/models/${m.id}/plans/${kind}`, fd); toast.success(`${kind.toUpperCase()} plan saved`); onSaved(r.data); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
-  return <div className="rounded-2xl border border-forest/10 bg-white/50 p-4" data-testid={`vv-plan-${kind}`}>
+  return <div id={`vv-target-plan${kind}`} className="rounded-2xl border border-forest/10 bg-white/50 p-4" data-testid={`vv-plan-${kind}`}>
     <div className="mb-3 text-sm font-semibold">{kind.toUpperCase()} plan</div>
     {p ? <a href={`${process.env.REACT_APP_BACKEND_URL}/api${p.file}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl bg-paper-2" data-testid={`vv-plan-${kind}-open`}>
-      <img src={media(p.asset_id, "card")} alt={p.name} className="aspect-[4/3] w-full object-cover" data-testid={`vv-plan-${kind}-thumb`} />
+      {p.asset_id ? <img src={media(p.asset_id, "card")} alt={p.name} className="aspect-[4/3] w-full object-cover" data-testid={`vv-plan-${kind}-thumb`} />
+        : <div className="grid aspect-[4/3] place-items-center text-sm font-semibold text-ink/60" data-testid={`vv-plan-${kind}-model`}>3D model · {p.ext?.toUpperCase()}</div>}
       <div className="flex items-center gap-1.5 px-3 py-2 text-xs text-ink/60"><FileText className="h-3.5 w-3.5" />{p.name}</div></a>
       : <div className="grid aspect-[4/3] place-items-center rounded-xl border border-dashed border-forest/15 text-xs text-ink/40">None yet</div>}
-    {m.can_edit && <><input ref={ref} type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" className="hidden" onChange={(e) => up(e.target.files[0])} data-testid={`vv-plan-${kind}-file`} />
+    {m.can_edit && <><input ref={ref} type="file" accept={kind === "3d" ? ".png,.jpg,.jpeg,.webp,.pdf,.glb,.gltf" : ".png,.jpg,.jpeg,.webp,.pdf"} className="hidden" onChange={(e) => up(e.target.files[0])} data-testid={`vv-plan-${kind}-file`} />
       <VvQuiet onClick={() => ref.current.click()} disabled={busy} className="mt-3 w-full" data-testid={`vv-plan-${kind}-upload`}><Upload className="h-4 w-4" />{busy ? "Uploading…" : p ? "Replace" : "Upload"}</VvQuiet></>}
   </div>;
 }
@@ -73,8 +75,10 @@ function Side({ m, onSaved, reload }) {
   return <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
     <section className="glass rounded-[24px] p-6" data-testid="vv-checklist">
       <ul className="space-y-2.5">{m.checklist.map((c) => <li key={c.key} className={cx("flex items-center gap-2.5 text-sm", c.ok ? "text-ink/70" : "text-ink")} data-testid={`vv-check-${c.key}`}>
-        {c.ok ? <Check className="h-4 w-4 vv-text" /> : c.attention ? <AlertTriangle className="h-4 w-4 vv-text" /> : <Circle className="h-4 w-4 text-ink/30" />}{c.ok ? { spaces: "Spaces", walkthrough: "Walkthrough", gallery: "Gallery", plan2d: "2D plan", plan3d: "3D plan", patterns: "Patterns", products: "Products" }[c.key] || c.key : c.missing}</li>)}</ul>
-      {m.can_edit && m.status !== "confirmed" && <VvButton className="mt-5 w-full" onClick={() => act(() => api.post(`/vv/models/${m.id}/confirm`), "Confirmed")} data-testid="vv-model-confirm">Confirm</VvButton>}
+        {c.ok ? <Check className="h-4 w-4 vv-text" /> : c.attention ? <AlertTriangle className="h-4 w-4 vv-text" /> : <Circle className="h-4 w-4 text-ink/30" />}{c.ok ? { spaces: "Spaces", view: "Walkthrough or gallery", walkthrough: "Walkthrough", gallery: "Gallery", plan2d: "2D plan", plan3d: "3D plan", patterns: "Patterns", products: "Products" }[c.key] || c.key : c.missing}</li>)}</ul>
+      <p className="mt-4 text-xs text-ink/55" data-testid="vv-ready-rule">Ready needs a space and a walkthrough or gallery. Everything else is advice.</p>
+      {m.can_edit && m.status !== "confirmed" && <VvButton className="mt-3 w-full" onClick={() => act(() => api.post(`/vv/models/${m.id}/confirm`), "Marked ready")} data-testid="vv-model-confirm">Mark ready</VvButton>}
+      {m.can_edit && m.status === "confirmed" && m.can_revert && <VvQuiet className="mt-3 w-full" onClick={() => act(() => api.post(`/vv/models/${m.id}/unconfirm`), "Back to In progress")} data-testid="vv-model-unconfirm">Back to In progress</VvQuiet>}
     </section>
     <section className="glass rounded-[24px] p-6" data-testid="vv-model-used">
       <div className="text-sm font-semibold" data-testid="vv-model-used-count">Used by {m.used.length} flat{m.used.length === 1 ? "" : "s"}</div>
@@ -96,13 +100,15 @@ export default function VvModel() {
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!m) return null;
   const rename = async (name) => { try { setM((await api.patch(`/vv/models/${mid}`, { name })).data); toast.success("Name saved"); return true; } catch (e) { toast.error(errMsg(e)); return false; } };
-  const badge = <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold" data-testid="vv-model-status">{m.archived ? "Archived" : m.status === "confirmed" ? "Confirmed" : "Draft"}</span>;
-  return <VvShell back={`/vv/towers/${m.tower.id}`} title={<InlineName value={m.name} canEdit={m.can_edit} onSave={rename} testid="vv-model-name" />} sub={`${m.tower.name} · from flat ${m.ref_code}`} viewOnly={!m.can_edit} right={<div className="flex flex-wrap items-center justify-end gap-2">{badge}<CopyButton kind="model" id={m.id} siteId={m.site_id} canEdit={m.can_edit} /></div>} testid="vv-model-page">
+  const badge = <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold" data-testid="vv-model-status">{m.archived ? "Archived" : m.status_label}</span>;
+  return <VvShell back={`/vv/towers/${m.tower.id}`} title={<InlineName value={m.name} canEdit={m.can_edit} onSave={rename} testid="vv-model-name" />} sub={`${m.tower.name} · from flat ${m.ref_code}`} viewOnly={!m.can_edit} right={<div className="flex flex-wrap items-center justify-end gap-2">{m.can_edit && <SavedPill />}{badge}<CopyButton kind="model" id={m.id} siteId={m.site_id} canEdit={m.can_edit} /></div>} testid="vv-model-page">
+    <StillToAdd gaps={m.gaps_list} />
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <Spaces key={m.spaces.map((s) => s.id).join()} m={m} onSaved={setM} />
         <ModelPatterns key={`p${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         <ModelProducts key={`r${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
+        {m.can_edit && <RecentlyDeleted mid={m.id} />}
         {m.can_edit && <ModelPdfs mid={m.id} />}
         <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} />
         <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} />

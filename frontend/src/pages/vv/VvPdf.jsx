@@ -80,10 +80,12 @@ export default function VvPdf() {
     </div>}
     {j.status === "done" && <>
       <Toolbar d={d} sel={sel} setSel={setSel} all={all} products={products} reload={load} />
-      <div className="space-y-8">{d.pages.filter((g) => g.candidates.some((c) => c.kind === "embedded") || g.filtered.length).map((g) => <section key={g.page} data-testid={`pdf2-page-${g.page}`}>
+      <div className="space-y-8">{d.pages.map((g) => <section key={g.page} data-testid={`pdf2-page-${g.page}`}>
         <div className="mb-2.5 flex flex-wrap items-baseline gap-2"><h3 className="text-sm font-semibold">p. {g.page}</h3>
           {g.heading && <span className="text-xs text-ink/55">{g.heading}</span>}{g.index && <span className="vv-tint rounded-full border px-2 py-0.5 text-[10px] font-semibold">Index page</span>}
-          {!g.has_text && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">No text — AI can read it</span>}</div>
+          {!g.has_text && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">No text — AI can read it</span>}
+          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${g.status === "read" ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-red-900"}`} data-testid={`pdf2-page-status-${g.page}`}>{g.status === "read" ? `Read · ${g.photos} picture${g.photos === 1 ? "" : "s"}` : "Needs review"}</span>
+          <button onClick={() => api.post(`/vv/pdfs/${jid}/pages/${g.page}/reread`).then((r) => { toast.success(`Page ${g.page} read again · ${r.data.photos} pictures`); load(); }).catch((e) => toast.error(errMsg(e)))} className="ml-auto rounded-full border border-forest/15 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70 hover:bg-white" data-testid={`pdf2-reread-${g.page}`}>Re-read page</button></div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">{g.candidates.filter((c) => c.kind === "embedded").map((c) => <PdfCard key={c.id} c={c} products={products} on={sel.has(c.id)} onPick={pick} onCrop={setCrop} onEdit={setEdit} onAccept={accept} ver={ver} />)}</div>
         {!!g.filtered.length && <details className="mt-2 text-xs text-ink/50" data-testid={`pdf2-filtered-${g.page}`}><summary className="cursor-pointer">Filtered out ({g.filtered.length})</summary>
           <ul className="mt-1 list-disc pl-5">{g.filtered.map((c) => <li key={c.id}>{c.reason}</li>)}</ul></details>}

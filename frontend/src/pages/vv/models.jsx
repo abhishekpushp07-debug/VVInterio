@@ -32,7 +32,7 @@ export function Models({ d, tid, flats }) {
     <div className="flex flex-wrap items-center gap-3">
       {d.models.map((m) => <Link key={m.id} to={`/vv/models/${m.id}`} className="glass vv-card flex min-h-[56px] items-center gap-3 rounded-2xl px-4 py-2" data-testid={`vv-model-card-${m.id}`}>
         <Layers className="h-4 w-4 vv-text" /><span><span className="block text-sm font-semibold">{m.name}</span>
-          <span className="block text-[11px] text-ink/55">{m.archived ? "Archived" : m.status === "confirmed" ? "Confirmed" : "Draft"} · {m.used_by} flat{m.used_by === 1 ? "" : "s"}</span></span></Link>)}
+          <span className="block text-[11px] text-ink/55">{m.archived ? "Archived" : m.status_label || (m.status === "confirmed" ? "Ready" : "In progress")} · {m.used_by} flat{m.used_by === 1 ? "" : "s"}{m.gaps ? <b className="ml-1 text-amber-800" data-testid={`vv-model-gaps-${m.id}`}>· {m.gaps} to add</b> : null}</span></span></Link>)}
       {d.can_edit && <VvQuiet onClick={() => { setRef(""); setOpen(true); }} disabled={!flats.length} data-testid="vv-create-model-btn"><Plus className="h-4 w-4" />Create model flat</VvQuiet>}
     </div>
     <Dialog open={open} onOpenChange={setOpen}>

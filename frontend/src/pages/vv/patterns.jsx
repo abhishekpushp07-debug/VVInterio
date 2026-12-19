@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Archive, Info, RotateCcw, Upload } from "lucide-react";
 import { toast } from "sonner";
+import { ItemActions } from "./fix1Parts";
 import { api, errMsg, media } from "../../lib/api";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "../../components/ui/sheet";
 import { Switch } from "../../components/ui/switch";
@@ -28,7 +29,7 @@ export function AddPictures({ path, onDone, testid, label = "Add patterns" }) {
 }
 
 function Card({ c, i, n, canMove, move, open }) {
-  return <div className="group relative aspect-square overflow-hidden rounded-2xl bg-paper-2" data-testid={`vv-pattern-${c.id}`}>
+  return <div><div className="group relative aspect-square overflow-hidden rounded-2xl bg-paper-2" data-testid={`vv-pattern-${c.id}`}>
     <img src={media(c.asset_id, "thumb")} alt={c.title || "Pattern"} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     {c.default && <span className="vv-btn absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[10px] font-semibold !shadow-none" data-testid={`vv-pattern-default-${c.id}`}>{c.first ? "First pattern" : "In walkthrough"}</span>}
     {c.source !== "model" && <span className="absolute bottom-2 right-2 max-w-[70%] truncate rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-ink/70" data-testid={`vv-pattern-source-${c.id}`}>{c.label}</span>}
@@ -37,7 +38,8 @@ function Card({ c, i, n, canMove, move, open }) {
       <button disabled={!i} onClick={() => move(-1)} className="grid h-7 w-7 place-items-center rounded-full bg-white/90 disabled:opacity-30" aria-label="Move left" data-testid={`vv-pattern-left-${c.id}`}><ArrowLeft className="h-3.5 w-3.5" /></button>
       <button disabled={i === n - 1} onClick={() => move(1)} className="grid h-7 w-7 place-items-center rounded-full bg-white/90 disabled:opacity-30" aria-label="Move right" data-testid={`vv-pattern-right-${c.id}`}><ArrowRight className="h-3.5 w-3.5" /></button>
     </span>}
-  </div>;
+  </div>
+    {c.source === "model" && <ItemActions c={c} kind="pattern" open={open} />}</div>;
 }
 
 export function Grid({ items, canEdit, owner, onOrder, open }) {

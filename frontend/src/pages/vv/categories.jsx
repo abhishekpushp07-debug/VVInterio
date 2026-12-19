@@ -65,7 +65,7 @@ export function CategoryBlock({ c, i, n, canEdit, owner = "model", space, flats,
   const own = c.items.filter((x) => x.source === owner);
   const stop = () => { setPicking(false); setPicked(new Set()); };
   const cur = open && (c.items.find((x) => x.id === open.id) || open);
-  return <div className="rounded-2xl border border-forest/10 bg-white/40 p-4" data-testid={`vv-prod-block-${c.name}`}>
+  return <div id={`vv-target-cat-${c.id}`} className="rounded-2xl border border-forest/10 bg-white/40 p-4" data-testid={`vv-prod-block-${c.name}`}>
     <Head c={c} i={i} n={n} canEdit={canEdit} onMove={onMove} reload={reload} pdf={pdf} picking={picking} onPick={() => (picking ? stop() : setPicking(true))} />
     {picking && <BulkBar ids={new Set([...picked].filter((id) => own.some((x) => x.id === id)))} onCancel={stop} onDone={() => { stop(); reload(); }} />}
     {c.items.length ? <ProductGrid items={c.items} owner={owner} picking={picking} picked={picked} onPick={pick} open={setOpen} /> : <p className="text-xs text-ink/40">No products yet — min {c.min}</p>}

@@ -103,17 +103,18 @@ def test_details_default_order_replace_archive(ctx, owner):  # REQ-1664..1668 (J
 def test_confirm_rule_and_needs_attention(ctx, owner):  # REQ-1669..1671 (JRN-1246/1247)
     st = ctx["sp"]["Study"]
     owner.post(f"/vv/models/{ctx['mid']}/spaces/{st}/patterns", files=files(1, 40))
-    r = owner.post(f"/vv/models/{ctx['mid']}/confirm")
-    assert r.status_code == 409 and r.json()["error"]["message"] == "Dining: 0 of min 3 patterns"
+    gaps = [g["text"] for g in owner.get(f"/vv/models/{ctx['mid']}").json()["gaps_list"]]
+    assert "Dining: add 3 more patterns" in gaps  # FIX1: the minimum is advice ("Still to add"), not a Confirm blocker
     rows = [c["missing"] for c in owner.get(f"/vv/models/{ctx['mid']}").json()["checklist"] if not c["ok"] and c["key"].startswith("patterns")]
     assert "Study: 1 of min 3 patterns" in rows and not any(x.startswith(("Living room", "Kitchen")) for x in rows)
     for name, s in pats(owner, ctx).items():
         if s["count"] < 3:
             owner.post(f"/vv/models/{ctx['mid']}/spaces/{ctx['sp'][name]}/patterns", files=files(3 - s["count"], 50 + len(name)))
+    owner.put(f"/vv/models/{ctx['mid']}/gallery", json={"url": "https://photos.app.goo.gl/tscheckPat1"})
     assert owner.post(f"/vv/models/{ctx['mid']}/confirm").json()["status"] == "confirmed"
     owner.post(f"/vv/patterns/{pats(owner, ctx)['Dining']['items'][0]['id']}/archive", json={"archived": True})
     m = owner.get(f"/vv/models/{ctx['mid']}").json()
-    assert m["status"] == "confirmed" and "Needs attention · Dining: 2 of min 3 patterns" in [c["missing"] for c in m["checklist"]]
+    assert m["status"] == "confirmed" and "Dining: add 1 more pattern" in [g["text"] for g in m["gaps_list"]]
 
 
 def test_shared_hide_pack(ctx, owner):  # REQ-1672..1674 (JRN-1248..1250)

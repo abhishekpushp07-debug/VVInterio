@@ -213,11 +213,13 @@ async def tower_page(tid: str, q: str = "", user=Depends(viewer)):
                                                       "model_id": u.get("model_id")})
     key = lambda f: (f is None, f if f is not None else 0)  # noqa: E731
     floors = [{"floor": f, "label": floor_label(f), "flats": sorted(v, key=lambda x: (len(x["code"]), x["code"]))} for f, v in sorted(groups.items(), key=lambda kv: key(kv[0]))]
+    import mod1
     types = sorted({u.get("flat_type") async for u in db.units.find({"site_id": t["site_id"], "flat_type": {"$nin": [None, ""]}, **LIVE}, {"flat_type": 1})})
     return {"project": {"id": s["id"], "name": s["name"], "test": bool(s.get("test_only"))}, "tower": {**await tower_card(t), "count": n}, "floors": floors, "shown": len(flats), "flat_types": types,
             "changes": await changes(t["site_id"], tid), "can_edit": user["role"] in ("Owner", "Designer"),
-            "models": [{"id": m["id"], "name": m["name"], "status": m["status"], "archived": bool(m.get("archived")), "used_by": await db.units.count_documents({"model_id": m["id"], **LIVE})}
-                       async for m in db.models.find({"tower_id": tid, "deleted_at": None}, {"_id": 0, "id": 1, "name": 1, "status": 1, "archived": 1}).sort("created_at", 1)]}
+            "models": [{"id": m["id"], "name": m["name"], "status": m["status"], "archived": bool(m.get("archived")), "used_by": await db.units.count_documents({"model_id": m["id"], **LIVE}),
+                        "status_label": mod1.STATUS_LABEL.get(m["status"]), "gaps": len(mod1.gaps(await mod1.checklist(m)))}  # FIX1: "N to add" on the tower page
+                       async for m in db.models.find({"tower_id": tid, "deleted_at": None}, {"_id": 0}).sort("created_at", 1)]}
 
 
 def over_msg(t, n, k):

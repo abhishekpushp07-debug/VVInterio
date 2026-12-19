@@ -79,6 +79,121 @@ def store(pool, base, data, mime, img):
     return paths, futs
 
 
+def jpeg(img):
+    b = io.BytesIO()
+    img.convert("RGB").save(b, "JPEG", quality=88)
+    return b.getvalue()
+
+
+def bands(profile, gap, minlen):
+    """Runs of 'ink' in a 1-D profile separated by ≥ gap blank cells → [(start, end)]."""
+    out, start, blank = [], None, 0
+    for i, v in enumerate(list(profile) + [0] * gap):
+        if v:
+            start, blank = (i if start is None else start), 0
+        elif start is not None:
+            blank += 1
+            if blank >= gap:
+                if i - blank + 1 - start >= minlen:
+                    out.append((start, i - blank + 1))
+                start, blank = None, 0
+    return out
+
+
+def boxes_of(img):
+    """FIX1 XY-cut on a scanned page: blank rows split bands, blank columns split each band; thin text lines are dropped."""
+    import numpy as np
+    g = img.convert("L")
+    sc = 300 / max(g.size)
+    small = np.asarray(g.resize((max(1, int(g.width * sc)), max(1, int(g.height * sc))))) < 230
+    H, W = small.shape
+    out = []
+    for y0, y1 in bands(small.sum(1) > 0.01 * W, max(3, H // 60), max(4, H // 12)):
+        for x0, x1 in bands(small[y0:y1].sum(0) > 0.02 * (y1 - y0), max(3, W // 50), max(4, W // 10)):
+            sub = small[y0:y1, x0:x1]
+            if sub.mean() > 0.25 and (x1 - x0) * (y1 - y0) >= 0.03 * W * H:  # photos are dense; paragraphs of text are not
+                out.append(tuple(int(v / sc) for v in (x0, y0, x1, y1)))
+    return out
+
+
+def split_scan(doc, page):
+    """A page that is one big raster (≥ 80 % of the page, almost no live text) with ≥ 2 product blocks → [(page bbox, crop image)]."""
+    infos = [x for x in page.get_image_info(xrefs=True) if x.get("xref")]
+    pw, ph = page.rect.width, page.rect.height
+    if len(infos) != 1 or len(page.get_text("words")) > 15:
+        return None
+    x0, y0, x1, y1 = infos[0]["bbox"]
+    if (x1 - x0) * (y1 - y0) < 0.8 * pw * ph:
+        return None
+    _, _, img = picture(doc, infos[0]["xref"])
+    found = boxes_of(img)
+    if len(found) < 2:
+        return None
+    fx, fy = (x1 - x0) / img.width, (y1 - y0) / img.height
+    return [((x0 + a * fx, y0 + b * fy, x0 + c * fx, y0 + d * fy), img.crop((a, b, c, d))) for a, b, c, d in found]
+
+
+def read_page(doc, i, page, jid, seen, pool):
+    """One page → its candidates (embedded pictures, scanned-page crops, the whole-page render unless the page is text only)."""
+    futs, order, cands = [], 0, []
+    for info in page.get_images(full=True):
+        xref = info[0]
+        if xref not in seen:
+            try:
+                raw, mime, img = picture(doc, xref)
+            except Exception:
+                continue
+            paths, f = store(pool, f"{APP_NAME}/spec1/pdf/{jid}/x{xref}", raw, mime, img)
+            futs += f
+            seen[xref] = {"w": img.width, "h": img.height, "phash": phash(img), "paths": paths}
+        order += 1
+        cands.append({"id": f"pc-{uuid.uuid4().hex[:12]}", "job_id": jid, "page": i + 1, "kind": "embedded", "xref": xref, "order": order, **seen[xref],
+                      "status": "candidate", "reason": None, "crop": None, "item_id": None})
+    text = len(page.get_text("words"))
+    if not page.get_images(full=True) and text >= 5:  # FIX1: a text-only page adds no whole-page picture
+        return cands, futs
+    for k, (box, crop) in enumerate(split_scan(doc, page) or []):  # FIX1: a scanned page → one picture per product
+        paths, f = store(pool, f"{APP_NAME}/spec1/pdf/{jid}/p{i + 1}c{k}", jpeg(crop), "image/jpeg", crop)
+        futs += f
+        cands.append({"id": f"pc-{uuid.uuid4().hex[:12]}", "job_id": jid, "page": i + 1, "kind": "embedded", "xref": None, "order": 100 + k, "w": crop.width, "h": crop.height,
+                      "phash": phash(crop), "paths": paths, "status": "candidate", "reason": None, "crop": None, "item_id": None, "bbox": box, "split": True})
+    pix = page.get_pixmap(dpi=150)
+    img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples) if pix.n == 3 else Image.frombytes("RGB", (pix.width, pix.height), fitz.Pixmap(fitz.csRGB, pix).samples)
+    b = io.BytesIO()
+    img.save(b, "JPEG", quality=88)
+    paths, f = store(pool, f"{APP_NAME}/spec1/pdf/{jid}/p{i + 1}", b.getvalue(), "image/jpeg", img)
+    futs += f
+    cands.append({"id": f"pc-{uuid.uuid4().hex[:12]}", "job_id": jid, "page": i + 1, "kind": "page", "order": 0, "w": img.width, "h": img.height, "phash": phash(img),
+                  "paths": paths, "status": "candidate", "reason": None, "crop": None, "item_id": None})
+    return cands, futs
+
+
+def mark_scans(cands):
+    for c in cands:  # the whole scan a page was split from stays visible but out of the way
+        if c["kind"] == "embedded" and not c.get("split") and any(x.get("split") and x["page"] == c["page"] for x in cands):
+            c.update(status="filtered", reason="Scanned page — split into separate products")
+
+
+def reread(jid, n):
+    """FIX1 'Re-read page': rebuild one page's candidates (ones already added stay), then refresh the free suggestions."""
+    j = db.pdf_jobs.find_one({"id": jid}, {"_id": 0})
+    data, _ = get_object(j["pdf_path"])
+    doc = fitz.open(stream=data, filetype="pdf")
+    with ThreadPoolExecutor(4) as pool:
+        got, futs = read_page(doc, n - 1, doc[n - 1], jid, {}, pool)
+        for x in futs:
+            x.result()
+    mark_scans(got)
+    classify(got, doc.page_count)
+    db.pdf_candidates.delete_many({"job_id": jid, "page": n, "status": {"$ne": "added"}})
+    if got:
+        db.pdf_candidates.insert_many(got)
+    if j.get("pdf2"):
+        import pdf2_text
+        pdf2_text.run(db, j, doc, list(db.pdf_candidates.find({"job_id": jid}, {"_id": 0})))
+    return len([c for c in got if c["kind"] == "embedded" and c["status"] == "candidate"])
+
+
 def process(j):
     jid = j["id"]
     data, _ = get_object(j["pdf_path"])
@@ -87,32 +202,13 @@ def process(j):
     seen, cands = {}, []
     with ThreadPoolExecutor(8) as pool:
         for i, page in enumerate(doc):
-            futs, order = [], 0
-            for info in page.get_images(full=True):
-                xref = info[0]
-                if xref not in seen:
-                    try:
-                        raw, mime, img = picture(doc, xref)
-                    except Exception:
-                        continue
-                    paths, f = store(pool, f"{APP_NAME}/spec1/pdf/{jid}/x{xref}", raw, mime, img)
-                    futs += f
-                    seen[xref] = {"w": img.width, "h": img.height, "phash": phash(img), "paths": paths}
-                order += 1
-                cands.append({"id": f"pc-{uuid.uuid4().hex[:12]}", "job_id": jid, "page": i + 1, "kind": "embedded", "xref": xref, "order": order, **seen[xref],
-                              "status": "candidate", "reason": None, "crop": None, "item_id": None})
-            pix = page.get_pixmap(dpi=150)
-            img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples) if pix.n == 3 else Image.frombytes("RGB", (pix.width, pix.height), fitz.Pixmap(fitz.csRGB, pix).samples)
-            b = io.BytesIO()
-            img.save(b, "JPEG", quality=88)
-            paths, f = store(pool, f"{APP_NAME}/spec1/pdf/{jid}/p{i + 1}", b.getvalue(), "image/jpeg", img)
-            futs += f
-            cands.append({"id": f"pc-{uuid.uuid4().hex[:12]}", "job_id": jid, "page": i + 1, "kind": "page", "order": 0, "w": img.width, "h": img.height, "phash": phash(img),
-                          "paths": paths, "status": "candidate", "reason": None, "crop": None, "item_id": None})
+            got, futs = read_page(doc, i, page, jid, seen, pool)
+            cands += got
             for x in futs:
                 x.result()
             db.pdf_jobs.update_one({"id": jid}, {"$set": {"page": i + 1, "heartbeat": now()}})
             time.sleep(PAUSE)
+    mark_scans(cands)
     classify(cands, doc.page_count)
     if cands:
         db.pdf_candidates.insert_many(cands)

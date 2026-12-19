@@ -144,7 +144,14 @@ async def review(jid: str, user=Depends(vv1.editor)):
         p = pages.get(c["page"], {})
         g = by.setdefault(c["page"], {"page": c["page"], "heading": p.get("heading"), "index": p.get("index"), "has_text": p.get("has_text"), "candidates": [], "filtered": []})
         g["filtered" if c["status"] == "filtered" else "candidates"].append(cand_out(c, j, cats))
-    out["pages"] = list(by.values())
+    for n in range(1, (j.get("pages") or 0) + 1):  # FIX1: every page gets a status — text-only pages too
+        p = pages.get(n, {})
+        by.setdefault(n, {"page": n, "heading": p.get("heading"), "index": p.get("index"), "has_text": p.get("has_text"), "candidates": [], "filtered": []})
+    for g in by.values():
+        photos = [c for c in g["candidates"] if c["kind"] == "embedded"]
+        g["status"] = "read" if photos or g.get("has_text") or g.get("index") else "needs review"
+        g["photos"] = len(photos)
+    out["pages"] = sorted(by.values(), key=lambda g: g["page"])
     tally = {}
     for g in out["pages"]:
         for c in g["candidates"]:
@@ -294,6 +301,19 @@ async def add(jid: str, b: AddIn, user=Depends(vv1.editor)):
     return {"added": added, "as": what, "refused": refused}
 
 
+@router.post("/pdfs/{jid}/pages/{n}/reread", summary="FIX1: Re-read page — rebuild only this page's pictures (ones already added stay)")
+async def reread_page(jid: str, n: int, user=Depends(vv1.editor)):
+    import pdf1_worker
+    j = await job(jid)
+    if j["status"] != "done":
+        raise AppError(409, "Wait until the PDF is read")
+    if not 1 <= n <= (j.get("pages") or 0):
+        raise AppError(404, "No such page")
+    found = await run_in_threadpool(pdf1_worker.reread, jid, n)
+    await vv1.log(j["site_id"], "pdf", f"Re-read page {n} of {j['name']}", user, j["tower_id"], model_id=j["pdf2"]["model_id"])
+    return {"page": n, "photos": found}
+
+
 # ---------- Improve with AI ----------
 @router.get("/pdfs/{jid}/ai", summary="PDF2: Improve with AI — estimate (calls, dollars, cap $0.50) and the last run's state; nothing runs from here")
 async def ai_estimate(jid: str, user=Depends(vv1.editor)):
@@ -308,6 +328,11 @@ async def ai_run(jid: str, user=Depends(vv1.editor)):
     j = await job(jid)
     if j["status"] != "done":
         raise AppError(409, "Wait until the PDF is read")
+    import paid_ai
+    if not await paid_ai.is_on("pdf2"):  # FIX1: Owner switch; no call is made
+        raise AppError(423, "AI is switched off by the Owner", code="paused")
+    if not os.environ.get("EMERGENT_LLM_KEY"):
+        raise AppError(503, "The AI key is missing — ask support to check the Universal Key", code="no_key")
     if (j["pdf2"].get("ai") or {}).get("status") == "running" and jid in _tasks and not _tasks[jid].done():
         raise AppError(409, "Improve with AI is already running for this PDF")
     if await pdf2_ai.spent_on(jid) >= pdf2_ai.CAP - 0.005:

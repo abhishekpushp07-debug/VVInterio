@@ -17,8 +17,9 @@ FEATURES = {"growth": "Growth concepts (AI specs, vision checks, images)", "pric
             "vibe3": "VIBE3 — AI-made photos for Home vibe rows, AI-only rule (own ₹1,500 cap; turns itself off after each batch)",
             "mbr6": "MBR6 — AI-made photos to replace flawed room-board pictures (own ₹800 cap; turns itself off after each batch)",
             "mbr6b": "MBR6b — portrait / square AI photos for room-board slots (own ₹800 cap; turns itself off after each batch)",
-            "hj": "HJ1/HJ2 — Home Jewels picture checks (₹1,000 cap shared; turns itself off after each run)"}
-DEFAULT_ON = {"price_narrative"}  # user-triggered Selection-flow feature: on unless the Owner turns it off
+            "hj": "HJ1/HJ2 — Home Jewels picture checks (₹1,000 cap shared; turns itself off after each run)",
+            "pdf2": "Improve PDF with AI (Claude; max $0.50 per PDF; runs only when staff tap Run)"}
+DEFAULT_ON = {"price_narrative", "pdf2"}  # user-triggered Selection-flow feature: on unless the Owner turns it off
 
 
 def paused_message(feature):

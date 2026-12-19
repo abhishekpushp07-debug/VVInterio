@@ -9,6 +9,8 @@ PRICE = re.compile(r"\b(?:mrp|price|offer|deal)\b\s*[:.\-]?\s*(?:₹|rs\.?|inr)?
 NUM = r"(\d+(?:\.\d+)?)"
 UNIT = r"\s*(mm|cm|m|in|inch|inches|ft|\"|”)?"
 LABELLED = re.compile(rf"\bW\s*[:.]?\s*{NUM}{UNIT}\s*[x×*,/]?\s*D\s*[:.]?\s*{NUM}{UNIT}(?:\s*[x×*,/]?\s*H\s*[:.]?\s*{NUM}{UNIT})?", re.I)
+ROUND = re.compile(rf"[Øø⌀]\s*{NUM}{UNIT}\s*[x×*,/]?\s*H\s*[:.]?\s*{NUM}{UNIT}", re.I)  # FIX1: Ø18 × H32 cm (round items: w = d = Ø)
+CODE = re.compile(r"\b([A-Z]{1,4}[-/ ]?\d{2,5}[A-Z]?)\b")  # FIX1: product codes — MD-104, VS 204, TR310A
 PLAIN = re.compile(rf"(?<![\d.]){NUM}\s*[x×*]\s*{NUM}(?:\s*[x×*]\s*{NUM})?{UNIT}", re.I)
 INDEX_LINE = re.compile(r"^\s*([A-Za-z][A-Za-z &/'’-]{2,40}?)\s*(?:\.{2,}|…+|·+|-{2,}|\s)\s*(?:p\.?|pages?)?\s*(\d{1,3})\s*(?:(?:[–—\-·~]|to)\s*(\d{1,3}))?\s*$")
 SKIP_NAME = re.compile(r"^(page|p\.)\s*\d+$|^\d+$|www\.|@|\.com\b|catalog|catalogue|collection\s*\d{4}", re.I)
@@ -29,8 +31,12 @@ def to_cm(vals, unit):
 def size_of(text):
     """{'w','d','h'} in cm from 'W 2100 × D 900 × H 850 mm', '210×90×85 cm', '210 x 90 cm' … or None."""
     t = no_prices(text)
+    r = ROUND.search(t)
     m = LABELLED.search(t)
-    if m:
+    if r and not m:
+        unit = r.group(4) or r.group(2)
+        vals = to_cm([r.group(1), r.group(1), r.group(3)], unit)
+    elif m:
         g = m.groups()
         unit = next((u for u in (g[5], g[3], g[1]) if u), None)
         vals = to_cm([g[0], g[2], g[4]], unit)
@@ -103,6 +109,25 @@ def near_name(lines, box, heading):
     return best and best[1]
 
 
+def code_of(text):
+    t = PLAIN.sub(" ", LABELLED.sub(" ", ROUND.sub(" ", no_prices(text))))  # sizes out first, so W 48 / H 600 never read as codes
+    m = CODE.search(t)
+    return m.group(1).replace(" ", "-") if m and not re.fullmatch(r"[A-Z]?\d+", m.group(1)) else None
+
+
+def near_code(lines, box):
+    """FIX1: the product code on the caption lines right under / beside the picture."""
+    if not box:
+        return None
+    x0, y0, x1, y1 = box
+    best = None
+    for t, (a, b, c, d), _ in lines:
+        k = code_of(t)
+        if k and min(c, x1) - max(a, x0) > 0 and -40 < b - y1 < 200 and (best is None or b - y1 < best[0]):
+            best = (b - y1, k)
+    return best and best[1]
+
+
 def near_size(lines, box):
     if not box:
         return None
@@ -141,8 +166,9 @@ def run(db, j, doc, cands):
         db.pdf2_pages.insert_many(rows)
     for c in cands:
         p = info.get(c["page"], {})
-        box = p.get("boxes", {}).get(c.get("xref")) if c["kind"] == "embedded" else None
+        box = (c.get("bbox") or p.get("boxes", {}).get(c.get("xref"))) if c["kind"] == "embedded" else None  # FIX1: crops of scanned pages carry their own box
         cat = idx.get(c["page"]) or (singular(p["heading"]) if p.get("heading") else None)
         s = {"category": cat, "name": near_name(p.get("lines", []), box, p.get("heading")) if box else None, "size": near_size(p.get("lines", []), box),
+             "code": near_code(p.get("lines", []), box),
              "from": "index" if idx.get(c["page"]) else "heading" if cat else None}
         db.pdf_candidates.update_one({"id": c["id"]}, {"$set": {"pdf2": s}})

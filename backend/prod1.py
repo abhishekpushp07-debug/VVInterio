@@ -98,8 +98,9 @@ async def check_rows(m):
     if not any(sets.values()):
         return []
     if not short:
-        return [{"key": "products", "ok": True, "missing": f"Every category has {MIN} products", "required": True}]
-    return [{"key": f"products:{c['id']}", "ok": False, "missing": f"{s['name']} · {c['name']}: {c['count']} of min {MIN}", "required": True} for s, c in short]
+        return [{"key": "products", "ok": True, "missing": f"Every category has {MIN} products", "required": False}]
+    return [{"key": f"products:{c['id']}", "ok": False, "missing": f"{s['name']} · {c['name']}: {c['count']} of min {MIN}", "required": False,  # FIX1: advice
+             "gap": f"{s['name']} · {c['name']}: add {MIN - c['count']} more product{'s' if MIN - c['count'] != 1 else ''}", "target": f"cat-{c['id']}"} for s, c in short]
 
 
 async def pack_rows(u, m, out):

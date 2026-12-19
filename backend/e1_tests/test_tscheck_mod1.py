@@ -101,14 +101,16 @@ def test_walk_gallery_plans_checklist(ctx, owner):  # REQ-1636 / REQ-1637 (JRN-1
     assert all(c["ok"] for c in m["checklist"] if not c["key"].startswith("patterns"))  # PAT1 rows are tested in test_tscheck_pat1
 
 
-def test_confirm_needs_a_space(ctx, owner):  # REQ-1638 (JRN-1224)
+def test_confirm_needs_a_space(ctx, owner):  # REQ-1638 (JRN-1224); FIX1: Mark ready = a space + a walkthrough or gallery, the rest is advice
     m = owner.post(f"/vv/towers/{ctx['aqua']}/models", json={"ref_unit_id": ctx["flats"]["108"]}).json()
-    assert [c["missing"] for c in m["checklist"] if not c["ok"]][:2] == ["Add at least one space first", "No walkthrough yet"]
+    assert [c["missing"] for c in m["checklist"] if not c["ok"]][:3] == ["Add at least one space first", "Add a walkthrough or a gallery link first", "No walkthrough yet"]
     r = owner.post(f"/vv/models/{m['id']}/confirm")
     assert r.status_code == 409 and r.json()["error"]["message"] == "Add at least one space first"
     owner.put(f"/vv/models/{m['id']}/spaces", json={"spaces": [{"name": "Living room"}]})
-    r = owner.post(f"/vv/models/{m['id']}/confirm")  # PAT1 plugs in: every space needs 3 patterns
-    assert r.status_code == 409 and r.json()["error"]["message"] == "Living room: 0 of min 3 patterns"
+    r = owner.post(f"/vv/models/{m['id']}/confirm")
+    assert r.status_code == 409 and r.json()["error"]["message"] == "Add a walkthrough or a gallery link first"
+    gaps = owner.get(f"/vv/models/{m['id']}").json()["gaps_list"]
+    assert "Living room: add 3 more patterns" in [g["text"] for g in gaps]  # PAT1 minimum is advice now
     mdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
     mdb.models.update_one({"id": m["id"]}, {"$set": {"status": "confirmed"}})
     ctx["m108"] = m["id"]
@@ -150,7 +152,7 @@ def test_apply_used_by_pack_light(ctx, owner, mdb):  # REQ-1639..1643 (JRN-1225.
 
 def test_delete_archive_undo(ctx, owner, mdb):  # REQ-1644..1646 (JRN-1230/1231)
     r = owner.delete(f"/vv/models/{ctx['m108']}")
-    assert r.status_code == 409 and r.json()["error"]["message"] == "Used by 5 flats — remove it from them first"
+    assert r.status_code == 409 and r.json()["error"]["message"] == "Used by 4 flats — remove it from them first"  # FIX1: its own source flat (108) no longer counts
     assert owner.post(f"/vv/models/{ctx['m108']}/archive", json={"archived": True}).json()["archived"] is True
     page = owner.get(f"/vv/towers/{ctx['aqua']}").json()
     assert next(m for m in page["models"] if m["id"] == ctx["m108"])["archived"] is True

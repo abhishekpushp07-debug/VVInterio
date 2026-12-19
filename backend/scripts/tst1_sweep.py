@@ -11,7 +11,7 @@ from pymongo import MongoClient
 
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
-RX = {"$regex": "^(uitest|tscheck)", "$options": "i"}
+RX = {"$regex": sys.argv[sys.argv.index("--rx") + 1] if "--rx" in sys.argv else "^(uitest|tscheck)", "$options": "i"}  # FIX1: --rx "^TEST tscheck" for the 180 missed families
 LINK_FIELDS = ["site_id", "family_id", "project_id", "unit_id", "owner_id", "tower_id", "model_id", "session_id", "board_id"]
 SKIP = {"users", "ai_calls", "audit", "sync_versions", "supa1_state", "paid_ai_switch", "assets", "store_files"}
 

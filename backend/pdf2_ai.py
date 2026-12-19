@@ -77,7 +77,7 @@ async def estimate(j):
 
 
 async def spent_on(jid):
-    r = await db.ai_calls.aggregate([{"$match": {"kind": KIND, "job_id": jid}}, {"$group": {"_id": None, "usd": {"$sum": "$cost_usd"}}}]).to_list(1)
+    r = await db.ai_calls.aggregate([{"$match": {"kind": KIND, "job_id": jid, "ok": True, "mock": {"$ne": True}}}, {"$group": {"_id": None, "usd": {"$sum": "$cost_usd"}}}]).to_list(1)  # FIX1: real successful spend only
     return round(r[0]["usd"], 4) if r else 0.0
 
 
@@ -98,6 +98,20 @@ async def real_call(text, images):
     chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"pdf2-{uuid.uuid4().hex[:8]}", system_message=SYSTEM).with_model(PROVIDER, MODEL)
     files = [ImageContent(image_base64=b) for b in images]
     return await chat.send_message(UserMessage(text=text, file_contents=files) if files else UserMessage(text=text))
+
+
+def why(err):
+    """FIX1: one plain sentence per failure cause (the raw error stays in ai_calls.error)."""
+    e = (err or "").lower()
+    if "budget" in e or "balance" in e or "insufficient" in e or "credit" in e or "402" in e:
+        return "AI balance is low — Profile → Universal Key → Add balance"
+    if "emergent_llm_key" in e or "api key" in e or "401" in e or "unauthor" in e:
+        return "The AI key is missing or not accepted — ask support to check the Universal Key"
+    if "429" in e or "rate" in e:
+        return "AI service is busy — try again in a minute"
+    if "timeout" in e or "timed out" in e:
+        return "AI service took too long — try again"
+    return "AI service error — try again"
 
 
 def parse(reply):
@@ -126,13 +140,13 @@ async def run(jid, user, call=None, cap=CAP):
             try:
                 reply = await call(b["text"], imgs)
             except Exception as e:  # noqa: BLE001
-                ok, reply = False, str(e)
+                ok, reply = False, f"{type(e).__name__}: {e}"
             usd = min(b["est"], cost(tokens(SYSTEM + b["text"]) + 400 * len(imgs), tokens(reply)))
             await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": KIND, "model": MODEL, "ok": ok, "cost_usd": usd, "job_id": jid, "ms": int(1000 * (time.time() - t)),
-                                          "detail": f"{len(b['ids'])} pictures, {len(imgs)} thumbnails"[:300], "at": now_iso(), **({"mock": True} if call is not real_call else {})})
-            spent, calls = round(spent + usd, 4), calls + 1
+                                          "detail": f"{len(b['ids'])} pictures, {len(imgs)} thumbnails"[:300], "at": now_iso(), **({} if ok else {"error": reply[:300]}), **({"mock": True} if call is not real_call else {})})
+            spent, calls = round(spent + (usd if ok else 0), 4), calls + 1  # FIX1: a failed call never counts
             if not ok:
-                state.update(status="failed", message=f"AI stopped: {reply[:120]}")
+                state.update(status="failed", message=why(reply))
                 break
             for it in parse(reply):
                 if it.get("id") in b["ids"]:
@@ -147,7 +161,7 @@ async def run(jid, user, call=None, cap=CAP):
             state["status"] = "done"
     finally:
         if state["status"] == "running":
-            state.update(status="failed", message="AI stopped")
+            state.update(status="failed", message="AI stopped before it finished (the server restarted or a picture couldn't be read) — try again")
         state.update(calls=calls, spent=spent, pictures=got, finished_at=now_iso())
         await db.pdf_jobs.update_one({"id": jid}, {"$set": {"pdf2.ai": state}})
     return state

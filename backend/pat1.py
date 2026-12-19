@@ -65,8 +65,10 @@ async def check_rows(m):
     if not m.get("spaces"):
         return []
     if not short:
-        return [{"key": "patterns", "ok": True, "missing": f"Every space has {MIN} patterns", "required": True}]
-    return [{"key": f"patterns:{s['id']}", "ok": False, "missing": f"{s['name']}: {len(sets.get(s['id'], []))} of min {MIN} patterns", "required": True} for s in short]
+        return [{"key": "patterns", "ok": True, "missing": f"Every space has {MIN} patterns", "required": False}]
+    return [{"key": f"patterns:{s['id']}", "ok": False, "missing": f"{s['name']}: {len(sets.get(s['id'], []))} of min {MIN} patterns", "required": False,  # FIX1: advice
+             "gap": f"{s['name']}: add {MIN - len(sets.get(s['id'], []))} more pattern{'s' if MIN - len(sets.get(s['id'], [])) != 1 else ''}", "target": f"space-{s['id']}"}
+            for s in short]
 
 
 async def pack_rows(u, m, out):

@@ -172,8 +172,9 @@ def test_confirm_rule_and_needs_attention(ctx, owner, mdb):  # REQ-1729/1730 (JR
         mdb.vv_items.insert_many([{"id": uuid.uuid4().hex, "kind": "pattern", "owner_kind": "model", "owner_id": ctx["mid"], "space_id": s["id"], "space_key": s["name"].lower(),
                                    "site_id": ctx["sid"], "tower_id": ctx["tw"]["Aqua"], "asset_id": "tscheck", "order": i, "hidden_units": [], "archived_at": None,
                                    "deleted_at": None} for i in range(3)])
-    r = owner.post(f"/vv/models/{ctx['mid']}/confirm")
-    assert r.status_code == 409 and r.json()["error"]["message"] == "Living room · TV cabinet: 7 of min 10"
+    gaps = [g["text"] for g in owner.get(f"/vv/models/{ctx['mid']}").json()["gaps_list"]]
+    assert "Living room · TV cabinet: add 3 more products" in gaps  # FIX1: the minimum is advice, not a Confirm blocker
+    owner.put(f"/vv/models/{ctx['mid']}/gallery", json={"url": "https://photos.app.goo.gl/tscheckProd1"})
     c = cats(owner, ctx)
     for name in ("TV cabinet", "Trophy cabinet"):
         fill(mdb, mdb.vv_categories.find_one({"id": c[name]["id"]}, {"_id": 0}), 10 - c[name]["count"], 2000)
@@ -184,7 +185,7 @@ def test_confirm_rule_and_needs_attention(ctx, owner, mdb):  # REQ-1729/1730 (JR
     tv = cats(owner, ctx)["TV cabinet"]["items"]
     owner.post(f"/vv/products/{tv[0]['id']}/archive", json={"archived": True})
     m = owner.get(f"/vv/models/{ctx['mid']}").json()
-    assert m["status"] == "confirmed" and "Needs attention · Living room · TV cabinet: 9 of min 10" in [x["missing"] for x in m["checklist"]]
+    assert m["status"] == "confirmed" and "Living room · TV cabinet: add 1 more product" in [g["text"] for g in m["gaps_list"]]
     owner.post(f"/vv/products/{tv[0]['id']}/archive", json={"archived": False})
 
 

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { AddPictures, Archived, Details, Grid } from "./patterns";
 import { cx } from "./kit";
+import { useItemsChanged } from "./fix1Parts";
 
 /* PAT1 on the model page: one row per space — "2 / 10", Add patterns, image-only cards with ⓘ */
 export function ModelPatterns({ mid, onChange, stamp }) {
@@ -12,13 +13,14 @@ export function ModelPatterns({ mid, onChange, stamp }) {
   const [open, setOpen] = useState(null);
   const load = useCallback(() => api.get(`/vv/models/${mid}/patterns`).then((r) => setD(r.data)).catch(() => {}), [mid]);
   useEffect(() => { load(); }, [load, stamp]);
+  useItemsChanged(load);
   const done = () => { load(); onChange(); };
   if (!d || !d.spaces.length) return null;
   const order = (sid) => (ids) => api.put(`/vv/models/${mid}/spaces/${sid}/order`, { ids }).then((r) => setD(r.data)).catch((e) => toast.error(errMsg(e)));
   const space = open && d.spaces.find((s) => s.items.some((c) => c.id === open.id));
   return <section className="glass rounded-[24px] p-6" data-testid="vv-patterns">
     <h2 className="mb-5 text-base font-semibold md:text-lg">Patterns</h2>
-    <div className="space-y-7">{d.spaces.map((s) => <div key={s.id} data-testid={`vv-pattern-space-${s.name}`}>
+    <div className="space-y-7">{d.spaces.map((s) => <div key={s.id} id={`vv-target-space-${s.id}`} data-testid={`vv-pattern-space-${s.name}`}>
       <div className="mb-2.5 flex items-center gap-3">
         <span className="text-sm font-semibold">{s.name}</span>
         <span className={cx("text-xs font-semibold", s.count < s.min ? "vv-text" : "text-ink/45")} data-testid={`vv-pattern-count-${s.name}`}>{s.count} / {s.max}</span>
@@ -38,7 +40,8 @@ export function SharedPatterns({ kind, oid, onChange, stamp }) {
   const [show, setShow] = useState(false);
   const [open, setOpen] = useState(null);
   const fetch = useCallback(() => api.get(`/vv/shared/${kind}/${oid}/patterns`).then((r) => setD(r.data)).catch(() => {}), [kind, oid]);
-  useEffect(() => { fetch(); }, [fetch, stamp]);  // stamp changes after an Undo on the page
+  useEffect(() => { fetch(); }, [fetch, stamp]);
+  useItemsChanged(fetch);  // stamp changes after an Undo on the page
   const load = () => { fetch(); onChange && onChange(); };  // Recent changes on the page follow
   if (!d) return null;
   const n = d.spaces.reduce((a, s) => a + s.count, 0);

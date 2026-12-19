@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
+import { useItemsChanged } from "./fix1Parts";
 import { api, errMsg } from "../../lib/api";
 import { AddCategories, CategoryBlock, saveOrder } from "./categories";
 import { PdfDrop } from "./pdfDrop";
@@ -13,6 +14,7 @@ export function ModelProducts({ mid, onChange, stamp }) {
   const [d, setD] = useState(null);
   const loadSum = useCallback(() => api.get(`/vv/models/${mid}/products`).then((r) => { setSum(r.data); setSid((x) => x || r.data.spaces[0]?.id); }).catch(() => {}), [mid]);
   const loadSpace = useCallback(() => sid && api.get(`/vv/models/${mid}/spaces/${sid}/products`).then((r) => setD(r.data)).catch(() => {}), [mid, sid]);
+  useItemsChanged(useCallback(() => { loadSum(); loadSpace(); }, [loadSum, loadSpace]));
   useEffect(() => { loadSum(); }, [loadSum, stamp]);
   useEffect(() => { loadSpace(); }, [loadSpace, stamp]);
   if (!sum || !sum.spaces.length) return null;

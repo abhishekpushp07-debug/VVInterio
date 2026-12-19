@@ -102,12 +102,22 @@ html.lg-solid .lg-glass, html.lg-solid .glass { background: var(--lg-spec) paddi
 @media (prefers-reduced-motion: reduce) { body::after { display: none; } .lg-bubbles > i, .lg-skeleton { animation: none !important; } }
 html.lg-still body::after { display: none; }
 
-/* LG.12 — toasts (sonner) and dialog scrims: light, never a dark wash */
-html [data-sonner-toaster][data-theme] { --normal-bg: rgba(255,255,255,.66); --normal-border: rgba(255,255,255,.85); --normal-text: #1F2A37; }
-html [data-sonner-toaster] [data-sonner-toast][data-styled=true] { border-radius: 22px; -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
-  background: var(--lg-spec), rgba(255,255,255,.66); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(216,194,154,.22), 0 14px 36px rgba(31,42,55,.12); }
-html [data-sonner-toaster] [data-sonner-toast] [data-button][data-action] { border-radius: 999px; color: #fff; background: linear-gradient(180deg, var(--vv-sky-aa-1), var(--vv-sky-aa-2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
-html.lg-solid [data-sonner-toaster] [data-sonner-toast][data-styled=true] { -webkit-backdrop-filter: none; backdrop-filter: none; background: #FBF8F3; }
+/* LG.12 → FIX1 — toasts (sonner): one solid, high-contrast style. Light: #1F1F1F on #FFFFFF (16.1:1); dark: #F5F5F5 on #1C1C1E (16.4:1). No glass, no blur. */
+html [data-sonner-toaster] { --normal-bg: #FFFFFF; --normal-border: #CFC8BC; --normal-text: #1F1F1F; }
+html [data-sonner-toaster]:is([data-theme="dark"],[data-sonner-theme="dark"]) { --normal-bg: #1C1C1E; --normal-border: #48484A; --normal-text: #F5F5F5; }
+html [data-sonner-toaster] [data-sonner-toast][data-styled=true] { border-radius: 18px; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background: var(--normal-bg) !important; color: var(--normal-text) !important; border: 1px solid var(--normal-border) !important; box-shadow: 0 10px 30px rgba(0,0,0,.18) !important; opacity: 1; }
+html [data-sonner-toaster] [data-sonner-toast][data-styled=true] [data-title] { color: var(--normal-text) !important; font-weight: 600; }
+html [data-sonner-toaster] [data-sonner-toast][data-styled=true] [data-description] { color: var(--normal-text) !important; opacity: .86; }
+html [data-sonner-toaster]:is([data-theme="light"],[data-sonner-theme="light"]) [data-sonner-toast][data-type="success"] [data-icon] { color: #157F3D; }
+html [data-sonner-toaster]:is([data-theme="light"],[data-sonner-theme="light"]) [data-sonner-toast][data-type="error"] [data-icon] { color: #B42318; }
+html [data-sonner-toaster]:is([data-theme="light"],[data-sonner-theme="light"]) [data-sonner-toast][data-type="warning"] [data-icon] { color: #B54708; }
+html [data-sonner-toaster]:is([data-theme="dark"],[data-sonner-theme="dark"]) [data-sonner-toast][data-type="success"] [data-icon] { color: #4ADE80; }
+html [data-sonner-toaster]:is([data-theme="dark"],[data-sonner-theme="dark"]) [data-sonner-toast][data-type="error"] [data-icon] { color: #FF8A80; }
+html [data-sonner-toaster]:is([data-theme="dark"],[data-sonner-theme="dark"]) [data-sonner-toast][data-type="warning"] [data-icon] { color: #FDB022; }
+html [data-sonner-toaster] [data-sonner-toast] [data-button][data-action] { border-radius: 999px; color: #fff !important; background: #1F4E79 !important; box-shadow: none; }
+html [data-sonner-toaster]:is([data-theme="dark"],[data-sonner-theme="dark"]) [data-sonner-toast] [data-button][data-action] { color: #0B1B2B !important; background: #9CC7F0 !important; }
+html [data-sonner-toaster] [data-sonner-toast] [data-close-button] { background: var(--normal-bg) !important; color: var(--normal-text) !important; border-color: var(--normal-border) !important; }
 
 /* LG.21 per-area silk tints (plan_liquid_glass.md colour-per-area table) — set by useArea() on <html data-area>; chrome only, never on photos */
 html[data-area="today"]     { --lg-area-tint: rgba(214, 236, 249, .30); } /* pearl + soft sky */
