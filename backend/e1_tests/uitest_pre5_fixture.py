@@ -1,7 +1,7 @@
 """PRE5 UI fixture: 'uitest PRE5' — VV flat A (Aqua · Model A, 8 spaces; Living room Sofa ×3 + Cushions ×2 (allow several); Kitchen "Hob" and
 Master bedroom "Wardrobe" with no products → "Not chosen"), Pearl · Model P ("Pearl sofa"), family B on Pearl's flat. Family A has picks from
 Pattern (Living room), Specific (Cushions), Inspirational (Pearl sofa → Living room Sofa; a pool picture → Study), WoA (a board as Bedroom 2's look,
-another for the Whole home). Family C (same flat, unconfirmed) has Pearl sofa + 2 WoA boards. Older family = BOOK1 (7211078ba654), untouched. Uploads stay on Emergent (localhost).
+another for the Whole home). Family C (same flat, unconfirmed) has Pearl sofa + 2 WoA boards. Older family = '<name> older' (no CARD1 selections), seeded here. Uploads stay on Emergent (localhost).
   cd /app/backend && python e1_tests/uitest_pre5_fixture.py        → resets, prints Present URLs
   cd /app/backend && python e1_tests/uitest_pre5_fixture.py --drop → removes it (its versions + PDFs records too)"""
 import json
@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
-from uitest_card1_fixture import BOOK1, db, drop as drop_site  # noqa: E402
+from uitest_card1_fixture import db, drop as drop_site  # noqa: E402
 from uitest_pre3_fixture import SPACES, family, model, pics  # noqa: E402
 from uitest_pre4_fixture import cats  # noqa: E402
 
@@ -21,6 +21,12 @@ def drop(name=NAME):
     fids = [f["id"] for f in db.projects.find({"kind": "family", "name": {"$regex": f"^{name} "}}, {"id": 1})]
     db.pre5_versions.delete_many({"family_id": {"$in": fids}})
     db.card1_audit.delete_many({"family_id": {"$in": fids}})
+    old = [f["id"] for f in db.projects.find({"name": {"$regex": f"^{name} older"}}, {"id": 1})]  # the classic 'older' family on GM C-1102 (a shared real flat: only its own rows go)
+    if old:
+        for col in db.list_collection_names():
+            if col not in ("users", "ai_calls", "audit") and db[col].find_one({"family_id": {"$in": old}}, {"_id": 1}):
+                db[col].delete_many({"family_id": {"$in": old}})
+        db.projects.delete_many({"id": {"$in": old}})
     drop_site(name)
 
 
@@ -70,8 +76,12 @@ def make(name=NAME):
     heart(o, sc, ps, [liv], category_name="Sofa")
     heart(o, sc, boards[0], [spa["Bedroom 2"]], look=True)
     heart(o, sc, boards[1], whole=True)
+    from p7_helpers import GM_C1102, mob
+    r = o.post("/families", json={"name": f"{name} older", "mobile": mob(), "unit_id": GM_C1102, "brief": "Warm wood"})  # self-seeded classic 'older' family (BOOK1 went in REQ-2020)
+    assert r.status_code == 200, r.text
+    fo = r.json()["id"]
     return {"project": p["project"]["id"], "C": {"family": fc, "present": f"/present/{sc}", "session": sc}, "A": {"family": fa, "present": f"/present/{sa}", "session": sa}, "B": {"family": fb, "present": f"/present/{sb}", "session": sb},
-            "older": BOOK1, "spaces_A": spa, "pearl_sofa": ps["key"], "boards": [boards[0]["key"], boards[1]["key"]]}
+            "older": fo, "spaces_A": spa, "pearl_sofa": ps["key"], "boards": [boards[0]["key"], boards[1]["key"]]}
 
 
 if __name__ == "__main__":

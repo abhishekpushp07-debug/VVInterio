@@ -8,7 +8,7 @@ import pytest
 from dotenv import load_dotenv
 from pymongo import MongoClient
 
-from conftest import client_for
+from conftest import arun, client_for
 
 load_dotenv("/app/backend/.env")
 
@@ -146,7 +146,7 @@ def test_apply_used_by_pack_light(ctx, owner, mdb):  # REQ-1639..1643 (JRN-1225.
     assert (time.time() - t0) / 20 < 0.3  # Q-1632
     import asyncio
     import fm1
-    tours = asyncio.new_event_loop().run_until_complete(fm1.tours_for_unit(f["104"]))
+    tours = arun(fm1.tours_for_unit(f["104"]))
     assert tours and tours[0]["via"] == "model"  # Present picks up the model's walkthrough through the existing resolver
 
 

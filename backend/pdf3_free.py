@@ -1,6 +1,7 @@
 """FIX1 PDF power-up, free tier: page boxes as fractions of the page as shown, local Tesseract OCR (eng+hin) for scanned / image-only
 pages — sideways scans are turned upright first (Tesseract OSD) — keyword category guess, material words and a free confidence score."""
 import io
+import os
 import re
 import shutil
 import subprocess
@@ -52,8 +53,68 @@ def confidence(s):
                      + 0.1 * bool(s.get("code")) + 0.05 * bool(s.get("material"))), 2)
 
 
+_rapid = None
+
+
+def engine():
+    """'tesseract' (eng+hin) when the binary is installed, else 'builtin' (pip RapidOCR, ONNX, English) — PDF_OCR_ENGINE can force one."""
+    want = os.environ.get("PDF_OCR_ENGINE")
+    if want in ("tesseract", "builtin"):
+        return want
+    return "tesseract" if shutil.which("tesseract") else "builtin"
+
+
+ENGINE_LABEL = {"tesseract": "OCR: Tesseract eng+hin", "builtin": "OCR: built-in"}
+
+
 def available():
-    return bool(shutil.which("tesseract"))
+    return engine() == "tesseract" or rapid() is not None
+
+
+def rapid():
+    global _rapid
+    if _rapid is None:
+        try:
+            import logging
+            from rapidocr import RapidOCR
+            logging.getLogger("RapidOCR").setLevel(logging.ERROR)
+            _rapid = RapidOCR()
+        except Exception:  # noqa: BLE001
+            _rapid = False
+    return _rapid or None
+
+
+def rapid_lines(img):
+    """→ [(text, (x0, y0, x1, y1) px, score)] from the built-in engine."""
+    import numpy as np
+    r = rapid()(np.asarray(img.convert("RGB")))
+    if r is None or r.boxes is None:
+        return []
+    out = []
+    for box, t, sc in zip(r.boxes, r.txts, r.scores):
+        xs, ys = [p[0] for p in box], [p[1] for p in box]
+        if t.strip() and float(sc) > 0.5:
+            out.append((t.strip(), (min(xs), min(ys), max(xs), max(ys)), float(sc)))
+    return out
+
+
+def upright(rows):
+    """How much a reading looks like normal left-to-right lines: score-weighted share of wide boxes."""
+    return sum(sc * len(t) for t, (a, b, c, d), sc in rows if c - a > 1.5 * (d - b))
+
+
+def builtin_page(page):
+    pix = page.get_pixmap(dpi=150)
+    img = Image.open(io.BytesIO(pix.tobytes("png")))
+    best, angle = rapid_lines(img), 0
+    if upright(best) < 0.6 * sum(sc * len(t) for t, _, sc in best or [("", (0, 0, 0, 0), 0)]) or len(best) < 4:
+        for a in (90, 270):
+            got = rapid_lines(img.rotate(-a, expand=True))
+            if upright(got) > upright(best):
+                best, angle = got, a
+    k = 72 / 150
+    out = [(t, tuple(v * k for v in b), (b[3] - b[1]) * k / 0.72) for t, b, _ in best if (b[3] - b[1]) * k < 40]
+    return out, frame_fn(page, angle), angle
 
 
 def tsv(img, psm=3):
@@ -75,8 +136,8 @@ def osd_angle(img):
 
 def ocr_page(page):
     """→ (lines [(text, bbox, size)] in the upright frame, to_frame(rect) mapping PDF rects into that frame) or None when OCR is unavailable."""
-    if not available():
-        return None
+    if engine() == "builtin":
+        return builtin_page(page) if rapid() else None
     pix = page.get_pixmap(dpi=OCR_DPI)
     img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("L")
     angle = osd_angle(img)

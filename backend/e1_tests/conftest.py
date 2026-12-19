@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 import httpx
 import pytest
@@ -31,6 +32,18 @@ def consultant():
 def suffix():
     return uuid.uuid4().hex[:8]
 
+
+# One event loop for the whole test session: the async Mongo client and cached locks bind to the first loop they meet, so suites that each made
+# their own loop clashed when run together. asyncio.run in tests reuses it too.
+LOOP = asyncio.new_event_loop()
+asyncio.set_event_loop(LOOP)
+
+
+def arun(coro):
+    return LOOP.run_until_complete(coro)
+
+
+asyncio.run = lambda coro, **kw: arun(coro)
 
 import io as _io
 import random as _random

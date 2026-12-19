@@ -127,7 +127,7 @@ def test_pdf_ai_switch_errors_and_real_spend(fx, o):
     db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"pdf2": False}}, upsert=True)
     import pdf2
     from core import AppError
-    loop = asyncio.new_event_loop()
+    from conftest import LOOP as loop
     try:  # in-process (the conftest gate skips any HTTP POST to /ai/run): switched off → 423 and no call
         with pytest.raises(AppError) as e:
             loop.run_until_complete(pdf2.ai_run(fx["pdf"], {"name": "tscheck", "role": "Owner", "email": "owner@vvinterio.test"}))

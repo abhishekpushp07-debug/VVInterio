@@ -29,7 +29,8 @@ export function PdfDrop({ mid, target, spaceId, catId = "", label = "From PDF", 
 /* The model's catalogue PDFs: progress while read, then Review */
 export function ModelPdfs({ mid }) {
   const [rows, setRows] = useState(null);
-  const load = useCallback(() => api.get(`/vv/models/${mid}/pdfs`).then((r) => setRows(r.data.pdfs)).catch(() => setRows([])), [mid]);
+  const [ocr, setOcr] = useState(null);
+  const load = useCallback(() => api.get(`/vv/models/${mid}/pdfs`).then((r) => { setRows(r.data.pdfs); setOcr(r.data.ocr); }).catch(() => setRows([])), [mid]);
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
     if (!rows?.some((p) => ["queued", "running"].includes(p.status))) return undefined;
@@ -38,7 +39,8 @@ export function ModelPdfs({ mid }) {
   }, [rows, load]);
   if (!rows?.length) return null;
   return <section className="glass rounded-[24px] p-6" data-testid="vv-model-pdfs">
-    <h2 className="mb-3 text-base font-semibold md:text-lg">Catalogue PDFs</h2>
+    <div className="mb-3 flex flex-wrap items-baseline gap-3"><h2 className="text-base font-semibold md:text-lg">Catalogue PDFs</h2>
+      {ocr && <span className="rounded-full border border-forest/15 px-2.5 py-0.5 text-[11px] font-semibold text-ink/65" title="Reads words on scanned pages" data-testid="vv-model-pdf-ocr">{ocr}</span>}</div>
     <div className="divide-y divide-forest/10">{rows.map((p) => <div key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm" data-testid={`vv-model-pdf-${p.id}`}>
       <span className="min-w-0 flex-1 truncate font-semibold">{p.name}</span>
       <span className="text-xs text-ink/50">{p.into}</span>

@@ -16,6 +16,7 @@ import mod1
 import pat1
 import pdf1
 import pdf2_ai
+import pdf3_free
 import pdf3_vision
 import prod1
 import vv1
@@ -82,7 +83,8 @@ async def upload(mid: str, target: str = Form(...), space_id: str = Form(...), c
 async def model_pdfs(mid: str, user=Depends(vv1.editor)):
     m = await mod1.model(mid)
     await pdf1.nudge({"place_kind": "vv_model", "place_id": mid})
-    return {"pdfs": [job_out(j, m) async for j in db.pdf_jobs.find({"place_kind": "vv_model", "place_id": mid, "archived_at": None}, {"_id": 0}).sort("created_at", -1)]}
+    return {"pdfs": [job_out(j, m) async for j in db.pdf_jobs.find({"place_kind": "vv_model", "place_id": mid, "archived_at": None}, {"_id": 0}).sort("created_at", -1)],
+            "ocr": pdf3_free.ENGINE_LABEL[pdf3_free.engine()]}
 
 
 async def job(jid):
@@ -146,7 +148,8 @@ async def review(jid: str, user=Depends(vv1.editor)):
     cats = await model_cats(m)
     out = {"job": job_out(j, m), "pages": [], "spaces": [{"id": s["id"], "name": s["name"], "categories": [{"id": c["id"], "name": c["name"]} for c in cats.get(s["id"], [])],
                                                           "suggestions": prod1.suggestions(s["name"])} for s in sorted(m.get("spaces") or [], key=lambda s: s["order"])],
-           "model": {"id": m["id"], "name": m["name"]}}
+           "model": {"id": m["id"], "name": m["name"]}, "ocr": pdf3_free.ENGINE_LABEL[pdf3_free.engine()],
+           "ocr_used": await db.pdf2_pages.count_documents({"job_id": jid, "ocr": {"$exists": True}})}
     if j["status"] != "done" or pdf1.job_out(j)["expired"]:
         return out
     pages = {p["page"]: p async for p in db.pdf2_pages.find({"job_id": jid}, {"_id": 0, "page": 1, "heading": 1, "index": 1, "category": 1, "has_text": 1})}

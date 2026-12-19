@@ -104,7 +104,8 @@ def parse(reply):
         size = r.get("size_cm") if isinstance(r.get("size_cm"), list) else None
         size = dict(zip(("w", "d", "h"), [num(v) for v in size[:3]])) if size and all(num(v) is not None for v in size[:3]) else None
         txt = lambda k, n: (str(r.get(k)).strip()[:n] or None) if r.get(k) not in (None, "", "null") else None  # noqa: E731
-        out.append({"box": [round(v, 4) for v in (x0, y0, x1, y1)], "name": txt("name", 120), "category": txt("category", 60), "size": size,
+        cat = txt("category", 60)
+        out.append({"box": [round(v, 4) for v in (x0, y0, x1, y1)], "name": txt("name", 120), "category": cat and cat[0].upper() + cat[1:], "size": size,
                     "material": txt("material", 60), "code": txt("code", 30), "confidence": max(0.0, min(1.0, num(r.get("confidence")) or 0.0))})
     return out
 
@@ -150,13 +151,14 @@ async def merge(jid, n, render, pics, found, model):
     return touched
 
 
-async def run(jid, user, call=None, cap=None):
-    """Background run, page by page; before each call stop if spent + its estimate would pass the cap. Partial results are kept."""
+async def run(jid, user, call=None, cap=None, only=None, model="flash"):
+    """Background run, page by page; before each call stop if spent + its estimate would pass the cap. Partial results are kept.
+    `only` limits the pages and `model` picks the first reader (capped verification runs)."""
     call, cap = call or real_call, cap or pdf2_ai.CAP
     mock = call is not real_call
     j = await db.pdf_jobs.find_one({"id": jid}, {"_id": 0})
     allowed = await pdf2_ai.allowed_for(j)
-    pages = await pages_of(jid)
+    pages = [p for p in await pages_of(jid) if not only or p[0] in only]
     spent, calls, got, low = await pdf2_ai.spent_on(jid), 0, 0, []
     state = {"status": "running", "calls": 0, "spent": spent, "pages": len(pages), "escalated": 0, "started_at": now_iso(), "by": user["name"], "message": None}
     await db.pdf_jobs.update_one({"id": jid}, {"$set": {"pdf2.ai": state}})
@@ -186,13 +188,13 @@ async def run(jid, user, call=None, cap=None):
 
     try:
         for n, render, pics in pages:
-            found = await ask("flash", n, render)
+            found = await ask(model, n, render)
             if found is None:
                 break
-            if page_conf(found) < LOW:
+            if page_conf(found) < LOW and model == "flash":
                 low.append((n, render, pics, found))
                 continue
-            got += await merge(jid, n, render, pics, found, "Gemini 3 Flash")
+            got += await merge(jid, n, render, pics, found, MODELS[model][2])
             state.update(calls=calls, spent=spent, pictures=got)
             await db.pdf_jobs.update_one({"id": jid}, {"$set": {"pdf2.ai": state}})
             await asyncio.sleep(0)

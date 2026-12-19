@@ -82,6 +82,7 @@ export default function VvPdf() {
       <p className="text-sm font-semibold">{j.status === "failed" ? j.error : j.status === "queued" ? "Waiting for the reader…" : j.progress}</p>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-forest/10"><div className="vv-btn h-full transition-[width] duration-500" style={{ width: `${Math.round(100 * (j.page || 0) / (j.pages || 1))}%` }} /></div>
     </div>}
+    {d.ocr && <p className="-mt-2 mb-3 text-[11px] font-semibold text-ink/55" data-testid="pdf2-ocr-engine">{d.ocr}{d.ocr_used ? ` · used on ${d.ocr_used} page${d.ocr_used === 1 ? "" : "s"}` : ""}</p>}
     {j.status === "done" && <>
       <Toolbar d={d} sel={sel} setSel={setSel} all={all} products={products} reload={load} review={review} setReview={setReview} />
       <div className="space-y-8">{d.pages.filter((g) => !review || g.candidates.some((c) => c.kind === "embedded" && c.review && open(c))).map((g) => { const pics = g.candidates.filter((c) => c.kind === "embedded" && (!review || c.review)); const side = shown.has(g.page); return <section key={g.page} data-testid={`pdf2-page-${g.page}`}>

@@ -14,7 +14,7 @@ from conftest import client_for  # noqa: E402
 from uitest_card1_fixture import db, drop  # noqa: E402
 
 NAME = "tscheck FIX1 pdf power"
-LOOP = asyncio.new_event_loop()
+from conftest import LOOP  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -129,3 +129,33 @@ def test_real_vision_call_refuses_under_tests():
     os.environ["VV_TESTS"] = "1"
     with pytest.raises(RuntimeError):
         LOOP.run_until_complete(pdf3_vision.real_call("flash", "Page 1.", ""))
+
+
+def test_builtin_pip_ocr_engine_alone(ans, monkeypatch):  # production without the tesseract binary
+    import pdf3_free
+    from fix1_complex import free_run, score
+    monkeypatch.setenv("PDF_OCR_ENGINE", "builtin")
+    assert pdf3_free.engine() == "builtin" and pdf3_free.rapid() is not None and pdf3_free.available()
+    data, key = ans
+    cands, fdb = free_run(data)
+    s = score(cands, key)
+    assert s["recall"] >= 0.85 and s["parsed"] >= 0.9, s
+    pages = {p["page"]: p for p in fdb.pdf2_pages.rows}
+    assert all(pages[n].get("ocr") for n in (2, 6, 8)) and pages[6]["angle"] in (90, 270)
+
+
+def test_ocr_engine_label_in_panels(fx, o, monkeypatch):
+    import pdf3_free
+    want = pdf3_free.ENGINE_LABEL[pdf3_free.engine()]
+    assert o.get(f"/vv/models/{fx['model']}/pdfs").json()["ocr"] == want
+    r = o.get(f"/vv/pdfs/{fx['complex']}").json()
+    assert r["ocr"] == want and r["ocr_used"] >= 3
+    assert set(pdf3_free.ENGINE_LABEL.values()) == {"OCR: built-in", "OCR: Tesseract eng+hin"}
+
+
+def test_vision_only_pages_and_first_model(fx, ans):
+    import pdf3_vision
+    _, key = ans
+    call, seen = mocked(key)
+    st = LOOP.run_until_complete(pdf3_vision.run(fx["complex"], {"name": "tscheck"}, call=call, only=[2, 4], model="opus"))
+    assert st["status"] == "done" and seen == [("opus", 2), ("opus", 4)] and st["escalated"] == 0
