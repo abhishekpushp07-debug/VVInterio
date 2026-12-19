@@ -9,7 +9,7 @@ import { ModelPatterns } from "./patternRows";
 import { ModelProducts } from "./products";
 import { ModelPdfs } from "./pdfDrop";
 import { CopyButton } from "./copy1";
-import { RecentlyDeleted, SavedPill, StillToAdd } from "./fix1Parts";
+import { RecentlyDeleted, SavedPill, StillToAdd, useItemsChanged } from "./fix1Parts";
 
 function Walk({ m, onSaved }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -97,6 +97,7 @@ export default function VvModel() {
   const [err, setErr] = useState("");
   const load = useCallback(() => api.get(`/vv/models/${mid}`).then((r) => setM(r.data)).catch((e) => setErr(errMsg(e))), [mid]);
   useEffect(() => { load(); }, [load]);
+  useItemsChanged(load);
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!m) return null;
   const rename = async (name) => { try { setM((await api.patch(`/vv/models/${mid}`, { name })).data); toast.success("Name saved"); return true; } catch (e) { toast.error(errMsg(e)); return false; } };

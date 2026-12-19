@@ -19,7 +19,7 @@ export const go = (target) => {
 };
 
 export function StillToAdd({ gaps }) {
-  if (!gaps?.length) return <div className="mb-5 flex items-center gap-2 rounded-2xl border border-emerald-700/25 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900" data-testid="vv-still-done"><Check className="h-4 w-4" />Nothing left to add</div>;
+  if (!gaps?.length) return <div className="mb-5 flex items-center gap-2 rounded-2xl border border-emerald-700/25 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900" data-testid="vv-still-done"><Check className="h-4 w-4" />All set ✓</div>;
   return <section className="mb-5 rounded-2xl border border-amber-700/30 bg-amber-50 px-5 py-4 text-amber-950" data-testid="vv-still-to-add">
     <div className="mb-2 text-sm font-bold" data-testid="vv-still-count">Still to add · {gaps.length}</div>
     <ul className="grid gap-1.5 sm:grid-cols-2">{gaps.map((g, i) => <li key={g.key} className="flex items-center gap-2 text-sm" data-testid={`vv-still-${i}`}>
@@ -37,6 +37,7 @@ export function SavedPill() {
     }, (e) => {
       const c = e.config || {};
       if (c.method !== "get" && c.url?.startsWith("/vv/") && (!e.response || e.response.status >= 500)) setS({ ok: false, config: c });
+      else if (c.method !== "get" && c.url?.startsWith("/vv/")) setS(null);  // refused (4xx): drop a stale "Saved ✓"
       return Promise.reject(e);
     });
     return () => api.interceptors.response.eject(ok);
@@ -51,7 +52,7 @@ export function ItemActions({ c, kind, open }) {
     try {
       await api.delete(`/vv/items/${c.id}`);
       changed();
-      toast.success("Deleted", { action: { label: "Undo", onClick: () => api.post(`/vv/items/${c.id}/restore`).then(() => { changed(); toast.success("Restored"); }) } });
+      toast.success("Deleted", { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/vv/items/${c.id}/restore`).then(() => { changed(); toast.success("Restored"); }) } });
     } catch (e) { toast.error(errMsg(e)); }
   };
   const archive = () => api.post(`/vv/${kind}s/${c.id}/archive`, { archived: true }).then(() => { changed(); toast.success("Archived"); }).catch((e) => toast.error(errMsg(e)));

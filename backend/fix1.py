@@ -1,3 +1,4 @@
+import re
 """FIX1 — Studio trust fixes: soft Delete / Undo / restore for patterns and products (refused when a family hearted it or it sits in a
 confirmed version), and Studio → Settings → AI (Owner): every paid feature with switch, cap, month spend and the last 20 calls."""
 import json
@@ -80,22 +81,32 @@ def feature_of(kind):
     return max((f for f in paid_ai.FEATURES if k.startswith(f)), key=len, default=k.split("_")[0])
 
 
+def label_cap(label):
+    m = re.search(r"₹([\d,]+)", label or "")
+    return float(m.group(1).replace(",", "")) if m else None
+
+
 @router.get("/paid-ai/overview", summary="FIX1: Owner — every paid AI feature: switch, cap, spend this month and the last 20 calls")
 async def overview(user=Depends(current_user)):
     import paid_ai
     if user["role"] != "Owner":
         raise AppError(403, "Only the Owner can see AI spend")
     sw = await paid_ai.switches()
-    feats = {k: {"key": k, "label": v, "cap": None, "unit": "₹"} for k, v in paid_ai.FEATURES.items()}
+    feats = {k: {"key": k, "label": v, "cap": label_cap(v), "unit": "₹"} for k, v in paid_ai.FEATURES.items()}
     for k, (label, cap, unit) in EXTRA.items():
         feats[k] = {**feats.get(k, {"key": k}), "label": label, "cap": cap, "unit": unit}
     since = month_start()
     for c in await db.ai_calls.find({"at": {"$gte": since}}, {"_id": 0, "kind": 1, "cost_inr": 1, "cost_usd": 1, "dollars": 1, "mock": 1, "ok": 1}).to_list(50000):
         f = feats.get(feature_of(c.get("kind")))
         if f and not c.get("mock") and c.get("ok", True):
-            f["month"] = round(f.get("month", 0) + (c.get("cost_inr") or 0) + (c.get("cost_usd") or c.get("dollars") or 0), 4)
+            inr, usd = c.get("cost_inr"), c.get("cost_usd") or c.get("dollars") or 0
+            if inr is not None:
+                f["month_inr"] = round(f.get("month_inr", 0) + inr, 4)
+            else:
+                f["month_usd"] = round(f.get("month_usd", 0) + usd, 4)
     last = await db.ai_calls.find({}, {"_id": 0, "at": 1, "kind": 1, "ok": 1, "mock": 1, "cost_inr": 1, "cost_usd": 1, "dollars": 1, "error": 1, "model": 1}).sort("at", -1).to_list(20)
-    return {"features": [{**f, "on": bool(sw.get(k)), "month": f.get("month", 0)} for k, f in feats.items()],
+    return {"features": [{**f, "on": bool(sw.get(k)), "month_inr": f.get("month_inr", 0), "month_usd": f.get("month_usd", 0),
+                          "month": f.get("month_usd" if f["unit"] == "$" else "month_inr", 0)} for k, f in feats.items()],
             "last": [{"at": c.get("at"), "feature": feature_of(c.get("kind")), "kind": c.get("kind"), "model": c.get("model"),
                       "result": "test" if c.get("mock") else ("ok" if c.get("ok", True) else "failed"), "error": c.get("error"),
                       "cost": c.get("cost_inr") if c.get("cost_inr") is not None else (c.get("cost_usd") or c.get("dollars") or 0),

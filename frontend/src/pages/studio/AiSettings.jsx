@@ -19,7 +19,7 @@ export default function AiSettings() {
     <div className="glass overflow-hidden rounded-2xl" data-testid="ai-features">
       {d.features.map((f) => <div key={f.key} className="flex flex-wrap items-center gap-3 border-b border-ink/5 px-5 py-3 text-sm" data-testid={`ai-feature-${f.key}`}>
         <span className="min-w-0 flex-1 font-medium">{f.label}</span>
-        <span className="w-32 text-right tabular-nums text-ink/70" data-testid={`ai-month-${f.key}`}>{money(f.month, f.unit)} this month</span>
+        <span className="w-32 text-right tabular-nums text-ink/70" data-testid={`ai-month-${f.key}`}>{money(f.month_inr, "₹")}{f.month_usd ? ` + ${money(f.month_usd, "$")}` : ""} this month</span>
         <span className="w-24 text-right text-ink/55" data-testid={`ai-cap-${f.key}`}>{f.cap ? `cap ${money(f.cap, f.unit)}` : "—"}</span>
         <button onClick={() => flip(f)} role="switch" aria-checked={f.on} className={`min-h-[36px] w-20 rounded-full text-xs font-semibold ${f.on ? "bg-emerald-800 text-white" : "bg-ink/10 text-ink/70"}`} data-testid={`ai-switch-${f.key}`}>{f.on ? "On" : "Off"}</button>
       </div>)}
