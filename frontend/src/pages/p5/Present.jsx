@@ -86,7 +86,7 @@ export default function Present({ vv } = {}) {
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
-        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className="min-w-0 flex-1" />
+        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className={vv ? "min-w-0 basis-full xl:basis-auto xl:flex-1" : "min-w-0 flex-1"} />
         <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></span>

@@ -104,6 +104,14 @@ def test_visit_booking_moves_lead_to_visit_booked(fx, fd):  # REQ-2102
     assert p["stage"] == "Visit booked" and p["stage_log"][-1]["from"] == "Lead"
     assert [x["id"] for x in fd.get(f"/vv/customers/{c['id']}/visits").json()["visits"]] == [v.json()["id"]]
     assert fd.post(f"/visits/{v.json()['id']}/cancel", json={"reason": "tscheck"}).status_code == 200
+    p = fd.get(f"/vv/customers/{c['id']}").json()  # the booking moved it automatically → cancelling the only visit undoes it, logged
+    assert p["stage"] == "Lead" and p["stage_log"][-1] == {**p["stage_log"][-1], "stage": "Lead", "from": "Visit booked", "by": "Visit cancelled"}
+    m = db.projects.find_one({"project_scope": fx["project"], "kind": "family", "vv.stage": "Lead", "id": {"$ne": c["id"]}}, {"id": 1})
+    assert fd.post(f"/vv/customers/{m['id']}/stage", json={"stage": "Visit booked"}).status_code == 200  # staff set it by hand
+    v2 = fd.post("/visits", json={"type": "showroom", "start": sl["start"], "family_id": m["id"], "consultant_id": sl["consultant_id"], "room_id": sl["room_id"]})
+    assert v2.status_code == 200, v2.text
+    assert fd.post(f"/visits/{v2.json()['id']}/cancel", json={"reason": "tscheck"}).status_code == 200
+    assert fd.get(f"/vv/customers/{m['id']}").json()["stage"] == "Visit booked"  # manual stage is left alone
 
 
 def test_malformed_walkthrough_refused(fx, o):  # REQ-2109

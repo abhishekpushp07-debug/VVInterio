@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../../components/ui/dialog";
 import { VvButton, VvQuiet } from "./kit";
+import { DateField, ddmm } from "../../components/DateField";
 
 // VVC2: the meeting side of a VV profile — Present for one flat, Pair TV, meetings, hearts, book versions, share link, visits, next step, in-app viewer.
 const card = "glass rounded-[22px] p-5 md:p-6";
@@ -104,7 +105,7 @@ export function Visits({ c, reload }) {
       toast.success(move ? "Visit moved" : `Visit booked · ${sl.day} ${sl.label}`); setSlots(null); setMove(null); load(); reload();
     } catch (e) { toast.error(errMsg(e)); }
   };
-  const cancel = (v) => api.post(`/visits/${v.id}/cancel`, { reason: "Cancelled from the VV profile" }).then(() => { toast.success("Visit cancelled"); load(); }).catch((e) => toast.error(errMsg(e)));
+  const cancel = (v) => api.post(`/visits/${v.id}/cancel`, { reason: "Cancelled from the VV profile" }).then(() => { toast.success("Visit cancelled"); load(); reload(); }).catch((e) => toast.error(errMsg(e)));
   return <section className={card} data-testid="vv-cust-visits"><H right={c.can_edit && <VvQuiet onClick={() => { setMove(null); open(); }} className="min-h-[44px]" data-testid="vv-cust-visit-book"><CalendarClock className="h-4 w-4" />Book visit</VvQuiet>}>Visits</H>
     <ul className="space-y-1.5">{(d?.visits || []).map((v) => <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/10 bg-white/60 pl-4 text-sm" data-testid={`vv-cust-visit-${v.id}`}>
       <span>{when(v.start)} · {v.type} · {v.consultant_name} · {v.status}</span>
@@ -123,7 +124,8 @@ export function NextStep({ c, reload }) {
   const [note, setNote] = useState(c.next?.note || "");
   const save = () => api.post(`/vv/customers/${c.id}/next`, { date: date || null, note }).then(() => { toast.success(date ? "Next step saved" : "Next step cleared"); reload(); }).catch((e) => toast.error(errMsg(e)));
   return <section className={card} data-testid="vv-cust-next"><H right={c.next?.due && <span className={`rounded-full px-3 py-1 text-xs font-bold text-white ${c.next.due === "Overdue" ? "bg-red-700" : "bg-amber-700"}`} data-testid="vv-cust-next-due">{c.next.due}</span>}>Next step</H>
-    <div className="flex flex-wrap gap-2"><input type="date" value={date} disabled={!c.can_edit} onChange={(e) => setDate(e.target.value)} className="glass min-h-[44px] rounded-2xl px-4" data-testid="vv-cust-next-date" />
+    <div className="flex flex-wrap gap-2">{c.can_edit ? <DateField value={date} onChange={setDate} label="Next step date" testid="vv-cust-next-date" className="min-w-[200px]" future />
+      : <span className="glass flex min-h-[44px] items-center rounded-2xl px-4 text-sm" data-testid="vv-cust-next-date">{date ? ddmm(date) : "No date"}</span>}
       <input value={note} disabled={!c.can_edit} onChange={(e) => setNote(e.target.value)} maxLength={200} placeholder="Call about the 3D plan" className="glass min-h-[44px] min-w-[180px] flex-1 rounded-2xl px-4" data-testid="vv-cust-next-note" />
       {c.can_edit && <VvButton onClick={save} data-testid="vv-cust-next-save">Save</VvButton>}</div></section>;
 }

@@ -384,7 +384,7 @@ async def book(b: BookIn, user=Depends(STAFF)):
     await link_lead(v, lead, user)
     if v.get("family_id"):  # VVC2: a VV customer at Lead → Visit booked
         import vvc2
-        await vvc2.booked_visit(v["family_id"])
+        await vvc2.booked_visit(v["family_id"], v["id"])
     await vlog(v, user, f"{TYPES[b.type]} booked for {when_label(v['start'])} with {v['consultant_name']}" + (f" · {rooms_of(br).get(v['room_id'])}" if v.get("room_id") else ""))
     await confirm_message(v, user)
     return vrow(await db.visits.find_one({"id": v["id"]}, {"_id": 0}), user, rooms_of(br))
@@ -455,6 +455,9 @@ async def cancel(vid: str, b: ReasonIn, user=Depends(STAFF)):
     await release(vid)
     await db.visits.update_one({"id": vid}, {"$set": {"status": "Cancelled", "reason": reason, "cancelled_at": now_iso()}})
     await vlog(v, user, f"Visit {v['ref']} cancelled — {reason}")
+    if v.get("family_id"):  # VVC2: undo an automatic Visit booked
+        import vvc2
+        await vvc2.cancelled_visit(v)
     await notify_waitlist(v)
     return await visit(vid, user)
 

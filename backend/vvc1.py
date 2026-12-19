@@ -253,7 +253,7 @@ async def set_stage(fid: str, b: StageIn, user=Depends(edit)):
         raise AppError(400, "Choose " + ", ".join(STAGES), fields=["stage"])
     was = stage_of(f)
     if was != b.stage:
-        await db.projects.update_one({"id": fid}, {"$set": {"vv.stage": b.stage, "updated_at": now_iso()},
+        await db.projects.update_one({"id": fid}, {"$set": {"vv.stage": b.stage, "updated_at": now_iso()}, "$unset": {"vv.auto_visit": ""},
                                                    "$push": {"vv.stage_log": {"stage": b.stage, "from": was, "by": user["name"], "at": now_iso()}}})
         await fam.log(fid, user["name"], f"Stage {was} → {b.stage}")
     return await profile_of(fid, user)

@@ -30,6 +30,11 @@ export default function Helper() {
   const end = useRef(null);
   useEffect(() => { if (open) api.get("/helper/messages").then((r) => setMsgs((m) => (m.some((x) => x.local) ? m : r.data.messages))).catch(() => {}); }, [open]);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, open]);
+  const [scrolling, setScrolling] = useState(false);
+  useEffect(() => {  // VVC2: on phones the button steps aside while the page scrolls, so it never covers a control
+    let t; const on = () => { if (window.innerWidth >= 640) return; setScrolling(true); clearTimeout(t); t = setTimeout(() => setScrolling(false), 900); };
+    window.addEventListener("scroll", on, { passive: true }); return () => { window.removeEventListener("scroll", on); clearTimeout(t); };
+  }, []);
 
   const ask = async (e) => {
     e?.preventDefault();
@@ -68,7 +73,7 @@ export default function Helper() {
     <>
       {!open && (
         <button type="button" onClick={() => setOpen(true)} data-testid="helper-open-btn"
-          aria-label="Live Helper" className="glass lg-noblur fixed bottom-5 right-5 z-40 flex min-h-[52px] min-w-[52px] items-center justify-center gap-2 rounded-full px-4 sm:px-5 text-sm font-semibold text-forest shadow-[0_12px_32px_rgba(31,42,55,0.18)]">
+          aria-label="Live Helper" data-hidden={scrolling ? "true" : "false"} className={cn("glass lg-noblur fixed bottom-5 right-5 z-40 flex min-h-[52px] min-w-[52px] items-center justify-center gap-2 rounded-full px-4 sm:px-5 text-sm font-semibold text-forest shadow-[0_12px_32px_rgba(31,42,55,0.18)] transition-[opacity,transform] duration-200", scrolling && "pointer-events-none translate-y-4 opacity-0")}>
           <Sparkles className="h-4 w-4 text-brass" /><span className="hidden sm:inline">Live Helper</span>
         </button>
       )}

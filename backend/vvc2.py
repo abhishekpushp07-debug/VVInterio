@@ -181,12 +181,26 @@ async def export(project: Optional[str] = None, user=Depends(vvc1.view)):
     return Response(content=b.getvalue().encode("utf-8-sig"), media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
 
-async def booked_visit(family_id):
-    """visits.book hook: a VV customer at Lead moves to Visit booked."""
+async def booked_visit(family_id, vid):
+    """visits.book hook: a VV customer at Lead moves to Visit booked (remembered, so cancelling that visit can undo it)."""
     f = await db.projects.find_one({"id": family_id, "kind": "family", "project_scope": {"$exists": True}}, {"_id": 0, "vv.stage": 1})
     if f and vvc1.stage_of(f) == "Lead":
-        await db.projects.update_one({"id": family_id}, {"$set": {"vv.stage": "Visit booked", "updated_at": now_iso()},
+        await db.projects.update_one({"id": family_id}, {"$set": {"vv.stage": "Visit booked", "vv.auto_visit": {"visit_id": vid, "from": "Lead"}, "updated_at": now_iso()},
                                                          "$push": {"vv.stage_log": {"stage": "Visit booked", "from": "Lead", "by": "Visit booked", "at": now_iso()}}})
+
+
+async def cancelled_visit(v):
+    """visits.cancel hook: if this visit set Visit booked automatically and no other visit is booked, go back to the earlier stage."""
+    f = await db.projects.find_one({"id": v["family_id"], "kind": "family", "project_scope": {"$exists": True}}, {"_id": 0, "vv": 1})
+    auto = ((f or {}).get("vv") or {}).get("auto_visit") or {}
+    if not f or auto.get("visit_id") != v["id"] or vvc1.stage_of(f) != "Visit booked":
+        return
+    if await db.visits.count_documents({"family_id": v["family_id"], "status": "Booked", "id": {"$ne": v["id"]}}):
+        return
+    was = auto.get("from") or "Lead"
+    await db.projects.update_one({"id": v["family_id"]}, {"$set": {"vv.stage": was, "updated_at": now_iso()}, "$unset": {"vv.auto_visit": ""},
+                                                          "$push": {"vv.stage_log": {"stage": was, "from": "Visit booked", "by": "Visit cancelled", "at": now_iso()}}})
+    await vvc1.fam.log(v["family_id"], "Visit cancelled", f"Stage Visit booked → {was} (visit {v.get('ref') or v['id']} cancelled)")
 
 
 
