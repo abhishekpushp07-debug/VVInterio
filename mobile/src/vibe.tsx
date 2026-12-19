@@ -73,7 +73,7 @@ export function VibeCard({ v, testID }: { v: any; testID: string }) {
   return (
     <>
       <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [s.card, pressed && { opacity: 0.85 }]} accessibilityRole="button" accessibilityLabel={`Home vibe ${v.title}`} testID={testID}>
-        <AuthImage uri={abs(v.thumb_url)} style={s.cardImg} alt="" />
+        <AuthImage uri={abs(v.thumb_url)} style={s.cardImg} alt="" lazy />
         <View style={{ flex: 1 }}><Text style={s.eyebrow}>Home vibe</Text><Text style={s.cardTitle} numberOfLines={2}>{v.title}</Text><Text style={s.credit}>{v.rooms?.length} rooms · the whole home</Text></View>
         <Feather name="maximize-2" size={18} color="#5B6676" />
       </Pressable>

@@ -19,7 +19,7 @@ export function TileGrid({ tiles, onOpen, testID, ratio = 4 / 5 }: { tiles: Tile
         <Pressable key={t.key} onPress={() => onOpen(i)} style={({ pressed }) => [s.tile, { width: `${100 / cols}%` }, pressed && { opacity: 0.85 }]}
           accessibilityRole="button" accessibilityLabel={`Open ${t.title}`} testID={`${testID}-${i}`}>
           <View style={s.card}>
-            <AuthImage uri={t.uri} style={[s.img, { aspectRatio: ratio }]} alt={t.title} />
+            <AuthImage uri={t.uri} style={[s.img, { aspectRatio: ratio }]} alt={t.title} lazy />
             <View style={s.cap}>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={s.title} numberOfLines={2} testID={`${testID}-${i}-title`}>{t.title}</Text>

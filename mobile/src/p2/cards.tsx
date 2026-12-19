@@ -47,7 +47,7 @@ export function CardTile({ c, chip, hearted, onOpen, onInfo, onHeart, testID }: 
   return (
     <View style={s.card} testID={testID}>
       <Pressable onPress={onOpen} accessibilityRole="button" accessibilityLabel={`Open ${c.title}`} testID={`${testID}-open`}>
-        <AuthImage uri={abs(c.img)} style={s.img} fit="contain" alt={c.title} />
+        <AuthImage uri={abs(c.img)} style={s.img} fit="contain" alt={c.title} lazy />
       </Pressable>
       {chip ? <View style={[s.chip, chip === "Default" && s.chipDefault]} pointerEvents="none"><Text style={s.chipText} numberOfLines={1} testID={`${testID}-chip`}>{chip}</Text></View> : null}
       <View style={s.bar}>
