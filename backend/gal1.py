@@ -10,7 +10,7 @@ from typing import List, Optional
 from urllib.parse import urljoin
 
 import httpx
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -107,10 +107,23 @@ def root_of(url):
     return u.rsplit("/", 1)[0] + "/" if "." in last and "/" in u.split("//", 1)[-1] else u.rstrip("/") + "/"
 
 
-def host_ok(host, port=None):
+import contextvars
+
+LOOPBACK = contextvars.ContextVar("gal1_loopback", default=False)
+
+
+def production(request):
+    """IND2 REQ-2152: the app runs in production (APP_URL without 'preview', or a request host that is not a preview / local host)."""
+    import os
+    app = os.environ.get("APP_URL") or ""
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(":")[0].lower() if request else ""
+    preview = os.environ.get("EXPERIENCE_PREVIEW_HOST_SUFFIX") or ".preview.emergentagent.com"
+    return bool(app and "preview" not in app) or not (host.endswith(preview) or host in ("localhost", "127.0.0.1", ""))
+
+
+def host_ok(host, port=None, loopback=False):
     """Public hosts only; loopback just for the local fake sites on ports 8765–8799 when GAL1_ALLOW_LOOPBACK=1 (preview / tests)."""
     import ipaddress
-    import os
     import socket
     try:
         addrs = {a[4][0] for a in socket.getaddrinfo(host, None)}
@@ -118,7 +131,7 @@ def host_ok(host, port=None):
         return False
     for a in addrs:
         ip = ipaddress.ip_address(a.split("%")[0])
-        if ip.is_loopback and os.environ.get("GAL1_ALLOW_LOOPBACK") == "1" and port and 8765 <= port <= 8799:
+        if ip.is_loopback and loopback and port and 8765 <= port <= 8799:
             continue
         if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast or ip.is_unspecified:
             return False
@@ -126,7 +139,7 @@ def host_ok(host, port=None):
 
 
 async def guard(request):
-    if not await run_in_threadpool(host_ok, request.url.host, request.url.port):
+    if not await run_in_threadpool(host_ok, request.url.host, request.url.port, LOOPBACK.get()):
         raise httpx.ConnectError("blocked host")
 
 
@@ -289,6 +302,12 @@ async def apply_read(m, got, url, user):
     await mod1.touch(m, upd, user, f"{m['name']}: gallery {len(got['items'])} photos from link")
 
 
+def allow_loopback(request):
+    """Loopback (the local fake sites) only with GAL1_ALLOW_LOOPBACK=1 and never in production, whatever the env says."""
+    import os
+    LOOPBACK.set(os.environ.get("GAL1_ALLOW_LOOPBACK") == "1" and not production(request))
+
+
 class LinkIn(BaseModel):
     url: Optional[str] = Field(None, max_length=600)
 
@@ -308,7 +327,8 @@ async def studio_gallery(mid: str, user=Depends(vv1.viewer)):
 
 
 @router.post("/vv/models/{mid}/gallery/import", summary="GAL1: Import from link — tour.js rooms, gallery photos and plan PDFs, each stored once by sha256; unreadable → nothing changes")
-async def import_link(mid: str, b: LinkIn, user=Depends(vv1.editor)):
+async def import_link(mid: str, b: LinkIn, request: Request, user=Depends(vv1.editor)):
+    allow_loopback(request)
     m = await mod1.model(mid)
     url = await link_for(m, b)
     got = await collect(url, user)
@@ -318,7 +338,8 @@ async def import_link(mid: str, b: LinkIn, user=Depends(vv1.editor)):
 
 
 @router.post("/vv/models/{mid}/gallery/refresh", summary="GAL1: Refresh from link — reads the link again and previews added / changed / removed photos (nothing applied yet)")
-async def refresh(mid: str, b: LinkIn, user=Depends(vv1.editor)):
+async def refresh(mid: str, b: LinkIn, request: Request, user=Depends(vv1.editor)):
+    allow_loopback(request)
     m = await mod1.model(mid)
     url = await link_for(m, b)
     got = await collect(url, user)

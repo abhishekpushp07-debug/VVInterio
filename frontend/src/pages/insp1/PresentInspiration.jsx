@@ -12,10 +12,10 @@ export function useInspirationPreset(fid, unitId) {
   return p && { rooms: p.rooms || [], ...(p.style ? { style: p.style } : p.level ? { level: p.level } : {}) };
 }
 
-export function PresentGallery({ fam, role, onViewing }) {
+export function PresentGallery({ fam, role, onViewing, heartSlot }) {
   const preset = useInspirationPreset(fam.id, fam.unit_id);
   if (!preset) return <div className="lg-skeleton h-64 rounded-[26px]" />;
-  return <BoardGallery preset={preset} fam={fam.unit_id ? fam : null} onViewing={onViewing} canMove={MOVERS.includes(role)} canReport={REPORTERS.includes(role)} />;
+  return <BoardGallery preset={preset} fam={fam.unit_id ? fam : null} onViewing={onViewing} canMove={MOVERS.includes(role)} canReport={REPORTERS.includes(role)} heartSlot={heartSlot} />;
 }
 
 export function PresentInspiration({ fam, role, onViewing, onClose }) {

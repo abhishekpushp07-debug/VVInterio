@@ -57,7 +57,7 @@ export function GalleryPlayer({ items, start, onShow, onTap, chipOf, testid = "g
   };
   const chip = chipOf?.(it);
   return <div className="space-y-3" data-testid={testid}>
-    <div ref={box} className="relative h-[62vw] max-h-[86vh] min-h-[260px] w-full select-none overflow-hidden rounded-[24px] bg-black md:h-[80vh]" style={{ touchAction: "pan-y" }}
+    <div ref={box} className="relative h-[62vw] max-h-[86vh] min-h-[260px] w-full select-none overflow-hidden rounded-[24px] bg-black md:h-[82vh]" style={{ touchAction: "pan-y" }}
       onPointerDown={down} onPointerUp={up} data-testid={`${testid}-player`} data-index={p.shown} data-swap-ms={p.ms ?? ""}>
       <img src={p.src} alt={`${it.label} photo`} draggable={false} className="absolute inset-0 h-full w-full cursor-pointer object-contain" data-testid={`${testid}-img`} data-index={p.shown} />
       <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/55 px-4 py-2 text-sm font-semibold text-white backdrop-blur" data-testid={`${testid}-label`}>{it.label} · {p.shown + 1}/{items.length}</div>

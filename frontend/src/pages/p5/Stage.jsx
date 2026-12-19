@@ -68,21 +68,26 @@ export const Reveal = ({ text, className }) => <h1 className={`reveal font-serif
   {text.split(" ").map((w, i) => <Fragment key={`${w}-${i}`}>{i > 0 && " "}<span aria-hidden style={{ animationDelay: `${i * 90}ms` }}>{w}</span></Fragment>)}</h1>;
 
 
-function TvInDesign({ v, t }) {
+const TvHeart = ({ h }) => h?.chip ? <div className="fixed right-10 top-10 z-10 flex items-center gap-2 rounded-full bg-[#A2384B] px-6 py-3 text-2xl font-semibold text-white shadow-xl" data-testid="tv-heart-chip">♥ {h.chip}</div> : null;
+const TvWaiting = ({ family }) => <div className="flex min-h-[60vh] flex-col items-start justify-center gap-4" data-testid="tv-waiting">
+  <Reveal text={`${family || "Welcome"} · Waiting for the presentation`} className="text-5xl xl:text-6xl" /></div>;  // IND2 REQ-2153: never a blank TV
+
+function TvInDesign({ v, t, family }) {
+  if (!v.film && !v.styles?.length && !v.fit) return <TvWaiting family={family} />;
   if (v.film) return <div className="mx-auto max-w-[1500px]" data-testid="tv-film"><LookFilm m={v.film.manifest} tv sync={{ playing: v.film.playing, pos: v.film.pos }} src={(id) => tvMedia(id, t, "large")} /></div>;
   const st = v.styles.find((x) => x.style_id === v.focus_style);
   if (!st && v.fit) return <TvFit f={v.fit} v={v} t={t} />;
   if (st) {
     const rooms = v.focus_room ? [...st.rooms.filter((r) => r.room_id === v.focus_room), ...st.rooms.filter((r) => r.room_id !== v.focus_room)] : st.rooms;
     const r = rooms[0];
-    return <div className="space-y-6" data-testid="tv-indesign-tour"><Reveal text={st.name} className="text-5xl xl:text-6xl" /><Palette colors={st.palette} />
+    return <div className="space-y-6" data-testid="tv-indesign-tour"><TvHeart h={v.heart} /><Reveal text={st.name} className="text-5xl xl:text-6xl" /><Palette colors={st.palette} />
       {r && <div className="grid gap-8 xl:grid-cols-[2fr_1fr]"><Cover cover={r.cover} tvToken={t} className="aspect-[16/10] w-full rounded-[32px]" />
         <div className="space-y-3"><div className="font-serif text-4xl text-ink" data-testid="tv-tour-room">{r.name}</div><div className="text-lg text-ink/55">{r.L} × {r.W} ft</div>
           {r.retained && <div className="text-lg text-ink/80">Yours (retained): {r.retained}</div>}
           <ul className="space-y-1 text-lg text-ink/75">{r.items.map((i) => <li key={i.slot}>· {i.title}</li>)}</ul>
           {r.price && <div className="font-semibold text-ink">{range(r.price)} · GST extra</div>}</div></div>}</div>;
   }
-  return <div className="space-y-6" data-testid="tv-indesign"><Reveal text={v.theme_label} className="text-5xl xl:text-6xl" />
+  return <div className="space-y-6" data-testid="tv-indesign"><TvHeart h={v.heart} /><Reveal text={v.theme_label} className="text-5xl xl:text-6xl" />
     <div className="grid grid-cols-5 gap-5">{v.styles.map((x) => <div key={x.style_id} className={`glass overflow-hidden rounded-[26px] ${x.chosen ? "ring-2 ring-blush-edge" : ""}`} data-testid={`tv-style-${x.style_id}`}>
       {x.hero ? <div className="relative aspect-[4/3] w-full overflow-hidden" data-testid={`tv-style-hero-${x.style_id}`}><img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${process.env.REACT_APP_BACKEND_URL}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="h-full w-full object-cover" />
         {x.label && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-forest">{x.label}</span>}</div>
@@ -126,13 +131,13 @@ const TvInspiration = ({ b, t }) => <div className="grid items-center gap-10 xl:
 export function Stage({ s, onPlay, tvToken }) {
   if (s.vibe) return <div className="mx-auto flex h-full max-w-[1100px] justify-center overflow-y-auto" data-testid="tv-vibe"><img src={tvMedia(s.vibe.asset_id, tvToken, "large")} alt={s.vibe.title} className="w-full max-w-[900px] object-contain" /></div>;
   if (s.book) return <div className="mx-auto max-w-[1500px]" data-testid="tv-book"><BookPage p={s.book} img={(id) => tvMedia(id, tvToken, "large")} himg={(h) => (h?.asset_id ? tvMedia(h.asset_id, tvToken, "large") : h?.img || null)} /></div>;
-  if (s.inspiration) return <TvInspiration b={s.inspiration} t={tvToken} />;
+  if (s.inspiration) return <><TvHeart h={s.inspiration.heart} /><TvInspiration b={s.inspiration} t={tvToken} /></>;
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
-  if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <TvColours v={s.colours} t={tvToken} />;
+  if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <><TvHeart h={s.colours.heart} /><TvColours v={s.colours} t={tvToken} /></>;
   if (tvToken && ch.key === "flat" && s.gallery) return <TvGallery g={s.gallery} token={tvToken} />;  // GAL1
   if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" /></div>;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
-  if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} />;
+  if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} family={s.family} />;
   if (ch.key === "customise" && s.customise) return <TvCustomise v={s.customise} t={tvToken} />;
   if (ch.key === "inspiration") return <div key="inspiration" className="flex min-h-[50vh] flex-col items-start justify-center gap-4" data-testid="tv-chapter-inspiration">
     <Reveal text="Inspiration for your home" className="text-6xl xl:text-7xl" /></div>;  // INSP2: a picture opened with Show on TV arrives through the viewer mirror
@@ -152,6 +157,7 @@ export function Stage({ s, onPlay, tvToken }) {
         <div className="mt-1 text-sm text-ink/55">{r.L} × {r.W} ft · {Math.round(r.L * r.W)} sq ft</div>
         {r.retained && <div className="mt-2 text-sm text-ink/75" data-testid={`stage-room-retained-${i}`}>Yours (retained): {r.retained}</div>}</div>)}</div></div>;
   }
+  if (tvToken) return <TvWaiting family={s.family} />;
   return <div key={ch.key} className="flex min-h-[50vh] flex-col items-start justify-center gap-4" data-testid={`chapter-${ch.key}`}><span className="droplet-pill rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink">Coming next</span>
     <Reveal text={ch.title} className="text-6xl xl:text-7xl" /><p className="max-w-xl text-lg text-ink/60">{ch.next}</p></div>;
 }

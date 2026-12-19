@@ -10,7 +10,6 @@ from typing import Literal, Optional
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
-import pool1
 import pres2
 import present2
 import selection as SEL
@@ -20,7 +19,7 @@ from families import front, session
 
 router = APIRouter(prefix="/api/card1", tags=["CARD1 universal card + heart"])
 INSP_KINDS = ("poster", "picture", "starter", "specific")  # kinds the book reads from insp_hearts
-WHOLE_KINDS = ("design", "poster", "vibe", "colour", "gallery_vibe")  # GAL1: a Your home photo as a room / whole-home vibe  # designs, boards, home vibes, colours may be "Whole home"
+WHOLE_KINDS = ("design", "poster", "vibe", "colour", "gallery_vibe", "board", "palette")  # IND2: InDesign boards + palettes  # GAL1: a Your home photo as a room / whole-home vibe  # designs, boards, home vibes, colours may be "Whole home"
 UNDO_S = 10
 TABS = Literal["designs", "inspiration", "vibe", "rooms", "colours"]
 
@@ -156,22 +155,14 @@ async def tab_cards(tab, fid, uid, user, room=None, theme=None, page=0):
         out = []
         for s in d["styles"]:
             cov = next((r.get("cover") for r in s.get("rooms") or [] if r.get("cover")), None) or {}
-            aid = cov.get("asset_id") or (cov.get("reference") or {}).get("asset_id")
+            aid = (s.get("hero") or {}).get("asset_id") or cov.get("asset_id") or next(iter(cov.get("products") or []), None)  # IND2: render / board, never a reference
             out.append(card(f"design:{s['style_id']}", "design", s["name"], aid, details={"name": s["name"], "notes": " ".join(s.get("story") or [])[:400], "source": s.get("label")}))
         return out
-    if tab == "inspiration":
-        p = await pool1.pool(uid, family_id=fid, view="all", category=None, room=None, style=None, level=None, source=None, q=None, page=page, per=60, user=user)
-        out = []
-        for x in p["items"]:
-            if x.get("kind") == "board" and x.get("code"):
-                k, kind = f"poster:{x['code']}", "poster"
-            elif x.get("source") == "home":
-                k, kind = f"specific:{x['id']}", "specific"
-            else:
-                k, kind = f"picture:{x['key']}", "picture"
-            out.append(card(k, kind, x.get("title") or "", x.get("asset_id"), x.get("thumb"), x.get("large"),
-                            details={"name": x.get("title"), "room": x.get("room"), "source": x.get("label") or x.get("source")}))
-        return out
+    if tab == "inspiration":  # IND2 REQ-2135: curated boards only — the raw pool lives in Inspiration → World of Aesthetics aisles
+        import insp1
+        rows = await insp1.gallery_rows() if page == 0 else []
+        return [card(f"poster:{b['code']}", "poster", b.get("title") or "Board", b.get("asset_id"), b.get("thumb_url"), b.get("large_url"),
+                     details={"name": b.get("title"), "room": b.get("room"), "notes": " · ".join(b.get("mood_words") or []), "source": "Inspiration board"}) for b in rows]
     if tab == "vibe":
         v = await vibe1.boards(level=None, style=None, room=None, colour=None, user=user)
         return [card(f"vibe:{x['id']}", "vibe", x["title"], x.get("asset_id"), x.get("thumb_url"), x.get("large_url"),
@@ -224,11 +215,6 @@ async def get_cards(sid: str, tab: TABS, room: Optional[str] = None, theme: Opti
         cards, msg = [], e.message
     sp = await flat_spaces(fid, uid, user)
     st = await state(fid, uid)
-    if tab == "inspiration" and page == 0:  # hearted pictures first, wherever they sit in the pool
-        have = {c["key"] for c in cards}
-        cards = [card(r["key"], r["kind"], r.get("title") or "", r.get("asset_id"), r.get("img"), r.get("img"), details={"name": r.get("title")})
-                 for r in st["selections"] if r["kind"] in ("picture", "specific", "poster") and r["key"] not in have
-                 and (r.get("img") or r.get("asset_id")) and not have.add(r["key"])] + cards
     sels = [r for r in st["selections"] if not r.get("unavailable")]
     for c in cards:  # REQ-1864: Default while nothing of its own kind (pattern / that product category) is hearted in its space
         same = [r for r in sels if r.get("room_id") == c.get("room_id") and r["kind"] == c["kind"] and (c["kind"] != "product" or r.get("category_id") == c.get("category_id"))]
@@ -246,7 +232,7 @@ async def get_selections(sid: str, user=Depends(front)):
 
 class HeartIn(BaseModel):
     key: str = Field(..., max_length=200)
-    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product", "item", "gallery_vibe"]
+    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product", "item", "gallery_vibe", "board", "palette"]
     title: str = ""
     asset_id: Optional[str] = None
     img: Optional[str] = None

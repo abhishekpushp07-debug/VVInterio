@@ -53,14 +53,15 @@ export function VibeViewer({ vibe, onClose, staff }) {
       </aside></div></div>, document.body);
 }
 
-export function VibeCard({ v, onOpen, testid }) {
-  return <button type="button" onClick={() => onOpen(v)} className="group block w-full overflow-hidden rounded-[22px] bg-[#F5F0E8] text-left transition-transform duration-300 hover:-translate-y-1" data-testid={testid || `vibe-card-${v.id}`}>
+export function VibeCard({ v, onOpen, testid, heartSlot }) {
+  return <div className="relative"><button type="button" onClick={() => onOpen(v)} className="group block w-full overflow-hidden rounded-[22px] bg-[#F5F0E8] text-left transition-transform duration-300 hover:-translate-y-1" data-testid={testid || `vibe-card-${v.id}`}>
     <div className="aspect-[3/5] overflow-hidden"><img src={url(v.thumb_url)} alt={v.title} loading="lazy" className="h-full w-full object-cover object-top" /></div>
     <div className="space-y-1 p-4"><p className="font-serif text-2xl text-ink">{v.title}</p><p className="text-xs text-ink/60">{v.rooms.length} rooms · from the {v.source_room.toLowerCase()}</p>
-      <div className="flex gap-1">{v.palette.slice(0, 5).map((c) => <span key={c.hex} className="h-3 w-3 rounded-full border border-black/10" style={{ background: c.hex }} />)}</div></div></button>;
+      <div className="flex gap-1">{v.palette.slice(0, 5).map((c) => <span key={c.hex} className="h-3 w-3 rounded-full border border-black/10" style={{ background: c.hex }} />)}</div></div></button>
+    {heartSlot && <div className="absolute right-3 top-3">{heartSlot(v)}</div>}</div>;
 }
 
-export function VibeSection({ staff, onOpen }) {
+export function VibeSection({ staff, onOpen, heartSlot }) {
   const [f, setF] = useState({});
   const [d, setD] = useState(null);
   const [open, setOpen] = useState(null);
@@ -73,7 +74,7 @@ export function VibeSection({ staff, onOpen }) {
     <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="eyebrow">The whole home in one style</p><h2 className="font-serif text-4xl text-ink">Home vibe</h2></div>
       <span className="text-sm text-ink/60" data-testid="vibe-count">{d.count} of {d.total} home vibe{d.total === 1 ? "" : "s"}</span></div>
     {d.total > 0 && <div className="flex flex-wrap gap-2">{sel("level", d.facets.levels, "All levels")}{sel("style", d.facets.styles, "All styles")}{sel("room", d.facets.rooms, "Any room of origin")}{sel("colour", d.facets.colours, "Any colour")}</div>}
-    {d.items.length > 0 && <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{d.items.map((v) => <VibeCard key={v.id} v={v} onOpen={show} />)}</div>}
+    {d.items.length > 0 && <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{d.items.map((v) => <VibeCard key={v.id} v={v} onOpen={show} heartSlot={heartSlot} />)}</div>}
     {d.note && <div className="grid place-items-center rounded-[22px] border border-dashed border-[#C9BBA6] px-6 py-10 text-center" data-testid="vibe-coming"><Home className="mb-2 h-6 w-6 text-ink/40" />
       <p className="font-serif text-2xl text-ink/70">More home vibes coming</p><p className="text-sm text-ink/50">Each one is checked by eye before it appears here.</p></div>}
     {open && <VibeViewer vibe={open} staff={staff} onClose={() => show(null)} />}

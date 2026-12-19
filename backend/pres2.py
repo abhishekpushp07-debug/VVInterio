@@ -155,7 +155,7 @@ async def colours_view(c, theme=None, public=False):
 
 @router.get("/families/{fid}/colours", summary="Mood boards chapter: per room in scope a row of Poster Studio boards for the chosen level, and the room's palette")
 async def family_colours(fid: str, unit_id: Optional[str] = None, theme: Optional[str] = None, user=Depends(front)):
-    c = await SEL.context(fid, unit_id)
+    c = await SEL.context(fid, unit_id, model_type=True)  # IND2: VV flats via the model's InDesign type
     return {**await colours_view(c, theme), "version": c["sel"]["version"], "unit_id": c["u"]["id"]}
 
 

@@ -17,6 +17,7 @@ import { Credit, PicImg, picSrc } from "../id1/common";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../../components/ui/dropdown-menu";
 import { absPic } from "../../components/fit";
 import { FitView, MODES, WoaView } from "./FitViews";
+import { RoomHeart } from "../../present2/RoomHeart";
 
 const REACT_PIC = [{ value: "love", label: "Heart" }, { value: "maybe", label: "Maybe" }, { value: "no", label: "No" }];
 // ID3.04/09/12/21: rooms as chapters, Heart / Maybe / No per picture, picture_id mirrored on the TV, alt from the picture's own description
@@ -94,7 +95,12 @@ function CardMore({ s, film, op }) {
   </DropdownMenu>;
 }
 
-function StyleCard({ s, showPrices, open, op, film, fid }) {
+const designCard = (s) => {
+  const cov = s.rooms?.[0]?.cover || {};
+  return { key: `design:${s.style_id}`, kind: "design", title: s.name, asset_id: s.hero?.asset_id || cov.asset_id || cov.products?.[0], source: "InDesign · Designs" };
+};
+
+function StyleCard({ s, showPrices, open, op, film, fid, hearts }) {
   return <div className={`glass flex flex-col overflow-hidden rounded-[26px] ${s.chosen ? "ring-2 ring-blush-edge" : ""}`} data-testid={`style-card-${s.style_id}`}>
     <DesignHero s={s} open={open} op={op} fid={fid} />
     <div className="flex flex-1 flex-col gap-2 p-4">
@@ -106,7 +112,9 @@ function StyleCard({ s, showPrices, open, op, film, fid }) {
       <div className="flex items-center justify-between gap-2"><Palette colors={s.palette} />
         {s.prepared && <CardMore s={s} film={film} op={op} />}</div>
       {showPrices && s.price && <div className="text-sm font-semibold text-ink" data-testid={`style-price-${s.style_id}`}>{fmt(s.price)} <span className="text-xs font-normal text-ink/55">GST extra</span></div>}
-      {!s.prepared ? <StatusPill tone="amber" data-testid={`style-preparing-${s.style_id}`}>Being prepared</StatusPill> : <>
+      {!s.prepared ? <StatusPill tone="amber" data-testid={`style-preparing-${s.style_id}`}>Being prepared</StatusPill> : hearts ? <div className="flex flex-wrap items-center gap-1.5">
+        <RoomHeart c={designCard(s)} legacy={s.reaction === "no" ? null : s.reaction} testid={`style-heart-${s.style_id}`} />
+        {s.compare && <span className="ml-auto text-xs font-semibold text-ink/60" data-testid={`style-compare-on-${s.style_id}`}>In compare</span>}</div> : <>
         <div className="flex flex-wrap items-center gap-1.5">{REACT.map(({ v, icon: I, label }) => <button key={v} type="button" aria-pressed={s.reaction === v} onClick={() => op({ op: "react", style_id: s.style_id, value: s.reaction === v ? null : v })}
           className={`flex min-h-[44px] items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${s.reaction === v ? "droplet-pill" : "glass"}`} data-testid={`style-react-${v}-${s.style_id}`}><I className="h-3.5 w-3.5" />{label}</button>)}
           {s.compare && <span className="ml-auto text-xs font-semibold text-ink/60" data-testid={`style-compare-on-${s.style_id}`}>In compare</span>}</div>
@@ -153,7 +161,7 @@ function Compare({ fid, unitId, close, best, onVibe }) {
     </div></div></div>;
 }
 
-export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFilm, tab }) {
+export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFilm, tab, chip, hearts: oneHeart }) {
   const { user } = useAuth();
   const famName = useOpenFamily()?.name || "this family";
   const [film, setFilm] = useState(null);
@@ -193,7 +201,8 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
     api.get(`/families/${fid}/inspiration`, { params: { theme } }).then((r) => setWoa(r.data)).catch(() => {});
   }, [fid, unitId, theme]);
   const cur = open && d?.styles.find((s) => s.style_id === open);
-  useEffect(() => { onFocus({ theme, style_id: open, room_id: room, fit_mode: mode, fit_option: mode === "fit" ? fitOpt : null, woa_page: woaPage, woa_room: pf.woa_room, woa_level: pf.woa_level, poster: mode === "posters" ? pf.poster : null, poster_level: pf.poster_level, vibe: vibe?.id || (mode === "vibe" ? vibeTv : null) }); }, [theme, open, room, mode, fitOpt, woaPage, pf, vibe, vibeTv]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onFocus({ theme, style_id: open, room_id: room, fit_mode: mode, fit_option: mode === "fit" ? fitOpt : null, woa_page: woaPage, woa_room: pf.woa_room, woa_level: pf.woa_level, poster: mode === "posters" ? pf.poster : null, poster_level: pf.poster_level, vibe: vibe?.id || (mode === "vibe" ? vibeTv : null),
+    ...(oneHeart ? { insp_board: mode === "posters" ? pf.insp_board || null : null, heart: chip || null } : {}) }); }, [theme, open, room, mode, fitOpt, woaPage, pf, vibe, vibeTv, chip]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setNote(cur?.note || ""); }, [cur?.style_id, cur?.note]);
   const onHeart = unitId ? (c, on) => { const k = `${c.kind}:${c.id}`; setHearts((h) => { const n = new Set(h); if (on) n.add(k); else n.delete(k); return n; });
     op({ op: "insp_heart", value: JSON.stringify(c), note: on ? undefined : "off" }, { ok: on ? "Saved to the family's hearts" : "Heart removed" }); } : null;
@@ -238,12 +247,15 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
           </aside>
         </div>
       ) : mode === "fit" && fit?.has_sizes ? <FitView fit={fit} styles={d.styles} onOption={setFitOpt}
-          renderCard={(s) => <StyleCard s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />
+          renderCard={(s) => <StyleCard s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} hearts={oneHeart} />} />
         : mode === "woa" ? <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} />
-        : mode === "vibe" ? <VibeSection staff onOpen={setVibeTv} />
+        : mode === "vibe" ? <VibeSection staff onOpen={setVibeTv} heartSlot={oneHeart ? (v) => <RoomHeart c={{ key: `vibe:${v.id}`, kind: "vibe", title: v.title, asset_id: v.asset_id, img: v.thumb_url, source: "InDesign · Home Vibe" }} preset="whole" testid={`vibe-heart-${v.id}`} /> : null} />
+        : mode === "posters" && oneHeart ? <div className="space-y-8" data-testid="inspiration-tab"><PresentGallery fam={{ id: fid, unit_id: unitId, name: famName }} role={user?.role}
+          onViewing={(code) => setPf((x) => ({ ...x, insp_board: code }))}
+          heartSlot={(b) => <RoomHeart c={{ key: `board:${b.code}`, kind: "board", title: b.title, asset_id: b.asset_id, source: "InDesign · Inspiration" }} legacy={b.hearted ? "love" : null} testid={`board-heart-${b.code}`} />} /></div>
         : mode === "posters" ? <div className="space-y-8" data-testid="inspiration-tab"><PresentGallery fam={{ id: fid, unit_id: unitId, name: famName }} role={user?.role} />
           <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} /></div>
-        : <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} />} />}
+        : <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} hearts={oneHeart} />} />}
       <Dialog open={!!film} onOpenChange={(o) => !o && closeFilm()}>
         <DialogContent className="max-w-5xl bg-[#FBF7F0] p-4 sm:p-6" data-testid="film-dialog">
           <DialogTitle className="font-serif text-2xl text-ink">{film?.name} · film</DialogTitle>

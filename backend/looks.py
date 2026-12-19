@@ -790,7 +790,6 @@ async def style_columns(lay, lr, s, theme, unit=None, area=None):
     ats = await area_map()
     lrooms = flat_rooms(lr, unit)
     order = [lrooms[x["id"]] for x in sorted(lr["rooms"], key=lambda x: x["tour_order"]) if not area or x.get("area_type") == area]
-    refs = [f async for f in db.free_refs.find({"kind": "room", "licence": {"$regex": "^CC0"}}, {"_id": 0, "asset_id": 1, "area": 1, "name": 1, "credit": 1, "chip": 1, "suggested_theme": 1})]
     label = await theme_label(theme)
     city = s.get("city", "").lower() or None
     cols = []
@@ -816,12 +815,8 @@ async def style_columns(lay, lr, s, theme, unit=None, area=None):
                     rule, _ = rule_of(sl, lx.get("area_type"))
                     items.append({"slot": sl["name"], "key": k, "title": (b.get(k) or {}).get("title"), "hero_asset": (b.get(k) or {}).get("hero_asset"),
                                   "size": size_of(rule, lx.get("size"), sl.get("count", 1), sl.get("unit", "piece"))})
-            kw = AREA_REF.get(lx.get("area_type"), "")
-            pool = [f for f in refs if kw and kw in (f.get("area") or "").lower()] or refs
-            ref = pool[(st["order"] - 1 + len(lx["id"])) % len(pool)] if pool else None
-            render = (rec.get(lx.get("area_type")) or {}).get("cover_asset")
-            cover = {"kind": "render", "asset_id": render} if render else {"kind": "board", "products": [i["hero_asset"] for i in items if i["hero_asset"]][:4], "palette": st.get("palette", []),
-                                                                          "reference": ref and {**ref, "label": "Illustrative reference"}}
+            render = (rec.get(lx.get("area_type")) or {}).get("cover_asset")  # IND2 REQ-2133: render, else the board collage — never a fit reference picture
+            cover = {"kind": "render", "asset_id": render} if render else {"kind": "board", "products": [i["hero_asset"] for i in items if i["hero_asset"]][:4], "palette": st.get("palette", [])}
             pr = pricing.look_price(rb, priced_room(room, lx), theme, city)
             rooms.append({"room_id": lx["id"], "cover": cover, "items": items, "price": money(pr["total"]) if pr["lines"] else None,
                           **({"designed_with_you": True, "note": WITH_YOU} if room.get("designed_with_you") else {})})

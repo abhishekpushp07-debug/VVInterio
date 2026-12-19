@@ -4,12 +4,27 @@ import { api, media } from "../../lib/api";
 import { HeartBtn } from "../p6/common";
 import { SeeWholeHome } from "../vibe1/HomeVibe";
 
-export function BoardViewer({ code, order = [], fam, tv, onGo, onClose, onHeart, extra }) {
+const boards = new Map();  // IND2: ±2 boards fetched and their pictures decoded ahead (GAL1 technique)
+const fetchBoard = (code, fid) => {
+  const k = `${code}|${fid || ""}`;
+  if (!boards.has(k)) boards.set(k, api.get(`/inspiration/boards/${code}`, { params: { family_id: fid } }).then((r) => { const img = new Image(); img.src = media(r.data.asset_id, "large");
+    return img.decode().catch(() => null).then(() => { boards.set(`${k}#v`, r.data); return r.data; }); }).catch((e) => { boards.delete(k); throw e; }));
+  return boards.get(k);
+};
+
+export function BoardViewer({ code, order = [], fam, tv, onGo, onClose, onHeart, extra, heartSlot }) {
   const [b, setB] = useState(null);
   const [zoom, setZoom] = useState(false);
   const at = order.indexOf(code);
   const go = (k) => { const n = order[at + k]; if (n) { setZoom(false); onGo(n); } };
-  useEffect(() => { setB(null); api.get(`/inspiration/boards/${code}`, { params: { family_id: fam?.id } }).then((r) => setB(r.data)).catch(() => setB(false)); }, [code, fam?.id]);
+  useEffect(() => {
+    let live = true;
+    const hit = boards.get(`${code}|${fam?.id || ""}#v`);
+    setB(hit || null);
+    fetchBoard(code, fam?.id).then((x) => live && setB(x)).catch(() => live && setB(false));
+    [1, 2, -1, -2].forEach((k) => { const n = order[order.indexOf(code) + k]; if (n) fetchBoard(n, fam?.id).catch(() => {}); });
+    return () => { live = false; };
+  }, [code, fam?.id]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const k = (e) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
@@ -31,7 +46,7 @@ export function BoardViewer({ code, order = [], fam, tv, onGo, onClose, onHeart,
       {b && <>
         <div><div className="eyebrow">{b.room} · {b.level_label}</div>
           <div className="flex items-start justify-between gap-2"><h2 className="font-serif text-3xl text-ink" data-testid="insp-viewer-title">{b.title}</h2>
-            {fam && <HeartBtn on={b.hearted} label="Save board" testid="insp-viewer-heart" onClick={async () => { await onHeart(b); setB({ ...b, hearted: !b.hearted }); }} />}</div>
+            {heartSlot ? heartSlot(b) : fam && <HeartBtn on={b.hearted} label="Save board" testid="insp-viewer-heart" onClick={async () => { await onHeart(b); setB({ ...b, hearted: !b.hearted }); }} />}</div>
           <div className="text-sm text-ink/60" data-testid="insp-viewer-style">{b.style} · {b.code}</div>
           {!tv && <SeeWholeHome code={b.code} staff />}
           {!fam && <div className="mt-1 text-xs text-ink/55" data-testid="insp-viewer-no-family">Open a family to save boards to their favourites</div>}</div>

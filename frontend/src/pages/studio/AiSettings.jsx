@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { PageHead } from "../../components/glass";
+import { InDesignViewSetting } from "./InDesignViewSetting";
 
 // FIX1 — Studio → Settings → AI (Owner): every paid AI feature with its switch, cap, spend this month and the last 20 calls.
 const money = (v, u) => (u === "$" ? `$${Number(v || 0).toFixed(2)}` : `₹${Number(v || 0).toFixed(0)}`);
@@ -16,6 +17,7 @@ export default function AiSettings() {
   if (!d) return null;
   return <div data-testid="ai-settings">
     <PageHead eyebrow="Studio · Settings" title="AI" testid="ai-settings-title"><span className="text-sm text-ink/60">Paid AI runs only when its switch is on.</span></PageHead>
+    <InDesignViewSetting />
     <div className="glass overflow-hidden rounded-2xl" data-testid="ai-features">
       {d.features.map((f) => <div key={f.key} className="flex flex-wrap items-center gap-3 border-b border-ink/5 px-5 py-3 text-sm" data-testid={`ai-feature-${f.key}`}>
         <span className="min-w-0 flex-1 font-medium">{f.label}</span>

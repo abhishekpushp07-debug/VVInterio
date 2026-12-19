@@ -11,6 +11,7 @@ import { ModelPdfs } from "./pdfDrop";
 import { CopyButton } from "./copy1";
 import { RecentlyDeleted, SavedPill, StillToAdd, useItemsChanged } from "./fix1Parts";
 import { LinkPreview, ModelGallery } from "./galStudio";
+import { InDesignType } from "./ind2Parts";
 
 function Walk({ m, onSaved }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -114,6 +115,7 @@ export default function VvModel() {
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <Spaces key={m.spaces.map((s) => s.id).join()} m={m} onSaved={setM} />
+        <InDesignType m={m} />
         <ModelPatterns key={`p${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         <ModelProducts key={`r${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         {m.can_edit && <RecentlyDeleted mid={m.id} />}

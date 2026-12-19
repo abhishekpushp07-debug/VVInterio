@@ -529,7 +529,7 @@ async def tv_chapter(link, s, f):
         b = await insp1.tv_board(s["focus"]["insp_board"])
         if b:
             await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": [b["asset_id"]]}})
-            return {"inspiration": b}
+            return {"inspiration": {**b, "heart": (s.get("focus") or {}).get("heart")}}  # IND2: + the ♥ chip
     if s["chapter"] == "flat":  # GAL1: a flat with imported photos → the TV mirrors the player and the inline plans
         import gal1
         g = await gal1.tv_gallery(link, s, f)
@@ -560,7 +560,7 @@ async def tv_chapter(link, s, f):
     if s["chapter"] not in ("indesign", "customise", "moodboards", "review") or not f.get("flats"):
         return {}
     try:
-        c = await context(f["id"], s.get("unit_id"))
+        c = await context(f["id"], s.get("unit_id"), model_type=True)  # IND2: VV flats via the model's InDesign type
     except AppError:  # PRE1: a flat not set up yet (no flat type) must never break the TV
         return {}
     focus = s.get("focus") or {}
@@ -570,20 +570,22 @@ async def tv_chapter(link, s, f):
         rv = await rooms_view(c, public=True)
         b = focus.get("board") and await db.boards.find_one({"code": focus["board"]}, {"_id": 0})
         import pres2
-        out = {"moodboards": {**rv, "board": b and board_out(b), "focus_room": focus.get("room_id")}, "colours": await pres2.tv_colours(c, focus)}
+        out = {"moodboards": {**rv, "board": b and board_out(b), "focus_room": focus.get("room_id")}, "colours": {**(await pres2.tv_colours(c, focus) or {}), "heart": focus.get("heart")}}
         if s["chapter"] == "review":
             e = public_view(await engine(c)) if s["show_prices"] else None
             st = c["sel"].get("chosen") and await db.indesign_styles.find_one({"id": c["sel"]["chosen"]["style_id"]}, {"_id": 0, "name": 1})
             out["review"] = {"style": st and st["name"], **({"total": e["total"], "label": "GST extra"} if e else {})}
     elif s["chapter"] == "indesign":
         th = focus.get("theme") or (c["sel"].get("chosen") or {}).get("theme") or "minimal"
-        v = await indesign_view(c, th, public=True, show_prices=s["show_prices"])
+        v = await indesign_view(c, th, public=True, show_prices=False)  # IND2 REQ-2150: no prices in InDesign on the TV
         from selection import fit_badges
         await fit_badges(c["lay"]["id"], th, v)
+        import ind2
+        ind2.dedupe_covers(v["styles"])
         from lookfilm import tv_film
         import fit
         out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "film": await tv_film(s),
-                            "fit": await fit.tv_fit(f, s, focus, focus.get("theme") or "minimal")}}
+                            "fit": await fit.tv_fit(f, s, focus, focus.get("theme") or "minimal"), "heart": focus.get("heart")}}
     else:
         out = {"customise": {**await customise_view(c, public=True), "focus_room": focus.get("room_id"), "focus_item": focus.get("item_key")}}
     ids = set()

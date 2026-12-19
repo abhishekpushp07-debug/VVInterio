@@ -34,17 +34,25 @@ def tag_item(i, spec=None):
 
 
 # ---------- context ----------
-async def context(fid, unit_id=None):
+async def context(fid, unit_id=None, model_type=False):
     f = await get_family(fid)
     full = await family(fid)
     if not full["flats"]:
         raise AppError(400, "Add the family's flat first")
     fl = next((x for x in full["flats"] if x["unit_id"] == unit_id), full["flats"][0])
     u = await db.units.find_one({"id": fl["unit_id"]}, {"_id": 0})
+    if u and not u.get("layout_id") and model_type:  # IND2: a VV flat uses its model's InDesign type (never written to the flat)
+        import ind2
+        lid = await ind2.layout_for_unit(u)
+        u = {**u, "layout_id": lid, "layout_rev": None, "ind2_type": True} if lid else u
     if not u or not u.get("layout_id"):
         raise AppError(400, "This flat has no flat type yet")
     lay = await db.layouts.find_one({"id": u["layout_id"]}, {"_id": 0})
     lr = await db.layout_revs.find_one({"layout_id": lay["id"], "rev": u.get("layout_rev") or lay["current_rev"]}, {"_id": 0})
+    if u.get("ind2_type") and not fl["rooms"]:
+        fl = {**fl, "rooms": [{"room_id": x["id"], "name": x.get("display_name") or x["name"], "area_type": x.get("area_type"), "L": (x.get("size") or {}).get("L"),
+                               "W": (x.get("size") or {}).get("W"), "scope": "in" if x.get("in_scope_default", True) else "out", "retained": "", "member": ""}
+                              for x in sorted(lr["rooms"], key=lambda x: x["tour_order"])]}
     site = await db.sites.find_one({"id": u["site_id"]}, {"_id": 0}) or {}
     sel = {**copy.deepcopy(BLANK), **((f.get("sels") or {}).get(u["id"]) or {})}
     return {"f": f, "flat": fl, "u": u, "lay": lay, "lr": lr, "site": site, "sel": sel, "rooms": {r["room_id"]: r for r in fl["rooms"]}}
@@ -132,13 +140,16 @@ async def indesign_view(c, theme, public=False, show_prices=False):
 @router.get("/families/{fid}/indesign", summary="InDesign chapter: the 5 styles of a category for the family's own flat type, with tour (in-scope rooms, own sizes, retained), reactions, compare, staff notes, 'Why this style'")
 async def indesign(fid: str, theme: str = "minimal", unit_id: Optional[str] = None, prices: bool = False, user=Depends(front)):
     import pres4
-    c = await context(fid, unit_id)
+    c = await context(fid, unit_id, model_type=True)
     from looks import ready_soon
     await ready_soon(c["lay"]["id"])  # SIM2: prepared in the background; the meeting shows "Getting designs ready…"
     sel = c["sel"]
     v = await indesign_view(c, theme, show_prices=prices and await pres4.can_show(user))  # PRES4: prices only when the Owner allows them
     hist = [{**h, "ist": ist(h["at"])} for h in sel["history"]]
     await fit_badges(c["lay"]["id"], theme, v)
+    import ind2
+    ind2.dedupe_covers(v["styles"])
+    v["flat_type"]["model_type"] = bool(c["u"].get("ind2_type"))
     return {**v, "unit_id": c["u"]["id"], "version": sel["version"], "chosen": sel["chosen"], "history": hist, "compare": sel["compare"]}
 
 
@@ -164,7 +175,7 @@ async def fit_badges(lid, theme, v):
 @router.get("/families/{fid}/indesign/compare", summary="Compare 2–4 ticked designs side by side, room by room (ID3 REQ-697)")
 async def compare(fid: str, unit_id: Optional[str] = None, prices: bool = False, user=Depends(front)):
     import pres4
-    c = await context(fid, unit_id)
+    c = await context(fid, unit_id, model_type=True)
     out = []
     show = prices and await pres4.can_show(user)
     for sid in c["sel"]["compare"]:
@@ -311,7 +322,7 @@ async def do_choose(c, sel, user, sid):
 
 @router.patch("/families/{fid}/selection", summary="Change the family's selection (reactions, compare, notes, choose / undo, swaps, extras, favourites, notes, undo last, apply to rooms). Never mutates the InDesign look.")
 async def selection(fid: str, b: SelOp, user=Depends(front)):
-    c = await context(fid, b.unit_id)
+    c = await context(fid, b.unit_id, model_type=True)
     sel = copy.deepcopy(c["sel"])
     if b.version != sel["version"]:
         raise AppError(409, STALE)

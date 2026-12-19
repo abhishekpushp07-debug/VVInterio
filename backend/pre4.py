@@ -16,7 +16,7 @@ from families import front
 router = APIRouter(prefix="/api", tags=["PRE4"])
 owner = owner_only("Only the owner can see coverage")
 FIRST = 12
-LOOK = ("poster", "vibe", "design")
+LOOK = ("poster", "vibe", "design", "board", "palette")
 STOP = {"and", "the", "set", "of", "with"}
 
 
@@ -134,7 +134,10 @@ async def ranked(tab, fid, uid):
         return hit[1]
     lst, cats, own = await flat(uid)
     own_sha = set(await db.vv_items.distinct("sha", {"id": {"$in": list(own)}})) - {None}
-    cards = (await pool_cards(uid, cats)) + (await other_homes(uid, own, cats)) if tab == "inspirational" else await woa_cards(cats)
+    if tab == "inspirational":
+        cards = (await pool_cards(uid, cats)) + (await other_homes(uid, own, cats))
+    else:  # IND2 REQ-2136: categorised pool pictures join their World of Aesthetics aisle (uncategorised stay in Studio)
+        cards = await woa_cards(cats) + [{**c, "source": "World of Aesthetics"} for c in await pool_cards(uid, cats) if c["kind"] in ("picture", "specific") and c["group"][0].startswith("c:")]
     seen, uniq = set(own_sha), []
     for c in cards:  # REQ-1912: one image per sha256 (and never one of this flat's own)
         if c["sha"] and c["sha"] in seen:

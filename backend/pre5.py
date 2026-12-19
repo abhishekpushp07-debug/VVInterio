@@ -16,7 +16,7 @@ from core import AppError, db, now_iso
 from families import display_name, front
 
 router = APIRouter(prefix="/api/card1", tags=["PRE5 Choose items + Confirm + book"])
-LOOKS = ("vibe", "poster", "design", "gallery_vibe")
+LOOKS = ("vibe", "poster", "design", "gallery_vibe", "board", "palette")
 PER_PAGE = 6
 _MEDIA = re.compile(r"^/api/media/([0-9a-f-]{8,})/")
 
