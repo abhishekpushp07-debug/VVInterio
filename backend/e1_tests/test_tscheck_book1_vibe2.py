@@ -11,7 +11,8 @@ from conftest import client_for
 E = dotenv_values("/app/backend/.env")
 DB = pymongo.MongoClient(E["MONGO_URL"])[E["DB_NAME"]]
 F, UNIT, T = "7211078ba654", "5c8e99951de3", "iUFCyTjSnL9tFYaOJQ6uLMTIKDFyiPBk"
-PUB = "http://localhost:8001/api/public/share/" + T
+BASE_PUB = "http://localhost:8001/api/public/share/"
+PUB = BASE_PUB + T
 
 
 def test_book1_book_hearts_share():
@@ -20,13 +21,14 @@ def test_book1_book_hearts_share():
     keys = c.get(f"/insp2/families/{F}/hearts", params={"unit_id": UNIT}).json()["keys"]
     for k in ("picture:pic:2476d44d6cfe", "poster:MB-206", "specific:sp-5d1b1a20c659"):
         assert k in keys, keys
-    s, b = httpx.get(PUB), httpx.get(PUB + "/book")
+    pub = PUB if httpx.get(PUB).status_code != 410 else BASE_PUB + c.post(f"/families/{F}/shares", json={"unit_id": UNIT}).json()["token"]  # TST1: links expire after 7 days
+    s, b = httpx.get(pub), httpx.get(pub + "/book")
     assert s.status_code == 200 and b.status_code == 200
     txt = s.text + b.text
     assert not re.search(r"₹|\bprice\b|\bmrp\b", txt, re.I)
     assets = set(re.findall(r'"asset_id": ?"([^"]+)"', txt))
     assert assets
-    bad = [a for a in assets if httpx.get(f"{PUB}/media/{a}").status_code != 200]
+    bad = [a for a in assets if httpx.get(f"{pub}/media/{a}").status_code != 200]
     assert not bad, bad
 
 

@@ -155,7 +155,8 @@ def test_earlier_hearts_read_as_selections_originals_untouched(fx):
     for k, v in fx["before"]["hearts"].items():  # Q-1838: every family's original hearts unchanged
         if not v["name"].lower().startswith(("tscheck", "uitest")):
             assert now.get(k, {}).get("sha") == v["sha"], k
-    assert httpx.get(f"{BASE}/public/share/{SHARE}", timeout=30).json() == fx["before"]["share"]
+    norm = lambda d: {**d, "error": {k: v for k, v in d["error"].items() if k != "reference"}} if "error" in d else d  # noqa: E731 — TST1: error references are per request
+    assert norm(httpx.get(f"{BASE}/public/share/{SHARE}", timeout=30).json()) == norm(fx["before"]["share"])
 
 
 def test_no_price_anywhere_and_roles(fx):
