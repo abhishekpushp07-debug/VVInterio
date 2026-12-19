@@ -73,3 +73,12 @@ All test projects you may have seen on preview (names starting with "uitest") ex
 - Test-only cleanup tools (TST1) and the REQ-2020 sweep removed `uitest` / `tscheck` records on **preview only**; the scripts in `backend/scripts/` never run on their own.
 
 **Rollback** is unchanged (section 5): none of these changes alter existing data, so rolling back is safe.
+
+## 7. FIX1 Studio trust + PDF power-up (Phase 13) — 19 Dec 2026
+- Models: Mark ready needs only a space + a walkthrough or gallery; everything else is a "Still to add" line with Go. Status words are In progress / Ready; the Owner can go back.
+- Patterns / products: Edit · Archive · Delete on every picture; Delete is soft with Undo and 30-day restore; refused when hearted or in a confirmed version.
+- 3D plans take GLB / GLTF up to 50 MB. Toasts are solid, high contrast in light and dark.
+- Studio → AI (Owner): every paid feature with switch, cap, this month's spend and the last 20 calls. New switch `pdf2` (PDF Improve with AI).
+- PDF reader: OCR for scanned pages (Tesseract eng+hin), split of scans and collages, numbered caption lists, codes / sizes / materials, keyword category, confidence + "Needs review", Show page with drag-to-fix boxes and Undo.
+- Improve with AI is now page vision: Gemini 3 Flash per page, Claude Opus 5.5 re-reads pages below 60 % confidence; still $0.50 cap per PDF, real spend only. Estimate ≈ $0.23 per 100 pages.
+- **Production needs the `tesseract-ocr`, `tesseract-ocr-eng`, `tesseract-ocr-hin` system packages** for OCR. Without them the reader still works but scanned pages get no names / codes (it skips OCR quietly).

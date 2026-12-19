@@ -16,6 +16,7 @@ import mod1
 import pat1
 import pdf1
 import pdf2_ai
+import pdf3_vision
 import prod1
 import vv1
 from core import AppError, db, now_iso
@@ -121,10 +122,20 @@ def effective(c, j, cats_by_space):
             "size_ft": " × ".join(prod1.ftin(size.get(k)) or "–" for k in ("w", "d", "h")) if size else ""}
 
 
+def confidence(c):
+    """PDF power-up: the AI's confidence when it read the picture, else the free one; < 0.6 shows as Needs review."""
+    ai, free = c.get("pdf2_ai") or {}, c.get("pdf2") or {}
+    v = ai.get("confidence") if ai.get("confidence") is not None else free.get("confidence")
+    return round(v, 2) if v is not None else None
+
+
 def cand_out(c, j, cats):
     ai = c.get("pdf2_ai")
+    conf = confidence(c)
     return {**pdf1.cand_out(c), "suggested": {**(c.get("pdf2") or {}), "category": canon((c.get("pdf2") or {}).get("category"), cats.get(j["pdf2"]["space_id"], []))},
-            "ai": ai and {**ai, "category": canon(ai.get("category"), cats.get(j["pdf2"]["space_id"], []))}, "pick": effective(c, j, cats)}
+            "ai": ai and {**ai, "category": canon(ai.get("category"), cats.get(j["pdf2"]["space_id"], []))}, "pick": effective(c, j, cats),
+            "pbox": c.get("pbox"), "source": c.get("source") or ("scan" if c.get("split") else "pdf"), "confidence": conf,
+            "review": conf is not None and conf < pdf3_vision.LOW, "undo": bool(c.get("box_history"))}
 
 
 @router.get("/pdfs/{jid}", summary="PDF2: review set — pages with image-only cards, suggestions (free + AI chips), the chosen space / category / name / size")
@@ -314,16 +325,53 @@ async def reread_page(jid: str, n: int, user=Depends(vv1.editor)):
     return {"page": n, "photos": found}
 
 
+class BoxIn(BaseModel):
+    box: List[float] = Field(min_length=4, max_length=4)
+
+
+@router.post("/pdfs/candidates/{cid}/box", summary="PDF power-up: drag to fix a picture's box on its page (fractions of the page as shown) — the picture is cut again from the page image; Undo keeps the old one")
+async def set_box(cid: str, b: BoxIn, user=Depends(vv1.editor)):
+    c = await pdf1.cand(cid)
+    j = await job(c["job_id"])
+    if c["status"] == "added" or c["kind"] != "embedded":
+        raise AppError(409, "This picture is already added")
+    x0, y0, x1, y1 = b.box
+    if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1) or x1 - x0 < 0.02 or y1 - y0 < 0.02:
+        raise AppError(400, "The box must sit inside the page")
+    render = await db.pdf_candidates.find_one({"job_id": j["id"], "page": c["page"], "kind": "page"}, {"_id": 0, "paths": 1, "w": 1, "h": 1})
+    if not render:
+        raise AppError(409, "This page has no page image to cut from — use Crop instead")
+    was = {k: c.get(k) for k in ("paths", "crop", "pbox", "w", "h")}
+    box = [round(v, 4) for v in b.box]
+    await db.pdf_candidates.update_one({"id": cid}, {"$set": {"paths": render["paths"], "crop": {"x": box[0], "y": box[1], "w": box[2] - box[0], "h": box[3] - box[1]}, "pbox": box,
+                                                              "w": int((box[2] - box[0]) * (render.get("w") or 1240)), "h": int((box[3] - box[1]) * (render.get("h") or 1754))},
+                                                     "$push": {"box_history": {"$each": [was], "$slice": -10}}})
+    m = await mod1.model(j["pdf2"]["model_id"])
+    return cand_out(await pdf1.cand(cid), j, await model_cats(m))
+
+
+@router.post("/pdfs/candidates/{cid}/box/undo", summary="PDF power-up: Undo the last box change of a picture")
+async def undo_box(cid: str, user=Depends(vv1.editor)):
+    c = await pdf1.cand(cid)
+    j = await job(c["job_id"])
+    hist = c.get("box_history") or []
+    if not hist:
+        raise AppError(409, "Nothing to undo")
+    await db.pdf_candidates.update_one({"id": cid}, {"$set": hist[-1], "$pop": {"box_history": 1}})
+    m = await mod1.model(j["pdf2"]["model_id"])
+    return cand_out(await pdf1.cand(cid), j, await model_cats(m))
+
+
 # ---------- Improve with AI ----------
 @router.get("/pdfs/{jid}/ai", summary="PDF2: Improve with AI — estimate (calls, dollars, cap $0.50) and the last run's state; nothing runs from here")
 async def ai_estimate(jid: str, user=Depends(vv1.editor)):
     j = await job(jid)
     if j["status"] != "done":
         raise AppError(409, "Wait until the PDF is read")
-    return {"estimate": await pdf2_ai.estimate(j), "state": j["pdf2"].get("ai")}
+    return {"estimate": await pdf3_vision.estimate(j), "state": j["pdf2"].get("ai")}
 
 
-@router.post("/pdfs/{jid}/ai/run", summary="PDF2: run Improve with AI (Claude Opus 5.5, text-first) — only on tap; stops before passing $0.50 for this PDF and keeps partial results")
+@router.post("/pdfs/{jid}/ai/run", summary="PDF2 + power-up: run Improve with AI (Gemini 3 Flash vision per page; pages below 60 % confidence → Claude Opus 5.5) — only on tap; stops before passing $0.50 for this PDF and keeps partial results")
 async def ai_run(jid: str, user=Depends(vv1.editor)):
     j = await job(jid)
     if j["status"] != "done":
@@ -337,6 +385,6 @@ async def ai_run(jid: str, user=Depends(vv1.editor)):
         raise AppError(409, "Improve with AI is already running for this PDF")
     if await pdf2_ai.spent_on(jid) >= pdf2_ai.CAP - 0.005:
         raise AppError(409, f"Stopped at ${pdf2_ai.CAP:.2f} for this PDF")
-    _tasks[jid] = asyncio.get_running_loop().create_task(pdf2_ai.run(jid, user))
+    _tasks[jid] = asyncio.get_running_loop().create_task(pdf3_vision.run(jid, user))
     await vv1.log(j["site_id"], "pdf", f"Improve with AI started on {j['name']}", user, j["tower_id"], model_id=j["pdf2"]["model_id"])
     return {"state": {"status": "running"}}

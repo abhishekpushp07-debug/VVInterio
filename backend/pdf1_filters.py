@@ -22,8 +22,9 @@ def dist(a, b):
 def classify(cands, pages):
     """Mark filtered candidates in place with a plain reason; nothing is dropped."""
     for c in cands:
-        if c["kind"] == "embedded" and min(c["w"], c["h"]) < MIN_SIDE:
-            c.update(status="filtered", reason=f"Smaller than {MIN_SIDE} px ({c['w']}×{c['h']})")
+        side = 160 if c.get("split") else MIN_SIDE  # PDF power-up: a crop cut from a 150 dpi scan is a real product at 160 px
+        if c["kind"] == "embedded" and min(c["w"], c["h"]) < side:
+            c.update(status="filtered", reason=f"Smaller than {side} px ({c['w']}×{c['h']})")
     clusters = []
     for c in sorted(cands, key=lambda c: (c["kind"], c["page"], -c["w"] * c["h"])):
         cl = next((k for k in clusters if k["kind"] == c["kind"] and dist(k["rep"]["phash"], c["phash"]) <= NEAR[c["kind"]]), None)

@@ -4,10 +4,11 @@ import { toast } from "sonner";
 import { api, BASE, errMsg } from "../../lib/api";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../../components/ui/dialog";
 import { VvButton, VvQuiet, cx } from "./kit";
+import { Confidence, UndoBox } from "./pdfPage";
 
 const field = "glass min-h-[40px] rounded-2xl px-3 text-sm text-ink";
 
-export function PdfCard({ c, products, on, onPick, onCrop, onEdit, onAccept, ver }) {
+export function PdfCard({ c, products, on, onPick, onCrop, onEdit, onAccept, ver, n, reload }) {
   const added = c.status === "added";
   const p = c.pick;
   const ai = c.ai && (c.ai.category !== p.category || (c.ai.name && c.ai.name !== p.name));
@@ -17,17 +18,21 @@ export function PdfCard({ c, products, on, onPick, onCrop, onEdit, onAccept, ver
       {!added && <span className={cx("absolute left-2 top-2 grid h-6 w-6 place-items-center rounded-full border-2 border-white text-[11px] font-bold text-white shadow", on ? "vv-btn" : "bg-black/25")}>{on ? "✓" : ""}</span>}
       {added && <span className="vv-btn absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-semibold" data-testid={`pdf2-added-${c.id}`}>Added</span>}
       {c.kind === "page" && <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold">Whole page</span>}
+      {n && <span className="absolute right-2 top-2 rounded bg-ink/70 px-1.5 text-[10px] font-bold text-white">{n}</span>}
     </button>
     <div className="space-y-1.5 p-2.5">
       <div className="flex flex-wrap gap-1">
+        <Confidence c={c} />
         {products && <span className={cx("rounded-full px-2 py-0.5 text-[10px] font-semibold", p.category ? "vv-tint border" : "bg-amber-100 text-amber-900")} data-testid={`pdf2-cat-${c.id}`}>{p.category || "No category"}</span>}
         {ai && !added && <button onClick={() => onAccept(c)} className="inline-flex items-center gap-1 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-semibold text-white" data-testid={`pdf2-ai-chip-${c.id}`}><Sparkles className="h-3 w-3" />AI: {c.ai.category}{c.ai.name ? ` · ${c.ai.name}` : ""}</button>}
       </div>
       <p className="truncate text-xs font-semibold" title={p.name || ""} data-testid={`pdf2-name-${c.id}`}>{p.name || <span className="text-ink/35">No name</span>}</p>
       {p.size_ft && <p className="truncate text-[11px] text-ink/55" data-testid={`pdf2-size-${c.id}`}>{p.size_ft}</p>}
+      {(c.suggested?.code || c.ai?.code || c.suggested?.material || c.ai?.material) && <p className="truncate text-[11px] text-ink/55" data-testid={`pdf2-code-${c.id}`}>{[c.ai?.code || c.suggested?.code, c.ai?.material || c.suggested?.material].filter(Boolean).join(" · ")}</p>}
       {!added && <div className="flex gap-1 pt-0.5">
         <button onClick={() => onEdit(c)} className="grid h-7 w-7 place-items-center rounded-full bg-white/80" aria-label="Edit" data-testid={`pdf2-edit-${c.id}`}><Pencil className="h-3.5 w-3.5" /></button>
         <button onClick={() => onCrop(c)} className="grid h-7 w-7 place-items-center rounded-full bg-white/80" aria-label="Crop" data-testid={`pdf2-crop-${c.id}`}><Crop className="h-3.5 w-3.5" /></button>
+        <UndoBox c={c} onDone={reload} />
       </div>}
     </div>
   </div>;
@@ -71,12 +76,12 @@ export function AiPanel({ jid, state, onChange }) {
   const busy = state?.status === "running";
   return <div className="flex flex-wrap items-center gap-3" data-testid="pdf2-ai">
     <VvQuiet onClick={ask} disabled={busy} data-testid="pdf2-ai-button"><Sparkles className="h-4 w-4" />{busy ? "AI is reading…" : "Improve with AI"}</VvQuiet>
-    {state && <span className="text-xs text-ink/60" data-testid="pdf2-ai-state">{state.message || (busy ? `${state.calls} calls · $${(state.spent || 0).toFixed(2)}` : `AI: ${state.calls} calls · $${(state.spent || 0).toFixed(2)} · ${state.pictures || 0} pictures`)}</span>}
+    {state && <span className="text-xs text-ink/60" data-testid="pdf2-ai-state">{state.message || (busy ? `${state.calls} calls · $${(state.spent || 0).toFixed(2)}` : `AI: ${state.calls} calls · $${(state.spent || 0).toFixed(2)} · ${state.pictures || 0} pictures${state.escalated ? ` · ${state.escalated} re-read` : ""}`)}</span>}
     {est && <Dialog open onOpenChange={(o) => !o && setEst(null)}><DialogContent className="vv max-w-sm" data-testid="pdf2-ai-dialog">
       <DialogTitle>Improve with AI</DialogTitle>
-      <DialogDescription>{est.model} reads the index and page words{est.scanned_batches ? " and small thumbnails of pages without text" : ""}. Nothing is added until you tap Add.</DialogDescription>
+      <DialogDescription>{est.model} reads each page with pictures and finds every product, its box, name, size, material and code{est.escalate ? `; ${est.escalate}` : ""}. Nothing is added until you tap Add.</DialogDescription>
       <p className="text-2xl font-semibold" data-testid="pdf2-ai-estimate">About ${est.dollars.toFixed(2)}</p>
-      <p className="text-xs text-ink/55" data-testid="pdf2-ai-detail">{est.calls} calls · {est.pictures} pictures · spent so far ${est.spent.toFixed(2)} · stops at ${est.cap.toFixed(2)} for this PDF</p>
+      <p className="text-xs text-ink/55" data-testid="pdf2-ai-detail">{est.calls} pages · {est.pictures} pictures{est.up_to != null ? ` · up to $${est.up_to.toFixed(2)} if pages need a second read` : ""} · spent so far ${est.spent.toFixed(2)} · stops at ${est.cap.toFixed(2)} for this PDF</p>
       <div className="flex gap-2"><VvButton onClick={run} disabled={!est.calls} data-testid="pdf2-ai-run">Run</VvButton><VvQuiet onClick={() => setEst(null)} data-testid="pdf2-ai-cancel">Cancel</VvQuiet></div>
     </DialogContent></Dialog>}
   </div>;

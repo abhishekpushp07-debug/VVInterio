@@ -17,7 +17,7 @@ from uitest_pre5_fixture import heart  # noqa: E402
 NAME = "uitest FIX1"
 
 
-def make(name=NAME, family=True, catalogue=True):
+def make(name=NAME, family=True, catalogue=True, complex=True):
     o = client_for("owner@vvinterio.test")
     p = o.post("/vv/projects", json={"name": name}).json()
     tw = {t["name"]: t["id"] for t in p["towers"]}
@@ -51,6 +51,15 @@ def make(name=NAME, family=True, catalogue=True):
                 break
             time.sleep(3)
         out["pdf"] = jid
+    if complex:  # PDF power-up: scanned + collage + multi-column + rotated + sideways scan + mosaic + tinted scan
+        from fix1_complex import build as build2
+        data, _ = build2()
+        j = o.post(f"/vv/models/{m['id']}/pdfs", data={"target": "sort", "space_id": sp["Living room"]}, files={"file": ("fix1-complex.pdf", data, "application/pdf")}).json()
+        for _ in range(80):
+            if next((x for x in o.get(f"/vv/models/{m['id']}/pdfs").json()["pdfs"] if x["id"] == j["id"]), {}).get("status") in ("done", "failed"):
+                break
+            time.sleep(3)
+        out["complex"] = j["id"]
     return out
 
 

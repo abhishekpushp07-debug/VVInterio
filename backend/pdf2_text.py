@@ -140,35 +140,95 @@ def near_size(lines, box):
     return best and best[1]
 
 
-def run(db, j, doc, cands):
-    """Worker hook: store page words + index, then each candidate's free suggestion (category from index page / heading, name, size)."""
+def near_text(lines, box):
+    """PDF power-up: the caption lines under / inside a picture (for material words and the keyword category)."""
+    x0, y0, x1, y1 = box
+    return " ".join(t for t, (a, b, c, d), _ in lines if min(c, x1) - max(a, x0) > 0.25 * min(c - a, x1 - x0) and y0 - 4 < b < y1 + 90)
+
+
+def page_lines(db, j, page, n, fresh):
+    """Live text, or OCR for a scanned / image-only page (kept in pdf2_pages so a Re-read of another page doesn't OCR again)."""
+    import pdf3_free
+    lines = lines_of(page)
+    if len(lines) >= 4 or not page.get_images(full=True):
+        return lines, None, None
+    old = None if n == fresh else db.pdf2_pages.find_one({"job_id": j["id"], "page": n, "ocr": {"$exists": True}}, {"_id": 0, "ocr": 1, "angle": 1})
+    if old:
+        return [(t, tuple(b), z) for t, b, z in old["ocr"]], pdf3_free.frame_fn(page, old.get("angle") or 0), old.get("angle") or 0
+    got = pdf3_free.ocr_page(page)
+    return got if got else (lines, None, None)
+
+
+NUMBERED = re.compile(r"^\s*(\d{1,2})[.)]\s+(.+)$")
+
+
+def numbered(cands, lines):
+    """PDF power-up: a collage cut into N pictures + a numbered caption list of N lines → {candidate id: caption}, in reading order."""
+    rows = [(int(m.group(1)), m.group(2)) for m in (NUMBERED.match(t) for t, _, _ in lines) if m]
+    out = {}
+    groups = {}
+    for c in cands:
+        if c.get("split") and c.get("pbox"):
+            groups.setdefault(c.get("split_of"), []).append(c)
+    for g in groups.values():
+        if len(g) == len(rows) and [n for n, _ in rows] == list(range(1, len(rows) + 1)):
+            h = min(c["pbox"][3] - c["pbox"][1] for c in g) / 2
+            g = sorted(g, key=lambda c: (round(c["pbox"][1] / h), c["pbox"][0]))
+            out.update({c["id"]: t for c, (_, t) in zip(g, rows)})
+    return out
+
+
+def from_caption(t):
+    cut = min([m.start() for m in (CODE.search(t), ROUND.search(t), LABELLED.search(t), PLAIN.search(t)) if m] + [len(t)])
+    name = t[:cut].strip(" -—–·:|?")
+    return {"name": name[:70] if re.search(r"[A-Za-z]{3}", name) else None, "size": size_of(t), "code": code_of(t)}
+
+
+def run(db, j, doc, cands, fresh=None):
+    """Worker hook: store page words + index, then each candidate's free suggestion (category from index page / heading / keywords, name, size,
+    code, material, confidence). Scanned pages are read with OCR first."""
+    import pdf3_free
     pages, info = {}, {}
     for i, page in enumerate(doc):
         n = i + 1
-        lines = lines_of(page)
+        lines, frame, angle = page_lines(db, j, page, n, fresh)
         pages[n] = [t for t, _, _ in lines]
         boxes = {}
         for im in page.get_image_info(xrefs=True):
             if im.get("xref"):
                 boxes.setdefault(im["xref"], im["bbox"])
         big = max((s for _, _, s in lines), default=0)
-        heading = next((t for t, _, s in lines if s >= big - 0.5 and big >= 14 and not size_of(t) and not SKIP_NAME.search(t)), None)
-        info[n] = {"lines": lines, "boxes": boxes, "heading": heading}
+        heading = None if frame else next((t for t, _, s in lines if s >= big - 0.5 and big >= 14 and not size_of(t) and not SKIP_NAME.search(t)), None)
+        info[n] = {"lines": lines, "boxes": boxes, "heading": heading, "frame": frame, "angle": angle, "w": page.rect.width, "h": page.rect.height}
     idx = index_map(pages)
     rows = []
     for n, lines in pages.items():
         words = " ".join(lines)
         rows.append({"job_id": j["id"], "page": n, "words": words[:2000], "has_text": len(re.findall(r"[A-Za-z]{3,}", words)) >= 5, "heading": info[n]["heading"],
                      "index": n not in idx and len([x for x in lines if INDEX_LINE.match(x)]) >= 2 and any(re.search(r"\b(index|contents)\b", x, re.I) for x in lines[:6]),
-                     "category": idx.get(n)})
+                     "category": idx.get(n), "w": info[n]["w"], "h": info[n]["h"],
+                     **({"ocr": [[t, list(b), z] for t, b, z in info[n]["lines"]], "angle": info[n]["angle"]} if info[n]["frame"] else {})})
     db.pdf2_pages.delete_many({"job_id": j["id"]})
     if rows:
         db.pdf2_pages.insert_many(rows)
+    listed = {}
+    for n, p in info.items():
+        listed.update(numbered([c for c in cands if c["page"] == n], p["lines"]))
     for c in cands:
         p = info.get(c["page"], {})
         box = (c.get("bbox") or p.get("boxes", {}).get(c.get("xref"))) if c["kind"] == "embedded" else None  # FIX1: crops of scanned pages carry their own box
+        if box and p.get("frame"):
+            box = p["frame"](box)  # OCR lines are in the upright frame of the scan
+        ls = p.get("lines", [])
+        name = near_name(ls, box, p.get("heading")) if box else None
+        around = f"{name or ''} {near_text(ls, box) if box else ''}"
         cat = idx.get(c["page"]) or (singular(p["heading"]) if p.get("heading") else None)
-        s = {"category": cat, "name": near_name(p.get("lines", []), box, p.get("heading")) if box else None, "size": near_size(p.get("lines", []), box),
-             "code": near_code(p.get("lines", []), box),
-             "from": "index" if idx.get(c["page"]) else "heading" if cat else None}
+        guess = None if cat else pdf3_free.category_of(around)
+        s = {"category": cat or guess, "name": name, "size": near_size(ls, box), "code": near_code(ls, box), "material": pdf3_free.material_of(around),
+             "from": "index" if idx.get(c["page"]) else "heading" if cat else "keywords" if guess else None, "ocr": bool(p.get("frame"))}
+        if c["id"] in listed:
+            s.update({k: v for k, v in from_caption(listed[c["id"]]).items() if v})
+            s["category"] = s["category"] or pdf3_free.category_of(s.get("name"))
+            s["material"] = s["material"] or pdf3_free.material_of(listed[c["id"]])
+        s["confidence"] = pdf3_free.confidence(s)
         db.pdf_candidates.update_one({"id": c["id"]}, {"$set": {"pdf2": s}})

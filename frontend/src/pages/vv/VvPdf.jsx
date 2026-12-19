@@ -4,11 +4,12 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { CropDialog } from "../../components/pdf1/CropDialog";
 import { AiPanel, CategoryInput, EditDialog, PdfCard } from "./pdfParts";
+import { PageView } from "./pdfPage";
 import { VvButton, VvQuiet, VvShell, cx } from "./kit";
 
 const open = (c) => c.status !== "added";
 
-function Toolbar({ d, sel, setSel, all, products, reload }) {
+function Toolbar({ d, sel, setSel, all, products, reload, review, setReview }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [space, setSpace] = useState(d.job.space_id);
@@ -38,6 +39,7 @@ function Toolbar({ d, sel, setSel, all, products, reload }) {
         <input value={to} onChange={(e) => setTo(e.target.value)} type="number" min="1" placeholder="to" className="h-9 w-16 rounded-xl border border-forest/20 bg-white/70 px-2" data-testid="pdf2-range-to" />
         <VvQuiet onClick={range} className="min-h-[36px] px-3 text-xs" data-testid="pdf2-range-select">Select</VvQuiet></span>
       {sel.size > 0 && <VvQuiet onClick={() => setSel(new Set())} className="min-h-[36px] px-3 text-xs" data-testid="pdf2-select-none">Clear</VvQuiet>}
+      <button onClick={() => setReview(!review)} className="vv-chip rounded-full px-3 py-1.5 text-xs font-semibold" data-on={review} data-testid="pdf2-needs-review">Needs review ({all.filter((c) => c.review).length})</button>
     </div>
     {products && !!d.by_category?.length && <div className="flex flex-wrap gap-1.5" data-testid="pdf2-by-category">{d.by_category.map((x) => <button key={x.category} onClick={() => byCat(x.category)}
       className="vv-chip rounded-full px-3 py-1 text-xs font-semibold" data-on={all.filter((c) => c.pick.category === x.category).every((c) => sel.has(c.id))} data-testid={`pdf2-by-${x.category}`}>{x.category} {x.n}</button>)}</div>}
@@ -60,6 +62,8 @@ export default function VvPdf() {
   const [edit, setEdit] = useState(null);
   const [ver, setVer] = useState(0);
   const [err, setErr] = useState(null);
+  const [review, setReview] = useState(false);
+  const [shown, setShown] = useState(new Set());
   const load = useCallback(() => api.get(`/vv/pdfs/${jid}`).then((r) => { setD(r.data); setErr(null); }).catch((e) => setErr(errMsg(e))), [jid]);
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
@@ -79,17 +83,21 @@ export default function VvPdf() {
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-forest/10"><div className="vv-btn h-full transition-[width] duration-500" style={{ width: `${Math.round(100 * (j.page || 0) / (j.pages || 1))}%` }} /></div>
     </div>}
     {j.status === "done" && <>
-      <Toolbar d={d} sel={sel} setSel={setSel} all={all} products={products} reload={load} />
-      <div className="space-y-8">{d.pages.map((g) => <section key={g.page} data-testid={`pdf2-page-${g.page}`}>
+      <Toolbar d={d} sel={sel} setSel={setSel} all={all} products={products} reload={load} review={review} setReview={setReview} />
+      <div className="space-y-8">{d.pages.filter((g) => !review || g.candidates.some((c) => c.kind === "embedded" && c.review && open(c))).map((g) => { const pics = g.candidates.filter((c) => c.kind === "embedded" && (!review || c.review)); const side = shown.has(g.page); return <section key={g.page} data-testid={`pdf2-page-${g.page}`}>
         <div className="mb-2.5 flex flex-wrap items-baseline gap-2"><h3 className="text-sm font-semibold">p. {g.page}</h3>
           {g.heading && <span className="text-xs text-ink/55">{g.heading}</span>}{g.index && <span className="vv-tint rounded-full border px-2 py-0.5 text-[10px] font-semibold">Index page</span>}
           {!g.has_text && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">No text — AI can read it</span>}
           <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${g.status === "read" ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-red-900"}`} data-testid={`pdf2-page-status-${g.page}`}>{g.status === "read" ? `Read · ${g.photos} picture${g.photos === 1 ? "" : "s"}` : "Needs review"}</span>
-          <button onClick={() => api.post(`/vv/pdfs/${jid}/pages/${g.page}/reread`).then((r) => { toast.success(`Page ${g.page} read again · ${r.data.photos} picture${r.data.photos === 1 ? "" : "s"}`); load(); }).catch((e) => toast.error(errMsg(e)))} className="ml-auto rounded-full border border-forest/15 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70 hover:bg-white" data-testid={`pdf2-reread-${g.page}`}>Re-read page</button></div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">{g.candidates.filter((c) => c.kind === "embedded").map((c) => <PdfCard key={c.id} c={c} products={products} on={sel.has(c.id)} onPick={pick} onCrop={setCrop} onEdit={setEdit} onAccept={accept} ver={ver} />)}</div>
+          <button onClick={() => api.post(`/vv/pdfs/${jid}/pages/${g.page}/reread`).then((r) => { toast.success(`Page ${g.page} read again · ${r.data.photos} picture${r.data.photos === 1 ? "" : "s"}`); load(); }).catch((e) => toast.error(errMsg(e)))} className="ml-auto rounded-full border border-forest/15 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70 hover:bg-white" data-testid={`pdf2-reread-${g.page}`}>Re-read page</button>
+          {g.candidates.some((c) => c.kind === "page") && <button onClick={() => setShown((s) => { const n = new Set(s); n.has(g.page) ? n.delete(g.page) : n.add(g.page); return n; })} className="rounded-full border border-forest/15 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70 hover:bg-white" data-testid={`pdf2-show-page-${g.page}`}>{side ? "Hide page" : "Show page"}</button>}</div>
+        <div className={side ? "grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" : ""}>
+          {side && <PageView g={g} cands={pics.filter(open)} onSaved={() => { setVer((v) => v + 1); load(); }} />}
+          <div className={cx("grid grid-cols-2 gap-3", side ? "sm:grid-cols-3" : "sm:grid-cols-4 lg:grid-cols-6")}>{pics.map((c) => <PdfCard key={c.id} c={c} n={side && c.pbox && open(c) ? pics.filter((x) => x.pbox && open(x)).indexOf(c) + 1 : null} products={products} on={sel.has(c.id)} onPick={pick} onCrop={setCrop} onEdit={setEdit} onAccept={accept} ver={ver} reload={() => { setVer((v) => v + 1); load(); }} />)}</div>
+        </div>
         {!!g.filtered.length && <details className="mt-2 text-xs text-ink/50" data-testid={`pdf2-filtered-${g.page}`}><summary className="cursor-pointer">Filtered out ({g.filtered.length})</summary>
           <ul className="mt-1 list-disc pl-5">{g.filtered.map((c) => <li key={c.id}>{c.reason}</li>)}</ul></details>}
-      </section>)}</div>
+      </section>; })}</div>
       {!all.length && <p className={cx("text-sm text-ink/50")} data-testid="pdf2-all-added">Every picture is added or filtered.</p>}
     </>}
     {crop && <CropDialog c={crop} onClose={() => setCrop(null)} onSaved={() => { setCrop(null); setVer((v) => v + 1); load(); }} />}

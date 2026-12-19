@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 B = open("/app/frontend/.env").read().split("REACT_APP_BACKEND_URL=")[1].split()[0].strip().strip('"').rstrip("/") + "/api"
 PW = [l.split("=", 1)[1].strip().strip('"') for l in open("/app/backend/.env") if l.startswith("SEED_STAFF_PASSWORD")][0]
 MID = "07e6b8ade998"
-PDF = "pdf-3eb7897db3cd"
+PDF = (__import__("uitest_card1_fixture").db.pdf_jobs.find_one({"name": "fix1-catalogue.pdf", "status": "done", "archived_at": None, "place_id": {"$in": __import__("uitest_card1_fixture").db.models.distinct("id", {"deleted_at": None})}}, {"id": 1}, sort=[("created_at", -1)]) or {}).get("id")  # the uitest FIX1 fixture's catalogue
 TMP = "tscheck FIX1 public"
 
 
