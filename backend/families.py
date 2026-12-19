@@ -116,7 +116,7 @@ async def create_family(b: FamilyIn, user=Depends(front)):
 
 @router.get("/families", summary="Families list: search, status chips, masked phones")
 async def families(q: str = "", status: Optional[str] = None, archived: bool = False, user=Depends(front)):
-    f = {"kind": "family", "archived": archived}
+    f = {"kind": "family", "archived": archived, "project_scope": {"$exists": False}}  # VVC1: Veena Vatika customers are managed in VV → Customers
     if status:
         f["status"] = status
     rows = [row(x) async for x in db.projects.find(f, {"_id": 0}).sort("updated_at", -1).limit(300)]
@@ -125,8 +125,10 @@ async def families(q: str = "", status: Optional[str] = None, archived: bool = F
         rows = [r for r in rows if t in f"{r['ref']} {r['name']} {r['city']} {' '.join(r['flats'])}".lower() or (t.isdigit() and t in (r.get("phone") or ""))]
     import demo
     real = await demo.real_filter()
-    counts = {s: await db.projects.count_documents({"kind": "family", "archived": archived, "status": s, **real}) for s in STATUSES}
-    return {"families": rows, "counts": counts, "statuses": STATUSES}
+    counts = {s: await db.projects.count_documents({"kind": "family", "archived": archived, "status": s, "project_scope": {"$exists": False}, **real}) for s in STATUSES}
+    vv = await db.projects.count_documents({"kind": "family", "archived": archived, "project_scope": {"$exists": True}, **real})
+    return {"families": rows, "counts": counts, "statuses": STATUSES,
+            "vv_hidden": {"count": vv, "text": f"{vv} Veena Vatika customer{'' if vv == 1 else 's'} {'is' if vv == 1 else 'are'} managed in Veena Vatika → Customers"} if vv else None}
 
 
 @router.post("/families/{fid}/delete", summary="Owner: delete a family (soft — hidden everywhere, undo with /restore). Blocked once it has a confirmed Selection")

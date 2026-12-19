@@ -85,6 +85,10 @@ async def used(ids):
     for coll, what in USES:
         async for x in db[coll].find({"unit_id": {"$in": list(ids)}}, {"_id": 0, "unit_id": 1, "name": 1, "family_name": 1}):
             out.setdefault(x["unit_id"], f"Used by {x.get('name') or x.get('family_name') or 'a ' + what}" if what == "family" else f"Used by a {what}")
+    async for x in db.projects.find({"kind": "family", "flats.unit_id": {"$in": list(ids)}}, {"_id": 0, "name": 1, "flats.unit_id": 1}):  # VVC1: a connected customer
+        for fl in x.get("flats") or []:
+            if fl["unit_id"] in ids:
+                out.setdefault(fl["unit_id"], f"Used by {x['name']}")
     names = {}  # MOD1: a model's reference flat and flats on a model are in use too (never removed by Remove or Undo)
     async for m in db.models.find({"deleted_at": None, "$or": [{"ref_unit_id": {"$in": list(ids)}}, {"id": {"$in": [u["model_id"] async for u in db.units.find(
             {"id": {"$in": list(ids)}, "model_id": {"$nin": [None, ""]}}, {"_id": 0, "model_id": 1})]}}]}, {"_id": 0, "id": 1, "name": 1, "ref_unit_id": 1}):

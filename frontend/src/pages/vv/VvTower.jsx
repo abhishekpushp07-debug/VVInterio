@@ -105,7 +105,7 @@ export default function VvTower() {
         <div className="space-y-7" data-testid="vv-floors">
           {!t.count && <p className="glass rounded-[22px] p-8 text-sm text-ink/60" data-testid="vv-empty">No flats yet. Add a code or paste a list.</p>}
           {!!t.count && !floors.length && <p className="text-sm text-ink/55" data-testid="vv-search-empty">No flat matches “{q}”.</p>}
-          {floors.map((f) => <Floor key={f.floor ?? "none"} f={f} picking={picking} sel={sel} toggle={toggle} open={(x) => d.can_edit && setEdit(x)}
+          {floors.map((f) => <Floor key={f.floor ?? "none"} f={f} picking={picking} sel={sel} toggle={toggle} open={(x) => setEdit(x)}
             rows={rows && !picking} models={d.models} canEdit={d.can_edit} tid={tid} reload={load} />)}
         </div>
         <aside className="lg:sticky lg:top-6 lg:self-start">
@@ -116,7 +116,7 @@ export default function VvTower() {
       <SharedProducts kind="tower" oid={tid} onChange={load} stamp={tick} />
       <Changes rows={d.changes} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} />
       {d.can_edit && <PasteCodes tid={tid} open={paste} onOpenChange={setPaste} onAdded={load} />}
-      {edit && <EditFlat key={edit.id} flat={edit} onClose={() => setEdit(null)} onSaved={load} />}
+      {edit && <EditFlat key={edit.id} flat={edit} readOnly={!d.can_edit} onClose={() => setEdit(null)} onSaved={load} />}
     </VvShell>
   );
 }

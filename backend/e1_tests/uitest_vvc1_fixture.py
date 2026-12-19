@@ -1,0 +1,84 @@
+"""VVC1 fixture: 'uitest VVC1' — a VV project with Olive 101–124 on floors 1–6 (144 flats), Pearl 201–224 on floors 2–4 (72), a few in the other towers,
+600 VV customers (bulk, mixed stages; the first 200 own one flat each — Olive 116 and Pearl 202 stay free), 'uitest VVC1 Mehta family' (phone 6100000001,
+Olive 101), 'uitest VVC1 Kapoor family' with a confirmed version (Olive 102), and 'uitest VVC1 outside family' in the main Families list (for Move into VV).
+  cd /app/backend && python e1_tests/uitest_vvc1_fixture.py        → resets, prints ids
+  cd /app/backend && python e1_tests/uitest_vvc1_fixture.py --drop → removes it"""
+import json
+import os
+import random
+import sys
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from conftest import client_for  # noqa: E402
+from uitest_card1_fixture import db, drop as drop_site  # noqa: E402
+
+NAME = "uitest VVC1"
+STAGES = ["Lead", "Visit booked", "Presented", "Confirmed", "Handover"]
+SURNAMES = ["Sharma", "Verma", "Gupta", "Iyer", "Nair", "Reddy", "Patel", "Shah", "Joshi", "Kulkarni", "Bose", "Das", "Khan", "Singh", "Rao", "Menon", "Pillai", "Chopra"]
+
+
+def mobile(n, pre="61"):
+    return f"{pre}{n:08d}"
+
+
+def drop(name=NAME):
+    sids = [s["id"] for s in db.sites.find({"vv1": True, "test_only": True, "name": name}, {"id": 1})]
+    fids = [f["id"] for f in db.projects.find({"$or": [{"project_scope": {"$in": sids}}, {"name": {"$regex": f"^{name} "}}], "kind": {"$in": ["family", "family_deleted"]}}, {"id": 1})]
+    db.pre5_versions.delete_many({"family_id": {"$in": fids}})
+    sess = db.present_sessions.distinct("id", {"family_id": {"$in": fids}})
+    db.tv_links.delete_many({"session_id": {"$in": sess}})
+    db.present_sessions.delete_many({"id": {"$in": sess}})
+    db.projects.delete_many({"id": {"$in": fids}})
+    drop_site(name)
+
+
+def brief(u, t, site):
+    return {"unit_id": u["id"], "label": u["label"], "project": {"name": site["name"], "id": site["id"]}, "flat_type": None}
+
+
+def make(name=NAME, n=600):
+    drop(name)
+    pre = "61" if name == NAME else "62"  # the uitest fixture and a test run can live side by side
+    o = client_for("owner@vvinterio.test")
+    p = o.post("/vv/projects", json={"name": name}).json()
+    tw = {t["name"]: t["id"] for t in p["towers"]}
+    plan = {"Olive": [f"{f}{k:02d}" for f in range(1, 7) for k in range(1, 25)], "Pearl": [f"{f}{k:02d}" for f in range(2, 5) for k in range(1, 25)],
+            "Aqua": ["101", "102"], "Marine": ["101"], "Aries": ["101"], "Orion": ["101"]}
+    for t, codes in plan.items():
+        r = o.post(f"/vv/towers/{tw[t]}/paste", json={"text": "\n".join(codes), "anyway": True})
+        assert r.status_code == 200, r.text
+    site = db.sites.find_one({"id": p["project"]["id"]}, {"_id": 0})
+    units = {(t, u["number"]): u for t in plan for u in db.units.find({"tower_id": tw[t]}, {"_id": 0})}
+    free = {("Olive", "116"), ("Pearl", "202"), ("Olive", "101"), ("Olive", "102"), ("Olive", "120")}
+    linkable = [k for k in units if k not in free and k[0] in ("Olive", "Pearl")]
+    r = random.Random(14)
+    now = datetime.now(timezone.utc)
+    docs = []
+    for i in range(n):
+        sur = SURNAMES[i % len(SURNAMES)]
+        at = (now - timedelta(minutes=i)).isoformat()
+        st = STAGES[i % 5]
+        fl = [brief(units[linkable[i]], linkable[i][0], site)] if i < 200 else []
+        docs.append({"id": f"vvc1{i:08d}", "kind": "family", "ref": f"VVC1-{i:05d}", "name": f"{name} {sur} {i} family", "status": "New", "archived": False,
+                     "family": {"name": f"{name} {sur} {i}", "mobile": mobile(1000 + i, pre), "city": "Gurugram", "members": [{"name": f"{sur} {i}", "relation": "Self", "decision_maker": True,
+                                "phone": mobile(1000 + i, pre), "email": "", "primary": True}], "language": "EN", "source": "", "budget_band": "", "move_in": "", "brief": "", "consent_at": None},
+                     "flats": fl, "rooms": {}, "timeline": [], "project_scope": site["id"],
+                     "vv": {"stage": st, "stage_log": [{"stage": st, "from": None, "by": "fixture", "at": at}], "log": [], "files": []},
+                     "created_by": "fixture", "created_at": at, "updated_at": at})
+        _ = r
+    db.projects.insert_many(docs)
+    mk = lambda body: o.post(f"/vv/projects/{site['id']}/customers", json=body)  # noqa: E731
+    me = mk({"name": f"{name} Mehta", "mobile": f"{pre}00000001", "members": [{"name": "Raj Mehta", "relation": "Self", "phone": f"{pre}00000001", "primary": True},
+                                                                         {"name": "Asha Mehta", "relation": "Spouse", "email": "asha@example.com"}], "unit_id": units[("Olive", "101")]["id"]})
+    assert me.status_code == 200, me.text
+    ka = mk({"name": f"{name} Kapoor", "mobile": f"{pre}00000002", "unit_id": units[("Olive", "102")]["id"]}).json()
+    db.pre5_versions.insert_one({"id": f"vvc1v{ka['id'][:7]}", "family_id": ka["id"], "unit_id": units[("Olive", "102")]["id"], "n": 1, "at": now.isoformat(), "by": "fixture",
+                                 "counts": {"picked": 0, "default": 0, "missing": 0}, "snapshot": {}, "hash": "fixture", "book": {}, "pdf_path": None, "test_only": True})
+    out_f = o.post("/families", json={"name": f"{name} outside", "mobile": f"{pre}00000003"}).json()
+    return {"project": site["id"], "url": f"/vv/customers?project={site['id']}", "towers": tw, "olive_116": units[("Olive", "116")]["id"], "pearl_202": units[("Pearl", "202")]["id"],
+            "olive_120": units[("Olive", "120")]["id"], "mehta": me.json()["id"], "kapoor_confirmed": ka["id"], "outside": out_f["id"], "bulk": n, "pre": pre}
+
+
+if __name__ == "__main__":
+    print(json.dumps({"dropped": NAME}) if "--drop" in sys.argv else json.dumps(make(), indent=1))

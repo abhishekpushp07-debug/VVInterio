@@ -93,6 +93,7 @@ export function Families() {
     <div className="space-y-8 pb-24" data-testid="families-page">
       <PageHead eyebrow="Sell" title="Families" testid="families-title">{user?.role === "Owner" && <QuietButton onClick={() => setShowDeleted(!showDeleted)} data-testid="families-deleted-toggle"><Trash2 className="h-4 w-4" />{showDeleted ? "Hide deleted" : "Recently deleted"}</QuietButton>}<QuietButton onClick={() => setArchived(!archived)} data-testid="families-archived-toggle">{archived ? "Show active" : "Show archived"}</QuietButton><PrimaryButton onClick={() => setAdding(!adding)} data-testid="new-family-btn"><Plus className="h-4 w-4" />New family</PrimaryButton></PageHead>
       {sp.get("present") === "1" && <div className="rounded-2xl border border-[#9CCBE6] bg-[#EAF5FB] p-4 text-sm text-ink" data-testid="present-hint">Present mode runs inside a family: open a family below, then tap <b>Start presenting</b>.</div>}
+      {d?.vv_hidden && <p className="text-sm text-ink/60" data-testid="families-vv-note">{d.vv_hidden.text}</p>}
       {adding && <NewFamily onDone={load} />}
       {showDeleted && <DeletedFamilies reload={load} />}
       <div className="flex flex-wrap items-center gap-3">
@@ -148,7 +149,7 @@ export function FamilyProfile() {
   const [addFlat, setAddFlat] = useState(false);
   const [homes, setHomes] = useState([]);
   const [docsKey, setDocsKey] = useState(0);
-  const load = useCallback(() => api.get(`/families/${id}`).then((r) => { setF(r.data); setBrief((b) => b || { source: r.data.family.source || "", brief: r.data.family.brief || "", budget_band: r.data.family.budget_band || "", move_in: r.data.family.move_in || "", estimate_ref: r.data.family.estimate_ref || "" }); }), [id]);
+  const load = useCallback(() => api.get(`/families/${id}`).then((r) => { if (r.data.project_scope) { nav(`/vv/customers/${id}?project=${r.data.project_scope}`, { replace: true }); return; } setF(r.data); setBrief((b) => b || { source: r.data.family.source || "", brief: r.data.family.brief || "", budget_band: r.data.family.budget_band || "", move_in: r.data.family.move_in || "", estimate_ref: r.data.family.estimate_ref || "" }); }), [id, nav]);
   const loadHomes = useCallback(() => api.get(`/cus/families/${id}/homes`).then((r) => setHomes(r.data.homes)).catch(() => {}), [id]);
   const reload = useCallback(() => { load(); loadHomes(); }, [load, loadHomes]);
   useEffect(() => { reload(); }, [reload]);

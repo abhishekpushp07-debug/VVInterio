@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../../components/ui/dialog";
@@ -97,7 +98,7 @@ export function PasteCodes({ tid, open, onOpenChange, onAdded }) {
   </Dialog>;
 }
 
-export function EditFlat({ flat, onClose, onSaved }) {
+export function EditFlat({ flat, onClose, onSaved, readOnly }) {
   const [code, setCode] = useState(flat?.code || "");
   const [floor, setFloor] = useState(flat?.floor ?? "");
   const [busy, setBusy] = useState(false);
@@ -117,7 +118,8 @@ export function EditFlat({ flat, onClose, onSaved }) {
     <DialogContent className="vv max-w-md" data-testid="vv-edit-dialog">
       <DialogTitle className="display text-2xl">Flat {flat.code}</DialogTitle>
       <DialogDescription>{flat.used || "Not used by any family yet"}</DialogDescription>
-      <form onSubmit={save} className="grid gap-3">
+      <FlatCustomer flat={flat} />
+      {!readOnly && <form onSubmit={save} className="grid gap-3">
         <label className="text-sm font-semibold text-ink/70">Code<input value={code} onChange={(e) => setCode(e.target.value)} maxLength={20} className="glass mt-1 min-h-[44px] w-full rounded-2xl px-4 text-base font-normal text-ink" data-testid="vv-edit-code" /></label>
         <label className="text-sm font-semibold text-ink/70">Floor <span className="font-normal text-ink/45">(0 = Ground, empty = Floor not set)</span>
           <input type="number" min={0} max={200} value={floor} onChange={(e) => setFloor(e.target.value)} className="glass mt-1 min-h-[44px] w-full rounded-2xl px-4 text-base font-normal text-ink" data-testid="vv-edit-floor" /></label>
@@ -125,7 +127,19 @@ export function EditFlat({ flat, onClose, onSaved }) {
           <VvButton type="submit" loading={busy} data-testid="vv-edit-save">Save</VvButton>
           <VvQuiet type="button" onClick={remove} data-testid="vv-edit-remove">Remove flat</VvQuiet>
         </div>
-      </form>
+      </form>}
     </DialogContent>
   </Dialog>;
+}
+
+function FlatCustomer({ flat }) {  // VVC1 REQ-2085: the flat's family → Open profile, or Connect customer with this flat prefilled
+  const [d, setD] = useState(null);
+  useEffect(() => { api.get(`/vv/units/${flat.id}/customer`).then((r) => setD(r.data)).catch(() => {}); }, [flat.id]);
+  if (!d) return null;
+  const q = `project=${d.project}`;
+  return <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/10 bg-white/70 px-4 py-2" data-testid="vv-flat-customer">
+    <span className="text-sm font-semibold" data-testid="vv-flat-customer-name">{d.family ? `${d.family.name}${d.family.vv ? ` · ${d.family.stage}` : ""}` : "No customer"}</span>
+    {d.family ? (d.family.vv && <Link to={`/vv/customers/${d.family.id}?${q}`} className="vv-quiet inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold" data-testid="vv-flat-open-profile">Open profile</Link>)
+      : d.can_edit && <Link to={`/vv/customers?${q}&add=1&unit=${flat.id}&flat=${encodeURIComponent(d.name)}`} className="vv-quiet inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold" data-testid="vv-flat-connect-customer">Connect customer</Link>}
+  </div>;
 }
