@@ -16,7 +16,13 @@ FAIL = "Couldn't read photos from this link — add photos manually"
 
 @pytest.fixture(scope="module")
 def site():
-    srv, base = fake.serve(0)
+    srv = base = None
+    for port in range(8770, 8800):  # the link reader only reaches loopback on 8765–8799
+        try:
+            srv, base = fake.serve(port)
+            break
+        except OSError:
+            continue
     yield base
     srv.shutdown()
 
@@ -75,7 +81,7 @@ def test_same_link_twice_stores_nothing_new(fx, o):  # Q-1924, JRN-1604
 def test_unreadable_link_changes_nothing(fx, o, site):  # REQ-2114, JRN-1594
     mid = fx["Olive"]["model"]
     before = db.models.find_one({"id": mid}, {"_id": 0, "gallery_items": 1, "gallery_import": 1})
-    for url in (f"{site}/broken/", "http://127.0.0.1:1/olive/", f"{site}/nothing-here/"):
+    for url in (f"{site}/broken/", "http://127.0.0.1:1/olive/", f"{site}/nothing-here/", "http://169.254.169.254/latest/", "http://10.0.0.1/olive/", "http://127.0.0.1:8001/api/"):
         for path in ("import", "refresh"):
             r = o.post(f"/vv/models/{mid}/gallery/{path}", json={"url": url})
             assert r.status_code == 422 and r.json()["error"]["message"] == FAIL, r.text
@@ -192,3 +198,17 @@ def test_non_vv_family_unchanged(fd):  # REQ-2129, JRN-1607 — read-only: an ex
     s = db.present_sessions.find_one({"family_id": {"$nin": vv, "$ne": None}}, {"_id": 0, "id": 1}, sort=[("started_at", -1)])
     assert fd.get(f"/present2/{s['id']}/gallery").json()["items"] == []
     assert fd.get(f"/present2/{s['id']}/plans").json() == {"2d": None, "3d": None}
+
+
+def test_bad_gal_values_and_stale_preview(fx, o, fd, site):  # iteration_120 follow-ups
+    sid = meeting(fd, fx, "Marine")
+    r = fd.patch(f"/present/{sid}", json={"gal": {"i": "abc", "page": None, "tab": "nope"}})
+    assert r.status_code == 200 and r.json()["gal"] == {"i": 0, "tab": "photos", "page": 0, "orbit": None}
+    assert fd.patch(f"/present/{sid}", json={"gal": "x"}).status_code in (200, 422)
+    mid = fx["Marine"]["model"]
+    pv = o.post(f"/vv/models/{mid}/gallery/refresh", json={"url": f"{site}/marine/"}).json()
+    ids = [i["id"] for i in o.get(f"/vv/models/{mid}/gallery").json()["items"]]
+    o.put(f"/vv/models/{mid}/gallery/order", json={"ids": ids[::-1]})
+    a = o.post(f"/vv/models/{mid}/gallery/refresh/{pv['id']}/apply")
+    assert a.status_code == 409 and "refresh again" in a.json()["error"]["message"]
+    o.put(f"/vv/models/{mid}/gallery/order", json={"ids": ids})

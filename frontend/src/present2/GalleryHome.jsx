@@ -31,8 +31,14 @@ export function usePlayer(items, start, onShow, src = (it) => media(it.asset_id,
 
 export function GalleryPlayer({ items, start, onShow, onTap, chipOf, testid = "gal" }) {
   const p = usePlayer(items, start, onShow);
-  const it = items[p.shown];
+  const it = items[Math.min(p.shown, items.length - 1)];
   const drag = useRef(null);
+  const box = useRef(null);
+  useEffect(() => {  // Q-1920: on tablet / TV the first screen is the player, just under the sticky meeting header
+    if (window.innerWidth < 768 || !box.current) return;
+    const h = document.querySelector("[data-testid=present-header]")?.getBoundingClientRect().height || 0;
+    window.scrollTo({ top: Math.max(0, box.current.getBoundingClientRect().top + window.scrollY - h - 20) });
+  }, []);
   useEffect(() => {
     const key = (e) => {
       if (e.target.closest?.("input,textarea,select,[contenteditable=true],[role=dialog],[data-testid=heart-sheet]") || document.querySelector("[data-testid=heart-sheet]")) return;
@@ -51,7 +57,7 @@ export function GalleryPlayer({ items, start, onShow, onTap, chipOf, testid = "g
   };
   const chip = chipOf?.(it);
   return <div className="space-y-3" data-testid={testid}>
-    <div className="relative h-[62vw] max-h-[86vh] min-h-[260px] w-full select-none overflow-hidden rounded-[24px] bg-black md:h-[82vh]" style={{ touchAction: "pan-y" }}
+    <div ref={box} className="relative h-[62vw] max-h-[86vh] min-h-[260px] w-full select-none overflow-hidden rounded-[24px] bg-black md:h-[80vh]" style={{ touchAction: "pan-y" }}
       onPointerDown={down} onPointerUp={up} data-testid={`${testid}-player`} data-index={p.shown} data-swap-ms={p.ms ?? ""}>
       <img src={p.src} alt={`${it.label} photo`} draggable={false} className="absolute inset-0 h-full w-full cursor-pointer object-contain" data-testid={`${testid}-img`} data-index={p.shown} />
       <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/55 px-4 py-2 text-sm font-semibold text-white backdrop-blur" data-testid={`${testid}-label`}>{it.label} · {p.shown + 1}/{items.length}</div>

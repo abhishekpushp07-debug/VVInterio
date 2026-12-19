@@ -95,7 +95,7 @@ export function ModelGallery({ m, onChanged }) {
   const doRefresh = () => run(async () => setPv((await api.post(`/vv/models/${m.id}/gallery/refresh`, { url })).data));
   const apply = () => run(async () => { const r = await api.post(`/vv/models/${m.id}/gallery/refresh/${pv.id}/apply`); setPv(null); set(r.data); undoable(r.data.undo_id, "Gallery refreshed"); });
   return <div className="mt-5 space-y-4 border-t border-forest/10 pt-5" data-testid="vv-gal">
-    <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-sm font-semibold">Our gallery <span className="font-normal text-ink/55">· {g.items.length} photo{g.items.length === 1 ? "" : "s"} shown in Present</span></p>
+    <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-sm font-semibold">Our gallery <span className="font-normal text-ink/55" data-testid="vv-gal-count">· {g.items.filter((x) => !x.skipped).length} photo{g.items.filter((x) => !x.skipped).length === 1 ? "" : "s"} shown in Present</span></p>
       {g.import?.at && <span className="text-xs text-ink/50" data-testid="vv-gal-imported">From link · {new Date(g.import.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}{g.import.plans?.length ? ` · plans: ${g.import.plans.join(", ")}` : ""}</span>}</div>
     {g.can_edit && <div className="flex flex-wrap gap-2">
       <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Walkthrough link to read photos from" className="glass min-h-[44px] min-w-0 flex-1 rounded-2xl px-4 text-sm" data-testid="vv-gal-url" />

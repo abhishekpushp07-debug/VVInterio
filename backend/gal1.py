@@ -107,6 +107,29 @@ def root_of(url):
     return u.rsplit("/", 1)[0] + "/" if "." in last and "/" in u.split("//", 1)[-1] else u.rstrip("/") + "/"
 
 
+def host_ok(host, port=None):
+    """Public hosts only; loopback just for the local fake sites on ports 8765–8799 when GAL1_ALLOW_LOOPBACK=1 (preview / tests)."""
+    import ipaddress
+    import os
+    import socket
+    try:
+        addrs = {a[4][0] for a in socket.getaddrinfo(host, None)}
+    except OSError:
+        return False
+    for a in addrs:
+        ip = ipaddress.ip_address(a.split("%")[0])
+        if ip.is_loopback and os.environ.get("GAL1_ALLOW_LOOPBACK") == "1" and port and 8765 <= port <= 8799:
+            continue
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast or ip.is_unspecified:
+            return False
+    return True
+
+
+async def guard(request):
+    if not await run_in_threadpool(host_ok, request.url.host, request.url.port):
+        raise httpx.ConnectError("blocked host")
+
+
 async def get(c, url, cap):
     try:
         r = await c.get(url)
@@ -120,7 +143,7 @@ async def get(c, url, cap):
 async def read_site(url):
     """→ {root, rooms, photos: [(i, url, bytes)], plans: [(name, url, bytes)]} or AppError(422, FAIL). Read-only GETs, no login."""
     root = root_of(url)
-    async with httpx.AsyncClient(timeout=20, follow_redirects=True, headers={"User-Agent": UA}) as c:
+    async with httpx.AsyncClient(timeout=20, follow_redirects=True, headers={"User-Agent": UA}, event_hooks={"request": [guard]}) as c:
         js = await get(c, urljoin(root, "tour.js"), 3 * 1024 * 1024)
         rooms = parse_rooms(js.decode("utf-8", "replace")) if js else None  # UTF-8, or ′ ″ ’ come out garbled
         if not rooms:
@@ -236,6 +259,10 @@ def rk(it):
     return f"{norm(it.get('src_room'))}#{it.get('src_dup') or 0}"
 
 
+def stamp(m):
+    return hashlib.sha256("|".join(f"{i['id']}:{i.get('sha256')}" for i in m.get("gallery_items") or []).encode()).hexdigest()[:16]
+
+
 def link_items(m):
     return [i for i in m.get("gallery_items") or [] if not i.get("manual")]
 
@@ -298,7 +325,7 @@ async def refresh(mid: str, b: LinkIn, user=Depends(vv1.editor)):
     old = {rk(i): i for i in link_items(m)}
     new = {rk(i): i for i in got["items"]}
     row = lambda i: {"room": i["src_room"], "asset_id": i["asset_id"], "source_url": i["source_url"]}  # noqa: E731
-    pv = {"id": uuid.uuid4().hex[:12], "model_id": mid, "url": url, "got": got, "at": now_iso(), "by": user["name"],
+    pv = {"id": uuid.uuid4().hex[:12], "model_id": mid, "url": url, "got": got, "at": now_iso(), "by": user["name"], "stamp": stamp(m),
           "added": [row(i) for u, i in new.items() if u not in old], "changed": [row(i) for u, i in new.items() if u in old and old[u]["sha256"] != i["sha256"]],
           "removed": [row(i) for u, i in old.items() if u not in new]}
     pv["same"] = len(new) - len(pv["added"]) - len(pv["changed"])
@@ -312,6 +339,8 @@ async def apply_refresh(mid: str, pid: str, user=Depends(vv1.editor)):
     if not pv:
         raise AppError(404, "This preview has expired — refresh again")
     m = await mod1.model(mid)
+    if pv.get("stamp") and pv["stamp"] != stamp(m):
+        raise AppError(409, "The gallery changed since this preview — refresh again")
     undo = await snapshot(m, user, "refresh")
     await apply_read(m, pv["got"], pv["url"], user)
     await db.gal1_previews.update_one({"id": pid}, {"$set": {"applied_at": now_iso()}})
@@ -515,9 +544,16 @@ async def meeting_glb(sid: str, user=Depends(front)):
 GAL_TABS = ("photos", "2d", "3d")
 
 
+def num(x, hi):
+    try:
+        return max(0, min(int(x or 0), hi))
+    except (TypeError, ValueError):
+        return 0
+
+
 def clean_gal(v):
-    v = v or {}
-    return {"i": max(0, min(int(v.get("i") or 0), 999)), "tab": v.get("tab") if v.get("tab") in GAL_TABS else "photos", "page": max(0, min(int(v.get("page") or 0), MAX_PAGES)),
+    v = v if isinstance(v, dict) else {}
+    return {"i": num(v.get("i"), 999), "tab": v.get("tab") if v.get("tab") in GAL_TABS else "photos", "page": num(v.get("page"), MAX_PAGES),
             "orbit": re.sub(r"[^0-9a-z.\- %]", "", str(v.get("orbit") or ""))[:80] or None}
 
 

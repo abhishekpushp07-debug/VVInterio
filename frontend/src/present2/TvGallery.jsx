@@ -18,9 +18,9 @@ export function TvGallery({ g, token }) {
     return () => { live = false; };
   }, [want, g.items, token, n]);
   if (g.tab === "2d" || g.tab === "3d") return <div className="mx-auto max-w-[1700px]" data-testid="tv-gal-plans" data-tab={g.tab}><PlansInline plans={g.plans} gal={g} tv tvToken={token} /></div>;
-  const it = g.items[shown];
-  return <div className="fixed inset-0 bg-black" data-testid="tv-gal" data-index={shown}>
+  const it = g.items[Math.min(shown, n - 1)];  // the list can shrink mid-meeting
+  return <div className="fixed inset-0 bg-black" data-testid="tv-gal" data-index={Math.min(shown, n - 1)}>
     <img src={url(it.asset_id, token)} alt={it.label} className="absolute inset-0 h-full w-full object-contain" data-testid="tv-gal-img" />
-    <div className="absolute left-8 top-8 rounded-full bg-black/55 px-6 py-3 text-2xl font-semibold text-white" data-testid="tv-gal-label">{it.label} · {shown + 1}/{n}</div>
+    <div className="absolute left-8 top-8 rounded-full bg-black/55 px-6 py-3 text-2xl font-semibold text-white" data-testid="tv-gal-label">{it.label} · {Math.min(shown, n - 1) + 1}/{n}</div>
   </div>;
 }

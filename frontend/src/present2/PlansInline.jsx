@@ -69,6 +69,7 @@ export function PlansInline({ sid, gal, onGal, tv, tvToken, plans: given }) {
   useEffect(() => { if (!given && sid) api.get(`/present2/${sid}/plans`).then((r) => setPlans(r.data)).catch(() => setPlans({})); }, [sid, given]);
   const tabs = ["2d", "3d"].filter((k) => plans?.[k] && (plans[k].kind === "glb" || plans[k].pages?.length));
   const [local, setLocal] = useState(gal?.tab === "3d" ? "3d" : "2d");
+  const [pg, setPg] = useState({ [gal?.tab === "3d" ? "3d" : "2d"]: gal?.page || 0 });
   if (!tabs.length) return null;
   const tab = tabs.includes(tv ? gal?.tab : local) ? (tv ? gal.tab : local) : tabs[0];
   const img = (id) => (tvToken ? `${BASE}/api/public/tv/media/${id}/large?token=${tvToken}` : media(id, "original"));
@@ -76,10 +77,10 @@ export function PlansInline({ sid, gal, onGal, tv, tvToken, plans: given }) {
   const p = plans[tab];
   return <section className="space-y-4" data-testid="p2-plans">
     <div className="flex items-center gap-3"><h2 className={`font-serif text-ink ${tv ? "text-4xl" : "text-2xl"}`}>Plans</h2>
-      {!tv && <div className="flex gap-1 rounded-full bg-white/60 p-1" role="tablist">{tabs.map((k) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setLocal(k); set({ tab: k, page: 0 }); }}
+      {!tv && <div className="flex gap-1 rounded-full bg-white/60 p-1" role="tablist">{tabs.map((k) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setLocal(k); set({ tab: k, page: pg[k] || 0 }); }}
         className={`min-h-[44px] rounded-full px-5 text-sm font-semibold ${tab === k ? "bg-ink text-white" : "text-ink/70"}`} data-testid={`p2-plans-tab-${k}`}>{k.toUpperCase()}</button>)}</div>}
       <span className="text-sm text-ink/50" data-testid="p2-plans-name">{p.name}</span></div>
     {p.kind === "glb" ? <Orbit src={tvToken ? `${BASE}/api/public/tv/plan3d?token=${tvToken}` : `${BASE}/api/present2/${sid}/plans/3d.glb`} orbit={gal?.orbit} onOrbit={(o) => set({ tab: "3d", orbit: o })} tv={tv} testid={`p2-plans-${tab}`} />
-      : <Pages key={tab} pages={p.pages} page={tab === (gal?.tab || "2d") ? gal?.page : 0} onPage={(k) => set({ tab, page: k })} img={img} tv={tv} testid={`p2-plans-${tab}`} />}
+      : <Pages key={tab} pages={p.pages} page={tv ? gal?.page : pg[tab] || 0} onPage={(k) => { setPg((x) => ({ ...x, [tab]: k })); set({ tab, page: k }); }} img={img} tv={tv} testid={`p2-plans-${tab}`} />}
   </section>;
 }
