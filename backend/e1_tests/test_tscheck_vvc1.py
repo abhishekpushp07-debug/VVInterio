@@ -45,7 +45,7 @@ def test_list_search_filters_and_speed(fx, o):  # REQ-2075, Q-1909
         t = time.time()
         d = o.get("/vv/customers", params={"project": P}).json()
         times.append(time.time() - t)
-    assert d["total"] == 602 and sorted(times)[2] < 0.4, times
+    assert d["total"] == 604 and sorted(times)[2] < 0.4, times
     s = lambda **k: o.get("/vv/customers", params={"project": P, **k}).json()  # noqa: E731
     assert [c["name"] for c in s(q=f"{fx['pre']}00000001")["customers"]] == [f"{NAME} Mehta family"]
     assert [c["name"] for c in s(q="Olive 101")["customers"]] == [f"{NAME} Mehta family"] and s(q="mehta")["shown"] == 1

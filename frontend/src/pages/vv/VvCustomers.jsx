@@ -13,6 +13,7 @@ function Row({ c, pid }) {
     <div className="min-w-0"><div className="truncate font-semibold">{c.name}</div><div className="text-xs text-ink/55">{c.phone} · {c.members} member{c.members === 1 ? "" : "s"}</div></div>
     <div className="flex flex-wrap items-center gap-2">
       {c.flats.map((f) => <span key={f.unit_id} className="rounded-full border border-forest/15 bg-white/70 px-2.5 py-1 text-xs font-semibold">{f.name}</span>)}
+      {c.due && <span className={`rounded-full px-2.5 py-1 text-xs font-bold text-white ${c.due === "Overdue" ? "bg-red-700" : "bg-amber-700"}`} title={c.next?.note} data-testid={`vv-customer-due-${c.id}`}>{c.due}</span>}
       <span className="vv-tint rounded-full border px-2.5 py-1 text-xs font-semibold" data-testid={`vv-customer-stage-${c.id}`}>{c.stage}</span>
     </div>
   </Link>;
@@ -60,9 +61,11 @@ export default function VvCustomers() {
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!d) return null;
   const pid = d.project.id;
+  const exportCsv = async () => { try { const r = await api.get("/vv/customers.csv", { params: { project: pid }, responseType: "blob" }); const a = document.createElement("a"); a.href = URL.createObjectURL(r.data); a.download = `veena-vatika-customers.csv`; a.click(); toast.success("Customers exported"); } catch (e) { toast.error(errMsg(e)); } };
   const closeAdd = () => { sp.delete("add"); sp.delete("unit"); sp.delete("flat"); setSp(sp); };
   return <VvShell title="Customers" sub={`${d.total} famil${d.total === 1 ? "y" : "ies"} in ${d.project.name}`} back={d.towers_access ? `/vv${qs(pid0)}` : undefined} viewOnly={!d.can_edit} testid="vv-customers"
-    right={<div className="flex flex-wrap gap-2">{d.is_owner && <button onClick={() => setAdopt(true)} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-adopt-open"><UserPlus className="h-4 w-4" />Move a family in</button>}
+    right={<div className="flex flex-wrap gap-2">{d.can_move && <button onClick={exportCsv} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-customers-export">Export CSV</button>}
+      {d.is_owner && <button onClick={() => setAdopt(true)} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-adopt-open"><UserPlus className="h-4 w-4" />Move a family in</button>}
       {d.can_edit && <button onClick={() => { sp.set("add", "1"); setSp(sp); }} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[var(--vv-red)]" data-testid="vv-add-customer-open"><Plus className="h-4 w-4" />Add customer</button>}</div>}>
     <VvTabs pid={pid0} active="customers" towers={d.towers_access} />
     <div className="mb-4 flex flex-wrap items-center gap-3">

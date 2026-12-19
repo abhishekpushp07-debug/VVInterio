@@ -1,5 +1,6 @@
 # VVC1 Veena Vatika customers — API regression against the public URL (fixture 'uitest VVC1', project 9180276555b1)
 import os
+import sys
 import random
 import time
 
@@ -8,9 +9,15 @@ import requests
 
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL").rstrip("/") + "/api"
 PW = "VVstudio#2026"
-PID = "9180276555b1"
-MEHTA = "1079e9395e4b"
-KAPOOR = "5b85bd50ea84"
+from dotenv import load_dotenv  # noqa: E402
+from pymongo import MongoClient  # noqa: E402
+
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
+db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]  # ids of the current 'uitest VVC1' fixture (it is rebuilt between phases)
+
+PID = db.sites.find_one({"name": "uitest VVC1", "vv1": True}, {"id": 1})["id"]
+MEHTA = db.projects.find_one({"name": "uitest VVC1 Mehta family", "kind": "family"}, {"id": 1})["id"]
+KAPOOR = db.projects.find_one({"name": "uitest VVC1 Kapoor family", "kind": "family"}, {"id": 1})["id"]
 _tok = {}
 
 

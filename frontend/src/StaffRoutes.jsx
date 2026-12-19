@@ -57,6 +57,7 @@ import VvCoverage from "./pages/vv/VvCoverage";
 import VvCopyHistory from "./pages/vv/VvCopyHistory";
 import VvCustomers from "./pages/vv/VvCustomers";
 import VvCustomer from "./pages/vv/VvCustomer";
+import VvMeet from "./pages/vv/VvMeet";
 import FocusProject from "./pages/vv/FocusProject";
 import { Societies as SimSocieties, Society as SimSociety, Tower as SimTower } from "./pages/sim/Places";
 import FlatPlans from "./pages/cus/FlatPlans";
@@ -112,6 +113,7 @@ export default function StaffRoutes() {
                 <Route path="/tv" element={<Tv />} />
       <Route path="/share/favourites/:token" element={<SharedFavourites />} />
       <Route path="/present/:sid" element={<Private><Present /><TourPanel /></Private>} />
+      <Route path="/vv/meet/:sid" element={<Private><VvMeet /><TourPanel /></Private>} />
       <Route element={<PublicShell />}>
         <Route path="/price-calculator" element={<Hub />} />
         <Route path="/price-calculator/:flow" element={<FlowRoute />} />

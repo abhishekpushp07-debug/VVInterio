@@ -12,7 +12,7 @@ const COUNTS = [["spaces", "spaces"], ["categories", "categories"], ["patterns",
 
 export function CopyButton({ kind, id, siteId, canEdit, label = "Copy…", home }) {
   const [open, setOpen] = useState(false);
-  if (!canEdit) return <span className="inline-flex min-h-[44px] items-center rounded-full bg-white/15 px-4 text-xs font-semibold text-white/80" data-testid="copy-view-only">View only</span>;
+  if (!canEdit) return null;  // VVC2: the shell already shows "View only" once
   return <>
     <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/25" data-testid={`copy-open-${kind}`}>
       <Copy className="h-4 w-4" />{label}</button>

@@ -3,6 +3,7 @@
 Olive 101), 'uitest VVC1 Kapoor family' with a confirmed version (Olive 102), and 'uitest VVC1 outside family' in the main Families list (for Move into VV).
   cd /app/backend && python e1_tests/uitest_vvc1_fixture.py        → resets, prints ids
   cd /app/backend && python e1_tests/uitest_vvc1_fixture.py --drop → removes it"""
+import hashlib
 import json
 import os
 import random
@@ -26,6 +27,7 @@ def drop(name=NAME):
     sids = [s["id"] for s in db.sites.find({"vv1": True, "test_only": True, "name": name}, {"id": 1})]
     fids = [f["id"] for f in db.projects.find({"$or": [{"project_scope": {"$in": sids}}, {"name": {"$regex": f"^{name} "}}], "kind": {"$in": ["family", "family_deleted"]}}, {"id": 1})]
     db.pre5_versions.delete_many({"family_id": {"$in": fids}})
+    db.visits.delete_many({"family_id": {"$in": fids}})
     sess = db.present_sessions.distinct("id", {"family_id": {"$in": fids}})
     db.tv_links.delete_many({"session_id": {"$in": sess}})
     db.present_sessions.delete_many({"id": {"$in": sess}})
@@ -37,7 +39,7 @@ def brief(u, t, site):
     return {"unit_id": u["id"], "label": u["label"], "project": {"name": site["name"], "id": site["id"]}, "flat_type": None}
 
 
-def make(name=NAME, n=600):
+def make(name=NAME, n=600, models=True):
     drop(name)
     pre = "61" if name == NAME else "62"  # the uitest fixture and a test run can live side by side
     o = client_for("owner@vvinterio.test")
@@ -50,7 +52,7 @@ def make(name=NAME, n=600):
         assert r.status_code == 200, r.text
     site = db.sites.find_one({"id": p["project"]["id"]}, {"_id": 0})
     units = {(t, u["number"]): u for t in plan for u in db.units.find({"tower_id": tw[t]}, {"_id": 0})}
-    free = {("Olive", "116"), ("Pearl", "202"), ("Olive", "101"), ("Olive", "102"), ("Olive", "120")}
+    free = {("Olive", "116"), ("Pearl", "202"), ("Olive", "101"), ("Olive", "102"), ("Olive", "120"), ("Olive", "121"), ("Pearl", "205")}
     linkable = [k for k in units if k not in free and k[0] in ("Olive", "Pearl")]
     r = random.Random(14)
     now = datetime.now(timezone.utc)
@@ -60,7 +62,7 @@ def make(name=NAME, n=600):
         at = (now - timedelta(minutes=i)).isoformat()
         st = STAGES[i % 5]
         fl = [brief(units[linkable[i]], linkable[i][0], site)] if i < 200 else []
-        docs.append({"id": f"vvc1{'' if pre == '61' else 't'}{i:08d}", "kind": "family", "ref": f"VVC1-{i:05d}", "name": f"{name} {sur} {i} family", "status": "New", "archived": False,
+        docs.append({"id": f"vvc1{'' if pre == '61' else hashlib.md5(name.encode()).hexdigest()[:3]}{i:08d}", "kind": "family", "ref": f"VVC1-{i:05d}", "name": f"{name} {sur} {i} family", "status": "New", "archived": False,
                      "family": {"name": f"{name} {sur} {i}", "mobile": mobile(1000 + i, pre), "city": "Gurugram", "members": [{"name": f"{sur} {i}", "relation": "Self", "decision_maker": True,
                                 "phone": mobile(1000 + i, pre), "email": "", "primary": True}], "language": "EN", "source": "", "budget_band": "", "move_in": "", "brief": "", "consent_at": None},
                      "flats": fl, "rooms": {}, "timeline": [], "project_scope": site["id"],
@@ -76,7 +78,24 @@ def make(name=NAME, n=600):
     db.pre5_versions.insert_one({"id": f"vvc1v{ka['id'][:7]}", "family_id": ka["id"], "unit_id": units[("Olive", "102")]["id"], "n": 1, "at": now.isoformat(), "by": "fixture",
                                  "counts": {"picked": 0, "default": 0, "missing": 0}, "snapshot": {}, "hash": "fixture", "book": {}, "pdf_path": None, "test_only": True})
     out_f = o.post("/families", json={"name": f"{name} outside", "mobile": f"{pre}00000003"}).json()
-    return {"project": site["id"], "url": f"/vv/customers?project={site['id']}", "towers": tw, "olive_116": units[("Olive", "116")]["id"], "pearl_202": units[("Pearl", "202")]["id"],
+    out = {}
+    if models:  # VVC2: Olive / Pearl / Marine models with their own walkthrough and spaces, so wrong-flat content is easy to spot
+        from uitest_audit1_fixture import files
+        for k, (t, ref, extra, flats) in enumerate([("Olive", "121", "Study", ["101", "102", "116", "120", "121"]), ("Pearl", "205", "Balcony", ["202", "205"]),
+                                                    ("Marine", "101", "Puja room", ["101"])]):
+            m = o.post(f"/vv/towers/{tw[t]}/models", json={"ref_unit_id": units[(t, ref)]["id"]}).json()
+            m = o.put(f"/vv/models/{m['id']}/spaces", json={"spaces": [{"name": "Living room"}, {"name": extra}]}).json()
+            sp = {x["name"]: x["id"] for x in m["spaces"]}
+            o.post(f"/vv/models/{m['id']}/spaces/{sp[extra]}/patterns", files=files(1, 9100 + 10 * k))
+            o.put(f"/vv/models/{m['id']}/walkthrough", json={"url": f"https://vv-{t.lower()}-walk.example.com/", "default_mode": "auto_walk"})
+            r = o.post(f"/vv/towers/{tw[t]}/apply-model", json={"ids": [units[(t, c)]["id"] for c in flats], "model_id": m["id"]})
+            assert r.status_code == 200, r.text
+            out[t] = {"model": m["id"], "space": extra, "walk": f"https://vv-{t.lower()}-walk.example.com/"}
+        two = mk({"name": f"{name} Two-flat", "mobile": f"{pre}00000004", "unit_id": units[("Olive", "121")]["id"]}).json()
+        o.post(f"/vv/customers/{two['id']}/flats", json={"unit_id": units[("Pearl", "205")]["id"]})
+        ma = mk({"name": f"{name} Marine", "mobile": f"{pre}00000005", "unit_id": units[("Marine", "101")]["id"]}).json()
+        out.update(two_flat=two["id"], marine=ma["id"], olive_121=units[("Olive", "121")]["id"], pearl_205=units[("Pearl", "205")]["id"], marine_101=units[("Marine", "101")]["id"])
+    return {**out, "project": site["id"], "url": f"/vv/customers?project={site['id']}", "towers": tw, "olive_116": units[("Olive", "116")]["id"], "pearl_202": units[("Pearl", "202")]["id"],
             "olive_120": units[("Olive", "120")]["id"], "mehta": me.json()["id"], "kapoor_confirmed": ka["id"], "outside": out_f["id"], "bulk": n, "pre": pre}
 
 

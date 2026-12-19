@@ -390,8 +390,22 @@ class LinkIn(BaseModel):
     url: str = Field(min_length=1, max_length=600)
 
 
+MALFORMED_LINK = "This link doesn't look right — check it starts with https://"
+
+
+def check_link(url):
+    """VVC2 REQ-2109: refuse a malformed walkthrough / gallery link instead of saving it (a VV-hosted /experience/… path is fine)."""
+    u = (url or "").strip()
+    if u.startswith("/experience/") and " " not in u:
+        return u
+    p = urlsplit(u)
+    if p.scheme not in ("https", "http") or not p.netloc or "." not in p.netloc or any(c.isspace() for c in u):
+        raise AppError(400, MALFORMED_LINK, fields=["url"])
+    return u
+
+
 async def save_walk(kind, target_id, site_id, title, url, user, tower_id=None):
-    url = url.strip()
+    url = check_link(url)
     ok, status = await probe(url)
     at = now_iso()
     health = {"ok": ok, "status": status, "checked_at": at}

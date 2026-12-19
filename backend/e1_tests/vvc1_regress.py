@@ -25,6 +25,7 @@ def snap():
         b = o.get(f"/book/families/{f['id']}", params={"unit_id": f["flats"][0]["unit_id"]})
         if b.status_code == 200:
             out["book"] = {"family": f["id"], "body": b.json()}
+            out["shares"] = o.get(f"/families/{f['id']}/shares").json()
             break
     return out
 

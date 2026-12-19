@@ -56,8 +56,8 @@ export function ItemActions({ c, kind, open }) {
     } catch (e) { toast.error(errMsg(e)); if (e.response?.status === 409) changed(); }
   };
   const archive = () => api.post(`/vv/${kind}s/${c.id}/archive`, { archived: true }).then(() => { changed(); toast.success("Archived"); }).catch((e) => toast.error(errMsg(e)));
-  const b = "inline-grid h-7 flex-1 place-items-center rounded-full border border-ink/10 bg-white text-ink/75 hover:bg-ink/5";
-  return <div className="mt-1.5 flex gap-1" data-testid={`vv-${kind}-actions-${c.id}`}>
+  const b = "inline-grid h-11 w-11 flex-none place-items-center rounded-full border border-ink/10 bg-white text-ink/75 hover:bg-ink/5";  // VVC2: 44 px targets
+  return <div className="mt-1.5 flex flex-wrap justify-center gap-1" data-testid={`vv-${kind}-actions-${c.id}`}>
     <button onClick={() => open(c)} className={b} title="Edit" aria-label="Edit" data-testid={`vv-${kind}-edit-${c.id}`}><Pencil className="h-3.5 w-3.5" /></button>
     <button onClick={archive} className={b} title="Archive" aria-label="Archive" data-testid={`vv-${kind}-archive-${c.id}`}><Archive className="h-3.5 w-3.5" /></button>
     <button onClick={del} className={b} title="Delete" aria-label="Delete" data-testid={`vv-${kind}-delete-${c.id}`}><Trash2 className="h-3.5 w-3.5" /></button>

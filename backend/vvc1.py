@@ -49,10 +49,11 @@ async def site_of(pid=None):
 
 async def flat_names(ids):
     """unit id → {name 'Olive 116', code, tower_id, tower}."""
-    units = [u async for u in db.units.find({"id": {"$in": list(ids)}}, {"_id": 0, "id": 1, "number": 1, "tower_id": 1, "label": 1})]
+    units = [u async for u in db.units.find({"id": {"$in": list(ids)}}, {"_id": 0, "id": 1, "number": 1, "tower_id": 1, "label": 1, "model_id": 1})]
     towers = {t["id"]: t["name"] async for t in db.towers.find({"id": {"$in": list({u.get("tower_id") for u in units})}}, {"_id": 0, "id": 1, "name": 1})}
+    models = {m["id"]: m["name"] async for m in db.models.find({"id": {"$in": [u["model_id"] for u in units if u.get("model_id")]}, "deleted_at": None}, {"_id": 0, "id": 1, "name": 1})}
     return {u["id"]: {"name": f"{towers.get(u.get('tower_id'), '')} {u.get('number') or u['label']}".strip(), "code": u.get("number"), "tower_id": u.get("tower_id"),
-                      "tower": towers.get(u.get("tower_id"))} for u in units}
+                      "tower": towers.get(u.get("tower_id")), "model": models.get(u.get("model_id"))} for u in units}
 
 
 async def customer(fid):
@@ -117,6 +118,11 @@ def members_of(rows, mob):
 
 
 # ---------- list ----------
+def vvc2_due(nx):
+    import vvc2
+    return vvc2.due(nx)
+
+
 def stage_of(f):
     return (f.get("vv") or {}).get("stage") or "Lead"
 
@@ -125,14 +131,14 @@ def stage_of(f):
 async def customers(project: Optional[str] = None, q: str = "", tower: Optional[str] = None, stage: Optional[str] = None, user=Depends(view)):
     s = await site_of(project)
     rows = [f async for f in db.projects.find({"kind": "family", "project_scope": s["id"], "archived": {"$ne": True}},
-                                              {"_id": 0, "id": 1, "ref": 1, "name": 1, "family.mobile": 1, "family.members": 1, "flats.unit_id": 1, "vv.stage": 1, "updated_at": 1})]
+                                              {"_id": 0, "id": 1, "ref": 1, "name": 1, "family.mobile": 1, "family.members": 1, "flats.unit_id": 1, "vv.stage": 1, "vv.next": 1, "updated_at": 1})]
     names = await flat_names({fl["unit_id"] for f in rows for fl in f.get("flats") or []})
     out = []
     for f in rows:
         fl = [names[x["unit_id"]] | {"unit_id": x["unit_id"]} for x in f.get("flats") or [] if x["unit_id"] in names]
         out.append({"id": f["id"], "ref": f.get("ref"), "name": f["name"], "phone": mask(f["family"]["mobile"]), "_mob": f["family"]["mobile"], "stage": stage_of(f),
                     "members": len(f["family"].get("members") or []), "flats": [{"unit_id": x["unit_id"], "name": x["name"], "tower_id": x["tower_id"]} for x in fl],
-                    "updated_at": f.get("updated_at")})
+                    "updated_at": f.get("updated_at"), "next": (f.get("vv") or {}).get("next"), "due": vvc2_due((f.get("vv") or {}).get("next"))})
     if tower:
         out = [r for r in out if any(x["tower_id"] == tower for x in r["flats"])]
     counts = {st: sum(r["stage"] == st for r in out) for st in STAGES}
@@ -201,7 +207,7 @@ async def profile_of(fid, user):
             "stage": vv.get("stage") or "Lead", "stages": STAGES, "stage_log": vv.get("stage_log") or [], "log": list(reversed(vv.get("log") or [])), "log_kinds": LOG_KINDS,
             "files": [{k: x[k] for k in ("id", "name", "mime", "size", "by", "at")} for x in vv.get("files") or []],
             "flats": [{"unit_id": x["unit_id"], **names.get(x["unit_id"], {"name": x.get("label"), "code": None, "tower_id": None, "tower": None})} for x in f.get("flats") or []],
-            "timeline": timeline[-30:][::-1], "archived": bool(f.get("archived")), "confirmed": confirmed, "project": s,
+            "next": vv.get("next") and {**vv["next"], "due": vvc2_due(vv["next"])}, "timeline": timeline[-30:][::-1], "archived": bool(f.get("archived")), "confirmed": confirmed, "project": s,
             "can_edit": can_edit(user), "can_move": can_move(user), "is_owner": user.get("role") == "Owner", "can_present": user.get("role") in ("Owner", "Consultant", "Front desk", "Designer")}
 
 

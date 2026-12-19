@@ -33,7 +33,7 @@ function Create({ isOwner, onDone }) {
   );
 }
 
-function TowerCard({ t, i }) {
+function TowerCard({ t, i, st }) {
   const w = t.walkthrough;
   return (
     <Link to={`/vv/towers/${t.id}`} className="glass vv-card vv-rise group flex flex-col gap-5 rounded-[24px] p-6" style={{ animationDelay: `${i * 60}ms` }} data-testid={`vv-tower-card-${t.code.toLowerCase()}`}>
@@ -49,6 +49,7 @@ function TowerCard({ t, i }) {
       <div className={cx("flex items-center gap-2 text-xs font-semibold", w ? (w.ok ? "text-ink/70" : "vv-text") : "text-ink/45")} data-testid={`vv-tower-walk-${t.code.toLowerCase()}`}>
         <Footprints className="h-3.5 w-3.5" />{w ? (w.ok ? "Walkthrough linked" : "Check the walkthrough link") : "No walkthrough yet"}
       </div>
+      {st && <div className="text-xs font-semibold text-ink/65" data-testid={`vv-tower-stats-${t.code.toLowerCase()}`}>{st.customers} customer{st.customers === 1 ? "" : "s"} · {st.presented} presented · {st.confirmed} confirmed</div>}
     </Link>
   );
 }
@@ -61,6 +62,8 @@ export default function VeenaVatika() {
   const load = useCallback(() => (pid ? api.get(`/vv/projects/${pid}`).then((r) => ({ data: { ...r.data, exists: true } })) : api.get("/vv"))
     .then((r) => setD(r.data)).catch((e) => setErr(errMsg(e))), [pid]);
   useEffect(() => { load(); }, [load]);
+  const [stats, setStats] = useState({});
+  useEffect(() => { if (d?.project?.id) api.get(`/vv/projects/${d.project.id}/tower-stats`).then((r) => setStats(r.data.towers)).catch(() => {}); }, [d?.project?.id]);
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!d) return null;
   if (!d.exists) return <VvShell title="Veena Vatika" sub="528 flats across six towers" viewOnly={!d.can_edit} right={d.is_owner && <CoverageLink />}><Create isOwner={d.is_owner} onDone={load} /></VvShell>;
@@ -69,7 +72,7 @@ export default function VeenaVatika() {
     <VvShell title={<InlineName value={d.project.name} canEdit={d.can_edit} onSave={rename} testid="vv-project-name" />} sub={`${d.total} of ${d.target} flats added`} viewOnly={!d.can_edit}
       right={<div className="flex flex-wrap gap-2">{d.is_owner && <CoverageLink />}{d.can_edit && <CopyHistoryLink />}{d.can_edit && <CopyButton kind="project" id={d.project.id} siteId={d.project.id} canEdit label="Copy project…" />}</div>}>
       <VvTabs pid={pid} active="towers" />
-      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" data-testid="vv-towers">{d.towers.map((t, i) => <TowerCard key={t.id} t={t} i={i} />)}</section>
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" data-testid="vv-towers">{d.towers.map((t, i) => <TowerCard key={t.id} t={t} i={i} st={stats[t.id] || { customers: 0, presented: 0, confirmed: 0 }} />)}</section>
       <section className="mt-10 max-w-3xl">
         <WalkLink key={d.walkthrough?.url || "none"} walk={d.walkthrough} canEdit={d.can_edit} path={`/vv/projects/${d.project.id}/walkthrough`} onSaved={load} testid="vv-project-walk" />
       </section>

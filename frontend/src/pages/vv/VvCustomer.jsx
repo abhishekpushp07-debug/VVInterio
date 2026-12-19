@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { FileText, MonitorPlay, Paperclip, Plus, Trash2, Unlink } from "lucide-react";
+import { FileText, Paperclip, Plus, Trash2, Unlink } from "lucide-react";
+import { Books, Hearts, Meetings, NextStep, PresentButtons, Viewer, Visits } from "./custMeet";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { InlineName, VvButton, VvQuiet, VvShell, cx } from "./kit";
@@ -74,7 +75,7 @@ function Flats({ c, reload, pid }) {
   </section>;
 }
 
-function Files({ c, reload }) {
+function Files({ c, reload, view }) {
   const [busy, setBusy] = useState(false);
   const up = async (e) => {
     const f = e.target.files?.[0]; e.target.value = "";
@@ -83,7 +84,7 @@ function Files({ c, reload }) {
     const fd = new FormData(); fd.append("file", f);
     try { await api.post(`/vv/customers/${c.id}/files`, fd); toast.success(`${f.name} attached`); reload(); } catch (er) { toast.error(errMsg(er)); } finally { setBusy(false); }
   };
-  const open = async (x) => { try { const r = await api.get(`/vv/customers/${c.id}/files/${x.id}`, { responseType: "blob" }); window.open(URL.createObjectURL(r.data), "_blank", "noopener"); } catch (e) { toast.error(errMsg(e)); } };
+  const open = (x) => view({ src: `/vv/customers/${c.id}/files/${x.id}`, name: x.name, mime: x.mime });  // VVC2: in-app viewer, no new tab
   const del = async (x) => { try { await api.delete(`/vv/customers/${c.id}/files/${x.id}`); reload(); toast.success("Removed"); } catch (e) { toast.error(errMsg(e)); } };
   return <section className={card} data-testid="vv-cust-files">
     <div className="mb-3 flex items-center justify-between gap-2"><h2 className="text-base font-semibold md:text-lg">Attachments</h2>
@@ -104,6 +105,7 @@ export default function VvCustomer() {
   const [err, setErr] = useState("");
   const [dup, setDup] = useState(null);
   const [mobile, setMobile] = useState("");
+  const [file, setFile] = useState(null);
   const load = useCallback(() => api.get(`/vv/customers/${fid}`).then((r) => { setC(r.data); setMobile(r.data.phone); }).catch((e) => setErr(errMsg(e))), [fid]);
   useEffect(() => { load(); }, [load]);
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
@@ -111,7 +113,6 @@ export default function VvCustomer() {
   const back = `/vv/customers${qs(pid0)}`;  // Customers is reachable for every role that can open a profile
   const save = async (body) => { setDup(null); try { const r = await api.patch(`/vv/customers/${fid}`, body); setC(r.data); toast.success("Saved"); return true; } catch (e) { if (e?.response?.data?.error?.code === "duplicate_phone") setDup(errFields(e)); else toast.error(errMsg(e)); return false; } };
   const stage = async (s) => { try { const r = await api.post(`/vv/customers/${fid}/stage`, { stage: s }); setC(r.data); toast.success(`Stage → ${s}`); } catch (e) { toast.error(errMsg(e)); } };
-  const present = async () => { try { const r = await api.post(`/families/${fid}/present`); nav(`/present/${r.data.id}`); } catch (e) { toast.error(errMsg(e)); } };
   const del = async () => {
     try {
       await api.post(`/vv/customers/${fid}/delete`);
@@ -122,7 +123,7 @@ export default function VvCustomer() {
   const archive = async () => { try { await api.post(`/vv/customers/${fid}/archive`, { archived: !c.archived }); toast.success(c.archived ? "Back in Customers" : "Archived"); load(); } catch (e) { toast.error(errMsg(e)); } };
   return <VvShell title={<InlineName value={c.family_name} canEdit={c.can_edit} onSave={(name) => save({ name })} testid="vv-cust-name" />} sub={`${c.ref} · ${c.project?.name}${c.archived ? " · Archived" : ""}`} back={back} viewOnly={!c.can_edit} testid="vv-customer"
     right={<div className="flex flex-wrap gap-2">
-      {c.can_present && <button onClick={present} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[var(--vv-red)]" data-testid="vv-cust-present"><MonitorPlay className="h-4 w-4" />Present</button>}
+      {c.can_present && <PresentButtons c={c} />}
       {c.can_move && <button onClick={archive} className="min-h-[44px] rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-cust-archive">{c.archived ? "Unarchive" : "Archive"}</button>}
       {c.can_move && <button onClick={del} className="min-h-[44px] rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-cust-delete">Delete</button>}
     </div>}>
@@ -135,10 +136,12 @@ export default function VvCustomer() {
           <div className="mt-2"><Duplicate dup={dup} /></div>
         </section>
         <Stage c={c} set={stage} />
+        <NextStep key={c.next?.at || "none"} c={c} reload={load} />
         <Members c={c} save={save} />
         <Flats c={c} reload={load} pid={c.project.id} />
       </div>
-      <div className="space-y-5"><Log c={c} reload={load} /><Files c={c} reload={load} /></div>
+      <div className="space-y-5"><Meetings c={c} /><Hearts c={c} /><Books c={c} open={setFile} /><Visits c={c} reload={load} /><Log c={c} reload={load} /><Files c={c} reload={load} view={setFile} /></div>
     </div>
+    <Viewer file={file} onClose={() => setFile(null)} />
   </VvShell>;
 }

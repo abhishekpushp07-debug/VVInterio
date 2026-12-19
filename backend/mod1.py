@@ -201,6 +201,8 @@ class GalleryIn(BaseModel):
 @router.put("/models/{mid}/gallery", summary="MOD1: the model's gallery link (blank clears)")
 async def gallery(mid: str, b: GalleryIn, user=Depends(vv1.editor)):
     m = await model(mid)
+    if b.url.strip():
+        vv1.check_link(b.url)
     await touch(m, {"gallery_url": b.url.strip() or None}, user, f"{m['name']}: gallery link {'saved' if b.url.strip() else 'cleared'}")
     return await model_out(await model(mid), user)
 

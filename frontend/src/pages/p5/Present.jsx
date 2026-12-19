@@ -28,7 +28,7 @@ function Untyped({ sid, k }) {
     <p className="mt-6 text-sm text-ink/55" data-testid={`chapter-${k}-vv-note`}>Your picks are saved above. The full {k === "summary" ? "book" : "list"} for this home is coming soon.</p></main>;
 }
 
-export default function Present() {
+export default function Present({ vv } = {}) {
   useArea("present");
   const { sid } = useParams();
   const nav = useNavigate();
@@ -49,11 +49,11 @@ export default function Present() {
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
-  const loadFam = useCallback((id) => api.get(`/families/${id}`, { params: { meeting: true } }).then((r) => { setF(r.data); openFamily.set({ id: r.data.id, name: r.data.name, unit_id: r.data.flats[0]?.unit_id }); }), []);
+  const loadFam = useCallback((id) => api.get(`/families/${id}`, { params: { meeting: true } }).then((r) => { if (r.data.project_scope && !vv) { nav(`/vv/meet/${sid}`, { replace: true }); return; } setF(r.data); openFamily.set({ id: r.data.id, name: r.data.name, unit_id: r.data.flats[0]?.unit_id }); }), [vv, sid, nav]);
   useEffect(() => {
-    api.get(`/present/${sid}`).then((r) => { if (r.data.ended_at) { toast.message("This meeting has ended", { id: "meeting-ended" }); nav(`/families/${r.data.family_id}`, { replace: true }); return; } setS(r.data); famId.current = r.data.family_id; loadFam(r.data.family_id); }).catch((e) => toast.error(errMsg(e)));
+    api.get(`/present/${sid}`).then((r) => { if (r.data.ended_at) { toast.message("This meeting has ended", { id: "meeting-ended" }); nav(vv ? vv.profile : `/families/${r.data.family_id}`, { replace: true }); return; } setS(r.data); famId.current = r.data.family_id; loadFam(r.data.family_id); }).catch((e) => toast.error(errMsg(e)));
     api.get("/films").then((r) => setFilm(r.data.films.find((x) => x.welcome) || null));
-  }, [sid, loadFam, nav]);
+  }, [sid, loadFam, nav]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!tv || tv.paired) return undefined;
     const t = setInterval(() => api.get(`/present/${sid}`).then((r) => { if (r.data.tv_paired_at && r.data.tv_paired_at !== tv.before) setTv((x) => x && { ...x, paired: true }); }).catch(() => {}), 2000);
@@ -120,7 +120,7 @@ export default function Present() {
       </main>)}
       {end && <div className="fixed inset-0 z-40 flex items-center justify-center bg-[rgba(246,241,232,.62)] p-6"><div className="pearl w-full max-w-md space-y-3 rounded-[30px] p-7" data-testid="meeting-summary" role="dialog" aria-label="Meeting summary">
         <div className="eyebrow">Meeting summary</div><div className="font-serif text-4xl text-ink">{end.minutes} min</div><p className="text-sm text-ink/70">Chapters: {end.visited.map((k) => CHAPTERS.find((c) => c.key === k)?.title).join(" · ")}</p>
-        <p className="text-xs text-ink/55">Saved to the family timeline. The TV has returned to its pairing screen.</p><PrimaryButton onClick={() => nav(`/families/${end.family_id}`)} data-testid="summary-done-btn">Back to the family</PrimaryButton></div></div>}
+        <p className="text-xs text-ink/55">Saved to the family timeline. The TV has returned to its pairing screen.</p><PrimaryButton onClick={() => nav(vv ? vv.profile : `/families/${end.family_id}`)} data-testid="summary-done-btn">{vv ? "Back to profile" : "Back to the family"}</PrimaryButton></div></div>}
     </div>
   );
 }

@@ -26,7 +26,7 @@ export function VvShell({ title, sub, back, viewOnly, right, children, testid = 
           {back && <Link to={back} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25" aria-label="Back" data-testid="vv-back"><ArrowLeft className="h-5 w-5" /></Link>}
           <div className="min-w-0">
             <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">Veena Vatika</div>
-            <h1 className="display truncate text-3xl !text-white sm:text-4xl" data-testid="vv-title">{title}</h1>
+            <h1 className="display break-words text-2xl leading-tight !text-white sm:text-4xl" data-testid="vv-title">{title}</h1>
             {sub && <div className="mt-1 text-sm text-white/80" data-testid="vv-sub">{sub}</div>}
           </div>
         </div>

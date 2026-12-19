@@ -382,6 +382,9 @@ async def book(b: BookIn, user=Depends(STAFF)):
     v = await new_visit(b.type, br, s, dur, cands, "Booked", "staff", user, name=lead["name"], phone=lead["phone"], address=address, video_link=link,
                         family_id=(fam or {}).get("id") or lead.get("family_id"))
     await link_lead(v, lead, user)
+    if v.get("family_id"):  # VVC2: a VV customer at Lead → Visit booked
+        import vvc2
+        await vvc2.booked_visit(v["family_id"])
     await vlog(v, user, f"{TYPES[b.type]} booked for {when_label(v['start'])} with {v['consultant_name']}" + (f" · {rooms_of(br).get(v['room_id'])}" if v.get("room_id") else ""))
     await confirm_message(v, user)
     return vrow(await db.visits.find_one({"id": v["id"]}, {"_id": 0}), user, rooms_of(br))
