@@ -21,7 +21,7 @@ async def main():
     ready = await db.hj_items.find({"status": {"$in": ["ready", "approved"]}}, {"_id": 0}).to_list(5000)
     pairs = [(a["id"], b["id"]) for n, a in enumerate(ready) for b in ready[n + 1:] if dist(a["phash"], b["phash"]) <= 6]
     legal = [i["id"] for i in ready if not (i.get("licence") and i.get("credit") and i.get("source_url"))]
-    bad_src = [i["id"] for i in ready if i["source"] not in ("unsplash", "pixabay", "openverse", "wikimedia")]
+    bad_src = [i["id"] for i in ready if i["source"] not in ("unsplash", "pixabay", "openverse", "wikimedia", "pexels")]
     per = {}
     for i in ready:
         per[i["category"]] = per.get(i["category"], 0) + 1

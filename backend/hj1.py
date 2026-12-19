@@ -3,7 +3,9 @@ import asyncio
 import hashlib
 import io
 import json
+import os
 import re
+import threading
 import time
 import uuid
 from typing import List, Literal, Optional
@@ -22,7 +24,7 @@ owner = roles_only(["Owner"], "Only the Owner can run Home Jewels")
 reviewer = roles_only(["Owner", "Designer"], "Only the Owner or a Designer can review Home Jewels")
 
 CAP_INR = 1000.0  # shared HJ1 + HJ2
-AIM_INR = 600.0
+AIM_INR = 700.0  # Plan ≤ ₹600; stop at ₹700 to keep ₹300 for HJ2
 MODEL = "gemini-2.5-flash"
 PRICE_USD = (0.30, 2.50)  # per 1M tokens in / out (estimate)
 USD_INR = 88.0
@@ -30,44 +32,48 @@ TARGET, MIN_READY, KEEP = 25, 20, 30
 MIN_LONG, MIN_SHORT = 1200, 800
 
 CATS = [  # (key, name, search terms) — decor only; nothing from PROD1 furniture categories or WoA boards
-    ("jhoomar", "Jhoomar / Chandelier", ["crystal chandelier interior", "brass chandelier living room", "jhoomar chandelier"]),
-    ("pendant", "Pendant lights", ["pendant light dining", "rattan pendant lamp interior", "brass pendant lamp"]),
-    ("lamps", "Table & floor lamps", ["table lamp interior", "floor lamp living room", "ceramic table lamp"]),
-    ("sconces", "Wall sconces", ["wall sconce light", "brass wall lamp", "wall light interior"]),
-    ("vases", "Vases", ["ceramic vase flowers interior", "brass vase decor", "vase on shelf"]),
-    ("mirrors", "Mirrors", ["decorative wall mirror", "round mirror interior", "arch mirror console"]),
-    ("clocks", "Wall clocks", ["wall clock interior", "wooden wall clock", "vintage wall clock"]),
-    ("wall_art", "Wall art", ["framed wall art living room", "canvas painting wall interior", "gallery wall frames"]),
-    ("wall_plates", "Wall plates", ["decorative wall plates", "plates on wall decor", "ceramic plates wall"]),
-    ("wall_shelves", "Wall shelves & niches", ["floating wall shelf decor", "wall niche decor", "wall shelf books plants"]),
-    ("brass_urli", "Brass & urli decor", ["brass urli flowers", "brass decor home", "brass bowl flowers floating"]),
-    ("diyas", "Diyas & candle stands", ["diya lamp", "candle holder decor", "brass candle stand"]),
-    ("planters", "Planters & indoor plants", ["indoor plant pot interior", "monstera pot living room", "ceramic planter indoor"]),
-    ("trays", "Trays & bowls", ["decorative tray coffee table", "decorative bowl table", "wooden tray decor"]),
-    ("frames", "Photo frames", ["photo frames on shelf", "picture frame table", "photo frame wall"]),
-    ("bookends", "Bookends & objects", ["bookends shelf", "decorative objects shelf", "sculpture object shelf decor"]),
-    ("boxes", "Decorative boxes", ["decorative box wooden", "jewellery box decor", "trinket box table"]),
-    ("entryway", "Key holders & hooks", ["key holder wall", "wall hooks hallway", "coat hooks wall"]),
-    ("baskets", "Baskets", ["woven basket interior", "rattan basket storage home", "seagrass basket decor"]),
-    ("wall_hangings", "Wall hangings & macramé", ["macrame wall hanging", "woven wall hanging", "textile wall hanging interior"]),
+    ("jhoomar", "Jhoomar / Chandelier", ["chandelier", "ceiling chandelier", "chandelier lighting", "chandelier interior design", "elegant chandelier", "chandelier dining table", "chandelier hallway", "chandelier light", "crystal chandelier interior", "brass chandelier living room", "jhoomar chandelier", "modern chandelier dining room", "chandelier apartment ceiling", "gold chandelier bright room", "chandelier white ceiling", "chandelier living room home", "crystal pendant chandelier", "chandelier bedroom"]),
+    ("pendant", "Pendant lights", ["pendant lights dining table", "hanging lamp living room", "hanging light bulb interior", "rattan pendant", "industrial pendant", "modern hanging lamp", "lamp hanging from ceiling", "pendant light interior design", "pendant light dining", "rattan pendant lamp interior", "brass pendant lamp", "pendant lamp kitchen island", "glass pendant light", "woven pendant lamp", "pendant light bedroom", "pendant lamps over table", "ceramic pendant light", "pendant light white ceiling"]),
+    ("lamps", "Table & floor lamps", ["table lamp interior", "lamp living room", "lamp bedroom", "lamp light home", "floor lamp living room", "ceramic lamp", "desk lamp home", "cozy lamp", "table lamp interior", "floor lamp living room", "ceramic table lamp", "bedside lamp", "linen lamp shade", "arc floor lamp", "lamp on side table", "lamp on nightstand", "table lamp sofa", "lamp reading corner"]),
+    ("sconces", "Wall sconces", ["wall sconce light", "brass wall lamp", "wall light interior", "bedroom wall lamp", "modern wall sconce", "plug in wall light", "wall lamp living room", "sconce bedside", "wall mounted lamp", "rattan wall lamp", "wall light bedroom", "gold wall sconce", "sconce mirror", "wall lamp hallway"]),
+    ("vases", "Vases", ["ceramic vase flowers interior", "brass vase decor", "vase on shelf", "flower vase table", "minimal vase dried flowers", "terracotta vase interior", "vase of flowers on table", "glass vase flowers", "vase sideboard", "white vase flowers"]),
+    ("mirrors", "Mirrors", ["wall mirror interior", "mirror decor", "mirror hallway", "round mirror bathroom", "mirror reflection living room", "decorative mirror", "mirror on wall", "bedroom mirror decor", "decorative wall mirror", "round mirror interior", "arch mirror console", "mirror bedroom wall", "rattan mirror", "full length mirror home", "mirror above console", "mirror living room", "gold mirror wall", "oval mirror"]),
+    ("clocks", "Wall clocks", ["wall clock", "clock interior", "clock on shelf", "vintage clock wall", "wooden wall clock", "kitchen wall clock", "clock decor", "round wall clock", "wall clock interior", "wooden wall clock", "vintage wall clock", "modern wall clock living room", "round clock wall", "minimal clock wall", "clock on wall home", "decorative clock", "clock living room", "clock above sofa"]),
+    ("wall_art", "Wall art", ["framed wall art living room", "canvas painting wall interior", "gallery wall frames", "abstract art living room wall", "framed print bedroom", "art above sofa", "painting on wall home", "art print wall", "framed art interior", "poster frame wall living room"]),
+    ("wall_plates", "Wall plates", ["decorative plates on wall", "plates hanging on wall", "wall plate decor", "ceramic wall decor", "porcelain plate wall", "plate wall kitchen", "handpainted ceramic plate", "decorative plate", "decorative wall plates", "plates on wall decor", "ceramic plates wall", "blue white plates wall", "hanging plates decor", "decorative plate collection", "ceramic plate decor", "painted plate", "decorative plates display", "plate art"]),
+    ("wall_shelves", "Wall shelves & niches", ["wall shelf", "floating shelf", "shelf decor plants", "shelving living room", "bookshelf wall", "shelves styling", "kitchen shelf", "wooden shelves wall", "floating wall shelf decor", "wall niche decor", "wall shelf books plants", "wall shelf decor living room", "open shelves styling", "wooden shelf vase", "shelf with plants", "floating shelves bedroom", "shelf decor vase books", "kitchen open shelf decor"]),
+    ("brass_urli", "Brass & urli decor", ["brass decor", "brass bowl flowers", "floating flowers bowl", "brass candle holder", "brass statue decor", "copper pot decor", "brass vessel", "indian brass decor", "brass urli flowers", "brass decor home", "brass bowl flowers floating", "brass lamp decor", "brass pot decor", "copper brass vessel home", "brass bowl", "brass decor table", "brass vase", "brass ornament home"]),
+    ("diyas", "Diyas & candle stands", ["diya", "diwali lamps", "candles table decor", "candle holder", "tealight candles", "festival lights home", "candles living room", "lantern candle", "diya lamp", "candle holder decor", "brass candle stand", "clay diya", "tea light holder", "candles home decor", "diwali diya", "oil lamp decor", "candle holder table", "candle lantern home"]),
+    ("planters", "Planters & indoor plants", ["indoor plant pot interior", "monstera pot living room", "ceramic planter indoor", "houseplant pot shelf", "snake plant pot", "plant stand indoor", "potted plant living room", "plant pot table", "fiddle leaf fig pot", "succulent pot"]),
+    ("trays", "Trays & bowls", ["decorative tray coffee table", "decorative bowl table", "wooden tray decor", "serving tray decor", "marble tray", "fruit bowl table", "tray with candles", "coffee table tray styling", "decorative bowl fruit", "ceramic bowl decor"]),
+    ("frames", "Photo frames", ["picture frames wall", "gallery wall frames", "photo wall living room", "frame on shelf", "family pictures wall", "framed photograph table", "picture frame home", "photo frames on wall", "photo frames on shelf", "picture frame table", "photo frame wall", "family photo frame", "framed photos sideboard", "photo frame decor", "photo frame on desk", "framed family photo", "frames on dresser", "wooden photo frame"]),
+    ("bookends", "Bookends & objects", ["bookshelf decor", "books and vase", "shelf decor", "decorative objects", "sculpture decor home", "ornament shelf", "figurine", "coffee table books decor", "bookends shelf", "decorative objects shelf", "sculpture object shelf decor", "books shelf decor objects", "ceramic sculpture decor", "shelf styling objects", "shelf ornaments", "decor objects table", "ceramic figurine decor", "bookshelf styling"]),
+    ("boxes", "Decorative boxes", ["wooden box", "jewelry box", "decorative box", "trinket box", "box decor", "keepsake box", "storage boxes shelf", "carved wooden box", "decorative box wooden", "jewellery box decor", "trinket box table", "storage box decor", "wooden box table", "decorative boxes shelf", "wooden jewelry box", "decorative storage box", "box on table decor", "vintage box decor"]),
+    ("rugs", "Rugs & dhurries", ["living room carpet", "bedroom carpet", "rug and sofa", "beige rug", "wool rug", "rug coffee table living room", "floor rug home", "cozy living room rug", "dhurrie rug living room", "jute rug interior", "handwoven rug bedroom", "kilim rug home", "cotton rug floor", "rug under coffee table", "rug living room", "area rug interior", "woven rug", "rug bedroom floor", "persian rug living room", "round rug"]),
+    ("baskets", "Baskets", ["basket", "woven baskets shelf", "basket storage", "basket decor", "wicker basket", "baskets interior", "straw basket", "basket with plants", "woven basket interior", "rattan basket storage home", "seagrass basket decor", "wicker basket home", "basket with blanket", "laundry basket woven", "basket plant", "basket living room", "rattan basket", "picnic basket home"]),
+    ("wall_hangings", "Wall hangings & macramé", ["boho bedroom wall decor", "woven wall art", "macrame plant hanger", "rope wall decor", "fabric wall hanging", "wall tapestry living room", "bamboo wall decor", "rattan wall decor", "macrame wall hanging", "woven wall hanging", "textile wall hanging interior", "boho wall hanging", "tapestry wall bedroom", "fiber art wall", "wall hanging bedroom", "woven tapestry", "macrame decor home", "jute wall decor", "wall hanging decor", "woven wall decor", "hanging decor bedroom wall", "dreamcatcher wall"]),
 ]
 EXCLUDED = [  # proposed, but they clash with PROD1 categories (Specific) — shown as "Excluded", never collected
     ("cushions_throws", "Cushions & throws", "PROD1: Pillows & Cushions, Blankets & Throws"),
     ("shoe_racks", "Shoe racks", "PROD1: Shoe Cabinets"),
     ("mandir", "Pooja mandir", "PROD1: Pooja & Mandir Designs"),
     ("console", "Console tables", "PROD1: Console Tables"),
+    ("entryway", "Key holders & hooks", "Too few licensed pictures (11 after 10 pages) — replaced by Rugs & dhurries"),
 ]
 BAD_WORDS = re.compile(r"\b(people|person|woman|man|girl|boy|child|baby|bride|wedding|model|portrait|selfie|hotel|restaurant|cafe|bar|office|shop|store|showroom|mall|villa|resort|pool|"
-                       r"garden|street|outdoor|beach|mountain|church|temple|mosque|god|goddess|buddha|ganesh|statue|idol|logo|text|sign|sale|christmas|halloween|render|3d)\b", re.I)
+                       r"garden|street|outdoor|beach|mountain|church|temple|mosque|god|goddess|buddha|ganesh|statue|idol|logo|text|sign|sale|christmas|halloween|render|3d|texture|pattern|abstract|bokeh|macro|close-?up|mock-?up|template|night|dark|black-background|low-key|moody|silhouette|beach|forest|landscape|mountains?|street|sky|sea|ocean|park|road|field|meadow|snow|sunset|lake|river|desert|autumn)\b", re.I)
 REASONS = {"small": "Too small", "duplicate": "Duplicate (same file or look)", "prefilter": "Free pre-filter", "people": "People", "deity": "Deity / statue",
            "text": "Text, logo or watermark", "commercial": "Hotel / showroom / office / villa", "outdoor": "Outdoor", "cgi": "Warped / CGI", "no_item": "No clear decor item",
-           "wrong_category": "Not this category", "fit": "Low Indian-home fit", "beauty": "Not beautiful or sharp enough", "look": "Dark or cluttered", "licence": "Licence not commercial", "fetch": "Could not download"}
+           "wrong_category": "Not this category", "fit": "Low Indian-home fit", "beauty": "Not beautiful or sharp enough", "look": "Dark or cluttered", "abstract": "Abstract / macro close-up", "mockup": "Mockup or template", "licence": "Licence not commercial", "fetch": "Could not download"}
 
 PROMPT = """You check a photo for an Indian apartment decor catalogue, category "{cat}".
 Answer ONLY JSON: {{"decor_item": bool, "category_match": bool, "people": bool, "deity_or_statue": bool, "text_logo_watermark": bool,
-"commercial_space": bool, "outdoor": bool, "cgi_or_warped": bool, "sharp": bool, "dark_or_cluttered": bool, "fit": 0-10, "beauty": 0-10, "reason": "≤12 words"}}
+"commercial_space": bool, "outdoor": bool, "cgi_or_warped": bool, "sharp": bool, "dark_or_cluttered": bool, "hero_fully_visible": bool, "abstract_or_macro": bool, "mockup": bool, "fit": 0-10, "beauty": 0-10, "reason": "≤12 words"}}
 decor_item: one clear {cat} item is the hero of the photo. commercial_space: hotel, showroom, office, villa, restaurant, shop.
 dark_or_cluttered: mostly dark / black background, night shot, harsh colour cast, or a busy cluttered frame.
+hero_fully_visible: the whole {cat} item is in frame, in focus and clearly the subject (not a tiny part of a room).
+abstract_or_macro: texture or macro close-up, abstract crop, bokeh, or an artsy angle where the item is hard to read.
+mockup: blank frame / poster / screen mockup or a staged advertising template.
 fit: how well it suits a modern 2-3 BHK Indian apartment: home-scale, warm, practical. Score low for palace / ballroom / church / museum pieces, antique-shop clutter, western-holiday scenes.
 beauty: magazine quality, sharp, bright natural light, clean background."""
 
@@ -97,20 +103,20 @@ def prefilter(img: Image.Image, title: str = "") -> Optional[str]:
     if not 0.5 <= w / h <= 2.0 or BAD_WORDS.search(title or ""):
         return "prefilter"
     st = ImageStat.Stat(img.convert("L").resize((64, 64)))
-    return "prefilter" if st.mean[0] < 35 or st.mean[0] > 235 or st.stddev[0] < 18 else None
+    return "prefilter" if st.mean[0] < 70 or st.mean[0] > 235 or st.stddev[0] < 18 else None
 
 
 def verdict(j: dict) -> Optional[str]:
-    for k, why in (("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look")):
+    for k, why in (("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look"), ("abstract_or_macro", "abstract"), ("mockup", "mockup")):
         if j.get(k):
             return why
-    if not j.get("decor_item"):
+    if not j.get("decor_item") or j.get("hero_fully_visible") is False:
         return "no_item"
     if not j.get("category_match"):
         return "wrong_category"
     if (j.get("fit") or 0) < 7:
         return "fit"
-    return "beauty" if (j.get("beauty") or 0) < 7 or not j.get("sharp") else None
+    return "beauty" if (j.get("beauty") or 0) < 8 or not j.get("sharp") else None
 
 
 async def judge(data: bytes, cat: str) -> dict:
@@ -150,25 +156,46 @@ def _hash(data):
     return hashlib.sha256(data).hexdigest(), phash(img), img
 
 
+_PACE = threading.Lock()
+_UNSPLASH = {"until": 0}
+BULK = True  # Pixabay + Wikimedia; scripts/hj1_run.py --no-bulk keeps only the high-yield sources (Unsplash, Pexels)
+
+
+def _unsplash(q, page):
+    import pictures_sources as ps
+    try:
+        return ps.unsplash(q, page=page, per_page=30)
+    except Exception:
+        _UNSPLASH["until"] = time.time() + 1800
+        raise
+
+
 def _search(cat_terms, page=1):
-    """Unsplash allows 50 calls an hour, so it gets page 1 of one term; Pixabay gets every term; Openverse/Wikimedia are gentle extras."""
+    """Pixabay / Wikimedia: every term, first 5 pages. Unsplash (best yield, 50 calls an hour): one term per page, paused for 30 min when it says 403."""
     import pictures_sources as ps
     rows = []
     q0 = cat_terms[(page - 1) % len(cat_terms)]
-    calls = [(ps.pixabay, q, {"per_page": 60, "page": page}) for q in cat_terms] + [(ps.unsplash, q0, {"per_page": 30})] * (page == 1) + [(ps.openverse, q0, {"per_page": 20, "page": page, "licence": "cc0,pdm,by"}), (ps.wikimedia, q0, {"per_page": 20, "page": page})]
+    calls = [(ps.pixabay, q, {"per_page": 100, "page": page}) for q in cat_terms] * (page <= 5 and BULK) + [(ps.wikimedia, q0, {"per_page": 20, "page": page})] * (page <= 5 and BULK)
+    if os.environ.get("PEXELS_API_KEY") and page <= 10:  # Pexels licence, credit recorded; 200 calls an hour
+        calls.append((ps.pexels, q0, {"page": 1 + (page - 1) // len(cat_terms), "per_page": 80}))
+    while (page > 5 or not BULK) and not calls[-1:] and time.time() < _UNSPLASH["until"]:  # later pages are Unsplash only, so wait for it
+        time.sleep(20)
+    if time.time() > _UNSPLASH["until"]:
+        calls.append((_unsplash, q0, {"page": 1 + (page - 1) // len(cat_terms)}))
     for fn, q, kw in calls:
-        try:
-            rows += fn(q, **kw)[0]
-        except Exception:  # noqa: BLE001 — one source down never stops the run
-            pass
-        time.sleep(0.6)
+        with _PACE:  # every category searches in parallel, so source calls go one at a time (Pixabay: 100 a minute)
+            try:
+                rows += fn(q, **kw)[0]
+            except Exception:  # noqa: BLE001 — one source down never stops the run
+                pass
+            time.sleep(0.7)
     return rows
 
 
 async def run_category(key, name, terms, known_sha, known_ph, rep):
     ready = await db.hj_items.count_documents({"category": key, "status": {"$in": ["ready", "approved"]}})
-    for page in range(1, 5):
-        if ready < KEEP and await spent() < AIM_INR:
+    for page in range(1, 31):
+        if ready < (KEEP if page <= 5 else TARGET) and await spent() < AIM_INR:  # Unsplash-only pages stop at the target
             ready = await _page(key, name, terms, page, ready, known_sha, known_ph, rep)
     rep["ready"][key] = ready
 
@@ -235,34 +262,48 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
 async def recheck(rep):
     """Ready items judged by an older prompt are judged again from their stored large variant."""
     import media
-    for i in await db.hj_items.find({"status": "ready", "ai.dark_or_cluttered": {"$exists": False}}, {"_id": 0, "id": 1, "asset_id": 1, "category": 1}).to_list(2000):
-        name = (await db.hj_categories.find_one({"key": i["category"]}, {"name": 1}))["name"]
-        data, _ = await media._serve(i["asset_id"], "large")
-        try:
-            j = await judge(data, name)
-        except AppError:
-            rep["stopped"] = "AI switch off or cap reached"
-            return
-        why = verdict(j)
-        rep["rechecked"] = rep.get("rechecked", 0) + 1
-        if why:
-            rep["rejects"][why] = rep["rejects"].get(why, 0) + 1
-        await db.hj_items.update_one({"id": i["id"]}, {"$set": {"ai": j, "fit": j.get("fit"), "fit_score": round((j.get("fit") or 0) / 10, 2), "beauty": j.get("beauty"), "score": (j.get("fit") or 0) + (j.get("beauty") or 0),
-                                                                 **({"status": "rejected", "reason": why, "reason_label": REASONS[why]} if why else {})}})
+    gate = asyncio.Semaphore(6)
+
+    async def one(i):
+        async with gate:
+            if rep.get("stopped"):
+                return
+            name = (await db.hj_categories.find_one({"key": i["category"]}, {"name": 1}))["name"]
+            data, _ = await media._serve(i["asset_id"], "large")
+            try:
+                j = await judge(data, name)
+            except AppError:
+                rep["stopped"] = "AI switch off or cap reached"
+                return
+            dark = ImageStat.Stat(Image.open(io.BytesIO(data)).convert("L").resize((64, 64))).mean[0] < 70
+            await _rechecked(i, j, "look" if dark else verdict(j), rep)
+    await asyncio.gather(*(one(i) for i in await db.hj_items.find({"status": "ready", "ai.abstract_or_macro": {"$exists": False}}, {"_id": 0, "id": 1, "asset_id": 1, "category": 1}).to_list(2000)))
+
+
+async def _rechecked(i, j, why, rep):
+    rep["rechecked"] = rep.get("rechecked", 0) + 1
+    if why:
+        rep["rejects"][why] = rep["rejects"].get(why, 0) + 1
+    await db.hj_items.update_one({"id": i["id"]}, {"$set": {"ai": j, "fit": j.get("fit"), "fit_score": round((j.get("fit") or 0) / 10, 2), "beauty": j.get("beauty"), "score": (j.get("fit") or 0) + (j.get("beauty") or 0),
+                                                             **({"status": "rejected", "reason": why, "reason_label": REASONS[why]} if why else {})}})
 
 
 async def run_all(run_id):
     rep = {"candidates": 0, "by_source": {}, "rejects": {}, "ready": {}, "stopped": None}
     await db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"hj": True}}, upsert=True)
+    async def tick():
+        while True:
+            await asyncio.sleep(30)
+            await db.hj_runs.update_one({"id": run_id}, {"$set": {"report": {**rep, "spent_inr": await spent()}}})
+    ticker = asyncio.create_task(tick())
     try:
         await recheck(rep)
         known_sha = set(await db.hj_items.distinct("sha256")) | set(await db.assets.distinct("sha256"))
         known_ph = [p for p in await db.hj_items.distinct("phash") if p] + [p for p in await db.pictures.distinct("phash") if p and p.strip("0")]
         cats = [(c["key"], c["name"], c["terms"]) for c in await db.hj_categories.find({"excluded": None}, {"_id": 0}).sort("order", 1).to_list(50)]
-        for i in range(0, len(cats), 4):  # four categories at a time
-            await asyncio.gather(*(run_category(k, n, t, known_sha, known_ph, rep) for k, n, t in cats[i:i + 4]))
-            await db.hj_runs.update_one({"id": run_id}, {"$set": {"report": {**rep, "spent_inr": await spent()}}})
+        await asyncio.gather(*(run_category(k, n, t, known_sha, known_ph, rep) for k, n, t in cats))  # all categories at once; searches are paced
     finally:
+        ticker.cancel()
         await db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"hj": False}})  # switch OFF after every run
         await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "done", "ended_at": now_iso(), "report": {**rep, "spent_inr": await spent()}}})
 
@@ -329,4 +370,8 @@ async def start(user=Depends(owner)):
 @router.get("/run", summary="HJ1: the latest run report (candidates, rejects by reason, ready per category, spend)")
 async def report(user=Depends(reviewer)):
     r = await db.hj_runs.find_one({}, {"_id": 0}, sort=[("started_at", -1)])
-    return {"run": r, "spent_inr": await spent(), "cap_inr": CAP_INR, "reasons": REASONS}
+    grp = lambda f: db.hj_items.aggregate([{"$group": {"_id": f, "n": {"$sum": 1}}}]).to_list(200)  # noqa: E731
+    ready = {x["_id"]: x["n"] for x in await db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved"]}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}]).to_list(100)}
+    totals = {"candidates": await db.hj_items.count_documents({}), "runs": await db.hj_runs.count_documents({}),
+              "by_source": {x["_id"]: x["n"] for x in await grp("$source")}, "rejects": {x["_id"]: x["n"] for x in await grp("$reason") if x["_id"]}, "ready": ready}
+    return {"run": r, "totals": totals, "spent_inr": await spent(), "cap_inr": CAP_INR, "reasons": REASONS}

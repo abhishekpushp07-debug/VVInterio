@@ -34,9 +34,9 @@ def test_prefilter_size_words_and_flat():
 
 
 def test_verdict_reasons():
-    ok = {"decor_item": True, "category_match": True, "sharp": True, "fit": 8, "beauty": 8}
+    ok = {"decor_item": True, "hero_fully_visible": True, "category_match": True, "sharp": True, "fit": 8, "beauty": 8}
     assert hj1.verdict(ok) is None
-    for k, why in (("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look")):
+    for k, why in (("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look"), ("abstract_or_macro", "abstract"), ("mockup", "mockup")):
         assert hj1.verdict({**ok, k: True}) == why
     assert hj1.verdict({**ok, "decor_item": False}) == "no_item"
     assert hj1.verdict({**ok, "category_match": False}) == "wrong_category"

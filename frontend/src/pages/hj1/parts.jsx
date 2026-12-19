@@ -20,19 +20,19 @@ export function Categories({ cats, pick }) {
 }
 
 export function Report({ rep }) {
-  const r = rep?.run?.report;
-  if (!r) return <p className="text-sm text-ink/50" data-testid="hj-report-empty">No run yet.</p>;
+  const r = rep?.totals;
+  if (!r?.candidates) return <p className="text-sm text-ink/50" data-testid="hj-report-empty">No run yet.</p>;
   const row = (k, v, id) => <div key={k} className="flex justify-between border-b border-ink/5 py-1.5 text-sm" data-testid={id}><span>{k}</span><span className="tabular-nums font-semibold">{v}</span></div>;
   return <div className="grid gap-6 md:grid-cols-3" data-testid="hj-report">
-    <div className="glass rounded-2xl p-5"><div className="eyebrow mb-3">Run · {rep.run.state}</div>
+    <div className="glass rounded-2xl p-5"><div className="eyebrow mb-3">All runs ({r.runs}) · last {rep.run?.state}</div>
       {row("Candidates", r.candidates, "hj-report-candidates")}
       {Object.entries(r.by_source || {}).map(([k, v]) => row(`· ${k}`, v, `hj-report-source-${k}`))}
-      {row("Spent", `₹${rep.spent_inr} of ₹${rep.cap_inr}`, "hj-report-spend")}
-      {r.stopped && <p className="mt-2 text-xs text-red-700">{r.stopped}</p>}</div>
+      {row("AI spend", `₹${rep.spent_inr} of ₹${rep.cap_inr}`, "hj-report-spend")}
+      {rep.run?.report?.stopped && <p className="mt-2 text-xs text-red-700">{rep.run.report.stopped}</p>}</div>
     <div className="glass rounded-2xl p-5"><div className="eyebrow mb-3">Rejected by reason</div>
       {Object.entries(r.rejects || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => row(rep.reasons[k] || k, v, `hj-report-reject-${k}`))}</div>
-    <div className="glass rounded-2xl p-5"><div className="eyebrow mb-3">Ready per category</div>
-      {Object.entries(r.ready || {}).map(([k, v]) => row(k, v, `hj-report-ready-${k}`))}</div>
+    <div className="glass rounded-2xl p-5"><div className="eyebrow mb-3">Ready or approved per category</div>
+      {Object.entries(r.ready || {}).sort((a, b) => a[1] - b[1]).map(([k, v]) => row(k, v, `hj-report-ready-${k}`))}</div>
   </div>;
 }
 

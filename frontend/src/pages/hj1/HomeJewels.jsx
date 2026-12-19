@@ -41,7 +41,7 @@ function Queue({ cat, owner, onChange }) {
         </button>
         <input type="checkbox" checked={sel.includes(i.id)} onChange={() => setSel((s) => (s.includes(i.id) ? s.filter((x) => x !== i.id) : [...s, i.id]))} className="absolute left-2 top-2 h-5 w-5 accent-black" data-testid={`hj-check-${i.id}`} aria-label="Select" />
         <figcaption className="flex items-center gap-1 p-2 text-[11px]">
-          <span className="truncate text-ink/60">{i.source} · fit {i.fit_score ?? "—"}</span>
+          <span className="truncate text-ink/60">{i.source} · fit {i.fit_score != null ? i.fit_score.toFixed(1) : "—"}</span>
           <span className="ml-auto flex gap-1">{acts.map(([a, label, Icon]) => <button key={a} title={label} onClick={() => act([i.id], a)} className="rounded-full p-1.5 hover:bg-ink/10" data-testid={`hj-${a}-${i.id}`}><Icon className="h-3.5 w-3.5" /></button>)}</span>
         </figcaption>
       </figure>)}

@@ -1,6 +1,7 @@
 """HJ1: run the Home Jewels collection in its own process (survives backend reloads). Usage: python scripts/hj1_run.py"""
 import asyncio
 import os
+import signal
 import sys
 import uuid
 
@@ -13,10 +14,16 @@ from core import db, now_iso  # noqa: E402
 
 
 async def main():
+    hj1.BULK = "--no-bulk" not in sys.argv
     rid = uuid.uuid4().hex
     await db.hj_runs.insert_one({"id": rid, "state": "running", "pid": os.getpid(), "by": "HJ1 script", "started_at": now_iso()})
     await hj1.run_all(rid)
     print((await db.hj_runs.find_one({"id": rid}, {"_id": 0}))["report"])
 
 
+def _stop(*_):
+    raise KeyboardInterrupt  # asyncio.run cancels the run, so its finally turns the hj switch OFF
+
+
+signal.signal(signal.SIGTERM, _stop)
 asyncio.run(main())
