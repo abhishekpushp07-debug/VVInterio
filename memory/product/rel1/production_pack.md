@@ -53,3 +53,23 @@ All test projects you may have seen on preview (names starting with "uitest") ex
 - Data stays safe either way: REL1 changes no family data, and the new indexes are harmless to older code.
 - Families' confirmed versions and their PDFs are never rewritten, so a rollback cannot change what a family has already signed off.
 - If you started the Supabase trial in production and want to stop it, press **Stop** on the trial card first; files already uploaded stay readable.
+
+## 6. Changes since REL1 (TST1, HJ1, month pack, CORS) — updated 19 Dec 2026
+
+**What changes for people using the app**
+- **Studio → Home Jewels** (Owner and Designer only) is a new menu item. In production it opens to 20 empty categories, 4 "Excluded" ones (they clash with existing product categories) and a calm "Nothing here yet" queue. Nothing collects pictures by itself.
+- Home Jewels are **not** shown anywhere else yet: Present, TV, the family share page and the PDF book never read them (an automated test checks this).
+- The 465 Home Jewels collected so far live in **preview's** database and storage only. Publishing does not copy them; production starts empty. Moving them is a separate, later step (HJ2/HJ3).
+
+**One-time data changes on publish**
+- On start the server creates the Home Jewels category list (24 small records) and its indexes. No family, selection, version, book or share is touched.
+
+**Settings**
+- New paid-AI switch **"hj"** (Home Jewels picture checks). It is **Off** by default in production, turns itself off after every run, and has a ₹1,000 cap shared by HJ1 + HJ2. All other switches are unchanged (only "AI price explanation" is on by default, as before).
+
+**Behind the scenes (no visible change)**
+- **Monthly accounts pack (ZIP)** is now written to a temporary file with at most 8 PDFs rendered at a time, instead of in memory. Same files, same names; it just no longer risks running the server out of memory on big months.
+- **Error responses**: if the server ever hits an unexpected error (500), the reply now carries the normal browser-permission (CORS) headers, so the app can show its friendly error message instead of a blank "network error".
+- Test-only cleanup tools (TST1) and the REQ-2020 sweep removed `uitest` / `tscheck` records on **preview only**; the scripts in `backend/scripts/` never run on their own.
+
+**Rollback** is unchanged (section 5): none of these changes alter existing data, so rolling back is safe.

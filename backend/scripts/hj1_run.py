@@ -26,4 +26,7 @@ def _stop(*_):
 
 
 signal.signal(signal.SIGTERM, _stop)
-asyncio.run(main())
+try:
+    asyncio.run(main())
+finally:
+    os._exit(0)  # don't wait for search threads still sleeping on a rate limit

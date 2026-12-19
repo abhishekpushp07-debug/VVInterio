@@ -1,5 +1,6 @@
 """HJ1 — collect 500 Home Jewels (decor pictures): sources → staging → size → sha/pHash dedupe → free pre-filter → AI check (switch `hj`, ₹1,000 cap shared with HJ2) → fit → quota → variants."""
 import asyncio
+import contextlib
 import hashlib
 import io
 import json
@@ -95,6 +96,10 @@ async def ensure():
         await db.hj_categories.update_one({"key": k}, {"$set": {"name": n, "terms": [], "order": 100 + i, "excluded": why}, "$setOnInsert": {"created_at": now_iso()}}, upsert=True)
 
 
+WM_AI_CAP = 15
+WM_WORDS = re.compile(r"\b(museum|palace|church|cathedral|mosque|temple|basilica|monastery|castle|exhibit\w*|archaeolog\w*|ancient|century|antique|collection|gallery|hall|interior of|ceiling of|tomb|fort|haveli|ship|train|station|airport|cemetery|fragment|findid|medieval|geograph|inn|mansion|kirche|church|chapel|library|escalier|burg|schloss|museo|musée|\d{3,4}s?)\b", re.I)
+
+
 # ---------- pipeline steps (pure functions are tested with tiny local images) ----------
 def prefilter(img: Image.Image, title: str = "") -> Optional[str]:
     w, h = img.size
@@ -122,7 +127,6 @@ def verdict(j: dict) -> Optional[str]:
 async def judge(data: bytes, cat: str) -> dict:
     from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
     import base64
-    import os
     if not await paid_ai.is_on("hj"):
         raise AppError(423, paid_ai.paused_message("hj"))
     if await spent() >= CAP_INR - 1:
@@ -158,7 +162,8 @@ def _hash(data):
 
 _PACE = threading.Lock()
 _UNSPLASH = {"until": 0}
-BULK = True  # Pixabay + Wikimedia; scripts/hj1_run.py --no-bulk keeps only the high-yield sources (Unsplash, Pexels)
+READY = {}  # category → ready count in this run
+BULK = True  # Pixabay; scripts/hj1_run.py --no-bulk skips it once its results are exhausted
 
 
 def _unsplash(q, page):
@@ -166,24 +171,27 @@ def _unsplash(q, page):
     try:
         return ps.unsplash(q, page=page, per_page=30)
     except Exception:
-        _UNSPLASH["until"] = time.time() + 1800
+        _UNSPLASH["until"] = time.time() // 3600 * 3600 + 3630  # its window resets on the hour
         raise
 
 
-def _search(cat_terms, page=1):
-    """Pixabay / Wikimedia: every term, first 5 pages. Unsplash (best yield, 50 calls an hour): one term per page, paused for 30 min when it says 403."""
+def _search(cat_terms, page=1, key=""):
+    """Pixabay: every term, first 5 pages. Wikimedia Commons (Quality images): one term per page, first 5 pages. Unsplash (best yield, 50 calls an hour):
+    the category's next term/page whenever its hourly window is open; once the others run dry the category waits for it."""
     import pictures_sources as ps
     rows = []
     q0 = cat_terms[(page - 1) % len(cat_terms)]
-    calls = [(ps.pixabay, q, {"per_page": 100, "page": page}) for q in cat_terms] * (page <= 5 and BULK) + [(ps.wikimedia, q0, {"per_page": 20, "page": page})] * (page <= 5 and BULK)
-    if os.environ.get("PEXELS_API_KEY") and page <= 10:  # Pexels licence, credit recorded; 200 calls an hour
-        calls.append((ps.pexels, q0, {"page": 1 + (page - 1) // len(cat_terms), "per_page": 80}))
-    while (page > 5 or not BULK) and not calls[-1:] and time.time() < _UNSPLASH["until"]:  # later pages are Unsplash only, so wait for it
+    calls = [(ps.pixabay, q, {"per_page": 100, "page": page}) for q in cat_terms] * (page <= 5 and BULK)
+    calls += [(ps.wikimedia, f"{q0} incategory:Quality_images", {"per_page": 40, "page": 1 + (page - 1) // len(cat_terms)})] * (page <= 5)
+    while not calls and time.time() < _UNSPLASH["until"]:
         time.sleep(20)
-    if time.time() > _UNSPLASH["until"]:
-        calls.append((_unsplash, q0, {"page": 1 + (page - 1) // len(cat_terms)}))
+    short = [k for k, v in READY.items() if v < MIN_READY]
+    if time.time() > _UNSPLASH["until"] and (not short or key in short):  # categories below the minimum get Unsplash first
+        n = _UNSPLASH.setdefault(key, 0)
+        _UNSPLASH[key] = n + 1
+        calls.append((_unsplash, cat_terms[n % len(cat_terms)], {"page": 1 + n // len(cat_terms)}))
     for fn, q, kw in calls:
-        with _PACE:  # every category searches in parallel, so source calls go one at a time (Pixabay: 100 a minute)
+        with _PACE if fn is not _unsplash else contextlib.nullcontext():  # every category searches in parallel, so source calls go one at a time (Pixabay: 100 a minute)
             try:
                 rows += fn(q, **kw)[0]
             except Exception:  # noqa: BLE001 — one source down never stops the run
@@ -193,10 +201,14 @@ def _search(cat_terms, page=1):
 
 
 async def run_category(key, name, terms, known_sha, known_ph, rep):
+    _UNSPLASH[key] = (await db.hj_categories.find_one({"key": key}, {"us_n": 1})).get("us_n", 0)  # next Unsplash term/page survives restarts
     ready = await db.hj_items.count_documents({"category": key, "status": {"$in": ["ready", "approved"]}})
-    for page in range(1, 31):
+    READY[key] = ready
+    for page in range(1, 61):
         if ready < (KEEP if page <= 5 else TARGET) and await spent() < AIM_INR:  # Unsplash-only pages stop at the target
             ready = await _page(key, name, terms, page, ready, known_sha, known_ph, rep)
+            READY[key] = ready
+            await db.hj_categories.update_one({"key": key}, {"$set": {"us_n": _UNSPLASH.get(key, 0)}})
     rep["ready"][key] = ready
 
 
@@ -205,7 +217,7 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
     import media
     import supa1
     import pictures_sources as ps
-    rows = await run_in_threadpool(_search, terms, page)
+    rows = await run_in_threadpool(_search, terms, page, key)
     rep["candidates"] += len(rows)
     for row in rows:
         rep["by_source"][row["source"]] = rep["by_source"].get(row["source"], 0) + 1
@@ -226,6 +238,10 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
         if max(row.get("width") or 0, row.get("height") or 0) < MIN_LONG:
             await reject("small")
             continue
+        words = f"{row.get('title', '')} {' '.join(row.get('tags') or [])}"
+        if BAD_WORDS.search(words) or (row["source"] == "wikimedia" and WM_WORDS.search(words)):  # free metadata check before any download
+            await reject("prefilter")
+            continue
         data = await run_in_threadpool(_download, row)
         if not data:
             await reject("fetch")
@@ -240,6 +256,10 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
         if why:
             await reject(why, sha256=sha, phash=ph, width=img.size[0], height=img.size[1])
             continue
+        if row["source"] == "wikimedia":  # Commons is mostly documentary photos: few AI checks per category per run
+            rep.setdefault("wm_ai", {})[key] = rep.get("wm_ai", {}).get(key, 0) + 1
+            if rep["wm_ai"][key] > WM_AI_CAP:
+                continue
         try:
             j = await judge(data, name)
         except AppError:

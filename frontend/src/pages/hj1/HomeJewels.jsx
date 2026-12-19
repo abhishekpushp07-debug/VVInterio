@@ -46,6 +46,7 @@ function Queue({ cat, owner, onChange }) {
         </figcaption>
       </figure>)}
     </div>
+    {data && !data.items.length && <p className="glass rounded-2xl p-8 text-sm text-ink/60" data-testid="hj-queue-empty">Nothing here yet. Home Jewels arrive only when the Owner runs a collection (AI switch “hj”).</p>}
     {open && <Details item={open} onClose={() => setOpen(null)} />}
   </section>;
 }
