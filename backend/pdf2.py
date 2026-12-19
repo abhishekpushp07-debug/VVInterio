@@ -160,7 +160,8 @@ async def review(jid: str, user=Depends(vv1.editor)):
         by.setdefault(n, {"page": n, "heading": p.get("heading"), "index": p.get("index"), "has_text": p.get("has_text"), "candidates": [], "filtered": []})
     for g in by.values():
         photos = [c for c in g["candidates"] if c["kind"] == "embedded"]
-        g["status"] = "read" if photos or g.get("has_text") or g.get("index") else "needs review"
+        unsure = photos and all(c["review"] for c in photos if c["status"] != "added")
+        g["status"] = "needs review" if unsure or not (photos or g.get("has_text") or g.get("index")) else "read"
         g["photos"] = len(photos)
     out["pages"] = sorted(by.values(), key=lambda g: g["page"])
     tally = {}
@@ -333,6 +334,8 @@ class BoxIn(BaseModel):
 async def set_box(cid: str, b: BoxIn, user=Depends(vv1.editor)):
     c = await pdf1.cand(cid)
     j = await job(c["job_id"])
+    if j["status"] != "done" or pdf1.job_out(j)["expired"]:
+        raise AppError(409, "This PDF's review set is not open")
     if c["status"] == "added" or c["kind"] != "embedded":
         raise AppError(409, "This picture is already added")
     x0, y0, x1, y1 = b.box

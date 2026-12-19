@@ -222,13 +222,14 @@ def run(db, j, doc, cands, fresh=None):
         ls = p.get("lines", [])
         name = near_name(ls, box, p.get("heading")) if box else None
         around = f"{name or ''} {near_text(ls, box) if box else ''}"
-        cat = idx.get(c["page"]) or (singular(p["heading"]) if p.get("heading") else None)
+        by_name = pdf3_free.category_of(name)  # the picture's own name beats the page heading (a cushion on a 'Lighting' page is a Cushion)
+        cat = idx.get(c["page"]) or by_name or (singular(p["heading"]) if p.get("heading") else None)
         guess = None if cat else pdf3_free.category_of(around)
         s = {"category": cat or guess, "name": name, "size": near_size(ls, box), "code": near_code(ls, box), "material": pdf3_free.material_of(around),
-             "from": "index" if idx.get(c["page"]) else "heading" if cat else "keywords" if guess else None, "ocr": bool(p.get("frame"))}
+             "from": "index" if idx.get(c["page"]) else "name" if by_name else "heading" if cat else "keywords" if guess else None, "ocr": bool(p.get("frame"))}
         if c["id"] in listed:
             s.update({k: v for k, v in from_caption(listed[c["id"]]).items() if v})
-            s["category"] = s["category"] or pdf3_free.category_of(s.get("name"))
+            s["category"] = idx.get(c["page"]) or pdf3_free.category_of(s.get("name")) or s["category"]
             s["material"] = s["material"] or pdf3_free.material_of(listed[c["id"]])
         s["confidence"] = pdf3_free.confidence(s)
         db.pdf_candidates.update_one({"id": c["id"]}, {"$set": {"pdf2": s}})

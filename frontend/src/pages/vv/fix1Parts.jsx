@@ -52,8 +52,8 @@ export function ItemActions({ c, kind, open }) {
     try {
       await api.delete(`/vv/items/${c.id}`);
       changed();
-      toast.success("Deleted", { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/vv/items/${c.id}/restore`).then(() => { changed(); toast.success("Restored"); }) } });
-    } catch (e) { toast.error(errMsg(e)); }
+      toast.success("Deleted", { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/vv/items/${c.id}/restore`).then(() => { changed(); toast.success("Restored"); }).catch((e) => toast.error(errMsg(e))) } });
+    } catch (e) { toast.error(errMsg(e)); if (e.response?.status === 409) changed(); }
   };
   const archive = () => api.post(`/vv/${kind}s/${c.id}/archive`, { archived: true }).then(() => { changed(); toast.success("Archived"); }).catch((e) => toast.error(errMsg(e)));
   const b = "inline-grid h-7 flex-1 place-items-center rounded-full border border-ink/10 bg-white text-ink/75 hover:bg-ink/5";

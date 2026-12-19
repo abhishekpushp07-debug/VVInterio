@@ -57,7 +57,7 @@ async def checklist(m):
 def gaps(rows):
     """FIX1 'Still to add' lines: every unticked row with a plain sentence (the 'view' essential is covered by the walkthrough / gallery lines)."""
     ok = {r["key"]: r["ok"] for r in rows}
-    if not ok.get("view", True) and ok.get("spaces", True):
+    if not ok.get("view", True):
         rows = [{**r, "gap": "Add a walkthrough or gallery link", "required": True} if r["key"] == "walkthrough" else r for r in rows if r["key"] != "gallery"]
     return [{"key": r["key"], "text": r["gap"], "target": r.get("target"), "essential": r["required"]} for r in rows if not r["ok"] and r.get("gap")]
 

@@ -81,7 +81,7 @@ export function AiPanel({ jid, state, onChange }) {
       <DialogTitle>Improve with AI</DialogTitle>
       <DialogDescription>{est.model} reads each page with pictures and finds every product, its box, name, size, material and code{est.escalate ? `; ${est.escalate}` : ""}. Nothing is added until you tap Add.</DialogDescription>
       <p className="text-2xl font-semibold" data-testid="pdf2-ai-estimate">About ${est.dollars.toFixed(2)}</p>
-      <p className="text-xs text-ink/55" data-testid="pdf2-ai-detail">{est.calls} pages · {est.pictures} pictures{est.up_to != null ? ` · up to $${est.up_to.toFixed(2)} if pages need a second read` : ""} · spent so far ${est.spent.toFixed(2)} · stops at ${est.cap.toFixed(2)} for this PDF</p>
+      <p className="text-xs text-ink/55" data-testid="pdf2-ai-detail">{est.pages ?? est.calls} pages · {est.pictures} pictures{est.up_to != null ? ` · up to $${est.up_to.toFixed(2)} if pages need a second read` : ""} · spent so far ${est.spent.toFixed(2)} · stops at ${est.cap.toFixed(2)} for this PDF</p>
       <div className="flex gap-2"><VvButton onClick={run} disabled={!est.calls} data-testid="pdf2-ai-run">Run</VvButton><VvQuiet onClick={() => setEst(null)} data-testid="pdf2-ai-cancel">Cancel</VvQuiet></div>
     </DialogContent></Dialog>}
   </div>;

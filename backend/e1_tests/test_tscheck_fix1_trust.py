@@ -125,21 +125,28 @@ def test_pdf_ai_switch_errors_and_real_spend(fx, o):
     assert "pdf2" in paid_ai.FEATURES and "pdf2" in paid_ai.DEFAULT_ON
     prev = db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0, "pdf2": 1}) or {}
     db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"pdf2": False}}, upsert=True)
-    try:
-        r = o.post(f"/vv/pdfs/{fx['pdf']}/ai/run")
-        assert r.status_code == 423 and "switched off" in r.text
+    import pdf2
+    from core import AppError
+    loop = asyncio.new_event_loop()
+    try:  # in-process (the conftest gate skips any HTTP POST to /ai/run): switched off → 423 and no call
+        with pytest.raises(AppError) as e:
+            loop.run_until_complete(pdf2.ai_run(fx["pdf"], {"name": "tscheck", "role": "Owner", "email": "owner@vvinterio.test"}))
+        assert e.value.status == 423 and "switched off" in str(e.value.message)
     finally:
         db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"pdf2": prev.get("pdf2", True)}})
     assert pdf2_ai.why("BudgetExceeded: Budget has been exceeded").startswith("AI balance is low")
     assert pdf2_ai.why("AuthenticationError: 401 invalid api key").startswith("The AI key")
     assert pdf2_ai.why("RateLimitError 429").startswith("AI service is busy")
 
-    async def boom(text, imgs):
+    import pdf3_vision
+
+    async def boom(*a):
         raise RuntimeError("Budget has been exceeded! Current cost: 1.2")
-    asyncio.run(pdf2_ai.run(fx["pdf"], {"name": "tscheck", "id": "x"}, call=boom))
-    st = db.pdf_jobs.find_one({"id": fx["pdf"]})["pdf2"]["ai"]
-    assert st["status"] == "failed" and st["message"].startswith("AI balance is low") and st["spent"] == 0
-    assert asyncio.run(pdf2_ai.spent_on(fx["pdf"])) == 0  # failed / test calls never count against the cap
+    for engine in (pdf2_ai, pdf3_vision):  # text-first and page-vision runs fail the same plain way
+        loop.run_until_complete(engine.run(fx["pdf"], {"name": "tscheck", "id": "x"}, call=boom))
+        st = db.pdf_jobs.find_one({"id": fx["pdf"]})["pdf2"]["ai"]
+        assert st["status"] == "failed" and st["message"].startswith("AI balance is low") and st["spent"] == 0
+    assert loop.run_until_complete(pdf2_ai.spent_on(fx["pdf"])) == 0  # failed / test calls never count against the cap
     assert db.ai_calls.find_one({"job_id": fx["pdf"], "ok": False})["error"].startswith("RuntimeError")
 
 
