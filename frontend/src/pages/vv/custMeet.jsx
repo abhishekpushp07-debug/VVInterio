@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CalendarClock, Copy, MonitorPlay, Tv, X } from "lucide-react";
+import { CalendarClock, Copy, MonitorPlay, Tv } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../../components/ui/dialog";
@@ -18,10 +18,10 @@ export function Viewer({ file, onClose }) {  // REQ-2108: image (tap to zoom) or
   useEffect(() => { if (!file) return undefined; let u; api.get(file.src, { responseType: "blob" }).then((r) => { u = URL.createObjectURL(r.data); setUrl(u); }).catch((e) => toast.error(errMsg(e))); return () => { if (u) URL.revokeObjectURL(u); setUrl(null); }; }, [file]);
   return <Dialog open={!!file} onOpenChange={(o) => !o && onClose()}>
     <DialogContent className="vv h-[92vh] max-w-5xl p-3" data-testid="vv-viewer">
-      <div className="flex items-center justify-between gap-2 pl-2"><DialogTitle className="truncate text-base">{file?.name}</DialogTitle><button onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5" aria-label="Close" data-testid="vv-viewer-close"><X className="h-5 w-5" /></button></div>
+      <div className="flex min-h-[44px] items-center pl-2 pr-12"><DialogTitle className="truncate text-base">{file?.name}</DialogTitle></div>
       <DialogDescription className="sr-only">Attachment preview</DialogDescription>
       <div className="h-[calc(92vh-80px)] overflow-auto rounded-xl bg-ink/5">
-        {url && (file.mime === "application/pdf" ? <iframe title={file.name} src={url} className="h-full w-full rounded-xl" data-testid="vv-viewer-pdf" />
+        {url && file && (file.mime === "application/pdf" ? <iframe title={file.name} src={url} className="h-full w-full rounded-xl" data-testid="vv-viewer-pdf" />
           : <img src={url} alt={file.name} onClick={() => setZoom(!zoom)} className={zoom ? "max-w-none cursor-zoom-out" : "mx-auto h-full cursor-zoom-in object-contain"} data-testid="vv-viewer-img" />)}
       </div>
     </DialogContent>

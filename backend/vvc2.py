@@ -16,6 +16,7 @@ from core import AppError, db, now_iso
 
 router = APIRouter(prefix="/api/vv", tags=["VVC2 Veena Vatika meetings"])
 CHAPTER_ORDER = list(fam.CHAPTERS)
+LABELS = {"welcome": "Welcome", "flat": "Your home", "indesign": "InDesign", "inspiration": "Inspiration", "customise": "Choose items", "review": "Summary"}
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -35,7 +36,10 @@ async def present(fid: str, b: PresentIn, user=Depends(fam.front)):
     if unit not in flats:
         raise AppError(404, "That flat isn't on this customer")
     s = await fam.start_present(fid, user)
-    if s.get("unit_id") != unit:  # the open meeting was for another flat → it now follows the chosen one
+    if s.get("unit_id") != unit:  # an open meeting for another flat ends (kept in Meetings), and a new one starts for the chosen flat
+        if s.get("chapter") != "welcome" or s.get("visited"):
+            await fam.end_present(s["id"], user)
+            s = await fam.start_present(fid, user)
         await db.present_sessions.update_one({"id": s["id"]}, {"$set": {"unit_id": unit, "updated_at": now_iso()}, "$inc": {"seq": 1}})
     name = (await vvc1.flat_names([unit]))[unit]["name"]
     return {"id": s["id"], "unit_id": unit, "flat": name, "family": f["name"], "profile": f"/vv/customers/{fid}", "project": f["project_scope"]}
@@ -65,8 +69,7 @@ async def meetings(fid: str, user=Depends(vvc1.view)):
                                                                             "visited": 1, "chapter": 1}).sort("started_at", -1).limit(50)]
     names = await vvc1.flat_names({s["unit_id"] for s in rows if s.get("unit_id")})
     return {"meetings": [{"id": s["id"], "at": s["started_at"], "by": s.get("by"), "flat": names.get(s.get("unit_id"), {}).get("name"), "unit_id": s.get("unit_id"),
-                          "minutes": s.get("minutes"), "open": not s.get("ended_at"), "furthest": furthest(s).replace("indesign", "InDesign").replace("_", " ").capitalize()
-                          if furthest(s) != "indesign" else "InDesign"} for s in rows]}
+                          "minutes": s.get("minutes"), "open": not s.get("ended_at"), "furthest": LABELS.get(furthest(s), furthest(s))} for s in rows]}
 
 
 def room_of(h):
@@ -78,8 +81,11 @@ async def hearts(fid: str, user=Depends(vvc1.view)):
     f = await vvc1.customer(fid)
     names = await vvc1.flat_names([x["unit_id"] for x in f.get("flats") or []])
     out = []
+    card = {}
+    async for h in db.card1_selections.find({"family_id": fid}, {"_id": 0, "unit_id": 1, "room": 1, "title": 1, "key": 1}):  # CARD1 meeting hearts
+        card.setdefault(h["unit_id"], {})[h.get("key") or h.get("title")] = h
     for x in f.get("flats") or []:
-        hs = ((f.get("sels") or {}).get(x["unit_id"]) or {}).get("insp_hearts") or {}
+        hs = {**(((f.get("sels") or {}).get(x["unit_id"]) or {}).get("insp_hearts") or {}), **card.get(x["unit_id"], {})}
         rooms = {}
         for h in hs.values():
             r = rooms.setdefault(room_of(h), {"room": room_of(h), "count": 0, "titles": []})
@@ -170,7 +176,7 @@ async def export(project: Optional[str] = None, user=Depends(vvc1.view)):
     for f in rows:
         nx = (f.get("vv") or {}).get("next") or {}
         w.writerow([f["name"], f.get("ref"), vvc1.stage_of(f), "; ".join(names.get(x["unit_id"], {}).get("name", "") for x in f.get("flats") or []),
-                    len(f["family"].get("members") or []), f["family"]["mobile"], nx.get("date") or "", nx.get("note") or "", (f.get("updated_at") or "")[:10]])
+                    len(f["family"].get("members") or []), f["family"].get("mobile", ""), nx.get("date") or "", nx.get("note") or "", (f.get("updated_at") or "")[:10]])
     name = f"veena-vatika-customers-{today()}.csv"
     return Response(content=b.getvalue().encode("utf-8-sig"), media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{name}"'})
 

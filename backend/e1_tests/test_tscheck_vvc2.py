@@ -113,3 +113,18 @@ def test_malformed_walkthrough_refused(fx, o):  # REQ-2109
         assert r.status_code == 400 and r.json()["error"]["message"] == "This link doesn't look right — check it starts with https://", bad
     assert o.put(f"/vv/models/{m}/gallery", json={"url": "not a link"}).status_code == 400
     assert o.put(f"/vv/models/{m}/walkthrough", json={"url": fx["Olive"]["walk"]}).status_code == 200
+
+
+def test_switching_flat_after_progress_starts_a_new_meeting_and_hearts_count(fx, fd):
+    a = fd.post(f"/vv/customers/{fx['two_flat']}/present", json={"unit_id": fx["olive_121"]}).json()
+    fd.patch(f"/present/{a['id']}", json={"chapter": "inspiration"})
+    sp = fd.get(f"/card1/{a['id']}/hub").json()["spaces"]
+    db.card1_selections.insert_one({"id": "tscheck-h1", "family_id": fx["two_flat"], "unit_id": fx["olive_121"], "room": "Study", "title": "Oak desk", "key": "tscheck:1",
+                                    "session_id": a["id"], "kind": "picture", "at": "2026-12-19T10:00:00+00:00", "by": "tscheck"})
+    b = fd.post(f"/vv/customers/{fx['two_flat']}/present", json={"unit_id": fx["pearl_205"]}).json()
+    assert b["id"] != a["id"] and db.present_sessions.find_one({"id": a["id"]})["ended_at"] and sp
+    ms = {m["id"]: m for m in fd.get(f"/vv/customers/{fx['two_flat']}/meetings").json()["meetings"]}
+    assert ms[a["id"]]["flat"] == "Olive 121" and ms[b["id"]]["flat"] == "Pearl 205" and ms[a["id"]]["furthest"] == "Inspiration"
+    h = {x["flat"]: x for x in fd.get(f"/vv/customers/{fx['two_flat']}/hearts").json()["flats"]}
+    assert h["Olive 121"]["total"] >= 1 and {"room": "Study", "count": 1, "titles": ["Oak desk"]} in h["Olive 121"]["rooms"]
+    db.card1_selections.delete_one({"id": "tscheck-h1"})

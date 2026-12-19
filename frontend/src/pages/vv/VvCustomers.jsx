@@ -61,7 +61,7 @@ export default function VvCustomers() {
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!d) return null;
   const pid = d.project.id;
-  const exportCsv = async () => { try { const r = await api.get("/vv/customers.csv", { params: { project: pid }, responseType: "blob" }); const a = document.createElement("a"); a.href = URL.createObjectURL(r.data); a.download = `veena-vatika-customers.csv`; a.click(); toast.success("Customers exported"); } catch (e) { toast.error(errMsg(e)); } };
+  const exportCsv = async () => { try { const r = await api.get("/vv/customers.csv", { params: { project: pid }, responseType: "blob" }); const a = document.createElement("a"); a.href = URL.createObjectURL(r.data); a.download = (r.headers["content-disposition"] || "").match(/filename="([^"]+)"/)?.[1] || "veena-vatika-customers.csv"; a.click(); toast.success("Customers exported"); } catch (e) { toast.error(errMsg(e)); } };
   const closeAdd = () => { sp.delete("add"); sp.delete("unit"); sp.delete("flat"); setSp(sp); };
   return <VvShell title="Customers" sub={`${d.total} famil${d.total === 1 ? "y" : "ies"} in ${d.project.name}`} back={d.towers_access ? `/vv${qs(pid0)}` : undefined} viewOnly={!d.can_edit} testid="vv-customers"
     right={<div className="flex flex-wrap gap-2">{d.can_move && <button onClick={exportCsv} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-customers-export">Export CSV</button>}

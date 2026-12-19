@@ -84,8 +84,8 @@ function Side({ m, onSaved, reload }) {
       <div className="text-sm font-semibold" data-testid="vv-model-used-count">Used by {m.used.length} flat{m.used.length === 1 ? "" : "s"}</div>
       <div className="mt-3 flex flex-wrap gap-1.5">{m.used.map((c) => <span key={c} className="rounded-lg bg-white/70 px-2 py-1 text-xs">{c}</span>)}</div>
       {m.can_edit && <div className="mt-5 flex flex-wrap gap-2">
-        <VvQuiet onClick={() => act(() => api.post(`/vv/models/${m.id}/archive`, { archived: !m.archived }), m.archived ? "Back in dropdowns" : "Archived")} data-testid="vv-model-archive"><Archive className="h-4 w-4" />{m.archived ? "Unarchive" : "Archive"}</VvQuiet>
-        <VvQuiet onClick={() => act(() => api.delete(`/vv/models/${m.id}`).then(() => { window.location.assign(`/vv/towers/${m.tower.id}`); }), "Deleted")} data-testid="vv-model-delete"><Trash2 className="h-4 w-4" />Delete</VvQuiet>
+        <VvQuiet onClick={() => act(() => api.post(`/vv/models/${m.id}/archive`, { archived: !m.archived }), m.archived ? "Back in dropdowns" : "Archived")} className="min-h-[44px]" data-testid="vv-model-archive"><Archive className="h-4 w-4" />{m.archived ? "Unarchive" : "Archive"}</VvQuiet>
+        <VvQuiet onClick={() => act(() => api.delete(`/vv/models/${m.id}`).then(() => { window.location.assign(`/vv/towers/${m.tower.id}`); }), "Deleted")} className="min-h-[44px]" data-testid="vv-model-delete"><Trash2 className="h-4 w-4" />Delete</VvQuiet>
       </div>}
     </section>
   </aside>;
