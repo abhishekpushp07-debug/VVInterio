@@ -827,3 +827,9 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Arch template title no longer overlaps the swatches (measured; render QA fails on overlap). 154 boards re-rendered as -t1.
 - Pack v14 is built on shipped v8, with chained FOOT1 then TITLE1 guarded swaps; proofs ok.
 - Approved 436 → 424, held 11. Independent check passed: iteration_77 (content findings acted on) and iteration_78 (pass).
+
+## Phase 13 FIX1 — Studio trust + PDF power-up (19 Dec 2026)
+- Done: Mark ready on essentials (space + walkthrough/gallery), Still to add + Go + tower gap counts, In progress/Ready + Owner revert, outlined suggestion chips, Saved ✓ / Not saved — Retry, Edit·Archive·Delete with soft delete/Undo/30-day restore (refused if hearted/confirmed), model Delete ignores own source flat, GLB/GLTF 3D ≤ 50 MB, Studio → AI (all paid features incl pdf2, hj), solid high-contrast toasts, 179 TEST families removed.
+- PDF: OCR (Tesseract eng+hin, sideways scans), scan/collage split, numbered caption lists, size/code/material, keyword category, confidence + Needs review, Show page with drag-to-fix boxes + Undo, Re-read page; AI vision (Gemini 3 Flash → Claude Opus 5.5 below 0.6, $0.50 cap, real spend only).
+- Measured: simple catalogue recall 100 %; complex catalogue free 87.9 % (parsed ~93–97 %), mocked AI 100 %; AI estimate ≈ $0.23 / 100 pages (Must ≤ 0.50 met, Plan ≤ 0.15 not met).
+- Tests: e1_tests/test_tscheck_fix1_trust.py, test_tscheck_fix1_pdfpower.py, test_tscheck_fix1_public.py (run per file). Fixture: e1_tests/uitest_fix1_fixture.py (--drop).
