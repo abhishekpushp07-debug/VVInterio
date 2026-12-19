@@ -23,7 +23,7 @@ export function VvShell({ title, sub, back, viewOnly, right, children, testid = 
     <div className="vv pb-24" data-testid={testid}>
       <div className="vv-bar vv-rise mb-8 flex flex-wrap items-center justify-between gap-4 rounded-[26px] px-6 py-5 md:px-8">
         <div className="flex min-w-0 items-center gap-4">
-          {back && <Link to={back} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25" aria-label="Back" data-testid="vv-back"><ArrowLeft className="h-5 w-5" /></Link>}
+          {back && <Link to={back} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25" aria-label="Back" data-testid="vv-back"><ArrowLeft className="h-5 w-5" /></Link>}
           <div className="min-w-0">
             <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">Veena Vatika</div>
             <h1 className="display truncate text-3xl !text-white sm:text-4xl" data-testid="vv-title">{title}</h1>
@@ -50,7 +50,7 @@ export function InlineName({ value, onSave, canEdit, testid, className }) {
   const [v, setV] = useState(value);
   if (!canEdit) return <span className={className} data-testid={testid}>{value}</span>;
   if (!edit) return <span className={cx("inline-flex items-center gap-2", className)}><span data-testid={testid}>{value}</span>
-    <button onClick={() => { setV(value); setEdit(true); }} className="rounded-full p-1.5 opacity-70 transition-opacity hover:opacity-100" aria-label="Rename" data-testid={`${testid}-edit`}><Pencil className="h-4 w-4" /></button></span>;
+    <button onClick={() => { setV(value); setEdit(true); }} className="grid h-11 w-11 place-items-center rounded-full opacity-70 transition-opacity hover:opacity-100" aria-label="Rename" data-testid={`${testid}-edit`}><Pencil className="h-4 w-4" /></button></span>;
   return <form className="inline-flex items-center gap-2" onSubmit={async (e) => { e.preventDefault(); if (!v.trim()) { toast.error("Name can't be empty"); return; } if (await onSave(v.trim())) setEdit(false); }}>
     <input autoFocus value={v} onChange={(e) => setV(e.target.value)} maxLength={80} className="min-h-[40px] rounded-xl border border-white/40 bg-white/95 px-3 text-base text-ink" data-testid={`${testid}-input`} />
     <button type="submit" className="grid h-9 w-9 place-items-center rounded-full bg-white/25" aria-label="Save" data-testid={`${testid}-save`}><Check className="h-4 w-4" /></button>

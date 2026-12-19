@@ -834,3 +834,8 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Measured: simple catalogue recall 100 %; complex catalogue free 87.9 % (parsed ~93–97 %), mocked AI 100 %; AI estimate ≈ $0.23 / 100 pages (Must ≤ 0.50 met, Plan ≤ 0.15 not met).
 - Tests: e1_tests/test_tscheck_fix1_trust.py, test_tscheck_fix1_pdfpower.py, test_tscheck_fix1_public.py (run per file). Fixture: e1_tests/uitest_fix1_fixture.py (--drop).
 - 19 Dec follow-up: pip OCR fallback (rapidocr, "OCR: built-in" label; free recall 87.9 % with it alone), real capped AI check (pages 3+7: 10/10 found, $0.0116, both models OK), pre5 self-seeds its older family, one shared test event loop (conftest.arun).
+
+## Phase 14 VVC1 — Customers inside Veena Vatika (19 Dec 2026)
+- Done: Customers tab (search name/phone/flat, tower + stage filters, Show more), Add customer + duplicate phone across all families, profile (members + primary, stage Lead→Handover with log, notes/contact log, flats, attachments in storage, Present reuse), tower→flat picker, one owner per flat with Move here (Owner/SM) + Undo, unlink + Undo, flat dialog customer line (read-only for non-editors), main list hides VV + note + redirect, adopt + Undo (refused once VV flats were added), soft delete + Undo (refused with a confirmed book), archive, roles, masked phones for view-only, no prices.
+- Tests: e1_tests/test_tscheck_vvc1.py (7) + tests/test_vvc1_customers_api.py (8); fixture e1_tests/uitest_vvc1_fixture.py (--drop); before/after JSON memory/product/vvc1/regress_*.json.
+- Backlog: Phase 15 in-VV meeting shell (Present currently reuses /present), Present header chip overlap + which flat type a multi-flat customer presents, duplicate View-only badge on tower header, FIX1 thumbnail buttons 28 px.

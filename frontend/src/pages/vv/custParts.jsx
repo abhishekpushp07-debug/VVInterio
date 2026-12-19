@@ -11,9 +11,9 @@ export const errFields = (e) => Object.fromEntries((e?.response?.data?.error?.fi
 export const q = (pid) => (pid ? `?project=${pid}` : "");
 const input = "glass mt-1 min-h-[44px] w-full rounded-2xl px-4 text-base font-normal text-ink";
 
-export function VvTabs({ pid, active }) {
+export function VvTabs({ pid, active, towers = true }) {
   const tab = (to, label, key) => <Link to={to} className={cx("inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold transition-colors", active === key ? "vv-btn" : "vv-quiet")} data-testid={`vv-tab-${key}`}>{label}</Link>;
-  return <nav className="mb-8 flex flex-wrap gap-2" data-testid="vv-tabs">{tab(`/vv${q(pid)}`, "Towers", "towers")}{tab(`/vv/customers${q(pid)}`, "Customers", "customers")}</nav>;
+  return <nav className="mb-8 flex flex-wrap gap-2" data-testid="vv-tabs">{towers && tab(`/vv${q(pid)}`, "Towers", "towers")}{tab(`/vv/customers${q(pid)}`, "Customers", "customers")}</nav>;
 }
 
 export function Duplicate({ dup, pid }) {

@@ -26,8 +26,8 @@ function Members({ c, save }) {
   const set = (i, k, v) => { setDirty(true); setRows((r) => r.map((m, j) => (j === i ? { ...m, [k]: v } : k === "primary" && v ? { ...m, primary: false } : m))); };
   return <section className={card} data-testid="vv-cust-members">
     <div className="mb-3 flex items-baseline justify-between gap-2"><h2 className="text-base font-semibold md:text-lg">Members</h2><span className="text-xs text-ink/55" data-testid="vv-cust-primary">Primary: {c.primary.name} · {c.primary.phone || c.phone}</span></div>
-    <div className="space-y-2">{rows.map((m, i) => <div key={i} className="grid gap-2 rounded-2xl border border-forest/10 p-3 sm:grid-cols-[1.2fr_0.8fr_1fr_1.2fr_auto]" data-testid={`vv-cust-member-${i}`}>
-      {["name", "relation", "phone", "email"].map((k) => <input key={k} value={m[k] || ""} disabled={!c.can_edit} onChange={(e) => set(i, k, e.target.value)} placeholder={k[0].toUpperCase() + k.slice(1)} className={field} data-testid={`vv-cust-member-${k}-${i}`} />)}
+    <div className="space-y-2">{rows.map((m, i) => <div key={i} className="grid gap-2 rounded-2xl border border-forest/10 p-3 sm:grid-cols-2" data-testid={`vv-cust-member-${i}`}>
+      {["name", "relation", "phone", "email"].map((k) => <input key={k} value={m[k] || ""} aria-label={k} disabled={!c.can_edit} onChange={(e) => set(i, k, e.target.value)} placeholder={k[0].toUpperCase() + k.slice(1)} className={field} data-testid={`vv-cust-member-${k}-${i}`} />)}
       <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="radio" disabled={!c.can_edit} checked={!!m.primary} onChange={() => set(i, "primary", true)} className="h-5 w-5" data-testid={`vv-cust-member-primary-${i}`} />Primary</label>
     </div>)}</div>
     {c.can_edit && <div className="mt-3 flex flex-wrap gap-2">
@@ -108,7 +108,7 @@ export default function VvCustomer() {
   useEffect(() => { load(); }, [load]);
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!c) return null;
-  const back = `/vv/customers${qs(pid0)}`;
+  const back = `/vv/customers${qs(pid0)}`;  // Customers is reachable for every role that can open a profile
   const save = async (body) => { setDup(null); try { const r = await api.patch(`/vv/customers/${fid}`, body); setC(r.data); toast.success("Saved"); return true; } catch (e) { if (e?.response?.data?.error?.code === "duplicate_phone") setDup(errFields(e)); else toast.error(errMsg(e)); return false; } };
   const stage = async (s) => { try { const r = await api.post(`/vv/customers/${fid}/stage`, { stage: s }); setC(r.data); toast.success(`Stage → ${s}`); } catch (e) { toast.error(errMsg(e)); } };
   const present = async () => { try { const r = await api.post(`/families/${fid}/present`); nav(`/present/${r.data.id}`); } catch (e) { toast.error(errMsg(e)); } };

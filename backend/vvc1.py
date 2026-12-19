@@ -85,7 +85,8 @@ async def dup_phone(mob, but=None):
 
 
 def phone(v):
-    mob = re.sub(r"\D", "", v or "")[-10:]
+    d = re.sub(r"\D", "", v or "")
+    mob = d[2:] if len(d) == 12 and d.startswith("91") else d[1:] if len(d) == 11 and d.startswith("0") else d  # +91 / 0 prefixes; an 11-digit typo is refused
     if not re.fullmatch(r"[6-9]\d{9}", mob):
         raise AppError(400, "Enter a valid 10-digit mobile number", fields=["mobile"])
     return mob
@@ -145,7 +146,8 @@ async def customers(project: Optional[str] = None, q: str = "", tower: Optional[
     out.sort(key=lambda r: r.get("updated_at") or "", reverse=True)
     towers = [{"id": x["id"], "name": x["name"]} async for x in db.towers.find({"site_id": s["id"], "vv1": True, **LIVE}, {"_id": 0, "id": 1, "name": 1}).sort("seq", 1)]
     return {"project": {"id": s["id"], "name": s["name"]}, "customers": [{k: v for k, v in r.items() if k != "_mob"} for r in out], "shown": len(out), "counts": counts,
-            "total": len(rows), "stages": STAGES, "towers": towers, "can_edit": can_edit(user), "can_move": can_move(user), "is_owner": user.get("role") == "Owner"}
+            "total": len(rows), "stages": STAGES, "towers": towers, "can_edit": can_edit(user), "can_move": can_move(user), "is_owner": user.get("role") == "Owner",
+            "towers_access": user.get("role") in ("Owner", "Designer", "Consultant", "Front desk")}
 
 
 # ---------- add ----------
@@ -190,6 +192,10 @@ async def profile_of(fid, user):
     timeline = [t for t in f.get("timeline") or [] if not t["text"].startswith(fam.MONEY_EVENTS)]
     confirmed = await has_confirmed(f)
     s = await db.sites.find_one({"id": f["project_scope"]}, {"_id": 0, "id": 1, "name": 1})
+    if not can_edit(user):  # view-only roles see masked phones, as in the list
+        members = [{**m, "phone": mask(m["phone"]) if m.get("phone") else ""} for m in members]
+        primary = primary and {**primary, "phone": mask(primary["phone"]) if primary.get("phone") else ""}
+        f["family"] = {**f["family"], "mobile": mask(f["family"]["mobile"])}
     return {"id": f["id"], "ref": f.get("ref"), "name": f["name"], "family_name": f["family"]["name"], "phone": f["family"]["mobile"], "members": members,
             "primary": primary or {"name": f["family"]["name"], "phone": f["family"]["mobile"], "relation": "", "email": ""},
             "stage": vv.get("stage") or "Lead", "stages": STAGES, "stage_log": vv.get("stage_log") or [], "log": list(reversed(vv.get("log") or [])), "log_kinds": LOG_KINDS,
@@ -288,7 +294,12 @@ async def connect(fid, unit_id, move, user):
         await db.projects.update_one({"id": o["id"]}, {"$pull": {"flats": {"unit_id": unit_id}}, "$set": {"updated_at": now_iso()}})
         await fam.log(o["id"], user["name"], f"Flat {n} moved to another family")
         undo = {"kind": "move", "unit_id": unit_id, "from": o["id"], "from_name": o["name"]}
-    await fam.add_flat(fid, fam.FlatAdd(unit_id=unit_id), user)
+    try:
+        await fam.add_flat(fid, fam.FlatAdd(unit_id=unit_id), user)
+    except Exception:
+        if o:  # Move here must never leave the flat with no family
+            await db.projects.update_one({"id": o["id"]}, {"$push": {"flats": await fam.flat_brief(unit_id)}})
+        raise
     return undo or {"kind": "connect", "unit_id": unit_id}
 
 
@@ -422,6 +433,8 @@ async def adopt(pid: str, b: AdoptIn, user=Depends(vv1.owner)):
     if f.get("project_scope"):
         raise AppError(409, f"{f['name']} is already in Veena Vatika")
     await db.projects.update_one({"id": f["id"]}, {"$set": {"project_scope": s["id"]}})
+    await db.vvc1_adopted.update_one({"family_id": f["id"]}, {"$set": {"family_id": f["id"], "site_id": s["id"], "at": now_iso(), "by": user["name"],
+                                                                        "flats": [x["unit_id"] for x in (await fam.get_family(f["id"])).get("flats") or []]}}, upsert=True)
     await fam.log(f["id"], user["name"], f"Moved into {s['name']}")
     return {"ok": True, "id": f["id"], "name": f["name"], "message": f"{f['name']} moved into {s['name']}"}
 
@@ -429,7 +442,15 @@ async def adopt(pid: str, b: AdoptIn, user=Depends(vv1.owner)):
 @router.post("/customers/{fid}/unadopt", summary="VVC1 Owner: Undo a move into Veena Vatika (the family goes back to Families)")
 async def unadopt(fid: str, user=Depends(vv1.owner)):
     f = await customer(fid)
+    a = await db.vvc1_adopted.find_one({"family_id": fid}, {"_id": 0})
+    if not a:
+        raise AppError(409, "This family was created in Veena Vatika — it can't be moved back to Families")
+    added = [x["unit_id"] for x in f.get("flats") or [] if x["unit_id"] not in a["flats"]]
+    if added:
+        n = ", ".join(v["name"] for v in (await flat_names(added)).values())
+        raise AppError(409, f"Unlink {n} first — flats connected in Veena Vatika stay in Veena Vatika")
     await db.projects.update_one({"id": fid}, {"$unset": {"project_scope": ""}})
+    await db.vvc1_adopted.delete_one({"family_id": fid})
     await fam.log(fid, user["name"], "Moved back to Families")
     return {"ok": True, "id": fid, "name": f["name"]}
 

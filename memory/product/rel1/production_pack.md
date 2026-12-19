@@ -83,3 +83,8 @@ All test projects you may have seen on preview (names starting with "uitest") ex
 - Improve with AI is now page vision: Gemini 3 Flash per page, Claude Opus 5.5 re-reads pages below 60 % confidence; still $0.50 cap per PDF, real spend only. Estimate ≈ $0.23 per 100 pages.
 - OCR works in production with no system packages: when the `tesseract` binary is missing the reader uses the built-in pip engine (`rapidocr` 3.10.1, ONNX, models inside the wheel, English). The Studio PDF panel shows "OCR: built-in" or "OCR: Tesseract eng+hin". Hindi OCR needs the optional `tesseract-ocr` + `tesseract-ocr-hin` packages. Built-in engine on the complex fixture: 87.9 % products found, 97.7 % fields right (same recall as Tesseract).
 - Capped real check (19 Dec, uitest FIX1 complex PDF, pages 3 + 7, cap $0.10): Gemini 3 Flash + Claude Opus 5.5 both answered through emergentintegrations; products found 6/10 free → 10/10 with AI; ledger $0.0116 (token-based); no errors.
+
+## 8. VVC1 Customers inside Veena Vatika (Phase 14) — 19 Dec 2026
+- VV → Customers tab: VV customers are normal families with `project_scope` = the VV site id (same family engine). Main Families hides them with a one-line note; an old family URL of a VV family opens its VV profile.
+- New collection `vvc1_adopted` (Owner "Move a family in" — what Undo needs). No data migration; existing families are untouched until the Owner moves one in.
+- Attachments go to object storage under `vvc1/<family id>/`.

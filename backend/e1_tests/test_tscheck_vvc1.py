@@ -73,6 +73,8 @@ def test_add_duplicate_profile_log_stage(fx, fd, o):  # REQ-2076..2080, JRN-1561
     assert p["stage"] == "Visit booked" and p["stage_log"][-1]["from"] == "Lead" and p["stage_log"][-1]["by"] == "Neha Joshi"
     assert p["log"][0]["text"] == "Called — visit on Sunday" and any("Stage Lead → Visit booked" in t["text"] for t in p["timeline"])
     assert fd.patch(f"/vv/customers/{c['id']}", json={"mobile": f"{fx['pre']}00000001"}).status_code == 409
+    assert fd.post(f"/vv/projects/{P}/customers", json={"name": "Typo", "mobile": f"{fx['pre']}000005551"}).status_code == 400  # 11 digits
+    assert fd.post(f"/vv/projects/{P}/customers", json={"name": "Typo", "mobile": f"+91 {fx['pre']}00000099"}).status_code == 409  # +91 is the same phone
     fx["sharma"] = c["id"]
 
 
@@ -121,6 +123,11 @@ def test_main_list_hides_vv_and_adopt_undo(fx, o):  # REQ-2086/2087/2089
     assert {k for k in set(before) | set(after) if before.get(k) != after.get(k)} == {"project_scope"}  # scope only
     assert fx["outside"] not in {r["id"] for r in o.get("/families").json()["families"]}
     assert client_for("sales.manager@vvinterio.test").post(f"/vv/customers/{fx['outside']}/unadopt").status_code == 403
+    o.post(f"/vv/customers/{fx['outside']}/flats", json={"unit_id": fx["olive_120"]})
+    r = o.post(f"/vv/customers/{fx['outside']}/unadopt")
+    assert r.status_code == 409 and "Unlink Olive 120 first" in r.text  # flats connected inside VV stay in VV
+    o.post(f"/vv/customers/{fx['outside']}/flats/{fx['olive_120']}/unlink")
+    assert o.post(f"/vv/customers/{fx['mehta']}/unadopt").status_code == 409  # created in VV
     assert o.post(f"/vv/customers/{fx['outside']}/unadopt").status_code == 200
     assert "project_scope" not in db.projects.find_one({"id": fx["outside"]})
 
@@ -155,7 +162,7 @@ def test_roles_and_no_prices(fx):  # REQ-2092, JRN-1573
     d = est.get("/vv/customers", params={"project": fx["project"]}).json()
     assert d["can_edit"] is False and d["total"] >= 600
     p = est.get(f"/vv/customers/{fx['mehta']}").json()
-    assert p["can_edit"] is False and p["can_move"] is False
+    assert p["can_edit"] is False and p["can_move"] is False and "•" in p["phone"] and all("•" in m["phone"] for m in p["members"] if m["phone"])
     assert est.post(f"/vv/customers/{fx['mehta']}/log", json={"kind": "note", "text": "x"}).status_code == 403
     assert est.post(f"/vv/projects/{fx['project']}/customers", json={"name": "x", "mobile": f"{fx['pre']}00000555"}).status_code == 403
     assert client_for("designer@vvinterio.test").post(f"/vv/customers/{fx['mehta']}/stage", json={"stage": "Lead"}).status_code == 403

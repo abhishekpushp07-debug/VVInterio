@@ -60,7 +60,7 @@ def make(name=NAME, n=600):
         at = (now - timedelta(minutes=i)).isoformat()
         st = STAGES[i % 5]
         fl = [brief(units[linkable[i]], linkable[i][0], site)] if i < 200 else []
-        docs.append({"id": f"vvc1{i:08d}", "kind": "family", "ref": f"VVC1-{i:05d}", "name": f"{name} {sur} {i} family", "status": "New", "archived": False,
+        docs.append({"id": f"vvc1{'' if pre == '61' else 't'}{i:08d}", "kind": "family", "ref": f"VVC1-{i:05d}", "name": f"{name} {sur} {i} family", "status": "New", "archived": False,
                      "family": {"name": f"{name} {sur} {i}", "mobile": mobile(1000 + i, pre), "city": "Gurugram", "members": [{"name": f"{sur} {i}", "relation": "Self", "decision_maker": True,
                                 "phone": mobile(1000 + i, pre), "email": "", "primary": True}], "language": "EN", "source": "", "budget_band": "", "move_in": "", "brief": "", "consent_at": None},
                      "flats": fl, "rooms": {}, "timeline": [], "project_scope": site["id"],
