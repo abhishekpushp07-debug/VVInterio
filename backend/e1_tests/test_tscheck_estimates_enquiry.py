@@ -19,7 +19,7 @@ def test_save_share_pdf_send_enquiry(owner, consultant, designer):
     assert mail in ob
     bad = httpx.post(f"{BASE}/public/enquiries", json={"name": "tscheck", "phone": "12345", "city": "Pune"}, timeout=30)
     assert bad.status_code == 400 and "Enter a valid 10-digit mobile number" in bad.text
-    ph = "9" + "".join(random.choice("0123456789") for _ in range(9))
+    ph = "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     body = {"name": "tscheck-enq", "phone": ph, "city": "Pune", "estimate_token": e["token"]}
     a = httpx.post(f"{BASE}/public/enquiries", json=body, timeout=30); b = httpx.post(f"{BASE}/public/enquiries", json=body, timeout=30)
     assert a.json()["message"] == "Thank you — our designer will call you within one working day"
@@ -30,7 +30,7 @@ def test_save_share_pdf_send_enquiry(owner, consultant, designer):
     assert designer.get("/enquiries").status_code == 403
 
 def test_staff_revisions(consultant):
-    ph = "9" + "".join(random.choice("0123456789") for _ in range(9))
+    ph = "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     r = consultant.post("/estimates", json={"flow": "wardrobe", "inputs": {"width": 8}, "enquiry": {"name": "tscheck-staff", "phone": ph, "city": "Pune"}})
     assert r.status_code == 200, r.text
     u = consultant.put(f"/estimates/{r.json()['id']}", json={"inputs": {"width": 10}}).json()

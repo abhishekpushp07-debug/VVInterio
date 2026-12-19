@@ -17,7 +17,7 @@ made = {"leads": [], "families": [], "users": []}
 
 
 def phone():
-    return "97" + "".join(random.choice("0123456789") for _ in range(8))
+    return "97" + "".join(random.SystemRandom().choice("0123456789") for _ in range(8))
 
 
 def today():

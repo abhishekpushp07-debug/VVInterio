@@ -22,7 +22,7 @@ GM_C1102 = "5c8e99951de3"  # Green Meadows C-1102 (from e1_tests/p7_helpers.py)
 
 
 def mob():
-    return "9" + "".join(random.choice("0123456789") for _ in range(9))
+    return "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
 
 
 def photo(seed, w=800, h=600):

@@ -29,7 +29,7 @@ def tag(c, group, name):
 
 def family(c, tag_="app2", unit=GM):
     name = f"tscheck-{tag_}-{uuid.uuid4().hex[:6]} family"
-    mob = str(random.choice([7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+    mob = str(random.SystemRandom().choice([7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     r = c.post("/families", json={"name": name, "mobile": mob, "consent": True, "unit_id": unit})
     assert r.status_code == 200, r.text
     j = r.json()

@@ -67,7 +67,7 @@ def owner():
 class TestApi:
     def test_family_payments_and_collections_agree(self, owner):
         for _ in range(5):  # QA1 (isolation): a random mobile can collide with an existing test family (409) — draw again
-            mob = str(random.choice([6, 7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+            mob = str(random.SystemRandom().choice([6, 7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
             fid = owner.post(f"{API}/families", json={"name": f"{NS} untagged", "mobile": mob, "consent": True}).json()
             if "error" not in fid:
                 break

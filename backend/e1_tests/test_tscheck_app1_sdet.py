@@ -9,7 +9,7 @@ UNIT = "5c8e99951de3"  # Green Meadows C-1102
 
 def _family(owner, tag):
     name = f"tscheck-app1sdet-{tag}-{uuid.uuid4().hex[:6]} family"
-    mob = str(random.choice([7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+    mob = str(random.SystemRandom().choice([7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     r = owner.post("/families", json={"name": name, "mobile": mob, "consent": True, "unit_id": UNIT})
     assert r.status_code == 200, r.text
     j = r.json()

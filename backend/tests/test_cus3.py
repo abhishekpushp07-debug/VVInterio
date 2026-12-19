@@ -34,7 +34,7 @@ def owner():
 
 
 def fam(s, k):
-    mob = str(random.choice([6, 7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+    mob = str(random.SystemRandom().choice([6, 7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     r = s.post(f"{API}/families", json={"name": f"{NS} {k}", "mobile": mob, "consent": True})
     assert r.status_code in (200, 201), r.text
     return r.json().get("id") or r.json()["family"]["id"]

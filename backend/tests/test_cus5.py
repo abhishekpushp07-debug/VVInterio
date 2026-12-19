@@ -48,7 +48,7 @@ def put_settings(s, **kw):
 
 class TestCUS5:
     def test_seed(self, owner):
-        mob = "9" + "".join(random.choice("0123456789") for _ in range(9))
+        mob = "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
         j = owner.post(f"{API}/families", json={"name": f"{NS} Kavya", "mobile": mob, "consent": True}).json()
         fid = j.get("id") or j["family"]["id"]
         d = owner.put(f"{API}/cus2/families/{fid}/deal", json={"value": 100000, "milestones": [{"name": "Booking", "amount": 100000, "due": (today_ist() - timedelta(days=1)).isoformat()}]}).json()["deal"]

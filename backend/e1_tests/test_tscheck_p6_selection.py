@@ -9,7 +9,7 @@ AR_B502 = "7f39a60bb18b"
 
 
 def mob():
-    return "9" + "".join(random.choice("0123456789") for _ in range(9))
+    return "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
 
 
 def fam(c, name, unit=GM_C1102, **kw):

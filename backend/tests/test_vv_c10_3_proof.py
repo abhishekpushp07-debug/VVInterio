@@ -15,7 +15,7 @@ GM = "dcd379aacebe"
 
 
 def phone():
-    return "94" + "".join(random.choice("0123456789") for _ in range(8))
+    return "94" + "".join(random.SystemRandom().choice("0123456789") for _ in range(8))
 
 
 def fam(name, unit_id, status="Confirmed"):

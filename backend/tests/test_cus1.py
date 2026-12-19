@@ -40,7 +40,7 @@ ROOMS = [{"tab": "living", "name": "Living", "L": 14, "W": 12}, {"tab": "master"
 
 
 def mobile():
-    return str(random.choice([6, 7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+    return str(random.SystemRandom().choice([6, 7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
 
 
 class TestCUS1:

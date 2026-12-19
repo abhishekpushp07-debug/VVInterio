@@ -181,7 +181,7 @@ class TestReviewGapsPdf:
 class TestDeleteFamily:
     def test_delete_restore_flow(self, H, HC):
         name = f"tscheck-pres3-{random.randint(1000, 9999)}"
-        mob = "9" + "".join(random.choice("0123456789") for _ in range(9))
+        mob = "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
         r = requests.post(f"{BASE}/families", headers=H, json={"name": name, "mobile": mob, "city": "Pune"})
         assert r.status_code in (200, 201), r.text
         fid = r.json().get("id") or r.json().get("family", {}).get("id")

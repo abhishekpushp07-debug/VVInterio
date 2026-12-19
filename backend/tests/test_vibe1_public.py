@@ -164,7 +164,7 @@ def test_signed_out():
 
 # TV mirror
 def test_tv_mirror(own):
-    f = own.post(f"{BASE}/families", json={"name": f"tscheck-T1-vibe {uuid.uuid4().hex[:5]}", "mobile": "9" + "".join(random.choice("0123456789") for _ in range(9)), "unit_id": "5c8e99951de3", "brief": "tscheck"})
+    f = own.post(f"{BASE}/families", json={"name": f"tscheck-T1-vibe {uuid.uuid4().hex[:5]}", "mobile": "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9)), "unit_id": "5c8e99951de3", "brief": "tscheck"})
     assert f.status_code == 200, f.text
     fid = f.json()["id"]
     sid = own.post(f"{BASE}/families/{fid}/present", json={}).json()["id"]

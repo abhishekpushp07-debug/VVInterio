@@ -70,12 +70,13 @@ def test_preview_mapping_and_144_flats_copy_zero_bytes(fx):
     assert rows["Model O"]["counts"]["spaces"] == 7  # "living  room" = "Living room"; the other 7 spaces are new
     assert rows["Model O"]["counts"]["categories"] == 3 and rows["Model O"]["counts"]["products"] == 300 and rows["Model O"]["counts"]["patterns"] == 30
     assert {u["name"] for u in rows["Model O"]["unmatched"]} == {"Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Kids room", "Study", "Balcony"}
-    assets0, files0 = db.assets.count_documents({}), db.store_files.count_documents({})
     r = o.post("/vv/copy/apply", json=b).json()
     done, secs = wait(o, r["id"])
     assert done["status"] == "done" and secs < 30 and done["progress"] == "2/2 targets"
     assert sorted(t["counts"].items() for t in done["targets"]) == sorted(v["counts"].items() for v in rows.values())  # preview == apply
-    assert db.assets.count_documents({}) == assets0 and db.store_files.count_documents({}) == files0  # zero new bytes
+    mine = [x.get("asset_id") for x in db.vv_items.find({"copy_batch": r["id"]}, {"asset_id": 1})]  # TST1: scoped to this copy (other xdist workers upload meanwhile)
+    src_assets = {x.get("asset_id") for x in db.vv_items.find({"owner_id": fx["model_A"], "deleted_at": None}, {"asset_id": 1})}
+    assert mine and set(mine) <= src_assets  # zero new bytes: every copied item points at the source's stored asset
     src = {x["sha"] for x in db.vv_items.find({"owner_id": fx["model_A"], "deleted_at": None})}
     got = {x["sha"] for x in db.vv_items.find({"owner_id": fx["model_O"], "copy_batch": r["id"]})}
     assert got == src and not db.vv_items.find_one({"copy_batch": r["id"], "link_of": {"$exists": True}})

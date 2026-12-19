@@ -24,7 +24,7 @@ def _db():
 
 def test_health_and_verify_connected():
     c = client_for("owner@vvinterio.test")
-    n0 = _db().store_files.count_documents({"key": {"$regex": "^tscheck/"}})  # other suites in the same run may hold their own tscheck/ rows
+    n0 = _db().store_files.count_documents({"key": {"$regex": "^tscheck/health-"}})  # TST1: only health/verify's own probe keys (other workers upload tscheck/ rows meanwhile)
     for r in (c.get("/storage/supabase/health"), c.post("/storage/supabase/verify")):
         assert r.status_code == 200, r.text
         d = r.json()
@@ -32,7 +32,7 @@ def test_health_and_verify_connected():
         assert d["bucket"]["id"] == "vv-assets" and d["bucket"]["public"] is False
         assert d["file_limit_bytes"] == 52428800
         assert KEY and KEY[-30:] not in r.text
-    assert _db().store_files.count_documents({"key": {"$regex": "^tscheck/"}}) == n0  # health / verify write nothing
+    assert _db().store_files.count_documents({"key": {"$regex": "^tscheck/health-"}}) == n0  # health / verify write no file rows
 
 
 def test_access_control():

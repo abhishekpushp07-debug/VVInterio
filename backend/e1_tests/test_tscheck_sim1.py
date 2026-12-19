@@ -72,7 +72,7 @@ def test_delete_undo_and_family_refusal(owner, consultant, suffix):
     assert owner.post(f"/trash/restore/{r.json()['trash_id']}").status_code == 200
     assert owner.get(f"/sim/flats/{a}").status_code == 200
     fam_name = f"tscheck-sim1fam-{suffix}"
-    m = "9" + "".join(random.choice("0123456789") for _ in range(9))
+    m = "9" + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     fr = consultant.post("/families", json={"name": fam_name, "mobile": m, "unit_id": b})
     assert fr.status_code in (200, 201), fr.text
     r = owner.post(f"/trash/delete/flat/{b}")

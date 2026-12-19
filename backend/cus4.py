@@ -1,9 +1,9 @@
 """CUS4 — accountant month pack + staff-tapped WhatsApp (REQ-1079..1087). Nothing is ever sent by the system: the API only
 builds a wa.me link for a tap and logs it on the family Timeline. Receipt bytes are read, never re-rendered."""
 import asyncio
-import io
 import os
 import secrets
+import tempfile
 import zipfile
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -11,7 +11,8 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
+from starlette.background import BackgroundTask
 from pydantic import BaseModel
 
 from core import AppError, db
@@ -51,15 +52,16 @@ async def pack(month: str = Query(..., pattern=MONTH), user=Depends(money)):
     pays = {p["id"]: p async for p in db.payments.find({"id": {"$in": [x["id"] for x in lines]}}, {"_id": 0, "id": 1, "pdf_path": 1})}
     ok = [x for x in lines if x["status"] == "Received"]
     withg = [x for x in ok if x["gst"] is not None]
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+    tmp = tempfile.NamedTemporaryFile(prefix="vv-pack-", suffix=".zip", delete=False)  # TST1: built on disk, ≤ 8 PDFs in memory (a ~690 MB month restarted the 8 GB pod)
+    with tmp, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(f"VV-GST-{month}.csv", (await csv_text(month)).encode("utf-8"))
         gate = asyncio.Semaphore(8)
 
         async def one(x):
             async with gate:
                 return x, await stored_pdf(pays[x["id"]])
-        for x, pdf in await asyncio.gather(*(one(x) for x in lines)):
+        for done in asyncio.as_completed([one(x) for x in lines]):
+            x, pdf = await done
             z.writestr(f"{'receipts' if x['status'] == 'Received' else 'cancelled'}/{x['receipt_no']}.pdf", pdf)
         name, _, _ = await studio()
         z.writestr("summary.txt", "\n".join([
@@ -72,8 +74,8 @@ async def pack(month: str = Query(..., pattern=MONTH), user=Depends(money)):
             f"GST collected: {inr(sum(x['gst'] for x in withg))}",
             f"Cancelled receipts (not counted, see cancelled/): {len(lines) - len(ok)}", "",
             "Receipt PDFs are the frozen originals, named by receipt number. Amounts are as stored on each receipt.", ""]).encode("utf-8"))
-    return Response(buf.getvalue(), media_type="application/zip",
-                    headers={"Content-Disposition": f'attachment; filename="VV-Accounts-{month}.zip"', "Cache-Control": "no-store"})
+    return FileResponse(tmp.name, media_type="application/zip", background=BackgroundTask(os.unlink, tmp.name),
+                        headers={"Content-Disposition": f'attachment; filename="VV-Accounts-{month}.zip"', "Cache-Control": "no-store"})
 
 
 # ---------- WhatsApp: reminder ----------

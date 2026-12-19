@@ -49,7 +49,7 @@ def estimator():
 
 @pytest.fixture(scope="module")
 def fam(owner):
-    mob = str(random.choice([7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+    mob = str(random.SystemRandom().choice([7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     r = ok(owner.post(f"{API}/families", json={"name": f"tscheck-cost1-pol1t-{uuid.uuid4().hex[:6]}", "mobile": mob, "consent": True}))
     fid = r.get("id") or r["family"]["id"]
     ok(owner.post(f"{API}/families/{fid}/flats", json={"unit_id": UNIT}))

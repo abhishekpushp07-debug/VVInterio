@@ -33,7 +33,7 @@ def ok(r):
 
 
 def new_family(o, tag):
-    mob = str(random.choice([7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+    mob = str(random.SystemRandom().choice([7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
     d = ok(o.post(f"{API}/families", json={"name": f"tscheck-cost1-TEST_{tag}-{uuid.uuid4().hex[:6]}", "mobile": mob, "consent": True}))
     fid = d.get("id") or d["family"]["id"]
     ok(o.post(f"{API}/families/{fid}/flats", json={"unit_id": UNIT}))

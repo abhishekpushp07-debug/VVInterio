@@ -18,7 +18,7 @@ B = "branch-test"
 
 
 def phone():
-    return "96" + "".join(random.choice("0123456789") for _ in range(8))
+    return "96" + "".join(random.SystemRandom().choice("0123456789") for _ in range(8))
 
 
 def ip():

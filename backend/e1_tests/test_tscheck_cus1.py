@@ -13,7 +13,7 @@ S = {}
 
 
 def mobile():
-    return str(random.choice([7, 8, 9])) + "".join(random.choice("0123456789") for _ in range(9))
+    return str(random.SystemRandom().choice([7, 8, 9])) + "".join(random.SystemRandom().choice("0123456789") for _ in range(9))
 
 
 @pytest.fixture(scope="module")

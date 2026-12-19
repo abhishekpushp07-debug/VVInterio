@@ -172,6 +172,14 @@ if not ALLOW:
 
 
 @pytest.fixture(autouse=True)
+def _fresh_random():
+    """TST1: image fixtures seed the global random; re-seed per test so 'random' test mobiles never repeat across runs (409 already registered)."""
+    import random
+    random.seed()
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _no_blocked_ai_call():
     """A blocked AI call fails the test even when the test itself catches the exception."""
     n = len(BLOCKED)

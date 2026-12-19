@@ -13,7 +13,7 @@ LOCAL = "http://localhost:8001/api"
 
 
 def phone():
-    return "95" + "".join(random.choice("0123456789") for _ in range(8))
+    return "95" + "".join(random.SystemRandom().choice("0123456789") for _ in range(8))
 
 
 @pytest.fixture(scope="module")
@@ -51,7 +51,7 @@ def test_residue_archived_not_deleted(tok):
     from datetime import datetime, timedelta, timezone
     # QA1 (isolation): archive only residue older than 10 min, so the other xdist worker's in-flight tscheck data is left alone
     cut = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
-    keep = archive_residue.in_use(db)  # TST1: fixtures in use (live share link or open meeting) are never archived
+    keep = archive_residue.in_use(db)  # TST1: book1 fixtures with a live share link are never archived
     archive_residue.run(db, before=cut, keep_fixtures=True)
     again = archive_residue.run(db, before=cut, keep_fixtures=True)
     assert {k: again[k] for k in ("leads", "families", "visits", "societies", "flat_types")} == {"leads": 0, "families": 0, "visits": 0, "societies": 0, "flat_types": 0}, again
