@@ -186,6 +186,8 @@ app.include_router(routes_staff.auth)
 app.include_router(routes_staff.private)
 app.include_router(routes_studio.router)
 app.include_router(routes_library.router)
+import hj1  # noqa: E402
+app.include_router(hj1.router)
 app.include_router(helper.router)
 app.include_router(routes_owner.router)
 app.include_router(media.router)
@@ -292,7 +294,7 @@ app.add_middleware(CORSMiddleware, allow_credentials=True,
 async def startup():
     # Deploy-safe: nothing here may block or crash; every step runs in the background, isolated, status at /api/boot/status
     import rel1
-    boot.start([("REL1 hot-query indexes", rel1.ensure_indexes), ("seed bundle (empty DB only)", boot.import_bundle), ("pictures content pack (insert by id)", pictures_pack.import_pack), ("production pack: fit cards + Owner flat type (insert by id)", prod_pack.import_pack), ("picture jobs after restart", pictures.reset_stale_jobs), ("poster render queue after restart", posters.requeue_after_restart), ("accounts, boards, guides, ledger", seed), ("rate book", routes_calc.ensure_rate_book),
+    boot.start([("REL1 hot-query indexes", rel1.ensure_indexes), ("HJ1 categories + indexes", hj1.ensure), ("seed bundle (empty DB only)", boot.import_bundle), ("pictures content pack (insert by id)", pictures_pack.import_pack), ("production pack: fit cards + Owner flat type (insert by id)", prod_pack.import_pack), ("picture jobs after restart", pictures.reset_stale_jobs), ("poster render queue after restart", posters.requeue_after_restart), ("accounts, boards, guides, ledger", seed), ("rate book", routes_calc.ensure_rate_book),
                 ("phase 4 seeds", seed_p4.seed_phase4), ("phase 4B seeds", seed_p4b.seed_phase4b), ("v4 ledger", seed_plan_v4),
                 ("resume import jobs", jobs.resume_after_restart), ("editorial boards", editorial.seed), ("designs catalogue (ID2)", designs.boot), ("resume editorial", editorial.resume_on_startup),
                 ("research topics", research.seed), ("Beautiful personal homes (CUS1)", cus1.boot), ("resume growth", growth.resume_on_startup), ("resume look films", lookfilm.resume_on_startup),
