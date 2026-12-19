@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { media } from "../../lib/api";
 import { StaleBanner, useSelection } from "../p6/common";
-import { RoomHeart, matchSpace, useRoomHearts } from "../../present2/RoomHeart";
+import { RoomHeart } from "../../present2/RoomHeart";
 
 // PRES2 REQ-823..830: Mood boards = colours per room. One tap on a board picks its named palette; fine-tune by removing or adding a board colour
 const Swatch = ({ c, big, onClick, icon, testid }) => <button type="button" onClick={onClick} disabled={!onClick} title={`${c.name} ${c.hex}`} data-testid={testid}
@@ -33,15 +33,13 @@ function Row({ r, op, focus, active, hearts }) {
       <img src={media(b.asset_id, "card")} alt={b.title} loading="lazy" className="aspect-[3/4] w-full object-cover" />
       <span className="flex">{b.colours.map((c) => <span key={c.hex} title={`${c.name} ${c.hex}`} style={{ background: c.hex }} className="h-5 flex-1" />)}</span>
       <span className="block px-3 py-2 text-sm font-semibold text-ink">{b.name}</span></button>
-      {hearts && <div className="absolute right-2 top-2"><RoomHeart c={{ key: `palette:${b.code}`, kind: "palette", title: b.title || b.name, asset_id: b.asset_id, source: "InDesign · Colours" }} preset={hearts.room(r)} testid={`palette-heart-${r.room_id}-${b.code}`} /></div>}</div>)}</div>
+      {hearts && <div className="absolute right-2 top-2"><RoomHeart c={{ key: `palette:${b.code}`, kind: "palette", title: b.title || b.name, asset_id: b.asset_id, source: "InDesign · Colours" }} presetName={r.room} testid={`palette-heart-${r.room_id}-${b.code}`} /></div>}</div>)}</div>
   </section>;
 }
 
 export default function ColoursChapter({ fid, unitId, theme, onFocus, hearts }) {
   const { data: d, op, stale, load, error } = useSelection(fid, unitId, `colours${theme ? `?theme=${theme}` : ""}`);
   const [act, setAct] = useState(null);
-  const rh = useRoomHearts();
-  const roomFor = (x) => matchSpace(rh?.spaces, x.room) || undefined;  // Colours: the palette's own room preselected
   useEffect(() => { onFocus({ theme }); }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!d && error) return <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid="colours-no-flat">{error}</p>;
   if (!d) return <div className="h-96 animate-pulse rounded-3xl bg-paper-2" data-testid="colours-loading" />;
@@ -51,7 +49,7 @@ export default function ColoursChapter({ fid, unitId, theme, onFocus, hearts }) 
     <div className="space-y-2"><h2 className="font-serif text-4xl text-ink sm:text-5xl">Mood boards</h2>
       <p className="pearl inline-block rounded-full px-4 py-1.5 text-sm font-semibold text-ink" data-testid="colours-label">{d.label}</p>
       {d.hint && <p className="text-xs font-semibold text-ink/55" data-testid="colours-staff-hint">Staff only: {d.hint}</p>}</div>
-    {d.rooms.length ? d.rooms.map((r) => <Row key={r.room_id} r={r} op={op} focus={focus} active={act} hearts={hearts && { room: (x) => roomFor(x) }} />)
+    {d.rooms.length ? d.rooms.map((r) => <Row key={r.room_id} r={r} op={op} focus={focus} active={act} hearts={hearts} />)
       : <p className="text-ink/65" data-testid="colours-no-rooms">No rooms are in scope yet. Mark rooms "Now" in Your flat.</p>}
   </div>;
 }

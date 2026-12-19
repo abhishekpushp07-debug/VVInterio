@@ -73,7 +73,7 @@ def test_vv_model_type_guess_and_edit(fx, o, fd):  # REQ-2145/2146, JRN-1617
 @pytest.mark.parametrize("which", ["older", "vv"])
 def test_covers_real_and_never_repeated(fx, fd, which):  # REQ-2133/2134, Q-1926
     fid, uid = (fx["older"]["family"], fx["older"]["unit"]) if which == "older" else (fx["vv"]["customer"], fx["vv"]["unit"])
-    for th in ("minimal", "modern", "luxe"):
+    for th in ("minimal", "modern", "royal"):  # Luxe = royal
         d = fd.get(f"/families/{fid}/indesign", params={"theme": th, "unit_id": uid}).json()
         keys = []
         for s in d["styles"]:
@@ -141,8 +141,14 @@ def test_tv_heart_chip_no_prices(fx, fd, o):  # REQ-2148/2150
     o.patch(f"/present/{sid}", json={"show_prices": True})  # even with prices on, InDesign on the TV shows none
     fd.patch(f"/present/{sid}", json={"chapter": "indesign", "sub": "designs", "focus": {"theme": "minimal", "heart": {"key": "design:minimal-1", "chip": "Master bedroom"}}})
     st = fd.get("/public/tv/state", params={"token": tok}).json()
-    assert st.get("indesign"), {k: st[k] for k in ("chapter", "sub")} | {"keys": list(st)}
-    assert st["indesign"]["heart"]["chip"] == "Master bedroom"
+    assert st["indesign"]["heart"]["chip"] == "Master bedroom"  # nothing open → the ♥ just made
+    room = fd.get(f"/card1/{sid}/heart-rooms").json()["spaces"][1]
+    fd.post(f"/card1/{sid}/heart", json={"key": "design:minimal-2", "kind": "design", "title": "x", "rooms": [room["id"]]})
+    fd.patch(f"/present/{sid}", json={"focus": {"theme": "minimal", "style_id": "minimal-2", "heart": {"key": "design:minimal-1", "chip": "Master bedroom"}}})
+    assert fd.get("/public/tv/state", params={"token": tok}).json()["indesign"]["heart"]["chip"] == room["name"]  # the design on screen
+    fd.patch(f"/present/{sid}", json={"focus": {"theme": "minimal", "style_id": "minimal-3"}})
+    assert fd.get("/public/tv/state", params={"token": tok}).json()["indesign"]["heart"] is None
+    fd.post(f"/card1/{sid}/unheart", json={"key": "design:minimal-2"})
     assert all(not s.get("price") for s in st["indesign"]["styles"])
     o.patch(f"/present/{sid}", json={"show_prices": False})
     fd.post(f"/present/{sid}/tv/end")

@@ -252,7 +252,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
         : mode === "vibe" ? <VibeSection staff onOpen={setVibeTv} heartSlot={oneHeart ? (v) => <RoomHeart c={{ key: `vibe:${v.id}`, kind: "vibe", title: v.title, asset_id: v.asset_id, img: v.thumb_url, source: "InDesign · Home Vibe" }} preset="whole" testid={`vibe-heart-${v.id}`} /> : null} />
         : mode === "posters" && oneHeart ? <div className="space-y-8" data-testid="inspiration-tab"><PresentGallery fam={{ id: fid, unit_id: unitId, name: famName }} role={user?.role}
           onViewing={(code) => setPf((x) => ({ ...x, insp_board: code }))}
-          heartSlot={(b) => <RoomHeart c={{ key: `board:${b.code}`, kind: "board", title: b.title, asset_id: b.asset_id, source: "InDesign · Inspiration" }} legacy={b.hearted ? "love" : null} testid={`board-heart-${b.code}`} />} /></div>
+          heartSlot={(b) => <RoomHeart c={{ key: `board:${b.code}`, kind: "board", title: b.title, asset_id: b.asset_id, source: "InDesign · Inspiration" }} presetName={b.room} legacy={b.hearted ? "love" : null} testid={`board-heart-${b.code}`} />} /></div>
         : mode === "posters" ? <div className="space-y-8" data-testid="inspiration-tab"><PresentGallery fam={{ id: fid, unit_id: unitId, name: famName }} role={user?.role} />
           <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} /></div>
         : <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} hearts={oneHeart} />} />}

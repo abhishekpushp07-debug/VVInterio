@@ -48,13 +48,15 @@ async def type_options():
     """Flat types that have InDesign looks ready (not test residue), most-used first."""
     ready = await db.packages.distinct("layout_id", {"active_rev": {"$ne": None}})
     rows = [x async for x in db.layouts.find({"id": {"$in": ready}, "variant_of": None, "archived": {"$ne": True}, "name": {"$not": re.compile(r"^(tscheck|TEST )", re.I)}},
-                                            {"_id": 0, "id": 1, "name": 1, "bhk": 1, "code": 1})]
+                                            {"_id": 0, "id": 1, "name": 1, "bhk": 1, "code": 1, "site_id": 1})]
     used = {}
     async for c in db.units.aggregate([{"$match": {"layout_id": {"$in": [x["id"] for x in rows]}}}, {"$group": {"_id": "$layout_id", "n": {"$sum": 1}}}]):
         used[c["_id"]] = c["n"]
+    sites = {s["id"]: s["name"] async for s in db.sites.find({"id": {"$in": list({x.get("site_id") for x in rows})}}, {"_id": 0, "id": 1, "name": 1})}
     for x in rows:
         x["n"] = int(re.match(r"\d+", x.get("bhk") or "0").group())
         x["label"] = f"{x['bhk']} · {x.get('code') or ''}".strip(" ·")
+        x["site"] = sites.get(x.get("site_id")) or ""
     return sorted(rows, key=lambda x: (x["n"], -used.get(x["id"], 0), x.get("code") or ""))
 
 
@@ -92,7 +94,7 @@ async def get_type(mid: str, user=Depends(vv1.viewer)):
     lid, guessed = await type_of_model(m, opts)
     cur = next((x for x in opts if x["id"] == lid), None)
     return {"layout_id": lid, "label": cur and cur["label"], "guessed": guessed, "bedrooms": bedrooms(m.get("spaces")),
-            "options": [{"id": x["id"], "label": x["label"], "name": x["name"]} for x in opts], "can_edit": user["role"] in ("Owner", "Designer")}
+            "options": [{"id": x["id"], "label": x["label"], "name": f"{x['name']} · {x['site']}" if x["site"] else x["name"]} for x in opts], "can_edit": user["role"] in ("Owner", "Designer")}
 
 
 class TypeIn(BaseModel):
@@ -106,6 +108,15 @@ async def put_type(mid: str, b: TypeIn, user=Depends(vv1.editor)):
         raise AppError(400, "Choose one of the flat types with designs", fields=["layout_id"])
     await mod1.touch(m, {"indesign_type": b.layout_id or None}, user, f"{m['name']}: InDesign type {'set' if b.layout_id else 'automatic'}")
     return await get_type(mid, user)
+
+
+async def tv_heart(fid, uid, key, last):
+    """TV ♥ chip: the heart of the item on screen; with nothing open, the ♥ just made."""
+    if not key:
+        return last
+    import card1
+    h = (await card1.state(fid, uid))["hearts"].get(key)
+    return {"key": key, "chip": h["chip"]} if h else None
 
 
 # ---------- covers ----------

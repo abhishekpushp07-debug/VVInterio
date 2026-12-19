@@ -529,7 +529,9 @@ async def tv_chapter(link, s, f):
         b = await insp1.tv_board(s["focus"]["insp_board"])
         if b:
             await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": [b["asset_id"]]}})
-            return {"inspiration": {**b, "heart": (s.get("focus") or {}).get("heart")}}  # IND2: + the ♥ chip
+            import ind2
+            heart = await ind2.tv_heart(f["id"], s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id"), f"board:{b['code']}", None)
+            return {"inspiration": {**b, "heart": heart}}  # IND2: + this board's ♥ chip
     if s["chapter"] == "flat":  # GAL1: a flat with imported photos → the TV mirrors the player and the inline plans
         import gal1
         g = await gal1.tv_gallery(link, s, f)
@@ -585,7 +587,8 @@ async def tv_chapter(link, s, f):
         from lookfilm import tv_film
         import fit
         out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "film": await tv_film(s),
-                            "fit": await fit.tv_fit(f, s, focus, focus.get("theme") or "minimal"), "heart": focus.get("heart")}}
+                            "fit": await fit.tv_fit(f, s, focus, focus.get("theme") or "minimal"),
+                            "heart": await ind2.tv_heart(f["id"], c["u"]["id"], focus.get("style_id") and f"design:{focus['style_id']}", focus.get("heart"))}}
     else:
         out = {"customise": {**await customise_view(c, public=True), "focus_room": focus.get("room_id"), "focus_item": focus.get("item_key")}}
     ids = set()

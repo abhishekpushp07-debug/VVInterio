@@ -16,18 +16,19 @@ export function RoomHearts({ sid, onChip, children }) {
   useEffect(() => { if (sid) api.get(`/card1/${sid}/heart-rooms`).then((r) => setD(r.data)).catch(() => {}); }, [sid]);
   const [last, setLastState] = useState(() => sessionStorage.getItem(lastKey(sid)) || null);
   const setLast = (r) => { sessionStorage.setItem(lastKey(sid), r); setLastState(r); };
-  const post = (body) => api.post(`/card1/${sid}/heart`, body).then((r) => { setD((x) => ({ ...x, hearts: r.data.hearts })); return r.data.hearts; });
-  const unheart = (key) => api.post(`/card1/${sid}/unheart`, { key }).then((r) => { setD((x) => ({ ...x, hearts: r.data.hearts })); return r.data.hearts; });
+  const keep = (r) => { setD((x) => ({ ...x, hearts: r.data.hearts })); return r.data; };
+  const post = (body) => api.post(`/card1/${sid}/heart`, body).then(keep);
+  const unheart = (key) => api.post(`/card1/${sid}/unheart`, { key }).then(keep);
+  const undo = (id) => api.post(`/card1/${sid}/undo`, { undo_id: id }).then(keep);  // restores the exact previous selection
   const body = (c, room) => ({ key: c.key, kind: c.kind, title: (c.title || "").slice(0, 120), asset_id: c.asset_id || undefined, img: c.img || undefined, source: c.source || "InDesign",
     ...(room === WHOLE ? { whole: true } : { rooms: [room] }) });
   const save = useCallback(async (c, room) => {
-    const before = d.hearts[c.key];
     try {
-      const h = await post(body(c, room));
+      const r = await post(body(c, room));
       setLast(room);
-      const chip = h[c.key]?.chip || "Saved";
+      const chip = r.hearts[c.key]?.chip || "Saved";
       onChip?.({ key: c.key, chip });
-      toast.success(`♥ ${chip}`, { duration: 10000, action: { label: "Undo", onClick: () => (before ? post(body(c, roomOf(before))) : unheart(c.key)).then(() => onChip?.(null)).catch(() => toast.error("Couldn't undo — try again")) } });
+      toast.success(`♥ ${chip}`, { duration: 10000, action: { label: "Undo", onClick: () => undo(r.undo_id).then(() => onChip?.(null)).catch(() => toast.error("Couldn't undo — try again")) } });
       return true;
     } catch {
       toast.error("Couldn't save — try again");
@@ -35,11 +36,10 @@ export function RoomHearts({ sid, onChip, children }) {
     }
   }, [d.hearts, sid, onChip]);  // eslint-disable-line react-hooks/exhaustive-deps
   const remove = useCallback(async (c) => {
-    const before = d.hearts[c.key];
     try {
-      await unheart(c.key);
+      const r = await unheart(c.key);
       onChip?.(null);
-      toast(`♥ removed`, { duration: 10000, action: { label: "Undo", onClick: () => before && post(body(c, roomOf(before))).catch(() => toast.error("Couldn't undo — try again")) } });
+      toast(`♥ removed`, { duration: 10000, action: { label: "Undo", onClick: () => undo(r.undo_id).catch(() => toast.error("Couldn't undo — try again")) } });
     } catch { toast.error("Couldn't save — try again"); }
   }, [d.hearts, sid, onChip]);  // eslint-disable-line react-hooks/exhaustive-deps
   return <Ctx.Provider value={{ ...d, last, save, remove }}>{children}</Ctx.Provider>;
@@ -48,12 +48,15 @@ export function RoomHearts({ sid, onChip, children }) {
 export const useRoomHearts = () => useContext(Ctx);
 
 // a looks room name → this flat's space (same idea as the GAL1 matcher: exact, shared word, synonym group)
-const GROUPS = [["living", "lounge", "hall", "drawing"], ["dining"], ["kitchen"], ["master", "primary"], ["kids", "kid", "child", "children", "guest", "second", "2"],
+const BATH = ["bath", "bathroom", "toilet", "washroom", "ensuite", "powder", "wc"];
+const GROUPS = [["living", "lounge", "hall", "drawing"], ["dining"], ["kitchen"], ["master", "primary"], ["kids", "kid", "child", "children", "guest"],
   ["balcony", "balconies", "terrace", "deck"], ["study", "office"], ["puja", "pooja", "prayer", "mandir"], ["bath", "bathroom", "toilet", "washroom", "ensuite", "powder"]];
 const WEAK = new Set(["room", "rooms", "the", "bed", "bedroom", "and", "area", "s"]);
 const toks = (n) => new Set((n || "").toLowerCase().replace(/['’]s\b/g, " ").match(/[a-z0-9]+/g) || []);
 export function matchSpace(spaces = [], name) {
   const t = toks(name);
+  const isBath = (n) => BATH.some((w) => toks(n).has(w));
+  if (isBath(name)) spaces = spaces.filter((s) => isBath(s.name));  // a washroom never lands on a bedroom
   const strong = [...t].filter((w) => !WEAK.has(w));
   const exact = spaces.find((s) => (s.name || "").toLowerCase() === (name || "").toLowerCase());
   if (exact) return exact.id;
@@ -64,14 +67,14 @@ export function matchSpace(spaces = [], name) {
 }
 
 /* c = {key, kind, title, asset_id}; preset = room id / "whole" to preselect (Home Vibe → whole, Room by Room → the room on screen); legacy = "love" | "maybe" */
-export function RoomHeart({ c, preset, legacy, className = "", testid }) {
+export function RoomHeart({ c, preset, presetName, legacy, className = "", testid }) {
   const h = useRoomHearts();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!h) return null;
   const saved = h.hearts[c.key];
   const filled = !!saved || legacy === "love";
-  const pre = preset || h.last || h.spaces[0]?.id || WHOLE;
+  const pre = preset || (presetName && matchSpace(h.spaces, presetName)) || h.last || h.spaces[0]?.id || WHOLE;  // the item's own room, else the last one
   const tid = testid || `heart-${c.key.replace(/[^a-z0-9]+/gi, "-")}`;
   const pick = async (room) => { setBusy(true); const ok = await h.save(c, room); setBusy(false); if (ok) setOpen(false); };
   const opts = [...h.spaces.map((s) => [s.id, s.name]), [WHOLE, "Whole home"]];
@@ -83,7 +86,7 @@ export function RoomHeart({ c, preset, legacy, className = "", testid }) {
           <Heart className="h-4 w-4" fill={filled ? "currentColor" : "none"} />{saved ? <span className="max-w-[140px] truncate" data-testid={`${tid}-chip`}>{saved.chip}</span> : legacy === "love" ? <span data-testid={`${tid}-earlier`}>Loved earlier</span> : null}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={6} className="w-60 rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-xl" data-testid={`${tid}-picker`}>
+      <PopoverContent align="start" sideOffset={6} className="z-[300] w-60 rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-xl" data-testid={`${tid}-picker`}>
         <p className="px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">♥ for which room?</p>
         <div className="max-h-[50vh] overflow-y-auto">{opts.map(([id, name]) => <button key={id} type="button" disabled={busy} onClick={() => pick(id)}
           className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold transition-colors ${id === pre ? "bg-[#A2384B]/10 text-[#A2384B] ring-1 ring-[#A2384B]/40" : "hover:bg-ink/5"}`}
