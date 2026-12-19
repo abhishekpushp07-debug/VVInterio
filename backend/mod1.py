@@ -33,9 +33,9 @@ def _has(key):
 CHECKS = [
     {"key": "spaces", "missing": "Add at least one space first", "gap": "Add at least one space", "target": "spaces", "required": True, "ok": lambda m: bool(m.get("spaces"))},
     {"key": "view", "missing": "Add a walkthrough or a gallery link first", "gap": None, "target": "walkthrough", "required": True,
-     "ok": lambda m: bool((m.get("walkthrough") or {}).get("url") or m.get("gallery_url"))},
+     "ok": lambda m: bool((m.get("walkthrough") or {}).get("url") or m.get("gallery_url") or m.get("gallery_items"))},
     {"key": "walkthrough", "missing": "No walkthrough yet", "gap": "Add a walkthrough link", "target": "walkthrough", "required": False, "ok": lambda m: bool((m.get("walkthrough") or {}).get("url"))},
-    {"key": "gallery", "missing": "No gallery link yet", "gap": "Add a gallery link", "target": "gallery", "required": False, "ok": _has("gallery_url")},
+    {"key": "gallery", "missing": "No gallery link yet", "gap": "Add a gallery link", "target": "gallery", "required": False, "ok": lambda m: bool(m.get("gallery_url") or m.get("gallery_items"))},
     {"key": "plan2d", "missing": "No 2D plan yet", "gap": "Add a 2D plan", "target": "plan2d", "required": False, "ok": _has("plan2d")},
     {"key": "plan3d", "missing": "No 3D plan yet", "gap": "Add a 3D plan", "target": "plan3d", "required": False, "ok": _has("plan3d")},
 ]

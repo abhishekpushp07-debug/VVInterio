@@ -35,6 +35,21 @@ def drop(name=NAME):
     drop_site(name)
 
 
+def version_pdf(vid, family):
+    """GAL1 carry-over: a real 2-page PDF for the fixture's confirmed version, so profile → Open PDF is testable."""
+    import pymupdf
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from storage import put_object
+    doc = pymupdf.open()
+    for n in (1, 2):
+        pg = doc.new_page(width=595, height=842)
+        pg.insert_text((60, 90), f"{family} · Version 1 · page {n}", fontsize=18)
+        pg.draw_rect(pymupdf.Rect(60, 120, 535, 760), color=(0.6, 0.15, 0.2), width=2)
+    path = put_object(f"vv-interio/tscheck/vvc1/{vid}.pdf", doc.tobytes(), "application/pdf")["path"]
+    db.pre5_versions.update_one({"id": vid}, {"$set": {"pdf_path": path, "pdf_pages": 2}})
+    return path
+
+
 def brief(u, t, site):
     return {"unit_id": u["id"], "label": u["label"], "project": {"name": site["name"], "id": site["id"]}, "flat_type": None}
 
@@ -77,6 +92,7 @@ def make(name=NAME, n=600, models=True):
     ka = mk({"name": f"{name} Kapoor", "mobile": f"{pre}00000002", "unit_id": units[("Olive", "102")]["id"]}).json()
     db.pre5_versions.insert_one({"id": f"vvc1v{ka['id'][:7]}", "family_id": ka["id"], "unit_id": units[("Olive", "102")]["id"], "n": 1, "at": now.isoformat(), "by": "fixture",
                                  "counts": {"picked": 0, "default": 0, "missing": 0}, "snapshot": {}, "hash": "fixture", "book": {}, "pdf_path": None, "test_only": True})
+    version_pdf(f"vvc1v{ka['id'][:7]}", ka["name"])
     out_f = o.post("/families", json={"name": f"{name} outside", "mobile": f"{pre}00000003"}).json()
     out = {}
     if models:  # VVC2: Olive / Pearl / Marine models with their own walkthrough and spaces, so wrong-flat content is easy to spot
@@ -100,4 +116,8 @@ def make(name=NAME, n=600, models=True):
 
 
 if __name__ == "__main__":
+    if "--version-pdf" in sys.argv:  # add the PDF to the already-seeded fixture without resetting it
+        v = db.pre5_versions.find_one({"family_id": db.projects.find_one({"name": f"{NAME} Kapoor family"}, {"id": 1})["id"]}, {"id": 1})
+        print(json.dumps({"version": v["id"], "pdf_path": version_pdf(v["id"], f"{NAME} Kapoor family")}))
+        sys.exit(0)
     print(json.dumps({"dropped": NAME}) if "--drop" in sys.argv else json.dumps(make(), indent=1))

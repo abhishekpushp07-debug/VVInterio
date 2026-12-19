@@ -3,7 +3,7 @@ import { Heart, X } from "lucide-react";
 import { Toggle } from "../../components/kit";
 
 // CARD1 — Heart sheet: current room ON, "Also use in…" toggles for this flat's spaces, "Whole home" for designs / boards / vibes / colours.
-const WHOLE = ["design", "poster", "vibe", "colour"];
+const WHOLE = ["design", "poster", "vibe", "colour", "gallery_vibe"];  // GAL1: a Your home photo
 
 export function HeartSheet({ c, spaces, current, saved, onSave, onRemove, onClose, cats = [] }) {
   const start = saved?.rooms?.length ? saved.rooms : current ? [current] : [];
@@ -29,7 +29,7 @@ export function HeartSheet({ c, spaces, current, saved, onSave, onRemove, onClos
           <p className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/40">Category{!cat && <span className="ml-2 normal-case tracking-normal text-[#A2384B]">choose one to save</span>}</p>
           <div className="flex flex-wrap gap-1.5">{opts.map((x) => <button key={x} type="button" onClick={() => setCat(x)} aria-pressed={cat === x} data-testid={`heart-cat-${x.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
             className={`min-h-[44px] rounded-full px-4 text-sm font-semibold transition-colors ${cat === x ? "bg-ink text-white" : "bg-white/70 text-ink/75"}`}>{x}</button>)}</div></div>}
-        {c.look_ok && !whole && <p className="px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/40" data-testid="heart-look">Use as room look</p>}
+        {c.look_ok && !whole && <p className="px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/40" data-testid="heart-look">{c.look_label || "Use as room look"}</p>}
         {WHOLE.includes(c.kind) && <Row label="Whole home" on={whole} set={setWhole} testid="heart-whole" />}
         {!whole && order.map((s, i) => <div key={s.id}>
           {i === 1 && order[0].id === current && <p className="px-1 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/40">Also use in…</p>}

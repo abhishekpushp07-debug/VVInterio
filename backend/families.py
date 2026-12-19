@@ -327,6 +327,7 @@ class PresentPatch(BaseModel):
     tour: Optional[dict] = Field(default=None, description="FM1 Show on TV: {tour_id, room} opens that walkthrough full screen on the TV; {} closes it")
     sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|pattern|specific|inspirational|woa)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
     walk: Optional[str] = Field(default=None, pattern="^(auto|gallery|fallback|unavailable)$", description="PRE1: Welcome / Your home walkthrough mode (TV follows)")
+    gal: Optional[dict] = Field(default=None, description="GAL1: Your home player {i, tab photos|2d|3d, page, orbit} (TV follows)")
 
 
 async def session(sid):
@@ -385,6 +386,9 @@ async def patch_present(sid: str, b: PresentPatch, user=Depends(front)):
     if "tour" in upd:  # FM1: only a library walkthrough id + room name; the TV builds the address itself (no family data)
         v = upd["tour"] or {}
         upd["tour"] = {"tour_id": str(v.get("tour_id"))[:64], "room": str(v.get("room") or "")[:40]} if v.get("tour_id") else None
+    if "gal" in upd:  # GAL1: only the photo index, plan tab / page and 3D camera
+        import gal1
+        upd["gal"] = gal1.clean_gal(upd["gal"])
     if upd.get("chapter") and upd["chapter"] not in CHAPTERS:
         raise AppError(400, "Unknown chapter", fields=["chapter"])
     if upd.get("chapter") == "moodboards":  # PRE1: the Colours chapter is now InDesign → Colours
@@ -526,6 +530,11 @@ async def tv_chapter(link, s, f):
         if b:
             await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": [b["asset_id"]]}})
             return {"inspiration": b}
+    if s["chapter"] == "flat":  # GAL1: a flat with imported photos → the TV mirrors the player and the inline plans
+        import gal1
+        g = await gal1.tv_gallery(link, s, f)
+        if g:
+            return {"gallery": g}
     if s["chapter"] == "flat":  # PRES1: home films + plans (plan images via the TV allow-list)
         import meetings
         yf = await meetings.tv_your_flat(f, s)

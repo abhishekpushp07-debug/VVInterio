@@ -20,7 +20,7 @@ from families import front, session
 
 router = APIRouter(prefix="/api/card1", tags=["CARD1 universal card + heart"])
 INSP_KINDS = ("poster", "picture", "starter", "specific")  # kinds the book reads from insp_hearts
-WHOLE_KINDS = ("design", "poster", "vibe", "colour")  # designs, boards, home vibes, colours may be "Whole home"
+WHOLE_KINDS = ("design", "poster", "vibe", "colour", "gallery_vibe")  # GAL1: a Your home photo as a room / whole-home vibe  # designs, boards, home vibes, colours may be "Whole home"
 UNDO_S = 10
 TABS = Literal["designs", "inspiration", "vibe", "rooms", "colours"]
 
@@ -246,7 +246,7 @@ async def get_selections(sid: str, user=Depends(front)):
 
 class HeartIn(BaseModel):
     key: str = Field(..., max_length=200)
-    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product", "item"]
+    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product", "item", "gallery_vibe"]
     title: str = ""
     asset_id: Optional[str] = None
     img: Optional[str] = None

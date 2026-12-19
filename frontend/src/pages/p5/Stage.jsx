@@ -13,6 +13,7 @@ import { CinemaPlayer } from "../../components/meeting/Cinema";
 import { FilmsSection, PlansSection } from "./YourFlat";
 import { BookPage } from "../book1/BookPage";
 import { WelcomeTableau } from "../../components/meeting/WelcomeTableau";
+import { TvGallery } from "../../present2/TvGallery";
 
 // FIT1 REQ-815: the TV follows Fits my rooms / World of Aesthetics: pictures and fit captions only (no specs, prices or staff notes)
 const TvFitVisual = ({ o, t, className }) => (o.picture ? <img src={tvPic(o.picture, t)} alt={o.caption} className={`object-cover ${className}`} />
@@ -128,6 +129,7 @@ export function Stage({ s, onPlay, tvToken }) {
   if (s.inspiration) return <TvInspiration b={s.inspiration} t={tvToken} />;
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
   if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <TvColours v={s.colours} t={tvToken} />;
+  if (tvToken && ch.key === "flat" && s.gallery) return <TvGallery g={s.gallery} token={tvToken} />;  // GAL1
   if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" /></div>;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} />;

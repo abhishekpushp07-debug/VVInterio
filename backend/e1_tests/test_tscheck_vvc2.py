@@ -66,8 +66,9 @@ def test_meetings_hearts_versions(fx, fd):  # REQ-2099..2101
     h = fd.get(f"/vv/customers/{fx['two_flat']}/hearts").json()["flats"]
     assert sorted(x["flat"] for x in h) == ["Olive 121", "Pearl 205"] and all("rooms" in x for x in h)
     v = fd.get(f"/vv/customers/{fx['kapoor_confirmed']}/versions").json()["versions"]
-    assert [x["n"] for x in v] == [1] and v[0]["flat"] == "Olive 102" and v[0]["pdf"] is False
-    assert fd.get(f"/vv/customers/{fx['kapoor_confirmed']}/versions/{v[0]['id']}/pdf").status_code == 404
+    assert [x["n"] for x in v] == [1] and v[0]["flat"] == "Olive 102" and v[0]["pdf"] is True  # GAL1: the fixture version now has its PDF
+    pdf = fd.get(f"/vv/customers/{fx['kapoor_confirmed']}/versions/{v[0]['id']}/pdf")
+    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
 
 
 def test_next_step_due_chips(fx, fd, o):  # REQ-2103

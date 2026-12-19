@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { AlertTriangle, Archive, Check, Circle, ExternalLink, FileText, Footprints, Images, Trash2, Upload } from "lucide-react";
+import { AlertTriangle, Archive, Check, Circle, Eye, FileText, Footprints, Images, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg, media } from "../../lib/api";
 import { Changes, InlineName, VvButton, VvQuiet, VvShell, cx } from "./kit";
@@ -10,6 +10,7 @@ import { ModelProducts } from "./products";
 import { ModelPdfs } from "./pdfDrop";
 import { CopyButton } from "./copy1";
 import { RecentlyDeleted, SavedPill, StillToAdd, useItemsChanged } from "./fix1Parts";
+import { LinkPreview, ModelGallery } from "./galStudio";
 
 function Walk({ m, onSaved }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -20,6 +21,7 @@ function Walk({ m, onSaved }) {
     catch (er) { toast.error(errMsg(er)); }
   };
   const w = m.walkthrough;
+  const [pv, setPv] = useState(null);
   return <section id="vv-target-walkthrough" className="glass rounded-[24px] p-6" data-testid="vv-model-walk">
     <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Footprints className="h-4 w-4 vv-text" />Walkthrough</h2>
     {m.can_edit && <form onSubmit={save} className="space-y-3">
@@ -30,21 +32,26 @@ function Walk({ m, onSaved }) {
     </form>}
     {w ? <div className="mt-4 flex flex-wrap gap-2">
       {!w.ok && <span className="vv-tint rounded-full border px-3 py-1.5 text-xs font-semibold" data-testid="vv-model-walk-warning">{w.message}</span>}
-      <a href={w.auto_walk} target="_blank" rel="noreferrer" className="vv-quiet inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-sm font-semibold" data-testid="vv-model-walk-auto"><Footprints className="h-4 w-4" />Auto walk<ExternalLink className="h-3.5 w-3.5 opacity-60" /></a>
-      <a href={w.gallery} target="_blank" rel="noreferrer" className="vv-quiet inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-sm font-semibold" data-testid="vv-model-walk-gallery"><Images className="h-4 w-4" />Gallery<ExternalLink className="h-3.5 w-3.5 opacity-60" /></a>
+      <button type="button" onClick={() => setPv({ url: w.auto_walk, title: "Auto walk" })} className="vv-quiet inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold" data-testid="vv-model-walk-auto"><Footprints className="h-4 w-4" />Auto walk<Eye className="h-3.5 w-3.5 opacity-60" /></button>
+      <button type="button" onClick={() => setPv({ url: w.gallery, title: "Gallery" })} className="vv-quiet inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold" data-testid="vv-model-walk-gallery"><Images className="h-4 w-4" />Gallery<Eye className="h-3.5 w-3.5 opacity-60" /></button>
     </div> : !m.can_edit && <p className="text-sm text-ink/50">No link yet.</p>}
+    <LinkPreview url={pv?.url} title={pv?.title} onClose={() => setPv(null)} />
   </section>;
 }
 
-function Gallery({ m, onSaved }) {
+function Gallery({ m, onSaved, reload }) {
   const [url, setUrl] = useState(m.gallery_url || "");
+  const [pv, setPv] = useState(false);
   const save = async (e) => { e.preventDefault(); try { const r = await api.put(`/vv/models/${m.id}/gallery`, { url }); toast.success("Gallery saved"); onSaved(r.data); } catch (er) { toast.error(errMsg(er)); } };
   return <section id="vv-target-gallery" className="glass rounded-[24px] p-6" data-testid="vv-model-gallery">
     <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Images className="h-4 w-4 vv-text" />Gallery</h2>
     {m.can_edit ? <form onSubmit={save} className="flex gap-2">
       <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://… gallery link" className="glass min-h-[44px] min-w-0 flex-1 rounded-2xl px-4 text-sm text-ink" data-testid="vv-model-gallery-input" />
       <VvButton type="submit" data-testid="vv-model-gallery-save">Save</VvButton></form>
-      : m.gallery_url ? <a href={m.gallery_url} target="_blank" rel="noreferrer" className="text-sm vv-text underline">{m.gallery_url}</a> : <p className="text-sm text-ink/50">No link yet.</p>}
+      : m.gallery_url ? <button type="button" onClick={() => setPv(true)} className="min-h-[44px] text-left text-sm vv-text underline" data-testid="vv-model-gallery-open">{m.gallery_url}</button> : <p className="text-sm text-ink/50">No link yet.</p>}
+    {m.can_edit && m.gallery_url && <VvQuiet onClick={() => setPv(true)} className="mt-2 min-h-[44px]" data-testid="vv-model-gallery-preview"><Eye className="h-4 w-4" />Preview link</VvQuiet>}
+    <LinkPreview url={pv ? m.gallery_url : null} title="Gallery link" onClose={() => setPv(false)} />
+    <ModelGallery m={m} onChanged={reload} />
   </section>;
 }
 
@@ -112,7 +119,7 @@ export default function VvModel() {
         {m.can_edit && <RecentlyDeleted mid={m.id} />}
         {m.can_edit && <ModelPdfs mid={m.id} />}
         <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} />
-        <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} />
+        <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} reload={load} />
         <section className="glass rounded-[24px] p-6" data-testid="vv-model-plans"><h2 className="mb-4 text-base font-semibold md:text-lg">Plans</h2>
           <div className="grid gap-4 sm:grid-cols-2"><Plan m={m} kind="2d" onSaved={setM} /><Plan m={m} kind="3d" onSaved={setM} /></div></section>
       </div>
