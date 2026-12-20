@@ -66,8 +66,10 @@ function RoomPicker({ sid, c, spaces, saved, onDone, onClose }: { sid: string; c
 }
 
 // /card1/{sid}/cards/{tab}?room=
-function CardTab({ sid, tab, classic }: { sid: string; tab: string; classic?: boolean }) {
+function CardTab({ sid, tab, classic, fid, unitId }: { sid: string; tab: string; classic?: boolean; fid?: string; unitId?: string }) {
   const [pick, setPick] = useState<Card | null>(null);
+  const [legacy, setLegacy] = useState<Record<string, string>>({});  // IND2: an earlier Love shows ♥, Maybe as a tag (read only)
+  useEffect(() => { if (classic && tab === "designs" && fid) api(`/families/${fid}/indesign`, { params: { unit_id: unitId } }).then((r) => setLegacy(Object.fromEntries((r.styles || []).filter((x: any) => x.reaction === "love" || x.reaction === "maybe").map((x: any) => [`design:${x.style_id}`, x.reaction])))).catch(() => {}); }, [classic, tab, fid, unitId]);
   const [room, setRoom] = useState<string | null>(null);
   const [d, setD] = useState<any>(null);
   const h = useCardHearts(sid);
@@ -81,20 +83,20 @@ function CardTab({ sid, tab, classic }: { sid: string; tab: string; classic?: bo
       {tab === "rooms" && d.spaces.length > 0 && <Seg value={room || d.room} onChange={setRoom} testID="cards-room" options={d.spaces.map((x: any) => ({ value: x.id, label: x.name }))} />}
       {d.message ? <Msg text={d.message} testID={`cards-message-${tab}`} /> : !d.cards.length ? <Msg text="Nothing here yet." testID={`cards-empty-${tab}`} /> : null}
       <CardList cards={d.cards} hearts={h.hearts} spaces={d.spaces} current={tab === "rooms" ? room || d.room : undefined} onSave={h.save} onRemove={h.remove} testID={`cards-grid-${tab}`}
-        onHeartDirect={classic ? (c) => setPick(tab === "rooms" ? { ...c, room_id: c.room_id || room || d.room } : c) : undefined} />
+        onHeartDirect={classic ? (c) => setPick(tab === "rooms" ? { ...c, room_id: c.room_id || room || d.room } : c) : undefined} legacy={legacy} />
       {pick && <RoomPicker sid={sid} c={pick} spaces={d.spaces} saved={h.hearts[pick.key]} onDone={h.setHearts} onClose={() => setPick(null)} />}
     </View>
   );
 }
 
-export function InDesign({ sid, sub, onSub }: { sid: string; sub?: string; onSub: (k: string) => void }) {
+export function InDesign({ sid, sub, onSub, fid, unitId }: { sid: string; sub?: string; onSub: (k: string) => void; fid?: string; unitId?: string }) {
   const [tab, setTab] = useState(SUBS.some(([k]) => k === sub) ? sub! : "designs");
   const [view, setView] = useState<string | null>(null);  // IND2: classic (one ♥ → room) by default, or the card grid (Studio setting)
   useEffect(() => { api("/studio/settings/indesign-view").then((r) => setView(r.view)).catch(() => setView("classic")); }, []);
   return (
     <View style={{ gap: 14 }} testID="p2-indesign">
       <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p2-sub" options={opts(SUBS)} />
-      {view ? <CardTab key={tab} sid={sid} tab={tab} classic={view === "classic"} /> : <Loading />}
+      {view ? <CardTab key={tab} sid={sid} tab={tab} classic={view === "classic"} fid={fid} unitId={unitId} /> : <Loading />}
     </View>
   );
 }

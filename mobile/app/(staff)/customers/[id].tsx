@@ -14,7 +14,7 @@ import { Chip, connectFlat, Duplicate, fieldsOf, FlatPicker, q as qs, Section, S
 
 const useGet = (url: string, tick: number) => {
   const [d, setD] = useState<any>(null);
-  useFocusEffect(useCallback(() => { api(url).then(setD).catch(() => setD({})); }, [url, tick])); // eslint-disable-line react-hooks/exhaustive-deps  // refreshed on return (End meeting → new meeting listed)
+  useFocusEffect(useCallback(() => { api(url).then(setD).catch(() => setD({})); }, [url, tick])); // eslint-disable-line react-hooks/exhaustive-deps
   return d;
 };
 

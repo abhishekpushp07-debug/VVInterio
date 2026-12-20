@@ -83,7 +83,7 @@ export default function Present() {
     <Screen testID="present-mode">
       {vv && <View style={s.vvBar} testID="vv-meet-bar">
         <Pressable onPress={() => router.dismissTo(home)} style={s.vvBack} accessibilityRole="button" accessibilityLabel="Back to profile" testID="vv-meet-back"><Feather name="arrow-left" size={16} color="#FFFFFF" /><Text style={s.vvTitle}>Profile</Text></Pressable>
-        <Text style={s.vvTitle} numberOfLines={1} testID="vv-meet-title">Veena Vatika · {vv.family} · {vv.flat}</Text>
+        <Text style={s.vvName} numberOfLines={2} testID="vv-meet-title">Veena Vatika · {vv.family} · {vv.flat}</Text>
       </View>}
       <View style={s.header} testID="present-header">
         {!vv && <IconBtn name="chevron-left" label="Back to the family" onPress={() => (router.canGoBack() ? router.back() : router.replace(home))} testID="present-back-btn" />}
@@ -104,7 +104,7 @@ export default function Present() {
         {back && p.chapter === "inspiration" && <Btn kind="quiet" icon="arrow-left" label="Back to Heart" onPress={() => { setBack(false); setOrigin(inspo ? { space: inspo.space, cat: inspo.cat } : null); go("customise"); }} testID="back-to-heart" />}
         {p.chapter === "welcome" && <Welcome2 sid={sid} family={f.name} />}
         {p.chapter === "flat" && <Home3 sid={sid} />}
-        {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} />}
+        {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} fid={f.id} unitId={p.unit_id} />}
         {p.chapter === "inspiration" && <Inspiration key={inspoKey} sid={sid} init={inspo || { sub: p.sub, space: p.focus?.p3_space }} onSub={(k) => sub({ sub: k })} />}
         {p.chapter === "customise" && <HeartHub sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
           setInspo({ sub: k, space, cat }); setInspoKey((n) => n + 1); setBack(true); sub({ sub: k, focus: { p3_space: space, p3_cat: cat || null } }); go("inspiration");
@@ -137,6 +137,7 @@ const useStyles = makeStyles((c) => ({
   menu: { paddingHorizontal: 16, paddingBottom: 12, gap: 8 },
   vvBar: { height: 56, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 8, backgroundColor: "#A2384B" },
   vvBack: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, backgroundColor: "rgba(255,255,255,0.16)", borderRadius: 22 },
+  vvName: { flex: 1, fontFamily: F.semi, fontSize: 13, lineHeight: 17, color: "#FFFFFF" },
   vvTitle: { flexShrink: 1, fontFamily: F.semi, fontSize: 14, color: "#FFFFFF" },
   sticky: { paddingHorizontal: 12, paddingVertical: 6, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.divider },
   bar: { paddingHorizontal: 12, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: c.divider },

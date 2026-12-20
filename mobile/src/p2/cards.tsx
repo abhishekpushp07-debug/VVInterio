@@ -2,7 +2,7 @@
 // Same calls and payloads as frontend/src/present2/cards (POST /card1/{sid}/heart | unheart | undo). No prices anywhere.
 import { Feather } from "@expo/vector-icons";
 import { useCallback, useState } from "react";
-import { Modal, Pressable, ScrollView, Switch, Text, useWindowDimensions, View } from "react-native";
+import { Modal, PixelRatio, Pressable, ScrollView, Switch, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { abs, api, errMsg } from "@/src/api";
@@ -67,15 +67,15 @@ export function CardTile({ c, chip, hearted, onOpen, onInfo, onHeart, testID, w 
 export const useCols = (kind?: "pattern") => { const { width } = useWindowDimensions(); return kind === "pattern" ? (width >= 768 ? 2 : 1) : width >= 1100 ? 4 : width >= 768 ? 3 : 2; };  // INSP5: phone Pattern 1 / others 2; tablet 2 / 3–4
 
 // A grid of cards with viewer, details and heart sheet — used by InDesign tabs and Inspiration rows
-export function CardList({ cards, hearts, spaces, current, onSave, onRemove, onHeartDirect, testID, cats, kind }: {
-  cards: Card[]; hearts: Hearts; spaces: Space[]; current?: string | null; testID: string; cats?: string[]; kind?: "pattern";
+export function CardList({ cards, hearts, spaces, current, onSave, onRemove, onHeartDirect, testID, cats, kind, legacy }: {
+  cards: Card[]; hearts: Hearts; spaces: Space[]; current?: string | null; testID: string; cats?: string[]; kind?: "pattern"; legacy?: Record<string, string>;
   onSave: (c: Card, sel: Record<string, unknown>) => Promise<unknown>; onRemove: (c: Card) => Promise<unknown>; onHeartDirect?: (c: Card) => void;
 }) {
   const s = useStyles();
   const toast = useToast();
   const cols = useCols(kind);
   const { width } = useWindowDimensions();
-  const w = width / cols > 400 ? 960 : 480;
+  const w = (width / cols) * PixelRatio.get() > 720 ? 960 : 480;  // INSP5 sizes: one card copy per density
   const [view, setView] = useState<number | null>(null);
   const [info, setInfo] = useState<Card | null>(null);
   const [sheet, setSheet] = useState<Card | null>(null);
@@ -88,7 +88,8 @@ export function CardList({ cards, hearts, spaces, current, onSave, onRemove, onH
       <View style={s.grid} testID={testID}>
         {cards.map((c, i) => (
           <View key={c.key} style={{ width: `${100 / cols}%`, padding: 5 }}>
-            <CardTile c={c} chip={chip(c)} hearted={!!hearts[c.key]} onOpen={() => setView(i)} onInfo={() => setInfo(c)} onHeart={() => heart(c)} testID={`${testID}-${i}`} w={w} />
+            <CardTile c={c} chip={chip(c)} hearted={!!hearts[c.key] || legacy?.[c.key] === "love"} onOpen={() => setView(i)} onInfo={() => setInfo(c)} onHeart={() => heart(c)} testID={`${testID}-${i}`} w={w}
+              tag={!hearts[c.key] && legacy?.[c.key] === "maybe" ? "Maybe" : null} />
           </View>
         ))}
       </View>

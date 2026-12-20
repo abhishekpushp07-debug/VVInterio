@@ -18,7 +18,7 @@ const BOOK_FAIL = "Couldn't build the book — try again";
 const CHIP: Record<string, [string, "pink" | "neutral" | "red"]> = { picked: ["♥", "pink"], default: ["Default", "neutral"], missing: ["Not chosen", "red"] };
 const pic = (it: any) => (it.asset_id ? mediaUrl(it.asset_id, "card") : abs(it.img));
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
-const LABEL: Record<string, string> = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
+const LABEL: Record<string, string> = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", jewels: "Home Jewels", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
 
 export function useHeart(sid: string) {
   const [d, setD] = useState<any>(null);
