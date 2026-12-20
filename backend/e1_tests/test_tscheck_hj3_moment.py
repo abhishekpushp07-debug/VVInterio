@@ -48,6 +48,7 @@ def test_older_family_no_moment_and_heart(c):
     assert r.json()["complete"] is None
     h = c.get(f"/hrt1/{OLD}/heart").json()
     assert any(j.get("title") == item["title"] for rr in h["rooms"] for j in rr["jewels"]), "older-family jewel heart not in Heart"
+    c.post(f"/card1/{OLD}/unheart", json={"key": item["key"]})  # REL2: leave the older family's default book byte-identical
 
 
 def test_moment_setting_toggle_restores(c):

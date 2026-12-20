@@ -7,6 +7,7 @@ import sys
 import time
 
 import pytest
+from hj3_lock import hj3_serial  # noqa: F401,E402  (HJ3 tests heart the older family briefly)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402

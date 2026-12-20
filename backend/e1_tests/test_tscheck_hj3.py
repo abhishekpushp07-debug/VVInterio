@@ -160,5 +160,5 @@ def test_older_family_hearts_jewels_never_moment(fx, o):
     c = store(o, v["session"], "whole")["items"][0]
     r = o.post(f"/card1/{v['session']}/heart", json={"key": c["key"], "kind": "jewel", "title": c["title"], "asset_id": c["asset_id"], "rooms": [d["rooms"][0]["id"]]})
     assert r.status_code == 200 and r.json()["complete"] is None
-    o.post(f"/card1/{v['session']}/unheart", json={"key": c["key"]})  # REL2: leave the older family's default book exactly as it was
+    db.card1_selections.delete_many({"family_id": v["family"], "kind": "jewel"})  # REL2: leave the older family's default book exactly as it was (even if its meeting was ended meanwhile)
     assert db.projects.find_one({"id": v["family"]}, {"_id": 0, "sels": 1}).get("sels") == sels  # legacy picks untouched
