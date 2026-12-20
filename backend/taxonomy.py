@@ -117,3 +117,25 @@ MATERIAL_WORDS = {"rope": "rope", "cane": "cane", "planter's": "cane", "planters
 def materials_in(text):
     """Material / finish words a board item name carries (normalised), e.g. 'Onyx side table' → {'onyx'}."""
     return {MATERIAL_WORDS[w] for w in (text or "").lower().replace(",", " ").split() if w in MATERIAL_WORDS}
+
+
+def of_family(family, title):
+    """Aisle families that are not one category. Balcony Furniture → by the item's head noun (tables are small outdoor side tables unless
+    'dining'; chairs/stools → Chairs; swings/loungers → Lounge chairs), all with Balcony in rooms. Studio designs = VV's own made-to-order
+    pieces (fluted walls, niches, panels) → whatever the title names, else Panelling only if it says wall/niche/panel; otherwise None (Need a look)."""
+    w = set(words(title))
+    if family == "Balcony Furniture":
+        if w & {"swing", "hammock", "lounger", "lounge", "daybed", "recliner"}:
+            return "lounge_chair"
+        if w & {"chair", "stool", "armchair", "seat"}:
+            return "chair"
+        if w & {"sofa", "loveseat"}:
+            return "sofa"
+        if "bench" in w:
+            return "bench"
+        if "table" in w:
+            return "dining_table" if "dining" in w else "side_table"
+        return of(title) or "chair"
+    if family == "Studio designs":
+        return of(title) or ("panelling" if w & {"wall", "niche", "panel", "fluted", "cladding"} else None)
+    return None

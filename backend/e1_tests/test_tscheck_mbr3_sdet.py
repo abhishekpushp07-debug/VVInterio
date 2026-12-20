@@ -56,7 +56,7 @@ def test_spend_safety(o):
     assert DB.ai_calls.count_documents({"kind": "mbr3_image"}) == 139  # scoped to MBR3: its own ledger lines (later phases add their own kinds)
     sw = o.get("/paid-ai").json()["switches"]
     assert sw["mbr3"] is False and sw["price_narrative"] is True
-    assert not any(v for k, v in sw.items() if k != "price_narrative")
+    assert not any(v for k, v in sw.items() if k not in ("price_narrative", "hj", "pdf2"))  # hj: the Owner-approved HJ2 collector; pdf2: Owner's PDF-AI switch
 
 
 def test_rights():

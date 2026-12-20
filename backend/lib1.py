@@ -31,6 +31,9 @@ def hint(source, ref, title, kind, category=None, conf=0.0, rooms=(), style=None
 
 def cat_hint(text, explicit=None):
     """(category, confidence): an explicit aisle / category name is strong; a title alone is weaker."""
+    if explicit in ("Balcony Furniture", "Studio designs"):  # families that are not one category (see taxonomy.of_family)
+        c = tx.of_family(explicit, text)
+        return (c, 0.85) if c else (None, 0.0)
     c = tx.of(explicit) if explicit else None
     if c:
         return c, 0.9
@@ -417,7 +420,7 @@ def quality(r):
 
 
 async def build_aisles(min_n=6):
-    rows = await db.lib1_inventory.find({"owned": True, "filed": True, "kind": "product", "category": {"$ne": None}, "sources": {"$ne": "Board crop"}},  # crops wait for root's sheet review
+    rows = await db.lib1_inventory.find({"owned": True, "filed": True, "kind": "product", "category": {"$ne": None}, "sources": {"$ne": "Board crop"}, "low_res": {"$ne": True}},  # unreviewed v1 crops and low_res crops never make aisle cards  # crops wait for root's sheet review
                                         {"_id": 0, "id": 1, "category": 1, "w": 1, "h": 1, "conf": 1, "clip.blur": 1, "clip.phash": 1}).to_list(None)
     by = {}
     for r in rows:
