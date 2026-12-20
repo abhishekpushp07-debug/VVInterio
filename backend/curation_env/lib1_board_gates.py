@@ -24,7 +24,7 @@ from storage import get_object  # noqa: E402
 OUT = "/app/memory/product/lib1"
 CATS = [k for k in tx.T if k != "other"]
 COLOUR = {"sage": {"green"}, "olive": {"green"}, "emerald": {"green"}, "green": {"green"}, "teal": {"green", "blue"}, "navy": {"blue"}, "blue": {"blue"},
-          "indigo": {"blue"}, "blush": {"pink"}, "pink": {"pink"}, "rose": {"pink"}, "terracotta": {"orange", "brown", "red"}, "rust": {"orange", "brown", "red"},
+          "indigo": {"blue"}, "sapphire": {"blue"}, "cobalt": {"blue"}, "azure": {"blue"}, "jade": {"green"}, "forest": {"green"}, "coral": {"pink", "orange"}, "peach": {"orange", "pink"}, "wine": {"red", "purple"}, "burgundy": {"red", "purple"}, "blush": {"pink"}, "pink": {"pink"}, "rose": {"pink"}, "terracotta": {"orange", "brown", "red"}, "rust": {"orange", "brown", "red"},
           "red": {"red"}, "maroon": {"red", "brown"}, "mustard": {"yellow", "orange"}, "yellow": {"yellow"}, "ochre": {"yellow", "orange", "brown"},
           "ivory": {"white"}, "cream": {"white"}, "white": {"white"}, "pearl": {"white"}, "beige": {"white", "brown"}, "sand": {"white", "brown"},
           "charcoal": {"black", "grey"}, "black": {"black"}, "grey": {"grey"}, "gray": {"grey"}, "walnut": {"brown"}, "brown": {"brown"}, "tan": {"brown", "orange"},

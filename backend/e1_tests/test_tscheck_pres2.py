@@ -6,7 +6,7 @@ import pytest
 from conftest import BASE
 
 DEMO = "64591245f038"     # P-101 FIT1 family (read only)
-C1102_FAM = "1741ed7d2279"  # read only
+C1102_FAM = "efa12c7b5c58"  # read only
 C1102 = "5c8e99951de3"
 LABEL = "Colours for your home — your design sets the pieces, these boards set the colours"  # SIM2 REQ-990 plain words (supersedes the PRES2 wording)
 

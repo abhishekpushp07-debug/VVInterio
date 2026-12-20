@@ -7,7 +7,7 @@ from conftest import BASE, client_for
 
 ENV = dotenv_values("/app/backend/.env")
 db = MongoClient(ENV["MONGO_URL"])[ENV["DB_NAME"]]
-FAM = "1741ed7d2279"
+FAM = "efa12c7b5c58"
 REJ = ["MB-010", "MB-057", "MB-098", "MB-170"]
 
 

@@ -61,7 +61,7 @@ def test_mbr4_boards_credited_and_visible(o):
                 n += 1
                 assert c["name"] in ("AI-made picture · VV Interio", "AI-made for VV Interio") and c["source"] == "AI (Gemini)", b["code"]  # MBR6 may place VIBE AI photos
     assert n >= 30
-    lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+    lib = {x["code"] for x in o.get("/families/efa12c7b5c58/posters").json()["posters"] if x.get("collection") == "Board library"}
     assert {b["code"] for b in bs} <= lib and not lib & REJECTED and len(lib) + DB.boards.count_documents({"mbr6": {"$regex": "^held"}}) >= 415  # MBR6 held boards leave the library
 
 

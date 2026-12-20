@@ -8,7 +8,7 @@ if not BASE:
     for l in open("/app/frontend/.env"):
         if l.startswith("REACT_APP_BACKEND_URL="):
             BASE = l.split("=", 1)[1].strip().rstrip("/")
-FAM = "1741ed7d2279"
+FAM = "efa12c7b5c58"
 REJ = ["MB-216", "MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459",
        "MB-483", "MB-474", "MB-123", "MB-428", "MB-404"]
 RET = {"MB-240": "Goan Coastal Living", "MB-241": "Goan Coastal Bedroom", "MB-242": "Goan Coastal Dining",

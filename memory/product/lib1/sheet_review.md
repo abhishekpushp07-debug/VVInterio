@@ -29,3 +29,13 @@ Result 48/50 ✓ (misses: "Slipcovered white sofa" board crop is a 6-photo colla
 v2 prompt passes the board's own item names and asks for them inside the room photos. ₹0.17 / board average (₹3.45 for 20 incl. one re-run of 6).
 Reviewed B01–B10: 47/61 product crops right (77 %). Strong on single-hero photos (E14 8/8, E20 5/5, MIN-13 3/3); weak where one tile holds several
 products (MB-062 sofa box landed on a bed; dining set = coffee-table box; MB-368 desk box = chair). B11–B20 not eyeballed (Root reviews the sheet).
+
+## Board pilots v3 / v4 and the FULL board run
+- v3 (set-of-marks tiles + numbered items, ₹0.136/board): your gates → listed recall 4.7 %; small-item variant (≥96 px, ≥0.2 %) → 10.7 %, precision ~94 %.
+- v4 (per-tile reading at full tile resolution, ₹0.448/board): precision ~93 % (54/58 on 6 boards), visible-product coverage ~63 % (≈50 of ≈79 hand-counted
+  distinct visible products on W01, W02, W03, W09, W16, W19), matching-list recall 21/98 = 21 % (< 35 % plan) → GO rule not met → full run with (a).
+- FULL run (a) v3 small-item: 787 board pictures → 764 unique (23 pHash ≤ 6 duplicates). ≈ ₹108 for the run; LIB1 total ₹137.10 of ₹1,000; switch OFF.
+  Gates: 764 boards · 422 flagged "item list doesn't match picture" · matching-list recall 456/2,858 = 16 % · 1,501 seen products (kept apart from item lists)
+  · 854 low_res crops (thumbnails / cards only).
+- crop_sheet.png + .json (seed 60): my review 56/60 = 93 % — misses #03 glass decor as "Kitchen cabinets", #18 chair as dining table,
+  #50 "Sapphire velvet sofa" got a pale-blue sofa (sapphire added to the colour map now), #53 "Dried grass" got a fiddle-leaf fig.

@@ -6,7 +6,7 @@ import shutil
 import time
 
 LOW, HIGH = 1.5 * 1024 ** 3, 2.0 * 1024 ** 3
-FLAG, LOG = "/tmp/vv_disk_paused", "/var/log/vv_diskguard.log"
+FLAG, LOG = "/opt/vv_disk_paused", "/var/log/vv_diskguard.log"
 PATH = "/data/db" if os.path.exists("/data/db") else "/"
 
 

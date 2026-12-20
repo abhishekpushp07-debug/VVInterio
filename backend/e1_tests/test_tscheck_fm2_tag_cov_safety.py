@@ -54,7 +54,7 @@ def test_safety_no_prices_fit1_frozen(owner):
         assert d["mode"] == "fit" and d["has_sizes"] is True and len(d["made_for_flat"]) >= 3
         s = json.dumps(d, ensure_ascii=False)
         assert "₹" not in s and not re.search(r'"(price|rate|amount|mrp|cost)"\s*:', s), t
-    fid = "a0780b1361d8"
+    fid = "64b2b99c2cb9"
     rv = owner.get(f"/families/{fid}/review").json()
     assert rv["versions"]
     for v in rv["versions"]:

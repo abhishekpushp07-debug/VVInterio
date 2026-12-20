@@ -8,7 +8,7 @@ import pytest
 from conftest import BASE, client_for
 
 GM_C1102 = "5c8e99951de3"
-FID = "1741ed7d2279"  # the suites' own Present test family (GM C-1102)
+FID = "efa12c7b5c58"  # the suites' own Present test family (GM C-1102)
 MM2_PER_SQFT = 304.8 ** 2
 
 

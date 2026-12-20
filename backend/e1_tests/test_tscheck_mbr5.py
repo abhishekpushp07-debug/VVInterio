@@ -54,7 +54,7 @@ def test_mbr5_boards_in_meeting_and_gallery(o):
     bs = {b["code"] for b in DB.boards.find({"mbr5": "rescued", "mb23_status": "approved"}, {"code": 1})}
     moved = DB.boards.count_documents({"mbr5": "rescued", "mbr6": {"$regex": "^held"}})  # MBR6: held for a truth fix
     assert len(bs) + moved == 9  # M5.7g: MB-474, MB-123 rejected; 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
-    lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+    lib = {x["code"] for x in o.get("/families/efa12c7b5c58/posters").json()["posters"] if x.get("collection") == "Board library"}
     g = set(o.get("/inspiration/boards", params={"per": 1}).json()["order"])
     assert bs <= lib and bs <= g and not (lib | g) & (REJECTED | FIXED_OUT)
     for c in ("MB-348", "MB-392"):  # recomposed twice; the pictures blocked in M5.7c are not in the live renders

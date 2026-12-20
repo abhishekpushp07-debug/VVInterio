@@ -43,7 +43,7 @@ def test_pixel_diff_outside_footer_is_zero():
 
 
 def test_meeting_shows_footer_fixed_posters(o):
-    lib = {x["code"]: x["id"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+    lib = {x["code"]: x["id"] for x in o.get("/families/efa12c7b5c58/posters").json()["posters"] if x.get("collection") == "Board library"}
     assert len(lib) >= approved() - 2  # TST1: live approved library, not the 423 snapshot
 
 

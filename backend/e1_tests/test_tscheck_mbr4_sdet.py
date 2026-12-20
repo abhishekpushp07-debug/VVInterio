@@ -57,7 +57,7 @@ def test_eye_boards_approved_with_ai_credits():
 
 
 def test_meeting_count(o):
-    p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+    p = o.get("/families/efa12c7b5c58/posters").json()["posters"]
     lib = {x["code"] for x in p if x.get("collection") == "Board library"}
     assert len(lib) >= approved() - 2 and not lib & set(REJ)  # TST1: live approved library, not the 423 snapshot
 

@@ -10,7 +10,7 @@ from pymongo import MongoClient
 
 from conftest import BASE, client_for
 
-FID = "1741ed7d2279"  # the suites' own Present test family
+FID = "efa12c7b5c58"  # the suites' own Present test family
 CODE = "tscheck-MB-1"
 
 

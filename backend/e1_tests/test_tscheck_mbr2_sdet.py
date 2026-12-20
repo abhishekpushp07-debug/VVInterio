@@ -10,7 +10,7 @@ from pymongo import MongoClient
 
 from conftest import BASE, client_for
 
-FID = "1741ed7d2279"
+FID = "efa12c7b5c58"
 from fm2_helpers import approved  # noqa: E402  TST1: live approved count (was the 423 snapshot)
 APPROVED = approved()
 from fm2_helpers import DB as _DB  # noqa: E402

@@ -8,7 +8,7 @@ import pymupdf
 import pytest
 from conftest import client_for
 
-P101_FAM, P102_FAM, C1102_FAM = "64591245f038", "5e1f9f58459d", "1741ed7d2279"
+P101_FAM, P102_FAM, C1102_FAM = "64591245f038", "5e1f9f58459d", "efa12c7b5c58"
 P101_UNIT, P102_UNIT, C1102_UNIT = "fa5413d7c1a2", "5e1b33b4d903", "28ca4e43409d"
 PRICE_RE = re.compile(r"₹|\bRs\.?\s?\d|\bINR\b|lakh|budget|price", re.I)
 

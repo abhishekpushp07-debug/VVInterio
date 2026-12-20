@@ -7,7 +7,7 @@ if not BASE:
     for l in open("/app/frontend/.env"):
         if l.startswith("REACT_APP_BACKEND_URL="):
             BASE = l.split("=", 1)[1].strip().rstrip("/")
-FAM = "1741ed7d2279"
+FAM = "efa12c7b5c58"
 REJ = ["MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483", "MB-428", "MB-404", "MB-474", "MB-123"]
 APP = ["MB-200", "MB-348", "MB-359", "MB-363", "MB-364", "MB-365", "MB-384", "MB-392", "MB-432"]  # M5.7g: MB-123, MB-474 rejected after iteration_77
 

@@ -46,7 +46,7 @@ def test_rejected_hidden_and_meeting_count(o):
     for c in REJ:
         d = DB.boards.find_one({"code": c})
         assert d["mb23_review"]["decision"] == "rejected" and d["mb23_review"]["reason"], c
-    p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+    p = o.get("/families/efa12c7b5c58/posters").json()["posters"]
     lib = [x["code"] for x in p if x.get("collection") == "Board library"]
     assert {b["code"] for b in DB.boards.find({"mbr3": "rescued", "mb23_status": "approved"}, {"code": 1})} <= set(lib)  # scoped to MBR3: all 31 approved MBR3 boards reach the meeting (total moves with later phases)
     assert not set(lib) & {c for c, b in B.items() if b["mb23_status"] != "approved"}

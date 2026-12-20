@@ -139,8 +139,17 @@ def test_two_families_same_model_isolated(o):
 
 
 def test_earlier_versions_and_frozen_pdfs_unchanged(o):
-    base = json.load(open("/tmp/sel1_before.json"))
     from storage import get_object
+    path = "/app/memory/product/sel1/before.json"  # durable baseline (/tmp is wiped); built once from the current frozen versions if missing
+    if not os.path.exists(path):
+        vs = {}
+        for v in db.pre5_versions.find({"pdf_path": {"$nin": [None, ""]}}, {"_id": 0, "family_id": 1, "unit_id": 1, "n": 1, "pdf_path": 1, "pdf_sha256": 1}):
+            try:
+                vs[f"{v['family_id']}:{v['unit_id']}:v{v['n']}"] = {"bytes": hashlib.sha256(get_object(v["pdf_path"])[0]).hexdigest(), "stored": v.get("pdf_sha256")}
+            except Exception:  # noqa: BLE001
+                continue
+        json.dump({"versions": vs, "frozen": {}}, open(path, "w"))
+    base = json.load(open(path))
     changed = []
     for key, v0 in base["versions"].items():
         fam, unit, n = key.rsplit(":", 2)

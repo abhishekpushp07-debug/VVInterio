@@ -26,7 +26,7 @@ def test_jrn912_counts(o):
     g = o.get("/inspiration/boards", params={"per": 1}).json()
     tog = DB.boards.count_documents({"mb23_review.reason": {"$regex": "^tscheck"}})  # mbr2_sdet may briefly un-approve one in parallel
     assert approved() - tog <= g["total"] <= approved() and not set(g["order"]) & REJ  # TST1: live approved library, not the 423 snapshot
-    p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+    p = o.get("/families/efa12c7b5c58/posters").json()["posters"]
     lib = {x["code"] for x in p if x.get("collection") == "Board library"}
     assert approved() - tog <= len(lib) <= approved() and not lib & REJ  # TST1: live approved library, not the 423 snapshot
 

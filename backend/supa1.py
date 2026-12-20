@@ -357,7 +357,7 @@ def _route(size, area=""):
 FAKE = "fake://"
 
 
-FAKE_DIR = "/tmp/vv_fake_store"  # STO3: on the big scratch disk, never the shared app/database disk
+FAKE_DIR = "/opt/vv_fake_store"  # STO3: on the big scratch disk, never the shared app/database disk
 
 
 def _fake_file(path):

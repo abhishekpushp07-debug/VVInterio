@@ -15,7 +15,7 @@ def o():
 
 @pytest.fixture(scope="module")
 def posters(o):
-    return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+    return {p["code"]: p for p in o.get("/families/efa12c7b5c58/posters").json()["posters"]}
 
 
 @pytest.mark.parametrize("code", CODES)
