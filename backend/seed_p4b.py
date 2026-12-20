@@ -185,8 +185,9 @@ async def seed_phase4b():
     await db.themes.update_one({"code": "royal", "label": "Royal"}, {"$set": {"label": "Luxe"}})
     if await db.seed_marks.find_one({"id": "phase4b2"}, {"_id": 1}):
         return
+    import fresh1
     aranya = await db.sites.find_one({"name": "Aranya Heights"}, {"_id": 0, "id": 1})
-    if not aranya:
+    if not aranya or await fresh1.blocked():  # FRESH1: no Green Meadows / Aranya demo rebuild after a Fresh start
         return
     await migrate_aranya(aranya["id"])
     await aranya_masters(aranya["id"])

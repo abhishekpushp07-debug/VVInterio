@@ -57,3 +57,19 @@ def test_skip_with_warning_when_unset(caplog):
             assert await seed.owner_identity(d, {}) == "skipped"
         assert "OWNER_LOGIN_PASSWORD is not set" in caplog.text and not await d.migrations.find_one({})
     run(t)
+
+
+def test_production_restart_never_recreates_the_seed_owner(monkeypatch):
+    import fresh1
+    async def t(d):
+        monkeypatch.setattr(seed, "db", d)
+        monkeypatch.setattr(fresh1, "db", d)
+        monkeypatch.setenv("SEED_STAFF_PASSWORD", FAKE + "-staff")
+        monkeypatch.setenv("OWNER_LOGIN_PASSWORD", FAKE)
+        monkeypatch.delenv("VV_SEED_TEST_ACCOUNTS", raising=False)
+        for _ in range(2):  # first boot renames, second boot must not bring owner@vvinterio.test back
+            await seed.seed()
+        assert not await d.users.find_one({"email": seed.SEED_OWNER_EMAIL})
+        owners = [u async for u in d.users.find({"role": "Owner"}, {"_id": 0, "id": 1, "email": 1})]
+        assert owners == [{"id": "seed-owner", "email": seed.OWNER_EMAIL}]
+    run(t)

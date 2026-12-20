@@ -90,9 +90,14 @@ async def seed():
     if not pw:
         log.warning("SEED_STAFF_PASSWORD is not set — no seed accounts created")
     test_accounts = os.environ.get("VV_SEED_TEST_ACCOUNTS") == "1"
+    import fresh1
+    fresh = await fresh1.blocked()  # FRESH1: after a Fresh start no demo/test account comes back on restart
+    renamed = not test_accounts and await db.migrations.find_one({"id": OWNER_MARKER})  # production: the seed Owner became Manishankar — never re-create it
     for name, email, role in SEED_USERS if pw else []:
         assert role in ROLES
-        if role != "Owner" and not test_accounts:
+        if role != "Owner" and (not test_accounts or fresh):
+            continue
+        if role == "Owner" and renamed:
             continue
         if not await db.users.find_one({"email": email}):
             # upsert on the unique email: two replicas booting together create the account once

@@ -64,7 +64,8 @@ def material(finish):
 
 
 async def seed_phase4():
-    if await db.sites.find_one({"name": "Aranya Heights"}, {"_id": 1}):
+    import fresh1
+    if await fresh1.blocked() or await db.sites.find_one({"name": "Aranya Heights"}, {"_id": 1}):  # FRESH1: demo societies never come back after a Fresh start
         return
     for i, (code, label, note) in enumerate(THEMES):
         await db.themes.update_one({"code": code}, {"$setOnInsert": {"code": code, "label": label, "note": note, "cover_asset": None, "hidden_draft": False, "order": i}}, upsert=True)

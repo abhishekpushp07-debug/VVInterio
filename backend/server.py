@@ -198,6 +198,8 @@ import hj2  # noqa: E402
 app.include_router(hj2.router)
 import hj3  # noqa: E402
 app.include_router(hj3.router)
+import fresh1  # noqa: E402
+app.include_router(fresh1.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)
