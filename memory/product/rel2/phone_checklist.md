@@ -1,6 +1,6 @@
 # Real phone checklist — merged (APP3 + APP4a + APP4b), REL2
 
-Use a real Android phone with Expo Go on the studio Wi-Fi. Sign in as the owner. Tick each one.
+Use a real Android phone with Expo Go on the studio Wi-Fi. Sign in as the Owner (production: mani@vvinterio.com). Tick each one.
 
 1. **Welcome walk opens inside the app.** Open Present for a family on a VV-hosted walkthrough. The 360° tour plays inside the app with no browser bar. Turn the phone sideways and back. It still fits.
 2. **Marine joystick, Auto walk and Help.** On the Marine walkthrough, drag the on-screen joystick with one thumb. You move smoothly with no page scroll. Tap "Auto walk". It moves by itself and a tap pauses it. Open Help. It shows the controls and closes with one tap.

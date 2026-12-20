@@ -1,9 +1,9 @@
-# REL2 Owner sign-off — 25 checks (about 40 minutes, on the tablet + TV)
+# REL2 Owner sign-off — 28 checks (about 45 minutes, on the tablet + TV)
 
 Tick each one. Use a uitest family unless the check says otherwise. Nothing here changes real families.
 
 **Studio**
-1. Sign in as Owner. The home screen loads in under 2 s; the red Veena Vatika module is in the menu.
+1. Sign in as **mani@vvinterio.com**. The greeting says Manishankar; the home screen loads in under 2 s; the red Veena Vatika module is in the menu. (Production: owner@vvinterio.test is refused.)
 2. Veena Vatika → Customers: 600+ customers appear in about a second; search a phone number, then a flat code.
 3. Open a tower: flats are grouped by floor; open a model: spaces, patterns and products show with pictures.
 4. Copy a pattern from a model to one uitest flat: the preview shows the counts first; History → Undo puts it back.
@@ -11,6 +11,9 @@ Tick each one. Use a uitest family unless the check says otherwise. Nothing here
 6. Un-approve 3 CTO-approved jewels, then Undo: they come back approved by "CTO (on Owner's behalf)".
 7. Export CSV (Owner only): title, tags, licence, credit and source link per jewel.
 8. Settings → Paid AI: every batch switch is off.
+8a. Studio setup → **Fresh start**: the screen lists the groups with counts, each society with a tick (real Veena Vatika and Beautiful personal homes show **Kept**), and the Kept list. The button stays disabled until you type FRESH START. (Only press it when you mean it — a restore point is saved first and RESTORE works for 30 days.)
+8b. Studio → Home Jewels → **Library bundle**: production shows what is shipped and "Import bundle"; after importing, the header count matches and **Undo import** is offered.
+8c. Upload a scanned PDF to a uitest model: the page panel says "OCR: built-in" and the pictures and captions come through.
 
 **Present (tablet + TV)**
 9. Present a two-flat customer, choose the second flat: one meeting opens for that flat (Meetings shows exactly one new row).
