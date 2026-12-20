@@ -267,7 +267,7 @@ def _row(r):
 @router.get("/search", summary="LIB1 library search across all sources: category, room, style, colour (hex family), material, tags / words")
 async def search(category: str = "", room: str = "", style: str = "", colour: str = "", material: str = "", q: str = "", kind: str = "",
                  limit: int = Query(60, le=200), user=Depends(front)):
-    f = {"owned": True}
+    f = {"owned": True, "dup_of": {"$exists": False}, "gate_rejected": {"$ne": True}}  # collapsed / gate-rejected crops stay out of search
     if category:
         f["category"] = tx.of(category) or category
     if kind:

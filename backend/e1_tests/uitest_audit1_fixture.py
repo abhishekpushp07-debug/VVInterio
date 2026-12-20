@@ -1,6 +1,7 @@
 """AUDIT1 fixture: 'uitest Veena Vatika audit' — Olive · Model 101 (8 spaces, 3 photo-size patterns each, walkthrough + gallery links, a drawn 2D plan PNG
 and a 3D render image), products (Living room Sofa ×3 + Cushions ×2, Master bedroom Wardrobe ×2), family "uitest audit family" on Olive 101 with a few
-hearts (pattern, cushion, WoA board as a look). Older family = 'Anita Kapoor family' (read-only, never touched here).
+hearts (pattern, cushion, WoA board as a look). Older family = this fixture's own exact-ID older-shape family (registered as 'audit1-older'); the
+seeded Anita Kapoor family is never handed out or touched.
   cd /app/backend && python e1_tests/uitest_audit1_fixture.py        → resets, prints ids + Present URL
   cd /app/backend && python e1_tests/uitest_audit1_fixture.py --drop → removes it"""
 import io
@@ -18,7 +19,30 @@ from uitest_pre5_fixture import heart  # noqa: E402
 
 NAME = "uitest Veena Vatika audit"
 SPACES = ["Living room", "Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Kids room", "Study", "Balcony"]
-OLDER = "c2e14e50a00b"  # Anita Kapoor family — read-only
+OLDER_TAG = "audit1-older"  # test_registry tag of this fixture's own older-shape family (exact ID)
+
+
+def drop_older():
+    for r in db.test_registry.find({"tag": OLDER_TAG}, {"_id": 0, "id": 1}):
+        for c in ("present_sessions", "card1_selections", "card1_undo", "tv_links"):
+            db[c].delete_many({"family_id": r["id"]})
+        db.projects.delete_one({"id": r["id"], "kind": "family"})
+        db.test_registry.delete_one({"id": r["id"]})
+
+
+def make_older(o):
+    """An older-shape family (no VV project scope; InDesign compare + a chosen style) on a free test-only flat, owned by this fixture."""
+    taken = set(db.projects.distinct("flats.unit_id", {"kind": "family"}))
+    u = next(u for u in db.units.find({"test_only": True, "layout_id": {"$ne": None}}, {"_id": 0, "id": 1}).sort("label", 1) if u["id"] not in taken)
+    f = o.post("/families", json={"name": f"{NAME} older family", "mobile": f"9{random.SystemRandom().randint(100000000, 999999999)}", "unit_id": u["id"], "consent": True}).json()
+    db.test_registry.update_one({"id": f["id"]}, {"$set": {"id": f["id"], "tag": OLDER_TAG}}, upsert=True)
+    v = o.get(f"/families/{f['id']}/indesign", params={"theme": "minimal", "unit_id": u["id"]}).json()
+    for sid in ("minimal-1", "minimal-2"):
+        v = o.patch(f"/families/{f['id']}/selection", json={"unit_id": u["id"], "version": v["version"], "op": "compare", "style_id": sid, "value": "on"}).json()
+    s = o.post(f"/families/{f['id']}/present").json()
+    o.patch(f"/present/{s['id']}", json={"chapter": "indesign"})
+    o.post(f"/present/{s['id']}/end")
+    return {"family": f["id"], "unit": u["id"], "session": s["id"], "present": f"/present/{s['id']}"}
 
 
 def photo(seed, size=(1600, 1200)):
@@ -83,12 +107,13 @@ def make():
     heart(o, s["id"], next(r for r in d["space"]["categories"] if r["name"] == "Cushions")["cards"][0], [liv])
     boards = next(g for g in o.get(f"/card1/{s['id']}/woa", params={"category": "boards"}).json()["groups"] if g["id"] == "boards")["cards"]
     heart(o, s["id"], boards[0], [sp["Master bedroom"]], look=True)
-    older = db.present_sessions.find_one({"family_id": OLDER}, {"_id": 0, "id": 1}, sort=[("created_at", -1)])
+    older = make_older(o)
     return {"project": p["project"]["id"], "tower_olive": tw["Olive"], "model": m["id"], "status": o.get(f"/vv/models/{m['id']}").json()["status"],
             "plan2d": r2.status_code, "plan3d": r3.status_code, "family": f["id"], "session": s["id"], "present": f"/present/{s['id']}", "spaces": sp, "categories": cat,
-            "older": {"family": OLDER, "session": older["id"], "present": f"/present/{older['id']}"}}
+            "older": older}
 
 
 if __name__ == "__main__":
     drop(NAME)
+    drop_older()
     print(json.dumps({"dropped": NAME}) if "--drop" in sys.argv else json.dumps(make(), indent=1))

@@ -57,15 +57,14 @@ def near_dupes(db):
     for r in rows:
         c = crops.get(r["assets"][0])
         if c:
-            by.setdefault(r.get("category"), []).append((r, c))  # same board: cos ≥0.93; across boards (same category): cos ≥0.95
+            by.setdefault(r.get("category"), []).append((r, c))  # same category, any board: cos ≥0.93
     n, pairs = 0, []
     for grp in by.values():
         grp.sort(key=lambda rc: -(rc[0]["w"] * rc[0]["h"] * max(1.0, rc[0]["clip"].get("blur") or 1)))  # larger and sharper first
         kept = []
         for r, c in grp:
             e = emb(r)
-            same = lambda k: k[1]["sources"][0]["board_asset"] == c["sources"][0]["board_asset"]  # noqa: E731
-            hit = next((k for k in kept if float(e @ emb(k[0])) / (np.linalg.norm(e) * np.linalg.norm(emb(k[0]))) >= (0.93 if same(k) else 0.95)), None)
+            hit = next((k for k in kept if float(e @ emb(k[0])) / (np.linalg.norm(e) * np.linalg.norm(emb(k[0]))) >= 0.93), None)  # cross-board lowered to 0.93 after a 10/10 duplicate sample
             if hit:
                 db.lib1_inventory.update_one({"id": r["id"]}, {"$set": {"dup_of": hit[0]["id"]}})
                 db.lib1_crops2.update_one({"asset_id": hit[1]["asset_id"]}, {"$addToSet": {"sources": {"$each": c["sources"]}}})
