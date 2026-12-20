@@ -883,3 +883,13 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Draft mark drawn only when book["draft"] (PDF + screen + TV); never stored / versioned / shared. TV mirrors focus.book_draft page (cached per hearts stamp).
 - Frontend: VvSummary "Your choices" + Preview book + Download draft PDF (navigator.share on phones) + Book options; older BookChapter gets Book options.
 - SHA-256 snapshot (older default book PDFs normalised for build time / ID, frozen selection PDFs, stored VV version PDFs): 0 diff. Draft PDF 29 pages ≈ 7–8 s.
+
+## Phase 21 HJ2 — Home Jewels library complete (20 Dec 2026) — IN PROGRESS (collection running)
+- Food reject (word filter + AI flag "Food is the subject"), per-category judge hints + room-overview reject, Indian terms for thin categories; collection stops at ₹850, hard cap ₹1,000.
+- hj2.py: 7 tags (k-means palette free + one vision call with confidence), Check tags queue (< 0.6), Studio API/UI: review (Owner approve/un-approve; Designer hold/reject/edit) single + bulk with Undo, tag editor + audit/history, facets, coverage + gap report, near-dupes (pHash ≤ 10), similar, CSV (Owner), CTO banner.
+- Scripts: hj2_tag.py (tagging run, switch ON/OFF), hj2_sheet.py, hj2_reject.py, hj2_approve.py (CTO on Owner's behalf), hj2_status.py; hj2_bundle.py reversible production bundle (NOT run).
+- CTO strict review: 158 rejected with reasons; library at 272 clean when collection restarted. Remaining: collection → tagging → 3 random sheets (seeds 1/2/3) → root review → bulk approve.
+
+## Phase 22 HJ3 — Home Jewels store + Room complete moment (20 Dec 2026) — built, awaiting root E2E
+- hj3.py: chapter `jewels` (Home Jewels / phone Jewels) between Inspiration and Heart, only when ≥ 1 approved jewel + Owner setting; approved only everywhere; store per room (hero, chips + Whole home, aisles in fixed order, filters, grid, Goes with your pattern by palette); heart kind `jewel` several per room with Undo; Your jewels tray; HRT1 jewels slot + "See Home Jewels for <Room>"; BOOK2 Home Jewels chapter (older books byte-identical); TV mirror + "<Room> is complete" moment (4 s, once per room per meeting, Owner setting).
+- Fixture uitest HJ3 (14 tiny approved jewels + 1 ready + 1 rejected), tests e1_tests/test_tscheck_hj3.py 7/0, testing agent iteration_133 11/11 flows.
