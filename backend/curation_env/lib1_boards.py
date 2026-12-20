@@ -21,7 +21,7 @@ for ln in open(os.path.join(HERE, "..", ".env")):
 import pictures_clip as C  # noqa: E402
 import taxonomy as tx  # noqa: E402
 
-MARGIN, TEXT_MIN = 0.25, 0.30
+MARGIN, TEXT_MIN = 0.5, 0.31  # tightened after the first 50-sample review (44/50): see lib1/board_sheet_review.md
 
 
 def emb(b):
@@ -59,7 +59,7 @@ def main():
             for i, j in zip(rows, cols):
                 second = np.sort(P[i])[-2] if P.shape[1] > 1 else 0
                 ci, cj = tx.of(pics[i][0].get("label")), tx.of(names[j])
-                if P[i, j] - second >= MARGIN and P[i, j] == P[i].max() and (not ci or not cj or ci == cj):
+                if P[i, j] - second >= MARGIN and P[i, j] == P[i].max() and ci and ci == cj:
                     got[names[j]] = {"asset_id": pics[i][0]["asset_id"], "how": "board picture", "score": round(float(P[i, j] - second), 3), "title": pics[i][0].get("label")}
         for j, n in enumerate(names):
             if n in got:
