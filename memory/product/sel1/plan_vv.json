@@ -1,1 +1,70 @@
-{"family_id":"f0f4e612defc","unit_id":"a893f33ad07f","kind":"vv","rooms":[{"id":"c13ee38961","name":"Living room","vibe":{"kind":"board","key":"board:USEL1","title":"Uitest SEL1 board","asset_id":null,"whole_home":false},"pattern":null,"products":[{"category":"coffee table","source":"vibe","label":"From your vibe","title":"Glass coffee table","asset_id":null,"item_ref":"board:USEL1:1","unticked":false},{"category":"rug","source":"skipped","label":"Not included","title":"Jute rug","asset_id":null,"item_ref":"board:USEL1:2","unticked":true},{"category":"sofa","source":"hearted","label":"You chose ♥","title":"Uitest Specific sofa","asset_id":"a69adb89-b883-5e1e-b87c-9ce747146f26","item_ref":"specific:usel1-sofa","replaces":"Rounded linen sofa","at":"2026-12-20T13:54:32.124437+00:00"}],"missing":[]},{"id":"e316b0ce74","name":"Kitchen","vibe":null,"pattern":null,"products":[],"missing":[]},{"id":"f79b4e26f5","name":"Master bedroom","vibe":null,"pattern":null,"products":[],"missing":[]}],"ms":10.9}
+{
+ "family_id": "95053012402c",
+ "unit_id": "4913ed74b043",
+ "kind": "vv",
+ "rooms": [
+  {
+   "id": "ee0cfeed4d",
+   "name": "Living room",
+   "vibe": {
+    "kind": "board",
+    "key": "board:USEL1",
+    "title": "Uitest SEL1 board",
+    "asset_id": null,
+    "whole_home": false
+   },
+   "pattern": null,
+   "products": [
+    {
+     "category": "coffee table",
+     "source": "vibe",
+     "label": "From your vibe",
+     "title": "Fluted Oak Drum Coffee Table",
+     "asset_id": "5a619a4e-f94a-5470-9c65-1776df6135da",
+     "item_ref": "board:USEL1:1",
+     "board_item": "Fluted oak drum coffee table",
+     "item_key": "coffee:3",
+     "match": "exact",
+     "unticked": false
+    },
+    {
+     "category": "rug",
+     "source": "skipped",
+     "label": "Not included",
+     "title": "Jute rug",
+     "asset_id": null,
+     "item_ref": "board:USEL1:2",
+     "unticked": true
+    },
+    {
+     "category": "sofa",
+     "source": "hearted",
+     "label": "You chose \u2665",
+     "title": "Uitest Specific sofa",
+     "asset_id": "a69adb89-b883-5e1e-b87c-9ce747146f26",
+     "item_ref": "specific:usel1-sofa",
+     "replaces": "Modern Boucl\u00e9 Curved Loveseat",
+     "at": "2026-12-20T14:02:44.711830+00:00"
+    }
+   ],
+   "missing": []
+  },
+  {
+   "id": "e3e0e64386",
+   "name": "Kitchen",
+   "vibe": null,
+   "pattern": null,
+   "products": [],
+   "missing": []
+  },
+  {
+   "id": "0caf579727",
+   "name": "Master bedroom",
+   "vibe": null,
+   "pattern": null,
+   "products": [],
+   "missing": []
+  }
+ ],
+ "ms": 9.7
+}

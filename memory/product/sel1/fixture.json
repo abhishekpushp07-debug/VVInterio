@@ -1,33 +1,35 @@
 {
  "vv": {
-  "unit": "a893f33ad07f",
-  "model": "59a3ff763806",
-  "customer": "f0f4e612defc",
-  "session": "58795525764b",
-  "living": "c13ee38961",
+  "unit": "4913ed74b043",
+  "model": "79dba90303ed",
+  "customer": "95053012402c",
+  "session": "c4f34d79c5bb",
+  "living": "ee0cfeed4d",
   "borrow": {
    "site": "2bfedfae3e5f",
    "units": [
-    "a893f33ad07f"
+    "4913ed74b043"
    ],
    "models": [
-    "59a3ff763806"
+    "79dba90303ed"
    ],
    "families": [
-    "f0f4e612defc"
+    "95053012402c"
    ],
    "Olive": {
-    "unit": "a893f33ad07f",
-    "model": "59a3ff763806",
-    "customer": "f0f4e612defc"
+    "unit": "4913ed74b043",
+    "model": "79dba90303ed",
+    "customer": "95053012402c"
    }
   }
  },
  "older": {
-  "family": "usel1-older",
-  "unit": "usel1-older-unit",
-  "session": "usel1-older-s",
-  "rev": "8af6f9cd58f7",
-  "package": "449e6382b201"
+  "family": "79694e5764b5",
+  "unit": "b922ae5f1fa4",
+  "session": "1493eff38c1c",
+  "living": "LIV",
+  "living_name": "Living",
+  "swapped_to": "concept-4919992f2953",
+  "off": "LIV:tv"
  }
 }

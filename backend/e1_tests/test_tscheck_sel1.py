@@ -32,8 +32,10 @@ def room(plan, name):
 
 def test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked(o, fx):
     p = room(o.get(f"/roomplan/{fx['vv']['session']}").json(), "Living room")
-    assert p["sofa"]["label"] == "You chose ♥" and p["sofa"]["title"].lower() == "uitest specific sofa" and p["sofa"]["replaces"] == "Rounded linen sofa"
+    assert p["sofa"]["label"] == "You chose ♥" and p["sofa"]["title"].lower() == "uitest specific sofa" and p["sofa"]["replaces"] == "Modern Bouclé Curved Loveseat"
     assert p["coffee table"]["label"] == "From your vibe" and p["coffee table"]["unticked"] is False
+    assert p["coffee table"]["title"] == "Fluted Oak Drum Coffee Table" and p["coffee table"]["asset_id"] and p["coffee table"]["match"] == "exact"  # the library item's picture
+    assert p["rug"]["asset_id"] is None and p["rug"]["title"] == "Jute rug"  # no library rugs: the name, on a neutral tile
     assert p["rug"]["label"] == "Not included" and p["rug"]["unticked"] is True
 
 
@@ -48,13 +50,29 @@ def test_tick_back_is_the_undo(o, fx):
 def test_older_family_look_swap_off_and_hearted(o, fx):
     before = hashlib.sha256(json.dumps(db.projects.find_one({"id": fxm.OLD["family"]}, {"_id": 0, "sels": 1}), sort_keys=True, default=str).encode()).hexdigest()
     d = o.get(f"/roomplan/{fxm.OLD['session']}").json()
-    assert d["kind"] == "older" and len(d["rooms"]) >= 8
-    p = room(d, "Living")
+    assert d["kind"] == "older" and len(d["rooms"]) >= 6
+    p = room(d, fxm.OLD["living_name"])
+    rows = {x["item_ref"]: x for x in next(r for r in d["rooms"] if r["name"] == fxm.OLD["living_name"])["products"]}
     assert p["coffee table"]["label"] == "You chose ♥" and p["coffee table"]["replaces"]
-    assert p["sofa"]["label"] == "Your swap" and p["tv unit"]["label"] == "Not included"
-    assert all(x["label"] == "From your vibe" for r in d["rooms"] if r["name"] == "Kitchen" for x in r["products"])
+    assert rows[f"line:{fxm.OLD['living']}:sofa"]["label"] == "Your swap" and rows[f"line:{fxm.OLD['living']}:sofa"]["item_key"] == fxm.OLD["swapped_to"]
+    assert any(x["label"] == "Not included" and x["item_ref"] == f"line:{fxm.OLD['off']}" for r in d["rooms"] for x in r["products"])
     after = hashlib.sha256(json.dumps(db.projects.find_one({"id": fxm.OLD["family"]}, {"_id": 0, "sels": 1}), sort_keys=True, default=str).encode()).hexdigest()
     assert before == after  # never writes projects.sels
+
+
+def test_older_plan_is_exactly_customise(o, fx):
+    from roomplan import norm
+    cus = o.get(f"/families/{fxm.OLD['family']}/customise", params={"unit_id": fxm.OLD["unit"]}).json()
+    d = o.get(f"/roomplan/{fxm.OLD['session']}").json()
+    assert [r["name"] for r in d["rooms"]] == [r["name"] for r in cus["rooms"]]
+    for cr, pr in zip(cus["rooms"], d["rooms"]):
+        hearted = {x["category"] for x in pr["products"] if x["source"] == "hearted"}  # a hearted product takes the look item's place (SEL1: hearted wins)
+        want = {(x["item"] or {}).get("key") for x in cr["lines"] if x.get("item") and not (not x["changed"] and not x["off"] and norm(x["slot"]) in hearted)}
+        want |= {(x["item"] or {}).get("key") for x in cr["extras"] + cr["touches"] if x.get("item")}
+        got = {x.get("item_key") for x in pr["products"] if x["source"] != "hearted"}
+        assert got == want, (cr["name"], want ^ got)
+        offs = {x["key"] for x in cr["lines"] if x["off"]}
+        assert offs == {x["item_ref"][5:] for x in pr["products"] if x["source"] == "off" and x["item_ref"].startswith("line:")}
 
 
 def test_no_prices_and_every_row_has_a_source(o, fx):
@@ -110,6 +128,22 @@ def test_vv_book_rooms_from_plan_and_plan_pages(o, fx):
     bk = o.get(f"/book2/{s}/book").json()
     assert [p["asset_id"] for p in bk["pages"] if p["kind"] == "planpage" and "3D" in p["title"]] == [r.json()["asset_id"]]
     assert o.get(f"/present2/{s}/plans").json()["3d"]["poster"] == r.json()["asset_id"]
+
+
+def test_360_plan_pdf_gives_the_3d_pages(o, fx):
+    s = fx["vv"]["session"]
+    fxm.add_360(o, fx["vv"]["model"])
+    p = o.get(f"/present2/{s}/plans").json()["3d"]
+    assert p["kind"] == "pages" and p["name"] == "Olive_360_Plan.pdf" and p["pages"]
+    bk = o.get(f"/book2/{s}/book").json()
+    three = [x for x in bk["pages"] if x["kind"] == "planpage" and "3D" in x["title"]]
+    assert [x["asset_id"] for x in three] == [x["asset_id"] for x in p["pages"]][:4]  # the PDF's own pages, never the old GLB poster
+    pdf = o.get(f"/book2/{s}/draft.pdf")
+    import fitz
+    doc = fitz.open(stream=pdf.content, filetype="pdf")
+    i = next(k for k, x in enumerate(bk["pages"]) if x is three[0] or x == three[0])
+    assert doc[i].get_images() and "3D plan" in doc[i].get_text()
+    open("/app/memory/product/sel1/vv_draft_360.pdf", "wb").write(pdf.content)
 
 
 def test_vibe_filled_categories_are_not_to_choose(o, fx):
