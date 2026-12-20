@@ -3,14 +3,24 @@ import { toast } from "sonner";
 import { BookOpen, Download, SlidersHorizontal, X } from "lucide-react";
 import { api, errMsg, media } from "../lib/api";
 import { BookReader } from "../pages/book1/BookReader";
+import { useRoomPlan } from "./RoomPlan";
 import { SafeImg } from "../components/SafeImg";
 import { useHeart } from "./HeartHub";
 
 // BOOK2 — Summary for every VV family, any time: "Your choices" by room (HRT1 data), Preview book (Draft), staff Draft PDF + Book options. No prices.
 const LABEL = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
 
+function PlanList({ room }) {  // SEL1: the room plan, each product with its source
+  if (!room?.products.length) return null;
+  return <ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{room.products.map((p, i) => <li key={i} className="flex items-baseline gap-2">
+    <span className="w-24 shrink-0 truncate uppercase tracking-[0.12em] text-ink/45">{p.category}</span>
+    <span className={`min-w-0 flex-1 truncate ${["off", "skipped"].includes(p.source) ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
+    <span className="shrink-0 font-semibold text-[#A2384B]" data-testid="book2-plan-label">{p.label}</span></li>)}</ul>;
+}
+
 export function YourChoices({ sid }) {
   const { d } = useHeart(sid);
+  const { plan } = useRoomPlan(sid, d);
   if (!d || d.error) return null;
   const rooms = [...d.rooms, ...(d.whole.items.length ? [{ ...d.whole, id: "whole" }] : [])];
   const all = (sp) => (sp.id === "whole" ? sp.items : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c) => c.items), ...sp.products, ...sp.picks]);
@@ -23,6 +33,7 @@ export function YourChoices({ sid }) {
         {(it.asset_id || it.img) && <SafeImg src={it.asset_id ? media(it.asset_id, "thumb") : it.img} alt="" title={it.title} small className="h-full w-full object-cover" />}</span>)}
         {!its.length && <span className="py-1 text-xs text-ink/45">Nothing hearted yet</span>}
         {its.length > 6 && <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-ink/5 text-xs font-semibold text-ink/60">+{its.length - 6}</span>}</div>
+      <PlanList room={plan?.rooms.find((r) => r.id === sp.id)} />
       {sp.missing?.length > 0 && <p className="mt-2 text-xs text-ink/60" data-testid={`book2-choices-missing-${sp.id}`}>Still to choose: {sp.missing.map((m) => m.category).join(", ")}</p>}
     </div>; })}</div>
   </section>;

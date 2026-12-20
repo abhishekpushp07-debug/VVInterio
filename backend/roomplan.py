@@ -89,6 +89,12 @@ async def rooms_of(fid, uid):
         return "vv", [{"id": s["id"], "name": s["name"], "categories": s.get("categories") or [], "patterns": s.get("patterns") or []} for s in lst], None
     f = await db.projects.find_one({"id": fid}, {"_id": 0, f"sels.{uid}": 1, "flats": 1})
     sel = ((f or {}).get("sels") or {}).get(uid) or {}
+    try:  # the same layout rooms Heart shows for this flat
+        lay = [{"id": x["id"], "name": x["name"], "categories": [], "patterns": []} for x in await card1.flat_spaces(fid, uid, None)]
+    except Exception:  # noqa: BLE001
+        lay = []
+    if lay:
+        return "older", lay, sel
     rev = (sel.get("chosen") or {}).get("rev_id")
     r = rev and await db.package_revs.find_one({"id": rev}, {"_id": 0, "rooms.room_id": 1, "rooms.name": 1})
     return "older", [{"id": rm["room_id"], "name": rm["name"], "categories": [], "patterns": []} for rm in (r or {}).get("rooms") or []], sel
@@ -98,6 +104,12 @@ async def plan(fid, uid):
     t0 = time.perf_counter()
     kind, rooms, sel = await rooms_of(fid, uid)
     rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0}).sort("at", 1)]
+    if kind == "older" and not rooms:  # no layout and no look: the rooms the family hearted in
+        seen = {}
+        for r in rows:
+            if r.get("room_id"):
+                seen.setdefault(r["room_id"], r.get("room") or r["room_id"])
+        rooms = [{"id": k, "name": v, "categories": [], "patterns": []} for k, v in seen.items()]
     skips = {(s["room_id"], s["category"]) async for s in db.card1_vibe_skips.find({"family_id": fid, "unit_id": uid}, {"_id": 0, "room_id": 1, "category": 1})}
     u = await db.units.find_one({"id": uid}, {"_id": 0, "layout_id": 1})
     layout_id = (u or {}).get("layout_id")
@@ -155,8 +167,14 @@ async def plan(fid, uid):
                                                                        "whole_home": vibe is whole},
                     "pattern": ({"title": pat.get("title"), "asset_id": pat.get("asset_id"), "source": "hearted"} if pat else
                                 {"title": dp.get("name"), "asset_id": dp.get("asset_id"), "source": "default"} if dp else None),
-                    "products": [x for c in sorted(by) for x in by[c]]})
+                    "products": [x for c in sorted(by) for x in by[c]],
+                    "missing": [c["name"] for c in rm["categories"] if norm(c["name"]) not in by and not c.get("optional")]})
     return {"family_id": fid, "unit_id": uid, "kind": kind, "rooms": out, "ms": round((time.perf_counter() - t0) * 1000, 1)}
+
+
+def filled(plan_doc):
+    """{room_id: categories the vibe fills (ticked) or the family left out (unticked)} — these are never 'to choose'."""
+    return {r["id"]: {p["category"] for p in r["products"] if p["source"] in ("vibe", "skipped")} for r in plan_doc["rooms"]}
 
 
 @router.get("/{sid}", summary="SEL1: this meeting's room plan (vibe, pattern, products with source labels; no prices)")

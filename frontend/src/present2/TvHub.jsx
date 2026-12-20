@@ -21,6 +21,10 @@ export function TvHub({ h, token }) {
           {(it.asset_id || it.img) && <SafeImg src={it.asset_id ? `${BASE}/api/public/tv/media/${it.asset_id}/card?token=${token}&w=480` : it.img} alt="" title={it.title} className="h-full w-full object-contain p-2" />}
           {it.chip && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-ink" data-testid={`tv-hub-chip-${i}-${j}`}>{it.chip}</span>}</div>
         <figcaption className="mt-2 truncate px-1 text-base text-ink/80" data-testid={`tv-hub-title-${i}-${j}`}>{it.title}</figcaption>
-      </figure>)}</div> : <p className="text-xl text-ink/40">Nothing hearted here yet</p>}</div>)}
+      </figure>)}</div> : <p className="text-xl text-ink/40">Nothing hearted here yet</p>}
+      {sp.plan?.length > 0 && <ul className="grid grid-cols-2 gap-x-8 gap-y-2 rounded-3xl bg-white/50 px-6 py-4 xl:grid-cols-3" data-testid={`tv-hub-plan-${i}`}>{sp.plan.map((p, j) => <li key={j} className="flex items-baseline gap-3 text-xl">
+        <span className="w-40 shrink-0 truncate text-base uppercase tracking-[0.12em] text-ink/45">{p.category}</span>
+        <span className={`min-w-0 flex-1 truncate ${["off", "skipped"].includes(p.source) ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
+        <span className="shrink-0 text-base font-semibold text-[#A2384B]">{p.label}</span></li>)}</ul>}</div>)}
   </section>;
 }

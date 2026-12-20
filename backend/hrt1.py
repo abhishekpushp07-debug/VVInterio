@@ -54,6 +54,7 @@ async def heart_data(fid, uid):
             r.update({"title": i.get("title"), "asset_id": i.get("hero_asset"), "category": i.get("family_name")})
     det = await pre5.vv_details(rows)
     lock = set() if vv else await mirrored(fid, uid)
+    fill = await pre5.plan_filled(fid, uid) if vv else {}  # SEL1: what the vibe fills is not 'to choose'
     ids = {sp["id"] for sp in lst}
     out, total_missing = [], 0
     for sp in lst:
@@ -85,7 +86,7 @@ async def heart_data(fid, uid):
                     its, state = [], "missing"
                 cats.append({"id": c["id"], "name": c["name"], "state": state, "items": its})
         if vv:  # the same rule as the Confirm sheet (pre5.missing_in), on available hearts
-            missing = pre5.missing_in(sp, [r for r in mine if not r.get("unavailable")])
+            missing = pre5.missing_in(sp, [r for r in mine if not r.get("unavailable")], fill.get(sp["id"]))
         extra_pats = [row(r, det, "Pattern", r["key"] in lock) for r in pats] if not vv else [row(r, det, "Pattern") for r in pats[:-1]]
         products = [row(r, det, r.get("category") or r.get("source"), r["key"] in lock) for r in mine if r["id"] not in used and r.get("kind") == "product"]
         used |= {x["id"] for x in products}
@@ -221,6 +222,10 @@ async def tv_heart(s):
         sps.append({"id": sp["id"], "name": sp["name"], "n": sp["n"], "missing": [m["category"] for m in sp["missing"]], "items": [tv(i) for i in its]})
     if d["whole"]["items"]:
         sps.append({"id": "whole", "name": "Whole home", "n": d["whole"]["n"], "missing": [], "items": [tv(i) for i in d["whole"]["items"]]})
+    import roomplan  # SEL1: each room's plan (hearted wins, the vibe fills the rest)
+    pl = {r["id"]: r for r in (await roomplan.plan(s["family_id"], uid))["rooms"]}
+    for sp in sps:
+        sp["plan"] = [{k: p.get(k) for k in ("category", "title", "label", "source", "asset_id")} for p in (pl.get(sp["id"]) or {}).get("products", [])]
     badge = None
     if d["vv"]:
         vs = await pre5.versions(s["family_id"], uid)
