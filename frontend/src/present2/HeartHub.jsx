@@ -5,6 +5,7 @@ import { ArrowRightLeft, Download, Heart, Trash2 } from "lucide-react";
 import { api, errMsg, errWithRef } from "../lib/api";
 import { src, Viewer } from "./cards/Card";
 import { SafeImg } from "../components/SafeImg";
+import { PlanStrip, useRoomPlan } from "./RoomPlan";
 import { Badge, ConfirmSheet, Versions, backKey, downloadVersion, useHub } from "./ChooseHub";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "../components/ui/dropdown-menu";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../components/ui/alert-dialog";
@@ -59,7 +60,7 @@ function Tile({ it, name, t, a, onOpen, go }) {
     </figcaption></figure>;
 }
 
-function Room({ sp, a, vv }) {
+function Room({ sp, a, vv, plan }) {
   const rid = sp.id || "whole";
   const t = (k) => `heart-${rid}-${k}`;
   const rows = sp.id ? [
@@ -79,6 +80,7 @@ function Room({ sp, a, vv }) {
     {rows.length ? <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 lg:grid-cols-6">
       {rows.map(([it, name, go], i) => <Tile key={`${it.id || it.key || name}${i}`} it={it} name={name} t={t(i)} a={a} go={vv ? go : null} onOpen={() => a.open(list, list.indexOf(it))} />)}</div>
       : <p className="text-sm text-ink/45" data-testid={`heart-room-${rid}-empty`}>Nothing hearted here yet</p>}
+    {plan && <PlanStrip room={plan.rooms.find((r) => r.id === sp.id)} sid={a.sid} setPlan={plan.set} />}
   </section>;
 }
 
@@ -108,6 +110,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   const { d, setD, load } = useHeart(sid);
   const vvHub = useHub(sid);
   const hub = vvHub.d;
+  const rp = useRoomPlan(sid, d);
   const [sheet, setSheet] = useState(false);
   const [busy, setBusy] = useState(false);
   const [ask, setAsk] = useState(null);
@@ -128,7 +131,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
     toast.success(msg, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/hrt1/${sid}/undo`, { undo_id: r.data.undo_id }).then((x) => { setD(x.data); vvHub.load(); toast.success("Undone"); }).catch((e) => toast.error(errMsg(e) || FAIL)) } });
   };
   const a = {
-    targets: d.targets, whole: d.kinds_whole || [], items: onItems,
+    sid, targets: d.targets, whole: d.kinds_whole || [], items: onItems,
     jewels: jw ? (room) => patch({ chapter: "jewels", focus: { jewel_room: room } }) : null,  // HJ3
     go: (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat, y: window.scrollY })); patch({ chapter: "inspiration", sub, focus: { p3_space: space, p3_cat: cat || null } }); },
     open: (list, i) => { if (i < 0) return; setView({ list: list.map(asCard), i }); patch({ viewer: { asset_id: list[i].asset_id, caption: list[i].title, key: list[i].key } }); },
@@ -151,7 +154,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
     </header>
     {older}
     {!d.n && <p className="rounded-3xl border border-dashed border-ink/15 px-6 py-8 text-center text-ink/60" data-testid="heart-empty">No hearts yet — tap ♥ on anything you love</p>}
-    {d.rooms.filter((sp) => d.vv || sp.n).map((sp) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} />)}
+    {d.rooms.filter((sp) => d.vv || sp.n).map((sp) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} plan={rp.plan && { ...rp.plan, set: rp.setPlan }} />)}
     {!d.vv && d.rooms.some((sp) => !sp.n) && <p className="text-sm text-ink/50" data-testid="heart-empty-rooms">Nothing hearted yet in {d.rooms.filter((sp) => !sp.n).map((sp) => sp.name).join(", ")}</p>}
     {(d.whole.items.length > 0 || d.n === 0) && <Room sp={d.whole} a={a} vv={d.vv} />}
     {view && <Viewer list={view.list} index={view.i} onIndex={(i) => { setView((v) => ({ ...v, i })); patch({ viewer: { asset_id: view.list[i].asset_id, caption: view.list[i].title, key: view.list[i].key } }); }}
