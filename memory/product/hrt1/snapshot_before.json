@@ -1,0 +1,32 @@
+{
+ "5eb53115e1ce": {
+  "book": "d45cac8a741d7e03",
+  "book_pages": 18,
+  "card1": "4f53cda18c2baa0c",
+  "name": "Kabir Malhotra family",
+  "price": "795f67fb9c24ae70",
+  "quotes": [],
+  "sels": "925a4a2f42234290",
+  "summary": "68bcbf93cd04f40e"
+ },
+ "69a29d12d444": {
+  "book": "a5f22b598b9908f5",
+  "book_pages": 17,
+  "card1": "4f53cda18c2baa0c",
+  "name": "Vihaan Joshi family",
+  "price": "14662a60c74e4c2e",
+  "quotes": [],
+  "sels": "5bd5aa4f6401c729",
+  "summary": "c801edcf2076c353"
+ },
+ "79a7d9a56ebd": {
+  "book": "ea3c17f6324c61e3",
+  "book_pages": 18,
+  "card1": "4f53cda18c2baa0c",
+  "name": "Saanvi Menon family",
+  "price": "1c7578b36f675a2c",
+  "quotes": [],
+  "sels": "d026001a8e8e78c2",
+  "summary": "2919508b968bca54"
+ }
+}
