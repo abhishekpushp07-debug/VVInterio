@@ -26,3 +26,4 @@ async def ensure_indexes():
                 await db[coll].create_index(k)
             except Exception:  # noqa: BLE001 — an equivalent (e.g. unique) index already exists
                 pass
+    await db.present_sessions.create_index("open_key", unique=True, partialFilterExpression={"open_key": {"$exists": True}})  # one open meeting per family

@@ -337,8 +337,23 @@ async def session(sid):
     return s
 
 
+async def _open_session(fid, s):
+    """Exactly one open meeting per family, even under double taps: `open_key` is unique while a meeting is open (cleared when it ends)."""
+    from pymongo.errors import DuplicateKeyError
+    for _ in range(2):
+        try:
+            await db.present_sessions.insert_one({**s, "open_key": fid})
+            return s
+        except DuplicateKeyError:
+            got = await db.present_sessions.find_one({"family_id": fid, "ended_at": None}, {"_id": 0})
+            if got:
+                return got
+            await db.present_sessions.update_many({"open_key": fid, "ended_at": {"$ne": None}}, {"$unset": {"open_key": ""}})  # ended elsewhere without clearing
+    raise AppError(409, "Couldn't start the meeting — please try again")
+
+
 @router.post("/families/{fid}/present", summary="Start or resume Present mode for a family (resumes the last chapter)")
-async def start_present(fid: str, user=Depends(front)):
+async def start_present(fid: str, user=Depends(front), unit_id: Optional[str] = None):
     f = await get_family(fid)
     for fl in f.get("flats") or []:
         await ready_unit(fl["unit_id"])
@@ -346,8 +361,11 @@ async def start_present(fid: str, user=Depends(front)):
     if not s:
         last = await db.present_sessions.find_one({"family_id": fid}, {"_id": 0, "chapter": 1}, sort=[("started_at", -1)])
         s = {"id": uid(), "family_id": fid, "chapter": (last or {}).get("chapter", "welcome"), "show_prices": False, "phone_only": False,
-             "unit_id": (f.get("flats") or [{}])[0].get("unit_id"), "visited": [], "seq": 1, "started_at": now_iso(), "ended_at": None, "by": user["name"]}
-        await db.present_sessions.insert_one(dict(s))
+             "unit_id": unit_id or (f.get("flats") or [{}])[0].get("unit_id"), "visited": [], "seq": 1, "started_at": now_iso(), "ended_at": None, "by": user["name"]}
+        got = await _open_session(fid, s)
+        if got["id"] != s["id"]:  # a double tap: the other request already opened it
+            import pres4
+            return await pres4.session_out(got, user)
         if f.get("status") == "New":
             await db.projects.update_one({"id": fid}, {"$set": {"status": "In meeting"}})
         await log(fid, user["name"], "Meeting started (Present mode)")
@@ -407,7 +425,7 @@ async def end_present(sid: str, user=Depends(front)):
     end = now_iso()
     mins = max(1, round((datetime.fromisoformat(end) - datetime.fromisoformat(s["started_at"])).total_seconds() / 60))
     seen = list(dict.fromkeys(["welcome", *s.get("visited", []), s["chapter"]]))
-    await db.present_sessions.update_one({"id": sid}, {"$set": {"ended_at": end, "minutes": mins, "visited": seen}})
+    await db.present_sessions.update_one({"id": sid}, {"$set": {"ended_at": end, "minutes": mins, "visited": seen}, "$unset": {"open_key": ""}})
     await db.tv_links.update_many({"session_id": sid}, {"$set": {"revoked": True}})
     await log(s["family_id"], user["name"], f"Meeting ended — {mins} min · chapters: {', '.join(seen)}")
     return await pres4.session_out(await session(sid), user)
