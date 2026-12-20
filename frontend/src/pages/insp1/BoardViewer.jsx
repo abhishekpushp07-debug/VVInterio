@@ -51,7 +51,7 @@ export function BoardViewer({ code: given, order = [], fam, tv, onGo, onClose, o
       {b && <>
         <div><div className="eyebrow">{b.room} · {b.level_label}</div>
           <div className="flex items-start justify-between gap-2"><h2 className="font-serif text-3xl text-ink" data-testid="insp-viewer-title">{b.title}</h2>
-            {heartSlot ? heartSlot(b) : fam && <HeartBtn on={b.hearted} label="Save board" testid="insp-viewer-heart" onClick={async () => { await onHeart(b); setB({ ...b, hearted: !b.hearted }); }} />}</div>
+            {heartSlot ? heartSlot(b) : fam && <HeartBtn on={b.hearted} label="Save board" testid="insp-viewer-heart" onClick={async () => { await onHeart(b); const nb = { ...b, hearted: !b.hearted }; setB(nb); boards.set(`${b.code}|${fam?.id || ""}#v`, nb); }} />}</div>
           <div className="text-sm text-ink/60" data-testid="insp-viewer-style">{b.style} · {b.code}</div>
           {!tv && <SeeWholeHome code={b.code} staff />}
           {!fam && <div className="mt-1 text-xs text-ink/55" data-testid="insp-viewer-no-family">Open a family to save boards to their favourites</div>}</div>

@@ -11,11 +11,24 @@ export function Swatches({ list, className = "" }) {
   return <div className={`grid h-full w-full ${className}`} style={{ gridTemplateColumns: `repeat(${list.length}, 1fr)` }}>{list.map((h, i) => <span key={i} style={{ background: h }} />)}</div>;
 }
 
+// INSP5: the card copy paints at once; big Pattern cards swap to the sharp 960 px copy once it is decoded
+function CardImg({ url, big, alt }) {
+  const hi = sized(url, 960);
+  const [sharp, setSharp] = useState(() => !!big && ready(hi));
+  useEffect(() => {
+    if (!big || sharp) return undefined;
+    let live = true;
+    warm(hi).then(() => { if (live && ready(hi)) setSharp(true); });
+    return () => { live = false; };
+  }, [big, hi, sharp]);
+  return <img src={sharp ? hi : url} alt={alt} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />;
+}
+
 export function Card({ c, chip, onOpen, onInfo, onHeart, big }) {
   return <figure className="group relative overflow-hidden rounded-[22px] bg-paper-2" data-testid={`card-${c.key}`}>
     <button type="button" onClick={onOpen} className="block aspect-[4/5] w-full" aria-label={`Open ${c.title || "picture"} large`} data-testid={`card-open-${c.key}`}>
-      {c.img ? <img src={sized(src(c.img), 480)} srcSet={`${sized(src(c.img), 480)} 480w, ${sized(src(c.img), 960)} 960w`} sizes={big ? "(min-width:1600px) 33vw, (min-width:1024px) 50vw, 100vw" : "(min-width:1280px) 25vw, (min-width:1024px) 33vw, 50vw"}
-        alt={c.title || ""} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      {c.img ? <CardImg url={src(c.img)} big={big} alt={c.title || ""} />
         : c.swatches ? <Swatches list={c.swatches} /> : <span className="block h-full w-full bg-paper-2" />}
     </button>
     {(chip || c.source) && <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 flex flex-col items-start gap-1">

@@ -127,7 +127,7 @@ TTL = 90
 
 
 # INSP5: World of Aesthetics aisles in a fixed, room-friendly order; look-alike aisles share one (Sofa + Sofas & Sectionals …)
-AISLES = [("sofa", {"sofa", "sofas", "sectional", "sectionals", "couch"}), ("armchair", {"armchair", "armchairs"}), ("coffee table", {"coffee"}),
+AISLES = [("sofa", {"sofa", "sofas", "sectional", "sectionals", "couch"}), ("chair", {"chair", "chairs", "armchair", "armchairs", "recliner", "recliners"}), ("coffee table", {"coffee"}),
           ("tv unit", {"tv"}), ("dining table", {"dining"}), ("crockery", {"crockery", "sideboard", "sideboards"}),
           ("bed", {"bed", "beds"}), ("bedside", {"bedside", "nightstand", "nightstands"}), ("wardrobe", {"wardrobe", "wardrobes"}), ("headboard", {"headboard", "headboards"}),
           ("study", {"study", "desk", "desks"}), ("shoe", {"shoe", "shoes"}), ("kitchen", {"kitchen", "modular"}), ("light", {"light", "lights", "lighting", "lamp", "lamps", "pendant", "pendants"}),
@@ -144,6 +144,10 @@ def aisle(g):
         return g
     if "dining" in t and t & {"chair", "chairs", "bench", "benches", "stool", "stools"}:
         return ("c:dining chair", g[1])
+    if "study" in t:
+        return ("c:study", g[1])
+    if "mirror" in t and t & {"cabinet", "cabinets", "vanity"}:  # bathroom mirror cabinets keep their own aisle
+        return g
     for key, words in AISLES:
         if t & words:
             return (f"c:{key}", g[1])
@@ -151,6 +155,8 @@ def aisle(g):
 
 
 def aisle_rank(gid):
+    if gid == "boards":
+        return len(AISLES) + 1  # boards after every product aisle
     if gid == "c:dining chair":
         return aisle_rank("c:dining table") + 0.5
     return next((i for i, (k, _) in enumerate(AISLES) if gid == f"c:{k}"), len(AISLES))

@@ -4,9 +4,13 @@ import { api } from "../lib/api";
 import { src } from "./cards/Card";
 
 // PRE3 — hearts from Inspiration (patterns / products, per room) flow into Choose items and Summary as a calm strip. No prices.
+const picks = new Map();  // INSP5: fetched when the meeting opens, so the strip is there on first paint (no layout shift)
+export const loadPicks = (sid) => api.get(`/card1/${sid}/selections`)
+  .then((r) => { const v = r.data.selections.filter((x) => ["pattern", "product"].includes(x.kind) || x.source); picks.set(sid, v); return v; }).catch(() => []);
+
 export function PicksStrip({ sid, testid }) {
-  const [rows, setRows] = useState(null);
-  useEffect(() => { api.get(`/card1/${sid}/selections`).then((r) => setRows(r.data.selections.filter((x) => ["pattern", "product"].includes(x.kind) || x.source))).catch(() => setRows([])); }, [sid]);
+  const [rows, setRows] = useState(() => picks.get(sid) || null);
+  useEffect(() => { loadPicks(sid).then(setRows); }, [sid]);
   if (!rows?.length) return null;
   const by = rows.reduce((m, x) => ({ ...m, [x.room || "Whole home"]: [...(m[x.room || "Whole home"] || []), x] }), {});
   return <section className="mb-8 space-y-3" data-testid={testid}>

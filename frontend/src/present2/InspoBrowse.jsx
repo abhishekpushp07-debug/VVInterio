@@ -36,14 +36,14 @@ function useBrowse(sid, tab, init, patch) {
   return { d, setD, room, setRoom, cat, setCat, load, ready };
 }
 
-function Filters({ b }) {
-  const { d, room, setRoom, cat, setCat } = b;
-  return <div className="space-y-2">
+function Filters({ b, jump }) {
+  const { d, room, setRoom, cat } = b;
+  return <div className="contents">
     <div className="flex gap-2 overflow-x-auto pb-1" data-testid="p4-rooms">
       <button type="button" onClick={() => setRoom(null)} className={pill(!room)} data-testid="p4-room-all">All rooms</button>
       {d.rooms.map((x) => <button key={x.id} type="button" onClick={() => setRoom(room === x.id ? null : x.id)} className={pill(room === x.id)} data-testid={`p4-room-${x.id}`}>
         {x.name}<span className="text-[11px] opacity-60">{x.count}</span></button>)}</div>
-    <div className="sticky z-20 -mx-1 flex gap-2 overflow-x-auto rounded-2xl bg-[#F4EFE7]/90 px-1 py-1.5 backdrop-blur-xl" style={{ top: stickTop() }} data-testid="p4-cats">{d.categories.map((x) => <button key={x.id} type="button" aria-pressed={cat === x.id} onClick={() => toAisle(x.id, cat, setCat)}
+    <div className="sticky z-20 -mx-1 flex gap-2 overflow-x-auto rounded-2xl bg-[#F4EFE7]/90 px-1 py-1.5 backdrop-blur-xl" style={{ top: stickTop() }} data-testid="p4-cats">{d.categories.map((x) => <button key={x.id} type="button" aria-pressed={cat === x.id} onClick={() => jump(x.id)}
       className={`flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${cat === x.id ? "border-ink bg-ink text-white" : "border-ink/15 text-ink/70"}`} data-testid={`p4-cat-${x.id}`}>
       {x.name}<span className="opacity-60">{x.count}</span></button>)}</div>
   </div>;
@@ -51,11 +51,13 @@ function Filters({ b }) {
 
 // INSP5: sticky category chips scroll to their aisle (the aisle filter stays for "See all" and when the aisle isn't on the page)
 const stickTop = () => (document.querySelector("[data-testid=present-header]")?.getBoundingClientRect().height || 0) + 20;
-function toAisle(id, cat, setCat) {
+const scrollToAisle = (id, tries = 8) => {
   const el = document.querySelector(`[data-testid="p4-row-${id}"]`);
-  if (!el || cat) { setCat(cat === id ? null : id); return; }
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - stickTop() - 70, behavior: "smooth" });
-}
+  if (!el) { if (tries) requestAnimationFrame(() => scrollToAisle(id, tries - 1)); return; }
+  const go = (smooth) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - stickTop() - 70, behavior: smooth ? "smooth" : "auto" });
+  go(true);
+  [450, 800, 1150].forEach((t) => setTimeout(() => { if (Math.abs(el.getBoundingClientRect().top - stickTop() - 70) > 8) go(false); }, t));  // lazy rows settle their real height while scrolling
+};
 
 function Row({ g, d, h, onOpen, onAll }) {
   const [open, setOpen] = useState(true);
@@ -78,13 +80,19 @@ export function InspoBrowse({ sid, tab, patch, init, onDone }) {
   const [shown, setShown] = useState(STEP);
   useEffect(() => { setShown(STEP); }, [room, cat, tab]);
   const more = useCallback(() => setShown((n) => n + STEP), []);
+  const jump = (id) => {  // INSP5: a chip mounts the rows up to its aisle, then scrolls there; with a filter on it stays a filter
+    const i = (d?.groups || []).findIndex((g) => g.id === id);
+    if (cat || i < 0) { b.setCat(cat === id ? null : id); return; }
+    if (i >= shown) setShown(i + 1);
+    scrollToAisle(id);
+  };
   const all = (g) => api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined, group: g.id } })
     .then((r) => setD((x) => ({ ...x, groups: x.groups.map((y) => (y.id === g.id ? r.data.groups.find((z) => z.id === g.id) || y : y)) }))).catch((e) => toast.error(errMsg(e)));
   if (!d) return <div className="space-y-3" data-testid="p4-loading">{[0, 1].map((i) => <div key={i} className="h-48 animate-pulse rounded-3xl bg-paper-2" />)}</div>;
   if (!d.error && !d.vv) return onDone(d);  // older (non-VV) flats keep the existing Inspiration chapter
   const cats = [...new Set([...(d.flat_categories || []), ...d.categories.map((x) => x.name).filter((x) => x !== "More ideas" && x !== "Boards" && x !== "Patterns")])].slice(0, 16);
   return <section className="space-y-5" data-testid={`p4-${tab}`}>
-    <Filters b={b} />
+    <Filters b={b} jump={jump} />
     <p className="text-xs text-ink/50" data-testid="p4-count">{d.total} {d.total === 1 ? "idea" : "ideas"}</p>
     {d.error && <p className="text-sm text-ink/55" data-testid="p4-error">{d.error}</p>}
     {!d.groups.length ? <p className="text-sm text-ink/55" data-testid="p4-empty">Nothing here yet</p>

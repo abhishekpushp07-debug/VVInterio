@@ -111,17 +111,22 @@ async def _sized(asset_id, w):
     if not asset:
         raise AppError(404, "Image not found")
     v = asset["variants"].get(f"w{w}")
-    if v:
-        data, _ = await run_in_threadpool(get_object, v["path"])
-    else:
-        src = next((asset["variants"][k] for k in ("large", "original") if k in asset["variants"]), None)
-        if not src:
-            raise AppError(404, "Image not found")
-        raw, _ = await run_in_threadpool(get_object, src["path"])
-        data, ww, hh = await run_in_threadpool(_resize, raw, w)
-        import supa1
-        path = (await run_in_threadpool(supa1.put_bytes, f"sized/{asset_id}/w{w}.webp", data, "image/webp", "media"))["path"]
-        await db.assets.update_one({"id": asset_id}, {"$set": {f"variants.w{w}": {"path": path, "mime": "image/webp", "width": ww, "height": hh}}})
+    src = v or next((asset["variants"][k] for k in ("large", "original") if k in asset["variants"]), None)
+    if not src:
+        raise AppError(404, "Image not found")
+    try:
+        if v:
+            data, _ = await run_in_threadpool(get_object, v["path"])
+        else:
+            raw, _ = await run_in_threadpool(get_object, src["path"])
+            data, ww, hh = await run_in_threadpool(_resize, raw, w)
+            import supa1
+            path = (await run_in_threadpool(supa1.put_bytes, f"sized/{asset_id}/w{w}.webp", data, "image/webp", "media"))["path"]
+            await db.assets.update_one({"id": asset_id}, {"$set": {f"variants.w{w}": {"path": path, "mime": "image/webp", "width": ww, "height": hh}}})
+    except AppError:
+        raise
+    except Exception:
+        raise AppError(502, "The image store is not answering. Try again shortly")
     hit = (data, "image/webp")
     cache.put(key, hit)
     return hit
