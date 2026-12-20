@@ -1,7 +1,7 @@
 """HRT1 fixture 'uitest HRT1' (its own names — other fixtures' reruns never delete it):
-  · VV flat A (model with Living room + Dining, Sofa / Cushions, patterns) with one heart of each kind:
+  · VV customer A (a real VV customer, project_scope; flat 103 on the model with Living room + Dining, Sofa / Cushions, patterns), one heart of each kind:
     design, board, vibe, palette, gallery vibe, pattern, product, picture, poster, specific, starter, WoA item, WoA board
-  · VV flat B on the same model with one different heart (isolation)
+  · VV customer B on flat 104, the SAME model, with one different heart (isolation)
   · an older family 'uitest HRT1 Older family' with earlier insp_hearts, favourites, swaps and extras (cloned from an older family's
     flat of the same layout) plus two native hearts (a board and a design) that Heart can move / remove.
 Run: python e1_tests/uitest_hrt1_fixture.py  (prints ids)   ·   --drop removes exactly these records."""
@@ -46,10 +46,29 @@ def sel_row(fid, uid, sid, key, kind, title, aid, room=None, **extra):
             "category": extra.pop("category", None), "look": extra.pop("look", None), "source": extra.pop("source", None), "at": now(len(title)), "by": "uitest", "session_id": sid}
 
 
-def vv_hearts(d):
-    a = d["families"]["A"]
-    fid, sid = a["family"], a["session"]
-    uid = db.present_sessions.find_one({"id": sid}, {"unit_id": 1}).get("unit_id") or db.projects.find_one({"id": fid})["flats"][0]["unit_id"]
+def vv_customers(d, name):
+    """A and B: real VV customers (project_scope) on flats 103 / 104 of the same tower, both on flat A's model (same-model isolation)."""
+    o = client_for("owner@vvinterio.test")
+    ref = db.units.find_one({"id": db.projects.find_one({"id": d["families"]["A"]["family"]})["flats"][0]["unit_id"]}, {"_id": 0, "tower_id": 1, "model_id": 1})
+    units = {u["number"]: u["id"] for u in db.units.find({"tower_id": ref["tower_id"]}, {"_id": 0, "id": 1, "number": 1})}
+    if not {"103", "104"} <= set(units):
+        assert o.post(f"/vv/towers/{ref['tower_id']}/paste", json={"text": "103\n104", "anyway": True}).status_code == 200
+        units = {u["number"]: u["id"] for u in db.units.find({"tower_id": ref["tower_id"]}, {"_id": 0, "id": 1, "number": 1})}
+    assert o.post(f"/vv/towers/{ref['tower_id']}/apply-model", json={"ids": [units["103"], units["104"]], "model_id": ref["model_id"]}).status_code == 200
+    out = {}
+    for case, num in (("A", "103"), ("B", "104")):
+        c = o.post(f"/vv/projects/{d['project']}/customers", json={"name": f"{name} VV {case}", "mobile": f"62{random.SystemRandom().randint(10000000, 99999999)}", "unit_id": units[num]})
+        assert c.status_code == 200, c.text
+        s = o.post(f"/vv/customers/{c.json()['id']}/present", json={"unit_id": units[num]})
+        assert s.status_code == 200, s.text
+        sid = s.json().get("id") or s.json().get("session", {}).get("id")
+        out[case] = {"family": c.json()["id"], "session": sid, "unit": units[num], "flat": num, "model": ref["model_id"], "meet": f"/vv/meet/{sid}", "present": f"/present/{sid}"}
+    return out
+
+
+def vv_hearts(d, vc):
+    a = vc["A"]
+    fid, sid, uid = a["family"], a["session"], a["unit"]
     site = d["project"]
     pat = db.vv_items.find_one({"site_id": site, "kind": "pattern", "space_key": "living room"}, {"_id": 0, "id": 1, "space_id": 1, "asset_id": 1}, sort=[("order", 1)])
     sofa = db.vv_items.find_one({"site_id": site, "kind": "product", "name": "Linen sofa"}, {"_id": 0, "id": 1, "cat_id": 1, "asset_id": 1})
@@ -73,11 +92,9 @@ def vv_hearts(d):
         sel_row(fid, uid, sid, "board:hrt1-woa-board", "board", "Velvet lounge board", im[10], D, source="World of Aesthetics"),
     ]
     db.card1_selections.insert_many([dict(r) for r in rows])
-    b = d["families"]["B"]
-    ub = db.projects.find_one({"id": b["family"]})["flats"][0]["unit_id"]
-    db.card1_selections.insert_one(sel_row(b["family"], ub, b["session"], "picture:pic:hrt1-b-only", "picture", "Only family B's picture", im[11], L, source="Inspirational"))
-    return {"family": fid, "session": sid, "unit": uid, "present": a["present"], "rooms": {"Living room": living, "Dining": dining}, "hearts": len(rows),
-            "kinds": sorted({r["kind"] for r in rows})}, {"family": b["family"], "session": b["session"], "present": b["present"]}
+    b = vc["B"]
+    db.card1_selections.insert_one(sel_row(b["family"], b["unit"], b["session"], "picture:pic:hrt1-b-only", "picture", "Only family B's picture", im[11], L, source="Inspirational"))
+    return {**a, "project": site, "rooms": {"Living room": living, "Dining": dining}, "hearts": len(rows), "kinds": sorted({r["kind"] for r in rows})}, b
 
 
 def older(name=NAME):
@@ -113,7 +130,7 @@ def older(name=NAME):
 
 def make(name=NAME):
     d = make_card1(name)
-    a, b = vv_hearts(d)
+    a, b = vv_hearts(d, vv_customers(d, name))
     return {"vv_a": a, "vv_b": b, "older": older(name), "book1": d["families"]["BOOK1"]}
 
 

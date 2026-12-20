@@ -20,8 +20,10 @@ def in_use(db):
     return sorted(db.share_links.distinct("family_id", {"family_id": {"$in": fams}, "revoked_at": None, "archived": {"$ne": True}, "expires_at": {"$gt": now}}))
 
 
-def run(db=None, before=None, keep_fixtures=False):
+def run(db=None, before=None, keep_fixtures=False, since=None):
     """before (ISO time): only records created before it — a mid-run call must not archive another test worker's in-flight data.
+    since (ISO time): only records created at / after it — pytest's session end archives (and ends meetings of) only what THIS run made,
+    never a tester's fixture made earlier with a tscheck name.
     keep_fixtures: pytest's session end leaves book1_fixture families (and their share links / meetings) live; scripts/archive_tscheck.py still archives them."""
     if db is None:
         load_dotenv("/app/backend/.env")
@@ -29,7 +31,8 @@ def run(db=None, before=None, keep_fixtures=False):
     at = datetime.now(timezone.utc).isoformat()
     tag = {"archived": True, "archived_at": at, "archived_reason": "test residue (tscheck)"}
     # the Mongo _id carries the insert time, whatever format a collection uses for created_at
-    old = {"_id": {"$lt": ObjectId.from_datetime(datetime.fromisoformat(before))}} if before else {}
+    idq = {**({"$lt": ObjectId.from_datetime(datetime.fromisoformat(before))} if before else {}), **({"$gte": ObjectId.from_datetime(datetime.fromisoformat(since))} if since else {})}
+    old = {"_id": idq} if idq else {}
     keep = {"$nor": [{"name": FIXTURE}, {"family.name": FIXTURE}]} if keep_fixtures else {}
     lids = [x["id"] for x in db.enquiries.find({"name": RX, "archived": {"$ne": True}, **old}, {"id": 1})]
     out = {"leads": db.enquiries.update_many({"id": {"$in": lids}}, {"$set": tag}).modified_count,
@@ -57,7 +60,7 @@ def run(db=None, before=None, keep_fixtures=False):
     # meetings left open by a tscheck family: archived and ended, so the TV link stops (kept, never deleted)
     out["meetings"] = db.present_sessions.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": {"$ne": True}}, old]},
                                                       {"$set": tag}).modified_count
-    db.present_sessions.update_many({"family_id": {"$in": test_fams}, "archived": True, "ended_at": None}, {"$set": {"ended_at": at}})
+    db.present_sessions.update_many({"$and": [{"family_id": {"$in": test_fams}, "archived": True, "ended_at": None}, old]}, {"$set": {"ended_at": at}})
     fams = [x["id"] for x in db.projects.find({"kind": "family", "name": RX, "archived": True}, {"id": 1})]  # COST1: tscheck families' quotations
     out["quotations"] = db.quotations.update_many({"$and": [{"family_id": {"$in": fams}, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count
     out["followup_notes"] = db.followup_notes.update_many({"$and": [{"family_id": {"$in": fams}, "archived": {"$ne": True}}, old]}, {"$set": tag}).modified_count  # FOL2

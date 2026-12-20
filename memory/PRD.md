@@ -870,8 +870,9 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Snapshot before/after (hearts, progress, every Inspirational/WoA card opened): 0 diff. IND2 fixture reuses the single VV test project with unique phones.
 
 
-## Phase 19 HRT1 — Heart: one hub of every heart (20 Dec 2026) — built, awaiting root E2E
+## Phase 19 HRT1 — Heart: one hub of every heart (20 Dec 2026) — DONE (iteration_129 + 130)
 - Label "Choose items" → "Heart" (♥) on tablet/phone bar, TV, heading, vvc2 LABELS, Back to Heart, Favourites copy; key `customise` kept; `/present/<sid>?chapter=<key>` opens that chapter.
 - `backend/hrt1.py`: GET /api/hrt1/{sid}/heart (rooms in model/layout order + Whole home; Looks / Pattern / Products / Inspiration picks; VV Default / Not chosen; counts), POST remove / move (CARD1 rules → 409 "Replace <old> in <room>?"), POST undo (row-scoped, 10 s). Writes only card1_selections — never projects.sels.*.
 - `present2/HeartHub.jsx` for every family; older families get Heart + "Items & swaps" (existing CustomiseChapter unchanged); legacy rows "Earlier pick" read-only; favourites → Manage in Items & swaps. TV: TvHub "Heart" follows the room in view + viewer; Items & swaps → TvCustomise.
 - 390 px VV red bar 56 px. Older-family snapshot (3 families: sels, Summary, price, quotes, book): 0 diff.
+- Follow-ups: one "to choose" rule `pre5.missing_in` for the Confirm sheet and Heart (pattern only when the room offers patterns; any category, allow-several or not, with no pick and no default — unless optional); uitest HRT1 VV A/B are real VV customers on the same model (flats 103/104); pytest's residue sweep ends only meetings this run created.

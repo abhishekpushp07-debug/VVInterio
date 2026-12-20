@@ -1,4 +1,5 @@
 import asyncio
+from datetime import datetime, timezone
 import uuid
 import httpx
 import pytest
@@ -94,6 +95,9 @@ def _private_again_after_tests():
         MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]].assets.update_many({"id": {"$in": UPLOADED}}, {"$set": {"audience": "Private"}})
 
 
+RUN_START = datetime.now(timezone.utc).replace(microsecond=0).isoformat()  # when this pytest run began (archive only what it made)
+
+
 def pytest_sessionfinish(session):
     """Archive tscheck residue once, after ALL workers finish (QA1: a worker's teardown used to archive the other worker's live test data)."""
     if hasattr(session.config, "workerinput"):
@@ -105,7 +109,7 @@ def pytest_sessionfinish(session):
     load_dotenv("/app/backend/.env")
     sys.path.insert(0, "/app/backend")
     import archive_residue
-    archive_residue.run(MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]], keep_fixtures=True)  # BK1.12: a tester's book1_fixture link stays live
+    archive_residue.run(MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]], keep_fixtures=True, since=RUN_START)  # HRT1: only this run's residue  # BK1.12: a tester's book1_fixture link stays live
 
 
 def new_cat(c, name, **kw):

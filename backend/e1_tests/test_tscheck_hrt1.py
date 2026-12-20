@@ -53,6 +53,28 @@ def test_counts_and_default_not_chosen(fx):
     assert "default" in states  # Dining pattern / Cushions default
 
 
+def test_to_choose_matches_confirm_sheet(fx):
+    """A VV copy with no Dining patterns and no Cushions products: Heart and the Confirm sheet agree (1 — Cushions; a room that
+    offers no patterns has nothing to choose). One rule: pre5.missing_in."""
+    o, sid = fx["o"], fx["d"]["vv_a"]["session"]
+    site = fx["d"]["vv_a"]["project"]
+    cush = db.vv_categories.distinct("id", {"site_id": site, "name": "Cushions"})
+    q = {"site_id": site, "archived_at": None, "$or": [{"kind": "pattern", "space_key": "dining"}, {"kind": "product", "cat_id": {"$in": cush}}]}
+    ids = [x["id"] for x in db.vv_items.find(q, {"id": 1})]
+    assert ids
+    db.vv_items.update_many({"id": {"$in": ids}}, {"$set": {"archived_at": "2026-12-20T00:00:00+00:00"}})
+    try:
+        hub, h = o.get(f"/card1/{sid}/hub").json(), heart(fx)
+        assert hub["n_missing"] == h["to_choose"] == 1, (hub["n_missing"], h["to_choose"])
+        assert [m["category"] for m in hub["missing"]] == ["Cushions"]
+        din = next(r for r in h["rooms"] if r["name"] == "Dining")
+        assert din["pattern"] is None and din["to_choose"] == 0
+    finally:
+        db.vv_items.update_many({"id": {"$in": ids}}, {"$set": {"archived_at": None}})
+    hub, h = o.get(f"/card1/{sid}/hub").json(), heart(fx)
+    assert hub["n_missing"] == h["to_choose"] == 0
+
+
 def test_isolation_two_families_same_project(fx):
     a, b = heart(fx), heart(fx, "vv_b")
     ta, tb = {i["title"] for i in items(a)}, {i["title"] for i in items(b)}
