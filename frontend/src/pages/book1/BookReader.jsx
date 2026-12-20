@@ -9,7 +9,7 @@ let active = null;  // the reader the keyboard turns
 export function DraftMark({ when, tv }) {
   return <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden" data-testid="book-draft-mark">
     <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[28deg] font-serif text-[#7A7065]/[0.12] ${tv ? "text-[16rem]" : "text-[clamp(4rem,14vw,11rem)]"}`}>Draft</span>
-    <span className={`absolute bottom-[3%] left-[4%] font-semibold uppercase tracking-[0.18em] text-[#7A7065] ${tv ? "text-lg" : "text-[10px]"}`} data-testid="book-draft-eyebrow">Draft · {when}</span></div>;
+    <span className={`absolute right-[4%] top-[3%] font-semibold uppercase tracking-[0.18em] text-[#7A7065] ${tv ? "text-lg" : "text-[10px]"}`} data-testid="book-draft-eyebrow">Draft · {when}</span></div>;
 }
 
 export function BookReader({ book, img, himg, onPage, onList, onDownload, downloading, downloadLabel = "Download book" }) {

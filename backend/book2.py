@@ -98,10 +98,14 @@ async def plan_page(uid):
     return ((pl or {}).get("pages") or [{}])[0].get("asset_id") if pl and pl.get("kind") == "pages" else None
 
 
+def jewel_tile(i):  # HJ3: jewels print from the large variant; the JSON reader gets the same large URL
+    return {**tile(i), "img": f"/api/media/{i['asset_id']}/large", "variant": "large"} if i.get("asset_id") else tile(i)
+
+
 def loved_pages(title, groups, eyebrow, per=PER_LOVED):
     out = []
     for name, its in groups:
-        its = [tile(i) for i in its if i.get("asset_id") or i.get("img")]
+        its = [(jewel_tile if per == PER_JEWEL else tile)(i) for i in its if i.get("asset_id") or i.get("img")]
         for j in range(0, len(its), per):
             out.append({"kind": "loved", "title": f"{title} · {name}" + (" (continued)" if j else ""), "eyebrow": eyebrow, "hearts": its[j:j + per], "note": ""})
     return out

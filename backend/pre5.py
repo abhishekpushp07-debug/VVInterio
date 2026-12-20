@@ -204,9 +204,10 @@ async def pdf_of(book):
     import book1
     from book1_pdf import render
     paths = {}
+    large = {h["asset_id"] for p in book["pages"] for h in p.get("hearts") or [] if h.get("variant") == "large"}  # HJ3 jewels only; every other page unchanged
     async for a in db.assets.find({"id": {"$in": list(book1.assets_of(book))}}, {"_id": 0, "id": 1, "variants": 1}):
         v = a.get("variants") or {}
-        best = v.get("original") or v.get("large") or v.get("card")
+        best = (v.get("large") if a["id"] in large else None) or v.get("original") or v.get("large") or v.get("card")
         if best:
             paths[a["id"]] = best["path"]
     return await run_in_threadpool(render, book, paths)
