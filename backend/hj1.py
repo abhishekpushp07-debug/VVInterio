@@ -71,9 +71,10 @@ REASONS = {"food": "Food is the subject", "small": "Too small", "duplicate": "Du
 
 PROMPT = """You check a photo for an Indian apartment decor catalogue, category "{cat}".
 Answer ONLY JSON: {{"decor_item": bool, "category_match": bool, "people": bool, "deity_or_statue": bool, "text_logo_watermark": bool,
-"commercial_space": bool, "food_subject": bool, "outdoor": bool, "cgi_or_warped": bool, "sharp": bool, "dark_or_cluttered": bool, "hero_fully_visible": bool, "abstract_or_macro": bool, "mockup": bool, "fit": 0-10, "beauty": 0-10, "reason": "≤12 words"}}
+"commercial_space": bool, "food_subject": bool, "room_overview": bool, "outdoor": bool, "cgi_or_warped": bool, "sharp": bool, "dark_or_cluttered": bool, "hero_fully_visible": bool, "abstract_or_macro": bool, "mockup": bool, "fit": 0-10, "beauty": 0-10, "reason": "≤12 words"}}
 food_subject: food or drink (fruit, bread, cake, breakfast, snacks, a meal, tea or coffee) is the main subject or fills the bowl / tray / basket.
-decor_item: one clear {cat} item is the hero of the photo. commercial_space: hotel, showroom, office, villa, restaurant, shop.
+room_overview: a wide view of a room where the {cat} item is small (under about a fifth of the frame) — reject those.
+{hint}decor_item: one clear {cat} item is the hero of the photo. commercial_space: hotel, showroom, office, villa, restaurant, shop.
 dark_or_cluttered: mostly dark / black background, night shot, harsh colour cast, or a busy cluttered frame.
 hero_fully_visible: the whole {cat} item is in frame, in focus and clearly the subject (not a tiny part of a room).
 abstract_or_macro: texture or macro close-up, abstract crop, bokeh, or an artsy angle where the item is hard to read.
@@ -115,7 +116,7 @@ def prefilter(img: Image.Image, title: str = "") -> Optional[str]:
 
 
 def verdict(j: dict) -> Optional[str]:
-    for k, why in (("food_subject", "food"), ("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look"), ("abstract_or_macro", "abstract"), ("mockup", "mockup")):
+    for k, why in (("food_subject", "food"), ("room_overview", "no_item"), ("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look"), ("abstract_or_macro", "abstract"), ("mockup", "mockup")):
         if j.get(k):
             return why
     if not j.get("decor_item") or j.get("hero_fully_visible") is False:
@@ -139,7 +140,8 @@ async def judge(data: bytes, cat: str) -> dict:
     im.save(small, "JPEG", quality=80)
     t = time.time()
     chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=uuid.uuid4().hex, system_message="You are a strict photo editor. JSON only.").with_model("gemini", MODEL).with_params(max_tokens=400)
-    out = await chat.send_message(UserMessage(text=PROMPT.format(cat=cat), file_contents=[ImageContent(base64.b64encode(small.getvalue()).decode())]))
+    hint = next((h for k, n, _ in CATS if n == cat for h in [HINTS.get(k)] if h), "")
+    out = await chat.send_message(UserMessage(text=PROMPT.format(cat=cat, hint=hint and hint + "\n"), file_contents=[ImageContent(base64.b64encode(small.getvalue()).decode())]))
     inr = (700 * PRICE_USD[0] + 120 * PRICE_USD[1]) / 1e6 * USD_INR
     await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": "hj1_judge", "model": MODEL, "ok": bool(out), "cost_inr": round(inr, 4), "ms": int(1000 * (time.time() - t)), "detail": cat, "at": now_iso()})
     m = re.search(r"\{.*\}", out or "", re.S)
@@ -163,12 +165,29 @@ def _hash(data):
     return hashlib.sha256(data).hexdigest(), phash(img), img
 
 
+HINTS = {  # HJ2: what the CTO contact-sheet review rejected, said to the judge per category
+    "brass_urli": "category_match: an Indian brass urli (wide shallow bowl, often with floating flowers or petals) or a brass decor vessel; NOT a Tibetan singing bowl with a mallet.",
+    "boxes": "category_match: a decorative keepsake, jewellery or carved box; NOT gift-wrapped presents, porcelain eggs or a box of flowers.",
+    "bookends": "category_match: bookends or a decorative sculpture / object on a shelf; NOT a vase of flowers, a clock or a bottle.",
+    "pendant": "category_match: a pendant light is clearly the subject; NOT a kitchen or dining overview with small lights.",
+    "jhoomar": "category_match: a home-scale chandelier is clearly the subject; NOT a palace, restaurant, double-height hall or outdoor pergola.",
+    "frames": "category_match: photo frames are the subject; no readable words, quotes or posters.",
+    "rugs": "category_match: the rug or dhurrie is clearly the subject and fills a large part of the frame.",
+    "sconces": "category_match: the wall sconce is clearly the subject; NOT a bedroom or sofa overview.",
+    "wall_plates": "category_match: decorative plates meant for a wall; NOT a bowl, dinner plate or tableware.",
+    "baskets": "category_match: a woven basket (cane, seagrass, jute, wicker) is the subject; nothing edible inside.",
+    "wall_hangings": "category_match: a macramé, woven or textile wall hanging is the subject; NOT a bedroom overview.",
+}
 HJ2_TERMS = {  # thin categories first, with Indian terms (Unsplash first, then one anonymous Openverse search each)
     "brass_urli": ["urli bowl flowers", "brass urli", "floating flowers brass bowl", "urli with flowers and candles", "brass bowl with marigold", "indian brass bowl decor"],
     "wall_plates": ["decorative wall plates", "blue pottery plates wall", "ceramic plates hung on wall", "wall plates dining room", "painted plates wall decor", "plate wall arrangement"],
     "pendant": ["brass pendant light", "pendant lamp over dining table", "cane pendant light", "rattan pendant light dining", "pendant lights kitchen", "bamboo pendant lamp"],
     "jhoomar": ["jhoomar chandelier living room", "brass chandelier home", "chandelier dining room home", "glass chandelier living room", "chandelier above dining table", "modern chandelier home"],
     "wall_hangings": ["macrame wall hanging", "woven wall hanging bedroom", "textile wall hanging", "boho wall hanging living room", "kantha wall hanging", "wall tapestry bedroom"],
+    "boxes": ["carved wooden box", "brass box decor", "wooden jewellery box on dresser", "trinket box on shelf", "marble box decor", "inlay wooden box"],
+    "bookends": ["bookends on shelf", "brass bookends", "marble bookends", "ceramic sculpture shelf", "decorative object on bookshelf", "wooden sculpture decor"],
+    "frames": ["photo frame on side table", "wooden photo frame", "brass photo frame", "frames on console table", "picture frames on shelf", "silver photo frame"],
+    "sconces": ["brass wall sconce", "wall sconce closeup", "wall lamp beside mirror", "rattan wall sconce", "glass wall sconce", "sconce on white wall"],
     "rugs": ["dhurrie rug", "jute rug living room", "handwoven rug living room", "cotton dhurrie bedroom", "rug in living room", "kilim rug living room"],
 }
 _PACE = threading.Lock()
