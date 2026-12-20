@@ -153,7 +153,29 @@ def digest(snap):
 
 
 async def versions(fid, uid):
-    return [v async for v in db.pre5_versions.find({"family_id": fid, "unit_id": uid}, {"_id": 0, "book": 0, "snapshot": 0}).sort("n", -1)]
+    return [v async for v in db.pre5_versions.find({"family_id": fid, "unit_id": uid}, {"_id": 0, "book": 0, "snapshot": 0, "plan": 0}).sort("n", -1)]
+
+
+async def plan_sig(fid, uid):
+    import roomplan
+    return roomplan.sig(await roomplan.plan(fid, uid))
+
+
+async def plan_record(fid, uid):
+    import roomplan
+    pl = await roomplan.plan(fid, uid)
+    return {"plan_sig": roomplan.sig(pl), "plan": pl["rooms"]}  # SEL1: the version keeps the room plan it was made from
+
+
+async def changed(last, fid, uid, cur):
+    """'Changed since vN': the hearts (digest, as before) or the room plan's vibe rows / unticks (SEL1). Versions made before SEL1 carry no
+    plan signature — for them only a tick / untick made after the version counts, so nothing shows as changed by this release alone."""
+    if last["hash"] != cur:
+        return True
+    if "plan_sig" in last:
+        return last["plan_sig"] != await plan_sig(fid, uid)
+    e = await db.roomplan_edits.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "at": 1})
+    return bool(e and e["at"] > last["at"])
 
 
 async def hub_for(fid, uid, lst):
@@ -162,7 +184,7 @@ async def hub_for(fid, uid, lst):
     cur = digest(d)
     last = vs[0] if vs else None
     return {"vv": True, **d, "n_missing": len(d["missing"]), "hash": cur,
-            "version": last and {"n": last["n"], "at": last["at"], "changed": last["hash"] != cur},
+            "version": last and {"n": last["n"], "at": last["at"], "changed": await changed(last, fid, uid, cur)},
             "versions": [{"n": v["n"], "at": v["at"], "by": v["by"], "counts": v["counts"], "pages": v.get("pdf_pages")} for v in vs]}
 
 
@@ -273,7 +295,7 @@ async def older_hub(fid, uid):
     vs = await versions(fid, uid)
     cur, last = digest(snap), (vs[0] if vs else None)
     return {"vv": False, "older": True, "whole": snap["whole"], "spaces": snap["spaces"], "missing": [], "n_missing": 0, "hash": cur,
-            "version": last and {"n": last["n"], "at": last["at"], "changed": last["hash"] != cur},
+            "version": last and {"n": last["n"], "at": last["at"], "changed": await changed(last, fid, uid, cur)},
             "versions": [{"n": v["n"], "at": v["at"], "by": v["by"], "counts": v["counts"], "pages": v.get("pdf_pages")} for v in vs]}
 
 
@@ -343,7 +365,8 @@ async def _confirm(sid, b, user):
     counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
               "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
-         "snapshot": snap, "hash": digest(snap), "book": book, "pdf_path": path, "pdf_sha256": hashlib.sha256(data).hexdigest(), "pdf_pages": book["total"], "pdf_bytes": len(data), **({"book_note": note} if note else {})}
+         "snapshot": snap, "hash": digest(snap), "book": book, "pdf_path": path, "pdf_sha256": hashlib.sha256(data).hexdigest(), "pdf_pages": book["total"], "pdf_bytes": len(data), **({"book_note": note} if note else {}),
+         **await plan_record(fid, uid)}
     try:
         await db.pre5_versions.insert_one(v)
     except DuplicateKeyError:  # two taps at once: the unique (family, flat, n) index keeps one

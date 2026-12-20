@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { BookOpen, Download, SlidersHorizontal, X } from "lucide-react";
 import { api, errMsg, media } from "../lib/api";
 import { BookReader } from "../pages/book1/BookReader";
-import { useRoomPlan } from "./RoomPlan";
+import { TONE, useRoomPlan } from "./RoomPlan";
 import { SafeImg } from "../components/SafeImg";
 import { useHeart } from "./HeartHub";
 
@@ -13,9 +13,9 @@ const LABEL = { home: "Your home", indesign: "InDesign hearts", rooms: "Each roo
 function PlanList({ room }) {  // SEL1: the room plan, each product with its source
   if (!room?.products.length) return null;
   return <ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{room.products.map((p, i) => <li key={i} className="flex items-baseline gap-2">
-    <span className="w-24 shrink-0 truncate uppercase tracking-[0.12em] text-ink/45">{p.category}</span>
+    <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
     <span className={`min-w-0 flex-1 truncate ${["off", "skipped"].includes(p.source) ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
-    <span className="shrink-0 font-semibold text-[#A2384B]" data-testid="book2-plan-label">{p.label}</span></li>)}</ul>;
+    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${TONE[p.source]}`} data-testid="book2-plan-label">{p.label}</span></li>)}</ul>;
 }
 
 export function YourChoices({ sid }) {

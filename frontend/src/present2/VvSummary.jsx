@@ -22,7 +22,7 @@ export function VvSummary({ sid, onPage, onDraftPage, fid, unitId, family, fallb
     {tools}
     <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-end gap-2"><Badge v={d.version} /><Versions sid={sid} d={d} name={book?.family} /></div>
     {book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onPage} onDownload={dl} downloading={busy} downloadLabel="Download book (PDF)" />
-      : <div className="mx-auto aspect-[297/210] max-w-[1180px] animate-pulse rounded-[6px] bg-[#EFE8DC]" />}
+      : <div className="mx-auto grid aspect-[297/210] max-w-[1180px] animate-pulse place-items-center rounded-[6px] bg-[#EFE8DC] text-sm text-ink/55" data-testid="version-book-loading">Opening the book…</div>}
   </main>;
 }
 
@@ -38,6 +38,6 @@ export function OlderVersion({ sid, onPage }) {
   return <section className="mb-10 space-y-4" data-testid="older-version">
     <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-end gap-2"><Badge v={d.version} /><Versions sid={sid} d={d} name={book?.family} /></div>
     {book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onPage} onDownload={dl} downloading={busy} downloadLabel="Download book (PDF)" />
-      : <div className="mx-auto aspect-[297/210] max-w-[1180px] animate-pulse rounded-[6px] bg-[#EFE8DC]" />}
+      : <div className="mx-auto grid aspect-[297/210] max-w-[1180px] animate-pulse place-items-center rounded-[6px] bg-[#EFE8DC] text-sm text-ink/55" data-testid="version-book-loading">Opening the book…</div>}
   </section>;
 }

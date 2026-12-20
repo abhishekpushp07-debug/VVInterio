@@ -6,7 +6,7 @@ import { SafeImg } from "../components/SafeImg";
 import { src } from "./cards/Card";
 
 // SEL1: the room plan under each Heart room — hearted wins, the vibe fills the rest (untick = Not included, with Undo).
-const TONE = { hearted: "bg-[#A2384B] text-white", swapped: "bg-[#17628D] text-white", vibe: "bg-ink/80 text-white", default: "bg-white text-ink/70 ring-1 ring-ink/15", off: "bg-paper-2 text-ink/50", skipped: "bg-paper-2 text-ink/50" };
+export const TONE = { hearted: "bg-[#A2384B] text-white", swapped: "bg-[#17628D] text-white", vibe: "bg-ink/80 text-white", default: "bg-white text-ink/70 ring-1 ring-ink/15", off: "bg-paper-2 text-ink/50", skipped: "bg-paper-2 text-ink/50" };
 const fresh = (at) => at && Date.now() - new Date(at).getTime() < 10000;
 
 export function useRoomPlan(sid, dep) {
@@ -20,7 +20,7 @@ function Row({ p, room, sid, setPlan }) {
   const toggle = (on) => api.post(`/roomplan/${sid}/${on ? "tick" : "skip"}`, { room_id: room.id, category: p.category, item_ref: p.item_ref || "" })
     .then((r) => {
       setPlan(r.data);
-      toast.success(on ? `${p.title} is back in the plan` : `${p.title} — not included`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/${on ? "skip" : "tick"}`, { room_id: room.id, category: p.category, item_ref: p.item_ref || "" }).then((x) => setPlan(x.data)) } });
+      toast.success(on ? `${p.title} is back in the plan` : `${p.title} — not included`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/${on ? "skip" : "tick"}`, { room_id: room.id, category: p.category, item_ref: p.item_ref || "" }).then((x) => setPlan(x.data)).catch((e) => toast.error(errWithRef(e, "Couldn't undo"))) } });
     }).catch((e) => toast.error(errWithRef(e, "Couldn't save")));
   const tickable = p.source === "vibe" || p.source === "skipped";
   return <li className="flex items-center gap-3 py-2" data-testid={`plan-${room.id}-${p.category.replace(/\s+/g, "-")}`}>

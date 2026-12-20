@@ -154,7 +154,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
     </header>
     {older}
     {!d.n && <p className="rounded-3xl border border-dashed border-ink/15 px-6 py-8 text-center text-ink/60" data-testid="heart-empty">No hearts yet — tap ♥ on anything you love</p>}
-    {d.rooms.filter((sp) => d.vv || sp.n).map((sp) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} plan={rp.plan && { ...rp.plan, set: rp.setPlan }} />)}
+    {d.rooms.filter((sp) => d.vv || sp.n).map((sp) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} plan={rp.plan && { ...rp.plan, set: (x) => { rp.setPlan(x); vvHub.load(); } }} />)}
     {!d.vv && d.rooms.some((sp) => !sp.n) && <p className="text-sm text-ink/50" data-testid="heart-empty-rooms">Nothing hearted yet in {d.rooms.filter((sp) => !sp.n).map((sp) => sp.name).join(", ")}</p>}
     {(d.whole.items.length > 0 || d.n === 0) && <Room sp={d.whole} a={a} vv={d.vv} />}
     {view && <Viewer list={view.list} index={view.i} onIndex={(i) => { setView((v) => ({ ...v, i })); patch({ viewer: { asset_id: view.list[i].asset_id, caption: view.list[i].title, key: view.list[i].key } }); }}

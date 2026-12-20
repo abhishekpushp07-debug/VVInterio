@@ -231,6 +231,6 @@ async def tv_heart(s):
         vs = await pre5.versions(s["family_id"], uid)
         if vs:
             cur = pre5.digest(await pre5.hub_data(s["family_id"], uid, (await rooms_of(s["family_id"], uid))[1]))
-            badge = f"Changed since v{vs[0]['n']}" if vs[0]["hash"] != cur else f"v{vs[0]['n']} confirmed"
+            badge = f"Changed since v{vs[0]['n']}" if await pre5.changed(vs[0], s["family_id"], uid, cur) else f"v{vs[0]['n']} confirmed"
     return {"heart": True, "spaces": sps, "badge": badge, "n": d["n"], "to_choose": d["to_choose"], "n_missing": d["to_choose"],
             "room": ((s.get("focus") or {}).get("heart_room"))}

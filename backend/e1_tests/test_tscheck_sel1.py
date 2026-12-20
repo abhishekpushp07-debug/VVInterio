@@ -32,7 +32,7 @@ def room(plan, name):
 
 def test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked(o, fx):
     p = room(o.get(f"/roomplan/{fx['vv']['session']}").json(), "Living room")
-    assert p["sofa"]["label"] == "You chose ♥" and p["sofa"]["title"] == "uitest Specific sofa" and p["sofa"]["replaces"] == "Rounded linen sofa"
+    assert p["sofa"]["label"] == "You chose ♥" and p["sofa"]["title"].lower() == "uitest specific sofa" and p["sofa"]["replaces"] == "Rounded linen sofa"
     assert p["coffee table"]["label"] == "From your vibe" and p["coffee table"]["unticked"] is False
     assert p["rug"]["label"] == "Not included" and p["rug"]["unticked"] is True
 
@@ -78,13 +78,12 @@ def test_speed_14_rooms_and_40_hearts(o, fx):
     assert time.time() - t < 2
 
 
-def test_another_meeting_cannot_untick_this_family(fx):
+def test_front_desk_may_untick_like_it_may_heart(fx):  # the same meeting role as POST /card1/{sid}/heart
     fd = client_for("frontdesk@vvinterio.test")
-    r = fd.post(f"/roomplan/{fx['vv']['session']}/skip", json={"room_id": fx["vv"]["living"], "category": "sofa"})
-    assert r.status_code in (200, 403)  # front desk may run a meeting; the untick lands on this meeting's own family only
-    if r.status_code == 200:
-        assert db.card1_vibe_skips.count_documents({"category": "sofa", "family_id": {"$ne": db.present_sessions.find_one({"id": fx["vv"]["session"]})["family_id"]}, "session_id": fx["vv"]["session"]}) == 0
-        fd.post(f"/roomplan/{fx['vv']['session']}/tick", json={"room_id": fx["vv"]["living"], "category": "sofa"})
+    s, living = fx["vv"]["session"], fx["vv"]["living"]
+    assert fd.post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "coffee table"}).status_code == 200
+    assert fd.post(f"/roomplan/{s}/tick", json={"room_id": living, "category": "coffee table"}).status_code == 200
+    assert client_for("estimator@vvinterio.test").post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "coffee table"}).status_code == 403
 
 
 def jpeg():
@@ -170,3 +169,33 @@ def test_vv_flat_without_model_still_says_so(o):
         assert r.status_code == 400 and "no model" in r.text.lower()
     finally:
         give_back(b)
+
+
+def test_untick_after_confirm_is_changed_since(o, fx):
+    s, living = fx["vv"]["session"], fx["vv"]["living"]
+    assert o.post(f"/card1/{s}/confirm", json={"anyway": True}).status_code == 200
+    assert o.get(f"/card1/{s}/hub").json()["version"]["changed"] is False
+    o.post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "coffee table"})
+    assert o.get(f"/card1/{s}/hub").json()["version"]["changed"] is True
+    o.post(f"/roomplan/{s}/tick", json={"room_id": living, "category": "coffee table"})
+    assert o.get(f"/card1/{s}/hub").json()["version"]["changed"] is False  # back to what v was made from
+
+
+def test_a_version_made_before_sel1_is_not_changed_by_the_release(o, fx):
+    s = fx["vv"]["session"]
+    fid = db.present_sessions.find_one({"id": s})["family_id"]
+    last = db.pre5_versions.find_one({"family_id": fid}, sort=[("n", -1)])
+    db.pre5_versions.update_one({"id": last["id"]}, {"$unset": {"plan_sig": ""}})
+    db.roomplan_edits.delete_many({"family_id": fid})
+    try:
+        assert o.get(f"/card1/{s}/hub").json()["version"]["changed"] is False
+    finally:
+        db.pre5_versions.update_one({"id": last["id"]}, {"$set": {"plan_sig": last["plan_sig"]}})
+
+
+def test_skip_only_a_vibe_product_of_this_flat(o, fx):
+    s, living = fx["vv"]["session"], fx["vv"]["living"]
+    assert o.post(f"/roomplan/{s}/skip", json={"room_id": "nope", "category": "rug"}).status_code == 404
+    assert o.post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "zz-test"}).status_code == 400
+    assert o.post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "sofa"}).status_code == 400  # hearted, not from the vibe
+    assert not db.card1_vibe_skips.find_one({"category": {"$in": ["zz-test", "sofa"]}, "session_id": s})

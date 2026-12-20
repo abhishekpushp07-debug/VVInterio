@@ -16,7 +16,7 @@ export function useFullscreen(ref) {
   return { on, toggle };
 }
 
-export function Stage({ children, testid, full = true, className = "" }) {
+export function Stage({ children, testid, full = true, className = "", fsAt = "right-4 top-4" }) {
   const ref = useRef(null);
   const [bar, setBar] = useState(barHeight());
   const fs = useFullscreen(ref);
@@ -40,7 +40,7 @@ export function Stage({ children, testid, full = true, className = "" }) {
     style={{ height: fs.on ? "100vh" : `max(420px, calc(100vh - ${bar}px))` }} data-testid={testid} data-fullscreen={fs.on ? "on" : "off"}>
     {children}
     {full && <button type="button" onClick={fs.toggle} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}
-      className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-black/70"
+      className={`absolute ${fsAt} z-20 flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-black/70`}
       data-testid={`${testid}-fullscreen`}>{fs.on ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}{fs.on ? "Exit full screen" : "Full screen"}</button>}
   </div>;
 }

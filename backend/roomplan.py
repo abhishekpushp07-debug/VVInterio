@@ -1,5 +1,7 @@
 """SEL1 — one room plan per room (read-only resolver): the vibe, the pattern and one product per category (several where allowed).
 Order per category: hearted → Items & swaps (older families, read only) → the vibe's own products (untickable) → defaults. Never writes projects.sels."""
+import hashlib
+import json
 import re
 import time
 
@@ -8,7 +10,7 @@ from pydantic import BaseModel, Field
 
 import card1
 import present2
-from core import db, now_iso
+from core import AppError, db, now_iso
 from families import front
 from pre4 import AISLES
 
@@ -29,7 +31,8 @@ def norm(name):
 
 
 def entry(cat, source, title, asset_id=None, item_ref=None, **kw):
-    return {"category": cat, "source": source, "label": LABEL[source], "title": title, "asset_id": asset_id, "item_ref": item_ref, **kw}
+    from book1 import clean_title
+    return {"category": cat, "source": source, "label": LABEL[source], "title": clean_title(title), "asset_id": asset_id, "item_ref": item_ref, **kw}
 
 
 async def _items(keys):
@@ -172,6 +175,12 @@ async def plan(fid, uid):
     return {"family_id": fid, "unit_id": uid, "kind": kind, "rooms": out, "ms": round((time.perf_counter() - t0) * 1000, 1)}
 
 
+def sig(plan_doc):
+    """What the vibe adds and what was left out, per room — part of 'Changed since vN' (the CARD1 hearts are hashed by PRE5 as before)."""
+    rows = sorted((r["id"], p["category"], p["source"], p.get("item_ref") or "") for r in plan_doc["rooms"] for p in r["products"] if p["source"] in ("vibe", "skipped"))
+    return hashlib.sha256(json.dumps(rows).encode()).hexdigest()
+
+
 def filled(plan_doc):
     """{room_id: categories the vibe fills (ticked) or the family left out (unticked)} — these are never 'to choose'."""
     return {r["id"]: {p["category"] for p in r["products"] if p["source"] in ("vibe", "skipped")} for r in plan_doc["rooms"]}
@@ -189,16 +198,27 @@ class SkipIn(BaseModel):
     item_ref: str = Field("", max_length=200)
 
 
-@router.post("/{sid}/skip", summary="SEL1: untick a vibe product (that category shows 'Not included'; Undo = /tick)")
+async def edited(fid, uid):
+    await db.roomplan_edits.update_one({"family_id": fid, "unit_id": uid}, {"$set": {"at": now_iso()}}, upsert=True)
+
+
+@router.post("/{sid}/skip", summary="SEL1: untick a vibe product (that category shows 'Not included'; Undo = /tick). Only a vibe product of a room of this flat")
 async def skip(sid: str, b: SkipIn, user=Depends(front)):
     _, fid, uid = await card1.ctx(sid)
+    rm = next((r for r in (await plan(fid, uid))["rooms"] if r["id"] == b.room_id), None)
+    if not rm:
+        raise AppError(404, "That room isn't part of this flat")
+    if not any(p["category"] == b.category and p["source"] in ("vibe", "skipped") for p in rm["products"]):
+        raise AppError(400, "Nothing from the vibe to leave out there")
     await db.card1_vibe_skips.update_one({"family_id": fid, "unit_id": uid, "room_id": b.room_id, "category": b.category},
                                          {"$set": {"item_ref": b.item_ref, "at": now_iso(), "by": user["name"], "session_id": sid}}, upsert=True)
+    await edited(fid, uid)
     return await plan(fid, uid)
 
 
 @router.post("/{sid}/tick", summary="SEL1: tick a vibe product back (also the Undo of an untick)")
 async def tick(sid: str, b: SkipIn, user=Depends(front)):
     _, fid, uid = await card1.ctx(sid)
-    await db.card1_vibe_skips.delete_one({"family_id": fid, "unit_id": uid, "room_id": b.room_id, "category": b.category})
+    if (await db.card1_vibe_skips.delete_one({"family_id": fid, "unit_id": uid, "room_id": b.room_id, "category": b.category})).deleted_count:
+        await edited(fid, uid)
     return await plan(fid, uid)

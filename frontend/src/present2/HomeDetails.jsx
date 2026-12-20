@@ -33,10 +33,10 @@ export function HomeDetails({ sid, s, patch, onWalk }) {
   return <section className="mb-10 space-y-10" data-testid="p2-home" data-gallery={waiting ? "importing" : "embed"}>
     {waiting ? <Stage testid="p2-home-stage" full={false}><div className="grid h-full place-items-center text-center text-white" data-testid="p2-home-importing">
       <div><Loader2 className="mx-auto mb-5 h-8 w-8 animate-spin text-white/70" /><p className="font-serif text-3xl">Getting the photos ready…</p><p className="mt-2 text-sm text-white/60">This takes a few seconds the first time.</p></div></div></Stage>
-      : d.walkthrough && <Stage testid="p2-home-stage"><div className="absolute inset-0" data-testid="p2-home-walk">
+      : d.walkthrough && <Stage testid="p2-home-stage" fsAt="right-4 top-16"><div className="absolute inset-0" data-testid="p2-home-walk">
         {/* GAL2: full-bleed, sandboxed — no popups or top navigation, so a click inside never opens a new tab */}
         <Walkthrough w={d.walkthrough} view="gallery" mode={s.walk} onMode={(m) => patch({ walk: m })} testid="p2-home-walk" sandbox="allow-scripts allow-same-origin" />
-        <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white/85 backdrop-blur" data-testid="p2-home-staff-note">Photos not imported — Studio → Gallery</span></div></Stage>}
+        <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white/85 backdrop-blur" data-testid="p2-home-staff-note">Photos not imported — Studio → Gallery</span></div></Stage>}
     {below}
   </section>;
 }
