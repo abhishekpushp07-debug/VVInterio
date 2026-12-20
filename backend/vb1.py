@@ -6,7 +6,9 @@ import time
 from fastapi import APIRouter, Depends
 
 import taxonomy as tx
-from core import db
+from pydantic import BaseModel
+
+from core import AppError, db, now_iso, owner_only
 from families import front
 
 router = APIRouter(prefix="/api/vb1", tags=["VB1 Vibe Board"])
@@ -29,6 +31,10 @@ SPACE_RULES = [
 ]
 
 
+ANY_GROUPS = {"Lighting", "Decor"}
+ANY_SOFT = {"rug", "curtains", "cushions", "throws"}
+
+
 def space_kinds(name):
     """'Bedroom 2' → ['Bedroom'];  'Living & Dining' → ['Living', 'Dining'] (every part counts);  unknown → []."""
     n = (name or "").lower()
@@ -43,7 +49,12 @@ def space_kinds(name):
 
 def fits(category, space_name):
     """Room fit: does this taxonomy category belong in that space? (bed → every bedroom; sofa → living; vanity → washrooms)."""
-    return bool(set(tx.rooms(category)) & set(space_kinds(space_name))) if category in tx.T else False
+    if category not in tx.T:
+        return False
+    kinds = set(space_kinds(space_name))
+    if kinds and (tx.group(category) in ANY_GROUPS or category in ANY_SOFT and kinds != {"Bathroom"}):
+        return True  # VB1 room-fit table: lights, rugs, curtains, art, mirrors, decor, plants → any room
+    return bool(set(tx.rooms(category)) & kinds)
 
 
 def room_fit_table():
@@ -72,28 +83,52 @@ def _colours(b):
     return [r.get("hex") for r in roles if isinstance(r, dict) and r.get("hex")]
 
 
+INDIAN = {"indian", "heritage", "jaipur", "kerala", "chettinad", "mughal", "goan", "rajasthani", "banarasi", "konkan", "bengal", "himalayan", "pondicherry",
+          "mysore", "mumbai", "kutch", "ladakh", "hyderabadi", "nizam", "courtyard", "sandalwood"}
+FAMILIES = [("whole", "For your whole home"), ("indian", "Indian & heritage"), ("minimal", "Minimal & calm"), ("modern", "Modern"), ("royal", "Luxe"),
+            ("curated", "Designs"), ("palette", PALETTE_SECTION)]
+WHOLE_KINDS = {"Living", "Master bedroom", "Dining"}
+
+
+def family(v):
+    if v["source"] == "palette":
+        return "palette"
+    if v["source"] == "curated":
+        return "curated"
+    words = set(re.findall(r"[a-z]+", f"{v['title']} {v['style']}".lower()))
+    return "indian" if words & INDIAN else v["level"] if v["level"] in ("minimal", "modern", "royal") else "modern"
+
+
+def whole_ok(v):
+    """'For your whole home': the vibe has room boards for the living, the master bedroom and the dining room."""
+    return WHOLE_KINDS <= {k for b in v["boards"] for k in space_kinds(b["room"])}
+
+
 async def merged(force=False):
-    """[{code, source, section, style, level, title, colours, boards:[{code, room, picture}], dupes:[codes]}] — Inspirational = whatever this environment shows
-    (never a fixed 41); curated + palettes when approved / visible; deduplicated by (title, colours): the first source wins, others become dupes."""
+    """[{code, source, section, family, style, level, title, colours, palette, boards:[{code, room, asset_id}], dupes:[codes], whole_home}] — Inspirational =
+    whatever this environment shows (never a fixed 41); curated only when approved (drafts never), palettes as colour boards; one vibe = same title +
+    same colours, its boards are its room boards. A second board for the SAME room with the SAME item list — or an exact repeat across sources — is a
+    duplicate and collapses into the first (kept in `dupes`, never deleted). Cached 2 min."""
     if _cache["v"] is not None and not force and time.time() - _cache["at"] < 120:
         return _cache["v"]
     import insp1
     rows = []
     for g in await insp1.gallery_rows():
-        rows.append({"code": g["code"], "source": "inspirational", "section": g.get("level_label") or g["level"], "style": g.get("style"), "level": g["level"],
-                     "title": g.get("title"), "room": g.get("room"), "colours": [c.get("hex") if isinstance(c, dict) else c for c in g.get("palette") or []], "picture": g.get("render_id")})
+        pal = [c if isinstance(c, dict) else {"hex": c} for c in g.get("palette") or []]
+        rows.append({"code": g["code"], "source": "inspirational", "style": g.get("style"), "level": g["level"], "title": g.get("title"), "room": g.get("room"),
+                     "colours": [c.get("hex") for c in pal], "palette": [{"hex": c.get("hex"), "name": c.get("name")} for c in pal], "asset_id": g.get("asset_id"),
+                     "story": g.get("story") or g.get("subtitle"), "mood_words": g.get("mood_words") or []})
     seen_codes = {r["code"] for r in rows}
-    async for b in db.boards.find({"code": {"$nin": list(seen_codes)}}, {"_id": 0}):
-        src = _source(b)
-        if src == "inspirational" or _hidden(b) or str(b.get("status") or "").lower() not in ("approved", "concept"):
+    async for b in db.boards.find({"code": {"$nin": list(seen_codes)}, "test_only": {"$ne": True}}, {"_id": 0}):
+        src, st = _source(b), str(b.get("status") or "").lower()
+        if src == "inspirational" or _hidden(b) or st not in ("approved", "concept") or (src == "curated" and st != "approved"):
             continue
-        if src == "curated" and str(b.get("status") or "").lower() != "approved":
-            continue
-        rows.append({"code": b["code"], "source": src, "section": PALETTE_SECTION if src == "palette" else (b.get("collection") or "Designs"),
-                     "style": b.get("name"), "level": str(b.get("level") or (b.get("approved_levels") or ["modern"])[0]).lower(), "title": b.get("name"),
-                     "room": b.get("hero_room"), "colours": _colours(b), "picture": None, "colours_only": src == "palette"})
-    # one vibe = same title + same colours; its boards are its room boards (a room board beats Whole home). A second board for the SAME room with the SAME item list in
-    # the same vibe — or an exact repeat across sources — is a duplicate and collapses into the first (kept in `dupes`, never deleted).
+        roles = [r for r in b.get("roles") or [] if isinstance(r, dict) and r.get("hex")]
+        im = next((i for i in b.get("images") or [] if isinstance(i, dict) and i.get("asset_id")), None)
+        rows.append({"code": b["code"], "source": src, "style": b.get("name"), "level": str(b.get("level") or (b.get("approved_levels") or ["modern"])[0]).lower(),
+                     "title": b.get("name"), "room": b.get("hero_room"), "colours": [r["hex"] for r in roles],
+                     "palette": [{"hex": r["hex"], "name": r.get("name") or r.get("role")} for r in roles], "asset_id": None if src == "palette" else (im or {}).get("asset_id"),
+                     "story": b.get("story") or b.get("subtitle"), "mood_words": b.get("mood_words") or [], "colours_only": src == "palette"})
     sig = {}
     async for b in db.boards.find({"code": {"$in": [r["code"] for r in rows]}}, {"_id": 0, "code": 1, "furniture": 1, "lighting": 1, "decor": 1}):
         names = sorted(str(i.get("name") if isinstance(i, dict) else i).strip().lower() for f in ("furniture", "lighting", "decor") for i in b.get(f) or [])
@@ -103,16 +138,47 @@ async def merged(force=False):
         k = ((r["title"] or "").strip().lower(), tuple(str(c).lower() for c in r["colours"] if c))
         v = by.get(k) if k[0] else None
         if v is None:
-            v = by[k] = {**{f: r[f] for f in ("code", "source", "section", "style", "level", "title", "colours")}, "colours_only": r.get("colours_only", False),
-                         "boards": [], "dupes": []}
+            v = by[k] = {**{f: r[f] for f in ("code", "source", "style", "level", "title", "colours", "palette", "asset_id", "story", "mood_words")},
+                         "colours_only": r.get("colours_only", False), "boards": [], "dupes": []}
             out.append(v)
         room = (r.get("room") or "Whole home").strip()
         if any(x["room"].lower() == room.lower() and sig.get(x["code"]) == sig.get(r["code"]) for x in v["boards"]) or (r["source"] != v["source"] and v["boards"]):
             v["dupes"].append(r["code"])
         else:
-            v["boards"].append({"code": r["code"], "room": room, "picture": r.get("picture")})
+            v["boards"].append({"code": r["code"], "room": room, "asset_id": r.get("asset_id")})
+    for v in out:
+        v["family"] = family(v)
+        v["section"] = dict(FAMILIES)[v["family"]]
+        v["whole_home"] = not v["colours_only"] and whole_ok(v)
     _cache.update(at=time.time(), v=out)
     return out
+
+
+async def group_of(code):
+    """The room boards of the vibe this board belongs to ([] when it is not a merged vibe board, e.g. a test or hidden board)."""
+    for v in await merged():
+        if any(b["code"] == code for b in v["boards"]) or code in v["dupes"]:
+            return v["boards"]
+    return []
+
+
+async def vibe_of(code):
+    for v in await merged():
+        if v["code"] == code or any(b["code"] == code for b in v["boards"]) or code in v["dupes"]:
+            return v
+    return None
+
+
+def media(aid, size="card"):
+    return f"/api/media/{aid}/{size}" if aid else None
+
+
+def card(v):
+    """A light Vibe Board card (no prices, no product lists)."""
+    return {"code": v["code"], "title": v["title"], "style": v["style"], "source": v["source"], "family": v["family"], "palette": v["palette"][:6],
+            "colours_only": v["colours_only"], "whole_home": v["whole_home"], "rooms": [b["room"] for b in v["boards"]], "story": v.get("story"),
+            "board_codes": [b["code"] for b in v["boards"]],
+            "thumb_url": media(v["asset_id"]), "large_url": media(v["asset_id"], "large"), "asset_id": v["asset_id"]}
 
 
 @router.get("/room-fit", summary="VB1: the LIB1 room-fit table (category → room kinds) and a space-name matcher check")
@@ -121,11 +187,79 @@ async def get_room_fit(space: str = "", category: str = "", user=Depends(front))
             **({"fits": fits(category, space)} if space and category else {})}
 
 
-@router.get("/boards", summary="VB1: every vibe board this environment has — curated + Inspirational + colour palettes, deduplicated, by section")
+@router.get("/boards", summary="VB1: every vibe board this environment has — curated + Inspirational + colour palettes, deduplicated, as sectioned rows")
 async def get_boards(user=Depends(front)):
     rows = await merged()
-    secs = {}
-    for r in rows:
-        secs.setdefault(r["section"], []).append(r)
+    secs = []
+    for k, name in FAMILIES:
+        vs = [v for v in rows if (v["whole_home"] if k == "whole" else v["family"] == k)]
+        if vs:
+            secs.append({"key": k, "name": name, "count": len(vs), "boards": [card(v) for v in vs]})
     return {"count": len(rows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette")},
-            "dupes_collapsed": sum(len(r["dupes"]) for r in rows), "sections": [{"name": k, "count": len(v), "boards": v} for k, v in secs.items()]}
+            "dupes_collapsed": sum(len(r["dupes"]) for r in rows), "sections": secs}
+
+
+def _tile(i):
+    return {"name": i["name"], "category": i.get("category"), "category_label": i.get("category_label"), "group": i.get("group")}
+
+
+@router.get("/boards/{code}", summary="VB1 board detail: the untouched board picture, swatches, its room boards, 'In this board' (own crops + seen products) and 'Also in this vibe' by category")
+async def get_board(code: str, user=Depends(front)):
+    import lib1
+    v = await vibe_of(code)
+    if not v:
+        raise AppError(404, "No such vibe board")
+    b = next((x for x in v["boards"] if x["code"] == code), None) or v["boards"][0]
+    out = {"vibe": card(v), "board": {**b, "large_url": media(b["asset_id"], "large"), "thumb_url": media(b["asset_id"])},
+           "boards": [{**x, "thumb_url": media(x["asset_id"])} for x in v["boards"]], "in_board": [], "also": [], "flag": None}
+    if v["colours_only"]:
+        return {**out, "empty": None}
+    d = await lib1.board_items(b["code"], user)
+    out["flag"] = d.get("flag")
+    for i in d["items"]:
+        th = i["thumb"]
+        if th.get("how") == "board crop" and not out["flag"]:
+            out["in_board"].append({**_tile(i), "kind": "listed", "asset_id": th.get("asset_id"), "low_res": bool(th.get("low_res")), "key": th.get("key")})
+        else:
+            pic = th.get("asset_id") if th.get("how") not in (None, "name tile", "board crop") else None
+            out["also"].append({**_tile(i), "kind": "listed", "asset_id": pic, "lookalike": bool(pic), "how": th.get("how") if pic else "name tile"})
+    for sp in d["seen_products"]:
+        out["in_board"].append({"name": sp["title"], "category": sp["category"], "category_label": sp["category_label"], "group": None, "kind": "seen",
+                                "asset_id": sp["thumb"]["asset_id"], "low_res": bool(sp["thumb"].get("low_res")), "key": sp["key"]})
+    import taxonomy as tx
+    order = {k: n for n, k in enumerate(tx.T)}
+    for g in ("in_board", "also"):
+        out[g].sort(key=lambda x: (order.get(x["category"], 999), x["name"]))
+    out["empty"] = None if out["in_board"] or out["also"] else "No products listed for this board"
+    return out
+
+
+class SettingsIn(BaseModel):
+    legacy_tabs: bool
+
+
+@router.get("/settings", summary="VB1: InDesign shows only 'Vibe Board' unless the Owner brings back Designs / Home Vibe / Room by Room (hidden, never deleted)")
+async def get_settings(user=Depends(front)):
+    s = await db.app_settings.find_one({"key": "vb1_legacy_tabs"}, {"_id": 0}) or {}
+    return {"legacy_tabs": bool(s.get("value")), "can_edit": user["role"] == "Owner"}
+
+
+@router.patch("/settings", summary="VB1 (Owner): bring back / hide the old InDesign sub-tabs")
+async def set_settings(b: SettingsIn, user=Depends(owner_only("Only the Owner can change the InDesign sub-tabs"))):
+    await db.app_settings.update_one({"key": "vb1_legacy_tabs"}, {"$set": {"key": "vb1_legacy_tabs", "value": b.legacy_tabs, "by": user["name"], "at": now_iso()}}, upsert=True)
+    return {"legacy_tabs": b.legacy_tabs}
+
+
+@router.get("/{sid}/state", summary="VB1: this meeting's flat rooms and which vibe board each room uses (its own, else Whole home) — for 'Use this vibe'")
+async def get_state(sid: str, user=Depends(front)):
+    import card1
+    import roomplan
+    _, fid, uid = await card1.ctx(sid)
+    sp = await card1.flat_spaces(fid, uid, user)
+    rows = (await card1.state(fid, uid))["selections"]
+    looks = [r for r in rows if r["kind"] in roomplan.LOOKS]
+    use = {}
+    for r in looks:  # latest wins (rows come oldest first); earlier design / vibe / palette hearts count too (rule 18, read only)
+        use[r.get("room_id") or "whole"] = {"key": r["key"], "code": r["key"].split(":", 1)[-1], "kind": r["kind"], "title": r.get("title"), "at": r.get("at"),
+                                            "earlier": r["kind"] != "board" or not r.get("look")}
+    return {"spaces": [{"id": x["id"], "name": x["name"]} for x in sp], "use": use}

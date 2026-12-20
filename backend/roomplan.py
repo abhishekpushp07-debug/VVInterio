@@ -78,13 +78,55 @@ async def _vibe_products(vibe, room, layout_id):
         if b and b.get("style_id"):
             slots = (await _rev_rooms(layout_id=layout_id, style_id=b["style_id"])).get(norm_room(room), [])
         if b and not slots:
-            texts = ((b.get("room_items") or {}).get(room) or (b.get("furniture") or []) + (b.get("lighting") or []))
-            code = b.get("code") or ref
-            got = await board_pictures(code, texts)
-            return [entry((got.get(t) or {}).get("cat") or norm(t), "vibe", (got.get(t) or {}).get("title") or t, (got.get(t) or {}).get("asset_id"), f"{kind}:{ref}:{i}", board_item=t,
-                          board=code, item_key=(got.get(t) or {}).get("key"), match=(got.get(t) or {}).get("how"), credit=(got.get(t) or {}).get("credit")) for i, t in enumerate(texts)]
+            pairs = await vibe_texts(b, room, not vibe.get("room_id"))
+            got = {}
+            for code in dict.fromkeys(c for c, _ in pairs):
+                got[code] = await board_pictures(code, [t for c, t in pairs if c == code])
+            out = []
+            for i, (code, t) in enumerate(pairs):
+                g = got[code].get(t) or {}
+                out.append(entry(g.get("cat") or norm(t), "vibe", g.get("title") or t, g.get("asset_id"), f"{kind}:{code}:{i}", board_item=t, board=code, item_key=g.get("key"),
+                                 match=g.get("how"), credit=g.get("credit"), lookalike=g.get("how") == "ai_lookalike" or None))
+            return out
     its = await _items(k for _, k in slots)
     return [entry(norm(s), "vibe", (its.get(k) or {}).get("title") or (its.get(k) or {}).get("name") or s, _asset(its.get(k)), f"item:{k}") for s, k in slots]
+
+
+async def vibe_texts(b, room, whole):
+    """VB1: [(board code, item name)] for this room. A board's own room list wins (room_items). Otherwise its furniture / lighting / decor whose LIB1
+    category fits the room (room-fit table) — one per category. Whole home: the vibe's other room boards (same title + colours, VB1 merge) add the
+    categories this board lacks — for Whole home and for a room alike — the board made for this kind of room first (Master bedroom board → its bed),
+    then the chosen board. A room's own board keeps unknown-category items, and keeps its whole list when nothing in it fits."""
+    import taxonomy as tx
+    import vb1
+    code = b.get("code")
+    own = (b.get("room_items") or {}).get(room)
+    if own:
+        return [(code, t) for t in own]
+    kinds = set(vb1.space_kinds(room))
+    boards = [b]
+    grp = await vb1.group_of(code)
+    if grp:
+        more = {x["code"]: x async for x in db.boards.find({"code": {"$in": [g["code"] for g in grp if g["code"] != code]}}, {"_id": 0, "code": 1, "furniture": 1, "lighting": 1, "decor": 1})}
+        rest = [{**more[g["code"]], "_room": g["room"]} for g in grp if g["code"] in more]
+        mine = {**b, "_room": next((g["room"] for g in grp if g["code"] == code), "")}
+        boards = sorted([mine] + rest, key=lambda x: (not (set(vb1.space_kinds(x["_room"])) & kinds), x is not mine))
+        b = mine
+    out, cats = [], set()
+    for bb in boards:
+        for t in (bb.get("furniture") or []) + (bb.get("lighting") or []) + (bb.get("decor") or []):
+            c = tx.of(t)
+            if c is None and (whole or bb is not b):
+                continue
+            if c is not None and not vb1.fits(c, room):
+                continue
+            k = c or norm(t)
+            if k not in cats:
+                cats.add(k)
+                out.append((bb.get("code"), t))
+    if not out and not whole:
+        out = [(code, t) for t in (b.get("furniture") or []) + (b.get("lighting") or [])]
+    return out
 
 
 def la_key(name):

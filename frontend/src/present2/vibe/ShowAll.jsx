@@ -1,0 +1,47 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Heart } from "lucide-react";
+import { VibeCard } from "./VibeCard";
+import { around } from "../../lib/imageCache";
+import { src } from "../cards/Card";
+
+// VB1 — Show All: an in-presentation overlay grid of one row — 5×5 per page at 1280, 4×4 at 1024, 2 columns on a phone; arrows, keys, swipe, Back.
+const perPage = () => (window.innerWidth >= 1280 ? 25 : window.innerWidth >= 1024 ? 16 : 10);
+
+export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
+  const [per, setPer] = useState(perPage);
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(row.boards.length / per));
+  const list = useMemo(() => row.boards.slice(page * per, page * per + per), [row, page, per]);
+  const touch = useRef(null);
+  const go = useCallback((d) => setPage((p) => Math.min(pages - 1, Math.max(0, p + d))), [pages]);
+  useEffect(() => { const r = () => setPer(perPage()); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
+  useEffect(() => { onPage?.(page); around(row.boards, page * per, (v) => v.thumb_url && src(v.thumb_url), 1, Math.min(per, 25)); }, [page, per]);  // eslint-disable-line react-hooks/exhaustive-deps -- warm the next page
+  useEffect(() => {
+    const k = (e) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [go, onClose]);
+  const btn = "flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white text-ink transition-colors hover:bg-paper-2 disabled:opacity-30";
+  return <div className="fixed inset-0 z-50 overflow-y-auto bg-paper" role="dialog" aria-modal="true" aria-label={`${row.name} — all vibes`} data-testid="vb-showall"
+    onTouchStart={(e) => { touch.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (touch.current ?? 0); if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); }}>
+    <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink/10 bg-paper/90 px-4 py-3 backdrop-blur-xl sm:px-8">
+      <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink hover:bg-paper-2" data-testid="vb-showall-back"><ArrowLeft className="h-4 w-4" />Back to Vibe Board</button>
+      <h2 className="hidden truncate font-serif text-2xl font-semibold text-ink sm:block" data-testid="vb-showall-title">{row.name}</h2>
+      <div className="flex items-center gap-2">
+        <span className="text-xs tabular-nums text-ink/55" data-testid="vb-showall-page">{page + 1} / {pages}</span>
+        <button type="button" className={btn} onClick={() => go(-1)} disabled={page === 0} aria-label="Previous page" data-testid="vb-showall-prev"><ChevronLeft className="h-5 w-5" /></button>
+        <button type="button" className={btn} onClick={() => go(1)} disabled={page >= pages - 1} aria-label="Next page" data-testid="vb-showall-next"><ChevronRight className="h-5 w-5" /></button>
+      </div>
+    </header>
+    <div className="mx-auto grid max-w-[1720px] grid-cols-2 gap-x-4 gap-y-6 px-4 py-6 sm:px-8 lg:grid-cols-4 xl:grid-cols-5" data-testid="vb-showall-grid">
+      {list.map((v) => <div key={v.code} className="space-y-2">
+        <VibeCard v={v} size="grid" use={inUse(v)} onOpen={() => onOpen(v)} testid={`vb-showall-card-${v.code}`} />
+        {!v.colours_only && <div className="flex gap-2">
+          <button type="button" onClick={() => onUse(v)} className="min-h-[40px] flex-1 rounded-full bg-ink px-3 text-xs font-semibold text-white transition-transform active:scale-[0.98]" data-testid={`vb-showall-use-${v.code}`}>Use this vibe</button>
+          <button type="button" onClick={() => onUse(v)} className={`flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-white ${inUse(v) ? "text-[#A2384B]" : "text-ink"}`} aria-label="Heart this vibe" data-testid={`vb-showall-heart-${v.code}`}>
+            <Heart className="h-4 w-4" fill={inUse(v) ? "currentColor" : "none"} /></button>
+        </div>}
+      </div>)}
+    </div>
+  </div>;
+}

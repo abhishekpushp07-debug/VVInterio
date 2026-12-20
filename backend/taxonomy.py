@@ -34,7 +34,7 @@ T = {
     "rug": ("Soft goods", "Rug", ["rug", "carpet", "dhurrie", "durrie", "kilim", "mat", "runner"], ["Living", "Master bedroom", "Dining"]),
     "curtains": ("Soft goods", "Curtains", ["curtain", "drape", "drapery", "sheer", "blind", "roman blind", "valance"], ["Living", "Master bedroom", "Bedroom"]),
     "cushions": ("Soft goods", "Cushions", ["upholstery fabric", "fabric", "cushion", "pillow", "bolster", "cushion cover"], ["Living", "Master bedroom"]),
-    "bedding": ("Soft goods", "Bedding", ["bed runner", "scarf", "mattress", "bedding", "bedsheet", "bed sheet", "duvet", "quilt", "comforter", "bedspread", "bed linen", "coverlet"], ["Master bedroom", "Bedroom"]),
+    "bedding": ("Soft goods", "Bedding", ["bed runner", "scarf", "mattress", "bedding", "bedsheet", "bed sheet", "duvet", "quilt", "comforter", "bedspread", "bed linen", "coverlet", "bedcover", "bed cover"], ["Master bedroom", "Bedroom"]),
     "throws": ("Soft goods", "Throws", ["throw", "blanket", "shawl"], ["Living", "Master bedroom"]),
     "wall_art": ("Decor", "Wall art", ["embroidery", "motif", "warli", "wall art", "art", "artwork", "painting", "print", "canvas", "poster", "line art", "mural", "pichwai", "madhubani", "tapestry", "gallery wall"], ["Living", "Master bedroom", "Dining"]),
     "mirror": ("Decor", "Mirror", ["mirror"], ["Living", "Master bedroom", "Bathroom", "Foyer"]),
