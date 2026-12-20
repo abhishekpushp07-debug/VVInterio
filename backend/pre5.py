@@ -91,11 +91,25 @@ async def hub_data(fid, uid, lst):
                 its = [from_card(card1.product_card(dflt, c, sp), "default", "Default")]
             else:
                 its = []
-                missing.append({"space_id": sp["id"], "space": sp["name"], "category_id": c["id"], "category": c["name"]})
             out_c.append({"id": c["id"], "name": c["name"], "state": "picked" if ps else "default" if dflt else "missing", "items": its})
+        missing += missing_in(sp, mine)
         extras = [pick(r, det, r.get("source")) for r in mine if r["key"] not in used]
         spaces.append({"id": sp["id"], "name": sp["name"], "size": size(sp), "looks": looks, "pattern": pattern, "categories": out_c, "extras": extras})
     return {"whole": whole, "spaces": spaces, "missing": missing}
+
+
+def missing_in(sp, mine):
+    """HRT1: the one 'to choose' rule (Confirm sheet + Heart). A room's pattern is to choose when the room offers patterns and has
+    no pick and no default; a product category (allow-several or not) when it has no pick and no default — unless it is optional.
+    `mine` = this room's available selections."""
+    out = []
+    if sp.get("patterns") and not any(r["kind"] == "pattern" for r in mine) and not any(x.get("default") for x in sp["patterns"]):
+        out.append({"space_id": sp["id"], "space": sp["name"], "category_id": None, "category": "Pattern"})
+    for c in sp.get("categories") or []:
+        if c.get("optional") or any(r.get("category_id") == c["id"] for r in mine) or any(x.get("default") for x in c.get("products") or []):
+            continue
+        out.append({"space_id": sp["id"], "space": sp["name"], "category_id": c["id"], "category": c["name"]})
+    return out
 
 
 def size(sp):

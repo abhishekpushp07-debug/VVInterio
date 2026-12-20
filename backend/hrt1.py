@@ -68,9 +68,10 @@ async def heart_data(fid, uid):
                 pattern = row(pats[-1], det, "Pattern")
             elif dp:
                 pattern = {**pre5.from_card(card1.pattern_card(dp, sp), "default", "Default"), "id": None}
+            elif not sp.get("patterns"):
+                pattern = None  # this room offers no patterns — nothing to choose
             else:
                 pattern = {**pre5.item("missing", "Pattern", pre5.ref(None, None), "Not chosen"), "id": None}
-                missing.append({"category_id": None, "category": "Pattern"})
             for c in sp.get("categories") or []:
                 ps = [r for r in mine if r.get("category_id") == c["id"] and r["id"] not in used]
                 used |= {r["id"] for r in ps}
@@ -81,8 +82,9 @@ async def heart_data(fid, uid):
                     its, state = [{**pre5.from_card(card1.product_card(dflt, c, sp), "default", "Default"), "id": None}], "default"
                 else:
                     its, state = [], "missing"
-                    missing.append({"category_id": c["id"], "category": c["name"]})
                 cats.append({"id": c["id"], "name": c["name"], "state": state, "items": its})
+        if vv:  # the same rule as the Confirm sheet (pre5.missing_in), on available hearts
+            missing = pre5.missing_in(sp, [r for r in mine if not r.get("unavailable")])
         extra_pats = [row(r, det, "Pattern", r["key"] in lock) for r in pats] if not vv else [row(r, det, "Pattern") for r in pats[:-1]]
         products = [row(r, det, r.get("category") or r.get("source"), r["key"] in lock) for r in mine if r["id"] not in used and r.get("kind") == "product"]
         used |= {x["id"] for x in products}
