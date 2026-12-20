@@ -3,6 +3,7 @@ Claims queued PDF jobs one at a time; per page: every embedded picture at origin
 then pdf1_filters.classify marks small, near-duplicate and repeated (logo/header) pictures as filtered. Exits when nothing is queued."""
 import io
 import os
+import json
 import sys
 import time
 import uuid
@@ -258,6 +259,13 @@ def claim():
 
 
 def main():
+    try:  # REL2: if memory ever runs out, the kernel stops this worker — never the API
+        open("/proc/self/oom_score_adj", "w").write("1000")
+    except OSError:
+        pass
+    if sys.argv[1:2] == ["--reread"]:  # FIX1 Re-read page, run here so the API process never loads OCR
+        print(json.dumps({"photos": reread(sys.argv[2], int(sys.argv[3]))}), flush=True)
+        return
     while (j := claim() or (time.sleep(3) or claim())):  # one late look, so a job queued as we finish isn't left waiting
         try:
             process(j)

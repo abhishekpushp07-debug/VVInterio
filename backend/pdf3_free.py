@@ -11,6 +11,32 @@ import pymupdf as fitz
 from PIL import Image
 
 OCR_DPI = 200
+OCR_NEED_MB = int(os.environ.get("PDF_OCR_NEED_MB") or 700)  # REL2: the built-in OCR peaks ~650 MB on an A4 page — never start it without that much room
+
+
+def free_mb():
+    """Memory this container can still use (cgroup v2 → v1 → host), page cache counted as free."""
+    try:
+        mx = open("/sys/fs/cgroup/memory.max").read().strip()
+        if mx != "max":
+            stat = dict(l.split() for l in open("/sys/fs/cgroup/memory.stat"))
+            return (int(mx) - int(open("/sys/fs/cgroup/memory.current").read()) + int(stat.get("inactive_file", 0))) // 2**20
+    except (OSError, ValueError):
+        pass
+    try:
+        mx = int(open("/sys/fs/cgroup/memory/memory.limit_in_bytes").read())
+        if mx < 2**60:
+            return (mx - int(open("/sys/fs/cgroup/memory/memory.usage_in_bytes").read())) // 2**20
+    except (OSError, ValueError):
+        pass
+    return int(open("/proc/meminfo").read().split("MemAvailable:")[1].split()[0]) // 1024
+
+
+def roomy():
+    ok = free_mb() >= OCR_NEED_MB
+    if not ok:
+        print(f"OCR skipped: {free_mb()} MB free, needs {OCR_NEED_MB} MB", flush=True)
+    return ok
 LANGS = "eng+hin"
 MATERIALS = ["solid wood", "mango wood", "sheesham", "teak", "oak", "walnut", "ash", "beech", "rosewood", "acacia", "bamboo", "rattan", "cane", "wicker", "jute",
              "marble", "granite", "terrazzo", "travertine", "stone", "brass", "copper", "bronze", "iron", "steel", "stainless steel", "aluminium", "chrome", "gold",
@@ -78,7 +104,7 @@ def rapid():
             import logging
             from rapidocr import RapidOCR
             logging.getLogger("RapidOCR").setLevel(logging.ERROR)
-            _rapid = RapidOCR()
+            _rapid = RapidOCR(params={"EngineConfig.onnxruntime.intra_op_num_threads": 2, "EngineConfig.onnxruntime.inter_op_num_threads": 1})  # REL2: no thread pool per core
         except Exception:  # noqa: BLE001
             _rapid = False
     return _rapid or None
@@ -94,7 +120,7 @@ def rapid_lines(img):
     for box, t, sc in zip(r.boxes, r.txts, r.scores):
         xs, ys = [p[0] for p in box], [p[1] for p in box]
         if t.strip() and float(sc) > 0.5:
-            out.append((t.strip(), (min(xs), min(ys), max(xs), max(ys)), float(sc)))
+            out.append((t.strip(), (float(min(xs)), float(min(ys)), float(max(xs)), float(max(ys))), float(sc)))  # plain floats: numpy floats cannot be stored
     return out
 
 
@@ -137,7 +163,7 @@ def osd_angle(img):
 def ocr_page(page):
     """→ (lines [(text, bbox, size)] in the upright frame, to_frame(rect) mapping PDF rects into that frame) or None when OCR is unavailable."""
     if engine() == "builtin":
-        return builtin_page(page) if rapid() else None
+        return builtin_page(page) if rapid() and roomy() else None  # REL2: low memory → the page is read without OCR instead of the server being killed
     pix = page.get_pixmap(dpi=OCR_DPI)
     img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("L")
     angle = osd_angle(img)

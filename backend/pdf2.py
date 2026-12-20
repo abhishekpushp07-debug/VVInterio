@@ -3,7 +3,9 @@
 Adds go through prod1.add_pictures / pat1.add_items (their limits + duplicate rules), each item keeping "PDF name · p.N". Prices are never stored."""
 import asyncio
 import hashlib
+import json
 import os
+import sys
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
@@ -318,13 +320,17 @@ async def add(jid: str, b: AddIn, user=Depends(vv1.editor)):
 
 @router.post("/pdfs/{jid}/pages/{n}/reread", summary="FIX1: Re-read page — rebuild only this page's pictures (ones already added stay)")
 async def reread_page(jid: str, n: int, user=Depends(vv1.editor)):
-    import pdf1_worker
     j = await job(jid)
     if j["status"] != "done":
         raise AppError(409, "Wait until the PDF is read")
     if not 1 <= n <= (j.get("pages") or 0):
         raise AppError(404, "No such page")
-    found = await run_in_threadpool(pdf1_worker.reread, jid, n)
+    p = await asyncio.create_subprocess_exec("nice", "-n", "10", sys.executable, os.path.join(pdf1.HERE, "pdf1_worker.py"), "--reread", jid, str(n), cwd=pdf1.HERE,
+                                             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)  # REL2: its own process, so OCR memory never sits in the API
+    out, _ = await p.communicate()
+    if p.returncode != 0:
+        raise AppError(503, "Re-reading this page stopped — the server ran short of memory. Try again in a minute.", code="reread_failed")
+    found = json.loads(out.decode().strip().splitlines()[-1])["photos"]
     await vv1.log(j["site_id"], "pdf", f"Re-read page {n} of {j['name']}", user, j["tower_id"], model_id=j["pdf2"]["model_id"])
     return {"page": n, "photos": found}
 
