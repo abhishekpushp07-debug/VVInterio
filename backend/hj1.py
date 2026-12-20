@@ -213,9 +213,11 @@ def _search(cat_terms, page=1, key=""):
     q0 = cat_terms[(page - 1) % len(cat_terms)]
     calls = [(ps.pixabay, q, {"per_page": 100, "page": page}) for q in cat_terms] * (page <= 5 and BULK)
     calls += [(ps.wikimedia, f"{q0} incategory:Quality_images", {"per_page": 40, "page": 1 + (page - 1) // len(cat_terms)})] * (page <= 5)
+    t2 = HJ2_TERMS.get(key, [])
+    if not BULK and page <= len(t2) and READY.get(key, 0) < MIN_READY:  # HJ2: fresh Indian terms get one Pixabay page each while the category is thin
+        calls.append((ps.pixabay, t2[page - 1], {"per_page": 100, "page": 1}))
     while not calls and time.time() < _UNSPLASH["until"]:
         time.sleep(20)
-    t2 = HJ2_TERMS.get(key, [])
     if page == 1 and t2:
         calls.append((ps.openverse, t2[0], {"page": 1}))
     if ps.enabled()["pexels"]:
