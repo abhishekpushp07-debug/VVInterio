@@ -43,7 +43,7 @@ def drop(name=NAME):
     s = db.sites.find_one({"name": name, "test_only": True})
     if s:
         db.copy_batches.delete_many({"site_id": s["id"]})
-    fids = [f["id"] for f in db.projects.find({"kind": "family", "name": {"$regex": f"^{name} "}}, {"id": 1})]
+    fids = [f["id"] for f in db.projects.find({"kind": "family", "name": {"$in": [f"{name} {p}{s}" for p in ("F",) for s in ("", " family")]}}, {"id": 1})]  # only the family this fixture made
     db.pre5_versions.delete_many({"family_id": {"$in": fids}})
     drop_site(name)
 

@@ -25,7 +25,7 @@ def mobile(n, pre="61"):
 
 def drop(name=NAME):
     sids = [s["id"] for s in db.sites.find({"vv1": True, "test_only": True, "name": name}, {"id": 1})]
-    fids = [f["id"] for f in db.projects.find({"$or": [{"project_scope": {"$in": sids}}, {"name": {"$regex": f"^{name} "}}], "kind": {"$in": ["family", "family_deleted"]}}, {"id": 1})]
+    fids = [f["id"] for f in db.projects.find({"$or": [{"project_scope": {"$in": sids}}, {"project_scope": {"$exists": False}, "name": {"$in": [f"{name} {p}{s}" for p in ("outside",) for s in ("", " family")]}}], "kind": {"$in": ["family", "family_deleted"]}}, {"id": 1})]
     db.pre5_versions.delete_many({"family_id": {"$in": fids}})
     db.visits.delete_many({"family_id": {"$in": fids}})
     sess = db.present_sessions.distinct("id", {"family_id": {"$in": fids}})
@@ -56,7 +56,8 @@ def brief(u, t, site):
 
 def make(name=NAME, n=600, models=True):
     drop(name)
-    pre = "61" if name == NAME else "62"  # the uitest fixture and a test run can live side by side
+    # each fixture name gets its own phone prefix, so the uitest fixture, test runs and testers' fixtures never collide on phones
+    pre = "61" if name == NAME else str(70 + int(hashlib.md5(name.encode()).hexdigest(), 16) % 30)
     o = client_for("owner@vvinterio.test")
     p = o.post("/vv/projects", json={"name": name}).json()
     tw = {t["name"]: t["id"] for t in p["towers"]}

@@ -30,7 +30,7 @@ def older_unit():
 
 def drop(name=NAME):
     o = client_for("owner@vvinterio.test")
-    for f in db.projects.find({"kind": "family", "name": {"$regex": f"^{name} Older"}, "project_scope": {"$exists": False}}, {"id": 1}):
+    for f in db.projects.find({"kind": "family", "name": f"{name} Older family", "project_scope": {"$exists": False}}, {"id": 1}):  # exactly the family make() created
         db.present_sessions.delete_many({"family_id": f["id"]})
         db.card1_selections.delete_many({"family_id": f["id"]})
         db.tv_links.delete_many({"family_id": f["id"]})

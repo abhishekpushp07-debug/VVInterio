@@ -22,7 +22,7 @@ TOWERS = {"Aqua": 48, "Marine": 144, "Olive": 144, "Pearl": 72, "Aries": 72, "Or
 
 
 def drop(name=NAME):
-    fids = [f["id"] for f in db.projects.find({"kind": "family", "name": {"$regex": f"^{name} "}}, {"id": 1})]
+    fids = [f["id"] for f in db.projects.find({"kind": "family", "name": {"$in": [f"{name} {p}{s}" for p in ("R",) for s in ("", " family")]}}, {"id": 1})]  # only the family this fixture made
     db.shares.delete_many({"family_id": {"$in": fids}})
     drop_copy1(name)
 

@@ -18,10 +18,10 @@ NAME = "uitest PRE5"
 
 
 def drop(name=NAME):
-    fids = [f["id"] for f in db.projects.find({"kind": "family", "name": {"$regex": f"^{name} "}}, {"id": 1})]
+    fids = [f["id"] for f in db.projects.find({"kind": "family", "name": {"$in": [f"{name} {p}{s}" for p in ("A", "B", "C", "older") for s in ("", " family")]}}, {"id": 1})]  # only the families this fixture made
     db.pre5_versions.delete_many({"family_id": {"$in": fids}})
     db.card1_audit.delete_many({"family_id": {"$in": fids}})
-    old = [f["id"] for f in db.projects.find({"name": {"$regex": f"^{name} older"}}, {"id": 1})]  # the classic 'older' family on GM C-1102 (a shared real flat: only its own rows go)
+    old = [f["id"] for f in db.projects.find({"name": {"$in": [f"{name} {p}{s}" for p in ("older",) for s in ("", " family")]}}, {"id": 1})]  # the classic 'older' family on GM C-1102 (a shared real flat: only its own rows go)
     if old:
         for col in db.list_collection_names():
             if col not in ("users", "ai_calls", "audit") and db[col].find_one({"family_id": {"$in": old}}, {"_id": 1}):
