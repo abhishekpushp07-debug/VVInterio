@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Minus, Plus, RotateCcw } from "lucide-react";
 import { BASE, api, media } from "../lib/api";
+import { SafeImg } from "../components/SafeImg";
 
 /* GAL1 — plans inline under the gallery: "2D · 3D". 2D = the PDF's pages rendered on the server (cached) or the image, zoom / pan, page next/prev.
    3D = a GLB / GLTF in a lazy orbit viewer with Reset, or 3D images. Session-scoped files; the TV follows tab / page / camera. Never a new tab. */
@@ -22,7 +23,7 @@ function Pages({ pages, page, onPage, img, tv, testid }) {
     <div className={`relative w-full overflow-hidden rounded-[20px] bg-white ${tv ? "h-[78vh]" : "h-[58vw] max-h-[78vh] min-h-[280px] md:h-[72vh]"} ${z > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
       onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY, ax: at.x, ay: at.y }; }} onPointerMove={move} onPointerUp={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; }}
       onDoubleClick={() => (z > 1 ? zoom(-10) : zoom(1))} style={{ touchAction: z > 1 ? "none" : "pan-y" }} data-testid={`${testid}-stage`} data-zoom={z}>
-      <img src={img(p.asset_id)} alt={`Plan page ${k + 1}`} draggable={false} className="absolute inset-0 h-full w-full select-none object-contain transition-transform duration-150"
+      <SafeImg src={img(p.asset_id)} alt={`Plan page ${k + 1}`} draggable={false} className="absolute inset-0 h-full w-full select-none object-contain transition-transform duration-150"
         style={{ transform: `scale(${z}) translate(${at.x}px, ${at.y}px)` }} data-testid={`${testid}-img`} data-page={k} />
     </div>
     {!tv && <div className="flex flex-wrap items-center gap-2">

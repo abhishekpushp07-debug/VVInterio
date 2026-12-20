@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Heart, ImageOff, Info, X } from "lucide-react";
 import { BASE } from "../../lib/api";
 import { around, ready, sized, warm } from "../../lib/imageCache";
+import { SafeImg } from "../../components/SafeImg";
 
 // CARD1 — universal image card, full-screen viewer, View details. Image only: no text block, no price.
 export const src = (u) => (!u ? null : /^https?:/.test(u) ? u : `${BASE}${u}`);
@@ -84,8 +85,8 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
   const chip = chipOf(c);
   return <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0E1114]/95" role="dialog" aria-label="Large view" data-testid="card-viewer"
     onTouchStart={(e) => { touch.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (touch.current ?? 0); if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
-    {c.large || c.img ? <img src={full || shown.url} alt={c.title || ""} className="max-h-[92vh] max-w-[94vw] object-contain" draggable={false} data-original={full || c.original === (c.large || c.img) ? "true" : "false"}
-      data-index={shown.i} data-sharp={shown.url === big(c) || !!full ? "true" : "false"} data-testid="card-viewer-img" />
+    {c.large || c.img ? <SafeImg src={full || shown.url} alt={c.title || ""} title={c.title} className="max-h-[92vh] max-w-[94vw] object-contain" box="h-[60vh] w-[min(80vw,900px)] rounded-3xl" draggable={false} data-original={full || c.original === (c.large || c.img) ? "true" : "false"}
+      data-index={shown.i} data-sharp={shown.url === big(c) || !!full ? "true" : "false"} testid="card-viewer-img" />
       : <div className="h-[60vh] w-[80vw] overflow-hidden rounded-2xl"><Swatches list={c.swatches || []} /></div>}
     <button type="button" onClick={onClose} className={`${round} absolute right-4 top-4`} aria-label="Close" data-testid="card-viewer-close"><X className="h-5 w-5" /></button>
     {list.length > 1 && <><button type="button" onClick={() => go(-1)} className={`${round} absolute left-3 top-1/2 -translate-y-1/2`} aria-label="Previous" data-testid="card-viewer-prev"><ChevronLeft className="h-5 w-5" /></button>

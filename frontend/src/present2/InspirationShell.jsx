@@ -8,6 +8,7 @@ import { Card, Details, Viewer, src } from "./cards/Card";
 import { HeartSheet } from "./cards/HeartSheet";
 import { InspoBrowse } from "./InspoBrowse";
 import { backKey } from "./ChooseHub";
+import { SafeImg } from "../components/SafeImg";
 
 // PRE3 — Inspiration chapter: Pattern · Specific (new, VV flats) · Inspirational · World of Aesthetics (existing, unchanged).
 const TABS = [["pattern", "Pattern"], ["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
@@ -123,7 +124,7 @@ function SpecificView({ sid, patch, onDone, init }) {
   return <section className="space-y-5" data-testid="p3-specific">
     <div className="flex flex-wrap items-center justify-between gap-3"><Chips d={d} cur={space} onPick={setSpace} mode="specific" />
       <label className="flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs text-ink/60" data-testid="p3-hearted-only">Hearted only<Toggle checked={only} onChange={setOnly} label="Hearted only" testid="p3-hearted-only-toggle" /></label></div>
-    {top && <div className="flex items-center gap-3" data-testid="p3-top-pattern"><img src={src(top.img)} alt="" className="h-14 w-14 rounded-2xl object-cover" />
+    {top && <div className="flex items-center gap-3" data-testid="p3-top-pattern"><SafeImg src={src(top.img)} alt="" title={top.title} small className="h-14 w-14 rounded-2xl object-cover" />
       <span className="text-xs text-ink/55">{d.hearts[top.key] ? "Chosen pattern" : "Default pattern"}</span></div>}
     {!d.space.categories.length ? <Empty /> : d.space.categories.map((r) => <Row key={r.id} r={r} d={d} h={h} only={only} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
     <Overlays h={h} list={flat.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }))} d={d} current={space} chipOf={chipFor(d)} />

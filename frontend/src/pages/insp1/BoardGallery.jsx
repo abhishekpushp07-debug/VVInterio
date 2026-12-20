@@ -6,6 +6,7 @@ import { HeartBtn } from "../p6/common";
 import { BoardViewer } from "./BoardViewer";
 import { CardActions } from "./CardActions";
 import { Select as UiSelect, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select";
+import { SafeImg } from "../../components/SafeImg";
 
 const SORTS = [{ value: "room_style", label: "Room · Style" }, { value: "newest", label: "Newest" }, { value: "loved", label: "Most loved" }];
 const PER = 48;
@@ -31,7 +32,7 @@ const Select = ({ label, value, onChange, opts, testid }) => (  // INSP5: the ap
 function Card({ b, i, onOpen, fam, onHeart, heartSlot }) {
   return <div className="glass animate-rise group overflow-hidden rounded-[22px]" style={{ animationDelay: `${(i % 12) * 25}ms` }} data-testid={`insp-card-${b.code}`}>
     <button type="button" onClick={onOpen} className="block w-full" data-testid={`insp-open-${b.code}`}>
-      <img src={media(b.asset_id, "card")} alt={`${b.title} · ${b.room}`} loading="lazy" decoding="async" className="aspect-[4/5] w-full bg-paper-2 object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+      <SafeImg src={media(b.asset_id, "card")} alt={`${b.title} · ${b.room}`} title={b.title} loading="lazy" decoding="async" className="aspect-[4/5] w-full bg-paper-2 object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
     </button>
     <div className="flex items-start justify-between gap-2 p-3"><div className="min-w-0"><div className="truncate text-sm font-semibold text-ink" data-testid={`insp-title-${b.code}`}>{b.title}</div>
       <div className="truncate text-xs text-ink/55">{b.room} · {b.level_label} · {b.code}</div></div>

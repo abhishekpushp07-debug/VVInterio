@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { api, errMsg, media } from "../../lib/api";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../../components/ui/dialog";
 import { VvButton, VvQuiet } from "./kit";
+import { SafeImg } from "../../components/SafeImg";
 
 /* GAL1 Studio: the model's own gallery — Import / Refresh from link (added · changed · removed first, then Apply; Undo), Map rooms, add / remove / reorder. */
 export function LinkPreview({ url, title, onClose }) {
@@ -19,7 +20,7 @@ export function LinkPreview({ url, title, onClose }) {
 
 function Preview({ pv, onApply, onCancel }) {
   const Row = ({ label, rows, k }) => <div data-testid={`vv-gal-preview-${k}`}><p className="mb-1.5 text-sm font-semibold">{rows.length} {label}</p>
-    <div className="flex flex-wrap gap-2">{rows.map((r) => <figure key={r.source_url} className="w-24"><img src={media(r.asset_id, "thumb")} alt="" className="h-16 w-24 rounded-lg object-cover" />
+    <div className="flex flex-wrap gap-2">{rows.map((r) => <figure key={r.source_url} className="w-24"><SafeImg src={media(r.asset_id, "thumb")} alt="" title={r.room || r.label} small className="h-16 w-24 rounded-lg object-cover" />
       <figcaption className="truncate text-[11px] text-ink/60">{r.room}</figcaption></figure>)}</div></div>;
   const none = !pv.added.length && !pv.changed.length && !pv.removed.length;
   return <div className="space-y-3 rounded-2xl border border-forest/15 bg-white/70 p-4" data-testid="vv-gal-preview">
@@ -61,7 +62,7 @@ function Photos({ g, set, undoable }) {
   return <div className="space-y-3">
     <p className="text-xs text-ink/55">Present shows the photos in this order.</p>
     <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4" data-testid="vv-gal-photos">{g.items.map((x, i) => <li key={x.id} className={`overflow-hidden rounded-2xl border bg-white/70 ${x.skipped ? "opacity-50" : ""}`} data-testid={`vv-gal-photo-${i}`}>
-      <img src={media(x.asset_id, "card")} alt={x.short} className="aspect-[4/3] w-full bg-black object-contain" />
+      <SafeImg src={media(x.asset_id, "card")} alt={x.short} title={x.short} className="aspect-[4/3] w-full bg-black object-contain" />
       <div className="px-3 pt-2 text-xs"><b>{i + 1}. {x.short}</b> <span className="text-ink/55">{x.skipped ? "· Skipped" : x.space ? `· ${x.space}` : "· Not mapped"}</span></div>
       {g.can_edit && <div className="flex items-center gap-1 p-1">
         <button type="button" onClick={() => shift(i, -1)} disabled={i === 0} aria-label="Move earlier" className="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5 disabled:opacity-30" data-testid={`vv-gal-photo-up-${i}`}><ArrowLeft className="h-4 w-4" /></button>

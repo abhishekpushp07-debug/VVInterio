@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { api, media } from "../../lib/api";
 import { HeartBtn } from "../p6/common";
 import { SeeWholeHome } from "../vibe1/HomeVibe";
+import { SafeImg } from "../../components/SafeImg";
 
 const boards = new Map();  // IND2: ±2 boards fetched and their pictures decoded ahead (GAL1 technique)
 const fetchBoard = (code, fid) => {
@@ -37,7 +38,7 @@ export function BoardViewer({ code: given, order = [], fam, tv, onGo, onClose, o
   const btn = "glass flex h-11 w-11 items-center justify-center rounded-full text-ink disabled:opacity-30";
   return <div className="fixed inset-0 z-[80] flex bg-[#3a4350]" role="dialog" aria-label="Board" data-testid="insp-viewer">
     <div className={`relative flex-1 overflow-auto ${zoom ? "cursor-zoom-out" : "flex items-center justify-center cursor-zoom-in"}`} onClick={() => setZoom((z) => !z)} data-testid="insp-viewer-stage">
-      {b && <img src={media(b.asset_id, "large")} alt={`${b.title} · ${b.room}`} className={zoom ? "max-w-none w-[160%]" : "max-h-[94vh] max-w-full object-contain"} data-testid="insp-viewer-img" />}
+      {b && <SafeImg src={media(b.asset_id, "large")} alt={`${b.title} · ${b.room}`} title={b.title} box="h-[70vh] w-[min(80vw,1000px)] rounded-3xl" className={zoom ? "max-w-none w-[160%]" : "max-h-[94vh] max-w-full object-contain"} testid="insp-viewer-img" />}
       {b === null && <div className="lg-skeleton h-[80vh] w-[64vh] rounded-3xl" />}
       {b === false && <p className="text-white" data-testid="insp-viewer-missing">This board isn't available any more.</p>}
     </div>

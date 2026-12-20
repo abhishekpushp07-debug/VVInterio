@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { CheckCircle2, Download, History } from "lucide-react";
 import { api, errMsg } from "../lib/api";
 import { src } from "./cards/Card";
+import { SafeImg } from "../components/SafeImg";
 
 // PRE5 — Choose items as the review hub: Whole home once on top, then every space in model order (Look → Pattern → categories → other picks).
 export const backKey = (sid) => `pre5.back.${sid}`;
@@ -33,7 +34,7 @@ function Tile({ it, name, onOptions, testid }) {
   const img = it.asset_id ? src(`/api/media/${it.asset_id}/card`) : src(it.img);
   return <figure className="group w-full" data-testid={testid}>
     <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#EFE9E0]">
-      {img && it.state !== "missing" ? <img src={img} alt={it.title} className="h-full w-full object-contain p-1.5" />
+      {img && it.state !== "missing" ? <SafeImg src={img} alt={it.title} title={it.title} className="h-full w-full object-contain p-1.5" />
         : <div className="grid h-full place-items-center text-xs text-ink/40">{it.state === "missing" ? "Nothing yet" : ""}</div>}
       <span className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${cls}`} data-testid={`${testid}-chip`}>{chip}</span>
     </div>

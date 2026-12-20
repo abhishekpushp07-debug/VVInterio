@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { api, errMsg, media } from "../lib/api";
 import { HeartSheet } from "./cards/HeartSheet";
 import { around, warm } from "../lib/imageCache";  // INSP5: the shared engine (decoded LRU, ±3, direction first)
+import { SafeImg } from "../components/SafeImg";
 
 /* GAL1 — Your home player: one photo at a time, full width, black letterbox (object-contain, never stretched), "Living · 1/9",
    swipe / arrow keys, ±2 neighbours fetched and decoded before the swap. Tap → ♥ sheet with the photo's room prefilled. Never a new tab. */
@@ -56,7 +57,7 @@ export function GalleryPlayer({ items, start, onShow, onTap, chipOf, testid = "g
   return <div className="space-y-3" data-testid={testid}>
     <div ref={box} className="relative h-[62vw] max-h-[86vh] min-h-[260px] w-full select-none overflow-hidden rounded-[24px] bg-black md:h-[82vh]" style={{ touchAction: "pan-y" }}
       onPointerDown={down} onPointerUp={up} data-testid={`${testid}-player`} data-index={p.shown} data-swap-ms={p.ms ?? ""}>
-      <img src={p.src} alt={`${it.label} photo`} draggable={false} className="absolute inset-0 h-full w-full cursor-pointer object-contain" data-testid={`${testid}-img`} data-index={p.shown} />
+      <SafeImg src={p.src} alt={`${it.label} photo`} title={it.label} draggable={false} className="absolute inset-0 h-full w-full cursor-pointer object-contain" testid={`${testid}-img`} data-index={p.shown} />
       <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/55 px-4 py-2 text-sm font-semibold text-white backdrop-blur" data-testid={`${testid}-label`}>{it.label} · {p.shown + 1}/{items.length}</div>
       {chip && <div className="pointer-events-none absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-[#A2384B]" data-testid={`${testid}-chip`}><Heart className="h-3.5 w-3.5" fill="currentColor" />{chip}</div>}
       {items.length > 1 && <>
@@ -68,7 +69,7 @@ export function GalleryPlayer({ items, start, onShow, onTap, chipOf, testid = "g
     </div>
     {items.length > 1 && <div className="flex gap-2 overflow-x-auto pb-1" data-testid={`${testid}-thumbs`}>{items.map((x, i) => <button key={x.id} type="button" onClick={() => p.go(i)} aria-label={`${x.label} photo ${i + 1}`}
       className={`h-16 w-24 shrink-0 overflow-hidden rounded-xl border-2 bg-black transition-colors ${i === p.shown ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"}`} data-testid={`${testid}-thumb-${i}`}>
-      <img src={media(x.asset_id, "thumb")} alt="" className="h-full w-full object-cover" /></button>)}</div>}
+      <SafeImg src={media(x.asset_id, "thumb")} alt="" title={x.label} small className="h-full w-full object-cover" /></button>)}</div>}
   </div>;
 }
 
