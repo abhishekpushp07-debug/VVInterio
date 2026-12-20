@@ -79,9 +79,64 @@ async def _vibe_products(vibe, room, layout_id):
             slots = (await _rev_rooms(layout_id=layout_id, style_id=b["style_id"])).get(norm_room(room), [])
         if b and not slots:
             texts = ((b.get("room_items") or {}).get(room) or (b.get("furniture") or []) + (b.get("lighting") or []))
-            return [entry(norm(t), "vibe", t, None, f"{kind}:{ref}:{i}") for i, t in enumerate(texts)]
+            got = await board_map(b.get("code") or ref, texts)
+            return [entry((got.get(t) or {}).get("cat") or norm(t), "vibe", (got.get(t) or {}).get("title") or t, (got.get(t) or {}).get("asset_id"), f"{kind}:{ref}:{i}", board_item=t,
+                          item_key=(got.get(t) or {}).get("key"), match=(got.get(t) or {}).get("how")) for i, t in enumerate(texts)]
     its = await _items(k for _, k in slots)
     return [entry(norm(s), "vibe", (its.get(k) or {}).get("title") or (its.get(k) or {}).get("name") or s, _asset(its.get(k)), f"item:{k}") for s, k in slots]
+
+
+_LIB = {"at": 0, "by_cat": {}, "by_title": {}}
+
+
+def nname(t):
+    return " ".join(re.findall(r"[a-z0-9]+", (t or "").lower()))
+
+
+async def library():
+    """The Interior Library by normalised category (live items with a picture) — rebuilt every 10 minutes."""
+    if time.time() - _LIB["at"] > 600:
+        from pres3 import LIVE
+        by_cat, by_title = {}, {}
+        async for i in db.items.find({**LIVE, "hero_asset": {"$nin": [None, ""]}}, {"_id": 0, "key": 1, "title": 1, "family_name": 1, "hero_asset": 1}):
+            x = {"key": i["key"], "title": i["title"], "asset_id": i["hero_asset"], "n": nname(i["title"]), "cat": norm(i.get("family_name") or i["title"])}
+            by_cat.setdefault(x["cat"], []).append(x)
+            by_title.setdefault(i["title"].strip().lower(), x)
+        _LIB.update({"at": time.time(), "by_cat": by_cat, "by_title": by_title})
+    return _LIB
+
+
+def match(t, lib):
+    """A board's item name → a library item: the exact name, else the same normalised name in its category, else the best fuzzy match ≥ 0.85 there."""
+    from difflib import SequenceMatcher
+    x = lib["by_title"].get(t.strip().lower())
+    if x:
+        return {**x, "how": "exact"}
+    n, pool = nname(t), lib["by_cat"].get(norm(t), [])
+    x = next((i for i in pool if i["n"] == n), None)
+    if x:
+        return {**x, "how": "normalised"}
+    srt = " ".join(sorted(n.split()))
+    best, score = None, 0.0
+    for i in pool:
+        r = max(SequenceMatcher(None, n, i["n"]).ratio(), SequenceMatcher(None, srt, " ".join(sorted(i["n"].split()))).ratio())
+        if r > score:
+            best, score = i, r
+    return {**best, "how": f"fuzzy {score:.2f}"} if best and score >= 0.85 else None
+
+
+async def board_map(code, texts):
+    """Cached per board (and its item list): {board item name: {key, title, asset_id, how}} for the names that matched."""
+    sg = hashlib.sha256(json.dumps(texts).encode()).hexdigest()[:16]
+    from datetime import datetime, timedelta, timezone
+    day = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()  # library edits reach the books within a day
+    c = await db.roomplan_board_map.find_one({"code": code, "sig": sg, "at": {"$gt": day}}, {"_id": 0, "map": 1})
+    if c:
+        return c["map"]
+    lib = await library()
+    m = {t: {k: v for k, v in x.items() if k != "n"} for t in texts if (x := match(t, lib))}
+    await db.roomplan_board_map.update_one({"code": code}, {"$set": {"sig": sg, "map": m, "at": now_iso()}}, upsert=True)
+    return m
 
 
 async def rooms_of(fid, uid):
@@ -90,17 +145,45 @@ async def rooms_of(fid, uid):
     lst = ((p or {}).get("spaces") or {}).get("list") or []
     if lst:
         return "vv", [{"id": s["id"], "name": s["name"], "categories": s.get("categories") or [], "patterns": s.get("patterns") or []} for s in lst], None
-    f = await db.projects.find_one({"id": fid}, {"_id": 0, f"sels.{uid}": 1, "flats": 1})
-    sel = ((f or {}).get("sels") or {}).get(uid) or {}
+    cus = await customise(fid, uid)
+    if cus:  # Items & swaps exactly as the Customise chapter shows it (its in-scope rooms, in flat order)
+        return "older", [{"id": r["room_id"], "name": r["name"], "categories": [], "patterns": [], "cus": r} for r in cus["rooms"]], cus
+    sel = None
     try:  # the same layout rooms Heart shows for this flat
         lay = [{"id": x["id"], "name": x["name"], "categories": [], "patterns": []} for x in await card1.flat_spaces(fid, uid, None)]
     except Exception:  # noqa: BLE001
         lay = []
-    if lay:
-        return "older", lay, sel
-    rev = (sel.get("chosen") or {}).get("rev_id")
-    r = rev and await db.package_revs.find_one({"id": rev}, {"_id": 0, "rooms.room_id": 1, "rooms.name": 1})
-    return "older", [{"id": rm["room_id"], "name": rm["name"], "categories": [], "patterns": []} for rm in (r or {}).get("rooms") or []], sel
+    return "older", lay, sel
+
+
+async def customise(fid, uid):
+    """The Customise chapter's own view (read only, public=True: no fit marks) — None when the family has no look chosen yet."""
+    import selection
+    try:
+        v = await selection.customise_view(await selection.context(fid, uid), public=True)
+    except Exception:  # noqa: BLE001 — no flat type / no family record: no Items & swaps
+        return None
+    return v if v.get("chosen") else None
+
+
+def cus_rows(r):
+    """One plan row per Customise line / extra / touch / custom item: the look's item ('From your vibe'), a change or an extra ('Your swap'), off ('Not included')."""
+    out = []
+    for x in r["lines"]:
+        it = x.get("item") or {}
+        if not it:
+            continue
+        src = "off" if x["off"] else "swapped" if x["changed"] else "vibe"
+        out.append(entry(norm(x["slot"]), src, it.get("title"), it.get("hero_asset"), f"line:{x['key']}", slot=x["slot"], item_key=it.get("key")))
+    for x in r["extras"]:
+        it = x.get("item") or {}
+        out.append(entry(norm(it.get("family_name") or it.get("title")), "off" if x["off"] else "swapped", it.get("title"), it.get("hero_asset"), f"extra:{x['id']}", item_key=it.get("key")))
+    for x in r["touches"]:
+        it = x.get("item") or {}
+        out.append(entry(norm(x.get("family") or it.get("family_name")), "off" if x["off"] else "vibe", it.get("title"), it.get("hero_asset"), x["key"], item_key=it.get("key")))  # a finishing touch keeps its own kind (sofa cushions ≠ sofa)
+    for x in r["custom"]:
+        out.append(entry(norm(x["name"]), "off" if x["off"] else "swapped", x["name"], x.get("asset_id"), f"custom:{x['id']}"))
+    return out
 
 
 async def plan(fid, uid):
@@ -118,11 +201,6 @@ async def plan(fid, uid):
     layout_id = (u or {}).get("layout_id")
     whole = next((r for r in reversed(rows) if r["kind"] in LOOKS and not r.get("room_id")), None)
     chosen = (sel or {}).get("chosen") or {}
-    look_rooms = await _rev_rooms(rev_id=chosen.get("rev_id")) if chosen.get("rev_id") else {}
-    look_items = await _items(k for v in look_rooms.values() for _, k in v)
-    pk = chosen.get("package_id") and await db.packages.find_one({"id": chosen["package_id"]}, {"_id": 0, "name": 1})
-    swaps, dropped = (sel or {}).get("swaps") or {}, set((sel or {}).get("dropped") or [])
-    swap_items = await _items(v.get("item_key") for v in swaps.values() if isinstance(v, dict))
     out = []
     for rm in rooms:
         mine = [r for r in rows if r.get("room_id") == rm["id"]]
@@ -132,29 +210,29 @@ async def plan(fid, uid):
         pat = next((r for r in reversed(mine) if r["kind"] == "pattern"), None)
         dp = next((x for x in rm["patterns"] if x.get("default")), None)
         by = {}
-        if kind == "older" and not vibe and chosen:
-            vibe = {"kind": "look", "key": f"look:{chosen.get('style_id')}", "title": (pk or {}).get("name") or chosen.get("style_id"), "source": "Items & swaps"}
-        vp = await _vibe_products(vibe, rm["name"], layout_id) if vibe and vibe.get("kind") != "look" else []
-        if kind == "older":  # the chosen look's room items are this family's vibe products (read only)
-            vp = vp or [entry(norm(s), "vibe", (look_items.get(k) or {}).get("title") or s, _asset(look_items.get(k)), f"item:{k}", slot=s) for s, k in look_rooms.get(f"id:{rm['id']}", [])]
+        cus = cus_rows(rm["cus"]) if rm.get("cus") else []
+        if cus and not vibe:
+            vibe = {"kind": "look", "key": f"look:{chosen.get('style_id')}", "title": chosen.get("name") or chosen.get("label") or chosen.get("style_id"), "source": "Items & swaps"}
+        vp = [] if cus or not vibe or vibe.get("kind") == "look" else await _vibe_products(vibe, rm["name"], layout_id)
         vibe_by = {}
-        for e in vp:
+        for e in vp + [e for e in cus if e["source"] == "vibe"]:
             vibe_by.setdefault(e["category"], e)
         for r in mine:
             if r["kind"] in PRODUCTS:
                 c = norm((cats.get(r.get("category_id")) or {}).get("name") or r.get("category") or r.get("title"))
                 by.setdefault(c, []).append(entry(c, "hearted", r.get("title"), r.get("asset_id"), r["key"], replaces=(vibe_by.get(c) or {}).get("title"), at=r.get("at")))
-        if kind == "older":
-            room_slots = {norm(s): s for s, _ in look_rooms.get(f"id:{rm['id']}", [])}
-            for sk, v in swaps.items():
-                rid, slot = (sk.split(":", 1) + [""])[:2]
-                c = norm(slot)
-                if rid == rm["id"] and c not in by and isinstance(v, dict):
-                    by[c] = [entry(c, "swapped", (swap_items.get(v.get("item_key")) or {}).get("title") or v.get("item_key"), _asset(swap_items.get(v.get("item_key"))), f"item:{v.get('item_key')}")]
-            for d in dropped:
-                rid, slot = (d.split(":", 1) + [""])[:2]
-                if rid == rm["id"] and norm(slot) not in by:
-                    by[norm(slot)] = [entry(norm(slot), "off", room_slots.get(norm(slot), slot), item_ref=d)]
+        if cus:  # every Customise row, in order; a hearted product of the same kind takes the look item's place
+            hearted = set(by)
+            for e in cus:
+                c = e["category"]
+                if e["source"] == "vibe" and c in hearted:
+                    continue
+                if e["source"] == "vibe" and (rm["id"], c) in skips:
+                    e = entry(c, "skipped", e["title"], e["asset_id"], e["item_ref"], unticked=True)
+                elif e["source"] == "vibe":
+                    e = {**e, "unticked": False}
+                by.setdefault(c, []).append(e)
+            vibe_by = {}
         for c, e in vibe_by.items():
             if c in by and c not in several:
                 continue

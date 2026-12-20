@@ -209,7 +209,7 @@ def sel_pages(title_of, groups, eyebrow):
         chunks = [its[i:i + PER_PAGE] for i in range(0, len(its), PER_PAGE)] or [[]]
         for j, ch in enumerate(chunks):
             out.append({"kind": "selections", "title": title_of(g) + (" (continued)" if j else ""), "eyebrow": eyebrow, "size": g.get("size"),
-                        "items": [{k: x.get(k) for k in ("title", "asset_id", "img", "label", "details")} for x in ch],
+                        "items": [{k: x.get(k) for k in ("title", "asset_id", "img", "label", "details", "plan") if k != "plan" or x.get("plan")} for x in ch],
                         "missing": g.get("missing") if j == len(chunks) - 1 else [], "note": None if ch else "Still to choose"})
     return out
 
