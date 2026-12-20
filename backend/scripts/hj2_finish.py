@@ -28,7 +28,8 @@ def collecting():
     r = db.hj_runs.find_one({"state": "running", "kind": {"$ne": "tags"}}, {"_id": 0, "pid": 1})
     if r and r.get("pid"):
         try:
-            os.kill(r["pid"], 0)
+            if b"hj1_run" not in open(f"/proc/{r['pid']}/cmdline", "rb").read():  # after a pod restart the pid may belong to another process
+                raise OSError
             return r["pid"]
         except OSError:
             db.hj_runs.update_one({"pid": r["pid"], "state": "running"}, {"$set": {"state": "interrupted"}})
@@ -36,7 +37,7 @@ def collecting():
 
 
 def run(*args, wait=True):
-    p = subprocess.Popen([sys.executable, *args], cwd=HERE, stdout=open(f"/tmp/hj2_finish_{os.path.basename(args[0])}.log", "a"), stderr=subprocess.STDOUT)
+    p = subprocess.Popen([sys.executable, *args], cwd=HERE, stdout=open(f"{OUT}/logs/{os.path.basename(args[0])}.log", "a"), stderr=subprocess.STDOUT)
     return p.wait() if wait else p
 
 
@@ -50,6 +51,13 @@ def goal_met():  # root: every category >= 20 and >= 500 in total, whichever com
     return all(per.get(c[0], 0) >= 20 for c in hj1.CATS) and sum(per.values()) >= 500
 
 
+try:  # REL2: runs under supervisor (survives pod restarts) — once this deadline's finish is written, a restart does nothing
+    if json.load(open(f"{OUT}/finish.json")).get("deadline") == DEADLINE.isoformat():
+        sys.exit(0)
+except (OSError, ValueError):
+    pass
+if not collecting():  # a run killed by a pod restart leaves the switch ON — OFF until the next run turns it on
+    db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"hj": False}})
 while datetime.now(timezone.utc) < DEADLINE and spent() < 849 and not goal_met():
     if not collecting():  # a run that finished its pages early starts again (fresh queries continue from the saved counters)
         db.hj_items.update_many({"status": "ready", "food_checked": {"$exists": False}}, {"$set": {"food_checked": "collect"}})
@@ -74,6 +82,6 @@ for seed in (1, 2, 3):
     sheets.append(path)
 per = per_category()
 json.dump({"at": datetime.now(timezone.utc).isoformat(), "total": sum(per.values()), "per_category": per, "spent_inr": round(spent(), 2), "hj_on": db.paid_ai_switch.find_one({"id": "owner"})["hj"],
-           "untagged": db.hj_items.count_documents({"status": "ready", "tag_conf": {"$exists": False}}), "check_tags": db.hj_items.count_documents({"status": "ready", "check_tags": True}), "sheets": sheets},
+           "deadline": DEADLINE.isoformat(), "untagged": db.hj_items.count_documents({"status": "ready", "tag_conf": {"$exists": False}}), "check_tags": db.hj_items.count_documents({"status": "ready", "check_tags": True}), "sheets": sheets},
           open(f"{OUT}/finish.json", "w"), indent=1)
 print("done")

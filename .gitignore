@@ -104,3 +104,5 @@ frontend/node_modules/.cache/default-development/0.pack
 .env.*
 
 .vv_local/
+
+memory/product/hj2/logs/
