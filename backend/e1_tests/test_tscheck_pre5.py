@@ -82,7 +82,9 @@ def test_v1_frozen_changed_v2_share_and_audit(fx):
     kinds = [p["kind"] for p in b["pages"]]
     assert kinds[:2] == ["cover", "home"] and kinds[-1] == "closing" and kinds.count("selections") >= 8  # BOOK2: whole-home looks live in InDesign · Whole home
     assert b["pages"][0]["title_hi"] == "आपका सुंदर घर, जैसा सोचा"
-    assert b"price" not in data.lower() and "₹".encode() not in data
+    import fitz  # the words on the pages, not the image bytes (a compressed picture can hold the bytes of "₹" by chance)
+    txt = " ".join(pg.get_text() for pg in fitz.open(stream=data, filetype="pdf"))
+    assert "price" not in txt.lower() and "₹" not in txt
     log = o.get(f"/card1/{sa}/audit").json()["entries"]
     assert log[0]["action"] == "confirm" and log[0]["key"] == "v1" and "picked" in log[0]["rooms"][0]
     # a later change → Changed since v1; v1 untouched (sha256)

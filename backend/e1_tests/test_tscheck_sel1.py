@@ -85,3 +85,88 @@ def test_another_meeting_cannot_untick_this_family(fx):
     if r.status_code == 200:
         assert db.card1_vibe_skips.count_documents({"category": "sofa", "family_id": {"$ne": db.present_sessions.find_one({"id": fx["vv"]["session"]})["family_id"]}, "session_id": fx["vv"]["session"]}) == 0
         fd.post(f"/roomplan/{fx['vv']['session']}/tick", json={"room_id": fx["vv"]["living"], "category": "sofa"})
+
+
+def jpeg():
+    import io
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new("RGB", (640, 400), (190, 170, 150)).save(b, "JPEG")
+    return b.getvalue()
+
+
+def test_vv_book_rooms_from_plan_and_plan_pages(o, fx):
+    s = fx["vv"]["session"]
+    bk = o.get(f"/book2/{s}/book").json()
+    living = next(p for p in bk["pages"] if p["kind"] == "selections" and p["title"] == "Living room")
+    labels = [i["label"] for i in living["items"]]
+    assert "Sofa · You chose ♥" in labels and "Coffee table · From your vibe" in labels and not any("Rug" in x for x in labels)
+    plans = [p for p in bk["pages"] if p["kind"] == "planpage"]
+    two = [p for p in plans if "2D" in p["title"]]
+    assert 1 <= len(two) <= 4 and not any("3D" in p["title"] for p in plans)  # a GLB without a saved picture yet
+    r = o.post(f"/present2/{s}/plans/3d-poster", files={"file": ("plan3d.jpg", jpeg(), "image/jpeg")})
+    assert r.status_code == 200 and r.json()["stored"] is True
+    assert o.post(f"/present2/{s}/plans/3d-poster", files={"file": ("plan3d.jpg", jpeg(), "image/jpeg")}).json()["stored"] is False  # once per model
+    assert o.post(f"/present2/{s}/plans/3d-poster", files={"file": ("x.txt", b"hello", "text/plain")}).status_code in (200, 400)
+    bk = o.get(f"/book2/{s}/book").json()
+    assert [p["asset_id"] for p in bk["pages"] if p["kind"] == "planpage" and "3D" in p["title"]] == [r.json()["asset_id"]]
+    assert o.get(f"/present2/{s}/plans").json()["3d"]["poster"] == r.json()["asset_id"]
+
+
+def test_vibe_filled_categories_are_not_to_choose(o, fx):
+    s = fx["vv"]["session"]
+    fill = {r["id"]: {p["category"] for p in r["products"] if p["source"] in ("vibe", "skipped")} for r in o.get(f"/roomplan/{s}").json()["rooms"]}
+    from roomplan import norm
+    hub = o.get(f"/card1/{s}/hub").json()
+    assert not [m for m in hub["missing"] if m["category_id"] and norm(m["category"]) in fill.get(m["space_id"], set())]
+
+
+def test_vv_confirm_uses_the_plan(o, fx):
+    s = fx["vv"]["session"]
+    r = o.post(f"/card1/{s}/confirm", json={"anyway": True})
+    assert r.status_code == 200, r.text
+    n = r.json()["version"]["n"]
+    bk = o.get(f"/card1/{s}/versions/{n}").json()
+    assert any(p["kind"] == "planpage" for p in bk["pages"])
+    assert any("Coffee table · From your vibe" == i.get("label") for p in bk["pages"] for i in p.get("items") or [])
+    pdf = o.get(f"/card1/{s}/versions/{n}/pdf")
+    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+    open("/app/memory/product/sel1/vv_version.pdf", "wb").write(pdf.content)
+    import fitz
+    doc = fitz.open(stream=pdf.content, filetype="pdf")
+    for i, p in enumerate(bk["pages"]):
+        if p["kind"] == "planpage":
+            assert doc[i].get_images(), p["title"]  # every plan page carries its picture
+            assert "Your plan appears here" not in doc[i].get_text()
+
+
+def test_older_family_confirms_from_its_plan(o, fx):
+    s = fxm.OLD["session"]
+    before = json.dumps(db.projects.find_one({"id": fxm.OLD["family"]}, {"_id": 0, "sels": 1}), sort_keys=True, default=str)
+    hub = o.get(f"/card1/{s}/hub").json()
+    assert hub["older"] is True and hub["vv"] is False and hub["version"] is None
+    r = o.post(f"/card1/{s}/confirm", json={"anyway": False})
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert d["older"] and d["version"]["n"] == 1 and d["version"]["changed"] is False
+    bk = o.get(f"/card1/{s}/versions/1").json()
+    living = [i for p in bk["pages"] if p["kind"] == "selections" and p["title"].startswith("Living") for i in p["items"]]
+    labels = [i["label"] for i in living]
+    assert "Coffee table · You chose ♥" in labels and "Sofa · Your swap" in labels and not any(x and x.startswith("Tv unit") for x in labels)
+    pdf = o.get(f"/card1/{s}/versions/1/pdf")
+    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+    open("/app/memory/product/sel1/older_version.pdf", "wb").write(pdf.content)
+    assert json.dumps(db.projects.find_one({"id": fxm.OLD["family"]}, {"_id": 0, "sels": 1}), sort_keys=True, default=str) == before
+    assert o.get(f"/card1/{s}/hub").json()["version"]["n"] == 1
+
+
+def test_vv_flat_without_model_still_says_so(o):
+    from gal2_borrow import borrow, give_back
+    b = borrow(o, "SEL1nm", model=False)
+    try:
+        sid = o.post(f"/vv/customers/{b['Olive']['customer']}/present", json={"unit_id": b["Olive"]["unit"]}).json()["id"]
+        assert o.get(f"/card1/{sid}/hub").json() == {"vv": False}
+        r = o.post(f"/card1/{sid}/confirm", json={"anyway": True})
+        assert r.status_code == 400 and "no model" in r.text.lower()
+    finally:
+        give_back(b)

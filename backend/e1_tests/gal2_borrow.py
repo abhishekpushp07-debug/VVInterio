@@ -12,9 +12,12 @@ def borrow(o, tag, towers=("Olive",), spaces=("Living room", "Kitchen", "Master 
         make()
         site = db.sites.find_one({"name": NAME}, {"_id": 0, "id": 1})
     tw = {t["name"]: t["id"] for t in db.towers.find({"site_id": site["id"]}, {"_id": 0, "id": 1, "name": 1})}
-    out, n = {"site": site["id"], "units": [], "models": [], "families": []}, 900 + int(time.time()) % 90
+    out, n = {"site": site["id"], "units": [], "models": [], "families": []}, None
     for t in towers:
-        num = f"{n}{len(out['units'])}"
+        import random
+        num = str(random.randint(1000, 8999))
+        while db.units.find_one({"tower_id": tw[t], "number": num}):
+            num = str(random.randint(1000, 8999))
         assert o.post(f"/vv/towers/{tw[t]}/paste", json={"text": num, "anyway": True}).status_code == 200
         u = db.units.find_one({"tower_id": tw[t], "number": num}, {"_id": 0, "id": 1})["id"]
         out["units"].append(u)

@@ -21,6 +21,11 @@ def make(o):
     db.boards.insert_one(dict(BOARD))
     b = borrow(o, "SEL1", spaces=("Living room", "Kitchen", "Master bedroom"))
     v = b["Olive"]
+    from storage import get_object
+    from uitest_gal1_fixture import glb
+    f = db.gal1_files.find_one({"name": "Olive_Plan.pdf", "size": {"$gt": 100000}}, {"_id": 0, "path": 1})
+    assert o.post(f"/vv/models/{v['model']}/plans/2d", files={"file": ("Olive_Plan.pdf", get_object(f["path"])[0], "application/pdf")}).status_code == 200
+    assert o.post(f"/vv/models/{v['model']}/plans/3d", files={"file": ("olive-box.glb", glb(), "model/gltf-binary")}).status_code == 200
     sid = o.post(f"/vv/customers/{v['customer']}/present", json={"unit_id": v["unit"]}).json()["id"]
     living = next(r["id"] for r in o.get(f"/roomplan/{sid}").json()["rooms"] if r["name"] == "Living room")
     pic = db.assets.find_one({"source": "gal1", "width": {"$gte": 1200}}, {"_id": 0, "id": 1})["id"]
@@ -42,6 +47,7 @@ def make(o):
 def drop(b=None):
     if b:
         from gal2_borrow import give_back
+        db.card1_vibe_skips.delete_many({"family_id": {"$in": b["families"]}})
         give_back(b)
     db.boards.delete_many({"id": BOARD["id"]})
     for c in ("card1_selections", "card1_vibe_skips", "present_sessions", "pre5_versions"):
