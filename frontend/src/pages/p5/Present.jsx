@@ -87,11 +87,11 @@ export default function Present({ vv } = {}) {
   return (
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
-      <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-3 rounded-[28px] px-3 py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
+      <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
         <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
-        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} data-testid="present-inspiration-btn"><Images className="h-4 w-4" />Inspiration</QuietButton>
+        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
-        <PrimaryButton onClick={finish} data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
+        <PrimaryButton onClick={finish} className="whitespace-nowrap max-sm:min-h-[40px] max-sm:px-4" data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
       {tv?.paired && <div className="pearl fixed bottom-6 left-6 z-30 flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold" data-testid="tv-connected-pill">TV connected
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn-pill">End TV session</QuietButton></div>}

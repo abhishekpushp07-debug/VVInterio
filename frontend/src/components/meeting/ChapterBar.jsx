@@ -16,10 +16,10 @@ const usePhone = () => {
 export function ChapterBar({ value, onChange, chapters, className }) {
   const phone = usePhone();
   if (!phone) return <Segmented value={value} onChange={onChange} testid="present-chapters" options={chapters.map((c) => ({ value: c.key, label: c.title }))} className={className} />;
-  return <div className="grid w-full grid-cols-12 gap-1.5" role="tablist" data-testid="present-chapters">
-    {chapters.map((c, i) => { const I = ICONS[c.key] || Sparkles; const on = c.key === value;
+  return <div className="grid w-full grid-cols-6 gap-1" role="tablist" data-testid="present-chapters">  {/* INSP5: one slim row on phones */}
+    {chapters.map((c) => { const I = ICONS[c.key] || Sparkles; const on = c.key === value;
       return <button key={c.key} type="button" role="tab" aria-selected={on} onClick={() => onChange(c.key)} data-testid={`present-chapters-${c.key}`}
-        className={`${i < 4 ? "col-span-3" : "col-span-4"} flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[10.5px] font-semibold leading-tight transition-colors duration-200 ${on ? "droplet-pill text-ink" : "text-ink/70 hover:bg-white/50"}`}>
+        className={`flex min-h-[44px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 py-1 text-[9.5px] font-semibold leading-tight tracking-tight transition-colors duration-200 ${on ? "droplet-pill text-ink" : "text-ink/70 hover:bg-white/50"}`}>
         <I className="h-4 w-4 shrink-0" /><span className="truncate">{SHORT[c.title] || c.title}</span></button>; })}
   </div>;
 }

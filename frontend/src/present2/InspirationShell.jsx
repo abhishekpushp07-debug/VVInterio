@@ -62,7 +62,9 @@ export function Overlays({ h, list, d, current, chipOf, cats }) {
 }
 
 export const chipFor = (d) => (c) => (d.hearts[c.key] ? `♥ ${d.hearts[c.key].chip}` : c.show_default ? "Default" : null);
-const Empty = () => <p className="text-sm text-ink/55" data-testid="p3-empty">Nothing here yet<span className="block text-xs text-ink/40" data-testid="p3-empty-staff">Staff: add them in VV Projects → the model's spaces.</span></p>;
+const EMPTY = { pattern: "No patterns for this room yet", items: "No items in this category yet" };  // INSP5 REQ-2174, as written
+const Empty = ({ kind = "items" }) => <div className="flex min-h-[220px] items-center justify-center rounded-[22px] border border-dashed border-ink/15 bg-paper-2/50 px-6 text-center" data-testid="p3-empty">
+  <p className="text-sm text-ink/55">{EMPTY[kind]}</p></div>;
 
 function PatternView({ sid, patch, onDone, init }) {
   const { d, setD, space, setSpace, recount } = useInspo(sid, init, patch, "pattern");
@@ -82,7 +84,7 @@ function PatternView({ sid, patch, onDone, init }) {
   return <section className="space-y-5" data-testid="p3-pattern">
     <div className="flex flex-wrap items-center justify-between gap-3"><Chips d={d} cur={space} onPick={setSpace} mode="pattern" />
       <label className="flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs text-ink/60" data-testid="p3-auto">Auto-advance<Toggle checked={auto} onChange={setAuto} label="Auto-advance" testid="p3-auto-toggle" /></label></div>
-    {!cards.length ? <Empty /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 min-[1600px]:grid-cols-3" data-testid="p3-pattern-grid">
+    {!cards.length ? <Empty kind="pattern" /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 min-[1600px]:grid-cols-3" data-testid="p3-pattern-grid">
       {cards.map((c, i) => <Card key={c.key} big c={c} chip={chipFor(d)(c)} onOpen={() => { h.setView(i); h.mirror(c); }} onInfo={() => h.setInfo(c)} onHeart={() => love(c).catch((e) => toast.error(errMsg(e)))} />)}</div>}
     <Overlays h={h} list={cards} d={d} current={space} chipOf={chipFor(d)} />
   </section>;
@@ -96,7 +98,7 @@ function Row({ r, d, h, only, onOpen }) {
   return <div className="space-y-2" data-testid={`p3-row-${r.id}`}>
     <button type="button" onClick={() => setOpen(!open)} className="flex min-h-[44px] w-full items-center justify-between text-left" aria-expanded={open} data-testid={`p3-row-toggle-${r.id}`}>
       <span className="text-sm font-semibold text-ink">{r.name} <span className="font-normal text-ink/45">{list.length}</span></span>{open ? <ChevronUp className="h-4 w-4 text-ink/50" /> : <ChevronDown className="h-4 w-4 text-ink/50" />}</button>
-    {open && (list.length ? <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4 [contain-intrinsic-size:auto_900px] [content-visibility:auto]" data-testid={`p3-row-grid-${r.id}`}>
+    {open && (list.length ? <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4" data-testid={`p3-row-grid-${r.id}`}>
       {shown.map((c) => <Card key={c.key} c={{ ...c, hearted: !!d.hearts[c.key] }} chip={chipFor(d)(c)} onOpen={() => onOpen(c)} onInfo={() => h.setInfo(c)} onHeart={() => h.setSheet(c)} />)}</div>
       : <p className="text-xs text-ink/45">Nothing here yet</p>)}
     {open && !all && list.length > FIRST && <button type="button" onClick={() => setAll(true)} className="min-h-[44px] text-xs font-semibold text-ink/60 underline-offset-4 hover:underline" data-testid={`p3-row-all-${r.id}`}>Show all ({list.length})</button>}

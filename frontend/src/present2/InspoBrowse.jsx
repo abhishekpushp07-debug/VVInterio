@@ -64,7 +64,7 @@ function Row({ g, d, h, onOpen, onAll }) {
   return <div className="space-y-2" data-testid={`p4-row-${g.id}`}>
     <button type="button" onClick={() => setOpen(!open)} className="flex min-h-[44px] w-full items-center justify-between text-left" aria-expanded={open} data-testid={`p4-row-toggle-${g.id}`}>
       <span className="text-sm font-semibold text-ink">{g.name} <span className="font-normal text-ink/45">{g.count}</span></span>{open ? <ChevronUp className="h-4 w-4 text-ink/50" /> : <ChevronDown className="h-4 w-4 text-ink/50" />}</button>
-    {open && <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4 [contain-intrinsic-size:auto_900px] [content-visibility:auto]" data-testid={`p4-row-grid-${g.id}`}>
+    {open && <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4" data-testid={`p4-row-grid-${g.id}`}>
       {g.cards.map((c) => <Card key={c.key} c={{ ...c, hearted: !!d.hearts[c.key] }} chip={d.hearts[c.key] ? `♥ ${d.hearts[c.key].chip}` : null} onOpen={() => onOpen(c)} onInfo={() => h.setInfo(c)} onHeart={() => h.setSheet(c)} />)}</div>}
     {open && g.count > g.cards.length && <button type="button" onClick={onAll} className="min-h-[44px] text-xs font-semibold text-ink/60 underline-offset-4 hover:underline" data-testid={`p4-row-all-${g.id}`}>Show all ({g.count})</button>}
   </div>;
@@ -95,7 +95,7 @@ export function InspoBrowse({ sid, tab, patch, init, onDone }) {
     <Filters b={b} jump={jump} />
     <p className="text-xs text-ink/50" data-testid="p4-count">{d.total} {d.total === 1 ? "idea" : "ideas"}</p>
     {d.error && <p className="text-sm text-ink/55" data-testid="p4-error">{d.error}</p>}
-    {!d.groups.length ? <p className="text-sm text-ink/55" data-testid="p4-empty">Nothing here yet</p>
+    {!d.groups.length ? <p className="text-sm text-ink/55" data-testid="p4-empty">No items in this category yet</p>
       : d.groups.slice(0, shown).map((g) => <Row key={g.id} g={g} d={d} h={h} onAll={() => all(g)} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
     {d.groups.length > shown && <More onMore={more} />}
     <Overlays h={h} list={flat.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }))} d={d} current={d.room || d.all_spaces[0]?.id} chipOf={chipFor(d)} cats={cats} />

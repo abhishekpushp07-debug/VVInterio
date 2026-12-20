@@ -216,11 +216,13 @@ async def build(tab, sid, room=None, cat=None, group=None):
     for c in in_room:
         gcount[c["group"][0]] = gcount.get(c["group"][0], 0) + 1
     out_g = [{"id": g, "name": names[g][0], "count": len(v), "cards": [clean(c, st) for c in (v if group == g else v[:FIRST])]} for g, v in groups.items()]
-    if tab == "woa":  # INSP5: the fixed aisle order (stable for the rest)
-        out_g.sort(key=lambda x: aisle_rank(x["id"]))
+    seen = list(groups) + [g for g in sorted(gcount, key=lambda g: -gcount[g]) if g not in groups]
+    order = sorted(seen, key=lambda g: (aisle_rank(g), seen.index(g))) if tab == "woa" else seen  # INSP5: ONE ordered list for aisles and chips
+    if tab == "woa":
+        out_g.sort(key=lambda x: order.index(x["id"]))
     return {"tab": tab, "vv": bool(lst), "room": room, "category": cat, "total": len(shown),
             "rooms": [{"id": x["id"], "name": x["name"], "count": sum(1 for c in uniq if matches(c, x) and (not cat or c["group"][0] == cat))} for x in lst],
-            "categories": [{"id": g, "name": names[g][0], "count": n} for g, n in sorted(gcount.items(), key=lambda kv: (aisle_rank(kv[0]) if tab == "woa" else 0, -kv[1]))],  # INSP5: chips in aisle order
+            "categories": [{"id": g, "name": names[g][0], "count": gcount[g]} for g in (order if tab == "woa" else sorted(gcount, key=lambda g: -gcount[g])) if g in gcount],
             "groups": out_g, "all_spaces": [{"id": x["id"], "name": x["name"]} for x in lst], "flat_categories": cats, "hearts": st["hearts"]}
 
 

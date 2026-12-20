@@ -1,43 +1,51 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Heart, Info, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart, ImageOff, Info, X } from "lucide-react";
 import { BASE } from "../../lib/api";
 import { around, ready, sized, warm } from "../../lib/imageCache";
 
 // CARD1 — universal image card, full-screen viewer, View details. Image only: no text block, no price.
 export const src = (u) => (!u ? null : /^https?:/.test(u) ? u : `${BASE}${u}`);
+const mini = "flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur transition-transform active:scale-95 sm:h-11 sm:w-11";  // INSP5: grid buttons cover < 15% of a phone card
 const round = "flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur transition-transform active:scale-95";
 
 export function Swatches({ list, className = "" }) {
   return <div className={`grid h-full w-full ${className}`} style={{ gridTemplateColumns: `repeat(${list.length}, 1fr)` }}>{list.map((h, i) => <span key={i} style={{ background: h }} />)}</div>;
 }
 
-// INSP5: the card copy paints at once; big Pattern cards swap to the sharp 960 px copy once it is decoded
-function CardImg({ url, big, alt }) {
+// INSP5: grid cards load the 480 px copy (960 px on 2× screens); big Pattern cards paint the card copy, then swap to 960 px once decoded.
+// A failed picture falls back to the plain card copy, then to a neutral tile with the item's title.
+const SIZES = "(min-width:1600px) 22vw, (min-width:1280px) 24vw, (min-width:1024px) 31vw, 48vw";
+function CardImg({ url, big, title }) {
+  const lo = sized(url, 480);
   const hi = sized(url, 960);
   const [sharp, setSharp] = useState(() => !!big && ready(hi));
+  const [fail, setFail] = useState(0);
   useEffect(() => {
     if (!big || sharp) return undefined;
     let live = true;
     warm(hi).then(() => { if (live && ready(hi)) setSharp(true); });
     return () => { live = false; };
   }, [big, hi, sharp]);
-  return <img src={sharp ? hi : url} alt={alt} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
-    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />;
+  if (fail > 1) return <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-paper-2 p-4 text-center" data-testid="card-img-fallback">
+    <ImageOff className="h-5 w-5 text-ink/30" /><span className="line-clamp-3 text-sm font-medium text-ink/70">{title || "Picture"}</span></span>;
+  const s = fail ? url : big ? (sharp ? hi : url) : lo;
+  return <img src={s} srcSet={!big && !fail ? `${lo} 480w, ${hi} 960w` : undefined} sizes={!big && !fail ? SIZES : undefined} alt={title || ""} loading="lazy" decoding="async"
+    onError={() => setFail((n) => n + 1)} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />;
 }
 
 export function Card({ c, chip, onOpen, onInfo, onHeart, big }) {
   return <figure className="group relative overflow-hidden rounded-[22px] bg-paper-2" data-testid={`card-${c.key}`}>
     <button type="button" onClick={onOpen} className="block aspect-[4/5] w-full" aria-label={`Open ${c.title || "picture"} large`} data-testid={`card-open-${c.key}`}>
-      {c.img ? <CardImg url={src(c.img)} big={big} alt={c.title || ""} />
+      {c.img ? <CardImg url={src(c.img)} big={big} title={c.title} />
         : c.swatches ? <Swatches list={c.swatches} /> : <span className="block h-full w-full bg-paper-2" />}
     </button>
     {(chip || c.source) && <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 flex flex-col items-start gap-1">
-      {chip && <span className="max-w-full truncate rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm" data-testid={`card-chip-${c.key}`}>{chip}</span>}
+      {chip && <span className="max-w-full truncate rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-[11px] text-ink shadow-sm" data-testid={`card-chip-${c.key}`}>{chip}</span>}
       {c.source && <span className="max-w-full truncate rounded-full bg-white/75 px-2 py-0.5 text-[10px] text-ink/70 backdrop-blur" data-testid={`card-source-${c.key}`}>{c.source}</span>}</div>}
-    <div className="absolute bottom-2 right-2 flex gap-1.5">
-      <button type="button" onClick={onInfo} className={round} aria-label="View details" data-testid={`card-info-${c.key}`}><Info className="h-4 w-4" /></button>
-      <button type="button" onClick={onHeart} className={`${round} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label={c.hearted ? "Loved — change rooms or remove" : "Heart"} aria-pressed={!!c.hearted} data-testid={`card-heart-${c.key}`}>
-        <Heart className="h-4 w-4" fill={c.hearted ? "currentColor" : "none"} /></button>
+    <div className="absolute bottom-1.5 right-1.5 flex gap-1 sm:bottom-2 sm:right-2 sm:gap-1.5">
+      <button type="button" onClick={onInfo} className={mini} aria-label="View details" data-testid={`card-info-${c.key}`}><Info className="h-3.5 w-3.5 sm:h-4 sm:w-4" /></button>
+      <button type="button" onClick={onHeart} className={`${mini} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label={c.hearted ? "Loved — change rooms or remove" : "Heart"} aria-pressed={!!c.hearted} data-testid={`card-heart-${c.key}`}>
+        <Heart className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill={c.hearted ? "currentColor" : "none"} /></button>
     </div>
   </figure>;
 }
