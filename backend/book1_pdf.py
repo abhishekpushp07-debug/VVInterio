@@ -265,6 +265,9 @@ def page(c, b, p, cache):
                 im = pic(it, cache)
                 if im:
                     contain_img(c, im, x, top - gh, gw, gh)
+                elif it.get("plan"):  # SEL1: a plan row with no picture gets a neutral tile
+                    c.setFillColorRGB(*CARD)
+                    c.roundRect(x, top - gh, gw, gh, 8, stroke=0, fill=1)
                 yy = text(c, it.get("title") or "", x, top - gh - 13, "BkSansB", 8.5, INK, gw, 10.5, 2)
                 if it.get("label"):
                     yy = text(c, it["label"], x, yy - 1, "BkSans", 7.5, MUTED, gw, 9.5, 1)
