@@ -15,6 +15,7 @@ import uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
 from uitest_card1_fixture import db, drop as drop_card1, make as make_card1  # noqa: E402
+from uitest_hrt1_ids import ids  # noqa: E402,F401  (re-exported)
 
 NAME = "uitest HRT1"
 SRC_FAMILY = "5eb53115e1ce"  # an older family with a chosen look, swaps and favourites (read only — its sels are copied)

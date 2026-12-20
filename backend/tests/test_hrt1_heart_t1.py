@@ -1,11 +1,18 @@
 # HRT1 Heart hub — API regression (testing agent): read, remove/undo, move/undo, replace prompt, errors, isolation
 import os
+import sys
 import pytest
 import requests
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "e1_tests"))
+from uitest_hrt1_ids import ids  # noqa: E402  (reads the live uitest HRT1 fixture ids — never hardcoded)
+
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL").rstrip("/")
-A, B, OLD = "aedd19ac103f", "722d586b25a7", "e5d06d67980d"
-LIV, DIN = "f9656c77ab", "31f448000d"
+_FX = ids()
+if not (_FX.get("vv_a") and _FX.get("vv_b") and _FX.get("older")):
+    pytest.skip("uitest HRT1 fixture missing — run: python e1_tests/uitest_hrt1_fixture.py", allow_module_level=True)
+A, B, OLD = _FX["vv_a"]["session"], _FX["vv_b"]["session"], _FX["older"]["session"]
+LIV, DIN = _FX["rooms"]["Living room"], _FX["rooms"]["Dining"]
 
 
 @pytest.fixture(scope="module")
