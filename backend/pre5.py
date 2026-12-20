@@ -3,7 +3,9 @@ Per space in model order: Look → Pattern → categories (♥ picks, else In-wa
 Confirm is staff-only; each version (snapshot + book + PDF) is written once and never updated. No prices anywhere."""
 import hashlib
 import json
+import logging
 import re
+import uuid
 from datetime import datetime
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel
@@ -14,6 +16,16 @@ import present2
 from book1 import STUDIO_LINE, TITLE, TITLE_HI, clean_title
 from core import AppError, db, now_iso
 from families import display_name, front
+
+log = logging.getLogger("vv")
+NO_MODEL = "This flat has no model yet — add one in Studio"
+
+
+def failure(what, reason, e, code):
+    """GAL2 REQ-2350/2351/2354: a plain message with an 8-character Ref; the Ref goes to the log with the stack trace."""
+    ref = uuid.uuid4().hex[:8].upper()
+    log.error("%s failed ref=%s", what, ref, exc_info=e)
+    return AppError(503 if code == "storage_failed" else 500, f"{what} — {reason}. Ref {ref}", code=code)
 
 router = APIRouter(prefix="/api/card1", tags=["PRE5 Choose items + Confirm + book"])
 LOOKS = ("vibe", "poster", "design", "gallery_vibe", "board", "palette")
@@ -210,7 +222,11 @@ async def pdf_of(book):
         best = (v.get("large") if a["id"] in large else None) or v.get("original") or v.get("large") or v.get("card")
         if best:
             paths[a["id"]] = best["path"]
-    return await run_in_threadpool(render, book, paths)
+    skipped = []
+    data = await run_in_threadpool(render, book, paths, skipped)
+    if skipped:
+        log.warning("book PDF for %s: %d image(s) skipped: %s", book.get("family"), len(skipped), skipped[:10])
+    return data
 
 
 class ConfirmIn(BaseModel):
@@ -222,8 +238,11 @@ class ConfirmIn(BaseModel):
 async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
     from storage import put_object
     s, fid, uid, lst = await flat_of(sid)
-    if not lst:
-        raise AppError(400, "Confirm is for Veena Vatika flats")
+    if not lst:  # GAL2: plain words, never "Confirm is for Veena Vatika flats"
+        u = await db.units.find_one({"id": uid}, {"_id": 0, "site_id": 1}) if uid else None
+        vv = bool(u and await db.sites.find_one({"id": u["site_id"], "vv1": True}, {"_id": 1}))
+        raise AppError(400, f"Couldn't confirm — {NO_MODEL}" if vv else "Couldn't confirm — Confirm works for Veena Vatika flats for now; this family's book is in Summary → Book",
+                       code="no_model" if vv else "not_vv")
     snap = await hub_data(fid, uid, lst)
     if snap["missing"] and not b.anyway:
         raise AppError(409, f"{len(snap['missing'])} to choose", fields=[f"{m['space']} · {m['category']}" for m in snap["missing"]])
@@ -231,10 +250,16 @@ async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
     last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1}, sort=[("n", -1)])
     n, at = (last or {}).get("n", 0) + 1, now_iso()
     import book2
-    book = await book2.vv_rich(fid, uid, lst, n, at)  # BOOK2: new versions get the richer book (earlier versions are never rebuilt)
-    data = await pdf_of(book)
+    try:
+        book = await book2.vv_rich(fid, uid, lst, n, at)  # BOOK2: new versions get the richer book (earlier versions are never rebuilt)
+        data = await pdf_of(book)
+    except Exception as e:  # noqa: BLE001
+        raise failure("Couldn't confirm", "the book couldn't be made — try again", e, "book_failed")
     path = f"pre5/{fid}/{uid}/v{n}-{hashlib.sha256(data).hexdigest()[:12]}.pdf"
-    await run_in_threadpool(put_object, path, data, "application/pdf")  # Emergent storage, written once
+    try:
+        await run_in_threadpool(put_object, path, data, "application/pdf")  # Emergent storage, written once
+    except Exception as e:  # noqa: BLE001
+        raise failure("Couldn't confirm", "Saving the PDF failed — try again", e, "storage_failed")
     counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
               "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,

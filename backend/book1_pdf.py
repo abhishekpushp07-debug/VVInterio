@@ -33,8 +33,9 @@ def pic(ref, cache):
             else:
                 data = requests.get(ref["img"].replace("w=2000", "w=1800"), timeout=20).content
             cache[key] = Image.open(io.BytesIO(data)).convert("RGB")
-        except Exception:
+        except Exception:  # missing, broken or too large: skipped, listed, the page still renders
             cache[key] = None
+            cache.setdefault("_skipped", []).append(key)
     return cache[key]
 
 
@@ -55,7 +56,10 @@ def cover_img(c, img, x, y, w, h, radius=0):
         p = c.beginPath()
         p.roundRect(x, y, w, h, radius)
         c.clipPath(p, stroke=0, fill=0)
-    c.drawImage(jpeg(img), x, y, w, h)
+    try:
+        c.drawImage(jpeg(img), x, y, w, h)
+    except Exception:  # noqa: BLE001 — GAL2 REQ-2352: an image that can't be drawn is skipped
+        pass
     c.restoreState()
 
 
@@ -69,7 +73,10 @@ def contain_img(c, img, x, y, w, h, radius=8):
     dw, dh = iw * k, ih * k
     if img.width > 2400:
         img = img.resize((2400, int(2400 * ih / iw)), Image.LANCZOS)
-    c.drawImage(jpeg(img), x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
+    try:
+        c.drawImage(jpeg(img), x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
+    except Exception:  # noqa: BLE001 — GAL2 REQ-2352
+        pass
 
 
 def jpeg(img):
@@ -297,7 +304,7 @@ def draft_mark(c, when, p):
         text(c, f"DRAFT · {when}".upper(), M, H - 34, "BkSansB", 7, MUTED)
 
 
-def render(book, paths):
+def render(book, paths, skipped=None):
     buf, cache = io.BytesIO(), {"_paths": paths}
     c = canvas.Canvas(buf, pagesize=(W, H))
     c.setTitle(f"{book['family']} — {book['title']}")
@@ -307,4 +314,6 @@ def render(book, paths):
             draft_mark(c, book["draft"], p)
         c.showPage()
     c.save()
+    if skipped is not None:
+        skipped.extend(cache.get("_skipped") or [])
     return buf.getvalue()

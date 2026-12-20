@@ -202,14 +202,20 @@ async def ctx(sid):
 @router.get("/{sid}/book", summary="BOOK2: the current VV book as a Draft (built on request; never stored, versioned or shared)")
 async def draft_book(sid: str, user=Depends(front)):
     fid, uid, lst = await ctx(sid)
-    return await vv_rich(fid, uid, lst, draft=True)
+    try:
+        return await vv_rich(fid, uid, lst, draft=True)
+    except Exception as e:  # noqa: BLE001 — GAL2: never a raw 500
+        raise pre5.failure("Couldn't build the book", "try again", e, "book_failed")
 
 
 @router.get("/{sid}/draft.pdf", summary="BOOK2 staff: the Draft book as a PDF (built in a threadpool; every page marked Draft)")
 async def draft_pdf(sid: str, user=Depends(front)):
     fid, uid, lst = await ctx(sid)
-    b = await vv_rich(fid, uid, lst, draft=True)
-    data = await pre5.pdf_of(b)
+    try:
+        b = await vv_rich(fid, uid, lst, draft=True)
+        data = await pre5.pdf_of(b)
+    except Exception as e:  # noqa: BLE001 — GAL2: never a raw 500
+        raise pre5.failure("Couldn't build the book", "try again", e, "book_failed")
     name = re.sub(r"[^A-Za-z0-9]+", "-", b["family"] or "family").strip("-")
     return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}-draft-book.pdf"', "Cache-Control": "no-store"})
 
