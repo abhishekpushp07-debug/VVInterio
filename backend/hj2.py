@@ -312,9 +312,9 @@ async def item(iid: str, user=Depends(reviewer)):
 
 @router.get("/summary", summary="HJ2: counts, CTO banner, Check tags count, spend and the hj switch")
 async def summary(user=Depends(reviewer)):
-    by = {r["_id"]: r["n"] for r in await db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved", "held"]}}}, {"$group": {"_id": "$status", "n": {"$sum": 1}}}]).to_list(10)}
+    by = {r["_id"]: r["n"] for r in await db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved", "held"]}, "uitest": {"$exists": False}}}, {"$group": {"_id": "$status", "n": {"$sum": 1}}}]).to_list(10)}
     cto = await db.hj_items.count_documents({"status": "approved", "approved_by": CTO})
-    per = {r["_id"]: r["n"] for r in await db.hj_items.aggregate([{"$match": {"status": {"$in": LIVE}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}]).to_list(100)}
+    per = {r["_id"]: r["n"] for r in await db.hj_items.aggregate([{"$match": {"status": {"$in": LIVE}, "uitest": {"$exists": False}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}]).to_list(100)}
     sw = await db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0, "hj": 1}) or {}
     return {"by_status": by, "cto_approved": cto, "banner": BANNER if cto else None, "check_tags": await db.hj_items.count_documents({"status": {"$in": LIVE}, "check_tags": True}),
             "per_category": per, "min_per_category": min(per.values()) if per else 0, "spent_inr": await hj1.spent(), "cap_inr": hj1.CAP_INR, "hj_on": bool(sw.get("hj")), "vocab": VOCAB}

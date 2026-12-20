@@ -448,7 +448,7 @@ def out(i):
 @router.get("/categories", summary="HJ1: the Home Jewels categories with counts by status")
 async def categories(user=Depends(reviewer)):
     rows = await db.hj_categories.find({}, {"_id": 0}).sort("order", 1).to_list(50)
-    agg = {(r["_id"]["c"], r["_id"]["s"]): r["n"] for r in await db.hj_items.aggregate([{"$group": {"_id": {"c": "$category", "s": "$status"}, "n": {"$sum": 1}}}]).to_list(500)}
+    agg = {(r["_id"]["c"], r["_id"]["s"]): r["n"] for r in await db.hj_items.aggregate([{"$match": {"uitest": {"$exists": False}}}, {"$group": {"_id": {"c": "$category", "s": "$status"}, "n": {"$sum": 1}}}]).to_list(500)}  # REL2: test jewels never count
     return {"categories": [{"key": c["key"], "name": c["name"], "excluded": c.get("excluded"), **{s: agg.get((c["key"], s), 0) for s in ("ready", "approved", "held", "rejected")}} for c in rows]}
 
 
@@ -495,7 +495,7 @@ async def start(user=Depends(owner)):
 async def report(user=Depends(reviewer)):
     r = await db.hj_runs.find_one({}, {"_id": 0}, sort=[("started_at", -1)])
     grp = lambda f: db.hj_items.aggregate([{"$group": {"_id": f, "n": {"$sum": 1}}}]).to_list(200)  # noqa: E731
-    ready = {x["_id"]: x["n"] for x in await db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved"]}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}]).to_list(100)}
+    ready = {x["_id"]: x["n"] for x in await db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved"]}, "uitest": {"$exists": False}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}]).to_list(100)}
     totals = {"candidates": await db.hj_items.count_documents({}), "runs": await db.hj_runs.count_documents({}),
               "by_source": {x["_id"]: x["n"] for x in await grp("$source")}, "rejects": {x["_id"]: x["n"] for x in await grp("$reason") if x["_id"]}, "ready": ready,
               "tagged": await db.hj_items.count_documents({"status": {"$in": ["ready", "approved"]}, "tag_conf": {"$exists": True}}),

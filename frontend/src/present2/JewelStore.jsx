@@ -72,10 +72,10 @@ export function JewelStore({ sid, patch, initRoom, onFocus }) {
     {grid ? <div className="columns-2 gap-4 sm:columns-3 xl:columns-4" data-testid="jewels-grid">{items.map((c) => <div key={c.key} className="mb-4 break-inside-avoid" data-testid={`jewel-grid-${c.id}`}>
       <Card c={c} chip={chipOf(c)} onOpen={() => open(c)} onInfo={() => open(c)} onHeart={() => setSheet(c)} /></div>)}</div>
       : aisles.map((a) => <Aisle key={a.key} a={a} cards={a.cards} open={(c, k) => open(c, k, a.cards)} heart={setSheet} chipOf={chipOf} onAisle={(k) => onFocus?.({ jewel_room: d.room || "whole", jewel_aisle: k })} />)}
-    {d.room && <div className="glass fixed inset-x-4 bottom-4 z-20 mx-auto flex max-w-[1100px] items-center gap-3 overflow-x-auto rounded-full px-4 py-2" data-testid="jewels-tray">
+    {d.room && <div className="glass fixed bottom-4 left-1/2 z-20 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-3 overflow-x-auto rounded-full px-4 py-2" data-testid="jewels-tray">
       <span className="whitespace-nowrap text-sm font-semibold text-ink">Your jewels · {mine.length}</span>
       {mine.map((c) => <button key={c.key} type="button" onClick={() => open(c, null, mine.map((x) => ({ ...x, hearted: true })))} className="h-11 w-11 shrink-0 overflow-hidden rounded-full" data-testid={`jewels-tray-${c.id}`}><img src={src(c.img)} alt={c.title} className="h-full w-full object-cover" /></button>)}
-      {!mine.length && <span className="text-sm text-ink/50">Tap ♥ on a jewel to add it to {d.room_name}</span>}</div>}
+      {!mine.length && <span className="hidden truncate text-sm text-ink/50 sm:inline">Tap ♥ on a jewel to add it to {d.room_name}</span>}</div>}
     {view && <Viewer list={view.list} index={view.i} onIndex={(i) => { setView({ ...view, i }); mirror(view.list[i]); }} onClose={() => { setView(null); mirror(null); }} chipOf={chipOf} onHeart={(c) => setSheet(c)} />}
     {sheet && <HeartSheet c={sheet} spaces={d.rooms} current={d.room} saved={hearts[sheet.key]} onSave={(sel) => save(sheet, sel)} onRemove={() => remove(sheet).catch((e) => toast.error(errMsg(e)))} onClose={() => setSheet(null)} />}
   </main>;
