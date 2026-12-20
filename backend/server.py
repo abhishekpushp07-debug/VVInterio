@@ -202,6 +202,8 @@ import fresh1  # noqa: E402
 app.include_router(fresh1.router)
 import hj2b  # noqa: E402
 app.include_router(hj2b.router)
+import roomplan  # noqa: E402
+app.include_router(roomplan.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)
