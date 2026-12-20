@@ -504,7 +504,7 @@ async def plans_for(uid):
         doc = (m or {}).get(f"plan{kind}") if src.get("source") == "model" else None
         ext = (doc or {}).get("ext") or ""
         if doc and ext in mod1.MODEL3D:
-            out[kind] = {"name": doc["name"], "kind": "glb", "pages": []}
+            out[kind] = {"name": doc["name"], "kind": "glb", "pages": [], "poster": doc.get("poster_asset_id")}
         elif doc and ext == "pdf":
             out[kind] = {"name": doc["name"], "kind": "pages", "pages": await pdf_pages(doc["path"])}
         elif src.get("asset_id"):
@@ -565,6 +565,23 @@ async def meeting_plans(sid: str, user=Depends(front)):
 async def meeting_glb(sid: str, user=Depends(front)):
     import present2
     return await glb_of(await present2.unit_of(sid))
+
+
+@router.post("/present2/{sid}/plans/3d-poster", summary="SEL1: the GLB 3D plan's poster (model-viewer toBlob, sent the first time staff open the 3D viewer) — stored once per model for the book")
+async def meeting_glb_poster(sid: str, file: UploadFile = File(...), user=Depends(front)):
+    import present2
+    _, m = await unit_model(await present2.unit_of(sid))
+    doc = (m or {}).get("plan3d")
+    if not doc or doc.get("ext") not in mod1.MODEL3D:
+        raise AppError(404, "No 3D model")
+    if doc.get("poster_asset_id"):
+        return {"asset_id": doc["poster_asset_id"], "stored": False}
+    data = await file.read(6 * 1024 * 1024 + 1)
+    if len(data) > 6 * 1024 * 1024 or data[:3] not in (b"\xff\xd8\xff", b"\x89PN", b"RIF"):
+        raise AppError(400, "The 3D picture must be a JPEG, PNG or WebP under 6 MB")
+    a = await store_image(data, {"kind": "plan3d_poster", "model_id": m["id"]})
+    await db.models.update_one({"id": m["id"], "plan3d.poster_asset_id": None}, {"$set": {"plan3d.poster_asset_id": a["asset_id"]}})
+    return {"asset_id": a["asset_id"], "stored": True}
 
 
 # ---------- the TV ----------

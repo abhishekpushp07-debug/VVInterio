@@ -174,6 +174,8 @@ def assets_of(book):
     for p in book["pages"]:
         out |= {x for x in (p.get("hero"), p.get("plan"), p.get("design")) if x} | {h["asset_id"] for h in (p.get("hearts") or []) + (p.get("pieces") or []) if h.get("asset_id")}
         out |= {h["asset_id"] for h in p.get("items") or [] if isinstance(h, dict) and h.get("asset_id")}  # PRE5 "Your selections" pages
+        if p.get("kind") == "planpage" and p.get("asset_id"):  # SEL1 2D / 3D plan pages
+            out.add(p["asset_id"])
     return out
 
 

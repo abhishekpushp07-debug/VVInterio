@@ -51,6 +51,7 @@ export function BookPage({ p, img, himg }) {
         {k === "home" && <><Head p={p} /><div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
           <div className="grid min-h-[260px] place-items-center rounded-[16px] bg-white/50">{p.plan ? <img src={img(p.plan)} alt="Your plan" className="max-h-[52vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div>
           <ul className="divide-y divide-[#C9BBA6]/70" data-testid="book-home-rooms">{p.rooms.map((r) => <li key={r.name} className="flex items-baseline justify-between py-2.5"><span className="font-serif text-xl">{r.name}</span><span className="text-xs text-[#7A7065]">{r.size}</span></li>)}</ul></div></>}
+        {k === "planpage" && <><Head p={p} /><div className="grid min-h-[300px] place-items-center rounded-[16px] bg-white/50" data-testid="book-planpage">{p.asset_id ? <img src={img(p.asset_id)} alt={p.title} className="max-h-[62vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div></>}
         {k === "room" && <Room p={p} img={img} himg={himg} />}
         {k === "selections" && <Selections p={p} himg={himg} />}
         {k === "pending" && <div className="space-y-6"><div><h2 className="font-serif text-4xl text-[#1F1A14] sm:text-5xl">{p.title}</h2><p className="mt-2 font-serif text-xl text-[#7A7065]">{p.title_hi}</p></div>

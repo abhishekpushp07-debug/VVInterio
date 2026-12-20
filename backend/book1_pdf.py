@@ -274,6 +274,13 @@ def page(c, b, p, cache):
             c.setFont("BkSerifIt", 11)
             c.setFillColorRGB(*MUTED)
             c.drawString(M, 52, "Still to choose: " + ", ".join(p["missing"]))
+    elif k == "planpage":  # SEL1: a 2D / 3D plan page, shown whole
+        text(c, p["title"], M, H - 86, "BkSerif", 28)
+        img = pic({"asset_id": p.get("asset_id")}, cache) if p.get("asset_id") else None
+        if img:
+            contain_img(c, img, M, 60, W - 2 * M, H - 170)
+        else:
+            gentle(c, M, 60, W - 2 * M, H - 170, "Your plan appears here")
     elif k == "pending":
         gentle(c, M, 90, W - 2 * M, H - 200, p["note"])
     elif k == "closing":

@@ -98,6 +98,21 @@ async def plan_page(uid):
     return ((pl or {}).get("pages") or [{}])[0].get("asset_id") if pl and pl.get("kind") == "pages" else None
 
 
+async def plan_pages(uid):
+    """SEL1 Your home: up to 4 pages of the 2D plan, then the 3D plan (the 360 plan PDF's pages, else the GLB poster saved by the viewer)."""
+    import gal1
+    try:
+        pl = await gal1.plans_for(uid)
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for k, name in (("2d", "2D plan"), ("3d", "3D plan")):
+        d = pl.get(k) or {}
+        ids = [x["asset_id"] for x in d.get("pages") or [] if x.get("asset_id")][:4] or ([d["poster"]] if d.get("poster") else [])
+        out += [{"kind": "planpage", "title": f"Your home · {name}" + (f" ({i + 1} of {len(ids)})" if len(ids) > 1 else ""), "asset_id": a} for i, a in enumerate(ids)]
+    return out
+
+
 def jewel_tile(i):  # HJ3: jewels print from the large variant; the JSON reader gets the same large URL
     return {**tile(i), "img": f"/api/media/{i['asset_id']}/large", "variant": "large"} if i.get("asset_id") else tile(i)
 
@@ -129,18 +144,22 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
         floor = nm.get("floor")
         pages.append({"kind": "home", "title": "Your home", "plan": await plan_page(uid), "rooms": [{"name": short(sp["name"], 26), "size": pre5.size(sp) or ""} for sp in lst],
                       "flat_type": " · ".join(x for x in (nm.get("code") and f"Flat {nm['code']}", nm.get("tower"), floor) if x)})
+        pages += await plan_pages(uid)
     rooms = h["rooms"]
     if on(opts, "indesign"):
         gs = [(sp["name"], [i for i in sp["looks"] + sp["picks"] if i.get("kind") in LOOKS]) for sp in rooms]
         gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") in LOOKS]))
         pages += loved_pages("InDesign", [g for g in gs if g[1]], eyebrow)
     if on(opts, "rooms"):
+        import roomplan  # SEL1: room pages come from the plan — hearted wins, the vibe fills the rest, each row with its source
+        pl = {r["id"]: r for r in (await roomplan.plan(fid, uid))["rooms"]}
         groups = []
         for sp in rooms:
+            rp = pl.get(sp["id"]) or {"products": [], "missing": [m["category"] for m in sp["missing"]]}
             its = sp["looks"] + ([sp["pattern"]] if sp["pattern"] and sp["pattern"]["state"] != "missing" else []) + sp["patterns"] + \
-                [x for c in sp["categories"] for x in c["items"]] + sp["products"]
+                [{"title": p["title"], "asset_id": p.get("asset_id"), "label": f"{p['category'].capitalize()} · {p['label']}", "plan": True} for p in rp["products"] if p["source"] not in ("off", "skipped")]
             groups.append({"name": short(sp["name"], 40), "size": sp.get("size"), "items": [{**x, "title": short(x.get("title"))} for x in its],
-                           "missing": [m["category"] for m in sp["missing"]]})
+                           "missing": rp["missing"]})
         from book1 import EMPTY
         for g in groups:  # every room gets a page; nothing hearted yet → the older book's gentle line
             got = pre5.sel_pages(lambda x: x["name"], [g], eyebrow)
