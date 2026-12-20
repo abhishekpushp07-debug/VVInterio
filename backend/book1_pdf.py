@@ -283,12 +283,28 @@ def page(c, b, p, cache):
             text(c, who, x, H / 2 - 86, "BkSans", 8, MUTED)
 
 
+def draft_mark(c, when, p):
+    """BOOK2: a light diagonal 'Draft' + the eyebrow 'Draft · <date>' — drawn only for a draft book (never on a version or an older family's book)."""
+    c.saveState()
+    c.setFillColorRGB(*MUTED)
+    c.setFillAlpha(0.10)
+    c.setFont("BkSerif", 150)
+    c.translate(W / 2, H / 2)
+    c.rotate(28)
+    c.drawCentredString(0, -50, "Draft")
+    c.restoreState()
+    if p["kind"] != "selections":  # selection pages already carry "Draft · <date>" as their eyebrow
+        text(c, f"DRAFT · {when}".upper(), M, H - 34, "BkSansB", 7, MUTED)
+
+
 def render(book, paths):
     buf, cache = io.BytesIO(), {"_paths": paths}
     c = canvas.Canvas(buf, pagesize=(W, H))
     c.setTitle(f"{book['family']} — {book['title']}")
     for p in book["pages"]:
         page(c, book, p, cache)
+        if book.get("draft"):
+            draft_mark(c, book["draft"], p)
         c.showPage()
     c.save()
     return buf.getvalue()

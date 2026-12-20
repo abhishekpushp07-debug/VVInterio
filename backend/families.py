@@ -520,6 +520,11 @@ async def tv_chapter(link, s, f):
         import book1
         import pre5
         uid = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")
+        if s["focus"].get("book_draft") and await pre5.is_vv(uid):  # BOOK2: the Draft reader — same page, Draft mark on the TV too
+            import book2
+            b, n = await book2.tv_page(s, f, s["focus"]["book_page"])
+            await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(book1.assets_of({"pages": [b["pages"][n - 1]]}))}})
+            return {"book": {**b["pages"][n - 1], "total": b["total"], "book_title": b["title"], "draft": b["draft"]}}
         b = (await pre5.share_book(f["id"], uid))[0] if await pre5.is_vv(uid) else (await book1.cached(f["id"], s.get("unit_id")))[1]  # PRE5: VV → the latest version
         n = min(max(int(s["focus"]["book_page"]), 1), b["total"])
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(book1.assets_of({"pages": [b["pages"][n - 1]]}))}})

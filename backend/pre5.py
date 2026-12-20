@@ -228,7 +228,8 @@ async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
     await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
     last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1}, sort=[("n", -1)])
     n, at = (last or {}).get("n", 0) + 1, now_iso()
-    book = await vv_book(fid, uid, lst, snap, n, at)
+    import book2
+    book = await book2.vv_rich(fid, uid, lst, n, at)  # BOOK2: new versions get the richer book (earlier versions are never rebuilt)
     data = await pdf_of(book)
     path = f"pre5/{fid}/{uid}/v{n}-{hashlib.sha256(data).hexdigest()[:12]}.pdf"
     await run_in_threadpool(put_object, path, data, "application/pdf")  # Emergent storage, written once

@@ -1,0 +1,220 @@
+"""BOOK2 — Summary + book for every family, any time. The VV book (cover · Your home + 2D plan · InDesign hearts · each room · Inspiration ·
+closing), a Draft built on request (never stored / versioned / shared), and per family+unit Book options. Never prices."""
+import re
+from datetime import datetime
+from typing import Dict, Optional
+
+from fastapi import APIRouter, Depends, Response
+from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
+
+import card1
+import hrt1
+import pre5
+import present2
+from book1 import STUDIO_LINE, TITLE, TITLE_HI
+from core import AppError, db, now_iso
+from families import display_name, front
+
+router = APIRouter(prefix="/api/book2", tags=["BOOK2 book for every family"])
+
+VV_CHAPTERS = ("home", "indesign", "rooms", "inspiration", "closing")
+OLDER_CHAPTERS = {"home": ("home",), "rooms": ("room",), "colours": ("palette",), "loved": ("loved",), "selections": ("selections",), "closing": ("closing",)}
+LOOKS = set(hrt1.LOOK_KINDS)
+PRICE = re.compile(r"₹|\bprice|\bcost|\bmrp\b|\brs\.?\s?\d", re.I)
+PER_LOVED = 9
+
+
+def short(s, n=70):
+    s = (s or "").strip()
+    return s if len(s) <= n else s[:n - 1].rstrip() + "…"
+
+
+def tile(i):
+    return {"title": short(i.get("title")), "asset_id": i.get("asset_id"), "img": i.get("img") if str(i.get("img") or "").startswith("http") else None}
+
+
+async def options(fid, uid):
+    o = await db.book2_options.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0}) or {}
+    return {"chapters": o.get("chapters") or {}, "cover": o.get("cover"), "custom": bool(o)}
+
+
+def on(opts, k):
+    return opts["chapters"].get(k, True) is not False
+
+
+async def covers(fid, uid, heart=None):
+    """Cover choices: the model's imported gallery photos, the 2D plan renders, then the family's hearted looks."""
+    import gal1
+    out = []
+    try:
+        p, m = await gal1.unit_model(uid)
+        if m:
+            out += [{"asset_id": it["asset_id"], "label": it.get("space") or "Gallery"} for it in gal1.resolve(m, await gal1.model_spaces(m)) if it.get("asset_id") and not it.get("skipped")]
+    except Exception:  # noqa: BLE001 — a model without a gallery
+        pass
+    h = heart or await hrt1.heart_data(fid, uid)
+    out += [{"asset_id": i["asset_id"], "label": "Hearted look"} for sp in h["rooms"] for i in sp["looks"] if i.get("asset_id")]
+    out += [{"asset_id": i["asset_id"], "label": "Hearted look"} for i in h["whole"]["items"] if i.get("kind") in LOOKS and i.get("asset_id")]
+    seen, uniq = set(), []
+    for c in out:
+        if c["asset_id"] not in seen:
+            seen.add(c["asset_id"])
+            uniq.append(c)
+    return uniq
+
+
+async def plan_page(uid):
+    import gal1
+    try:
+        pl = (await gal1.plans_for(uid)).get("2d")
+    except Exception:  # noqa: BLE001
+        return None
+    return ((pl or {}).get("pages") or [{}])[0].get("asset_id") if pl and pl.get("kind") == "pages" else None
+
+
+def loved_pages(title, groups, eyebrow):
+    out = []
+    for name, its in groups:
+        its = [tile(i) for i in its if i.get("asset_id") or i.get("img")]
+        for j in range(0, len(its), PER_LOVED):
+            out.append({"kind": "loved", "title": f"{title} · {name}" + (" (continued)" if j else ""), "eyebrow": eyebrow, "hearts": its[j:j + PER_LOVED], "note": ""})
+    return out
+
+
+async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
+    """The VV book. `draft` → every page carries the Draft mark (book['draft'] = date); a version (n) is built only by PRE5 Confirm."""
+    at = at or now_iso()
+    date = datetime.fromisoformat(at).strftime("%-d %B %Y")
+    eyebrow = f"Draft · {date}" if draft else f"Your selections · v{n} · {date}"
+    f = await db.projects.find_one({"id": fid}, {"_id": 0, "family": 1})
+    fam = display_name(((f or {}).get("family") or {}).get("name"))
+    nm = await present2.names(uid)
+    h = await hrt1.heart_data(fid, uid)
+    opts = await options(fid, uid)
+    cv = await covers(fid, uid, h)
+    hero = opts["cover"] if opts["cover"] and any(c["asset_id"] == opts["cover"] for c in cv) else (cv[0]["asset_id"] if cv else None)
+    pages = [{"kind": "cover", "title": TITLE, "title_hi": TITLE_HI, "family": fam, "place": " · ".join(x for x in (nm.get("project"), nm.get("tower"), nm.get("code")) if x),
+              "date": date, "hero": hero, "style": "Draft" if draft else f"Your selections · v{n}"}]
+    if on(opts, "home"):
+        floor = nm.get("floor")
+        pages.append({"kind": "home", "title": "Your home", "plan": await plan_page(uid), "rooms": [{"name": short(sp["name"], 26), "size": pre5.size(sp) or ""} for sp in lst],
+                      "flat_type": " · ".join(x for x in (nm.get("code") and f"Flat {nm['code']}", nm.get("tower"), floor) if x)})
+    rooms = h["rooms"]
+    if on(opts, "indesign"):
+        gs = [(sp["name"], [i for i in sp["looks"] + sp["picks"] if i.get("kind") in LOOKS]) for sp in rooms]
+        gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") in LOOKS]))
+        pages += loved_pages("InDesign", [g for g in gs if g[1]], eyebrow)
+    if on(opts, "rooms"):
+        groups = []
+        for sp in rooms:
+            its = sp["looks"] + ([sp["pattern"]] if sp["pattern"] and sp["pattern"]["state"] != "missing" else []) + sp["patterns"] + \
+                [x for c in sp["categories"] for x in c["items"]] + sp["products"]
+            groups.append({"name": short(sp["name"], 40), "size": sp.get("size"), "items": [{**x, "title": short(x.get("title"))} for x in its],
+                           "missing": [m["category"] for m in sp["missing"]]})
+        pages += pre5.sel_pages(lambda g: g["name"], groups, eyebrow)
+    if on(opts, "inspiration"):
+        gs = [(sp["name"], [i for i in sp["picks"] if i.get("kind") not in LOOKS]) for sp in rooms]
+        gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") not in LOOKS]))
+        pages += loved_pages("Inspiration", [g for g in gs if g[1]], eyebrow)
+    # Home Jewels: hidden until Phase 22
+    if on(opts, "closing"):
+        st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}
+        pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": fam})
+    for i, p in enumerate(pages):
+        p["n"] = i + 1
+    for p in pages:  # REQ-2230: no prices in any text
+        for it in (p.get("items") or []):
+            if it.get("details") and PRICE.search(it["details"]):
+                it["details"] = None
+    out = {"title": TITLE, "title_hi": TITLE_HI, "family": fam, "unit_id": uid, "pages": pages, "total": len(pages), "version": n}
+    if draft:
+        out["draft"] = date
+    return out
+
+
+async def older_filtered(fid, uid, book):
+    """Older families: the Book options chapters off → those page kinds left out; no options saved → the very same book object."""
+    opts = await options(fid, uid)
+    off = {k for ch, ks in OLDER_CHAPTERS.items() if not on(opts, ch) for k in ks}
+    if not off:
+        return book
+    pages = [dict(p) for p in book["pages"] if p["kind"] not in off]
+    for i, p in enumerate(pages):
+        p["n"] = i + 1
+    return {**book, "pages": pages, "total": len(pages)}
+
+
+async def ctx(sid):
+    s, fid, uid, lst = await pre5.flat_of(sid)
+    if not await pre5.is_vv(uid):
+        raise AppError(400, "The draft book is for Veena Vatika flats — older families use Book")
+    return fid, uid, lst
+
+
+@router.get("/{sid}/book", summary="BOOK2: the current VV book as a Draft (built on request; never stored, versioned or shared)")
+async def draft_book(sid: str, user=Depends(front)):
+    fid, uid, lst = await ctx(sid)
+    return await vv_rich(fid, uid, lst, draft=True)
+
+
+@router.get("/{sid}/draft.pdf", summary="BOOK2 staff: the Draft book as a PDF (built in a threadpool; every page marked Draft)")
+async def draft_pdf(sid: str, user=Depends(front)):
+    fid, uid, lst = await ctx(sid)
+    b = await vv_rich(fid, uid, lst, draft=True)
+    data = await pre5.pdf_of(b)
+    name = re.sub(r"[^A-Za-z0-9]+", "-", b["family"] or "family").strip("-")
+    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}-draft-book.pdf"', "Cache-Control": "no-store"})
+
+
+class OptionsIn(BaseModel):
+    unit_id: Optional[str] = Field(None, max_length=40)
+    chapters: Dict[str, bool] = Field(default_factory=dict)
+    cover: Optional[str] = Field(None, max_length=40)
+
+
+async def unit_for(fid, unit_id):
+    f = await db.projects.find_one({"id": fid, "kind": "family"}, {"_id": 0, "flats": 1})
+    if not f:
+        raise AppError(404, "Family not found")
+    uids = [x.get("unit_id") for x in f.get("flats") or []]
+    uid = unit_id or (uids[0] if uids else None)
+    if uid not in uids:
+        raise AppError(400, "That flat is not this family's", fields=["unit_id"])
+    return uid
+
+
+@router.get("/options/{fid}", summary="BOOK2 staff: Book options for this family + flat — chapters on/off (order fixed) and cover photo choices")
+async def get_options(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
+    uid = await unit_for(fid, unit_id)
+    vv = await pre5.is_vv(uid)
+    o = await options(fid, uid)
+    keys = VV_CHAPTERS if vv else tuple(OLDER_CHAPTERS)
+    return {"unit_id": uid, "vv": vv, "chapters": {k: on(o, k) for k in keys}, "cover": o["cover"], "covers": await covers(fid, uid) if vv else []}
+
+
+@router.put("/options/{fid}", summary="BOOK2 staff: save Book options (unknown chapter keys refused; all on = the defaults, stored nothing)")
+async def put_options(fid: str, b: OptionsIn, user=Depends(front)):
+    uid = await unit_for(fid, b.unit_id)
+    keys = VV_CHAPTERS if await pre5.is_vv(uid) else tuple(OLDER_CHAPTERS)
+    bad = [k for k in b.chapters if k not in keys]
+    if bad:
+        raise AppError(400, f"Unknown chapter: {', '.join(bad)}", fields=["chapters"])
+    ch = {k: v for k, v in b.chapters.items() if v is False}
+    if not ch and not b.cover:
+        await db.book2_options.delete_one({"family_id": fid, "unit_id": uid})
+    else:
+        await db.book2_options.update_one({"family_id": fid, "unit_id": uid}, {"$set": {"family_id": fid, "unit_id": uid, "chapters": ch, "cover": b.cover,
+                                                                                         "at": now_iso(), "by": user["name"]}}, upsert=True)
+    import book1
+    book1.CACHE.pop((fid, uid), None)
+    return await get_options(fid, uid, user)
+
+
+async def tv_page(s, f, n):
+    """TV mirror of the Draft reader (focus.book_draft): the same page, Draft mark included."""
+    uid = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")
+    lst = (((await present2.unit_pack(uid)) or {}).get("spaces") or {}).get("list") or []
+    b = await vv_rich(f["id"], uid, lst, draft=True)
+    n = min(max(int(n), 1), b["total"])
+    return b, n

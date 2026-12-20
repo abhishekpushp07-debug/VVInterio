@@ -179,13 +179,17 @@ def assets_of(book):
 
 @router.get("/families/{fid}", summary="BOOK1: the family's book 'Your beautiful home as imagined' — cover, Your home, a spread per room in flat order (or 'We'll design this room together next'), Your palette, Inspirations you loved, closing. No prices")
 async def book(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
-    return await build(fid, unit_id, user)
+    import book2
+    b = await build(fid, unit_id, user)
+    return await book2.older_filtered(fid, b.get("unit_id") or unit_id, b)  # BOOK2 options; defaults → the same book
 
 
 @router.get("/families/{fid}/pdf", summary="BOOK1: 'Download book' — the same pages as an A4 landscape PDF with print-quality pictures and page numbers (frozen selection PDFs are untouched)")
 async def book_pdf(fid: str, unit_id: Optional[str] = None, user=Depends(front)):
     from book1_pdf import render
+    import book2
     b = await build(fid, unit_id, user)
+    b = await book2.older_filtered(fid, b.get("unit_id") or unit_id, b)
     paths = {}
     async for a in db.assets.find({"id": {"$in": list(assets_of(b))}}, {"_id": 0, "id": 1, "variants": 1}):
         v = a.get("variants") or {}

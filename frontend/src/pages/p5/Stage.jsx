@@ -12,6 +12,7 @@ import { tvPic } from "../p6/FitViews";
 import { CinemaPlayer } from "../../components/meeting/Cinema";
 import { FilmsSection, PlansSection } from "./YourFlat";
 import { BookPage } from "../book1/BookPage";
+import { DraftMark } from "../book1/BookReader";
 import { WelcomeTableau } from "../../components/meeting/WelcomeTableau";
 import { TvGallery } from "../../present2/TvGallery";
 
@@ -130,7 +131,7 @@ const TvInspiration = ({ b, t }) => <div className="grid items-center gap-10 xl:
 
 export function Stage({ s, onPlay, tvToken }) {
   if (s.vibe) return <div className="mx-auto flex h-full max-w-[1100px] justify-center overflow-y-auto" data-testid="tv-vibe"><img src={tvMedia(s.vibe.asset_id, tvToken, "large")} alt={s.vibe.title} className="w-full max-w-[900px] object-contain" /></div>;
-  if (s.book) return <div className="mx-auto max-w-[1500px]" data-testid="tv-book"><BookPage p={s.book} img={(id) => tvMedia(id, tvToken, "large")} himg={(h) => (h?.asset_id ? tvMedia(h.asset_id, tvToken, "large") : h?.img || null)} /></div>;
+  if (s.book) return <div className="relative mx-auto max-w-[1500px]" data-testid="tv-book">{s.book.draft && <DraftMark when={s.book.draft} tv />}<BookPage p={s.book} img={(id) => tvMedia(id, tvToken, "large")} himg={(h) => (h?.asset_id ? tvMedia(h.asset_id, tvToken, "large") : h?.img || null)} /></div>;
   if (s.inspiration) return <><TvHeart h={s.inspiration.heart} /><TvInspiration b={s.inspiration} t={tvToken} /></>;
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
   if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <><TvHeart h={s.colours.heart} /><TvColours v={s.colours} t={tvToken} /></>;
