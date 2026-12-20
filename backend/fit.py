@@ -321,8 +321,11 @@ def match(cell, o, cd, L, W):
     return round(v["p"] * seen, 3), f"{cd['room']} picture · {want} (model {v['p']:.0%}, next {v.get('v2')} {v.get('p2', 0):.0%}, visible {seen:.0%}) · {F.LEVEL_LABEL[o['level']]} · size band {cd['size_band']} ≤ room {room_band(L, W)}"
 
 
-async def all_cards():
-    return [c async for c in db.fit_cards.find({"kind": "db", "status": {"$in": ["Approved", "Pre-approved"]}}, {"_id": 0})]
+CARD_SKIP = {"_id": 0, "a112": 0, "quality_parts": 0, "by": 0, "carded_at": 0, "licence": 0, "colours": 0, "materials": 0, "lighting": 0, "public_allowed": 0}  # REL2: matching never reads these
+
+
+async def all_cards(full=False):
+    return [c async for c in db.fit_cards.find({"kind": "db", "status": {"$in": ["Approved", "Pre-approved"]}}, {"_id": 0} if full else CARD_SKIP)]
 
 
 def fill_group(cells, cards, L, W):
@@ -571,7 +574,6 @@ def similar_for(pool, kind, cat, o, area, gid, used, allow=None):
 async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, meeting=False):
     """Per room → category → 10 options with fit caption, picture (FM2 designer choice first, then database, then VV visualisation) or the to-scale sketch."""
     used = set() if used is None else used
-    cards = await all_cards()
     flat = await db.fit_flat.find_one({"layout_id": layout_id or d.get("layout_id")}, {"_id": 0}) or {}
     pins, hidden, order = flat.get("pins") or [], set(flat.get("hidden") or []), flat.get("order") or {}
     fam = meeting or not staff
@@ -584,7 +586,7 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
     out = []
     for r in d["rooms"]:
         cells = await group_cells(r["group_id"])
-        fill = await group_fill(r["group_id"], cards)
+        fill = await group_fill(r["group_id"])  # REL2: cards load only when a stored fill is stale (was: every card, every view)
         oids = [o["id"] for c in cells for o in c["options"]]
         vv = await vv_for(oids)
         if not live:  # FM2b generated pictures wait for the Owner's review before meetings / TV (FM2b-R: approved ones only)

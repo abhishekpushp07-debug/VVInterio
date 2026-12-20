@@ -519,16 +519,22 @@ def differs(room, st):
     want = {s["id"]: sig(s) for s in st["slots"]}
     return any(k not in mine or (mine[k] != v and not next(x for x in room["slots"] if x.get("style_slot") == k).get("overridden")) for k, v in want.items()) or bool(set(mine) - set(want))
 async def style_looks(st):
+    """REL2: batched — one query each for packages, their revisions, layouts and sites (was one per package)."""
     out = []
-    async for p in db.packages.find({"style_id": st["style_id"]}, {"_id": 0}):
-        r = await db.package_revs.find_one({"package_id": p["id"], "rev": p.get("draft_rev") or p.get("active_rev")}, {"_id": 0})
+    pkgs = [p async for p in db.packages.find({"style_id": st["style_id"]}, {"_id": 0, "id": 1, "layout_id": 1, "draft_rev": 1, "active_rev": 1})]
+    want = [{"package_id": p["id"], "rev": p.get("draft_rev") or p.get("active_rev")} for p in pkgs]
+    revs = {(r["package_id"], r["rev"]): r async for r in db.package_revs.find({"$or": want}, {"_id": 0, "package_id": 1, "rev": 1, "status": 1, "rooms": 1})} if want else {}
+    lays = {x["id"]: x async for x in db.layouts.find({"id": {"$in": [p["layout_id"] for p in pkgs]}}, {"_id": 0, "id": 1, "key": 1, "code": 1, "site_id": 1})}
+    sites = {x["id"]: x async for x in db.sites.find({"id": {"$in": list({x.get("site_id") for x in lays.values()})}}, {"_id": 0, "id": 1, "name": 1})}
+    for p in pkgs:
+        r = revs.get((p["id"], p.get("draft_rev") or p.get("active_rev")))
         rooms = [x for x in (r or {}).get("rooms", []) if (x.get("style") or {}).get("id") == st["id"]]
         if not rooms:
             continue
-        lay = await db.layouts.find_one({"id": p["layout_id"]}, {"_id": 0, "key": 1, "code": 1, "site_id": 1})
+        lay = lays.get(p["layout_id"])
         if not lay:  # QA1: the flat type was deleted (trash) — its old looks are not "using" this recipe any more
             continue
-        s = await db.sites.find_one({"id": lay.get("site_id")}, {"_id": 0, "name": 1})
+        s = sites.get(lay.get("site_id"))
         out.append({"package_id": p["id"], "flat_type": lay.get("code", lay["key"]), "layout_key": lay["key"], "society": (s or {}).get("name"), "rev": r["rev"], "status": r["status"],
                     "rooms": [x["room_id"] for x in rooms], "update_available": any(differs(x, st) for x in rooms),
                     "overrides_kept": sum(1 for x in rooms for sl in x["slots"] if sl.get("overridden"))})

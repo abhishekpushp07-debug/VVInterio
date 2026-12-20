@@ -533,9 +533,10 @@ async def migrate():
     res = {"links": n, "usage_rows": await db.tag_usage.count_documents({}), "at": now_iso()}
     for name, src in (("unmapped", unmapped), ("ignored", ignored)):
         rows = sorted(({**u, "fields": sorted(u["fields"])} for u in src.values()), key=lambda u: (-u["count"], u["group"], str(u["value"])))
-        await db[f"tag_{name}"].delete_many({})
+        stamp = now_iso()  # REL2: idempotent upserts, then drop rows this run didn't see — readers never see an empty set
         if rows:
-            await db[f"tag_{name}"].insert_many([dict(r) for r in rows])
+            await db[f"tag_{name}"].bulk_write([UpdateOne({"group": r["group"], "value": r["value"]}, {"$set": {**r, "run_at": stamp}}, upsert=True) for r in rows], ordered=False)
+        await db[f"tag_{name}"].delete_many({"run_at": {"$ne": stamp}})
         res.update({f"{name}_values": len(rows), f"{name}_refs": sum(r["count"] for r in rows)})
     return res
 
@@ -547,12 +548,12 @@ async def migrate_route(user=Depends(OWNER)):
 
 @router.get("/ignored", summary="CAT1: values deliberately not mapped — 'Ignored: internal design ids' (fit design ids such as modern-1, royal-3)")
 async def ignored_list(user=Depends(editor)):
-    return [u async for u in db.tag_ignored.find({}, {"_id": 0}).sort("count", -1)]
+    return [u async for u in db.tag_ignored.find({}, {"_id": 0, "run_at": 0}).sort([("count", -1), ("group", 1), ("value", 1)])]
 
 
 @router.get("/unmapped", summary="CAT1: existing tag values that match no tag yet — the Owner maps them by adding a tag or an alias, then re-runs the migration")
 async def unmapped(user=Depends(editor)):
-    return [u async for u in db.tag_unmapped.find({}, {"_id": 0}).sort("count", -1)]
+    return [u async for u in db.tag_unmapped.find({}, {"_id": 0, "run_at": 0}).sort([("count", -1), ("group", 1), ("value", 1)])]
 
 
 @router.get("/of/{kind}/{ref_id}", summary="CAT1: the tags on one picture / card / board, with the live names (a rename shows at once)")

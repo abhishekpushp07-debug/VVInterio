@@ -340,9 +340,14 @@ async def delete(kind: str, rid: str, user=Depends(current_user)):
 
 async def drop_orphans(lid):
     """MAS1: a background looks / fit job that finished after its flat type was deleted leaves nothing behind."""
-    if not await db.layouts.find_one({"id": lid}, {"_id": 1}) and await db.trash.find_one({"kind": "flat_type", "record_id": lid}, {"_id": 1}):
-        for c in ("packages", "package_revs", "fit_layouts", "fit_rooms"):
-            await db[c].delete_many({"layout_id": lid})
+    if not lid or await db.layouts.find_one({"id": lid}, {"_id": 1}):
+        return 0
+    # REL2: also when the trash entry was emptied, and revisions found through their package (older revisions carry no layout_id)
+    pids = await db.packages.distinct("id", {"layout_id": lid})
+    n = (await db.package_revs.delete_many({"$or": [{"layout_id": lid}, {"package_id": {"$in": pids}}]})).deleted_count
+    for c in ("packages", "fit_layouts", "fit_rooms"):
+        n += (await db[c].delete_many({"layout_id": lid})).deleted_count
+    return n
 
 
 NOUN = {"tower": "Tower ", "floor": "Floor ", "flat": "Flat ", "flat_type": "Flat type "}
