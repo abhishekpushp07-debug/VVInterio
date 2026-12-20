@@ -9,3 +9,6 @@ Retired only when a test no longer describes product behaviour. Each one is kept
 | `e1_tests/test_tscheck_foot1.py::test_reviewed_posters_moved_to_footer_fixed_render` | Checked FOOT1's render-chain ids (`-f1` / `-t1` / `-n1` suffixes), an implementation snapshot. Later phases re-rendered boards (e.g. MB-001 is on `-v5-arch_grid`) | `test_tscheck_foot1_sdet.py::test_footer_once` (every approved board's current poster PDF has its code once, no "MB-MB") |
 
 All other snapshot tests from `rel1/preexisting.md` were rewritten to assert rules on live data or on their own fixtures (see the TST1 report).
+
+## REL2 (Phase 24)
+No test retired. Rewritten against their own fixture or the live rule: pres1 films (own single-flat link), pres2 colours (own C-1102 family), pres3 delete (own confirmed family), pres4 frozen (every family with a stored hash), insp1 old contracts (live family), hrt1_gaps (live HRT1 rule: no patterns offered = no pattern row), VVC2 chosen-flat (root rule: switching ends + one new meeting), app4 olive/pearl (starts with no open meeting).

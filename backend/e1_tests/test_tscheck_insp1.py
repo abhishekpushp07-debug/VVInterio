@@ -160,5 +160,7 @@ def test_reports_dismiss_and_move(o):
 def test_old_contracts_kept(o):
     lb = o.get("/library/boards")
     assert lb.status_code == 200
-    assert o.get("/families/1741ed7d2279/posters").status_code == 200
+    from uitest_card1_fixture import db  # REL2: the C-1102 family was deleted — the posters contract on any live family
+    fid = db.projects.find_one({"kind": "family"}, {"_id": 0, "id": 1}, sort=[("created_at", -1)])["id"]
+    assert o.get(f"/families/{fid}/posters").status_code == 200
     assert o.get("/woa/menu").status_code == 200

@@ -89,8 +89,16 @@ def test_delete_family_owner_only_restore(owner, consultant):
     assert owner.post(f"/families/{fid}/restore").status_code == 200
     assert owner.get(f"/families/{fid}").status_code == 200
     owner.post(f"/families/{fid}/delete")
-    # confirmed selection blocks delete (seeded TEST P7 Demo family; the old archived tscheck family no longer exists)
-    r = owner.post("/families/a0780b1361d8/delete")
-    if r.status_code == 200:
-        owner.post("/families/a0780b1361d8/restore")
-    assert r.status_code == 400
+    # confirmed selection blocks delete — REL2: on its own fixture family (the seeded TEST P7 Demo family was deleted)
+    from uitest_card1_fixture import db
+    r = owner.post("/families", json={"name": f"tscheck-pres3-conf-{random.randint(1000, 99999)}", "mobile": f"9{random.randint(100000000, 999999999)}", "unit_id": P101})
+    cid = r.json()["id"]
+    db.projects.update_one({"id": cid}, {"$set": {"sels.tscheck": {"versions": [{"v": 1, "confirmed_at": "2026-01-01T00:00:00+00:00"}]}}})
+    try:
+        r = owner.post(f"/families/{cid}/delete")
+        if r.status_code == 200:
+            owner.post(f"/families/{cid}/restore")
+        assert r.status_code == 400
+    finally:
+        db.projects.update_one({"id": cid}, {"$unset": {"sels.tscheck": ""}})
+        owner.post(f"/families/{cid}/delete")

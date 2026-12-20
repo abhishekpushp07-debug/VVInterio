@@ -20,6 +20,9 @@ def test_present_requires_flat_choice_when_two_flats():
 
 def test_present_olive_then_pearl_logs_only_chosen_flats():
     c = client_for("consultant@vvinterio.test")
+    from uitest_card1_fixture import db as _db  # REL2: start clean — an open meeting left by another suite (VVC1/VVC2) would be resumed, not logged as new
+    for s in _db.present_sessions.find({"family_id": TWO_FLAT, "ended_at": None}, {"_id": 0, "id": 1}):
+        c.post(f"/present/{s['id']}/end")
     before = {m["id"] for m in _meetings(c)}
     r = c.post(f"/vv/customers/{TWO_FLAT}/present", json={"unit_id": OLIVE})
     assert r.status_code == 200 and r.json()["flat"] == "Olive 121", r.text[:200]

@@ -54,7 +54,8 @@ def test_present_is_always_for_the_chosen_flat(fx, fd):  # REQ-2094..2096, Q-191
         bar = fd.get(f"/vv/meet/{m['id']}").json()
         assert bar["family"].startswith(NAME) and bar["flat"] == m["flat"] and bar["family_id"] == fid
         seen.append(m["id"])
-    assert seen[0] == seen[1]  # the open meeting follows the chosen flat
+    # REL2 (root, iteration_134 fix): switching flats ends the previous meeting and opens exactly one new meeting for the chosen flat
+    assert seen[0] != seen[1] and db.present_sessions.find_one({"id": seen[0]})["ended_at"] and not db.present_sessions.find_one({"id": seen[1]})["ended_at"]
     assert fd.post(f"/vv/customers/{fx['two_flat']}/present", json={"unit_id": fx["olive_116"]}).status_code == 404
     non_vv = db.present_sessions.find_one({"family_id": {"$nin": db.projects.distinct("id", {"project_scope": {"$exists": True}})}}, {"id": 1})
     assert fd.get(f"/vv/meet/{non_vv['id']}").status_code == 404

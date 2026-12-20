@@ -42,8 +42,8 @@ def test_woa_scenes_only_and_filters(owner):
     assert "Interior Library" not in d["counts"]
 
 
-def test_colours_visible_for_p101_and_c1102(owner):
-    for fid in (DEMO, C1102_FAM):
+def test_colours_visible_for_p101_and_c1102(owner, fam):
+    for fid in (DEMO, fam["id"]):  # REL2: the read-only C-1102 family was deleted; its own fixture family is on the same C-1102 flat
         d = owner.get(f"/families/{fid}/colours").json()
         assert d["label"] == LABEL and d["rooms"], fid
 

@@ -83,7 +83,7 @@ class TestPresent:
         assert unit == OLIVE121 and "Study" in rooms and "Puja room" not in rooms
         r2 = o.post(f"{BASE_URL}/vv/customers/{TWO['id']}/present", json={"unit_id": PEARL205}).json()
         assert r2["flat"] == "Pearl 205"  # VVC2 follow-up: a meeting already under way for Olive ends; Pearl gets its own meeting
-        unit, rooms = rooms_of(d["id"])
+        unit, rooms = rooms_of(r2["id"])  # REL2: read Pearl's own meeting (an untouched Olive meeting is moved, a used one ends) — either way r2 is Pearl's
         print("Pearl rooms", rooms)
         assert unit == PEARL205 and "Balcony" in rooms and "Puja room" not in rooms and "Study" not in rooms
 

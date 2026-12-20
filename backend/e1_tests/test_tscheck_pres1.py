@@ -40,9 +40,16 @@ def test_films_for_other_3c_flat_and_c1102(owner, suffix):
     films = owner.get(f"/families/{fid}/your-flat", params={"unit_id": A102}).json()["films"]
     modern = [x for x in films if x["level"] == "modern"][0]
     assert modern["via"] == "flat type" and modern["film"]["id"] == "c86b67b77343", films
-    c = owner.get("/families/1741ed7d2279/your-flat").json()["films"]
-    cm = [x for x in c if x["level"] == "modern"][0]
-    assert cm["via"] == "flat" and cm["film"]["id"] == "6904be7b3dcf", c
+    # REL2: the C-1102 family this read was deleted; same rule on its own fixture — a single-flat link beats the flat-type link
+    r = owner.post("/films/6904be7b3dcf/links", json={"kind": "flat", "target_id": A102, "level": "modern"})
+    assert r.status_code == 200, r.text
+    lid = [x for x in r.json()["links"] if x["kind"] == "flat" and x["target_id"] == A102 and x["level"] == "modern"][0]["id"]
+    try:
+        c = owner.get(f"/families/{fid}/your-flat", params={"unit_id": A102}).json()["films"]
+        cm = [x for x in c if x["level"] == "modern"][0]
+        assert cm["via"] == "flat" and cm["film"]["id"] == "6904be7b3dcf", c
+    finally:
+        assert owner.delete(f"/films/links/{lid}").status_code == 200
 
 
 def test_film_link_plays_for_updates(owner):

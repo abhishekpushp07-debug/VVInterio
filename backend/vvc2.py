@@ -36,11 +36,8 @@ async def present(fid: str, b: PresentIn, user=Depends(fam.front)):
     if unit not in flats:
         raise AppError(404, "That flat isn't on this customer")
     s = await db.present_sessions.find_one({"family_id": fid, "ended_at": None}, {"_id": 0, "id": 1, "unit_id": 1, "chapter": 1, "visited": 1})
-    if s and s.get("unit_id") != unit:  # an open meeting for another flat: a used one ends (kept in Meetings); an untouched one just moves to the chosen flat
-        if s.get("chapter") != "welcome" or s.get("visited"):
-            await fam.end_present(s["id"], user)
-        else:
-            await db.present_sessions.update_one({"id": s["id"], "ended_at": None}, {"$set": {"unit_id": unit, "updated_at": now_iso()}, "$inc": {"seq": 1}})
+    if s and s.get("unit_id") != unit:  # an open meeting for another flat ends (kept in Meetings); the chosen flat gets its own meeting
+        await fam.end_present(s["id"], user)
     s = await fam.start_present(fid, user, unit)  # opens exactly one meeting, for the chosen flat (idempotent under double taps)
     if s.get("unit_id") != unit:  # a racing tap opened it for the other flat a moment ago — re-point the untouched meeting
         await db.present_sessions.update_one({"id": s["id"], "ended_at": None}, {"$set": {"unit_id": unit, "updated_at": now_iso()}, "$inc": {"seq": 1}})

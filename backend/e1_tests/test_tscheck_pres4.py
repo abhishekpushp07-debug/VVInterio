@@ -106,11 +106,17 @@ def test_new_pdf_cover(who, unit, expect):
 
 # JRN-577
 def test_frozen_pdf_identical(who):
-    fid = "a0780b1361d8"
-    rv = who["owner"].get(f"/families/{fid}/review").json()
-    for v in rv["versions"]:
-        data = who["owner"].get(f"/families/{fid}/selections/{v['ref']}/pdf").content
-        assert hashlib.sha256(data).hexdigest() == v["pdf_hash"], v["ref"]
+    # REL2: the seeded TEST P7 Demo family was deleted — the rule (a frozen PDF is byte-identical to its stored hash) on every family that has versions
+    from uitest_card1_fixture import db
+    n = 0
+    for f in db.projects.find({"kind": "family", "sels": {"$exists": True}}, {"_id": 0, "id": 1, "sels": 1}):
+        for uid, sel in (f.get("sels") or {}).items():
+            for v in ((sel or {}).get("versions") or []) if isinstance(sel, dict) else []:
+                if v.get("pdf_hash") and n < 6:
+                    data = who["owner"].get(f"/families/{f['id']}/selections/{v['ref']}/pdf", params={"unit_id": uid}, timeout=120).content
+                    assert hashlib.sha256(data).hexdigest() == v["pdf_hash"], (f["id"], v["ref"])
+                    n += 1
+    assert n >= 1, "no frozen selection with a stored hash"
 
 
 # JRN-578/579
