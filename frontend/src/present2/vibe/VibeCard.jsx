@@ -13,7 +13,7 @@ export function VibeCard({ v, use, onOpen, size = "row", testid }) {
   return <article className={`group shrink-0 snap-start ${wide}`} data-testid={testid}>
     <button type="button" onClick={onOpen} className="relative block aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-paper-2 text-left shadow-[0_20px_40px_-30px_rgba(31,42,55,0.55)] outline-none ring-ink/40 transition-shadow duration-300 hover:shadow-[0_28px_50px_-28px_rgba(31,42,55,0.6)] focus-visible:ring-2"
       aria-label={`Open ${v.title}`} data-testid={`${testid}-open`}>
-      {v.colours_only ? <div className="flex h-full w-full flex-col">{v.palette.map((p, i) => <span key={i} className="flex flex-1 items-end px-4 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/0 transition-colors duration-300 group-hover:text-white/80" style={{ background: p.hex }}>{p.name}</span>)}</div>
+      {v.colours_only ? <div className="flex h-full w-full flex-col">{v.palette.map((p, i) => <span key={i} className="flex-1" style={{ background: p.hex }} />)}</div>
         : <SafeImg src={sized(src(v.thumb_url), 480)} alt={v.title} title={v.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]" />}
       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
       {use && <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm" data-testid={`${testid}-in-use`}>

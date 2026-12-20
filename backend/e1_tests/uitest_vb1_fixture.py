@@ -33,7 +33,7 @@ def flat(o, tag):
 
 
 def whole(o, sid, code, title="uitest Moonlight"):
-    r = o.post(f"/card1/{sid}/heart", json={"key": f"board:{code}", "kind": "board", "title": title, "whole": True, "look": True})
+    r = o.post(f"/card1/{sid}/heart", json={"key": f"board:{code}", "kind": "board", "title": title, "whole": True, "look": True, "planner": "vb1"})
     assert r.status_code == 200, r.text
     return r.json()
 

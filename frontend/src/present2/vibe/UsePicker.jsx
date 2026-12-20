@@ -14,7 +14,7 @@ export function UsePicker({ sid, v, board, st, onDone, onClose }) {
   const save = async () => {
     setBusy(true); setErr(null);
     try {
-      const r = await api.post(`/card1/${sid}/heart`, { key: `board:${board.code}`, kind: "board", title: v.title, asset_id: board.asset_id || v.asset_id, rooms: whole ? [] : [...rooms], whole, look: true, source: "Vibe Board" });
+      const r = await api.post(`/card1/${sid}/heart`, { key: `board:${board.code}`, kind: "board", title: v.title, asset_id: board.asset_id || v.asset_id, rooms: whole ? [] : [...rooms], whole, look: true, source: "Vibe Board", planner: "vb1" });
       const where = whole ? "Your whole home" : st.spaces.filter((s) => rooms.has(s.id)).map((s) => s.name).join(", ");
       toast(`${where} now uses ${v.title}${r.data.replaced.length ? ` · replaces ${r.data.replaced.join(", ")}` : ""}`, { duration: 10000,
         action: { label: "Undo", onClick: () => api.post(`/card1/${sid}/undo`, { undo_id: r.data.undo_id }).then(() => onDone()).catch((e) => toast.error(errMsg(e))) } });

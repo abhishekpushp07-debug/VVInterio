@@ -287,12 +287,39 @@ async def board_items(code: str, user=Depends(front)):
     for res, x in [(r, x) for r in ress for x in r.get("seen_products") or []]:
         cr = crops.get(f"{res['asset_id']}:{x['box']}")
         if cr:
-            seen.append({"key": cr["key"], "title": cr["title"] or tx.label(x["category"]), "category": x["category"], "category_label": tx.label(x["category"]),
+            seen.append({"key": cr["key"], "title": seen_name(cr, x["category"]), "category": x["category"], "category_label": tx.label(x["category"]),
                          "rooms": x.get("rooms") or tx.rooms(x["category"])[:2], "thumb": {"asset_id": cr["asset_id"], "how": "board crop", "low_res": cr["low_res"]},
                          "confidence": x.get("conf")})
     return {"board": code, "name": b.get("name"), "flag": ress[0]["flag"] if ress and all(r.get("flag") for r in ress) else None,  # flagged only when every picture of the board is
             "pictures": [{"asset_id": r["asset_id"], "source": r.get("source"), "flag": r.get("flag"), "items": len(r.get("items") or []), "seen_products": len(r.get("seen_products") or [])} for r in ress],
             "items": out, "seen_products": seen}
+
+
+MAT_WORDS = ["boucle", "bouclé", "velvet", "linen", "leather", "rattan", "cane", "wicker", "jute", "wool", "cotton", "silk", "oak", "walnut", "teak", "mango",
+             "sheesham", "wood", "marble", "travertine", "terrazzo", "stone", "brass", "copper", "bronze", "gold", "iron", "metal", "glass", "ceramic",
+             "terracotta", "concrete", "lacquer"]
+
+
+def seen_name(cr, category):
+    """VB1: a seen product's free descriptive name from its own tags — main colour + material + category ('Taupe linen sofa'); the category alone
+    when it has no tags. A material phrase that names another category ('jute rug' on a bed, 'stone tiles' on a table) is ignored."""
+    lab = tx.label(category) if category else "Piece"
+    t = (cr.get("title") or "").strip()
+    if t and t.lower() not in (lab.lower(), "board detail", "board crop"):
+        return t
+    colour = next((p.get("name") for p in sorted(cr.get("palette") or [], key=lambda p: -(p.get("share") or 0)) if p.get("name")), None)
+    mat = None
+    for m in cr.get("material") or []:
+        if tx.of(m) not in (None, category):
+            continue
+        mat = next((w for w in MAT_WORDS if w in m.lower()), None)
+        if mat:
+            break
+    words = [w for w in (colour, mat) if w]
+    if not words:
+        return lab
+    tail = lab if lab[:2].isupper() else lab[0].lower() + lab[1:]  # 'TV unit' keeps its capitals
+    return " ".join([words[0].capitalize()] + [w.lower() for w in words[1:]] + [tail])
 
 
 async def _v2_crops(res):
@@ -302,13 +329,14 @@ async def _v2_crops(res):
     ks = [f"{res['asset_id']}:{x['box']}" for x in (res.get("items") or []) + (res.get("seen_products") or [])]
     c2 = [c async for c in db.lib1_crops2.find({"keys": {"$in": ks}}, {"_id": 0, "asset_id": 1, "keys": 1})]
     rows = {r["assets"][0]: r async for r in db.lib1_inventory.find({"assets": {"$in": [c["asset_id"] for c in c2]}, "gate_rejected": {"$ne": True}},
-                                                                   {"_id": 0, "id": 1, "assets": 1, "title": 1, "low_res": 1})}
+                                                                   {"_id": 0, "id": 1, "assets": 1, "title": 1, "low_res": 1, "palette": 1, "material": 1})}
     out = {}
     for c in c2:
         r = rows.get(c["asset_id"])
         for k in c["keys"]:
             if r and k in ks:
-                out[k] = {"key": f"crop:{r['id']}", "asset_id": c["asset_id"], "title": r.get("title"), "low_res": bool(r.get("low_res"))}
+                out[k] = {"key": f"crop:{r['id']}", "asset_id": c["asset_id"], "title": r.get("title"), "low_res": bool(r.get("low_res")),
+                          "palette": r.get("palette") or [], "material": r.get("material") or []}
     return out
 
 

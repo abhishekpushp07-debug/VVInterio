@@ -77,7 +77,13 @@ async def _vibe_products(vibe, room, layout_id):
         b = await db.boards.find_one({"$or": [{"code": ref}, {"id": ref}]}, {"_id": 0, "code": 1, "style_id": 1, "furniture": 1, "lighting": 1, "decor": 1, "room_items": 1})
         if b and b.get("style_id"):
             slots = (await _rev_rooms(layout_id=layout_id, style_id=b["style_id"])).get(norm_room(room), [])
-        if b and not slots:
+        if b and not slots and vibe.get("planner") != "vb1":  # VB1: a vibe chosen before VB1 keeps the exact SEL1 reading (never disturb what's built)
+            texts = ((b.get("room_items") or {}).get(room) or (b.get("furniture") or []) + (b.get("lighting") or []))
+            code = b.get("code") or ref
+            got = await board_pictures(code, texts)
+            return [entry((got.get(t) or {}).get("cat") or norm(t), "vibe", (got.get(t) or {}).get("title") or t, (got.get(t) or {}).get("asset_id"), f"{kind}:{ref}:{i}", board_item=t,
+                          board=code, item_key=(got.get(t) or {}).get("key"), match=(got.get(t) or {}).get("how"), credit=(got.get(t) or {}).get("credit")) for i, t in enumerate(texts)]
+        if b and not slots:  # VB1 planner: room fit + the vibe's room boards
             pairs = await vibe_texts(b, room, not vibe.get("room_id"))
             got = {}
             for code in dict.fromkeys(c for c, _ in pairs):

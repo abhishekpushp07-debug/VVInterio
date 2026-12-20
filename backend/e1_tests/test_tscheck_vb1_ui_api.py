@@ -95,10 +95,10 @@ def test_use_this_vibe_state_per_room(o):
         sid, living = f["moonlight"]["session"], f["moonlight"]["rooms"]["Living room"]
         st = o.get(f"/vb1/{sid}/state").json()
         assert st["use"]["whole"]["code"] == f["board"] and {s["name"] for s in st["spaces"]} >= set(fxm.SPACES)
-        r = o.post(f"/card1/{sid}/heart", json={"key": "board:MB-010", "kind": "board", "title": "Japandi", "rooms": [living], "look": True})
+        r = o.post(f"/card1/{sid}/heart", json={"key": "board:MB-010", "kind": "board", "title": "Japandi", "rooms": [living], "look": True, "planner": "vb1"})
         assert r.status_code == 200
         st = o.get(f"/vb1/{sid}/state").json()
-        assert st["use"][living]["code"] == "MB-010" and st["use"]["whole"]["code"] == f["board"]
+        assert st["use"][living]["code"] == "MB-010" and st["use"]["whole"]["code"] == f["board"] and st["use"][living]["planner"] == "vb1"
         assert o.post(f"/card1/{sid}/undo", json={"undo_id": r.json()["undo_id"]}).status_code == 200
         assert living not in o.get(f"/vb1/{sid}/state").json()["use"]
     finally:

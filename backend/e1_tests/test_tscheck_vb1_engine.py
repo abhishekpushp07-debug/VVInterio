@@ -81,7 +81,7 @@ def test_room_board_beats_whole_home_and_undo_restores(o, fx):
     db.boards.delete_many({"code": "UVB1LT"})
     db.boards.insert_one({"id": "uitest-vb1-lagoon-t", "code": "UVB1LT", "name": "uitest Lagoon", "hidden": True, "test_only": True, "status": "hidden", "collection": "uitest",
                           "furniture": ["Lagoon low sofa", "Lagoon cane coffee table"], "lighting": [], "decor": []})
-    r = o.post(f"/card1/{f['session']}/heart", json={"key": "board:UVB1LT", "kind": "board", "title": "uitest Lagoon", "rooms": [f["rooms"]["Living room"]], "look": True})
+    r = o.post(f"/card1/{f['session']}/heart", json={"key": "board:UVB1LT", "kind": "board", "title": "uitest Lagoon", "rooms": [f["rooms"]["Living room"]], "look": True, "planner": "vb1"})
     assert r.status_code == 200, r.text
     d = o.get(f"/roomplan/{f['session']}").json()
     rows = vibe_rows(d)
@@ -118,3 +118,29 @@ def test_whole_home_of_a_real_vibe_uses_its_room_boards():
     assert all(vb1.fits(tx.of(t), "Master bedroom") for _, t in bed) and all(vb1.fits(tx.of(t), "Living room") for _, t in liv)
     codes = {c for c, _ in bed + liv}
     assert codes <= {x["code"] for x in v["boards"]}
+
+
+def test_pre_vb1_vibe_keeps_the_exact_sel1_reading(o, fx):
+    """A board chosen before VB1 (no planner stamp) reads its own furniture + lighting list, unfiltered, never borrowing from the vibe's other
+    room boards; a new 'Use this vibe' choice for that room moves it to the VB1 planner."""
+    f = fx["beds3"]
+    living = f["rooms"]["Living room"]
+    b = db.boards.find_one({"code": "MB-010"}, {"_id": 0, "furniture": 1, "lighting": 1, "room_items": 1})
+    r = o.post(f"/card1/{f['session']}/heart", json={"key": "board:MB-010", "kind": "board", "title": "Japandi", "rooms": [living], "look": True})
+    assert r.status_code == 200
+    rows = db.card1_selections.find_one({"family_id": f["family"], "room_id": living, "key": "board:MB-010"}, {"_id": 0})
+    assert "planner" not in rows
+    room = next(x for x in o.get(f"/roomplan/{f['session']}").json()["rooms"] if x["id"] == living)
+    vibe = [p for p in room["products"] if p.get("board")]
+    own = (b.get("room_items") or {}).get("Living room") or (b["furniture"] or []) + (b["lighting"] or [])
+    assert {p["board_item"] for p in vibe} <= set(own) and "Platform bed" in {p["board_item"] for p in vibe}  # SEL1 reading: its own list, unfiltered (a bed in Living)
+    assert {p["board"] for p in vibe} == {"MB-010"} and all(p["item_ref"].startswith("board:MB-010:") for p in vibe)
+    r = o.post(f"/card1/{f['session']}/heart", json={"key": "board:MB-010", "kind": "board", "title": "Japandi", "rooms": [living], "look": True, "planner": "vb1"})
+    assert r.status_code == 200
+    assert db.card1_selections.find_one({"family_id": f["family"], "room_id": living, "key": "board:MB-010"}, {"_id": 0})["planner"] == "vb1"
+    room = next(x for x in o.get(f"/roomplan/{f['session']}").json()["rooms"] if x["id"] == living)
+    import taxonomy as tx
+    import vb1
+    assert all(vb1.fits(tx.of(p["board_item"]), "Living room") for p in room["products"] if p.get("board") and tx.of(p["board_item"]))
+    assert "Platform bed" not in {p.get("board_item") for p in room["products"]}
+    assert o.post(f"/card1/{f['session']}/unheart", json={"key": "board:MB-010"}).status_code == 200

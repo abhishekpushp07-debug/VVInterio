@@ -261,5 +261,5 @@ async def get_state(sid: str, user=Depends(front)):
     use = {}
     for r in looks:  # latest wins (rows come oldest first); earlier design / vibe / palette hearts count too (rule 18, read only)
         use[r.get("room_id") or "whole"] = {"key": r["key"], "code": r["key"].split(":", 1)[-1], "kind": r["kind"], "title": r.get("title"), "at": r.get("at"),
-                                            "earlier": r["kind"] != "board" or not r.get("look")}
+                                            "planner": r.get("planner"), "earlier": r.get("planner") != "vb1"}
     return {"spaces": [{"id": x["id"], "name": x["name"]} for x in sp], "use": use}

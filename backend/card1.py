@@ -243,6 +243,7 @@ class HeartIn(BaseModel):
     category_name: Optional[str] = Field(None, max_length=80, description="PRE4: product category by name — matched to each chosen room's category")
     look: bool = Field(False, description="PRE4: a board / vibe saved as the room's look")
     source: Optional[str] = Field(None, max_length=80, description="PRE4: Pool · From <tower> · <model> · World of Aesthetics")
+    planner: Optional[Literal["vb1"]] = Field(None, description="VB1: a 'Use this vibe' choice — that room's plan follows the VB1 planner from now on")
 
 
 async def audit(user, fid, action, key, title, rooms):
@@ -305,7 +306,8 @@ async def heart(sid: str, b: HeartIn, user=Depends(front)):
     at = now_iso()
     new = [{"id": uuid.uuid4().hex[:12], "family_id": fid, "unit_id": uid, "key": b.key, "kind": b.kind, "title": b.title[:120], "asset_id": b.asset_id,
             "img": b.img if str(b.img or "").startswith(("http", "/api/")) else None, "room_id": room, "room": names.get(room) if room else "Whole home",
-            "category_id": cat[room][0], "category": b.category_name, "look": b.look or None, "source": b.source, "at": at, "by": user["name"], "session_id": sid}
+            "category_id": cat[room][0], "category": b.category_name, "look": b.look or None, "source": b.source, "at": at, "by": user["name"], "session_id": sid,
+            **({"planner": b.planner, "planner_at": at} if b.planner and b.kind in WHOLE_KINDS else {})}
            for room in targets]
     m = await mirror(fid, uid, b.key, True, b.model_dump())
     mo = [await mirror(fid, uid, r["key"], False) for r in replaced if not any(x["key"] == r["key"] and x["id"] not in drop for x in prev)]
