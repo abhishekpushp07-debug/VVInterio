@@ -80,7 +80,7 @@ def test_v1_frozen_changed_v2_share_and_audit(fx):
     snap1 = hashlib.sha256(json.dumps(v1, sort_keys=True, default=str).encode()).hexdigest()
     b = o.get(f"/card1/{sa}/versions/1").json()
     kinds = [p["kind"] for p in b["pages"]]
-    assert kinds[:2] == ["cover", "home"] and kinds[-1] == "closing" and kinds.count("selections") >= 9
+    assert kinds[:2] == ["cover", "home"] and kinds[-1] == "closing" and kinds.count("selections") >= 8  # BOOK2: whole-home looks live in InDesign · Whole home
     assert b["pages"][0]["title_hi"] == "आपका सुंदर घर, जैसा सोचा"
     assert b"price" not in data.lower() and "₹".encode() not in data
     log = o.get(f"/card1/{sa}/audit").json()["entries"]

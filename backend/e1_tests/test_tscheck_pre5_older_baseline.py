@@ -1,29 +1,57 @@
-"""PRE5 JRN-1471: BOOK1 older family read-only — book/customise/share + PDF page count identical to baseline."""
-import hashlib, json, re
-import httpx
-B = "http://localhost:8001/api"
-BASE = json.load(open("/app/memory/product/pre5/older_before_after.json"))
-FAM, TOK = BASE["family"], BASE["share_token"]
+"""PRE5 JRN-1471 (BOOK2 carry-over): an older family is read-only for Heart / book / share — its own fixture family (BOOK1-style, 6 earlier hearts),
+book + PDF page count before == after opening Customise, a share link and the book again. No stored baseline of a deleted family."""
+import hashlib
+import json
+import os
+import re
+import sys
 
-def h(o): return hashlib.sha256(json.dumps(o, sort_keys=True).encode()).hexdigest()
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from conftest import client_for  # noqa: E402
+from uitest_card1_fixture import book1, db, drop_book1  # noqa: E402
+
+NAME = "tscheck PRE5OLD"
+
+
+def h(o):
+    return hashlib.sha256(json.dumps(o, sort_keys=True).encode()).hexdigest()
+
 
 def strip(o):
-    if isinstance(o, dict): return {k: strip(v) for k, v in o.items() if k != "date"}
-    if isinstance(o, list): return [strip(x) for x in o]
+    if isinstance(o, dict):
+        return {k: strip(v) for k, v in o.items() if k != "date"}
+    if isinstance(o, list):
+        return [strip(x) for x in o]
     return o
 
-def test_older_family_matches_baseline():
-    t = httpx.post(f"{B}/auth/login", json={"email": "owner@vvinterio.test", "password": "VVstudio#2026"}).json()["token"]
-    c = httpx.Client(base_url=B, headers={"Authorization": f"Bearer {t}"}, timeout=120)
-    u = c.get(f"/families/{FAM}").json()["flats"][0]["unit_id"]
-    book = c.get(f"/book/families/{FAM}", params={"unit_id": u}).json()
-    pdf = c.get(f"/book/families/{FAM}/pdf", params={"unit_id": u}).content
-    pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
-    sh = httpx.get(f"{B}/public/share/{TOK}", timeout=60)
-    if sh.status_code == 410:  # TST1: the baseline token was revoked when residue cleanup archived the family once; a fresh link must show the same book
-        sh = httpx.get(f"{B}/public/share/{c.post(f'/families/{FAM}/shares', json={'unit_id': u}).json()['token']}", timeout=60)
-    assert sh.status_code == 200
-    print("book", h(strip(book))[:12], h(book)[:12], "base", BASE["before"]["book"][:12], "pages", pages, book.get("total"))
-    assert h(strip(book)) == BASE["before"]["book"]
-    assert pages == BASE["before"]["pdf_pages"] == 17
-    assert "selections" not in [p["kind"] for p in book["pages"]]
+
+@pytest.fixture(scope="module")
+def fam():
+    fid = book1(NAME)
+    yield fid
+    drop_book1(NAME)
+
+
+def read(c, fid, u):
+    book = c.get(f"/book/families/{fid}", params={"unit_id": u}).json()
+    pdf = c.get(f"/book/families/{fid}/pdf", params={"unit_id": u}, timeout=120).content
+    return book, len(re.findall(rb"/Type\s*/Page[^s]", pdf))
+
+
+def test_older_family_matches_baseline(fam):
+    c = client_for("owner@vvinterio.test")
+    u = db.projects.find_one({"id": fam})["flats"][0]["unit_id"]
+    sels = db.projects.find_one({"id": fam}, {"_id": 0, "sels": 1})
+    book0, pages0 = read(c, fam, u)
+    assert pages0 == book0["total"] >= 3
+    s = c.post(f"/families/{fam}/present").json()
+    assert c.get(f"/hrt1/{s['id']}/heart").status_code == 200
+    c.get(f"/families/{fam}/selection", params={"unit_id": u})
+    tok = c.post(f"/families/{fam}/shares", json={"unit_id": u}).json()["token"]
+    assert c.get(f"/public/share/{tok}").status_code == 200
+    book1_, pages1 = read(c, fam, u)
+    assert h(strip(book1_)) == h(strip(book0)) and pages1 == pages0
+    assert "selections" not in [p["kind"] for p in book1_["pages"]]
+    assert db.projects.find_one({"id": fam}, {"_id": 0, "sels": 1}) == sels

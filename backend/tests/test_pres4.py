@@ -95,7 +95,11 @@ def test_review_payload_has_no_price(who):
 
 
 def test_frozen_pdf_still_identical(who):
-    fid = "a0780b1361d8"
+    import os
+    from pymongo import MongoClient
+    mdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]  # BOOK2: the original family a0780b1361d8 no longer exists — any family with a frozen version
+    fid = next(x["id"] for x in mdb.projects.find({"kind": "family", "sels": {"$exists": True}}, {"id": 1, "sels": 1}).sort("id", 1)
+               if any(isinstance(v, dict) and v.get("versions") for v in (x.get("sels") or {}).values()))
     rv = requests.get(f"{BASE}/families/{fid}/review", headers=who["owner"]).json()
     v = rv["versions"][0]
     data = requests.get(f"{BASE}/families/{fid}/selections/{v['ref']}/pdf", headers=who["owner"]).content
