@@ -80,12 +80,20 @@ async def _vibe_products(vibe, room, layout_id):
         if b and not slots:
             texts = ((b.get("room_items") or {}).get(room) or (b.get("furniture") or []) + (b.get("lighting") or []))
             code = b.get("code") or ref
-            got = {**await board_map(code, texts), **{o["name"]: {**o["pick"], "cat": None, "how": "picked by staff"}
-                                                       async for o in db.roomplan_board_overrides.find({"code": code, "pick": {"$ne": None}}, {"_id": 0})}}
+            got = await board_pictures(code, texts)
             return [entry((got.get(t) or {}).get("cat") or norm(t), "vibe", (got.get(t) or {}).get("title") or t, (got.get(t) or {}).get("asset_id"), f"{kind}:{ref}:{i}", board_item=t,
                           board=code, item_key=(got.get(t) or {}).get("key"), match=(got.get(t) or {}).get("how"), credit=(got.get(t) or {}).get("credit")) for i, t in enumerate(texts)]
     its = await _items(k for _, k in slots)
     return [entry(norm(s), "vibe", (its.get(k) or {}).get("title") or (its.get(k) or {}).get("name") or s, _asset(its.get(k)), f"item:{k}") for s, k in slots]
+
+
+async def board_pictures(code, texts):
+    """{board item name: picture} in the LIB1 order: staff override → precise library title match → the board's own product picture
+    ('board picture', unaltered) → CLIP text→image ≥ 0.3 in the same category (stored by the preview pass) → none (name tile)."""
+    lp = {x["name"]: x async for x in db.lib1_board_pictures.find({"board": code}, {"_id": 0})}
+    lib = lambda how: {n: {"asset_id": x["asset_id"], "title": None, "cat": None, "how": how} for n, x in lp.items() if x["how"] == how}  # noqa: E731
+    return {**lib("clip"), **lib("board picture"), **await board_map(code, texts),
+            **{o["name"]: {**o["pick"], "cat": None, "how": "picked by staff"} async for o in db.roomplan_board_overrides.find({"code": code, "pick": {"$ne": None}}, {"_id": 0})}}
 
 
 _LIB = {"at": 0}
@@ -182,7 +190,7 @@ async def board_map(code, texts):
         return c["map"]
     lib = await library()
     m = {t: {k: v for k, v in x.items() if k not in ("n", "t", "h")} for t in texts if (x := match(t, lib))}
-    await db.roomplan_board_map.update_one({"code": code}, {"$set": {"sig": sg, "map": m, "at": now_iso()}}, upsert=True)
+    await db.roomplan_board_map.update_one({"code": code, "sig": sg}, {"$set": {"map": m, "at": now_iso()}}, upsert=True)
     return m
 
 

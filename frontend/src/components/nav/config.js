@@ -33,6 +33,7 @@ export const GROUPS = [
     { to: "/boards", label: "Inspiration boards", icon: Palette, id: "boards" },
     { to: "/studio/moodboards", label: "Mood board setup", icon: Palette, id: "moodboards-admin", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/tags", label: "Categories & tags", icon: Tag, id: "tags-admin", roles: ["Owner", "Designer"], sub: true },
+    { to: "/studio/image-library", label: "Image library", icon: Images, id: "image-library", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/unused", label: "Unused pictures", icon: Tag, id: "unused-pictures", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/editorial", label: "Editorial boards", icon: Images, id: "editorial-admin", roles: ["Owner", "Designer"] },
     { to: "/studio/assets", label: "Assets", icon: Images, id: "assets", roles: ["Owner", "Designer"] },
