@@ -1,0 +1,170 @@
+{
+ "hidden_more": 35,
+ "by": {
+  "title": 0,
+  "phash": 35,
+  "clip": 0
+ },
+ "examples": [
+  {
+   "id": "eb565a23ffa427c3ab826281a8afa77c936f226a6d6f364489b895131f6be58a",
+   "title": "Woven Seagrass and Black Metal Chair",
+   "like": "a547034797c3da45dab41701222ecfdfcd0395395554d17cb6a8b76ea12bdeb1",
+   "like_title": "Charcoal Aluminium Slat Armchair",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "53e8efc2e898d75ada322bd6900d07da06a1d9065b1724c06918021f3c7aca6a",
+   "title": "Olive Polypropylene Side Chair",
+   "like": "41ece8c393929cade2a2403b903d93dbcd0d11513679b5f471270430e08c2989",
+   "like_title": "Black Aluminium Slat Armchair",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "aa76e9dfd2a029ba38811d00ad63e122ca34a3d5a65be00df5deb6d42c23ed00",
+   "title": "Hydraulic Lift-Up Ply Base",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "1f82792497e6edd77066ddf02a7d18ab724a67dad8b12e6377b77756e55c99ce",
+   "title": "Low Floor Platform",
+   "like": "f8cbc91194e3eae781b24fb7fcf5e8ead46350c204b00e15ff083c1eb8cfda15",
+   "like_title": "Trundle Platform",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "a0e126eee1730c78adaa72bfd19ddf7c85dc5d81c711388629df75cd8da0f8f8",
+   "title": "Recessed Shadow-Line Base",
+   "like": "9f42f801e37b091b3f12d5b07ad56aa0634e7b02037b587ca2a6dc9009997ca9",
+   "like_title": "Front & Side Drawers",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "5c957dd5b6385ff3a920a51bce1eb66b1690fd24aa1ab1c524419988264bf16c",
+   "title": "Perimeter Cubby Base",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "8706492a05ecec9fa01f1acd730f7c43e2c8f9cbfbc854634be07e0f13414eca",
+   "title": "Sunken Mattress Well",
+   "like": "dd5119dde9f7f48e0f817584bbf6e9c4ed618693852ba38e73e73f6c50cddc50",
+   "like_title": "Low Floating Platform",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "e2dd456349b03aac88c4a6343b02c098f524fa950bf0f1658da3a85c9a64880c",
+   "title": "Chamfered Edge Platform",
+   "like": "55c78a2d282b80210a7d69e0085d9dfd06e202a9426bef37d89363ebd3ce2293",
+   "like_title": "Heavy-Duty Timber-Ply Base",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "447e03ca317b37bd5f5a9d9edebc99e886192b44459b7d73f33e4be16c3d11ea",
+   "title": "Minimalist Slab Platform",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "e8fce38bcd2711a0c8c28c717391e994b354009b91bc9bdadf3c91a904fec347",
+   "title": "Pull-Out Crate Bed",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "dec0528a84e6d4360309bade430624580d40919dd8777d6bbd39e74c8357e8af",
+   "title": "Corner Bench Platform",
+   "like": "b79c8c8496c4ca32743048ff190d4745a0c59489954c929f9bef7eaf3675975d",
+   "like_title": "Reading Nook Low Bed",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "af1ad447d3caca8f1a7b111d86eece741a5a4aa2fd253151e85cf3b1f9622341",
+   "title": "End & Side Cubby Platform",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "66b04f6a0533851e420305d12b8223fb45efb5c06dcd878d2a6e4f80c000653b",
+   "title": "Low Floating Platform",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "62140074efcefb361acef13bf74932eff16f8e3fc56ed24a8caf04ab16c1152b",
+   "title": "Wide-Ledge Low Platform",
+   "like": "5a3a657ce88bfdec4785db5e9479eb15f08b3c9b6b71e3c10c31ce437cc918ea",
+   "like_title": "Interlocking Block Base",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "c95d70e6ac997bd9f4f0509dec3392d310e7cfbd9f151329e3dc55f3e92d5be8",
+   "title": "Sunken Mattress Well",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "92499d9ef0aafbd08680fdec6007c7962842ac7c7ef7dab1009340793b2d325f",
+   "title": "Modular Interlocking Base",
+   "like": "f8cbc91194e3eae781b24fb7fcf5e8ead46350c204b00e15ff083c1eb8cfda15",
+   "like_title": "Trundle Platform",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "d9e9b7601bd77dee26b309ab825dc2350297181a8f3e1eab5f7f36d7e67cde64",
+   "title": "Cross-Lap Joint Frame",
+   "like": "34169ad21e5fe205512c80a44e1aec48e561a6ee5bd6b9dd0508f1f2a0faf98a",
+   "like_title": "Modular Interlocking Base",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "5512b3650ddc66f40f78c0e2f9b42286741c03b537f174c2efae0f13b5fd206b",
+   "title": "Toy Box Base",
+   "like": "f8cbc91194e3eae781b24fb7fcf5e8ead46350c204b00e15ff083c1eb8cfda15",
+   "like_title": "Trundle Platform",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "673401bf413fda1b7b77e98f0013185aef88240f34761e9927a38393686598a2",
+   "title": "Tiered Plinth Platform",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  },
+  {
+   "id": "b36a691a2390276876fab52a64f61492fd41ab0f5953bcb119acc924148d0e7c",
+   "title": "Front & Side Drawers",
+   "like": "2a9d5b2dd9d55aa4e1526c4043c016f1093ef8465b15531fc9378592e41a3e4e",
+   "like_title": "Cross-Lap Joint Frame",
+   "kind": "technical",
+   "why": "phash"
+  }
+ ]
+}

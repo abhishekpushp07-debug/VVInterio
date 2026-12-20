@@ -42,7 +42,7 @@ export function Card({ c, chip, onOpen, onInfo, onHeart, big }) {
     </button>
     {(chip || c.source) && <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 flex flex-col items-start gap-1">
       {chip && <span className="max-w-full truncate rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-[11px] text-ink shadow-sm" data-testid={`card-chip-${c.key}`}>{chip}</span>}
-      {c.source && <span className="max-w-full truncate rounded-full bg-white/75 px-2 py-0.5 text-[10px] text-ink/70 backdrop-blur" data-testid={`card-source-${c.key}`}>{c.source}</span>}</div>}
+      {c.source && <span className="max-w-full truncate rounded-full bg-white/75 px-2 py-0.5 text-[10px] text-ink/70 backdrop-blur" data-testid={`card-source-${c.key}`} title={c.chip ? c.source : undefined}>{c.chip || c.source}</span>}</div>}
     <div className="absolute bottom-1.5 right-1.5 flex gap-1 sm:bottom-2 sm:right-2 sm:gap-1.5">
       <button type="button" onClick={onInfo} className={mini} aria-label="View details" data-testid={`card-info-${c.key}`}><Info className="h-3.5 w-3.5 sm:h-4 sm:w-4" /></button>
       <button type="button" onClick={onHeart} className={`${mini} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label={c.hearted ? "Loved — change rooms or remove" : "Heart"} aria-pressed={!!c.hearted} data-testid={`card-heart-${c.key}`}>

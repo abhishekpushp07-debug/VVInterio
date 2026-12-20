@@ -247,15 +247,51 @@ async def board_items(code: str, user=Depends(front)):
     b = await db.boards.find_one({"code": code}, {"_id": 0, "code": 1, "name": 1, "furniture": 1, "lighting": 1, "decor": 1})
     if not b:
         raise AppError(404, "No such board")
+    ress = [r async for r in db.lib1_board_results.find({"board": code}, {"_id": 0})]  # a board can have a poster and a vibe-board picture
+    crops = {k: v for r in ress for k, v in (await _v2_crops(r)).items()}
+    mine = {}
+    for r in ress:
+        for x in r.get("items") or []:
+            if (k := f"{r['asset_id']}:{x['box']}") in crops and x.get("item"):
+                mine.setdefault(x["item"], crops[k])
     out = []
     for part in ("furniture", "lighting", "decor"):
         names = b.get(part) or []
         got = await roomplan.board_pictures(code, names) if names else {}
         for n in names:
             c, g = tx.of(n), got.get(n) or {}
+            if n in mine and g.get("how") != "picked by staff":  # the board's own reviewed crop (LIB1 v3) after a staff pick
+                g = {"asset_id": mine[n]["asset_id"], "how": "board crop", "title": n, "crop": mine[n]}
             out.append({"name": n, "part": part, "category": c, "category_label": tx.label(c) if c else None, "group": tx.group(c) if c else None,
-                        "rooms": tx.rooms(c) if c else [], "thumb": {"asset_id": g.get("asset_id"), "how": g.get("how") or "name tile", "title": g.get("title")}})
-    return {"board": code, "name": b.get("name"), "items": out}
+                        "rooms": tx.rooms(c) if c else [], "thumb": {"asset_id": g.get("asset_id"), "how": g.get("how") or "name tile", "title": g.get("title"),
+                                                                     **({"key": g["crop"]["key"], "low_res": g["crop"]["low_res"]} if g.get("crop") else {})}})
+    seen = []
+    for res, x in [(r, x) for r in ress for x in r.get("seen_products") or []]:
+        cr = crops.get(f"{res['asset_id']}:{x['box']}")
+        if cr:
+            seen.append({"key": cr["key"], "title": cr["title"] or tx.label(x["category"]), "category": x["category"], "category_label": tx.label(x["category"]),
+                         "rooms": x.get("rooms") or tx.rooms(x["category"])[:2], "thumb": {"asset_id": cr["asset_id"], "how": "board crop", "low_res": cr["low_res"]},
+                         "confidence": x.get("conf")})
+    return {"board": code, "name": b.get("name"), "flag": ress[0]["flag"] if ress and all(r.get("flag") for r in ress) else None,  # flagged only when every picture of the board is
+            "pictures": [{"asset_id": r["asset_id"], "source": r.get("source"), "flag": r.get("flag"), "items": len(r.get("items") or []), "seen_products": len(r.get("seen_products") or [])} for r in ress],
+            "items": out, "seen_products": seen}
+
+
+async def _v2_crops(res):
+    """{'<board asset>:<box>': stored crop} for a board's current (gate-passing) LIB1 v3 crops — low_res allowed (thumbnails)."""
+    if not res:
+        return {}
+    ks = [f"{res['asset_id']}:{x['box']}" for x in (res.get("items") or []) + (res.get("seen_products") or [])]
+    c2 = [c async for c in db.lib1_crops2.find({"keys": {"$in": ks}}, {"_id": 0, "asset_id": 1, "keys": 1})]
+    rows = {r["assets"][0]: r async for r in db.lib1_inventory.find({"assets": {"$in": [c["asset_id"] for c in c2]}, "gate_rejected": {"$ne": True}},
+                                                                   {"_id": 0, "id": 1, "assets": 1, "title": 1, "low_res": 1})}
+    out = {}
+    for c in c2:
+        r = rows.get(c["asset_id"])
+        for k in c["keys"]:
+            if r and k in ks:
+                out[k] = {"key": f"crop:{r['id']}", "asset_id": c["asset_id"], "title": r.get("title"), "low_res": bool(r.get("low_res"))}
+    return out
 
 
 def _row(r):
@@ -335,8 +371,8 @@ async def undo(b: UndoIn, user=Depends(filer)):
     return {"undone": n}
 
 
-# ---------- pass 4: paid vision for the leftovers (Owner switch lib1, hard cap ₹300; never in tests) ----------
-CAP_INR, EST_INR = 300.0, 0.08  # estimate per call: ~1,100 tokens in + ~120 out on gemini-2.5-flash
+# ---------- pass 4: paid vision for the leftovers (Owner switch lib1, LIB1 total hard cap ₹1,000, warning ₹800; never in tests) ----------
+CAP_INR, WARN_INR, EST_INR = 1000.0, 800.0, 0.08  # estimate per call: ~1,100 tokens in + ~120 out on gemini-2.5-flash
 AI_PROMPT = """Classify this interior-design library image. Answer JSON only:
 {{"kind": one of {kinds}, "category": one of {cats} or null (products only), "rooms": up to 2 of {rooms}, "style": short style or null,
 "material": up to 2 materials, "confidence": 0..1}}"""

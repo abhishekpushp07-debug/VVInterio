@@ -115,6 +115,9 @@ async def crop_provenance(out):
         d["boards"] = list(dict.fromkeys(s.get("board") for s in src))
         d["board_assets"] = list(dict.fromkeys(s.get("board_asset") for s in src))
         d["credit"] = "From the " + " · ".join(n for n in names if n) + " vibe" + ("s" if len(names) > 1 else "") if names else d.get("credit")
+        first = next((n for n in names if n), "")
+        short = first if len(first) <= 18 else first[:17].rstrip() + "…"
+        d["chip"] = f"From the {short} vibe" + (f" +{len(names) - 1}" if len(names) > 1 else "") if first else None  # meeting card label, fits the chip
         d["search_text"] += " " + " ".join(d["boards"]).lower()
 
 

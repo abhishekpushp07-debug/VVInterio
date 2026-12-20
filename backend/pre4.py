@@ -114,7 +114,8 @@ async def woa_cards(cats):
     for d in await woa_lib1.docs():  # LIB1-W: board crops + filed library products, after the curated items (empty when the Owner switch is off)
         out.append({**card(f"item:{d['key']}", "item", d["title"], d["hero_asset"], details={"name": d["title"], "room": ", ".join(d["rooms"][:3]) or None, "source": d.get("credit") or "World of Aesthetics"}),
                     "group": (f"c:{cat_key(d['family_name'])}", d["family_name"]), "sha": d["inv_id"], "rooms": d["rooms"], "room_name": (d["rooms"] or [None])[0],
-                    "source": "World of Aesthetics", "needs_category": True, "category_name": prefill(d["family_name"], cats), "lib1": True})
+                    "source": "World of Aesthetics", "needs_category": True, "category_name": prefill(d["family_name"], cats), "lib1": True,
+                    **({"chip": d["chip"]} if d.get("chip") else {})})
     import insp1
     for b in await insp1.gallery_rows():
         out.append({**card(f"poster:{b['code']}", "poster", b.get("title") or "Board", b.get("asset_id"), b.get("thumb_url"), b.get("large_url"),
