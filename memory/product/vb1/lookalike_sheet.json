@@ -1,0 +1,2098 @@
+[
+ {
+  "name": "Leather-bound books",
+  "category": "sculptures",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.99
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.98
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "0f30135b6ee54cc3e0dc6e074fc787e0028187b6909c8978d3127bdc0a25d103",
+    "asset_id": "3b769285-5998-506d-9415-9f026fa0223c",
+    "title": "Carved Wooden Cat Bookend",
+    "score": 0.262
+   },
+   {
+    "lib_id": "40701d5b672cb90be636ca971f2d3e4053389bc6efabbe5a8c85f551c22bda58",
+    "asset_id": "f25699f2-4e1e-5c19-9177-d0b7010b78eb",
+    "title": "box, gift-box, storage, container, package, packaging, paperboard, cardboard, pattern, leaf, decorative, stacked, table, wooden, interior, b",
+    "score": 0.255
+   },
+   {
+    "lib_id": "3c6d2104536f50fafb5ba39a2a8446d577929568f59050e5552daff46fa135d3",
+    "asset_id": "96ebda28-24a1-5e78-9858-20c3480fceb9",
+    "title": "A table displays jewelry boxes, art, and decor",
+    "score": 0.247
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Brass-inlay side table",
+  "category": "side_table",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "70a90d3a01770bd0ae0615e13a63c0f239cfce62c1416b9fb58c546ccc4bb4b4",
+    "asset_id": "3352fced-c73e-5f8b-b387-7f5d835064ae",
+    "title": "Marble pedestal table",
+    "score": 0.264
+   },
+   {
+    "lib_id": "e96f81d6ccb42ad6523856b81abf4432557b3f95ff8a349e7c4f1db890af0aa8",
+    "asset_id": "c9919414-d6f6-5a92-af79-d7cf5ae9b157",
+    "title": "Brass-inlay side table",
+    "score": 0.263
+   },
+   {
+    "lib_id": "3e4e44783356d92d697bca05a88faf1ca9cbb922c4f8d095b227f1d9cc8a71b0",
+    "asset_id": "4f83bd1d-b828-5446-9fd2-49516275a858",
+    "title": "Mosaic Tile-Top Round Table",
+    "score": 0.262
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Ganjifa art",
+  "category": "wall_art",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "a564349a761ee5db3a9d3c82c61952c05364117e584069c5413ac826d7b3cf9d",
+    "asset_id": "0eba9509-3f14-5319-ba4d-bff61f071748",
+    "title": "frame, painting, gallery, museum, skull, seascape, rock, shore, night, starry, milky-way, ocean, water, coast, landscape, ornate, golden, wa",
+    "score": 0.274
+   },
+   {
+    "lib_id": "02153510650c9323f9193af945885a93478df38abf687234377f20224103853c",
+    "asset_id": "b7f42a15-9f66-5214-9e0b-c4ac2a9517a4",
+    "title": "Floral Wall Art Piece",
+    "score": 0.258
+   },
+   {
+    "lib_id": "6da881920e99f26d7771519b7061cd8337beef2e8d3013f57d829dd99fe73cac",
+    "asset_id": "10c67fe0-9683-5a10-8e5c-224ed91a0e75",
+    "title": "shirt, white-shirt, hanging, hanger, garment, clothing, wrinkled, monochrome, black-and-white, framed, artwork, print, gallery, wall, minima",
+    "score": 0.256
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Hand-painted Warli motif",
+  "category": "wall_art",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "472eea9c52a000d6b644800f03baefb73f304e4c9c8bcdf7f0f3ebca8c5a9d49",
+    "asset_id": "ce56658e-ebfd-57e0-baa7-c50cf6a389eb",
+    "title": "Block-print bedcover",
+    "score": 0.254
+   },
+   {
+    "lib_id": "b9885fd092a02f6d5a8a4ba4e86ee675596e19e5af7350b061c9b2e2178daba4",
+    "asset_id": "ad1f5cc6-2733-595c-8155-90243361c5a4",
+    "title": "Block-print bedcover",
+    "score": 0.238
+   },
+   {
+    "lib_id": "ee26b1175749643e675303b338577dfa485a1ad5bf50194589b0de62297c281e",
+    "asset_id": "53777c30-bbd3-56bb-844f-33b9a0a7f88a",
+    "title": "Wall art",
+    "score": 0.231
+   }
+  ],
+  "asset_id": "ce56658e-ebfd-57e0-baa7-c50cf6a389eb"
+ },
+ {
+  "name": "Terracotta planters",
+  "category": "planters",
+  "ok": true,
+  "conf": 0.8,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.8
+   },
+   null,
+   null
+  ],
+  "cands": [
+   {
+    "lib_id": "0cf1eada106d7ef994af591ae245d2bc7f57cd41affdf0b532e9046b0ed18547",
+    "asset_id": "0c879f67-e2c2-5417-af29-90e742231390",
+    "title": "Assorted Indoor Planter Collection",
+    "score": 0.257
+   }
+  ],
+  "asset_id": "0c879f67-e2c2-5417-af29-90e742231390"
+ },
+ {
+  "name": "Walnut library shelves",
+  "category": "bookshelf",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.85
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "6d7ea0fea8bf1c9cda5414b95fd942b6a5e7098da1087707f4e26fc2e3ae8247",
+    "asset_id": "a34240f1-a8e2-5387-9501-da2bf9bf35dd",
+    "title": "Walnut library shelves",
+    "score": 0.324
+   },
+   {
+    "lib_id": "e8b0555ed13888ac4661ad02fa7c9b5702202f4613ffb062a306c17e1fac6330",
+    "asset_id": "9b892b79-a7f7-59d3-a35d-6aaac35bf1d2",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.307
+   },
+   {
+    "lib_id": "91a8a20232029d7f1aa0880516b055dd7542b3959040754ea0200bf359658293",
+    "asset_id": "2d92186a-b00e-560c-b8da-97604aaf1e67",
+    "title": "Wooden shelves with various objects and warm lighting",
+    "score": 0.27
+   }
+  ],
+  "asset_id": "a34240f1-a8e2-5387-9501-da2bf9bf35dd"
+ },
+ {
+  "name": "Linen cushions",
+  "category": "cushions",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "622a2e95f3e274f987b6688060f579dfce63486bbd673d65d3bf24b56d07045e",
+    "asset_id": "cd572891-c98c-5707-9a80-b5f61b4f675c",
+    "title": "Washed Linen Lumbar Pillow",
+    "score": 0.304
+   },
+   {
+    "lib_id": "6024b8dd3ebde8386fc1cdfb55a1a83aa6b39147d00425d574f2494d6030b256",
+    "asset_id": "d20908e2-1f82-5d17-9738-6249dd03537c",
+    "title": "Oxford Flange Sham",
+    "score": 0.289
+   },
+   {
+    "lib_id": "4f28a1e519b633e9a088ca252dafa337ca86feba30abd95910ce6bdf9f68f0eb",
+    "asset_id": "095007f2-f9df-5d45-a9cf-33cea87b9e44",
+    "title": "Oxford Flange Sham",
+    "score": 0.283
+   }
+  ],
+  "asset_id": "cd572891-c98c-5707-9a80-b5f61b4f675c"
+ },
+ {
+  "name": "Vintage clock",
+  "category": "clocks",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "591b4428e0546e2db532fa957cdfcc3bc5f8cdb628e1c63881104b1c23e00040",
+    "asset_id": "67db8f34-4e3e-52a5-8786-a18cd731f799",
+    "title": "clock, wall-clock, antique, vintage, wooden, wood, dial, hand, hour-hand, minute-hand, numeral, analog, timepiece, classic, brown, retro, cl",
+    "score": 0.329
+   },
+   {
+    "lib_id": "70b391b9756b2672fc3a3539d8c1226b7949281b6156e5039246a0117b4cd633",
+    "asset_id": "bb315f7a-46cf-5fc6-942c-99acc00ebef0",
+    "title": "clock, wall, vintage, old, retro, wall clock, time, decorative",
+    "score": 0.326
+   },
+   {
+    "lib_id": "5b3b53493c565778b8055a91cb7b07ce6c27cbfa7231fe6efc667e09999a6b31",
+    "asset_id": "a800f8fc-9c2b-550a-b83f-d3600f4f7331",
+    "title": "Station Style Double Sided Wall Clock",
+    "score": 0.316
+   }
+  ],
+  "asset_id": "67db8f34-4e3e-52a5-8786-a18cd731f799"
+ },
+ {
+  "name": "Fluted vases",
+  "category": "vases",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "dd210670f88c7d2c92fbda2b104a546bf863e5b82eb083c298b8011ebe87f480",
+    "asset_id": "e3ade30f-ecb7-564f-92b4-96568c6bca93",
+    "title": "bouquet, apples, dflowers, vase, still life",
+    "score": 0.316
+   },
+   {
+    "lib_id": "754ff7de35363f5267d5bd2fdf267708acf21da98b5fe077e9fc90a107c82cce",
+    "asset_id": "920ba953-62a6-50e3-a49d-f53fae97bf4b",
+    "title": "Ribbed Ceramic Vase",
+    "score": 0.315
+   },
+   {
+    "lib_id": "1f5f3858f033aca6a70e4352565d49f9bb22dcc41d3dad562331b3d420457c9f",
+    "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33",
+    "title": "Minimalist Ceramic Vases Set",
+    "score": 0.307
+   }
+  ],
+  "asset_id": "e3ade30f-ecb7-564f-92b4-96568c6bca93"
+ },
+ {
+  "name": "Kasavu throws",
+  "category": "throws",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "10f86c290a42f55801cf77e3fe5b497b1db5891b5a581dbeae6646a57730d9de",
+    "asset_id": "6d8f3d5c-3ed8-53f2-8b60-5a253098d40f",
+    "title": "Fringed Belgian Linen Throw",
+    "score": 0.274
+   },
+   {
+    "lib_id": "db69834b5c584482dccf240d164ae4f0b5bf1fbc2ec9592a6057af0436cc0967",
+    "asset_id": "dbc394fb-3ea8-51f3-b0f8-c8b1417ecc8c",
+    "title": "Linen throws",
+    "score": 0.272
+   },
+   {
+    "lib_id": "199f8c6052b35908ae1b2d9db0899e9143b2b4d1c202cc77db590f21073bbc7b",
+    "asset_id": "446a443c-5334-511f-9399-0aec7d31f3cb",
+    "title": "Tassel-Trimmed Woven Throw",
+    "score": 0.268
+   }
+  ],
+  "asset_id": "6d8f3d5c-3ed8-53f2-8b60-5a253098d40f"
+ },
+ {
+  "name": "Paper pendant",
+  "category": "pendant",
+  "ok": true,
+  "conf": 0.98,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.98
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "723508e338d534c1688c76d755abdd936f444e6a1b103369ef6485f546309a95",
+    "asset_id": "441efd54-863e-54cf-a791-1f6a7c35b440",
+    "title": "Rattan pendant",
+    "score": 0.278
+   },
+   {
+    "lib_id": "ab2e20d7ac6462d475eb770e6087dac15754fdbfbfdace80a7b0522ee567cace",
+    "asset_id": "dff9f1d0-5968-524e-99b0-278a95f5fbca",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.266
+   },
+   {
+    "lib_id": "fadfc7a8645715faa194446e64fb6cb66ffb0bfe1b3f7616742ab7f89c774d82",
+    "asset_id": "a35241c3-3030-54f4-b637-65d0010e9ff5",
+    "title": "Pendant",
+    "score": 0.261
+   }
+  ],
+  "asset_id": "dff9f1d0-5968-524e-99b0-278a95f5fbca"
+ },
+ {
+  "name": "Pearl-tone cushions",
+  "category": "cushions",
+  "ok": true,
+  "conf": 0.85,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.85
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.85
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.85
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "a3947ded985f531d864d36aab898b73f331f392718b924a7a38d572e91134900",
+    "asset_id": "5ce2fab4-857e-5fcc-8bb1-12fca46bb4bc",
+    "title": "Boucl\u00e9 Square Throw Cushion",
+    "score": 0.305
+   },
+   {
+    "lib_id": "8ac6bc23cc46345f0fea079f8769f33ab57630d1877ce3f4624a68690ac565cc",
+    "asset_id": "8fcc2475-b51e-50be-8a7c-6b71ba15a888",
+    "title": "Buckwheat Hull Pillow",
+    "score": 0.301
+   },
+   {
+    "lib_id": "622a2e95f3e274f987b6688060f579dfce63486bbd673d65d3bf24b56d07045e",
+    "asset_id": "cd572891-c98c-5707-9a80-b5f61b4f675c",
+    "title": "Washed Linen Lumbar Pillow",
+    "score": 0.296
+   }
+  ],
+  "asset_id": "5ce2fab4-857e-5fcc-8bb1-12fca46bb4bc"
+ },
+ {
+  "name": "Athangudi tile inlay",
+  "category": "tiles",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "d302e167fc049863a1bd7cf1c05be0028288518ed4b65a5087f663f2775a1fd3",
+    "asset_id": "c0103c46-66b6-519b-ab52-08cce63dadfb",
+    "title": "Tiles",
+    "score": 0.275
+   },
+   {
+    "lib_id": "f9b182a8d4427d1140b41a0b4567a4e6f31cf4fa8b8a265c98e5ed11084b7937",
+    "asset_id": "00362dfc-f6e7-5f5a-84b0-ac29b2434197",
+    "title": "Tiles",
+    "score": 0.255
+   },
+   {
+    "lib_id": "07fb172c60d9157c247fc18e07d30d11e0159f328374846cb457a3a5e41ddd01",
+    "asset_id": "a5290270-5bae-5189-9cdb-fe40fc12f153",
+    "title": "Tiles",
+    "score": 0.248
+   }
+  ],
+  "asset_id": "c0103c46-66b6-519b-ab52-08cce63dadfb"
+ },
+ {
+  "name": "Deco glass sconce",
+  "category": "wall_sconce",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.92
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "d148b68192e7fcaaec029bcea49ad0b36665583b840d9092ef1a6c4afe043087",
+    "asset_id": "d00b9c33-6749-5bca-98af-228b9e9c9ffd",
+    "title": "lamp, light, wall, door, wood, wooden, glowing, shadow, pattern, texture, vintage, moody, dim, interior, sconce, bulb, glass, old, warm, mys",
+    "score": 0.278
+   },
+   {
+    "lib_id": "2308f403b492447aa3c0bebb46dc2d734cfc477a43ff3d77ea7994626a8b956b",
+    "asset_id": "f3278673-4677-51dd-a351-3eff50862b14",
+    "title": "Modern Articulated Arm Wall Sconce",
+    "score": 0.265
+   },
+   {
+    "lib_id": "7a6be6cc212087e5b3e913f61af755f28c614642c9b1fdd06cf49a5708a1c293",
+    "asset_id": "79cc989e-4955-5321-b27d-91f4aaa43fd6",
+    "title": "Modern Globe Wall Sconce",
+    "score": 0.258
+   }
+  ],
+  "asset_id": "d00b9c33-6749-5bca-98af-228b9e9c9ffd"
+ },
+ {
+  "name": "Ash wood armchair",
+  "category": "lounge_chair",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.98
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "a6d8485ff48b40218cd61e02a0a709cc1a2487e81b3b658917802a5d87c9ae13",
+    "asset_id": "e32b196e-6abf-5812-926c-702f220e2c7c",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.268
+   },
+   {
+    "lib_id": "76c6a01def97bffeb161ee2b88bcbd1c9bfabe7de5bdfa994db2b0a646f99b85",
+    "asset_id": "e88a7a6a-192c-51ff-826e-26c0e8f0f9dc",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.264
+   },
+   {
+    "lib_id": "268a0a05d28cd31159344fca45bf106b9328684b3ff9991c489a018d60ae7c30",
+    "asset_id": "7fcace98-ce07-56cb-b63d-acd466833395",
+    "title": "armchair, chair, desktop backgrounds, yellow, fabric, comfortable, living room, furniture, room, house, beautiful wallpaper, windows wallpap",
+    "score": 0.257
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Low poplar seating",
+  "category": "lounge_chair",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "268a0a05d28cd31159344fca45bf106b9328684b3ff9991c489a018d60ae7c30",
+    "asset_id": "7fcace98-ce07-56cb-b63d-acd466833395",
+    "title": "armchair, chair, desktop backgrounds, yellow, fabric, comfortable, living room, furniture, room, house, beautiful wallpaper, windows wallpap",
+    "score": 0.274
+   },
+   {
+    "lib_id": "05258ff9e8bae5bff28e891cd6a6aaab70ab8db1b8260a2992aef470f9ba41b0",
+    "asset_id": "7d5e3dc8-8e0f-5306-950e-c254a3d45b8b",
+    "title": "",
+    "score": 0.226
+   },
+   {
+    "lib_id": "74275388513e0e2a0c75a3cb60eae1d8dcefd0dbd05eeed94f1484eaf1a73de9",
+    "asset_id": "5533f513-8995-53ca-9422-1d4bd04402d5",
+    "title": "Retractable-Hood Woven Lounge Duo",
+    "score": 0.221
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Wool throw",
+  "category": "throws",
+  "ok": true,
+  "conf": 0.9,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.9
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "38f29b2e029d41f171e2a5140a8ccde1c23c0cecd1330c844d2f8cc5518a95f2",
+    "asset_id": "9ead53e3-9b3c-56f9-8e24-fe53e6939775",
+    "title": "Alpaca Wool Fringed Bed Blanket",
+    "score": 0.356
+   },
+   {
+    "lib_id": "3c192302a4961968b94c03b7ebdab96395a3bf964cea9df71953596a5ca51e72",
+    "asset_id": "a10d8107-486b-515a-9252-aaa91125a5ce",
+    "title": "Herringbone Cashmere Blanket",
+    "score": 0.353
+   },
+   {
+    "lib_id": "4ffa58f4b1408858cf8d189f5dfccf5e6eb2f3c1c28472a46da7bdfebf8ce400",
+    "asset_id": "4096a94e-1802-5391-9c39-8edd0375894f",
+    "title": "Chunky Hand-Knit Alpaca Throw",
+    "score": 0.335
+   }
+  ],
+  "asset_id": "9ead53e3-9b3c-56f9-8e24-fe53e6939775"
+ },
+ {
+  "name": "White peonies",
+  "category": "planters",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 1.0
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "e2b32dcf591c3be5bbede67cab918c63c196195ac23667a884e6f542b8cca64f",
+    "asset_id": "4b01d5b8-bdc7-502a-9605-3f3a2127ba63",
+    "title": "house, home, interior design, architecture",
+    "score": 0.236
+   },
+   {
+    "lib_id": "2802d81387e9fc1b71b791c487cf1a892da35a9dd1d407f80647ac08b9ca7f99",
+    "asset_id": "14ffe46a-23af-50fe-8b60-d0687edf8a09",
+    "title": "Small ceramic indoor plant pot",
+    "score": 0.211
+   },
+   {
+    "lib_id": "50841b05f6b442182124dd8f90a7bac42809ed9ead29b184d0144029196e777e",
+    "asset_id": "2c1f3fc0-1172-5708-873e-bf57f6cf8719",
+    "title": "Single branch",
+    "score": 0.207
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Woven pendant",
+  "category": "pendant",
+  "ok": true,
+  "conf": 0.99,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.99
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.99
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "44554901658eb955b50e1dbeaa73ca758c4a590026a6c027845b5dcd65847c58",
+    "asset_id": "47671cc6-7f22-574f-a508-d3b26d43eabf",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.271
+   },
+   {
+    "lib_id": "5ffecaad52580c9655c0879ca7e4b366f93fdc60f3a25bc038c22dd1c18c2ede",
+    "asset_id": "6a80492a-5947-5c59-8e89-933613e1aa2d",
+    "title": "Woven rattan pendant",
+    "score": 0.252
+   },
+   {
+    "lib_id": "03906d24614f51b56f2dcf84655796139e82c2d138d290af6e37264906c04c7d",
+    "asset_id": "69238326-c9ae-5fa7-a51c-99b2bb0bde54",
+    "title": "Pendant",
+    "score": 0.251
+   }
+  ],
+  "asset_id": "47671cc6-7f22-574f-a508-d3b26d43eabf"
+ },
+ {
+  "name": "Dried palms",
+  "category": "planters",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "7e49c566200170549ed63cec3e5066254481ec41f0e40857a91d1d4245350f8b",
+    "asset_id": "835e2b69-e123-5ea7-b7d3-d9d328b10a22",
+    "title": "houseplant, indoor-plant, potted-plant, plant, pot, planter, cactus, palm, leaf, foliage, green, home, interior, decor, decoration, vase, ce",
+    "score": 0.217
+   },
+   {
+    "lib_id": "e633013c89e74674d5de8dd2539df12df827a614cbe149acc37c4358bac9b584",
+    "asset_id": "91ce5271-70e9-5025-85b2-7419f2b9a82e",
+    "title": "Planters & plants",
+    "score": 0.208
+   },
+   {
+    "lib_id": "6f444abd3b8db60e776afebb921ab91ffec59001b8e379aef4a4547c1603d723",
+    "asset_id": "8118f9a7-e92b-5492-9c39-cb02790a85ca",
+    "title": "Terracotta Indoor Plant Pot",
+    "score": 0.204
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Cane accent chair",
+  "category": "lounge_chair",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.99
+   },
+   null,
+   null
+  ],
+  "cands": [
+   {
+    "lib_id": "4fe7a2e8f42901bf2cc38defb7364fbc58cbca1f473fe8523a61ab67d4457c36",
+    "asset_id": "f2f74deb-a976-5914-83fb-6ba4438b8dd7",
+    "title": "Hanging-Cradle Woven Lounge Pair on Parapet Beam",
+    "score": 0.248
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Kolam motif runner",
+  "category": "rug",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "8accf33cba49ee7d23705f9b0608bfa2dd9c2d500914de6f00e0cc2c9b4ad612",
+    "asset_id": "5017b1e5-1292-526c-9006-7a20c8f62f87",
+    "title": "carpet, rug, oriental, pattern, textile, woven, traditional, ornament, motif, geometric, fabric, texture, red, colorful, handmade, decorativ",
+    "score": 0.296
+   },
+   {
+    "lib_id": "aa28dc4f0089591c2e92f70e924f506e0e9de52fcef9ceaf29dbeae4eba8e6fb",
+    "asset_id": "184f2ee1-100c-52b0-865b-93247fb852cc",
+    "title": "Rug",
+    "score": 0.291
+   },
+   {
+    "lib_id": "dc208fd8faa5bb8d5371a60212a2aa0e7e1b223b1f49beedaca109de45e8b2ae",
+    "asset_id": "c69f6e0d-cf81-589f-81af-40db43cacd36",
+    "title": "Handloom desk runner",
+    "score": 0.29
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Mahogany sideboard",
+  "category": "storage",
+  "ok": true,
+  "conf": 0.85,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.85
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.85
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.85
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "f1f375e85ff0123c2be272ff3ad5d5fd2929f0af08e607f6ef1d210c90b4bfd4",
+    "asset_id": "25ae07ec-c32d-558a-9b6b-e5bd23395d0b",
+    "title": "Storage",
+    "score": 0.304
+   },
+   {
+    "lib_id": "c28772f939f9c5d8cd4bea3e5235cc5ec10911d4cac01c5fb3019e2c45925bb0",
+    "asset_id": "baa7c400-adbd-5d2e-bd66-a000f34d7dfd",
+    "title": "Mahogany sideboard",
+    "score": 0.302
+   },
+   {
+    "lib_id": "14e87579b3bed00e7bdaf89e33360f4cd6fbdf509c9d3e5ba2c15ab9b7ff8237",
+    "asset_id": "a6e131b4-d2dd-572a-a8c3-54557edf9fbb",
+    "title": "Storage",
+    "score": 0.3
+   }
+  ],
+  "asset_id": "25ae07ec-c32d-558a-9b6b-e5bd23395d0b"
+ },
+ {
+  "name": "Stoneware jars",
+  "category": "vases",
+  "ok": true,
+  "conf": 0.85,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.85
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "314a33e906d620f9ad61ec7972853f4aaed4ae133afd0e9699123c67eb79fdd8",
+    "asset_id": "61677592-85e5-5129-ba82-1d103b701f36",
+    "title": "Minimalist textured ceramic vase",
+    "score": 0.277
+   },
+   {
+    "lib_id": "ab5e047ab1cc97db04a99e00a454fd3dd30eaa4cb8af6e5d138349b106286594",
+    "asset_id": "85d8d06a-2015-54af-a843-be12610236cc",
+    "title": "An antique brass pot with intricate carvings",
+    "score": 0.261
+   },
+   {
+    "lib_id": "1f5f3858f033aca6a70e4352565d49f9bb22dcc41d3dad562331b3d420457c9f",
+    "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33",
+    "title": "Minimalist Ceramic Vases Set",
+    "score": 0.257
+   }
+  ],
+  "asset_id": "61677592-85e5-5129-ba82-1d103b701f36"
+ },
+ {
+  "name": "Large-leaf plants",
+  "category": "planters",
+  "ok": true,
+  "conf": 0.9,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "db4883f66117d85d8d900258cd33dbfc7ec478cce8e46746732070a12aec06fd",
+    "asset_id": "b3cca488-56f0-5d9f-9c60-0ca2ea8d9c42",
+    "title": "Modern Grey Ceramic Planter with Snake",
+    "score": 0.286
+   },
+   {
+    "lib_id": "61c88b048569816cc099e6ed9f54b53d324225b8c5d01436ef7b65c47160b9c3",
+    "asset_id": "f7c09292-4903-5074-bab1-e015d2c957ef",
+    "title": "White Ceramic Floor Planter",
+    "score": 0.27
+   },
+   {
+    "lib_id": "0bea4bb2db23f44bc9a99b34bc2c039a6862703578c107909baa6e0a93a6f8e9",
+    "asset_id": "fee775d8-1288-5c7a-9ca5-927eed686abc",
+    "title": "plant, leaves, pot, indoor plant, free wallpaper, ornamental, copy space, laptop wallpaper, free background, nature background, beautiful wa",
+    "score": 0.269
+   }
+  ],
+  "asset_id": "fee775d8-1288-5c7a-9ca5-927eed686abc"
+ },
+ {
+  "name": "Gold-leaf console",
+  "category": "storage",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "e5aeb5ce1fd40fb8567460470577a25c310442956087ea1a3235afa506b90c2b",
+    "asset_id": "c0d987eb-3b72-581f-b9bc-c7b36564cf4c",
+    "title": "Curved Ivory Lacquer Console",
+    "score": 0.301
+   },
+   {
+    "lib_id": "a4aed6b02bdcc2dc168bd1cea3fc2fccbb8ddc5f708b8815ea68c0f927fbf84e",
+    "asset_id": "176fbf96-9a87-5c21-baa5-e1cd5c7f14de",
+    "title": "Smoke-Glass & Steel Console",
+    "score": 0.29
+   },
+   {
+    "lib_id": "8a4a492a79400dbb93858f45287bee600e3192f8c63dd151e58878eec9006b8a",
+    "asset_id": "8e00650c-b7d2-5f4e-9673-12063de3f337",
+    "title": "Art Deco Burl Wood Console",
+    "score": 0.29
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Opal glass pendant",
+  "category": "pendant",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.85
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.98
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "4b521444d145592d7f633075983f9063ceeeb10bf9745f3a4666ef08e6912bd6",
+    "asset_id": "0f1ad079-7e17-5e8e-988e-bf9f1261d6af",
+    "title": "light, lightbulb, lights, lamps, lamp, dining room, tavern, inn, dining room, dining room, tavern, tavern, tavern, tavern, tavern",
+    "score": 0.219
+   },
+   {
+    "lib_id": "24e3fe5abca52eab225982a3b4e200013a206df267b577d4281555a74c216f16",
+    "asset_id": "cc7b9f1e-5d7a-5923-a76c-f270166a049c",
+    "title": "pendant-lamp, lamp, lighting, light, interior, decor, design, modern, hanging, ceiling, orange, red, sphere, round, glass, row, minimal, wal",
+    "score": 0.203
+   },
+   {
+    "lib_id": "4e0084c90ef1ae7d7a72ecfa4dc8424fd7312dd4841475209f975f201a842de3",
+    "asset_id": "af0926df-e3f1-57b9-b9c3-f5cf27b3f059",
+    "title": "crystal, chandelier, pendant, prism, glass, pink, faceted, sparkle, hanging, ornament, lighting, reflection, translucent, decoration, close-",
+    "score": 0.189
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Woven baskets",
+  "category": "baskets",
+  "ok": true,
+  "conf": 0.99,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.99
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.99
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.99
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "c922dc3afbf084d051e4364c2c452e5dd04400b98d3e5c4995385df0d9ed4307",
+    "asset_id": "130a3fdc-8c39-54bb-8d2c-dcfdbaf9ba83",
+    "title": "woven-basket, lidded-basket, round-basket, wicker, weave, container, storage, handmade, craft, natural, brown, rustic, household, interior, ",
+    "score": 0.354
+   },
+   {
+    "lib_id": "3c22e5ed1627016442e68c827a2ee61b03e53654333ee00002469398339b91c8",
+    "asset_id": "33e31044-f1a7-544b-86d4-1d2f8d350a89",
+    "title": "basket, wicker, woven, rattan, container, handmade, craft, brown, rustic, storage, empty, round, group, interior, wooden, household, natural",
+    "score": 0.326
+   },
+   {
+    "lib_id": "ccd5b458e7db7038bb322565ffdc3ca0dae6bd52deca0f86424716f15ae4188b",
+    "asset_id": "467c1ab5-b589-5572-b3c2-46728ec851a3",
+    "title": "basket, braided, jewelry, brown jewelry",
+    "score": 0.325
+   }
+  ],
+  "asset_id": "130a3fdc-8c39-54bb-8d2c-dcfdbaf9ba83"
+ },
+ {
+  "name": "Paper cloud pendant",
+  "category": "pendant",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "9c80e5c62095bac3bb85f41f9a12135770fd69952c8a7dd74ea6fa96b55cbe9c",
+    "asset_id": "063d8893-05b0-5259-b796-95e7d6331bea",
+    "title": "Paper cloud pendant",
+    "score": 0.285
+   },
+   {
+    "lib_id": "ab2e20d7ac6462d475eb770e6087dac15754fdbfbfdace80a7b0522ee567cace",
+    "asset_id": "dff9f1d0-5968-524e-99b0-278a95f5fbca",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.278
+   },
+   {
+    "lib_id": "723508e338d534c1688c76d755abdd936f444e6a1b103369ef6485f546309a95",
+    "asset_id": "441efd54-863e-54cf-a791-1f6a7c35b440",
+    "title": "Rattan pendant",
+    "score": 0.266
+   }
+  ],
+  "asset_id": "063d8893-05b0-5259-b796-95e7d6331bea"
+ },
+ {
+  "name": "Block-print bedcover",
+  "category": "wall_art",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.99
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "b9885fd092a02f6d5a8a4ba4e86ee675596e19e5af7350b061c9b2e2178daba4",
+    "asset_id": "ad1f5cc6-2733-595c-8155-90243361c5a4",
+    "title": "Block-print bedcover",
+    "score": 0.358
+   },
+   {
+    "lib_id": "472eea9c52a000d6b644800f03baefb73f304e4c9c8bcdf7f0f3ebca8c5a9d49",
+    "asset_id": "ce56658e-ebfd-57e0-baa7-c50cf6a389eb",
+    "title": "Block-print bedcover",
+    "score": 0.341
+   },
+   {
+    "lib_id": "02153510650c9323f9193af945885a93478df38abf687234377f20224103853c",
+    "asset_id": "b7f42a15-9f66-5214-9e0b-c4ac2a9517a4",
+    "title": "Floral Wall Art Piece",
+    "score": 0.235
+   }
+  ],
+  "asset_id": "ad1f5cc6-2733-595c-8155-90243361c5a4"
+ },
+ {
+  "name": "Teak bed with carved headboard",
+  "category": "bed",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "4c068903f02279ce91c0c2e0c6684d833b354a34ee056a3a18228bb7a8e80d7d",
+    "asset_id": "affd95ad-b0e2-5f79-8381-548d7a6d662a",
+    "title": "Teak bed with carved headboard",
+    "score": 0.312
+   },
+   {
+    "lib_id": "e7e8a90dc6f4df32939f5ba0f85a8da779603d318d41f14594a345bba0c4bee9",
+    "asset_id": "d0debee2-62fe-51a1-a777-f2c2936a1bdf",
+    "title": "Traditional Spindle-Back Cherry Bed",
+    "score": 0.307
+   },
+   {
+    "lib_id": "31e97478ad5f1f56af6b105f76e71c827797a2100c4cb59db41f605d96ebcb0d",
+    "asset_id": "4879eb43-6dd3-52b7-8ea3-9c7547efa61e",
+    "title": "Traditional Spindle-Back Cherry Bed",
+    "score": 0.306
+   }
+  ],
+  "asset_id": "affd95ad-b0e2-5f79-8381-548d7a6d662a"
+ },
+ {
+  "name": "Brass bells",
+  "category": "wall_hangings",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 1.0
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "dfcc4530d92d49cd5d820762aaf7b6e4cde42cbe01f8a077cf1defa0ff765404",
+    "asset_id": "51b932ac-636d-544a-a249-891d160c0d86",
+    "title": "medicine wheel, sacred wheel, native american, indian, mohican, tribal, traditional, culture, decoration, medicine wheel, medicine wheel, me",
+    "score": 0.138
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Glass globe pendant",
+  "category": "pendant",
+  "ok": true,
+  "conf": 0.99,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.99
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.99
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "78419822fab3a08659793eacb04034d5210f9295e529a3af50872a3f2269c334",
+    "asset_id": "e7aa0bf0-3565-5ab1-9097-0bb5ec404bba",
+    "title": "clear glass light bulb with white background",
+    "score": 0.309
+   },
+   {
+    "lib_id": "4b521444d145592d7f633075983f9063ceeeb10bf9745f3a4666ef08e6912bd6",
+    "asset_id": "0f1ad079-7e17-5e8e-988e-bf9f1261d6af",
+    "title": "light, lightbulb, lights, lamps, lamp, dining room, tavern, inn, dining room, dining room, tavern, tavern, tavern, tavern, tavern",
+    "score": 0.261
+   },
+   {
+    "lib_id": "24e3fe5abca52eab225982a3b4e200013a206df267b577d4281555a74c216f16",
+    "asset_id": "cc7b9f1e-5d7a-5923-a76c-f270166a049c",
+    "title": "pendant-lamp, lamp, lighting, light, interior, decor, design, modern, hanging, ceiling, orange, red, sphere, round, glass, row, minimal, wal",
+    "score": 0.258
+   }
+  ],
+  "asset_id": "e7aa0bf0-3565-5ab1-9097-0bb5ec404bba"
+ },
+ {
+  "name": "Alpana floor art",
+  "category": "wall_art",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "ad30940b0045819d02c3f0a0957973d88b3d6cfd6b1165cd41826a85b004b597",
+    "asset_id": "b923979f-78d1-570c-ad0a-5dfa77164d57",
+    "title": "stocksnap pixabay, acrylic pouring painting, fluid art, feather, peacock, phoenix feather, flower, colorful, wall interior design",
+    "score": 0.237
+   },
+   {
+    "lib_id": "0a38122e53145156a7d7f4daf80800c9c500da28ba39ddfc583957ef768d6481",
+    "asset_id": "7139c084-74e4-5c68-87c0-564a7242e487",
+    "title": "abstract-art, eye, painting, artwork, gallery, corridor, framed-art, wall-art, colorful, contemporary-art, modern-art, exhibition, interior,",
+    "score": 0.234
+   },
+   {
+    "lib_id": "1df4d7a3f8745e8cb4cec7d80c289c12f593a5d1ca95102d1f04cd940f8da445",
+    "asset_id": "00b0efb2-7f35-5baa-8846-266c537e19a3",
+    "title": "stairs, spiral staircase, architecture, decoration, ornaments, building, pictures, beautiful, museum, artistic, riga, latvia, art",
+    "score": 0.233
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Stone side table",
+  "category": "side_table",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   null,
+   null
+  ],
+  "cands": [
+   {
+    "lib_id": "3e4e44783356d92d697bca05a88faf1ca9cbb922c4f8d095b227f1d9cc8a71b0",
+    "asset_id": "4f83bd1d-b828-5446-9fd2-49516275a858",
+    "title": "Mosaic Tile-Top Round Table",
+    "score": 0.289
+   }
+  ],
+  "asset_id": "4f83bd1d-b828-5446-9fd2-49516275a858"
+ },
+ {
+  "name": "Mirror-work cushion",
+  "category": "cushions",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "894f2ba89ff36683db8f1cac3be9945f07ed2f2f167ab5d1ae27fee6742386c0",
+    "asset_id": "7669d58a-8923-5ffd-bdc7-63ccecd3b24c",
+    "title": "Tufted Geometric Wool Cushion",
+    "score": 0.273
+   },
+   {
+    "lib_id": "bb413dd9ad325f274b693ea0640df4672a9bf0ebd136a69b9e4cd4d9e930ed37",
+    "asset_id": "b277ff0f-099f-5e62-952e-23cce857c363",
+    "title": "Fringed Tassel Throw Cushion",
+    "score": 0.262
+   },
+   {
+    "lib_id": "65113149c75dd5243e02f00c093e3327304a09358097361a25d7680321cbeb29",
+    "asset_id": "f8162c83-340e-5dc7-8c4a-b8abb760cc4f",
+    "title": "Fringed Tassel Throw Cushion",
+    "score": 0.256
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Kantha-upholstered chair",
+  "category": "chair",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 1.0
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "4fa7ae320e31755c27b99533f2ffde67e9e26052c28310c034ac8294d27b8614",
+    "asset_id": "9a7adc8f-9fe0-5feb-8a31-9ae19e1c2340",
+    "title": "Black Tufted Nailhead Executive Chair",
+    "score": 0.28
+   },
+   {
+    "lib_id": "0b2b471de030228996e4c62bef42c7d49856a1d36613f84b478536993dca87b0",
+    "asset_id": "2ccfebfa-4820-57fb-8115-207fa4a5d1d3",
+    "title": "Chairs",
+    "score": 0.273
+   },
+   {
+    "lib_id": "5138bca64c09cdf35a0446f32329c79dea52ec6cf8967bc2fac90476884a6606",
+    "asset_id": "c0a0e028-6aa9-50de-ba31-62da00adb9b9",
+    "title": "Mustard Gold Channel Armchair",
+    "score": 0.272
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Sculptural vases",
+  "category": "vases",
+  "ok": true,
+  "conf": 0.98,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.98
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.85
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "1f5f3858f033aca6a70e4352565d49f9bb22dcc41d3dad562331b3d420457c9f",
+    "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33",
+    "title": "Minimalist Ceramic Vases Set",
+    "score": 0.35
+   },
+   {
+    "lib_id": "327b750a949232865b5b678fc29c2ee64e64944a4f98f687d721936c9a433308",
+    "asset_id": "d6d47e03-5acd-5556-82d0-adc084a20b45",
+    "title": "Minimal Ceramic Doughnut Vase",
+    "score": 0.315
+   },
+   {
+    "lib_id": "314a33e906d620f9ad61ec7972853f4aaed4ae133afd0e9699123c67eb79fdd8",
+    "asset_id": "61677592-85e5-5129-ba82-1d103b701f36",
+    "title": "Minimalist textured ceramic vase",
+    "score": 0.314
+   }
+  ],
+  "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33"
+ },
+ {
+  "name": "Vinyl records",
+  "category": "flooring",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 1.0
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "a9afd80ad6d9fc5334901efdae7baba93affb5a8031b9846b373f881a399dafe",
+    "asset_id": "4647ec89-e3a8-5ffa-883f-16b77ad1d810",
+    "title": "wood, door, reflection, house, texture, light, wall, decor, old wood, wood texture, interior, wood texture background, wooden, wood backgrou",
+    "score": 0.208
+   },
+   {
+    "lib_id": "3ae3259ac3c51fd3825862791accfd679cb6a9e66affb3e4bda5156c2a5f6af5",
+    "asset_id": "547f48f5-3129-5f6a-a518-eec12c55459b",
+    "title": "Flooring",
+    "score": 0.182
+   },
+   {
+    "lib_id": "11b1bdc3ed488e1b8a911bc3d5728f3ff17208caccd60b79586ad2b84b548341",
+    "asset_id": "8c1b0770-1d0a-5a46-8dea-99ee3432d49d",
+    "title": "Flooring",
+    "score": 0.172
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Bottle-green velvet cushion",
+  "category": "cushions",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   null,
+   null
+  ],
+  "cands": [
+   {
+    "lib_id": "7431535c2b02ab6218c59497e2a91e67b07649717bd9b41c65c6caf189a67236",
+    "asset_id": "9f410de8-9605-5e91-8985-a88790de6772",
+    "title": "Pleated Olive Velvet Cushion",
+    "score": 0.261
+   }
+  ],
+  "asset_id": "9f410de8-9605-5e91-8985-a88790de6772"
+ },
+ {
+  "name": "Abstract canvas",
+  "category": "wall_art",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.85
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "10965decde25fcdd810c702a3b15e27465678257b744d11e9bbf57e1f238ed7c",
+    "asset_id": "0976e9ab-e024-5a2e-aa1f-dbc7f267460a",
+    "title": "Abstract Framed Wall Art Pair",
+    "score": 0.291
+   },
+   {
+    "lib_id": "34064117093cb971a7e43697dd4a0d698cff4e794694a3d2cf4bbafa7ad4262a",
+    "asset_id": "50b33977-c975-5142-9db5-5e7e5d374ae5",
+    "title": "acrylic-pouring-painting, fluid art, painting, decorative, flowers, poppies, colorful, wall, interior design",
+    "score": 0.274
+   },
+   {
+    "lib_id": "ad30940b0045819d02c3f0a0957973d88b3d6cfd6b1165cd41826a85b004b597",
+    "asset_id": "b923979f-78d1-570c-ad0a-5dfa77164d57",
+    "title": "stocksnap pixabay, acrylic pouring painting, fluid art, feather, peacock, phoenix feather, flower, colorful, wall interior design",
+    "score": 0.274
+   }
+  ],
+  "asset_id": "0976e9ab-e024-5a2e-aa1f-dbc7f267460a"
+ },
+ {
+  "name": "Hammered copper pendant",
+  "category": "pendant",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.99
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.98
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "44554901658eb955b50e1dbeaa73ca758c4a590026a6c027845b5dcd65847c58",
+    "asset_id": "47671cc6-7f22-574f-a508-d3b26d43eabf",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.235
+   },
+   {
+    "lib_id": "fadfc7a8645715faa194446e64fb6cb66ffb0bfe1b3f7616742ab7f89c774d82",
+    "asset_id": "a35241c3-3030-54f4-b637-65d0010e9ff5",
+    "title": "Pendant",
+    "score": 0.226
+   },
+   {
+    "lib_id": "a9fb8235182dc7ef797929fc845d1ae8ffe802ec0e0a39b5db60ffa1ee9333fd",
+    "asset_id": "c4f4380a-5899-5ef4-b114-dc537d0e1784",
+    "title": "Pendant",
+    "score": 0.211
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Copper vessels",
+  "category": "vases",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.8
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.8
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.8
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "c488522aebdc4df6476b6544615505fec719427d45e45848498f9cba045347cf",
+    "asset_id": "a0f56cfa-eeb7-537e-97a1-4733c2b5a983",
+    "title": "Traditional Brass Urli Bowls",
+    "score": 0.303
+   },
+   {
+    "lib_id": "f6edf7c59b9e8f12852f4640fedb3966b3c6d98e512f7d3e22f6f177c7fe5a0a",
+    "asset_id": "98451c64-c82a-5a11-ab4e-3bb7a973719e",
+    "title": "singing bowls, tingsha, buddhism, sound, meditation, bowl, spiritual, vibration, nada yoga, nepal",
+    "score": 0.298
+   },
+   {
+    "lib_id": "4992a8fa2ac86cc2a0c3033d28130706b67277c41958a1804c4ab86bd5ac9f2d",
+    "asset_id": "289f0243-41e8-544d-8a13-8fa67fa71717",
+    "title": "tingsha, dulcimer, singing bowls, antique singing bowls, meditation, exotic, tool, music, eastern, old, tibet, antiques, spirituality, tradi",
+    "score": 0.297
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Single branch",
+  "category": "planters",
+  "ok": true,
+  "conf": 0.85,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 2,
+    "yes": true,
+    "conf": 0.85
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.9
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "6f444abd3b8db60e776afebb921ab91ffec59001b8e379aef4a4547c1603d723",
+    "asset_id": "8118f9a7-e92b-5492-9c39-cb02790a85ca",
+    "title": "Terracotta Indoor Plant Pot",
+    "score": 0.244
+   },
+   {
+    "lib_id": "80a54d20d99404cb178e6e1c2e288723eaec1a7b651c139a77ecc25894ad0b89",
+    "asset_id": "bf802f27-a97f-5d4b-8665-c3a550f72bcc",
+    "title": "ivy, houseplant, potted-plant, plant, foliage, leaf, vine, climber, green, indoor, interior, minimal, minimalism, planter, pot, cement, wall",
+    "score": 0.24
+   },
+   {
+    "lib_id": "1d4ded2d72daee13a55a79c1fb60220e2042dc489a6c1d7452fdab4b635149d3",
+    "asset_id": "8c0e7865-815e-5ed2-8506-1d1a62a4d631",
+    "title": "bonsai, ficus, ginseng, plant, houseplant, indoor, potted, pot, desk, table, workspace, minimal, minimalism, interior, decor, white, green, ",
+    "score": 0.238
+   }
+  ],
+  "asset_id": "bf802f27-a97f-5d4b-8665-c3a550f72bcc"
+ },
+ {
+  "name": "Mirror-work lantern",
+  "category": "pendant",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.9
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "1c4fe19f8a7695124ea5caeba596742505af155abfa23c53a7a6f09134079a96",
+    "asset_id": "aa342f38-1aaf-5251-84b4-686d4688890c",
+    "title": "Pendant",
+    "score": 0.298
+   },
+   {
+    "lib_id": "d1e7e774bbdb19a70ca64c25c7d6fec3301836966fd10740548bcd15f39967f2",
+    "asset_id": "094d6d5e-1205-51cd-982a-2eddab993d37",
+    "title": "lamp, antique, hut, eve, light, japan",
+    "score": 0.291
+   },
+   {
+    "lib_id": "127076dbd31660fc42636310b3c88b51d905d9c9986ad8a682d1de535ca8ba3c",
+    "asset_id": "3cc4bca4-8326-54f1-8bbc-6ac7cdd3eb30",
+    "title": "A light that is hanging from a ceiling",
+    "score": 0.269
+   }
+  ],
+  "asset_id": "aa342f38-1aaf-5251-84b4-686d4688890c"
+ },
+ {
+  "name": "Single olive branch",
+  "category": "planters",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "2802d81387e9fc1b71b791c487cf1a892da35a9dd1d407f80647ac08b9ca7f99",
+    "asset_id": "14ffe46a-23af-50fe-8b60-d0687edf8a09",
+    "title": "Small ceramic indoor plant pot",
+    "score": 0.268
+   },
+   {
+    "lib_id": "6f444abd3b8db60e776afebb921ab91ffec59001b8e379aef4a4547c1603d723",
+    "asset_id": "8118f9a7-e92b-5492-9c39-cb02790a85ca",
+    "title": "Terracotta Indoor Plant Pot",
+    "score": 0.25
+   },
+   {
+    "lib_id": "59743a70a5f31370fbf8535903006fbbdf7fc7f5dc62c082b91c43ddc257d7c7",
+    "asset_id": "c5324221-a560-5873-a1c2-76f93c388049",
+    "title": "plant, potted, potted-plant, leaf, foliage, green, indoor, houseplant, decor, minimal, minimalist, interior, botanical, fresh, nature, close",
+    "score": 0.234
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Rust boucle sofa",
+  "category": "sofa",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "4da5eae31b002bd0fb0be55b1155083b19a0f85cd3bcbdcb1a3694bfedd3c7cf",
+    "asset_id": "2ffd3480-c805-50d2-8484-4edada3693a3",
+    "title": "Rust boucle sofa",
+    "score": 0.3
+   },
+   {
+    "lib_id": "339f4797dcd3781991a1c5f62cf94edd052184c2849366273c3f1289ce72ef04",
+    "asset_id": "df835814-005b-501b-a68f-353fd49b27ef",
+    "title": "Curved boucle sofa",
+    "score": 0.296
+   },
+   {
+    "lib_id": "b138dd8f45a47a3049b7e4a5e18cf54d59f3dd4c7b8e3ea89c67d271b9fbc3a4",
+    "asset_id": "ad855123-88a0-5507-b469-374bbc216ef8",
+    "title": "Modern Boucl\u00e9 Curved Loveseat",
+    "score": 0.273
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Brass bell",
+  "category": "wall_hangings",
+  "ok": false,
+  "conf": null,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 1.0
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "dfcc4530d92d49cd5d820762aaf7b6e4cde42cbe01f8a077cf1defa0ff765404",
+    "asset_id": "51b932ac-636d-544a-a249-891d160c0d86",
+    "title": "medicine wheel, sacred wheel, native american, indian, mohican, tribal, traditional, culture, decoration, medicine wheel, medicine wheel, me",
+    "score": 0.189
+   }
+  ],
+  "asset_id": null
+ },
+ {
+  "name": "Carved teak sofa",
+  "category": "sofa",
+  "ok": true,
+  "conf": 0.95,
+  "answers": [
+   {
+    "n": 1,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 0.95
+   },
+   {
+    "n": 3,
+    "yes": true,
+    "conf": 0.95
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "51091c6677d6145dfa62b0fe8a3483cc8d5e6ad3abb0f74cfa2e381af1dcecd5",
+    "asset_id": "b731f168-e53a-5b38-85c3-930f5cb25559",
+    "title": "Classic English Roll-Arm Sofa",
+    "score": 0.297
+   },
+   {
+    "lib_id": "faaef4d556a72649203c4c2afa50fe4f1169ce39a72c4b93c6bb9b1c4a706a32",
+    "asset_id": "23749171-779d-50f5-9c74-0c666f5ab450",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.289
+   },
+   {
+    "lib_id": "91d8f00ef7bce60f49df355dbcbe1f071a69159a11eff0688d205ffedd859643",
+    "asset_id": "5f6aed53-fa95-5d2e-9cf9-03f1cabafe44",
+    "title": "AI concept \u2014 VV Interio",
+    "score": 0.288
+   }
+  ],
+  "asset_id": "5f6aed53-fa95-5d2e-9cf9-03f1cabafe44"
+ },
+ {
+  "name": "Orchids",
+  "category": "planters",
+  "ok": true,
+  "conf": 1.0,
+  "answers": [
+   {
+    "n": 1,
+    "yes": true,
+    "conf": 1.0
+   },
+   {
+    "n": 2,
+    "yes": false,
+    "conf": 1.0
+   },
+   {
+    "n": 3,
+    "yes": false,
+    "conf": 1.0
+   }
+  ],
+  "cands": [
+   {
+    "lib_id": "ac8e2f494926ccf3706c8e4bdbfc89156c7d9def1b493650d21a424d567eefe3",
+    "asset_id": "28407af9-a7bf-5286-89a0-46e3b492b76b",
+    "title": "orchid, phalaenopsis, flower, houseplant, indoor-plant, potted, pot, bloom, blossom, petal, leaf, foliage, tropical, botanical, purple, mage",
+    "score": 0.283
+   },
+   {
+    "lib_id": "0cf1eada106d7ef994af591ae245d2bc7f57cd41affdf0b532e9046b0ed18547",
+    "asset_id": "0c879f67-e2c2-5417-af29-90e742231390",
+    "title": "Assorted Indoor Planter Collection",
+    "score": 0.236
+   },
+   {
+    "lib_id": "e2b32dcf591c3be5bbede67cab918c63c196195ac23667a884e6f542b8cca64f",
+    "asset_id": "4b01d5b8-bdc7-502a-9605-3f3a2127ba63",
+    "title": "house, home, interior design, architecture",
+    "score": 0.229
+   }
+  ],
+  "asset_id": "28407af9-a7bf-5286-89a0-46e3b492b76b"
+ }
+]

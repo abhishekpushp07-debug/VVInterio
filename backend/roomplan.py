@@ -87,12 +87,22 @@ async def _vibe_products(vibe, room, layout_id):
     return [entry(norm(s), "vibe", (its.get(k) or {}).get("title") or (its.get(k) or {}).get("name") or s, _asset(its.get(k)), f"item:{k}") for s, k in slots]
 
 
+def la_key(name):
+    return " ".join((name or "").lower().split())
+
+
 async def board_pictures(code, texts):
     """{board item name: picture} in the LIB1 order (REQ-2433): staff override → the crop of the board picture assigned to it ('board crop')
-    → the board's own product picture ('board picture', unaltered) → precise library title match → CLIP text→image ≥ 0.3 in the same category (stored by the preview pass) → none (name tile)."""
+    → precise library title match → a verified library look-alike ('ai_lookalike', VB1) → CLIP text→image ≥ 0.3 in the same category (stored by the preview
+    pass) → none (name tile). A whole board / room picture never stands in for a product (VB1, 21 Dec: 'board picture' rows are kept but no longer used)."""
     lp = [x async for x in db.lib1_board_pictures.find({"board": code, "asset_id": {"$ne": None}}, {"_id": 0})]
     lib = lambda how: {x["name"]: {"asset_id": x["asset_id"], "title": None, "cat": None, "how": how} for x in lp if x["how"] == how}  # noqa: E731
-    return {**lib("clip"), **await board_map(code, texts), **lib("board picture"), **lib("board crop"),
+    la = {}
+    if texts:
+        keys = {la_key(t): t for t in texts}
+        async for x in db.vb1_lookalikes.find({"key": {"$in": list(keys)}, "ok": True}, {"_id": 0}):
+            la[keys[x["key"]]] = {"asset_id": x["asset_id"], "title": None, "cat": x.get("category"), "how": "ai_lookalike", "lookalike": True}
+    return {**lib("clip"), **la, **await board_map(code, texts), **lib("board crop"),
             **{o["name"]: {**o["pick"], "cat": None, "how": "picked by staff"} async for o in db.roomplan_board_overrides.find({"code": code, "pick": {"$ne": None}}, {"_id": 0})}}
 
 

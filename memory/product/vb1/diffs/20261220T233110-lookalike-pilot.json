@@ -1,0 +1,259 @@
+{
+ "mode": "pilot",
+ "items": 50,
+ "accepted": 29,
+ "spent_inr": 1.077,
+ "at": "20261220T233110",
+ "changed": [
+  {
+   "key": "leather-bound books",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "brass-inlay side table",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "ganjifa art",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "hand-painted warli motif",
+   "ok": true,
+   "asset_id": "ce56658e-ebfd-57e0-baa7-c50cf6a389eb"
+  },
+  {
+   "key": "terracotta planters",
+   "ok": true,
+   "asset_id": "0c879f67-e2c2-5417-af29-90e742231390"
+  },
+  {
+   "key": "walnut library shelves",
+   "ok": true,
+   "asset_id": "a34240f1-a8e2-5387-9501-da2bf9bf35dd"
+  },
+  {
+   "key": "linen cushions",
+   "ok": true,
+   "asset_id": "cd572891-c98c-5707-9a80-b5f61b4f675c"
+  },
+  {
+   "key": "vintage clock",
+   "ok": true,
+   "asset_id": "67db8f34-4e3e-52a5-8786-a18cd731f799"
+  },
+  {
+   "key": "fluted vases",
+   "ok": true,
+   "asset_id": "e3ade30f-ecb7-564f-92b4-96568c6bca93"
+  },
+  {
+   "key": "kasavu throws",
+   "ok": true,
+   "asset_id": "6d8f3d5c-3ed8-53f2-8b60-5a253098d40f"
+  },
+  {
+   "key": "paper pendant",
+   "ok": true,
+   "asset_id": "dff9f1d0-5968-524e-99b0-278a95f5fbca"
+  },
+  {
+   "key": "pearl-tone cushions",
+   "ok": true,
+   "asset_id": "5ce2fab4-857e-5fcc-8bb1-12fca46bb4bc"
+  },
+  {
+   "key": "athangudi tile inlay",
+   "ok": true,
+   "asset_id": "c0103c46-66b6-519b-ab52-08cce63dadfb"
+  },
+  {
+   "key": "deco glass sconce",
+   "ok": true,
+   "asset_id": "d00b9c33-6749-5bca-98af-228b9e9c9ffd"
+  },
+  {
+   "key": "ash wood armchair",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "low poplar seating",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "wool throw",
+   "ok": true,
+   "asset_id": "9ead53e3-9b3c-56f9-8e24-fe53e6939775"
+  },
+  {
+   "key": "white peonies",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "woven pendant",
+   "ok": true,
+   "asset_id": "47671cc6-7f22-574f-a508-d3b26d43eabf"
+  },
+  {
+   "key": "dried palms",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "cane accent chair",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "kolam motif runner",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "mahogany sideboard",
+   "ok": true,
+   "asset_id": "25ae07ec-c32d-558a-9b6b-e5bd23395d0b"
+  },
+  {
+   "key": "stoneware jars",
+   "ok": true,
+   "asset_id": "61677592-85e5-5129-ba82-1d103b701f36"
+  },
+  {
+   "key": "large-leaf plants",
+   "ok": true,
+   "asset_id": "fee775d8-1288-5c7a-9ca5-927eed686abc"
+  },
+  {
+   "key": "gold-leaf console",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "opal glass pendant",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "woven baskets",
+   "ok": true,
+   "asset_id": "130a3fdc-8c39-54bb-8d2c-dcfdbaf9ba83"
+  },
+  {
+   "key": "paper cloud pendant",
+   "ok": true,
+   "asset_id": "063d8893-05b0-5259-b796-95e7d6331bea"
+  },
+  {
+   "key": "block-print bedcover",
+   "ok": true,
+   "asset_id": "ad1f5cc6-2733-595c-8155-90243361c5a4"
+  },
+  {
+   "key": "teak bed with carved headboard",
+   "ok": true,
+   "asset_id": "affd95ad-b0e2-5f79-8381-548d7a6d662a"
+  },
+  {
+   "key": "brass bells",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "glass globe pendant",
+   "ok": true,
+   "asset_id": "e7aa0bf0-3565-5ab1-9097-0bb5ec404bba"
+  },
+  {
+   "key": "alpana floor art",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "stone side table",
+   "ok": true,
+   "asset_id": "4f83bd1d-b828-5446-9fd2-49516275a858"
+  },
+  {
+   "key": "mirror-work cushion",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "kantha-upholstered chair",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "sculptural vases",
+   "ok": true,
+   "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33"
+  },
+  {
+   "key": "vinyl records",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "bottle-green velvet cushion",
+   "ok": true,
+   "asset_id": "9f410de8-9605-5e91-8985-a88790de6772"
+  },
+  {
+   "key": "abstract canvas",
+   "ok": true,
+   "asset_id": "0976e9ab-e024-5a2e-aa1f-dbc7f267460a"
+  },
+  {
+   "key": "hammered copper pendant",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "copper vessels",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "single branch",
+   "ok": true,
+   "asset_id": "bf802f27-a97f-5d4b-8665-c3a550f72bcc"
+  },
+  {
+   "key": "mirror-work lantern",
+   "ok": true,
+   "asset_id": "aa342f38-1aaf-5251-84b4-686d4688890c"
+  },
+  {
+   "key": "single olive branch",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "rust boucle sofa",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "brass bell",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "carved teak sofa",
+   "ok": true,
+   "asset_id": "5f6aed53-fa95-5d2e-9cf9-03f1cabafe44"
+  },
+  {
+   "key": "orchids",
+   "ok": true,
+   "asset_id": "28407af9-a7bf-5286-89a0-46e3b492b76b"
+  }
+ ]
+}

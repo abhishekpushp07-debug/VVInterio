@@ -19,7 +19,7 @@ import taxonomy as tx
 from core import db, now_iso
 
 CAP_INR, WARN_INR = 1000.0, 800.0
-KINDS_AI = ["lib1_tag", "lib1_board"]
+KINDS_AI = ["lib1_tag", "lib1_board", "vb1_lookalike"]  # VB1 look-alike verify counts toward the same ₹1,000 cap
 CATS = [k for k in tx.T if k != "other"]
 ROOMS = sorted({r for v in tx.T.values() for r in v[3]})
 PHOTO = """Classify this interior-design library image. Answer JSON only:

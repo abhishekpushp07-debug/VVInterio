@@ -1,0 +1,549 @@
+{
+ "mode": "all",
+ "items": 108,
+ "accepted": 60,
+ "spent_inr": 2.292,
+ "at": "20261220T233454",
+ "changed": [
+  {
+   "key": "ceramic vases",
+   "ok": true,
+   "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33"
+  },
+  {
+   "key": "framed line art",
+   "ok": true,
+   "asset_id": "8158626f-e694-59d6-934f-b9c45afe0f36"
+  },
+  {
+   "key": "rounded linen sofa",
+   "ok": true,
+   "asset_id": "b48b5fde-1b13-530a-931d-db385bbab849"
+  },
+  {
+   "key": "copper-and-brass utensil rail",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "marigold toran and an urli",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "low oak platform sofa",
+   "ok": true,
+   "asset_id": "3ab0a494-0153-5576-9f72-b5e4bc05407d"
+  },
+  {
+   "key": "brass diya on the console",
+   "ok": true,
+   "asset_id": "6562ba08-2628-51f3-89dc-451b233d0577"
+  },
+  {
+   "key": "bonsai",
+   "ok": true,
+   "asset_id": "8c0e7865-815e-5ed2-8506-1d1a62a4d631"
+  },
+  {
+   "key": "hand-thrown bowls",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "cane lounge chair",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "brass thali set",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "handloom desk runner",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "dried pampas",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "wooden beads",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "copper lota and a cotton gamcha",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "recessed wall washer",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "stone bowls",
+   "ok": true,
+   "asset_id": "54b30de0-b898-510a-b3a9-c67e4a497bab"
+  },
+  {
+   "key": "candles",
+   "ok": true,
+   "asset_id": "3d631b40-3726-5ae7-aa01-efb3fa724c56"
+  },
+  {
+   "key": "knitted throw",
+   "ok": true,
+   "asset_id": "4096a94e-1802-5391-9c39-8edd0375894f"
+  },
+  {
+   "key": "teak sideboard",
+   "ok": true,
+   "asset_id": "5eb89805-0acf-57a7-9474-08281ea78cb3"
+  },
+  {
+   "key": "botanical prints",
+   "ok": true,
+   "asset_id": "b7f42a15-9f66-5214-9e0b-c4ac2a9517a4"
+  },
+  {
+   "key": "marble table lamp",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "brass objects",
+   "ok": true,
+   "asset_id": "da0be283-48da-535d-8217-851020e4a785"
+  },
+  {
+   "key": "metal bookends",
+   "ok": true,
+   "asset_id": "60db9f26-573f-5966-8681-9096ed245ca5"
+  },
+  {
+   "key": "potted snake plant",
+   "ok": true,
+   "asset_id": "3b6fa4b2-2502-597e-8fe7-656c7f398207"
+  },
+  {
+   "key": "black ceramics",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "grey throws",
+   "ok": true,
+   "asset_id": "d88fb67a-7416-538c-ac00-2800d7518413"
+  },
+  {
+   "key": "sculptural bookends",
+   "ok": true,
+   "asset_id": "0d550487-0343-5300-8039-761c0cc312df"
+  },
+  {
+   "key": "brass diya",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "block-print cushions",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "brass urli",
+   "ok": true,
+   "asset_id": "85d8d06a-2015-54af-a843-be12610236cc"
+  },
+  {
+   "key": "silk cushions",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "miniature paintings",
+   "ok": true,
+   "asset_id": "0eba9509-3f14-5319-ba4d-bff61f071748"
+  },
+  {
+   "key": "gilt mirror",
+   "ok": true,
+   "asset_id": "14b1fc24-3dbd-595b-a0d3-a17d8b09da6e"
+  },
+  {
+   "key": "porcelain urns",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "mirrored sideboard",
+   "ok": true,
+   "asset_id": "176fbf96-9a87-5c21-baa5-e1cd5c7f14de"
+  },
+  {
+   "key": "crystal objects",
+   "ok": true,
+   "asset_id": "04b47381-40b0-5646-ab14-fb104d46f6a0"
+  },
+  {
+   "key": "ivory orchids",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "mirror trays",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "champagne-frame armchair",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "velvet wingback chair",
+   "ok": true,
+   "asset_id": "2ddcede9-b33c-5993-aa3e-e0f9652647e9"
+  },
+  {
+   "key": "picture light",
+   "ok": true,
+   "asset_id": "2642920b-8fcf-521c-9f3d-707907980411"
+  },
+  {
+   "key": "globe",
+   "ok": true,
+   "asset_id": "60db9f26-573f-5966-8681-9096ed245ca5"
+  },
+  {
+   "key": "brass bookends",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "leather lounge chair",
+   "ok": true,
+   "asset_id": "67087c39-2fb9-524d-9879-b52ad0b71c56"
+  },
+  {
+   "key": "smoked glass pendant",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "kilim cushions",
+   "ok": true,
+   "asset_id": "b277ff0f-099f-5e62-952e-23cce857c363"
+  },
+  {
+   "key": "seagrass pendant",
+   "ok": true,
+   "asset_id": "6c2d4d5e-603c-5aba-840f-9527ce23194c"
+  },
+  {
+   "key": "coral prints",
+   "ok": true,
+   "asset_id": "b7f42a15-9f66-5214-9e0b-c4ac2a9517a4"
+  },
+  {
+   "key": "glass bottles",
+   "ok": true,
+   "asset_id": "39100c9c-6202-5b7a-9f5b-92e452ff2877"
+  },
+  {
+   "key": "blue-striped cushions",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "slipcovered white sofa",
+   "ok": true,
+   "asset_id": "94737803-b129-542e-8dae-045f9d408316"
+  },
+  {
+   "key": "pastel ceramics",
+   "ok": true,
+   "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33"
+  },
+  {
+   "key": "hanging plants",
+   "ok": true,
+   "asset_id": "0c879f67-e2c2-5417-af29-90e742231390"
+  },
+  {
+   "key": "rice-paper pendant",
+   "ok": true,
+   "asset_id": "dff9f1d0-5968-524e-99b0-278a95f5fbca"
+  },
+  {
+   "key": "olive ceramics",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "dried grass",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "cotton throw",
+   "ok": true,
+   "asset_id": "6d8f3d5c-3ed8-53f2-8b60-5a253098d40f"
+  },
+  {
+   "key": "leather dining chairs",
+   "ok": true,
+   "asset_id": "af9b5733-ea22-570e-9ce2-96ca0c73b927"
+  },
+  {
+   "key": "dried flowers",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "bronze pendant",
+   "ok": true,
+   "asset_id": "b1a4c652-99d2-5530-b5cd-eb0a45c10d23"
+  },
+  {
+   "key": "rust cushions",
+   "ok": true,
+   "asset_id": "7b77c55f-4bf1-5032-8708-e0764cf190f0"
+  },
+  {
+   "key": "pierced brass lantern",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "jharokha mirror",
+   "ok": true,
+   "asset_id": "ddb77590-abc4-5803-bf4c-90d835bb2713"
+  },
+  {
+   "key": "nilavilakku brass lamp",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "planter's chair",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "brass vessels",
+   "ok": true,
+   "asset_id": "a0f56cfa-eeb7-537e-97a1-4733c2b5a983"
+  },
+  {
+   "key": "moorish lantern",
+   "ok": true,
+   "asset_id": "aa342f38-1aaf-5251-84b4-686d4688890c"
+  },
+  {
+   "key": "inlay boxes",
+   "ok": true,
+   "asset_id": "f25699f2-4e1e-5c19-9177-d0b7010b78eb"
+  },
+  {
+   "key": "silk tassel cushions",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "planter's bench",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "blue-white tiles",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "shell bowl",
+   "ok": true,
+   "asset_id": "4e93da0e-a22c-5b47-86e3-ffdc01fe774e"
+  },
+  {
+   "key": "mango-wood sideboard",
+   "ok": true,
+   "asset_id": "95fddfbb-3077-5d98-819e-a21e823f6719"
+  },
+  {
+   "key": "low charpai bench",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "indigo dhurrie",
+   "ok": true,
+   "asset_id": "2ab4124d-0349-52d8-911e-7cecacb9b8b8"
+  },
+  {
+   "key": "copper lota",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "ebony dining chairs",
+   "ok": true,
+   "asset_id": "a9514d38-7e01-57a2-b11b-f7abfd5e3cd5"
+  },
+  {
+   "key": "brass diya trio",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "silk wall hanging",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "brocade cushions",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "linen throws",
+   "ok": true,
+   "asset_id": "6d8f3d5c-3ed8-53f2-8b60-5a253098d40f"
+  },
+  {
+   "key": "bell-metal pendant",
+   "ok": true,
+   "asset_id": "b5d0aba7-1df6-50c7-81b3-f6119e2ca20b"
+  },
+  {
+   "key": "kantha throws",
+   "ok": true,
+   "asset_id": "3a6155c9-faee-5410-8aa2-6f41f7d93aa6"
+  },
+  {
+   "key": "iron lantern",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "prayer-flag colours in a throw",
+   "ok": true,
+   "asset_id": "3a6155c9-faee-5410-8aa2-6f41f7d93aa6"
+  },
+  {
+   "key": "wool rugs",
+   "ok": true,
+   "asset_id": "98e8ed43-a2bc-5b3d-973a-6cd62879adef"
+  },
+  {
+   "key": "copper kettle",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "cane settee",
+   "ok": true,
+   "asset_id": "6e3a3f80-a740-53ac-a961-00bb0fca46d5"
+  },
+  {
+   "key": "glass bell pendant",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "bougainvillea in clay",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "cement-tile inlay",
+   "ok": true,
+   "asset_id": "c0103c46-66b6-519b-ab52-08cce63dadfb"
+  },
+  {
+   "key": "brass deepa stand",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "burl walnut cabinet",
+   "ok": true,
+   "asset_id": "0053bf5e-411b-50d9-8472-caaf166c5ffd"
+  },
+  {
+   "key": "fluted side table",
+   "ok": true,
+   "asset_id": "640a408d-63b1-5d7e-89ee-46ff3dbbcf5b"
+  },
+  {
+   "key": "sunburst mirror",
+   "ok": true,
+   "asset_id": "72339136-1292-5462-ba71-937fb6c24319"
+  },
+  {
+   "key": "gold ganesha",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "low storage chest",
+   "ok": true,
+   "asset_id": "9ccbda97-f29d-50b9-9f2c-696efac2d8b9"
+  },
+  {
+   "key": "ajrakh cushions",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "rabari embroidery",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "thangka-colour throw",
+   "ok": true,
+   "asset_id": "3a6155c9-faee-5410-8aa2-6f41f7d93aa6"
+  },
+  {
+   "key": "copper pot",
+   "ok": true,
+   "asset_id": "65853d7f-98cb-5ece-950b-92f7cf5ef261"
+  },
+  {
+   "key": "bidri-inlay console",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "bidri vase",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "attar bottles",
+   "ok": false,
+   "asset_id": null
+  },
+  {
+   "key": "shell lounge chair",
+   "ok": true,
+   "asset_id": "7d5e3dc8-8e0f-5306-950e-c254a3d45b8b"
+  },
+  {
+   "key": "geometric cushions",
+   "ok": true,
+   "asset_id": "7669d58a-8923-5ffd-bdc7-63ccecd3b24c"
+  },
+  {
+   "key": "cedar armchair",
+   "ok": false,
+   "asset_id": null
+  }
+ ]
+}

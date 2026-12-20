@@ -1,6 +1,6 @@
 # VB1 — Vibe Board: choose a board for a room or the whole home; its products fill the rooms until you ♥ replacements (Phase 28, 25 pockets)
 
-Phase version: phase-28 (vb1). Plan: plan_vibe.md → 28.
+Phase version: phase-28 (vb1). Plan: plan_vibe.md → 28. Journey IDs are JRN-1821 to JRN-1835, because LIB1-LIVE uses JRN-1801 to JRN-1807.
 
 **Owner, 20 Dec (verbatim intent):**
 - "The board stays exactly as it is. When you click it, its products show with their categories. Selecting a vibe asks which room it's for. Its products then go into that room, and until a product is hearted, the vibe board and its products stay in that room. When, say, a bed or any product is replaced, that product of the vibe board is replaced in that room by the one that was hearted."
@@ -20,7 +20,7 @@ Phase version: phase-28 (vb1). Plan: plan_vibe.md → 28.
 - **InDesign becomes one sub-tab, "Vibe Board".** Designs, Home Vibe and Room by Room are hidden from view. Their code and data are kept, and old hearts on them still count (rule 18).
 - **Vibe Board contents** (deduplicated by board code / sha256):
   - the curated InDesign mood boards;
-  - the 41 Inspirational "Boards" (POOL1);
+  - every approved Inspirational "Board" (POOL1; 41 on live, 282 in preview, never hard-coded);
   - the Colours palettes, shown as colour boards (they carry colours, no products).
 - **Layout:**
   - a calm hero ("Find your home's vibe");
@@ -121,7 +121,8 @@ Q-2011 Tag: VB.Rule  Scale: rooms whose products break rules 4–6 in the fixtur
 Q-2012 Tag: VB.Taps  Scale: taps from seeing a board to its products in a chosen room  Meter: browser script  Must: ≤ 4  Plan: 3
 Q-2013 Tag: VB.Speed  Scale: ms first paint of Vibe Board / Show All page change (warm)  Meter: browser timing  Must: ≤ 1500 / ≤ 300  Plan: ≤ 1000 / ≤ 150
 Q-2014 Tag: VB.Kept  Scale: changed earlier hearts/selections/versions  Meter: snapshot + SHA  Must: 0  Plan: 0
-Q-2015 Tag: VB.Pics  Scale: % board products showing a picture (not a name tile)  Meter: API over all boards  Must: ≥ 60  Plan: ≥ 85 (estimate, depends on LIB1)
+Q-2015 Tag: VB.Pics  Scale: % of products shown in a board's detail (listed + seen) with a real picture (not a name tile)  Meter: API over all boards (the deduplicated room boards)  Must: ≥ 55 (CTO, 21 Dec; audit 56.3)  Plan: ≥ 75  Now: 75.3 after the verified look-alike pass
+  Named tiles are acceptable only as a beautiful fallback (category line icon on a soft tint from the board's own palette, the name in two lines, a small "From the vibe" caption, same size and radius as picture cards) — never a blank box. A whole board / room picture never stands in for a product (the 34 'board picture' cases were removed). Library look-alikes (method 'ai_lookalike': top-3 free CLIP candidates in the same category, material rule, one ~₹0.01 verify call each, best "yes" ≥ 0.8; pilot 50 judged 28/29 = 97% precise) are labelled internally as look-alikes, never as the board's own crop.
 Q-2016 Tag: VB.Look  Scale: clipped/stretched/blank cards, altered board pictures at 1280/1024/390/TV  Meter: screenshots + sha of board files  Must: 0  Plan: 0
 
 
