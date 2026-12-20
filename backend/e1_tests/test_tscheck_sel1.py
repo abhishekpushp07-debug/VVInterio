@@ -21,9 +21,9 @@ def o():
 
 @pytest.fixture(scope="module")
 def fx(o):
-    f = fxm.make(o)
+    f = fxm.make(o, own="T")
     yield f
-    fxm.drop(f["vv"]["borrow"])
+    fxm.drop(f["vv"]["borrow"], [f["older"]["family"]])
 
 
 def room(plan, name):
@@ -253,7 +253,7 @@ def test_board_matching_rules_are_strict():
 def test_staff_pick_a_picture_for_everyone_with_undo(o, fx):
     s = fx["vv"]["session"]
     rug = next(p for r in o.get(f"/roomplan/{s}").json()["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
-    assert rug["asset_id"] is None and rug["board"] == fxm.BOARD["code"]
+    assert rug["asset_id"] is None and rug["board"] == "USEL1T"
     res = o.get(f"/roomplan/{s}/pictures", params={"category": rug["category"], "q": "sofa"}).json()
     assert res["same_category"] is False and res["items"] and all("sofa" in i["title"].lower() for i in res["items"])
     pick = res["items"][0]

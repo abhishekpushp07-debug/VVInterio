@@ -16,7 +16,9 @@ OLD_NAME = "uitest SEL1 older family"
 NOW = lambda: datetime.now(timezone.utc).isoformat()
 
 
-def make(o):
+def make(o, own=""):
+    """own: a suffix for a test run — its own board, family and flat, so teardown never touches the standing fixture."""
+    BOARD.update({"id": "uitest-sel1-board" + own.lower(), "code": "USEL1" + own})
     from gal2_borrow import borrow
     drop()
     db.boards.insert_one(dict(BOARD))
@@ -30,7 +32,7 @@ def make(o):
     sid = o.post(f"/vv/customers/{v['customer']}/present", json={"unit_id": v["unit"]}).json()["id"]
     living = next(r["id"] for r in o.get(f"/roomplan/{sid}").json()["rooms"] if r["name"] == "Living room")
     pic = db.assets.find_one({"source": "gal1", "width": {"$gte": 1200}}, {"_id": 0, "id": 1})["id"]
-    assert o.post(f"/card1/{sid}/heart", json={"key": "board:USEL1", "kind": "board", "title": BOARD["name"], "rooms": [living], "look": True}).status_code == 200
+    assert o.post(f"/card1/{sid}/heart", json={"key": f"board:{BOARD['code']}", "kind": "board", "title": BOARD["name"], "rooms": [living], "look": True}).status_code == 200
     assert o.post(f"/card1/{sid}/heart", json={"key": "specific:usel1-sofa", "kind": "specific", "title": "uitest Specific sofa", "asset_id": pic, "rooms": [living]}).status_code == 200
     assert o.post(f"/roomplan/{sid}/skip", json={"room_id": living, "category": "rug", "item_ref": "board:USEL1:2"}).status_code == 200
     OLD.clear()
@@ -71,7 +73,8 @@ def older(o, pic):
     return {"family": fid, "unit": u["id"], "session": sid, "living": liv["room_id"], "living_name": liv["name"], "swapped_to": other, "off": tv["key"]}
 
 
-def drop(b=None):
+def drop(b=None, fams=None):
+    """Removes only what one make() created: its borrowed flat (b), its board and the older families passed by id."""
     if b:
         from gal2_borrow import give_back
         db.card1_vibe_skips.delete_many({"family_id": {"$in": b["families"]}})
@@ -79,7 +82,7 @@ def drop(b=None):
     db.boards.delete_many({"id": BOARD["id"]})
     db.roomplan_board_map.delete_many({"code": BOARD["code"]})
     db.roomplan_board_overrides.delete_many({"code": BOARD["code"]})
-    fams = [f["id"] for f in db.projects.find({"kind": "family", "name": OLD_NAME}, {"_id": 0, "id": 1})] + ([OLD["family"]] if OLD.get("family") else [])
+    fams = fams if fams is not None else ([OLD["family"]] if OLD.get("family") else [])
     for c in ("card1_selections", "card1_vibe_skips", "present_sessions", "pre5_versions", "card1_undo", "card1_audit", "roomplan_edits"):
         db[c].delete_many({"family_id": {"$in": fams}})
     db.projects.delete_many({"id": {"$in": fams}})
@@ -87,8 +90,9 @@ def drop(b=None):
 
 if __name__ == "__main__":
     from conftest import client_for
-    if "--drop" in sys.argv:
-        drop()
+    if "--drop" in sys.argv:  # the standing fixture, by the ids recorded in sel1/fixture.json
+        fx = json.load(open("/app/memory/product/sel1/fixture.json"))
+        drop(fx["vv"]["borrow"], [fx["older"]["family"]])
     else:
         c = client_for("owner@vvinterio.test")
         fx = make(c)
