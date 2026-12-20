@@ -587,7 +587,7 @@ async def tv_chapter(link, s, f):
             except AppError:  # no flat linked yet
                 hub = None
         if hub:
-            ids = sorted({i["asset_id"] for sp in hub["spaces"] for i in sp["items"] if i.get("asset_id")} | ({(s.get("viewer") or {})["asset_id"]} if (s.get("viewer") or {}).get("asset_id") else set()))
+            ids = sorted({i["asset_id"] for sp in hub["spaces"] for i in sp["items"] + (sp.get("plan") or []) if i.get("asset_id")} | ({(s.get("viewer") or {})["asset_id"]} if (s.get("viewer") or {}).get("asset_id") else set()))
             if (link.get("assets") or []) != ids:
                 await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": ids}})
             return {"hub": hub}

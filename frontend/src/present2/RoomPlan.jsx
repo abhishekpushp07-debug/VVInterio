@@ -23,6 +23,12 @@ function Row({ p, room, sid, setPlan }) {
       toast.success(on ? `${p.title} is back in the plan` : `${p.title} — not included`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/${on ? "skip" : "tick"}`, { room_id: room.id, category: p.category, item_ref: p.item_ref || "" }).then((x) => setPlan(x.data)).catch((e) => toast.error(errWithRef(e, "Couldn't undo"))) } });
     }).catch((e) => toast.error(errWithRef(e, "Couldn't save")));
   const tickable = p.source === "vibe" || p.source === "skipped";
+  const [, redraw] = useState(0);
+  useEffect(() => {  // "Replaces …" shows for 10 s after hearting, then goes
+    if (!fresh(p.at)) return undefined;
+    const t = setTimeout(() => redraw((x) => x + 1), 10000 - (Date.now() - new Date(p.at).getTime()) + 50);
+    return () => clearTimeout(t);
+  }, [p.at]);
   return <li className="flex items-center gap-3 py-2" data-testid={`plan-${room.id}-${p.category.replace(/\s+/g, "-")}`}>
     {p.asset_id ? <SafeImg src={src(`/api/media/${p.asset_id}/card`)} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover" /> : <span className="h-11 w-11 shrink-0 rounded-xl bg-paper-2" />}
     <span className="min-w-0 flex-1"><span className="block text-[11px] uppercase tracking-[0.14em] text-ink/45">{p.category}</span>

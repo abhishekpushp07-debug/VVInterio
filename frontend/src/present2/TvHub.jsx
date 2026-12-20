@@ -22,9 +22,10 @@ export function TvHub({ h, token }) {
           {it.chip && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-ink" data-testid={`tv-hub-chip-${i}-${j}`}>{it.chip}</span>}</div>
         <figcaption className="mt-2 truncate px-1 text-base text-ink/80" data-testid={`tv-hub-title-${i}-${j}`}>{it.title}</figcaption>
       </figure>)}</div> : <p className="text-xl text-ink/40">Nothing hearted here yet</p>}
-      {sp.plan?.length > 0 && <ul className="grid grid-cols-2 gap-x-8 gap-y-2 rounded-3xl bg-white/50 px-6 py-4 xl:grid-cols-3" data-testid={`tv-hub-plan-${i}`}>{sp.plan.map((p, j) => <li key={j} className="flex items-baseline gap-3 text-xl">
-        <span className="w-40 shrink-0 truncate text-base uppercase tracking-[0.12em] text-ink/45">{p.category}</span>
-        <span className={`min-w-0 flex-1 truncate ${["off", "skipped"].includes(p.source) ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
-        <span className="shrink-0 text-base font-semibold text-[#A2384B]">{p.label}</span></li>)}</ul>}</div>)}
+      {sp.plan?.length > 0 && <ul className="grid grid-cols-1 gap-x-10 gap-y-3 rounded-3xl bg-white/50 px-6 py-5 xl:grid-cols-2" data-testid={`tv-hub-plan-${i}`}>{sp.plan.map((p, j) => <li key={j} className="flex min-w-0 items-center gap-4">
+        <span className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#EFE9E0]">{p.asset_id && <SafeImg src={`${BASE}/api/public/tv/media/${p.asset_id}/card?token=${token}&w=200`} alt="" className="h-full w-full object-cover" />}</span>
+        <span className="min-w-0 flex-1"><span className="block text-sm uppercase tracking-[0.12em] text-ink/45">{p.category}</span>
+          <span className={`block truncate text-2xl ${["off", "skipped"].includes(p.source) ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span></span>
+        <span className="shrink-0 text-lg font-semibold text-[#A2384B]">{p.label}</span></li>)}</ul>}</div>)}
   </section>;
 }
