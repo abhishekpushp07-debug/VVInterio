@@ -39,10 +39,22 @@ def drop(name=NAME):
     return o
 
 
+def phone(pre):
+    return f"{pre}{random.SystemRandom().randint(10000000, 99999999)}"  # unique per run — never collides with a tester's fixture
+
+
+def vv_project(o, name):
+    """INSP5 carry-over: reuse the single existing VV test project of this name (created once), never a second one."""
+    s = db.sites.find_one({"vv1": True, "test_only": True, "name": name}, {"_id": 0, "id": 1})
+    return o.get(f"/vv/projects/{s['id']}").json() if s else o.post("/vv/projects", json={"name": name}).json()
+
+
 def make(name=NAME, pre="65"):
-    o = drop(name)
+    o = client_for("owner@vvinterio.test")
+    for f in db.projects.find({"kind": "family", "name": f"{name} Older family", "project_scope": {"$exists": False}}, {"id": 1}):
+        db.present_sessions.delete_many({"family_id": f["id"]}); db.card1_selections.delete_many({"family_id": f["id"]}); db.tv_links.delete_many({"family_id": f["id"]}); db.projects.delete_one({"id": f["id"]})
     u = older_unit()
-    f = o.post("/families", json={"name": f"{name} Older family", "mobile": f"{pre}{random.SystemRandom().randint(10000000, 99999999)}", "unit_id": u["id"], "consent": True})
+    f = o.post("/families", json={"name": f"{name} Older family", "mobile": phone(pre), "unit_id": u["id"], "consent": True})
     assert f.status_code == 200, f.text
     fid = f.json()["id"]
     d = o.get(f"/families/{fid}/indesign", params={"theme": "minimal", "unit_id": u["id"]}).json()
@@ -52,14 +64,19 @@ def make(name=NAME, pre="65"):
         assert r.status_code == 200, r.text
         ver = r.json()["version"]
     out = {"older": {"family": fid, "unit": u["id"], "flat": u["label"], "love": st[:2], "maybe": st[2], "no": st[3]}}
-    p = o.post("/vv/projects", json={"name": name}).json()
+    p = vv_project(o, name)
     tw = {t["name"]: t["id"] for t in p["towers"]}
-    assert o.post(f"/vv/towers/{tw['Olive']}/paste", json={"text": "101\n102", "anyway": True}).status_code == 200
     units = {x["number"]: x["id"] for x in db.units.find({"tower_id": tw["Olive"]}, {"_id": 0, "id": 1, "number": 1})}
+    if not {"101", "102"} <= set(units):
+        assert o.post(f"/vv/towers/{tw['Olive']}/paste", json={"text": "101\n102", "anyway": True}).status_code == 200
+        units = {x["number"]: x["id"] for x in db.units.find({"tower_id": tw["Olive"]}, {"_id": 0, "id": 1, "number": 1})}
+    old = db.projects.find_one({"project_scope": p["project"]["id"], "name": f"{name} VV family"}, {"id": 1})
+    if old:  # a re-run: the customer is recreated, so their flat is free again
+        db.present_sessions.delete_many({"family_id": old["id"]}); db.card1_selections.delete_many({"family_id": old["id"]}); db.projects.delete_one({"id": old["id"]})
     m = o.post(f"/vv/towers/{tw['Olive']}/models", json={"ref_unit_id": units["101"]}).json()
     o.put(f"/vv/models/{m['id']}/spaces", json={"spaces": [{"name": x, "size_l": 11, "size_w": 12} for x in SPACES]})
     assert o.post(f"/vv/towers/{tw['Olive']}/apply-model", json={"ids": [units["101"], units["102"]], "model_id": m["id"]}).status_code == 200
-    c = o.post(f"/vv/projects/{p['project']['id']}/customers", json={"name": f"{name} VV family", "mobile": f"{pre}00000001", "unit_id": units["101"]})
+    c = o.post(f"/vv/projects/{p['project']['id']}/customers", json={"name": f"{name} VV family", "mobile": phone(pre), "unit_id": units["101"]})
     assert c.status_code == 200, c.text
     out["vv"] = {"project": p["project"]["id"], "model": m["id"], "unit": units["101"], "customer": c.json()["id"], "indesign_type": o.get(f"/vv/models/{m['id']}/indesign-type").json()["label"]}
     return out

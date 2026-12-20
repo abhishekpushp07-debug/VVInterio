@@ -853,7 +853,7 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Tests: e1_tests/test_tscheck_gal1.py (11), tests/test_gal1_gallery_api.py (11); non-VV regress 0 differences (memory/product/gal1/regress_after.json).
 - Backlog: one photo per room from the site; Sonner toasts can cover the bottom Studio photo cards; Unsplash-style 3D image sets untested (GLB tested).
 
-## Phase 17 IND2 — InDesign restored + one-tap room hearts (19 Dec 2026)
+## Phase 17 IND2 — InDesign restored + one-tap room hearts (19 Dec 2026) — DONE (iteration_124 + 126)
 - Done: classic mood-board InDesign is the main view for every family; the CARD1 card grid sits behind Studio → Settings → "InDesign view" (Owner; code kept, no Present toggle). Covers = render or board collage (fit reference removed), duplicates on a page fall back to the collage. Card-view Inspiration = curated boards only; categorised pool pictures join Inspiration → World of Aesthetics aisles.
 - One ♥ (RoomHeart) on designs, boards (grid + viewer), vibes, palettes → this flat's rooms + Whole home, one tap saves a CARD1 selection (design / board / vibe / palette); own room (palette / board) or last room preselected; Undo via CARD1 undo; "Couldn't save — try again". Earlier Love / Maybe shown (Loved earlier / Maybe tag), No hidden, never rewritten (reactions snapshot: 0 changed).
 - VV: model "InDesign type" (auto-guessed from bedrooms, editable; flat → model → tower), used in memory by InDesign / compare / colours / TV — never written to the flat.

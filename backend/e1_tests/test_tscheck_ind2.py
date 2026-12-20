@@ -95,7 +95,8 @@ def test_card_view_inspiration_is_curated(fx, fd):  # REQ-2135, Q-1927
 def test_woa_has_category_aisles_from_the_pool(fx, fd):  # REQ-2136
     sid = meet(fd, fx, "vv")
     d = fd.get(f"/card1/{sid}/woa").json()
-    pics = [c for g in d["groups"] for c in g["cards"] if c["kind"] in ("picture", "specific")]
+    opened = [(g, fd.get(f"/card1/{sid}/woa", params={"group": g["id"]}).json()) for g in d["groups"][:12]]  # INSP5: merged aisles show items first, pictures inside the opened row
+    pics = [c for _, o in opened for g in o["groups"] for c in g["cards"] if c["kind"] in ("picture", "specific")]
     assert pics and all(g["id"].startswith("c:") for g in d["groups"] if any(c["kind"] == "picture" for c in g["cards"]))
     keys = [c["key"] for g in d["groups"] for c in g["cards"]]
     assert len(keys) == len(set(keys))
