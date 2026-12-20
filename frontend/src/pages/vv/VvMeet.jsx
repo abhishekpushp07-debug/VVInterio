@@ -15,9 +15,9 @@ export default function VvMeet() {
   if (!m) return null;
   const profile = `/vv/customers/${m.family_id}?project=${m.project}`;
   return <div className="vv min-h-screen" data-testid="vv-meet">
-    <div className="flex min-h-[56px] flex-wrap items-center gap-3 bg-[var(--vv-red)] px-4 py-2 text-white lg:px-10" data-testid="vv-meet-bar">
-      <button onClick={() => nav(profile)} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold hover:bg-white/25" data-testid="vv-meet-back"><ArrowLeft className="h-4 w-4" />Back to profile</button>
-      <span className="min-w-0 break-words text-sm font-semibold md:text-base" data-testid="vv-meet-title">Veena Vatika · {m.family} · {m.flat}</span>
+    <div className="flex h-14 flex-nowrap items-center gap-2 bg-[var(--vv-red)] px-3 text-white sm:h-auto sm:min-h-[56px] sm:flex-wrap sm:gap-3 sm:px-4 sm:py-2 lg:px-10" data-testid="vv-meet-bar">  {/* HRT1: one 56 px row on phones */}
+      <button onClick={() => nav(profile)} aria-label="Back to profile" className="flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white/15 px-3 text-sm font-semibold hover:bg-white/25 sm:px-4" data-testid="vv-meet-back"><ArrowLeft className="h-4 w-4" /><span className="max-sm:hidden">Back to profile</span><span className="sm:hidden">Profile</span></button>
+      <span className="min-w-0 truncate text-sm font-semibold sm:whitespace-normal sm:break-words md:text-base" data-testid="vv-meet-title">Veena Vatika · {m.family} · {m.flat}</span>
     </div>
     <Present vv={{ profile }} />
   </div>;

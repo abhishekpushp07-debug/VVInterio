@@ -49,7 +49,7 @@ export function FamilyFavourites({ fid: given }) {
         <select value={r.room_id || ""} onChange={(e) => op({ op: "fav_move", target_id: r.id, room_id: e.target.value || null }, "Moved")} className="rounded-lg glass px-2 py-1 text-xs" aria-label="Room" data-testid={`fav-move-${r.id}`}>
           <option value="">Any room</option>{d.rooms.map((x) => <option key={x.room_id} value={x.room_id}>{x.name}</option>)}</select>
         <QuietButton onClick={() => op({ op: "fav_remove", target_id: r.id }, "Removed")} data-testid={`fav-remove-${r.id}`}><Trash2 className="h-4 w-4" /></QuietButton></div>)}</section>)}
-    {!d.count && <p className="text-sm text-ink/55" data-testid="favs-empty">No favourites yet — heart items in World of Aesthetics or Customise.</p>}
+    {!d.count && <p className="text-sm text-ink/55" data-testid="favs-empty">No favourites yet — heart items in World of Aesthetics or Heart.</p>}
   </div>;
 }
 

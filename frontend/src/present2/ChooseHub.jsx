@@ -61,7 +61,7 @@ function Space({ sp, go, tv }) {
   </section>;
 }
 
-function ConfirmSheet({ d, busy, onConfirm, onClose }) {
+export function ConfirmSheet({ d, busy, onConfirm, onClose }) {
   return <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose} data-testid="hub-confirm-sheet">
     <div className="w-full max-w-md space-y-4 rounded-t-3xl bg-[#F7F3EC] p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
       <p className="font-serif text-2xl text-ink">{d.n_missing ? `${d.n_missing} still to choose` : "Confirm these choices?"}</p>

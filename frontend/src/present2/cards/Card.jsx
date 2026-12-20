@@ -93,7 +93,7 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
       <button type="button" onClick={() => go(1)} className={`${round} absolute right-3 top-1/2 -translate-y-1/2`} aria-label="Next" data-testid="card-viewer-next"><ChevronRight className="h-5 w-5" /></button></>}
     <div className="absolute bottom-5 flex items-center gap-2">
       {chip && <span className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink" data-testid="card-viewer-chip">{chip}</span>}
-      <button type="button" onClick={() => onHeart(c)} className={`${round} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label="Heart" data-testid="card-viewer-heart"><Heart className="h-4 w-4" fill={c.hearted ? "currentColor" : "none"} /></button>
+      {onHeart && <button type="button" onClick={() => onHeart(c)} className={`${round} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label="Heart" data-testid="card-viewer-heart"><Heart className="h-4 w-4" fill={c.hearted ? "currentColor" : "none"} /></button>}
     </div>
   </div>;
 }

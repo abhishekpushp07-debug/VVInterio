@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { BookOpen, Home, Images, LayoutGrid, Palette, ShoppingBag, Sparkles } from "lucide-react";
+import { BookOpen, Home, Images, LayoutGrid, Heart, Palette, Sparkles } from "lucide-react";
 import { Segmented } from "../glass";
 
-const ICONS = { welcome: Sparkles, flat: Home, indesign: LayoutGrid, inspiration: Images, moodboards: Palette, customise: ShoppingBag, review: BookOpen };
-const SHORT = { "Choose items": "Items" };
+const ICONS = { welcome: Sparkles, flat: Home, indesign: LayoutGrid, inspiration: Images, moodboards: Palette, customise: Heart, review: BookOpen };
+const SHORT = { "Choose items": "Heart" };  // HRT1: older saved titles read Heart too
 
 const usePhone = () => {
   const q = "(max-width: 639px)";

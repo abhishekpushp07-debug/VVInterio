@@ -147,6 +147,6 @@ export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, 
     {tab === "specific" && <SpecificView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
     {(tab === "inspirational" || tab === "woa") && <InspoBrowse key={tab} tab={tab} sid={sid} patch={patch} init={init} onDone={toLegacy} />}
     {back && <button type="button" onClick={() => patch({ chapter: "customise" })} data-testid="p5-back-to-hub"
-      className="fixed bottom-6 left-1/2 z-40 min-h-[48px] -translate-x-1/2 rounded-full bg-ink px-6 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] transition-transform hover:scale-[1.02]">Back to Choose items</button>}
+      className="fixed bottom-6 left-1/2 z-40 min-h-[48px] -translate-x-1/2 rounded-full bg-ink px-6 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] transition-transform hover:scale-[1.02]">Back to Heart</button>}
   </div>;
 }

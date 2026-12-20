@@ -325,7 +325,7 @@ class PresentPatch(BaseModel):
     focus: Optional[dict] = Field(default=None, description="What the tablet is looking at: theme, style_id, room_id, item_key (TV follows)")
     viewer: Optional[dict] = Field(default=None, description="Shared image viewer on the tablet: {asset_id, caption, label} mirrored on the TV; {} closes it")
     tour: Optional[dict] = Field(default=None, description="FM1 Show on TV: {tour_id, room} opens that walkthrough full screen on the TV; {} closes it")
-    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|pattern|specific|inspirational|woa)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
+    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|pattern|specific|inspirational|woa|hub|items)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
     walk: Optional[str] = Field(default=None, pattern="^(auto|gallery|fallback|unavailable)$", description="PRE1: Welcome / Your home walkthrough mode (TV follows)")
     gal: Optional[dict] = Field(default=None, description="GAL1: Your home player {i, tab photos|2d|3d, page, orbit} (TV follows)")
 
@@ -545,9 +545,16 @@ async def tv_chapter(link, s, f):
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(ids | set(link.get("assets") or []))}})
         return {"your_flat": yf}
     if s["chapter"] == "customise":
+        import hrt1
         import pre5
-        if await pre5.is_vv(s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")):  # PRE5: Choose items / Summary mirror the hub, read-only
-            hub = await pre5.tv_hub(s)
+        vv = await pre5.is_vv(s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id"))
+        hub = None
+        if vv or s.get("sub") != "items":  # HRT1: the Heart hub for every family; older families' "Items & swaps" keeps TvCustomise below
+            try:
+                hub = await hrt1.tv_heart(s)
+            except AppError:  # no flat linked yet
+                hub = None
+        if hub:
             ids = sorted({i["asset_id"] for sp in hub["spaces"] for i in sp["items"] if i.get("asset_id")} | ({(s.get("viewer") or {})["asset_id"]} if (s.get("viewer") or {}).get("asset_id") else set()))
             if (link.get("assets") or []) != ids:
                 await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": ids}})

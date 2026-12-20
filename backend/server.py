@@ -81,6 +81,7 @@ import vvc1  # noqa: E402
 import vvc2  # noqa: E402
 import gal1  # noqa: E402
 import ind2  # noqa: E402
+import hrt1  # noqa: E402
 import mod1  # noqa: E402
 import pat1  # noqa: E402
 import prod1  # noqa: E402
@@ -262,6 +263,7 @@ app.include_router(vvc1.router)
 app.include_router(vvc2.router)
 app.include_router(gal1.router)
 app.include_router(ind2.router)
+app.include_router(hrt1.router)
 app.include_router(mod1.router)
 app.include_router(pat1.router)
 app.include_router(prod1.router)

@@ -1,0 +1,197 @@
+"""HRT1 — Heart: one hub of every heart, room by room + Whole home, for VV flats and older families.
+Reads card1 selections (new + earlier hearts) and the VV model pack. Writes only db.card1_selections (remove / move, with Undo) — never projects.sels.*."""
+from typing import Optional
+
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
+
+import card1
+import pre5
+import present2
+from core import AppError, db
+from families import front
+
+router = APIRouter(prefix="/api/hrt1", tags=["HRT1 Heart hub"])
+
+LOOK_KINDS = ("design", "board", "vibe", "palette", "colour", "gallery_vibe")
+PICK_KINDS = ("picture", "poster", "specific", "starter", "item")
+
+
+def row(r, det, label=None, locked=False):
+    it = pre5.pick(r, det, label)
+    if r.get("legacy"):
+        it["label"] = "Earlier pick"
+    return {**it, "id": r["id"], "kind": r.get("kind"), "room_id": r.get("room_id"), "legacy": bool(r.get("legacy")),
+            "favourite": str(r["id"]).startswith("legacy-fav:"), "locked": bool(r.get("legacy")) or locked, "unavailable": bool(r.get("unavailable"))}
+
+
+async def rooms_of(fid, uid):
+    p = await present2.unit_pack(uid)
+    lst = ((p or {}).get("spaces") or {}).get("list") or []
+    if lst:
+        return True, lst
+    return False, await card1.flat_spaces(fid, uid, None)  # older family: the flat's layout rooms (read only)
+
+
+async def mirrored(fid, uid):
+    """Older families: hearts the book reads from sels.insp_hearts. Heart never writes sels, so those rows can't be removed here."""
+    f = await db.projects.find_one({"id": fid}, {"_id": 0, f"sels.{uid}.insp_hearts": 1})
+    return set((((f or {}).get("sels") or {}).get(uid) or {}).get("insp_hearts") or {})
+
+
+async def heart_data(fid, uid):
+    vv, lst = await rooms_of(fid, uid)
+    st = await card1.state(fid, uid)
+    rows = st["selections"]
+    favs = [r["key"].split(":", 1)[1] for r in rows if str(r["id"]).startswith("legacy-fav:")]
+    its = {i["key"]: i async for i in db.items.find({"key": {"$in": favs}}, {"_id": 0, "key": 1, "title": 1, "hero_asset": 1, "family_name": 1})} if favs else {}
+    for r in rows:  # earlier favourites: the catalogue item's name and picture (read only)
+        i = its.get(r["key"].split(":", 1)[1]) if str(r["id"]).startswith("legacy-fav:") else None
+        if i:
+            r.update({"title": i.get("title"), "asset_id": i.get("hero_asset"), "category": i.get("family_name")})
+    det = await pre5.vv_details(rows)
+    lock = set() if vv else await mirrored(fid, uid)
+    ids = {sp["id"] for sp in lst}
+    out, total_missing = [], 0
+    for sp in lst:
+        mine = [r for r in rows if r.get("room_id") == sp["id"]]
+        looks = [row(r, det, "Look", r["key"] in lock) for r in mine if r.get("look") or r.get("kind") in LOOK_KINDS]
+        used = {x["id"] for x in looks}
+        pats = [r for r in mine if r.get("kind") == "pattern" and r["id"] not in used]
+        used |= {r["id"] for r in pats}
+        pattern, cats, missing = None, [], []
+        if vv:
+            dp = next((x for x in sp.get("patterns") or [] if x.get("default")), None)
+            if pats:
+                pattern = row(pats[-1], det, "Pattern")
+            elif dp:
+                pattern = {**pre5.from_card(card1.pattern_card(dp, sp), "default", "Default"), "id": None}
+            else:
+                pattern = {**pre5.item("missing", "Pattern", pre5.ref(None, None), "Not chosen"), "id": None}
+                missing.append({"category_id": None, "category": "Pattern"})
+            for c in sp.get("categories") or []:
+                ps = [r for r in mine if r.get("category_id") == c["id"] and r["id"] not in used]
+                used |= {r["id"] for r in ps}
+                dflt = next((x for x in c.get("products") or [] if x.get("default")), None)
+                if ps:
+                    its, state = [row(r, det, r.get("source")) for r in ps], "picked"
+                elif dflt:
+                    its, state = [{**pre5.from_card(card1.product_card(dflt, c, sp), "default", "Default"), "id": None}], "default"
+                else:
+                    its, state = [], "missing"
+                    missing.append({"category_id": c["id"], "category": c["name"]})
+                cats.append({"id": c["id"], "name": c["name"], "state": state, "items": its})
+        extra_pats = [row(r, det, "Pattern", r["key"] in lock) for r in pats] if not vv else [row(r, det, "Pattern") for r in pats[:-1]]
+        products = [row(r, det, r.get("category") or r.get("source"), r["key"] in lock) for r in mine if r["id"] not in used and r.get("kind") == "product"]
+        used |= {x["id"] for x in products}
+        picks = [row(r, det, r.get("source"), r["key"] in lock) for r in mine if r["id"] not in used]
+        n = len(mine)
+        total_missing += len(missing)
+        out.append({"id": sp["id"], "name": sp["name"], "size": pre5.size(sp) if vv else None, "looks": looks, "pattern": pattern, "patterns": extra_pats,
+                    "categories": cats, "products": products, "picks": picks, "jewels": [], "n": n, "to_choose": len(missing), "missing": missing})
+    whole = [row(r, det, "Whole home", r["key"] in lock) for r in rows if not r.get("room_id") or r.get("room_id") not in ids]
+    n_all = len(rows)
+    return {"vv": vv, "rooms": out, "whole": {"id": None, "name": "Whole home", "items": whole, "n": len(whole)},
+            "n": n_all, "to_choose": total_missing, "targets": [{"id": sp["id"], "name": sp["name"]} for sp in lst],
+            "kinds_whole": list(card1.WHOLE_KINDS)}
+
+
+@router.get("/{sid}/heart", summary="HRT1: Heart — every heart of this family's flat, room by room (model / layout order) then Whole home; "
+            "VV rooms add Pattern / product Default · Not chosen and '<m> to choose'. Older families: layout rooms, hearts only. No prices.")
+async def heart(sid: str, user=Depends(front)):
+    s, fid, uid = await card1.ctx(sid)
+    return await heart_data(fid, uid)
+
+
+class RowIn(BaseModel):
+    id: str = Field(..., max_length=60)
+
+
+class MoveIn(RowIn):
+    room_id: Optional[str] = Field(None, max_length=60, description="target room; null = Whole home")
+    replace: bool = False
+
+
+async def native(fid, uid, rid):
+    r = await db.card1_selections.find_one({"id": rid, "family_id": fid, "unit_id": uid}, {"_id": 0})
+    if not r:
+        raise AppError(404, "That heart is an earlier pick or no longer here")
+    return r
+
+
+@router.post("/{sid}/remove", summary="HRT1: remove one native heart (this exact row) — 10 s Undo via /card1/{sid}/undo. Earlier picks are read-only")
+async def remove(sid: str, b: RowIn, user=Depends(front)):
+    s, fid, uid = await card1.ctx(sid)
+    r = await native(fid, uid, b.id)
+    vv, _ = await rooms_of(fid, uid)
+    if not vv and r["key"] in await mirrored(fid, uid):
+        raise AppError(409, "This heart is also in the family's book — remove it from Inspiration")
+    prev = [x async for x in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
+    await db.card1_selections.delete_one({"id": r["id"]})
+    undo = await card1._undo(fid, uid, prev, [])
+    await card1.ping(sid, r["key"])
+    await card1.audit(user, fid, "remove", r["key"], r.get("title"), [r.get("room") or "Whole home"])
+    return {**await heart_data(fid, uid), "undo_id": undo}
+
+
+@router.post("/{sid}/move", summary="HRT1: move one native heart to another room (or Whole home) with Undo; CARD1 rules — 409 'Replace <old> in <room>?' unless replace")
+async def move(sid: str, b: MoveIn, user=Depends(front)):
+    s, fid, uid = await card1.ctx(sid)
+    r = await native(fid, uid, b.id)
+    vv, lst = await rooms_of(fid, uid)
+    names = {sp["id"]: sp["name"] for sp in lst}
+    if b.room_id and b.room_id not in names:
+        raise AppError(400, "That room is not in this flat", fields=["room_id"])
+    if not b.room_id and r.get("kind") not in card1.WHOLE_KINDS:
+        raise AppError(400, "Only designs, boards, home vibes and colours can be for the whole home")
+    if b.room_id == r.get("room_id"):
+        raise AppError(400, "It is already in that room")
+    prev = [x async for x in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
+    cid, several = r.get("category_id"), False
+    if r.get("kind") == "product" and b.room_id:
+        rc = (await card1.room_cats(uid)).get(b.room_id, [])
+        old = next((c for c in rc if c["id"] == cid), None) or next((c for sp in (await card1.room_cats(uid)).values() for c in sp if c["id"] == cid), None)
+        name = (old or {}).get("name") or r.get("category") or ""
+        m = next((c for c in rc if card1.cat_key(c["name"]) == card1.cat_key(name)), None) if name else None
+        cid, several = (m["id"], m["allow_several"]) if m else (cid, False)
+    clash = [x for x in prev if x["id"] != r["id"] and x.get("room_id") == b.room_id and b.room_id and (
+        (r.get("kind") == "pattern" and x.get("kind") == "pattern") or (r.get("kind") == "product" and cid and x.get("category_id") == cid and not several)
+        or (r.get("look") and x.get("look")))]
+    if clash and not b.replace:
+        raise AppError(409, f"Replace {clash[0].get('title') or 'the current pick'} in {names[b.room_id]}?", fields=["replace"])
+    same = [x for x in prev if x["id"] != r["id"] and x["key"] == r["key"] and x.get("room_id") == b.room_id]
+    drop = [x["id"] for x in clash + same]
+    if drop:
+        await db.card1_selections.delete_many({"id": {"$in": drop}})
+    await db.card1_selections.update_one({"id": r["id"]}, {"$set": {"room_id": b.room_id, "room": names.get(b.room_id) if b.room_id else "Whole home", "category_id": cid}})
+    undo = await card1._undo(fid, uid, prev, [])
+    await card1.ping(sid, r["key"])
+    for x in clash:
+        await card1.audit(user, fid, "replaced", x["key"], x.get("title"), [x.get("room") or "Whole home"])
+    await card1.audit(user, fid, "move", r["key"], r.get("title"), [r.get("room") or "Whole home", names.get(b.room_id) or "Whole home"])
+    return {**await heart_data(fid, uid), "undo_id": undo, "replaced": [x.get("title") for x in clash]}
+
+
+async def tv_heart(s):
+    """TV mirror of Heart, read-only, every family: rooms with their hearts (no prices), the room in view and the open item."""
+    uid = await present2.unit_of(s["id"])
+    d = await heart_data(s["family_id"], uid)
+    chip = {"picked": "♥", "default": "Default"}
+
+    def tv(i):
+        return {"title": i["title"], "asset_id": i.get("asset_id"), "chip": "Earlier pick" if i.get("legacy") else chip.get(i["state"]), "label": i.get("label")}
+    sps = []
+    for sp in d["rooms"]:
+        its = sp["looks"] + ([sp["pattern"]] if sp["pattern"] and sp["pattern"]["state"] != "missing" else []) + sp["patterns"] + \
+            [x for c in sp["categories"] for x in c["items"]] + sp["products"] + sp["picks"]
+        sps.append({"id": sp["id"], "name": sp["name"], "n": sp["n"], "missing": [m["category"] for m in sp["missing"]], "items": [tv(i) for i in its]})
+    if d["whole"]["items"]:
+        sps.append({"id": "whole", "name": "Whole home", "n": d["whole"]["n"], "missing": [], "items": [tv(i) for i in d["whole"]["items"]]})
+    badge = None
+    if d["vv"]:
+        vs = await pre5.versions(s["family_id"], uid)
+        if vs:
+            cur = pre5.digest(await pre5.hub_data(s["family_id"], uid, (await rooms_of(s["family_id"], uid))[1]))
+            badge = f"Changed since v{vs[0]['n']}" if vs[0]["hash"] != cur else f"v{vs[0]['n']} confirmed"
+    return {"heart": True, "spaces": sps, "badge": badge, "n": d["n"], "to_choose": d["to_choose"], "n_missing": d["to_choose"],
+            "room": ((s.get("focus") or {}).get("heart_room"))}

@@ -16,7 +16,7 @@ import CustomiseChapter from "../p6/CustomiseChapter";
 import { openFamily } from "../p6/common";
 import ColoursChapter from "../p7/ColoursChapter";
 import BookChapter from "../book1/BookChapter";
-import { ChooseHub } from "../../present2/ChooseHub";
+import { HeartHub, HeartTabs } from "../../present2/HeartHub";
 import { VvSummary } from "../../present2/VvSummary";
 import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
@@ -62,9 +62,14 @@ export default function Present({ vv } = {}) {
   const { setMirror } = useViewer();
   const [picksIn, setPicksIn] = useState(false);
   useEffect(() => { setPicksIn(false); loadPicks(sid).finally(() => setPicksIn(true)); }, [sid]);  // INSP5: picks ready before the chapter paints (no layout shift)
+  useEffect(() => {  // HRT1 REQ-2180: /present/<sid>?chapter=customise (and any chapter key) still opens that chapter
+    const q = new URLSearchParams(window.location.search).get("chapter");
+    if (s && q && q !== s.chapter && CHAPTERS.some((c) => c.key === q)) api.patch(`/present/${sid}`, { chapter: q }).then((r) => setS(r.data)).catch(() => {});
+  }, [s?.id]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setMirror((v) => api.patch(`/present/${sid}`, { viewer: v || {} }).catch(() => {})); return () => setMirror(null); }, [sid, setMirror]);
   useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
   const focus = (fc) => { lastFocus.current = fc || {}; return api.patch(`/present/${sid}`, { focus: fc }).catch(() => {}); };
+  const heartRoom = (id) => focus({ heart_room: id });  // HRT1: the TV follows the room in view
   const bookFocus = (n) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, book_page: n || null } }).catch(() => {});  // BOOK1: the TV mirrors the open spread
   const inspFocus = (code) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, insp_board: code || null } }).catch(() => {});  // INSP1: the TV mirrors the opened board
   const live = useRef(null);  // POOL1 (a): the chapter the staff just picked, before the PATCH answers
@@ -106,8 +111,10 @@ export default function Present({ vv } = {}) {
         <h1 className="font-serif text-5xl text-ink">{CHAPTERS.find((c) => c.key === s.chapter)?.title}</h1>
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
         <LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></main>}
-      {untyped && s.chapter === "customise" && <ChooseHub sid={sid} patch={patch} fallback={<Untyped sid={sid} k="customise" />} />}
-      {typed && s.chapter === "customise" && <main className="mt-8"><PicksStrip sid={sid} testid="p3-picks-customise" /><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
+      {untyped && s.chapter === "customise" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} />}
+      {typed && s.chapter === "customise" && <HeartTabs tab={s.sub === "items" ? "items" : "hub"} onTab={(k) => patch({ sub: k })} />}
+      {typed && s.chapter === "customise" && s.sub !== "items" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} onItems={() => patch({ sub: "items" })} />}
+      {typed && s.chapter === "customise" && s.sub === "items" && <main className="mt-8"><PicksStrip sid={sid} testid="p3-picks-customise" /><CustomiseChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} tones={tones} clearTones={() => setTones(null)} goInDesign={() => patch({ chapter: "indesign" })} onItem={(k) => window.open(`/woa/item/${encodeURIComponent(k)}`, "_blank")} /></main>}
       {typed && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
       {untyped && s.chapter === "review" && <VvSummary sid={sid} onPage={bookFocus} fallback={<Untyped sid={sid} k="summary" />} />}
       {typed && s.chapter === "review" && <main className="mt-8"><PicksStrip sid={sid} testid="p3-picks-summary" /><BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} /></main>}

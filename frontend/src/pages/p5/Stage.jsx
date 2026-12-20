@@ -60,7 +60,7 @@ export const CHAPTERS = [
   { key: "indesign", title: "InDesign" },  // PRE1: Designs · Inspiration · Home Vibe · Room by Room · Colours as sub-tabs
   { key: "inspiration", title: "Inspiration" },  // INSP2: between Designs and Colours
   // PRE1: the Colours chapter moved into InDesign → Colours ("moodboards" stays a valid key for old meetings)
-  { key: "customise", title: "Choose items" },
+  { key: "customise", title: "Heart" },
   { key: "review", title: "Summary" },
 ];
 
