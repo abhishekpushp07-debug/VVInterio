@@ -1,0 +1,32 @@
+{
+  "iteration": 137,
+  "phase": "23b",
+  "app": "Expo mobile preview https://vv-interiors--7a7aqah4.expo.preview.emergentagent.com (390x844 phone, 1024x768 tablet)",
+  "passed": 7,
+  "failed": 0,
+  "blocked": 1,
+  "retest_needed": true,
+  "bugs": [],
+  "action_items": [
+    {
+      "type": "fixture_precondition_missing",
+      "severity": "high",
+      "criterion": "JRN-1727 room complete toast",
+      "detail": "The VV C session 42762828a734 Study room has nothing left to choose, even before a Wall art pick is added: hj3.room_status gives Study {to_choose:0, n:0}, and hrt1.heart_data Study gives categories [] and missing []. The uitest BOOK2 'Wall art' category (vv_categories id e9fc1bwart, owner model d6d7b9f4cfe5, space 2ca21aeb4c) still exists in the DB, but present2.unit_pack('f95278c57199') lists Study with categories []. That means the model's spaces no longer include it, and hj3.check_moment can never fire, because it needs before.to_choose > 0. A direct API heart of the tscheck:wallart pick returns complete=null. The completed_rooms reset (uitest_hj3_fixture --reset) made no difference. Main agent: re-run uitest_book2_fixture so Study gets its 'Wall art' to-choose again (or find out why the model's Study lost the category since 03:06 UTC; no backend file changed in the APP4b commit), then re-run browser check hj3m-jrn1727-room-complete-toast. The toast code in mobile present/[sid].tsx + api.ts setCompleteListener could not be exercised."
+    }
+  ],
+  "checks": [
+    {"criterion": "JRN-1722 chapter", "name": "hj3m-jrn1722-jewels-chapter", "lane": "browser", "status": "passed", "evidence": "390x844 /present/58deda59a987 chapter bar ORDER [Welcome, Your home, InDesign, Inspiration, Jewels, Heart, Summary]; Whole home grid = uhj3-00..13 only (no uhj3-14 ready / uhj3-15 rejected); no ₹/price text"},
+    {"criterion": "JRN-1723 filters", "name": "hj3m-jrn1723-filters", "lane": "browser", "status": "passed", "evidence": "Living room grid 9 -> Material=Brass 3 -> +Style=Minimal shows 'Nothing matches — Clear filters' -> Clear restores 9"},
+    {"criterion": "JRN-1724 viewer", "name": "hj3m-jrn1724-viewer", "lane": "browser", "status": "passed", "evidence": "jewel-viewer title + sub 'A terracotta bud vase for a calm home.' + credit 'Photo: uitest HJ3 · Pixabay Content Licence'; 10 next/prev taps SWIPE_MS [66,51,49,68,58,47,48,49,48,46] (max warm 68 ms, under the 150 plan); settled screenshot shows the image in proportion (letterboxed, not stretched; the automated img/background probe found no elements, so this was judged visually); no prices"},
+    {"criterion": "JRN-1725 heart + tray", "name": "hj3m-jrn1725-heart-tray-undo", "lane": "browser", "status": "passed", "evidence": "Heart sheet Living room toggle preselected (checked=true) for uhj3-02 and uhj3-09; tray 'Your jewels · 2'; toast Undo -> 'Your jewels · 1' with only uhj3-02. Re-run needs uitest_hj3_fixture --reset first (it expects an empty tray at the start)"},
+    {"criterion": "JRN-1725 heart + tray (API)", "name": "test_tscheck_hj3m_app4b.py", "lane": "backend", "status": "passed", "evidence": "GET /api/hj3/c0c82e89c865/store 200 approved only, no price keys; POST /api/card1/{sid}/heart x2 200 both rooms; POST /api/card1/{sid}/undo 200 -> first kept, second gone (2 passed)"},
+    {"criterion": "JRN-1726 Heart link", "name": "hj3m-jrn1726-heart-link", "lane": "browser", "status": "passed", "evidence": "Heart chapter heart-room-d899069978 lists 'Brass table lamp' under Home Jewels; 'See Home Jewels for Living room' opens chapter-jewels with hero 'Little things that make Living room yours'"},
+    {"criterion": "JRN-1727 room complete toast", "name": "hj3m-jrn1727-room-complete-toast", "lane": "browser", "status": "blocked", "evidence": "Toast never appears (2 runs, one after the fixture reset). curl POST /api/card1/42762828a734/heart {key:tscheck:wallart, category_name:'Wall art', rooms:[Study]} 200, complete=null; Study room_status before = to_choose 0 (the precondition is missing, see action_items). tscheck:wallart, uhj3-05 and uhj3-03 picks were removed afterwards (only 'picture:book2-c1' seed heart remains)"},
+    {"criterion": "JRN-1728 tablet + Customers picker", "name": "hj3m-jrn1728-tablet-customers-picker", "lane": "browser", "status": "passed", "evidence": "1024x768 jewel cards all 290 px wide (≥286), horizontal overflow 0; /customers with no project: main project 'sdet IND2z' has 0 customers -> 'Which project?' sheet after 2.3 s; picking uitest VVC1 (ffc6b02ece33) lists 10 customers. 11 console 404s (resource loads), not blocking"}
+  ],
+  "notes": [
+    "Briefing preview_url is the Expo app; the web (preview.emergentagent.com /vv/meet) checks from earlier iterations were not part of this matrix.",
+    "Fixture: uitest_hj3_fixture --reset was run before and after, as the briefing allows. No seeded rows were edited; HJ2 endpoints were not touched."
+  ]
+}

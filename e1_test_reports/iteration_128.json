@@ -1,0 +1,144 @@
+{
+  "iteration": 128,
+  "phase": "18",
+  "mode": "retest",
+  "passed": 14,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {
+      "type": "fixture_drift",
+      "severity": "medium",
+      "detail": "Earlier fixture sessions (f1a199b6cc84, ec6f7f2d970e, 657e5ed31049, fcf795ff6399, d78e368963b1, 64a74622de3c) now return 404 from /api/card1/{sid}/woa. The uitest_ind2_fixture.make() reset deletes present_sessions per family, so older checks (card1-*, insp2-*) that point at those ids will fail until they are repointed. The insp5 checks and test_tscheck_insp5_card_thumbs.py now use session 427789417107."
+    },
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "JRN-1640: at 390 px the glass meeting header is 110 px (passes), but the red 'Back to profile' staff bar (92 px) sits above it, so the first picture starts at y\u2248222. Please confirm the 120 px budget leaves out the staff bar."
+    },
+    {
+      "type": "coverage_gap",
+      "severity": "low",
+      "detail": "JRN-1632: the blocked-media fallback was verified in the WoA grid card and the card viewer only. Your picks strip, InDesign board viewer, GAL1 player and TV grid were not each shown with a blocked image this iteration. JRN-1635: the WoA heart was verified via the /hub API (Master bedroom extras) plus unheart/undo; the Summary-chapter UI was not clicked."
+    },
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "JRN-1636: with category_name, the 'Allow several' setting comes from the flat's category, not from the request flag, so a name-only category always replaces. This matches the code; I am not reporting it as a bug."
+    },
+    {
+      "type": "test_error",
+      "severity": "low",
+      "check": "insp5-specific-size-progressive",
+      "detail": "Column-count assertion depends on the old fixture's row size; with session 427789417107 the row has 3 tiles at 4-column width. Repoint to a session whose Specific row has >=4 items, or assert tile width (~291 px at 1280)."
+    }
+  ],
+  "retest_needed": true,
+  "checks": [
+    {
+      "criterion": "JRN-1631 thumbs + w resize (API)",
+      "name": "test_tscheck_insp5_card_thumbs.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "First run 404 because the old fixture session f1a199b6cc84 was deleted (test_error). Repointed to 427789417107: GET /api/card1/427789417107/woa 200, vv=true, cards use /card (not /original), one Sofa aisle, ?w=480 width<=480."
+    },
+    {
+      "criterion": "INSP5 prior API suite",
+      "name": "test_tscheck_insp5.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "3 passed"
+    },
+    {
+      "criterion": "JRN-1636 CARD1 rules kept",
+      "name": "test_tscheck_insp5_rules_woa_heart.py::test_pattern_and_product_replace_with_undo",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /card1/b4bd4de8c33a/heart pattern B in the same room -> replaced=['tscheck A'], undo_id; POST /undo 200 restores A. Second product with the same category_name -> replaced=['tscheck P1']. tscheck rows were unhearted afterwards."
+    },
+    {
+      "criterion": "JRN-1635 WoA heart (Master bedroom) + Undo",
+      "name": "test_tscheck_insp5_rules_woa_heart.py::test_woa_heart_master_bedroom_in_hub_and_undo",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "heart item rooms=[9170d40b8e] -> GET /hub shows it in the Master bedroom extras (label 'World of Aesthetics'); unheart removes it; undo restores it; cleaned up."
+    },
+    {
+      "criterion": "JRN-1640 fixture rerun + JRN-1639 non-VV older family",
+      "name": "test_tscheck_insp5_fixture_nonvv.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "make('sdet INSP5 r3') ran twice with no KeyError/409. POST /meetings/start on the older family 200; GET /card1/{sid}/cards/inspiration 200, vv falsy, cards present; heart -> shows in hearts; unhearted."
+    },
+    {
+      "criterion": "JRN-1632 fallback (grid + viewer)",
+      "name": "insp5-broken-image-placeholder",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Media 7612302e routed to 404. Grid tile shows the neutral fallback with 'Art Deco Curved Velvet Sofa' and 0 broken <img>; viewer dialog shows the title with 0 broken imgs. The earlier failure came from the stale fixture and an old <img> selector."
+    },
+    {
+      "criterion": "JRN-1631 recheck: srcset + CLS",
+      "name": "insp5r-cls-srcset",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "WoA grid img src /card?w=480, srcset '...w=480 480w, ...w=960 960w'; CLS 0 measured from first grid image to images complete."
+    },
+    {
+      "criterion": "JRN-1633 chip order",
+      "name": "insp5-woa-aisles",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "CHIPS == aisle order (Sofas & Sectionals, Chairs, Coffee Tables, ...); a single Sofa chip; chips box sticky at y=92 after scrollY 8865; tap scrolled to Bed Frames."
+    },
+    {
+      "criterion": "JRN-1637 TV larger grid, mirror <=2s, no prices; TV &w=480",
+      "name": "insp5r-tv-grid-mirror",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Paired TV at 1920: 25 tiles, src /api/public/tv/media/.../card?token=..&w=480, tile 399px vs presenter 291px; no \u20b9. Opening a viewer card on the presenter mirrored to the TV within 2 s (text match on the card caption, which is weak: the caption was the source label)."
+    },
+    {
+      "criterion": "JRN-1638 empty states + JRN-1640 phone 390",
+      "name": "insp5r-empty-states-phone-390",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "r2 meeting: 'No patterns for this room yet' and 'No items in this category yet' shown; at 390 px glass header 110 px, info+heart buttons cover 5.7% of the picture, scrollWidth 390."
+    },
+    {
+      "criterion": "Pattern size (prior)",
+      "name": "insp5-pattern-size",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "cols 1/2/2/3 at 390/1024/1280/1600, object-fit cover"
+    },
+    {
+      "criterion": "Viewer speed cards (prior)",
+      "name": "insp5-viewer-speed-cards",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "warm median 14-15 ms, 0 fails"
+    },
+    {
+      "criterion": "Viewer speed board/gallery (prior)",
+      "name": "insp5-viewer-speed-board-gallery",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "board warm median 37 ms, gallery 15 ms; 'photo is not defined' pageerror comes from the fake walkthrough page (known deviation)"
+    },
+    {
+      "criterion": "Specific size progressive (prior)",
+      "name": "insp5-specific-size-progressive",
+      "lane": "browser",
+      "status": "test_error",
+      "evidence": "Re-run on the repointed fixture 427789417107: widths 169/307/291 at 390/1024/1280, CLS 0, 6/6 sized with /card?w=480, 0 originals. The 'cols at 1280 == 4' assertion got 3. The tile width 291 px equals the 4-column WoA tile at 1280, so the first Specific row in this fixture appears to hold only 3 items (data, not CSS). The check needs a fixture with >=4 items in a row, or should assert column width instead of the row count."
+    },
+    {
+      "criterion": "Glass dropdown (prior)",
+      "name": "insp5-glass-dropdown",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Re-run this iteration: 282 boards -> Living (48) option -> 48 of 282 boards, trigger shows 'Living (48)'."
+    }
+  ]
+}

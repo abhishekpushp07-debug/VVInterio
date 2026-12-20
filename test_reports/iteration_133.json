@@ -1,0 +1,34 @@
+{
+  "summary": "Phase 22 HJ3 (Home Jewels store + Room complete moment) tested end-to-end as Owner on /vv/meet/42762828a734 (uitest BOOK2 VV C) at 1280x860, plus API. All 11 requested flows PASS. E1 suite test_tscheck_hj3.py 7/7 pass; new T1 regression tests/test_hj3_moment_tv.py 3/3 pass. Verified: the chapter order (Inspiration > Home Jewels > Heart); the room chips + Whole home; the hero line 'Little things that make Living room yours'; 'Goes with your pattern' shown as the first aisle; cards are 290px wide; the grid toggle; all 5 filter menus filter cards; Royal+Glass shows jewels-nomatch and its Clear filters works; jewels-clear works; Study shows uhj3-00/03/05/13 only; Balcony shows uhj3-08 only; Kids' bedroom shows jewels-empty; the viewer shows title/description/'Photo: uitest HJ3 · Pixabay Content Licence'; no ₹ anywhere; uhj3-14/15 never appear in the store, TV or Heart. Heart: the sheet preselects Study; two jewels both kept; the tray shows 2; Undo removes the last (tray shows 1). The HeartHub Study row shows the 'Home Jewels' label + 'See Home Jewels for Study', which opens the store on Study. Moment via API: complete.message is exact; TV moment.text 'Study is complete' is still there at 2s and gone by 5s; TV is not showing it on load; unheart+heart returns complete=null. TV UI: tv-jewels line 'Little things that make Study yours', the aisle is mirrored ('Table & floor lamps'), and opening a jewel shows tv-viewer-image; the tv-moment overlay appears and is gone after 6s. Studio settings: the toggles work, the chapter is hidden after reload when off, the HeartHub jewels links are hidden when off, and both settings are restored to ON.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "JewelStore Chips (active filter chip)", "issue": "Active filter chip is unreadable: the 'glass' class background overrides bg-ink, so the chip shows white text ('Royal', 'Glass') on a light glass pill. Contrast is very low.", "selector": "[data-testid^='jewels-filter-']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home Jewels heart toast", "issues": ["The toast message is '♥ <title> · Undo' and there is also an Undo action button, so 'Undo' shows twice (textContent '♥ Charcoal desk lamp · UndoUndo'). Drop ' · Undo' from the message.", "The sonner toast sits on top of the fixed 'Your jewels' tray at the bottom centre, hiding the tray thumbnails for 10s."]},
+      {"screen": "Home Jewels Whole home", "issues": ["The hero line reads 'Little things that make Whole home yours', which is awkward. Consider 'Little things that make your home yours' / 'your home'."]},
+      {"screen": "Present Welcome (pre-existing, not HJ3)", "issues": ["The 'uitest BOOK2 · Aqua' pill overlaps the 'Marine · 2 BHK' title at the top left."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/e1_tests/test_tscheck_hj3.py", "/app/backend/tests/test_hj3_moment_tv.py", "/app/test_reports/pytest/hj3_moment_tv.xml"],
+  "action_items": [
+    "Fix active filter chip contrast in JewelStore Chips: the 'glass' background wins over bg-ink. Use a non-glass class when active, or put bg-ink after it with !bg-ink.",
+    "Remove the duplicate 'Undo' from the heart toast text in JewelStore.save/remove.",
+    "Optional: give the bottom tray room so toasts don't hide it (toast offset, or a toast position above the tray)."
+  ],
+  "critical_code_review_comments": [
+    "Present.jsx keeps the jewels chapter visible when s.chapter === 'jewels' even if the Owner turned the chapter off. Seen in testing: the Owner turned the chapter off while the session was on jewels, and the chapter tab still showed after reload. This is probably intended, but it is an edge case to confirm.",
+    "jewelsOn() caches show_chapter at module level for the whole SPA lifetime, so turning the setting on or off only takes effect after a full reload (this matches the spec's 'after reload').",
+    "The tablet toast only fires for heart calls made through the shared axios 'api' instance (interceptor). This is fine for in-app actions. Checked by intercepting the response, because no UI path can complete Study (Wall art has nothing to pick).",
+    "hj3.approved() uses a 15s process-local cache. Approve/reject changes take up to 15s to show, and each worker has its own cache."
+  ],
+  "updated_files": ["/app/backend/tests/test_hj3_moment_tv.py"],
+  "success_rate": {"backend": "100% (10/10)", "frontend": "100% functional (11/11 flows); 1 medium contrast bug, 3 minor design notes"},
+  "test_credentials": "owner@vvinterio.test / VVstudio#2026; designer@vvinterio.test / VVstudio#2026",
+  "seed_data_creation": "None. Hearts and moments came from the fixture families. uitest_hj3_fixture.py --reset was run before and after testing. HJ3 settings are restored to chapter=ON, moment=ON. The present session chapter was put back to 'welcome'.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run `python e1_tests/uitest_hj3_fixture.py --reset` before and after. Study room id 2ca21aeb4c, Balcony 15800426ff, Kids' bedroom 1e96752073 (empty) in session 42762828a734. The moment fires only once per room per meeting until --reset. The tablet toast was verified with a Playwright page.route that injects 'complete' into the heart response. Run tests/test_hj3_moment_tv.py with -n 0 (it is sequential and stateful)."
+}

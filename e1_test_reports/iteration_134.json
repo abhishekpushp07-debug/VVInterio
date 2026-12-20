@@ -1,0 +1,46 @@
+{
+  "iteration": 134,
+  "phase": "23a (APP4a)",
+  "preview_url": "https://vv-interiors--7a7aqah4.expo.preview.emergentagent.com",
+  "passed": 8,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-1708 + JRN-1709 Present flat chooser",
+      "title": "Presenting the second flat (Pearl 205) also logs an extra, empty 'Olive 121' meeting",
+      "evidence": "Backend test test_tscheck_app4_present_flat.py failed the same way twice. Steps: POST /api/vv/customers/493818bbbca1/present {unit_id: Olive} -> 200, then end it; POST .../present {unit_id: Pearl} -> 200, then end it. GET /api/vv/customers/493818bbbca1/meetings then lists 3 new rows instead of 2: ('c82087d08984','Olive 121',04:37:23.509), ('a8b1c6debbbb','Olive 121',04:37:23.608), ('4c60f4021fbd','Pearl 205',04:37:23.615). The extra Olive row starts about 7 ms before the Pearl one. The browser check shows the same thing: after picking Olive and then Pearl, the API listed Pearl 205 at 04:28:51.987 plus a phantom Olive 121 at 04:28:51.978, each marked '1 min · reached Your home'.",
+      "root_cause_hint": "families.start_present() makes a new session that copies the last session's chapter (e.g. 'flat') and sets unit_id to the family's first flat (Olive). vvc2.present() then sees unit_id != the chosen flat and chapter != 'welcome', so it ends that new session (which gets logged as a meeting) and starts another one. Fix idea: when a new session is created inside vvc2.present, set the chosen unit_id/chapter right away (or skip the end/restart when the session was only just created)."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "note",
+      "detail": "Customer profile Meetings list (vv-cust-meetings) can show the list from before the latest meeting when you come back from End meeting. In one run it showed Olive, Olive at the top while the API already had Pearl 205 newest. Low priority: it is mostly made worse by the phantom-meeting bug above."
+    },
+    {
+      "type": "note",
+      "detail": "The VV C session 42762828a734 had every Book option chapter on, so the Confirm sheet showed no 'leave out' line (correct behaviour). To test the leave-out notice I set closing=false with PUT /api/book2/options/9b2c5672a893 (unit f95278c57199) and ran the check. Then I put closing=true back and checked it: book_leaves_out=[] and version=None, so nothing was confirmed. If you re-run app4-book-confirm-no-prices on its own, its leave-out assertion only passes while a chapter is off."
+    },
+    {
+      "type": "note",
+      "detail": "Fixture changes, all undone: the GAL1 gallery heart was removed (gallery hearts={} afterwards); the HRT1 VV A remove and move were both undone in the UI (counts back to 7/4/2); the InDesign heart on 43cd678e07a9 was undone. The present checks and the backend test add meeting rows to the Two-flat customer 493818bbbca1 (history only, same as earlier builder runs). No HJ runs were touched."
+    },
+    {
+      "type": "human_verification",
+      "detail": "Native-only checks stay on the real-phone checklist: share sheet for the draft PDF (web downloads it: 200 application/pdf), and how pinch and swipe feel. The gallery swipe was done with a mouse drag on web."
+    }
+  ],
+  "checks": [
+    {"criterion": "JRN-1706 + JRN-1707 Customers", "name": "app4-customers-search-dup", "lane": "browser", "status": "passed", "evidence": "Front desk at 390x844, /customers?project=ffc6b02ece33. Phone 6100000004 finds 493818bbbca1 only; flat code 205 finds it too. Marine tower filter shows e9a616e101fa and hides Olive rows. 'Confirmed' stage shows vvc100000003 only. No tap targets under 44px. Add with an existing phone: 409, then 'This phone belongs to uitest VVC1 Two-flat family (uitest VVC1)' with an Open button that opens the profile."},
+    {"criterion": "JRN-1708 + JRN-1709 Present flat chooser", "name": "app4-present-flat-chooser-end", "lane": "browser", "status": "passed", "evidence": "Present opens the 'Which flat?' sheet with both flats. Olive -> vv-meet-title 'Veena Vatika · … · Olive 121'; Pearl -> '… Pearl 205'. End -> summary-done-btn takes you back to the profile, and Meetings lists Pearl 205 and Olive 121 rows. The extra-meeting bug is covered by the backend test."},
+    {"criterion": "JRN-1708 + JRN-1709 Present flat chooser", "name": "test_tscheck_app4_present_flat.py", "lane": "backend", "status": "failed", "evidence": "test_present_requires_flat_choice_when_two_flats PASSED (400 choose_flat). test_present_olive_then_pearl_logs_only_chosen_flats FAILED twice: new meetings = [Pearl 205, Olive 121, Olive 121], expected [Olive 121, Pearl 205]."},
+    {"criterion": "JRN-1710 Roles", "name": "app4-designer-view-only", "lane": "browser", "status": "passed", "evidence": "Designer profile 493818bbbca1 shows phone '•••••• 0004' (the full 6100000004 is not on the page). No mobile/members/log/next/connect-flat/add-customer edit controls; the stage chip is disabled."},
+    {"criterion": "JRN-1711 + JRN-1712 Gallery", "name": "app4-gallery-swipe-heart", "lane": "browser", "status": "passed", "evidence": "GAL1 session 1d047a206985 (Olive 101): 'Living · 1/9'. A drag swipe goes to 2/9. Warm step times (ms) [6,14,16,16,16,16,16,16], all ≤250 and ≤150. Image object-fit contain 358x304 for a 1600x1000 photo (not stretched). Tapping the photo opens heart-sheet with Living room preselected; saved chip '♥ Living room · Look', shown in Heart under 'Living photo'. Removed again by the check."},
+    {"criterion": "JRN-1713 Plans", "name": "app4-plans-2d-3d", "lane": "browser", "status": "passed", "evidence": "2D Olive_Plan.pdf: zoom-in gives matrix(1.5,…); next page goes from 'Page 1/2' to 'Page 2/2'; the full-screen viewer opens and closes. 3D tab -> Tap to open -> viewer loads, drag orbit, 'Reset view' clicked."},
+    {"criterion": "JRN-1714 + JRN-1715 InDesign + Inspiration", "name": "app4-indesign-inspiration-cols", "lane": "browser", "status": "passed", "evidence": "HRT1 session 43cd678e07a9, classic InDesign: ♥ then room 'Living room' (2 taps) -> aria 'Hearted'; Undo -> 'Heart'. Columns {pattern390:1, insp390:2, insp1024:3, pattern1024:2}. Viewer swipe speed was not timed here; the gallery check covers warm-step speed."},
+    {"criterion": "JRN-1716 + JRN-1717 Heart", "name": "app4-heart-hub-undo-back", "lane": "browser", "status": "passed", "evidence": "Chapter label 'Heart'. Counts heart-room-89eb21251c=7♥, b6e0612676=4♥, whole=2♥; Whole home and Default shown ('Not chosen' not present in this fixture). Remove -> counts change -> Undo restores. Move to b6e0612676 -> Undo restores. Change opens p3-inspiration -> back-to-heart returns to heart-hub. Older family 80313c607c10: 'Items & swaps — open on the tablet'. (The briefing had no older-family id; e5d06d67980d does not exist in this DB.)"},
+    {"criterion": "JRN-1718 + JRN-1719 + JRN-1720 Book/Confirm/no prices", "name": "app4-book-confirm-no-prices", "lane": "browser", "status": "passed", "evidence": "BOOK2 58deda59a987: Summary 'Your choices'; Preview book shows book-draft-mark; Download draft PDF -> GET /book2/58deda59a987/draft.pdf 200 application/pdf. VV C 42762828a734 Confirm sheet: '1 still to choose | Study · Wall art | This version will leave out: Closing | Confirm anyway | Keep choosing'; Keep choosing tapped, nothing confirmed. Price scan (₹/price/Rs/INR/cost/budget) across Welcome, Your home, InDesign, Inspiration, Heart, Summary, book preview and Confirm sheet: 0 hits."}
+  ]
+}

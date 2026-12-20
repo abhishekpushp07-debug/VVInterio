@@ -1,0 +1,12 @@
+{"passed":4,"failed":0,"retest_needed":true,
+"bugs":[],
+"action_items":[
+ {"type":"not_exercised","severity":"medium","item":"JRN-1576 FIX1 carry-overs (dark-mode toast contrast, Mark ready toggle, Delete→Undo, GLB 3D tick) and 390/1024 layout + connect/move/unlink/attachment flows were NOT exercised in browser this iteration (API-covered only for connect/move/unlink/attachments). Needs browser check next iteration."},
+ {"type":"note","severity":"low","item":"Regression diff before→after: list_rows/profiles/present/book identical; only counts.New 0→1, which comes from counts including tscheck residue (non-test list rows unchanged at 173). Not a regression."}
+],
+"checks":[
+ {"criterion":"JRN-1561..1575 API (add/dup, connect/move/undo/unlink, profile log/stage, attachments, main-list hide+adopt undo, delete rules, roles/no prices, search+speed)","name":"backend/e1_tests/test_tscheck_vvc1.py","lane":"backend","status":"passed","evidence":"7 passed in 7.04s"},
+ {"criterion":"Regression non-VV families","name":"backend/e1_tests/vvc1_regress.py diff","lane":"backend","status":"passed","evidence":"differences:1 → .counts.New 0→1 (tscheck residue); 173 non-test rows, profiles, present, book unchanged"},
+ {"criterion":"JRN-1561/1562 + JRN-1574 search/speed","name":"vvc1-frontdesk-add-dup-search","lane":"browser","status":"passed","evidence":"Front desk: list cold 1054ms (incl. nav) warm 523ms; search phone 6100000001→Mehta, '116'→Sharma; dup phone shows 'This phone belongs to…' + Open (409); unique tscheck-fd add opens profile"},
+ {"criterion":"JRN-1569/1570 + JRN-1572","name":"vvc1-owner-families-separation-delete-rules","lane":"browser","status":"passed","evidence":"/families shows 'managed in Veena Vatika' note; /families/1079e9395e4b redirects to /vv/customers/1079e9395e4b; Kapoor delete shows 'Has a confirmed book — archive instead'"}
+]}

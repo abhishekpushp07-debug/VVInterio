@@ -1,0 +1,25 @@
+{
+  "iteration": 118,
+  "mode": "retest",
+  "phase": "vvc1",
+  "passed": 7,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "improvement", "severity": "low", "detail": "At 390 px the customer profile hero title ('uitest VVC1 Sharma ·') is clipped at the right edge. It doesn't cause sideways scroll or overlap, so it's polish only (screenshot vvc1-devices-390-1024-list-profile-profile-390.png)."},
+    {"type": "note", "severity": "low", "detail": "Saving a walkthrough link 'not a url' gives a WARNING toast and stores the bad link. It does not give an error. That's acceptable but worth knowing. The dark-mode error toast was tested by forcing one walkthrough PUT to return 500 with page.route (nothing changed server-side). The fixture walkthrough link was put back to https://vv-interio-olive.quick-hare-6379.chatgpt.site/ (ok=true, same tour_id)."},
+    {"type": "note", "severity": "low", "detail": "Headless Chromium has no PDF viewer, so the PDF can't be shown rendering in the new tab. Evidence for the PDF: it uploads and is listed, and the GET returns application/pdf with Content-Disposition: inline. The photo (PNG) opens in a new blob: tab and the <img> renders inline."},
+    {"type": "note", "severity": "low", "detail": "Dark-mode toasts follow the system setting (prefers-color-scheme: dark, sonner theme=dark) while the page itself stays light. All 3 toast types: text rgb(245,245,245) on rgb(28,28,30) = 15.6:1."}
+  ],
+  "checks": [
+    {"criterion": "Regression: VVC1 backend suite", "name": "backend/e1_tests/test_tscheck_vvc1.py", "lane": "backend", "status": "passed", "evidence": "7 passed in 7.07s"},
+    {"criterion": "Browser: connect / move / unlink flats", "name": "vvc1-connect-move-unlink-flats", "lane": "browser", "status": "passed", "evidence": "Front desk created a tscheck customer and connected the free Olive 120 ('Olive 120 connected'). Front desk picking Olive 101 (Mehta): no Move dialog, error toast (409). Sales Manager picking Olive 101: vv-ask 'Olive 101 belongs to … — Move here?' → Move here → 'Olive 101 moved here' → Undo → 'Olive 101 is back with …'. Pearl 415 connected, then unlinked → toast 'Unlinked Pearl 415' with Undo. Olive 120 unlinked at the end. Afterwards (curl): Mehta still has Olive 101, and Olive 120 and Pearl 415 have owner null. Passed twice."},
+    {"criterion": "Browser: attachment + flat dialog", "name": "vvc1-attachment-and-flat-dialog", "lane": "browser", "status": "passed", "evidence": "Uploaded tscheck-plan.pdf and tscheck-photo.png to a tscheck profile. Opening the photo: GET 200 image/png, 'inline; filename=\"tscheck-photo.png\"', popup at blob:http://localhost:3000/…, <img> visible. Both files then removed. Olive tower: flat 101 dialog shows 'uitest VVC1 Mehta family · …' and Open profile. Flat 120 shows 'No customer' and Connect customer, which opens Add customer 'For Olive 120' (not saved)."},
+    {"criterion": "Browser: FIX1 carry-overs", "name": "vvc1-fix1-carryovers-dark-toasts-ready-undo", "lane": "browser", "status": "passed", "evidence": "Run with colorScheme dark. Success toast (Marked ready), warning toast (unrecognised walkthrough link) and error toast (forced 500) are all 15.6:1. Model b117c6741117: Mark ready → Back to In progress, now draft/'In progress' (curl). Pattern fa4b9d488bdf: DELETE 200 → Undo → Restored, visible again. Product c3577169bbc1: DELETE 200 → Undo → visible again. The product used by a family was correctly refused with 409 in_use 'archive instead'. 3D checklist shows a tick for '3D plan', and the tile shows '3D model · GLB'."},
+    {"criterion": "Browser: devices", "name": "vvc1-devices-390-1024-list-profile", "lane": "browser", "status": "passed", "evidence": "Customers list and Sharma profile at 390x844 and 1024x768: sideways scroll 0, no overlapping buttons/links, 0 targets under 44 px inside the main content. The Live Helper floating pill (known) sits over the Members card at 390."},
+    {"criterion": "Regression: front desk add / duplicate / search", "name": "vvc1-frontdesk-add-dup-search", "lane": "browser", "status": "passed", "evidence": "Re-ran by name: cold 1148 ms, warm 519 ms. Duplicate phone message and unique add both ok."},
+    {"criterion": "Regression: owner families separation / delete rules", "name": "vvc1-owner-families-separation-delete-rules", "lane": "browser", "status": "passed", "evidence": "Re-ran by name: passed. Kapoor delete still refused (409)."}
+  ],
+  "fixture_changes": "None left behind. I created tscheck-flat-*, tscheck-file-* and tscheck-fd-* customers (residue in my own namespace). The temporary changes to the fixture model b117c6741117 (ready state, walkthrough link, one pattern, one product) were all undone in the UI and confirmed with curl."
+}

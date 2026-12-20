@@ -1,0 +1,26 @@
+{
+  "iteration": 123,
+  "phase": "17 (IND2) — independent SDET pass",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": false,
+  "fixture": "Own SDET fixture built with uitest_ind2_fixture.make('tscheck IND2 sdet'): older family 14cfa00be57d (A-104, Aranya 3 BHK, Love x2/Maybe/No), VV customer 4a34bc3c8b0f on Olive 101; meetings 1f08b6c874a7 (older), 023cb27ec268 (VV). The backend suite builds and drops its own 'tscheck IND2 sdetb'. The uitest IND2 fixture was not touched. The global InDesign view is back on Classic. Leftover data, all in our own namespace: design:minimal-7 is still hearted in meeting 023cb27ec268, because the owner-view check needs it.",
+  "checks": [
+    {"criterion": "JRN-1608..1615 API side", "name": "backend/e1_tests/test_tscheck_ind2_sdet.py", "lane": "backend", "status": "passed", "evidence": "9 passed in 8.7s. GET /families/{id}/indesign 200 with flat_type and >=3 styles (older + VV); PUT /studio/settings/indesign-view gives 403 for consultant and cards->classic for owner; covers unique per theme with no 'reference'; /card1/{sid}/cards/inspiration has no 'picture' kind; /card1/{sid}/woa pictures with unique keys; heart Master bedroom chip, then /undo removes it; vibe whole:true gives chip 'Whole home'"},
+    {"criterion": "JRN-1608 Classic main view", "name": "ind2-classic-main-view", "lane": "browser", "status": "passed", "evidence": "VV and older meetings: p2-indesign-classic visible, style cards render, all 5 sub-tabs open with content, no indesign-no-flat-type, no 'Classic view (staff)' text"},
+    {"criterion": "JRN-1609 Owner view setting", "name": "ind2-owner-view-setting", "lane": "browser", "status": "passed", "evidence": "Owner /studio/ai: Card grid -> Present shows cards-designs and no classic; reset to Classic -> classic view again and the pre-existing design:minimal-7 heart is still filled"},
+    {"criterion": "JRN-1610 Covers", "name": "ind2-covers-real-unique", "lane": "browser", "status": "passed", "evidence": "24 style cards on VV and older: every cover <img> loaded (naturalWidth>0), 24/24 unique currentSrc (/api/media/... renders + curated photos)"},
+    {"criterion": "JRN-1611 InDesign Inspiration clean", "name": "ind2-indesign-inspiration-curated", "lane": "browser", "status": "passed", "evidence": "inspiration-tab shows 48 curated boards (board-heart-*); 0 woa-view / woa-card / p4-row pool rows"},
+    {"criterion": "JRN-1612 WoA aisles", "name": "ind2-woa-category-aisles", "lane": "browser", "status": "passed", "evidence": "Inspiration -> World of Aesthetics: category aisles (False ceiling 543, Wardrobes with Integrated Lofts 12, ...), 48 cards, 48 unique. Duplicate aisle id found, see bugs[0]"},
+    {"criterion": "JRN-1613 Heart in 2 taps + Undo", "name": "ind2-heart-two-taps-undo", "lane": "browser", "status": "passed", "evidence": "Tap the heart, then tap Master bedroom: data-filled=true, chip 'Master bedroom'. Undo toast still visible after 7s. Undo -> unfilled, still unfilled after reload"},
+    {"criterion": "JRN-1614 Last room remembered", "name": "ind2-last-room-remembered", "lane": "browser", "status": "passed", "evidence": "Heart minimal-5 -> Bedroom 2; next design heart picker shows Bedroom 2 data-preselected=true (Whole home false). Builder's declared rule: boards/palettes preselect their own room"},
+    {"criterion": "JRN-1615 Home Vibe default", "name": "ind2-home-vibe-whole-home", "lane": "browser", "status": "passed", "evidence": "Home Vibe heart picker: Whole home is preselected; saving gives chip 'Whole home'; removed afterwards"}
+  ],
+  "bugs": [
+    {"severity": "low", "type": "bug", "title": "WoA aisles: two different aisles share the id 'c:bed' ('Bed' 438 pool pictures and 'Beds' 41 items)", "evidence": "GET /api/card1/023cb27ec268/woa: groups include ('c:bed','Beds',41,[item:beds:...]) and ('c:bed','Bed',438,[picture:pic:...]); categories list has c:bed twice. React console: 'Encountered two children with the same key ... c:bed'. Category chips/rows keyed by id may collide (filter by c:bed is ambiguous). Criterion says no duplicates. The pictures themselves are unique (48/48)."},
+    {"severity": "low", "type": "bug", "title": "Room-heart picker runs off the bottom of the screen at 1280x720: 'Whole home' and 'Remove ♥' can't be reached for hearts on the lower part of the screen", "evidence": "Screenshot /root/.emergent/automation_output/20261219_234222_990/ind2-last-room-remembered-failure.png: 7-room picker opened from a heart at y≈360 extends past the viewport (Balconies at y≈708, Whole home / Remove ♥ off-screen). Playwright: 'element is outside of the viewport' for style-heart-minimal-5-remove. The backend is healthy (POST /card1/.../unheart 200). Workaround: scroll so the heart is near the top before opening it."}
+  ],
+  "action_items": [
+    {"type": "note", "detail": "Console noise only: ws://localhost:443/ws (dev HMR) and 2x 401 before sign-in; not app bugs."}
+  ]
+}

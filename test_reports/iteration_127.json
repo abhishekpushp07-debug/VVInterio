@@ -1,0 +1,54 @@
+{
+  "summary": "INSP5 (Inspiration: big cards, instant viewer) tested on backend and frontend. Card sizes, the two viewers' speed, GAL1, the glass dropdown, WoA hearts, Hearted only, TV grid and mirroring, sized media and no-prices all PASS. One requirement FAILS: the sticky category chips (p4-cats) are not sticky (REQ-2167). The chip-scrolls-to-aisle feature (REQ-2168) only half works. Initial layout shift is 0.097, over the CLS <=0.02 target.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/media/{id}/card?w=", "issue": "_sized() does not wrap get_object / supa1.put_bytes failures. A storage outage gives a 500 instead of the 502 'image store not answering' that _serve returns."},
+      {"endpoint": "GET /api/card1/{sid}/woa", "issue": "The aisle order differs from requirement.md (Sofas, Chairs, Tables, Beds, Wardrobes, Storage, Lighting...). 'Chairs' (c:chair) comes 19th, and 'Mirror Cabinets' (a bathroom item) ranks as the 'mirror' aisle ahead of Console/Display. 'Boards' sits in the middle of the aisle list. 'Sofa Cushions' is a separate aisle by design (soft furnishings)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "InspoBrowse Filters – sticky category chips", "issue": "p4-cats has position:sticky; top:92px, but its parent <div className='space-y-2'> (Filters wrapper) is only 112px tall, so the chips scroll off with it. Measured: at scrollY 1500 the chips' top is -1019 (VV session) and -3798 on 6082519799f4. Verified fix: setting the Filters wrapper to display:contents (or moving p4-cats out as a direct child of the <section>) keeps the chips at top 92 under the header.", "selector": "[data-testid=p4-cats]", "priority": "HIGH"},
+      {"component": "InspoBrowse toAisle chip tap", "issue": "Only the first 4 aisles are mounted (STEP=4 lazy rows). Tapping a chip for any later aisle (e.g. Crockery, which is 6th) switches the category FILTER (count 4037 -> 535, aria-pressed=true) instead of scrolling. Once any filter is on, every chip filters. REQ-2168/JRN-1633 ('tapping Lighting scrolls to Lighting') is only met for the first 4 aisles. Suggest: mount rows up to the target (setShown) and then scroll.", "selector": "[data-testid^=p4-cat-]", "priority": "MEDIUM"},
+      {"component": "Inspiration chapter first paint", "issue": "Opening /present/6082519799f4 straight onto Inspiration gives one layout shift of 0.097 (source p3-inspiration). The 'Your picks' strip mounts above the tabs after the first paint. Target is CLS <=0.02. Switching tabs gave 0 shift.", "selector": "[data-testid=p3-inspiration]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "WoA cards on first view", "issues": ["The first ?w=480 request for an asset is generated on the server, so cards show a blank light-blue placeholder for a few seconds. It was filled on the next visit (a cold-cache latency, not broken)."]},
+      {"screen": "Mobile 390", "issues": ["The header takes about 190px of an 844px screen. On 169px cards the two 44px buttons (info and heart) cover about a quarter of the picture."]}
+    ]
+  },
+  "verified_passing": [
+    "Card sizes. Pattern: 1280 = 2 cols / 592px; 1024 = 2 / 464; 1600 = 3 / 489; 390 = 1 / 350. Specific, Inspirational and WoA: 1280 = 4 cols / 291px; 1024 = 3 / 307; 1600 = 4 / 366; 390 = 2 / 169. All use object-fit:cover in a 4:5 frame and are not stretched.",
+    "Card viewer (WoA). ArrowRight warm-step worst per run [41, 43, 40] ms, data-sharp=true on every step. next/prev buttons and Escape work.",
+    "InDesign board viewer. Worst per run [30, 38, 37] ms over 8 steps. insp-position updates (2..9 of 282) and the image is never missing (no blank). ArrowRight and Escape work.",
+    "InDesign > Inspiration filters: there is no native <select>. The Room filter is a shadcn combobox with glass styling and 9 options. Choosing Living gives '48 boards of 282'; Show all restores 282.",
+    "GAL1 player (GAL1 Olive fixture session). ArrowRight/ArrowLeft and the gal-next/gal-prev buttons step the index correctly; data-swap-ms is 0 when warm.",
+    "WoA heart. The heart sheet opens, Save sets aria-pressed=true and the chip '♥ Living room', and the heart persists after reload. Remove + Undo toast work (cleaned up afterwards).",
+    "Hearted only (Specific tab): 2 cards become 1 (the hearted one) and back to 2. Room progress chips show (Living room 1/1).",
+    "TV. tv-p3 grid is 4 cols / 399px at 1920 with 24 tiles and no broken images. The TV viewer mirrors the tablet (src changes on ArrowRight) and closes on Escape.",
+    "Image error: the image is hidden and the figure keeps its neutral bg-paper-2 and height (364px).",
+    "No prices: no ₹ in page text and no price/mrp/rate/cost keys in the card1 payloads.",
+    "Backend: e1_tests/test_tscheck_insp5.py 3/3 passed. New tests/test_insp5_media_aisles.py 9/9 passed (w=480 and w=960 give webp at or under the width with identical bytes on repeat; an unsupported w falls back to the plain card; 401 without a cookie; 404 for an unknown asset; health and openapi 200; WoA aisle ids are unique and Sofas come first)."
+  ],
+  "test_report_links": ["/app/backend/tests/test_insp5_media_aisles.py", "/app/backend/e1_tests/test_tscheck_insp5.py", "/app/test_reports/pytest/insp5.xml"],
+  "action_items": [
+    "Fix sticky p4-cats: its sticky containing block is the 112px Filters wrapper. Make the wrapper display:contents or render p4-cats as a direct child of <section data-testid=p4-{tab}>.",
+    "toAisle: when the target aisle row isn't mounted yet, extend `shown` until it is, then scroll, instead of switching the category filter.",
+    "Reserve the 'Your picks' strip height (or render a size-true skeleton) to bring the first-paint CLS from 0.097 to <=0.02.",
+    "Optional: line the aisle order up with requirement.md (Chairs right after Sofas); wrap storage errors in _sized as 502."
+  ],
+  "critical_code_review_comments": [
+    "BoardViewer: the module-level `boards` Map keeps the board payload ('#v') forever. After hearting, setB({...b, hearted}) does not update the cache, so stepping away and back can show the old heart state. The Map is also never evicted.",
+    "Card.jsx Viewer: `around()` warms ±3 large images per step, on top of a separate original-image preload (the REL1 effect). On slow links the original can replace the large copy late. Acceptable, but the original preload bypasses the shared LRU.",
+    "TvInspo uses /api/public/tv/media/{id}/card without ?w= and without the shared engine. Fine visually, but not 'one shared image engine' for the TV grid."
+  ],
+  "updated_files": ["/app/backend/tests/test_insp5_media_aisles.py"],
+  "success_rate": {"backend": "100%", "frontend": "85%"},
+  "seed_data_creation": "Ran the uitest_ind2_fixture and uitest_gal1_fixture scripts, which reset their own test-only families. Started meetings d20ec73a5d18 (IND2 older family) and 5f431e2c5c8b (GAL1 Olive family) and ended both. Created and ended 2 TV links on 5f431e2c5c8b. Hearted and then removed WoA 'item:sofas:36' there (0 hearts left). On 6082519799f4 there were no hearts or data changes; I left the tab back on Specific.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Login with page.request.post('/api/auth/login') and then goto /present/<sid>. GAL1 player: start a meeting with POST /api/vv/customers/<GAL1 Olive customer>/present (from the uitest_gal1_fixture output). Sticky check: evaluate the p4-cats getBoundingClientRect().top after window.scrollTo(0,1500); it should be about 92. card1 has only woa and inspirational endpoints (no specific or pattern).",
+  "rca of the issue": "Sticky chips: CSS position:sticky only sticks within its parent's box. p4-cats is the second child of the Filters <div class='space-y-2'> (rooms + cats, 112px tall), so once that div leaves the viewport the chips leave with it. Reproduced with scrollTo(0,1500) giving top -1019. Setting the parent to display:contents in devtools gave top 92 (sticky works)."
+}

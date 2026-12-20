@@ -1,0 +1,100 @@
+{
+ "phase": "20 (BOOK2)",
+ "passed": 11,
+ "failed": 0,
+ "retest_needed": true,
+ "bugs": [],
+ "action_items": [
+  {
+   "type": "fixture_consumed",
+   "severity": "low",
+   "detail": "book2-confirm-anyway-version needs an unconfirmed VV C (recreate tscheck-book2-ui fixture via e1_tests/uitest_book2_fixture.py) to re-exercise the UI Confirm anyway flow; API lane covers it and passed."
+  }
+ ],
+ "checks": [
+  {
+   "criterion": "JRN-1658 VV Summary",
+   "name": "book2-vv-summary-preview",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Rerun 132 passed. /vv/meet/a594f9d190c7 (VV A copy, unconfirmed): book2-choices-top '41 hearts', 'Preview book' and 'Download draft PDF' buttons visible."
+  },
+  {
+   "criterion": "JRN-1659 Preview",
+   "name": "book2-vv-summary-preview",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Rerun 132 passed. Reader opened in 241 ms. Cover shows 'Draft \u00b7 20 December 2026' and book-draft-mark, 1 of 29. Book JSON order: cover, home, InDesign x9, rooms x9, Inspiration x8, closing. Every loved/selections page has eyebrow 'Draft \u00b7 20 December 2026'."
+  },
+  {
+   "criterion": "JRN-1660 Draft PDF",
+   "name": "test_tscheck_book2_qa.py::test_draft_pdf_content_and_speed",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Rerun 132: 14 passed in 54s (test_tscheck_book2.py, test_tscheck_book2_qa.py, test_tscheck_pre5_older_baseline.py). GET /api/book2/{sid}/draft.pdf 200 in 6.8 s, 29 pages, 'Draft' on every page. Page 1: '\u0906\u092a\u0915\u093e \u0938\u0941\u0902\u0926\u0930 \u0918\u0930, \u091c\u0948\u0938\u093e \u0938\u094b\u091a\u093e', family name, hero image. Page 2: 'Flat 103 \u00b7 Aqua \u00b7 Floor 1', 8 spaces with sizes, plan image."
+  },
+  {
+   "criterion": "JRN-1661 Complete",
+   "name": "test_tscheck_book2_qa.py::test_complete_every_heart_in_room_section",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Rerun 132: 14 passed in 54s (test_tscheck_book2.py, test_tscheck_book2_qa.py, test_tscheck_pre5_older_baseline.py). Every picked heart (asset_id) in GET /api/hrt1/{sid}/heart rooms[] appears on a page titled with that room in GET /api/book2/{sid}/book. Missing list is empty. 'Still to choose' was not exercised (see action_items)."
+  },
+  {
+   "criterion": "JRN-1662 Options",
+   "name": "book2-options-inspiration-cover",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Rerun 132 passed. Book options: Inspiration unchecked + 3rd cover, then Save. Book total went 29 -> 21, no 'Inspiration \u00b7' pages, reader cover src = chosen asset. Turning it back on + Automatic restored identical titles and hero. (The first 2 runs were script errors: API path and auth header.)"
+  },
+  {
+   "criterion": "JRN-1662 Options",
+   "name": "test_tscheck_book2.py::test_vv_options_toggle_and_cover",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Rerun 132: 14 passed in 54s (test_tscheck_book2.py, test_tscheck_book2_qa.py, test_tscheck_pre5_older_baseline.py). Builder's suite: PUT /api/book2/options/{fid} toggle + cover 200, bad chapter 400, all-on stores nothing."
+  },
+  {
+   "criterion": "JRN-1663 No leak",
+   "name": "book2-share-no-draft-leak",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Rerun 132 passed. /s/<token> for the unconfirmed copy shows 'after confirmation' pending, no 'Draft \u00b7', 0 book-draft-mark. /s/<token> for the confirmed copy shows 'Your selections \u00b7 v1', 7 pages, no Draft."
+  },
+  {
+   "criterion": "JRN-1663 No leak",
+   "name": "test_tscheck_book2_qa.py::test_draft_no_leak_and_not_versioned + test_tv_on_version_never_draft",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Rerun 132: 14 passed in 54s (test_tscheck_book2.py, test_tscheck_book2_qa.py, test_tscheck_pre5_older_baseline.py). pre5_versions count unchanged after draft.pdf + book. Public share book has no 'Draft \u00b7'. TV state for a version page: book.draft falsy, no 'Draft \u00b7'."
+  },
+  {
+   "criterion": "JRN-1664 + JRN-1665 Confirm",
+   "name": "book2-confirm-anyway-version",
+   "lane": "browser",
+   "status": "test_error",
+   "evidence": "Rerun 132: hub-confirm disabled \u2014 VV C copy already confirmed & unchanged (consumed by earlier run/backend confirm test). UI correctly disables Confirm; not an app bug. Backend test_confirm_prompt_then_rich_version_sha passed (prompt 'Confirm anyway?', version immutable, earlier sha256 unchanged)."
+  },
+  {
+   "criterion": "JRN-1664 + JRN-1665 Confirm",
+   "name": "test_tscheck_book2_qa.py::test_confirm_prompt_then_rich_version_sha",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Rerun 132: 14 passed in 54s (test_tscheck_book2.py, test_tscheck_book2_qa.py, test_tscheck_pre5_older_baseline.py). New version: home page, no 'Draft \u00b7'. GET versions/{n}/pdf sha256 == stored pdf_sha256 (copy v1 fdf4ee97...). Earlier versions unchanged: VV B 5a1c88effb78 v1 PDF still 044edbdb4900...; VV B + Kapoor a0f506aabe10 pre5_versions docs hash before/after equal (96496252...)."
+  },
+  {
+   "criterion": "JRN-1666 + JRN-1667 Older unchanged",
+   "name": "test_tscheck_book2_qa.py::test_older_books_unchanged_vs_sha_before",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Rerun 132: 14 passed in 54s (test_tscheck_book2.py, test_tscheck_book2_qa.py, test_tscheck_pre5_older_baseline.py). GET /api/book/families/{fid}/pdf for each sha_before.json older_books family: sha_live (CreationDate/ID stripped as builder did) equals the recorded hash."
+  },
+  {
+   "criterion": "JRN-1666 + JRN-1667 Older unchanged",
+   "name": "tests/test_pres4.py::test_frozen_pdf_still_identical + test_tscheck_book2.py::test_older_options_defaults_identical",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "Rerun 132: 14 passed in 54s (test_tscheck_book2.py, test_tscheck_book2_qa.py, test_tscheck_pre5_older_baseline.py). Frozen version PDF sha256 == pdf_hash. Older chapter colours/home off removes palette/home pages; back on gives an identical page-kind list."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "phase": "22 (HJ3 Home Jewels chapter)",
+  "passed": 10,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-1697 SHA: the uitest VV A family has no confirmed versions (/api/vv/customers/3114fc62c673/versions -> []), and book2 drafts are built on request and never stored. So the SHA-unchanged requirement holds by design but could not be compared with real data. The book2-confirm-anyway-version check from the earlier BOOK2 phase covers that path."},
+    {"type": "note", "severity": "low", "detail": "The draft book's Home Jewels page heart entry has img: null (asset_id is set). In the screenshot the page renders, caught mid-transition. A human should confirm the jewel picture shows on that page."},
+    {"type": "note", "severity": "low", "detail": "Viewer speed was measured on the tiny uitest images (worst warm steps of 23, 9 and 14 ms over 3 runs). The image rendered at its natural 160x120 with object-fit: contain, so it is not stretched."},
+    {"type": "note", "severity": "info", "detail": "The uitest HJ3 fixture --reset was run once before testing, as the briefing allows (it only clears uitest jewel hearts and moments). The chapter switch was turned Off and back On (restored in a finally block). The HJ collection switch was not touched. VV A is left with a jewel:uhj3-02 Living room heart in the uitest namespace."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1689..1705 backend (settings/roles, approved-only, hearts+undo, moment, TV, book, older family)", "name": "e1_tests/test_tscheck_hj3.py", "lane": "backend", "status": "passed", "evidence": "7 passed in 27.5s; also GET /api/hj3/{sid}/store?room=whole for 58deda59a987, 42762828a734 and dd837279d4d6 -> 200, 14 items each, no uhj3-14 or uhj3-15, no price fields"},
+    {"criterion": "JRN-1689 Chapter order", "name": "hj3-chapter-order", "lane": "browser", "status": "passed", "evidence": "Welcome, Your home, InDesign, Inspiration, Home Jewels, Heart, Summary; at 390px the label reads 'Jewels'"},
+    {"criterion": "JRN-1690 Owner toggle", "name": "hj3-owner-chapter-toggle", "lane": "browser", "status": "passed", "evidence": "With the Studio switch Off, the Present bar has no jewels chapter. Switched back On, the chapter returns and the uhj3-02 heart is still in the Living room tray"},
+    {"criterion": "JRN-1691 Approved only", "name": "hj3-approved-only-ui", "lane": "browser", "status": "passed", "evidence": "Whole home grid shows 14 cards; jewel-grid-uhj3-14 and uhj3-15 are absent. TV and API coverage comes from the backend suite"},
+    {"criterion": "JRN-1692 Store layout", "name": "hj3-store-layout", "lane": "browser", "status": "passed", "evidence": "Hero reads 'Little things that make Living room yours'; room chips are the 8 flat rooms + Whole home; first aisle is jewels-aisle-goes ('Goes with your pattern'); card width 290px at 1280; Whole home hero reads 'your home'"},
+    {"criterion": "JRN-1693 Grid + filters", "name": "hj3-grid-filters", "lane": "browser", "status": "passed", "evidence": "Grid shows 9; Material=Brass leaves 3 (uhj3-02, 09, 10); adding Placement=wall shows 'Nothing matches — Clear filters'; Clear brings back 9"},
+    {"criterion": "JRN-1694 Viewer", "name": "hj3-viewer-speed", "lane": "browser", "status": "passed", "evidence": "Credit reads 'Photo: uitest HJ3 · Pixabay Content Licence'; title and description present; no prices; worst step per run [23, 9, 14] ms; object-fit contain at natural size"},
+    {"criterion": "JRN-1695 Heart + Undo", "name": "hj3-heart-two-undo", "lane": "browser", "status": "passed", "evidence": "Each heart took 2 taps (card heart, then sheet save); tray showed 'Your jewels · 2'; the toast had exactly one Undo; Undo removed only uhj3-09, leaving 'Your jewels · 1'"},
+    {"criterion": "JRN-1696 + JRN-1697 Heart & book", "name": "hj3-heart-slot-and-book", "lane": "browser", "status": "passed", "evidence": "Heart Living room slot lists Brass table lamp under Home Jewels; 'See Home Jewels for Living room' opens the chapter on Living room; Preview book page 29/30 is 'Home Jewels · Living room' with Brass table lamp and a Draft mark (API: page kind 'loved', eyebrow 'Draft · 20 December 2026')"},
+    {"criterion": "JRN-1691 API cross-check (family stores)", "name": "curl hj3 store x3 families", "lane": "backend", "status": "passed", "evidence": "No ready or rejected uhj3 ids in any family's store payload"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "phase": "16 (GAL1)",
+  "passed": 13,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Requirement says Marine is VV-hosted. No live uitest session existed for it, so JRN-1603 used the SDET-owned fixture model 4aa9ca186e5b with its walkthrough set to /experience/marine (kind=vv). The external-link case used the SDET Pearl model."},
+    {"type": "note", "severity": "low", "detail": "When pytest finishes, archive_residue.py archives tscheck families. That made the reseeded UI fixture families look Archived, so the SDET agent un-archived its own 3 fixture families and started new meetings for the browser checks."},
+    {"type": "note", "severity": "low", "detail": "The TV for a brand-new non-VV family with no flat shows no visible text (state: your_flat plans null, no gallery). This looks like existing behaviour, not a regression. The screenshot captured is of the tablet, not the TV."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1600 Inline plans", "name": "test_tscheck_gal1_p16.py::test_jrn1600_plans_inline", "lane": "backend", "status": "passed", "evidence": "GET /present2/{sid}/plans as consultant 200: 2d pages>=2 each >=2000px, /media/{id}/original 200; 3d.glb 200 starts glTF"},
+    {"criterion": "JRN-1600 Inline plans", "name": "gal1-inline-plans", "lane": "browser", "status": "passed", "evidence": "2D img naturalWidth>1500, zoom-in data-zoom=1.5, drag pan translate(53px,27px), Next -> Page 2/2; 3D model-viewer loaded, drag changes theta, Reset returns theta~0; 0 popups, URL unchanged"},
+    {"criterion": "JRN-1601 TV mirror", "name": "test_tscheck_gal1_p16.py::test_jrn1601_tv_mirror_no_401[fd|co]", "lane": "backend", "status": "passed", "evidence": "Front desk and Consultant: gal i=4 / tab 2d page 1 mirrored in /public/tv/state; tv media and plan pages 200; plan3d glTF; staff /media large 200; TV ended"},
+    {"criterion": "JRN-1601 TV mirror", "name": "gal1-tv-mirror", "lane": "browser", "status": "passed", "evidence": "Front desk tablet + paired /tv: photo index mirrored in 784ms, 2D tab 785ms, page 178ms, 3D viewer loaded on TV; zero 401s apart from /auth/me before login; TV ended"},
+    {"criterion": "JRN-1602 No imported photos", "name": "test_tscheck_gal1_p16.py::test_jrn1602_no_imported_photos_embed", "lane": "backend", "status": "passed", "evidence": "Pearl meeting gallery items==[]; home.walkthrough has gallery link"},
+    {"criterion": "JRN-1602 No imported photos", "name": "gal1-no-photos-embed", "lane": "browser", "status": "passed", "evidence": "p2-home data-gallery=embed, gal-player count 0, p2-home-walk iframe src vv-pearl-walk.example.com/?view=gallery"},
+    {"criterion": "JRN-1603 Welcome unchanged", "name": "gal1-welcome-unchanged", "lane": "browser", "status": "passed", "evidence": "Marine (VV-hosted) p2-walk-frame src /experience/marine/walk?auto=1; external Pearl src https://vv-pearl-walk.example.com/?view=walk&auto=1 data-kind=external"},
+    {"criterion": "JRN-1604 No duplicates", "name": "test_tscheck_gal1_p16.py::test_jrn1604_same_link_twice_no_new_files", "lane": "backend", "status": "passed", "evidence": "POST /vv/models/{mid}/gallery/import same link 200; gal1_files count and gal1 assets count unchanged; each item sha256 has exactly 1 asset"},
+    {"criterion": "JRN-1605 Model admin links", "name": "gal1-model-admin-link-preview", "lane": "browser", "status": "passed", "evidence": "Auto walk / Gallery are BUTTONs 44px tall; each opens vv-link-preview dialog whose iframe has view=walk / view=gallery; closes; 0 popups, URL unchanged"},
+    {"criterion": "JRN-1606 Kapoor PDF", "name": "test_tscheck_gal1_p16.py::test_jrn1606_kapoor_version_pdf", "lane": "backend", "status": "passed", "evidence": "GET /vv/customers/a0f506aabe10/versions 200 with pdf; /versions/{vid}/pdf 200 %PDF- inline"},
+    {"criterion": "JRN-1606 Kapoor PDF", "name": "gal1-kapoor-version-pdf", "lane": "browser", "status": "passed", "evidence": "Consultant profile -> Open PDF v1: response 200 application/pdf 1515 bytes starting %PDF-; vv-viewer with vv-viewer-pdf iframe (blob), 0 popups"},
+    {"criterion": "JRN-1607 Non-VV unchanged", "name": "test_tscheck_gal1_p16.py::test_jrn1607_non_vv_unchanged_no_prices", "lane": "backend", "status": "passed", "evidence": "Latest non-VV session (read-only): gallery items [] and plans {2d:null,3d:null}; VV Olive gallery/plans/home contain no 'price' or rupee sign"},
+    {"criterion": "JRN-1607 Non-VV unchanged", "name": "gal1-non-vv-unchanged", "lane": "browser", "status": "passed", "evidence": "New tscheck non-VV family: Your flat renders, no gal-player or p2-plans; TV paired, state has no gallery, no rupee sign; Summary renders with no rupee sign; TV and meeting ended"}
+  ],
+  "fixtures": "SDET-owned only: 'tscheck SDET GAL1 ui' (reseeded, project 16ebb61934df; Marine model walkthrough set to /experience/marine), 'tscheck SDET GAL1 p16' (made and dropped by pytest), tscheck SDET GAL1 nonvv families (meetings and TV ended). Kapoor and the non-VV session were only read. No seeded data was changed."
+}

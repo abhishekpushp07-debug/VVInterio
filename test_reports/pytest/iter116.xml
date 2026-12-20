@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="16" time="4.529" timestamp="2026-12-19T20:10:29.189639+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_iter116_pdfpower_api" name="test_health_openapi" time="0.409" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_paid_ai_overview" time="0.543" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_complex_free_read" time="0.090" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_complex_category_from_name_p3" time="0.085"><failure message="AssertionError: {'space_id': '3c59f1a1fb', 'category': 'Rug', 'name': 'Roshni clock', 'size': {'w': 45.0, 'd': 20.0, 'h': 90.0}, ...}&#10;assert 'Rug' == 'Clock'&#10;  &#10;  - Clock&#10;  + Rug">owner = &lt;requests.sessions.Session object at 0xf8d60ce3c610&gt;
+
+    def test_complex_category_from_name_p3(owner):
+        """Roshni clock should be category Clock (bug check)."""
+        c = next(c for c in emb(review(owner)[3]) if c["pick"]["name"] == "Roshni clock")
+&gt;       assert c["pick"]["category"] == "Clock", c["pick"]
+E       AssertionError: {'space_id': '3c59f1a1fb', 'category': 'Rug', 'name': 'Roshni clock', 'size': {'w': 45.0, 'd': 20.0, 'h': 90.0}, ...}
+E       assert 'Rug' == 'Clock'
+E         
+E         - Clock
+E         + Rug
+
+tests/test_iter116_pdfpower_api.py:96: AssertionError</failure></testcase><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_set_and_undo" time="0.640" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box0]" time="0.224" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box1]" time="0.192" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box2]" time="0.184" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box3]" time="0.183" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_wrong_len_422" time="0.185" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_consultant_403" time="0.615" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_designer_ok" time="0.701" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_unknown_404" time="0.095" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_ai_estimate" time="0.129" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_simple_review" time="0.106" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_model_gaps" time="0.085" /></testsuite></testsuites>

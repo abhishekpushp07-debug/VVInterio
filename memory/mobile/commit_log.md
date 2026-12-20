@@ -57,3 +57,25 @@
 - **Changes**: AuthImage gains a lazy mode for grid images. It loads only within 600 px of the scroll view (IntersectionObserver on web) and goes through a shared queue (6 in flight, 80 ms between starts, 3 s pause after any failure). It retries once after 1.5 s and then shows a calm placeholder icon. On web, fetched media stays as blob URLs for the session (LRU 800), so reopening a tab sends no media requests. Used by the p2 CardTile, the insp TileGrid and Home Vibe cards; viewers and heroes stay eager.
 - **Root cause found**: the preview ingress answers bursts with 429 on the CORS preflight (no ACAO header), which shows up as CORS / ERR_FAILED. Concurrency alone was not enough; total volume and pace mattered.
 - **Files modified**: src/AuthImage.tsx, src/p2/cards.tsx, src/insp/TileGrid.tsx, src/vibe.tsx
+
+## Iteration 5 — APP4a (Phase 23a): parity with web phases 13–21
+- **Commits**: 7650bcc, a2a92b3
+- **Date**: 2026-12-20T04:19Z
+- **Changes**: Families | Customers tabs. VV Customers list (search, tower/stage filters, Add customer with the duplicate-phone notice + Open) and profile (Present with flat chooser, phone, stage, next step, members, flats connect/unlink with Move here? + Undo, meetings, hearts, book versions PDF share, notes & contact log, attachments; view-only + masked for Designer/Estimator). VV meeting bar (56 pt) and End/Profile back to the profile via dismissTo. GAL1 Your home gallery player (swipe/arrows/thumbs, ±3 prefetch, tap → CARD1 heart sheet with the room), 2D plan pages (zoom, full-screen pinch, pages) and 3D GLB (lazy model-viewer web view, Reset, fallback). IND2 classic InDesign with one ♥ → room picker sheet + Undo, last room remembered, earlier Love/Maybe. INSP5 columns (Pattern 1/2, others 2/3–4), card copies ?w=480|960, viewer ±3 prefetch, WoA sticky aisle chips. HRT1 Heart chapter (counts, Default/Not chosen, remove/move with Undo, Replace prompt, Choose/Change deep links + Back to Heart scroll, older-family note, VV tools). BOOK2 Summary (Your choices, Preview book with Draft mark, Download draft PDF, Book options, confirmed book + PDF), ConfirmSheet with "leave out".
+- **Files**: app/(staff)/customers/{index,[id]}.tsx, app/(staff)/present/[sid].tsx, app/(staff)/families/index.tsx, src/vv/parts.tsx, src/p2/{home,heart,OrbitFrame,OrbitFrame.web,orbitHtml}.tsx/ts, src/p2/{cards,views,meeting}.tsx, src/AuthImage.tsx (prefetch + shared blob cache), src/ZoomViewer.tsx (±3), src/book/Book.tsx (Reader export, selections page, Draft mark), src/files.ts (sharePdf)
+- **Web files referenced**: pages/vv/{VvCustomers,VvCustomer,custParts,custMeet,VvMeet}.jsx, pages/p5/{Present,Stage}.jsx, present2/{GalleryHome,PlansInline,RoomHeart,HomeDetails,InDesignShell,HeartHub,VvSummary,BookDraft,ChooseHub,InspoBrowse}.jsx, pages/p6/InDesignChapter.jsx, pages/book1/{BookPage,BookReader}.jsx, lib/imageCache.js
+
+## Iteration 6 — APP4b (Phase 23b): Home Jewels + Room complete
+- **Commit**: b48be9e
+- **Date**: 2026-12-20T05:34Z
+- **Changes**:
+  - New "Home Jewels" chapter (label "Jewels" under 600 pt), between Inspiration and Heart. It shows only when `/hj3/settings` show_chapter is on, or when the meeting is already on that chapter.
+  - JewelStore reads `/hj3/{sid}/store?room=`: room chips + Whole home, hero line, aisles ("Goes with your pattern" first) as horizontal rows (phone ≥180 pt, tablet 290 pt), and a Grid toggle.
+  - Filters (style, material, colour, placement, size) open as bottom sheets, with Clear and "Nothing matches — Clear filters".
+  - The viewer shows the title, description and credit, with ±3 prefetch.
+  - ♥ uses the CARD1 HeartSheet (room on screen preselected, kind `jewel`, several per room) with a 10 s Undo, plus the "Your jewels" tray.
+  - Heart: a Home Jewels slot per room and the link "See Home Jewels for <Room>".
+  - The api() wrapper exposes `setCompleteListener`; Present shows "<Room> is complete — see Home Jewels for <Room>" once per room per meeting.
+  - Customers with no ?project= finds the VV projects that have customers (/meetings/projects, then /vv/customers per project): it opens the only one, or shows "Which project?" (Estimator keeps the server default).
+- **Files modified**: src/p2/jewels.tsx (new), src/p2/heart.tsx, src/api.ts, src/ZoomViewer.tsx, app/(staff)/present/[sid].tsx, app/(staff)/customers/index.tsx
+- **Web files referenced**: present2/JewelStore.jsx, present2/HeartHub.jsx, pages/p5/Present.jsx, backend hj3.py / book2.py (read only)

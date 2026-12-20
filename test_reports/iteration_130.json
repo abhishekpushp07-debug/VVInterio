@@ -1,0 +1,45 @@
+{
+  "summary": "BOOK2 (Phase 20) tested end-to-end on the uitest BOOK2 fixtures. Backend: e1_tests/test_tscheck_book2.py 7/7 passed; new tests/test_book2_api.py 12/12 passed; /api/health and /api/openapi.json both 200. VV A Summary: Your choices shows 9 cards (8 rooms + Whole home), the count reads '41 hearts · 0 to choose', and there are thumbnails and +N overflow tiles. Preview book: I stepped through all 29 pages. Each page has book-draft-mark and the eyebrow 'DRAFT · 20 DECEMBER 2026', with no horizontal overflow, no prices and no blank pages. The Draft PDF downloaded in 7.3–7.8 s (29 pages, 11.3 MB) and every page has the Draft mark (pdftotext). Book options: turning InDesign off gave 29→20 pages, the chosen cover photo showed on the cover, and all-on + Automatic gave back the same 29-page book. On VV B, Confirm with 'anyway' made v1: the version reader has no Draft mark, the Draft tools still show, and the Versions list has only v1. Older family: the options are home/rooms/colours/loved/selections/closing with no cover section; Colours + Home off gave 20→18 pages; reset gave the same page list back; the book PDF downloads with no Draft. The TV mirrors the draft page (5 of 29) with the Draft mark. Isolation passes in both directions. Roles: Estimator and Finance get 403, Consultant gets 200. Phone 390: no horizontal scroll, and the navigator.share path was called with the PDF file (I replaced navigator.share with a fake in the test). I found 2 real frontend bugs (TV focus leak, both readers turning on one arrow key) and 1 race in BookOptions.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/media/0026df92-32a4-56f0-bcf4-2912b4a120fe/{thumb,large}", "issue": "Returns 502. Fixture asset 'Poster for Kitchen 1' (prod1, sb:// Supabase store) has no stored object, possibly removed by /api/storage/supabase/sweep-tests. It shows as a broken tile in Your choices (Kitchen), on draft page 'Inspiration · Kitchen' and as an empty slot in the Book options cover grid. This is a data/storage problem, not BOOK2 logic, but covers() and tile() offer it anyway."},
+      {"endpoint": "vv_rich rooms chapter", "issue": "Rooms with 0 hearts are left out of the 'Each room' pages (VV B v1 has only Living room and Dining out of 8 rooms). Older books show 'We'll design this room together next' for these rooms. Check against the spec ('each room … Still to choose')."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Present.jsx bookFocus + DraftTools (TV mirror)", "issue": "focus() sets lastFocus = {book_page, book_draft:true} when the draft reader turns a page. bookFocus (version reader) then spreads lastFocus, so book_draft:true stays set. Reproduced on VV B: after opening Preview book and clicking version reader dot 3, the session focus was {book_page:3, book_draft:true}, so the TV shows the DRAFT page 3 instead of the confirmed version page. Closing the preview does not clear book_draft either, so the TV keeps showing the draft after 'Close preview'. Fix: bookFocus should drop book_draft, e.g. focus({book_page:n}), and DraftTools should send onDraftPage(null) (or bookFocus) when the preview closes or unmounts.", "selector": "[data-testid=book2-preview-btn], [data-testid=vv-summary] > [data-testid=book-reader]", "priority": "HIGH"},
+      {"component": "BookReader keyboard handler", "issue": "Each BookReader adds a window keydown listener. On VV Summary after Confirm with Preview open, one ArrowRight turns BOTH the draft and the version reader (both went to 2 of 7). The TV focus then also gets two conflicting PATCHes. Only one reader should react, e.g. the focused or most recently used one, or only when the reader is hovered or in view.", "selector": "[data-testid=book-reader]", "priority": "MEDIUM"},
+      {"component": "BookOptions (BookDraft.jsx)", "issue": "Race: in the dev/preview build StrictMode makes 2 GET /book2/options calls. The modal shows after the first response, and the second response then overwrites what the user already changed. Reproduced: re-checking InDesign right after the sheet opened was lost on Save (the stored doc kept indesign:false, while the cover reset to Automatic did save). Fix: add a cancelled flag or AbortController in the effect, or only setO when o is still null.", "selector": "[data-testid=book2-options]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Download draft PDF filename", "issue": "VvSummary never passes the family prop to DraftTools, and the book isn't loaded unless Preview was opened, so the file is 'Your home draft book.pdf' instead of '<family> draft book.pdf'. This also applies to the share sheet title.", "affected_selectors": ["[data-testid=book2-draft-pdf-btn]"]}
+    ],
+    "design_issues": [
+      {"screen": "Draft reader at 390px", "issues": ["The eyebrow 'DRAFT · <date>' sits right on top of the page title / family eyebrow with almost no gap (InDesign · Living room page, cover). Leave space for it or move it.", "The sticky page nav has 29 dots and wraps to 2 rows on the phone."]},
+      {"screen": "VV Summary (desktop)", "issues": ["With Preview open, the reader starts below the fold under Your choices, and turning a page doesn't bring the spread into view. Consider scrolling the reader into view when it opens.", "VV B rooms with 0 hearts show empty cards in Your choices; a short placeholder line would read better."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_book2_api.py", "/app/backend/e1_tests/test_tscheck_book2.py", "/app/test_reports/pytest/book2_api.xml"],
+  "action_items": [
+    "Fix the TV focus leak: the version reader's bookFocus must not carry book_draft:true, and closing the Draft preview must clear book_draft (Present.jsx line 71-73, 119; BookDraft.jsx DraftTools).",
+    "Stop the keyboard from turning both BookReaders at once when the Draft preview and the version reader are both shown.",
+    "Guard the BookOptions load effect so a late or duplicate GET can't overwrite what the user changed.",
+    "Pass the family name to DraftTools so the draft PDF file is named after the family.",
+    "Optional: hide covers and tiles whose media returns errors (Poster for Kitchen 1, Supabase 502); check the spec on whether 0-heart rooms should get an 'Each room' page."
+  ],
+  "critical_code_review_comments": [
+    "book2.tv_page rebuilds the whole vv_rich book (heart_data, covers, gal1) every 500 ms TV poll. Cache it, or build only the page asked for.",
+    "covers() swallows every exception from gal1 with a bare except, which hides real errors.",
+    "vv_rich is used at Confirm, so a version is frozen with whatever Book options are switched on at that moment (e.g. InDesign off), and the Summary doesn't tell staff this. Make sure that is intended.",
+    "Draft PDF is 11.3 MB for 29 pages. That is a heavy file to share from a phone; consider smaller images for the draft."
+  ],
+  "updated_files": ["/app/backend/tests/test_book2_api.py"],
+  "success_rate": {"backend": "100% (19/19)", "frontend": "~85% (all requested flows work; 2 bugs + 1 race found)"},
+  "seed_data_creation": "VV B (session 3d20d9e02cc1, family 5a1c88effb78) now has confirmed v1, as the review request asked. Book options for VV A and the older family were reset (book2_options count = 0). The TV link on 272daee4b912 was ended and the VV B session focus was cleared to {}.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fixture ids: VV A family ded6ca02b224 / unit 471dae3d8f0d / session 272daee4b912 (29 draft pages; 20 with InDesign off). VV B family 5a1c88effb78 / unit b5195ff31c8f / session 3d20d9e02cc1 (v1 confirmed, 7 pages). Older family d4542db393ea / unit e8cd3d70afcb / session 46bb45511352 (20 pages). The older book route is /api/book/families/{fid} (not /book1). Version book: /api/card1/{sid}/versions/{n}. Use case-insensitive 'draft' when checking PDF text; the diagonal mark comes out as split letters. Scope book-next-btn to [data-testid=book2-draft], because the version reader uses the same testids. Wait about 2 s after the Book options sheet opens before toggling (StrictMode double GET).",
+  "rca of the issue": "TV leak: Present.jsx keeps lastFocus.current for the draft reader's focus({book_page, book_draft:true}), and bookFocus does {...lastFocus.current, book_page:n}, so the version reader inherits book_draft. families.tv_chapter then takes the book2.tv_page branch. Repro: VV B Summary → Preview book → click a version reader dot → GET /api/present/3d20d9e02cc1 shows focus {book_page:3, book_draft:true}."
+}

@@ -1,0 +1,23 @@
+{
+  "iteration": 116,
+  "phase": "fix1",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "These were checked in the backend lane only, with no browser check: Mark ready / Back to In progress, the 'Not saved — Retry' state when the network is blocked, Delete → Undo, GLB upload, and toast contrast in dark mode. The fix1 / fix1_trust / fix1_pdfpower tests pass for all of them. 'Improve with AI' was never run for real. Only the cost estimate and Cancel were tested in the UI."},
+    {"type": "note", "severity": "low", "detail": "Matches the briefing's spec deviations: built-in OCR is English only, and AI cost is estimated from text length."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1544..1553 model status/gaps/delete/saved (API)", "name": "e1_tests/test_tscheck_fix1.py + test_tscheck_fix1_trust.py", "lane": "backend", "status": "passed", "evidence": "3 passed; 11 passed (mark_ready_and_revert, item_delete_restore, product_soft_delete_undo_and_hearted_refusal, glb_3d_upload, toasts_are_solid_and_high_contrast, ai_overview_lists_every_paid_feature)"},
+    {"criterion": "JRN-1554..1556 PDF free tier + AI switch/errors (API)", "name": "e1_tests/test_tscheck_fix1_pdfpower.py", "lane": "backend", "status": "passed", "evidence": "9 passed (scanned_page_splits_into_product_blocks, pdf_ai_switch_errors_and_real_spend, ocr_engine_label_in_panels)"},
+    {"criterion": "Regression public/fix1", "name": "e1_tests/test_tscheck_fix1_public.py", "lane": "backend", "status": "passed", "evidence": "8 passed"},
+    {"criterion": "Regression pdf2", "name": "e1_tests/test_tscheck_pdf2.py", "lane": "backend", "status": "passed", "evidence": "9 passed"},
+    {"criterion": "Regression pre5", "name": "e1_tests/test_tscheck_pre5.py", "lane": "backend", "status": "passed", "evidence": "7 passed"},
+    {"criterion": "JRN-1544/1545/1551/1557 Still to add banner + Go, Edit/Archive/Delete on rows, no 'Draft', Studio AI settings incl pdf2+hj", "name": "fix1-model-gaps-and-ai-settings", "lane": "browser", "status": "passed", "evidence": "Model 101: 'Still to add · 6' ('Living room: add 2 more patterns', 'Living room · Sofa: add 8 more products'), Go works, status shows 'In progress'; /studio/ai lists ai-feature-pdf2, ai-feature-hj and the last calls. First run failed because of a regex that was too strict in the check itself, not an app bug."},
+    {"criterion": "JRN-1554/1555 PDF review OCR label, Re-read page, AI estimate + cancel", "name": "fix1-pdf-review-ocr-ai-estimate", "lane": "browser", "status": "passed", "evidence": "pdf-eb76368341cd shows the 'OCR: ...' label and Re-read page; Improve with AI opens a dialog with a cost estimate; Cancel closes it with no run."},
+    {"criterion": "JRN-1560 + Present regression", "name": "fix1-present-regression", "lane": "browser", "status": "passed", "evidence": "/present/6082519799f4 shows Welcome, Your home, InDesign, Inspiration and Choose items."},
+    {"criterion": "JRN-1560 TEST families cleaned", "name": "mongo count families name^'TEST tscheck'", "lane": "backend", "status": "passed", "evidence": "families: 0 named 'TEST tscheck', 48 in total"}
+  ]
+}

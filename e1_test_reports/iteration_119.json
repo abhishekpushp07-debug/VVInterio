@@ -1,0 +1,25 @@
+{
+  "phase": "vvc2",
+  "passed": 10,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"severity": "low", "type": "fixture_gap", "detail": "Kapoor a0f506aabe10 confirmed version has pdf:false (GET /api/vv/customers/a0f506aabe10/versions -> versions[0].pdf=false), so no 'Open PDF' button renders and the book-PDF-in-viewer step could not be tested on the profile. The in-app PDF viewer itself was verified with an attached PDF (vvc2-viewer-and-link-validation). Seed a version with a PDF to cover it fully."},
+    {"severity": "low", "type": "note", "detail": "VvModel 'Auto walk' / 'Gallery' links use min-h-[40px] (below 44 px). They are outside the FIX1 list, so this is an improvement only. Those links also open target=_blank on the model admin page, not inside a meeting."},
+    {"severity": "info", "type": "residue", "detail": "Rows created in the tscheck namespace: customers tscheck-vvc2-visit-*, tscheck-vvc2-viewer-* (with 2 attachments each), one share link on Kapoor (created and revoked). Fixture meetings were started for Mehta (some ended through End meeting; Present re-uses or opens a meeting per flat) and one Two-flat Pearl meeting was opened through the chooser. These are fixture rows, not seed rows. The open Pearl meeting b4e68baeccab was only viewed."}
+  ],
+  "checks": [
+    {"criterion": "Backend API (all VVC2 REQs)", "name": "e1_tests/test_tscheck_vvc2.py", "lane": "backend", "status": "passed", "evidence": "7 passed in 9.15s (present per flat, meetings/hearts/versions, next-step due chips, tower counts+CSV, visit->Visit booked, malformed link refused, switching flat starts new meeting). test_tscheck_vvc1.py run separately: 7 passed"},
+    {"criterion": "JRN-1577/1578 correct flat", "name": "vvc2-present-correct-flat", "lane": "browser", "status": "passed", "evidence": "Mehta Present -> /vv/meet/<id> title 'Veena Vatika · uitest VVC1 Mehta family · Olive 101'; Two-flat -> chooser with 2 flats; Pearl 205 shows Balcony, page has no 'Puja room'/'Marine'/'Study'"},
+    {"criterion": "JRN-1579/1580 shell + TV", "name": "vvc2-shell-end-meeting-tv", "lane": "browser", "status": "passed", "evidence": "Pair TV code shown; /tv paired (tv-screen visible); Open meeting -> End meeting -> Back to profile; meeting row '19 Dec, 9:56 pm · Olive 101 · Meera Kapoor · 1 min · reached Welcome'"},
+    {"criterion": "JRN-1581/1582 hearts + books + share", "name": "vvc2-hearts-books-share", "lane": "browser", "status": "passed", "evidence": "Hearts 'Olive 121 · 1 ♥ / Study · 1 / Pearl 205 · 0 ♥'; Kapoor 'Version 1' listed (fixture has no PDF, see action_items); share link created -> copy toast 'Link copied' -> revoked, row gone"},
+    {"criterion": "JRN-1583/1584 visits + next step", "name": "vvc2-visit-stage-next-step", "lane": "browser", "status": "passed", "evidence": "New tscheck customer: book slot -> log 'Lead → Visit booked'; cancel -> 'Visit booked → Lead · Visit cancelled'; next step picked in app calendar (browser UTC 2026-12-19, IST 2026-12-20) -> chip 'Overdue' (correct IST)"},
+    {"criterion": "JRN-1585/1586/1587 redirects, dashboard, export", "name": "vvc2-redirect-dashboard-export", "lane": "browser", "status": "passed", "evidence": "/present/b4e68baeccab -> /vv/meet/b4e68baeccab in VV shell; Olive tower '142 customers · 85 presented · 56 confirmed' (matches GET tower-stats); CSV header 'Family,Ref,Stage,Flats,Members,Primary phone,Next step,Next step note,Updated' with no prices; Front desk has no Export button. A first run flaked because the assertion matched the 0-fallback before stats loaded; tightened."},
+    {"criterion": "JRN-1588/1589 viewer + link validation", "name": "vvc2-viewer-and-link-validation", "lane": "browser", "status": "passed", "evidence": "PNG and PDF attachments open in vv-viewer (img/iframe) with exactly 1 Close and no new page; Olive model walkthrough 'not a link at all' -> 400 + 'This link doesn't look right — check it starts with https://'"},
+    {"criterion": "JRN-1590 layout", "name": "vvc2-layout-1024-390-viewonly", "lane": "browser", "status": "passed", "evidence": "Consultant model page: exactly one 'View only'; 1024: all 6 chapter chips inside the viewport and Summary in viewport; Live Helper hidden in meeting; 390: meet title not clipped, Back to profile ≥44 px"},
+    {"criterion": "JRN-1591 regression", "name": "fix1-present-regression", "lane": "browser", "status": "passed", "evidence": "Existing non-VV family Present check re-run by name: passed"},
+    {"criterion": "JRN-1591 regression (no new tabs in VV meeting)", "name": "vvc2-viewer-and-link-validation", "lane": "browser", "status": "passed", "evidence": "context.pages() count unchanged after opening attachments; VV meeting flows stayed in /vv/meet and returned to /vv/customers"}
+  ],
+  "notes": "Console errors were only dev-server websocket/401 noise. Not exercised: Live Helper hiding while scrolling at 390 (it was hidden in the meeting throughout)."
+}

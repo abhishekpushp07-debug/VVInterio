@@ -1,0 +1,77 @@
+{
+  "summary": "VVC1 (Customers inside Veena Vatika) tested on fixture 'uitest VVC1' (project 9180276555b1) through the API (new pytest file, 8/8 pass; E1 test_tscheck_vvc1 7/7 pass) and the browser as Front desk, Sales Manager, Owner and Estimator. JRN-1561..1574 and JRN-1576 all pass in the UI. Big finding, now fixed: running E1's test_tscheck_vvc1.py wiped the 600 bulk customers of the uitest VVC1 fixture. The cause was an id clash in uitest_vvc1_fixture.make(), fixed in the test file, and the 600 rows were put back. JRN-1575 at 1024 px fails: the members inputs on the profile are squashed to 34-47 px wide. Two other controls are under 44 px. Q-1909: the Must target (1000 ms) is met when moving inside the app (tab to list 570-640 ms, profile 400-490 ms). It is missed on a cold page load (1.1-1.4 s). The Plan target (400 ms) is not met.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "e1_tests/uitest_vvc1_fixture.py make()", "issue": "FIXED BY TESTER. The bulk customers used ids vvc1{i:08d} whatever the name or phone prefix was. When test_tscheck_vvc1 ran make('tscheck VVC1') and then drop('tscheck VVC1'), it deleted by id and took the 600 uitest VVC1 bulk customers with it (Customers went from 602 to 2). The ids now get a 't' when the prefix isn't '61'. The 600 rows were put back with e1_tests/vvc1_restore_bulk.py (same ids and logic). Running test_tscheck_vvc1 again leaves uitest at 603 rows."},
+      {"endpoint": "POST /api/vv/customers/{fid}/restore", "issue": "Restore doesn't check the phone again. If another family took the same mobile while this one was deleted, restoring leaves two families with one phone."},
+      {"endpoint": "connect() Move here (vvc1.py)", "issue": "It removes the flat from the old owner and then calls fam.add_flat, with no transaction or rollback. If add_flat fails, the flat ends up with no family."},
+      {"endpoint": "POST /api/vv/customers/{fid}/unadopt", "issue": "Only unsets project_scope. Any VV flats connected while the family was in VV stay on what is now a non-VV family in /families."},
+      {"endpoint": "GET /api/vv/customers/{fid}", "issue": "The list masks phones, but the profile shows the full mobile and member phones to view-only roles (Estimator, Designer). Check this is intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "VvCustomer Members grid at 1024 px", "issue": "The grid sm:grid-cols-[1.2fr_0.8fr_1fr_1.2fr_auto] sits in the narrow left column of lg:grid-cols-2 with the sidebar showing. At 1024x768 the name / relation / phone / email inputs are 47 / 34 / 39 / 47 px wide and can't really be used. Breaks JRN-1575.", "selector": "[data-testid^=vv-cust-member-]", "priority": "HIGH"},
+      {"component": "VvShell back button and InlineName edit", "issue": "Tap targets are under 44 px: vv-back is 40x40 and vv-cust-name-edit (pencil) is 28x28, at both 390 and 1024 px.", "selector": "[data-testid=vv-back], [data-testid=vv-cust-name-edit]", "priority": "MEDIUM"},
+      {"component": "Estimator on VV Customers", "issue": "An Estimator can open /vv/customers and the page shows View only correctly. But the Towers tab and the back button go to /vv, which says 'Veena Vatika is for the owner, designers, consultants and the front desk' (a dead end). The sidebar has no entry to reach Customers either.", "selector": "[data-testid=vv-tab-towers]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Present (/present/<sid>) opened from a VV profile", "issues": ["The 'uitest VVC1 · Olive' chip sits on top of the 'Marine · 2 BHK' heading at the top left at 1920 px.", "Sharma's flats are Olive 116 and Pearl 202, but the presentation opens on Marine · 2 BHK content. Check that this is the intended flat type."]},
+      {"screen": "Olive tower page (/vv/towers/74ca5b4cd281) as Front desk", "issues": ["The header shows two 'View only' badges side by side."]},
+      {"screen": "VV Customers at 390 px", "issues": ["The Live Helper floating button covers the stage chip of the second row.", "The search placeholder is cut off ('Name, phone or flat (Olive 1')."]},
+      {"screen": "VV profile", "issues": ["Bottom-centre toasts stack over the Flats card's 'Connect flat' button for about 10 s after actions."]},
+      {"screen": "FIX1 model product cards", "issues": ["The edit / archive / delete buttons are h-7 (28 px) tap targets."]}
+    ]
+  },
+  "passed_flows": [
+    "Customers list: 602 shown, tabs, red VV shell",
+    "JRN-1561: Front desk adds 'uitest VVC1 Sharma' with 2 members and phone 6177712345, and the VV profile opens (3a4f9bcb6cfa)",
+    "JRN-1562: the duplicate message is exactly 'This phone belongs to uitest VVC1 Mehta family (uitest VVC1)' and Open links to /vv/customers/1079e9395e4b?project=9180276555b1",
+    "JRN-1563: Olive 116 connected through the picker. The tower dialog shows 'uitest VVC1 Sharma family · Lead' and Open profile (Front desk is view-only for towers)",
+    "JRN-1564: Front desk is refused with '... only the Owner or a Sales Manager can move it'. Sales Manager gets the ask 'Olive 116 belongs to uitest VVC1 Sharma family — Move here?', moves it, and Undo gives it back to Sharma",
+    "JRN-1565: Pearl 202 connected, unlinked ('Unlinked Pearl 202' with Undo), and Undo reconnects it",
+    "JRN-1566: Call log line 'Call · Neha Joshi · time'. Stage log line 'Lead → Visit booked · Neha Joshi · time'",
+    "JRN-1567: PNG attached and opens in a new blob: tab",
+    "JRN-1568: Olive 120 'No customer' → Connect customer → dialog prefilled 'For Olive 120' → saved and linked (that TEST_ customer was removed afterwards)",
+    "JRN-1569/1570: note '604 Veena Vatika customers are managed in Veena Vatika → Customers'; Mehta is not on /families; /families/1079e9395e4b redirects to /vv/customers/1079e9395e4b?project=9180276555b1",
+    "JRN-1571: Owner moves 'uitest VVC1 outside family' in (it shows in Customers) and Undo sends it back to Families",
+    "JRN-1572: deleting Kapoor shows 'Has a confirmed book — archive instead'. Another customer is soft-deleted, then Undo restores it and reopens its profile",
+    "JRN-1573: Estimator sees View only, no Add / adopt / connect / unlink / delete / archive / log / attach, and the inputs and stage chips are disabled",
+    "JRN-1574: searching 6100000001, 'mehta' or 'Olive 101' gives 1 row (Mehta). Olive + Lead gives chip 31 = shown 31 = rows 31",
+    "JRN-1575: no horizontal scroll and no prices at 390 or 1024 px (but see the members grid bug)",
+    "JRN-1576: in dark scheme, success / error / warning toasts are text #F5F5F5 on #1C1C1E (15.6:1), with icons 9.8 / 7.5 / 9.2:1. Mark ready ↔ Back to In progress works and the model was left In progress. Deleting a product shows Deleted + Undo and Restored (the first product is refused with 'Used by 1 family — archive instead', which is expected). A valid GLB upload ticks the 3D plan",
+    "Regression: /api/health and /api/openapi.json OK; the non-VV family /families/c2e14e50a00b opens normally; Present from the VV profile opens /present/c9e3a46a3a26"
+  ],
+  "performance_q1909": {
+    "api_ms": "list 77-184, profile 77-182",
+    "browser_in_app_tab_to_list_ms": [614, 605, 631, 568, 642],
+    "browser_profile_open_ms": [406, 486, 434, 478, 491],
+    "browser_cold_full_load_list_ms": [1367, 1175, 1097, 1191, 1080],
+    "verdict": "Must ≤1000 ms is met when moving inside the app and missed on a cold load. Plan ≤400 ms is not met. Most of the time is spent drawing 200 glass rows (backdrop-filter), not in the API."
+  },
+  "test_report_links": ["/app/backend/tests/test_vvc1_customers_api.py", "/app/test_reports/pytest/vvc1_api.xml", "/app/backend/e1_tests/test_tscheck_vvc1.py"],
+  "action_items": [
+    "Fix the VvCustomer Members grid at about 1024 px: switch on wider columns only (e.g. xl:grid-cols-[...] or a 2-column layout inside the card) so the inputs are at least 120 px",
+    "Make vv-back and vv-cust-name-edit at least 44x44",
+    "Estimator: hide the Towers tab and point the back button somewhere it can open (or allow it read-only /vv), and add a way to reach Customers",
+    "Present header: the 'uitest VVC1 · Olive' chip overlaps the title. Check which flat type a multi-flat VV customer presents",
+    "Q-1909 Plan target: render fewer rows at first (e.g. 50 with Show more) and/or drop backdrop-filter on list rows. A cold load of 1.1-1.4 s is over the Must target",
+    "Re-check the phone on restore; make Move here safe if add_flat fails; decide what unadopt does with VV flats",
+    "Remove the duplicate 'View only' badge on the tower header"
+  ],
+  "critical_code_review_comments": [
+    "uitest_vvc1_fixture.make(): fixed ids shared between the uitest and tscheck runs led to data loss in a shared fixture. Fixed. Consider adding a unique index on projects.id so this can't happen silently",
+    "VvCustomers search: the debounce has no guard against stale responses, so a slow earlier request can overwrite newer results",
+    "GET /vv/customers sends the full list (602+ rows) with no paging; only 200 are shown. Fine today, but add limit/offset as the list grows",
+    "add_customer: phone(b.mobile) keeps the last 10 digits, so a pasted '+91 61...' works, but an 11-digit typo is silently cut instead of rejected"
+  ],
+  "updated_files": ["/app/backend/e1_tests/uitest_vvc1_fixture.py (bulk id prefix fix, one line)", "/app/backend/e1_tests/vvc1_restore_bulk.py (new: restores the uitest bulk rows)", "/app/backend/tests/test_vvc1_customers_api.py (new)"],
+  "success_rate": {"backend": "100% (8/8 new API tests + 7/7 E1 tests)", "frontend": "about 90% (every journey passes; JRN-1575 fails at 1024 px on the members grid; Q-1909 Plan target missed)"},
+  "seed_data_creation": "Kept: 'uitest VVC1 Sharma family' (3a4f9bcb6cfa, phone 6177712345, Olive 116 + Pearl 202, stage Visit booked, one Call log, attachment TEST_vvc1.png, one present session c9e3a46a3a26). Removed by id: TEST_vvc1 A/B (API test) and TEST_vvc1 Olive120 (d917eb2ad82c); Olive 120 is free again. FIX1 model b117c6741117 has TEST_fix1.glb as its 3D plan and is left In progress. The 600 uitest bulk customers were put back (ids vvc100000000..599).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fixture ids: project 9180276555b1, Olive tower 74ca5b4cd281, Mehta 1079e9395e4b (Olive 101), Kapoor 5b85bd50ea84 (confirmed, Olive 102), Sharma 3a4f9bcb6cfa (Olive 116 + Pearl 202). The uitest list should show 603 customers (602 + Sharma). Run API tests with: REACT_APP_BACKEND_URL=... pytest tests/test_vvc1_customers_api.py -n 0. If bulk rows go missing again, run python e1_tests/vvc1_restore_bulk.py. Estimator has no /vv access, only Customers.",
+  "rca of the issue": "Bulk data loss: uitest_vvc1_fixture.make() inserted bulk rows with id f'vvc1{i:08d}' whatever the name was. test_tscheck_vvc1 calls make('tscheck VVC1'), so the projects collection (which has no unique index on id) held two documents per id. drop('tscheck VVC1') then ran delete_many({'id': {'$in': fids}}) and removed both copies, wiping the uitest fixture's 600 bulk customers. Reproduced: before the tests 602, after test_tscheck_vvc1 2. Fixed by giving the id a 't' when the prefix isn't '61', then restoring the rows; after a re-run the count stays 603."
+}

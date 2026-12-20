@@ -1,0 +1,11 @@
+{"passed":1,"failed":0,"retest_needed":true,"bugs":[],
+"action_items":[{"type":"fixture_missing","severity":"high","detail":"The 6 browser checks have meeting session ids hardcoded: a021549b00ec and 4a8a7d13d7b4. Both now return 404 from GET /api/present/sessions/{sid}. Opening /present/<sid> sends the browser to the family page, and that family ('tscheck sdet IND2x VV family', FS-2026-11343) is marked Archived. So the seed fact that the fixtures from iteration_124 still exist is wrong: these sessions were removed or ended. Main agent: re-create the IND2 meeting sessions (VV family and the older family) and pass the new session ids, or let the tester re-author the checks with fresh session ids. The briefing currently forbids re-authoring."}],
+"checks":[
+{"criterion":"IND2 backend suite","name":"test_tscheck_ind2*.py","lane":"backend","status":"passed","evidence":"29 passed in 14.10s"},
+{"criterion":"JRN-1608 classic main view","name":"ind2-classic-main-view","lane":"browser","status":"blocked","evidence":"/present/a021549b00ec redirected to the Archived family page; p2-indesign-classic not found; session API 404"},
+{"criterion":"JRN-1609 owner view setting","name":"ind2-owner-view-setting","lane":"browser","status":"blocked","evidence":"p2-sub-designs not found; same missing session"},
+{"criterion":"JRN-1611 inspiration curated","name":"ind2-indesign-inspiration-curated","lane":"browser","status":"blocked","evidence":"p2-sub-inspiration not found; same missing session"},
+{"criterion":"JRN-1613 heart two taps undo","name":"ind2-heart-two-taps-undo","lane":"browser","status":"blocked","evidence":"p2-sub-designs not found; same missing session"},
+{"criterion":"JRN-1615 home vibe whole home","name":"ind2-home-vibe-whole-home","lane":"browser","status":"blocked","evidence":"p2-sub-vibe not found; same missing session"},
+{"criterion":"JRN-1621 board viewer speed x3","name":"ind2-viewer-speed-tv","lane":"browser","status":"blocked","evidence":"Run 1 stopped before any timing: p2-sub-designs not found. Runs 2 and 3 skipped. No max time recorded."}
+]}

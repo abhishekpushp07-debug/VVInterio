@@ -1,0 +1,30 @@
+{
+  "passed": 6,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-1621 board viewer speed recheck",
+      "title": "A warm board-viewer step went over the 150 ms limit in 1 of 3 runs (max 221 ms)",
+      "evidence": "The check ind2-viewer-speed-tv ran 3 full times on session 664d554366d7. Run A steps were [48,173,221,215,33,31,32,32,30,35]: 3 steps over 150 ms, FAIL. Run B steps were [33,32,33,149,105,75,32,32,30,36], max 149, pass. Run C steps were [37,32,31,32,32,32,100,79,30,32], max 100, pass. Max across the 3 runs is 221 ms. Images were never stretched (aspect diff 0). No price (₹) showed on the viewer or the TV. The TV showed the '♥ Whole home' chip. An earlier attempt hit a temporary CORS error and was not counted. A later curl showed CORS healthy: access-control-allow-origin: http://localhost:3000. The slow steps come right after the 10-step warm-up, so the next images were probably not fully preloaded."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "fixture_note",
+      "severity": "low",
+      "detail": "make('sdet IND2z') cannot build the VV half. pre='65' fails because the customer phone 6500000001 already exists (duplicate_phone). With pre='73', POST /vv/projects returns 409 'Veena Vatika already exists', because only one VV project is allowed. Only the older family was created: 9e350bc3daf6, flat A-105, earlier loves minimal-1 and minimal-2. A new meeting session was started for it: 664d554366d7. The mutating checks run on that session. The VV classic view was checked read-only on reference session 7687b48f8a74. Note: the heart and owner checks now run on the older family, not a VV family."
+    }
+  ],
+  "checks": [
+    {"criterion": "IND2 backend suite", "name": "e1_tests -k ind2", "lane": "backend", "status": "passed", "evidence": "29 passed in 16.16s"},
+    {"criterion": "JRN-1608 ind2-classic-main-view", "name": "ind2-classic-main-view", "lane": "browser", "status": "passed", "evidence": "Checked VV session 7687b48f8a74 and older-family session 664d554366d7. Designs, Inspiration, Vibe, Rooms and Colours all showed content in the classic view. No 'Classic view (staff)' toggle. No indesign-no-flat-type."},
+    {"criterion": "JRN-1609 ind2-owner-view-setting", "name": "ind2-owner-view-setting", "lane": "browser", "status": "passed", "evidence": "Owner switched to Cards: cards-designs showed and the classic view was gone. Switched back to Classic: style-heart-minimal-1 was still filled (the earlier love was kept). The view setting was left on Classic."},
+    {"criterion": "JRN-1611 ind2-indesign-inspiration-curated", "name": "ind2-indesign-inspiration-curated", "lane": "browser", "status": "passed", "evidence": "48 curated boards. 0 woa-view, 0 woa-card and 0 p4-row (raw pool pictures) in the Inspiration tab."},
+    {"criterion": "JRN-1613 ind2-heart-two-taps-undo", "name": "ind2-heart-two-taps-undo", "lane": "browser", "status": "passed", "evidence": "2 taps on minimal-5 saved it with the room chip. Undo was still visible after 7 s and set the heart back to unfilled. After a reload it was still unfilled."},
+    {"criterion": "JRN-1615 ind2-home-vibe-whole-home", "name": "ind2-home-vibe-whole-home", "lane": "browser", "status": "passed", "evidence": "The Home Vibe heart picker opened with Whole home preselected (data-preselected=true). The chip read 'Whole home'. Removed afterwards."},
+    {"criterion": "JRN-1621 board viewer speed recheck", "name": "ind2-viewer-speed-tv", "lane": "browser", "status": "failed", "evidence": "3 runs. Max step per run: 221 / 149 / 100 ms. Overall max 221 ms, over the 150 ms limit. See bugs[]."}
+  ],
+  "cleanup": "card1_selections for family 9e350bc3daf6 is now 0. The board heart left by the failed run (id d1138f70cd04, created by this check) was deleted by id. The view setting was restored to Classic. No seeded rows were touched."
+}

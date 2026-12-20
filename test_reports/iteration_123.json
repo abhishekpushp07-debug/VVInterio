@@ -1,0 +1,45 @@
+{
+  "summary": "IND2 (InDesign restored + one-tap room hearts) tested on backend and frontend against the public URL. Backend: E1 test_tscheck_ind2 11/11 passed, my new tests/test_ind2_iter123.py 9/9 passed, test_tscheck_gal1 passed. UI: the classic InDesign is the main view (p2-indesign-classic with the 5 sub-tabs, and there is no p2-classic-toggle). The Owner setting Card grid / Classic works end to end. Design ♥ works: picker, last room preselected (still after reload), chip, 10 s Undo toast, Remove ♥, and the error toast 'Couldn't save — try again'. Saving takes 2 taps (Q-1925). Earlier Love/Maybe/No reactions show correctly and the DB reactions stay unchanged after heart, unheart and undo. Vibe ♥ preselects Whole home. Palette ♥ preselects its own room. InDesign → Inspiration shows only MB- boards (Q-1927 = 0 raw pool pictures). Covers: no duplicates and no 'Illustrative' text on Minimal/Modern/Luxe for both families (Q-1926 = 0). VV model InDesign type shows 'Automatic · 3 BHK · 3C' and 'Guessed from 3 bedrooms'; setting a type changes the flat type and rooms; set back to Automatic. VV Present InDesign shows classic designs and Colours shows 12 rooms. Hearts land in the Choose items hub (room 'Also loved' + Whole home) and in the Summary Your picks. TV follows the Designs tab, the opened design and the opened board, shows tv-heart-chip after a live heart, and shows no ₹. WoA by category includes pool pictures/specific with no repeated keys. GAL1 player is exactly 82vh at 1024 and 1280. Compare and Room by Room still work. One HIGH UI bug was found and fixed: the room picker opened behind the board viewer.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/public/tv/state (indesign + viewer)", "issue": "indesign.heart is the last ♥ made in the meeting (focus.heart), not the heart state of the design on screen. Repro: ♥ minimal-2 → Dining, then open minimal-1 (already ♥ Living room). The TV shows '♥ Dining' over the Rice Paper picture. If minimal-1 was hearted earlier and nothing was hearted live, the TV shows no chip at all."},
+      {"endpoint": "e1_tests/test_tscheck_ind2.py::test_covers_real_and_never_repeated", "issue": "The test loops over theme 'luxe', but the Luxe theme code is 'royal'. GET /families/{fid}/indesign?theme=luxe returns 0 styles, so the Luxe cover check passes without checking anything. My test uses 'royal' (24 styles, no duplicates)."},
+      {"endpoint": "GET /api/vv/models/{mid}/indesign-type options", "issue": "Several options share the same label (e.g. '2 BHK · 2A — 2 BHK Type A' appears 3 times with different ids). The Owner cannot tell them apart."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "RoomHeart picker inside BoardViewer (InDesign → Inspiration → open board)", "issue": "The PopoverContent had z-50 and the viewer is z-[80], so the room picker opened behind the viewer. You could not save or Remove ♥ from the viewer. FIXED by adding z-[300] to the PopoverContent in RoomHeart.jsx, then retested: hearting Dining and Remove ♥ inside the viewer both work.", "selector": "[data-testid=insp-viewer] [data-testid=board-heart-<code>] → [data-testid=board-heart-<code>-picker]", "priority": "HIGH (fixed)"}
+    ],
+    "integration_issues": [
+      {"flow": "Palette ♥ preselect on a VV flat (Colours room → model space via matchSpace)", "issue": "'Master washroom' (MBA01) preselects 'Master bedroom', which is the wrong room. 'Kids bedroom' (KBR01) preselects 'Bedroom 2' rather than 'Guest/Child room'. The synonym group 'master' matches before the bathroom check, and the kids group includes '2'. Washroom, Puja, Utility and Foyer go to Whole home, which is fine.", "affected_selectors": ["palette-heart-MBA01-*", "palette-heart-KBR01-*"]},
+      {"flow": "Board ♥ preselect", "issue": "With no last room yet, a Balcony board (MB-224) preselects the flat's first room (Main bedroom), not the board's own room. Consider presetting a board's room the way palettes do.", "affected_selectors": ["board-heart-MB-224-room-BR01"]}
+    ],
+    "design_issues": [
+      {"screen": "Present InDesign (VV) Designs / Colours", "issues": ["The family-facing screen shows 'Staff only: Add room sizes to see what fits' and 'Staff only: Choose a design to match colours to it'."]},
+      {"screen": "Present InDesign → Inspiration / Home Vibe / WoA filters", "issues": ["Filters use native <select> dropdowns, unlike the glass UI elsewhere."]},
+      {"screen": "Present at 768px", "issues": ["The chapter pill bar is clipped: 'Inspiration' is cut off under the right-hand buttons."]},
+      {"screen": "Designs Minimal 07–09 covers", "issues": ["Some covers look like generic stock interiors (e.g. a fireplace) rather than VV renders. Please check that they are the intended real renders."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_ind2_iter123.py", "/app/test_reports/pytest/ind2_iter123.xml", "/app/backend/e1_tests/test_tscheck_ind2.py"],
+  "action_items": [
+    "Make the TV ♥ chip item-specific: when a design or board is open, show that item's heart chip (from the hearts state), not the last focus.heart.",
+    "Fix matchSpace: bath/washroom names should not map to bedroom spaces, and 'kids' should prefer Guest/Child over 'Bedroom 2'.",
+    "Fix the E1 test to use theme 'royal' instead of 'luxe'.",
+    "Make the VV InDesign type option labels unique (add the layout name or project).",
+    "Optional: board ♥ preselects the board's room; hide 'Staff only' hints on family-facing screens."
+  ],
+  "critical_code_review_comments": [
+    "RoomHeart.jsx: Undo after save calls post(body(c, roomOf(before))) but uses only rooms[0] of the previous heart. A multi-room previous heart is not restored exactly. Consider using the /card1/{sid}/undo endpoint with undo_id, which the backend already returns.",
+    "RoomHeart.jsx: the 'Maybe' tag sets open=true on the Popover without the trigger anchor being clicked. It works, but the tag is outside the PopoverTrigger.",
+    "ind2.type_options runs a distinct + aggregate on every GET /vv/models/{mid}/indesign-type and on every layout_for_unit call. This could be cached because Present calls it often."
+  ],
+  "updated_files": ["/app/frontend/src/present2/RoomHeart.jsx (PopoverContent z-[300])", "/app/backend/tests/test_ind2_iter123.py (new)"],
+  "success_rate": {"backend": "100% (20/20 IND2 tests; card1 fixture errors pre-existing)", "frontend": "95% (1 HIGH bug fixed; TV chip semantics + palette mapping minor)"},
+  "seed_data_creation": "None. All hearts I added (design/board/vibe/palette, TEST_ titled via API) were removed, and both sessions have 0 selections. The compare toggles on minimal-1/2 (older family) were reset to []. InDesign view is back on classic and the Olive model type is back on Automatic. The earlier reactions are unchanged {minimal-1: love, minimal-2: love, minimal-3: maybe, minimal-4: no}. POST /vv/customers/9db140579285/present returned session 48cf87d07d21 for the GAL1 check, which may be existing or new. 'Choose this style' was not clicked (it writes the chosen style). Only checked that it is visible.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Theme codes: minimal/modern/royal ('Luxe' = royal). The TV follows the sub-tab: PATCH /present/{sid} {chapter:'indesign', sub:'designs'} → tv state has 'indesign'. sub 'colours' gives moodboards/colours. The /tv page is paired by setting localStorage 'vv_tv_token' after claim (CodeInput testid tv-code-input). In the BoardViewer, testids are duplicated between grid and viewer, so scope them to [data-testid=insp-viewer]. tv-waiting is only reached when the InDesign view has no styles/film/fit. It was not reached naturally with these fixtures and is not verified. Undo after the GAL1 X-Forwarded-Host loopback check relies on the E1 gal1 tests."
+}

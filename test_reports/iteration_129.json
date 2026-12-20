@@ -1,0 +1,51 @@
+{
+  "summary": "HRT1 Heart hub tested end-to-end (backend pytest + Playwright on tablet 1024, phone 390, TV 1920). Almost everything works: labels read 'Heart' with no 'Choose items' text in the UI, VV family A shows 13 hearts in the right rooms plus Whole home with correct counts and Default rows, Remove/Move each with a 10 s Undo that puts back the exact same row, the 'Replace TEST_Dining pattern in Dining?' prompt (Cancel keeps both, Replace swaps), the failure toast, the viewer (arrows, no heart button, no prices), older-family tabs, earlier picks and favourites ('Manage in Items & swaps'), the Items & swaps swap + 'Undo last change', the TV (tv-hub 'Heart', follows the room in view within 2 s, mirrors the open pick, TvCustomise on Items & swaps), isolation for family B, the 390 px bar at 56 px, the empty state, and VV Confirm (v1 confirmed). ONE HIGH BUG: Choose/Change does not deep-link. Inspiration opens at the previous Inspiration tab and room instead of the tapped room and category.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "hrt1.rooms_of / GET /api/hrt1/{sid}/heart", "issue": "A flat counts as VV only if its model pack has a non-empty spaces list. VV family B (unit e423821b41f4) has a pack with 0 spaces, so it returns vv=false. It gets the older-family view: no Confirm, no Default/Not chosen rows. Its heart (stored with family A's Living room id) lands in Whole home."},
+      {"endpoint": "POST /api/hrt1/{sid}/move", "issue": "Moving the 'Kerala Teak Courtyard' board into Dining, which already has a vibe and a board, gives no Replace prompt. Only rows saved with look=true clash. This may be correct under CARD1 rules; please confirm it is intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HeartHub Choose/Change -> Inspiration deep link", "issue": "Tapping Change on the Dining pattern (heart-31f448000d-2-change) opened Inspiration > Pattern > Living room. Tapping Change on the Sofa (heart-f9656c77ab-3-change) opened the Pattern tab instead of Specific > Sofa. The PATCH from go() is correct ({chapter:'inspiration', sub:'specific', focus:{p3_space, p3_cat}}), but a second PATCH {sub:'pattern', focus:{p3_space:'f9656c77ab'}} from InspirationShell overwrites it straight after.", "selector": "[data-testid^=heart-][data-testid$=-change], [data-testid$=-choose]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Heart hub (tablet 1024)", "issues": [
+        "On tiles that have Change + Move + Remove (the Pattern and Sofa tiles), Move/Remove wrap onto a second line. The grid rows look ragged.",
+        "Top line and count say '1 hearts' (family B): the plural is wrong.",
+        "On earlier picks the chip and the category label both say 'Earlier pick', so the text is repeated.",
+        "Default rows show generic titles 'Product' / 'Pattern' (Cushions Default, Dining Default pattern) instead of the default item's name. The fixture data may be the cause.",
+        "Older family: 10 empty layout rooms each show 'Nothing hearted here yet', which makes a long scroll before Whole home.",
+        "Family B: the Move button opens a menu with no targets (no rooms, and a picture can't go to Whole home)."
+      ]},
+      {"screen": "Present (TV paired)", "issues": ["The 'TV connected / End TV session' pill (bottom-left) covers the Heart tiles under it. This is older behaviour."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_hrt1_heart_t1.py", "/app/backend/e1_tests/test_tscheck_hrt1.py", "/app/test_reports/pytest/hrt1_t1.xml"],
+  "action_items": [
+    "HIGH: fix the Choose/Change deep link. In Present.jsx patch(), when body.chapter is set, also set body.sub and body.focus optimistically (setS(x => ({...x, chapter, sub, focus}))). Or have InspirationShell take its init from the latest s.sub / s.focus, e.g. key={s.sub+s.focus?.p3_space+s.focus?.p3_cat}, so it doesn't mount with the stale tab and room and then PATCH them back.",
+    "Decide whether a VV flat whose pack has 0 spaces (family B) should still count as VV (vv=true); today rooms_of decides on the length of the spaces list.",
+    "Pluralise 'hearts' (1 heart) on the Heart top line and the TV.",
+    "Hide the Move button when its menu would be empty.",
+    "Optional: fix the ragged action rows on tiles and the repeated 'Earlier pick' text."
+  ],
+  "critical_code_review_comments": [
+    "Present.jsx patch() only applies `chapter` optimistically. Child chapters that read s.sub / s.focus at mount (InspirationShell useState(init)) get stale values and PATCH them back, which overwrites the server state. This is the root cause of the deep-link bug.",
+    "hrt1 remove/move save the family's whole card1_selections set (prev) for Undo. Undo restores that whole set, so a heart added from the family phone during the 10 s window would be lost. Consider an undo that only touches the affected rows.",
+    "In move(), card1.room_cats(uid) is called twice for product moves; call it once.",
+    "When there are 0 hearts, Room() for Whole home renders data-testid 'heart-room-null-empty' (sp.id is null). Use 'whole' to match the other Whole home testids.",
+    "ChooseHub default component (heading 'Choose items') is no longer rendered; only its helpers are imported. Remove the dead UI or rename it.",
+    "TvHub renders only items with asset_id; items that only have an img URL would show an empty tile on TV (all fixture items had assets, so none appeared)."
+  ],
+  "updated_files": ["/app/backend/tests/test_hrt1_heart_t1.py"],
+  "success_rate": {"backend": "100% (10/10 e1 HRT1 tests + 8/8 new tests; /api/health and /api/openapi.json 200)", "frontend": "~92% (12 of 13 feature checks pass; Choose/Change deep link fails)"},
+  "test_credentials": "owner@vvinterio.test / VVstudio#2026",
+  "seed_data_creation": "Hearted 'TEST_Dining pattern' (pattern:6f9b9c6801ef) into family A's Dining via POST /api/card1/aedd19ac103f/heart to check the Replace prompt, then removed it (family A is back to 13 hearts). VV Confirm on family A created v1 (it includes that TEST pattern), so family A's badge now reads 'Changed since v1'. Two TV sessions were paired and ended. On the older fixture, the swap + 'Undo last change' in Items & swaps raised sels.version from 14 to 16 and added 2 entries to sels.changes ('Changed' + 'Undone'). swaps and favourites are identical, but the sels and summary hashes in hrt1_snapshot no longer match the before snapshot. This comes from the existing Customise undo, not from Heart. card1, book, book_pages, price and quotes match.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fixture ids: A session aedd19ac103f (Living f9656c77ab, Dining 31f448000d), B 722d586b25a7, older e5d06d67980d (rooms MBR01..., native hearts f9431f22c564 / 9e9c0809f163), BOOK1 310e95a826f4. Pair the TV with page.request + show-on-tv-btn, then type the code into tv-code-input-0 on /tv in a second page. To retest the deep link: click heart-31f448000d-2-change and expect p3-chip-pattern-31f448000d to be active; click heart-f9656c77ab-3-change and expect p3-tab-specific. Family A now has v1 confirmed. Only use API Heart actions on the uitest fixtures.",
+  "rca of the issue": "Choose/Change deep link: HeartHub a.go() calls patch({chapter:'inspiration', sub, focus}). Present.patch sets only {chapter} in state right away, so InspirationShell mounts with init = old s.sub ('pattern') and old s.focus.p3_space (Living). Its useInspo effect then PATCHes {sub:'pattern', focus:{p3_space: Living}}, which overwrites the correct PATCH. Network trace: PATCH 1 {chapter:'inspiration', sub:'specific', focus:{p3_space:'f9656c77ab', p3_cat:'3f40535b1689'}}, then PATCH 2 {sub:'pattern', focus:{p3_space:'f9656c77ab'}}. Fix: set sub and focus optimistically along with chapter, or re-key InspirationShell on them."
+}

@@ -1,0 +1,53 @@
+{
+  "summary": "FIX1 (Studio trust) tested end to end on the public preview URL using the 'uitest Veena Vatika audit' fixture (Model 102 07e6b8ade998), plus two temporary tscheck projects that were dropped afterwards. Backend: the internal suite test_tscheck_fix1_trust.py passed 10, with 1 skipped (a paid-AI guard). My new public-URL suite test_tscheck_fix1_public.py passed 8/8. UI checks covered: status pill, Still to add banner and Go, Mark ready and Back to In progress, Saved pill, the Not saved Retry path (a 500 forced with page.route), suggested space chips, item Edit/Archive/Delete, Delete with Undo, the recently deleted panel with Restore, tower page gap counts, PDF page chips and Re-read, the AI page for Owner and Designer, and toasts in light and dark mode. All core flows work. One integration bug and a few minor issues were found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/vv/models/{mid} gaps_list", "issue": "Once spaces exist and there is no walkthrough or gallery, the essential is missing but gaps_list returns 'Add a walkthrough link' and 'Add a gallery link' as two lines, both essential:false. The banner therefore marks nothing as '· needed to mark ready', yet Mark ready returns 409 'Add a walkthrough or a gallery link first'. Weakens REQ-2045."},
+      {"endpoint": "GET /api/paid-ai/overview", "issue": "cap is null for every feature except pdf2 and hj, so the UI shows '—', even where the label states a cap (MBR3 ₹1,500, VIBE2 ₹1,500, MBR6 ₹800 …). REQ-2062 asks for the cap of each feature. 'month' also adds cost_inr and cost_usd into one number, mixing currencies."},
+      {"endpoint": "POST /api/vv/models/{mid}/unconfirm", "issue": "Works on a model that is not confirmed (silent no-op plus a log row) and leaves confirmed_at/confirmed_by set. Cosmetic."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "VvModel Still-to-add banner + checklist (fix1Parts.jsx useItemsChanged)", "issue": "After deleting a pattern or product, or pressing Undo/Restore, the pattern grid updates (Living room 1/10) but the banner and right-hand checklist keep the old data ('Living room: add 1 more pattern' / '2 of min 3') until the page is reloaded. The backend returns the right line straight away ('add 2 more patterns'). The model should be reloaded on the 'vv-items-changed' event.", "selector": "[data-testid=vv-still-0], [data-testid^=vv-check-]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Model page banner", "issues": ["Spec REQ-2042 says 'All set ✓' but the code shows 'Nothing left to add' (vv-still-done). Not seen live: the fixture always has gaps."]},
+      {"screen": "Delete toast", "issues": ["Spec says 'Deleted · Undo' for 10 s. The toast uses sonner's default duration (about 4 s) because no duration is passed in ItemActions.del."]},
+      {"screen": "PDF review", "issues": ["Re-read toast reads 'Page 1 read again · 1 pictures' (plural is wrong)."]}
+    ]
+  },
+  "verified_working": [
+    "vv-model-status shows 'In progress', then 'Ready' after Mark ready (the model has 9 non-essential gaps), then 'In progress' after 'Back to In progress'. Designer can Mark ready; Designer unconfirm returns 403 and the button is hidden for the Designer.",
+    "Banner 'Still to add · 9' with 9 plain-language lines and 9 Go buttons. Go scrolls to vv-target-cat-<id> or vv-target-space-<id> and adds the vv-flash highlight.",
+    "Saved pill reads 'Changes save automatically', then 'Saved ✓ 07:35 PM' after a change. A forced 500 on gallery save shows 'Not saved — Retry'; Retry saves again and the pill returns to 'Saved ✓'.",
+    "Suggested space chips are outline-only (transparent background, grey border) until tapped, then solid. 'Add 2 spaces' moved the header from Spaces 0 to Spaces 2 with 2 rows. The fixture header shows Spaces 8 with 8 rows.",
+    "6 pattern and 3 product thumbnails each show Edit, Archive and Delete buttons. Delete removes the item and shows a 'Deleted' toast with Undo; Undo restores it. The 'Deleted in the last 30 days · 1' panel appears, and Restore brings the item back.",
+    "API: DELETE /api/vv/items as Consultant returns 403; a second delete returns 409; a missing id returns 404; restore and the deleted list work. Hearted refusal (409 'archive instead') and model DELETE (409 when a family is on the flat, own source flat ignored) pass in the internal suite.",
+    "3D plan accepts GLB, GLTF and a 30 MB GLB through the ingress. GLB on the 2D plan returns 400.",
+    "Tower page shows 'In progress · 1 flat · 9 to add' (vv-model-gaps-<id>).",
+    "PDF review page has 9 pdf2-page-status chips (8 'Read · N pictures', 1 'Needs review') and Re-read page works (free).",
+    "/studio/ai as Owner lists 16 features including pdf2 and hj, with switches, month spend and 20 last calls. As Designer there is no nav link, the page shows 'Only the Owner can see AI spend', and the API returns 403 (also 403 for Consultant).",
+    "Toasts are solid: light mode white background with rgb(23,23,23) text; dark mode #1C1C1E background with #F5F5F5 text and a #48484A border; backdrop-filter none.",
+    "/api/health and /api/openapi.json return 200. No console errors on the model page (the only errors are two 401s before sign-in)."
+  ],
+  "test_report_links": ["/app/backend/e1_tests/test_tscheck_fix1_public.py", "/app/backend/e1_tests/test_tscheck_fix1_trust.py", "/app/test_reports/pytest/fix1_public.xml"],
+  "action_items": [
+    "Reload the model (gaps_list + checklist) on the 'vv-items-changed' event in VvModel so the banner and checklist update after Delete, Undo, Restore and Archive.",
+    "Return a single essential gap line 'Add a walkthrough or gallery link' (essential:true) once spaces exist and both are missing.",
+    "Optional: banner empty state text 'All set ✓', delete toast duration 10000, plural fix in the Re-read toast, real caps for the other paid features in /paid-ai/overview, and keep ₹ and $ separate in month spend."
+  ],
+  "critical_code_review_comments": [
+    "fix1.users_of_item calls json.dumps on every pre5 version snapshot of the site's units and does a substring match. It is O(versions) per delete and could match an id inside unrelated text. Acceptable for now.",
+    "SavedPill counts any non-GET /vv/ 2xx as a save, including delete and confirm, and ignores 4xx failures. After a 409/400 the old 'Saved ✓' stays visible.",
+    "pre4.py:215 vv_items query: check that deleted_at items are excluded (other readers such as card1 and pre4:56 filter deleted_at)."
+  ],
+  "updated_files": ["/app/backend/e1_tests/test_tscheck_fix1_public.py (new)"],
+  "success_rate": {"backend": "100% (18/18 run, 1 paid-AI skip)", "frontend": "~92% (1 medium stale-banner bug)"},
+  "seed_data_creation": "Temp projects 'tscheck FIX1 public' and 'tscheck FIX1 chips' were created and dropped with uitest_card1_fixture.drop (0 left). Fixture pattern ed67c394eded was deleted and restored several times (deleted list now empty). Model 102 was left In progress with 9 gaps. PDF page 1 was re-read (free and deterministic). No AI switch was changed (still on: price_narrative and pdf2). No paid AI was called.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run test_tscheck_fix1_public.py with -n0, because the confirm/unconfirm tests share the fixture model. Sign-in in Playwright needs a short wait after the email input appears, otherwise the fill is lost. The fixture has no hearted items, so hearted refusal is only covered in test_tscheck_fix1_trust.py."
+}

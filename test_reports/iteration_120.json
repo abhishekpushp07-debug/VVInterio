@@ -1,0 +1,45 @@
+{
+  "summary": "GAL1 (our own gallery + inline plans) tested end-to-end on the preview URL. Backend: E1's e1_tests/test_tscheck_gal1.py 10/10 passed; new regression file tests/test_gal1_gallery_api.py 10/11 passed. The one failure is a 500 when PATCH /api/present/{sid} gets a non-numeric gal.i. UI (Playwright, 1280x800 + 1024x800): JRN-1592/1593/1594/1595/1596/1597/1598/1599/1600/1601/1602/1603/1605/1606/1607 work. Studio mapping, Skip, honest failure text, Refresh preview (1 added Study / 1 changed Dining room / 0 removed) then Apply (10) and Undo (9), reorder, remove + toast Undo, manual add, and Present order all behave correctly. Player: label 'Living · 1/9', ArrowRight x10 wraps 9/9→1/9, data-swap-ms=0 on all 10 warm steps (Q-1919 OK), next/prev/thumbs/swipe work, object-fit contain, portrait Balcony 900x1200 letterboxed. Heart → 'USE AS ROOM VIBE', the photo's room (Dining) toggled on, Whole home row, Save → chip 'Dining · Look' → Choose items shows Dining LOOK 'Dining photo' → Inspiration 'Your picks' shows 'Dining · Look · Your home gallery'. 2D plan: 2 pages at 2400px, zoom in/out/Fit, pan when zoomed, Page 2/2. 3D: model-viewer loads the GLB, drag orbits, Reset restores. TV in a separate context: photo mirrored in 0.2–0.5 s, 2D tab and page 2 in 0.78 s, 3D model loaded and the camera orbit matches the session's stored orbit, no 401 on TV media or GLB (the only 401s are /api/auth/me on the unauthenticated TV, which is expected). Pearl keeps the embed (data-gallery=embed, p2-home-walk-frame) with pearl-plan.png inline. Welcome on Olive, Marine and Pearl still shows the Auto-walk iframe with no gallery player. A non-VV family ('Guest meeting' 309e3955fac6, flat A-901) shows the old Your home with no gal-player and no p2-plans. The Kapoor v1 PDF opens in the in-app vv-viewer iframe: 2 pages and 200 application/pdf by API; headless Chromium draws the embedded PDF blank, which is a headless limit. 0 popups or new tabs in any run (Q-1921 OK). Roles: Front desk and Consultant get 403 on PUT gallery/map and can_edit=false; Estimator gets 403 on POST /families/{fid}/present.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/present/{sid} (gal)", "issue": "Returns 500 server_error when gal.i or gal.page is not a number (e.g. {\"gal\":{\"i\":\"abc\"}}). gal1.clean_gal calls int(v.get('i') or 0) / int(v.get('page') or 0) with no try/except, so the ValueError is unhandled. Fix: wrap it in try/except and default to 0, or type PresentPatch.gal as a pydantic model (i:int, tab:Literal, page:int, orbit:str)."},
+      {"endpoint": "POST /api/vv/models/{mid}/gallery/import|refresh (code review)", "issue": "read_site fetches any http(s) URL server-side, including 127.0.0.1 and internal hosts. Only Owner/Designer can call it, but it is still an SSRF surface. Consider blocking private/loopback ranges in production (allow them only in the test env)."},
+      {"endpoint": "POST /api/vv/models/{mid}/gallery/refresh/{pid}/apply (code review)", "issue": "Apply does not check that the model's gallery is unchanged since the preview was made. A reorder, remove or manual add between Refresh and Apply is merged silently. Low risk."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Studio ModelGallery header", "issue": "After Skip on 'Common bath' the header still says '9 photos shown in Present', but Present shows 8. The count uses g.items.length and includes skipped photos.", "selector": "[data-testid=vv-gal] header 'Our gallery · N photos shown in Present'", "priority": "LOW"},
+      {"component": "TvGallery", "issue": "Code review: `shown` is local state. If the photo list gets shorter while the TV is paired (staff removes or skips a photo mid-meeting), g.items[shown] can be undefined and it.asset_id throws, blanking the TV screen. Clamp shown to n-1 before reading it.", "selector": "[data-testid=tv-gal]", "priority": "LOW"},
+      {"component": "PlansInline 2D page", "issue": "Code review: page={tab === (gal?.tab || '2d') ? gal?.page : 0}. After the presenter swipes a photo (gal.tab becomes 'photos'), the 2D plan drops back to page 1.", "selector": "[data-testid=p2-plans-2d-count]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Present · Your home (Q-1920)", "issues": ["The player's own height is 82vh (ratio 0.82 at both 1024x800 and 1280x800), so the requirement passes if 'height' means the element height. It starts below the red header and the chapter bar, though: top=184px at 1280 and top=244px at 1024, where the chapter bar wraps onto 2 rows. Only 77% (1280) and 69.5% (1024) of the first screen is player, so its bottom edge, the 'Tap the photo' hint and the thumbnails are below the fold. If ≥80% means the visible first screen, shrink the player to roughly calc(100vh - top offset) or auto-scroll it into view on entering Your home."]},
+      {"screen": "Studio gallery", "issues": ["Sonner toasts ('Undone', 'Photo added') sit over the bottom photo cards and their buttons for the 10 s Undo window. Minor."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_gal1_gallery_api.py", "/app/backend/e1_tests/test_tscheck_gal1.py", "/app/test_reports/pytest/gal1.xml"],
+  "action_items": [
+    "Make gal1.clean_gal robust to non-numeric i/page (currently 500), or type PresentPatch.gal with a pydantic model",
+    "Decide on the meaning of Q-1920 'first-screen height': the visible player is 69.5% at 1024x800 and 77% at 1280x800 because of the header and chapter bar offset",
+    "Studio header count should exclude skipped photos ('N photos shown in Present')",
+    "Clamp TvGallery `shown` to the current items length",
+    "Optional: SSRF guard on the link reader for production"
+  ],
+  "critical_code_review_comments": [
+    "gal1.clean_gal int() on untrusted input → 500 (reproduced)",
+    "read_site has no host allow-list or private-IP block (SSRF surface, editor-only)",
+    "TvGallery can index past the end of g.items after the list shrinks",
+    "apply_refresh merges a stale preview without a concurrency check",
+    "PlansInline 2D page resets to page 1 whenever gal.tab is 'photos'"
+  ],
+  "updated_files": ["/app/backend/tests/test_gal1_gallery_api.py", "/app/backend/tests/gal1_probe.py", "/app/backend/tests/gal1_restore.py", "/app/backend/tests/gal1_cleanup.py", "/app/backend/tests/gal1_lookup.py"],
+  "success_rate": {"backend": "91% (10/11 new + 10/10 E1 GAL1)", "frontend": "~95% (all journeys pass; Q-1920 borderline on first-screen visibility)"},
+  "seed_data_creation": "No seed scripts run. During testing a manual TEST photo was added to the Olive model and removed again. The Ensuite/Common bath maps were set and then returned to Automatic. Refresh was applied and then undone (import url back to http://127.0.0.1:8765/olive/). The Olive gallery_vibe heart was unhearted and the TV link ended. Final state: Olive 9 photos, Ensuite and Common bath Not mapped. Present sessions were started or resumed for the Olive (48cf87d07d21), Pearl, Marine, uitest FIX1 (5a24cf889445) and 'Guest meeting' 309e3955fac6 (session bd9f5078b602) families and left open. The last two are existing non-GAL1 test families; this may have added a 'Meeting started' timeline entry if no session was open. Staged blobs of the TEST photo (sha256-deduped asset) remain in assets, which is by design.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fixtures: Olive model 8d9df80a4f88 / customer 9db140579285 (meeting sid 48cf87d07d21), Pearl customer 0a1f4a03e1e3, Marine customer 0d9df7da1cb8, project 9ad710c5ea08. Fake site at http://127.0.0.1:8765 (server-side only). After Studio mutations run `python backend/tests/gal1_restore.py`. Run `python backend/tests/gal1_cleanup.py` to unheart and end TV on the Olive meeting. For TV tests use a SEPARATE browser context (browser.new_context()): in the same context as staff, /tv did not reach tv-gal. TV code input testids tv-code-input-0..5; typing 6 digits auto-claims. For Q-1919, data-swap-ms reads 0 when warm. In model-viewer, read the orbit after ~2 s of damping. Non-VV family example: 309e3955fac6 (Flat A-901).",
+  "rca of the issue": "500 on PATCH /present gal: families.py:389-391 passes upd['gal'] (a free-form dict) to gal1.clean_gal, which does int(v.get('i') or 0); a string such as 'abc' raises ValueError, which the app turns into server_error. Repro: PATCH /api/present/{sid} {\"gal\":{\"i\":\"abc\"}} → 500 VV-12ADA683F022. Mitigation: try/except or a typed sub-model."
+}

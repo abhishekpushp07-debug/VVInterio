@@ -1,0 +1,34 @@
+{
+  "iteration": 127,
+  "phase": "18 / INSP5",
+  "passed": 8,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-1632 Broken image",
+      "title": "Missing card image shows a blank neutral tile with no title",
+      "evidence": "insp5-broken-image-placeholder: /api/media/7612302e…/card routed to 404 in WoA. The img is hidden (visibility:hidden, no broken icon, bg rgb(230,242,247)), but the card text is only 'World of Aesthetics'. The title 'Art Deco Curved Velvet Sofa' is missing. Cause: Card.jsx CardImg onError only hides the img and the card never renders c.title. Backend is healthy: GET /api/media/7612302e…/card returns 200 with 13688 bytes. Screenshot: /tmp/insp5-broken-card.png"
+    }
+  ],
+  "action_items": [
+    {"type": "fixture_broken", "severity": "medium", "detail": "uitest_ind2_fixture.make('sdet INSP5') raised KeyError: 'towers' at line 68 (p['towers']), so the 'rerunnable now' seed fact does not hold (JRN-1640, not in this matrix). The checks used the existing tscheck PRE3 A family session f1a199b6cc84 (read-only) instead."},
+    {"type": "note", "severity": "low", "detail": "JRN-1631: grid cards (Specific, WoA) load /api/media/{id}/card with no ?w= (0 of 17 Specific srcs sized). Only big Pattern cards swap to ?w=960. /card is already a thumbnail, never /original, and the backend test confirms ?w=480 resizes. So the 'thumbnails not originals' intent holds but the literal '?w=' wording does not."},
+    {"type": "note", "severity": "low", "detail": "JRN-1631 CLS: layout shift while Inspiration first paints (before the Specific grid appeared) was 0.0665. That is within the must (≤0.1) but above the plan (≤0.02). Shift during scroll/lazy rows was 0.0000. The first-screen byte measurement read 0 KB (resource timings were cleared after load), so treat it as inconclusive; the test images are tiny (~250 B to 14 KB)."},
+    {"type": "note", "severity": "low", "detail": "JRN-1633: the WoA chip order is slightly different from the aisle (group) order from the API. Examples: False ceiling/Balcony Furniture are swapped; Benches, Ottomans and Sofa Cushions sit in different places. The briefing deviation allows the builder's order, but chips and aisles should use one order."},
+    {"type": "note", "severity": "low", "detail": "A pageerror 'photo is not defined' appears on /vv/meet/<GAL1 Olive session>. It likely comes from the fixture's embedded walkthrough page (127.0.0.1:8765) rather than app code (no matching identifier in frontend/src). It does not affect the player."},
+    {"type": "fixture_rerun", "severity": "low", "detail": "e1_tests/uitest_gal1_fixture.py was rerun twice (uitest namespace only), so the Olive customer is now 2e6a9889db73. A GAL1 meeting 1d047a206985 was created via POST /api/vv/customers/2e6a9889db73/present."}
+  ],
+  "checks": [
+    {"criterion": "JRN-1627 Pattern size", "name": "insp5-pattern-size", "lane": "browser", "status": "passed", "evidence": "1280: 2 cols × 592px; 1024: 2 × 464; 1600: 3 × 489; 390: 1 × 350; object-fit cover"},
+    {"criterion": "JRN-1628 Specific size", "name": "insp5-specific-size-progressive", "lane": "browser", "status": "passed", "evidence": "1280: 4 cols × 291px; 1024: 3 × 307; 390: 2 × 169; 0 /original srcs; scroll CLS 0.0000 (initial paint 0.0665)"},
+    {"criterion": "JRN-1629 Inspirational/WoA size", "name": "insp5-woa-aisles", "lane": "browser", "status": "passed", "evidence": "inspirational 4 cols × 291×364; woa 4 cols × 291×364; object-fit cover"},
+    {"criterion": "JRN-1630 Viewer speed (Pattern/Specific/WoA)", "name": "insp5-viewer-speed-cards", "lane": "browser", "status": "passed", "evidence": "3 runs × 10→/10←; warm worst pattern 21ms, specific 35ms, woa 71ms; blank frames only in pattern cold run 1 (3 rAF), 0 when warm"},
+    {"criterion": "JRN-1630 Viewer speed (InDesign board + GAL1 gallery)", "name": "insp5-viewer-speed-board-gallery", "lane": "browser", "status": "passed", "evidence": "board warm worst 38ms (median 35); gallery warm worst 27ms (median 15); 0 blank frames"},
+    {"criterion": "JRN-1631 Progressive load / thumbnails", "name": "test_tscheck_insp5_card_thumbs.py", "lane": "backend", "status": "passed", "evidence": "GET /api/card1/f1a199b6cc84/woa 200, vv true, card imgs not /original, one Sofa aisle; GET /api/media/{id}/card?w=480 200, width ≤480"},
+    {"criterion": "JRN-1632 Broken image", "name": "insp5-broken-image-placeholder", "lane": "browser", "status": "failed", "evidence": "img hidden, no broken icon, neutral bg; card text 'World of Aesthetics', title missing"},
+    {"criterion": "JRN-1633 WoA aisles", "name": "insp5-woa-aisles", "lane": "browser", "status": "passed", "evidence": "aisles start Sofas & Sectionals, Chairs, Coffee Tables, TV…; a single Sofa chip; tapping 'Bed Frames' scrolls to row (scrollY 8804); chips sticky at y=92 with none pressed"},
+    {"criterion": "JRN-1634 Glass dropdown", "name": "insp5-glass-dropdown", "lane": "browser", "status": "passed", "evidence": "/boards: no native <select>; insp-room opens a Radix listbox; Living (48) → count '48 boards of 282'"}
+  ]
+}

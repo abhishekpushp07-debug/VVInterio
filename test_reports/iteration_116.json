@@ -1,0 +1,42 @@
+{
+  "summary": "Iteration 116: retested the FIX1 trust follow-ups and the new PDF power-up features. Backend suites pass: test_tscheck_fix1_pdfpower + test_tscheck_fix1_trust gave 16 passed and 1 skipped (the skipped one is the paid-AI test, gated on VV_ALLOW_PAID_TESTS); test_tscheck_fix1_public -n0 gave 8 passed. My new suite tests/test_iter116_pdfpower_api.py gave 15 of 16; the one failure is a real category bug. UI checks done: confidence chips and their colours, the code line on cards, the Needs review toggle, Show page with numbered boxes, dragging a box and its corner handle (toast 'Box saved', picture re-cut, Undo restores it), the Improve with AI dialog (opened, read, then Cancel; Run was never pressed), the Still-to-add banner and checklist updating without reload after Delete, Undo and Restore, the 10 s delete toast with Undo, the Saved pill resetting after a 409, the Re-read toast plural, and the simple catalogue as a regression check. Free read of the complex catalogue matches the expectations: p.2 has 4 pictures (Aria lamp, LA-300), p.3 has 6 named pictures, p.6 has 3 pictures (Cushion, Lamp, Vase), and p.7 has 1 picture at 35% marked Needs review. No paid AI calls were made.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/vv/pdfs/{jid} (pdf2_text.run, collage numbered list)", "issue": "p.3 'Roshni clock' (CL-307) gets category 'Rug'. RCA: pdf2_text.py:224-231. The keyword guess comes from the 'around' text (near_text inside the collage, which includes neighbouring captions such as 'Saanj rug'), and CATEGORIES is checked in dict order, with Rug before Clock. When the numbered-list caption later sets the name, line 231 only fills the category if it is empty, so the wrong guess stays. Fix: for listed pictures, re-derive the category from the listed name first, e.g. s['category'] = category_of(s['name']) or s['category']. The same idea applies generally: try category_of(name) before category_of(around). As a result the toolbar shows 'Rug 3' instead of 'Rug 2 / Clock 3'."},
+      {"endpoint": "GET /api/vv/pdfs/{jid} (heading as category)", "issue": "p.4 'Lighting & accents': all 9 pictures get category 'Lighting & accent' (from: heading), even though each name has a clear kind (bench, cushion, lamp, chair…). The heading overrides the name keyword, which produces a 'Lighting & accent 9' chip. Suggest preferring category_of(name) when it matches and falling back to the heading."},
+      {"endpoint": "Free OCR p.8 (tinted 3-column scan)", "issue": "One picture has no name (code RU-330 read) and 'Noor clock' has no code (CL-331 expected). This is a small loss of parsed fields; the pictures themselves are found."},
+      {"endpoint": "mod1.gaps", "issue": "Edge case: with no spaces and no walkthrough or gallery, the gaps are 'Add at least one space' (essential) plus separate non-essential 'Add a walkthrough link' and 'Add a gallery link', although 'view' is also required to mark ready. The requested case (spaces present, no walkthrough or gallery) correctly returns ONE essential line."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "VvPdf page status chip", "issue": "p.7 (mosaic) shows a green 'Read · 1 picture' chip while its only picture is red '35% · Needs review'. The page status ignores the confidence of its pictures, which sends mixed signals.", "selector": "[data-testid='pdf2-page-status-7']", "priority": "LOW"},
+      {"component": "ItemActions delete on a stale card", "issue": "When the delete is refused with 409 'Already deleted', the error toast shows but the model does not reload, so the stale card stays until a refresh. Suggest calling changed() in the catch.", "selector": "[data-testid^='vv-pattern-delete-']", "priority": "LOW"},
+      {"component": "Delete toast Undo", "issue": "The Undo onClick (api.post restore) has no .catch, so a failure gives an unhandled rejection and no error toast.", "selector": "sonner toast Undo", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "PDF review with Show page", "issues": ["The sticky toolbar overlaps the 'p. N' page header row when scrolled (cosmetic)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter116_pdfpower_api.py", "/app/test_reports/pytest/iter116.xml", "/app/backend/e1_tests/test_tscheck_fix1_pdfpower.py", "/app/backend/e1_tests/test_tscheck_fix1_trust.py", "/app/backend/e1_tests/test_tscheck_fix1_public.py"],
+  "action_items": [
+    "pdf2_text.run: for pictures matched to a numbered list, derive the category from the listed name. Generally prefer category_of(name) over category_of(around) and over the page heading, so 'Roshni clock' becomes Clock and p.4 items get their own kinds.",
+    "Optional: make the page status chip amber or red when every picture on the page is below 60%.",
+    "Optional: call changed() after a refused delete, and add .catch with an error toast on the toast Undo restore."
+  ],
+  "critical_code_review_comments": [
+    "pdf2.set_box does not check job expiry (pdf1.job_out(j)['expired']); review() hides an expired job's pages, but box edits via the API still work.",
+    "set_box crops from the page render but does not re-run the free suggestion (name, code, category) for the new box. That is acceptable, but the name and code may no longer match a moved box.",
+    "AI dialog label '{est.calls} pages' uses calls, not est.pages; they are equal today (7) but would differ if batching changes.",
+    "PDF review GET is editor-only, so Consultant (a view role in VV) sees 'Only the owner or a designer can change Veena Vatika' even just to view. This matches the current design, but the wording is about changing, not viewing."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter116_pdfpower_api.py"],
+  "success_rate": {"backend": "97% (39/40 incl. e1 suites; 1 skip = paid AI by design)", "frontend": "95% (all requested flows work; 1 low-priority status-chip inconsistency)"},
+  "seed_data_creation": "None. Box move and resize on pc (p.2 Aria lamp) were undone twice and verified back to the original pbox with undo=false. Patterns and the product deleted on model 07e6b8ade998 were all restored (deleted list is empty; gaps back to 9). Re-read was run on complex p.2 and p.7: results are identical, but candidate ids change after Re-read.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Complex fixture: job pdf-eb76368341cd (model b117c6741117, site 'uitest FIX1'). Simple fixture: pdf-9131fda51bb1. Candidate ids change after 'Re-read page', so look them up from GET /api/vv/pdfs/{jid}. test_iter116_pdfpower_api.py looks them up dynamically, but hardcodes the job ids, which change if the fixture is rebuilt. Restore of an already-live item returns 200 (idempotent), while delete of an already-deleted item returns 409; use the latter to exercise the SavedPill 4xx reset. 'All set ✓' was only verified in code (fix1Parts.jsx:22), because no fixture model has zero gaps. The 401 console errors are pre-login auth probes on /signin and are expected.",
+  "rca of the issue": "Roshni clock → Rug: pdf2_text.py:224-231. The 'around' text for a collage cell includes other captions, category_of returns the first CATEGORIES match in dict order (Rug comes before Clock), and the numbered-list override at line 231 only fills an empty category. To reproduce: GET /api/vv/pdfs/pdf-eb76368341cd, page 3, the card named 'Roshni clock'."
+}

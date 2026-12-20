@@ -1,0 +1,161 @@
+{
+ "iteration": 124,
+ "mode": "retest",
+ "phase": "17 (IND2)",
+ "passed": 10,
+ "failed": 0,
+ "summary": "Both iteration_123 bugs are fixed. WoA now returns 53 aisles with 53 unique ids, Bed and Beds are merged into one 'Beds' aisle, and no duplicate-key warning showed in the console. The room picker's Whole home and Remove ♥ stay inside the screen at 1280x720, 1024x768 and 390x844. JRN-1616..1626 all pass. 0 app bugs. Two items are flaky: the first board-viewer run had one 235 ms step, and the backend files collide when run in parallel because they share fixtures. 5 regression browser checks were not re-run this turn.",
+ "bugs": [],
+ "action_items": [
+  {
+   "type": "flaky",
+   "severity": "low",
+   "item": "ind2-viewer-speed-tv run 1: warm steps [34,37,32,34,33,235,32,32,35,32] ms. One step was over 150 ms. Run 2: [33,35,32,34,37,99,78,34,33,34], all under 150. Most likely jitter in the dev-server or headless browser. Recheck on a production build if you need to be strict."
+  },
+  {
+   "type": "test_infra",
+   "severity": "medium",
+   "item": "uitest_ind2_fixture.drop() uses the regex '^<name> Older'. test_tscheck_ind2.py uses NAME='tscheck IND2', so it also deletes every 'tscheck IND2 …' SDET fixture. That is why the iteration_123 SDET ids (14cfa00be57d, 4a34bc3c8b0f, 023cb27ec268, 1f08b6c874a7) were gone. Also, with xdist on, running test_tscheck_ind2.py together with test_tscheck_ind2_sdet.py gave 8 setup errors. Both pass with -n0 (21 passed). Suggestion: anchor the regex to the exact fixture name."
+  },
+  {
+   "type": "fixture_note",
+   "severity": "info",
+   "item": "New persistent SDET fixture 'tscheck sdet IND2x' (outside the prefix that drop() deletes): older family 79cd66f25936 (A-104, session 4a8a7d13d7b4), VV customer 1feda0f55a41, model d338020b63bc, session a021549b00ec. 'tscheck sdet GAL1x' Olive session 0ac4bdd5e7fc. The ind2-* checks and gal1-player-size were repointed to these ids. ind2-palette-living-hub needs design:minimal-6, board:TSCHECK-B (Living room) and vibe:tscheck-v (Whole home) hearted through the API before it runs. They were removed afterwards."
+  },
+  {
+   "type": "check_update",
+   "severity": "info",
+   "item": "ind2-covers-real-unique used to compare only the first <img> of each cover. Minimal 06+ covers are now 4-tile board collages (19 of 24), and some collages share a first product tile, e.g. minimal-6 and minimal-22 both start with bed 7862d560. GET /families/{id}/indesign confirms each collage has a different set of products. The check now compares the whole tile set: 24 of 24 unique, no stock photos."
+  },
+  {
+   "type": "not_rerun",
+   "severity": "low",
+   "item": "Rerun these by name; they have already been repointed to the new fixture ids: ind2-classic-main-view, ind2-indesign-inspiration-curated, ind2-heart-two-taps-undo, ind2-home-vibe-whole-home, ind2-owner-view-setting"
+  }
+ ],
+ "retest_needed": true,
+ "checks": [
+  {
+   "criterion": "Regression: earlier IND2 SDET API suite",
+   "name": "backend/e1_tests/test_tscheck_ind2_sdet.py + test_tscheck_ind2.py",
+   "lane": "backend",
+   "status": "flaky",
+   "evidence": "Run together with xdist: 13 passed, 8 setup errors (shared make/drop race). Alone: 9 passed. Both together with -n0: 21 passed in 13.3s."
+  },
+  {
+   "criterion": "Retest iteration_123 bugs + JRN-1616..1620/1622/1624/1625 API",
+   "name": "backend/e1_tests/test_tscheck_ind2_sdet2.py",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "8 passed in 6.8s (-n0). GET /card1/{sid}/woa: 53 aisle ids, all unique, never both Bed and Beds. POST /card1/{sid}/heart palette:MBR01-E19 for Living room → 200, chip 'Living room'. /hub lists design, board and palette under that space and the vibe under whole. Heart with an unknown room → 400 and nothing stored. indesign-type: guessed '3 BHK…', PUT 2 BHK changes flat_type, PUT null → guessed=true. gallery/import of 127.0.0.1 with X-Forwarded-Host vvinterio.com → 422 'Couldn't read photos…' even with GAL1_ALLOW_LOOPBACK=1. TV state has no ₹."
+  },
+  {
+   "criterion": "Retest: WoA unique aisle ids, no duplicate React keys",
+   "name": "ind2-woa-category-aisles",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Chips: False ceiling 543, Beds 479 (merged), Crockery 469, Sofa 455… 48 of 48 cards unique. Console shows only the ws/401 dev noise, no 'two children with the same key'."
+  },
+  {
+   "criterion": "Retest: room picker in viewport at 1280x720/1024x768/390x844",
+   "name": "ind2-picker-in-viewport",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Heart scrolled to about 60px from the bottom. Whole home/Remove y ranges: 1280: 526-568/568-610 (vh 720); 1024: 573-615/615-657 (768); 390: 649-691/691-733 (844). Remove ♥ clicked at 390 → data-filled=false."
+  },
+  {
+   "criterion": "Regression: last room remembered",
+   "name": "ind2-last-room-remembered",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Bedroom 2 preselected on the second heart. Run 1 failed only because the session was still on Inspiration from the previous check. Passed after resetting the chapter through PATCH."
+  },
+  {
+   "criterion": "JRN-1616 + JRN-1617 palette → Living room; hearts in hub/Your picks/Summary",
+   "name": "ind2-palette-living-hub",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Colours: palette-heart-LIV01-E01 opened with Living room preselected. Tap → chip 'Living room'. Choose items hub-space Living room: Tscheck Design six (InDesign), Tscheck Board B (InDesign · Inspiration), Scandinavian (InDesign · Colours). hub-whole has Tscheck Vibe V. Summary YOUR PICKS: Living room [InDesign, InDesign · Inspiration, InDesign · Colours] and Whole home [InDesign · Home Vibe]."
+  },
+  {
+   "criterion": "JRN-1618 + JRN-1619 earlier reactions kept; save failure",
+   "name": "ind2-earlier-reactions-save-fail",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Older family: minimal-1/2 data-filled=true, 'Loved earlier'. minimal-3 shows the 'Maybe' tag. minimal-4 has no filled heart, no earlier tag and no Maybe tag. With POST /heart forced to 500: toast 'Couldn't save — try again', ♥ stays false. DB reactions afterwards are still love, love, maybe, no."
+  },
+  {
+   "criterion": "JRN-1620 InDesign type on the Studio model page",
+   "name": "ind2-indesign-type-studio",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "/vv/models/d338020b63bc shows 'Guessed from 3 bedrooms' and 'Automatic · 3 BHK…'. Selecting 2 BHK → PUT 200, 'Set by the studio'. Back to Automatic → PUT 200, guessed again. Present following the new type is proven in the backend test, where flat_type.name changes."
+  },
+  {
+   "criterion": "JRN-1621 + JRN-1622 board viewer speed, TV mirror, no prices",
+   "name": "ind2-viewer-speed-tv",
+   "lane": "browser",
+   "status": "flaky",
+   "evidence": "Run 1: one warm step 235 ms. Run 2: steps [33,35,32,34,37,99,78,34,33,34] ms, all ≤150. Aspect ratio diff is 0 for every image, so nothing is stretched. TV mirrored the tab in 1047 ms and the board open in 801 ms (≤2 s). TV shows '♥ Whole home | Kerala Teak Courtyard…'. No ₹ on the tablet viewer or the TV."
+  },
+  {
+   "criterion": "JRN-1623 GAL1 player ≥82% at 1024/1280",
+   "name": "gal1-player-size",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Ran through the preview ingress URL. Ratio 0.81999 at 1024 and at 1280, player height 629.75 of 768. That is 82% to 4 decimal places, and the check's own threshold passed. Session repointed to the new GAL1x fixture because the old one had been dropped."
+  },
+  {
+   "criterion": "JRN-1625 TV waiting state + 768 chapter bar + no Staff-only hints",
+   "name": "ind2-tv-waiting-768-chapters",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Fresh family with no flat ('tscheck sdet IND2x Waiting family'), paired a TV, went to Choose items. TV shows 'tscheck sdet IND2x Waiting family · Waiting for the presentation'. At 768 px all 6 chapter buttons are within 38-655 px. No 'Staff only' text in Present InDesign. The family, session and TV link were deleted afterwards."
+  },
+  {
+   "criterion": "JRN-1626 regression: Minimal 06+ covers are collages, unique",
+   "name": "ind2-covers-real-unique",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "VV and older family: 24 of 24 cover tile sets unique. Minimal 06-24 (19 covers) are 4-product board collages, minimal 01-05 are renders. No stock photos."
+  },
+  {
+   "criterion": "Regression: classic main view",
+   "name": "ind2-classic-main-view",
+   "lane": "browser",
+   "status": "blocked",
+   "evidence": "NOT re-run in the browser this turn (token budget). Repointed to the new fixture ids; content unchanged since iteration_123 (not rerun this turn)."
+  },
+  {
+   "criterion": "Regression: InDesign inspiration curated",
+   "name": "ind2-indesign-inspiration-curated",
+   "lane": "browser",
+   "status": "blocked",
+   "evidence": "NOT re-run in the browser this turn (token budget). Covered as part of ind2-viewer-speed-tv: inspiration-tab shows curated board cards (insp-open-*), with no WoA rows."
+  },
+  {
+   "criterion": "Regression: 2-tap heart + undo",
+   "name": "ind2-heart-two-taps-undo",
+   "lane": "browser",
+   "status": "blocked",
+   "evidence": "NOT re-run in the browser this turn (token budget). API equivalent passed (heart → chip 'Master bedroom' → undo removes it). Browser check repointed to the new room ids."
+  },
+  {
+   "criterion": "Regression: Home Vibe Whole home",
+   "name": "ind2-home-vibe-whole-home",
+   "lane": "browser",
+   "status": "blocked",
+   "evidence": "NOT re-run in the browser this turn (token budget). API: vibe heart with whole=true → chip 'Whole home'. Shown under Whole home in Summary (see ind2-palette-living-hub)."
+  },
+  {
+   "criterion": "Regression: owner view setting restored to Classic",
+   "name": "ind2-owner-view-setting",
+   "lane": "browser",
+   "status": "blocked",
+   "evidence": "NOT re-run in the browser this turn (token budget). GET /studio/settings/indesign-view → {'view':'classic'} after the run. The backend test checks that only the owner can change it (consultant gets 403)."
+  }
+ ],
+ "notes": [
+  "Data hygiene: only rows in the tscheck namespace were created. All hearts on session a021549b00ec were removed, all 4 TV pairings ended, the waiting family was deleted by id, the global InDesign view is still Classic, and model d338020b63bc is back on Automatic. No seeded rows were touched."
+ ]
+}

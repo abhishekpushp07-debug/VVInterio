@@ -1,0 +1,53 @@
+{
+  "summary": "VVC2 (Present from inside Veena Vatika) tested on fixture 'uitest VVC1' ffc6b02ece33, backend and UI. Backend: new suite tests/test_vvc2_present_api.py passes 22/22, e1 test_tscheck_vvc2 passes 6/6, test_vvc1_customers_api passes 8/8, and regress_before/after shows 0 differences. Each flat's meeting shows only that flat's model, checked in the UI on Your home, Choose items and Inspiration: Olive 121 shows Living room + Study (model walkthrough vv-olive-walk), Pearl 205 shows Living room + Balcony, Marine 101 shows Living room + Puja room. Marine content never appeared for Olive or Pearl. Also working: the flat chooser, the red bar and its title, Back to profile, End meeting → 'Back to profile' returning to the VV profile, the old /present/<sid> link redirecting to /vv/meet for VV families (a non-VV family stays on /present), Pair TV (6-digit code, Open the meeting), share link create/revoke, visit book (a Lead customer moves to Visit booked), reschedule and cancel, next step with the Due today chip on the profile and the list, Overdue and clear, CSV export (Owner/SM only, correct header, no prices), tower stats, malformed link refusal (UI toast + API 400), Front desk seeing 'View only' once, FIX1 pattern/product buttons at 44px, and the 390 layout. Bugs found: 1 CRITICAL (the viewer crashed the app on close — I fixed it), 1 HIGH (Hearts always 0), and several minor ones.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/vv/customers/{fid}/hearts", "issue": "Always returns total 0 / no rooms for hearts saved in the meeting. vvc2.hearts reads the old projects.sels[unit].insp_hearts, but CARD1 saves hearts in the db.card1_selections collection (family_id, unit_id, room, title). Reproduced: TEST_ customer on Olive 116 → Present → POST /card1/{sid}/heart into Study → /card1/{sid}/selections lists it, but /vv/customers/{fid}/hearts returns {'total':0,'rooms':[]}. The profile's 'Hearts by room' section is effectively dead.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/vv/customers/{fid}/meetings", "issue": "'furthest' shows chapter keys, not the UI labels: 'Customise' (UI says Choose items), 'Flat' (Your home), 'Review' (Summary). Seen: 'reached Customise'."},
+      {"endpoint": "POST /api/vv/customers/{fid}/present", "issue": "A family has one open session shared by all its flats. Presenting flat B silently moves the live meeting (and any paired TV) away from flat A. The Meetings list then shows only the last flat for that meeting, so the history of which flats were presented is lost."},
+      {"endpoint": "GET /api/vv/customers.csv", "issue": "f['family']['mobile'] is read without .get(), so a family document missing family.mobile would return a 500. The UI download is named 'veena-vatika-customers.csv' without the date the backend sets."},
+      {"endpoint": "Fixture model 5886ce03614c", "issue": "The valid saved walkthrough https://vv-olive-walk.example.com/ is stored with walkthrough.message = the MALFORMED text ('This link doesn't look right — check it starts with https://'), so vv-model-walk-warning shows a misleading warning for a correct link. The code path (vv1.walk) would give BAD_LINK 'Couldn't open this link — check it', so the fixture builder wrote it directly."},
+      {"endpoint": "Visits → stage", "issue": "Cancelling the only visit leaves the stage at 'Visit booked'. Not reverted (this may be intended — confirm against the spec)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "custMeet.jsx Viewer", "issue": "CRITICAL (FIXED by testing agent): closing the attachment viewer crashed the whole app with the runtime error 'Cannot read properties of null (reading mime)'. When file is set to null, url is still set until the effect cleanup runs, so the render read file.mime. Changed the guard to `url && file && (...)`. Retested: PDF opens in an iframe and closes; the image opens, tap-to-zoom toggles, and it closes; the profile stays alive; no new tab opens.", "selector": "[data-testid=vv-viewer]", "priority": "CRITICAL"},
+      {"component": "custMeet.jsx Viewer close", "issue": "The shadcn DialogContent's built-in close button (dialog-close-btn, absolute right-3 top-3 z-10) sits on top of the custom vv-viewer-close button, which therefore cannot be clicked (Playwright: 'subtree intercepts pointer events'). Users still close via the built-in X, but there are 2 stacked buttons and the testid is unreachable. Hide one of them (e.g. pass a hideClose prop or remove the custom button).", "selector": "[data-testid=vv-viewer-close]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Profile Hearts", "issue": "Shows 'Olive 121 · 0 ♥' even after hearting in the meeting (backend hearts bug above).", "affected_selectors": ["[data-testid=vv-cust-hearts]"]}
+    ],
+    "design_issues": [
+      {"screen": "VV profile @390", "issues": ["The fixed round Live Helper button covers the Next step 'Save' button (only 'Sa' visible) until the user scrolls."]},
+      {"screen": "VV profile Next step", "issues": ["Uses the browser's native date input (mm/dd/yyyy) instead of the shadcn calendar."]},
+      {"screen": "VV meeting @1024", "issues": ["The chapter bar clips 'Summary' ('Su…') next to the Inspiration / End meeting buttons."]},
+      {"screen": "Meeting bar", "issues": ["vv-meet-title uses single-line truncate. At 390 the fixture title fits exactly (343/343) but longer family names will be cut rather than wrapped."]},
+      {"screen": "Model page header", "issues": ["Model-level Archive / Delete (vv-model-archive / vv-model-delete) are 40px tall. Pattern/product Edit/Archive/Delete are 44px as required."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_vvc2_present_api.py", "/app/test_reports/pytest/vvc2_iter119.xml"],
+  "action_items": [
+    "HIGH: fix vvc2.hearts to read db.card1_selections (group by room, per flat unit_id), merging in the old sels.insp_hearts if needed",
+    "Remove the duplicated close button in Viewer (shadcn built-in X overlays vv-viewer-close)",
+    "Map the meetings 'furthest' chapter keys to the UI labels (Your home / Choose items / Summary)",
+    "Decide on and document the behaviour when one open session is shared across a family's flats (switching flats moves the live meeting and TV, and the meetings history keeps only the last flat)",
+    "Fix the fixture model 5886ce03614c's walkthrough message, and use .get for family.mobile in the CSV export",
+    "Live Helper overlapping Save at 390; 1024 chapter bar clipping"
+  ],
+  "critical_code_review_comments": [
+    "vvc2.hearts reads a data source that the current heart engine (CARD1) no longer writes to",
+    "Viewer render depended on effect-cleanup ordering (fixed with a null guard)",
+    "present() reuses fam.start_present's single open session per family; a unit switch increments seq, so the TV follows, but there is no confirmation when a meeting for another flat is already open"
+  ],
+  "updated_files": ["/app/frontend/src/pages/vv/custMeet.jsx (Viewer null-guard: `url && file &&`)", "/app/backend/tests/test_vvc2_present_api.py (new)"],
+  "success_rate": {"backend": "95% (22/22 own + 6/6 e1 + 8/8 vvc1; 1 functional bug in hearts that the suite did not assert)", "frontend": "90% (1 critical crash fixed; hearts display wrong; minor design issues)"},
+  "seed_data_creation": "Created TEST_VVC2 customers (one via pytest, one 'TEST_VVC2 hearts 678' b74965ff5f67 on Olive 116, later unlinked) together with their visits, sessions, card1 audit rows and attachments. All were hard-deleted by id. Their uploaded attachment objects may remain orphaned in object storage.",
+  "fixture_changes": "Ended the open Marine family meeting (e9a616e101fa) via UI End meeting. The Two-flat session c48f83fc2da8 is still open, currently on Olive 121, with an expired-soon TV code. Created and revoked one share link on Two-flat Pearl 205, so a revoked row remains. Probed the model 5886ce03614c walkthrough only with malformed URLs, which were refused, so nothing was saved.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Chapter tab testids are present-chapters-<key> (welcome, flat, indesign, inspiration, customise, review). Content probes: GET /api/present2/{sid}/home (spaces), /present2/{sid}/welcome (walkthrough), /card1/{sid}/inspo (spaces). Non-VV open session for the redirect check: 866437014b72 (Rao PRES1 demo family). The vv-viewer-close button is covered by dialog-close-btn, so use Escape or dialog-close-btn. Clipboard is unavailable in headless, so the share toast shows 'Copy this link: …'.",
+  "rca of the issue": "Viewer crash: on onClose, setFile(null) re-renders the Viewer while url still holds the old blob URL (the effect cleanup that resets url runs after that render), so file.mime is read on null → React tree unmounts. Fix: guard with `file &&`. Hearts: VVC2 summarises f.sels[unit].insp_hearts (INSP2-era storage), but meeting hearts are written by card1.heart into db.card1_selections, so the summary is always empty for new hearts."
+}

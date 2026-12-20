@@ -1,0 +1,29 @@
+{
+  "iteration": 121,
+  "phase": "16 (GAL1) independent SDET pass",
+  "passed": 13,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-1597: player height measures 614.39/768 = 79.999% at both 1024 and 1280 (80vh). That clears the must (>=70%) but lands right on the 80% target, so a sub-pixel rounding change could push it under."},
+    {"type": "note", "severity": "low", "detail": "Each meeting remembers the last photo shown, so 'Living · 1/9' only shows on a fresh meeting. The first run of gal1-player-size confirmed 'Living · 1/9'. The re-runnable check now accepts any '<Room> · n/9' label."},
+    {"type": "note", "severity": "low", "detail": "JRN-1599: the only non-app navigation is the walkthrough iframe loading the fixture link (127.0.0.1:8765/marine/), which is an existing embed. No popups and no main-frame navigations happened."},
+    {"type": "note", "severity": "low", "detail": "Browser checks share one cookie session and run against my own fixture 'tscheck SDET GAL1 ui' (project e9ddca7798cc; Olive model 6a49a5a8d37a, Marine model d8de131ce698, Pearl model 31d3ab1bef2f; meetings f060357d3063 and 9423176e3630). Re-running gal1-import-from-link after its first run: Pearl is now linked, so the Import button is replaced by 'Refresh from link', and gal1-reorder-remove-present keeps removing one photo per run. Reseed this fixture before re-running those two checks. The seeded uitest GAL1 rows were not touched."}
+  ],
+  "checks": [
+    {"criterion": "JRN-1592 Import from link", "name": "test_tscheck_gal1_sdet.py::test_jrn1592_import", "lane": "backend", "status": "passed", "evidence": "GET /api/vv/models/{olive}/gallery 200: 9 items; rooms Ensuite/Common bath space=None"},
+    {"criterion": "JRN-1592 Import from link", "name": "gal1-import-from-link", "lane": "browser", "status": "passed", "evidence": "Pearl model, Import from 127.0.0.1:8765/olive/ -> 9 photo cards with thumbnails; vv-gal-map-ensuite and vv-gal-map-common-bath show 'Not mapped' (ingress URL)"},
+    {"criterion": "JRN-1593 Map rooms", "name": "test_tscheck_gal1_sdet.py::test_jrn1593_map", "lane": "backend", "status": "passed", "evidence": "PUT /gallery/map Ensuite->Master 200; skip Common bath 200; Ensuite item space_id == Master"},
+    {"criterion": "JRN-1593 Map rooms", "name": "gal1-import-from-link", "lane": "browser", "status": "passed", "evidence": "Same check, second half: select Master bedroom shows '→ Master bedroom'; Skip shows 'Skipped'; after reload the photo card reads 'Ensuite · Master bedroom'"},
+    {"criterion": "JRN-1594 Broken link", "name": "test_tscheck_gal1_sdet.py::test_jrn1594_broken", "lane": "backend", "status": "passed", "evidence": "POST /gallery/import /broken/ returns 4xx with the exact message; items identical before and after"},
+    {"criterion": "JRN-1594 Broken link", "name": "gal1-broken-and-refresh", "lane": "browser", "status": "passed", "evidence": "vv-gal-error text == \"Couldn't read photos from this link — add photos manually\"; still 8 cards (422 in console is the expected API rejection)"},
+    {"criterion": "JRN-1595 Refresh from link", "name": "test_tscheck_gal1_sdet.py::test_jrn1595_refresh_apply_undo", "lane": "backend", "status": "passed", "evidence": "refresh preview added=1 changed=1; apply -> 10 items; undo -> original ids restored"},
+    {"criterion": "JRN-1595 Refresh from link", "name": "gal1-broken-and-refresh", "lane": "browser", "status": "passed", "evidence": "Same check, second half: preview shows 1 added and 1 changed; Apply adds 1 card; Undo restores the previous count"},
+    {"criterion": "JRN-1596 Manual reorder/remove", "name": "test_tscheck_gal1_sdet.py::test_jrn1596_reorder_remove", "lane": "backend", "status": "passed", "evidence": "PUT /gallery/order swaps 0/1 200; DELETE /gallery/photos/{id} 200; GET order == new[:-1]"},
+    {"criterion": "JRN-1596 Manual reorder/remove", "name": "gal1-reorder-remove-present", "lane": "browser", "status": "passed", "evidence": "Studio: swap the first two photos and remove the last; this persists across reload. Present /vv/meet/f060357d3063 then shows 'Dining · 1/8' then 'Living · 2/8' and 8 thumbs"},
+    {"criterion": "JRN-1597 Player size", "name": "gal1-player-size", "lane": "browser", "status": "passed", "evidence": "1024x768 and 1280x768: gal-player h=614.39 (ratio 0.79999); label 'Living · 1/9' (first run); p2-home-spaces sits below the player"},
+    {"criterion": "JRN-1598 Player speed", "name": "gal1-player-speed", "lane": "browser", "status": "passed", "evidence": "10 ArrowRight swaps took [72,13,70,92,17,63,16,16,16,15] ms (all <=150); swipe right went from 'Kitchen · 2/9' back to 'Living · 1/9'; img objectFit=contain"},
+    {"criterion": "JRN-1599 Tap photo -> heart", "name": "gal1-tap-photo-heart", "lane": "browser", "status": "passed", "evidence": "Tapping the Master photo opens a heart sheet with 'Whole home' and 'Master bedroom'; Save shows chip 'Master bedroom · Look'; Inspiration p3-picks-inspiration contains Master bedroom; Choose items shows 'Master photo'; /card1/{sid}/selections kind=gallery_vibe room=Master bedroom; /hub Master bedroom looks[0].key=gallery:*; 0 popups and 0 main-frame external navigations. Passed on the 3rd attempt after two test-script fixes (iframe filter, hub selector), not app changes"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "phase": "19 (HRT1 Heart)",
+  "passed": 7,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-1645/1646: VV A fixture has only Living room + Dining as move targets, so there is no 'Master bedroom'. The move+Undo flow was tested Dining->Living with 'Velvet lounge board' instead."},
+    {"type": "note", "severity": "low", "detail": "JRN-1643: VV A fixture has to_choose=0, so no 'Not chosen' row or '<m> to choose' room label renders. Verified: Default chips (Cushions, Dining pattern), top line '13 hearts · 0 to choose' and room counts match the API. The singular '1 heart' wording was only checked in code (plural helper), not on screen."},
+    {"type": "note", "severity": "low", "detail": "JRN-1647/1648 browser check stubs the 409 clash and the 500 failure with page.route to test the dialog/Cancel and the 'Couldn't save — try again' toast. The real clash, Replace and failure rules are covered by backend test_move_pattern_asks_replace and test_failures_change_nothing."},
+    {"type": "note", "severity": "low", "detail": "JRN-1641: TV chapter list label was verified through backend test_tv_heart_and_items_and_labels, not a TV browser render. JRN-1650: Items & swaps opens the existing Customise view (chapter-customise, Undo last change visible). Swap and stale banner were not used, to avoid changing the older fixture; existing check p6-customise-swap-restore-stale covers them."}
+  ],
+  "checks": [
+    {"criterion": "All HRT1 API criteria (complete, counts, isolation, remove/move undo, replace, failures, older read-only, TV labels)", "name": "backend/e1_tests/test_tscheck_hrt1.py", "lane": "backend", "status": "passed", "evidence": "10 passed in 8.94s (GET /api/hrt1/{sid}/heart, POST /remove, /move 409 'Replace Dining pattern in Dining?', /undo, 404/400 refusals with unchanged row count)"},
+    {"criterion": "JRN-1651 Older outputs unchanged", "name": "hrt1_snapshot.py compare vs snapshot_before.json", "lane": "backend", "status": "passed", "evidence": "Read-only snapshot of 5eb53115e1ce, 69a29d12d444, 79a7d9a56ebd: sels/card1/summary/price/quotes/book/book_pages hashes identical to builder's before snapshot (taken twice, including after all browser checks)"},
+    {"criterion": "JRN-1641 + JRN-1642 + JRN-1643 Label, complete, counts", "name": "hrt1-heart-label-complete-counts", "lane": "browser", "status": "passed", "evidence": "/present/aedd19ac103f?chapter=customise opens heart-hub; heading 'Heart'; chapter bar shows Heart at 1280 and 390; no 'Choose items' text; top '13 hearts · 0 to choose'; room order f9656c77ab,31f448000d,whole; all 12 picked titles visible; Living 7 ♥, Dining 4 ♥; Default chips present"},
+    {"criterion": "JRN-1644 + JRN-1645 + JRN-1646 Deep link, Remove/Move Undo", "name": "hrt1-deeplink-remove-move-undo", "lane": "browser", "status": "passed", "evidence": "Cushions 'Change' opens Specific with the Living chip pressed and the Cushions row (p3-row-9f3b0f950d82) in view; 'Back to Heart' returns with the Cushions tile in view. Remove Brass lamp -> 12 hearts -> Undo -> 13. Move Velvet lounge board Dining->Living -> Undo puts it back. API afterwards: 13 hearts, Living 7 / Dining 4"},
+    {"criterion": "JRN-1647 + JRN-1648 Clash and failure", "name": "hrt1-clash-dialog-and-save-failure", "lane": "browser", "status": "passed", "evidence": "With the 409 stubbed, heart-replace-dialog shows 'Replace Dining pattern in Dining?'; Cancel leaves the pattern in Living. With the remove call stubbed to 500, the toast reads 'Couldn't save — try again'; Monsoon poster stays and the count stays 13"},
+    {"criterion": "JRN-1649 + JRN-1650 Older family", "name": "hrt1-older-family-heart-and-items", "lane": "browser", "status": "passed", "evidence": "Run via the preview ingress URL. e5d06d67980d: heart-tabs shown; '8 hearts' with no 'to choose'; rooms MBR01,BED01,KBR01 then whole; 'Earlier pick' chips; no Default/Not chosen; 3 'Manage in Items & swaps' links open the Items & swaps tab (chapter-customise, undo-last-btn); the Heart tab returns"},
+    {"criterion": "JRN-1641 TV label", "name": "backend test_tv_heart_and_items_and_labels", "lane": "backend", "status": "passed", "evidence": "Included in the 10/10 passing HRT1 backend suite"}
+  ]
+}
