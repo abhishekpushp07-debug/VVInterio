@@ -233,3 +233,36 @@ def test_skip_only_a_vibe_product_of_this_flat(o, fx):
     assert o.post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "zz-test"}).status_code == 400
     assert o.post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "sofa"}).status_code == 400  # hearted, not from the vibe
     assert not db.card1_vibe_skips.find_one({"category": {"$in": ["zz-test", "sofa"]}, "session_id": s})
+
+
+def test_board_matching_rules_are_strict():
+    import asyncio
+    import roomplan
+    loop = asyncio.new_event_loop()
+    lib = loop.run_until_complete(roomplan.library())
+    m = lambda t: (roomplan.match(t, lib) or {}).get("title")  # noqa: E731
+    assert m("Oak dining table") == "Oval Fluted Oak Dining Table"  # all words + same head noun
+    assert m("Platform bed") != "Under-Bed Drawer Platform"  # 'bed' inside 'Under-Bed' is not the same thing
+    assert m("Brass dining set") is None  # a table is not a set
+    assert m("Cane lounge chair") != "Eames-Style Lounge Chair"  # a missing material never matches
+    assert m("Round oak coffee table") == "Fluted Oak Drum Coffee Table"  # only a shape word missing
+    assert m("Paper cloud pendant") is None  # no lights in the library; no approved Home Jewels yet
+    loop.close()
+
+
+def test_staff_pick_a_picture_for_everyone_with_undo(o, fx):
+    s = fx["vv"]["session"]
+    rug = next(p for r in o.get(f"/roomplan/{s}").json()["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
+    assert rug["asset_id"] is None and rug["board"] == fxm.BOARD["code"]
+    res = o.get(f"/roomplan/{s}/pictures", params={"category": rug["category"], "q": "sofa"}).json()
+    assert res["same_category"] is False and res["items"] and all("sofa" in i["title"].lower() for i in res["items"])
+    pick = res["items"][0]
+    d = o.post(f"/roomplan/{s}/board-pick", json={"board": rug["board"], "board_item": "Jute rug", "item_key": pick["key"]}).json()
+    got = next(p for r in d["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
+    assert got["asset_id"] == pick["asset_id"] and got["title"] == pick["title"] and got["match"] == "picked by staff"
+    fd = client_for("frontdesk@vvinterio.test")  # for everyone afterwards
+    assert any(p.get("asset_id") == pick["asset_id"] for r in fd.get(f"/roomplan/{s}").json()["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
+    d = o.post(f"/roomplan/{s}/board-pick", json={"board": rug["board"], "board_item": "Jute rug", "undo": True}).json()
+    assert next(p for r in d["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")["asset_id"] is None
+    assert o.post(f"/roomplan/{s}/board-pick", json={"board": rug["board"], "board_item": "Nope", "item_key": pick["key"]}).status_code == 404
+    assert o.post(f"/roomplan/{s}/board-pick", json={"board": rug["board"], "board_item": "Jute rug", "item_key": "nope:1"}).status_code == 404

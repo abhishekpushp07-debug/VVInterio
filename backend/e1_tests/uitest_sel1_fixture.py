@@ -78,6 +78,7 @@ def drop(b=None):
         give_back(b)
     db.boards.delete_many({"id": BOARD["id"]})
     db.roomplan_board_map.delete_many({"code": BOARD["code"]})
+    db.roomplan_board_overrides.delete_many({"code": BOARD["code"]})
     fams = [f["id"] for f in db.projects.find({"kind": "family", "name": OLD_NAME}, {"_id": 0, "id": 1})] + ([OLD["family"]] if OLD.get("family") else [])
     for c in ("card1_selections", "card1_vibe_skips", "present_sessions", "pre5_versions", "card1_undo", "card1_audit", "roomplan_edits"):
         db[c].delete_many({"family_id": {"$in": fams}})

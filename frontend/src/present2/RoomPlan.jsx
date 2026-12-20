@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Check } from "lucide-react";
+import { Check, ImagePlus } from "lucide-react";
 import { api, errWithRef } from "../lib/api";
 import { SafeImg } from "../components/SafeImg";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../components/ui/dialog";
+import { Input } from "../components/ui/input";
 import { src } from "./cards/Card";
 
 // SEL1: the room plan under each Heart room — hearted wins, the vibe fills the rest (untick = Not included, with Undo).
@@ -30,14 +32,50 @@ function Row({ p, room, sid, setPlan }) {
     return () => clearTimeout(t);
   }, [p.at]);
   return <li className="flex items-center gap-3 py-2" data-testid={`plan-${room.id}-${p.category.replace(/\s+/g, "-")}`}>
-    {p.asset_id ? <SafeImg src={src(`/api/media/${p.asset_id}/card`)} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover" /> : <span className="h-11 w-11 shrink-0 rounded-xl bg-paper-2" />}
+    {p.asset_id ? <SafeImg src={src(`/api/media/${p.asset_id}/card`)} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
+      : p.board_item ? <PickPicture p={p} sid={sid} setPlan={setPlan} />
+        : <span className="h-11 w-11 shrink-0 rounded-xl bg-paper-2" />}
     <span className="min-w-0 flex-1"><span className="block text-[11px] uppercase tracking-[0.14em] text-ink/45">{p.category}</span>
       <span className={`block truncate text-sm ${p.source === "skipped" || p.source === "off" ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
+      {p.credit?.name && <span className="block text-[10px] text-ink/45" data-testid="plan-credit">Photo: {p.credit.name}{p.credit.licence ? ` · ${p.credit.licence}` : ""}</span>}
       {p.source === "hearted" && p.replaces && fresh(p.at) && <span className="text-xs font-semibold text-[#A2384B]" data-testid="plan-replaces">Replaces {p.replaces}</span>}</span>
     <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${TONE[p.source]}`} data-testid="plan-label">{p.label}</span>
     {tickable && <button type="button" onClick={() => toggle(p.source === "skipped")} aria-label={p.source === "skipped" ? "Include" : "Leave out"}
       className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors ${p.source === "skipped" ? "border-ink/20 text-transparent hover:text-ink/40" : "border-ink bg-ink text-white"}`} data-testid="plan-tick"><Check className="h-4 w-4" /></button>}
   </li>;
+}
+
+// SEL1: a board's vibe item with no picture → staff pick one from WoA (same category); stored per board for everyone, with Undo
+function PickPicture({ p, sid, setPlan }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const [res, setRes] = useState(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const t = setTimeout(() => api.get(`/roomplan/${sid}/pictures`, { params: { category: p.category, q } }).then((r) => setRes(r.data)).catch(() => setRes({ items: [], failed: true })), 250);
+    return () => clearTimeout(t);
+  }, [open, q, sid, p.category]);
+  const pick = (it) => api.post(`/roomplan/${sid}/board-pick`, { board: p.board, board_item: p.board_item, item_key: it.key }).then((r) => {
+    setPlan(r.data); setOpen(false);
+    toast.success(`${p.board_item} now shows ${it.title}`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/board-pick`, { board: p.board, board_item: p.board_item, undo: true }).then((x) => setPlan(x.data)).catch((e) => toast.error(errWithRef(e, "Couldn't undo"))) } });
+  }).catch((e) => toast.error(errWithRef(e, "Couldn't save the picture")));
+  return <>
+    <button type="button" onClick={() => setOpen(true)} title="Pick a picture" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-paper-2 text-ink/40 ring-1 ring-dashed ring-ink/20 transition-colors hover:bg-white hover:text-ink" data-testid="plan-pick-picture"><ImagePlus className="h-4 w-4" /></button>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="max-w-3xl" data-testid="pick-picture-dialog">
+        <DialogHeader><DialogTitle>Pick a picture for "{p.board_item}"</DialogTitle></DialogHeader>
+        <p className="text-sm text-ink/60">From WoA{res && !res.same_category ? " — no WoA items of this kind yet, showing everything" : ` · ${p.category}`}. It shows for this board everywhere.</p>
+        <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search WoA…" data-testid="pick-picture-search" />
+        <div className="grid max-h-[55vh] grid-cols-3 gap-3 overflow-y-auto sm:grid-cols-4" data-testid="pick-picture-results">
+          {res === null ? <p className="col-span-full py-8 text-center text-sm text-ink/50">Searching…</p>
+            : res.items.length === 0 ? <p className="col-span-full py-8 text-center text-sm text-ink/50">{res.failed ? "Couldn't search — try again" : "Nothing found — try another word"}</p>
+              : res.items.map((it) => <button key={it.key} type="button" onClick={() => pick(it)} className="group text-left" data-testid={`pick-picture-${it.key}`}>
+                <SafeImg src={src(`/api/media/${it.asset_id}/card`)} alt="" className="aspect-square w-full rounded-xl object-cover ring-1 ring-ink/10 transition-transform group-hover:scale-[1.02]" />
+                <span className="mt-1 block truncate text-xs text-ink/75">{it.title}</span></button>)}
+        </div>
+      </DialogContent>
+    </Dialog>
+  </>;
 }
 
 export function PlanStrip({ room, sid, setPlan }) {
