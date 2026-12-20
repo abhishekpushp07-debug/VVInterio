@@ -88,7 +88,7 @@ async def seed():
     async for t in db.tags.find({"group": "styles", "seeded": True, "archived_at": None, "name": {"$regex": "^[a-z0-9]+(-[a-z0-9]+)*$"}}, {"_id": 0, "id": 1, "name": 1}):
         if design_id.match(t["name"]):  # iteration_83: a numbered design id is not a style; its links go to Ignored
             await db.tags.update_one({"id": t["id"]}, {"$set": {"archived_at": now_iso(), "archived_reason": "internal design id"}})
-            await db.tag_usage.delete_many({"tag_id_seed": t["id"]})
+            await db.tag_usage.update_many({"tag_id_seed": t["id"]}, {"$set": {"retired": True}})  # soft: kept, marked (one-time, when the tag is archived)
         else:  # a slug seeded as a name gets its display name; the slug stays an alias
             await db.tags.update_one({"id": t["id"]}, {"$set": {"name": t["name"].replace("-", " ").title()}, "$addToSet": {"aliases": norm(t["name"])}})
     await db.tags.create_index("id", unique=True)
@@ -535,8 +535,8 @@ async def migrate():
         rows = sorted(({**u, "fields": sorted(u["fields"])} for u in src.values()), key=lambda u: (-u["count"], u["group"], str(u["value"])))
         stamp = now_iso()  # REL2: idempotent upserts, then drop rows this run didn't see — readers never see an empty set
         if rows:
-            await db[f"tag_{name}"].bulk_write([UpdateOne({"group": r["group"], "value": r["value"]}, {"$set": {**r, "run_at": stamp}}, upsert=True) for r in rows], ordered=False)
-        await db[f"tag_{name}"].delete_many({"run_at": {"$ne": stamp}})
+            await db[f"tag_{name}"].bulk_write([UpdateOne({"group": r["group"], "value": r["value"]}, {"$set": {**r, "run_at": stamp, "stale": False}}, upsert=True) for r in rows], ordered=False)
+        await db[f"tag_{name}"].update_many({"run_at": {"$ne": stamp}}, {"$set": {"stale": True}})  # soft-retire (never a delete at boot); readers skip stale rows
         res.update({f"{name}_values": len(rows), f"{name}_refs": sum(r["count"] for r in rows)})
     return res
 
@@ -548,12 +548,12 @@ async def migrate_route(user=Depends(OWNER)):
 
 @router.get("/ignored", summary="CAT1: values deliberately not mapped — 'Ignored: internal design ids' (fit design ids such as modern-1, royal-3)")
 async def ignored_list(user=Depends(editor)):
-    return [u async for u in db.tag_ignored.find({}, {"_id": 0, "run_at": 0}).sort([("count", -1), ("group", 1), ("value", 1)])]
+    return [u async for u in db.tag_ignored.find({"stale": {"$ne": True}}, {"_id": 0, "run_at": 0, "stale": 0}).sort([("count", -1), ("group", 1), ("value", 1)])]
 
 
 @router.get("/unmapped", summary="CAT1: existing tag values that match no tag yet — the Owner maps them by adding a tag or an alias, then re-runs the migration")
 async def unmapped(user=Depends(editor)):
-    return [u async for u in db.tag_unmapped.find({}, {"_id": 0, "run_at": 0}).sort([("count", -1), ("group", 1), ("value", 1)])]
+    return [u async for u in db.tag_unmapped.find({"stale": {"$ne": True}}, {"_id": 0, "run_at": 0, "stale": 0}).sort([("count", -1), ("group", 1), ("value", 1)])]
 
 
 @router.get("/of/{kind}/{ref_id}", summary="CAT1: the tags on one picture / card / board, with the live names (a rename shows at once)")
