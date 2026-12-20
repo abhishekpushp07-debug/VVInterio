@@ -205,7 +205,9 @@ app.include_router(hj2b.router)
 import roomplan  # noqa: E402
 app.include_router(roomplan.router)
 import lib1  # noqa: E402
+import sto3  # noqa: E402
 app.include_router(lib1.router)
+app.include_router(sto3.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)

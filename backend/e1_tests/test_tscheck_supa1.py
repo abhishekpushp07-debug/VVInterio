@@ -50,44 +50,10 @@ def test_verify_bucket_limit_and_no_key_leak():
         assert k[-30:] not in open(f, errors="ignore").read()
 
 
-def test_adapter_writes_supabase_with_record_and_emergent_copy():
-    body = os.urandom(300)
-    rec = supa1.put_bytes(f"t/{RUN}/a.bin", body, "application/octet-stream", "tscheck")
-    assert rec["store"] == "supabase" and rec["path"].startswith("sb://vv-assets/tscheck/") and rec["emergent_path"] and rec["project_ref"] == supa1.project_ref()
-    assert storage.get_object(rec["path"])[0] == body
-    row = supa1._sdb.store_files.find_one({"path": rec["path"]})
-    assert row["bytes"] == 300 and row["sha256"] == hashlib.sha256(body).hexdigest() and row["bucket"] == "vv-assets"
-
-
-def test_unreachable_and_over_limit_fall_back_to_emergent():
-    saved = dict(supa1._down)
-    supa1._down.update(until=time.time() + 30, why="Supabase unreachable: test")
-    try:
-        rec = supa1.put_bytes(f"t/{RUN}/b.bin", b"x" * 50, "application/octet-stream", "tscheck")
-        assert rec["store"] == "emergent" and "unreachable" in rec["reason"] and storage.get_object(rec["path"])[0] == b"x" * 50
-    finally:
-        supa1._down.update(saved)
-    lim = dict(supa1._lim)
-    supa1._lim.update(at=time.time(), v=10)
-    try:
-        rec = supa1.put_bytes(f"t/{RUN}/c.bin", b"y" * 50, "application/octet-stream", "tscheck")
-        assert rec["store"] == "emergent" and "limit" in rec["reason"]
-    finally:
-        supa1._lim.update(lim)
-
-
-def test_read_falls_back_to_emergent_copy_when_supabase_lacks_the_file():
-    body = os.urandom(120)
-    rec = supa1.put_bytes(f"t/{RUN}/d.bin", body, "application/octet-stream", "tscheck")
-    supa1._s.delete(f"{supa1._base()}/object/vv-assets", json={"prefixes": [rec["path"].split("vv-assets/", 1)[1]]}, headers=supa1._h(), timeout=30)
-    assert storage.get_object(rec["path"])[0] == body
-
-
-def test_switches_start_off_and_mirror_refuses():
+def test_switches_and_mirror_refuses():  # STO3: uploads no longer depend on the switch (see test_tscheck_sto3.py)
     o = client_for("owner@vvinterio.test")
     h = o.get("/storage/supabase/health").json()
-    assert h["switches"] == {"new_uploads": False, "mirror": False}
-    assert supa1._route(10, "pat1") == supa1.OFF  # VV uploads stay on Emergent while the switch is off
+    assert h["switches"]["mirror"] is False
     r = o.post("/storage/supabase/mirror/marine")
     assert r.status_code == 409 and "switched off" in r.text
     assert client_for("consultant@vvinterio.test").put("/storage/supabase/switches", json={"new_uploads": True}).status_code == 403

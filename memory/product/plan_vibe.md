@@ -1,0 +1,23 @@
+# Plan — Owner production feedback, 20 Dec 2026 (phases 25–32)
+
+Source: Owner's messages from production use (b2bpe.com), 20 Dec, plus clarifications:
+- the 41 Inspirational Boards, and merging InDesign beautifully;
+- "Upload your dream" with its three refinements and straight-to-WoA publishing;
+- "no image wasted; every image with proper tags and product category".
+
+The Owner delegated every decision to the CTO. The earlier plan_perfect phases 13–24 are done, except REL2 steps 7–10, which resume in phase 32. The Neon and Elite plans come after phase 32.
+
+| Phase | Code | What |
+|---|---|---|
+| 25 | GAL2 | DONE. Immersive full-screen gallery, auto-import, sandboxed fallback, Ref errors, Confirm fallback. |
+| 26 | SEL1 | One room plan: hearted products win, the vibe fills the rest (tickable), then defaults. Older families use Customise. Heart, Summary, TV, book (2D + 3D) and Confirm for every family all read it. Final independent test after the LIB1 matching hook. |
+| 27 | LIB1 | One product taxonomy (incl. Lights, Rugs, Art, Mirrors, Decor, Plants, Curtains). An inventory of every image with kind, category, room, style, palette and tags, built free first (metadata, colour, local CLIP in preview) then an Owner-approved paid vision pass over all photos and vibe boards (cap ₹1,000 incl. boards; the leftovers cost ₹7). Board pictures cut into product crops tied to their item names, so vibe items get real pictures. New WoA aisles; library search; "Need a look" queue. |
+| 28 | VB1 | InDesign becomes one sub-tab, "Vibe Board" (mood boards + Colours + the 41 Inspirational Boards), made beautiful, with "Show All" as an in-presentation 5×5 grid. Studio "Vibe search". |
+| 29 | NOTE1 | Summary: Notes per space (numbered, Save per room) and numbered Remarks, redesigned, included in the book. |
+| 30 | DRM1 | "Upload your dream" above Confirm: product pictures go to WoA room → category, vibes to the Vibe Board, PDFs through our reader (with AI optional) so products land in the right categories. All published straight away and counted as the family's choice in the room plan and book. |
+| 31 | APP5 | Phone/tablet parity for 25–30. |
+| 32 | REL3 | Independent full regression, REL2 steps 7–10, HJ2 approval and production bundles (HJ + LIB1 tags/crops). |
+
+## Human checks after deploy (Owner said: "after deploy and all phases")
+- On b2bpe.com, go to Studio → Asset sync: check for "Supabase connected · bucket ok" and that new uploads go to Supabase. If the trial is not started, start it or use Keep Supabase on (STO2). Upload one picture and confirm it appears under "On Supabase".
+- Live uses its own database, so the Supabase switch starts OFF there. Until the Owner turns it on, live uploads land on Emergent.

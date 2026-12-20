@@ -30,6 +30,7 @@ BED = {"master", "bedroom", "guest"}
 NEAR = 4
 _cache = {"sig": None, "rows": [], "at": 0}
 _lock = asyncio.Lock()
+LIB1_HIDDEN = ["technical", "off_topic"]
 
 
 def room_key(v):
@@ -73,7 +74,8 @@ async def signature():
         db.boards.count_documents({"mb23_status": "approved"}), latest("boards", "mb23_review.at"), db.boards.count_documents({"hidden": True}),
         db.spec_items.count_documents({"archived_at": None}), latest("spec_items", "updated_at"), latest("spec_items", "archived_at"),
         db.items.count_documents({"status": "approved"}), latest("items", "updated_at"), db.asset_cards.count_documents({"status": {"$ne": "draft"}, "archived_at": None}),
-        latest("asset_cards", "updated_at"), db.pictures.count_documents({"test_only": True}), latest("pictures", "updated_at")))
+        latest("asset_cards", "updated_at"), db.pictures.count_documents({"test_only": True}), latest("pictures", "updated_at"),
+        db.lib1_inventory.count_documents({"kind": {"$in": LIB1_HIDDEN}})))
 
 
 async def ensure_indexes():
@@ -124,7 +126,9 @@ async def build():
                      "asset_id": b["asset_id"], "thumb": b["thumb_url"], "large": b["large_url"], "room_key": BOARD_ROOM.get(b["room"], room_key(b["room"])), "style": b["style"],
                      "level": b["level"], "categories": b["categories"], "quality": 0.9 + min(b["loved"], 10) / 100, "fresh": b["added_at"], "phash": None, "credit": None, "staff": None})
     fit = {f["id"]: f async for f in db.fit_cards.find({}, {"_id": 0, "id": 1, "level": 1, "style": 1, "quality": 1})}
-    pics = [p async for p in db.pictures.find({"status": {"$in": SHOWN}, "reuse_blocked": {"$exists": False}, "test_only": {"$ne": True}, "credit": {"$nin": [None, {}]}},
+    hid = await db.lib1_inventory.distinct("assets", {"kind": {"$in": LIB1_HIDDEN}})  # LIB1: technical drawings and off-topic pictures stay staff-only
+    pics = [p async for p in db.pictures.find({"status": {"$in": SHOWN}, "reuse_blocked": {"$exists": False}, "test_only": {"$ne": True}, "credit": {"$nin": [None, {}]},
+                                               "asset_id": {"$nin": hid}},
                                               {"_id": 0, "id": 1, "source": 1, "asset_id": 1, "display": 1, "title": 1, "room_class": 1, "style": 1, "phash": 1, "quality": 1,
                                                "decided_at": 1, "created_at": 1, "credit": 1, "licence": 1})]
     pcat = await cat1.categories_of({p["id"] for p in pics})

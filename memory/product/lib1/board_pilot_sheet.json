@@ -1,0 +1,1957 @@
+[
+ {
+  "n": 1,
+  "asset_id": "04d87c86-1541-55e5-8d5c-5bcdaba9ee33",
+  "board": "LUX-12",
+  "source": "poster",
+  "board_items": [
+   "Panelled ivory walls",
+   "Crystal chandelier",
+   "Gilded mirror"
+  ],
+  "products": [
+   {
+    "name": "Panelled ivory walls",
+    "category": "panelling",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     366,
+     417,
+     541,
+     603
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Crystal chandelier",
+    "category": "chandelier",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     948,
+     214,
+     1020,
+     296
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     235,
+     550,
+     518,
+     756
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Coffee table",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     78,
+     729,
+     309,
+     820
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Lounge chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     81,
+     580,
+     202,
+     729
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Bar stools",
+    "category": "chair",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     592,
+     574,
+     710,
+     812
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     855,
+     612,
+     1067,
+     756
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Lounge chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     1102,
+     606,
+     1210,
+     716
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Bookshelf",
+    "category": "bookshelf",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     535,
+     955,
+     631,
+     1195
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Lounge chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     590,
+     1094,
+     718,
+     1257
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Ottoman",
+    "category": "ottoman",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     682,
+     1174,
+     783,
+     1280
+    ],
+    "conf": 0.85
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "asset_id": "2e545ed7-3ffa-592d-a006-25c3c05ccc7b",
+  "board": "LUX-20",
+  "source": "poster",
+  "board_items": [
+   "Grey marble wall",
+   "Smoked glass shelves",
+   "Silk bedding"
+  ],
+  "products": [
+   {
+    "name": "Grey marble wall",
+    "category": "tiles",
+    "rooms": [
+     "Kitchen"
+    ],
+    "box": [
+     363,
+     438,
+     728,
+     550
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Smoked glass shelves",
+    "category": "bookshelf",
+    "rooms": [
+     "Kitchen"
+    ],
+    "box": [
+     122,
+     840,
+     371,
+     1048
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Silk bedding",
+    "category": "bedding",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     844,
+     678,
+     1073,
+     820
+    ],
+    "conf": 0.75
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "asset_id": "bba70edf-a91e-528a-bb6b-a8cd08fd3691",
+  "board": "E14",
+  "source": "poster",
+  "board_items": [
+   "Sapphire velvet sofa",
+   "Brass-frame coffee table",
+   "Walnut dining table",
+   "Tufted bench",
+   "Brass sputnik chandelier",
+   "Marble table lamp",
+   "Blue-and-white porcelain",
+   "Brass trays",
+   "Velvet cushions",
+   "Abstract art"
+  ],
+  "products": [
+   {
+    "name": "Sapphire velvet sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     67,
+     542,
+     387,
+     812
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Brass-frame coffee table",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     284,
+     619,
+     510,
+     732
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Walnut dining table",
+    "category": "dining_table",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     145,
+     1121,
+     394,
+     1291
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Tufted bench",
+    "category": "bench",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     536,
+     1211,
+     843,
+     1337
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Brass sputnik chandelier",
+    "category": "chandelier",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     249,
+     217,
+     437,
+     353
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Blue-and-white porcelain",
+    "category": "vases",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     224,
+     1075,
+     293,
+     1160
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Velvet cushions",
+    "category": "cushions",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     536,
+     1102,
+     739,
+     1153
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Abstract art",
+    "category": "wall_art",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     206,
+     964,
+     300,
+     1084
+    ],
+    "conf": 0.9
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "asset_id": "cc17a89e-d715-56a2-9384-1084693050d5",
+  "board": "MIN-13",
+  "source": "poster",
+  "board_items": [
+   "Black steel frames",
+   "Silver wool rug",
+   "Quartz worktop"
+  ],
+  "products": [
+   {
+    "name": "Quartz worktop",
+    "category": "countertop",
+    "rooms": [
+     "Kitchen"
+    ],
+    "box": [
+     354,
+     593,
+     824,
+     820
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Black steel frames",
+    "category": "frames",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     1016,
+     564,
+     1137,
+     638
+    ],
+    "conf": 0.88
+   },
+   {
+    "name": "Silver wool rug",
+    "category": "rug",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     1095,
+     747,
+     1210,
+     819
+    ],
+    "conf": 0.85
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "asset_id": "1256cda7-b283-55b2-8d5a-2d89f032c24f",
+  "board": "MIN-24",
+  "source": "poster",
+  "board_items": [
+   "Jute dhurrie",
+   "Cane chairs",
+   "Teak swing"
+  ],
+  "products": [
+   {
+    "name": "Cane chairs",
+    "category": "dining_chair",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     967,
+     692,
+     1122,
+     819
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Teak swing",
+    "category": "lounge_chair",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     788,
+     1254,
+     861,
+     1340
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     222,
+     576,
+     705,
+     737
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Coffee table",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     476,
+     668,
+     643,
+     760
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Bed",
+    "category": "bed",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     949,
+     358,
+     1134,
+     444
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Rug",
+    "category": "rug",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     944,
+     422,
+     1205,
+     491
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Dining table",
+    "category": "dining_table",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     974,
+     699,
+     1120,
+     817
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Bed",
+    "category": "bed",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     184,
+     1009,
+     522,
+     1254
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Bench",
+    "category": "bench",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     323,
+     1144,
+     522,
+     1288
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Rug",
+    "category": "rug",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     135,
+     1164,
+     522,
+     1340
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Study table",
+    "category": "study_table",
+    "rooms": [
+     "Study"
+    ],
+    "box": [
+     919,
+     1048,
+     1213,
+     1137
+    ],
+    "conf": 0.9
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "asset_id": "2fed0786-1c6a-5fdf-81cf-913b40a20873",
+  "board": "E20",
+  "source": "poster",
+  "board_items": [
+   "Curved blush sofa",
+   "Terrazzo coffee table",
+   "Powder-blue armchair",
+   "Rounded storage unit",
+   "Mushroom table lamp",
+   "Opal globe pendant",
+   "Pastel ceramics",
+   "Tulips",
+   "Rounded mirror",
+   "Soft throws"
+  ],
+  "products": [
+   {
+    "name": "Powder-blue armchair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     71,
+     548,
+     236,
+     718
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Rounded storage unit",
+    "category": "storage",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     352,
+     292,
+     533,
+     667
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Curved blush sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     203,
+     1108,
+     495,
+     1217
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Terrazzo coffee table",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     281,
+     1188,
+     476,
+     1267
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Soft throws",
+    "category": "throws",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     359,
+     614,
+     721,
+     816
+    ],
+    "conf": 0.9
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "asset_id": "9732256e-201e-5d33-a847-de2f4f29aa48",
+  "board": "MB-078",
+  "source": "poster",
+  "board_items": [
+   "Low grey sofa",
+   "Black glass coffee table",
+   "Charcoal lounge chair",
+   "Gallery wall shelving",
+   "Black linear pendant",
+   "Arc floor lamp",
+   "Brass thali set",
+   "Black ceramics",
+   "Grey throws",
+   "Sculptural bookends"
+  ],
+  "products": [
+   {
+    "name": "Black linear pendant",
+    "category": "pendant",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     880,
+     1214,
+     985,
+     1270
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Charcoal lounge chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     752,
+     1417,
+     884,
+     1537
+    ],
+    "conf": 0.9
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "asset_id": "1c34eb0f-1af7-52c8-8653-82c343c8bd2f",
+  "board": "MB-062",
+  "source": "poster",
+  "board_items": [
+   "Channel-tufted sofa",
+   "Marble coffee table",
+   "Velvet armchair",
+   "Brass dining set",
+   "Fluted console",
+   "Crystal chandelier",
+   "Brass wall sconce",
+   "Marble table lamp",
+   "Hand-painted Warli motif",
+   "Sculptural vases",
+   "Orchids",
+   "Brass objects"
+  ],
+  "products": [
+   {
+    "name": "Channel-tufted sofa",
+    "category": "sofa",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     573,
+     1275,
+     915,
+     1528
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Marble coffee table",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     753,
+     688,
+     975,
+     795
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Velvet armchair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     641,
+     395,
+     734,
+     547
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Brass dining set",
+    "category": "dining_table",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     753,
+     688,
+     975,
+     795
+    ],
+    "conf": 0.75
+   },
+   {
+    "name": "Fluted console",
+    "category": "storage",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     730,
+     396,
+     903,
+     488
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Hand-painted Warli motif",
+    "category": "wall_art",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     821,
+     1185,
+     870,
+     1257
+    ],
+    "conf": 0.75
+   },
+   {
+    "name": "Brass objects",
+    "category": "sculptures",
+    "rooms": [
+     "Bedroom"
+    ],
+    "box": [
+     832,
+     1484,
+     979,
+     1536
+    ],
+    "conf": 0.85
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "asset_id": "da8012e2-8d05-5513-a9c4-051e5162bfab",
+  "board": "MB-020",
+  "source": "poster",
+  "board_items": [
+   "Slipcovered linen sofa",
+   "Live-edge coffee table",
+   "Curved plaster bench",
+   "Low daybed",
+   "Brass wall sconce",
+   "Plaster table lamp",
+   "Brass diya on the console",
+   "Dried pampas",
+   "Stoneware jars",
+   "Wooden beads"
+  ],
+  "products": [
+   {
+    "name": "Slipcovered linen sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     597,
+     580,
+     806,
+     787
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Live-edge coffee table",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     440,
+     652,
+     578,
+     763
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Low daybed",
+    "category": "bed",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     903,
+     1001,
+     1166,
+     1078
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Curved plaster bench",
+    "category": "bench",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     500,
+     620,
+     600,
+     681
+    ],
+    "conf": 0.85
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "asset_id": "4ad22ee5-614a-559f-9048-899c6b584740",
+  "board": "MB-368",
+  "source": "poster",
+  "board_items": [
+   "Leather chesterfield sofa",
+   "Steel-frame desk",
+   "Leather office chair",
+   "Metal-and-wood bookshelf",
+   "Edison pendant",
+   "Black task lamp",
+   "Brass diya on the console",
+   "Vintage clock",
+   "Metal bookends",
+   "Potted snake plant"
+  ],
+  "products": [
+   {
+    "name": "Leather chesterfield sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     190,
+     1363,
+     279,
+     1478
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Steel-frame desk",
+    "category": "study_table",
+    "rooms": [
+     "Study"
+    ],
+    "box": [
+     264,
+     833,
+     332,
+     923
+    ],
+    "conf": 0.75
+   },
+   {
+    "name": "Leather office chair",
+    "category": "chair",
+    "rooms": [
+     "Study"
+    ],
+    "box": [
+     266,
+     825,
+     331,
+     923
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Metal-and-wood bookshelf",
+    "category": "bookshelf",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     232,
+     1264,
+     487,
+     1411
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Black task lamp",
+    "category": "floor_lamp",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     1016,
+     963,
+     1081,
+     1112
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Brass diya on the console",
+    "category": "puja_unit",
+    "rooms": [
+     "Puja"
+    ],
+    "box": [
+     802,
+     678,
+     925,
+     795
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Potted snake plant",
+    "category": "planters",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     925,
+     371,
+     975,
+     488
+    ],
+    "conf": 0.85
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "asset_id": "366b4563-14c0-57e9-ae47-25459fcb289d",
+  "board": "MB-528",
+  "source": "poster",
+  "board_items": [
+   "Bidri-inlay console",
+   "Velvet wingback",
+   "Mahogany sideboard",
+   "Crystal-drop chandelier",
+   "Copper-and-brass utensil rail",
+   "Bidri vase",
+   "Pearl-tone cushions",
+   "Attar bottles"
+  ],
+  "products": [
+   {
+    "name": "Copper-and-brass utensil rail",
+    "category": "kitchen_cabinets",
+    "rooms": [
+     "Kitchen"
+    ],
+    "box": [
+     263,
+     1062,
+     322,
+     1139
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Mahogany sideboard",
+    "category": "storage",
+    "rooms": [
+     "Kitchen"
+    ],
+    "box": [
+     93,
+     587,
+     504,
+     820
+    ],
+    "conf": 0.92
+   },
+   {
+    "name": "Pearl-tone cushions",
+    "category": "cushions",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     784,
+     590,
+     824,
+     644
+    ],
+    "conf": 0.88
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "asset_id": "6101c793-6745-54f1-a7f7-6868197fa629",
+  "board": "MB-266",
+  "source": "poster",
+  "board_items": [
+   "Ash platform bed",
+   "Linen sofa",
+   "Kota-top table",
+   "Paper pendant",
+   "Brass thali set",
+   "Brass bell",
+   "Linen throws",
+   "Terracotta planters"
+  ],
+  "products": [
+   {
+    "name": "Kota-top table",
+    "category": "dining_table",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     363,
+     465,
+     807,
+     862
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Paper pendant",
+    "category": "pendant",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     1017,
+     409,
+     1098,
+     491
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Terracotta planters",
+    "category": "planters",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     753,
+     1156,
+     814,
+     1217
+    ],
+    "conf": 0.7
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "asset_id": "d57a2110-85b6-5753-866f-5fbcf0ea1299",
+  "board": "MB-015",
+  "source": "poster",
+  "board_items": [
+   "Low oak platform sofa",
+   "Round oak coffee table",
+   "Cane lounge chair",
+   "Platform bed",
+   "Fluted console",
+   "Rice-paper lantern",
+   "Ceramic table lamp",
+   "Handloom desk runner",
+   "Bonsai",
+   "Hand-thrown bowls",
+   "Linen cushions"
+  ],
+  "products": [
+   {
+    "name": "Cane lounge chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Study"
+    ],
+    "box": [
+     217,
+     464,
+     422,
+     684
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Ceramic table lamp",
+    "category": "table_lamp",
+    "rooms": [
+     "Study"
+    ],
+    "box": [
+     602,
+     366,
+     656,
+     444
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Study desk",
+    "category": "study_table",
+    "rooms": [
+     "Study"
+    ],
+    "box": [
+     436,
+     448,
+     743,
+     753
+    ],
+    "conf": 0.9
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "asset_id": "57776c63-0a3c-5421-92b4-cd7ebc0cd82f",
+  "board": "MB-130",
+  "source": "vibe board",
+  "board_items": [
+   "Velvet wingback chair",
+   "Walnut library shelves",
+   "Leather ottoman",
+   "Writing desk",
+   "Brass library lamp",
+   "Picture light",
+   "Copper lota and a cotton gamcha",
+   "Leather-bound books",
+   "Globe",
+   "Brass bookends"
+  ],
+  "products": [
+   {
+    "name": "Velvet wingback chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     229,
+     1262,
+     310,
+     1344
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Walnut library shelves",
+    "category": "bookshelf",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     192,
+     1123,
+     350,
+     1256
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Leather ottoman",
+    "category": "ottoman",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     422,
+     673,
+     467,
+     750
+    ],
+    "conf": 0.75
+   },
+   {
+    "name": "Writing desk",
+    "category": "study_table",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     258,
+     641,
+     334,
+     694
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Picture light",
+    "category": "wall_sconce",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     259,
+     537,
+     323,
+     616
+    ],
+    "conf": 0.7
+   },
+   {
+    "name": "Globe",
+    "category": "sculptures",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     32,
+     664,
+     134,
+     750
+    ],
+    "conf": 0.5
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "asset_id": "758870d8-1eea-5c30-8783-dbc37ff9c1c4",
+  "board": "MB-359",
+  "source": "vibe board",
+  "board_items": [
+   "Sage velvet sofa",
+   "Slate-top coffee table",
+   "Woven lounge chair",
+   "Teak sideboard",
+   "Black metal arc lamp",
+   "Opal glass pendant",
+   "Block-print bedcover",
+   "Large-leaf plants",
+   "Woven baskets",
+   "Botanical prints"
+  ],
+  "products": [
+   {
+    "name": "Sage velvet sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     32,
+     774,
+     142,
+     833
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Woven lounge chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     265,
+     787,
+     316,
+     836
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Teak sideboard",
+    "category": "storage",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     29,
+     553,
+     84,
+     659
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Black metal arc lamp",
+    "category": "floor_lamp",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     34,
+     753,
+     50,
+     812
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Block-print bedcover",
+    "category": "bedding",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     127,
+     300,
+     372,
+     401
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Large-leaf plants",
+    "category": "planters",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     80,
+     537,
+     124,
+     628
+    ],
+    "conf": 0.85
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "asset_id": "d9a5385c-897a-57f0-8a46-3bc53800c398",
+  "board": "MB-369",
+  "source": "vibe board",
+  "board_items": [
+   "Leather chesterfield sofa",
+   "Steel-frame desk",
+   "Leather office chair",
+   "Metal-and-wood bookshelf",
+   "Edison pendant",
+   "Black task lamp",
+   "Block-print bedcover",
+   "Vintage clock",
+   "Metal bookends",
+   "Potted snake plant"
+  ],
+  "products": [
+   {
+    "name": "Leather chesterfield sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     31,
+     728,
+     121,
+     787
+    ],
+    "conf": 0.85
+   },
+   {
+    "name": "Metal-and-wood bookshelf",
+    "category": "bookshelf",
+    "rooms": [
+     "Study"
+    ],
+    "box": [
+     336,
+     878,
+     421,
+     976
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Block-print bedcover",
+    "category": "bedding",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     144,
+     289,
+     369,
+     392
+    ],
+    "conf": 0.88
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "asset_id": "ba3d3a18-b74e-5d67-a5f9-7da5bc1f4c0f",
+  "board": "MB-228",
+  "source": "poster",
+  "board_items": [
+   "Teak swing (oonjal)",
+   "Carved pillar console",
+   "Planter's chair",
+   "Brass hanging lamp",
+   "Copper-and-brass utensil rail",
+   "Athangudi tile inlay",
+   "Brass vessels",
+   "Kolam motif runner"
+  ],
+  "products": [
+   {
+    "name": "Copper-and-brass utensil rail",
+    "category": "kitchen_cabinets",
+    "rooms": [
+     "Kitchen"
+    ],
+    "box": [
+     487,
+     670,
+     526,
+     724
+    ],
+    "conf": 0.8
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "asset_id": "9b2207b7-d3d7-56d6-9ce5-55d602aeb110",
+  "board": "MB-168",
+  "source": "poster",
+  "board_items": [
+   "Curved blush sofa",
+   "Terrazzo coffee table",
+   "Powder-blue armchair",
+   "Rounded storage unit",
+   "Mushroom table lamp",
+   "Opal globe pendant",
+   "Hand-painted Warli motif",
+   "Pastel ceramics",
+   "Tulips",
+   "Rounded mirror"
+  ],
+  "products": [
+   {
+    "name": "Study table",
+    "category": "study_table",
+    "rooms": [
+     "Kids room",
+     "Study"
+    ],
+    "box": [
+     618,
+     742,
+     816,
+     900
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Storage unit",
+    "category": "storage",
+    "rooms": [
+     "Kids room",
+     "Study"
+    ],
+    "box": [
+     533,
+     760,
+     614,
+     897
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Chair",
+    "category": "chair",
+    "rooms": [
+     "Kids room",
+     "Study"
+    ],
+    "box": [
+     743,
+     708,
+     870,
+     923
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Bed",
+    "category": "bed",
+    "rooms": [
+     "Kids room",
+     "Master bedroom"
+    ],
+    "box": [
+     729,
+     444,
+     867,
+     516
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Bed",
+    "category": "bed",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     471,
+     1369,
+     605,
+     1497
+    ],
+    "conf": 0.9
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "asset_id": "c78389a9-23cd-526f-bea4-fa4d4cb1af30",
+  "board": "MB-092",
+  "source": "vibe board",
+  "board_items": [
+   "Carved teak sofa",
+   "Maroon velvet armchair",
+   "Marble-top console",
+   "Teak bed with carved headboard",
+   "Brass chandelier",
+   "Silk lamp",
+   "Brass thali set",
+   "Brass urli",
+   "Silk cushions",
+   "Miniature paintings"
+  ],
+  "products": [
+   {
+    "name": "Dining table",
+    "category": "dining_table",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     139,
+     312,
+     343,
+     430
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Dining chairs",
+    "category": "dining_chair",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     181,
+     310,
+     266,
+     430
+    ],
+    "conf": 0.92
+   },
+   {
+    "name": "Wooden cabinet",
+    "category": "storage",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     396,
+     163,
+     484,
+     393
+    ],
+    "conf": 0.92
+   },
+   {
+    "name": "Brass chandelier",
+    "category": "chandelier",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     225,
+     139,
+     261,
+     219
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Marble-top console",
+    "category": "dining_table",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     163,
+     590,
+     356,
+     699
+    ],
+    "conf": 0.94
+   },
+   {
+    "name": "Orange dining chairs",
+    "category": "dining_chair",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     171,
+     600,
+     266,
+     700
+    ],
+    "conf": 0.91
+   },
+   {
+    "name": "Brass chandelier",
+    "category": "chandelier",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     231,
+     448,
+     281,
+     513
+    ],
+    "conf": 0.95
+   },
+   {
+    "name": "Display cabinet",
+    "category": "storage",
+    "rooms": [
+     "Dining"
+    ],
+    "box": [
+     356,
+     560,
+     484,
+     670
+    ],
+    "conf": 0.93
+   },
+   {
+    "name": "Teak bed with carved headboard",
+    "category": "bed",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     86,
+     806,
+     203,
+     883
+    ],
+    "conf": 0.96
+   },
+   {
+    "name": "Teak bed",
+    "category": "bed",
+    "rooms": [
+     "Master bedroom"
+    ],
+    "box": [
+     332,
+     808,
+     453,
+     883
+    ],
+    "conf": 0.93
+   },
+   {
+    "name": "Storage unit",
+    "category": "storage",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     32,
+     1075,
+     174,
+     1171
+    ],
+    "conf": 0.92
+   },
+   {
+    "name": "Study desk",
+    "category": "study_table",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     198,
+     1052,
+     269,
+     1112
+    ],
+    "conf": 0.91
+   },
+   {
+    "name": "Bed with patterned throw",
+    "category": "bed",
+    "rooms": [
+     "Kids room"
+    ],
+    "box": [
+     304,
+     1043,
+     484,
+     1171
+    ],
+    "conf": 0.94
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "asset_id": "d9147800-343f-5ffb-a4e9-6b4be3b50df5",
+  "board": "MB-048",
+  "source": "poster",
+  "board_items": [
+   "Sage velvet sofa",
+   "Slate-top coffee table",
+   "Woven lounge chair",
+   "Teak sideboard",
+   "Black metal arc lamp",
+   "Opal glass pendant",
+   "Brass diya on the console",
+   "Large-leaf plants",
+   "Woven baskets",
+   "Botanical prints"
+  ],
+  "products": [
+   {
+    "name": "Sage velvet sofa",
+    "category": "sofa",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     643,
+     411,
+     779,
+     552
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Slate-top coffee table",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     821,
+     486,
+     1008,
+     579
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Woven lounge chair",
+    "category": "lounge_chair",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     629,
+     1385,
+     750,
+     1540
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Teak sideboard",
+    "category": "storage",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     190,
+     1392,
+     238,
+     1464
+    ],
+    "conf": 0.7
+   },
+   {
+    "name": "Black metal arc lamp",
+    "category": "floor_lamp",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     828,
+     129,
+     995,
+     209
+    ],
+    "conf": 0.8
+   },
+   {
+    "name": "Opal glass pendant",
+    "category": "pendant",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     641,
+     617,
+     688,
+     851
+    ],
+    "conf": 0.7
+   },
+   {
+    "name": "Brass diya on the console",
+    "category": "candles",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     610,
+     825,
+     652,
+     883
+    ],
+    "conf": 0.7
+   },
+   {
+    "name": "Large-leaf plants",
+    "category": "planters",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     75,
+     608,
+     259,
+     976
+    ],
+    "conf": 0.9
+   },
+   {
+    "name": "Botanical prints",
+    "category": "wall_art",
+    "rooms": [
+     "Living"
+    ],
+    "box": [
+     1128,
+     1235,
+     1203,
+     1329
+    ],
+    "conf": 0.9
+   }
+  ]
+ }
+]

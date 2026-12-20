@@ -34,7 +34,7 @@ def main():
     C._model()
     sha = {a["id"]: a["sha256"] for a in db.assets.find({"sha256": {"$nin": [None, ""]}}, {"_id": 0, "id": 1, "sha256": 1})}
     inv = {r["id"]: r for r in db.lib1_inventory.find({"clip.emb": {"$exists": True}}, {"_id": 0, "id": 1, "clip.emb": 1, "category": 1, "kind": 1, "filed": 1,
-                                                                                         "assets": 1, "w": 1, "h": 1, "clip.blur": 1})}
+                                                                                         "assets": 1, "w": 1, "h": 1, "clip.blur": 1, "material": 1, "title": 1})}
     by_cat = {}
     for r in inv.values():  # the CLIP text→image pool: filed products, ≥ 160 px, not blurry
         if r.get("kind") == "product" and r.get("filed") and r.get("category") and min(r.get("w") or 0, r.get("h") or 0) >= 160 and (r["clip"].get("blur") or 0) >= 40:
@@ -68,12 +68,18 @@ def main():
             if c in mats:
                 M, rs = mats[c]
                 s = M @ T[j]
-                k = int(np.argmax(s))
-                if s[k] >= TEXT_MIN:
-                    got[n] = {"asset_id": rs[k]["assets"][0], "how": "clip", "score": round(float(s[k]), 3), "title": None}
+                need = tx.materials_in(n)  # a material/finish word in the name → the library picture must carry that material tag
+                for k in np.argsort(-s)[:50]:
+                    if s[k] < TEXT_MIN:
+                        break
+                    mt = " ".join(rs[k].get("material") or []).lower().replace("bouclé", "boucle").replace("wicker", "rattan")
+                    tm = tx.materials_in(rs[k].get("title"))  # the candidate's own name wins over its (noisier) material tag
+                    if need <= tm or (not tm and all(m in mt for m in need)):
+                        got[n] = {"asset_id": rs[k]["assets"][0], "how": "clip", "score": round(float(s[k]), 3), "title": None}
+                        break
         for n, g in got.items():
-            out.append(UpdateOne({"board": b["code"], "name": n}, {"$set": {**g, "board": b["code"], "name": n, "category": tx.of(n)}}, upsert=True))
-    db.lib1_board_pictures.delete_many({})
+            out.append(UpdateOne({"board": b["code"], "name": n, "how": g["how"]}, {"$set": {**g, "board": b["code"], "name": n, "category": tx.of(n)}}, upsert=True))
+    db.lib1_board_pictures.delete_many({"how": {"$ne": "board crop"}})
     if out:
         db.lib1_board_pictures.bulk_write(out, ordered=False)
     crop = db.lib1_board_pictures.count_documents({"how": "board picture"})

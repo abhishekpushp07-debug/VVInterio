@@ -25,8 +25,9 @@ CHUNK = 6 * MB  # Supabase resumable (TUS) uploads take 6 MB chunks
 _sdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]  # sync client: adapter calls run in threadpools
 _s = requests.Session()
 _down = {"until": 0.0, "why": None}
-TEST = contextvars.ContextVar("supa1_test", default=False)  # set by server middleware for local test requests only
-ENVF = contextvars.ContextVar("supa1_env", default="other")  # SUPA2: preview/ or live/ folder, from the request host
+TEST = contextvars.ContextVar("supa1_test", default=os.environ.get("VV_FAKE_STORE") == "1")  # STO3: test processes / fixtures use the fake store  # set by server middleware for local test requests only
+HOME_ENV = "live" if os.environ.get("APP_URL") and ".preview." not in os.environ["APP_URL"] else "preview"  # STO3: preview and live never share a top-level prefix
+ENVF = contextvars.ContextVar("supa1_env", default=HOME_ENV)  # SUPA2: preview/ or live/ folder, from the request host
 NOW = contextvars.ContextVar("supa1_now", default=None)  # SUPA2 test clock (tests only)
 TEST_DOWN = contextvars.ContextVar("supa1_down", default=False)
 TEST_NS = contextvars.ContextVar("supa1_ns", default="")  # test namespace: parallel test files never share a trial record or rows  # SUPA2: tests simulate Supabase refusing writes
@@ -182,6 +183,7 @@ async def post_sweep(user=Depends(owner)):
     from starlette.concurrency import run_in_threadpool
     n = await run_in_threadpool(sweep_tests)
     await db.store_files.delete_many({"key": {"$regex": f"^{TEST_PREFIX}"}})
+    await db.sto3_fake_files.delete_many({"at": {"$lt": now_iso()}})
     return {"deleted": n}
 
 
@@ -236,7 +238,13 @@ def _why(e) -> str:
     return f"Supabase unreachable: {type(e).__name__}"
 
 
+def count_write(store, n=1):
+    """STO3 proof: every real write is counted; a test run must leave these counters unchanged (tscheck/ round trip excepted)."""
+    _sdb.sto3_counters.update_one({"id": "writes"}, {"$inc": {("test_real_" + store) if TEST.get() and store != "supabase_tscheck" else store: n}}, upsert=True)
+
+
 def _put_small(key, data, mime):
+    count_write("supabase_tscheck" if key.startswith(TEST_PREFIX) else "supabase")
     r = _s.post(f"{_base()}/object/{BUCKET}/{key}", data=data, headers=_h({"Content-Type": mime, "x-upsert": "true", "cache-control": "31536000"}), timeout=300)
     if r.status_code != 200:
         raise _Refused(r)
@@ -250,6 +258,7 @@ class _Refused(Exception):
 
 def _tus(key, fpath, mime, size):
     """Resumable upload: on a dropped chunk ask the server for its offset and continue (never re-sends from zero)."""
+    count_write("supabase")
     meta = ",".join(f"{k} {base64.b64encode(v.encode()).decode()}" for k, v in
                     {"bucketName": BUCKET, "objectName": key, "contentType": mime, "cacheControl": "31536000"}.items())
     tus = {"Tus-Resumable": "1.0.0"}
@@ -277,16 +286,17 @@ def _tus(key, fpath, mime, size):
             off = int(_s.head(loc, headers=_h(tus), timeout=60).headers.get("Upload-Offset", off))
 
 
-def _record(area, key, rec, size, sha, mime):
-    _sdb.store_files.insert_one({"id": uuid.uuid4().hex, "area": area, "key": key, **rec, "bytes": size, "sha256": sha, "mime": mime,
+def _record(area, key, rec, size, sha, mime, orig_path=None):
+    _sdb.store_files.insert_one({"id": uuid.uuid4().hex, "area": area, "key": key, **rec, **({"orig_path": orig_path} if orig_path else {}), "bytes": size, "sha256": sha, "mime": mime,
                                  "env": ENVF.get(), "created_at": now().isoformat(), **({"test_ns": TEST_NS.get() or None} if TEST.get() else {})})
     return rec
 
 
 def _scoped(key: str) -> str:
-    """SUPA2: preview/ or live/ folder so environments never mix; tests additionally under tscheck/."""
+    """SUPA2/STO3: preview/ or live/ folder (from APP_URL; localhost scripts use the same) so environments never mix; tests under tscheck/."""
     if not key.startswith(("preview/", "live/", "local/", "other/", TEST_PREFIX)):
-        key = f"{ENVF.get()}/{key}"
+        env = ENVF.get()
+        key = f"{HOME_ENV if env in ('local', 'other') else env}/{key}"
     return TEST_PREFIX + key if TEST.get() and not key.startswith(TEST_PREFIX) else key
 
 
@@ -322,11 +332,10 @@ def switches() -> dict:
 
 
 def _route(size, area=""):
+    """STO3: new uploads go to Supabase only. Emergent only when Supabase is unreachable / refuses, the file is over the per-file limit,
+    or the space guard tripped — the reason is recorded on the file and "Move to Supabase later" copies it once Supabase is back."""
+    import sto3
     lim = file_limit()
-    if not switches()["new_uploads"] and area != "tscheck":
-        return OFF
-    if ENVF.get() == "local" and not TEST.get():  # PRE4: fixture / script uploads via localhost never clutter the owner's trial
-        return OFF
     if not configured():
         return "Supabase is not configured"
     if lim and size > lim:
@@ -335,54 +344,87 @@ def _route(size, area=""):
         return "Supabase unreachable: test"
     if not available():
         return _down["why"] or "Supabase unavailable"
+    if area != "tscheck" and not TEST.get():
+        return sto3.space_reason(size)
     return None
 
 
-def put_bytes(key: str, data: bytes, mime: str, area: str) -> dict:
-    """Blocking. New VV asset files go to Supabase; Emergent when over the plan limit or Supabase refuses / is unreachable."""
-    from storage import APP_NAME, put_object
+# ---------- STO3 fake store: tests and fixtures never write to Emergent or Supabase (blobs live in this DB, swept after the run) ----------
+FAKE = "fake://"
+
+
+def _fake_put(key, data, mime, store):
+    path = f"{FAKE}{store}/{key}"
+    _sdb.sto3_fake_files.update_one({"path": path}, {"$set": {"path": path, "data": data[:15 * MB], "mime": mime, "at": now_iso()}}, upsert=True)
+    return path
+
+
+def fake_read(path):
+    r = _sdb.sto3_fake_files.find_one({"path": path}, {"_id": 0})
+    if not r:
+        raise RuntimeError("Test file not found")
+    return bytes(r["data"]), r.get("mime") or "application/octet-stream"
+
+
+def _dedupe(sha):
+    """SHA-256 dedupe before every Supabase write: the same bytes already on this project are reused, not uploaded again."""
+    return _sdb.store_files.find_one({"sha256": sha, "store": "supabase", "fake": {"$ne": True}, "deleted_at": None, "project_ref": project_ref(), "env": ENVF.get()},
+                                     {"_id": 0, "path": 1, "key": 1, "id": 1})
+
+
+def _put(key, size, sha, mime, area, write_sb, write_em, orig_path=None):
+    _rec = globals()["_record"]
+
+    def _record(*a):  # noqa: F811 — every row of this write remembers the caller's own path
+        return _rec(*a, orig_path=orig_path)
     key = _scoped(key)  # tests never write outside tscheck/
-    sha = hashlib.sha256(data).hexdigest()
-    why = _route(len(data), area)
+    why = _route(size, area)
+    if TEST.get():  # fake store: same routing and records, no real file anywhere
+        store = "emergent" if why else "supabase"
+        path = _fake_put(key, write_em(None, fake=True), mime, store)
+        rec = {"store": store, "bucket": BUCKET if store == "supabase" else None, "path": path, "fake": True, **({"reason": why} if why else {})}
+        return _record(area, key, rec, size, sha, mime)
     if not why:
+        hit = sha and _dedupe(sha)
+        if hit:
+            return _record(area, hit["key"], {"store": "supabase", "bucket": BUCKET, "path": hit["path"], "project_ref": project_ref(), "dedupe_of": hit["id"]}, size, sha, mime)
         try:
-            _put_small(key, data, mime)
-        except (_Refused, requests.RequestException) as e:
-            why = str(e) if isinstance(e, _Refused) else _why(e)
-            mark_down(why)
-    if why == OFF:
-        return _record(area, key, {"store": "emergent", "bucket": None, "path": put_object(f"{APP_NAME}/{key}", data, mime)["path"]}, len(data), sha, mime)
-    res = put_object(f"{APP_NAME}/{key}", data, mime)  # Emergent copy always kept: fallback + lets Mirror move files to a new project
-    if not why:
-        return _record(area, key, {"store": "supabase", "bucket": BUCKET, "path": sb_path(key), "project_ref": project_ref(), "emergent_path": res["path"]}, len(data), sha, mime)
-    return _record(area, key, {"store": "emergent", "bucket": None, "path": res["path"], "reason": why}, len(data), sha, mime)
-
-
-def put_file(key: str, fpath: str, mime: str, area: str, sha: str | None = None) -> dict:
-    """Blocking, for large files on disk: resumable on Supabase above 6 MB; same fallback rules as put_bytes."""
-    import exp6
-    from storage import APP_NAME
-    key = _scoped(key)
-    size = os.path.getsize(fpath)
-    why = _route(size, "tscheck" if area.startswith("mirror:") or area == "tscheck" else area)
-    if not why:
-        try:
-            if size <= CHUNK:
-                with open(fpath, "rb") as fh:
-                    _put_small(key, fh.read(), mime)
-            else:
-                _tus(key, fpath, mime, size)
+            write_sb(key)
+            return _record(area, key, {"store": "supabase", "bucket": BUCKET, "path": sb_path(key), "project_ref": project_ref()}, size, sha, mime)
         except (_Refused, requests.RequestException, RuntimeError) as e:
             why = str(e) if isinstance(e, _Refused) else _why(e)
             mark_down(why)
-    if why == OFF:
-        return _record(area, key, {"store": "emergent", "bucket": None, "path": exp6.put_file(fpath, f"{APP_NAME}/{key}", mime)["path"]}, size, sha, mime)
-    if not why and area.startswith("mirror:"):  # Mirror: the Emergent copy already exists
-        return _record(area, key, {"store": "supabase", "bucket": BUCKET, "path": sb_path(key), "project_ref": project_ref()}, size, sha, mime)
-    res = exp6.put_file(fpath, f"{APP_NAME}/{key}", mime)
-    if not why:
-        return _record(area, key, {"store": "supabase", "bucket": BUCKET, "path": sb_path(key), "project_ref": project_ref(), "emergent_path": res["path"]}, size, sha, mime)
-    return _record(area, key, {"store": "emergent", "bucket": None, "path": res["path"], "reason": why}, size, sha, mime)
+    from storage import APP_NAME
+    return _record(area, key, {"store": "emergent", "bucket": None, "path": write_em(f"{APP_NAME}/{key}"), "reason": why, "move_later": True, "moved_at": None}, size, sha, mime)
+
+
+def put_bytes(key: str, data: bytes, mime: str, area: str, orig_path: str | None = None) -> dict:
+    """Blocking. STO3: Supabase only (no Emergent backup copy); Emergent only as the recorded fallback."""
+    from storage import _emergent_put
+
+    def em(path, fake=False):
+        return data if fake else _emergent_put(path, data, mime)["path"]
+    return _put(key, len(data), hashlib.sha256(data).hexdigest(), mime, area, lambda k: _put_small(k, data, mime), em, orig_path)
+
+
+def put_file(key: str, fpath: str, mime: str, area: str, sha: str | None = None) -> dict:
+    """Blocking, for large files on disk: resumable on Supabase above 6 MB; same rules as put_bytes."""
+    import exp6
+    size = os.path.getsize(fpath)
+
+    def sb(k):
+        if size <= CHUNK:
+            with open(fpath, "rb") as fh:
+                _put_small(k, fh.read(), mime)
+        else:
+            _tus(k, fpath, mime, size)
+
+    def em(path, fake=False):
+        if fake:
+            with open(fpath, "rb") as fh:
+                return fh.read(15 * MB)
+        return exp6.put_file(fpath, path, mime)["path"]
+    return _put(key, size, sha, mime, "tscheck" if area.startswith("mirror:") or area == "tscheck" else area, sb, em)
 
 
 def read(path: str, fallback=True) -> tuple[bytes, str]:

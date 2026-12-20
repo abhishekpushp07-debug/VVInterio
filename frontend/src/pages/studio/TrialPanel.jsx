@@ -12,9 +12,9 @@ function TrialBox({ t, connected, act }) {
   const s = t?.status;
   return <div className="flex flex-wrap items-center gap-3" data-testid="trial-box">
     {s === "running" && <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900" data-testid="trial-status">Trial on · ends {t.ends_ist} · {t.days_left} {t.days_left === 1 ? "day" : "days"} left</span>}
-    {s === "ended" && <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900" data-testid="trial-status">Trial ended · new uploads are back on Emergent</span>}
+    {s === "ended" && <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900" data-testid="trial-status">Trial ended · new uploads still go to Supabase (STO3)</span>}
     {s === "kept_on" && <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900" data-testid="trial-status">Supabase kept on for new uploads</span>}
-    {["stopped", "kept_off", null, undefined].includes(s) && <span className="text-xs text-ink/60" data-testid="trial-status">New uploads save to Emergent{s === "stopped" ? " · trial stopped" : s === "kept_off" ? " · kept off after the trial" : ""}</span>}
+    {["stopped", "kept_off", null, undefined].includes(s) && <span className="text-xs text-ink/60" data-testid="trial-status">STO3: new uploads always go to Supabase; Emergent only as a recorded fallback</span>}
     {["running", "kept_on"].includes(s)
       ? <button onClick={() => act("stop")} className={pill} data-testid="trial-stop"><Square className="h-3.5 w-3.5" />Stop trial now</button>
       : s === "ended"

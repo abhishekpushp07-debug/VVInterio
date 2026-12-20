@@ -106,3 +106,14 @@ def rooms(key):
 
 def tree():
     return [{"group": g, "categories": [{"key": k, "label": v[1]} for k, v in T.items() if v[0] == g]} for g in GROUPS]
+
+
+MATERIAL_WORDS = {"rope": "rope", "cane": "cane", "planter's": "cane", "planters": "cane", "wicker": "rattan", "rattan": "rattan", "jute": "jute", "seagrass": "jute",
+                  "onyx": "onyx", "marble": "marble", "travertine": "travertine", "terrazzo": "terrazzo", "brass": "brass", "bronze": "brass", "velvet": "velvet",
+                  "leather": "leather", "linen": "linen", "teak": "teak", "walnut": "walnut", "oak": "oak", "rosewood": "rosewood", "sheesham": "sheesham",
+                  "bamboo": "bamboo", "boucle": "boucle", "bouclé": "boucle", "chrome": "chrome", "glass": "glass", "concrete": "concrete", "granite": "granite", "charpai": "rope", "macrame": "rope", "terracotta": "terracotta", "clay": "terracotta", "ceramic": "ceramic", "stone": "stone", "mohair": "mohair", "burl": "burl", "smoke-glass": "glass", "steel": "steel", "iron": "iron", "metal": "metal"}
+
+
+def materials_in(text):
+    """Material / finish words a board item name carries (normalised), e.g. 'Onyx side table' → {'onyx'}."""
+    return {MATERIAL_WORDS[w] for w in (text or "").lower().replace(",", " ").split() if w in MATERIAL_WORDS}

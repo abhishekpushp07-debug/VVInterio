@@ -6,6 +6,7 @@ import { api } from "../lib/api";
 import { Chip, Photo, PrimaryButton, QuietButton } from "../components/glass";
 import { StartMeeting } from "../components/meeting/StartMeeting";
 import { StartHere } from "../components/nav/StartHere";
+import { WhereBanner } from "./studio/Sto3Panel";
 
 const VVR = ["Owner", "Designer", "Consultant", "Front desk"];
 
@@ -77,6 +78,7 @@ export default function Home() {
           <Photo id={ref("R007")} variant="large" ratio="aspect-[4/3]" eager />
         </div>
       </section>
+      {user?.role === "Owner" && <WhereBanner testid="home-sto3-where" />}
       <StartHere />
       <section className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         <Tile to="/library?family=sofas" id={s.hero} title="Interior library" note={`${s.fam?.total ?? "—"} designs · photo-first`} testid="home-tile-library" />

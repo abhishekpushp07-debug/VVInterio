@@ -30,6 +30,19 @@ def storage_key(force: bool = False) -> str:
 
 
 def put_object(path: str, data: bytes, content_type: str) -> dict:
+    """STO3: every app write goes through the Supabase adapter (Emergent only as its recorded fallback). The caller's own path stays
+    readable: get_object() finds the file by that path in store_files."""
+    import supa1
+    key = path.removeprefix(f"{APP_NAME}/")
+    rec = supa1.put_bytes(key, data, content_type, key.split("/")[0], orig_path=path)
+    return {"path": rec["path"], "size": len(data)}
+
+
+def _emergent_put(path: str, data: bytes, content_type: str) -> dict:
+    import supa1
+    if supa1.TEST.get():  # STO3: tests and fixtures never write to Emergent
+        return {"path": supa1._fake_put(path, data, content_type, "emergent"), "size": len(data)}
+    supa1.count_write("emergent")
     last = None
     for attempt in range(4):
         try:
@@ -49,9 +62,16 @@ def put_object(path: str, data: bytes, content_type: str) -> dict:
 
 
 def get_object(path: str) -> tuple[bytes, str]:
+    if path.startswith("fake://"):  # STO3: test / fixture files
+        import supa1
+        return supa1.fake_read(path)
     if path.startswith("sb://"):  # SUPA1: files saved on Supabase Storage (path says where the file lives)
         import supa1
         return supa1.read(path)
+    import supa1
+    moved = supa1._sdb.store_files.find_one({"orig_path": path, "store": {"$in": ["supabase", "emergent"]}}, {"_id": 0, "path": 1}, sort=[("created_at", -1)])
+    if moved and moved["path"] != path:  # STO3: written via put_object under this path, stored on Supabase / the fake store
+        return get_object(moved["path"])
     try:
         resp = _session.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": storage_key()}, timeout=60)
     except requests.exceptions.ConnectionError:  # QA1: the storage host sometimes drops a pooled connection — one retry

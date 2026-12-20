@@ -1,0 +1,6067 @@
+{
+ "photos": [
+  {
+   "n": 1,
+   "id": "7280938f8f1e6697a7dbf088a76e5ec79efcd6f334d8234ea3332c6e9141deb0",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Study / home office"
+    ],
+    "style": "neutral-minimal",
+    "material": [
+     "jute rug",
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Study"
+    ],
+    "style": "minimalist",
+    "material": [
+     "concrete",
+     "wood"
+    ],
+    "tags": [
+     "moodboard",
+     "office",
+     "minimal",
+     "concrete",
+     "neutral",
+     "workspace"
+    ]
+   },
+   "ai_conf": 1.0,
+   "right": {}
+  },
+  {
+   "n": 2,
+   "id": "940494f69547c9a4d37cdfbb0ffe861a5807b7cb11f6c9ee7f02676ce1733306",
+   "title": "Tambour Roll-Top Bistro Pair",
+   "free": {
+    "kind": "product",
+    "category": "dining_table",
+    "rooms": [
+     "Balcony"
+    ],
+    "style": "indian-contemporary",
+    "material": [
+     "teak wood",
+     "rattan and cane"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Balcony"
+    ],
+    "style": "bohemian",
+    "material": [
+     "wood",
+     "metal"
+    ],
+    "tags": [
+     "balcony bistro set",
+     "tambour table",
+     "folding stools",
+     "plants",
+     "outdoor dining",
+     "patio furniture"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 3,
+   "id": "330da66f0bf7751b72e00bff9150211f150d260c2cc2027f14f8802e3b31030b",
+   "title": "Home vibe board",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "modern-5",
+    "material": [
+     "lime plaster",
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bathroom",
+     "Living"
+    ],
+    "style": "contemporary",
+    "material": [
+     "stone",
+     "wood"
+    ],
+    "tags": [
+     "sage",
+     "stone",
+     "palette",
+     "moodboard",
+     "interior design"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 4,
+   "id": "c20458dd6aa12cd8356add6cc0b97479d5f45d310dcabdfbb40844f7fc9859cf",
+   "title": "Floral Inlay China Cabinet",
+   "free": {
+    "kind": "product",
+    "category": "storage",
+    "rooms": [
+     "Dining"
+    ],
+    "style": "rajasthani",
+    "material": [
+     "patterned tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "storage",
+    "rooms": [
+     "Dining",
+     "Living"
+    ],
+    "style": "boho chic",
+    "material": [
+     "wood",
+     "bone inlay"
+    ],
+    "tags": [
+     "cabinet",
+     "china cabinet",
+     "storage",
+     "bone inlay",
+     "floral",
+     "display cabinet"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 5,
+   "id": "eac4b5e81e2c9e10d4487ef8adfcee96c54759da29e070cf5ed1e798ef5ec00c",
+   "title": "lamp, light, decoration, display, art",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Ceiling"
+    ],
+    "style": "kerala",
+    "material": [
+     "linen fabric"
+    ],
+    "tags": [
+     "art",
+     "decoration",
+     "display",
+     "lamp",
+     "light"
+    ]
+   },
+   "ai": {
+    "kind": "product",
+    "category": "pendant",
+    "rooms": [
+     "Living",
+     "Foyer"
+    ],
+    "style": "asian traditional",
+    "material": [
+     "fabric",
+     "silk"
+    ],
+    "tags": [
+     "red pendant",
+     "chinese lantern",
+     "fabric lamp",
+     "tassel lighting",
+     "hanging light",
+     "oriental lamp"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 6,
+   "id": "4bdb6351fca8e1899f50889660fb858126a4e59489e9c4cca4347fd2314ad6af",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "modern-2",
+    "material": [
+     "stone tiles",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "leather"
+    ],
+    "tags": [
+     "moodboard",
+     "color palette",
+     "interior design",
+     "living room",
+     "indian craft"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 7,
+   "id": "2cccbd1cb50b7a2e22f261351345937ba511b129134ff45601df75d1be3aa92d",
+   "title": "Pattern",
+   "free": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [
+     "Kitchen \u00b7 straight"
+    ],
+    "style": "modern-3",
+    "material": [],
+    "tags": []
+   },
+   "ai": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [],
+    "style": "solid",
+    "material": [],
+    "tags": [
+     "blue",
+     "paint",
+     "swatch",
+     "solid",
+     "color"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 8,
+   "id": "20d7847198a6223762e66c2c6db0823560e3a88989d45c53ec3fa643ea088c88",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "neutral-minimal",
+    "material": [
+     "lime plaster",
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Dining"
+    ],
+    "style": "minimalist",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "rice paper",
+     "minimal",
+     "neutral",
+     "dining room",
+     "interior design"
+    ]
+   },
+   "ai_conf": 1.0,
+   "right": {}
+  },
+  {
+   "n": 9,
+   "id": "0a0e06c39e02c5964766464d60679599c5505ff0417e84c6d604f4f24b5006bb",
+   "title": "AI-made study \u00b7 Rice Paper Minimal",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Study"
+    ],
+    "style": "neutral-minimal",
+    "material": [
+     "light oak wood",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Study"
+    ],
+    "style": "minimalist",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "home office",
+     "bookshelf",
+     "study table",
+     "reading chair",
+     "natural light",
+     "neutral"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 10,
+   "id": "c4ee16cfe7c61ced2199663aaa10085094974458835d7166573bf5290c88e2cc",
+   "title": "still life, vase, vintage, kitchen, brown kitchen, brown life, still life, still life, still life, still life, still life, vase, vase, kitch",
+   "free": {
+    "kind": "off_topic",
+    "category": null,
+    "rooms": [
+     "Foyer"
+    ],
+    "style": "modern-3",
+    "material": [
+     "teak wood"
+    ],
+    "tags": [
+     "brown kitchen",
+     "brown life",
+     "kitchen",
+     "still life",
+     "vase",
+     "vintage"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "rustic",
+    "material": [
+     "wood",
+     "ceramic"
+    ],
+    "tags": [
+     "kitchen",
+     "still life",
+     "flowers",
+     "vintage",
+     "rustic",
+     "wooden window"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 11,
+   "id": "8d08b300824c42e131337dbf3d68ed0c2156421eb333126d9d397c17c330b77c",
+   "title": "bathroom, toilet, shower, building, interior, house, design, architecture, real state, property, bathroom, bathroom, bathroom, bathroom, bat",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "minimal-1",
+    "material": [
+     "patterned tiles",
+     "stone tiles",
+     "white marble"
+    ],
+    "tags": [
+     "architecture",
+     "bathroom",
+     "building",
+     "design",
+     "house",
+     "interior",
+     "shower",
+     "toilet"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "minimalist",
+    "material": [
+     "ceramic",
+     "glass"
+    ],
+    "tags": [
+     "white tiles",
+     "shower",
+     "vanity",
+     "modern",
+     "bright"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 12,
+   "id": "1d44039e7f1f417d5a878df489951d31422cdd42204f32fc603438e6de63c791",
+   "title": "Pattern",
+   "free": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [
+     "Kids room",
+     "Ceiling"
+    ],
+    "style": "royal-5",
+    "material": [
+     "patterned tiles",
+     "wallpaper"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [],
+    "style": "contemporary",
+    "material": [
+     "paper"
+    ],
+    "tags": [
+     "wallpaper",
+     "pattern",
+     "geometric",
+     "colorful",
+     "wall covering"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 13,
+   "id": "6b6fbc62483323bd241cf77f99f23935dc103f5d92673fac04e1ce8dc3114555",
+   "title": "Perforated Sheet Metal Bench",
+   "free": {
+    "kind": "product",
+    "category": "bench",
+    "rooms": [
+     "Dining"
+    ],
+    "style": "modern-1",
+    "material": [
+     "rattan and cane"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "bench",
+    "rooms": [
+     "Living",
+     "Balcony"
+    ],
+    "style": "modern",
+    "material": [
+     "metal"
+    ],
+    "tags": [
+     "bench",
+     "metal bench",
+     "perforated metal",
+     "industrial bench",
+     "seating",
+     "black bench"
+    ]
+   },
+   "ai_conf": 0.98,
+   "right": {}
+  },
+  {
+   "n": 14,
+   "id": "ff4729e7886ee65b98f63f466382e9406a74d8674e7016d3130550113b76f30b",
+   "title": "AI-made kids room \u00b7 Plum Library",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "royal-5",
+    "material": [
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "bunk bed",
+     "kids bedroom",
+     "study table",
+     "wardrobe",
+     "wooden furniture"
+    ]
+   },
+   "ai_conf": 0.98,
+   "right": {}
+  },
+  {
+   "n": 15,
+   "id": "b03ca798b4383f7309d5602113fb77bb14460cd81dcde355b3d6fe0e00c0985d",
+   "title": "Home vibe board",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "modern-5",
+    "material": [
+     "terrazzo",
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Master bedroom"
+    ],
+    "style": "modern monochrome",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "mood board",
+     "interior design",
+     "monochrome",
+     "living room",
+     "bedroom",
+     "palette"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 16,
+   "id": "8708e52caeff9c604db99ac4bfad9d5d517d78e7d835a4fd0fc0b4fc02331b02",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "japandi",
+    "material": [
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining",
+     "Living"
+    ],
+    "style": "contemporary indian",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "color palette",
+     "dining room",
+     "interior design",
+     "inspiration"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 17,
+   "id": "54299e488aa508e572748264b0c166c340eeeebfcf920efd0b36ac5c4bbc46af",
+   "title": "Mid-Century Angled Walnut Footstool Ottoman",
+   "free": {
+    "kind": "product",
+    "category": "ottoman",
+    "rooms": [
+     "Reading corner"
+    ],
+    "style": "warm-neutral",
+    "material": [
+     "teak wood",
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "ottoman",
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "mid-century modern",
+    "material": [
+     "leather",
+     "wood"
+    ],
+    "tags": [
+     "ottoman",
+     "footstool",
+     "leather",
+     "tufted",
+     "mid-century",
+     "wood"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 18,
+   "id": "34abe95c8b0e1a7d6c4f01bd4b18b2b3efc00de3cf8124ce87b9bac4de09301b",
+   "title": "kitchen, dining room, chairs, table, real estate, interior, house, luxury, decor, cabinets, carpet, home, interior design",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "scandinavian",
+    "material": [
+     "brass",
+     "light oak wood"
+    ],
+    "tags": [
+     "chairs",
+     "dining room",
+     "house",
+     "interior",
+     "kitchen",
+     "luxury",
+     "real estate",
+     "table"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen",
+     "Dining"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "stainless steel"
+    ],
+    "tags": [
+     "kitchen",
+     "dining",
+     "open plan",
+     "modern",
+     "cozy"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 19,
+   "id": "7efd1942d9b4426693c6570a3d016c7f3fab74ff24e3927a84930ffe478622be",
+   "title": "danbo, figure, kitchen, house work, fun, danbo, danbo, danbo, house work, house work, house work, house work, house work",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "indian-contemporary",
+    "material": [
+     "terrazzo",
+     "light oak wood"
+    ],
+    "tags": [
+     "danbo",
+     "figure",
+     "fun",
+     "house work",
+     "kitchen"
+    ]
+   },
+   "ai": {
+    "kind": "off_topic",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": [
+     "danbo",
+     "figure",
+     "toy",
+     "miniature",
+     "kitchen"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 20,
+   "id": "67f083dfaeda12914b2e062a0c59b2a104599e7d4fbdde61a152eb0a73987885",
+   "title": "Bedroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "modern-2",
+    "material": [],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "prairie",
+    "material": [
+     "wood",
+     "glass"
+    ],
+    "tags": [
+     "historic",
+     "stained glass",
+     "wright",
+     "wooden bed",
+     "classic",
+     "interior"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 21,
+   "id": "0cd5852b1f68f4425e8065e5738fdf4993360df12399b08f419b81e7b116c3c6",
+   "title": "AI-made master bedroom \u00b7 Rattan Boho \u00b7 Rattan weave, Macram\u00e9, Mango wood, Kilim fabric",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "modern-2",
+    "material": [
+     "Jute rug",
+     "Kilim fabric",
+     "Macram\u00e9",
+     "Mango wood",
+     "Rattan weave"
+    ],
+    "tags": [
+     "AI-made"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Master bedroom"
+    ],
+    "style": "boho",
+    "material": [
+     "wood",
+     "rattan"
+    ],
+    "tags": [
+     "bedroom",
+     "rattan",
+     "boho",
+     "green walls",
+     "wardrobe",
+     "wood bed"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 22,
+   "id": "7e591dbfc4ffe01407f7781101234f577b68b3f9464d3446971cdc920a987de7",
+   "title": "dessert, sweet, sweet-potato, ball, fried-dough, coconut, shredded-coconut, yellow, golden, snack, Asian-dessert, traditional-food, banana-l",
+   "free": {
+    "kind": "off_topic",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "indian-contemporary",
+    "material": [
+     "rattan and cane"
+    ],
+    "tags": [
+     "Asian-dessert",
+     "ball",
+     "coconut",
+     "dessert",
+     "fried-dough",
+     "golden",
+     "shredded-coconut",
+     "snack",
+     "sweet",
+     "sweet-potato",
+     "traditional-food",
+     "yellow"
+    ]
+   },
+   "ai": {
+    "kind": "off_topic",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": [
+     "food",
+     "dessert",
+     "sweet"
+    ]
+   },
+   "ai_conf": 1.0,
+   "right": {}
+  },
+  {
+   "n": 23,
+   "id": "84bd327cc3ee2af06a5e6d60338df6d76dd23d7987014cf17ce314be733261ea",
+   "title": "family, dog, portrait, kitchen, love, home, children, pet, boys, kids, mother, father, couple, animal, happy",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "modern-1",
+    "material": [],
+    "tags": [
+     "children",
+     "dog",
+     "family",
+     "home",
+     "kitchen",
+     "love",
+     "pet",
+     "portrait"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "modern",
+    "material": [
+     "wood",
+     "metal"
+    ],
+    "tags": [
+     "family",
+     "kitchen",
+     "modern kitchen",
+     "open concept",
+     "portrait",
+     "home"
+    ]
+   },
+   "ai_conf": 0.8,
+   "right": {}
+  },
+  {
+   "n": 24,
+   "id": "5e7aba32bd037fbcba312807aaf63589a14e16cddc4b5123757b61fe97ecf4df",
+   "title": "Hunter Green Slatted Folding Chair",
+   "free": {
+    "kind": "product",
+    "category": "chair",
+    "rooms": [
+     "Balcony"
+    ],
+    "style": "sage-stone",
+    "material": [
+     "rattan and cane",
+     "teak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "chair",
+    "rooms": [
+     "Balcony",
+     "Dining"
+    ],
+    "style": "contemporary",
+    "material": [
+     "metal",
+     "steel"
+    ],
+    "tags": [
+     "folding chair",
+     "green chair",
+     "slatted chair",
+     "outdoor chair",
+     "metal chair"
+    ]
+   },
+   "ai_conf": 0.98,
+   "right": {}
+  },
+  {
+   "n": 25,
+   "id": "50d046f60a2e04afb9d65022518efdcea63b9a509f0152a0a28689c1d884bf17",
+   "title": "kitchen, dining area, sink, cabinet, building, interior design, house, design, interior, architecture, real state, property",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "modern-4",
+    "material": [
+     "dark walnut wood",
+     "light oak wood"
+    ],
+    "tags": [
+     "building",
+     "cabinet",
+     "design",
+     "dining area",
+     "house",
+     "interior design",
+     "kitchen",
+     "sink"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "glass"
+    ],
+    "tags": [
+     "kitchen",
+     "cabinets",
+     "oven",
+     "modern",
+     "countertop"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 26,
+   "id": "974a505698aa2cdcaabc59e5aad9ef2d0d7ca2aef50ca3bb58874fefcc8de3b8",
+   "title": "Heavy-Duty Timber-Ply Base",
+   "free": {
+    "kind": "product",
+    "category": "bed",
+    "rooms": [
+     "Master bedroom",
+     "Bedroom",
+     "Kids room"
+    ],
+    "style": "royal-1",
+    "material": [
+     "linen fabric",
+     "jute rug"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "technical",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "modern",
+    "material": [
+     "wood",
+     "plywood"
+    ],
+    "tags": [
+     "technical drawing",
+     "dimensions",
+     "bed base",
+     "timber",
+     "diagram"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 27,
+   "id": "8d23183976a92d3bfabd8ca8cf1f2919dc11d5e3860026157a8604c46c49e21d",
+   "title": "Gallery photo",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Ceiling"
+    ],
+    "style": "sage-stone",
+    "material": [],
+    "tags": []
+   },
+   "ai": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": [
+     "paint",
+     "swatch",
+     "green",
+     "color sample"
+    ]
+   },
+   "ai_conf": 0.8,
+   "right": {}
+  },
+  {
+   "n": 28,
+   "id": "b62108cccc60589a35ee5b2a4f4e4ea6af393a38248280637ba147c9c7af28d3",
+   "title": "Geometric Inlaid Brass and Smoked Oak Wall",
+   "free": {
+    "kind": "product",
+    "category": "tv_unit",
+    "rooms": [
+     "Living"
+    ],
+    "style": "modern-4",
+    "material": [
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "brass"
+    ],
+    "tags": [
+     "tv unit",
+     "wall panelling",
+     "geometric",
+     "modern living room",
+     "media console"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 29,
+   "id": "2b07ad38c0c6145d3eb3a04e9f6b9880910d0f07aea0c8b9be51b85aa13d4932",
+   "title": "Terracotta Armless Task Chair",
+   "free": {
+    "kind": "product",
+    "category": "chair",
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "warm-neutral",
+    "material": [
+     "linen fabric"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "study_table",
+    "rooms": [
+     "Study",
+     "Bedroom"
+    ],
+    "style": "modern",
+    "material": [
+     "fabric",
+     "metal"
+    ],
+    "tags": [
+     "task chair",
+     "office chair",
+     "armless chair",
+     "terracotta",
+     "study chair",
+     "rolling chair"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 30,
+   "id": "a559b0c3df82ac3ad62731c5723f929b48ffa161cbbe264b1989cebb031e9a59",
+   "title": "Built-in wardrobe assembled in late 2001 in Barinas, Venezuela.jpg",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Wardrobe_wall"
+    ],
+    "style": "royal-4",
+    "material": [
+     "brass",
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "traditional",
+    "material": [
+     "wood"
+    ],
+    "tags": [
+     "wardrobe",
+     "built-in",
+     "wooden",
+     "closet",
+     "storage",
+     "traditional"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 31,
+   "id": "bdf56a1657233718a170e7092639fe750a09f338430d5e7e4ae8b637990c1cdd",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Balcony"
+    ],
+    "style": "modern-5",
+    "material": [
+     "lime plaster",
+     "stone tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Balcony"
+    ],
+    "style": "minimal",
+    "material": [
+     "concrete",
+     "wood"
+    ],
+    "tags": [
+     "moodboard",
+     "concrete",
+     "material palette",
+     "balcony",
+     "outdoor"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 32,
+   "id": "f833004bd7955060254918e72a750f33f874e821e292542eb807fdd1dbd24cc2",
+   "title": "Home vibe board",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "modern-2",
+    "material": [
+     "stone tiles",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Dining"
+    ],
+    "style": "modern",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "warm walnut",
+     "mood board",
+     "interior design",
+     "modern home",
+     "color palette"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 33,
+   "id": "78dbda7f171a05697820769098e4a05798df3491264b35cb4730006cd2a8429e",
+   "title": "Pull-Out Crate Bed",
+   "free": {
+    "kind": "product",
+    "category": "bed",
+    "rooms": [
+     "Master bedroom",
+     "Bedroom",
+     "Kids room"
+    ],
+    "style": "neutral-minimal",
+    "material": [
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "bed",
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "plywood"
+    ],
+    "tags": [
+     "platform bed",
+     "storage bed",
+     "wooden bed",
+     "pull out drawers",
+     "modern bed",
+     "minimalist bed"
+    ]
+   },
+   "ai_conf": 0.98,
+   "right": {}
+  },
+  {
+   "n": 34,
+   "id": "564be28b0558515bf350aff268e33194c1f84352041a0abe686a24b31372be8a",
+   "title": "interior, room, bedroom, home, furniture, bed, sofa, house, design, hotel, window, luxury, living room, decor, living, table, curtain, archi",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "minimal-4",
+    "material": [
+     "rattan and cane"
+    ],
+    "tags": [
+     "bed",
+     "bedroom",
+     "furniture",
+     "home",
+     "house",
+     "interior",
+     "room",
+     "sofa"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Master bedroom",
+     "Bedroom"
+    ],
+    "style": "coastal",
+    "material": [
+     "rattan",
+     "wood"
+    ],
+    "tags": [
+     "coastal bedroom",
+     "ocean view",
+     "rattan bed",
+     "beach house",
+     "natural light",
+     "serene"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 35,
+   "id": "782413fc4dcaac8168d2d36f6eef757ae58b5860ea6b9f8acad682722346db05",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "modern-3",
+    "material": [
+     "teak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining",
+     "Living"
+    ],
+    "style": "goan coastal",
+    "material": [
+     "wood",
+     "rattan"
+    ],
+    "tags": [
+     "moodboard",
+     "coastal",
+     "dining room",
+     "interior design",
+     "inspiration"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 36,
+   "id": "e8123290091e2b83578bdbfb930c65304618f14dab1d78a174571e485091ba1b",
+   "title": "Open Cubby & Basket Shelving Table",
+   "free": {
+    "kind": "product",
+    "category": "coffee_table",
+    "rooms": [
+     "Family lounge"
+    ],
+    "style": "japandi",
+    "material": [
+     "rattan and cane",
+     "teak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "style": "coastal",
+    "material": [
+     "wood",
+     "wicker"
+    ],
+    "tags": [
+     "coffee table",
+     "storage",
+     "baskets",
+     "wooden",
+     "natural"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 37,
+   "id": "88bfb07ad508a25eb4de46fd4b13c34c6b6e8f7bbf48a8cc84d55b35d57986cc",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kitchen \u00b7 U-shape",
+     "Kitchen \u00b7 island"
+    ],
+    "style": "modern-5",
+    "material": [
+     "stone tiles",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kitchen",
+     "Living"
+    ],
+    "style": "traditional",
+    "material": [
+     "wood",
+     "stone"
+    ],
+    "tags": [
+     "mughal garden",
+     "kitchen moodboard",
+     "color palette",
+     "design board",
+     "interior concept"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 38,
+   "id": "2c6356af7a9a86e4be90e5796a58683b7b7668d78cdaf70e3dd612a6105373cb",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bath"
+    ],
+    "style": "royal-1",
+    "material": [
+     "lime plaster",
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "french colonial",
+    "material": [
+     "wood",
+     "ceramic"
+    ],
+    "tags": [
+     "mood board",
+     "bathroom",
+     "french quarter",
+     "interior design",
+     "inspiration",
+     "color palette"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 39,
+   "id": "92da55777ab08954a6ae8d4ad9d2e72ed23f6b1040f5528d29da622cf8ea7ae9",
+   "title": "AI-made dining \u00b7 Banarasi Silk Luxe",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "royal-3",
+    "material": [
+     "rattan and cane"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "traditional",
+    "material": [
+     "wood",
+     "silk"
+    ],
+    "tags": [
+     "dining room",
+     "traditional indian",
+     "banarasi silk",
+     "dining table",
+     "cabinet",
+     "brass decor"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 40,
+   "id": "035f85fe1714a612d4d0002544b7b280d8823f0c6a5758eb30737e04a890bb1e",
+   "title": "Alabaster Slatted Timber Linen Tower",
+   "free": {
+    "kind": "product",
+    "category": "storage",
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "royal-1",
+    "material": [
+     "white marble",
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "storage",
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "glass"
+    ],
+    "tags": [
+     "linen tower",
+     "bathroom cabinet",
+     "storage cabinet",
+     "white cabinet",
+     "slatted wood"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 41,
+   "id": "8e2d4e66b129b41825d8986391e8cb8278546e907c1e187b41a9d11a73963287",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "royal-1",
+    "material": [
+     "lime plaster",
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "minimalist",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "terracotta",
+     "neutral",
+     "interior design",
+     "color palette"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 42,
+   "id": "982ed9f2bba1e37bc7639772c8104976041f0ce7c6e83be74a917985bda002b3",
+   "title": "kitchen, dining area, sink, cabinet, building, house, design, interior, architecture, real state, property",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen",
+     "Utility"
+    ],
+    "style": "minimal-1",
+    "material": [
+     "concrete",
+     "light oak wood",
+     "white marble"
+    ],
+    "tags": [
+     "building",
+     "cabinet",
+     "design",
+     "dining area",
+     "house",
+     "interior",
+     "kitchen",
+     "sink"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "minimalist",
+    "material": [
+     "wood",
+     "laminate"
+    ],
+    "tags": [
+     "kitchen",
+     "white",
+     "island",
+     "stools",
+     "modern",
+     "minimal"
+    ]
+   },
+   "ai_conf": 0.98,
+   "right": {}
+  },
+  {
+   "n": 43,
+   "id": "f9897e705c3c949fae75fc30a9f0ad4cd282f77ca25f8cb9022111170fee4959",
+   "title": "Home vibe board",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "royal-1",
+    "material": [
+     "stone tiles",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Master bedroom",
+     "Living"
+    ],
+    "style": "contemporary luxe",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "champagne luxe",
+     "interior design",
+     "bedroom",
+     "living"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 44,
+   "id": "5f401f215f19ad78d83c3469ce7608fdceec36d17753917072a7aca44315462b",
+   "title": "AI-made foyer \u00b7 Hyderabadi Nizam Pearl",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Foyer"
+    ],
+    "style": "indian-traditional",
+    "material": [
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Foyer"
+    ],
+    "style": "traditional indian",
+    "material": [
+     "wood",
+     "brass"
+    ],
+    "tags": [
+     "foyer",
+     "hallway",
+     "traditional",
+     "console table",
+     "mirror",
+     "wall sconces"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 45,
+   "id": "ca8c633c3ebdd1953e244645351073245a8bcd9dcd647ee59608cdb9a9d40b64",
+   "title": "interior, neoclassical, design, luxury, 3d, white, classic, room, furniture, home, house, architecture, render, interior, luxury, furniture,",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "royal-1",
+    "material": [
+     "glass",
+     "white marble"
+    ],
+    "tags": [
+     "3d",
+     "classic",
+     "design",
+     "interior",
+     "luxury",
+     "neoclassical",
+     "room",
+     "white"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Dining",
+     "Kitchen"
+    ],
+    "style": "neoclassical",
+    "material": [
+     "wood",
+     "marble"
+    ],
+    "tags": [
+     "dining area",
+     "kitchen",
+     "stairs",
+     "white interior",
+     "modern classic",
+     "open plan"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 46,
+   "id": "cf767c7e4355fa53f3665f498a6ee9a570b9a0338126a03657ff9242d22768e5",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bath"
+    ],
+    "style": "royal-1",
+    "material": [
+     "white marble",
+     "stone tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "art deco",
+    "material": [
+     "marble",
+     "wood"
+    ],
+    "tags": [
+     "moodboard",
+     "bathroom",
+     "luxury",
+     "color palette",
+     "inspiration"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 47,
+   "id": "8c6cfcbf1748fd5429ef3804a877c3d4f3eb4a11c87ce46ab696df137bb8bad4",
+   "title": "Hanging Leather Straps Open-Wall Panel",
+   "free": {
+    "kind": "product",
+    "category": "bed",
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "warm-neutral",
+    "material": [
+     "jute rug"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "bed",
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "contemporary",
+    "material": [
+     "leather",
+     "metal"
+    ],
+    "tags": [
+     "headboard",
+     "hanging",
+     "leather straps",
+     "wall mounted",
+     "bedroom decor"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 48,
+   "id": "d280860462bf42198e53c879358797cb71fa64a4310fca77e6dffdbb5153241b",
+   "title": "home, decor, real estate, kitchen, sink, interior design, model home, faucet, wine, granite, counters, homes, brown wine",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "royal-4",
+    "material": [
+     "dark walnut wood",
+     "stone tiles"
+    ],
+    "tags": [
+     "decor",
+     "faucet",
+     "home",
+     "interior design",
+     "kitchen",
+     "model home",
+     "real estate",
+     "sink"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "traditional",
+    "material": [
+     "stone",
+     "wood"
+    ],
+    "tags": [
+     "kitchen",
+     "sink",
+     "faucet",
+     "wine rack",
+     "backsplash"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 49,
+   "id": "dcb50792916ef30fa76b81fab14e0ec0aea412bf87e9d2e81c22679b9b00edc5",
+   "title": "Under-Island Storage Drawers",
+   "free": {
+    "kind": "product",
+    "category": "storage",
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "japandi",
+    "material": [
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "modern contemporary",
+    "material": [
+     "wood",
+     "quartz"
+    ],
+    "tags": [
+     "kitchen island",
+     "wooden cabinets",
+     "fluted panels",
+     "modern kitchen",
+     "countertop"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 50,
+   "id": "4f00f41e72b333d3252d67b03c8bba44df8cb1baf98826b547c5513ad06efef2",
+   "title": "candlestick, candle, flame, forged, wrought-iron, metal, handmade, craft, decor, rustic, minimal, still-life, warm, interior, holder, spiral",
+   "free": {
+    "kind": "product",
+    "category": "candles",
+    "rooms": [
+     "Living",
+     "Dining"
+    ],
+    "style": "royal-4",
+    "material": [
+     "lime plaster",
+     "black metal"
+    ],
+    "tags": [
+     "candle",
+     "candlestick",
+     "craft",
+     "decor",
+     "flame",
+     "forged",
+     "handmade",
+     "metal",
+     "minimal",
+     "rustic",
+     "still-life",
+     "wrought-iron"
+    ]
+   },
+   "ai": {
+    "kind": "product",
+    "category": "candles",
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "rustic",
+    "material": [
+     "iron",
+     "wax"
+    ],
+    "tags": [
+     "candlestick",
+     "candle",
+     "wrought iron",
+     "handmade",
+     "decor",
+     "metal"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 51,
+   "id": "711117ce550e1366fb8b0375a385854c7d939a9c239b0ed929988dbe5f3956b6",
+   "title": "gift, present, gift-box, ribbon, bow, wrapped, packaging, celebration, birthday, holiday, festive, pink, blue, purple, polka-dot, isolated, ",
+   "free": {
+    "kind": "product",
+    "category": "sculptures",
+    "rooms": [
+     "Living"
+    ],
+    "style": "minimal-4",
+    "material": [],
+    "tags": [
+     "birthday",
+     "bow",
+     "celebration",
+     "festive",
+     "gift",
+     "gift-box",
+     "holiday",
+     "packaging",
+     "pink",
+     "present",
+     "ribbon",
+     "wrapped"
+    ]
+   },
+   "ai": {
+    "kind": "off_topic",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": [
+     "gift",
+     "present",
+     "box",
+     "ribbon",
+     "celebration"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 52,
+   "id": "94ed0e0676e0a1560d354013609812559855a3bba2a03e00e8274ac143a37873",
+   "title": "sofa, chess, interior, furniture, room, table, inside, decoration, design, wall, cozy, pillow, sofa, sofa, chess, chess, chess, chess, chess",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "modern-2",
+    "material": [
+     "dark walnut wood",
+     "light oak wood",
+     "teak wood"
+    ],
+    "tags": [
+     "chess",
+     "decoration",
+     "furniture",
+     "inside",
+     "interior",
+     "room",
+     "sofa",
+     "table"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "eclectic",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "living room",
+     "checkerboard sofa",
+     "wooden coffee table",
+     "bookshelf",
+     "wall art"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 53,
+   "id": "7e0c7d7bda617cb0ce3d43cf1d43c6c9bdbf78bebadaf601114a2b7f3503ea22",
+   "title": "Jute",
+   "free": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [
+     "Kitchen \u00b7 parallel",
+     "Ceiling"
+    ],
+    "style": "Japandi",
+    "material": [
+     "Jute"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "natural",
+    "material": [
+     "jute"
+    ],
+    "tags": [
+     "jute",
+     "natural fiber",
+     "weave",
+     "texture",
+     "sustainable",
+     "rug swatch"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 54,
+   "id": "1590f2a9bc37ded02768e76fba704519e10bd5d0bec705d37b17414621b3fe63",
+   "title": "Infinite Light Tunnel",
+   "free": {
+    "kind": "product",
+    "category": "false_ceiling",
+    "rooms": [
+     "Passage & corridor"
+    ],
+    "style": "new-deco",
+    "material": [
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Foyer"
+    ],
+    "style": "modern luxury",
+    "material": [
+     "metal",
+     "marble"
+    ],
+    "tags": [
+     "corridor",
+     "lighting",
+     "hallway",
+     "led lights",
+     "modern interior"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 55,
+   "id": "283482ac1b7a335f90992e3682d314a566a49a96a208caf8fc05caf60a06731b",
+   "title": "1968 living room with Telefunken Opus Studio and Philco Predicta Siesta (1959).jpg",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Tv_wall"
+    ],
+    "style": "indo-boho",
+    "material": [],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "retro",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "vintage",
+     "living room",
+     "retro interior",
+     "mid-century",
+     "historic photo"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 56,
+   "id": "1706326f02e18ed63605ce5c44bd7816a18f3d9624f95f0c9edaa9e2f94b7ea4",
+   "title": "AI concept \u2014 VV Interio",
+   "free": {
+    "kind": "product",
+    "category": "pendant",
+    "rooms": [
+     "Living"
+    ],
+    "style": "Japandi",
+    "material": [
+     "light oak wood",
+     "rattan and cane"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "pendant",
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "japandi",
+    "material": [
+     "paper",
+     "metal"
+    ],
+    "tags": [
+     "pendant light",
+     "paper lantern",
+     "hanging lamp",
+     "minimalist",
+     "lighting"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 57,
+   "id": "e227b720ba0cd4cac607f40af6df33b2ae208b15387307f9904740c91721cac9",
+   "title": "Sheesham Strip with Fold-Down Switch Flap",
+   "free": {
+    "kind": "product",
+    "category": "bed",
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "indian-contemporary",
+    "material": [
+     "teak wood",
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "bed",
+     "sheesham wood",
+     "bedroom",
+     "wooden bed",
+     "cozy bedroom"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 58,
+   "id": "88ee82174d7f4635f8fcb90e20a58c1a13523cd83ed638cbaeeb69b4c0accd37",
+   "title": "Pattern",
+   "free": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [
+     "Ceiling"
+    ],
+    "style": "royal-5",
+    "material": [
+     "patterned tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [],
+    "style": "modern",
+    "material": [],
+    "tags": [
+     "pattern",
+     "geometric",
+     "abstract",
+     "wallpaper"
+    ]
+   },
+   "ai_conf": 0.8,
+   "right": {}
+  },
+  {
+   "n": 59,
+   "id": "fe99ed85a0f3863201d1e124bdd821aa549b3fdac297550ca66df1a3e5f8c43b",
+   "title": "Home vibe board",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Kitchen \u00b7 straight"
+    ],
+    "style": "modern-5",
+    "material": [
+     "stone tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Master bedroom"
+    ],
+    "style": "Modern",
+    "material": [
+     "walnut",
+     "wood"
+    ],
+    "tags": [
+     "mood board",
+     "warm walnut",
+     "modern interior",
+     "design palette",
+     "concept"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 60,
+   "id": "e71c356235fe198c0f1b5cb954a8fe8f6b46f197851e3eff2fc892c9cc1c60aa",
+   "title": "Cloud Print Canopy",
+   "free": {
+    "kind": "product",
+    "category": "false_ceiling",
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "minimal-4",
+    "material": [
+     "wallpaper",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room",
+     "Bedroom"
+    ],
+    "style": "playful",
+    "material": [
+     "drywall",
+     "paint"
+    ],
+    "tags": [
+     "false ceiling",
+     "sky ceiling",
+     "kids bedroom",
+     "cloud mural",
+     "indirect lighting",
+     "ceiling fan"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 61,
+   "id": "a7d1627052d2e107fdcc22ac3b7d32a186822f0d98d6c8ae86e0e6cf50ff2850",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kitchen \u00b7 U-shape",
+     "Kitchen \u00b7 straight"
+    ],
+    "style": "sage-stone",
+    "material": [
+     "lime plaster",
+     "stone tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "eclectic",
+    "material": [],
+    "tags": [
+     "moodboard",
+     "color palette",
+     "interior design",
+     "kitchen",
+     "concept board"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 62,
+   "id": "4755e5bcf0f7d78fc13e612978493e6bb61cd74d8666e194a1db032e1a649fe7",
+   "title": "cat, sofa blue green cushions",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "minimal-4",
+    "material": [
+     "linen fabric",
+     "velvet"
+    ],
+    "tags": [
+     "couch",
+     "furniture",
+     "home decor",
+     "interior",
+     "living room",
+     "living room background",
+     "room",
+     "zoom background"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "contemporary",
+    "material": [
+     "fabric",
+     "wood"
+    ],
+    "tags": [
+     "sofa",
+     "living room",
+     "cushions",
+     "coffee table",
+     "cat"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 63,
+   "id": "5f68f32250935182acbc7dcf64305d8e5795c7adef3f5f5e02396e4469dbaac4",
+   "title": "kitchen, real estate, interior, house, luxury, floor, wooden, decor, cabinets, art, design, home",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "minimal-4",
+    "material": [
+     "glass",
+     "patterned tiles",
+     "wallpaper"
+    ],
+    "tags": [
+     "decor",
+     "floor",
+     "house",
+     "interior",
+     "kitchen",
+     "luxury",
+     "real estate",
+     "wooden"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "stainless steel"
+    ],
+    "tags": [
+     "kitchen",
+     "cabinets",
+     "countertop",
+     "stove",
+     "extractor hood"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 64,
+   "id": "20d19e832be98701265935484a8a1587cc7cb719f14d7788e3caf00b37da6913",
+   "title": "table, photo album, flower background, nature, still life, decorate, flower wallpaper, frames in photos, design, beautiful flowers, flower, ",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "indian-contemporary",
+    "material": [
+     "linen fabric"
+    ],
+    "tags": [
+     "decorate",
+     "flower background",
+     "flower wallpaper",
+     "frames in photos",
+     "nature",
+     "photo album",
+     "still life",
+     "table"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Study"
+    ],
+    "style": "boho",
+    "material": [
+     "fabric",
+     "wood"
+    ],
+    "tags": [
+     "table decor",
+     "striped tablecloth",
+     "photo frames",
+     "flowers",
+     "books",
+     "still life"
+    ]
+   },
+   "ai_conf": 0.85,
+   "right": {}
+  },
+  {
+   "n": 65,
+   "id": "c9e77cec8f77c5facdf5f01373ef6d87fd2e3e4db8f648d6ea0bb678c2bc52e6",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "sage-stone",
+    "material": [
+     "lime plaster",
+     "linen fabric"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "mood board",
+     "color palette",
+     "living room",
+     "interior design",
+     "concept"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 66,
+   "id": "62a720f33d1811242b866e05089bbf1351dab347fb4e3877fa9dcafa20ef70d1",
+   "title": "AI-made kids room \u00b7 Mughal Garden \u00b7 White marble, Pietra dura inlay, Silk, Gilt brass",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "modern-5",
+    "material": [
+     "Gilt brass",
+     "Pietra dura inlay",
+     "Silk",
+     "White marble"
+    ],
+    "tags": [
+     "AI-made"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room",
+     "Bedroom"
+    ],
+    "style": "contemporary mughal",
+    "material": [
+     "wood",
+     "marble"
+    ],
+    "tags": [
+     "kids bedroom",
+     "study table",
+     "wooden flooring",
+     "mughal inlay",
+     "toys storage",
+     "neutral colors"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 67,
+   "id": "d726f278391f68105fdba9ed45369f3018ae4e918789132cfb31e8f159263b21",
+   "title": "fire, home, warm, flame, wood, fireside, cozy, indoors, decoration, fireside, fireside, fireside, fireside, fireside",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "wabi-sabi",
+    "material": [
+     "lime plaster"
+    ],
+    "tags": [
+     "cozy",
+     "fire",
+     "fireside",
+     "flame",
+     "home",
+     "indoors",
+     "warm",
+     "wood"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "rustic",
+    "material": [
+     "wood",
+     "stone"
+    ],
+    "tags": [
+     "fireplace",
+     "cozy",
+     "living room",
+     "rustic",
+     "hearth"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 68,
+   "id": "86d8fc69c11678985d83d353a5e774ac44d8b66960e89f0c55c28d6b082437c1",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "royal-1",
+    "material": [
+     "stone tiles",
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Master bedroom",
+     "Bedroom"
+    ],
+    "style": "art deco",
+    "material": [
+     "fabric",
+     "wood"
+    ],
+    "tags": [
+     "moodboard",
+     "interior design",
+     "color palette",
+     "luxury",
+     "bedroom"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 69,
+   "id": "597d202058861d1fb2f3c946b2b8c28557269caa291a5610947eb74912b403be",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "royal-1",
+    "material": [
+     "terrazzo",
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "warm neutral",
+    "material": [],
+    "tags": [
+     "moodboard",
+     "warm neutral",
+     "color palette",
+     "interior design",
+     "material board"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 70,
+   "id": "ae3d37cd01578d47d0b90761dffd3426a4d762b850377d1664aa53b3d3c9a257",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "minimal-4",
+    "material": [
+     "lime plaster",
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kids room",
+     "Bedroom"
+    ],
+    "style": "scandinavian",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "kids room",
+     "scandinavian",
+     "neutral",
+     "pastel"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 71,
+   "id": "d47d105e170a6094fe49785e0fef0c7dcf0ce9b3f20241fd5239fdfd6d007829",
+   "title": "Curved Plaster Alcove & Oak Wardrobe",
+   "free": {
+    "kind": "product",
+    "category": "wardrobe",
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "modern-2",
+    "material": [
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Master bedroom",
+     "Bedroom"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "plaster"
+    ],
+    "tags": [
+     "wardrobe",
+     "alcove",
+     "arch",
+     "neutral",
+     "bedroom",
+     "fluted"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 72,
+   "id": "9d0b8bfeee32b14da2f3f1b8d0587e6800e713c73b04cc16c2a3cfdb6e13488a",
+   "title": "ai generated, interior, living room, luxurious, modern, living area, fireplace, windows, light, outdoor view, plants, wooden furniture, carp",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "minimal-2",
+    "material": [
+     "jute rug",
+     "stone tiles"
+    ],
+    "tags": [
+     "ai generated",
+     "fireplace",
+     "interior",
+     "living area",
+     "living room",
+     "luxurious",
+     "modern",
+     "windows"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "modern organic",
+    "material": [
+     "stone",
+     "wood"
+    ],
+    "tags": [
+     "fireplace",
+     "living room",
+     "stone wall",
+     "modern",
+     "cozy",
+     "neutral"
+    ]
+   },
+   "ai_conf": 0.98,
+   "right": {}
+  },
+  {
+   "n": 73,
+   "id": "60f3c768c3c6233726d129eb09824962d159f80ba1e022224a93c21fe4f441ba",
+   "title": "Matte Charcoal Tandem Tall Larder",
+   "free": {
+    "kind": "product",
+    "category": "kitchen_cabinets",
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "modern-1",
+    "material": [
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "kitchen_cabinets",
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "modern",
+    "material": [
+     "laminate",
+     "metal"
+    ],
+    "tags": [
+     "kitchen cabinet",
+     "larder unit",
+     "pantry",
+     "tall storage",
+     "matte charcoal"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 74,
+   "id": "9e88fd32b20ecd12337375e28f9c6bcb373f92458d8480ac45e04391a0bf4d48",
+   "title": "table-setting, dining-table, place-setting, tableware, plate, glassware, napkin, centerpiece, candle, flower-arrangement, sunflower, rose, o",
+   "free": {
+    "kind": "product",
+    "category": "candles",
+    "rooms": [
+     "Living",
+     "Dining"
+    ],
+    "style": "modern-3",
+    "material": [
+     "rattan and cane"
+    ],
+    "tags": [
+     "candle",
+     "centerpiece",
+     "dining-table",
+     "flower-arrangement",
+     "glassware",
+     "napkin",
+     "place-setting",
+     "plate",
+     "rose",
+     "sunflower",
+     "table-setting",
+     "tableware"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "classic",
+    "material": [
+     "glass",
+     "ceramic"
+    ],
+    "tags": [
+     "table setting",
+     "dining table",
+     "tableware",
+     "candles",
+     "place setting"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 75,
+   "id": "32344e2c2458376a5e9162051e4df0a01188f38839e6e689814709a1eed62117",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bath"
+    ],
+    "style": "royal-4",
+    "material": [
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "luxe",
+    "material": [
+     "brass",
+     "brick"
+    ],
+    "tags": [
+     "mood board",
+     "champagne luxe",
+     "bathroom",
+     "brass fixtures",
+     "interior design"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 76,
+   "id": "1e97c338d9f09e9801bba795af8bdfaca8b5a81da57e118c811b8b3eacdcb2d7",
+   "title": "Pattern",
+   "free": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": []
+   },
+   "ai": {
+    "kind": null,
+    "category": null,
+    "rooms": null,
+    "style": null,
+    "material": null,
+    "tags": null
+   },
+   "ai_conf": null,
+   "right": {}
+  },
+  {
+   "n": 77,
+   "id": "6eda8bc1c65cce7ab9c7f6f46c11f0fbe5729077f9167abf96cdfe19e686aef8",
+   "title": "Perimeter Cubby Base",
+   "free": {
+    "kind": "technical",
+    "category": null,
+    "rooms": [
+     "Master bedroom",
+     "Bedroom",
+     "Kids room"
+    ],
+    "style": "japandi",
+    "material": [
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "technical",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": [
+     "construction detail",
+     "cubby",
+     "divider",
+     "schematic"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 78,
+   "id": "875ad5eb5a7382daebf067073cd10a14d87fcd4efdd587dd9ff7d4d3714d56ce",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "modern-5",
+    "material": [
+     "stone tiles",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "Modern",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "warm walnut",
+     "dining room",
+     "interior design",
+     "concept board"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 79,
+   "id": "73490d3421368c885d23ef1198761efc79f326b73c36c853d1323649cfb840f3",
+   "title": "Round Braided Jute Rug",
+   "free": {
+    "kind": "product",
+    "category": "rug",
+    "rooms": [
+     "Living room",
+     "Master bedroom"
+    ],
+    "style": "Modern",
+    "material": [
+     "Jute & fibre"
+    ],
+    "tags": [
+     "a coffee table with a book and a pair of glasses on top of it"
+    ]
+   },
+   "ai": {
+    "kind": "product",
+    "category": "rug",
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "boho",
+    "material": [
+     "jute",
+     "natural fiber"
+    ],
+    "tags": [
+     "round rug",
+     "braided rug",
+     "jute rug",
+     "coffee table",
+     "natural rug",
+     "living room rug"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 80,
+   "id": "3c543fa0cbd08937e0d29ec460bd5485e6110e9bd159882ba6dfd531860dec3a",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "royal-2",
+    "material": [
+     "white marble",
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "contemporary indian",
+    "material": [
+     "fabric",
+     "wood"
+    ],
+    "tags": [
+     "moodboard",
+     "contemporary",
+     "indian",
+     "bedroom",
+     "design"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 81,
+   "id": "a239e2127c415262549f2a3cfbdfbdbbdbadd08e9edc14117987476a95dd9541",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Balcony"
+    ],
+    "style": "modern-5",
+    "material": [
+     "stone tiles",
+     "rattan and cane"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Balcony",
+     "Living"
+    ],
+    "style": "Scandinavian",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "scandinavian",
+     "interior design",
+     "color palette",
+     "material samples"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 82,
+   "id": "564329dee80146d1b4b7ee4a57a0edd9fe5c80718f8b4f60d7d0484cf83a97b4",
+   "title": "Living Room, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213929619.jpg",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Ceiling"
+    ],
+    "style": "modern-2",
+    "material": [
+     "dark walnut wood",
+     "light oak wood",
+     "teak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "craftsman",
+    "material": [
+     "wood",
+     "textile"
+    ],
+    "tags": [
+     "prairie school",
+     "frank lloyd wright",
+     "historic interior",
+     "wood beam ceiling",
+     "large room"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 83,
+   "id": "8db2704c02bc91a365543cdfbf3ac318d7906883c0810b1909bc00a067066b77",
+   "title": "Galactic Infinity",
+   "free": {
+    "kind": "product",
+    "category": "false_ceiling",
+    "rooms": [
+     "Drawing room",
+     "Home theatre"
+    ],
+    "style": "royal-4",
+    "material": [
+     "terrazzo",
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Foyer",
+     "Living"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "glass"
+    ],
+    "tags": [
+     "galaxy ceiling",
+     "starry night",
+     "false ceiling",
+     "foyer",
+     "luxury interior"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 84,
+   "id": "e06232fcd08bb3357f63f2db29f0c1e06b481a33f9d6891f7ddbe63c1494e5c8",
+   "title": "real estate, sofa, living room, table, picture, interior, wood, chair, decor, pillow, bath room, toilet, carpanet, bed room, kitchen, shelf,",
+   "free": {
+    "kind": "product",
+    "category": "mirror",
+    "rooms": [
+     "Living",
+     "Master bedroom",
+     "Bathroom"
+    ],
+    "style": "minimal-5",
+    "material": [
+     "lime plaster",
+     "patterned tiles"
+    ],
+    "tags": [
+     "bath room",
+     "chair",
+     "decor",
+     "interior",
+     "living room",
+     "picture",
+     "pillow",
+     "real estate",
+     "sofa",
+     "table",
+     "toilet",
+     "wood"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bathroom"
+    ],
+    "style": "modern",
+    "material": [
+     "wood",
+     "glass"
+    ],
+    "tags": [
+     "bathroom",
+     "vanity",
+     "mirror",
+     "plants",
+     "minimalist"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 85,
+   "id": "0cd596ce75d2e21d4112839648705355578bc559ad5457c860fd3a50dc126135",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining"
+    ],
+    "style": "neutral-minimal",
+    "material": [
+     "light oak wood",
+     "rattan and cane"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Dining",
+     "Living"
+    ],
+    "style": "neutral minimalism",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "neutral minimalism",
+     "color palette",
+     "dining room",
+     "interior design"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 86,
+   "id": "155084bcbfbead58f10f25b6bfd3039db400e346682f2a626c785ba0c9cfb905",
+   "title": "Horse Trailer with Living Quarters Video Walkthrough \u2013 2015 Cimarron Norstar - 20653897578.jpg",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen"
+    ],
+    "style": "royal-4",
+    "material": [
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "off_topic",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": [
+     "rv",
+     "trailer",
+     "interior",
+     "camper"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 87,
+   "id": "aec58ca70db8a2d737a7516cd029190a9c65508b4b74b42e7a4a5bad9fa385a6",
+   "title": "Floating Walnut Wall-Mounted Dresser",
+   "free": {
+    "kind": "product",
+    "category": "dresser",
+    "rooms": [
+     "Bedroom"
+    ],
+    "style": "modern-4",
+    "material": [
+     "dark walnut wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "dresser",
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "modern",
+    "material": [
+     "walnut",
+     "wood"
+    ],
+    "tags": [
+     "dresser",
+     "floating",
+     "wall mounted",
+     "walnut",
+     "drawers",
+     "storage"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 88,
+   "id": "28e156141a0dd053f0fffb921a1a25a35e0ebcdd9897eb2bf210579dbf2c2001",
+   "title": "Smoked Glass & Matte Black Steel Table",
+   "free": {
+    "kind": "product",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "style": "modern-1",
+    "material": [
+     "jute rug"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "style": "modern",
+    "material": [
+     "glass",
+     "metal"
+    ],
+    "tags": [
+     "coffee table",
+     "glass top",
+     "black metal",
+     "living room",
+     "modern table"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 89,
+   "id": "8b31883f6651a7740c839835ddd30fd7dff1ab77a43aaf2223d18b3a317940ff",
+   "title": "Home vibe board",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kitchen \u00b7 straight"
+    ],
+    "style": "modern-2",
+    "material": [
+     "lime plaster",
+     "stone tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Dining"
+    ],
+    "style": "warm modern",
+    "material": [
+     "walnut",
+     "wood"
+    ],
+    "tags": [
+     "vibe board",
+     "moodboard",
+     "interior design",
+     "warm walnut",
+     "modern interior"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 90,
+   "id": "a06cb44e974fdd07a596f05c3e93142a9abdb6c3c638cd3175bf5ac5cf3224ee",
+   "title": "doll, yang, toy, doll, doll, doll, doll, doll",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "minimal-4",
+    "material": [
+     "linen fabric"
+    ],
+    "tags": [
+     "doll",
+     "toy",
+     "yang"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room",
+     "Bedroom"
+    ],
+    "style": "nursery",
+    "material": [
+     "fabric",
+     "plush"
+    ],
+    "tags": [
+     "toy",
+     "sheep",
+     "stuffed animal",
+     "nursery",
+     "kids room"
+    ]
+   },
+   "ai_conf": 0.92,
+   "right": {}
+  },
+  {
+   "n": 91,
+   "id": "094e9d8e77dd1ddd6604af99d3b581f174802608d39c7d61d055feb5e9debdda",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "neutral-minimal",
+    "material": [
+     "white marble",
+     "terrazzo"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Kids room",
+     "Bedroom"
+    ],
+    "style": "contemporary",
+    "material": [],
+    "tags": [
+     "mood board",
+     "kids room",
+     "terracotta",
+     "palette",
+     "design"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 92,
+   "id": "9e39a0085481c6c76e2ef259ac5bb2bb175b7fd38749f9090ce3fdd5a38de6d2",
+   "title": "Pattern",
+   "free": {
+    "kind": "swatch",
+    "category": null,
+    "rooms": [],
+    "style": null,
+    "material": [],
+    "tags": []
+   },
+   "ai": {
+    "kind": null,
+    "category": null,
+    "rooms": null,
+    "style": null,
+    "material": null,
+    "tags": null
+   },
+   "ai_conf": null,
+   "right": {}
+  },
+  {
+   "n": 93,
+   "id": "8cda324b05f157197a971030e276a85f8de827fbc05d64ef7167790828dc108f",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living room"
+    ],
+    "style": "warm-neutral",
+    "material": [
+     "lime plaster"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Living",
+     "Dining"
+    ],
+    "style": "Indian traditional",
+    "material": [
+     "wood",
+     "fabric"
+    ],
+    "tags": [
+     "moodboard",
+     "interior design",
+     "color palette",
+     "indian pink",
+     "living room"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 94,
+   "id": "9d9fd9b9d7e6c2ab252c594da061fdcc9622e8d03511f25b359a6c8944ca924f",
+   "title": "living room, interior design, modern, luxury, home, house, apartment, contemporary, living room, living room, living room, living room, livi",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "royal-4",
+    "material": [
+     "dark walnut wood",
+     "stone tiles",
+     "white marble"
+    ],
+    "tags": [
+     "apartment",
+     "contemporary",
+     "home",
+     "house",
+     "interior design",
+     "living room",
+     "luxury",
+     "modern"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "modern",
+    "material": [
+     "wood",
+     "marble"
+    ],
+    "tags": [
+     "living room",
+     "modern",
+     "luxury",
+     "chandelier",
+     "tv unit",
+     "sofa"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 95,
+   "id": "4aeff4cbe34c96ea22dd667adaa83e6782c5dc13f6379bbd4d43b9355df48ed6",
+   "title": "Board poster",
+   "free": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Master bedroom"
+    ],
+    "style": "royal-3",
+    "material": [
+     "velvet",
+     "stone tiles"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "board",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Master bedroom"
+    ],
+    "style": "traditional indian",
+    "material": [
+     "silk",
+     "wood"
+    ],
+    "tags": [
+     "moodboard",
+     "banarasi",
+     "color palette",
+     "interior design",
+     "bedroom decor"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 96,
+   "id": "c8b82336fc067b1eeeb93f7187b9c5e07bc74921993742670ce5aebc746d5a74",
+   "title": "Fireplace, Blue Bedroom, Kilkenny Castle, Cill Chainnigh, \u00c9ire (45870588414).jpg",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Living"
+    ],
+    "style": "royal-1",
+    "material": [
+     "brass",
+     "velvet",
+     "white marble"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Master bedroom",
+     "Living"
+    ],
+    "style": "traditional",
+    "material": [
+     "marble",
+     "wood"
+    ],
+    "tags": [
+     "fireplace",
+     "marble mantel",
+     "historic",
+     "castle",
+     "bedroom"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 97,
+   "id": "26789d97460e95d104155706e9c914aa5d19bb3d05d4f7fc96c8d74b67e0b379",
+   "title": "Wall-Hung Drop-Seat Mesh Chair",
+   "free": {
+    "kind": "product",
+    "category": "chair",
+    "rooms": [
+     "Balcony",
+     "Bedroom",
+     "Study"
+    ],
+    "style": "indian-contemporary",
+    "material": [
+     "teak wood",
+     "rattan and cane"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Balcony"
+    ],
+    "style": "modern",
+    "material": [
+     "wood",
+     "metal"
+    ],
+    "tags": [
+     "balcony",
+     "folding chair",
+     "wall mounted",
+     "compact",
+     "study"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 98,
+   "id": "8ef1f083851e2d57f38b96c4c520e9af583fd05b0902b4d1a52d507ee3081571",
+   "title": "stockings, bed, christmas, polka-dot, cozy, cosy, stockings hung, cute, adorable, red and white, pink, pink bed",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kids room"
+    ],
+    "style": "royal-3",
+    "material": [
+     "linen fabric"
+    ],
+    "tags": [
+     "bed",
+     "christmas",
+     "cosy",
+     "cozy",
+     "cute",
+     "polka-dot",
+     "stockings",
+     "stockings hung"
+    ]
+   },
+   "ai": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Bedroom",
+     "Kids room"
+    ],
+    "style": "festive",
+    "material": [
+     "fabric",
+     "metal"
+    ],
+    "tags": [
+     "christmas stockings",
+     "kids bedroom",
+     "holiday decor",
+     "pink",
+     "polka dot",
+     "cozy"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 99,
+   "id": "5d657a2448a27bda2d21e91c36c24bea74ede3cbcadc2fd6d4ccf11d8607d887",
+   "title": "AI concept \u2014 VV Interio",
+   "free": {
+    "kind": "room_scene",
+    "category": null,
+    "rooms": [
+     "Kitchen \u00b7 island"
+    ],
+    "style": "japandi",
+    "material": [
+     "light oak wood",
+     "teak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "side_table",
+    "rooms": [
+     "Living",
+     "Bedroom"
+    ],
+    "style": "contemporary",
+    "material": [
+     "wood",
+     "metal"
+    ],
+    "tags": [
+     "side table",
+     "rolling cart",
+     "two tier",
+     "round",
+     "mobile table"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  },
+  {
+   "n": 100,
+   "id": "d8c98afbf7904c5c6253b57bf18b7dd8ed979034d1c08793c30c15986d4a357b",
+   "title": "Fluted Oak Drum Coffee Table",
+   "free": {
+    "kind": "product",
+    "category": "coffee_table",
+    "rooms": [
+     "Drawing room"
+    ],
+    "style": "modern-2",
+    "material": [
+     "teak wood",
+     "light oak wood"
+    ],
+    "tags": []
+   },
+   "ai": {
+    "kind": "product",
+    "category": "coffee_table",
+    "rooms": [
+     "Living"
+    ],
+    "style": "contemporary",
+    "material": [
+     "oak"
+    ],
+    "tags": [
+     "fluted",
+     "drum",
+     "round",
+     "wooden",
+     "coffee table"
+    ]
+   },
+   "ai_conf": 0.95,
+   "right": {}
+  }
+ ],
+ "boards": [
+  {
+   "n": 1,
+   "asset_id": "04d87c86-1541-55e5-8d5c-5bcdaba9ee33",
+   "board": "LUX-12",
+   "source": "poster",
+   "board_items": [
+    "Panelled ivory walls",
+    "Crystal chandelier",
+    "Gilded mirror"
+   ],
+   "products": [
+    {
+     "name": "Panelled ivory walls",
+     "category": "panelling",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      366,
+      417,
+      541,
+      603
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Crystal chandelier",
+     "category": "chandelier",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      948,
+      214,
+      1020,
+      296
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      235,
+      550,
+      518,
+      756
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      78,
+      729,
+      309,
+      820
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Lounge chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      81,
+      580,
+      202,
+      729
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Bar stools",
+     "category": "chair",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      592,
+      574,
+      710,
+      812
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      855,
+      612,
+      1067,
+      756
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Lounge chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      1102,
+      606,
+      1210,
+      716
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Bookshelf",
+     "category": "bookshelf",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      535,
+      955,
+      631,
+      1195
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Lounge chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      590,
+      1094,
+      718,
+      1257
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Ottoman",
+     "category": "ottoman",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      682,
+      1174,
+      783,
+      1280
+     ],
+     "conf": 0.85
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "asset_id": "2e545ed7-3ffa-592d-a006-25c3c05ccc7b",
+   "board": "LUX-20",
+   "source": "poster",
+   "board_items": [
+    "Grey marble wall",
+    "Smoked glass shelves",
+    "Silk bedding"
+   ],
+   "products": [
+    {
+     "name": "Grey marble wall",
+     "category": "tiles",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      363,
+      438,
+      728,
+      550
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Smoked glass shelves",
+     "category": "bookshelf",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      122,
+      840,
+      371,
+      1048
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Silk bedding",
+     "category": "bedding",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      844,
+      678,
+      1073,
+      820
+     ],
+     "conf": 0.75
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "asset_id": "bba70edf-a91e-528a-bb6b-a8cd08fd3691",
+   "board": "E14",
+   "source": "poster",
+   "board_items": [
+    "Sapphire velvet sofa",
+    "Brass-frame coffee table",
+    "Walnut dining table",
+    "Tufted bench",
+    "Brass sputnik chandelier",
+    "Marble table lamp",
+    "Blue-and-white porcelain",
+    "Brass trays",
+    "Velvet cushions",
+    "Abstract art"
+   ],
+   "products": [
+    {
+     "name": "Sapphire velvet sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      67,
+      542,
+      387,
+      812
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Brass-frame coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      284,
+      619,
+      510,
+      732
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Walnut dining table",
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      145,
+      1121,
+      394,
+      1291
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Tufted bench",
+     "category": "bench",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      536,
+      1211,
+      843,
+      1337
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Brass sputnik chandelier",
+     "category": "chandelier",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      249,
+      217,
+      437,
+      353
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Blue-and-white porcelain",
+     "category": "vases",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      224,
+      1075,
+      293,
+      1160
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Velvet cushions",
+     "category": "cushions",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      536,
+      1102,
+      739,
+      1153
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Abstract art",
+     "category": "wall_art",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      206,
+      964,
+      300,
+      1084
+     ],
+     "conf": 0.9
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "asset_id": "cc17a89e-d715-56a2-9384-1084693050d5",
+   "board": "MIN-13",
+   "source": "poster",
+   "board_items": [
+    "Black steel frames",
+    "Silver wool rug",
+    "Quartz worktop"
+   ],
+   "products": [
+    {
+     "name": "Quartz worktop",
+     "category": "countertop",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      354,
+      593,
+      824,
+      820
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Black steel frames",
+     "category": "frames",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      1016,
+      564,
+      1137,
+      638
+     ],
+     "conf": 0.88
+    },
+    {
+     "name": "Silver wool rug",
+     "category": "rug",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      1095,
+      747,
+      1210,
+      819
+     ],
+     "conf": 0.85
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "asset_id": "1256cda7-b283-55b2-8d5a-2d89f032c24f",
+   "board": "MIN-24",
+   "source": "poster",
+   "board_items": [
+    "Jute dhurrie",
+    "Cane chairs",
+    "Teak swing"
+   ],
+   "products": [
+    {
+     "name": "Cane chairs",
+     "category": "dining_chair",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      967,
+      692,
+      1122,
+      819
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Teak swing",
+     "category": "lounge_chair",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      788,
+      1254,
+      861,
+      1340
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      222,
+      576,
+      705,
+      737
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      476,
+      668,
+      643,
+      760
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Bed",
+     "category": "bed",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      949,
+      358,
+      1134,
+      444
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Rug",
+     "category": "rug",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      944,
+      422,
+      1205,
+      491
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Dining table",
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      974,
+      699,
+      1120,
+      817
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Bed",
+     "category": "bed",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      184,
+      1009,
+      522,
+      1254
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Bench",
+     "category": "bench",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      323,
+      1144,
+      522,
+      1288
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Rug",
+     "category": "rug",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      135,
+      1164,
+      522,
+      1340
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Study table",
+     "category": "study_table",
+     "rooms": [
+      "Study"
+     ],
+     "box": [
+      919,
+      1048,
+      1213,
+      1137
+     ],
+     "conf": 0.9
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "asset_id": "2fed0786-1c6a-5fdf-81cf-913b40a20873",
+   "board": "E20",
+   "source": "poster",
+   "board_items": [
+    "Curved blush sofa",
+    "Terrazzo coffee table",
+    "Powder-blue armchair",
+    "Rounded storage unit",
+    "Mushroom table lamp",
+    "Opal globe pendant",
+    "Pastel ceramics",
+    "Tulips",
+    "Rounded mirror",
+    "Soft throws"
+   ],
+   "products": [
+    {
+     "name": "Powder-blue armchair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      71,
+      548,
+      236,
+      718
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Rounded storage unit",
+     "category": "storage",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      352,
+      292,
+      533,
+      667
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Curved blush sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      203,
+      1108,
+      495,
+      1217
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Terrazzo coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      281,
+      1188,
+      476,
+      1267
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Soft throws",
+     "category": "throws",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      359,
+      614,
+      721,
+      816
+     ],
+     "conf": 0.9
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "asset_id": "9732256e-201e-5d33-a847-de2f4f29aa48",
+   "board": "MB-078",
+   "source": "poster",
+   "board_items": [
+    "Low grey sofa",
+    "Black glass coffee table",
+    "Charcoal lounge chair",
+    "Gallery wall shelving",
+    "Black linear pendant",
+    "Arc floor lamp",
+    "Brass thali set",
+    "Black ceramics",
+    "Grey throws",
+    "Sculptural bookends"
+   ],
+   "products": [
+    {
+     "name": "Black linear pendant",
+     "category": "pendant",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      880,
+      1214,
+      985,
+      1270
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Charcoal lounge chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      752,
+      1417,
+      884,
+      1537
+     ],
+     "conf": 0.9
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "asset_id": "1c34eb0f-1af7-52c8-8653-82c343c8bd2f",
+   "board": "MB-062",
+   "source": "poster",
+   "board_items": [
+    "Channel-tufted sofa",
+    "Marble coffee table",
+    "Velvet armchair",
+    "Brass dining set",
+    "Fluted console",
+    "Crystal chandelier",
+    "Brass wall sconce",
+    "Marble table lamp",
+    "Hand-painted Warli motif",
+    "Sculptural vases",
+    "Orchids",
+    "Brass objects"
+   ],
+   "products": [
+    {
+     "name": "Channel-tufted sofa",
+     "category": "sofa",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      573,
+      1275,
+      915,
+      1528
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Marble coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      753,
+      688,
+      975,
+      795
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Velvet armchair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      641,
+      395,
+      734,
+      547
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Brass dining set",
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      753,
+      688,
+      975,
+      795
+     ],
+     "conf": 0.75
+    },
+    {
+     "name": "Fluted console",
+     "category": "storage",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      730,
+      396,
+      903,
+      488
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Hand-painted Warli motif",
+     "category": "wall_art",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      821,
+      1185,
+      870,
+      1257
+     ],
+     "conf": 0.75
+    },
+    {
+     "name": "Brass objects",
+     "category": "sculptures",
+     "rooms": [
+      "Bedroom"
+     ],
+     "box": [
+      832,
+      1484,
+      979,
+      1536
+     ],
+     "conf": 0.85
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "asset_id": "da8012e2-8d05-5513-a9c4-051e5162bfab",
+   "board": "MB-020",
+   "source": "poster",
+   "board_items": [
+    "Slipcovered linen sofa",
+    "Live-edge coffee table",
+    "Curved plaster bench",
+    "Low daybed",
+    "Brass wall sconce",
+    "Plaster table lamp",
+    "Brass diya on the console",
+    "Dried pampas",
+    "Stoneware jars",
+    "Wooden beads"
+   ],
+   "products": [
+    {
+     "name": "Slipcovered linen sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      597,
+      580,
+      806,
+      787
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Live-edge coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      440,
+      652,
+      578,
+      763
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Low daybed",
+     "category": "bed",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      903,
+      1001,
+      1166,
+      1078
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Curved plaster bench",
+     "category": "bench",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      500,
+      620,
+      600,
+      681
+     ],
+     "conf": 0.85
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "asset_id": "4ad22ee5-614a-559f-9048-899c6b584740",
+   "board": "MB-368",
+   "source": "poster",
+   "board_items": [
+    "Leather chesterfield sofa",
+    "Steel-frame desk",
+    "Leather office chair",
+    "Metal-and-wood bookshelf",
+    "Edison pendant",
+    "Black task lamp",
+    "Brass diya on the console",
+    "Vintage clock",
+    "Metal bookends",
+    "Potted snake plant"
+   ],
+   "products": [
+    {
+     "name": "Leather chesterfield sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      190,
+      1363,
+      279,
+      1478
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Steel-frame desk",
+     "category": "study_table",
+     "rooms": [
+      "Study"
+     ],
+     "box": [
+      264,
+      833,
+      332,
+      923
+     ],
+     "conf": 0.75
+    },
+    {
+     "name": "Leather office chair",
+     "category": "chair",
+     "rooms": [
+      "Study"
+     ],
+     "box": [
+      266,
+      825,
+      331,
+      923
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Metal-and-wood bookshelf",
+     "category": "bookshelf",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      232,
+      1264,
+      487,
+      1411
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Black task lamp",
+     "category": "floor_lamp",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      1016,
+      963,
+      1081,
+      1112
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Brass diya on the console",
+     "category": "puja_unit",
+     "rooms": [
+      "Puja"
+     ],
+     "box": [
+      802,
+      678,
+      925,
+      795
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Potted snake plant",
+     "category": "planters",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      925,
+      371,
+      975,
+      488
+     ],
+     "conf": 0.85
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "asset_id": "366b4563-14c0-57e9-ae47-25459fcb289d",
+   "board": "MB-528",
+   "source": "poster",
+   "board_items": [
+    "Bidri-inlay console",
+    "Velvet wingback",
+    "Mahogany sideboard",
+    "Crystal-drop chandelier",
+    "Copper-and-brass utensil rail",
+    "Bidri vase",
+    "Pearl-tone cushions",
+    "Attar bottles"
+   ],
+   "products": [
+    {
+     "name": "Copper-and-brass utensil rail",
+     "category": "kitchen_cabinets",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      263,
+      1062,
+      322,
+      1139
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Mahogany sideboard",
+     "category": "storage",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      93,
+      587,
+      504,
+      820
+     ],
+     "conf": 0.92
+    },
+    {
+     "name": "Pearl-tone cushions",
+     "category": "cushions",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      784,
+      590,
+      824,
+      644
+     ],
+     "conf": 0.88
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "asset_id": "6101c793-6745-54f1-a7f7-6868197fa629",
+   "board": "MB-266",
+   "source": "poster",
+   "board_items": [
+    "Ash platform bed",
+    "Linen sofa",
+    "Kota-top table",
+    "Paper pendant",
+    "Brass thali set",
+    "Brass bell",
+    "Linen throws",
+    "Terracotta planters"
+   ],
+   "products": [
+    {
+     "name": "Kota-top table",
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      363,
+      465,
+      807,
+      862
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Paper pendant",
+     "category": "pendant",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      1017,
+      409,
+      1098,
+      491
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Terracotta planters",
+     "category": "planters",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      753,
+      1156,
+      814,
+      1217
+     ],
+     "conf": 0.7
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "asset_id": "d57a2110-85b6-5753-866f-5fbcf0ea1299",
+   "board": "MB-015",
+   "source": "poster",
+   "board_items": [
+    "Low oak platform sofa",
+    "Round oak coffee table",
+    "Cane lounge chair",
+    "Platform bed",
+    "Fluted console",
+    "Rice-paper lantern",
+    "Ceramic table lamp",
+    "Handloom desk runner",
+    "Bonsai",
+    "Hand-thrown bowls",
+    "Linen cushions"
+   ],
+   "products": [
+    {
+     "name": "Cane lounge chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Study"
+     ],
+     "box": [
+      217,
+      464,
+      422,
+      684
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Ceramic table lamp",
+     "category": "table_lamp",
+     "rooms": [
+      "Study"
+     ],
+     "box": [
+      602,
+      366,
+      656,
+      444
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Study desk",
+     "category": "study_table",
+     "rooms": [
+      "Study"
+     ],
+     "box": [
+      436,
+      448,
+      743,
+      753
+     ],
+     "conf": 0.9
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "asset_id": "57776c63-0a3c-5421-92b4-cd7ebc0cd82f",
+   "board": "MB-130",
+   "source": "vibe board",
+   "board_items": [
+    "Velvet wingback chair",
+    "Walnut library shelves",
+    "Leather ottoman",
+    "Writing desk",
+    "Brass library lamp",
+    "Picture light",
+    "Copper lota and a cotton gamcha",
+    "Leather-bound books",
+    "Globe",
+    "Brass bookends"
+   ],
+   "products": [
+    {
+     "name": "Velvet wingback chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      229,
+      1262,
+      310,
+      1344
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Walnut library shelves",
+     "category": "bookshelf",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      192,
+      1123,
+      350,
+      1256
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Leather ottoman",
+     "category": "ottoman",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      422,
+      673,
+      467,
+      750
+     ],
+     "conf": 0.75
+    },
+    {
+     "name": "Writing desk",
+     "category": "study_table",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      258,
+      641,
+      334,
+      694
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Picture light",
+     "category": "wall_sconce",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      259,
+      537,
+      323,
+      616
+     ],
+     "conf": 0.7
+    },
+    {
+     "name": "Globe",
+     "category": "sculptures",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      32,
+      664,
+      134,
+      750
+     ],
+     "conf": 0.5
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "asset_id": "758870d8-1eea-5c30-8783-dbc37ff9c1c4",
+   "board": "MB-359",
+   "source": "vibe board",
+   "board_items": [
+    "Sage velvet sofa",
+    "Slate-top coffee table",
+    "Woven lounge chair",
+    "Teak sideboard",
+    "Black metal arc lamp",
+    "Opal glass pendant",
+    "Block-print bedcover",
+    "Large-leaf plants",
+    "Woven baskets",
+    "Botanical prints"
+   ],
+   "products": [
+    {
+     "name": "Sage velvet sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      32,
+      774,
+      142,
+      833
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Woven lounge chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      265,
+      787,
+      316,
+      836
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Teak sideboard",
+     "category": "storage",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      29,
+      553,
+      84,
+      659
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Black metal arc lamp",
+     "category": "floor_lamp",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      34,
+      753,
+      50,
+      812
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Block-print bedcover",
+     "category": "bedding",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      127,
+      300,
+      372,
+      401
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Large-leaf plants",
+     "category": "planters",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      80,
+      537,
+      124,
+      628
+     ],
+     "conf": 0.85
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "asset_id": "d9a5385c-897a-57f0-8a46-3bc53800c398",
+   "board": "MB-369",
+   "source": "vibe board",
+   "board_items": [
+    "Leather chesterfield sofa",
+    "Steel-frame desk",
+    "Leather office chair",
+    "Metal-and-wood bookshelf",
+    "Edison pendant",
+    "Black task lamp",
+    "Block-print bedcover",
+    "Vintage clock",
+    "Metal bookends",
+    "Potted snake plant"
+   ],
+   "products": [
+    {
+     "name": "Leather chesterfield sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      31,
+      728,
+      121,
+      787
+     ],
+     "conf": 0.85
+    },
+    {
+     "name": "Metal-and-wood bookshelf",
+     "category": "bookshelf",
+     "rooms": [
+      "Study"
+     ],
+     "box": [
+      336,
+      878,
+      421,
+      976
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Block-print bedcover",
+     "category": "bedding",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      144,
+      289,
+      369,
+      392
+     ],
+     "conf": 0.88
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "asset_id": "ba3d3a18-b74e-5d67-a5f9-7da5bc1f4c0f",
+   "board": "MB-228",
+   "source": "poster",
+   "board_items": [
+    "Teak swing (oonjal)",
+    "Carved pillar console",
+    "Planter's chair",
+    "Brass hanging lamp",
+    "Copper-and-brass utensil rail",
+    "Athangudi tile inlay",
+    "Brass vessels",
+    "Kolam motif runner"
+   ],
+   "products": [
+    {
+     "name": "Copper-and-brass utensil rail",
+     "category": "kitchen_cabinets",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      487,
+      670,
+      526,
+      724
+     ],
+     "conf": 0.8
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "asset_id": "9b2207b7-d3d7-56d6-9ce5-55d602aeb110",
+   "board": "MB-168",
+   "source": "poster",
+   "board_items": [
+    "Curved blush sofa",
+    "Terrazzo coffee table",
+    "Powder-blue armchair",
+    "Rounded storage unit",
+    "Mushroom table lamp",
+    "Opal globe pendant",
+    "Hand-painted Warli motif",
+    "Pastel ceramics",
+    "Tulips",
+    "Rounded mirror"
+   ],
+   "products": [
+    {
+     "name": "Study table",
+     "category": "study_table",
+     "rooms": [
+      "Kids room",
+      "Study"
+     ],
+     "box": [
+      618,
+      742,
+      816,
+      900
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Storage unit",
+     "category": "storage",
+     "rooms": [
+      "Kids room",
+      "Study"
+     ],
+     "box": [
+      533,
+      760,
+      614,
+      897
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Chair",
+     "category": "chair",
+     "rooms": [
+      "Kids room",
+      "Study"
+     ],
+     "box": [
+      743,
+      708,
+      870,
+      923
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Bed",
+     "category": "bed",
+     "rooms": [
+      "Kids room",
+      "Master bedroom"
+     ],
+     "box": [
+      729,
+      444,
+      867,
+      516
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Bed",
+     "category": "bed",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      471,
+      1369,
+      605,
+      1497
+     ],
+     "conf": 0.9
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "asset_id": "c78389a9-23cd-526f-bea4-fa4d4cb1af30",
+   "board": "MB-092",
+   "source": "vibe board",
+   "board_items": [
+    "Carved teak sofa",
+    "Maroon velvet armchair",
+    "Marble-top console",
+    "Teak bed with carved headboard",
+    "Brass chandelier",
+    "Silk lamp",
+    "Brass thali set",
+    "Brass urli",
+    "Silk cushions",
+    "Miniature paintings"
+   ],
+   "products": [
+    {
+     "name": "Dining table",
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      139,
+      312,
+      343,
+      430
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Dining chairs",
+     "category": "dining_chair",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      181,
+      310,
+      266,
+      430
+     ],
+     "conf": 0.92
+    },
+    {
+     "name": "Wooden cabinet",
+     "category": "storage",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      396,
+      163,
+      484,
+      393
+     ],
+     "conf": 0.92
+    },
+    {
+     "name": "Brass chandelier",
+     "category": "chandelier",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      225,
+      139,
+      261,
+      219
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Marble-top console",
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      163,
+      590,
+      356,
+      699
+     ],
+     "conf": 0.94
+    },
+    {
+     "name": "Orange dining chairs",
+     "category": "dining_chair",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      171,
+      600,
+      266,
+      700
+     ],
+     "conf": 0.91
+    },
+    {
+     "name": "Brass chandelier",
+     "category": "chandelier",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      231,
+      448,
+      281,
+      513
+     ],
+     "conf": 0.95
+    },
+    {
+     "name": "Display cabinet",
+     "category": "storage",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      356,
+      560,
+      484,
+      670
+     ],
+     "conf": 0.93
+    },
+    {
+     "name": "Teak bed with carved headboard",
+     "category": "bed",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      86,
+      806,
+      203,
+      883
+     ],
+     "conf": 0.96
+    },
+    {
+     "name": "Teak bed",
+     "category": "bed",
+     "rooms": [
+      "Master bedroom"
+     ],
+     "box": [
+      332,
+      808,
+      453,
+      883
+     ],
+     "conf": 0.93
+    },
+    {
+     "name": "Storage unit",
+     "category": "storage",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      32,
+      1075,
+      174,
+      1171
+     ],
+     "conf": 0.92
+    },
+    {
+     "name": "Study desk",
+     "category": "study_table",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      198,
+      1052,
+      269,
+      1112
+     ],
+     "conf": 0.91
+    },
+    {
+     "name": "Bed with patterned throw",
+     "category": "bed",
+     "rooms": [
+      "Kids room"
+     ],
+     "box": [
+      304,
+      1043,
+      484,
+      1171
+     ],
+     "conf": 0.94
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "asset_id": "d9147800-343f-5ffb-a4e9-6b4be3b50df5",
+   "board": "MB-048",
+   "source": "poster",
+   "board_items": [
+    "Sage velvet sofa",
+    "Slate-top coffee table",
+    "Woven lounge chair",
+    "Teak sideboard",
+    "Black metal arc lamp",
+    "Opal glass pendant",
+    "Brass diya on the console",
+    "Large-leaf plants",
+    "Woven baskets",
+    "Botanical prints"
+   ],
+   "products": [
+    {
+     "name": "Sage velvet sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      643,
+      411,
+      779,
+      552
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Slate-top coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      821,
+      486,
+      1008,
+      579
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Woven lounge chair",
+     "category": "lounge_chair",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      629,
+      1385,
+      750,
+      1540
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Teak sideboard",
+     "category": "storage",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      190,
+      1392,
+      238,
+      1464
+     ],
+     "conf": 0.7
+    },
+    {
+     "name": "Black metal arc lamp",
+     "category": "floor_lamp",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      828,
+      129,
+      995,
+      209
+     ],
+     "conf": 0.8
+    },
+    {
+     "name": "Opal glass pendant",
+     "category": "pendant",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      641,
+      617,
+      688,
+      851
+     ],
+     "conf": 0.7
+    },
+    {
+     "name": "Brass diya on the console",
+     "category": "candles",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      610,
+      825,
+      652,
+      883
+     ],
+     "conf": 0.7
+    },
+    {
+     "name": "Large-leaf plants",
+     "category": "planters",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      75,
+      608,
+      259,
+      976
+     ],
+     "conf": 0.9
+    },
+    {
+     "name": "Botanical prints",
+     "category": "wall_art",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      1128,
+      1235,
+      1203,
+      1329
+     ],
+     "conf": 0.9
+    }
+   ]
+  }
+ ]
+}

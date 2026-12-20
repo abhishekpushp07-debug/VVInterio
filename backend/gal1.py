@@ -182,14 +182,14 @@ def mime_of(b):
     return "image/png" if b[:3] == b"\x89PN" else "image/webp" if b[:3] == b"RIF" else "image/jpeg"
 
 
-async def store_image(data, meta):
+async def store_image(data, meta, derived=None):
     """One asset per sha256 (Q-1924): an existing GAL1 asset with the same bytes is reused, never uploaded again."""
     import supa1
     from media import make_asset
     sha = hashlib.sha256(data).hexdigest()
     a = await db.assets.find_one({"source": "gal1", "sha256": sha}, {"_id": 0, "id": 1, "width": 1, "height": 1})
     if not a:
-        a = await run_in_threadpool(make_asset, "gal1", f"gal1/{sha}", data, mime_of(data), meta, put=supa1.asset_put("gal1"))
+        a = await run_in_threadpool(make_asset, "gal1", f"gal1/{sha}", data, mime_of(data), meta, put=supa1.asset_put("gal1"), derived=derived)
         await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
     return {"asset_id": a["id"], "sha256": sha, "w": a.get("width"), "h": a.get("height")}
 

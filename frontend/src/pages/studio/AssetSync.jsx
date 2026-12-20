@@ -4,6 +4,7 @@ import { RefreshCw, Plus, Download, History } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
 import { PageHead } from "../../components/glass";
 import { StoragePanel } from "./StoragePanel";
+import { Sto3Panel } from "./Sto3Panel";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../../components/ui/dialog";
 
 // SYNC1 — Owner: asset sources per collection (Marine, Pearl, Olive, Neon…), Check for updates, Approve import, versions, log + Report B.
@@ -127,6 +128,7 @@ export default function AssetSync() {
   return <div className="space-y-6" data-testid="asset-sync-page">
     <PageHead eyebrow="Studio · Owner" title="Asset sync" testid="asset-sync-title"><AddSource onDone={load} /></PageHead>
     <p className="max-w-2xl text-sm text-ink/60">Point each collection at its manifest, check what's new, and approve. Files are verified by size and SHA-256, identical files are stored once, and older versions stay restorable. This only manages the asset library — assignments, products and Present are untouched.</p>
+    <Sto3Panel />
     <StoragePanel />
     {d?.sources.map((s) => <Source key={s.id} s={s} reload={load} />)}
   </div>;

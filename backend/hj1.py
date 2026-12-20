@@ -337,7 +337,7 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
             await reject(why, sha256=sha, phash=ph, ai=j)
             continue
         mime = "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png"
-        asset = await run_in_threadpool(media.make_asset, "hj", f"hj:{row['source']}:{row['source_id']}", data, mime, {"title": base["title"], "credit": row.get("credit")}, supa1.asset_put("hj"))
+        asset = await run_in_threadpool(media.make_asset, "hj", f"hj:{row['source']}:{row['source_id']}", data, mime, {"title": base["title"], "credit": row.get("credit")}, supa1.asset_put("hj"), 1600)
         if not await db.assets.find_one({"id": asset["id"]}, {"_id": 1}):
             await db.assets.insert_one(asset)
         await db.hj_items.insert_one({**base, "status": "ready", "sha256": sha, "phash": ph, "asset_id": asset["id"], "width": img.size[0], "height": img.size[1], "ai": j,

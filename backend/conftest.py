@@ -7,6 +7,7 @@ import re
 import pytest
 
 ALLOW = os.environ.get("VV_ALLOW_PAID_TESTS") == "1"
+os.environ["VV_FAKE_STORE"] = "1"  # STO3: test processes and fixtures write to the fake store only (never Emergent / Supabase)
 
 
 def _hdr(h, name):

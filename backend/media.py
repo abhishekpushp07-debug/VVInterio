@@ -15,8 +15,9 @@ VARIANTS = {"thumb": (320, 320, 66), "card": (640, 640, 70), "large": (1600, 160
 EXT = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png"}
 
 
-def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict, put=None) -> dict:
-    """Blocking: hash, derive, upload. Returns the asset document."""
+def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict, put=None, derived: int | None = None) -> dict:
+    """Blocking: hash, derive, upload. Returns the asset document. STO3: derived files (HJ candidates, LIB1 crops) pass derived=<long side> —
+    WebP only (thumb, card, large ≤ that side), no original; real uploads keep their original."""
     sha = hashlib.sha256(data).hexdigest()
     asset_id = stable_id("asset", source_key, sha)
     img = Image.open(io.BytesIO(data))
@@ -25,10 +26,12 @@ def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict,
     w, h = img.size
     base = f"{APP_NAME}/catalogue/{source}/{asset_id}"
     put = put or put_object  # SUPA1: VV module uploads pass supa1.asset_put → Supabase
-    orig = put(f"{base}/original.{EXT.get(mime, 'bin')}", data, mime)
-    variants = {"original": {"path": orig["path"], "w": w, "h": h, "bytes": len(data), "mime": mime, "store": "supabase" if orig["path"].startswith("sb://") else "emergent"}}
+    variants = {}
+    if not derived:
+        orig = put(f"{base}/original.{EXT.get(mime, 'bin')}", data, mime)
+        variants["original"] = {"path": orig["path"], "w": w, "h": h, "bytes": len(data), "mime": mime, "store": "supabase" if orig["path"].startswith("sb://") else "emergent"}
     rgb = img.convert("RGB") if img.mode not in ("RGB", "RGBA") else img
-    for name, (mw, mh, q) in VARIANTS.items():
+    for name, (mw, mh, q) in ({**VARIANTS, "large": (derived, derived, 82)} if derived else VARIANTS).items():
         d = rgb.copy()
         d.thumbnail((mw, mh), Image.LANCZOS)
         buf = io.BytesIO()
@@ -36,6 +39,8 @@ def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict,
         blob = buf.getvalue()
         res = put(f"{base}/{name}.webp", blob, "image/webp")
         variants[name] = {"path": res["path"], "w": d.size[0], "h": d.size[1], "bytes": len(blob), "mime": "image/webp", "store": "supabase" if res["path"].startswith("sb://") else "emergent"}
+    if derived:
+        variants["original"] = {**variants["large"], "derived": True}  # readers asking for the original get the large WebP
     return {"id": asset_id, "source": source, "source_key": source_key, "sha256": sha, "mime": mime,
             "width": w, "height": h, "variants": variants, "audience": "Private", "meta": meta,
             "status": "stored", "created_at": now_iso()}

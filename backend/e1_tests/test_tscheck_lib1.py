@@ -73,3 +73,40 @@ def test_no_to_scale_sketch_reaches_a_family_surface():
     assert opts and all(x["picture"] for x in opts)  # an option without a real picture is left out of Present / TV / WoA
     studio = o.get(f"/fit/layouts/{OWNER_L}").json()
     assert any(not x.get("picture") for r in studio["rooms"] for c in r["categories"] for x in c["options"])  # Studio keeps them (Staff only)
+
+
+def test_board_item_thumbnails_follow_the_lib1_order():
+    o = client_for("owner@vvinterio.test")
+    a = [x["id"] for x in db.assets.find({"source": "pictures/pixabay"}, {"_id": 0, "id": 1}).limit(4)]
+    code = "ULIB1"
+    db.boards.delete_many({"code": code})
+    db.boards.insert_one({"id": "uitest-lib1-board", "code": code, "name": "uitest LIB1 board", "test_only": True, "furniture": ["Uitest velvet sofa", "Jute rug"], "lighting": ["Paper cloud pendant"]})
+    db.lib1_board_pictures.insert_many([{"board": code, "name": "Uitest velvet sofa", "how": "board picture", "asset_id": a[0]},
+                                        {"board": code, "name": "Uitest velvet sofa", "how": "board crop", "asset_id": a[1]},
+                                        {"board": code, "name": "Paper cloud pendant", "how": "clip", "asset_id": a[2]}])
+    db.roomplan_board_overrides.insert_one({"code": code, "name": "Jute rug", "pick": {"key": "x:1", "title": "Picked rug", "asset_id": a[3]}})
+    try:
+        d = {x["name"]: x for x in o.get(f"/lib1/boards/{code}/items").json()["items"]}
+        assert d["Uitest velvet sofa"]["thumb"] == {"asset_id": a[1], "how": "board crop", "title": None} and d["Uitest velvet sofa"]["category"] == "sofa"
+        assert d["Jute rug"]["thumb"]["how"] == "picked by staff" and d["Jute rug"]["rooms"]
+        assert d["Paper cloud pendant"]["thumb"]["how"] == "clip" and d["Paper cloud pendant"]["group"] == "Lighting"
+        assert o.get("/lib1/boards/NOPE-X/items").status_code == 404
+        t = o.get("/lib1/taxonomy").json()
+        assert t["room_fit"]["bed"] and "Lighting" in [g["group"] for g in t["groups"]]
+    finally:
+        db.boards.delete_many({"code": code})
+        db.lib1_board_pictures.delete_many({"board": code})
+        db.roomplan_board_overrides.delete_many({"code": code})
+        db.roomplan_board_map.delete_many({"code": code})
+
+
+def test_paid_pass_never_runs_with_the_switch_off():
+    import asyncio
+    import lib1 as L
+    from core import AppError
+    db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"lib1": False}}, upsert=True)
+    loop = asyncio.new_event_loop()
+    with pytest.raises(AppError) as e:
+        loop.run_until_complete(L.ai_call(b"", "x"))
+    loop.close()
+    assert e.value.status == 423

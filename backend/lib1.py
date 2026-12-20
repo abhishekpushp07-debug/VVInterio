@@ -13,7 +13,8 @@ from families import front
 router = APIRouter(prefix="/api/lib1", tags=["lib1"])
 filer = roles_only(["Owner", "Designer"], "Only the owner or a designer can file library images")
 ACCEPT = 0.6
-KINDS = ["product", "room_scene", "board", "swatch", "plan", "other"]
+KINDS = ["product", "room_scene", "board", "swatch", "plan", "technical", "off_topic", "other"]
+HIDDEN = {"technical", "off_topic"}  # kept and filed, never on a customer surface or in a WoA aisle
 ROOMS = {"living": "Living", "bedroom": "Bedroom", "master": "Master bedroom", "kids": "Kids room", "dining": "Dining", "kitchen": "Kitchen",
          "bath": "Bathroom", "balcony": "Balcony", "study": "Study", "puja": "Puja", "foyer": "Foyer", "ceiling": None}
 
@@ -158,7 +159,7 @@ async def build():
 async def refresh_tags():
     """The row's current tags = staff > AI > CLIP (when accepted) > metadata. Written as top-level fields for search."""
     ops = []
-    async for r in db.lib1_inventory.find({}, {"_id": 0, "id": 1, "meta": 1, "clip": 1, "ai": 1, "staff": 1}):
+    async for r in db.lib1_inventory.find({}, {"_id": 0, "id": 1, "meta": 1, "clip": 1, "ai": 1, "staff": 1, "palette": 1}):
         cur = current(r)
         ops.append(UpdateOne({"id": r["id"]}, {"$set": {**cur, "filed": filed(cur)}}))
         if len(ops) >= 1000:
@@ -190,13 +191,33 @@ def current(r):
         if not m.get("style") and c.get("style"):
             m["style"] = c["style"]
         m["material"] = m.get("material") or c.get("material") or []
+    k2, p2 = c.get("kind2"), c.get("kind2_p") or 0
+    if k2 in HIDDEN and p2 >= 0.6:  # technical drawings / spec sheets and off-topic pictures (not a home)
+        m.update(kind=k2, conf=round(p2, 3), method="clip", category=None)
+    elif m.get("method") == "metadata" and m.get("kind") == "product" and m.get("category") and c.get("cat_p"):
+        top, pt = c.get("category"), c.get("category_p") or 0
+        if top != m["category"] and pt - (c["cat_p"].get(m["category"]) or 0) >= 0.5:  # CLIP strongly disagrees with the old placement → Need a look
+            m.update(conf=min(m.get("conf") or 0, 0.59), disagree={"clip": top, "p": pt})
+    if "palette" in r and not r["palette"] and not c.get("emb") and not c.get("kind"):  # unreadable / blank picture → Need a look
+        m.update(conf=min(m.get("conf") or 0, 0.59))
+    if m.get("method") in ("metadata", "clip") and c.get("kind") and c["kind"] != m.get("kind") and (c.get("kind_p") or 0) >= 0.95 and p2 >= 0.95 and k2 == c["kind"]:
+        m.update(conf=min(m.get("conf") or 0, 0.59), disagree={"clip_kind": c["kind"], "p": c["kind_p"]})  # e.g. a product shot placed as a room scene
+    ceil_ok = c.get("category") in ("false_ceiling", "ceiling_light", "tiles", "panelling") or (c.get("category_p") or 0) < 0.6
+    if k2 == "ceiling" and p2 >= 0.95 and ceil_ok and m.get("kind") in ("room_scene", "swatch", "other", None):  # ceiling pictures are False ceiling inspiration
+        m.update(kind="room_scene", category="false_ceiling", conf=max(m.get("conf") or 0, round(p2, 3)))
+    elif m.get("kind") == "room_scene" and c.get("category") == "false_ceiling" and (c.get("category_p") or 0) >= 0.6:
+        m["category"] = "false_ceiling"
     for k in ("ai", "staff"):
         if r.get(k):
+            a, mc = r[k], (r.get("meta") or {}).get("category")
+            if k == "ai" and mc and a.get("category") and a["category"] != mc and (a.get("conf") or 0) < 0.8:  # unsure AI vs the old aisle → Need a look, not a move
+                m.update(conf=min(m.get("conf") or 0, 0.59), disagree={"ai": a["category"], "p": a.get("conf")})
+                continue
             m.update({x: v for x, v in r[k].items() if v not in (None, "", [])}, method=k)
     m["palette"] = (r.get("clip") or {}).get("palette") or m.get("palette") or []
     return {"kind": m.get("kind"), "category": m.get("category"), "conf": m.get("conf") or 0, "method": m.get("method"), "rooms": m.get("rooms") or [],
             "style": m.get("style"), "tags": m.get("tags") or [], "material": m.get("material") or [], "palette": m["palette"], "title": m.get("title") or "",
-            "credit": m.get("credit")}
+            "credit": m.get("credit"), "disagree": m.get("disagree")}
 
 
 @router.get("/coverage", summary="LIB1: 'N images · M filed · K need a look', per source")
@@ -309,3 +330,142 @@ async def undo(b: UndoIn, user=Depends(filer)):
         n += 1
     await db.lib1_audit.update_many({"batch": b.batch}, {"$set": {"undone": True, "undone_by": user["name"], "undone_at": now_iso()}})
     return {"undone": n}
+
+
+# ---------- pass 4: paid vision for the leftovers (Owner switch lib1, hard cap ₹300; never in tests) ----------
+CAP_INR, EST_INR = 300.0, 0.08  # estimate per call: ~1,100 tokens in + ~120 out on gemini-2.5-flash
+AI_PROMPT = """Classify this interior-design library image. Answer JSON only:
+{{"kind": one of {kinds}, "category": one of {cats} or null (products only), "rooms": up to 2 of {rooms}, "style": short style or null,
+"material": up to 2 materials, "confidence": 0..1}}"""
+
+
+async def ai_spent():
+    r = await db.ai_calls.aggregate([{"$match": {"kind": "lib1_tag"}}, {"$group": {"_id": None, "inr": {"$sum": "$cost_inr"}, "n": {"$sum": 1}}}]).to_list(1)
+    return (round(r[0]["inr"], 2), r[0]["n"]) if r else (0.0, 0)
+
+
+async def ai_call(data, title):
+    """One vision call. Cost is measured from the real prompt / answer size (image ≈ 258 tokens on Gemini)."""
+    import base64
+    import io
+    import json
+    import os
+    import re
+    import time
+    import uuid
+    from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
+    from PIL import Image
+    import paid_ai
+    import hj1
+    if not await paid_ai.is_on("lib1"):
+        raise AppError(423, paid_ai.paused_message("lib1"))
+    if (await ai_spent())[0] >= CAP_INR - 1:
+        raise AppError(423, "LIB1 AI cap reached (₹300)")
+    small, im = io.BytesIO(), Image.open(io.BytesIO(data)).convert("RGB")
+    im.thumbnail((512, 512))
+    im.save(small, "JPEG", quality=80)
+    prompt = AI_PROMPT.format(kinds=json.dumps(KINDS), cats=json.dumps([k for k in tx.T if k != "other"]), rooms=json.dumps(sorted({r for v in tx.T.values() for r in v[3]})))
+    prompt += f"\nIts current title (may be empty or wrong): {title[:80]!r}"
+    t = time.time()
+    chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=uuid.uuid4().hex, system_message="You are a careful catalogue editor. JSON only.").with_model("gemini", hj1.MODEL).with_params(max_tokens=300)
+    out = await chat.send_message(UserMessage(text=prompt, file_contents=[ImageContent(base64.b64encode(small.getvalue()).decode())]))
+    inr = ((len(prompt) / 4 + 258 + 40) * hj1.PRICE_USD[0] + (len(out or "") / 3.5) * hj1.PRICE_USD[1]) / 1e6 * hj1.USD_INR
+    await db.ai_calls.insert_one({"id": uuid.uuid4().hex, "kind": "lib1_tag", "model": hj1.MODEL, "ok": bool(out), "cost_inr": round(inr, 5), "ms": int(1000 * (time.time() - t)), "at": now_iso()})
+    m = re.search(r"\{.*\}", out or "", re.S)
+    return (json.loads(m.group(0)) if m else {}), inr
+
+
+async def run_ai(limit=400):
+    """Leftovers ≥ 160 px only. Stops at the cap, or if a call costs more than 1.5 × the estimate. Turns the switch off at the end."""
+    from storage import get_object
+    import paid_ai
+    rows = await db.lib1_inventory.find({"owned": True, "filed": False, "ai": {"$exists": False}, "path": {"$nin": [None, ""]},
+                                         "w": {"$gte": 160}, "h": {"$gte": 160}}, {"_id": 0, "id": 1, "path": 1, "title": 1, "meta": 1, "clip": 1}).to_list(limit)
+    done, stop = 0, None
+    try:
+        for r in rows:
+            data, _ = get_object(r["path"])
+            got, inr = await ai_call(data, r.get("title") or "")
+            if inr > EST_INR * 1.5:
+                stop = f"a call cost ₹{inr:.3f} > 1.5 × estimate"
+                break
+            k = got.get("kind") if got.get("kind") in KINDS else None
+            c = got.get("category") if got.get("category") in tx.T else None
+            ai = {"kind": k, "category": c if k == "product" else None, "rooms": [x for x in got.get("rooms") or [] if isinstance(x, str)][:2], "style": got.get("style"),
+                  "material": [x for x in got.get("material") or [] if isinstance(x, str)][:2], "conf": float(got.get("confidence") or 0)}
+            cur = current({**r, "ai": ai})
+            await db.lib1_inventory.update_one({"id": r["id"]}, {"$set": {"ai": ai, **cur, "filed": filed(cur)}})
+            done += 1
+    except AppError as e:
+        stop = e.message
+    finally:
+        await db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"lib1": False}}, upsert=True)
+    return {"done": done, "of": len(rows), "stopped": stop, "spent_inr": (await ai_spent())[0]}
+
+
+# ---------- WoA aisles from the taxonomy (dedupe by sha256 + pHash ≤ 6, quality-ranked; < 160 px or blurry stay filed but hidden) ----------
+def _ph(x):
+    try:
+        return int(x, 16) if isinstance(x, str) else int(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def quality(r):
+    c = r.get("clip") or {}
+    return min(min(r.get("w") or 0, r.get("h") or 0), 1200) * min(c.get("blur") or 0, 400) / 400 + 200 * (r.get("conf") or 0)
+
+
+async def build_aisles(min_n=6):
+    rows = await db.lib1_inventory.find({"owned": True, "filed": True, "kind": "product", "category": {"$ne": None}, "sources": {"$ne": "Board crop"}},  # crops wait for root's sheet review
+                                        {"_id": 0, "id": 1, "category": 1, "w": 1, "h": 1, "conf": 1, "clip.blur": 1, "clip.phash": 1}).to_list(None)
+    by = {}
+    for r in rows:
+        by.setdefault(r["category"], []).append(r)
+    at, made = now_iso(), []
+    for k, rs in by.items():
+        ok = [r for r in rs if min(r.get("w") or 0, r.get("h") or 0) >= 160 and ((r.get("clip") or {}).get("blur") or 0) >= 40]
+        keep, seen = [], []
+        for r in sorted(ok, key=quality, reverse=True):
+            h = _ph((r.get("clip") or {}).get("phash"))
+            if h is not None and any(bin(h ^ x).count("1") <= 6 for x in seen):
+                continue
+            keep.append(r["id"])
+            if h is not None:
+                seen.append(h)
+        if len(keep) >= min_n:
+            await db.lib1_aisles.update_one({"key": k}, {"$set": {"key": k, "label": tx.label(k), "group": tx.group(k), "members": keep, "n": len(keep),
+                                                                 "hidden": len(rs) - len(ok), "dupes": len(ok) - len(keep), "at": at}}, upsert=True)
+            made.append(k)
+    await db.lib1_aisles.delete_many({"key": {"$nin": made}})
+    return made
+
+
+@router.get("/aisles", summary="LIB1 WoA aisles: one per taxonomy category with ≥ 6 product images (deduped, quality-ranked)")
+async def aisles(user=Depends(front)):
+    out = []
+    async for a in db.lib1_aisles.find({}, {"_id": 0}).sort([("group", 1), ("label", 1)]):
+        top = await db.lib1_inventory.find({"id": {"$in": a["members"][:4]}}, {"_id": 0, "id": 1, "assets": 1}).to_list(4)
+        out.append({"key": a["key"], "label": a["label"], "group": a["group"], "n": a["n"], "hidden": a["hidden"], "dupes": a["dupes"], "thumbs": [t["assets"][0] for t in top]})
+    return {"aisles": out}
+
+
+@router.get("/aisles/{key}", summary="LIB1 one WoA aisle, best first")
+async def aisle(key: str, offset: int = 0, limit: int = Query(48, le=200), user=Depends(front)):
+    a = await db.lib1_aisles.find_one({"key": key}, {"_id": 0})
+    if not a:
+        raise AppError(404, "No such aisle")
+    ids = a["members"][offset:offset + limit]
+    rows = {r["id"]: r for r in await db.lib1_inventory.find({"id": {"$in": ids}}, {"_id": 0, "meta": 0, "clip": 0}).to_list(limit)}
+    return {"key": key, "label": a["label"], "group": a["group"], "n": a["n"], "items": [{**_row(rows[i]), "vibe": rows[i].get("board_vibe")} for i in ids if i in rows]}
+
+
+@router.get("/woa-tags", summary="LIB1 read layer: taxonomy category, rooms, style, palette, material and tags for WoA products (by item key) — nothing renamed")
+async def woa_tags(keys: str = Query(..., max_length=4000), user=Depends(front)):
+    ks = [k for k in keys.split(",") if k][:200]
+    out = {}
+    async for r in db.lib1_inventory.find({"refs": {"$elemMatch": {"source": "Interior Library", "ref": {"$in": ks}}}}, {"_id": 0, "meta": 0, "clip": 0}):
+        for x in r["refs"]:
+            if x["source"] == "Interior Library" and x["ref"] in ks and x["ref"] not in out:
+                out[x["ref"]] = {k: _row(r)[k] for k in ("category", "category_label", "rooms", "style", "palette", "material", "tags", "conf", "method")}
+    return {"items": out}

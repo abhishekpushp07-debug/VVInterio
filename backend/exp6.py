@@ -117,6 +117,11 @@ def put_file(path, key, mime):
     """Streamed upload of a disk file (rewound on each retry — never a half-sent body)."""
     import time
     import storage
+    import supa1
+    if supa1.TEST.get():  # STO3: tests never write to Emergent
+        with open(path, "rb") as fh:
+            return {"path": supa1._fake_put(key, fh.read(15 * 1024 * 1024), mime, "emergent")}
+    supa1.count_write("emergent")
     for attempt in range(4):
         with open(path, "rb") as fh:
             r = storage._session.put(f"{storage.STORAGE_URL}/objects/{key}", headers={"X-Storage-Key": storage.storage_key(), "Content-Type": mime}, data=fh, timeout=600)

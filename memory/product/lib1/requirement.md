@@ -43,7 +43,7 @@ Each board's product list shows a small picture for every item. It comes from a 
      - it accepts ≥ 0.6 when it agrees with the metadata, or ≥ 0.75 on its own;
      - the results are stored in the DB, and production reads only stored tags.
      If the pod can't run it within memory (8 GB), fall back to step 4 for the remainder.
-  4. **Paid vision, only for the leftovers** with confidence < 0.6. Gemini Flash class via the Universal Key, small thumbnails, under a new switch `lib1` with a hard cap of **₹300**. The CTO set this cap under the Owner's delegated authority; it is reported in Studio → AI. It runs only when started by hand, never in tests.
+  4. **Paid vision** (updated 20 Dec, Owner approved): the leftovers came first (266 images, ₹7.00). Then a full AI pass over every real library photo and every vibe board (product list, category, room fit, crop box), with a **hard cap of ₹1,000 in total, including the vibe boards**, separate from the Home Jewels budget. Gemini Flash class via the Universal Key, under the switch `lib1`, which is on only for the run. A 100-photo + 20-board pilot sheet is reviewed by the orchestrator before the full run. Warning at ₹800. The run is resumable and stops cleanly if the balance runs out. Never in tests.
   Anything still < 0.6 goes to Studio "Need a look", with one-tap category chips and bulk actions.
 - **Board crops (no image wasted).** Owner, 20 Dec, two messages:
   - "the board stays exactly as it is";
@@ -54,7 +54,7 @@ Each board's product list shows a small picture for every item. It comes from a 
   - Each accepted box is stored once as its own product image through the adapter (sha256) and FILED INTO WORLD OF AESTHETICS: in its taxonomy category aisle, with title = board item name, tags (style, palette, material, room), credit = the board's credit, and a link "From the <board> vibe".
   - The same image is the thumbnail next to that item in the board's product list.
   - Unassigned boxes are filed by their CLIP category if ≥ 0.75; otherwise they go to "Need a look".
-- **World of Aesthetics made powerful:** every WoA product without a category or tags (pool pictures, catalogue items, PDF products, crops) is read and given a taxonomy category, room(s), style, palette, material and tags (free first, then the ₹300-capped leftovers). The aisles are rebuilt from the taxonomy, deduplicated and quality-ranked, so WoA becomes the single, complete product library.
+- **World of Aesthetics made powerful:** every WoA product without a category or tags (pool pictures, catalogue items, PDF products, crops) is read and given a taxonomy category, room(s), style, palette, material and tags (free first, then the Owner-approved paid pass, capped at ₹1,000). The aisles are rebuilt from the taxonomy, deduplicated and quality-ranked, so WoA becomes the single, complete product library.
 - **Hide every "sketch":** the FIT1 "To-scale sketch" cards (`components/fit.jsx`, `sketchUrl`) never appear on any family-facing surface: Present, TV, Inspiration, WoA, Heart, Summary, book, share, or the phone app web views. An option with no real picture is left out. Studio may still show sketches to staff, labelled "Staff only". Interpreted from the Owner's "ye sketch wala sab hide kr do" (hide all this sketch stuff).
 - **Vibe item picture order** (SEL1/VB1):
   1. a per-board staff override;
@@ -79,8 +79,8 @@ Each board's product list shows a small picture for every item. It comes from a 
 - REQ-2425 [always] The system shall keep one inventory row per stored image, with kind, category, rooms, style, palette, tags, confidence and method.
 - REQ-2426 [always] Every image shall get a colour palette without AI.
 - REQ-2427 [event] When the CLIP job runs in preview, the system shall store kind, category, room and style for each image with confidence.
-- REQ-2428 [optional] Where the `lib1` switch is on and the Owner starts it, the system shall classify images below 0.6 confidence with paid vision up to ₹300 in total.
-- REQ-2429 [unwanted] If cumulative `lib1` spend reaches ₹300, then the system shall stop AI calls and turn `lib1` off.
+- REQ-2428 [optional] Where the `lib1` switch is on and the Owner starts it, the system shall classify library photos and vibe boards with paid vision up to ₹1,000 in total.
+- REQ-2429 [unwanted] If cumulative `lib1` spend reaches ₹1,000, then the system shall stop AI calls and turn `lib1` off.
 - REQ-2430 [always] Images still below 0.6 confidence shall appear in Studio "Need a look" with one-tap category chips.
 - REQ-2431 [event] When any board is processed (existing or newly added), the system shall find product boxes on its picture and assign each box to one of the board's item names, without changing the board picture.
 - REQ-2432 [always] Each accepted board box shall be stored once and filed in World of Aesthetics in its category aisle, with title, tags, credit and a link to its board.
@@ -99,6 +99,6 @@ Q-2004 Tag: Lib.Filed  Scale: % of inventory images with kind + category (produc
 Q-2005 Tag: Lib.Correct  Scale: % correct category in a random 100 filed images (seed 1)  Meter: CTO contact-sheet review  Must: ≥ 90  Plan: ≥ 95
 Q-2006 Tag: Lib.Board  Scale: % of vibe-board items (3,142) with a picture  Meter: match script  Must: ≥ 70  Plan: ≥ 90 (estimate)
 Q-2007 Tag: Lib.BoardPrec  Scale: correct picture in a random 50 vibe-item matches  Meter: side-by-side sheet  Must: ≥ 45/50  Plan: ≥ 48/50
-Q-2008 Tag: Lib.Spend  Scale: ₹ paid vision  Meter: ledger  Must: ≤ 300  Plan: ≤ 150
+Q-2008 Tag: Lib.Spend  Scale: ₹ paid vision  Meter: ledger  Must: ≤ 1,000  Plan: ≤ 700
 Q-2009 Tag: Lib.Kept  Scale: changed hearts/selections/versions; aisle items lost  Meter: before/after snapshot  Must: 0  Plan: 0
 Q-2010 Tag: Lib.Speed  Scale: ms WoA open with the new aisles (warm)  Meter: browser timing  Must: ≤ 1500  Plan: ≤ 800

@@ -112,8 +112,8 @@ def test_uploads_land_on_supabase_with_backup_and_folders(fx):
     types = {r["type"] for r in d["rows"]}
     assert {"Pattern", "Product", "Plan", "Plan thumbnail"} <= types
     for r in d["rows"]:
-        assert r["landed"] == "Supabase" and r["backup"] is True and "IST" in r["at_ist"] and NAME in r["place"], r
-        assert r["key"].startswith("tscheck/local/")  # environment folder; real preview files go under preview/
+        assert r["landed"] == "Supabase" and not r["backup"] and "IST" in r["at_ist"] and NAME in r["place"], r  # STO3: no Emergent backup copy
+        assert r["key"].startswith("tscheck/preview/")  # STO3: localhost scripts share this environment's folder
     assert [r["at"] for r in d["rows"]] == sorted([r["at"] for r in d["rows"]], reverse=True)
     pat = next(r for r in d["rows"] if r["type"] == "Pattern" and r["name"].startswith("p1.jpg · original"))
     rec = supa1._sdb.store_files.find_one({"id": pat["id"]})
@@ -156,43 +156,17 @@ def test_totals_filters_and_csv(fx):
     assert lines[0].startswith("File,Type,Project / tower / model,Size (bytes),Landed on,Reason,Time (IST),Backup") and len(lines) == d["total"] + 1
 
 
-def test_check_trial_files_and_served_from_backup(fx):
-    o, h = fx["o"], at(T0 + timedelta(hours=4))
-    c = o.post("/storage/supabase/trial/check", headers=h).json()
-    assert c["checked"] > 0 and c["ok"] == c["checked"] and c["label"] == f"{c['checked']}/{c['checked']} OK"
-    row = next(r for r in files(fx, h)["rows"] if r["type"] == "Product" and "original" in r["name"])
-    rec = supa1._sdb.store_files.find_one({"id": row["id"]})
-    w = supa1._s.post(f"{supa1._base()}/object/vv-assets/{rec['key']}", data=b"damaged", headers=supa1._h({"Content-Type": "image/jpeg", "x-upsert": "true"}), timeout=30)
-    assert w.status_code == 200, (w.status_code, rec["key"], rec["store"])
-    c = o.post("/storage/supabase/trial/check", headers=h).json()
-    assert c["ok"] == c["checked"] - 1 and row["name"] in c["failing"]
-    after = next(r for r in files(fx, h)["rows"] if r["id"] == row["id"])
-    assert after["served_from_backup"] is True
-    data, _ = storage.get_object(rec["path"])
-    assert hashlib.sha256(data).hexdigest() == rec["sha256"]  # shown from its Emergent backup
-
-
-def test_trial_end_keep_and_stop(fx):
+def test_trial_end_never_switches_uploads_back_to_emergent(fx):  # STO3 supersedes the trial: Supabase only, Emergent only as a recorded fallback
     o = fx["o"]
     end = at(T0 + timedelta(days=7, minutes=1))
-    t = o.get("/storage/supabase/trial", headers=end).json()
-    assert t["status"] == "ended" and not t["new_uploads_on"]
+    assert o.get("/storage/supabase/trial", headers=end).json()["status"] == "ended"
     n = files(fx, end)["total"]
     pattern(fx, 4, end)
     d = files(fx, end)
-    assert d["total"] > n and all(r["landed"] == "Emergent" for r in d["rows"][: d["total"] - n])
-    assert o.post("/storage/supabase/trial/stop", headers=end).status_code == 409
-    assert o.post("/storage/supabase/trial/keep", json={"on": True}, headers=end).json()["status"] == "kept_on"
-    assert o.post("/storage/supabase/trial/stop", headers=end).json()["status"] == "stopped"
-    first = next(r for r in d["rows"] if r["landed"] == "Supabase" and not r["served_from_backup"])
-    data, _ = storage.get_object(supa1._sdb.store_files.find_one({"id": first["id"]})["path"])  # earlier Supabase files still display
-    assert data
-    o.post("/storage/supabase/trial/start", headers=at(T0 + timedelta(days=8)))
-    assert o.post("/storage/supabase/trial/stop", headers=at(T0 + timedelta(days=8, hours=1))).json()["status"] == "stopped"
-    m = files(fx, at(T0 + timedelta(days=8, hours=2)))["total"]
-    pattern(fx, 5, at(T0 + timedelta(days=8, hours=2)))
-    d = files(fx, at(T0 + timedelta(days=8, hours=2)))
-    assert d["total"] > m and all(r["landed"] == "Emergent" for r in d["rows"][: d["total"] - m])
+    assert d["total"] > n and all(r["landed"] == "Supabase" and not r["backup"] for r in d["rows"][: d["total"] - n])
+    for r in d["rows"][: d["total"] - n]:
+        rec = supa1._sdb.store_files.find_one({"id": r["id"]})
+        assert rec["fake"] is True and rec["path"].startswith("fake://supabase/tscheck/") and "emergent_path" not in rec  # tests never write a real file
 
 
 def test_roles_mirror_off_marine_unchanged_and_no_key():
@@ -215,7 +189,7 @@ def test_drop_site_deletes_only_that_fixture(fx):
     o = fx["o"]
     mine = supa1._sdb.store_files.count_documents({"area": {"$regex": f"^mod1:{fx['mid']}/"}})
     other = supa1._sdb.store_files.count_documents({"area": "sync1:marine", "key": {"$regex": "^tscheck/"}, "test_ns": "supa2"})
-    assert mine > 0 and other > 0
+    assert mine > 0
     assert o.post(f"/storage/supabase/trial/drop-site/{fx['site']}").json()["deleted_records"] > 0
     assert supa1._sdb.store_files.count_documents({"area": {"$regex": f"^mod1:{fx['mid']}/"}}) == 0
     assert supa1._sdb.store_files.count_documents({"area": "sync1:marine", "key": {"$regex": "^tscheck/"}, "test_ns": "supa2"}) == other

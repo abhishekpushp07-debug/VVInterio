@@ -1,0 +1,451 @@
+[
+ {
+  "how": "clip",
+  "name": "Edison pendant",
+  "board": "MB-073",
+  "asset_id": "0f1ad079-7e17-5e8e-988e-bf9f1261d6af",
+  "category": "pendant",
+  "score": 0.347,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Paper lantern",
+  "board": "MB-319",
+  "asset_id": "dff9f1d0-5968-524e-99b0-278a95f5fbca",
+  "category": "pendant",
+  "score": 0.337,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Linen sofa",
+  "board": "MB-265",
+  "asset_id": "7f584d2d-9453-51e4-9af1-f8d772c7e686",
+  "category": "sofa",
+  "score": 0.338,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Live-edge coffee table",
+  "board": "MB-026",
+  "asset_id": "663ba762-ab06-5fcb-908b-eceb6f80de78",
+  "category": "coffee_table",
+  "score": 0.344,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Walnut coffee table",
+  "board": "MB-141",
+  "asset_id": "1ec679ed-6833-5a19-8117-dadae109a96f",
+  "category": "coffee_table",
+  "score": 0.338,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Ajrakh sofa",
+  "board": "MB-520",
+  "asset_id": "6e3a3f80-a740-53ac-a961-00bb0fca46d5",
+  "category": "sofa",
+  "score": 0.31,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Velvet wingback",
+  "board": "MB-330",
+  "asset_id": "e88a7a6a-192c-51ff-826e-26c0e8f0f9dc",
+  "category": "lounge_chair",
+  "score": 0.332,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Ash coffee table",
+  "board": "MB-193",
+  "asset_id": "51142d71-aefb-5382-8e46-7f90143b6ad8",
+  "category": "coffee_table",
+  "score": 0.347,
+  "title": null
+ },
+ {
+  "how": "board picture",
+  "name": "Low oak platform sofa",
+  "board": "MB-340",
+  "asset_id": "c0600c1b-cd19-5300-bfbe-814dd9845b61",
+  "category": "sofa",
+  "score": 0.912,
+  "title": "Cognac Leather L-Sectional"
+ },
+ {
+  "how": "clip",
+  "name": "Curved velvet sofa",
+  "board": "MB-304",
+  "asset_id": "7827dca7-0406-5a42-bf6a-9b1ca41774b7",
+  "category": "sofa",
+  "score": 0.374,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Oak bench",
+  "board": "MB-003",
+  "asset_id": "414e5a54-2185-5f57-b6a5-88f4ebf5ef7a",
+  "category": "bench",
+  "score": 0.322,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Velvet wingback",
+  "board": "MB-332",
+  "asset_id": "e88a7a6a-192c-51ff-826e-26c0e8f0f9dc",
+  "category": "lounge_chair",
+  "score": 0.332,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Teak sideboard",
+  "board": "E06",
+  "asset_id": "5f592f16-1982-57b0-bd69-831c90a2272c",
+  "category": "storage",
+  "score": 0.336,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Curved velvet sofa",
+  "board": "MB-511",
+  "asset_id": "7827dca7-0406-5a42-bf6a-9b1ca41774b7",
+  "category": "sofa",
+  "score": 0.374,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Concrete coffee table",
+  "board": "MB-441",
+  "asset_id": "7281beee-365e-5ced-bc72-cdb3af8b2655",
+  "category": "coffee_table",
+  "score": 0.37,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Ash coffee table",
+  "board": "MB-190",
+  "asset_id": "51142d71-aefb-5382-8e46-7f90143b6ad8",
+  "category": "coffee_table",
+  "score": 0.347,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Charcoal lounge chair",
+  "board": "MB-081",
+  "asset_id": "d50fd773-960a-5207-a992-85586aab8622",
+  "category": "lounge_chair",
+  "score": 0.314,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Linen sofa",
+  "board": "MB-272",
+  "asset_id": "7f584d2d-9453-51e4-9af1-f8d772c7e686",
+  "category": "sofa",
+  "score": 0.338,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Steel-frame desk",
+  "board": "MB-071",
+  "asset_id": "242b4b68-9aeb-5168-b751-d9ea7f35040e",
+  "category": "study_table",
+  "score": 0.353,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Velvet armchair",
+  "board": "MB-058",
+  "asset_id": "e88a7a6a-192c-51ff-826e-26c0e8f0f9dc",
+  "category": "lounge_chair",
+  "score": 0.334,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Low grey sofa",
+  "board": "MB-377",
+  "asset_id": "f0cc34f8-4a03-5aaf-9e94-aa4f6df6fe81",
+  "category": "sofa",
+  "score": 0.338,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Low cotton sofa",
+  "board": "MB-190",
+  "asset_id": "b48b5fde-1b13-530a-931d-db385bbab849",
+  "category": "sofa",
+  "score": 0.349,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Tufted velvet sofa",
+  "board": "MB-262",
+  "asset_id": "8116aeb3-35b0-5d96-ad7e-40daec4d0db2",
+  "category": "sofa",
+  "score": 0.332,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Floating oak bench",
+  "board": "MB-440",
+  "asset_id": "a96113bc-1fdc-5b48-a882-5ddfb4de76a8",
+  "category": "bench",
+  "score": 0.36,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Ash platform bed",
+  "board": "MB-271",
+  "asset_id": "a3780a17-c217-5eda-b09a-663095e9ea70",
+  "category": "bed",
+  "score": 0.356,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Ash platform bed",
+  "board": "MB-194",
+  "asset_id": "a3780a17-c217-5eda-b09a-663095e9ea70",
+  "category": "bed",
+  "score": 0.356,
+  "title": null
+ },
+ {
+  "how": "board crop",
+  "name": "Slipcovered white sofa",
+  "board": "MB-155",
+  "asset_id": "463d1208-109a-5d59-b2a7-7a4d96e6bae5",
+  "category": "sofa",
+  "score": 1.0
+ },
+ {
+  "how": "clip",
+  "name": "Plaster table lamp",
+  "board": "MB-344",
+  "asset_id": "7e32ad57-767f-5cdd-8387-64daf59f12b8",
+  "category": "table_lamp",
+  "score": 0.339,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Carved pillar console",
+  "board": "MB-463",
+  "asset_id": "c0d987eb-3b72-581f-b9bc-c7b36564cf4c",
+  "category": "storage",
+  "score": 0.319,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Walnut bench",
+  "board": "MB-034",
+  "asset_id": "6532c056-2b74-58c5-82b5-ce2f46c7ca1f",
+  "category": "bench",
+  "score": 0.316,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Black task lamp",
+  "board": "MB-071",
+  "asset_id": "0f189018-1638-56b2-80ec-9e9a488103ad",
+  "category": "table_lamp",
+  "score": 0.346,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Low daybed",
+  "board": "MB-343",
+  "asset_id": "1774977b-02ab-5cdb-9792-67e5ec8e86b8",
+  "category": "bed",
+  "score": 0.34,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Linear pendant",
+  "board": "MB-035",
+  "asset_id": "fc2243b3-83f1-5a88-8104-85b46511718f",
+  "category": "pendant",
+  "score": 0.329,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Carved bench",
+  "board": "MB-470",
+  "asset_id": "cb3b0047-3fb5-59cc-a02b-af0f8bd3f374",
+  "category": "bench",
+  "score": 0.325,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Birch-ply open shelves",
+  "board": "MIN-07",
+  "asset_id": "c8bd4c66-8b23-563f-9e1a-fa6d69a885fe",
+  "category": "bookshelf",
+  "score": 0.331,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Rattan armchair",
+  "board": "MB-244",
+  "asset_id": "0d6cb4a2-bff7-59e7-821c-2aad51f98bde",
+  "category": "lounge_chair",
+  "score": 0.33,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Woven rattan pendant",
+  "board": "MB-151",
+  "asset_id": "47671cc6-7f22-574f-a508-d3b26d43eabf",
+  "category": "pendant",
+  "score": 0.33,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Crystal chandelier",
+  "board": "MB-390",
+  "asset_id": "f0da6b64-d080-546a-b196-15dd2783a315",
+  "category": "chandelier",
+  "score": 0.348,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Crystal chandelier",
+  "board": "E07",
+  "asset_id": "f0da6b64-d080-546a-b196-15dd2783a315",
+  "category": "chandelier",
+  "score": 0.348,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Slate-top coffee table",
+  "board": "MB-362",
+  "asset_id": "5ffd4a6a-3b3e-519c-8f6a-4d5c0fa15409",
+  "category": "coffee_table",
+  "score": 0.34,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Walnut TV unit",
+  "board": "MB-411",
+  "asset_id": "3d7780d1-d5e7-586b-9187-80f1a91cd7a5",
+  "category": "tv_unit",
+  "score": 0.316,
+  "title": null
+ },
+ {
+  "how": "board picture",
+  "name": "Rounded linen sofa",
+  "board": "MB-002",
+  "asset_id": "990f94dd-29a1-5463-8a34-87463bef15cc",
+  "category": "sofa",
+  "score": 0.998,
+  "title": "Slouchy Down-Filled Linen Sofa"
+ },
+ {
+  "how": "clip",
+  "name": "Linear pendant",
+  "board": "MB-039",
+  "asset_id": "fc2243b3-83f1-5a88-8104-85b46511718f",
+  "category": "pendant",
+  "score": 0.329,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Sapphire velvet sofa",
+  "board": "MB-400",
+  "asset_id": "8ac1ead9-1387-5470-ae04-70330367587b",
+  "category": "sofa",
+  "score": 0.337,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Wool floor cushions",
+  "board": "MB-317",
+  "asset_id": "aee4ee33-ae98-5c28-804f-d854cb984580",
+  "category": "cushions",
+  "score": 0.314,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Low wooden daybed",
+  "board": "E21",
+  "asset_id": "1774977b-02ab-5cdb-9792-67e5ec8e86b8",
+  "category": "bed",
+  "score": 0.337,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Marble pedestal table",
+  "board": "MB-101",
+  "asset_id": "640a408d-63b1-5d7e-89ee-46ff3dbbcf5b",
+  "category": "side_table",
+  "score": 0.354,
+  "title": null
+ },
+ {
+  "how": "board picture",
+  "name": "Teak sideboard",
+  "board": "MB-412",
+  "asset_id": "176fbf96-9a87-5c21-baa5-e1cd5c7f14de",
+  "category": "storage",
+  "score": 0.986,
+  "title": "Smoke-Glass & Steel Console"
+ },
+ {
+  "how": "clip",
+  "name": "Sapphire velvet sofa",
+  "board": "E14",
+  "asset_id": "8ac1ead9-1387-5470-ae04-70330367587b",
+  "category": "sofa",
+  "score": 0.337,
+  "title": null
+ },
+ {
+  "how": "clip",
+  "name": "Round jute pouf",
+  "board": "MB-434",
+  "asset_id": "a76179bb-7eb0-528f-b4ad-593e26d1bf67",
+  "category": "ottoman",
+  "score": 0.361,
+  "title": null
+ }
+]

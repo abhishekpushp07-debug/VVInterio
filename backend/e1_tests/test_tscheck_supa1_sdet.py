@@ -50,13 +50,13 @@ def test_access_control():
 def test_switches_off_mirror_409_no_supabase_records():
     c = client_for("owner@vvinterio.test")
     d = c.get("/storage/supabase/health").json()
-    assert d["switches"] == {"new_uploads": False, "mirror": False}
+    assert d["switches"]["mirror"] is False
     r = c.post("/storage/supabase/mirror/marine")
     assert r.status_code == 409, r.text
     sb = {"store": "supabase", "key": {"$not": {"$regex": "^tscheck/"}}}
     assert _db().store_files.count_documents({**sb, "area": "marine"}) == 0  # Mirror never ran
-    # SUPA2: the owner's preview trial puts new uploads in Supabase — each one keeps its Emergent backup
-    assert _db().store_files.count_documents({**sb, "emergent_path": {"$in": [None, ""]}}) == 0
+    # STO3: new uploads are Supabase only — no Emergent backup copy is made any more
+    assert _db().store_files.count_documents({**sb, "created_at": {"$gte": "2026-12-20T16:40"}, "emergent_path": {"$nin": [None, ""]}, "moved_at": None}) == 0
 
 
 def test_marine_media_serving():

@@ -88,11 +88,11 @@ async def _vibe_products(vibe, room, layout_id):
 
 
 async def board_pictures(code, texts):
-    """{board item name: picture} in the LIB1 order (REQ-2433): staff override → the board's own picture of that product ('board picture',
-    unaltered) → precise library title match → CLIP text→image ≥ 0.3 in the same category (stored by the preview pass) → none (name tile)."""
-    lp = {x["name"]: x async for x in db.lib1_board_pictures.find({"board": code}, {"_id": 0})}
-    lib = lambda how: {n: {"asset_id": x["asset_id"], "title": None, "cat": None, "how": how} for n, x in lp.items() if x["how"] == how}  # noqa: E731
-    return {**lib("clip"), **await board_map(code, texts), **lib("board picture"),
+    """{board item name: picture} in the LIB1 order (REQ-2433): staff override → the crop of the board picture assigned to it ('board crop')
+    → the board's own product picture ('board picture', unaltered) → precise library title match → CLIP text→image ≥ 0.3 in the same category (stored by the preview pass) → none (name tile)."""
+    lp = [x async for x in db.lib1_board_pictures.find({"board": code, "asset_id": {"$ne": None}}, {"_id": 0})]
+    lib = lambda how: {x["name"]: {"asset_id": x["asset_id"], "title": None, "cat": None, "how": how} for x in lp if x["how"] == how}  # noqa: E731
+    return {**lib("clip"), **await board_map(code, texts), **lib("board picture"), **lib("board crop"),
             **{o["name"]: {**o["pick"], "cat": None, "how": "picked by staff"} async for o in db.roomplan_board_overrides.find({"code": code, "pick": {"$ne": None}}, {"_id": 0})}}
 
 

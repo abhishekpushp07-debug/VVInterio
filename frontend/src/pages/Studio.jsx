@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { PageHead, PrimaryButton, QuietButton } from "../components/glass";
+import { WhereBanner } from "./studio/Sto3Panel";
 import { Denied, Label, inputCls } from "./People";
 import { Toggle } from "../components/kit";
 
@@ -58,6 +59,7 @@ export default function Studio() {
         </div>
       </PageHead>
       <div className="space-y-10">
+        <WhereBanner testid="studio-sto3-where" />
         <MeetingPrices />
         <section>
           <Label htmlFor="studio-name">Studio name</Label>
