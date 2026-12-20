@@ -214,6 +214,8 @@ import woa_lib1  # noqa: E402
 app.include_router(woa_lib1.router)
 import lib1_live  # noqa: E402
 app.include_router(lib1_live.router)
+import vb1  # noqa: E402
+app.include_router(vb1.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)

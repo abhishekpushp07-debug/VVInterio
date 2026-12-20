@@ -1,0 +1,46 @@
+{
+ "boards_by_source": {
+  "palette": 62,
+  "curated": 83,
+  "inspirational": 529
+ },
+ "boards_shown_by_source": {
+  "inspirational": 281
+ },
+ "inspirational_shown": 281,
+ "items_listed": 5357,
+ "items_per_board": {
+  "min": 0,
+  "median": 10,
+  "max": 12
+ },
+ "items_with_taxonomy_category": "5255/5357 (98%)",
+ "duplicate_name_palette": 263,
+ "duplicate_picture_sha": 0,
+ "board_picture_short_side": {
+  "\u22651600": 583,
+  "800\u20131599": 181
+ },
+ "shown_products_on_inspirational": 3562,
+ "of_which_seen": 915,
+ "with_real_picture": 1998,
+ "real_picture_pct": 56.1,
+ "deduped_198": {
+  "vibes": 41,
+  "room_boards": 198,
+  "flagged_boards": 96,
+  "shown": 2531,
+  "seen": 670,
+  "listed": 1861,
+  "real": 1425,
+  "pct": 56.3,
+  "listed_thumb_how": {
+   "board crop": 168,
+   "all words": 65,
+   "clip": 483,
+   "name tile": 1106,
+   "board picture": 34,
+   "fuzzy 0.76": 5
+  }
+ }
+}
