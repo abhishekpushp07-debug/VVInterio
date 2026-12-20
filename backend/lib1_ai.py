@@ -63,6 +63,8 @@ async def call(kind, prompt, data, side=512, max_tokens=400):
     from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
     import hj1
     import paid_ai
+    import diskguard
+    await diskguard.wait("LIB1 AI")
     if not await paid_ai.is_on("lib1"):
         raise Stop(paid_ai.paused_message("lib1"))
     if (await spent())[0] >= CAP_INR - 2:

@@ -30,7 +30,7 @@ def test_health_and_verify_connected():
         d = r.json()
         assert d["connected"] and d["project_ref"] == "pjmqdgsylfsnjfrmohhc"
         assert d["bucket"]["id"] == "vv-assets" and d["bucket"]["public"] is False
-        assert d["file_limit_bytes"] == 52428800
+        assert d["file_limit_bytes"] >= 52428800  # the bucket/global limit set in the Supabase dashboard (200 MB since the Owner raised it)
         assert KEY and KEY[-30:] not in r.text
     assert _db().store_files.count_documents({"key": {"$regex": "^tscheck/health-"}}) == n0  # health / verify write no file rows
 

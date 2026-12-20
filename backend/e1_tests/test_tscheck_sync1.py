@@ -163,8 +163,22 @@ def test_fake_source_flow(col, mdb):  # JRN-1342/1343/1344/1346, Q-1780/1781
     async def db_last(src):
         return (await sync1.db.sync_checks.find_one({"source_id": src["id"]}, sort=[("at", -1)]))["id"]
 
-    loop = sync1.db.client.get_io_loop()  # Motor stays bound to the first loop used in this process
-    r = asyncio.run(go()) if loop.is_closed() else loop.run_until_complete(go())
+    # Isolated per test: a fresh loop and a fresh Motor client for every module this flow touches (never a loop another file closed)
+    import sys as _s
+    from motor.motor_asyncio import AsyncIOMotorClient
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    fresh = AsyncIOMotorClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    mods = {m: m.db for m in list(_s.modules.values()) if getattr(m, "__file__", "") and str(m.__file__).startswith("/app/backend/") and type(getattr(m, "db", None)).__name__ == "AsyncIOMotorDatabase"}
+    try:
+        for m in mods:
+            m.db = fresh
+        r = loop.run_until_complete(go())
+    finally:
+        for m, d in mods.items():
+            m.db = d
+        loop.close()
+        asyncio.set_event_loop(__import__("conftest").LOOP)
     assert r["source"]["revision"] == 1 and r["source"]["manifest_files"] == 3
     assert r["c1"]["new"] == 3
     assert r["i1"]["counts"] == {"stored": 2, "linked": 1, "failed": 0, "skipped": 0} and r["i1"]["bytes_downloaded"] == 9000 and r["i1"]["by"] == "tscheck"

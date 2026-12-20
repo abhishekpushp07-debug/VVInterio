@@ -38,6 +38,10 @@ def busy():
     """Paused by hand (/tmp/lib1_pause) or around the HJ2 finisher's deadline (15 min before → 90 min after), when it tags and renders."""
     if os.path.exists("/tmp/lib1_pause"):
         return True
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import diskguard
+    if diskguard.paused("LIB1 CLIP"):
+        return True
     from datetime import datetime, timedelta, timezone
     out = subprocess.run(["pgrep", "-af", "hj2_finish.py"], capture_output=True, text=True).stdout.split()
     for w in out:

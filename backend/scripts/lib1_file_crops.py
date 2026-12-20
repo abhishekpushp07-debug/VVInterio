@@ -16,7 +16,9 @@ async def main():
     from core import db, now_iso
     from storage import get_object
     src_cache, n = {}, 0
+    import diskguard
     async for c in db.lib1_board_crops.find({"box": {"$ne": None}, "asset_id": {"$exists": False}}, {"_id": 0}):
+        await diskguard.wait("LIB1 crops")
         if c["source_asset"] not in src_cache:
             a = await db.assets.find_one({"id": c["source_asset"]}, {"_id": 0, "variants": 1})
             v = (a or {}).get("variants") or {}

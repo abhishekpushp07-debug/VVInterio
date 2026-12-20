@@ -102,3 +102,34 @@ Q-2007 Tag: Lib.BoardPrec  Scale: correct picture in a random 50 vibe-item match
 Q-2008 Tag: Lib.Spend  Scale: ₹ paid vision  Meter: ledger  Must: ≤ 1,000  Plan: ≤ 700
 Q-2009 Tag: Lib.Kept  Scale: changed hearts/selections/versions; aisle items lost  Meter: before/after snapshot  Must: 0  Plan: 0
 Q-2010 Tag: Lib.Speed  Scale: ms WoA open with the new aisles (warm)  Meter: browser timing  Must: ≤ 1500  Plan: ≤ 800
+
+
+## Live reader (Owner approved 20 Dec)
+- On live b2bpe.com, every new board or image staff add gets free metadata at once, then paid AI with the same validation and free gates, under the Owner switch `lib1_live` (ON by default after deploy, can be paused).
+- Hard cap of **₹200 per calendar month (IST)**, with a warning at ₹160. Items past the cap are queued for next month or for a manual "Read now", never dropped. Separate from the preview ₹1,000 LIB1 cap and the Home Jewels budget. Never in tests.
+- Preview results move to live by SHA-256/pHash (REL3 bundle), so boards that exist on both are not read twice.
+
+## LIB1-LIVE — the live reader (Owner-approved; design written, NOT enabled yet)
+- Trigger: when staff add a new board (poster render / Home vibe board) or a new library image on live, the free metadata pass runs at once
+  (taxonomy from name/aisle, size, palette, SHA-256 + pHash). Then the item joins lib1_live_queue.
+- Transfer first: before any paid read, look the SHA-256 / pHash up in the REL3 bundle of preview LIB1 results (tags, category, board products,
+  crop boxes). A hit copies the result to live, with no paid call.
+- Paid AI (hj1.MODEL / gemini-2.5-flash) reads queue items automatically under the Owner switch `lib1_live`: ON by default once deployed
+  (default ON only when HOME_ENV is live), Owner-pausable. It uses the same validation code as preview: taxonomy fix-up, unknown category → Need a look,
+  material-word rule, AI-vs-old-aisle disagreement with conf < 0.8 → Need a look, staff corrections win.
+- Budget: hard stop at ₹200 per calendar month (IST), warning to the Owner at ₹160. It is separate from the preview ₹1,000 LIB1 cap and the Home Jewels budget.
+  At the cap, remaining items stay queued for next month or a manual "Read now" (Owner). They are never dropped.
+- Spend shows in Studio → AI (feature row "LIB1 live") and in Studio → Image library ("This month ₹x of ₹200 · n queued").
+- Never in tests: the conftest paid gate plus TEST context → 0 paid calls. The queue worker refuses to run in TEST.
+- Board crops on live are streamed: read the board in memory, crop, write WebP ≤1200 px straight to Supabase (STO3 adapter), no local folders.
+- Gates on live (CLIP is not in production):
+  | Gate | Needs CLIP? | Live substitute |
+  | size / shape (short side ≥160 px, aspect ≤3:1, area) | no | same |
+  | colour word vs crop palette | no | same (PIL quantize) |
+  | material word vs library look-alike's own name/tag | no | same |
+  | board-list sanity (<30% of listed items found → Need a look) | no | same |
+  | rooms from the taxonomy room-fit table + the board's room | no | same |
+  | crop category verify (zero-shot) | YES | AI-only: a second, cheap verify call on the crop image ("is this a {category}? yes/no + conf"), ≈ ₹0.01/crop, inside the ₹200 cap |
+  | material-word check on the crop ("a {material} {category}" vs "{category}") | YES | folded into the same verify call ("is it {material}?") |
+  | metadata-vs-CLIP disagreement cross-check | YES | AI-only: the AI-vs-old-aisle rule (conf < 0.8 → Need a look) replaces it |
+- Disk: after LIB1 finishes in preview, the CLIP curation venv (/root/vv-curation-venv, ~1.3 GB) can be removed. Not removed yet.

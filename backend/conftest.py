@@ -7,7 +7,13 @@ import re
 import pytest
 
 ALLOW = os.environ.get("VV_ALLOW_PAID_TESTS") == "1"
-os.environ["VV_FAKE_STORE"] = "1"  # STO3: test processes and fixtures write to the fake store only (never Emergent / Supabase)
+os.environ["VV_FAKE_STORE"] = "1"
+try:  # disk guard: a big test run waits (and logs why) while the shared disk has < 1.5 GB free
+    import sys as _sys
+    _sys.path.insert(0, "/app/backend")
+    __import__("diskguard").wait_sync("pytest")
+except ImportError:
+    pass  # STO3: test processes and fixtures write to the fake store only (never Emergent / Supabase)
 
 
 def _hdr(h, name):

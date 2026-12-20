@@ -93,6 +93,7 @@ def test_older_family_plan_and_confirm_keeps_sels(o):
 
 
 def test_tv_mirrors_plan_no_prices(o):
+    o.patch(f"/present/{VV}", json={"chapter": "customise", "sub": "hub", "focus": {"heart_room": LIV}})  # own session on the Heart hub, never assumed
     code = o.post(f"/present/{VV}/tv").json()["code"]
     tok = httpx.post(f"{API}/public/tv/claim", json={"code": code}).json()["token"]
     t0 = time.time()

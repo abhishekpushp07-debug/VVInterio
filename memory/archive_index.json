@@ -1,0 +1,113 @@
+[
+{
+"local": "/app/test_reports/pdf_v2_room_accent.png",
+"key": "preview/archive/2026-12-20/test_reports/pdf_v2_room_accent.png",
+"bytes": 600993,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/cycle8c_editorial_minimal.png",
+"key": "preview/archive/2026-12-20/test_reports/cycle8c_editorial_minimal.png",
+"bytes": 1032866,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/cycle8c_editorial_luxe.png",
+"key": "preview/archive/2026-12-20/test_reports/cycle8c_editorial_luxe.png",
+"bytes": 1127155,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/cycle8c_room_page.png",
+"key": "preview/archive/2026-12-20/test_reports/cycle8c_room_page.png",
+"bytes": 1228992,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/pdf_v2_inner_themed.png",
+"key": "preview/archive/2026-12-20/test_reports/pdf_v2_inner_themed.png",
+"bytes": 335268,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/cycle8b_board_card.png",
+"key": "preview/archive/2026-12-20/test_reports/cycle8b_board_card.png",
+"bytes": 765957,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/iter17_card.png",
+"key": "preview/archive/2026-12-20/test_reports/iter17_card.png",
+"bytes": 338828,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/iter17_pdf_last.png",
+"key": "preview/archive/2026-12-20/test_reports/iter17_pdf_last.png",
+"bytes": 18659,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/cycle8c_fallback_cover.png",
+"key": "preview/archive/2026-12-20/test_reports/cycle8c_fallback_cover.png",
+"bytes": 81924,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/pdf_v2_price_remarks_signature.png",
+"key": "preview/archive/2026-12-20/test_reports/pdf_v2_price_remarks_signature.png",
+"bytes": 44832,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/pdf_v2_cover.png",
+"key": "preview/archive/2026-12-20/test_reports/pdf_v2_cover.png",
+"bytes": 80972,
+"at": "2026-12-20"
+},
+{
+"local": "/app/test_reports/cycle8c_fallback_inner.png",
+"key": "preview/archive/2026-12-20/test_reports/cycle8c_fallback_inner.png",
+"bytes": 568220,
+"at": "2026-12-20"
+},
+{
+"local": "/app/memory/product/lib1/ai_pilot_sheet.png",
+"key": "preview/archive/2026-12-20/memory/product/lib1/ai_pilot_sheet.png",
+"bytes": 3846531,
+"at": "2026-12-20"
+},
+{
+"local": "/app/memory/product/lib1/ai_pilot_boards.png",
+"key": "preview/archive/2026-12-20/memory/product/lib1/ai_pilot_boards.png",
+"bytes": 4009501,
+"at": "2026-12-20"
+},
+{
+"local": "/app/memory/product/lib1/board_sheet.png",
+"key": "preview/archive/2026-12-20/memory/product/lib1/board_sheet.png",
+"bytes": 1508392,
+"at": "2026-12-20"
+},
+{
+"local": "/app/.vv_local/vv_source/VV_Interior_V3_Build_Data.json",
+"key": "preview/archive/2026-12-20/vv_source/VV_Interior_V3_Build_Data.json",
+"bytes": 3228161,
+"at": "2026-12-20",
+"note": "source catalogue; re-download from Supabase if a script needs it"
+},
+{
+"local": "/app/.vv_local/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html",
+"key": "preview/archive/2026-12-20/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html",
+"bytes": 161157297,
+"at": "2026-12-20",
+"note": "source catalogue; re-download from Supabase if a script needs it"
+},
+{
+"local": "/app/.vv_local/vv_source/VV-Interio_False-Ceiling-Catalogue.html",
+"key": "preview/archive/2026-12-20/vv_source/VV-Interio_False-Ceiling-Catalogue.html",
+"bytes": 15943055,
+"at": "2026-12-20",
+"note": "source catalogue; re-download from Supabase if a script needs it"
+}
+]

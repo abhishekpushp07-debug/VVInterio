@@ -69,9 +69,13 @@ def get_object(path: str) -> tuple[bytes, str]:
         import supa1
         return supa1.read(path)
     import supa1
-    moved = supa1._sdb.store_files.find_one({"orig_path": path, "store": {"$in": ["supabase", "emergent"]}}, {"_id": 0, "path": 1}, sort=[("created_at", -1)])
+    q = {"orig_path": path, "store": {"$in": ["supabase", "emergent"]}, **({} if supa1.TEST.get() else {"fake": {"$ne": True}})}  # real reads never see test files
+    moved = supa1._sdb.store_files.find_one(q, {"_id": 0, "path": 1}, sort=[("created_at", -1)])
     if moved and moved["path"] != path:  # STO3: written via put_object under this path, stored on Supabase / the fake store
-        return get_object(moved["path"])
+        try:
+            return get_object(moved["path"])
+        except RuntimeError:  # a swept test file → the caller's own (older, real) path
+            pass
     try:
         resp = _session.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": storage_key()}, timeout=60)
     except requests.exceptions.ConnectionError:  # QA1: the storage host sometimes drops a pooled connection — one retry

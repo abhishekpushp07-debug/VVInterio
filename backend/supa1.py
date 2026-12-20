@@ -183,7 +183,10 @@ async def post_sweep(user=Depends(owner)):
     from starlette.concurrency import run_in_threadpool
     n = await run_in_threadpool(sweep_tests)
     await db.store_files.delete_many({"key": {"$regex": f"^{TEST_PREFIX}"}})
-    await db.sto3_fake_files.delete_many({"at": {"$lt": now_iso()}})
+    cut = time.time() - 2 * 86400  # test docs from recent runs still point at their files
+    for f in os.listdir(FAKE_DIR) if os.path.isdir(FAKE_DIR) else []:
+        if os.path.getmtime(os.path.join(FAKE_DIR, f)) < cut:
+            os.remove(os.path.join(FAKE_DIR, f))
     return {"deleted": n}
 
 
@@ -353,17 +356,28 @@ def _route(size, area=""):
 FAKE = "fake://"
 
 
+FAKE_DIR = "/tmp/vv_fake_store"  # STO3: on the big scratch disk, never the shared app/database disk
+
+
+def _fake_file(path):
+    return os.path.join(FAKE_DIR, hashlib.sha256(path.encode()).hexdigest())
+
+
 def _fake_put(key, data, mime, store):
     path = f"{FAKE}{store}/{key}"
-    _sdb.sto3_fake_files.update_one({"path": path}, {"$set": {"path": path, "data": data[:15 * MB], "mime": mime, "at": now_iso()}}, upsert=True)
+    os.makedirs(FAKE_DIR, exist_ok=True)
+    with open(_fake_file(path), "wb") as fh:
+        fh.write(data)
+    with open(_fake_file(path) + ".mime", "w") as fh:
+        fh.write(mime or "")
     return path
 
 
 def fake_read(path):
-    r = _sdb.sto3_fake_files.find_one({"path": path}, {"_id": 0})
-    if not r:
+    f = _fake_file(path)
+    if not os.path.exists(f):
         raise RuntimeError("Test file not found")
-    return bytes(r["data"]), r.get("mime") or "application/octet-stream"
+    return open(f, "rb").read(), (open(f + ".mime").read() if os.path.exists(f + ".mime") else "") or "application/octet-stream"
 
 
 def _dedupe(sha):

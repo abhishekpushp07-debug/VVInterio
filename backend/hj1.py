@@ -337,6 +337,8 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
             await reject(why, sha256=sha, phash=ph, ai=j)
             continue
         mime = "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png"
+        import diskguard
+        await diskguard.wait("HJ collect")  # pause while the shared disk is nearly full
         asset = await run_in_threadpool(media.make_asset, "hj", f"hj:{row['source']}:{row['source_id']}", data, mime, {"title": base["title"], "credit": row.get("credit")}, supa1.asset_put("hj"), 1600)
         if not await db.assets.find_one({"id": asset["id"]}, {"_id": 1}):
             await db.assets.insert_one(asset)
