@@ -1,0 +1,46 @@
+{
+ "tag": "pass1-live",
+ "at": "2026-12-20T23:13:47.580990+00:00",
+ "rows": 2,
+ "changed": 2,
+ "new": 0,
+ "gone": 0,
+ "changed_with_ai": 0,
+ "changed_with_staff": 0,
+ "by_change": {
+  "None\u2192metadata": 2
+ },
+ "changed_rows": [
+  {
+   "id": "22c4a26ca2c6ba1371f9e3f7387a018aaa7f41f6a3c92dd53030693deb173049",
+   "before": [
+    null,
+    null,
+    null
+   ],
+   "after": [
+    "board",
+    null,
+    "metadata"
+   ],
+   "ai": false,
+   "staff": false
+  },
+  {
+   "id": "0ad6fca7e3ab4b83d11d7c928c8aa111c25d781e3adba6c0e57b7b1c2164c116",
+   "before": [
+    null,
+    null,
+    null
+   ],
+   "after": [
+    "room_scene",
+    null,
+    "metadata"
+   ],
+   "ai": false,
+   "staff": false
+  }
+ ],
+ "gone_ids": []
+}

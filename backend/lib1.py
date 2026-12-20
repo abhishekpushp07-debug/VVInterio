@@ -128,12 +128,13 @@ def filed(r):
     return bool(r.get("kind")) and (r["kind"] != "product" or bool(r.get("category"))) and (r.get("conf") or 0) >= ACCEPT
 
 
-async def build():
-    """Pass 1 — metadata. Upserts one row per sha256; never touches rows a person set (method staff) or the CLIP/AI fields."""
+async def build(only=None):
+    """Pass 1 — metadata. Upserts one row per sha256; never touches rows a person set (method staff) or the CLIP/AI fields.
+    only: a set of sha256 (LIB1-LIVE: just the new pictures)."""
     H = await owner_hints()
     rows = {}
     crop_sha = set()
-    async for a in db.assets.find({"sha256": {"$nin": [None, ""]}}, {"_id": 0, "id": 1, "sha256": 1, "source": 1, "meta": 1, "width": 1, "height": 1, "variants": 1, "mime": 1}):
+    async for a in db.assets.find({"sha256": {"$in": list(only)}} if only else {"sha256": {"$nin": [None, ""]}}, {"_id": 0, "id": 1, "sha256": 1, "source": 1, "meta": 1, "width": 1, "height": 1, "variants": 1, "mime": 1}):
         if str((a.get("meta") or {}).get("kind") or "").startswith("lib1_board_crop"):
             crop_sha.add(a["sha256"])  # board-crop rows are kept by the crop store (their title / category / provenance), never re-derived here
             continue
@@ -161,7 +162,7 @@ async def build():
             ops = []
     if ops:
         await db.lib1_inventory.bulk_write(ops, ordered=False)
-    return {"rows": len(rows), "diff": await refresh_tags("pass1")}  # meta changes only show after refresh; the diff covers the whole pass
+    return {"rows": len(rows), "diff": await refresh_tags("pass1-live" if only else "pass1")}  # meta changes only show after refresh; the diff covers the whole pass
 
 
 async def refresh_tags(tag="refresh"):

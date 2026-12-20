@@ -34,7 +34,8 @@ def test_hidden_kinds_propagated_and_never_in_woa():
 
 def test_meeting_crop_cards_show_the_board_credit_chip():
     o = client_for("owner@vvinterio.test")
-    s = db.present_sessions.find_one({"family_id": "74e1d986fb5a"}, {"_id": 0, "id": 1}, sort=[("started_at", -1)])
+    fx = __import__("json").load(open("/app/memory/product/lib1/uitest_audit1_fixture.json"))  # the standing audit1 fixture (exact IDs)
+    s = {"id": fx["session"]}
     d = o.get(f"/card1/{s['id']}/woa", params={"category": "c:coffee table", "group": "c:coffee table"}).json()
     cs = [c for g in d["groups"] for c in g["cards"]]
     crops = [c for c in cs if c["key"].startswith("item:crop:")]

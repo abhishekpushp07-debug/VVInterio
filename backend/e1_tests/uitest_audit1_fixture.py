@@ -1,6 +1,6 @@
 """AUDIT1 fixture: 'uitest Veena Vatika audit' — Olive · Model 101 (8 spaces, 3 photo-size patterns each, walkthrough + gallery links, a drawn 2D plan PNG
 and a 3D render image), products (Living room Sofa ×3 + Cushions ×2, Master bedroom Wardrobe ×2), family "uitest audit family" on Olive 101 with a few
-hearts (pattern, cushion, WoA board as a look). Older family = this fixture's own exact-ID older-shape family (registered as 'audit1-older'); the
+hearts (pattern, cushion, WoA board as a look). Idempotent: reuses the standing families / sessions (lib1/uitest_audit1_fixture.json); --reset recreates, --drop removes. Older family = this fixture's own exact-ID older-shape family (registered as 'audit1-older'); the
 seeded Anita Kapoor family is never handed out or touched.
   cd /app/backend && python e1_tests/uitest_audit1_fixture.py        → resets, prints ids + Present URL
   cd /app/backend && python e1_tests/uitest_audit1_fixture.py --drop → removes it"""
@@ -113,7 +113,29 @@ def make():
             "older": older}
 
 
+STATE = "/app/memory/product/lib1/uitest_audit1_fixture.json"  # the standing fixture (exact IDs), reused until --reset
+
+
+def standing():
+    try:
+        st = json.load(open(STATE))
+    except (OSError, ValueError):
+        return None
+    ok = db.projects.find_one({"id": st["family"]}) and db.present_sessions.find_one({"id": st["session"]}) \
+        and db.projects.find_one({"id": st["older"]["family"]}) and db.present_sessions.find_one({"id": st["older"]["session"]})
+    return st if ok else None
+
+
 if __name__ == "__main__":
-    drop(NAME)
-    drop_older()
-    print(json.dumps({"dropped": NAME}) if "--drop" in sys.argv else json.dumps(make(), indent=1))
+    if "--drop" in sys.argv:
+        drop(NAME)
+        drop_older()
+        print(json.dumps({"dropped": NAME}))
+    elif "--reset" not in sys.argv and (st := standing()):
+        print(json.dumps({**st, "reused": True}, indent=1))
+    else:
+        drop(NAME)
+        drop_older()
+        st = make()
+        json.dump(st, open(STATE, "w"), indent=1)
+        print(json.dumps(st, indent=1))

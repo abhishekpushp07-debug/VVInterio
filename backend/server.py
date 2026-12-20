@@ -212,6 +212,8 @@ app.include_router(lib1.router)
 app.include_router(sto3.router)
 import woa_lib1  # noqa: E402
 app.include_router(woa_lib1.router)
+import lib1_live  # noqa: E402
+app.include_router(lib1_live.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)
@@ -324,6 +326,7 @@ app.add_middleware(CORSMiddleware, allow_credentials=True,
 
 @app.on_event("startup")
 async def startup():
+    __import__("asyncio").get_running_loop().create_task(lib1_live.worker())  # LIB1-LIVE: live only (idle in preview)
     # Deploy-safe: nothing here may block or crash; every step runs in the background, isolated, status at /api/boot/status
     import rel1
     boot.start([("REL1 hot-query indexes", rel1.ensure_indexes), ("HJ1 categories + indexes", hj1.ensure), ("seed bundle (empty DB only)", boot.import_bundle), ("pictures content pack (insert by id)", pictures_pack.import_pack), ("production pack: fit cards + Owner flat type (insert by id)", prod_pack.import_pack), ("picture jobs after restart", pictures.reset_stale_jobs), ("poster render queue after restart", posters.requeue_after_restart), ("accounts, boards, guides, ledger", seed), ("rate book", routes_calc.ensure_rate_book),

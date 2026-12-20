@@ -73,6 +73,20 @@ function NeedTab({ cats, onChanged }) {
   </div>;
 }
 
+function LiveReader() {
+  const [s, setS] = useState(null);
+  const [q, setQ] = useState([]);
+  const load = useCallback(() => { api.get("/lib1/live/status").then((r) => setS(r.data)).catch(() => setS(null)); api.get("/lib1/live/queue").then((r) => setQ(r.data.items)).catch(() => {}); }, []);
+  useEffect(() => { load(); }, [load]);
+  if (!s) return null;
+  const now = async (id) => { try { const r = await api.post(`/lib1/live/read-now/${id}`); toast.success(`Read: ${r.data.status}`); load(); } catch (e) { toast.error(errMsg(e)); } };
+  return <section className="rounded-3xl bg-white/70 px-6 py-4 ring-1 ring-ink/5" data-testid="lib1-live">
+    <p className="text-sm text-ink/80"><span className="font-semibold">Live reader</span> · {s.on ? "on" : "paused"} · <span data-testid="lib1-live-line">{s.line}</span>{s.warning && <span className="ml-2 font-semibold text-amber-700" data-testid="lib1-live-warning">Past ₹{s.warn_inr} this month</span>}</p>
+    {!!q.length && <ul className="mt-2 space-y-1 text-xs text-ink/65" data-testid="lib1-live-queue">{q.slice(0, 5).map((x) => <li key={x.id} className="flex items-center gap-3">
+      <span>{x.kind === "board" ? `Board ${x.board}` : "Image"} · {x.why || "waiting"}</span><QuietButton onClick={() => now(x.id)} testid={`lib1-live-read-now-${x.id}`}>Read now</QuietButton></li>)}</ul>}
+  </section>;
+}
+
 export default function ImageLibrary() {
   const [tab, setTab] = useState("need");
   const [c, setC] = useState(null);
@@ -83,6 +97,7 @@ export default function ImageLibrary() {
     <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs uppercase tracking-[0.2em] text-ink/45">Studio</p><h1 className="font-serif text-4xl text-ink">Image library</h1></div>
       <PrimaryButton onClick={cov} testid="lib1-refresh">Refresh</PrimaryButton></div>
     <Coverage c={c} />
+    <LiveReader />
     <Segmented testid="lib1-tabs" value={tab} onChange={setTab} options={[{ value: "need", label: "Need a look" }, { value: "search", label: "Search" }]} />
     {tab === "need" ? <NeedTab cats={cats} onChanged={cov} /> : <SearchTab cats={cats} />}
   </div>;

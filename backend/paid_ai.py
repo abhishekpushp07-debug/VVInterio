@@ -19,6 +19,7 @@ FEATURES = {"growth": "Growth concepts (AI specs, vision checks, images)", "pric
             "mbr6b": "MBR6b — portrait / square AI photos for room-board slots (own ₹800 cap; turns itself off after each batch)",
             "hj": "HJ1/HJ2 — Home Jewels picture checks (₹1,000 cap shared; turns itself off after each run)",
             "lib1": "LIB1 — AI reading of vibe boards and library images the free passes couldn't file (hard cap ₹1,000, warning at ₹800; turns itself off after the run)",
+            "lib1_live": "LIB1 live — AI reading of new boards and images added on live (₹200 per calendar month IST, warning at ₹160; queues past the cap, never drops)",
             "pdf2": "Improve PDF with AI (Claude; max $0.50 per PDF; runs only when staff tap Run)"}
 DEFAULT_ON = {"price_narrative", "pdf2"}  # user-triggered Selection-flow feature: on unless the Owner turns it off
 
@@ -29,7 +30,9 @@ def paused_message(feature):
 
 async def switches():
     s = await db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0}) or {}
-    return {k: bool(s.get(k, k in DEFAULT_ON)) for k in FEATURES}
+    import supa1
+    on = DEFAULT_ON | ({"lib1_live"} if supa1.HOME_ENV == "live" else set())  # LIB1-LIVE: ON by default only on live, OFF in preview
+    return {k: bool(s.get(k, k in on)) for k in FEATURES}
 
 
 async def is_on(feature):

@@ -76,16 +76,19 @@ def busy():
     return False
 
 
-async def call(kind, prompt, data, side=512, max_tokens=400):
+async def call(kind, prompt, data, side=512, max_tokens=400, switch="lib1", cap_fn=None):
     """One vision call, costed from the real prompt / answer size. Raises Stop for the switch, the cap or an empty key."""
     from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
     import hj1
     import paid_ai
     import diskguard
     await diskguard.wait("LIB1 AI")
-    if not await paid_ai.is_on("lib1"):
-        raise Stop(paid_ai.paused_message("lib1"))
-    if (await spent())[0] >= CAP_INR - 2:
+    if switch and not await paid_ai.is_on(switch):  # switch None = the Owner's explicit "Read now"
+        raise Stop(paid_ai.paused_message(switch))
+    if cap_fn:  # LIB1-LIVE: its own monthly cap
+        if msg := await cap_fn():
+            raise Stop(msg)
+    elif (await spent())[0] >= CAP_INR - 2:
         raise Stop("LIB1 AI cap reached (₹1,000)")
     small, im = io.BytesIO(), Image.open(io.BytesIO(data)).convert("RGB")
     im.thumbnail((side, side))
@@ -110,7 +113,7 @@ async def call(kind, prompt, data, side=512, max_tokens=400):
         got = {}
     if not got and out:
         got = {"_raw": out[:2000]}
-    if kind == "lib1_board" and isinstance(got, dict):
+    if kind.endswith("_board") and isinstance(got, dict):
         got["_text"] = (out or "")[:6000]
     return got, inr
 
@@ -190,7 +193,7 @@ async def asset_bytes(aid):
     return get_object(p)[0] if p else None
 
 
-async def read_board(s, pilot=False):
+async def read_board(s, pilot=False, kind="lib1_board", **ck):
     try:
         data = await asset_bytes(s["asset_id"])
     except Exception:  # noqa: BLE001
@@ -200,7 +203,7 @@ async def read_board(s, pilot=False):
     b = await db.boards.find_one({"code": s["board"]}, {"_id": 0, "furniture": 1, "lighting": 1, "decor": 1, "name": 1, "title": 1}) or {}
     names = (b.get("furniture") or []) + (b.get("lighting") or []) + (b.get("decor") or [])
     w, h = Image.open(io.BytesIO(data)).size
-    got, inr = await call("lib1_board", BOARD.format(cats=json.dumps(CATS), rooms=json.dumps(ROOMS), names="\n".join(f"- {n}" for n in names[:40]) or "(none)"), data, side=1280, max_tokens=6000)
+    got, inr = await call(kind, BOARD.format(cats=json.dumps(CATS), rooms=json.dumps(ROOMS), names="\n".join(f"- {n}" for n in names[:40]) or "(none)"), data, side=1280, max_tokens=6000, **ck)
     doc = {**s, "products": clean_board(got, w, h), "raw": got.get("_raw") or got.get("_text"), "w": w, "h": h, "board_items": names, "inr": round(inr, 5), "pilot": pilot, "v": 2, "at": now_iso()}
     await db.lib1_board_ai.update_one({"asset_id": s["asset_id"]}, {"$set": doc}, upsert=True)
     return doc
@@ -382,7 +385,7 @@ async def board_pilot3():
     return {"boards": n, "stopped": stop, "spent_inr": (await spent())[0], "switch_on": await paid_ai.is_on("lib1")}
 
 
-async def read_photo(r, pilot=False):
+async def read_photo(r, pilot=False, kind="lib1_tag", **ck):
     from storage import get_object
     import lib1
     try:
@@ -390,8 +393,8 @@ async def read_photo(r, pilot=False):
     except Exception:  # noqa: BLE001  — the file is missing from both stores; skip it, never pay for it
         await db.lib1_ai_photos.update_one({"id": r["id"]}, {"$set": {"id": r["id"], "unreadable": True, "at": now_iso()}}, upsert=True)
         return None
-    got, inr = await call("lib1_tag", PHOTO.format(kinds=json.dumps(lib1.KINDS), cats=json.dumps(CATS), rooms=json.dumps(ROOMS))
-                          + f"\nIts current title (may be empty or wrong): {(r.get('title') or '')[:80]!r}", data)
+    got, inr = await call(kind, PHOTO.format(kinds=json.dumps(lib1.KINDS), cats=json.dumps(CATS), rooms=json.dumps(ROOMS))
+                          + f"\nIts current title (may be empty or wrong): {(r.get('title') or '')[:80]!r}", data, **ck)
     ai = clean_photo(got) if got and "_raw" not in got else None
     if ai:
         await db.lib1_ai_photos.update_one({"id": r["id"]}, {"$set": {"id": r["id"], "ai": ai, "inr": round(inr, 5), "pilot": pilot, "at": now_iso()}}, upsert=True)

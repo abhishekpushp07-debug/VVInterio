@@ -109,7 +109,7 @@ Q-2010 Tag: Lib.Speed  Scale: ms WoA open with the new aisles (warm)  Meter: bro
 - Hard cap of **₹200 per calendar month (IST)**, with a warning at ₹160. Items past the cap are queued for next month or for a manual "Read now", never dropped. Separate from the preview ₹1,000 LIB1 cap and the Home Jewels budget. Never in tests.
 - Preview results move to live by SHA-256/pHash (REL3 bundle), so boards that exist on both are not read twice.
 
-## LIB1-LIVE — the live reader (Owner-approved; design written, NOT enabled yet)
+## LIB1-LIVE — the live reader (Owner-approved; BUILT 2026-12-20: lib1_live.py + lib1_bundle.py, idle in preview, switch default ON only on live)
 - Trigger: when staff add a new board (poster render / Home vibe board) or a new library image on live, the free metadata pass runs at once
   (taxonomy from name/aisle, size, palette, SHA-256 + pHash). Then the item joins lib1_live_queue.
 - Transfer first: before any paid read, look the SHA-256 / pHash up in the REL3 bundle of preview LIB1 results (tags, category, board products,
