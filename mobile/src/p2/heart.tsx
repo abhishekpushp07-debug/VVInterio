@@ -32,7 +32,7 @@ function useHub(sid: string) {
   useEffect(() => { load(); }, [load]);
   return { d, setD, load };
 }
-const roomItems = (sp: any) => (sp.id === "whole" || !sp.looks ? sp.items || [] : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c: any) => c.items), ...sp.products, ...sp.picks]);
+const roomItems = (sp: any) => (sp.id === "whole" || !sp.looks ? sp.items || [] : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c: any) => c.items), ...sp.products, ...sp.picks, ...(sp.jewels || [])]);
 
 export function Badge({ v }: { v: any }) {
   if (!v) return null;
@@ -102,19 +102,21 @@ function Room({ sp, a, vv, onLayoutY }: { sp: any; a: any; vv: boolean; onLayout
     ...(sp.pattern ? [[sp.pattern, "Pattern", () => a.go("pattern", sp.id)]] : []), ...sp.patterns.map((it: any) => [it, "Pattern", null]),
     ...sp.categories.flatMap((c: any) => (c.items.length ? c.items : [{ state: "missing", title: c.name, id: null }]).map((it: any, i: number) => [it, c.name, i === 0 ? () => a.go("specific", sp.id, c.id) : null])),
     ...sp.products.map((it: any) => [it, it.label || "Product", null]), ...sp.picks.map((it: any) => [it, it.label || "Inspiration", null]),
+    ...(sp.jewels || []).map((it: any) => [it, "Home Jewels", null]),  // HJ3 slot
   ] : sp.items.map((it: any) => [it, it.label || "Whole home", null]);
   const list = rows.filter(([it]) => it.state !== "missing" && pic(it)).map(([it]) => it);
   return <View style={{ gap: 10 }} onLayout={(e) => onLayoutY(rid, e.nativeEvent.layout.y)} testID={`heart-room-${rid}`}>
     <View style={s.roomHead}><Text style={s.room}>{sp.name}</Text><Text style={s.count} testID={`heart-room-${rid}-count`}>{sp.n} ♥</Text>
-      {vv && sp.to_choose > 0 && <Text style={s.small} testID={`heart-room-${rid}-to-choose`}>{sp.to_choose} to choose</Text>}</View>
+      {vv && sp.to_choose > 0 && <Text style={s.small} testID={`heart-room-${rid}-to-choose`}>{sp.to_choose} to choose</Text>}
+      {sp.id && a.jewels && <Btn kind="plain" label={`See Home Jewels for ${sp.name}`} onPress={() => a.jewels(sp.id)} testID={`heart-room-${rid}-jewels`} style={s.link} />}</View>
     {rows.length ? <View style={s.grid}>{rows.map(([it, name, go], i) => <View key={`${it.id || it.key || name}${i}`} style={{ width: `${100 / cols}%`, padding: 5 }}>
       <Tile it={it} name={name} t={`heart-${rid}-${i}`} a={a} go={vv ? go : null} onOpen={() => a.open(list, list.indexOf(it))} /></View>)}</View>
       : <Text style={s.small} testID={`heart-room-${rid}-empty`}>Nothing hearted here yet</Text>}
   </View>;
 }
 
-type HubProps = { sid: string; canConfirm: boolean; older: boolean; name?: string; onGo: (sub: string, space: string, cat?: string) => void; focus?: string | null; onScrollTo?: (y: number) => void };
-export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo }: HubProps) {
+type HubProps = { sid: string; canConfirm: boolean; older: boolean; name?: string; onGo: (sub: string, space: string, cat?: string) => void; focus?: string | null; onScrollTo?: (y: number) => void; onJewels?: ((room: string) => void) | null };
+export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo, onJewels }: HubProps) {
   const s = useStyles();
   const toast = useToast();
   const { d, setD } = useHeart(sid);
@@ -137,6 +139,7 @@ export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo
   const a = {
     targets: d.targets || [], whole: d.kinds_whole || [],
     go: onGo,
+    jewels: onJewels,
     open: (list: any[], i: number) => { if (i >= 0) setView({ list: list.map((x) => ({ key: x.key || x.id, uri: x.asset_id ? mediaUrl(x.asset_id, "large") : abs(x.img), title: x.title, raw: x })), i }); },
     remove: async (it: any) => { try { after(await api(`/hrt1/${sid}/remove`, { method: "POST", body: { id: it.id } }), `Removed ${it.title}`); } catch (e) { toast((e as ApiError).status === 409 ? errMsg(e) : FAIL, "error"); } },
     pickMove: setMove,

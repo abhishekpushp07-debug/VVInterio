@@ -89,8 +89,8 @@ export function ZoomViewer({ items, index, onClose, onHeart, extra, testID }: Pr
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={s.title} numberOfLines={2} testID={`${testID}-title`}>{x.title}</Text>
                   {x.meta ? <Text style={s.meta} numberOfLines={1} testID={`${testID}-meta`}>{x.meta}</Text> : null}
-                  {x.sub ? <Text style={s.sub} numberOfLines={1} testID={`${testID}-sub`}>{x.sub}</Text> : null}
-                  {x.credit ? <Text style={s.sub} numberOfLines={1}>{x.credit}</Text> : null}
+                  {x.sub ? <Text style={s.sub} numberOfLines={2} testID={`${testID}-sub`}>{x.sub}</Text> : null}
+                  {x.credit ? <Text style={s.sub} numberOfLines={2} testID={`${testID}-credit`}>{x.credit}</Text> : null}
                 </View>
                 {items.length > 1 && <Dark icon="chevron-right" label="Next" onPress={() => go(1)} testID={`${testID}-next`} />}
               </View>

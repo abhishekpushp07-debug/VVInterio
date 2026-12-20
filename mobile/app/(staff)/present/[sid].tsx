@@ -1,12 +1,13 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Feather } from "@expo/vector-icons";
-import { Modal, Pressable, ScrollView, type ScrollViewInstance, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, type ScrollViewInstance, Text, useWindowDimensions, View } from "react-native";
 
-import { api, errMsg } from "@/src/api";
+import { api, errMsg, setCompleteListener } from "@/src/api";
 import { canReadSites, useAuth } from "@/src/auth";
 import { HeartHub, Summary3 } from "@/src/p2/heart";
 import { Home3 } from "@/src/p2/home";
+import { JewelStore, useJewelsOn } from "@/src/p2/jewels";
 import { Welcome2 } from "@/src/p2/meeting";
 import { InDesign, Inspiration, ScrollCtx } from "@/src/p2/views";
 import { Screen } from "@/src/screen";
@@ -18,7 +19,7 @@ import { Banner, Btn, F, IconBtn, Loading, Seg } from "@/src/ui";
 // pages/p5/Stage.jsx CHAPTERS — Present 2.0 (PRE1; Colours lives in InDesign; — one plain chapter bar; keys unchanged so the TV and saved sessions follow)
 export const CHAPTERS = [
   { key: "welcome", title: "Welcome" }, { key: "flat", title: "Your home" }, { key: "indesign", title: "InDesign" },
-  { key: "inspiration", title: "Inspiration" }, { key: "customise", title: "Heart" }, { key: "review", title: "Summary" },
+  { key: "inspiration", title: "Inspiration" }, { key: "jewels", title: "Home Jewels" }, { key: "customise", title: "Heart" }, { key: "review", title: "Summary" },
 ];
 
 // pages/p5/Present.jsx — light Present on a phone or tablet. No prices anywhere.
@@ -41,7 +42,15 @@ export default function Present() {
   const scroll = useRef<ScrollViewInstance>(null);
   const offset = useRef(0);
   const [sticky, setSticky] = useState<ReactNode | null>(null);
-  const [vv, setVv] = useState<any>(null);  // VVC2: the VV meeting bar and the profile to return to
+  const [vv, setVv] = useState<any>(null);
+  const jw = useJewelsOn();
+  const [jroom, setJroom] = useState<string | null>(null);  // "See Home Jewels for <Room>" from Heart  // HJ3: the chapter shows when the web shows it
+  const { width } = useWindowDimensions();
+  const done = useRef(new Set<string>());
+  useEffect(() => {  // HJ3: "<Room> is complete" after any heart action (once per room per meeting)
+    setCompleteListener((c) => { if (done.current.has(c.room_id)) return; done.current.add(c.room_id); toast(c.message, "info"); });
+    return () => setCompleteListener(null);
+  }, [toast]);  // VVC2: the VV meeting bar and the profile to return to
   const ctx = useMemo(() => ({ setSticky, scrollToView: (v: any) => {
     const sv: any = scroll.current;
     if (!v?.measure || !sv) return;
@@ -97,7 +106,7 @@ export default function Present() {
           <Btn kind="quiet" icon="edit-3" label="Meeting note" onPress={() => { setMenu(false); setSheet("note"); }} testID="present-note" full />
         </View>
       )}
-      <View style={s.bar}><Seg value={p.chapter} onChange={go} testID="chapter-bar" options={CHAPTERS.map((c) => ({ value: c.key, label: c.title }))} /></View>
+      <View style={s.bar}><Seg value={p.chapter} onChange={go} testID="chapter-bar" options={CHAPTERS.filter((c) => c.key !== "jewels" || jw || p.chapter === "jewels").map((c) => ({ value: c.key, label: c.key === "jewels" && width < 600 ? "Jewels" : c.title }))} /></View>
       {sticky && p.chapter === "inspiration" ? <View style={s.sticky} testID="present-sticky">{sticky}</View> : null}
       <ScrollCtx.Provider value={ctx}>
       <ScrollView ref={scroll} contentContainerStyle={s.body} testID={`chapter-scroll-${p.chapter}`} onScroll={(e) => { offset.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32}>
@@ -106,7 +115,8 @@ export default function Present() {
         {p.chapter === "flat" && <Home3 sid={sid} />}
         {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} fid={f.id} unitId={p.unit_id} />}
         {p.chapter === "inspiration" && <Inspiration key={inspoKey} sid={sid} init={inspo || { sub: p.sub, space: p.focus?.p3_space }} onSub={(k) => sub({ sub: k })} />}
-        {p.chapter === "customise" && <HeartHub sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
+        {p.chapter === "jewels" && <JewelStore key={jroom || "jw"} sid={sid} initRoom={jroom || p.focus?.jewel_room} onRoom={(room) => sub({ focus: { jewel_room: room, jewel_aisle: null } })} />}
+        {p.chapter === "customise" && <HeartHub onJewels={jw ? (room) => { setJroom(room); sub({ focus: { jewel_room: room } }); go("jewels"); } : null} sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
           setInspo({ sub: k, space, cat }); setInspoKey((n) => n + 1); setBack(true); sub({ sub: k, focus: { p3_space: space, p3_cat: cat || null } }); go("inspiration");
         }} />}
         {p.chapter === "review" && <Summary3 sid={sid} fid={f.id} unitId={flat?.unit_id} family={f.name} staff={canReadSites(user?.role)} />}

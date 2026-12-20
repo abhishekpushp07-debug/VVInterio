@@ -59,8 +59,14 @@ export async function api<T = any>(path: string, { method = "GET", body, params 
   } catch {
     throw new ApiError(0, OFFLINE, { offline: true });
   }
-  return handle(res, path);
+  const data: any = await handle(res, path);
+  if (data?.complete?.message) onComplete?.(data.complete);  // HJ3: any heart action may finish a room
+  return data;
 }
+
+// HJ3: the meeting screen listens for "<Room> is complete" in any API answer (web: an axios interceptor in Present.jsx)
+let onComplete: ((c: { room_id: string; message: string }) => void) | null = null;
+export const setCompleteListener = (f: typeof onComplete) => { onComplete = f; };
 
 // Multipart upload to the existing documents API (Object Storage on the backend; no base64 anywhere).
 export async function upload<T = any>(path: string, file: LocalFile, fields: Record<string, string>, field = "file"): Promise<T> {
