@@ -20,7 +20,7 @@ RUN = uuid.uuid4().hex[:8]
 
 
 def counters():
-    return {k: v for k, v in (supa1._sdb.sto3_counters.find_one({"id": "writes"}, {"_id": 0, "id": 0}) or {}).items() if k != "supabase_tscheck"}
+    return {k: v for k, v in (supa1._sdb.sto3_counters.find_one({"id": "writes"}, {"_id": 0, "id": 0}) or {}).items() if k.startswith("test_real_")}  # real work (HJ2) may write meanwhile
 
 
 @pytest.fixture(scope="module", autouse=True)

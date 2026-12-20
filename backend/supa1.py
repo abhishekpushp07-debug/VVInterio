@@ -26,7 +26,8 @@ _sdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]  # sync clien
 _s = requests.Session()
 _down = {"until": 0.0, "why": None}
 TEST = contextvars.ContextVar("supa1_test", default=os.environ.get("VV_FAKE_STORE") == "1")  # STO3: test processes / fixtures use the fake store  # set by server middleware for local test requests only
-HOME_ENV = "live" if os.environ.get("APP_URL") and ".preview." not in os.environ["APP_URL"] else "preview"  # STO3: preview and live never share a top-level prefix
+_URL = os.environ.get("APP_URL") or os.environ.get("PUBLIC_BASE_URL") or ""
+HOME_ENV = "preview" if ".preview." in _URL else "live"  # STO3: preview and live never share a top-level prefix (a URL-less process counts as live)
 ENVF = contextvars.ContextVar("supa1_env", default=HOME_ENV)  # SUPA2: preview/ or live/ folder, from the request host
 NOW = contextvars.ContextVar("supa1_now", default=None)  # SUPA2 test clock (tests only)
 TEST_DOWN = contextvars.ContextVar("supa1_down", default=False)
