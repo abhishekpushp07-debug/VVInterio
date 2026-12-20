@@ -66,7 +66,11 @@ def test_remove_then_undo_exact(fx):
     it = next(i for i in items(heart(fx)) if i.get("title") == "Brass lamp corner")
     r = o.post(f"/hrt1/{sid}/remove", json={"id": it["id"]})
     assert r.status_code == 200 and "Brass lamp corner" not in {i["title"] for i in items(r.json())}
-    assert o.post(f"/card1/{sid}/undo", json={"undo_id": r.json()["undo_id"]}).status_code == 200
+    other = db.card1_selections.find_one({"session_id": sid, "kind": "poster"}, {"_id": 0})
+    db.card1_selections.insert_one({**other, "id": "hrt1tdmean01", "key": "poster:hrt1-meanwhile", "title": "Saved meanwhile"})  # from another device
+    assert o.post(f"/hrt1/{sid}/undo", json={"undo_id": r.json()["undo_id"]}).status_code == 200
+    assert db.card1_selections.find_one({"id": "hrt1tdmean01"}), "Undo touches only the rows it changed"
+    db.card1_selections.delete_one({"id": "hrt1tdmean01"})
     assert sorted((r["id"], r["room_id"]) for r in db.card1_selections.find({"session_id": sid}, {"_id": 0})) == before
 
 
@@ -77,7 +81,7 @@ def test_move_board_then_undo(fx):
     assert r.status_code == 200, r.text
     liv = next(x for x in r.json()["rooms"] if x["name"] == "Living room")
     assert "Velvet lounge board" in {i["title"] for i in liv["looks"] + liv["picks"]}
-    o.post(f"/card1/{sid}/undo", json={"undo_id": r.json()["undo_id"]})
+    o.post(f"/hrt1/{sid}/undo", json={"undo_id": r.json()["undo_id"]})
     din = next(x for x in heart(fx)["rooms"] if x["name"] == "Dining")
     assert "Velvet lounge board" in {i["title"] for i in din["looks"] + din["picks"]}
 
@@ -91,7 +95,7 @@ def test_move_pattern_asks_replace(fx):
     assert db.card1_selections.find_one({"id": a["id"]})["room_id"] == rooms["Living room"], "Cancel keeps both rooms"
     r = o.post(f"/hrt1/{sid}/move", json={"id": a["id"], "room_id": rooms["Dining"], "replace": True})
     assert r.status_code == 200 and not db.card1_selections.find_one({"id": "hrt1tdpat01"})
-    o.post(f"/card1/{sid}/undo", json={"undo_id": r.json()["undo_id"]})
+    o.post(f"/hrt1/{sid}/undo", json={"undo_id": r.json()["undo_id"]})
     assert db.card1_selections.find_one({"id": "hrt1tdpat01"}) and db.card1_selections.find_one({"id": a["id"]})["room_id"] == rooms["Living room"]
     db.card1_selections.delete_one({"id": "hrt1tdpat01"})
 
@@ -112,17 +116,17 @@ def test_older_family_layout_rooms_earlier_picks_sels_untouched(fx):
     assert h["vv"] is False and len(h["rooms"]) >= 3 and h["to_choose"] == 0
     assert all(r["pattern"] is None and not r["categories"] for r in h["rooms"]), "no Default / Not chosen rows"
     legacy = [i for i in items(h) if i["legacy"]]
-    assert len(legacy) == old["counts"]["insp_hearts"] + old["counts"]["favourites"] and all(i["label"] == "Earlier pick" for i in legacy)
+    assert len(legacy) == old["counts"]["insp_hearts"] + old["counts"]["favourites"] and all(i["locked"] and i["label"] != "Earlier pick" for i in legacy)
     favs = [i for i in legacy if i["favourite"]]
     assert favs and all(i["title"] != "Your pick" for i in favs), "favourites show the catalogue name"
     nat = [i for i in items(h) if not i["legacy"]]
     assert len(nat) == 2
     r = o.post(f"/hrt1/{old['session']}/move", json={"id": nat[0]["id"], "room_id": h["rooms"][2]["id"]})
     assert r.status_code == 200
-    o.post(f"/card1/{old['session']}/undo", json={"undo_id": r.json()["undo_id"]})
+    o.post(f"/hrt1/{old['session']}/undo", json={"undo_id": r.json()["undo_id"]})
     r = o.post(f"/hrt1/{old['session']}/remove", json={"id": nat[1]["id"]})
     assert r.status_code == 200
-    o.post(f"/card1/{old['session']}/undo", json={"undo_id": r.json()["undo_id"]})
+    o.post(f"/hrt1/{old['session']}/undo", json={"undo_id": r.json()["undo_id"]})
     assert o.post(f"/hrt1/{old['session']}/remove", json={"id": legacy[0]["id"]}).status_code == 404, "earlier picks are read only"
     assert db.projects.find_one({"id": old["family"]}, {"_id": 0, "sels": 1}) == sels, "Heart never writes sels.*"
 
