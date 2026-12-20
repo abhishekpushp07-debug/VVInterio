@@ -79,50 +79,97 @@ async def _vibe_products(vibe, room, layout_id):
             slots = (await _rev_rooms(layout_id=layout_id, style_id=b["style_id"])).get(norm_room(room), [])
         if b and not slots:
             texts = ((b.get("room_items") or {}).get(room) or (b.get("furniture") or []) + (b.get("lighting") or []))
-            got = await board_map(b.get("code") or ref, texts)
+            code = b.get("code") or ref
+            got = {**await board_map(code, texts), **{o["name"]: {**o["pick"], "cat": None, "how": "picked by staff"}
+                                                       async for o in db.roomplan_board_overrides.find({"code": code, "pick": {"$ne": None}}, {"_id": 0})}}
             return [entry((got.get(t) or {}).get("cat") or norm(t), "vibe", (got.get(t) or {}).get("title") or t, (got.get(t) or {}).get("asset_id"), f"{kind}:{ref}:{i}", board_item=t,
-                          item_key=(got.get(t) or {}).get("key"), match=(got.get(t) or {}).get("how")) for i, t in enumerate(texts)]
+                          board=code, item_key=(got.get(t) or {}).get("key"), match=(got.get(t) or {}).get("how"), credit=(got.get(t) or {}).get("credit")) for i, t in enumerate(texts)]
     its = await _items(k for _, k in slots)
     return [entry(norm(s), "vibe", (its.get(k) or {}).get("title") or (its.get(k) or {}).get("name") or s, _asset(its.get(k)), f"item:{k}") for s, k in slots]
 
 
-_LIB = {"at": 0, "by_cat": {}, "by_title": {}}
+_LIB = {"at": 0}
+STOP = {"and", "with", "the", "a", "an", "of", "in", "on", "for", "style", "piece", "x"}
+SOFT = {"round", "low", "small", "large", "modern", "classic", "slim", "curved", "oval", "square", "rectangular", "tall", "wide", "simple", "minimal", "contemporary"}
 
 
 def nname(t):
     return " ".join(re.findall(r"[a-z0-9]+", (t or "").lower()))
 
 
+def toks(t):
+    """Meaningful words, singular: 'Spindle-back chairs' → ['spindle', 'back', 'chair']."""
+    out = []
+    for w in nname(t).split():
+        if w in STOP:
+            continue
+        out.append(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+    return out
+
+
+def head(t):
+    w = toks(t)
+    return w[-1] if w else ""
+
+
+def credit_of(x):
+    c = x.get("credit") or {}
+    return {"name": c.get("name"), "source": c.get("source") or x.get("source"), "url": c.get("url"), "licence": (x.get("licence") or {}).get("label")}
+
+
 async def library():
-    """The Interior Library by normalised category (live items with a picture) — rebuilt every 10 minutes."""
+    """Rebuilt every 10 min. Library items (Interior Library = WoA) by normalised category; approved Home Jewels (licensed, credit kept,
+    uitest excluded) by head noun — for the lights, rugs, art, mirrors, decor and plants the library lacks. Inspiration pictures are whole
+    rooms, not the item: the precision check rejected them (see sel1 match sheet)."""
     if time.time() - _LIB["at"] > 600:
         from pres3 import LIVE
-        by_cat, by_title = {}, {}
+        by_cat, by_title, extra = {}, {}, {}
         async for i in db.items.find({**LIVE, "hero_asset": {"$nin": [None, ""]}}, {"_id": 0, "key": 1, "title": 1, "family_name": 1, "hero_asset": 1}):
-            x = {"key": i["key"], "title": i["title"], "asset_id": i["hero_asset"], "n": nname(i["title"]), "cat": norm(i.get("family_name") or i["title"])}
+            x = {"key": i["key"], "title": i["title"], "asset_id": i["hero_asset"], "t": set(toks(i["title"])), "n": " ".join(toks(i["title"])), "h": head(i["title"]),
+                 "cat": norm(i.get("family_name") or i["title"]), "from": "Interior Library"}
             by_cat.setdefault(x["cat"], []).append(x)
             by_title.setdefault(i["title"].strip().lower(), x)
-        _LIB.update({"at": time.time(), "by_cat": by_cat, "by_title": by_title})
+        async for j in db.hj_items.find({"status": "approved", "uitest": {"$exists": False}, "asset_id": {"$nin": [None, ""]}, "licence": {"$ne": None}},
+                                        {"_id": 0, "id": 1, "jewel_title": 1, "title": 1, "asset_id": 1, "credit": 1, "licence": 1, "source": 1}):
+            t = j.get("jewel_title") or j.get("title") or ""
+            x = {"key": f"jewel:{j['id']}", "title": t, "asset_id": j["asset_id"], "t": set(toks(t)), "n": " ".join(toks(t)), "h": head(t), "from": "Home Jewels", "credit": credit_of(j)}
+            extra.setdefault(x["h"], []).append(x)
+        _LIB.update({"at": time.time(), "by_cat": by_cat, "by_title": by_title, "extra": extra})
     return _LIB
 
 
-def match(t, lib):
-    """A board's item name → a library item: the exact name, else the same normalised name in its category, else the best fuzzy match ≥ 0.85 there."""
+def _best(t, pool):
+    """ALL meaningful board words in the title and the same head noun, else fuzzy ≥ 0.75 with the same head noun where only shape / size words are missing
+    (a missing material, colour or type word — 'cane', 'walnut', 'shell' — never matches: a wrong picture is worse than a name)."""
     from difflib import SequenceMatcher
+    w, n, h = set(toks(t)), " ".join(toks(t)), head(t)
+    if not w:
+        return None
+    hit = [i for i in pool if w <= i["t"] and i["h"] == h]  # the same thing: 'Platform bed' is never an 'Under-Bed Drawer Platform'
+    if hit:
+        return {**min(hit, key=lambda i: len(i["t"])), "how": "all words"}
+    best, score = None, 0.0
+    for i in pool:
+        if i["h"] != h or not (w - i["t"]) <= SOFT:
+            continue
+        r = SequenceMatcher(None, n, i["n"]).ratio()
+        if r > score:
+            best, score = i, r
+    return {**best, "how": f"fuzzy {score:.2f}"} if best and score >= 0.75 else None
+
+
+def match(t, lib):
+    """A board's item name → a picture: the exact library title; the same normalised name, all words, or fuzzy + head noun within its
+    library category; then approved Home Jewels with the same head noun."""
     x = lib["by_title"].get(t.strip().lower())
     if x:
         return {**x, "how": "exact"}
-    n, pool = nname(t), lib["by_cat"].get(norm(t), [])
+    pool = lib["by_cat"].get(norm(t), [])
+    n = " ".join(toks(t))
     x = next((i for i in pool if i["n"] == n), None)
     if x:
         return {**x, "how": "normalised"}
-    srt = " ".join(sorted(n.split()))
-    best, score = None, 0.0
-    for i in pool:
-        r = max(SequenceMatcher(None, n, i["n"]).ratio(), SequenceMatcher(None, srt, " ".join(sorted(i["n"].split()))).ratio())
-        if r > score:
-            best, score = i, r
-    return {**best, "how": f"fuzzy {score:.2f}"} if best and score >= 0.85 else None
+    return _best(t, pool) or _best(t, lib["extra"].get(head(t), []))
 
 
 async def board_map(code, texts):
@@ -134,7 +181,7 @@ async def board_map(code, texts):
     if c:
         return c["map"]
     lib = await library()
-    m = {t: {k: v for k, v in x.items() if k != "n"} for t in texts if (x := match(t, lib))}
+    m = {t: {k: v for k, v in x.items() if k not in ("n", "t", "h")} for t in texts if (x := match(t, lib))}
     await db.roomplan_board_map.update_one({"code": code}, {"$set": {"sig": sg, "map": m, "at": now_iso()}}, upsert=True)
     return m
 
@@ -228,7 +275,7 @@ async def plan(fid, uid):
                 if e["source"] == "vibe" and c in hearted:
                     continue
                 if e["source"] == "vibe" and (rm["id"], c) in skips:
-                    e = entry(c, "skipped", e["title"], e["asset_id"], e["item_ref"], unticked=True)
+                    e = {**e, "source": "skipped", "label": LABEL["skipped"], "unticked": True}
                 elif e["source"] == "vibe":
                     e = {**e, "unticked": False}
                 by.setdefault(c, []).append(e)
@@ -238,7 +285,7 @@ async def plan(fid, uid):
                 continue
             if c in several and any(x["source"] == "hearted" for x in by.get(c, [])):
                 continue
-            by[c] = [entry(c, "skipped", e["title"], e["asset_id"], e["item_ref"], unticked=True)] if (rm["id"], c) in skips else [{**e, "unticked": False}]
+            by[c] = [{**e, "source": "skipped", "label": LABEL["skipped"], "unticked": True}] if (rm["id"], c) in skips else [{**e, "unticked": False}]
         for c in rm["categories"]:
             k = norm(c["name"])
             dflt = next((x for x in c.get("products") or [] if x.get("default")), None)
@@ -301,4 +348,45 @@ async def tick(sid: str, b: SkipIn, user=Depends(front)):
         raise AppError(404, "That room isn't part of this flat")
     if (await db.card1_vibe_skips.delete_one({"family_id": fid, "unit_id": uid, "room_id": b.room_id, "category": b.category})).deleted_count:
         await edited(fid, uid)
+    return await plan(fid, uid)
+
+
+class PickIn(BaseModel):
+    board: str = Field(..., max_length=40)
+    board_item: str = Field(..., max_length=200)
+    item_key: str = Field("", max_length=80, description="the WoA library item; empty with undo=true restores the previous picture")
+    undo: bool = False
+
+
+def _board_row(pl, board, name):
+    return next((p for r in pl["rooms"] for p in r["products"] if p.get("board") == board and p.get("board_item") == name), None)
+
+
+@router.get("/{sid}/pictures", summary="SEL1 'Pick a picture': WoA (Interior Library) items of the same normalised category, searched by title")
+async def pictures(sid: str, category: str = "", q: str = "", user=Depends(front)):
+    await card1.ctx(sid)
+    lib = await library()
+    pool = lib["by_cat"].get(norm(category), [])
+    same = bool(pool)
+    pool = pool or [i for v in lib["by_cat"].values() for i in v]
+    w = set(toks(q))
+    hits = [i for i in pool if w <= i["t"]] if w else pool
+    return {"same_category": same, "items": [{"key": i["key"], "title": i["title"], "asset_id": i["asset_id"]} for i in sorted(hits, key=lambda i: i["title"])[:36]]}
+
+
+@router.post("/{sid}/board-pick", summary="SEL1: staff pick the picture for a board's vibe item (per board, for everyone afterwards); undo=true puts the previous one back")
+async def board_pick(sid: str, b: PickIn, user=Depends(front)):
+    _, fid, uid = await card1.ctx(sid)
+    if not _board_row(await plan(fid, uid), b.board, b.board_item):
+        raise AppError(404, "That vibe item isn't in this flat's plan")
+    cur = await db.roomplan_board_overrides.find_one({"code": b.board, "name": b.board_item}, {"_id": 0})
+    if b.undo:
+        prev = (cur or {}).get("prev")
+        await db.roomplan_board_overrides.update_one({"code": b.board, "name": b.board_item}, {"$set": {"pick": prev, "prev": None, "at": now_iso(), "by": user["name"]}})
+    else:
+        it = await db.items.find_one({"key": b.item_key, "hero_asset": {"$nin": [None, ""]}}, {"_id": 0, "key": 1, "title": 1, "hero_asset": 1})
+        if not it:
+            raise AppError(404, "That picture isn't in the library")
+        await db.roomplan_board_overrides.update_one({"code": b.board, "name": b.board_item}, {"$set": {
+            "pick": {"key": it["key"], "title": it["title"], "asset_id": it["hero_asset"]}, "prev": (cur or {}).get("pick"), "at": now_iso(), "by": user["name"]}}, upsert=True)
     return await plan(fid, uid)

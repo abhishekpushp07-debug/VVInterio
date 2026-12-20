@@ -1,0 +1,452 @@
+[
+ {
+  "n": 1,
+  "board": "MB-006",
+  "item": "Spindle-back chairs",
+  "match": "Windsor Spindle-Back Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:13"
+ },
+ {
+  "n": 2,
+  "board": "MB-268",
+  "item": "Linen sofa",
+  "match": "Slouchy Down-Filled Linen Sofa",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "sofas:18"
+ },
+ {
+  "n": 3,
+  "board": "MB-435",
+  "item": "Rattan peacock chair",
+  "match": "Woven Rattan Peacock Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:25"
+ },
+ {
+  "n": 4,
+  "board": "MB-419",
+  "item": "Cane armchair",
+  "match": "Bamboo & Cane Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:26"
+ },
+ {
+  "n": 5,
+  "board": "MB-390",
+  "item": "Upholstered bed",
+  "match": "Lift-Up Gas-Strut Upholstered Bed",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "bframe:30"
+ },
+ {
+  "n": 6,
+  "board": "MIN-24",
+  "item": "Cane chairs",
+  "match": "Bentwood Cane Thonet Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:6"
+ },
+ {
+  "n": 7,
+  "board": "MB-052",
+  "item": "Woven lounge chair",
+  "match": "Hand-Woven Wicker Lounge Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:27"
+ },
+ {
+  "n": 8,
+  "board": "MB-004",
+  "item": "Spindle-back chairs",
+  "match": "Windsor Spindle-Back Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:13"
+ },
+ {
+  "n": 9,
+  "board": "MB-174",
+  "item": "Rattan peacock chair",
+  "match": "Woven Rattan Peacock Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:25"
+ },
+ {
+  "n": 10,
+  "board": "MB-390",
+  "item": "Berg\u00e8re armchair",
+  "match": "French Berg\u00e8re Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:14"
+ },
+ {
+  "n": 11,
+  "board": "MB-155",
+  "item": "Whitewashed bed",
+  "match": "Whitewashed Oak Modern Canopy Bed",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "bframe:18"
+ },
+ {
+  "n": 12,
+  "board": "MB-160",
+  "item": "Whitewashed bed",
+  "match": "Whitewashed Oak Modern Canopy Bed",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "bframe:18"
+ },
+ {
+  "n": 13,
+  "board": "MB-337",
+  "item": "Oak dining table",
+  "match": "Oval Fluted Oak Dining Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "dining:22"
+ },
+ {
+  "n": 14,
+  "board": "MB-106",
+  "item": "Upholstered bed",
+  "match": "Lift-Up Gas-Strut Upholstered Bed",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "bframe:30"
+ },
+ {
+  "n": 15,
+  "board": "MB-405",
+  "item": "Writing desk",
+  "match": "Modern Oak Writing Desk",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "desk:1"
+ },
+ {
+  "n": 16,
+  "board": "MB-022",
+  "item": "Live-edge coffee table",
+  "match": "Live-Edge Acacia Slab Coffee Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "coffee:2"
+ },
+ {
+  "n": 17,
+  "board": "MB-001",
+  "item": "Spindle-back chairs",
+  "match": "Windsor Spindle-Back Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:13"
+ },
+ {
+  "n": 18,
+  "board": "MB-172",
+  "item": "Rattan peacock chair",
+  "match": "Woven Rattan Peacock Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:25"
+ },
+ {
+  "n": 19,
+  "board": "E12",
+  "item": "Upholstered bed",
+  "match": "Lift-Up Gas-Strut Upholstered Bed",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "bframe:30"
+ },
+ {
+  "n": 20,
+  "board": "MB-432",
+  "item": "Rattan peacock chair",
+  "match": "Woven Rattan Peacock Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:25"
+ },
+ {
+  "n": 21,
+  "board": "MB-124",
+  "item": "Writing desk",
+  "match": "Modern Oak Writing Desk",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "desk:1"
+ },
+ {
+  "n": 22,
+  "board": "MB-150",
+  "item": "Cane armchair",
+  "match": "Bamboo & Cane Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:26"
+ },
+ {
+  "n": 23,
+  "board": "MB-307",
+  "item": "Curved velvet sofa",
+  "match": "Art Deco Curved Velvet Sofa",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "sofas:36"
+ },
+ {
+  "n": 24,
+  "board": "MB-511",
+  "item": "Curved velvet sofa",
+  "match": "Art Deco Curved Velvet Sofa",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "sofas:36"
+ },
+ {
+  "n": 25,
+  "board": "MB-391",
+  "item": "Berg\u00e8re armchair",
+  "match": "French Berg\u00e8re Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:14"
+ },
+ {
+  "n": 26,
+  "board": "E01",
+  "item": "Oak dining table",
+  "match": "Oval Fluted Oak Dining Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "dining:22"
+ },
+ {
+  "n": 27,
+  "board": "MB-358",
+  "item": "Woven lounge chair",
+  "match": "Hand-Woven Wicker Lounge Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:27"
+ },
+ {
+  "n": 28,
+  "board": "MB-154",
+  "item": "Cane armchair",
+  "match": "Bamboo & Cane Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:26"
+ },
+ {
+  "n": 29,
+  "board": "MB-055",
+  "item": "Woven lounge chair",
+  "match": "Hand-Woven Wicker Lounge Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:27"
+ },
+ {
+  "n": 30,
+  "board": "MB-364",
+  "item": "Velvet armchair",
+  "match": "Fluted Back Velvet Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:37"
+ },
+ {
+  "n": 31,
+  "board": "MB-027",
+  "item": "Live-edge coffee table",
+  "match": "Live-Edge Acacia Slab Coffee Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "coffee:2"
+ },
+ {
+  "n": 32,
+  "board": "MB-303",
+  "item": "Curved velvet sofa",
+  "match": "Art Deco Curved Velvet Sofa",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "sofas:36"
+ },
+ {
+  "n": 33,
+  "board": "MB-002",
+  "item": "Spindle-back chairs",
+  "match": "Windsor Spindle-Back Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:13"
+ },
+ {
+  "n": 34,
+  "board": "MB-098",
+  "item": "Upholstered bed",
+  "match": "Lift-Up Gas-Strut Upholstered Bed",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "bframe:30"
+ },
+ {
+  "n": 35,
+  "board": "MB-433",
+  "item": "Rattan peacock chair",
+  "match": "Woven Rattan Peacock Chair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:25"
+ },
+ {
+  "n": 36,
+  "board": "E07",
+  "item": "Velvet armchair",
+  "match": "Fluted Back Velvet Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:37"
+ },
+ {
+  "n": 37,
+  "board": "E12",
+  "item": "Berg\u00e8re armchair",
+  "match": "French Berg\u00e8re Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:14"
+ },
+ {
+  "n": 38,
+  "board": "MB-449",
+  "item": "Oak dining table",
+  "match": "Oval Fluted Oak Dining Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "dining:22"
+ },
+ {
+  "n": 39,
+  "board": "MB-204",
+  "item": "Oak dining table",
+  "match": "Oval Fluted Oak Dining Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "dining:22"
+ },
+ {
+  "n": 40,
+  "board": "E02",
+  "item": "Round oak coffee table",
+  "match": "Fluted Oak Drum Coffee Table",
+  "from": "Interior Library",
+  "how": "fuzzy 0.76",
+  "key": "coffee:3"
+ },
+ {
+  "n": 41,
+  "board": "MB-448",
+  "item": "Oak dining table",
+  "match": "Oval Fluted Oak Dining Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "dining:22"
+ },
+ {
+  "n": 42,
+  "board": "MB-345",
+  "item": "Live-edge coffee table",
+  "match": "Live-Edge Acacia Slab Coffee Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "coffee:2"
+ },
+ {
+  "n": 43,
+  "board": "MB-024",
+  "item": "Live-edge coffee table",
+  "match": "Live-Edge Acacia Slab Coffee Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "coffee:2"
+ },
+ {
+  "n": 44,
+  "board": "MB-148",
+  "item": "Cane armchair",
+  "match": "Bamboo & Cane Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:26"
+ },
+ {
+  "n": 45,
+  "board": "MB-365",
+  "item": "Velvet armchair",
+  "match": "Fluted Back Velvet Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:37"
+ },
+ {
+  "n": 46,
+  "board": "MB-402",
+  "item": "Writing desk",
+  "match": "Modern Oak Writing Desk",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "desk:1"
+ },
+ {
+  "n": 47,
+  "board": "MB-201",
+  "item": "Oak dining table",
+  "match": "Oval Fluted Oak Dining Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "dining:22"
+ },
+ {
+  "n": 48,
+  "board": "MB-025",
+  "item": "Live-edge coffee table",
+  "match": "Live-Edge Acacia Slab Coffee Table",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "coffee:2"
+ },
+ {
+  "n": 49,
+  "board": "MB-152",
+  "item": "Cane armchair",
+  "match": "Bamboo & Cane Armchair",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "chair:26"
+ },
+ {
+  "n": 50,
+  "board": "MB-488",
+  "item": "Linen sofa",
+  "match": "Slouchy Down-Filled Linen Sofa",
+  "from": "Interior Library",
+  "how": "all words",
+  "key": "sofas:18"
+ }
+]
