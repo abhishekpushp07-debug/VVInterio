@@ -1,0 +1,68 @@
+"""HJ2: keep collection going until a deadline, then stop it, switch `hj` OFF, tag new items and render the 3 contact sheets (seeds 1/2/3).
+Usage: nohup python scripts/hj2_finish.py 2026-12-21T01:30:00+00:00 > /tmp/hj2_finish.log 2>&1 &
+Writes /app/memory/product/hj2/finish.json when done."""
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+from dotenv import load_dotenv
+from pymongo import MongoClient
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+load_dotenv(os.path.join(HERE, ".env"))
+db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+DEADLINE = datetime.fromisoformat(sys.argv[1])
+OUT = "/app/memory/product/hj2"
+
+
+def spent():
+    return next(db.ai_calls.aggregate([{"$match": {"kind": {"$regex": "^hj"}}}, {"$group": {"_id": None, "inr": {"$sum": "$cost_inr"}}}]), {"inr": 0})["inr"]
+
+
+def collecting():
+    r = db.hj_runs.find_one({"state": "running", "kind": {"$ne": "tags"}}, {"_id": 0, "pid": 1})
+    if r and r.get("pid"):
+        try:
+            os.kill(r["pid"], 0)
+            return r["pid"]
+        except OSError:
+            db.hj_runs.update_one({"pid": r["pid"], "state": "running"}, {"$set": {"state": "interrupted"}})
+    return None
+
+
+def run(*args, wait=True):
+    p = subprocess.Popen([sys.executable, *args], cwd=HERE, stdout=open(f"/tmp/hj2_finish_{os.path.basename(args[0])}.log", "a"), stderr=subprocess.STDOUT)
+    return p.wait() if wait else p
+
+
+while datetime.now(timezone.utc) < DEADLINE and spent() < 849:
+    if not collecting():  # a run that finished its pages early starts again (fresh queries continue from the saved counters)
+        db.hj_items.update_many({"status": "ready", "food_checked": {"$exists": False}}, {"$set": {"food_checked": "collect"}})
+        run("scripts/hj1_run.py", "--no-bulk", wait=False)
+        time.sleep(30)
+    time.sleep(120)
+pid = collecting()
+if pid:
+    os.kill(pid, signal.SIGTERM)
+    for _ in range(60):
+        if not collecting():
+            break
+        time.sleep(2)
+db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"hj": False}})
+db.hj_items.update_many({"status": "ready", "food_checked": {"$exists": False}}, {"$set": {"food_checked": "collect"}})
+run("scripts/hj2_tag.py")
+db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"hj": False}})
+sheets = []
+for seed in (1, 2, 3):
+    path = f"{OUT}/contact_seed{seed}.png"
+    run("scripts/hj2_sheet.py", "--seed", str(seed), "--n", "50", "--out", path)
+    sheets.append(path)
+per = {r["_id"]: r["n"] for r in db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved"]}, "uitest": {"$exists": False}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}])}
+json.dump({"at": datetime.now(timezone.utc).isoformat(), "total": sum(per.values()), "per_category": per, "spent_inr": round(spent(), 2), "hj_on": db.paid_ai_switch.find_one({"id": "owner"})["hj"],
+           "untagged": db.hj_items.count_documents({"status": "ready", "tag_conf": {"$exists": False}}), "check_tags": db.hj_items.count_documents({"status": "ready", "check_tags": True}), "sheets": sheets},
+          open(f"{OUT}/finish.json", "w"), indent=1)
+print("done")
