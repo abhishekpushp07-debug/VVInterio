@@ -860,3 +860,11 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - TV: ♥ chip of the design / board on screen (else the last ♥), no InDesign prices, "<Family> · Waiting for the presentation". Board viewer prefetches ±2. GAL1 player 82vh; GAL1_ALLOW_LOOPBACK ignored in production (prod_pack.ENV_DO_NOT_COPY, memory/product/ind2/production_env_notes.md).
 - Fixture uitest IND2 (e1_tests/uitest_ind2_fixture.py). Tests: e1_tests/test_tscheck_ind2.py 11, tests/test_ind2_iter123.py 9. Regress: non-VV 0 product differences (counts drift from tscheck residue only).
 - Backlog: "Staff only" hints visible on the tablet; native selects in Inspiration filters; chapter bar clipped at 768.
+
+
+## Phase 18 INSP5 — Inspiration perfect: big cards, instant viewer (20 Dec 2026) — built, awaiting root E2E
+- Card sizes: Pattern 1 / 2 / 3 cols (phone / 1024–1599 / ≥1600) → 592 px at 1280, 464 at 1024, 489 at 1600; Specific / Inspirational / WoA 2 / 3 / 4 cols → 291 px at 1280, 307 at 1024. 4:5 frames, object-cover, never stretched.
+- One image engine `frontend/src/lib/imageCache.js` (decoded LRU, ±3 prefetch, direction first, decode before swap) used by the card viewer, InDesign board viewer, GAL1 player and TV gallery. Worst warm step: card viewer 59 ms, board viewer 38 ms (3 runs × 8).
+- Sized thumbnails: `/api/media/{id}/card?w=480|960` (+ TV route) resized once, stored through the adapter as `variants.w480/w960`, 502 when the store is down. Big Pattern cards paint the card copy then swap to 960 px once decoded.
+- WoA: fixed room-friendly aisle order (Sofas, Chairs, Coffee tables, TV, Dining, Crockery, Beds …, Boards last), look-alike merge, chips in aisle order, sticky chips that mount + scroll to their aisle; glass Select in InDesign › Inspiration. Picks strip fetched with the meeting → CLS 0.
+- Snapshot before/after (hearts, progress, every Inspirational/WoA card opened): 0 diff. IND2 fixture reuses the single VV test project with unique phones.
