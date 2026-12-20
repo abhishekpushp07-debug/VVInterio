@@ -5,6 +5,7 @@ import { Chip, GlassSearch, QuietButton, Segmented } from "../../components/glas
 import { HeartBtn } from "../p6/common";
 import { BoardViewer } from "./BoardViewer";
 import { CardActions } from "./CardActions";
+import { Select as UiSelect, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select";
 
 const SORTS = [{ value: "room_style", label: "Room · Style" }, { value: "newest", label: "Newest" }, { value: "loved", label: "Most loved" }];
 const PER = 48;
@@ -16,10 +17,15 @@ export async function heartBoard(fam, b, on) {
   toast.success(on ? `Saved to ${fam.name}` : `Removed from ${fam.name}`);
 }
 
-const Select = ({ label, value, onChange, opts, testid }) => (
-  <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} data-testid={testid}
-    className="glass min-h-[44px] rounded-2xl px-3 text-sm text-ink outline-none">
-    <option value="">{label}: all</option>{opts.map(([v, n, l]) => <option key={v} value={v}>{l || v} ({n})</option>)}</select>
+const ALL = "__all";
+const Select = ({ label, value, onChange, opts, testid }) => (  // INSP5: the app's glass dropdown, not the browser's
+  <UiSelect value={value || ALL} onValueChange={(v) => onChange(v === ALL ? "" : v)}>
+    <SelectTrigger aria-label={label} data-testid={testid} className="glass min-h-[44px] w-auto min-w-[160px] gap-2 rounded-2xl border-0 px-3 text-sm text-ink"><SelectValue /></SelectTrigger>
+    <SelectContent className="max-h-[60vh] rounded-2xl border-ink/10 bg-white/95 backdrop-blur-xl">
+      <SelectItem value={ALL} className="min-h-[40px]" data-testid={`${testid}-all`}>{label}: all</SelectItem>
+      {opts.map(([v, n, l]) => <SelectItem key={v} value={v} className="min-h-[40px]" data-testid={`${testid}-opt-${String(v).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{l || v} ({n})</SelectItem>)}
+    </SelectContent>
+  </UiSelect>
 );
 
 function Card({ b, i, onOpen, fam, onHeart, heartSlot }) {

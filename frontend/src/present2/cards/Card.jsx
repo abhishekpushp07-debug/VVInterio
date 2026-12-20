@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Heart, Info, X } from "lucide-react";
 import { BASE } from "../../lib/api";
+import { around, ready, sized, warm } from "../../lib/imageCache";
 
 // CARD1 — universal image card, full-screen viewer, View details. Image only: no text block, no price.
 export const src = (u) => (!u ? null : /^https?:/.test(u) ? u : `${BASE}${u}`);
@@ -10,10 +11,11 @@ export function Swatches({ list, className = "" }) {
   return <div className={`grid h-full w-full ${className}`} style={{ gridTemplateColumns: `repeat(${list.length}, 1fr)` }}>{list.map((h, i) => <span key={i} style={{ background: h }} />)}</div>;
 }
 
-export function Card({ c, chip, onOpen, onInfo, onHeart }) {
+export function Card({ c, chip, onOpen, onInfo, onHeart, big }) {
   return <figure className="group relative overflow-hidden rounded-[22px] bg-paper-2" data-testid={`card-${c.key}`}>
     <button type="button" onClick={onOpen} className="block aspect-[4/5] w-full" aria-label={`Open ${c.title || "picture"} large`} data-testid={`card-open-${c.key}`}>
-      {c.img ? <img src={src(c.img)} alt={c.title || ""} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      {c.img ? <img src={sized(src(c.img), 480)} srcSet={`${sized(src(c.img), 480)} 480w, ${sized(src(c.img), 960)} 960w`} sizes={big ? "(min-width:1600px) 33vw, (min-width:1024px) 50vw, 100vw" : "(min-width:1280px) 25vw, (min-width:1024px) 33vw, 50vw"}
+        alt={c.title || ""} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         : c.swatches ? <Swatches list={c.swatches} /> : <span className="block h-full w-full bg-paper-2" />}
     </button>
     {(chip || c.source) && <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 flex flex-col items-start gap-1">
@@ -27,10 +29,22 @@ export function Card({ c, chip, onOpen, onInfo, onHeart }) {
   </figure>;
 }
 
+const big = (c) => (!c ? null : c.original ? src(c.original).replace(/\/original(\?|$)/, "/large$1") : src(c.large || c.img));  // the 1600 px copy
+
 export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
   const c = list[index];
   const touch = useRef(null);
-  const go = useCallback((d) => onIndex((index + d + list.length) % list.length), [index, list.length, onIndex]);
+  const dir = useRef(1);
+  const go = useCallback((d) => { dir.current = d; onIndex((index + d + list.length) % list.length); }, [index, list.length, onIndex]);
+  const [shown, setShown] = useState(() => ({ i: index, url: big(c) && ready(big(c)) ? big(c) : src(c?.img) }));
+  useEffect(() => {  // INSP5: decoded copy at once; else the card picture now and the large one as soon as it is decoded
+    const u = big(c);
+    let live = true;
+    if (u && ready(u)) setShown({ i: index, url: u });
+    else { setShown({ i: index, url: src(c?.img) || u }); warm(u).then((im) => { if (live && im) setShown({ i: index, url: u }); }); }
+    around(list, index, big, dir.current, 3);
+    return () => { live = false; };
+  }, [index, list]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const k = (e) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
     window.addEventListener("keydown", k);
@@ -41,7 +55,7 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
     setFull(null);
     if (!c?.original || c.original === (c.large || c.img)) return undefined;
     const im = new Image();
-    im.onload = () => setFull(c.original);
+    im.onload = () => setFull(src(c.original));
     im.src = src(c.original);
     return () => { im.onload = null; };
   }, [c?.original, c?.large, c?.img]);
@@ -49,7 +63,8 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
   const chip = chipOf(c);
   return <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0E1114]/95" role="dialog" aria-label="Large view" data-testid="card-viewer"
     onTouchStart={(e) => { touch.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (touch.current ?? 0); if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
-    {c.large || c.img ? <img src={src(full || c.large || c.img)} alt={c.title || ""} className="max-h-[92vh] max-w-[94vw] object-contain" draggable={false} data-original={full || c.original === (c.large || c.img) ? "true" : "false"} data-testid="card-viewer-img" />
+    {c.large || c.img ? <img src={full || shown.url} alt={c.title || ""} className="max-h-[92vh] max-w-[94vw] object-contain" draggable={false} data-original={full || c.original === (c.large || c.img) ? "true" : "false"}
+      data-index={shown.i} data-sharp={shown.url === big(c) || !!full ? "true" : "false"} data-testid="card-viewer-img" />
       : <div className="h-[60vh] w-[80vw] overflow-hidden rounded-2xl"><Swatches list={c.swatches || []} /></div>}
     <button type="button" onClick={onClose} className={`${round} absolute right-4 top-4`} aria-label="Close" data-testid="card-viewer-close"><X className="h-5 w-5" /></button>
     {list.length > 1 && <><button type="button" onClick={() => go(-1)} className={`${round} absolute left-3 top-1/2 -translate-y-1/2`} aria-label="Previous" data-testid="card-viewer-prev"><ChevronLeft className="h-5 w-5" /></button>

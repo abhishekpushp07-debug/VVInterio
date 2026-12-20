@@ -43,10 +43,18 @@ function Filters({ b }) {
       <button type="button" onClick={() => setRoom(null)} className={pill(!room)} data-testid="p4-room-all">All rooms</button>
       {d.rooms.map((x) => <button key={x.id} type="button" onClick={() => setRoom(room === x.id ? null : x.id)} className={pill(room === x.id)} data-testid={`p4-room-${x.id}`}>
         {x.name}<span className="text-[11px] opacity-60">{x.count}</span></button>)}</div>
-    <div className="flex gap-2 overflow-x-auto pb-1" data-testid="p4-cats">{d.categories.map((x) => <button key={x.id} type="button" aria-pressed={cat === x.id} onClick={() => setCat(cat === x.id ? null : x.id)}
+    <div className="sticky z-20 -mx-1 flex gap-2 overflow-x-auto rounded-2xl bg-[#F4EFE7]/90 px-1 py-1.5 backdrop-blur-xl" style={{ top: stickTop() }} data-testid="p4-cats">{d.categories.map((x) => <button key={x.id} type="button" aria-pressed={cat === x.id} onClick={() => toAisle(x.id, cat, setCat)}
       className={`flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${cat === x.id ? "border-ink bg-ink text-white" : "border-ink/15 text-ink/70"}`} data-testid={`p4-cat-${x.id}`}>
       {x.name}<span className="opacity-60">{x.count}</span></button>)}</div>
   </div>;
+}
+
+// INSP5: sticky category chips scroll to their aisle (the aisle filter stays for "See all" and when the aisle isn't on the page)
+const stickTop = () => (document.querySelector("[data-testid=present-header]")?.getBoundingClientRect().height || 0) + 20;
+function toAisle(id, cat, setCat) {
+  const el = document.querySelector(`[data-testid="p4-row-${id}"]`);
+  if (!el || cat) { setCat(cat === id ? null : id); return; }
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - stickTop() - 70, behavior: "smooth" });
 }
 
 function Row({ g, d, h, onOpen, onAll }) {
@@ -54,7 +62,7 @@ function Row({ g, d, h, onOpen, onAll }) {
   return <div className="space-y-2" data-testid={`p4-row-${g.id}`}>
     <button type="button" onClick={() => setOpen(!open)} className="flex min-h-[44px] w-full items-center justify-between text-left" aria-expanded={open} data-testid={`p4-row-toggle-${g.id}`}>
       <span className="text-sm font-semibold text-ink">{g.name} <span className="font-normal text-ink/45">{g.count}</span></span>{open ? <ChevronUp className="h-4 w-4 text-ink/50" /> : <ChevronDown className="h-4 w-4 text-ink/50" />}</button>
-    {open && <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6" data-testid={`p4-row-grid-${g.id}`}>
+    {open && <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4 [contain-intrinsic-size:auto_900px] [content-visibility:auto]" data-testid={`p4-row-grid-${g.id}`}>
       {g.cards.map((c) => <Card key={c.key} c={{ ...c, hearted: !!d.hearts[c.key] }} chip={d.hearts[c.key] ? `♥ ${d.hearts[c.key].chip}` : null} onOpen={() => onOpen(c)} onInfo={() => h.setInfo(c)} onHeart={() => h.setSheet(c)} />)}</div>}
     {open && g.count > g.cards.length && <button type="button" onClick={onAll} className="min-h-[44px] text-xs font-semibold text-ink/60 underline-offset-4 hover:underline" data-testid={`p4-row-all-${g.id}`}>Show all ({g.count})</button>}
   </div>;

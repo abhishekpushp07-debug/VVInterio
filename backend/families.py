@@ -612,13 +612,13 @@ async def tv_chapter(link, s, f):
 
 
 @router.get("/public/tv/media/{asset_id}/{variant}", summary="Image for the paired TV: only assets on the TV's current screen, only with a live TV token")
-async def tv_media(asset_id: str, variant: str, token: str):
+async def tv_media(asset_id: str, variant: str, token: str, w: Optional[int] = None):
     from fastapi import Response
-    from media import _serve
+    from media import SIZES, _serve, _sized
     link = await db.tv_links.find_one({"token": token, "revoked": False}, {"_id": 0, "assets": 1})
     if not link or asset_id not in (link.get("assets") or []) or variant not in ("thumb", "card", "large"):
         raise AppError(404, "Image not found")
-    data, mime = await _serve(asset_id, variant)
+    data, mime = await (_sized(asset_id, w) if w in SIZES else _serve(asset_id, variant))  # INSP5: right-sized cards on the TV too
     return Response(content=data, media_type=mime, headers={"Cache-Control": "private, max-age=600", "X-Content-Type-Options": "nosniff"})
 
 

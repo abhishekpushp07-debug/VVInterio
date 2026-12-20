@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { BASE } from "../lib/api";
 import { PlansInline } from "./PlansInline";
+import { around, warm } from "../lib/imageCache";
 
 /* GAL1 TV: mirrors the tablet's Your home — the photo it shows (decoded before the swap), or the plan tab / page / 3D camera. */
 const url = (id, t) => `${BASE}/api/public/tv/media/${id}/large?token=${t}`;
-const cache = new Map();
-const warm = (u) => { if (!cache.has(u)) { const i = new Image(); i.src = u; cache.set(u, i.decode().catch(() => null)); } return cache.get(u); };
 
 export function TvGallery({ g, token }) {
   const n = g.items.length;
@@ -14,7 +13,7 @@ export function TvGallery({ g, token }) {
   useEffect(() => {
     let live = true;
     warm(url(g.items[want].asset_id, token)).then(() => live && setShown(want));
-    [1, 2, -1, -2].forEach((d) => warm(url(g.items[(want + d + n) % n].asset_id, token)));
+    around(g.items, want, (x) => url(x.asset_id, token), 1, 3);
     return () => { live = false; };
   }, [want, g.items, token, n]);
   if (g.tab === "2d" || g.tab === "3d") return <div className="mx-auto max-w-[1700px]" data-testid="tv-gal-plans" data-tab={g.tab}><PlansInline plans={g.plans} gal={g} tv tvToken={token} /></div>;

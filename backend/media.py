@@ -2,6 +2,7 @@ import hashlib
 import io
 import threading
 from collections import OrderedDict
+from typing import Optional
 
 from fastapi import APIRouter, Depends, Response
 from PIL import Image, ImageOps
@@ -79,13 +80,51 @@ async def public_media(asset_id: str, variant: str):
     return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff"})
 
 
-@router.get("/{asset_id}/{variant}", summary="Private image derivative (session cookie required)")
-async def media(asset_id: str, variant: str, user=Depends(current_user)):
+SIZES = (480, 960)  # INSP5: right-sized card images (?w=), made once from the large copy and stored through the adapter
+
+
+@router.get("/{asset_id}/{variant}", summary="Private image derivative (session cookie required); ?w=480|960 → a right-sized card image, cached once")
+async def media(asset_id: str, variant: str, w: Optional[int] = None, user=Depends(current_user)):
     if variant not in ("thumb", "card", "large", "original", "print"):
         raise AppError(404, "Image size not found")
-    data, mime = await _serve(asset_id, variant)
+    data, mime = await (_sized(asset_id, w) if w in SIZES else _serve(asset_id, variant))
     return Response(content=data, media_type=mime,
                     headers={"Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff"})
+
+
+def _resize(data, w):
+    im = Image.open(io.BytesIO(data))
+    im = ImageOps.exif_transpose(im).convert("RGB")
+    if im.width > w:  # never upscaled
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=78, method=4)
+    return buf.getvalue(), im.width, im.height
+
+
+async def _sized(asset_id, w):
+    key = f"{asset_id}/w{w}"
+    hit = cache.get(key)
+    if hit:
+        return hit
+    asset = await db.assets.find_one({"id": asset_id}, {"_id": 0, "variants": 1})
+    if not asset:
+        raise AppError(404, "Image not found")
+    v = asset["variants"].get(f"w{w}")
+    if v:
+        data, _ = await run_in_threadpool(get_object, v["path"])
+    else:
+        src = next((asset["variants"][k] for k in ("large", "original") if k in asset["variants"]), None)
+        if not src:
+            raise AppError(404, "Image not found")
+        raw, _ = await run_in_threadpool(get_object, src["path"])
+        data, ww, hh = await run_in_threadpool(_resize, raw, w)
+        import supa1
+        path = (await run_in_threadpool(supa1.put_bytes, f"sized/{asset_id}/w{w}.webp", data, "image/webp", "media"))["path"]
+        await db.assets.update_one({"id": asset_id}, {"$set": {f"variants.w{w}": {"path": path, "mime": "image/webp", "width": ww, "height": hh}}})
+    hit = (data, "image/webp")
+    cache.put(key, hit)
+    return hit
 
 
 async def _serve(asset_id, variant):

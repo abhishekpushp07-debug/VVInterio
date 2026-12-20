@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { warm } from "../../lib/imageCache";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { api, media } from "../../lib/api";
 import { HeartBtn } from "../p6/common";
@@ -7,22 +8,26 @@ import { SeeWholeHome } from "../vibe1/HomeVibe";
 const boards = new Map();  // IND2: ±2 boards fetched and their pictures decoded ahead (GAL1 technique)
 const fetchBoard = (code, fid) => {
   const k = `${code}|${fid || ""}`;
-  if (!boards.has(k)) boards.set(k, api.get(`/inspiration/boards/${code}`, { params: { family_id: fid } }).then((r) => { const img = new Image(); img.src = media(r.data.asset_id, "large");
-    return img.decode().catch(() => null).then(() => { boards.set(`${k}#v`, r.data); return r.data; }); }).catch((e) => { boards.delete(k); throw e; }));
+  if (!boards.has(k)) boards.set(k, api.get(`/inspiration/boards/${code}`, { params: { family_id: fid } }).then((r) => warm(media(r.data.asset_id, "large"))  // INSP5 shared engine
+    .then(() => { boards.set(`${k}#v`, r.data); return r.data; })).catch((e) => { boards.delete(k); throw e; }));
   return boards.get(k);
 };
 
-export function BoardViewer({ code, order = [], fam, tv, onGo, onClose, onHeart, extra, heartSlot }) {
+export function BoardViewer({ code: given, order = [], fam, tv, onGo, onClose, onHeart, extra, heartSlot }) {
+  const [code, setCode] = useState(given);  // INSP5: the viewer steps on its own; the page behind follows a beat later
   const [b, setB] = useState(null);
   const [zoom, setZoom] = useState(false);
+  const later = useRef(null);
+  useEffect(() => { setCode(given); }, [given]);
+  useEffect(() => () => clearTimeout(later.current), []);
   const at = order.indexOf(code);
-  const go = (k) => { const n = order[at + k]; if (n) { setZoom(false); onGo(n); } };
+  const go = (k) => { const n = order[at + k]; if (n) { setZoom(false); setCode(n); clearTimeout(later.current); later.current = setTimeout(() => onGo(n), 350); } };
   useEffect(() => {
     let live = true;
     const hit = boards.get(`${code}|${fam?.id || ""}#v`);
-    setB(hit || null);
+    if (hit) setB(hit);  // INSP5: the last board stays until the next is decoded — never a blank step
     fetchBoard(code, fam?.id).then((x) => live && setB(x)).catch(() => live && setB(false));
-    [1, 2, -1, -2].forEach((k) => { const n = order[order.indexOf(code) + k]; if (n) fetchBoard(n, fam?.id).catch(() => {}); });
+    [1, 2, 3, -1, -2, -3].forEach((k) => { const n = order[order.indexOf(code) + k]; if (n) fetchBoard(n, fam?.id).catch(() => {}); });
     return () => { live = false; };
   }, [code, fam?.id]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -30,7 +35,7 @@ export function BoardViewer({ code, order = [], fam, tv, onGo, onClose, onHeart,
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   });
   const btn = "glass flex h-11 w-11 items-center justify-center rounded-full text-ink disabled:opacity-30";
-  return <div className="fixed inset-0 z-[80] flex bg-ink/80 backdrop-blur-xl" role="dialog" aria-label="Board" data-testid="insp-viewer">
+  return <div className="fixed inset-0 z-[80] flex bg-[#3a4350]" role="dialog" aria-label="Board" data-testid="insp-viewer">
     <div className={`relative flex-1 overflow-auto ${zoom ? "cursor-zoom-out" : "flex items-center justify-center cursor-zoom-in"}`} onClick={() => setZoom((z) => !z)} data-testid="insp-viewer-stage">
       {b && <img src={media(b.asset_id, "large")} alt={`${b.title} · ${b.room}`} className={zoom ? "max-w-none w-[160%]" : "max-h-[94vh] max-w-full object-contain"} data-testid="insp-viewer-img" />}
       {b === null && <div className="lg-skeleton h-[80vh] w-[64vh] rounded-3xl" />}

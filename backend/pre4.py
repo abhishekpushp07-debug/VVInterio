@@ -126,6 +126,36 @@ _cache = {}
 TTL = 90
 
 
+# INSP5: World of Aesthetics aisles in a fixed, room-friendly order; look-alike aisles share one (Sofa + Sofas & Sectionals …)
+AISLES = [("sofa", {"sofa", "sofas", "sectional", "sectionals", "couch"}), ("armchair", {"armchair", "armchairs"}), ("coffee table", {"coffee"}),
+          ("tv unit", {"tv"}), ("dining table", {"dining"}), ("crockery", {"crockery", "sideboard", "sideboards"}),
+          ("bed", {"bed", "beds"}), ("bedside", {"bedside", "nightstand", "nightstands"}), ("wardrobe", {"wardrobe", "wardrobes"}), ("headboard", {"headboard", "headboards"}),
+          ("study", {"study", "desk", "desks"}), ("shoe", {"shoe", "shoes"}), ("kitchen", {"kitchen", "modular"}), ("light", {"light", "lights", "lighting", "lamp", "lamps", "pendant", "pendants"}),
+          ("rug", {"rug", "rugs", "carpet", "carpets"}), ("curtain", {"curtain", "curtains", "blind", "blinds"}), ("mirror", {"mirror", "mirrors"}), ("wall", {"wall", "panel", "panelling"}),
+          ("art", {"art", "artwork", "painting", "paintings", "frame", "frames"}), ("decor", {"decor", "accessory", "accessories", "vase", "vases"}), ("plant", {"plant", "plants", "planter", "planters"})]
+
+
+def aisle(g):
+    """(id, name) → the canonical aisle (c:<key>, name) for look-alike categories; others unchanged."""
+    if not g[0].startswith("c:"):
+        return g
+    t = set(re.findall(r"[a-z0-9]+", (g[1] or "").lower()))
+    if t & {"cushion", "cushions", "fabric", "fabrics", "cover", "covers", "throw", "throws"}:  # soft furnishings keep their own aisle
+        return g
+    if "dining" in t and t & {"chair", "chairs", "bench", "benches", "stool", "stools"}:
+        return ("c:dining chair", g[1])
+    for key, words in AISLES:
+        if t & words:
+            return (f"c:{key}", g[1])
+    return g
+
+
+def aisle_rank(gid):
+    if gid == "c:dining chair":
+        return aisle_rank("c:dining table") + 0.5
+    return next((i for i, (k, _) in enumerate(AISLES) if gid == f"c:{k}"), len(AISLES))
+
+
 async def ranked(tab, fid, uid):
     """The flat's cards for a tab, deduped and ranked; cached briefly (hearts are applied per request)."""
     k = (tab, fid, uid)
@@ -138,6 +168,7 @@ async def ranked(tab, fid, uid):
         cards = (await pool_cards(uid, cats)) + (await other_homes(uid, own, cats))
     else:  # IND2 REQ-2136: categorised pool pictures join their World of Aesthetics aisle (uncategorised stay in Studio)
         cards = await woa_cards(cats) + [{**c, "source": "World of Aesthetics"} for c in await pool_cards(uid, cats) if c["kind"] in ("picture", "specific") and c["group"][0].startswith("c:")]
+        cards = [{**c, "group": aisle(c["group"])} for c in cards]
     seen, uniq = set(own_sha), []
     for c in cards:  # REQ-1912: one image per sha256 (and never one of this flat's own)
         if c["sha"] and c["sha"] in seen:
@@ -163,11 +194,13 @@ async def build(tab, sid, room=None, cat=None, group=None):
     shown = [c for c in in_room if not cat or c["group"][0] == cat]
     st = await state(fid, uid)
     # IND2: one aisle per category id — Bed / Beds (same cat_key) merge, the WoA name wins, WoA items first, then pictures
-    names = {}
+    counts = {}  # the WoA name wins — the biggest category's name when look-alikes merge
     for c in in_room:
-        g = c["group"][0]
-        if g not in names or (c["kind"] == "item" and not names[g][1]):
-            names[g] = (c["group"][1], c["kind"] == "item")
+        k = (c["group"][0], c["group"][1])
+        counts[k] = counts.get(k, 0) + (1000 if c["kind"] == "item" else 1)
+    names = {}
+    for (g, n), v in sorted(counts.items(), key=lambda kv: -kv[1]):
+        names.setdefault(g, (n,))
     groups = {}
     for c in shown:
         groups.setdefault(c["group"][0], []).append(c)
@@ -177,9 +210,11 @@ async def build(tab, sid, room=None, cat=None, group=None):
     for c in in_room:
         gcount[c["group"][0]] = gcount.get(c["group"][0], 0) + 1
     out_g = [{"id": g, "name": names[g][0], "count": len(v), "cards": [clean(c, st) for c in (v if group == g else v[:FIRST])]} for g, v in groups.items()]
+    if tab == "woa":  # INSP5: the fixed aisle order (stable for the rest)
+        out_g.sort(key=lambda x: aisle_rank(x["id"]))
     return {"tab": tab, "vv": bool(lst), "room": room, "category": cat, "total": len(shown),
             "rooms": [{"id": x["id"], "name": x["name"], "count": sum(1 for c in uniq if matches(c, x) and (not cat or c["group"][0] == cat))} for x in lst],
-            "categories": [{"id": g, "name": names[g][0], "count": n} for g, n in sorted(gcount.items(), key=lambda kv: -kv[1])],
+            "categories": [{"id": g, "name": names[g][0], "count": n} for g, n in sorted(gcount.items(), key=lambda kv: (aisle_rank(kv[0]) if tab == "woa" else 0, -kv[1]))],  # INSP5: chips in aisle order
             "groups": out_g, "all_spaces": [{"id": x["id"], "name": x["name"]} for x in lst], "flat_categories": cats, "hearts": st["hearts"]}
 
 

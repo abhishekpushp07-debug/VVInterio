@@ -3,14 +3,10 @@ import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg, media } from "../lib/api";
 import { HeartSheet } from "./cards/HeartSheet";
+import { around, warm } from "../lib/imageCache";  // INSP5: the shared engine (decoded LRU, ±3, direction first)
 
 /* GAL1 — Your home player: one photo at a time, full width, black letterbox (object-contain, never stretched), "Living · 1/9",
    swipe / arrow keys, ±2 neighbours fetched and decoded before the swap. Tap → ♥ sheet with the photo's room prefilled. Never a new tab. */
-const decoded = new Map();
-const warm = (url) => {
-  if (!decoded.has(url)) { const img = new Image(); img.decoding = "async"; img.src = url; decoded.set(url, img.decode().catch(() => null)); }
-  return decoded.get(url);
-};
 
 export function usePlayer(items, start, onShow, src = (it) => media(it.asset_id, "large")) {
   const n = items.length;
@@ -22,10 +18,11 @@ export function usePlayer(items, start, onShow, src = (it) => media(it.asset_id,
     let live = true;
     t0.current = performance.now();
     warm(src(items[want])).then(() => { if (live) { setShown(want); setMs(Math.round(performance.now() - t0.current)); } });
-    [1, 2, -1, -2].forEach((d) => warm(src(items[(want + d + n) % n])));
+    around(items, want, src, dir.current, 3);
     return () => { live = false; };
   }, [want, items]);  // eslint-disable-line react-hooks/exhaustive-deps
-  const go = useCallback((i) => { const k = (i + n) % n; setWant(k); onShow?.(k); }, [n, onShow]);
+  const dir = useRef(1);
+  const go = useCallback((i) => { const k = (i + n) % n; dir.current = i < want ? -1 : 1; setWant(k); onShow?.(k); }, [n, onShow, want]);
   return { want, shown, go, ms, src: src(items[shown]) };
 }
 
