@@ -190,6 +190,22 @@ HJ2_TERMS = {  # thin categories first, with Indian terms (Unsplash first, then 
     "sconces": ["brass wall sconce", "wall sconce closeup", "wall lamp beside mirror", "rattan wall sconce", "glass wall sconce", "sconce on white wall"],
     "rugs": ["dhurrie rug", "jute rug living room", "handwoven rug living room", "cotton dhurrie bedroom", "rug in living room", "kilim rug living room"],
 }
+HJ2_FRESH = {  # root decision: fresh, specific (colour + material + room) queries for the thin categories — Unsplash first, then Openverse CC0/BY/BY-SA
+    "brass_urli": ["brass urli floating flowers", "brass bowl rose petals water", "marigold petals brass bowl", "urli entrance flowers", "brass bowl candles water lilies", "copper bowl floating candles",
+                   "flowers floating in bowl living room", "brass vessel pooja room", "rangoli urli diya", "brass decor coffee table"],
+    "jhoomar": ["crystal chandelier dining room", "brass chandelier living room", "gold chandelier bedroom", "candle chandelier home", "black iron chandelier dining", "chandelier high ceiling living room",
+                "beaded chandelier bedroom", "glass globe chandelier", "vintage chandelier apartment", "chandelier close up crystals"],
+    "wall_plates": ["blue and white plates on wall", "decorative plates hanging kitchen wall", "ceramic plate wall display", "hand painted plate wall", "plates arranged on dining wall", "pottery plates wall",
+                    "rattan wall plates", "gold plates wall decor", "moroccan plates wall", "plate collection wall"],
+    "rugs": ["kilim rug living room", "persian rug living room floor", "jute rug bedroom", "striped dhurrie floor", "wool rug under coffee table", "patterned rug wooden floor", "round jute rug",
+             "beige rug living room", "rug bedroom floor closeup", "handmade rug texture"],
+    "sconces": ["brass wall sconce bedroom", "black wall sconce white wall", "wall lamp bedside", "plug in wall sconce", "swing arm wall lamp", "candle wall sconce", "ceramic wall sconce",
+                "wall light hallway", "wall lamp reading nook", "gold wall sconce"],
+    "baskets": ["cane basket shelf", "seagrass basket plant", "wicker basket blanket living room", "woven basket bathroom towels", "rattan basket storage", "jute basket floor", "basket with throw blanket",
+                "woven baskets on shelf", "bamboo basket decor", "storage basket bedroom"],
+    "frames": ["gallery wall photo frames", "black frames on white wall", "wooden frames shelf", "frames above sofa", "family photo frames wall", "gold frame on wall", "picture frames hallway",
+               "framed photos console", "frames leaning on shelf", "photo frame bedside table"],
+}
 _PACE = threading.Lock()
 _UNSPLASH = {"until": 0}
 READY = {}  # category → ready count in this run
@@ -218,14 +234,19 @@ def _search(cat_terms, page=1, key=""):
         calls.append((ps.pixabay, t2[page - 1], {"per_page": 100, "page": 1}))
     while not calls and time.time() < _UNSPLASH["until"]:
         time.sleep(20)
-    if page == 1 and t2:
-        calls.append((ps.openverse, t2[0], {"page": 1}))
+    fr = HJ2_FRESH.get(key, [])
+    if fr and page <= 2 * len(fr) and READY.get(key, 0) < MIN_READY:  # Openverse anonymous: CC0 / CC-BY / CC-BY-SA only, one call per page step
+        calls.append((ps.openverse, fr[(page - 1) % len(fr)], {"page": 1 + (page - 1) // len(fr), "licence": "cc0,by,by-sa"}))
     if ps.enabled()["pexels"]:
         calls.append((ps.pexels, q0, {"page": 1 + (page - 1) // len(cat_terms)}))
     short = [k for k, v in READY.items() if v < MIN_READY]
     if time.time() > _UNSPLASH["until"] and (not short or key in short):  # categories below the minimum get Unsplash first
         n2 = _UNSPLASH.setdefault(f"{key}:2", 0)
-        if n2 < 3 * len(t2):  # HJ2 terms, 3 pages each, before the HJ1 bank
+        n3 = _UNSPLASH.setdefault(f"{key}:3", 0)
+        if n3 < 2 * len(fr):  # fresh specific queries first, 2 pages each
+            _UNSPLASH[f"{key}:3"] = n3 + 1
+            calls.append((_unsplash, fr[n3 % len(fr)], {"page": 1 + n3 // len(fr)}))
+        elif n2 < 3 * len(t2):  # HJ2 terms, 3 pages each, before the HJ1 bank
             _UNSPLASH[f"{key}:2"] = n2 + 1
             calls.append((_unsplash, t2[n2 % len(t2)], {"page": 1 + n2 // len(t2)}))
         else:
@@ -243,15 +264,15 @@ def _search(cat_terms, page=1, key=""):
 
 
 async def run_category(key, name, terms, known_sha, known_ph, rep):
-    c = await db.hj_categories.find_one({"key": key}, {"us_n": 1, "us2_n": 1})
-    _UNSPLASH[key], _UNSPLASH[f"{key}:2"] = c.get("us_n", 0), c.get("us2_n", 0)  # next Unsplash term/page survives restarts
+    c = await db.hj_categories.find_one({"key": key}, {"us_n": 1, "us2_n": 1, "us3_n": 1})
+    _UNSPLASH[key], _UNSPLASH[f"{key}:2"], _UNSPLASH[f"{key}:3"] = c.get("us_n", 0), c.get("us2_n", 0), c.get("us3_n", 0)  # next Unsplash term/page survives restarts
     ready = await db.hj_items.count_documents({"category": key, "status": {"$in": ["ready", "approved"]}, "uitest": {"$exists": False}})  # HJ3 fixture jewels never count
     READY[key] = ready
     for page in range(1, 61):
         if ready < (KEEP if page <= 5 else TARGET) and await spent() < AIM_INR:  # Unsplash-only pages stop at the target
             ready = await _page(key, name, terms, page, ready, known_sha, known_ph, rep)
             READY[key] = ready
-            await db.hj_categories.update_one({"key": key}, {"$set": {"us_n": _UNSPLASH.get(key, 0), "us2_n": _UNSPLASH.get(f"{key}:2", 0)}})
+            await db.hj_categories.update_one({"key": key}, {"$set": {"us_n": _UNSPLASH.get(key, 0), "us2_n": _UNSPLASH.get(f"{key}:2", 0), "us3_n": _UNSPLASH.get(f"{key}:3", 0)}})
     rep["ready"][key] = ready
 
 
