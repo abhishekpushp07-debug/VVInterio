@@ -1,0 +1,65 @@
+"""LIB1 (REQ-2423..2440): taxonomy read layer, inventory tag rules (metadata → CLIP → staff), coverage, search, Need a look with one-tap /
+bulk filing and Undo. No CLIP, AI or outside calls: CLIP results are stubbed as stored dicts."""
+import pytest
+from conftest import client_for
+from uitest_card1_fixture import db
+
+import lib1  # noqa: E402 — after the fixture module loads the backend env
+import taxonomy as tx  # noqa: E402
+
+IDS = [f"uitest-lib1-{i}" for i in range(4)]
+
+
+def test_taxonomy_maps_every_woa_aisle_and_board_names():
+    assert tx.of("Sofas & Sectionals") == "sofa" and tx.of("Bed Frames") == "bed" and tx.of("Coffee table lamp") == "table_lamp"
+    assert tx.of("Paper cloud pendant") == "pendant" and tx.of("Jute rug") == "rug" and tx.of("Framed line art") == "wall_art" and tx.of("Potted olive tree") == "planters"
+    assert {g["group"] for g in tx.tree()} >= {"Furniture", "Lighting", "Soft goods", "Decor", "Surfaces", "Kitchen & bath"}
+    fams = db.items.distinct("family_name")
+    assert sum(1 for f in fams if tx.of(f)) >= len(fams) - 3  # every aisle bar 'Studio designs' / 'Balcony furniture'
+
+
+def test_clip_decides_only_where_metadata_could_not():
+    meta = {"kind": "product", "category": "sofa", "conf": 0.9, "title": "Linen sofa"}
+    assert lib1.current({"meta": meta, "clip": {"kind": "product", "kind_p": 0.9, "category": "rug", "category_p": 0.95}})["category"] == "sofa"
+    weak = {"kind": "product", "category": None, "conf": 0.0}
+    got = lib1.current({"meta": weak, "clip": {"kind": "product", "kind_p": 0.8, "category": "pendant", "category_p": 0.78}})
+    assert got["category"] == "pendant" and got["method"] == "clip" and lib1.filed(got)
+    low = lib1.current({"meta": weak, "clip": {"kind": "product", "kind_p": 0.8, "category": "pendant", "category_p": 0.5}})
+    assert not lib1.filed(low)  # below 0.6 → Need a look
+    st = lib1.current({"meta": weak, "clip": {"category": "pendant", "category_p": 0.5}, "staff": {"kind": "product", "category": "rug", "conf": 1.0}})
+    assert st["category"] == "rug" and st["method"] == "staff" and lib1.filed(st)
+
+
+@pytest.fixture
+def rows():
+    a = db.assets.find_one({"source": "pictures/pixabay"}, {"_id": 0, "id": 1})["id"]
+    db.lib1_inventory.delete_many({"id": {"$in": IDS}})
+    for i, x in enumerate(IDS):
+        m = {"kind": "product", "category": None, "conf": 0.0, "title": f"uitest lib1 thing {i}", "rooms": [], "tags": ["uitest"], "material": ["brass"]}
+        db.lib1_inventory.insert_one({"id": x, "assets": [a], "owned": True, "sources": ["uitest"], "meta": m, **lib1.current({"meta": m}), "filed": False})
+    yield
+    db.lib1_inventory.delete_many({"id": {"$in": IDS}})
+    db.lib1_audit.delete_many({"id": {"$in": IDS}})
+
+
+def test_need_a_look_one_tap_bulk_and_undo(rows):
+    o = client_for("owner@vvinterio.test")
+    before = o.get("/lib1/coverage").json()
+    assert before["line"].endswith("need a look") and before["need_a_look"] >= 4
+    r = o.post("/lib1/set", json={"ids": IDS[:1], "category": "pendant"}).json()
+    assert db.lib1_inventory.find_one({"id": IDS[0]})["filed"] is True and db.lib1_inventory.find_one({"id": IDS[0]})["method"] == "staff"
+    b = o.post("/lib1/set", json={"ids": IDS[1:], "category": "rug"}).json()
+    assert b["n"] == 3 and o.get("/lib1/coverage").json()["filed"] == before["filed"] + 4
+    assert o.post("/lib1/undo", json={"batch": b["batch"]}).json()["undone"] == 3
+    assert [db.lib1_inventory.find_one({"id": x})["filed"] for x in IDS] == [True, False, False, False]
+    assert db.lib1_audit.count_documents({"batch": r["batch"]}) == 1
+    assert o.post("/lib1/set", json={"ids": IDS[:1], "category": "nope"}).status_code == 400
+    assert client_for("frontdesk@vvinterio.test").post("/lib1/set", json={"ids": IDS[:1], "category": "rug"}).status_code == 403
+
+
+def test_search_by_category_material_and_words(rows):
+    o = client_for("owner@vvinterio.test")
+    o.post("/lib1/set", json={"ids": IDS[:2], "category": "pendant"})
+    got = o.get("/lib1/search", params={"category": "Pendant", "material": "brass", "q": "uitest lib1"}).json()["items"]
+    assert sorted(x["id"] for x in got) == sorted(IDS[:2]) and all(x["category_label"] == "Pendant" and x["sources"] == ["uitest"] for x in got)
+    assert "price" not in str(got).lower()
