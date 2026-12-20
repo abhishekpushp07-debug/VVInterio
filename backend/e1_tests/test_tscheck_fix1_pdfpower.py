@@ -2,6 +2,7 @@
 MOCKED client only (Gemini 3 Flash → Claude Opus 5.5 on low-confidence pages, $0.50 cap, real spend only), review API: confidence, box fix + Undo."""
 import asyncio
 import json
+import shutil
 import os
 import random
 import sys
@@ -36,6 +37,8 @@ def o():
     return client_for("owner@vvinterio.test")
 
 
+@pytest.mark.skipif(not shutil.which("tesseract"), reason="written for the Tesseract engine (it keeps the space in 'Mira vase' on the sideways scan); "
+                    "without the binary the RapidOCR-only expectations are test_builtin_pip_ocr_engine_alone")
 def test_free_tier_on_the_complex_catalogue(ans):  # Q-1907 free ≥ 75 % (Plan 85 %), REQ-2069/2070
     from fix1_complex import free_run, score
     data, key = ans

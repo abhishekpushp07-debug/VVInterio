@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from dotenv import load_dotenv
 from pymongo import MongoClient
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(HERE, ".env"))
 db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
@@ -39,7 +40,17 @@ def run(*args, wait=True):
     return p.wait() if wait else p
 
 
-while datetime.now(timezone.utc) < DEADLINE and spent() < 849:
+def per_category():
+    return {r["_id"]: r["n"] for r in db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved"]}, "uitest": {"$exists": False}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}])}
+
+
+def goal_met():  # root: every category >= 20 and >= 500 in total, whichever comes first with the deadline
+    import hj1
+    per = per_category()
+    return all(per.get(c[0], 0) >= 20 for c in hj1.CATS) and sum(per.values()) >= 500
+
+
+while datetime.now(timezone.utc) < DEADLINE and spent() < 849 and not goal_met():
     if not collecting():  # a run that finished its pages early starts again (fresh queries continue from the saved counters)
         db.hj_items.update_many({"status": "ready", "food_checked": {"$exists": False}}, {"$set": {"food_checked": "collect"}})
         run("scripts/hj1_run.py", "--no-bulk", wait=False)
@@ -61,7 +72,7 @@ for seed in (1, 2, 3):
     path = f"{OUT}/contact_seed{seed}.png"
     run("scripts/hj2_sheet.py", "--seed", str(seed), "--n", "50", "--out", path)
     sheets.append(path)
-per = {r["_id"]: r["n"] for r in db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved"]}, "uitest": {"$exists": False}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}])}
+per = per_category()
 json.dump({"at": datetime.now(timezone.utc).isoformat(), "total": sum(per.values()), "per_category": per, "spent_inr": round(spent(), 2), "hj_on": db.paid_ai_switch.find_one({"id": "owner"})["hj"],
            "untagged": db.hj_items.count_documents({"status": "ready", "tag_conf": {"$exists": False}}), "check_tags": db.hj_items.count_documents({"status": "ready", "check_tags": True}), "sheets": sheets},
           open(f"{OUT}/finish.json", "w"), indent=1)
