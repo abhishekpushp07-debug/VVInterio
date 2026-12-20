@@ -94,7 +94,7 @@ class TestDraftBook:
 class TestOptions:
     def test_get_vv(self, c):
         o = c.get(f"{API}/book2/options/{FA}", params={"unit_id": UA}, timeout=60).json()
-        assert o["vv"] is True and list(o["chapters"]) == ["home", "indesign", "rooms", "inspiration", "closing"]
+        assert o["vv"] is True and list(o["chapters"]) == ["home", "indesign", "rooms", "inspiration", "jewels", "closing"]  # HJ3 added Home Jewels
         assert len(o["covers"]) >= 1
 
     def test_unknown_chapter_and_foreign_unit(self, c):

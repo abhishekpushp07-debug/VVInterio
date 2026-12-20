@@ -17,7 +17,7 @@ def test_chapter_accepted_and_tv_title(owner, W):
     assert r.status_code == 200 and r.json()["chapter"] == "inspiration"
     assert owner.patch(f"/present/{W['session']}", json={"chapter": "nope"}).status_code in (400, 422)
     src = open("/app/backend/families.py").read()
-    assert '"indesign", "inspiration", "customise"' in src
+    assert '"indesign", "inspiration", "jewels", "customise"' in src  # HJ3 put Home Jewels between Inspiration and Heart
 
 
 def test_specific_for_family_flat(owner, consultant, W):

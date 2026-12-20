@@ -1,7 +1,6 @@
 # HJ2 bundle panel API: Owner only; import refuses when no bundle is shipped. Export/import/revert themselves are covered in test_tscheck_hj2.py (throwaway DB).
 import os
 
-import hj2b
 from conftest import client_for
 
 
@@ -14,6 +13,7 @@ def test_bundle_api_is_owner_only():
 
 
 def test_status_and_no_bundle_import(owner):
+    import hj2b
     d = owner.get("/hj2/bundle").json()
     assert set(d) >= {"shipped", "shipped_present_here", "library_here", "imports", "job"}
     if not os.path.exists(hj2b.MANIFEST):

@@ -70,10 +70,12 @@ def test_import_maps_rooms_and_plans(fx, o):  # REQ-2112/2113, Q-1922, JRN-1592
 
 
 def test_same_link_twice_stores_nothing_new(fx, o):  # Q-1924, JRN-1604
-    before = db.assets.count_documents({"source": "gal1"}), db.gal1_files.count_documents({})
+    shas = [i["sha256"] for i in db.models.find_one({"id": fx["Olive"]["model"]}, {"gallery_items": 1})["gallery_items"]]  # REL2: count this link's files only — other suites import galleries in parallel
+    count = lambda: (db.assets.count_documents({"source": "gal1", "sha256": {"$in": shas}}), db.gal1_files.count_documents({"sha256": {"$in": shas}}))
+    before = count()
     r = o.post(f"/vv/models/{fx['Olive']['model']}/gallery/import", json={"url": fx["Olive"]["link"]})
     assert r.status_code == 200 and len(r.json()["items"]) == 9
-    assert (db.assets.count_documents({"source": "gal1"}), db.gal1_files.count_documents({})) == before
+    assert count() == before and before[0] == len(set(shas))
     shas = db.assets.distinct("sha256", {"source": "gal1"})
     assert len(shas) == db.assets.count_documents({"source": "gal1"})  # one asset per sha256
 
