@@ -15,7 +15,7 @@ export function FitVisual({ o, className = "", testid }) {
   </span>;
   return <span className={`relative flex items-center justify-center bg-[#FBF8F3] ${className}`} data-testid={testid} data-kind="sketch">
     <img src={sketchUrl(o)} alt={`To-scale sketch: ${o.caption}`} loading="lazy" className="h-full w-full object-contain p-2" />
-    <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70">To-scale sketch</span>
+    <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70">To-scale sketch · Staff only</span>
   </span>;
 }
 

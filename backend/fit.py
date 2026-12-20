@@ -639,12 +639,14 @@ async def fit_rooms_view(d, theme=None, staff=True, used=None, layout_id=None, m
                     row.update(spec=o["spec"], reason=f and f.get("reason") if src == "database" and not ch else None)
                 if o["id"] in hidden and (meeting or not staff):
                     continue
+                if (meeting or not staff) and not pic:  # LIB1 (Owner, 20 Dec): no to-scale sketch on any family-facing surface — an option without a real picture is left out
+                    continue
                 opts.append(row)
             if theme:
                 opts.sort(key=lambda x: (x["level"] != theme, x["n"]))
             if on and fam:  # REQ-945: exact, VV, shared, Similar look; sketches last
                 opts.sort(key=lambda x: SRC_ORDER.get(x["source"], 4))
-            if extra and not any(x["picture"] for x in opts):
+            if (extra or meeting or not staff) and not any(x["picture"] for x in opts):
                 continue
             key = f"{r['group_id']}:{c['category']}"
             if key in order or pins:

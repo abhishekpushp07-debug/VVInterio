@@ -18,7 +18,7 @@ export function FitView({ fit, styles, renderCard, onOption }) {
   const made = (fit.made_for_flat || []).map((m) => ({ m, s: styles.find((x) => x.style_id === m.style_id) })).filter((x) => x.s);
   const openOpt = (o, list) => {
     onOption(o.id);
-    view(list.map((y) => layered(y, layers)).map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, credit: x.picture ? <Credit p={x.picture} /> : undefined, label: ["VV visualisation", "Similar look"].includes(x.source) ? (x.source === "Similar look" ? "Similar look — sized for your room" : x.source) : undefined })), list.indexOf(o));
+    view(list.filter((y) => y.picture).map((y) => layered(y, layers)).map((x) => ({ src: x.picture ? picSrc(absPic(x.picture), "large") : sketchUrl(x), alt: x.caption, caption: x.caption, credit: x.picture ? <Credit p={x.picture} /> : undefined, label: ["VV visualisation", "Similar look"].includes(x.source) ? (x.source === "Similar look" ? "Similar look — sized for your room" : x.source) : undefined })), list.indexOf(o));
   };
   return <div className="space-y-8" data-testid="fit-view">
     <section className="space-y-3" data-testid="fit-made-for-flat">
@@ -33,7 +33,7 @@ export function FitView({ fit, styles, renderCard, onOption }) {
       {r.categories.map((c) => <div key={c.category} className="space-y-2">
         <div className="text-sm font-semibold text-ink/70">{c.label || c.category}</div>
         <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2" data-testid={`fit-row-${r.room_id}-${c.category.replace(/\s/g, "-").toLowerCase()}`}>
-          {c.options.map((o) => <FitOptionCard key={o.id} o={layered(o, layers)} testid={`fit-opt-${o.id}`} onOpen={() => openOpt(o, c.options)}>
+          {c.options.filter((o) => o.picture).map((o) => <FitOptionCard key={o.id} o={layered(o, layers)} testid={`fit-opt-${o.id}`} onOpen={() => openOpt(o, c.options)}>
             <SpaceNote o={o} layers={layers} testid={`fit-space-${o.id}`} /></FitOptionCard>)}</div>
       </div>)}
     </section>)}

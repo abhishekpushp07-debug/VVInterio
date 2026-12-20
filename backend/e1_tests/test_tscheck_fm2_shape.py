@@ -17,6 +17,7 @@ def test_shape_and_revert(owner, designer, suffix):
     designs = [x["style_id"] for x in base["designs"] if x["theme"] == "modern"]
     pick = designs[-3:][::-1]
     pins, hid = "own-bed1-beds-7", "own-bed1-beds-4"
+    drag = next(i for i in reversed(before_ids) if i not in (pins, hid))  # LIB1: the meeting only lists options with a real picture
     cover = owner.get("/fm2/library", params={"room": "bedroom"}).json()["cards"][0]["id"]
     n = 0
     try:
@@ -25,11 +26,11 @@ def test_shape_and_revert(owner, designer, suffix):
         n += 1
         ids = [o["id"] for o in _beds(meet(owner, "minimal"))]
         assert ids[0] == pins and hid not in ids, ids
-        r = designer.patch(f"/fm2/layouts/{OWNER_L}", json={"order": {f"{G}:Beds": ["own-bed1-beds-10"] + [i for i in before_ids if i != "own-bed1-beds-10"]}})
+        r = designer.patch(f"/fm2/layouts/{OWNER_L}", json={"order": {f"{G}:Beds": [drag] + [i for i in before_ids if i != drag]}})
         assert r.status_code == 200
         n += 1
         ids = [o["id"] for o in _beds(meet(owner, "minimal"))]
-        assert ids[0] == pins and ids[1] == "own-bed1-beds-10", ids  # pin first, then dragged-to-first
+        assert ids[0] == pins and ids[1] == drag, ids  # pin first, then dragged-to-first
         m = meet(owner, "modern")
         assert [x["style_id"] for x in m["made_for_flat"]] == pick
         assert cover in json.dumps(m["made_for_flat"][0]), m["made_for_flat"][0]

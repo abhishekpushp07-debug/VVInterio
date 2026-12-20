@@ -7,7 +7,6 @@ import { ProductImg } from "../p6/common";
 import { range } from "../../lib/calc";
 import LookFilm from "../../components/LookFilm";
 import { tvMedia } from "../p6/common";
-import { sketchUrl } from "../../components/fit";
 import { tvPic } from "../p6/FitViews";
 import { CinemaPlayer } from "../../components/meeting/Cinema";
 import { FilmsSection, PlansSection } from "./YourFlat";
@@ -17,8 +16,7 @@ import { WelcomeTableau } from "../../components/meeting/WelcomeTableau";
 import { TvGallery } from "../../present2/TvGallery";
 
 // FIT1 REQ-815: the TV follows Fits my rooms / World of Aesthetics: pictures and fit captions only (no specs, prices or staff notes)
-const TvFitVisual = ({ o, t, className }) => (o.picture ? <img src={tvPic(o.picture, t)} alt={o.caption} className={`object-cover ${className}`} />
-  : <img src={sketchUrl(o)} alt={`To-scale sketch: ${o.caption}`} className={`bg-[#FBF8F3] object-contain p-4 ${className}`} />);
+const TvFitVisual = ({ o, t, className }) => (o.picture ? <img src={tvPic(o.picture, t)} alt={o.caption} className={`object-cover ${className}`} /> : null);  // LIB1: never a to-scale sketch on the TV
 
 // PRES2 REQ-830: the TV follows the tapped board and each room's swatches
 function TvColours({ v, t }) {

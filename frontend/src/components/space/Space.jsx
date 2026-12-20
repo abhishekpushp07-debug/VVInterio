@@ -6,7 +6,7 @@ import { Toggle } from "../kit";
 // SPACE1: Present "Room by room" layers — engine sizes and spacing on the to-scale sketch (no prices, no quantities)
 const TONE = { blue: "bg-[#E6EEF7] text-[#1F4E86]", amber: "bg-[#F7EBD3] text-[#8A5A12]", red: "bg-[#F6DEDB] text-[#9B2C22]" };
 
-export const layered = (o, { sizes, spacing }) => (sizes || spacing ? { ...o, picture: null, source: null, sketch: `${o.sketch}?sizes=${+sizes}&spacing=${+spacing}` } : o);
+export const layered = (o, { sizes, spacing }) => ((sizes || spacing) && !o.picture ? { ...o, picture: null, source: null, sketch: `${o.sketch}?sizes=${+sizes}&spacing=${+spacing}` } : o);
 
 export function SpaceToggles({ layers, onChange }) {
   return <div className="flex flex-wrap items-center gap-5 text-sm text-ink/75" data-testid="space-toggles">

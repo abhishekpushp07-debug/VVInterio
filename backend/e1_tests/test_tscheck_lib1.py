@@ -63,3 +63,13 @@ def test_search_by_category_material_and_words(rows):
     got = o.get("/lib1/search", params={"category": "Pendant", "material": "brass", "q": "uitest lib1"}).json()["items"]
     assert sorted(x["id"] for x in got) == sorted(IDS[:2]) and all(x["category_label"] == "Pendant" and x["sources"] == ["uitest"] for x in got)
     assert "price" not in str(got).lower()
+
+
+def test_no_to_scale_sketch_reaches_a_family_surface():
+    from fm2_helpers import OWNER_L, meet
+    o = client_for("owner@vvinterio.test")
+    m = meet(o)
+    opts = [x for r in m["rooms"] for c in r["categories"] for x in c["options"]]
+    assert opts and all(x["picture"] for x in opts)  # an option without a real picture is left out of Present / TV / WoA
+    studio = o.get(f"/fit/layouts/{OWNER_L}").json()
+    assert any(not x.get("picture") for r in studio["rooms"] for c in r["categories"] for x in c["options"])  # Studio keeps them (Staff only)
