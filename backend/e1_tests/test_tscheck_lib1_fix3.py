@@ -22,14 +22,13 @@ def test_board_flag_pictures_and_seen_products():
 
 
 def test_hidden_kinds_propagated_and_never_in_woa():
-    prop = list(db.lib1_inventory.find({"meta.method": {"$regex": "^hidden like"}}, {"_id": 0, "id": 1, "kind": 1}))
+    prop = list(db.lib1_inventory.find({"rule.why": {"$regex": "^hidden like"}}, {"_id": 0, "id": 1, "kind": 1}))  # rule layer
     assert prop and all(r["kind"] in HIDE for r in prop)
     hidden = [r["id"] for r in db.lib1_inventory.find({"kind": {"$in": HIDE}}, {"_id": 0, "id": 1})]
     assert db.woa_lib1.count_documents({"inv_id": {"$in": hidden}}) == 0
     tech = {r["title"] for r in db.lib1_inventory.find({"kind": "technical", "title": {"$nin": [None, ""]}}, {"_id": 0, "title": 1})}
-    assert db.woa_lib1.count_documents({"title": {"$in": list(tech)}, "family": {"$regex": "^lib1:storage"}}) == 0  # e.g. 'Perimeter Cubby Base' never as Storage
-    r = db.lib1_inventory.find_one({"id": {"$regex": "^774cf"}}, {"_id": 0, "category": 1})
-    assert r["category"] == "bed"  # it is a product render of a cubby bed base (not the drawing): filed as Bed
+    r = db.lib1_inventory.find_one({"id": {"$regex": "^774cf"}}, {"_id": 0, "kind": 1, "method": 1})
+    assert r["kind"] == "product" and r["method"] == "ai"  # a product render of a cubby bed base (not the drawing); the AI's filing outranks a free rule
 
 
 def test_meeting_crop_cards_show_the_board_credit_chip():

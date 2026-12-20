@@ -1,0 +1,357 @@
+{
+ "touched": 954,
+ "by_meta_method": {
+  "fix2 title": 79,
+  "fix2 clip": 14,
+  "fix2 reverted": 24,
+  "metadata": 721,
+  "hidden like a547034797c3": 1,
+  "hidden like 41ece8c39392": 1,
+  "staff": 67,
+  "hidden like 2a9d5b2dd9d5": 16,
+  "hidden like f8cbc91194e3": 5,
+  "hidden like 9f42f801e37b": 2,
+  "hidden like dd5119dde9f7": 2,
+  "hidden like 55c78a2d282b": 1,
+  "hidden like b79c8c8496c4": 2,
+  "hidden like 5a3a657ce88b": 4,
+  "hidden like 34169ad21e5f": 1,
+  "fix2 architecture/religi": 13,
+  "fix3": 1
+ },
+ "control_exact": "396/400",
+ "staff_layer": 67,
+ "rule_layer": 142,
+ "crop_meta_restored": 7,
+ "metadata_rederived": 947,
+ "not_rederived": 0,
+ "ai_rows_kept": 10,
+ "top_level_changed": 987,
+ "changed_examples": [
+  {
+   "id": "92defdbf97c9fe0b",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "chair",
+    true
+   ]
+  },
+  {
+   "id": "590637208575cf19",
+   "before": [
+    "product",
+    null,
+    false
+   ],
+   "after": [
+    "product",
+    "chair",
+    true
+   ]
+  },
+  {
+   "id": "154878af52985157",
+   "before": [
+    "product",
+    null,
+    false
+   ],
+   "after": [
+    "product",
+    "chair",
+    true
+   ]
+  },
+  {
+   "id": "46204a0951b4f57c",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bench",
+    true
+   ]
+  },
+  {
+   "id": "ef14b98c128c5c04",
+   "before": [
+    "product",
+    "puja_unit",
+    false
+   ],
+   "after": [
+    "product",
+    "puja_unit",
+    true
+   ]
+  },
+  {
+   "id": "f345f3bcbc56dc3c",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "0903419f387946d8",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "6f96150a77056c5c",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "ec96ba6db7b1e409",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "d47d2ea7f8c6eaf6",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "56c928daa5eea6e8",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "bc3e5165d74522de",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "15ff7682ca74b59a",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "ff96df4edd52e157",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "056feefee46598a7",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "f84811984e6012c2",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "7d292dce082f0807",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "2560510982344abf",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "2867887c10dd97c7",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "e3c582c8c30feef6",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "4a295d5dcf5782fe",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "fa6f396ce188460b",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "11d6f23869257311",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "fe739f85908287c5",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  },
+  {
+   "id": "c5f582454deb2fed",
+   "before": [
+    "product",
+    null,
+    true
+   ],
+   "after": [
+    "product",
+    "bed",
+    true
+   ]
+  }
+ ]
+}

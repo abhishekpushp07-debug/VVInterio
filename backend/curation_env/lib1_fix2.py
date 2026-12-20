@@ -20,7 +20,7 @@ import taxonomy as tx  # noqa: E402
 from storage import get_object  # noqa: E402
 
 OUT = "/app/memory/product/lib1"
-NOT_STAFF = {"meta.method": {"$ne": "staff"}}
+NOT_STAFF = {"staff": {"$in": [None, {}]}, "ai": {"$in": [None, {}]}}  # staff and AI decisions outrank a free rule
 
 
 def emb(r):
@@ -28,14 +28,14 @@ def emb(r):
 
 
 def move(r, cat=None, kind=None, why=""):
-    s = {"meta.prev_category": r.get("category"), "meta.method": f"fix2 {why}".strip()}
+    """An automatic free re-file goes to the rule layer (below AI and staff; refresh_tags applies it); the metadata layer is never edited."""
+    ru = {"why": f"fix2 {why}".strip()}
     if cat:
-        s.update({"meta.category": cat, "category": cat, "meta.rooms": tx.rooms(cat)[:2], "rooms": tx.rooms(cat)[:2]})
+        ru.update(category=cat, rooms=tx.rooms(cat)[:2])
     if kind:
-        s.update({"meta.kind": kind, "kind": kind})
-        if kind != "product":
-            s.update({"meta.category": None, "category": None})
-    return UpdateOne({"id": r["id"]}, {"$set": s})
+        ru.update(kind=kind, **({"category": None} if kind != "product" else {}))
+    top = {k: v for k, v in ru.items() if k != "why"}
+    return UpdateOne({"id": r["id"]}, {"$set": {"rule": ru, **top, "method": "rule"}})
 
 
 def crop_embeddings(db):

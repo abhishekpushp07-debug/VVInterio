@@ -132,7 +132,11 @@ async def build():
     """Pass 1 — metadata. Upserts one row per sha256; never touches rows a person set (method staff) or the CLIP/AI fields."""
     H = await owner_hints()
     rows = {}
+    crop_sha = set()
     async for a in db.assets.find({"sha256": {"$nin": [None, ""]}}, {"_id": 0, "id": 1, "sha256": 1, "source": 1, "meta": 1, "width": 1, "height": 1, "variants": 1, "mime": 1}):
+        if str((a.get("meta") or {}).get("kind") or "").startswith("lib1_board_crop"):
+            crop_sha.add(a["sha256"])  # board-crop rows are kept by the crop store (their title / category / provenance), never re-derived here
+            continue
         r = rows.setdefault(a["sha256"], {"assets": [], "hints": [], "w": a.get("width"), "h": a.get("height"), "path": None, "owned": False})
         r["assets"].append(a["id"])
         v = a.get("variants") or {}
@@ -145,6 +149,8 @@ async def build():
             r["owned"] = r["owned"] or (a.get("source") or "") in OWN_SOURCES
     ops, at = [], now_iso()
     for sha, r in rows.items():
+        if sha in crop_sha:
+            continue
         m = merge(r["hints"])
         doc = {"assets": r["assets"][:50], "n_assets": len(r["assets"]), "sources": sorted({h["source"] for h in r["hints"]}),
                "refs": [{"source": h["source"], "ref": h["ref"]} for h in r["hints"] if h["ref"]][:30], "w": r["w"], "h": r["h"], "path": r["path"],
@@ -162,7 +168,7 @@ async def build():
 async def refresh_tags():
     """The row's current tags = staff > AI > CLIP (when accepted) > metadata. Written as top-level fields for search."""
     ops = []
-    async for r in db.lib1_inventory.find({}, {"_id": 0, "id": 1, "meta": 1, "clip": 1, "ai": 1, "staff": 1, "palette": 1}):
+    async for r in db.lib1_inventory.find({}, {"_id": 0, "id": 1, "meta": 1, "clip": 1, "ai": 1, "staff": 1, "rule": 1, "palette": 1}):
         cur = current(r)
         ops.append(UpdateOne({"id": r["id"]}, {"$set": {**cur, "filed": filed(cur)}}))
         if len(ops) >= 1000:
@@ -210,13 +216,15 @@ def current(r):
         m.update(kind="room_scene", category="false_ceiling", conf=max(m.get("conf") or 0, round(p2, 3)))
     elif m.get("kind") == "room_scene" and c.get("category") == "false_ceiling" and (c.get("category_p") or 0) >= 0.6:
         m["category"] = "false_ceiling"
-    for k in ("ai", "staff"):
+    for k in ("rule", "ai", "staff"):  # rule = an automatic free curation decision (near-duplicate of a hidden picture, CLIP re-file); staff > AI > rule
         if r.get(k):
             a, mc = r[k], (r.get("meta") or {}).get("category")
             if k == "ai" and mc and a.get("category") and a["category"] != mc and (a.get("conf") or 0) < 0.8:  # unsure AI vs the old aisle → Need a look, not a move
                 m.update(conf=min(m.get("conf") or 0, 0.59), disagree={"ai": a["category"], "p": a.get("conf")})
                 continue
-            m.update({x: v for x, v in r[k].items() if v not in (None, "", [])}, method=k)
+            m.update({x: v for x, v in r[k].items() if v not in (None, "", []) and x not in ("why", "by")}, method=k)
+            if k != "ai" and "category" in r[k] and r[k]["category"] is None:  # a hidden kind clears the aisle
+                m["category"] = None
     m["palette"] = (r.get("clip") or {}).get("palette") or m.get("palette") or []
     return {"kind": m.get("kind"), "category": m.get("category"), "conf": m.get("conf") or 0, "method": m.get("method"), "rooms": m.get("rooms") or [],
             "style": m.get("style"), "tags": m.get("tags") or [], "material": m.get("material") or [], "palette": m["palette"], "title": m.get("title") or "",
@@ -343,7 +351,7 @@ async def set_tags(b: SetIn, user=Depends(filer)):
         raise AppError(400, "Unknown category")
     if not b.kind and not b.category:
         raise AppError(400, "Choose a kind or a category")
-    rows = await db.lib1_inventory.find({"id": {"$in": b.ids}}, {"_id": 0, "id": 1, "staff": 1, "meta": 1, "clip": 1, "ai": 1}).to_list(200)
+    rows = await db.lib1_inventory.find({"id": {"$in": b.ids}}, {"_id": 0, "id": 1, "staff": 1, "rule": 1, "meta": 1, "clip": 1, "ai": 1}).to_list(200)
     if len(rows) != len(set(b.ids)):
         raise AppError(404, "Some images aren't in the library")
     batch = now_iso()
@@ -363,7 +371,7 @@ class UndoIn(BaseModel):
 async def undo(b: UndoIn, user=Depends(filer)):
     n = 0
     async for a in db.lib1_audit.find({"batch": b.batch, "undone": {"$ne": True}}, {"_id": 0}):
-        r = await db.lib1_inventory.find_one({"id": a["id"]}, {"_id": 0, "id": 1, "meta": 1, "clip": 1, "ai": 1})
+        r = await db.lib1_inventory.find_one({"id": a["id"]}, {"_id": 0, "id": 1, "meta": 1, "clip": 1, "ai": 1, "rule": 1})
         cur = current({**r, "staff": a.get("before")})
         await db.lib1_inventory.update_one({"id": a["id"]}, {"$set": {"staff": a.get("before"), **cur, "filed": filed(cur)}})
         n += 1

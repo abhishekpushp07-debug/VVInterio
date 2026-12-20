@@ -23,7 +23,7 @@ def main():
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
     P = {"_id": 0, "id": 1, "kind": 1, "title": 1, "sources": 1, "clip.emb": 1, "clip.phash": 1, "meta.method": 1}
     hid = list(db.lib1_inventory.find({"kind": {"$in": list(HIDE)}}, P))
-    cand = list(db.lib1_inventory.find({"kind": "product", "meta.method": {"$ne": "staff"}}, P | {"category": 1}))  # only what can reach WoA
+    cand = list(db.lib1_inventory.find({"kind": "product", "staff": {"$in": [None, {}]}, "ai": {"$in": [None, {}]}, "rule": {"$exists": False}}, P | {"category": 1}))  # only what can reach WoA
     E = lambda r: np.frombuffer(r["clip"]["emb"], dtype=np.float16).astype(np.float32) if (r.get("clip") or {}).get("emb") else None  # noqa: E731
     he = [(r, E(r)) for r in hid]
     he = [(r, e) for r, e in he if e is not None and r["kind"] != "test"]
@@ -52,8 +52,9 @@ def main():
                 src, w = hr[i], "clip"
         if src:
             why[w] += 1
-            ops.append(UpdateOne({"id": r["id"]}, {"$set": {"kind": src["kind"], "category": None, "meta.kind": src["kind"], "meta.category": None,
-                                                           "meta.method": f"hidden like {src['id'][:12]} ({w})", "meta.prev_kind": r.get("kind")}}))
+            # the rule layer (below AI and staff; refresh_tags applies it) — the metadata layer is never edited
+            ops.append(UpdateOne({"id": r["id"]}, {"$set": {"rule": {"kind": src["kind"], "category": None, "why": f"hidden like {src['id'][:12]} ({w})"},
+                                                           "kind": src["kind"], "category": None, "filed": True, "method": "rule"}}))
             if len(ex) < 20:
                 ex.append({"id": r["id"], "title": r.get("title"), "like": src["id"], "like_title": src.get("title"), "kind": src["kind"], "why": w})
     if ops:
