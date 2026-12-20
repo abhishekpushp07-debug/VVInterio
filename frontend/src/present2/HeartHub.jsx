@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { jewelsOn } from "./JewelStore";
 import { toast } from "sonner";
 import { ArrowRightLeft, Download, Heart, Trash2 } from "lucide-react";
-import { api, errMsg } from "../lib/api";
+import { api, errMsg, errWithRef } from "../lib/api";
 import { src, Viewer } from "./cards/Card";
 import { SafeImg } from "../components/SafeImg";
 import { Badge, ConfirmSheet, Versions, backKey, downloadVersion, useHub } from "./ChooseHub";
@@ -141,7 +141,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   };
   const confirm = async () => {
     setBusy(true);
-    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); vvHub.setD(r.data); setSheet(false); toast.success(`v${r.data.version.n} confirmed — the book is ready`); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
+    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); vvHub.setD(r.data); setSheet(false); toast.success(`v${r.data.version.n} confirmed — the book is ready`); if (r.data.confirm_note) toast.warning(r.data.confirm_note, { duration: 15000 }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
   };
   return <main className="mt-8 space-y-10" data-testid="heart-hub">
     <header className="flex flex-wrap items-end justify-between gap-4">

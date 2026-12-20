@@ -86,6 +86,8 @@ export function ModelGallery({ m, onChanged }) {
   const [undoId, setUndoId] = useState(null);
   const load = useCallback(() => api.get(`/vv/models/${m.id}/gallery`).then((r) => { setG(r.data); setUrl((u) => u || r.data.link || ""); }), [m.id]);
   useEffect(() => { load(); }, [load]);
+  const importing = g?.auto?.state === "importing";
+  useEffect(() => { if (!importing) return undefined; const t = setInterval(load, 3000); return () => clearInterval(t); }, [importing, load]);  // GAL2: follow the background import
   const set = (d) => { setG(d); onChanged?.(); };
   const undo = (id) => api.post(`/vv/models/${m.id}/gallery/undo`, { undo_id: id }).then((r) => { set(r.data); setUndoId(null); toast.success("Undone"); }).catch((e) => toast.error(errMsg(e)));
   const undoable = (id, msg) => { setUndoId(id); toast(msg, { duration: 10000, action: { label: "Undo", onClick: () => undo(id) } }); };
@@ -98,6 +100,7 @@ export function ModelGallery({ m, onChanged }) {
   return <div className="mt-5 space-y-4 border-t border-forest/10 pt-5" data-testid="vv-gal">
     <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-sm font-semibold">Our gallery <span className="font-normal text-ink/55" data-testid="vv-gal-count">· {g.items.filter((x) => !x.skipped).length} photo{g.items.filter((x) => !x.skipped).length === 1 ? "" : "s"} shown in Present</span></p>
       {g.import?.at && <span className="text-xs text-ink/50" data-testid="vv-gal-imported">From link · {new Date(g.import.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}{g.import.plans?.length ? ` · plans: ${g.import.plans.join(", ")}` : ""}</span>}</div>
+    {g.auto?.label && <p className={`text-xs font-semibold ${g.auto.state === "failed" ? "text-red-800" : "text-ink/60"}`} data-testid="vv-gal-auto">{g.auto.label}</p>}
     {g.can_edit && <div className="flex flex-wrap gap-2">
       <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Walkthrough link to read photos from" className="glass min-h-[44px] min-w-0 flex-1 rounded-2xl px-4 text-sm" data-testid="vv-gal-url" />
       {linked ? <VvQuiet onClick={doRefresh} disabled={busy || !url.trim()} className="min-h-[44px]" data-testid="vv-gal-refresh"><RefreshCw className={`h-4 w-4 ${busy ? "animate-spin" : ""}`} />{busy ? "Reading…" : "Refresh from link"}</VvQuiet>
@@ -106,7 +109,7 @@ export function ModelGallery({ m, onChanged }) {
     {err && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800" role="alert" data-testid="vv-gal-error">{err}</p>}
     {pv && <Preview pv={pv} onApply={apply} onCancel={() => setPv(null)} />}
     <MapRooms g={g} set={set} />
-    {g.items.length ? <Photos g={g} set={set} undoable={undoable} /> : <p className="text-sm text-ink/55" data-testid="vv-gal-empty">No photos yet — Present shows the gallery link until you import or add some.</p>}
+    {g.items.length ? <Photos g={g} set={set} undoable={undoable} /> : <p className="text-sm text-ink/55" data-testid="vv-gal-empty">No photos yet — they import by themselves from the link; you can also import or add some.</p>}
     {!g.items.length && g.can_edit && <Photos g={g} set={set} undoable={undoable} />}
   </div>;
 }

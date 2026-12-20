@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { CheckCircle2, Download, History } from "lucide-react";
-import { api, errMsg } from "../lib/api";
+import { api, errMsg, errWithRef } from "../lib/api";
 import { src } from "./cards/Card";
 import { SafeImg } from "../components/SafeImg";
 
@@ -102,7 +102,7 @@ export function ChooseHub({ sid, patch, fallback }) {
   const go = (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat })); patch({ chapter: "inspiration", sub, focus: { p3_space: space } }); };
   const confirm = async () => {
     setBusy(true);
-    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); setD(r.data); setSheet(false); toast.success(`v${r.data.version.n} confirmed — the book is ready`); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
+    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); setD(r.data); setSheet(false); toast.success(`v${r.data.version.n} confirmed — the book is ready`); if (r.data.confirm_note) toast.warning(r.data.confirm_note, { duration: 15000 }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
   };
   return <main className="mt-8 space-y-10" data-testid="hub">
     <header className="flex flex-wrap items-end justify-between gap-4">
