@@ -890,6 +890,8 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Scripts: hj2_tag.py (tagging run, switch ON/OFF), hj2_sheet.py, hj2_reject.py, hj2_approve.py (CTO on Owner's behalf), hj2_status.py; hj2_bundle.py reversible production bundle (NOT run).
 - CTO strict review: 158 rejected with reasons; library at 272 clean when collection restarted. Remaining: collection → tagging → 3 random sheets (seeds 1/2/3) → root review → bulk approve.
 
-## Phase 22 HJ3 — Home Jewels store + Room complete moment (20 Dec 2026) — built, awaiting root E2E
+## Phase 22 HJ3 — Home Jewels store + Room complete moment (20 Dec 2026) — DONE (root verified iteration_133 10/0, 135 7/0, 136 17/0; a live meeting on Jewels keeps it when the setting goes off)
 - hj3.py: chapter `jewels` (Home Jewels / phone Jewels) between Inspiration and Heart, only when ≥ 1 approved jewel + Owner setting; approved only everywhere; store per room (hero, chips + Whole home, aisles in fixed order, filters, grid, Goes with your pattern by palette); heart kind `jewel` several per room with Undo; Your jewels tray; HRT1 jewels slot + "See Home Jewels for <Room>"; BOOK2 Home Jewels chapter (older books byte-identical); TV mirror + "<Room> is complete" moment (4 s, once per room per meeting, Owner setting).
 - Fixture uitest HJ3 (14 tiny approved jewels + 1 ready + 1 rejected), tests e1_tests/test_tscheck_hj3.py 7/0, testing agent iteration_133 11/11 flows.
+
+## Phase 23 APP4a/APP4b — phone app (Expo specialist) — DONE (root verified iteration_134, iteration_137)
