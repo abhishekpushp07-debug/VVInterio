@@ -51,6 +51,34 @@ def palette(im):
     return {family(pal[3 * i:3 * i + 3]) for n, i in counts if n / 4096 >= 0.10}
 
 
+DEEP = {"sapphire", "navy", "cobalt", "forest", "emerald", "wine", "burgundy", "charcoal"}
+PALE = {"blush", "powder", "pastel", "ivory", "cream", "sage"}
+
+
+def tones(im):  # dominant colours (≥10%) as (family, HLS lightness)
+    import colorsys
+    q = im.convert("RGB").resize((64, 64)).quantize(6)
+    pal, counts = q.getpalette(), sorted(q.getcolors(), reverse=True)
+    return [(family(pal[3 * i:3 * i + 3]), colorsys.rgb_to_hls(*[c / 255 for c in pal[3 * i:3 * i + 3]])[1]) for n, i in counts if n / 4096 >= 0.10]
+
+
+def colour_ok(name, crop):  # hue family, plus deep words need a dark dominant colour and pale words a light one
+    ws = [w_ for w_ in norm(name).split() if w_ in COLOUR or w_ in DEEP or w_ in PALE]
+    if not ws:
+        return True
+    t = tones(crop)
+    for w_ in ws:
+        fam = COLOUR.get(w_)
+        ok = [L for f, L in t if not fam or f in fam]
+        if w_ in DEEP:
+            ok = [L for L in ok if L < 0.40]
+        elif w_ in PALE:
+            ok = [L for L in ok if L >= 0.65]
+        if ok:
+            return True
+    return False
+
+
 def norm(t):
     return " ".join(tx.words(t))
 
@@ -177,8 +205,7 @@ def item_gates(name, cat, crop, e):
         s = C._text([f"a photo of a {' '.join(mats)} {lab}", f"a photo of a {lab}"]) @ e
         if s[0] <= s[1]:
             return f"not {'/'.join(mats)}"
-    cols = [COLOUR[w_] for w_ in norm(name).split() if w_ in COLOUR]
-    if cols and not any(c & palette(crop) for c in cols):
+    if not colour_ok(name, crop):
         return "colour doesn't match"
     return None
 

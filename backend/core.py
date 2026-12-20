@@ -11,7 +11,8 @@ from fastapi import Depends, Request
 from motor.motor_asyncio import AsyncIOMotorClient
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
-db = client[os.environ["DB_NAME"]]
+import twg  # noqa: E402
+db = twg.GuardedDB(client[os.environ["DB_NAME"]])
 
 JWT_SECRET = os.environ["JWT_SECRET"]
 COOKIE = "vv_session"

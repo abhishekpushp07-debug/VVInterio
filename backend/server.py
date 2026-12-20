@@ -122,6 +122,8 @@ async def supa1_test_tag(request: Request, call_next):  # SUPA1: local test runs
     host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(":")[0]
     sfx = (os.environ.get("EXPERIENCE_PREVIEW_HOST_SUFFIX") or "").strip('"')
     supa1.ENVF.set("preview" if sfx and host.endswith(sfx) else "local" if host in ("localhost", "127.0.0.1") else "live")
+    import twg
+    twg.ON.set(bool(request.client and request.client.host in ("127.0.0.1", "::1") and request.method != "GET"))  # local requests are tests
     if request.headers.get("x-vv-test") == "tscheck" and request.client and request.client.host in ("127.0.0.1", "::1"):
         supa1.TEST.set(True)
         if request.headers.get("x-vv-test-now"):  # SUPA2 test clock

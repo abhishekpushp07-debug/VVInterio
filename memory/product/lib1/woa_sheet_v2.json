@@ -1,0 +1,154 @@
+[
+ {
+  "aisle": "panelling",
+  "label": "Panelling (not an aisle yet: 5 cards < 6)",
+  "n": 5,
+  "crops_in_aisle": 1,
+  "cards": [
+   "0f7139c980da4be9e1767c510491df5e6f744cdeb1aaf21c5a3de7c5e3563a77",
+   "2618c0968ceffdeb0cc9087f283b8935b1d4aa20afae1dc7e1b3455144c70dee",
+   "3af76adc2dd72744df5dbf8a88d71376236ad4a516d559db27a8d981a8d500fb",
+   "9cb25c0e6e73d66aea1d02ea42ce3eb11047b5cc4146d6206867a26e90edf727",
+   "c4089c49a5f03b466cbfabc656d2658ddc0526ef9120c790f590d701deff9314"
+  ]
+ },
+ {
+  "aisle": "kitchen_cabinets",
+  "label": "Kitchen cabinets",
+  "n": 65,
+  "crops_in_aisle": 9,
+  "cards": [
+   "95e2b1e47a4d1298318f9566d92f5851f966af53d55f189e0297569acc0b94f8",
+   "cef535e54c365a855e9290a25b73061bd68d0dc4ade24b8339936579b34be889",
+   "8bae2f3f4e8cdcc0924e76ede0a28e65e55ca2a3c5d7f65c15067b3f06b4bea8",
+   "acfc71689b6f33eded2a7130a20e815821ecf25aa27669c0bfc2aaa008992cc5",
+   "59422246b12dadd04563d617f6a96f18926bae16f1417b0f48acb4f79447b4ca",
+   "02935a70801c31dd11bf8e1620fe3e701d3f825bd5a5db7869d45018c7c18c8c",
+   "3a558a1b3d18cbe80417a2307895689c18bcf971db2c51adfefcd898bc0ef4f0",
+   "ab6fa12047e4453848d87d2ff1b0ad41c86572108aacfd39dfa4674c47d5a7b2"
+  ]
+ },
+ {
+  "aisle": "lounge_chair",
+  "label": "Lounge chair",
+  "n": 17,
+  "crops_in_aisle": 0,
+  "cards": [
+   "76c6a01def97bffeb161ee2b88bcbd1c9bfabe7de5bdfa994db2b0a646f99b85",
+   "a6d8485ff48b40218cd61e02a0a709cc1a2487e81b3b658917802a5d87c9ae13",
+   "25af168803812941dea4a777aaeef4f8010583f50a2dc6c919abf0b1fdc80543",
+   "74275388513e0e2a0c75a3cb60eae1d8dcefd0dbd05eeed94f1484eaf1a73de9",
+   "9f749b2d2089b9fe237d2142c4869bb3709aa97f08da819bdc546b6e4fdc25ff",
+   "bc7ad99ffeb72f68810f183730d00602c3bf3f11eabff5377e686b37915cd6fc",
+   "e477dbe50f1e36b63e47b7781ebfcbf0f95db6dd3093ddbbbb55038a3208dac9",
+   "70a9048c952ba14b13e0b12ad9dd9a5c3aa68649c2698baaa23a4bd8d503d416"
+  ]
+ },
+ {
+  "aisle": "chair",
+  "label": "Chairs",
+  "n": 365,
+  "crops_in_aisle": 16,
+  "cards": [
+   "a79a09a890ef6d83b4fe823b2c4aaedb74885c6bb2c1f112417ce27e06a0f73e",
+   "90b123292ecbcc73d3eef79ea00b9348cc0fcce4614e7b7dc0aaae8123593976",
+   "34f8fc123261b60bb718c676a749c4fb91fcffad7693bbc5421e45a8ac65bf71",
+   "96cb4292817b4a47aa9720a0e90892472f55ac0a5610615874612fd90c639db1",
+   "5ce9e14fe9813206a2e3c57b29557a1aa22c4f597801961580ef510f75de5958",
+   "c1f00e5eb4d5cfda142bb693e622c594fb81bf8555241664581663f6bbe7f9eb",
+   "cb58b36fe475136dbcf52d03b12d41987884b3fe0f0a93572fd3d288b5a2e0d5",
+   "8e50fa0538acd808e03bc246cb2e00b255bd380734189ccdda84fd57d615c091"
+  ]
+ },
+ {
+  "aisle": "coffee_table",
+  "label": "Coffee table",
+  "n": 200,
+  "crops_in_aisle": 36,
+  "cards": [
+   "0172856d0968f6eec304311c2f42d0658d182c93ea6816d7e60b5130080ccb74",
+   "3f870e7e987239458e6f90797bc7a5bde2c1d7b9882e935fefbad83e80ce2008",
+   "5fbca012b7d052d70af0e3a5c700fa449cfdcf702ee92d082a7bef9352518d59",
+   "be8b44d907f4be7dd3060fd01476cefe9420c6ca359e427fe48e692cb1c8b80f",
+   "088a5e81274782bae952d81799d6b277b51d53116b07338ac44f77de3040e0bd",
+   "4485cb3376794197fdde7da08584dc7b3cd5931e32e56187ceb006fb0c768121",
+   "ad633d509944d322d32bf4a19f6a92f7b5e9b33e36e8f522cfddc78843a91c5b",
+   "89956b0f49a5d1122e3981c6ca0944d973cad077a103b3e5b804c76da4977ec0"
+  ]
+ },
+ {
+  "aisle": "study_table",
+  "label": "Study table",
+  "n": 111,
+  "crops_in_aisle": 42,
+  "cards": [
+   "d09d241b0d429e2c989a88286e7dbc7b979909c331a7195cff025dcae0eeae30",
+   "4e904033a45c60058fe940e9b3505ddb72d6ac0bd0e74e5257a901d8ba6cf090",
+   "6e551a23075182b7363d5b75df5e9a52457255884400cb2aea3e522123d4b4ef",
+   "61c2f5fcc547328fbf82f7bf30bb64cf07e53d844b3a2727d4a7801835432d91",
+   "72e231ccae2367afb9fba280590a24fb2b0c1f45aa9d81591a79445be8d23ee5",
+   "2652ae98a00bccb41c756616f7fbfc39bb49b7441b980314aa7301f358420150",
+   "728499ecd725a6424fadb212a5d32d9981de9b0dc825f6601941e9a26c5fc87a",
+   "00d80ee863b1d2fad4af740c7e433a90a1f3782ec2b052663aa3f7ed289844b5"
+  ]
+ },
+ {
+  "aisle": "bedding",
+  "label": "Bedding",
+  "n": 19,
+  "crops_in_aisle": 2,
+  "cards": [
+   "20c63a537b05f5b989a2d8ba442da54f93a2d3e5598e375b81a345ca1d73bd9c",
+   "10e797e29d599edde7ca387dc278c58200da4b6d1a738f3136500e3e50c6eff6",
+   "199f32d0891326ad73032a9f7c4c3b78ebeb21b21292fdc22db3ac43cc529a05",
+   "f8a6570dc8bbe8dcd858f092c53bad3ac59bf8686dd3a14ded7dc42606aabe23",
+   "36ab843b342da7ebb0065474f0a26b7ca6bcc7e809eac07c44f5051238096da6",
+   "11e3a1547e441f24e5cb99b66e9cd94ce6994f731446df116c73be0a9bac7c73",
+   "b06dea405b2e68e74c53d01426db471e9c1d4801471b38d79d27d2e2bd7e1aa7",
+   "89fb42d4ce7eed26e8f0f3cb5eeb002e651abdaf1c558776f6956086c6e7ff8e"
+  ]
+ },
+ {
+  "aisle": "bench",
+  "label": "Bench",
+  "n": 241,
+  "crops_in_aisle": 14,
+  "cards": [
+   "b832398ec508e069ddd1f5608f1dca2e9d262916b0ea7be17d6f874ea143aa72",
+   "b9bf177d6e0871d1326b25ede75ee95066643bad0383470f492b3fd4e41e97dd",
+   "9b69479e2c855348be09cae7cde357f696400c29b06e30c145ee060f05c0feb8",
+   "dafb180a25db3508d33ef84308449b650422e6e0f887848d1da76b2af8dea6e6",
+   "9697bad97c5559dd550d4fbbc04c3e8365ac7cfad0c9f95a3ddc0b2570e77071",
+   "ff138597603288c1e17f07129e0a82bb5d596c5bbc458b9268b7446e0ebdff68",
+   "a5b95c2cc41f3aa68424ff081e2a4623bcc4214ecb49ca5c7dc604523eccc58c",
+   "0ab5029c4b7e3720676be240577b8ae9430dc8a6c5a92d3cdbce9eef9d62de73"
+  ]
+ },
+ {
+  "aisle": "swing",
+  "label": "Swings & jhoolas (not an aisle yet: 3 cards < 6)",
+  "n": 3,
+  "crops_in_aisle": 3,
+  "cards": [
+   "1dcef8bc52a4e9c61f57fdfe4e6e8607b250124ddc03c028e9f25444952a14fb",
+   "324a17bd21991137877552039c52d34324b754cdc12f3bc6bb2fdca65c02da23",
+   "b47147fc5fbf0a464cbe88d45d85152aed50a086edbd3aa00f604350f8e00d6d"
+  ]
+ },
+ {
+  "aisle": "ottoman",
+  "label": "Stools & poufs",
+  "n": 162,
+  "crops_in_aisle": 0,
+  "cards": [
+   "9f0bf678844e302fc6a2f3510c615b3b2c38410f244ba49f081955a4f5fc85be",
+   "bdc38fc93a2221640a327316f48634a0ad8159e34d69a90c5fc0ec84f7182376",
+   "97dfa2e98f6fbc447e368dabefcf6914ea0e0c31fde4f1aa8902acf19826c45d",
+   "d094acd08da1305d16b34cffa0e57e700fa05a9f69f6bbdc793377f3edf11506",
+   "b61f9a794074428a24a2c5c4850c7f8a8616c45b4844d47aef94f0f510277cfc",
+   "e7a6e0b69686784213b2b90c99f109d3b5f1c94427963a1cac7f42dd8c38820a",
+   "5d2bd828c3ad6145180d79945cf2f716e4faa5fe84d64fdee0bcc118d4917cb8",
+   "459b495a0dbf4af0e5684a90fa8c0be0fcff6e7cafb356c15065f110215e1d46"
+  ]
+ }
+]

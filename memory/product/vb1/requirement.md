@@ -123,3 +123,10 @@ Q-2013 Tag: VB.Speed  Scale: ms first paint of Vibe Board / Show All page change
 Q-2014 Tag: VB.Kept  Scale: changed earlier hearts/selections/versions  Meter: snapshot + SHA  Must: 0  Plan: 0
 Q-2015 Tag: VB.Pics  Scale: % board products showing a picture (not a name tile)  Meter: API over all boards  Must: ≥ 60  Plan: ≥ 85 (estimate, depends on LIB1)
 Q-2016 Tag: VB.Look  Scale: clipped/stretched/blank cards, altered board pictures at 1280/1024/390/TV  Meter: screenshots + sha of board files  Must: 0  Plan: 0
+
+
+## LIB1 inputs (CTO decision, 20 Dec, after the LIB1 board run)
+- LIB1 read 764 unique board pictures. 456 listed items have their own board crop. 1,501 **seen products** (visible in the board but not on its list) are stored separately as `board.seen_products`. 422 boards are flagged "item list doesn't match picture" (Need a look).
+- In a board's product list, VB1 shows two groups: **In this board** (listed items with their own crop, plus seen products) and **Also in this vibe** (listed items without a crop, which use a library look-alike or a named tile). low_res crops appear only as thumbnails here, never as large cards.
+- **Room auto-fill stays list-based (SEL1, unchanged).** Seen products never auto-fill a room. The customer can heart or add them to a room, and staff can promote a seen product into the board list from Studio → Need a look. Open drafts, room plans and confirmed versions are not changed by LIB1 data.
+- The 41 Inspirational Boards are what the Owner sees on live. Preview has 282 approved boards behind that tab. VB1 merges by source and works on whatever count the environment has. Never hard-code 41.

@@ -420,7 +420,7 @@ def quality(r):
 
 
 async def build_aisles(min_n=6):
-    rows = await db.lib1_inventory.find({"owned": True, "filed": True, "kind": "product", "category": {"$ne": None}, "sources": {"$ne": "Board crop"}, "low_res": {"$ne": True}},  # unreviewed v1 crops and low_res crops never make aisle cards  # crops wait for root's sheet review
+    rows = await db.lib1_inventory.find({"owned": True, "filed": True, "kind": "product", "category": {"$ne": None}, "sources": {"$ne": "Board crop"}, "low_res": {"$ne": True}, "dup_of": {"$exists": False}, "gate_rejected": {"$ne": True}},  # unreviewed v1 crops and low_res crops never make aisle cards  # crops wait for root's sheet review
                                         {"_id": 0, "id": 1, "category": 1, "w": 1, "h": 1, "conf": 1, "clip.blur": 1, "clip.phash": 1}).to_list(None)
     by = {}
     for r in rows:

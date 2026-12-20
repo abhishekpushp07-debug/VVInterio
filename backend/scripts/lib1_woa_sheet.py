@@ -15,17 +15,25 @@ from scripts.lib1_sheets import F, FB, OUT  # noqa: E402
 from storage import get_object  # noqa: E402
 
 
+WANT = [x for x in (sys.argv[1].split(",") if len(sys.argv) > 1 else []) if x]
+NAME = sys.argv[2] if len(sys.argv) > 2 else "woa_sheet"
+
+
 def main():
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
     aisles = list(db.lib1_aisles.find({}, {"_id": 0}))
+    have = {a["key"] for a in aisles}
+    for k in [k for k in WANT if k not in have]:  # below the 6-card aisle minimum: show its candidates, labelled
+        ids = db.lib1_inventory.distinct("id", {"category": k, "kind": "product", "low_res": {"$ne": True}, "dup_of": {"$exists": False}, "gate_rejected": {"$ne": True}})
+        aisles.append({"key": k, "label": f"{tx.label(k)} (not an aisle yet: {len(ids)} cards < 6)", "members": ids, "n": len(ids), "dupes": 0, "hidden": 0})
     mixed = []
     for a in aisles:
         rows = {r["id"]: r for r in db.lib1_inventory.find({"id": {"$in": a["members"]}}, {"_id": 0, "id": 1, "sources": 1, "path": 1, "title": 1})}
         crops = [rows[i] for i in a["members"] if i in rows and "Board crop v2" in (rows[i].get("sources") or [])]
         lib = [rows[i] for i in a["members"] if i in rows and "Board crop v2" not in (rows[i].get("sources") or [])]
-        if crops and lib:
+        if (crops and lib) or a["key"] in WANT:
             mixed.append((a, crops, lib))
-    pick = random.Random(8).sample(mixed, min(8, len(mixed)))
+    pick = [m for k in WANT for m in mixed if m[0]["key"] == k] if WANT else random.Random(8).sample(mixed, min(8, len(mixed)))
     W, H = 240, 290
     sheet = Image.new("RGB", (8 * W, len(pick) * (H + 30)), "white")
     d = ImageDraw.Draw(sheet)
@@ -44,8 +52,8 @@ def main():
             crop = "Board crop v2" in (r.get("sources") or [])
             d.text((j * W + 6, y + 256), ("CROP · " if crop else "LIB · ") + (r.get("title") or "")[:24], font=F, fill=(160, 60, 30) if crop else (60, 60, 60))
         js.append({"aisle": a["key"], "label": a["label"], "n": a["n"], "crops_in_aisle": len(crops), "cards": [c["id"] for c in cards]})
-    sheet.save(f"{OUT}/woa_sheet.png")
-    json.dump(js, open(f"{OUT}/woa_sheet.json", "w"), indent=1)
+    sheet.save(f"{OUT}/{NAME}.png")
+    json.dump(js, open(f"{OUT}/{NAME}.json", "w"), indent=1)
     print("woa sheet", len(pick), "aisles of", len(aisles), "mixed", len(mixed))
 
 

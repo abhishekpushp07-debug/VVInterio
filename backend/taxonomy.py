@@ -5,13 +5,14 @@ import re
 # key: (group, label, phrases (singular, lower), rooms it fits)
 T = {
     "sofa": ("Furniture", "Sofa", ["sofa", "sectional", "loveseat", "couch", "settee", "chesterfield", "divan", "diwan", "daybed sofa"], ["Living"]),
-    "lounge_chair": ("Furniture", "Lounge chair", ["swing", "oonjal", "jhoola", "seating", "lounge chair", "armchair", "accent chair", "arm chair", "recliner", "wingback", "easy chair", "rocking chair", "club chair", "swing chair"], ["Living", "Master bedroom"]),
+    "lounge_chair": ("Furniture", "Lounge chair", ["seating", "lounge chair", "armchair", "accent chair", "arm chair", "recliner", "wingback", "easy chair", "rocking chair", "club chair"], ["Living", "Master bedroom"]),
+    "swing": ("Furniture", "Swings & jhoolas", ["swings", "oonjal", "jhoola", "jhula", "jhoolas", "hammock", "carved swing", "wooden swing", "swing chair", "swing bed", "porch swing", "swing seat"], ["Living", "Balcony", "Foyer"]),
     "coffee_table": ("Furniture", "Coffee table", ["tea table", "low table", "coffee table", "centre table", "center table", "cocktail table", "pouf coffee table"], ["Living"]),
     "side_table": ("Furniture", "Side table", ["pedestal table", "side table", "end table", "accent table", "nesting table", "c table"], ["Living"]),
     "tv_unit": ("Furniture", "TV unit", ["tv unit", "media unit", "media console", "tv console", "entertainment unit", "tv cabinet", "tv wall", "media wall", "tv"], ["Living"]),
     "dining_table": ("Furniture", "Dining table", ["dining table", "dining set", "dinner table", "breakfast table", "bistro table", "bistro set"], ["Dining"]),
     "dining_chair": ("Furniture", "Dining chair", ["dining chair", "bar stool", "counter stool"], ["Dining"]),
-    "chair": ("Furniture", "Chairs", ["chair", "stool", "office chair", "desk chair", "study chair", "ergonomic chair"], ["Study", "Living", "Dining"]),
+    "chair": ("Furniture", "Chairs", ["chair", "office chair", "desk chair", "study chair", "ergonomic chair"], ["Study", "Living", "Dining"]),
     "bed": ("Furniture", "Bed", ["bed frame", "bed", "bedstead", "headboard", "platform bed", "canopy bed", "bunk bed", "daybed", "cot"], ["Master bedroom", "Bedroom", "Kids room"]),
     "bedside_table": ("Furniture", "Bedside table", ["bedside table", "bedside", "nightstand", "night stand", "night table"], ["Master bedroom", "Bedroom"]),
     "wardrobe": ("Furniture", "Wardrobe", ["wardrobe", "closet", "almirah", "armoire", "walk in"], ["Master bedroom", "Bedroom"]),
@@ -23,7 +24,7 @@ T = {
     "puja_unit": ("Furniture", "Puja unit", ["puja", "pooja", "mandir", "temple"], ["Puja"]),
     "shoe_rack": ("Furniture", "Shoe rack", ["shoe rack", "shoe cabinet", "shoe storage", "shoe"], ["Foyer"]),
     "bench": ("Furniture", "Bench", ["bench", "settee bench"], ["Dining", "Foyer"]),
-    "ottoman": ("Furniture", "Ottoman", ["ottoman", "pouf", "pouffe", "footstool", "foot stool"], ["Living"]),
+    "ottoman": ("Furniture", "Stools & poufs", ["stool", "stools", "ottoman", "pouf", "pouffe", "footstool", "foot stool", "step stool"], ["Living", "Study", "Balcony"]),
     "pendant": ("Lighting", "Pendant", ["pendant", "hanging light", "hanging lamp", "pendant light", "lantern"], ["Living", "Dining", "Kitchen"]),
     "chandelier": ("Lighting", "Chandelier / Jhoomar", ["chandelier", "jhoomar", "jhumar"], ["Living", "Dining"]),
     "floor_lamp": ("Lighting", "Floor lamp", ["floor lamp", "standing lamp", "arc lamp", "tripod lamp"], ["Living", "Master bedroom"]),
@@ -125,9 +126,13 @@ def of_family(family, title):
     pieces (fluted walls, niches, panels) → whatever the title names, else Panelling only if it says wall/niche/panel; otherwise None (Need a look)."""
     w = set(words(title))
     if family == "Balcony Furniture":
-        if w & {"swing", "hammock", "lounger", "lounge", "daybed", "recliner"}:
+        if w & {"swing", "hammock", "jhoola", "jhula", "oonjal"}:
+            return "swing"
+        if w & {"lounger", "lounge", "daybed", "recliner"}:
             return "lounge_chair"
-        if w & {"chair", "stool", "armchair", "seat"}:
+        if w & {"stool", "pouf", "ottoman"}:
+            return "ottoman"
+        if w & {"chair", "armchair", "seat"}:
             return "chair"
         if w & {"sofa", "loveseat"}:
             return "sofa"

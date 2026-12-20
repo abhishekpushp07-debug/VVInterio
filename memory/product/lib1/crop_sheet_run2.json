@@ -1,0 +1,1213 @@
+{
+ "totals": {
+  "boards": 764,
+  "flagged": 422,
+  "listed": 6861,
+  "items_with_crop": 456,
+  "listed_matching": 2858,
+  "items_matching": 456,
+  "seen_products": 1501,
+  "low_res": 854
+ },
+ "crops": [
+  {
+   "n": 1,
+   "board": "MB-044",
+   "source": "poster",
+   "asset_id": "2eb13aca-7c0b-54b6-8fad-7d54616e245f",
+   "kind": "seen",
+   "category": "coffee_table",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    1018,
+    1240,
+    1213,
+    1339
+   ],
+   "low_res": true,
+   "conf": 0.9
+  },
+  {
+   "n": 2,
+   "board": "E22",
+   "source": "poster",
+   "asset_id": "5868c161-a8bf-5fc2-a07f-218f832b32ab",
+   "kind": "seen",
+   "category": "sofa",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    843,
+    678,
+    1214,
+    820
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 3,
+   "board": "MB-145",
+   "source": "poster",
+   "asset_id": "a9e437c1-488c-5a8f-befa-c7bce74e0df4",
+   "kind": "seen",
+   "category": "kitchen_cabinets",
+   "rooms": [
+    "Kitchen"
+   ],
+   "box": [
+    666,
+    630,
+    764,
+    737
+   ],
+   "low_res": true,
+   "conf": 0.95
+  },
+  {
+   "n": 4,
+   "board": "MB-512",
+   "source": "poster",
+   "asset_id": "16ede372-a207-5e5c-9d99-87bfbbf2c536",
+   "kind": "item",
+   "item": "Fluted side table",
+   "category": "side_table",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    381,
+    628,
+    445,
+    710
+   ],
+   "low_res": true,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 5,
+   "board": "MIN-12",
+   "source": "poster",
+   "asset_id": "facc7dcb-28d6-50df-87fc-3cce4b6457a2",
+   "kind": "seen",
+   "category": "coffee_table",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    519,
+    585,
+    734,
+    683
+   ],
+   "low_res": true,
+   "conf": 0.9
+  },
+  {
+   "n": 6,
+   "board": "MB-266",
+   "source": "poster",
+   "asset_id": "6101c793-6745-54f1-a7f7-6868197fa629",
+   "kind": "seen",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    962,
+    960,
+    1149,
+    1105
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 7,
+   "board": "MB-062",
+   "source": "vibe board",
+   "asset_id": "e021d495-6b1b-55d6-9e74-19b312b4d345",
+   "kind": "seen",
+   "category": "mirror",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    405,
+    163,
+    457,
+    273
+   ],
+   "low_res": true,
+   "conf": 0.95
+  },
+  {
+   "n": 8,
+   "board": "MB-200",
+   "source": "poster",
+   "asset_id": "5eda7353-aaef-5ef7-89df-0b435b45ce75",
+   "kind": "seen",
+   "category": "rug",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    328,
+    673,
+    764,
+    862
+   ],
+   "low_res": false,
+   "conf": 0.8
+  },
+  {
+   "n": 9,
+   "board": "MB-182",
+   "source": "poster",
+   "asset_id": "a38c10a7-7731-531c-b181-801e47694ee6",
+   "kind": "seen",
+   "category": "dining_chair",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    911,
+    1126,
+    1039,
+    1332
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 10,
+   "board": "MB-260",
+   "source": "vibe board",
+   "asset_id": "1561f3eb-5ddc-5511-ae45-04337a8e3344",
+   "kind": "seen",
+   "category": "study_table",
+   "rooms": [
+    "Study",
+    "Kids room"
+   ],
+   "box": [
+    174,
+    316,
+    298,
+    436
+   ],
+   "low_res": false,
+   "conf": 0.85
+  },
+  {
+   "n": 11,
+   "board": "MB-022",
+   "source": "poster",
+   "asset_id": "9dbf3461-4064-552d-a288-5b28e95b4504",
+   "kind": "seen",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    558,
+    1086,
+    736,
+    1228
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 12,
+   "board": "MB-304",
+   "source": "vibe board",
+   "asset_id": "dbf43cda-119d-5a5e-a5eb-30799e1604ec",
+   "kind": "seen",
+   "category": "sofa",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    290,
+    788,
+    387,
+    870
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 13,
+   "board": "E12",
+   "source": "poster",
+   "asset_id": "100f980e-917c-5954-aef0-e2e8ddae16c4",
+   "kind": "item",
+   "item": "Crystal chandelier",
+   "category": "chandelier",
+   "rooms": [
+    "Living",
+    "Dining"
+   ],
+   "box": [
+    326,
+    838,
+    465,
+    984
+   ],
+   "low_res": false,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 14,
+   "board": "MB-031",
+   "source": "vibe board",
+   "asset_id": "a35ff0e6-6206-5c2e-af5a-3063264139f8",
+   "kind": "seen",
+   "category": "countertop",
+   "rooms": [
+    "Kitchen"
+   ],
+   "box": [
+    50,
+    961,
+    178,
+    1009
+   ],
+   "low_res": true,
+   "conf": 0.8
+  },
+  {
+   "n": 15,
+   "board": "MB-365",
+   "source": "vibe board",
+   "asset_id": "7cf6ff1d-c26f-50a6-aed4-4a3f1b23dfa8",
+   "kind": "seen",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    142,
+    296,
+    429,
+    467
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 16,
+   "board": "MB-178",
+   "source": "vibe board",
+   "asset_id": "6319ff41-778b-5672-9055-c42445274854",
+   "kind": "seen",
+   "category": "pendant",
+   "rooms": [
+    "Living",
+    "Dining"
+   ],
+   "box": [
+    140,
+    1083,
+    186,
+    1144
+   ],
+   "low_res": true,
+   "conf": 0.95
+  },
+  {
+   "n": 17,
+   "board": "MB-242",
+   "source": "poster",
+   "asset_id": "b20c4942-6ff5-5c64-a02c-8b04f791e648",
+   "kind": "item",
+   "item": "Bistro table",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    437,
+    715,
+    865,
+    1033
+   ],
+   "low_res": false,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 18,
+   "board": "MB-444",
+   "source": "poster",
+   "asset_id": "81fd22d9-2cdd-518b-a5de-d4b2733de3e0",
+   "kind": "seen",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    878,
+    1137,
+    989,
+    1268
+   ],
+   "low_res": true,
+   "conf": 0.85
+  },
+  {
+   "n": 19,
+   "board": "MB-175",
+   "source": "vibe board",
+   "asset_id": "f6b4c873-32d9-52a9-b51e-b1d0e543baf4",
+   "kind": "seen",
+   "category": "wall_hangings",
+   "rooms": [
+    "Living",
+    "Foyer"
+   ],
+   "box": [
+    25,
+    1195,
+    101,
+    1304
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 20,
+   "board": "MB-174",
+   "source": "vibe board",
+   "asset_id": "d61dc04f-39d4-557a-a0ff-bce2f5022cb6",
+   "kind": "item",
+   "item": "Mango wood console",
+   "category": "storage",
+   "rooms": [
+    "Living",
+    "Dining"
+   ],
+   "box": [
+    37,
+    395,
+    177,
+    467
+   ],
+   "low_res": true,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 21,
+   "board": "MB-116",
+   "source": "poster",
+   "asset_id": "c326006d-16a4-507b-adb5-aca5abcea07d",
+   "kind": "seen",
+   "category": "flooring",
+   "rooms": [
+    "Whole home"
+   ],
+   "box": [
+    906,
+    347,
+    1199,
+    622
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 22,
+   "board": "E17",
+   "source": "poster",
+   "asset_id": "d8f381ec-64c8-5fce-afeb-291075b5585a",
+   "kind": "item",
+   "item": "Round teak dining table",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    305,
+    556,
+    563,
+    777
+   ],
+   "low_res": false,
+   "conf": 0.95,
+   "how": "numbered"
+  },
+  {
+   "n": 23,
+   "board": "MB-228",
+   "source": "poster",
+   "asset_id": "ba3d3a18-b74e-5d67-a5f9-7da5bc1f4c0f",
+   "kind": "seen",
+   "category": "tiles",
+   "rooms": [
+    "Kitchen",
+    "Bathroom"
+   ],
+   "box": [
+    74,
+    763,
+    367,
+    1040
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 24,
+   "board": "MB-411",
+   "source": "poster",
+   "asset_id": "27c74a52-5937-5de1-bcc7-2ed02fcc874b",
+   "kind": "seen",
+   "category": "vanity",
+   "rooms": [
+    "Bathroom"
+   ],
+   "box": [
+    66,
+    1289,
+    428,
+    1508
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 25,
+   "board": "MB-031",
+   "source": "vibe board",
+   "asset_id": "a35ff0e6-6206-5c2e-af5a-3063264139f8",
+   "kind": "seen",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    152,
+    1196,
+    259,
+    1270
+   ],
+   "low_res": true,
+   "conf": 0.8
+  },
+  {
+   "n": 26,
+   "board": "MB-307",
+   "source": "vibe board",
+   "asset_id": "2ce796b1-b751-5bde-80f4-43ce492deadb",
+   "kind": "seen",
+   "category": "mirror",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    130,
+    403,
+    234,
+    500
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 27,
+   "board": "E02",
+   "source": "poster",
+   "asset_id": "aaa89f97-316a-5384-b247-737644057730",
+   "kind": "item",
+   "item": "Round oak coffee table",
+   "category": "coffee_table",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    376,
+    1196,
+    520,
+    1270
+   ],
+   "low_res": true,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 28,
+   "board": "MB-129",
+   "source": "poster",
+   "asset_id": "d2e90f33-ffd2-55a7-b42b-c1d45da6e244",
+   "kind": "seen",
+   "category": "mirror",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    956,
+    924,
+    1073,
+    1112
+   ],
+   "low_res": true,
+   "conf": 0.95
+  },
+  {
+   "n": 29,
+   "board": "MB-031",
+   "source": "vibe board",
+   "asset_id": "a35ff0e6-6206-5c2e-af5a-3063264139f8",
+   "kind": "seen",
+   "category": "study_table",
+   "rooms": [
+    "Study",
+    "Kids room"
+   ],
+   "box": [
+    236,
+    737,
+    323,
+    808
+   ],
+   "low_res": true,
+   "conf": 0.8
+  },
+  {
+   "n": 30,
+   "board": "MB-465",
+   "source": "poster",
+   "asset_id": "590180ae-caf3-5a77-a7de-d439367681fa",
+   "kind": "seen",
+   "category": "flooring",
+   "rooms": [
+    "Whole home"
+   ],
+   "box": [
+    83,
+    347,
+    377,
+    641
+   ],
+   "low_res": false,
+   "conf": 0.8
+  },
+  {
+   "n": 31,
+   "board": "MB-060",
+   "source": "vibe board",
+   "asset_id": "7bd6fbed-38c4-582d-bbbf-de7232a89281",
+   "kind": "item",
+   "item": "Channel-tufted sofa",
+   "category": "sofa",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    468,
+    616,
+    541,
+    683
+   ],
+   "low_res": true,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 32,
+   "board": "MB-492",
+   "source": "poster",
+   "asset_id": "28736711-ea28-54e8-a415-adb90ab99773",
+   "kind": "item",
+   "item": "Kantha-upholstered chair",
+   "category": "chair",
+   "rooms": [
+    "Study",
+    "Living"
+   ],
+   "box": [
+    65,
+    547,
+    308,
+    820
+   ],
+   "low_res": false,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 33,
+   "board": "MB-042",
+   "source": "poster",
+   "asset_id": "4e11ed5e-83af-58f0-85dc-1271c924852f",
+   "kind": "seen",
+   "category": "flooring",
+   "rooms": [
+    "Whole home"
+   ],
+   "box": [
+    928,
+    771,
+    1203,
+    1043
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 34,
+   "board": "MB-394",
+   "source": "poster",
+   "asset_id": "0f2e3df3-3207-5665-9a2d-4113ce0e05ac",
+   "kind": "seen",
+   "category": "dining_chair",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    512,
+    552,
+    789,
+    820
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 35,
+   "board": "MB-398",
+   "source": "poster",
+   "asset_id": "56764169-067a-5f2c-975d-9860635873b1",
+   "kind": "seen",
+   "category": "bed",
+   "rooms": [
+    "Master bedroom",
+    "Bedroom"
+   ],
+   "box": [
+    883,
+    659,
+    1118,
+    812
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 36,
+   "board": "MB-032",
+   "source": "vibe board",
+   "asset_id": "7e9b9386-6bf5-54f3-b27b-24ee68f7b6ca",
+   "kind": "seen",
+   "category": "dining_chair",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    133,
+    308,
+    203,
+    396
+   ],
+   "low_res": true,
+   "conf": 0.85
+  },
+  {
+   "n": 37,
+   "board": "MB-479",
+   "source": "poster",
+   "asset_id": "9acc783f-b27d-5353-88f2-ef2421f652a9",
+   "kind": "seen",
+   "category": "pendant",
+   "rooms": [
+    "Living",
+    "Dining"
+   ],
+   "box": [
+    677,
+    833,
+    807,
+    972
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 38,
+   "board": "MB-525",
+   "source": "poster",
+   "asset_id": "36f06e6d-0cc2-5c43-af07-94082e576e22",
+   "kind": "item",
+   "item": "Wool rugs",
+   "category": "rug",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    597,
+    740,
+    720,
+    800
+   ],
+   "low_res": true,
+   "conf": 0.8,
+   "how": "numbered"
+  },
+  {
+   "n": 39,
+   "board": "MB-232",
+   "source": "poster",
+   "asset_id": "94014799-6d1f-5bf2-a44c-07bff17eeef8",
+   "kind": "seen",
+   "category": "rug",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    408,
+    816,
+    870,
+    1030
+   ],
+   "low_res": false,
+   "conf": 0.8
+  },
+  {
+   "n": 40,
+   "board": "MB-326",
+   "source": "poster",
+   "asset_id": "ef58e1a6-f703-534c-9b60-3966b5bef3f7",
+   "kind": "seen",
+   "category": "side_table",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    537,
+    601,
+    706,
+    758
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 41,
+   "board": "MB-306",
+   "source": "poster",
+   "asset_id": "0c4ba77f-88cb-58fb-b92c-3b356d0e8631",
+   "kind": "seen",
+   "category": "bookshelf",
+   "rooms": [
+    "Living",
+    "Study"
+   ],
+   "box": [
+    399,
+    662,
+    567,
+    816
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 42,
+   "board": "MB-068",
+   "source": "vibe board",
+   "asset_id": "2d883d2c-22d9-5051-ba91-91654a559634",
+   "kind": "seen",
+   "category": "bed",
+   "rooms": [
+    "Master bedroom",
+    "Bedroom"
+   ],
+   "box": [
+    97,
+    355,
+    403,
+    488
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 43,
+   "board": "MB-283",
+   "source": "poster",
+   "asset_id": "bb2efe6f-cac7-55a8-9a27-e40395ae3d54",
+   "kind": "seen",
+   "category": "study_table",
+   "rooms": [
+    "Study",
+    "Kids room"
+   ],
+   "box": [
+    408,
+    444,
+    870,
+    860
+   ],
+   "low_res": false,
+   "conf": 0.94
+  },
+  {
+   "n": 44,
+   "board": "E18",
+   "source": "poster",
+   "asset_id": "af7f79cd-6540-523f-8749-37e8c4384b93",
+   "kind": "item",
+   "item": "Woven rattan pendant",
+   "category": "pendant",
+   "rooms": [
+    "Living",
+    "Dining"
+   ],
+   "box": [
+    299,
+    200,
+    451,
+    344
+   ],
+   "low_res": false,
+   "conf": 0.95,
+   "how": "numbered"
+  },
+  {
+   "n": 45,
+   "board": "MB-330",
+   "source": "poster",
+   "asset_id": "95c8474b-39f4-5f1e-8eae-48765065e52a",
+   "kind": "seen",
+   "category": "mirror",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    888,
+    400,
+    989,
+    564
+   ],
+   "low_res": true,
+   "conf": 0.9
+  },
+  {
+   "n": 46,
+   "board": "MB-189",
+   "source": "poster",
+   "asset_id": "b95592cf-67df-59c2-a19b-3e2339aa0c95",
+   "kind": "seen",
+   "category": "coffee_table",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    919,
+    1188,
+    1102,
+    1380
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 47,
+   "board": "MB-189",
+   "source": "poster",
+   "asset_id": "b95592cf-67df-59c2-a19b-3e2339aa0c95",
+   "kind": "item",
+   "item": "Ash coffee table",
+   "category": "coffee_table",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    195,
+    606,
+    376,
+    731
+   ],
+   "low_res": false,
+   "conf": 0.95,
+   "how": "numbered"
+  },
+  {
+   "n": 48,
+   "board": "MB-034",
+   "source": "poster",
+   "asset_id": "09edf0ef-b585-58df-a0e4-6e6026e336d6",
+   "kind": "seen",
+   "category": "bookshelf",
+   "rooms": [
+    "Living",
+    "Study"
+   ],
+   "box": [
+    471,
+    500,
+    641,
+    758
+   ],
+   "low_res": false,
+   "conf": 0.95
+  },
+  {
+   "n": 49,
+   "board": "MB-348",
+   "source": "poster",
+   "asset_id": "8be647a3-4647-5736-986c-af740edcb47c",
+   "kind": "item",
+   "item": "Modular low sofa",
+   "category": "sofa",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    591,
+    742,
+    871,
+    1030
+   ],
+   "low_res": false,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 50,
+   "board": "LUX-16",
+   "source": "poster",
+   "asset_id": "c4d2308f-c2ea-5cec-a772-06bd15cf47a8",
+   "kind": "item",
+   "item": "Sapphire velvet sofa",
+   "category": "sofa",
+   "rooms": [
+    "Living"
+   ],
+   "box": [
+    536,
+    1113,
+    862,
+    1329
+   ],
+   "low_res": false,
+   "conf": 0.95,
+   "how": "numbered"
+  },
+  {
+   "n": 51,
+   "board": "MB-513",
+   "source": "vibe board",
+   "asset_id": "4a69252a-13ea-59f1-a3fb-bdc38c5b8d2c",
+   "kind": "seen",
+   "category": "study_table",
+   "rooms": [
+    "Study",
+    "Kids room"
+   ],
+   "box": [
+    447,
+    952,
+    517,
+    1014
+   ],
+   "low_res": true,
+   "conf": 0.9
+  },
+  {
+   "n": 52,
+   "board": "MB-325",
+   "source": "poster",
+   "asset_id": "98468198-a311-5160-831b-f09c64d3bef5",
+   "kind": "seen",
+   "category": "paint",
+   "rooms": [
+    "Whole home"
+   ],
+   "box": [
+    911,
+    347,
+    1200,
+    617
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 53,
+   "board": "MB-444",
+   "source": "vibe board",
+   "asset_id": "6afb238e-2dde-51af-8944-4fbe68a5b42d",
+   "kind": "item",
+   "item": "Dried grass",
+   "category": "planters",
+   "rooms": [
+    "Living",
+    "Balcony"
+   ],
+   "box": [
+    365,
+    243,
+    436,
+    382
+   ],
+   "low_res": false,
+   "conf": 0.95,
+   "how": "numbered"
+  },
+  {
+   "n": 54,
+   "board": "E15",
+   "source": "poster",
+   "asset_id": "11d980a7-9f49-509c-a33d-f5a3bd5656de",
+   "kind": "seen",
+   "category": "rug",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    257,
+    624,
+    802,
+    820
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 55,
+   "board": "MB-024",
+   "source": "vibe board",
+   "asset_id": "b76ca06c-60a1-5cd5-87d0-cb12161b58ec",
+   "kind": "seen",
+   "category": "dining_chair",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    93,
+    1260,
+    141,
+    1320
+   ],
+   "low_res": true,
+   "conf": 0.9
+  },
+  {
+   "n": 56,
+   "board": "MB-092",
+   "source": "vibe board",
+   "asset_id": "c78389a9-23cd-526f-bea4-fa4d4cb1af30",
+   "kind": "seen",
+   "category": "bed",
+   "rooms": [
+    "Master bedroom",
+    "Bedroom"
+   ],
+   "box": [
+    335,
+    804,
+    452,
+    881
+   ],
+   "low_res": false,
+   "conf": 0.9
+  },
+  {
+   "n": 57,
+   "board": "MB-288",
+   "source": "poster",
+   "asset_id": "bc515760-e323-5277-bf8a-cf8e72daab46",
+   "kind": "seen",
+   "category": "dining_table",
+   "rooms": [
+    "Dining"
+   ],
+   "box": [
+    181,
+    1400,
+    303,
+    1484
+   ],
+   "low_res": true,
+   "conf": 0.95
+  },
+  {
+   "n": 58,
+   "board": "MIN-20",
+   "source": "poster",
+   "asset_id": "bd3e314e-c2d3-5424-b8ba-cb982a16908f",
+   "kind": "seen",
+   "category": "rug",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    537,
+    1225,
+    848,
+    1340
+   ],
+   "low_res": true,
+   "conf": 0.85
+  },
+  {
+   "n": 59,
+   "board": "MB-090",
+   "source": "poster",
+   "asset_id": "492851f0-e300-5295-9523-ddfcd4427223",
+   "kind": "item",
+   "item": "Silk cushions",
+   "category": "cushions",
+   "rooms": [
+    "Living",
+    "Master bedroom"
+   ],
+   "box": [
+    533,
+    596,
+    602,
+    664
+   ],
+   "low_res": true,
+   "conf": 0.9,
+   "how": "numbered"
+  },
+  {
+   "n": 60,
+   "board": "MB-409",
+   "source": "vibe board",
+   "asset_id": "687fb340-11b8-504a-ab59-0abe30031432",
+   "kind": "seen",
+   "category": "pendant",
+   "rooms": [
+    "Living",
+    "Dining"
+   ],
+   "box": [
+    163,
+    132,
+    201,
+    180
+   ],
+   "low_res": true,
+   "conf": 0.9
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "crop_embeddings": 89,
+ "near_dupes_collapsed": 3,
+ "swings": 1,
+ "stools": 0,
+ "panelling": {
+  "before": 6,
+  "after": 6,
+  "room_scene": 0,
+  "off_topic": 0,
+  "not_panelling_product": 0
+ },
+ "dup_pairs": [
+  [
+   "eba5eaaf4dfa730308c7bfc45ee3165c517cb62d9156c59b63c728be5bf68ee3",
+   "caa59d672f8b3368ed959c6832585b50ec1c9317cfe87fd8d90d787880ac1ad7"
+  ],
+  [
+   "d678a25726d46d6c267f7bb908b31ce6406b89a79d8c373d3efda3900e8e076d",
+   "39862f4f690a7f868fd29a13501e4062d74eef04ff42ee5ef807925c1b322746"
+  ],
+  [
+   "e39c5b356eadb017d15266e86ea806f27b04b5982d95946f0c38306805d85ebc",
+   "865378cfb4ccf14e9c11169ca4102e4dd5bbbc9359ccec2b1a70f762ad7bd2db"
+  ]
+ ]
+}
