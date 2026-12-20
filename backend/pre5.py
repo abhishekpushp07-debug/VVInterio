@@ -66,6 +66,11 @@ def from_card(c, state, label):
     return item(state, c.get("title") or "", ref(c.get("asset_id"), None), label, c.get("details"), c["key"], c.get("category"))
 
 
+async def vv_site(uid):
+    u = uid and await db.units.find_one({"id": uid}, {"_id": 0, "site_id": 1})
+    return bool(u and await db.sites.find_one({"id": u["site_id"], "vv1": True}, {"_id": 1}))
+
+
 async def flat_of(sid):
     s, fid, uid = await card1.ctx(sid)
     p = await present2.unit_pack(uid)
@@ -78,6 +83,7 @@ async def hub_data(fid, uid, lst):
     det = await vv_details(rows)
     whole = [pick(r, det, "Whole home look" if r["kind"] in LOOKS else r.get("source") or "Whole home") for r in rows if not r.get("room_id") and r["kind"] not in ("pattern", "product")]
     spaces, missing = [], []
+    fill = await plan_filled(fid, uid)
     for sp in lst:
         mine = [r for r in rows if r.get("room_id") == sp["id"]]
         cats = sp.get("categories") or []
@@ -105,13 +111,13 @@ async def hub_data(fid, uid, lst):
             else:
                 its = []
             out_c.append({"id": c["id"], "name": c["name"], "state": "picked" if ps else "default" if dflt else "missing", "items": its})
-        missing += missing_in(sp, mine)
+        missing += missing_in(sp, mine, fill.get(sp["id"]))
         extras = [pick(r, det, r.get("source")) for r in mine if r["key"] not in used]
         spaces.append({"id": sp["id"], "name": sp["name"], "size": size(sp), "looks": looks, "pattern": pattern, "categories": out_c, "extras": extras})
     return {"whole": whole, "spaces": spaces, "missing": missing}
 
 
-def missing_in(sp, mine):
+def missing_in(sp, mine, filled=()):
     """HRT1: the one 'to choose' rule (Confirm sheet + Heart). A room's pattern is to choose when the room offers patterns and has
     no pick and no default; a product category (allow-several or not) when it has no pick and no default — unless it is optional.
     `mine` = this room's available selections."""
@@ -119,10 +125,21 @@ def missing_in(sp, mine):
     if sp.get("patterns") and not any(r["kind"] == "pattern" for r in mine) and not any(x.get("default") for x in sp["patterns"]):
         out.append({"space_id": sp["id"], "space": sp["name"], "category_id": None, "category": "Pattern"})
     for c in sp.get("categories") or []:
-        if c.get("optional") or any(r.get("category_id") == c["id"] for r in mine) or any(x.get("default") for x in c.get("products") or []):
+        if c.get("optional") or any(r.get("category_id") == c["id"] for r in mine) or any(x.get("default") for x in c.get("products") or []) or \
+                (filled and roomplan_norm(c["name"]) in filled):  # SEL1: the vibe fills it (or it was left out)
             continue
         out.append({"space_id": sp["id"], "space": sp["name"], "category_id": c["id"], "category": c["name"]})
     return out
+
+
+def roomplan_norm(name):
+    from roomplan import norm
+    return norm(name)
+
+
+async def plan_filled(fid, uid):
+    import roomplan
+    return roomplan.filled(await roomplan.plan(fid, uid))
 
 
 def size(sp):
@@ -153,8 +170,8 @@ async def hub_for(fid, uid, lst):
             "Inspirational / WoA picks with source; Whole home on top; '<n> to choose'; latest version + 'Changed since'. Non-VV flats → {vv: false}")
 async def hub(sid: str, user=Depends(front)):
     s, fid, uid, lst = await flat_of(sid)
-    if not lst:
-        return {"vv": False}
+    if not lst:  # SEL1: older families confirm too (a VV flat without a model still can't)
+        return {"vv": False} if not uid or await vv_site(uid) else await older_hub(fid, uid)
     import book2
     return {**await hub_for(fid, uid, lst), "book_leaves_out": await book2.leaves_out(fid, uid)}  # BOOK2: shown on the Confirm sheet
 
@@ -164,7 +181,7 @@ def sel_pages(title_of, groups, eyebrow):
     """'Your selections': one page or more per space — large images, names, size · material · finish. Never prices."""
     out = []
     for g in groups:
-        its = [x for x in g["items"] if x.get("asset_id") or x.get("img")]
+        its = [x for x in g["items"] if x.get("asset_id") or x.get("img") or x.get("plan")]  # SEL1 plan rows print even without a picture
         if not its and not g.get("missing"):
             continue
         chunks = [its[i:i + PER_PAGE] for i in range(0, len(its), PER_PAGE)] or [[]]
@@ -230,15 +247,49 @@ async def pdf_of(book):
     return data
 
 
-async def confirm_book(fid, uid, lst, snap, n, at):
-    """GAL2: Confirm always gets a book — rich → rich without pictures → the simple VV book; each step down is logged with its Ref."""
+async def older_snap(fid, uid):
+    """SEL1: an older family's version — its room plan (hearted, Items & swaps, the look's items; read only) + whole-home hearts."""
+    import roomplan
+    pl = await roomplan.plan(fid, uid)
+    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid, "kind": {"$ne": "jewel"}}, {"_id": 0}).sort("at", 1)]
+    det = await vv_details(rows)
+    ids = {rm["id"] for rm in pl["rooms"]}
+    st = {"hearted": "picked", "swapped": "picked", "vibe": "default", "default": "default"}
+    spaces = []
+    for rm in pl["rooms"]:
+        mine = [r for r in rows if r.get("room_id") == rm["id"]]
+        refs = {p.get("item_ref") for p in rm["products"]}
+        prods = [{**item(st[p["source"]], p["title"], ref(p.get("asset_id"), None), f"{p['category'].capitalize()} · {p['label']}", key=p.get("item_ref"), category=p["category"],
+                         source=p["label"]), "plan": True} for p in rm["products"] if p["source"] in st]
+        spaces.append({"id": rm["id"], "name": rm["name"], "size": None, "looks": [pick(r, det, "Look") for r in mine if r.get("look")],
+                       "pattern": item("missing", "Pattern", ref(None, None), "Not chosen"), "categories": [],
+                       "extras": prods + [pick(r, det, r.get("source")) for r in mine if not r.get("look") and r["key"] not in refs]})
+    whole = [pick(r, det, "Look" if r.get("look") else r.get("source") or "Whole home") for r in rows if not r.get("room_id") or r["room_id"] not in ids]
+    return {"whole": whole, "spaces": spaces, "missing": []}, [{"id": rm["id"], "name": rm["name"]} for rm in pl["rooms"]]
+
+
+async def older_hub(fid, uid):
+    snap, _ = await older_snap(fid, uid)
+    vs = await versions(fid, uid)
+    cur, last = digest(snap), (vs[0] if vs else None)
+    return {"vv": False, "older": True, "whole": snap["whole"], "spaces": snap["spaces"], "missing": [], "n_missing": 0, "hash": cur,
+            "version": last and {"n": last["n"], "at": last["at"], "changed": last["hash"] != cur},
+            "versions": [{"n": v["n"], "at": v["at"], "by": v["by"], "counts": v["counts"], "pages": v.get("pdf_pages")} for v in vs]}
+
+
+async def confirm_book(fid, uid, lst, snap, n, at, older=False):
+    """GAL2: Confirm always gets a book — rich → rich without pictures → the simple VV book; each step down is logged with its Ref.
+    SEL1: older families get the plan-built book (their rooms from the plan) straight away."""
     import book2
-    try:
-        book = await book2.vv_rich(fid, uid, lst, n, at)  # BOOK2: new versions get the richer book (earlier versions are never rebuilt)
-    except Exception as e:  # noqa: BLE001
-        ref = failure("Confirm", "rich book", e, "book_failed").message[-8:]
+    if older:
         book = await vv_book(fid, uid, lst, snap, n, at)
-        return book, await pdf_of(book), f"made as the simple book (Ref {ref})"
+    else:
+        try:
+            book = await book2.vv_rich(fid, uid, lst, n, at)  # BOOK2: new versions get the richer book (earlier versions are never rebuilt)
+        except Exception as e:  # noqa: BLE001
+            ref = failure("Confirm", "rich book", e, "book_failed").message[-8:]
+            book = await vv_book(fid, uid, lst, snap, n, at)
+            return book, await pdf_of(book), f"made as the simple book (Ref {ref})"
     try:
         return book, await pdf_of(book), None
     except Exception as e:  # noqa: BLE001 — a picture reportlab can't handle: the same book without pictures
@@ -268,18 +319,22 @@ async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
 async def _confirm(sid, b, user):
     from storage import put_object
     s, fid, uid, lst = await flat_of(sid)
-    if not lst:  # GAL2: plain words, never "Confirm is for Veena Vatika flats"
-        u = await db.units.find_one({"id": uid}, {"_id": 0, "site_id": 1}) if uid else None
-        vv = bool(u and await db.sites.find_one({"id": u["site_id"], "vv1": True}, {"_id": 1}))
-        raise AppError(400, f"Couldn't confirm — {NO_MODEL}" if vv else "Couldn't confirm — Confirm works for Veena Vatika flats for now; this family's book is in Summary → Book",
-                       code="no_model" if vv else "not_vv")
-    snap = await hub_data(fid, uid, lst)
+    older = False
+    if not lst:  # GAL2: plain words
+        if await vv_site(uid):
+            raise AppError(400, f"Couldn't confirm — {NO_MODEL}", code="no_model")
+        snap, lst = await older_snap(fid, uid)  # SEL1: Confirm works for every family
+        if not lst and not snap["whole"]:
+            raise AppError(400, "Couldn't confirm — nothing is chosen for this flat yet: heart a look or items first", code="nothing_chosen")
+        older = True
+    else:
+        snap = await hub_data(fid, uid, lst)
     if snap["missing"] and not b.anyway:
         raise AppError(409, f"{len(snap['missing'])} to choose", fields=[f"{m['space']} · {m['category']}" for m in snap["missing"]])
     await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
     last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1}, sort=[("n", -1)])
     n, at = (last or {}).get("n", 0) + 1, now_iso()
-    book, data, note = await confirm_book(fid, uid, lst, snap, n, at)
+    book, data, note = await confirm_book(fid, uid, lst, snap, n, at, older)
     path = f"pre5/{fid}/{uid}/v{n}-{hashlib.sha256(data).hexdigest()[:12]}.pdf"
     try:
         await run_in_threadpool(put_object, path, data, "application/pdf")  # Emergent storage, written once
@@ -295,7 +350,7 @@ async def _confirm(sid, b, user):
         raise AppError(409, "Someone just confirmed — please refresh")
     await card1.audit(user, fid, "confirm", f"v{n}", f"Version {n}", [f"{counts['picked']} picked · {counts['default']} default · {counts['missing']} not chosen"])
     await card1.ping(sid, None)
-    out = await hub_for(fid, uid, lst)
+    out = await older_hub(fid, uid) if older else await hub_for(fid, uid, lst)
     if note:
         out["confirm_note"] = f"Confirmed — the book was {note}"
     return out
