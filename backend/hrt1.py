@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 import card1
+import hj3
 import pre5
 import present2
 from core import AppError, db
@@ -88,11 +89,13 @@ async def heart_data(fid, uid):
         extra_pats = [row(r, det, "Pattern", r["key"] in lock) for r in pats] if not vv else [row(r, det, "Pattern") for r in pats[:-1]]
         products = [row(r, det, r.get("category") or r.get("source"), r["key"] in lock) for r in mine if r["id"] not in used and r.get("kind") == "product"]
         used |= {x["id"] for x in products}
+        jewels = [row(r, det, "Home Jewels") for r in await hj3.jewel_rows(mine) if r["id"] not in used]  # HJ3: approved jewels only
+        used |= {r["id"] for r in mine if r.get("kind") == "jewel"}
         picks = [row(r, det, r.get("source"), r["key"] in lock) for r in mine if r["id"] not in used]
         n = len(mine)
         total_missing += len(missing)
         out.append({"id": sp["id"], "name": sp["name"], "size": pre5.size(sp) if vv else None, "looks": looks, "pattern": pattern, "patterns": extra_pats,
-                    "categories": cats, "products": products, "picks": picks, "jewels": [], "n": n, "to_choose": len(missing), "missing": missing})
+                    "categories": cats, "products": products, "picks": picks, "jewels": jewels, "n": n, "to_choose": len(missing), "missing": missing})
     whole = [row(r, det, "Whole home", r["key"] in lock) for r in rows if not r.get("room_id") or r.get("room_id") not in ids]
     n_all = len(rows)
     return {"vv": vv, "rooms": out, "whole": {"id": None, "name": "Whole home", "items": whole, "n": len(whole)},

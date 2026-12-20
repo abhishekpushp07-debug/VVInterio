@@ -232,7 +232,7 @@ async def get_selections(sid: str, user=Depends(front)):
 
 class HeartIn(BaseModel):
     key: str = Field(..., max_length=200)
-    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product", "item", "gallery_vibe", "board", "palette"]
+    kind: Literal["design", "poster", "picture", "specific", "starter", "vibe", "colour", "pattern", "product", "item", "gallery_vibe", "board", "palette", "jewel"]
     title: str = ""
     asset_id: Optional[str] = None
     img: Optional[str] = None
@@ -282,6 +282,8 @@ async def heart(sid: str, b: HeartIn, user=Depends(front)):
     if b.look and b.kind not in WHOLE_KINDS:
         raise AppError(400, "Only boards, home vibes and designs can be a room's look")
     prev = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
+    import hj3
+    before = await hj3.room_status(fid, uid)  # HJ3: Room complete moment
     targets = [None] if b.whole else list(dict.fromkeys(b.rooms))
     rc = await room_cats(uid) if b.category_name and not b.category_id else {}
     cat = {}  # room → (category_id, allow_several): the flat's own category of that name, else a named one
@@ -315,7 +317,7 @@ async def heart(sid: str, b: HeartIn, user=Depends(front)):
     for r in replaced:
         await audit(user, fid, "replaced", r["key"], r.get("title"), [r.get("room") or "Whole home"])
     await audit(user, fid, "heart", b.key, b.title, [x["room"] for x in new])
-    return {**(await state(fid, uid)), "replaced": [r.get("title") or r["key"] for r in replaced], "undo_id": undo}
+    return {**(await state(fid, uid)), "replaced": [r.get("title") or r["key"] for r in replaced], "undo_id": undo, "complete": await hj3.check_moment(sid, fid, uid, before)}
 
 
 async def _undo(fid, uid, prev, mirrors):
@@ -352,6 +354,8 @@ async def undo(sid: str, b: UndoIn, user=Depends(front)):
     u = await db.card1_undo.find_one({"id": b.undo_id, "family_id": fid, "unit_id": uid, "kind": {"$ne": "hrt1"}}, {"_id": 0})  # HRT1 undos restore rows via /hrt1
     if not u or u["expires_at"] < datetime.now(timezone.utc).isoformat():
         raise AppError(409, "Undo has expired")
+    import hj3
+    before = await hj3.room_status(fid, uid)
     await db.card1_selections.delete_many({"family_id": fid, "unit_id": uid})
     if u["prev"]:
         await db.card1_selections.insert_many([dict(x) for x in u["prev"]])
@@ -360,7 +364,7 @@ async def undo(sid: str, b: UndoIn, user=Depends(front)):
     await db.card1_undo.delete_one({"id": u["id"]})
     await ping(sid, None)
     await audit(user, fid, "undo", None, None, sorted({r.get("room") or "Whole home" for r in u["prev"]}))
-    return await state(fid, uid)
+    return {**(await state(fid, uid)), "complete": await hj3.check_moment(sid, fid, uid, before)}
 
 
 @router.get("/{sid}/audit", summary="PRE4: this family's heart / replace / remove / undo log (who, item, room, time)")

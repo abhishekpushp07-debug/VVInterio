@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { jewelsOn } from "./JewelStore";
 import { toast } from "sonner";
 import { ArrowRightLeft, Download, Heart, Trash2 } from "lucide-react";
 import { api, errMsg } from "../lib/api";
@@ -66,13 +67,15 @@ function Room({ sp, a, vv }) {
     ...(sp.pattern ? [[sp.pattern, "Pattern", () => a.go("pattern", sp.id)]] : []), ...sp.patterns.map((it) => [it, "Pattern"]),
     ...sp.categories.flatMap((c) => (c.items.length ? c.items : [{ state: "missing", title: c.name, id: null }]).map((it, i) => [it, c.name, i === 0 && (() => a.go("specific", sp.id, c.id))])),
     ...sp.products.map((it) => [it, it.label || "Product"]), ...sp.picks.map((it) => [it, it.label || "Inspiration"]),
+    ...(sp.jewels || []).map((it) => [it, "Home Jewels"]),
   ] : sp.items.map((it) => [it, it.label === "Whole home" ? "Whole home" : it.label || "Whole home"]);
   const list = rows.filter(([it]) => it.state !== "missing" && pic(it)).map(([it]) => it);
   return <section id={`heart-room-${sp.id || "whole"}`} data-room={sp.id || "whole"} className="heart-room scroll-mt-28 space-y-3" data-testid={`heart-room-${sp.id || "whole"}`}>
     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1"><h3 className="font-serif text-2xl text-ink sm:text-3xl">{sp.name}</h3>
       <span className="text-sm font-semibold text-[#A2384B]" data-testid={`heart-room-${rid}-count`}>{sp.n} ♥</span>
       {vv && sp.to_choose > 0 && <span className="text-sm text-ink/60" data-testid={`heart-room-${sp.id}-to-choose`}>{sp.to_choose} to choose</span>}
-      {sp.size && <span className="ml-auto text-xs text-ink/45">{sp.size}</span>}</div>
+      {sp.size && <span className="ml-auto text-xs text-ink/45">{sp.size}</span>}
+      {sp.id && a.jewels && <button type="button" onClick={() => a.jewels(sp.id)} className={`${sp.size ? "" : "ml-auto "}min-h-[36px] text-sm font-semibold text-[#17628D] underline-offset-4 hover:underline`} data-testid={`heart-room-${sp.id}-jewels`}>See Home Jewels for {sp.name}</button>}</div>
     {rows.length ? <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 lg:grid-cols-6">
       {rows.map(([it, name, go], i) => <Tile key={`${it.id || it.key || name}${i}`} it={it} name={name} t={t(i)} a={a} go={vv ? go : null} onOpen={() => a.open(list, list.indexOf(it))} />)}</div>
       : <p className="text-sm text-ink/45" data-testid={`heart-room-${rid}-empty`}>Nothing hearted here yet</p>}
@@ -110,6 +113,8 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   const [ask, setAsk] = useState(null);
   const [view, setView] = useState(null);
   useRoomInView(d, onRoom);
+  const [jw, setJw] = useState(false);
+  useEffect(() => { jewelsOn().then(setJw); }, []);
   useEffect(() => {  // "Back to Heart": the same room and scroll position
     const b = d?.rooms && JSON.parse(sessionStorage.getItem(backKey(sid)) || "null");
     if (!b) return;
@@ -124,6 +129,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   };
   const a = {
     targets: d.targets, whole: d.kinds_whole || [], items: onItems,
+    jewels: jw ? (room) => patch({ chapter: "jewels", focus: { jewel_room: room } }) : null,  // HJ3
     go: (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat, y: window.scrollY })); patch({ chapter: "inspiration", sub, focus: { p3_space: space, p3_cat: cat || null } }); },
     open: (list, i) => { if (i < 0) return; setView({ list: list.map(asCard), i }); patch({ viewer: { asset_id: list[i].asset_id, caption: list[i].title, key: list[i].key } }); },
     remove: async (it) => { try { after(await api.post(`/hrt1/${sid}/remove`, { id: it.id }), `Removed ${it.title}`); } catch (e) { toast.error(e?.response?.status === 409 ? errMsg(e) : FAIL); } },

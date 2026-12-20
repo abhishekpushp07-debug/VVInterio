@@ -18,11 +18,12 @@ from families import display_name, front
 
 router = APIRouter(prefix="/api/book2", tags=["BOOK2 book for every family"])
 
-VV_CHAPTERS = ("home", "indesign", "rooms", "inspiration", "closing")
+VV_CHAPTERS = ("home", "indesign", "rooms", "inspiration", "jewels", "closing")
 OLDER_CHAPTERS = {"home": ("home",), "rooms": ("room",), "colours": ("palette",), "loved": ("loved",), "selections": ("selections",), "closing": ("closing",)}
 LOOKS = set(hrt1.LOOK_KINDS)
 PRICE = re.compile(r"₹|\bprice|\bcost|\bmrp\b|\brs\.?\s?\d", re.I)
 PER_LOVED = 9
+PER_JEWEL = 6
 
 
 def short(s, n=70):
@@ -97,12 +98,12 @@ async def plan_page(uid):
     return ((pl or {}).get("pages") or [{}])[0].get("asset_id") if pl and pl.get("kind") == "pages" else None
 
 
-def loved_pages(title, groups, eyebrow):
+def loved_pages(title, groups, eyebrow, per=PER_LOVED):
     out = []
     for name, its in groups:
         its = [tile(i) for i in its if i.get("asset_id") or i.get("img")]
-        for j in range(0, len(its), PER_LOVED):
-            out.append({"kind": "loved", "title": f"{title} · {name}" + (" (continued)" if j else ""), "eyebrow": eyebrow, "hearts": its[j:j + PER_LOVED], "note": ""})
+        for j in range(0, len(its), per):
+            out.append({"kind": "loved", "title": f"{title} · {name}" + (" (continued)" if j else ""), "eyebrow": eyebrow, "hearts": its[j:j + per], "note": ""})
     return out
 
 
@@ -144,7 +145,8 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
         gs = [(sp["name"], [i for i in sp["picks"] if i.get("kind") not in LOOKS]) for sp in rooms]
         gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") not in LOOKS]))
         pages += loved_pages("Inspiration", [g for g in gs if g[1]], eyebrow)
-    # Home Jewels: hidden until Phase 22
+    if on(opts, "jewels"):  # HJ3: hearted (approved) jewels per room, up to 6 a page
+        pages += loved_pages("Home Jewels", [(sp["name"], sp["jewels"]) for sp in rooms if sp.get("jewels")], eyebrow, PER_JEWEL)
     if on(opts, "closing"):
         st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}
         pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": fam})
@@ -163,7 +165,7 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
 async def leaves_out(fid, uid):
     """Chapters switched off in Book options (labels) — shown on the Confirm sheet before a version is frozen with them."""
     o = await options(fid, uid)
-    lab = {"home": "Your home", "indesign": "InDesign hearts", "rooms": "Each room", "inspiration": "Inspiration", "closing": "Closing"}
+    lab = {"home": "Your home", "indesign": "InDesign hearts", "rooms": "Each room", "inspiration": "Inspiration", "jewels": "Home Jewels", "closing": "Closing"}
     return [lab[k] for k in VV_CHAPTERS if not on(o, k)]
 
 
@@ -171,9 +173,16 @@ async def older_filtered(fid, uid, book):
     """Older families: the Book options chapters off → those page kinds left out; no options saved → the very same book object."""
     opts = await options(fid, uid)
     off = {k for ch, ks in OLDER_CHAPTERS.items() if not on(opts, ch) for k in ks}
-    if not off:
+    jw = []
+    if on(opts, "jewels"):  # HJ3: hearted jewels per room (only when there are some — otherwise the very same book)
+        h = await hrt1.heart_data(fid, uid)
+        jw = loved_pages("Home Jewels", [(sp["name"], sp["jewels"]) for sp in h["rooms"] if sp.get("jewels")], (book["pages"][-1] if book["pages"] else {}).get("eyebrow"), PER_JEWEL)
+    if not off and not jw:
         return book
     pages = [dict(p) for p in book["pages"] if p["kind"] not in off]
+    if jw:
+        at = next((i for i, p in enumerate(pages) if p["kind"] == "closing"), len(pages))
+        pages[at:at] = jw
     for i, p in enumerate(pages):
         p["n"] = i + 1
     return {**book, "pages": pages, "total": len(pages)}

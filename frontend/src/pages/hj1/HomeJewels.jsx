@@ -5,7 +5,7 @@ import { api, BASE, errMsg } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { PageHead } from "../../components/glass";
 import { Categories, Report, STATUSES, dark, pill } from "./parts";
-import { Banner, BulkTags, Coverage, Dupes, Facets, exportCsv, undoToast } from "./curate";
+import { Banner, BulkTags, Coverage, Dupes, Facets, Hj3Settings, exportCsv, undoToast } from "./curate";
 import { Jewel } from "./Jewel";
 
 // HJ1/HJ2 — Studio → Home Jewels: categories, review queue with facets (Owner approves / un-approves; Designer holds, rejects, edits tags) with bulk + Undo,
@@ -90,6 +90,7 @@ export default function HomeJewels() {
       {owner && <button className={pill} onClick={exportCsv} data-testid="hj-export-csv"><Download className="h-3.5 w-3.5" />Export CSV</button>}
     </PageHead>
     <Banner sum={sum} />
+    {owner && <Hj3Settings />}
     <div className="mb-6 flex flex-wrap gap-2">
       {tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={tab === k ? dark : pill} data-testid={`hj-tab-${k}`}>{l}</button>)}
       {["queue", "check"].includes(tab) && <select value={cat || ""} onChange={(e) => setCat(e.target.value || null)} className="glass min-h-[40px] rounded-full px-4 text-xs font-semibold" data-testid="hj-queue-category">

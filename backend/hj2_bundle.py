@@ -20,7 +20,7 @@ async def export(d, out=DIR, read=None):
     import media
     read = read or (lambda aid: media._serve(aid, "original"))
     os.makedirs(os.path.join(out, "files"), exist_ok=True)
-    items = await d.hj_items.find({"status": {"$in": STATUSES}}, {"_id": 0, "ai": 0, "tag_raw": 0}).to_list(5000)
+    items = await d.hj_items.find({"status": {"$in": STATUSES}, "uitest": {"$exists": False}}, {"_id": 0, "ai": 0, "tag_raw": 0}).to_list(5000)
     assets = await d.assets.find({"id": {"$in": [i["asset_id"] for i in items]}}, {"_id": 0}).to_list(5000)
     files = {}
     for a in assets:

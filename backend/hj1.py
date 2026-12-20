@@ -243,7 +243,7 @@ def _search(cat_terms, page=1, key=""):
 async def run_category(key, name, terms, known_sha, known_ph, rep):
     c = await db.hj_categories.find_one({"key": key}, {"us_n": 1, "us2_n": 1})
     _UNSPLASH[key], _UNSPLASH[f"{key}:2"] = c.get("us_n", 0), c.get("us2_n", 0)  # next Unsplash term/page survives restarts
-    ready = await db.hj_items.count_documents({"category": key, "status": {"$in": ["ready", "approved"]}})
+    ready = await db.hj_items.count_documents({"category": key, "status": {"$in": ["ready", "approved"]}, "uitest": {"$exists": False}})  # HJ3 fixture jewels never count
     READY[key] = ready
     for page in range(1, 61):
         if ready < (KEEP if page <= 5 else TARGET) and await spent() < AIM_INR:  # Unsplash-only pages stop at the target

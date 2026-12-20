@@ -27,7 +27,7 @@ def arg(k, d=None):
 
 async def main():
     st = ["ready", "approved"] if "--live" in sys.argv else ["ready"]
-    q = {"status": {"$in": st}}
+    q = {"status": {"$in": st}, "uitest": {"$exists": False}}
     if arg("--category"):
         q["category"] = arg("--category")
     rows = await db.hj_items.find(q, {"_id": 0, "id": 1, "asset_id": 1, "category": 1, "jewel_title": 1}).sort("id", 1).to_list(5000)

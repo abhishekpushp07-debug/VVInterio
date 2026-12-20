@@ -22,6 +22,7 @@ import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
 import { InspirationShell } from "../../present2/InspirationShell";
 import { loadPicks, PicksStrip } from "../../present2/PicksStrip";
+import { JewelStore, jewelsOn } from "../../present2/JewelStore";
 
 function Untyped({ sid, k }) {
   return <main className="mt-8" data-testid={`chapter-${k}-vv`}><PicksStrip sid={sid} testid={`p3-picks-${k}`} />
@@ -44,6 +45,12 @@ export default function Present({ vv } = {}) {
   const [compact, setCompact] = useState(false);
   const [back, setBack] = useState(null);  // INSP2: the chapter staff jumped from with the top-bar Inspiration button
   const lastFocus = useRef({});
+  const [jw, setJw] = useState(false);  // HJ3: the Home Jewels chapter (approved jewels + Owner setting)
+  useEffect(() => { jewelsOn().then(setJw); }, []);
+  useEffect(() => {  // HJ3: "<Room> is complete" toast after any family heart action
+    const id = api.interceptors.response.use((r) => { if (r.data?.complete?.message) toast.success(r.data.complete.message, { id: `complete-${r.data.complete.room_id}`, duration: 6000 }); return r; });
+    return () => api.interceptors.response.eject(id);
+  }, []);
   useEffect(() => {  // PRES1: on phones the header folds to the chapter bar while scrolling, so the cards stay visible
     const on = () => setCompact(window.innerWidth < 768 && window.scrollY > 60);
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
@@ -82,18 +89,19 @@ export default function Present({ vv } = {}) {
   const reloadAll = () => { loadFam(f.id); api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); };
   const state = { chapter: s.chapter, family: f.name, guest: !!f.guest, welcome_film: film,
     flat: flat && { label: flat.label, project: flat.project?.name, flat_type: flat.flat_type }, rooms: (flat?.rooms || []).filter((r) => r.scope !== "out") };
-  const idx = CHAPTERS.findIndex((c) => c.key === s.chapter);
+  const chapters = CHAPTERS.filter((c) => c.key !== "jewels" || jw || s.chapter === "jewels");
+  const idx = chapters.findIndex((c) => c.key === s.chapter);
   const room = async (r, scope) => { try { const before = r.scope; setF((await api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope })).data);
     toast.success(`${r.name}: ${scope === "deferred" ? "later" : "in scope"}`, { action: { label: "Undo", onClick: () => api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope: before }).then((x) => setF(x.data)) } }); } catch (e) { toast.error(errMsg(e)); } };
   const showTv = async () => { try { const before = (await api.get(`/present/${sid}`)).data.tv_paired_at; setTv({ ...(await api.post(`/present/${sid}/tv`)).data, before }); } catch (e) { toast.error(errMsg(e)); } };
   const finish = async () => { try { setEnd((await api.post(`/present/${sid}/end`)).data); } catch (e) { toast.error(errMsg(e)); } };
-  const next = CHAPTERS[idx + 1];
+  const next = chapters[idx + 1];
   const wrapWelcome = (node) => (s?.chapter === "welcome" && !s.phone_only ? <Welcome sid={sid} s={s} patch={patch} onNext={() => patch({ chapter: "flat" })} fallback={node} /> : node);  // PRE1
   return (
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
-        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={CHAPTERS} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
+        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={chapters} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
         <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} className="whitespace-nowrap max-sm:min-h-[40px] max-sm:px-4" data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
@@ -111,6 +119,7 @@ export default function Present({ vv } = {}) {
         <h1 className="font-serif text-5xl text-ink">{CHAPTERS.find((c) => c.key === s.chapter)?.title}</h1>
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
         <LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></main>}
+      {s.chapter === "jewels" && <JewelStore sid={sid} patch={patch} initRoom={s.focus?.jewel_room} onFocus={focus} />}
       {untyped && s.chapter === "customise" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} />}
       {typed && s.chapter === "customise" && <HeartTabs tab={s.sub === "items" ? "items" : "hub"} onTab={(k) => patch({ sub: k })} />}
       {typed && s.chapter === "customise" && s.sub !== "items" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} onItems={() => patch({ sub: "items" })} />}
@@ -119,7 +128,7 @@ export default function Present({ vv } = {}) {
       {untyped && s.chapter === "review" && <VvSummary sid={sid} onPage={bookFocus} onDraftPage={(n) => (n ? focus({ book_page: n, book_draft: true }) : focus(null))} fid={f.id} unitId={flat?.unit_id} family={f.family?.name} fallback={<Untyped sid={sid} k="summary" />} />}
       {typed && s.chapter === "review" && <main className="mt-8"><PicksStrip sid={sid} testid="p3-picks-summary" /><BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} /></main>}
       {s.chapter === "flat" && <main className="mt-8"><HomeDetails sid={sid} s={s} patch={patch} onWalk={setP2Walk} /><YourFlat hideWalk={p2Walk} f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
-      {!["indesign", "inspiration", "customise", "moodboards", "review", "flat"].includes(s.chapter) && wrapWelcome(<main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
+      {!["indesign", "inspiration", "jewels", "customise", "moodboards", "review", "flat"].includes(s.chapter) && wrapWelcome(<main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
         <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>
         {!s.phone_only && <aside className={`glass h-fit space-y-4 rounded-[28px] p-5 ${s.chapter === "welcome" ? "mx-auto w-full max-w-[1200px]" : ""}`} data-testid="present-decisions"><div className="eyebrow">Decisions</div>
           {s.chapter === "flat" ? (flat?.rooms || []).filter((r) => r.scope !== "out").map((r) => <div key={r.room_id} className="flex items-center justify-between gap-2 text-sm" data-testid={`decide-room-${r.room_id}`}><span className="font-semibold text-ink">{r.name}</span>

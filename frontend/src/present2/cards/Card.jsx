@@ -91,6 +91,9 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
     <button type="button" onClick={onClose} className={`${round} absolute right-4 top-4`} aria-label="Close" data-testid="card-viewer-close"><X className="h-5 w-5" /></button>
     {list.length > 1 && <><button type="button" onClick={() => go(-1)} className={`${round} absolute left-3 top-1/2 -translate-y-1/2`} aria-label="Previous" data-testid="card-viewer-prev"><ChevronLeft className="h-5 w-5" /></button>
       <button type="button" onClick={() => go(1)} className={`${round} absolute right-3 top-1/2 -translate-y-1/2`} aria-label="Next" data-testid="card-viewer-next"><ChevronRight className="h-5 w-5" /></button></>}
+    {(c.description || c.credit) && <div className="absolute left-5 top-5 max-w-md rounded-2xl bg-black/45 p-4 text-white backdrop-blur" data-testid="card-viewer-text">
+      <p className="font-serif text-2xl" data-testid="card-viewer-title">{c.title}</p>{c.description && <p className="mt-1 text-sm text-white/85" data-testid="card-viewer-description">{c.description}</p>}
+      {c.credit && <p className="mt-2 text-[11px] text-white/65" data-testid="card-viewer-credit">{c.credit}</p>}</div>}
     <div className="absolute bottom-5 flex items-center gap-2">
       {chip && <span className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink" data-testid="card-viewer-chip">{chip}</span>}
       {onHeart && <button type="button" onClick={() => onHeart(c)} className={`${round} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label="Heart" data-testid="card-viewer-heart"><Heart className="h-4 w-4" fill={c.hearted ? "currentColor" : "none"} /></button>}

@@ -16,7 +16,7 @@ from core import AppError, db, now_iso
 
 router = APIRouter(prefix="/api/vv", tags=["VVC2 Veena Vatika meetings"])
 CHAPTER_ORDER = list(fam.CHAPTERS)
-LABELS = {"welcome": "Welcome", "flat": "Your home", "indesign": "InDesign", "inspiration": "Inspiration", "customise": "Heart", "review": "Summary"}
+LABELS = {"welcome": "Welcome", "flat": "Your home", "indesign": "InDesign", "inspiration": "Inspiration", "jewels": "Home Jewels", "customise": "Heart", "review": "Summary"}
 IST = timezone(timedelta(hours=5, minutes=30))
 
 

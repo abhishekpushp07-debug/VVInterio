@@ -89,3 +89,14 @@ export async function exportCsv() {
     URL.revokeObjectURL(a.href);
   } catch (e) { toast.error(errMsg(e)); }
 }
+
+export function Hj3Settings() {  // HJ3: Owner settings — the Present chapter and the TV Room complete moment (default on)
+  const [s, setS] = useState(null);
+  useEffect(() => { api.get("/hj3/settings").then((r) => setS(r.data)).catch(() => {}); }, []);
+  if (!s) return null;
+  const flip = (k) => api.put("/hj3/settings", { [k]: !s[k] }).then((r) => { setS(r.data); toast.success("Saved"); }).catch((e) => toast.error(errMsg(e)));
+  return <div className="mb-5 flex flex-wrap items-center gap-2" data-testid="hj3-settings">
+    {[["chapter", "Home Jewels chapter"], ["moment", "Room complete moment"]].map(([k, l]) => <button key={k} onClick={() => flip(k)} className={s[k] ? dark : pill} aria-pressed={s[k]} data-testid={`hj3-setting-${k}`}>{l}: {s[k] ? "On" : "Off"}</button>)}
+    <span className="text-xs text-ink/50" data-testid="hj3-setting-shows">{s.show_chapter ? "Families see the chapter" : "Hidden from families until a jewel is approved and the chapter is on"}</span>
+  </div>;
+}

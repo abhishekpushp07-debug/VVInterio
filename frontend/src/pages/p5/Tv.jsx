@@ -8,6 +8,7 @@ import { Stage } from "./Stage";
 import { TvTour } from "../../components/fm1/Walkthrough";
 import { TvInspo } from "../../present2/TvInspo";
 import { TvHub } from "../../present2/TvHub";
+import { TvJewels, TvMoment } from "../../present2/TvJewels";
 import { SafeImg } from "../../components/SafeImg";
 
 const tv = axios.create({ baseURL: `${BASE}/api` });
@@ -58,7 +59,8 @@ export default function Tv() {
   return (
     <div className="min-h-screen px-[5vw] py-[5vh]" data-testid="tv-screen">
       {offline && <div className="glass fixed right-6 top-6 rounded-full px-4 py-1.5 text-xs font-semibold text-ink/60" data-testid="tv-offline">Reconnecting…</div>}
-      {s.p3 ? <TvInspo p={s.p3} token={token} /> : s.hub ? <TvHub h={s.hub} token={token} /> : <Stage s={s} tvToken={token} />}
+      {s.p3 ? <TvInspo p={s.p3} token={token} /> : s.hub ? <TvHub h={s.hub} token={token} /> : s.jewels ? <TvJewels j={s.jewels} token={token} /> : <Stage s={s} tvToken={token} />}
+      <TvMoment mo={s.moment} token={token} />
       <TvTour tour={s.tour} />
       {(s.viewer?.asset_id || s.viewer?.src) && <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#FBF8F3] p-[4vh]" data-testid="tv-viewer">
         <SafeImg src={s.viewer.src || `${BASE}/api/public/tv/media/${s.viewer.asset_id}/large?token=${token}`} alt={s.viewer.caption} title={s.viewer.caption} box="h-[70vh] w-[70vw] rounded-3xl" className="max-h-[82vh] max-w-full rounded-3xl object-contain shadow-[0_30px_80px_rgba(31,42,55,0.18)]" data-testid="tv-viewer-image" />

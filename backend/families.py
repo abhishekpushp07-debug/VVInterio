@@ -20,7 +20,7 @@ staff = Depends(current_user)
 front = roles_only(["Owner", "Consultant", "Front desk", "Designer"], "Only the owner, consultants, designers or front desk can manage families")
 film_admin = roles_only(["Owner", "Designer"], "Only the owner or a designer can manage films")
 STATUSES = ["New", "In meeting", "Selected", "Confirmed"]
-CHAPTERS = ["welcome", "flat", "indesign", "inspiration", "customise", "moodboards", "review"]  # INSP2: + inspiration (between Designs and Colours)
+CHAPTERS = ["welcome", "flat", "indesign", "inspiration", "jewels", "customise", "moodboards", "review"]  # HJ3: + jewels (between Inspiration and Heart)  # INSP2: + inspiration (between Designs and Colours)
 EXPIRED = "This code has expired — ask your designer for a new one"
 NOT_PLAYABLE = "This video can't be played here — set it to Unlisted or Public with embedding allowed"
 
@@ -480,6 +480,10 @@ async def tv_state(token: str, request: Request):
 
 async def tv_extra(link, s, f):
     out = await tv_chapter(link, s, f)
+    import hj3
+    m = await hj3.tv_moment(link, s)  # HJ3: "<Room> is complete" for 4 s
+    if m:
+        out["moment"] = m
     tv_t = s.get("tour") and await db.tours.find_one({"id": s["tour"]["tour_id"], "archived": False}, {"_id": 0})
     if tv_t:
         import fm1
@@ -549,6 +553,11 @@ async def tv_chapter(link, s, f):
         ids = {x["asset_id"] for x in ([p["plan2d"]] if p.get("plan2d") else []) + (p.get("views3d") or [])}
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(ids | set(link.get("assets") or []))}})
         return {"your_flat": yf}
+    if s["chapter"] == "jewels":  # HJ3: the TV mirrors the room chip and the aisle (the open jewel via the shared viewer)
+        import hj3
+        j = await hj3.tv_jewels(link, s)
+        if j:
+            return {"jewels": j}
     if s["chapter"] == "customise":
         import hrt1
         import pre5

@@ -3,6 +3,7 @@ Tiny local images only; never calls AI or an external source (REQ-2257)."""
 import asyncio
 import io
 import os
+import re
 import sys
 import uuid
 
@@ -210,4 +211,4 @@ def test_not_in_present_tv_share_book():
         p = os.path.join(root, f)
         if os.path.exists(p):
             src = open(p).read()
-            assert "hj_items" not in src and "import hj" not in src, f
+            assert "hj_items" not in src and not re.search(r"import hj[12]\b", src), f  # HJ3 (approved-only) is the one door

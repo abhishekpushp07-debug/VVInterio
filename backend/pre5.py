@@ -164,7 +164,7 @@ def sel_pages(title_of, groups, eyebrow):
 
 async def older_pages(fid, uid):
     """Older (non-VV) families: a 'Your selections' chapter from their own CARD1 selections, grouped by room — nothing when there are none."""
-    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0}).sort("at", 1)]
+    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid, "kind": {"$ne": "jewel"}}, {"_id": 0}).sort("at", 1)]  # HJ3: jewels have their own chapter
     if not rows:
         return []
     det = await vv_details(rows)
