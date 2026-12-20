@@ -27,6 +27,7 @@ export function Report({ rep }) {
     <div className="glass rounded-2xl p-5"><div className="eyebrow mb-3">All runs ({r.runs}) · last {rep.run?.state}</div>
       {row("Candidates", r.candidates, "hj-report-candidates")}
       {Object.entries(r.by_source || {}).map(([k, v]) => row(`· ${k}`, v, `hj-report-source-${k}`))}
+      {row("Tags done", `${r.tagged ?? 0} · Check tags ${r.check_tags ?? 0}`, "hj-report-tagged")}
       {row("AI spend", `₹${rep.spent_inr} of ₹${rep.cap_inr}`, "hj-report-spend")}
       {rep.run?.report?.stopped && <p className="mt-2 text-xs text-red-700">{rep.run.report.stopped}</p>}</div>
     <div className="glass rounded-2xl p-5"><div className="eyebrow mb-3">Rejected by reason</div>

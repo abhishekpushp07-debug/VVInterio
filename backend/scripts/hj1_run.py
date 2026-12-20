@@ -15,6 +15,7 @@ from core import db, now_iso  # noqa: E402
 
 async def main():
     hj1.BULK = "--no-bulk" not in sys.argv
+    await hj1.ensure()  # picks up new search terms
     rid = uuid.uuid4().hex
     await db.hj_runs.insert_one({"id": rid, "state": "running", "pid": os.getpid(), "by": "HJ1 script", "started_at": now_iso()})
     await hj1.run_all(rid)

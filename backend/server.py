@@ -194,6 +194,8 @@ app.include_router(routes_studio.router)
 app.include_router(routes_library.router)
 import hj1  # noqa: E402
 app.include_router(hj1.router)
+import hj2  # noqa: E402
+app.include_router(hj2.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)

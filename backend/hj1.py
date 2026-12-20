@@ -25,7 +25,7 @@ owner = roles_only(["Owner"], "Only the Owner can run Home Jewels")
 reviewer = roles_only(["Owner", "Designer"], "Only the Owner or a Designer can review Home Jewels")
 
 CAP_INR = 1000.0  # shared HJ1 + HJ2
-AIM_INR = 700.0  # Plan ≤ ₹600; stop at ₹700 to keep ₹300 for HJ2
+AIM_INR = 850.0  # HJ2: collection stops at ₹850 cumulative, keeping ≥ ₹100 for tagging
 MODEL = "gemini-2.5-flash"
 PRICE_USD = (0.30, 2.50)  # per 1M tokens in / out (estimate)
 USD_INR = 88.0
@@ -46,7 +46,7 @@ CATS = [  # (key, name, search terms) — decor only; nothing from PROD1 furnitu
     ("brass_urli", "Brass & urli decor", ["brass decor", "brass bowl flowers", "floating flowers bowl", "brass candle holder", "brass statue decor", "copper pot decor", "brass vessel", "indian brass decor", "brass urli flowers", "brass decor home", "brass bowl flowers floating", "brass lamp decor", "brass pot decor", "copper brass vessel home", "brass bowl", "brass decor table", "brass vase", "brass ornament home"]),
     ("diyas", "Diyas & candle stands", ["diya", "diwali lamps", "candles table decor", "candle holder", "tealight candles", "festival lights home", "candles living room", "lantern candle", "diya lamp", "candle holder decor", "brass candle stand", "clay diya", "tea light holder", "candles home decor", "diwali diya", "oil lamp decor", "candle holder table", "candle lantern home"]),
     ("planters", "Planters & indoor plants", ["indoor plant pot interior", "monstera pot living room", "ceramic planter indoor", "houseplant pot shelf", "snake plant pot", "plant stand indoor", "potted plant living room", "plant pot table", "fiddle leaf fig pot", "succulent pot"]),
-    ("trays", "Trays & bowls", ["decorative tray coffee table", "decorative bowl table", "wooden tray decor", "serving tray decor", "marble tray", "fruit bowl table", "tray with candles", "coffee table tray styling", "decorative bowl fruit", "ceramic bowl decor"]),
+    ("trays", "Trays & bowls", ["decorative tray coffee table", "decorative bowl table", "wooden tray decor", "serving tray decor", "marble tray", "brass tray decor", "tray with candles", "coffee table tray styling", "tray with vase and candles", "ceramic bowl decor"]),
     ("frames", "Photo frames", ["picture frames wall", "gallery wall frames", "photo wall living room", "frame on shelf", "family pictures wall", "framed photograph table", "picture frame home", "photo frames on wall", "photo frames on shelf", "picture frame table", "photo frame wall", "family photo frame", "framed photos sideboard", "photo frame decor", "photo frame on desk", "framed family photo", "frames on dresser", "wooden photo frame"]),
     ("bookends", "Bookends & objects", ["bookshelf decor", "books and vase", "shelf decor", "decorative objects", "sculpture decor home", "ornament shelf", "figurine", "coffee table books decor", "bookends shelf", "decorative objects shelf", "sculpture object shelf decor", "books shelf decor objects", "ceramic sculpture decor", "shelf styling objects", "shelf ornaments", "decor objects table", "ceramic figurine decor", "bookshelf styling"]),
     ("boxes", "Decorative boxes", ["wooden box", "jewelry box", "decorative box", "trinket box", "box decor", "keepsake box", "storage boxes shelf", "carved wooden box", "decorative box wooden", "jewellery box decor", "trinket box table", "storage box decor", "wooden box table", "decorative boxes shelf", "wooden jewelry box", "decorative storage box", "box on table decor", "vintage box decor"]),
@@ -63,13 +63,16 @@ EXCLUDED = [  # proposed, but they clash with PROD1 categories (Specific) — sh
 ]
 BAD_WORDS = re.compile(r"\b(people|person|woman|man|girl|boy|child|baby|bride|wedding|model|portrait|selfie|hotel|restaurant|cafe|bar|office|shop|store|showroom|mall|villa|resort|pool|"
                        r"garden|street|outdoor|beach|mountain|church|temple|mosque|god|goddess|buddha|ganesh|statue|idol|logo|text|sign|sale|christmas|halloween|render|3d|texture|pattern|abstract|bokeh|macro|close-?up|mock-?up|template|night|dark|black-background|low-key|moody|silhouette|beach|forest|landscape|mountains?|street|sky|sea|ocean|park|road|field|meadow|snow|sunset|lake|river|desert|autumn)\b", re.I)
-REASONS = {"small": "Too small", "duplicate": "Duplicate (same file or look)", "prefilter": "Free pre-filter", "people": "People", "deity": "Deity / statue",
+FOOD = re.compile(r"\b(fruits?|apples?|bananas?|oranges|breakfast|brunch|cakes?|cupcakes?|bread|loaf|snacks?|food|meals?|soup(?! plate)|desserts?|pastr(y|ies)|cookies?|biscuits?|croissants?|lemons|limes|grapes|pears?|peaches|mangoes|pomegranates?|vegetables?|veggies|salad|pizza|eating|lunch|dinner|chocolates?|sweets|candy|donuts?|pancakes?|eggs|cheese|nuts|citrus|tomatoes)\b", re.I)
+FOOD_SOFT = re.compile(r"\b(tea(?![- ]?lights?)|teapot|teacups?|coffee(?! table)|cups?|mugs?|beverage|drinks?|juice|wine|honey|kitchenware|tableware|dishware|cooking|harvest|berry|orange|lemon|kitchen|serving|berries|plates? of)\b", re.I)
+REASONS = {"food": "Food is the subject", "small": "Too small", "duplicate": "Duplicate (same file or look)", "prefilter": "Free pre-filter", "people": "People", "deity": "Deity / statue",
            "text": "Text, logo or watermark", "commercial": "Hotel / showroom / office / villa", "outdoor": "Outdoor", "cgi": "Warped / CGI", "no_item": "No clear decor item",
            "wrong_category": "Not this category", "fit": "Low Indian-home fit", "beauty": "Not beautiful or sharp enough", "look": "Dark or cluttered", "abstract": "Abstract / macro close-up", "mockup": "Mockup or template", "licence": "Licence not commercial", "fetch": "Could not download"}
 
 PROMPT = """You check a photo for an Indian apartment decor catalogue, category "{cat}".
 Answer ONLY JSON: {{"decor_item": bool, "category_match": bool, "people": bool, "deity_or_statue": bool, "text_logo_watermark": bool,
-"commercial_space": bool, "outdoor": bool, "cgi_or_warped": bool, "sharp": bool, "dark_or_cluttered": bool, "hero_fully_visible": bool, "abstract_or_macro": bool, "mockup": bool, "fit": 0-10, "beauty": 0-10, "reason": "≤12 words"}}
+"commercial_space": bool, "food_subject": bool, "outdoor": bool, "cgi_or_warped": bool, "sharp": bool, "dark_or_cluttered": bool, "hero_fully_visible": bool, "abstract_or_macro": bool, "mockup": bool, "fit": 0-10, "beauty": 0-10, "reason": "≤12 words"}}
+food_subject: food or drink (fruit, bread, cake, breakfast, snacks, a meal, tea or coffee) is the main subject or fills the bowl / tray / basket.
 decor_item: one clear {cat} item is the hero of the photo. commercial_space: hotel, showroom, office, villa, restaurant, shop.
 dark_or_cluttered: mostly dark / black background, night shot, harsh colour cast, or a busy cluttered frame.
 hero_fully_visible: the whole {cat} item is in frame, in focus and clearly the subject (not a tiny part of a room).
@@ -112,7 +115,7 @@ def prefilter(img: Image.Image, title: str = "") -> Optional[str]:
 
 
 def verdict(j: dict) -> Optional[str]:
-    for k, why in (("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look"), ("abstract_or_macro", "abstract"), ("mockup", "mockup")):
+    for k, why in (("food_subject", "food"), ("people", "people"), ("deity_or_statue", "deity"), ("text_logo_watermark", "text"), ("commercial_space", "commercial"), ("outdoor", "outdoor"), ("cgi_or_warped", "cgi"), ("dark_or_cluttered", "look"), ("abstract_or_macro", "abstract"), ("mockup", "mockup")):
         if j.get(k):
             return why
     if not j.get("decor_item") or j.get("hero_fully_visible") is False:
@@ -160,6 +163,14 @@ def _hash(data):
     return hashlib.sha256(data).hexdigest(), phash(img), img
 
 
+HJ2_TERMS = {  # thin categories first, with Indian terms (Unsplash first, then one anonymous Openverse search each)
+    "brass_urli": ["urli bowl flowers", "brass urli", "floating flowers brass bowl", "urli with flowers and candles", "brass bowl with marigold", "indian brass bowl decor"],
+    "wall_plates": ["decorative wall plates", "blue pottery plates wall", "ceramic plates hung on wall", "wall plates dining room", "painted plates wall decor", "plate wall arrangement"],
+    "pendant": ["brass pendant light", "pendant lamp over dining table", "cane pendant light", "rattan pendant light dining", "pendant lights kitchen", "bamboo pendant lamp"],
+    "jhoomar": ["jhoomar chandelier living room", "brass chandelier home", "chandelier dining room home", "glass chandelier living room", "chandelier above dining table", "modern chandelier home"],
+    "wall_hangings": ["macrame wall hanging", "woven wall hanging bedroom", "textile wall hanging", "boho wall hanging living room", "kantha wall hanging", "wall tapestry bedroom"],
+    "rugs": ["dhurrie rug", "jute rug living room", "handwoven rug living room", "cotton dhurrie bedroom", "rug in living room", "kilim rug living room"],
+}
 _PACE = threading.Lock()
 _UNSPLASH = {"until": 0}
 READY = {}  # category → ready count in this run
@@ -185,11 +196,21 @@ def _search(cat_terms, page=1, key=""):
     calls += [(ps.wikimedia, f"{q0} incategory:Quality_images", {"per_page": 40, "page": 1 + (page - 1) // len(cat_terms)})] * (page <= 5)
     while not calls and time.time() < _UNSPLASH["until"]:
         time.sleep(20)
+    t2 = HJ2_TERMS.get(key, [])
+    if page == 1 and t2:
+        calls.append((ps.openverse, t2[0], {"page": 1}))
+    if ps.enabled()["pexels"]:
+        calls.append((ps.pexels, q0, {"page": 1 + (page - 1) // len(cat_terms)}))
     short = [k for k, v in READY.items() if v < MIN_READY]
     if time.time() > _UNSPLASH["until"] and (not short or key in short):  # categories below the minimum get Unsplash first
-        n = _UNSPLASH.setdefault(key, 0)
-        _UNSPLASH[key] = n + 1
-        calls.append((_unsplash, cat_terms[n % len(cat_terms)], {"page": 1 + n // len(cat_terms)}))
+        n2 = _UNSPLASH.setdefault(f"{key}:2", 0)
+        if n2 < 3 * len(t2):  # HJ2 terms, 3 pages each, before the HJ1 bank
+            _UNSPLASH[f"{key}:2"] = n2 + 1
+            calls.append((_unsplash, t2[n2 % len(t2)], {"page": 1 + n2 // len(t2)}))
+        else:
+            n = _UNSPLASH.setdefault(key, 0)
+            _UNSPLASH[key] = n + 1
+            calls.append((_unsplash, cat_terms[n % len(cat_terms)], {"page": 1 + n // len(cat_terms)}))
     for fn, q, kw in calls:
         with _PACE if fn is not _unsplash else contextlib.nullcontext():  # every category searches in parallel, so source calls go one at a time (Pixabay: 100 a minute)
             try:
@@ -201,14 +222,15 @@ def _search(cat_terms, page=1, key=""):
 
 
 async def run_category(key, name, terms, known_sha, known_ph, rep):
-    _UNSPLASH[key] = (await db.hj_categories.find_one({"key": key}, {"us_n": 1})).get("us_n", 0)  # next Unsplash term/page survives restarts
+    c = await db.hj_categories.find_one({"key": key}, {"us_n": 1, "us2_n": 1})
+    _UNSPLASH[key], _UNSPLASH[f"{key}:2"] = c.get("us_n", 0), c.get("us2_n", 0)  # next Unsplash term/page survives restarts
     ready = await db.hj_items.count_documents({"category": key, "status": {"$in": ["ready", "approved"]}})
     READY[key] = ready
     for page in range(1, 61):
         if ready < (KEEP if page <= 5 else TARGET) and await spent() < AIM_INR:  # Unsplash-only pages stop at the target
             ready = await _page(key, name, terms, page, ready, known_sha, known_ph, rep)
             READY[key] = ready
-            await db.hj_categories.update_one({"key": key}, {"$set": {"us_n": _UNSPLASH.get(key, 0)}})
+            await db.hj_categories.update_one({"key": key}, {"$set": {"us_n": _UNSPLASH.get(key, 0), "us2_n": _UNSPLASH.get(f"{key}:2", 0)}})
     rep["ready"][key] = ready
 
 
@@ -239,6 +261,9 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
             await reject("small")
             continue
         words = f"{row.get('title', '')} {' '.join(row.get('tags') or [])}"
+        if FOOD.search(words):
+            await reject("food")
+            continue
         if BAD_WORDS.search(words) or (row["source"] == "wikimedia" and WM_WORDS.search(words)):  # free metadata check before any download
             await reject("prefilter")
             continue
@@ -274,7 +299,8 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
         if not await db.assets.find_one({"id": asset["id"]}, {"_id": 1}):
             await db.assets.insert_one(asset)
         await db.hj_items.insert_one({**base, "status": "ready", "sha256": sha, "phash": ph, "asset_id": asset["id"], "width": img.size[0], "height": img.size[1], "ai": j,
-                                      "fit": j.get("fit"), "fit_score": round((j.get("fit") or 0) / 10, 2), "beauty": j.get("beauty"), "score": (j.get("fit") or 0) + (j.get("beauty") or 0)})
+                                      "fit": j.get("fit"), "fit_score": round((j.get("fit") or 0) / 10, 2), "beauty": j.get("beauty"), "score": (j.get("fit") or 0) + (j.get("beauty") or 0),
+                                      "food_checked": "collect"})
         ready += 1
     return ready
 
@@ -300,7 +326,42 @@ async def recheck(rep):
     await asyncio.gather(*(one(i) for i in await db.hj_items.find({"status": "ready", "ai.abstract_or_macro": {"$exists": False}}, {"_id": 0, "id": 1, "asset_id": 1, "category": 1}).to_list(2000)))
 
 
-async def _rechecked(i, j, why, rep):
+def food_words(i) -> Optional[str]:
+    """Free food re-check on stored metadata: "food" = reject, "soft" = borderline (AI decides), None = clean."""
+    words = i.get("title") or ""
+    return "food" if FOOD.search(words) else "soft" if FOOD_SOFT.search(words) or i.get("category") in ("trays", "baskets") else None
+
+
+async def food_recheck(rep, ids=None):
+    """HJ2: every ready item gets the free word check once; only borderline ones are judged again (with the food flag)."""
+    import media
+    rows = await db.hj_items.find({"status": "ready", "food_checked": {"$exists": False}, **({"id": {"$in": ids}} if ids is not None else {})}, {"_id": 0, "id": 1, "asset_id": 1, "category": 1, "title": 1}).to_list(3000)
+    rep["food"] = {"checked": len(rows), "words": 0, "borderline": 0, "ai_rejected": 0}
+    for i in rows:
+        w = food_words(i)
+        if w == "food":
+            rep["food"]["words"] += 1
+            await _rechecked(i, i.get("ai") or {}, "food", rep, keep_ai=True)
+        elif w == "soft":
+            rep["food"]["borderline"] += 1
+            name = (await db.hj_categories.find_one({"key": i["category"]}, {"name": 1}))["name"]
+            try:
+                j = await judge((await media._serve(i["asset_id"], "large"))[0], name)
+            except AppError:
+                rep["stopped"] = "AI switch off or cap reached"
+                return
+            why = verdict(j)
+            rep["food"]["ai_rejected"] += bool(why)
+            await _rechecked(i, j, why, rep)
+        await db.hj_items.update_one({"id": i["id"]}, {"$set": {"food_checked": w or "clean"}})
+
+
+async def _rechecked(i, j, why, rep, keep_ai=False):
+    if keep_ai:
+        rep["rechecked"] = rep.get("rechecked", 0) + 1
+        rep["rejects"][why] = rep["rejects"].get(why, 0) + 1
+        await db.hj_items.update_one({"id": i["id"]}, {"$set": {"status": "rejected", "reason": why, "reason_label": REASONS[why]}})
+        return
     rep["rechecked"] = rep.get("rechecked", 0) + 1
     if why:
         rep["rejects"][why] = rep["rejects"].get(why, 0) + 1
@@ -318,6 +379,7 @@ async def run_all(run_id):
     ticker = asyncio.create_task(tick())
     try:
         await recheck(rep)
+        await food_recheck(rep)
         known_sha = set(await db.hj_items.distinct("sha256")) | set(await db.assets.distinct("sha256"))
         known_ph = [p for p in await db.hj_items.distinct("phash") if p] + [p for p in await db.pictures.distinct("phash") if p and p.strip("0")]
         cats = [(c["key"], c["name"], c["terms"]) for c in await db.hj_categories.find({"excluded": None}, {"_id": 0}).sort("order", 1).to_list(50)]
@@ -393,5 +455,7 @@ async def report(user=Depends(reviewer)):
     grp = lambda f: db.hj_items.aggregate([{"$group": {"_id": f, "n": {"$sum": 1}}}]).to_list(200)  # noqa: E731
     ready = {x["_id"]: x["n"] for x in await db.hj_items.aggregate([{"$match": {"status": {"$in": ["ready", "approved"]}}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}]).to_list(100)}
     totals = {"candidates": await db.hj_items.count_documents({}), "runs": await db.hj_runs.count_documents({}),
-              "by_source": {x["_id"]: x["n"] for x in await grp("$source")}, "rejects": {x["_id"]: x["n"] for x in await grp("$reason") if x["_id"]}, "ready": ready}
+              "by_source": {x["_id"]: x["n"] for x in await grp("$source")}, "rejects": {x["_id"]: x["n"] for x in await grp("$reason") if x["_id"]}, "ready": ready,
+              "tagged": await db.hj_items.count_documents({"status": {"$in": ["ready", "approved"]}, "tag_conf": {"$exists": True}}),
+              "check_tags": await db.hj_items.count_documents({"status": {"$in": ["ready", "approved"]}, "check_tags": True})}
     return {"run": r, "totals": totals, "spent_inr": await spent(), "cap_inr": CAP_INR, "reasons": REASONS}
