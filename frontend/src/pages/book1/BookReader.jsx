@@ -3,11 +3,13 @@ import { ChevronLeft, ChevronRight, Download, List, BookOpen } from "lucide-reac
 import { BookPage } from "./BookPage";
 
 // BOOK1: page-turn reader — swipe, arrows and keys. `onPage(n)` lets Present mirror the open spread on the TV.
+let active = null;  // the reader the keyboard turns
+
 // BOOK2: a draft book (never a version) carries a light diagonal "Draft" and the eyebrow "Draft · <date>" on every page
 export function DraftMark({ when, tv }) {
   return <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden" data-testid="book-draft-mark">
     <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[28deg] font-serif text-[#7A7065]/[0.12] ${tv ? "text-[16rem]" : "text-[clamp(4rem,14vw,11rem)]"}`}>Draft</span>
-    <span className={`absolute left-[4%] top-[3%] font-semibold uppercase tracking-[0.18em] text-[#7A7065] ${tv ? "text-lg" : "text-[10px]"}`} data-testid="book-draft-eyebrow">Draft · {when}</span></div>;
+    <span className={`absolute bottom-[3%] left-[4%] font-semibold uppercase tracking-[0.18em] text-[#7A7065] ${tv ? "text-lg" : "text-[10px]"}`} data-testid="book-draft-eyebrow">Draft · {when}</span></div>;
 }
 
 export function BookReader({ book, img, himg, onPage, onList, onDownload, downloading, downloadLabel = "Download book" }) {
@@ -16,14 +18,20 @@ export function BookReader({ book, img, himg, onPage, onList, onDownload, downlo
   const total = book.pages.length;
   const go = useCallback((d) => setI((v) => Math.min(Math.max(v + d, 0), total - 1)), [total]);
   useEffect(() => { onPage?.(i + 1); }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  const me = useRef({});
+  useEffect(() => {  // BOOK2: with two readers on one page, the keys turn only the one used last (the newest one until then)
+    const mine = me.current;
+    active = mine;
+    return () => { if (active === mine) active = null; };
+  }, []);
   useEffect(() => {
-    const k = (e) => { if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "PageDown") go(1); if (e.key === "ArrowLeft" || e.key === "PageUp") go(-1); };
+    const k = (e) => { if (["INPUT", "TEXTAREA"].includes(e.target.tagName) || (active && active !== me.current)) return; if (e.key === "ArrowRight" || e.key === "PageDown") go(1); if (e.key === "ArrowLeft" || e.key === "PageUp") go(-1); };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [go]);
   const p = { ...book.pages[i], total };
   const btn = "grid h-11 w-11 place-items-center rounded-full border border-[#C9BBA6] bg-[#F7F3EC] text-[#1F1A14] transition-[transform,background-color] hover:bg-white active:scale-95 disabled:opacity-30";
-  return <section className="mx-auto max-w-[1180px] space-y-5" data-testid="book-reader">
+  return <section className="mx-auto max-w-[1180px] space-y-5" onPointerDown={() => { active = me.current; }} data-testid="book-reader">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="font-serif text-2xl text-[#1F1A14]" data-testid="book-title">{book.title}</p>
       <div className="flex items-center gap-2">

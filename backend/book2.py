@@ -6,9 +6,7 @@ from typing import Dict, Optional
 
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field
-from starlette.concurrency import run_in_threadpool
 
-import card1
 import hrt1
 import pre5
 import present2
@@ -51,7 +49,7 @@ async def covers(fid, uid, heart=None):
         p, m = await gal1.unit_model(uid)
         if m:
             out += [{"asset_id": it["asset_id"], "label": it.get("space") or "Gallery"} for it in gal1.resolve(m, await gal1.model_spaces(m)) if it.get("asset_id") and not it.get("skipped")]
-    except Exception:  # noqa: BLE001 — a model without a gallery
+    except AppError:  # a flat without a model / gallery yet
         pass
     h = heart or await hrt1.heart_data(fid, uid)
     out += [{"asset_id": i["asset_id"], "label": "Hearted look"} for sp in h["rooms"] for i in sp["looks"] if i.get("asset_id")]
@@ -211,10 +209,22 @@ async def put_options(fid: str, b: OptionsIn, user=Depends(front)):
     return await get_options(fid, uid, user)
 
 
+TV_CACHE = {}  # (family, unit) → (built at, hearts stamp, book): the TV polls every 500 ms; rebuild only when hearts / options change or after 20 s
+
+
 async def tv_page(s, f, n):
     """TV mirror of the Draft reader (focus.book_draft): the same page, Draft mark included."""
+    import time
     uid = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")
-    lst = (((await present2.unit_pack(uid)) or {}).get("spaces") or {}).get("list") or []
-    b = await vv_rich(f["id"], uid, lst, draft=True)
+    last = await db.card1_selections.find_one({"family_id": f["id"], "unit_id": uid}, {"_id": 0, "at": 1}, sort=[("at", -1)])
+    op = await db.book2_options.find_one({"family_id": f["id"], "unit_id": uid}, {"_id": 0, "at": 1})
+    stamp = (await db.card1_selections.count_documents({"family_id": f["id"], "unit_id": uid}), (last or {}).get("at"), (op or {}).get("at"))
+    hit = TV_CACHE.get((f["id"], uid))
+    if hit and hit[1] == stamp and time.time() - hit[0] < 20:
+        b = hit[2]
+    else:
+        lst = (((await present2.unit_pack(uid)) or {}).get("spaces") or {}).get("list") or []
+        b = await vv_rich(f["id"], uid, lst, draft=True)
+        TV_CACHE[(f["id"], uid)] = (time.time(), stamp, b)
     n = min(max(int(n), 1), b["total"])
     return b, n

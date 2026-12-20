@@ -21,6 +21,7 @@ export function YourChoices({ sid }) {
       <p className="flex items-baseline justify-between gap-2"><span className="truncate font-serif text-xl text-ink">{sp.name}</span><span className="shrink-0 text-xs font-semibold text-[#A2384B]">{sp.n} ♥</span></p>
       <div className="mt-2 flex gap-1.5 overflow-hidden">{its.slice(0, 6).map((it, i) => <span key={i} className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[#EFE9E0]">
         {(it.asset_id || it.img) && <SafeImg src={it.asset_id ? media(it.asset_id, "thumb") : it.img} alt="" title={it.title} small className="h-full w-full object-cover" />}</span>)}
+        {!its.length && <span className="py-1 text-xs text-ink/45">Nothing hearted yet</span>}
         {its.length > 6 && <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-ink/5 text-xs font-semibold text-ink/60">+{its.length - 6}</span>}</div>
       {sp.missing?.length > 0 && <p className="mt-2 text-xs text-ink/60" data-testid={`book2-choices-missing-${sp.id}`}>Still to choose: {sp.missing.map((m) => m.category).join(", ")}</p>}
     </div>; })}</div>
@@ -42,7 +43,11 @@ export async function getDraftPdf(sid, name) {
 export function BookOptions({ fid, unitId, onClose, onSaved }) {
   const [o, setO] = useState(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { api.get(`/book2/options/${fid}`, { params: { unit_id: unitId } }).then((r) => setO(r.data)).catch((e) => toast.error(errMsg(e))); }, [fid, unitId]);
+  useEffect(() => {  // one load per open — a late / duplicate answer never overwrites what staff already changed
+    let live = true;
+    api.get(`/book2/options/${fid}`, { params: { unit_id: unitId } }).then((r) => { if (live) setO((cur) => cur || r.data); }).catch((e) => live && toast.error(errMsg(e)));
+    return () => { live = false; };
+  }, [fid, unitId]);
   const save = async () => {
     setBusy(true);
     try { const r = await api.put(`/book2/options/${fid}`, { unit_id: o.unit_id, chapters: o.chapters, cover: o.cover }); setO(r.data); toast.success("Book options saved"); onSaved?.(); onClose(); }
@@ -74,10 +79,18 @@ export function DraftTools({ sid, fid, unitId, family, onDraftPage }) {
   const [busy, setBusy] = useState(false);
   const [opts, setOpts] = useState(false);
   const load = () => api.get(`/book2/${sid}/book`).then((r) => setBook(r.data)).catch((e) => toast.error(errMsg(e)));
+  useEffect(() => () => onDraftPage?.(null), []);  // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && !book) load();
+    if (!next) onDraftPage?.(null);  // closing the preview stops the TV mirroring the draft
+    if (next) setTimeout(() => document.querySelector('[data-testid="book2-draft"] [data-testid="book-reader"]')?.scrollIntoView({ behavior: "smooth", block: "start" }), 400);
+  };
   const dl = async () => { setBusy(true); try { await getDraftPdf(sid, family || book?.family); } catch { toast.error("Couldn't make the draft — try again"); } finally { setBusy(false); } };
   return <section className="mx-auto max-w-[1180px] space-y-4" data-testid="book2-draft">
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={() => { setOpen((v) => !v); if (!book) load(); }} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white" data-testid="book2-preview-btn"><BookOpen className="h-4 w-4" />{open ? "Close preview" : "Preview book"}</button>
+      <button type="button" onClick={toggle} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white" data-testid="book2-preview-btn"><BookOpen className="h-4 w-4" />{open ? "Close preview" : "Preview book"}</button>
       <button type="button" onClick={dl} disabled={busy} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 text-sm font-semibold text-ink disabled:opacity-60" data-testid="book2-draft-pdf-btn"><Download className="h-4 w-4" />{busy ? "Making your draft…" : "Download draft PDF"}</button>
       {fid && <button type="button" onClick={() => setOpts(true)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink/70 hover:bg-white/60" data-testid="book2-options-btn"><SlidersHorizontal className="h-4 w-4" />Book options</button>}
     </div>
