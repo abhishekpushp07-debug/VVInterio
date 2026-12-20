@@ -15,6 +15,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
+import gal2
 import mod1
 import vv1
 from core import AppError, db, now_iso
@@ -257,7 +258,7 @@ async def gallery_out(m, user=None):
     return {"model_id": m["id"], "items": items, "spaces": spaces, "rooms": list(rooms.values()),
             "unmapped": [r for r in rooms.values() if not r["space_id"] and not r["skipped"]],
             "import": imp and {k: imp.get(k) for k in ("url", "at", "by")} | {"plans": [p["name"] for p in imp.get("plans") or []]},
-            "link": imp.get("url") or w or m.get("gallery_url"), "can_edit": bool(user and user["role"] in ("Owner", "Designer"))}
+            "link": imp.get("url") or w or m.get("gallery_url"), "can_edit": bool(user and user["role"] in ("Owner", "Designer")), "auto": await gal2.status(m)}
 
 
 async def snapshot(m, user, why):
@@ -533,13 +534,18 @@ async def present_items(uid):
             for i in resolve(m, await model_spaces(m)) if not i["skipped"]]
 
 
-@router.get("/present2/{sid}/gallery", summary="GAL1: Your home player — this flat's imported photos in order (room label, space for ♥), the flat's spaces and ♥ chips; none → keep the embed")
-async def meeting_gallery(sid: str, user=Depends(front)):
+@router.get("/present2/{sid}/gallery", summary="GAL1/GAL2: Your home player — this flat's imported photos in order (room label, space for ♥), the flat's spaces and ♥ chips; none → the model imports itself (import.state)")
+async def meeting_gallery(sid: str, request: Request, user=Depends(front)):
     import card1
     import present2
     uid = await present2.unit_of(sid)
     items = await present_items(uid) if uid else []
-    out = {"items": items, "total": len(items), "spaces": [], "hearts": {}}
+    out = {"items": items, "total": len(items), "spaces": [], "hearts": {}, "import": None}
+    if uid and not items:
+        _, m = await unit_model(uid)
+        if m:
+            await gal2.kick(m, request)  # GAL2 REQ-2342: first Present of a linked, unimported model starts the import
+            out["import"] = await gal2.status(await mod1.model(m["id"]))
     if items:
         from families import session
         fid = (await session(sid)).get("family_id")

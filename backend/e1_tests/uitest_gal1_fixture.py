@@ -76,7 +76,7 @@ def make(name=NAME, base=None, pre="63"):
             assert o.post(f"/vv/towers/{tw[t]}/paste", json={"text": "101\n102", "anyway": True}).status_code == 200
         units = {(t, u["number"]): u["id"] for t in ("Olive", "Marine", "Pearl") for u in db.units.find({"tower_id": tw[t]}, {"_id": 0, "id": 1, "number": 1})}
         out = {"project": p["project"]["id"], "base": base}
-        for t, link in (("Olive", f"{base}/olive/"), ("Marine", f"{base}/marine/"), ("Pearl", "https://vv-pearl-walk.example.com/")):
+        for t, link in (("Olive", f"{base}/olive/"), ("Marine", f"{base}/marine/"), ("Pearl", f"{base}/broken/")):
             m = o.post(f"/vv/towers/{tw[t]}/models", json={"ref_unit_id": units[(t, "101")]}).json()
             o.put(f"/vv/models/{m['id']}/spaces", json={"spaces": [{"name": x, "size_l": 10, "size_w": 12} for x in SUGGEST]})
             o.put(f"/vv/models/{m['id']}/walkthrough", json={"url": link, "default_mode": "auto_walk"})

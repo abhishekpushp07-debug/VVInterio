@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, File, UploadFile
+from fastapi import APIRouter, Depends, File, Request, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -186,11 +186,13 @@ class WalkIn(BaseModel):
 
 
 @router.put("/models/{mid}/walkthrough", summary="MOD1: the model's walkthrough link + default mode (tour_links kind model); Auto walk / Gallery previews")
-async def walkthrough(mid: str, b: WalkIn, user=Depends(vv1.editor)):
+async def walkthrough(mid: str, b: WalkIn, request: Request, user=Depends(vv1.editor)):
     m = await model(mid)
     t = await vv1.tower(m["tower_id"])
     w = await vv1.save_walk("model", mid, m["site_id"], f"{t['name']} · {m['name']}", b.url, user, m["tower_id"])
     await db.models.update_one({"id": mid}, {"$set": {"walkthrough": {"url": w["url"], "ok": w["ok"], "message": w["message"], "default_mode": b.default_mode, "tour_id": w["tour_id"]}}})
+    import gal2
+    await gal2.kick(await model(mid), request, url=w["url"] or None)  # GAL2: the photos import by themselves
     return await model_out(await model(mid), user)
 
 
@@ -199,11 +201,14 @@ class GalleryIn(BaseModel):
 
 
 @router.put("/models/{mid}/gallery", summary="MOD1: the model's gallery link (blank clears)")
-async def gallery(mid: str, b: GalleryIn, user=Depends(vv1.editor)):
+async def gallery(mid: str, b: GalleryIn, request: Request, user=Depends(vv1.editor)):
     m = await model(mid)
     if b.url.strip():
         vv1.check_link(b.url)
     await touch(m, {"gallery_url": b.url.strip() or None}, user, f"{m['name']}: gallery link {'saved' if b.url.strip() else 'cleared'}")
+    if b.url.strip():
+        import gal2
+        await gal2.kick(await model(mid), request, url=b.url.strip())  # GAL2: the photos import by themselves
     return await model_out(await model(mid), user)
 
 
