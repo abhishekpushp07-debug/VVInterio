@@ -1,5 +1,7 @@
 """HRT1 — Heart: one hub of every heart, room by room + Whole home, for VV flats and older families.
 Reads card1 selections (new + earlier hearts) and the VV model pack. Writes only db.card1_selections (remove / move, with Undo) — never projects.sels.*."""
+import uuid
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends
@@ -19,8 +21,8 @@ PICK_KINDS = ("picture", "poster", "specific", "starter", "item")
 
 def row(r, det, label=None, locked=False):
     it = pre5.pick(r, det, label)
-    if r.get("legacy"):
-        it["label"] = "Earlier pick"
+    if r.get("legacy"):  # the chip says "Earlier pick"; the label says what it is
+        it["label"] = r.get("category") or ("Favourite" if str(r["id"]).startswith("legacy-fav:") else "Inspiration")
     return {**it, "id": r["id"], "kind": r.get("kind"), "room_id": r.get("room_id"), "legacy": bool(r.get("legacy")),
             "favourite": str(r["id"]).startswith("legacy-fav:"), "locked": bool(r.get("legacy")) or locked, "unavailable": bool(r.get("unavailable"))}
 
@@ -28,7 +30,7 @@ def row(r, det, label=None, locked=False):
 async def rooms_of(fid, uid):
     p = await present2.unit_pack(uid)
     lst = ((p or {}).get("spaces") or {}).get("list") or []
-    if lst:
+    if lst or await pre5.is_vv(uid):  # a VV flat whose model has no spaces yet is still VV
         return True, lst
     return False, await card1.flat_spaces(fid, uid, None)  # older family: the flat's layout rooms (read only)
 
@@ -119,6 +121,33 @@ async def native(fid, uid, rid):
     return r
 
 
+async def undo_rows(fid, uid, rows, ids):
+    """Undo that touches only the rows this action changed (a heart saved meanwhile from another device stays)."""
+    u = {"id": uuid.uuid4().hex[:12], "family_id": fid, "unit_id": uid, "kind": "hrt1", "rows": rows, "ids": sorted(set(ids)), "prev": [], "mirrors": [],
+         "expires_at": (datetime.now(timezone.utc) + timedelta(seconds=card1.UNDO_S + 3)).isoformat()}
+    await db.card1_undo.insert_one(dict(u))
+    return u["id"]
+
+
+class UndoIn(BaseModel):
+    undo_id: str = Field(..., max_length=40)
+
+
+@router.post("/{sid}/undo", summary="HRT1: Undo a Heart remove / move within 10 s — restores exactly the rows it changed")
+async def undo(sid: str, b: UndoIn, user=Depends(front)):
+    s, fid, uid = await card1.ctx(sid)
+    u = await db.card1_undo.find_one({"id": b.undo_id, "family_id": fid, "unit_id": uid, "kind": "hrt1"}, {"_id": 0})
+    if not u or u["expires_at"] < datetime.now(timezone.utc).isoformat():
+        raise AppError(409, "Undo has expired")
+    await db.card1_selections.delete_many({"id": {"$in": u["ids"]}, "family_id": fid, "unit_id": uid})
+    if u["rows"]:
+        await db.card1_selections.insert_many([dict(x) for x in u["rows"]])
+    await db.card1_undo.delete_one({"id": u["id"]})
+    await card1.ping(sid, None)
+    await card1.audit(user, fid, "undo", None, None, sorted({r.get("room") or "Whole home" for r in u["rows"]}))
+    return await heart_data(fid, uid)
+
+
 @router.post("/{sid}/remove", summary="HRT1: remove one native heart (this exact row) — 10 s Undo via /card1/{sid}/undo. Earlier picks are read-only")
 async def remove(sid: str, b: RowIn, user=Depends(front)):
     s, fid, uid = await card1.ctx(sid)
@@ -126,9 +155,8 @@ async def remove(sid: str, b: RowIn, user=Depends(front)):
     vv, _ = await rooms_of(fid, uid)
     if not vv and r["key"] in await mirrored(fid, uid):
         raise AppError(409, "This heart is also in the family's book — remove it from Inspiration")
-    prev = [x async for x in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
     await db.card1_selections.delete_one({"id": r["id"]})
-    undo = await card1._undo(fid, uid, prev, [])
+    undo = await undo_rows(fid, uid, [r], [r["id"]])
     await card1.ping(sid, r["key"])
     await card1.audit(user, fid, "remove", r["key"], r.get("title"), [r.get("room") or "Whole home"])
     return {**await heart_data(fid, uid), "undo_id": undo}
@@ -149,8 +177,9 @@ async def move(sid: str, b: MoveIn, user=Depends(front)):
     prev = [x async for x in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
     cid, several = r.get("category_id"), False
     if r.get("kind") == "product" and b.room_id:
-        rc = (await card1.room_cats(uid)).get(b.room_id, [])
-        old = next((c for c in rc if c["id"] == cid), None) or next((c for sp in (await card1.room_cats(uid)).values() for c in sp if c["id"] == cid), None)
+        allc = await card1.room_cats(uid)
+        rc = allc.get(b.room_id, [])
+        old = next((c for sp in allc.values() for c in sp if c["id"] == cid), None)
         name = (old or {}).get("name") or r.get("category") or ""
         m = next((c for c in rc if card1.cat_key(c["name"]) == card1.cat_key(name)), None) if name else None
         cid, several = (m["id"], m["allow_several"]) if m else (cid, False)
@@ -164,7 +193,7 @@ async def move(sid: str, b: MoveIn, user=Depends(front)):
     if drop:
         await db.card1_selections.delete_many({"id": {"$in": drop}})
     await db.card1_selections.update_one({"id": r["id"]}, {"$set": {"room_id": b.room_id, "room": names.get(b.room_id) if b.room_id else "Whole home", "category_id": cid}})
-    undo = await card1._undo(fid, uid, prev, [])
+    undo = await undo_rows(fid, uid, [r, *clash, *same], [r["id"], *drop])
     await card1.ping(sid, r["key"])
     for x in clash:
         await card1.audit(user, fid, "replaced", x["key"], x.get("title"), [x.get("room") or "Whole home"])
@@ -179,7 +208,7 @@ async def tv_heart(s):
     chip = {"picked": "♥", "default": "Default"}
 
     def tv(i):
-        return {"title": i["title"], "asset_id": i.get("asset_id"), "chip": "Earlier pick" if i.get("legacy") else chip.get(i["state"]), "label": i.get("label")}
+        return {"title": i["title"], "asset_id": i.get("asset_id"), "img": i.get("img") if str(i.get("img") or "").startswith("http") else None, "chip": "Earlier pick" if i.get("legacy") else chip.get(i["state"]), "label": i.get("label")}
     sps = []
     for sp in d["rooms"]:
         its = sp["looks"] + ([sp["pattern"]] if sp["pattern"] and sp["pattern"]["state"] != "missing" else []) + sp["patterns"] + \

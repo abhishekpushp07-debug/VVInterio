@@ -349,7 +349,7 @@ class UndoIn(BaseModel):
 @router.post("/{sid}/undo", summary="CARD1: Undo within 10 s — restores the exact previous selection")
 async def undo(sid: str, b: UndoIn, user=Depends(front)):
     s, fid, uid = await ctx(sid)
-    u = await db.card1_undo.find_one({"id": b.undo_id, "family_id": fid, "unit_id": uid}, {"_id": 0})
+    u = await db.card1_undo.find_one({"id": b.undo_id, "family_id": fid, "unit_id": uid, "kind": {"$ne": "hrt1"}}, {"_id": 0})  # HRT1 undos restore rows via /hrt1
     if not u or u["expires_at"] < datetime.now(timezone.utc).isoformat():
         raise AppError(409, "Undo has expired")
     await db.card1_selections.delete_many({"family_id": fid, "unit_id": uid})

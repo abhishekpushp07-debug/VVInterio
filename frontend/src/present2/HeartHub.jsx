@@ -23,18 +23,23 @@ export function useHeart(sid) {
 const pic = (it) => (it.asset_id ? src(`/api/media/${it.asset_id}/card`) : src(it.img));
 const asCard = (it) => ({ key: it.key || it.id, title: it.title, asset_id: it.asset_id, img: it.asset_id ? `/api/media/${it.asset_id}/card` : it.img });
 
-function Actions({ it, t, a }) {
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+function Actions({ it, t, a, tight }) {
   if (it.state !== "picked") return null;
   if (it.favourite) return <button type="button" onClick={a.items} className="min-h-[36px] text-xs font-semibold text-[#17628D]" data-testid={`${t}-manage`}>Manage in Items &amp; swaps</button>;
   if (it.legacy) return null;
+  const to = a.targets.filter((r) => r.id !== it.room_id);
+  const whole = a.whole.includes(it.kind) && it.room_id;
+  const lbl = (w) => (tight ? <span className="sr-only">{w}</span> : w);
   return <span className="flex items-center gap-1">
-    <DropdownMenu><DropdownMenuTrigger asChild><button type="button" className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2 text-xs font-semibold text-ink/70 hover:bg-ink/5" data-testid={`${t}-move`}><ArrowRightLeft className="h-3.5 w-3.5" />Move</button></DropdownMenuTrigger>
+    {(to.length > 0 || whole) && <DropdownMenu><DropdownMenuTrigger asChild><button type="button" className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2 text-xs font-semibold text-ink/70 hover:bg-ink/5" aria-label="Move" data-testid={`${t}-move`}><ArrowRightLeft className="h-3.5 w-3.5" />{lbl("Move")}</button></DropdownMenuTrigger>
       <DropdownMenuContent className="glass max-h-72 overflow-y-auto rounded-2xl" data-testid={`${t}-move-menu`}><DropdownMenuLabel className="text-xs text-ink/50">Move to</DropdownMenuLabel>
-        {a.targets.filter((r) => r.id !== it.room_id).map((r) => <DropdownMenuItem key={r.id} onSelect={() => a.move(it, r)} data-testid={`${t}-move-to-${r.id}`}>{r.name}</DropdownMenuItem>)}
-        {a.whole.includes(it.kind) && it.room_id && <DropdownMenuItem onSelect={() => a.move(it, { id: null, name: "Whole home" })} data-testid={`${t}-move-to-whole`}>Whole home</DropdownMenuItem>}
-      </DropdownMenuContent></DropdownMenu>
+        {to.map((r) => <DropdownMenuItem key={r.id} onSelect={() => a.move(it, r)} data-testid={`${t}-move-to-${r.id}`}>{r.name}</DropdownMenuItem>)}
+        {whole && <DropdownMenuItem onSelect={() => a.move(it, { id: null, name: "Whole home" })} data-testid={`${t}-move-to-whole`}>Whole home</DropdownMenuItem>}
+      </DropdownMenuContent></DropdownMenu>}
     <button type="button" disabled={it.locked} title={it.locked ? "This heart is also in the family's book — change it in Inspiration" : "Remove"} onClick={() => a.remove(it)}
-      className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2 text-xs font-semibold text-ink/70 hover:bg-ink/5 disabled:opacity-35" data-testid={`${t}-remove`}><Trash2 className="h-3.5 w-3.5" />Remove</button></span>;
+      className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2 text-xs font-semibold text-ink/70 hover:bg-ink/5 disabled:opacity-35" aria-label="Remove" data-testid={`${t}-remove`}><Trash2 className="h-3.5 w-3.5" />{lbl("Remove")}</button></span>;
 }
 
 function Tile({ it, name, t, a, onOpen, go }) {
@@ -49,12 +54,13 @@ function Tile({ it, name, t, a, onOpen, go }) {
       <p className="line-clamp-1 text-sm font-medium text-ink" data-testid={`${t}-title`}>{it.state === "missing" ? "Not chosen" : it.title}</p>
       <div className="flex flex-wrap items-center gap-1">
         {go && <button type="button" onClick={go} className="min-h-[36px] pr-2 text-xs font-semibold text-[#17628D] underline-offset-4 hover:underline" data-testid={`${t}-${it.state === "missing" ? "choose" : "change"}`}>{it.state === "missing" ? "Choose" : "Change"}</button>}
-        <Actions it={it} t={t} a={a} /></div>
+        <Actions it={it} t={t} a={a} tight={!!go} /></div>
     </figcaption></figure>;
 }
 
 function Room({ sp, a, vv }) {
-  const t = (k) => `heart-${sp.id || "whole"}-${k}`;
+  const rid = sp.id || "whole";
+  const t = (k) => `heart-${rid}-${k}`;
   const rows = sp.id ? [
     ...sp.looks.map((it) => [it, "Look"]),
     ...(sp.pattern ? [[sp.pattern, "Pattern", () => a.go("pattern", sp.id)]] : []), ...sp.patterns.map((it) => [it, "Pattern"]),
@@ -64,12 +70,12 @@ function Room({ sp, a, vv }) {
   const list = rows.filter(([it]) => it.state !== "missing" && pic(it)).map(([it]) => it);
   return <section id={`heart-room-${sp.id || "whole"}`} data-room={sp.id || "whole"} className="heart-room scroll-mt-28 space-y-3" data-testid={`heart-room-${sp.id || "whole"}`}>
     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1"><h3 className="font-serif text-2xl text-ink sm:text-3xl">{sp.name}</h3>
-      <span className="text-sm font-semibold text-[#A2384B]" data-testid={`heart-room-${sp.id || "whole"}-count`}>{sp.n} ♥</span>
+      <span className="text-sm font-semibold text-[#A2384B]" data-testid={`heart-room-${rid}-count`}>{sp.n} ♥</span>
       {vv && sp.to_choose > 0 && <span className="text-sm text-ink/60" data-testid={`heart-room-${sp.id}-to-choose`}>{sp.to_choose} to choose</span>}
       {sp.size && <span className="ml-auto text-xs text-ink/45">{sp.size}</span>}</div>
     {rows.length ? <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 lg:grid-cols-6">
       {rows.map(([it, name, go], i) => <Tile key={`${it.id || it.key || name}${i}`} it={it} name={name} t={t(i)} a={a} go={vv ? go : null} onOpen={() => a.open(list, list.indexOf(it))} />)}</div>
-      : <p className="text-sm text-ink/45" data-testid={`heart-room-${sp.id}-empty`}>Nothing hearted here yet</p>}
+      : <p className="text-sm text-ink/45" data-testid={`heart-room-${rid}-empty`}>Nothing hearted here yet</p>}
   </section>;
 }
 
@@ -114,7 +120,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   if (d.error) return <p className="mt-8 text-sm text-ink/60" data-testid="heart-error">{d.error}</p>;
   const after = (r, msg) => {
     setD(r.data); vvHub.load();
-    toast.success(msg, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/card1/${sid}/undo`, { undo_id: r.data.undo_id }).then(() => { load(); vvHub.load(); toast.success("Undone"); }).catch((e) => toast.error(errMsg(e) || FAIL)) } });
+    toast.success(msg, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/hrt1/${sid}/undo`, { undo_id: r.data.undo_id }).then((x) => { setD(x.data); vvHub.load(); toast.success("Undone"); }).catch((e) => toast.error(errMsg(e) || FAIL)) } });
   };
   const a = {
     targets: d.targets, whole: d.kinds_whole || [], items: onItems,
@@ -134,12 +140,13 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   return <main className="mt-8 space-y-10" data-testid="heart-hub">
     <header className="flex flex-wrap items-end justify-between gap-4">
       <div className="space-y-2"><div className="flex flex-wrap items-center gap-2"><h2 className="flex items-center gap-3 font-serif text-4xl text-ink sm:text-5xl" data-testid="heart-heading"><Heart className="h-8 w-8 text-[#A2384B]" fill="#A2384B" />Heart</h2>{hub?.vv && <Badge v={hub.version} />}</div>
-        <p className="text-sm text-ink/65" data-testid="heart-top">{d.n} hearts{d.vv ? ` · ${d.to_choose} to choose` : ""}</p></div>
+        <p className="text-sm text-ink/65" data-testid="heart-top">{plural(d.n, "heart")}{d.vv ? ` · ${d.to_choose} to choose` : ""}</p></div>
       <VvTools sid={sid} hub={hub} onConfirm={() => setSheet(true)} />
     </header>
     {older}
     {!d.n && <p className="rounded-3xl border border-dashed border-ink/15 px-6 py-8 text-center text-ink/60" data-testid="heart-empty">No hearts yet — tap ♥ on anything you love</p>}
-    {d.rooms.map((sp) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} />)}
+    {d.rooms.filter((sp) => d.vv || sp.n).map((sp) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} />)}
+    {!d.vv && d.rooms.some((sp) => !sp.n) && <p className="text-sm text-ink/50" data-testid="heart-empty-rooms">Nothing hearted yet in {d.rooms.filter((sp) => !sp.n).map((sp) => sp.name).join(", ")}</p>}
     {(d.whole.items.length > 0 || d.n === 0) && <Room sp={d.whole} a={a} vv={d.vv} />}
     {view && <Viewer list={view.list} index={view.i} onIndex={(i) => { setView((v) => ({ ...v, i })); patch({ viewer: { asset_id: view.list[i].asset_id, caption: view.list[i].title, key: view.list[i].key } }); }}
       onClose={() => { setView(null); patch({ viewer: {} }); }} chipOf={() => null} />}

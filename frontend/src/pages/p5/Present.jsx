@@ -73,7 +73,7 @@ export default function Present({ vv } = {}) {
   const bookFocus = (n) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, book_page: n || null } }).catch(() => {});  // BOOK1: the TV mirrors the open spread
   const inspFocus = (code) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, insp_board: code || null } }).catch(() => {});  // INSP1: the TV mirrors the opened board
   const live = useRef(null);  // POOL1 (a): the chapter the staff just picked, before the PATCH answers
-  const patch = async (body) => { if (body.chapter) { live.current = body.chapter; setS((x) => ({ ...x, chapter: body.chapter })); } try {  // REL1: the chapter opens at once; the PATCH confirms
+  const patch = async (body) => { if (body.chapter) { live.current = body.chapter; setS((x) => ({ ...x, chapter: body.chapter, ...(body.sub !== undefined && { sub: body.sub }), ...(body.focus && { focus: body.focus }) })); } try {  // HRT1: sub + focus open with the chapter (deep links)  // REL1: the chapter opens at once; the PATCH confirms
     const d = (await api.patch(`/present/${sid}`, body)).data; if (!body.chapter || d.chapter === live.current) live.current = null; setS(d); } catch (e) { live.current = null; toast.error(errMsg(e)); } };
   if (!s || !f || film === undefined) return <div className="flex min-h-screen items-center justify-center"><div className="pearl h-16 w-16 animate-pulse rounded-full" /></div>;
   const flat = f.flats.find((x) => x.unit_id === s.unit_id) || f.flats[0];
