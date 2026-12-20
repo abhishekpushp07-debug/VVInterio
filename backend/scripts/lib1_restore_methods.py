@@ -78,7 +78,7 @@ async def main():
             await db.lib1_inventory.update_one({"id": r["id"]}, {"$set": {"method_restored": False, "locked": True}})
     rep.update(staff_layer=len(staff), rule_layer=len(rule), crop_meta_restored=len(crops), metadata_rederived=exact, not_rederived=len(unexact),
                ai_rows_kept=sum(bool(r.get("ai")) for r in touched))
-    await lib1.refresh_tags()
+    rep["diff"] = await lib1.refresh_tags("restore-methods")
     after = {r["id"]: (r.get("kind"), r.get("category"), r.get("filed")) async for r in db.lib1_inventory.find({}, {"_id": 0, "id": 1, "kind": 1, "category": 1, "filed": 1})}
     ch = [i for i in before if after.get(i) != before[i]]
     rep["top_level_changed"] = len(ch)

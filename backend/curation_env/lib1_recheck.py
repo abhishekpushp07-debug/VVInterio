@@ -25,6 +25,9 @@ CATS = [k for k in tx.T if k != "other"]
 
 def main():
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import lib1_snap
+    _before = lib1_snap.take(db.lib1_inventory)
     C._model()
     kinds = list(K2)
     tk = C._group(list(K2.values()))
@@ -43,6 +46,9 @@ def main():
     if ops:
         db.lib1_inventory.bulk_write(ops, ordered=False)
     print("rechecked", db.lib1_inventory.count_documents({"clip.kind2": {"$exists": True}}), flush=True)
+    _after = lib1_snap.take(db.lib1_inventory)
+    print("diff", lib1_snap.report("clip-recheck", _before, _after, lib1_snap.layers_of(db.lib1_inventory, [k for k in _before if _after.get(k) != _before[k]])), flush=True)
+
 
 
 if __name__ == "__main__":

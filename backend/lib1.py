@@ -161,12 +161,21 @@ async def build():
             ops = []
     if ops:
         await db.lib1_inventory.bulk_write(ops, ordered=False)
-    await refresh_tags()
-    return len(rows)
+    return {"rows": len(rows), "diff": await refresh_tags("pass1")}  # meta changes only show after refresh; the diff covers the whole pass
 
 
-async def refresh_tags():
-    """The row's current tags = staff > AI > CLIP (when accepted) > metadata. Written as top-level fields for search."""
+async def refresh_tags(tag="refresh"):
+    """The row's current tags = staff > AI > rule > CLIP (when accepted) > metadata. Written as top-level fields for search.
+    Every run saves a before/after diff report in lib1/diffs/."""
+    import lib1_snap
+    before = await lib1_snap.atake(db.lib1_inventory)
+    await _refresh()
+    after = await lib1_snap.atake(db.lib1_inventory)
+    ch = [i for i in before if after.get(i) != before[i]]
+    return lib1_snap.report(tag, before, after, await lib1_snap.alayers_of(db.lib1_inventory, ch))
+
+
+async def _refresh():
     ops = []
     async for r in db.lib1_inventory.find({}, {"_id": 0, "id": 1, "meta": 1, "clip": 1, "ai": 1, "staff": 1, "rule": 1, "palette": 1}):
         cur = current(r)

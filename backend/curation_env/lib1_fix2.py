@@ -129,6 +129,9 @@ def recategorise(db):
 
 def main():
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import lib1_snap
+    _before = lib1_snap.take(db.lib1_inventory)
     C._model()
     n_emb = crop_embeddings(db)
     n_dup, pairs = near_dupes(db)
@@ -136,6 +139,9 @@ def main():
     rep = {"crop_embeddings": n_emb, "near_dupes_collapsed": n_dup, "swings": len(swings), "stools": len(stools), "panelling": pan, "dup_pairs": pairs[:50]}
     json.dump(rep, open(f"{OUT}/fix2_report.json", "w"), indent=1)
     print({k: v for k, v in rep.items() if k != "dup_pairs"}, flush=True)
+    _after = lib1_snap.take(db.lib1_inventory)
+    print("diff", lib1_snap.report("fix2", _before, _after, lib1_snap.layers_of(db.lib1_inventory, [k for k in _before if _after.get(k) != _before[k]])), flush=True)
+
 
 
 if __name__ == "__main__":

@@ -27,8 +27,9 @@ def test_hidden_kinds_propagated_and_never_in_woa():
     hidden = [r["id"] for r in db.lib1_inventory.find({"kind": {"$in": HIDE}}, {"_id": 0, "id": 1})]
     assert db.woa_lib1.count_documents({"inv_id": {"$in": hidden}}) == 0
     tech = {r["title"] for r in db.lib1_inventory.find({"kind": "technical", "title": {"$nin": [None, ""]}}, {"_id": 0, "title": 1})}
-    r = db.lib1_inventory.find_one({"id": {"$regex": "^774cf"}}, {"_id": 0, "kind": 1, "method": 1})
-    assert r["kind"] == "product" and r["method"] == "ai"  # a product render of a cubby bed base (not the drawing); the AI's filing outranks a free rule
+    r = db.lib1_inventory.find_one({"id": {"$regex": "^774cf"}}, {"_id": 0, "id": 1, "kind": 1, "category": 1, "method": 1, "rooms": 1})
+    assert (r["kind"], r["category"], r["method"]) == ("product", "bed", "staff") and set(r["rooms"]) == {"Master bedroom", "Bedroom", "Kids room"}
+    assert db.lib1_audit.find_one({"id": r["id"], "by": "CTO on Owner authority"})  # the cubby bed base render: staff decision Bed, audited
 
 
 def test_meeting_crop_cards_show_the_board_credit_chip():

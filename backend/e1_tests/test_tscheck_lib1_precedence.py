@@ -1,7 +1,5 @@
 """LIB1 precedence: a staff-set row survives a full free re-run (pass 1 metadata + refresh) and the aisle / WoA rebuilds unchanged; rule rows
 (automatic free decisions) and staff rows live in their own layers, so a refresh can never downgrade them. 0 paid calls."""
-import asyncio
-
 from pymongo import MongoClient
 from conftest import client_for
 
@@ -11,23 +9,13 @@ F = {"_id": 0, "kind": 1, "category": 1, "method": 1, "filed": 1, "conf": 1, "st
 
 
 def full_free_rerun():
-    import os
+    """pass 1 + refresh, LIB1 aisles, WoA rebuild — in its own process (its own event loop and Mongo client)."""
+    import subprocess
     import sys
-    for k, v in _E.items():
-        os.environ.setdefault(k, v)
-    sys.path.insert(0, "/app/backend")
-    import lib1
-    import woa_lib1
-
-    async def go():
-        await lib1.build()  # pass 1 metadata + refresh_tags (free)
-        await lib1.build_aisles()
-        await woa_lib1.build()
-    loop = asyncio.new_event_loop()
-    try:
-        loop.run_until_complete(go())
-    finally:
-        loop.close()
+    code = "import asyncio, lib1, woa_lib1\nasync def go():\n    await lib1.build(); await lib1.build_aisles(); await woa_lib1.build()\nasyncio.run(go())"
+    r = subprocess.run([sys.executable, "-c", code], cwd="/app/backend", env={**__import__("os").environ, **_E, "PYTHONPATH": "/app/backend"},
+                       capture_output=True, text=True, timeout=240)
+    assert r.returncode == 0, r.stderr[-2000:]
 
 
 def test_staff_row_survives_full_rerun_and_rebuild():

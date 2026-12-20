@@ -17,7 +17,7 @@ Paid switch `lib1` is OFF. No test may make a paid call. Do not deploy and do no
 
 ## Hidden rows (never on customer surfaces or in aisles)
 - off_topic: `c643079d9bc4eeca232a76ef293733352100d26a41bef516d36166607029097a`, an architecture/corridor photo.
-- technical: `6eda8bc1c65cce7ab9c7f6f46c11f0fbe5729077f9167abf96cdfe19e686aef8`, "Perimeter Cubby Base" (CAD/detail sheet). The other "Perimeter Cubby Base" row, lib:774cf… (source Board, on 30 boards), is a product render of the cubby bed base, not the drawing (CLIP 0.35 to it). It is now filed as Bed, not Storage.
+- technical: `6eda8bc1c65cce7ab9c7f6f46c11f0fbe5729077f9167abf96cdfe19e686aef8`, "Perimeter Cubby Base" (CAD/detail sheet). The other "Perimeter Cubby Base" row, lib:774cf… (source Board, on 30 boards), is a product render of the cubby bed base, not the drawing (CLIP 0.35 to it). It is a STAFF decision: Bed, rooms Master bedroom / Bedroom / Kids room, audited in lib1_audit as "CTO on Owner authority" (it outranks the AI's Storage).
 - Hidden kinds are propagated to near-duplicates (pHash ≤8 or CLIP ≥0.95; same title + same source only when the picture also looks alike): 35 more rows hidden (meta.method "hidden like …"). Report: lib1/hide_propagation.json.
 - Test data: 63 rows titled TEST_ / TEST_UI have kind `test` and are in no aisle.
 
@@ -46,3 +46,8 @@ Paid switch `lib1` is OFF. No test may make a paid call. Do not deploy and do no
 - Owner switch: GET/PUT /api/woa/lib1-switch {on}. Default ON. OFF gives exactly the old menu and aisles. In the Studio it is the "Board products & library" toggle on the WoA bar (data-testid woa-lib1-switch). Rebuild (free): POST /api/woa/lib1-rebuild.
 - public_safe: library cards when their own picture is Public with rights; crops only when every source board picture is (8 cards today).
 - Tests: e1_tests/test_tscheck_lib1w.py (6) — old members a subset and first, hidden kinds never, heart crop + Undo (guest and meeting), switch OFF identical, warm ≤800 ms.
+
+## Precedence and diff reports
+- Order: staff > AI > rule (automatic free decisions) > CLIP > metadata. refresh_tags applies it, and a further refresh changes 0 rows.
+- Every bulk pass (pass 1, refresh_tags, fix2, hide-propagate, CLIP recheck, restore) saves a before/after report (id → kind, category, method) in lib1/diffs/. Each report counts changed rows with an AI or staff decision.
+- Read-only check: 266 rows have an AI decision. 263 follow the AI, 3 have a staff decision on top, 0 break precedence.

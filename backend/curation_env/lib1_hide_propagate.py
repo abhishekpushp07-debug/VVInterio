@@ -21,6 +21,9 @@ def ham(a, b):
 
 def main():
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import lib1_snap
+    _before = lib1_snap.take(db.lib1_inventory)
     P = {"_id": 0, "id": 1, "kind": 1, "title": 1, "sources": 1, "clip.emb": 1, "clip.phash": 1, "meta.method": 1}
     hid = list(db.lib1_inventory.find({"kind": {"$in": list(HIDE)}}, P))
     cand = list(db.lib1_inventory.find({"kind": "product", "staff": {"$in": [None, {}]}, "ai": {"$in": [None, {}]}, "rule": {"$exists": False}}, P | {"category": 1}))  # only what can reach WoA
@@ -62,6 +65,9 @@ def main():
     rep = {"hidden_more": len(ops), "by": why, "examples": ex}
     json.dump(rep, open("/app/memory/product/lib1/hide_propagation.json", "w"), indent=1)
     print({k: v for k, v in rep.items() if k != "examples"}, flush=True)
+    _after = lib1_snap.take(db.lib1_inventory)
+    print("diff", lib1_snap.report("hide-propagate", _before, _after, lib1_snap.layers_of(db.lib1_inventory, [k for k in _before if _after.get(k) != _before[k]])), flush=True)
+
 
 
 if __name__ == "__main__":
