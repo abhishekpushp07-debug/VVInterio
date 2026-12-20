@@ -18,7 +18,7 @@ function Chips({ items, f, setF }) {
   const vals = (k) => [...new Set(items.flatMap((c) => (Array.isArray(c[k]) ? c[k] : c[k] ? [c[k]] : [])))].sort();
   return <div className="relative flex flex-wrap items-center gap-2" data-testid="jewels-filters">
     {FILTERS.map(([k, l]) => <div key={k} className="relative">
-      <button type="button" onClick={() => setOpen(open === k ? null : k)} className={`glass min-h-[40px] rounded-full px-4 text-sm font-semibold ${f[k] ? "bg-ink text-white" : "text-ink/75"}`} data-testid={`jewels-filter-${k}`}>{f[k] || l}</button>
+      <button type="button" onClick={() => setOpen(open === k ? null : k)} className={`min-h-[40px] rounded-full px-4 text-sm font-semibold capitalize ${f[k] ? "bg-ink text-white" : "glass text-ink/75"}`} data-testid={`jewels-filter-${k}`}>{f[k] || l}</button>
       {open === k && <div className="glass absolute left-0 top-12 z-30 flex max-h-72 w-56 flex-col overflow-y-auto rounded-2xl p-2 shadow-xl" data-testid={`jewels-filter-menu-${k}`}>
         {vals(k).map((v) => <button key={v} type="button" onClick={() => { setF({ ...f, [k]: v }); setOpen(null); }} className="min-h-[40px] rounded-xl px-3 text-left text-sm capitalize hover:bg-white/60" data-testid={`jewels-filter-${k}-${v.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{v}</button>)}</div>}
     </div>)}
@@ -52,9 +52,9 @@ export function JewelStore({ sid, patch, initRoom, onFocus }) {
   const chipOf = (c) => (hearts[c.key] ? `♥ ${hearts[c.key].chip}` : null);
   const mirror = (c) => patch?.({ viewer: c ? { asset_id: c.asset_id, caption: c.title, key: c.key } : {} });
   const open = (c, aisle, list = items) => { setView({ list, i: list.findIndex((x) => x.key === c.key) }); mirror(c); if (aisle) onFocus?.({ jewel_room: d.room || "whole", jewel_aisle: aisle }); };
-  const done = (r, msg) => { setHearts(r.data.hearts); toast(msg, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/card1/${sid}/undo`, { undo_id: r.data.undo_id }).then((u) => setHearts(u.data.hearts)).catch((e) => toast.error(errMsg(e))) } }); };
-  const save = async (c, sel) => { const r = await api.post(`/card1/${sid}/heart`, { key: c.key, kind: "jewel", title: c.title, asset_id: c.asset_id, img: c.large, source: "Home Jewels", ...sel }); setSheet(null); done(r, `♥ ${c.title} · Undo`); };
-  const remove = async (c) => { const r = await api.post(`/card1/${sid}/unheart`, { key: c.key }); setSheet(null); done(r, "Removed · Undo"); };
+  const done = (r, msg) => { setHearts(r.data.hearts); toast(msg, { duration: 10000, position: "top-center", action: { label: "Undo", onClick: () => api.post(`/card1/${sid}/undo`, { undo_id: r.data.undo_id }).then((u) => setHearts(u.data.hearts)).catch((e) => toast.error(errMsg(e))) } }); };
+  const save = async (c, sel) => { const r = await api.post(`/card1/${sid}/heart`, { key: c.key, kind: "jewel", title: c.title, asset_id: c.asset_id, img: c.large, source: "Home Jewels", ...sel }); setSheet(null); done(r, `♥ ${c.title}`); };
+  const remove = async (c) => { const r = await api.post(`/card1/${sid}/unheart`, { key: c.key }); setSheet(null); done(r, "Removed"); };
   if (!d) return <div className="mx-auto mt-8 h-[60vh] max-w-[1500px] animate-pulse rounded-[32px] bg-paper-2" data-testid="jewels-loading" />;
   const goes = d.goes.map((k) => by[k]).filter(Boolean);
   const aisles = [...(goes.length ? [{ key: "goes", name: "Goes with your pattern", cards: goes }] : []), ...d.aisles.map((a) => ({ ...a, cards: a.keys.map((k) => by[k]).filter(Boolean) })).filter((a) => a.cards.length)];
@@ -64,7 +64,7 @@ export function JewelStore({ sid, patch, initRoom, onFocus }) {
     {d.message && <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid="jewels-message">{d.message}</p>}
     {d.hero && <section className="relative overflow-hidden rounded-[32px]" data-testid="jewels-hero">
       <SafeImg src={src(d.hero.large)} alt={d.hero.title} title={d.hero.title} className="h-[44vh] min-h-[280px] w-full object-cover" box="h-[44vh] w-full" />
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-8"><h1 className="font-serif text-4xl text-white sm:text-5xl" data-testid="jewels-hero-line">Little things that make {d.room_name} yours</h1></div></section>}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-8"><h1 className="font-serif text-4xl text-white sm:text-5xl" data-testid="jewels-hero-line">{d.room ? `Little things that make ${d.room_name} yours` : "Little things that make your home yours"}</h1></div></section>}
     {!d.items.length && !d.message && <p className="font-serif text-2xl text-ink/60" data-testid="jewels-empty">No jewels for this room yet</p>}
     {d.items.length > 0 && <div className="flex flex-wrap items-center gap-3"><Chips items={d.items} f={f} setF={setF} />
       <button type="button" onClick={() => setGrid(!grid)} className="glass ml-auto inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-sm font-semibold" data-testid="jewels-grid-toggle">{grid ? <Rows3 className="h-4 w-4" /> : <Grid2x2 className="h-4 w-4" />}{grid ? "Aisles" : "Grid"}</button></div>}

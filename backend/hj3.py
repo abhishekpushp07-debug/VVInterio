@@ -198,4 +198,4 @@ async def tv_jewels(link, s):
     ids = sorted({c["asset_id"] for c in cards} | ({d["hero"]["asset_id"]} if d["hero"] else set()))
     await db.tv_links.update_one({"token": link["token"]}, {"$addToSet": {"assets": {"$each": ids}}})
     return {"room": d["room_name"], "aisle": aisle["name"] if aisle else ("Goes with your pattern" if d["goes"] else None), "hero": d["hero"] and d["hero"]["asset_id"],
-            "line": f"Little things that make {d['room_name']} yours", "cards": cards, "mine": len(d["mine"])}
+            "line": f"Little things that make {d['room_name']} yours" if d["room"] else "Little things that make your home yours", "cards": cards, "mine": len(d["mine"])}
