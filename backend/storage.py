@@ -80,5 +80,9 @@ def get_object(path: str) -> tuple[bytes, str]:
         resp = _session.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": storage_key()}, timeout=60)
     except requests.exceptions.ConnectionError:  # QA1: the storage host sometimes drops a pooled connection — one retry
         resp = _session.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": storage_key()}, timeout=60)
+    if not resp.ok and not supa1.TEST.get():  # a background worker (pdf1) reading a file a test request wrote → the fake copy, only if no real file exists
+        fake = supa1._sdb.store_files.find_one({"orig_path": path, "fake": True}, {"_id": 0, "path": 1}, sort=[("created_at", -1)])
+        if fake:
+            return supa1.fake_read(fake["path"])
     resp.raise_for_status()
     return resp.content, resp.headers.get("Content-Type", "application/octet-stream")

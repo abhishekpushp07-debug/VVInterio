@@ -1,5 +1,6 @@
 # POOL1 Inspirational pool: coverage (Q-1420 DB set difference), leaks (Q-1421 sweep), hidden → pool, Private on/off, labels/privacy, hearts → Summary, Unused → Add to a place
 import json
+import uuid
 import os
 
 import pytest
@@ -32,17 +33,23 @@ def dist(a, b):
 @pytest.fixture(scope="module")
 def W(owner):
     w = world(owner)
-    other = society(owner, "pool-other", towers="T1", flats=("101",))
+    other = society(owner, f"pool-other-{uuid.uuid4().hex[:6]}", towers="T1", flats=("101",))  # unique name: no leftover can clash
     w["other_item"] = up(owner, "tower", other["towers"]["T1"], cat(owner, "Sofa")["id"], [("o.jpg", photo(4242, 1200, 800), "image/jpeg")], caption="tscheck other home sofa")["items"][0]["id"]
     w["other"] = other
-    return w
+    yield w
+    for sid in (w.get("sid"), other["sid"]):  # exact-ID cleanup of this run's societies
+        if sid:
+            for col in ("towers", "units", "floors"):
+                DB[col].delete_many({"site_id": sid})
+            DB.sites.delete_one({"id": sid})
 
 
 def test_coverage_set_difference(owner, W):
     items, d = all_pool(owner, W["unit"])
     keys = [x["key"] for x in items]
     assert len(keys) == len(set(keys)) == d["total"]  # each picture once
-    want = {f"pic:{p['id']}": p.get("phash") for p in DB.pictures.find({"status": {"$in": SHOWN}, "reuse_blocked": {"$exists": False}, "test_only": {"$ne": True},
+    hid = DB.lib1_inventory.distinct("assets", {"kind": {"$in": ["technical", "off_topic"]}})  # LIB1: technical / off-topic pictures are staff-only
+    want = {f"pic:{p['id']}": p.get("phash") for p in DB.pictures.find({"status": {"$in": SHOWN}, "reuse_blocked": {"$exists": False}, "test_only": {"$ne": True}, "asset_id": {"$nin": hid},
                                                                       "credit": {"$nin": [None, {}]}}, {"_id": 0, "id": 1, "phash": 1})}
     want.update({f"item:{i['id']}": None for i in DB.items.find({"status": "approved", "hero_asset": {"$nin": [None, ""]}}, {"_id": 0, "id": 1})})
     shown = {i for g in owner.get(f"/spec/flats/{W['unit']}/resolved").json()["groups"] for r in g["rooms"] for i in [x["id"] for x in r["items"]]}

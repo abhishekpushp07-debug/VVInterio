@@ -1,0 +1,1192 @@
+{
+ "totals": {
+  "accepted": 18,
+  "listed": 169,
+  "with_crop": 18,
+  "flagged": 9,
+  "woa_unlisted": 35,
+  "recall_pct": 10.7,
+  "inr_per_board": 0.136
+ },
+ "boards": [
+  {
+   "board": "LUX-12",
+   "source": "poster",
+   "asset_id": "04d87c86-1541-55e5-8d5c-5bcdaba9ee33",
+   "flag": null,
+   "listed": 3,
+   "items": [],
+   "woa_unlisted": [
+    {
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      235,
+      550,
+      518,
+      756
+     ]
+    },
+    {
+     "category": "chair",
+     "rooms": [
+      "Study",
+      "Living"
+     ],
+     "box": [
+      592,
+      574,
+      710,
+      812
+     ]
+    },
+    {
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      855,
+      612,
+      1067,
+      756
+     ]
+    },
+    {
+     "category": "bookshelf",
+     "rooms": [
+      "Living",
+      "Study"
+     ],
+     "box": [
+      535,
+      955,
+      631,
+      1195
+     ]
+    },
+    {
+     "category": "ottoman",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      682,
+      1174,
+      783,
+      1280
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Crystal chandelier",
+     "why": "CLIP says Pendant"
+    },
+    {
+     "name": "Crystal chandelier",
+     "why": "CLIP says Pendant"
+    }
+   ]
+  },
+  {
+   "board": "LUX-20",
+   "source": "poster",
+   "asset_id": "2e545ed7-3ffa-592d-a006-25c3c05ccc7b",
+   "flag": null,
+   "listed": 3,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Smoked glass shelves",
+     "why": "CLIP says Wardrobe"
+    },
+    {
+     "name": "Silk bedding",
+     "why": "CLIP says Ottoman"
+    },
+    {
+     "name": "Grey marble wall",
+     "why": "size/shape"
+    }
+   ]
+  },
+  {
+   "board": "E14",
+   "source": "poster",
+   "asset_id": "bba70edf-a91e-528a-bb6b-a8cd08fd3691",
+   "flag": null,
+   "listed": 10,
+   "items": [
+    {
+     "item": "Sapphire velvet sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      65,
+      547,
+      387,
+      820
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Brass-frame coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      286,
+      624,
+      510,
+      732
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Walnut dining table",
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      148,
+      1131,
+      394,
+      1296
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Blue-and-white porcelain",
+     "category": "vases",
+     "rooms": [
+      "Living",
+      "Dining"
+     ],
+     "box": [
+      239,
+      1089,
+      300,
+      1160
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Abstract art",
+     "category": "wall_art",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      208,
+      966,
+      300,
+      1086
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "rug",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      296,
+      681,
+      655,
+      819
+     ]
+    },
+    {
+     "category": "bed",
+     "rooms": [
+      "Master bedroom",
+      "Bedroom"
+     ],
+     "box": [
+      536,
+      1076,
+      796,
+      1219
+     ]
+    },
+    {
+     "category": "dining_chair",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      331,
+      1145,
+      460,
+      1326
+     ]
+    },
+    {
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      67,
+      542,
+      387,
+      812
+     ]
+    },
+    {
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      284,
+      619,
+      510,
+      732
+     ]
+    },
+    {
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      145,
+      1121,
+      394,
+      1291
+     ]
+    },
+    {
+     "category": "vases",
+     "rooms": [
+      "Living",
+      "Dining"
+     ],
+     "box": [
+      224,
+      1075,
+      293,
+      1160
+     ]
+    },
+    {
+     "category": "wall_art",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      206,
+      964,
+      300,
+      1084
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Tufted bench",
+     "why": "CLIP says Ottoman"
+    },
+    {
+     "name": "Brass sputnik chandelier",
+     "why": "CLIP says Ceiling light"
+    },
+    {
+     "name": "TV unit",
+     "why": "size/shape"
+    }
+   ]
+  },
+  {
+   "board": "MIN-13",
+   "source": "poster",
+   "asset_id": "cc17a89e-d715-56a2-9384-1084693050d5",
+   "flag": null,
+   "listed": 3,
+   "items": [
+    {
+     "item": "Quartz worktop",
+     "category": "countertop",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      353,
+      580,
+      821,
+      820
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Silver wool rug",
+     "category": "rug",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      280,
+      1257,
+      520,
+      1339
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "countertop",
+     "rooms": [
+      "Kitchen"
+     ],
+     "box": [
+      354,
+      593,
+      824,
+      820
+     ]
+    },
+    {
+     "category": "rug",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      1095,
+      747,
+      1210,
+      819
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Black steel frames",
+     "why": "CLIP says Chairs"
+    },
+    {
+     "name": "Black steel frames",
+     "why": "CLIP says Chairs"
+    },
+    {
+     "name": "Black steel frames",
+     "why": "CLIP says Dining chair"
+    }
+   ]
+  },
+  {
+   "board": "MIN-24",
+   "source": "poster",
+   "asset_id": "1256cda7-b283-55b2-8d5a-2d89f032c24f",
+   "flag": null,
+   "listed": 3,
+   "items": [
+    {
+     "item": "Jute dhurrie",
+     "category": "rug",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      131,
+      1160,
+      520,
+      1337
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      222,
+      576,
+      705,
+      737
+     ]
+    },
+    {
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      476,
+      668,
+      643,
+      760
+     ]
+    },
+    {
+     "category": "bed",
+     "rooms": [
+      "Master bedroom",
+      "Bedroom"
+     ],
+     "box": [
+      949,
+      358,
+      1134,
+      444
+     ]
+    },
+    {
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      974,
+      699,
+      1120,
+      817
+     ]
+    },
+    {
+     "category": "bed",
+     "rooms": [
+      "Master bedroom",
+      "Bedroom"
+     ],
+     "box": [
+      184,
+      1009,
+      522,
+      1254
+     ]
+    },
+    {
+     "category": "bench",
+     "rooms": [
+      "Dining",
+      "Foyer"
+     ],
+     "box": [
+      323,
+      1144,
+      522,
+      1288
+     ]
+    },
+    {
+     "category": "rug",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      135,
+      1164,
+      522,
+      1340
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Jute dhurrie",
+     "why": "size/shape"
+    },
+    {
+     "name": "Cane chairs",
+     "why": "CLIP says Bedside table"
+    },
+    {
+     "name": "Cane chairs",
+     "why": "CLIP says Bedside table"
+    },
+    {
+     "name": "Teak swing",
+     "why": "size/shape"
+    }
+   ]
+  },
+  {
+   "board": "E20",
+   "source": "poster",
+   "asset_id": "2fed0786-1c6a-5fdf-81cf-913b40a20873",
+   "flag": null,
+   "listed": 10,
+   "items": [
+    {
+     "item": "Terrazzo coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      281,
+      1185,
+      472,
+      1262
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      281,
+      1188,
+      476,
+      1267
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Curved blush sofa",
+     "why": "colour doesn't match"
+    },
+    {
+     "name": "Powder-blue armchair",
+     "why": "CLIP says Ottoman"
+    },
+    {
+     "name": "Rounded storage unit",
+     "why": "CLIP says Wardrobe"
+    },
+    {
+     "name": "Soft throws",
+     "why": "CLIP says Bed"
+    }
+   ]
+  },
+  {
+   "board": "MB-078",
+   "source": "poster",
+   "asset_id": "9732256e-201e-5d33-a847-de2f4f29aa48",
+   "flag": null,
+   "listed": 10,
+   "items": [
+    {
+     "item": "Black linear pendant",
+     "category": "pendant",
+     "rooms": [
+      "Living",
+      "Dining"
+     ],
+     "box": [
+      881,
+      1188,
+      984,
+      1270
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "dining_chair",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      198,
+      1392,
+      280,
+      1494
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Low grey sofa",
+     "why": "CLIP says Dining table"
+    },
+    {
+     "name": "Black glass coffee table",
+     "why": "CLIP says Dining table"
+    },
+    {
+     "name": "Charcoal lounge chair",
+     "why": "CLIP says Dining table"
+    }
+   ]
+  },
+  {
+   "board": "MB-062",
+   "source": "poster",
+   "asset_id": "1c34eb0f-1af7-52c8-8653-82c343c8bd2f",
+   "flag": "item list doesn't match picture",
+   "listed": 12,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Side table",
+     "why": "CLIP says Panelling"
+    },
+    {
+     "name": "Chairs",
+     "why": "CLIP says Dining chair"
+    }
+   ]
+  },
+  {
+   "board": "MB-020",
+   "source": "poster",
+   "asset_id": "da8012e2-8d05-5513-a9c4-051e5162bfab",
+   "flag": null,
+   "listed": 10,
+   "items": [
+    {
+     "item": "Slipcovered linen sofa",
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      600,
+      582,
+      806,
+      790
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Live-edge coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      441,
+      657,
+      577,
+      763
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "tiles",
+     "rooms": [
+      "Kitchen",
+      "Bathroom"
+     ],
+     "box": [
+      870,
+      68,
+      1191,
+      355
+     ]
+    },
+    {
+     "category": "rug",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      326,
+      681,
+      744,
+      827
+     ]
+    },
+    {
+     "category": "bookshelf",
+     "rooms": [
+      "Living",
+      "Study"
+     ],
+     "box": [
+      528,
+      401,
+      675,
+      576
+     ]
+    },
+    {
+     "category": "sofa",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      597,
+      580,
+      806,
+      787
+     ]
+    },
+    {
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      440,
+      652,
+      578,
+      763
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Low daybed",
+     "why": "size/shape"
+    },
+    {
+     "name": "Flooring",
+     "why": "CLIP says Paint"
+    }
+   ]
+  },
+  {
+   "board": "MB-368",
+   "source": "poster",
+   "asset_id": "4ad22ee5-614a-559f-9048-899c6b584740",
+   "flag": "item list doesn't match picture",
+   "listed": 10,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": []
+  },
+  {
+   "board": "MB-528",
+   "source": "poster",
+   "asset_id": "366b4563-14c0-57e9-ae47-25459fcb289d",
+   "flag": "item list doesn't match picture",
+   "listed": 8,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Copper-and-brass utensil rail",
+     "why": "size/shape"
+    }
+   ]
+  },
+  {
+   "board": "MB-266",
+   "source": "poster",
+   "asset_id": "6101c793-6745-54f1-a7f7-6868197fa629",
+   "flag": null,
+   "listed": 8,
+   "items": [
+    {
+     "item": "Paper pendant",
+     "category": "pendant",
+     "rooms": [
+      "Living",
+      "Dining"
+     ],
+     "box": [
+      1018,
+      404,
+      1098,
+      491
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      928,
+      588,
+      1178,
+      724
+     ]
+    },
+    {
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      962,
+      960,
+      1149,
+      1105
+     ]
+    },
+    {
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      131,
+      1398,
+      259,
+      1483
+     ]
+    },
+    {
+     "category": "dining_table",
+     "rooms": [
+      "Dining"
+     ],
+     "box": [
+      363,
+      465,
+      807,
+      862
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Kota-top table",
+     "why": "unknown category"
+    },
+    {
+     "name": "Terracotta planters",
+     "why": "not terracotta/cane"
+    }
+   ]
+  },
+  {
+   "board": "MB-015",
+   "source": "poster",
+   "asset_id": "d57a2110-85b6-5753-866f-5fbcf0ea1299",
+   "flag": "item list doesn't match picture",
+   "listed": 11,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Cane lounge chair",
+     "why": "CLIP says Chairs"
+    },
+    {
+     "name": "Chairs",
+     "why": "CLIP says Dining chair"
+    },
+    {
+     "name": "Ceramic table lamp",
+     "why": "size/shape"
+    },
+    {
+     "name": "Planters & plants",
+     "why": "CLIP says Vases & urli"
+    },
+    {
+     "name": "Ceramic table lamp",
+     "why": "size/shape"
+    },
+    {
+     "name": "Lounge chair",
+     "why": "CLIP says Throws"
+    },
+    {
+     "name": "Ceramic table lamp",
+     "why": "CLIP says Dresser"
+    },
+    {
+     "name": "Lounge chair",
+     "why": "CLIP says Sofa"
+    },
+    {
+     "name": "Study table",
+     "why": "CLIP says Dining table"
+    },
+    {
+     "name": "Dining chair",
+     "why": "CLIP says Side table"
+    },
+    {
+     "name": "Ceramic table lamp",
+     "why": "size/shape"
+    }
+   ]
+  },
+  {
+   "board": "MB-130",
+   "source": "vibe board",
+   "asset_id": "57776c63-0a3c-5421-92b4-cd7ebc0cd82f",
+   "flag": "item list doesn't match picture",
+   "listed": 10,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": []
+  },
+  {
+   "board": "MB-359",
+   "source": "vibe board",
+   "asset_id": "758870d8-1eea-5c30-8783-dbc37ff9c1c4",
+   "flag": null,
+   "listed": 10,
+   "items": [
+    {
+     "item": "Botanical prints",
+     "category": "wall_art",
+     "rooms": [
+      "Living",
+      "Master bedroom"
+     ],
+     "box": [
+      217,
+      200,
+      284,
+      248
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Large-leaf plants",
+     "category": "planters",
+     "rooms": [
+      "Living",
+      "Balcony"
+     ],
+     "box": [
+      392,
+      536,
+      456,
+      600
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Teak sideboard",
+     "category": "storage",
+     "rooms": [
+      "Living",
+      "Dining"
+     ],
+     "box": [
+      29,
+      553,
+      84,
+      659
+     ],
+     "how": "category fill",
+     "from": "v2"
+    }
+   ],
+   "woa_unlisted": [
+    {
+     "category": "bedding",
+     "rooms": [
+      "Master bedroom",
+      "Bedroom"
+     ],
+     "box": [
+      127,
+      300,
+      372,
+      401
+     ]
+    },
+    {
+     "category": "planters",
+     "rooms": [
+      "Living",
+      "Balcony"
+     ],
+     "box": [
+      80,
+      537,
+      124,
+      628
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "name": "Block-print bedcover",
+     "why": "CLIP says Bed"
+    },
+    {
+     "name": "Wardrobe",
+     "why": "size/shape"
+    },
+    {
+     "name": "Block-print bedcover",
+     "why": "CLIP says Bed"
+    },
+    {
+     "name": "Woven lounge chair",
+     "why": "CLIP says Chairs"
+    },
+    {
+     "name": "Sage velvet sofa",
+     "why": "colour doesn't match"
+    },
+    {
+     "name": "Teak sideboard",
+     "why": "CLIP says Bedside table"
+    },
+    {
+     "name": "Teak sideboard",
+     "why": "CLIP says Side table"
+    },
+    {
+     "name": "Large-leaf plants",
+     "why": "CLIP says Panelling"
+    },
+    {
+     "name": "Woven baskets",
+     "why": "size/shape"
+    }
+   ]
+  },
+  {
+   "board": "MB-369",
+   "source": "vibe board",
+   "asset_id": "d9a5385c-897a-57f0-8a46-3bc53800c398",
+   "flag": "item list doesn't match picture",
+   "listed": 10,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Curtains",
+     "why": "size/shape"
+    },
+    {
+     "name": "Curtains",
+     "why": "size/shape"
+    },
+    {
+     "name": "Wall art",
+     "why": "CLIP says Panelling"
+    }
+   ]
+  },
+  {
+   "board": "MB-228",
+   "source": "poster",
+   "asset_id": "ba3d3a18-b74e-5d67-a5f9-7da5bc1f4c0f",
+   "flag": "item list doesn't match picture",
+   "listed": 8,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Athangudi tile inlay",
+     "why": "CLIP says Flooring"
+    }
+   ]
+  },
+  {
+   "board": "MB-168",
+   "source": "poster",
+   "asset_id": "9b2207b7-d3d7-56d6-9ce5-55d602aeb110",
+   "flag": "item list doesn't match picture",
+   "listed": 10,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": []
+  },
+  {
+   "board": "MB-092",
+   "source": "vibe board",
+   "asset_id": "c78389a9-23cd-526f-bea4-fa4d4cb1af30",
+   "flag": "item list doesn't match picture",
+   "listed": 10,
+   "items": [],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Teak bed with carved headboard",
+     "why": "not teak"
+    }
+   ]
+  },
+  {
+   "board": "MB-048",
+   "source": "poster",
+   "asset_id": "d9147800-343f-5ffb-a4e9-6b4be3b50df5",
+   "flag": null,
+   "listed": 10,
+   "items": [
+    {
+     "item": "Slate-top coffee table",
+     "category": "coffee_table",
+     "rooms": [
+      "Living"
+     ],
+     "box": [
+      313,
+      1414,
+      418,
+      1486
+     ],
+     "how": "numbered",
+     "from": "v3"
+    },
+    {
+     "item": "Large-leaf plants",
+     "category": "planters",
+     "rooms": [
+      "Living",
+      "Balcony"
+     ],
+     "box": [
+      935,
+      904,
+      1004,
+      1001
+     ],
+     "how": "numbered",
+     "from": "v3"
+    }
+   ],
+   "woa_unlisted": [],
+   "rejected": [
+    {
+     "name": "Sage velvet sofa",
+     "why": "CLIP says Coffee table"
+    },
+    {
+     "name": "Woven lounge chair",
+     "why": "CLIP says Dining chair"
+    },
+    {
+     "name": "Botanical prints",
+     "why": "size/shape"
+    }
+   ]
+  }
+ ]
+}
