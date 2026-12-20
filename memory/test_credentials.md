@@ -27,3 +27,5 @@ Employees added via People get a temporary password shown once in the UI toast /
 ## VV1 Veena Vatika module (/vv)
 - No new accounts. Owner + Designer edit; Consultant + Front desk view only; Estimator / Publisher / Finance have no access.
 - Do NOT click "Create Veena Vatika" in tests on the live preview (it creates the real project). Create a test project via API instead: `POST /api/vv/projects {"name":"tscheck …"}` (names starting "tscheck" are test_only) and open `/vv?project=<id>` or `/vv/towers/<tower id>`. Clean up: delete sites/towers/floors/units/vv1_log with that site_id.
+
+- Real Owner (preview + production): mani@vvinterio.com / Manishankar — password ONLY in the OWNER_LOGIN_PASSWORD secret (never written here). Preview keeps owner@vvinterio.test for tests; production renames it in place to mani@vvinterio.com (the old login stops working there).

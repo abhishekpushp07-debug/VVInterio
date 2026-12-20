@@ -46,6 +46,44 @@ async def ensure_indexes():
     await db.import_jobs.create_index([("kind", 1), ("created_at", -1)])
 
 
+OWNER_NAME = "Manishankar"  # the real Owner (plain config, not secret)
+OWNER_EMAIL = "mani@vvinterio.com"
+SEED_OWNER_EMAIL = "owner@vvinterio.test"
+OWNER_MARKER = "owner_identity_v1"
+
+
+async def owner_identity(d=None, env=None):
+    """One-time, idempotent: production renames the seed Owner in place (same id); preview adds the real Owner as an extra Owner.
+    Password ONLY from OWNER_LOGIN_PASSWORD (bypasses the 10-character in-app rule); never logged. A marker keeps a later password change."""
+    d, env = d if d is not None else db, env if env is not None else os.environ
+    pw = env.get("OWNER_LOGIN_PASSWORD")
+    if not pw:
+        log.warning("OWNER_LOGIN_PASSWORD is not set — owner identity step skipped")
+        return "skipped"
+    if await d.migrations.find_one({"id": OWNER_MARKER}):
+        return "done"
+    res = "exists"
+    if not await d.users.find_one({"email": OWNER_EMAIL}):
+        new = {"name": OWNER_NAME, "first_name": OWNER_NAME.split()[0], "email": OWNER_EMAIL, "password_hash": hash_pw(pw), "test_only": False, "active": True}
+        seed_owner = await d.users.find_one({"email": SEED_OWNER_EMAIL, "role": "Owner"}, {"_id": 0, "id": 1})
+        preview = env.get("VV_SEED_TEST_ACCOUNTS") == "1" or await d.users.find_one({"test_only": True, "role": {"$ne": "Owner"}}, {"_id": 1})  # preview holds the other test roles
+        if not preview and seed_owner:  # production: rename in place — ideas, settings, presets and history stay linked
+            await d.users.update_one({"id": seed_owner["id"]}, {"$set": {**new, "renamed_from_seed_at": now_iso()}})
+            res = "renamed"
+        else:  # preview (tests log in as the seed Owner), or no seed Owner at all
+            try:
+                await d.users.insert_one({**new, "id": str(uuid.uuid4()), "role": "Owner", "branch": "Main showroom", "sales_manager": False, "created_at": now_iso()})
+            except DuplicateKeyError:
+                pass
+            res = "added"
+    try:
+        await d.migrations.insert_one({"id": OWNER_MARKER, "result": res, "at": now_iso()})
+    except DuplicateKeyError:
+        pass
+    log.info("owner identity step: %s", res)
+    return res
+
+
 async def seed():
     await ensure_indexes()
     pw = os.environ.get("SEED_STAFF_PASSWORD")
@@ -64,6 +102,7 @@ async def seed():
                                        "password_hash": hash_pw(pw), "created_at": now_iso()}}, upsert=True)
             except DuplicateKeyError:
                 pass
+    await owner_identity()  # after the seed Owner exists (production renames it in place)
     await db.studio.update_one({"id": STUDIO_ID}, {"$setOnInsert": {
         "id": STUDIO_ID, "name": "VV Interio Test Studio", "test_only": True, "timezone": "Asia/Kolkata",
         "branches": ["Main showroom"], "business_hours": {"open": "10:00", "close": "19:00", "days": "Monday to Saturday"},
