@@ -8,6 +8,7 @@ import time
 
 import httpx
 import pytest
+from hj3_lock import hj3_serial  # noqa: F401,E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import BASE, client_for  # noqa: E402
@@ -159,4 +160,5 @@ def test_older_family_hearts_jewels_never_moment(fx, o):
     c = store(o, v["session"], "whole")["items"][0]
     r = o.post(f"/card1/{v['session']}/heart", json={"key": c["key"], "kind": "jewel", "title": c["title"], "asset_id": c["asset_id"], "rooms": [d["rooms"][0]["id"]]})
     assert r.status_code == 200 and r.json()["complete"] is None
+    o.post(f"/card1/{v['session']}/unheart", json={"key": c["key"]})  # REL2: leave the older family's default book exactly as it was
     assert db.projects.find_one({"id": v["family"]}, {"_id": 0, "sels": 1}).get("sels") == sels  # legacy picks untouched
