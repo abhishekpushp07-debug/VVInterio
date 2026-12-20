@@ -878,7 +878,7 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Follow-ups: one "to choose" rule `pre5.missing_in` for the Confirm sheet and Heart (pattern only when the room offers patterns; any category, allow-several or not, with no pick and no default — unless optional); uitest HRT1 VV A/B are real VV customers on the same model (flats 103/104); pytest's residue sweep ends only meetings this run created.
 
 
-## Phase 20 BOOK2 — Summary + book for every family, any time (20 Dec 2026) — built, awaiting root E2E
+## Phase 20 BOOK2 — Summary + book for every family, any time (20 Dec 2026) — DONE (root verified iteration_131 12/0, iteration_132 11/0)
 - `backend/book2.py`: VV book `vv_rich` (cover photo: chosen → gallery → hearted look; Your home + 2D plan; InDesign by room; each room with Still to choose; Inspiration by room; closing; Home Jewels hidden) used for Draft (GET /api/book2/{sid}/book, /draft.pdf) and for new PRE5 versions; Book options GET/PUT /api/book2/options/{fid} (VV chapters + cover; older page kinds — defaults store nothing, book unchanged).
 - Draft mark drawn only when book["draft"] (PDF + screen + TV); never stored / versioned / shared. TV mirrors focus.book_draft page (cached per hearts stamp).
 - Frontend: VvSummary "Your choices" + Preview book + Download draft PDF (navigator.share on phones) + Book options; older BookChapter gets Book options.
