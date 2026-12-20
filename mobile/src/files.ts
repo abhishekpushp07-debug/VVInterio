@@ -52,3 +52,23 @@ export async function pickAssets(source: "camera" | "gallery", onGallery: () => 
   const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.9, allowsMultipleSelection: true, selectionLimit: 20 });
   return r.canceled ? [] : r.assets;
 }
+
+// BOOK2 / VVC2: a PDF through the system share sheet (phone) or a download (web preview)
+export async function sharePdf(path: string, name: string) {
+  const url = `${BASE}/api${path}`;
+  const fname = `${name.replace(/[^\w .-]/g, "_")}.pdf`;
+  if (Platform.OS === "web") {
+    let r: Response;
+    try { r = await fetch(url, { headers: authHeaders() }); } catch { throw new ApiError(0, OFFLINE, { offline: true }); }
+    if (!r.ok) throw new ApiError(r.status, "Couldn't build the book — try again");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await r.blob()); a.download = fname; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return;
+  }
+  const dest = `${FileSystem.cacheDirectory}${Date.now()}-${fname.replace(/ /g, "_")}`;
+  let r: FileSystem.FileSystemDownloadResult;
+  try { r = await FileSystem.downloadAsync(url, dest, { headers: authHeaders() }); } catch { throw new ApiError(0, OFFLINE, { offline: true }); }
+  if (r.status >= 400) throw new ApiError(r.status, "Couldn't build the book — try again");
+  await Sharing.shareAsync(r.uri, { mimeType: "application/pdf", dialogTitle: name, UTI: "com.adobe.pdf" });
+}

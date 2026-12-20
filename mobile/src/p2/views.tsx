@@ -1,12 +1,13 @@
 // PRE1 InDesign sub-tabs + PRE3/PRE4 Inspiration (Pattern · Specific · Inspirational · World of Aesthetics) on the phone.
 // Mirrors present2/InDesignShell, cards/CardGrid, InspirationShell and InspoBrowse: same endpoints and params.
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { ScrollView, Text, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
 import { makeStyles } from "@/src/theme";
 import { Btn, F, Loading, Seg, ToggleRow } from "@/src/ui";
-import { CardList, useCardHearts, type Card } from "./cards";
+import { useToast } from "@/src/toast";
+import { CardList, Sheet, useCardHearts, type Card } from "./cards";
 
 export const SUBS = [["designs", "Designs"], ["inspiration", "Inspiration"], ["vibe", "Home Vibe"], ["rooms", "Room by Room"], ["colours", "Colours"]];
 export const TABS = [["pattern", "Pattern"], ["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
@@ -18,8 +19,55 @@ function Msg({ text, testID }: { text: string; testID: string }) {
   return <Text style={s.muted} testID={testID}>{text}</Text>;
 }
 
+// IND2 — one ♥ → this flat's rooms + Whole home, one tap saves; the last room is remembered for the meeting; Undo for 10 s
+const WHOLE = "whole";
+const lastRoom = new Map<string, string>();
+const BATH = ["bath", "bathroom", "toilet", "washroom", "ensuite", "powder", "wc"];
+const GROUPS = [["living", "lounge", "hall", "drawing"], ["dining"], ["kitchen"], ["master", "primary"], ["kids", "kid", "child", "children", "guest"], ["balcony", "balconies", "terrace", "deck"], ["study", "office"], ["puja", "pooja", "prayer", "mandir"], BATH];
+const WEAK = new Set(["room", "rooms", "the", "bed", "bedroom", "and", "area", "s"]);
+const toks = (n?: string) => new Set((n || "").toLowerCase().replace(/['’]s\b/g, " ").match(/[a-z0-9]+/g) || []);
+export function matchSpace(spaces: any[], name?: string): string | null {  // same matcher as present2/RoomHeart.jsx
+  if (!name) return null;
+  const t = toks(name);
+  const isBath = (x: string) => BATH.some((w) => toks(x).has(w));
+  const list = isBath(name) ? spaces.filter((x) => isBath(x.name)) : spaces;
+  const exact = list.find((x) => (x.name || "").toLowerCase() === name.toLowerCase());
+  if (exact) return exact.id;
+  const strong = [...t].filter((w) => !WEAK.has(w));
+  const shared = list.find((x) => strong.some((w) => toks(x.name).has(w)));
+  if (shared) return shared.id;
+  const g = GROUPS.filter((ws) => ws.some((w) => t.has(w)));
+  return list.find((x) => g.some((ws) => ws.some((w) => toks(x.name).has(w))))?.id || null;
+}
+
+function RoomPicker({ sid, c, spaces, saved, onDone, onClose }: { sid: string; c: Card; spaces: any[]; saved?: { rooms: (string | null)[]; chip: string }; onDone: (h: any) => void; onClose: () => void }) {
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const own = c.room_id && spaces.some((x) => x.id === c.room_id) ? c.room_id : matchSpace(spaces, c.details?.room);
+  const pre = c.kind === "vibe" ? WHOLE : own || lastRoom.get(sid) || spaces[0]?.id || WHOLE;
+  const on = (id: string) => !!saved && (saved.rooms.includes(null) ? id === WHOLE : saved.rooms.includes(id));
+  const undo = (id: string) => api(`/card1/${sid}/undo`, { method: "POST", body: { undo_id: id } }).then((u) => onDone(u.hearts)).catch(() => toast("Couldn't undo — try again", "error"));
+  const pick = async (room: string) => {
+    setBusy(true);
+    try {
+      const r = await api(`/card1/${sid}/heart`, { method: "POST", body: { key: c.key, kind: c.kind, title: (c.title || "").slice(0, 120), asset_id: c.asset_id, img: c.img, source: c.source || "InDesign", ...(room === WHOLE ? { whole: true } : { rooms: [room] }) } });
+      lastRoom.set(sid, room); onDone(r.hearts); onClose();
+      toast(`♥ ${r.hearts[c.key]?.chip || "Saved"}`, "info", { label: "Undo", onPress: () => undo(r.undo_id) });
+    } catch { toast("Couldn't save — try again", "error"); } finally { setBusy(false); }
+  };
+  const remove = async () => { setBusy(true); try { const r = await api(`/card1/${sid}/unheart`, { method: "POST", body: { key: c.key } }); onDone(r.hearts); onClose(); toast("♥ removed", "info", { label: "Undo", onPress: () => undo(r.undo_id) }); } catch { toast("Couldn't save — try again", "error"); } finally { setBusy(false); } };
+  const tid = `heart-${c.key.replace(/[^a-z0-9]+/gi, "-")}`;
+  const Opt = ({ id, name }: { id: string; name: string }) => <Btn kind={id === pre ? "primary" : "quiet"} icon={on(id) ? "heart" : undefined} label={name} disabled={busy} onPress={() => pick(id)} testID={`${tid}-room-${id}`} full />;
+  return <Sheet title="♥ for which room?" onClose={onClose} testID={`${tid}-picker`}>
+    <ScrollView style={{ maxHeight: 360 }} contentContainerStyle={{ gap: 8 }}>{spaces.map((x) => <Opt key={x.id} id={x.id} name={x.name} />)}</ScrollView>
+    <Opt id={WHOLE} name="Whole home" />
+    {saved && <Btn kind="plain" label="Remove ♥" disabled={busy} onPress={remove} testID={`${tid}-remove`} full />}
+  </Sheet>;
+}
+
 // /card1/{sid}/cards/{tab}?room=
-function CardTab({ sid, tab }: { sid: string; tab: string }) {
+function CardTab({ sid, tab, classic }: { sid: string; tab: string; classic?: boolean }) {
+  const [pick, setPick] = useState<Card | null>(null);
   const [room, setRoom] = useState<string | null>(null);
   const [d, setD] = useState<any>(null);
   const h = useCardHearts(sid);
@@ -32,17 +80,21 @@ function CardTab({ sid, tab }: { sid: string; tab: string }) {
     <View style={{ gap: 12 }} testID={`cards-${tab}`}>
       {tab === "rooms" && d.spaces.length > 0 && <Seg value={room || d.room} onChange={setRoom} testID="cards-room" options={d.spaces.map((x: any) => ({ value: x.id, label: x.name }))} />}
       {d.message ? <Msg text={d.message} testID={`cards-message-${tab}`} /> : !d.cards.length ? <Msg text="Nothing here yet." testID={`cards-empty-${tab}`} /> : null}
-      <CardList cards={d.cards} hearts={h.hearts} spaces={d.spaces} current={tab === "rooms" ? room || d.room : undefined} onSave={h.save} onRemove={h.remove} testID={`cards-grid-${tab}`} />
+      <CardList cards={d.cards} hearts={h.hearts} spaces={d.spaces} current={tab === "rooms" ? room || d.room : undefined} onSave={h.save} onRemove={h.remove} testID={`cards-grid-${tab}`}
+        onHeartDirect={classic ? (c) => setPick(tab === "rooms" ? { ...c, room_id: c.room_id || room || d.room } : c) : undefined} />
+      {pick && <RoomPicker sid={sid} c={pick} spaces={d.spaces} saved={h.hearts[pick.key]} onDone={h.setHearts} onClose={() => setPick(null)} />}
     </View>
   );
 }
 
 export function InDesign({ sid, sub, onSub }: { sid: string; sub?: string; onSub: (k: string) => void }) {
   const [tab, setTab] = useState(SUBS.some(([k]) => k === sub) ? sub! : "designs");
+  const [view, setView] = useState<string | null>(null);  // IND2: classic (one ♥ → room) by default, or the card grid (Studio setting)
+  useEffect(() => { api("/studio/settings/indesign-view").then((r) => setView(r.view)).catch(() => setView("classic")); }, []);
   return (
     <View style={{ gap: 14 }} testID="p2-indesign">
       <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p2-sub" options={opts(SUBS)} />
-      <CardTab key={tab} sid={sid} tab={tab} />
+      {view ? <CardTab key={tab} sid={sid} tab={tab} classic={view === "classic"} /> : <Loading />}
     </View>
   );
 }
@@ -82,7 +134,7 @@ function PatternView({ sid, init }: { sid: string; init?: string | null }) {
       <ToggleRow label="Auto-advance" value={auto} onChange={setAuto} testID="p3-auto-toggle" />
       {!d.space.patterns.length ? <Msg text="Nothing here yet" testID="p3-empty" />
         : <CardList cards={d.space.patterns} hearts={h.hearts} spaces={d.all_spaces || d.spaces} current={space} onSave={h.save} onRemove={h.remove}
-          onHeartDirect={(c) => { love(c).catch((e) => setD((x: any) => ({ ...x, err: errMsg(e) }))); }} testID="p3-pattern-grid" />}
+          onHeartDirect={(c) => { love(c).catch((e) => setD((x: any) => ({ ...x, err: errMsg(e) }))); }} testID="p3-pattern-grid" kind="pattern" />}
     </View>
   );
 }
@@ -122,6 +174,9 @@ function SpecificView({ sid, init, cat }: { sid: string; init?: string | null; c
   );
 }
 
+// INSP5: the meeting screen gives a sticky slot under the chapter bar and scrolls a view to the top
+export const ScrollCtx = createContext<{ setSticky: (n: ReactNode | null) => void; scrollToView: (v: any) => void } | null>(null);
+
 // PRE4 /card1/{sid}/{inspirational|woa}?room&category(&group for Show all) — source labels only, category picker when unknown
 function Browse({ sid, tab }: { sid: string; tab: string }) {
   const [room, setRoom] = useState("");
@@ -129,6 +184,13 @@ function Browse({ sid, tab }: { sid: string; tab: string }) {
   const [d, setD] = useState<any>(null);
   const [full, setFull] = useState<Record<string, Card[]>>({});
   const h = useCardHearts(sid);
+  const sc = useContext(ScrollCtx);
+  const refs = useRef<Record<string, any>>({});
+  useEffect(() => {  // WoA aisles in the server order, sticky chips that jump to their aisle
+    if (tab !== "woa" || !sc || !d?.groups?.length) return undefined;
+    sc.setSticky(<Seg value="" onChange={(id) => sc.scrollToView(refs.current[id])} testID="p4-aisles" options={d.groups.map((g: any) => ({ value: g.id, label: g.name }))} />);
+    return () => sc.setSticky(null);
+  }, [tab, d, sc]);
   useEffect(() => {
     setD(null); setFull({});
     api(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined } }).then((r) => { setD(r); h.setHearts(r.hearts || {}); }).catch((e) => setD({ groups: [], rooms: [], categories: [], message: errMsg(e) }));
@@ -145,7 +207,7 @@ function Browse({ sid, tab }: { sid: string; tab: string }) {
       {(d.groups || []).map((g: any) => {
         const cards = full[g.id] || g.cards;
         return (
-          <View key={g.id} style={{ gap: 8 }} testID={`p4-group-${g.id}`}>
+          <View key={g.id} ref={(v) => { refs.current[g.id] = v; }} style={{ gap: 8 }} testID={`p4-group-${g.id}`}>
             <Text style={{ fontFamily: F.serif, fontSize: 24, color: "#1F2A37" }}>{g.name} <Text style={{ fontFamily: F.sans, fontSize: 13, color: "#5B6676" }}>{g.count}</Text></Text>
             <CardList cards={cards} hearts={h.hearts} spaces={d.all_spaces || []} current={room || null} cats={cats} onSave={h.save} onRemove={h.remove} testID={`p4-grid-${g.id}`} />
             {!full[g.id] && g.count > g.cards.length && <Btn kind="quiet" label={`Show all (${g.count})`} onPress={() => all(g)} testID={`p4-all-${g.id}`} />}

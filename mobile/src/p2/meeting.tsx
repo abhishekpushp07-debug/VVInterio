@@ -50,7 +50,7 @@ export function Welcome2({ sid, family }: { sid: string; family: string }) {
   );
 }
 
-export function Home2({ sid }: { sid: string }) {
+export function Home2({ sid, noWalk }: { sid: string; noWalk?: boolean }) {
   const s = useStyles();
   const [d, setD] = useState<any>(null);
   useEffect(() => { api(`/present2/${sid}/home`).then(setD).catch((e) => setD({ error: errMsg(e) })); }, [sid]);
@@ -63,8 +63,7 @@ export function Home2({ sid }: { sid: string }) {
       <View style={s.spaces} testID="p2-home-spaces">
         {d.spaces.map((x: any, i: number) => <View key={x.name} style={s.space} testID={`p2-home-space-${i}`}><Text style={s.name}>{x.name}</Text><Text style={s.muted}>{x.size}</Text></View>)}
       </View>
-      {["2d", "3d"].map((k) => d.plans?.[k] && <AuthImage key={k} uri={abs(d.plans[k].url || d.plans[k]) || mediaUrl(d.plans[k].asset_id, "large")} style={s.plan} fit="contain" alt={`${k} plan`} testID={`p2-home-plan-${k}`} />)}
-      <Walk w={d.walkthrough} mode="gallery" testID="p2-home-walk" />
+      {!noWalk && <Walk w={d.walkthrough} mode="gallery" testID="p2-home-walk" />}
     </View>
   );
 }

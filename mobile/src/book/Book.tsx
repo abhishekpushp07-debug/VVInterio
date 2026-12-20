@@ -71,13 +71,24 @@ function BookPage({ p }: { p: any }) {
       {k === "palette" && <><Head p={p} />{p.swatches.length ? <Swatches sw={p.swatches} big /> : <Gentle note="Your colours appear here once rooms are designed" />}{p.materials.length > 0 && <Text style={[s.small, { marginTop: 16 }]}>{p.materials.join(" · ")}</Text>}</>}
       {k === "loved" && <><Head p={p} />{p.hearts.length ? <View style={s.grid2}>{p.hearts.map((h: any, i: number) => <View key={i} style={s.half} testID={`book-loved-${i}`}><Pic uri={himg(h)} alt={h.title} contain={h.kind === "poster"} /><Text style={s.small} numberOfLines={2}>{h.title}</Text></View>)}</View> : <Gentle note={p.note} testID="book-loved-empty" />}
         {p.more > 0 && <Text style={s.hiSmall} testID="book-loved-more">and {p.more} more you loved</Text>}</>}
+      {k === "selections" && <><Text style={s.eyebrow} testID="book-sel-eyebrow">{p.eyebrow}</Text><Head p={p} />
+        <View style={s.grid2}>{(p.items || []).map((h: any, i: number) => <View key={i} style={s.half} testID={`book-sel-${i}`}><Pic uri={himg(h)} alt={h.title} contain /><Text style={s.small} numberOfLines={2}>{[h.label, h.title].filter(Boolean).join(" · ")}</Text>{h.details ? <Text style={s.small} numberOfLines={2}>{h.details}</Text> : null}</View>)}</View>
+        {!p.items?.length && <Gentle note={p.note || "We'll design this room together next"} />}</>}
       {k === "closing" && <View style={s.closing}><Text style={[s.h1, { textAlign: "center" }]}>{p.title}</Text><Text style={s.small}>{p.contact}</Text></View>}
       {k !== "cover" && <View style={s.foot}><Text style={s.footText}>Your beautiful home as imagined</Text><Text style={s.footText} testID="book-page-number">{p.n} / {p.total}</Text></View>}
     </View>
   );
 }
 
-function Reader({ book }: { book: any }) {
+// BOOK2: every page of a draft carries the Draft mark
+function DraftMark({ when }: { when: string }) {
+  return <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center", overflow: "hidden" }} testID="book-draft-mark">
+    <Text style={{ fontFamily: F.serif, fontSize: 110, color: "rgba(122,112,101,0.12)", transform: [{ rotate: "-28deg" }] }}>Draft</Text>
+    <Text style={{ position: "absolute", left: 16, bottom: 10, fontFamily: F.semi, fontSize: 10, letterSpacing: 1.8, textTransform: "uppercase", color: SOFT }} testID="book-draft-eyebrow">Draft · {when}</Text>
+  </View>;
+}
+
+export function Reader({ book }: { book: any }) {
   const s = useStyles();
   const { width, height } = useWindowDimensions();
   const [i, setI] = useState(0);
@@ -93,6 +104,7 @@ function Reader({ book }: { book: any }) {
         renderItem={({ item }) => (
           <ScrollView style={{ width: pageW, maxHeight: Math.max(420, height - 300) }} contentContainerStyle={{ paddingHorizontal: 16, maxWidth: 900, alignSelf: "center", width: "100%" }} nestedScrollEnabled>
             <BookPage p={{ ...item, total }} />
+            {book.draft ? <DraftMark when={book.draft} /> : null}
           </ScrollView>
         )} />
       <View style={s.nav}>

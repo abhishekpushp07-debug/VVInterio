@@ -7,7 +7,7 @@ import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-g
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AuthImage } from "@/src/AuthImage";
+import { AuthImage, prefetch } from "@/src/AuthImage";
 import { makeStyles } from "@/src/theme";
 import { F } from "@/src/ui";
 
@@ -61,6 +61,7 @@ export function ZoomViewer({ items, index, onClose, onHeart, extra, testID }: Pr
   const list = useRef<FlatList<ViewItem>>(null);
   const stageH = Math.max(240, height - 260);
   const x = items[i];
+  useEffect(() => { for (let d = 1; d <= 3; d++) { prefetch(items[i + d]?.uri); prefetch(items[i - d]?.uri); } }, [i, items]);  // INSP5 ±3
   const go = (d: number) => { const n = Math.min(items.length - 1, Math.max(0, i + d)); list.current?.scrollToIndex({ index: n, animated: true }); setI(n); setCmd({ n: 0, f: 1 }); };
   return (
     <Modal visible animationType="fade" onRequestClose={onClose} supportedOrientations={["portrait", "landscape"]}>
@@ -78,7 +79,7 @@ export function ZoomViewer({ items, index, onClose, onHeart, extra, testID }: Pr
             onMomentumScrollEnd={(e) => { const n = Math.round(e.nativeEvent.contentOffset.x / width); if (n !== i) { setI(n); setCmd({ n: 0, f: 1 }); } }}
             renderItem={({ item, index: n }) => (
               <View style={{ width, height: stageH, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-                {Math.abs(n - i) <= 1 && <ZoomImage uri={item.uri} title={item.title} w={width - 16} h={stageH} cmd={n === i ? cmd : { n: 0, f: 1 }} onZoomed={setZoomed} testID={`${testID}-img-${n}`} />}
+                {Math.abs(n - i) <= 3 && <ZoomImage uri={item.uri} title={item.title} w={width - 16} h={stageH} cmd={n === i ? cmd : { n: 0, f: 1 }} onZoomed={setZoomed} testID={`${testID}-img-${n}`} />}
               </View>
             )} />
           {x && (

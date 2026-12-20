@@ -42,15 +42,19 @@ export function useCardHearts(sid: string, initial: Hearts = {}, after?: () => v
 export const chipOf = (hearts: Hearts, used?: Set<string | null>) => (c: Card) =>
   (hearts[c.key] ? `♥ ${hearts[c.key].chip}` : c.show_default && !used?.has(c.room_id || null) ? "Default" : null);
 
-export function CardTile({ c, chip, hearted, onOpen, onInfo, onHeart, testID }: { c: Card; chip: string | null; hearted: boolean; onOpen: () => void; onInfo: () => void; onHeart: () => void; testID: string }) {
+// INSP5: a right-sized card copy from the media route (?w=480|960)
+export const sized = (url: string | null, w: number) => (url && /\/api\/media\/[^/?]+\/card/.test(url) ? `${url}${url.includes("?") ? "&" : "?"}w=${w}` : url);
+
+export function CardTile({ c, chip, hearted, onOpen, onInfo, onHeart, testID, w = 480, tag }: { c: Card; chip: string | null; hearted: boolean; onOpen: () => void; onInfo: () => void; onHeart: () => void; testID: string; w?: number; tag?: string | null }) {
   const s = useStyles();
   return (
     <View style={s.card} testID={testID}>
       <Pressable onPress={onOpen} accessibilityRole="button" accessibilityLabel={`Open ${c.title}`} testID={`${testID}-open`}>
-        <AuthImage uri={abs(c.img)} style={s.img} fit="contain" alt={c.title} lazy />
+        <AuthImage uri={sized(abs(c.img), w)} style={s.img} fit="contain" alt={c.title} lazy />
       </Pressable>
       {chip ? <View style={[s.chip, chip === "Default" && s.chipDefault]} pointerEvents="none"><Text style={s.chipText} numberOfLines={1} testID={`${testID}-chip`}>{chip}</Text></View> : null}
       <View style={s.bar}>
+        {tag ? <Text style={s.tag} testID={`${testID}-maybe`}>{tag}</Text> : null}
         <Pressable onPress={onInfo} style={s.round} accessibilityRole="button" accessibilityLabel="View details" testID={`${testID}-info`}><Feather name="info" size={18} color="#1F2A37" /></Pressable>
         <Pressable onPress={onHeart} style={[s.round, hearted && s.roundOn]} accessibilityRole="button" accessibilityLabel={hearted ? "Hearted" : "Heart"} testID={`${testID}-heart`}>
           <Feather name="heart" size={18} color={hearted ? "#FFFFFF" : "#A2384B"} />
@@ -60,16 +64,18 @@ export function CardTile({ c, chip, hearted, onOpen, onInfo, onHeart, testID }: 
   );
 }
 
-export const useCols = () => { const { width } = useWindowDimensions(); return width >= 1000 ? 4 : width >= 600 ? 3 : 2; };
+export const useCols = (kind?: "pattern") => { const { width } = useWindowDimensions(); return kind === "pattern" ? (width >= 768 ? 2 : 1) : width >= 1100 ? 4 : width >= 768 ? 3 : 2; };  // INSP5: phone Pattern 1 / others 2; tablet 2 / 3–4
 
 // A grid of cards with viewer, details and heart sheet — used by InDesign tabs and Inspiration rows
-export function CardList({ cards, hearts, spaces, current, onSave, onRemove, onHeartDirect, testID, cats }: {
-  cards: Card[]; hearts: Hearts; spaces: Space[]; current?: string | null; testID: string; cats?: string[];
+export function CardList({ cards, hearts, spaces, current, onSave, onRemove, onHeartDirect, testID, cats, kind }: {
+  cards: Card[]; hearts: Hearts; spaces: Space[]; current?: string | null; testID: string; cats?: string[]; kind?: "pattern";
   onSave: (c: Card, sel: Record<string, unknown>) => Promise<unknown>; onRemove: (c: Card) => Promise<unknown>; onHeartDirect?: (c: Card) => void;
 }) {
   const s = useStyles();
   const toast = useToast();
-  const cols = useCols();
+  const cols = useCols(kind);
+  const { width } = useWindowDimensions();
+  const w = width / cols > 400 ? 960 : 480;
   const [view, setView] = useState<number | null>(null);
   const [info, setInfo] = useState<Card | null>(null);
   const [sheet, setSheet] = useState<Card | null>(null);
@@ -82,7 +88,7 @@ export function CardList({ cards, hearts, spaces, current, onSave, onRemove, onH
       <View style={s.grid} testID={testID}>
         {cards.map((c, i) => (
           <View key={c.key} style={{ width: `${100 / cols}%`, padding: 5 }}>
-            <CardTile c={c} chip={chip(c)} hearted={!!hearts[c.key]} onOpen={() => setView(i)} onInfo={() => setInfo(c)} onHeart={() => heart(c)} testID={`${testID}-${i}`} />
+            <CardTile c={c} chip={chip(c)} hearted={!!hearts[c.key]} onOpen={() => setView(i)} onInfo={() => setInfo(c)} onHeart={() => heart(c)} testID={`${testID}-${i}`} w={w} />
           </View>
         ))}
       </View>
@@ -94,7 +100,7 @@ export function CardList({ cards, hearts, spaces, current, onSave, onRemove, onH
   );
 }
 
-function Sheet({ onClose, title, children, testID }: { onClose: () => void; title: string; children: React.ReactNode; testID: string }) {
+export function Sheet({ onClose, title, children, testID }: { onClose: () => void; title: string; children: React.ReactNode; testID: string }) {
   const s = useStyles();
   const insets = useSafeAreaInsets();
   return (
@@ -187,6 +193,7 @@ const useStyles = makeStyles((c) => ({
   grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -5 },
   card: { borderRadius: 22, overflow: "hidden", backgroundColor: "#FBF8F3", borderWidth: 1, borderColor: c.border },
   img: { width: "100%", aspectRatio: 4 / 5, backgroundColor: "#F3EFE8" },
+  tag: { marginRight: "auto", alignSelf: "center", fontFamily: F.semi, fontSize: 11, color: "#7A4A00", backgroundColor: "#FDEBC8", borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, overflow: "hidden" },
   chip: { position: "absolute", left: 8, top: 8, maxWidth: "80%", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: "rgba(255,255,255,0.92)" },
   chipDefault: { backgroundColor: "rgba(255,255,255,0.8)" },
   chipText: { fontFamily: F.semi, fontSize: 12, color: "#A2384B" },

@@ -8,6 +8,7 @@ import { api, errMsg } from "@/src/api";
 import { canEditSites, canLibrary, canMoney, canReadSites, useAuth } from "@/src/auth";
 import { STATUS_TONE, startPresent } from "@/src/family";
 import { Screen, TopBar } from "@/src/screen";
+import { canCustomers, StaffTabs } from "@/src/vv/parts";
 import { makeStyles, useTheme } from "@/src/theme";
 import { useToast } from "@/src/toast";
 import { Banner, Btn, F, IconBtn, Pill, Seg, ToggleRow } from "@/src/ui";
@@ -85,6 +86,7 @@ export default function Families() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.brandPrimary} />}
         ListHeaderComponent={
           <View style={s.head}>
+            {canCustomers(user?.role) && <StaffTabs active="families" />}
             <View style={s.search}>
               <Feather name="search" size={18} color={colors.muted} />
               <TextInput testID="families-search" value={q} onChangeText={setQ} placeholder="Search name, phone, flat (e.g. C-1102)" placeholderTextColor={colors.muted}

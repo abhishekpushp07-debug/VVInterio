@@ -128,17 +128,36 @@ function LazyImage({ uri, style, testID, alt, fit }: { uri: string | null; style
   );
 }
 
+// INSP5 / GAL1: viewers warm ±3 neighbours so a swipe swaps at once. Web: into the session blob cache; phone: expo-image's disk cache.
+const pending = new Map<string, Promise<string | null>>();
+function fetchBlob(uri: string) {
+  const hit = cache.get(uri);
+  if (hit) return Promise.resolve(hit);
+  let p = pending.get(uri);
+  if (!p) {
+    p = fetch(uri, { headers: authHeaders() }).then((r) => (r.ok ? r.blob() : null))
+      .then((b) => { if (!b) return null; const u = URL.createObjectURL(b); keep(uri, u); return u; }).catch(() => null)
+      .finally(() => pending.delete(uri));
+    pending.set(uri, p);
+  }
+  return p;
+}
+export function prefetch(uri?: string | null) {
+  if (!uri) return;
+  if (Platform.OS === "web") { if (needsAuth(uri)) fetchBlob(uri); else Image.prefetch(uri).catch(() => {}); return; }
+  Image.prefetch(uri, needsAuth(uri) ? { headers: authHeaders() } : undefined).catch(() => {});
+}
+
 function useWebBlob(uri: string | null) {
-  const [src, setSrc] = useState<string | null>(null);
+  const [src, setSrc] = useState<string | null>(() => (uri && cache.get(uri)) || null);
   useEffect(() => {
     if (!uri || Platform.OS !== "web" || !needsAuth(uri)) return undefined;
-    let url: string | null = null;
+    const hit = cache.get(uri);
+    if (hit) { setSrc(hit); return undefined; }
     let live = true;
-    fetch(uri, { headers: authHeaders() })
-      .then((r) => (r.ok ? r.blob() : null))
-      .then((b) => { if (b && live) { url = URL.createObjectURL(b); setSrc(url); } })
-      .catch(() => {});
-    return () => { live = false; if (url) URL.revokeObjectURL(url); };
+    setSrc(null);
+    fetchBlob(uri).then((u) => { if (live && u) setSrc(u); });
+    return () => { live = false; };
   }, [uri]);
   return src;
 }
@@ -152,7 +171,7 @@ function EagerImage({ uri, style, testID, alt, fit }: { uri: string | null; styl
   const blob = useWebBlob(uri);
   const web = Platform.OS === "web" && uri && needsAuth(uri);
   const source = !uri ? null : web ? (blob ? { uri: blob } : null) : needsAuth(uri) ? { uri, headers: authHeaders() } : { uri };
-  return <Image testID={testID} source={source} style={style} contentFit={fit} accessibilityLabel={alt} transition={200} />;
+  return <Image testID={testID} source={source} style={style} contentFit={fit} accessibilityLabel={alt} transition={blob && web ? 0 : 200} />;
 }
 
 const s = StyleSheet.create({
