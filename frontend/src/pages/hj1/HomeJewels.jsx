@@ -7,6 +7,7 @@ import { PageHead } from "../../components/glass";
 import { Categories, Report, STATUSES, dark, pill } from "./parts";
 import { Banner, BulkTags, Coverage, Dupes, Facets, Hj3Settings, exportCsv, undoToast } from "./curate";
 import { Jewel } from "./Jewel";
+import { BundlePanel } from "./BundlePanel";
 
 // HJ1/HJ2 — Studio → Home Jewels: categories, review queue with facets (Owner approves / un-approves; Designer holds, rejects, edits tags) with bulk + Undo,
 // Check tags, coverage + gaps, near-duplicates, run report, CSV export (Owner).
@@ -91,6 +92,7 @@ export default function HomeJewels() {
     </PageHead>
     <Banner sum={sum} />
     {owner && <Hj3Settings />}
+    {owner && <BundlePanel />}
     <div className="mb-6 flex flex-wrap gap-2">
       {tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={tab === k ? dark : pill} data-testid={`hj-tab-${k}`}>{l}</button>)}
       {["queue", "check"].includes(tab) && <select value={cat || ""} onChange={(e) => setCat(e.target.value || null)} className="glass min-h-[40px] rounded-full px-4 text-xs font-semibold" data-testid="hj-queue-category">
