@@ -1,11 +1,13 @@
 """BOOK2 — Summary + book for every family, any time. The VV book (cover · Your home + 2D plan · InDesign hearts · each room · Inspiration ·
 closing), a Draft built on request (never stored / versioned / shared), and per family+unit Book options. Never prices."""
+import asyncio
 import re
 from datetime import datetime
 from typing import Dict, Optional
 
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 import hrt1
 import pre5
@@ -59,7 +61,31 @@ async def covers(fid, uid, heart=None):
         if c["asset_id"] not in seen:
             seen.add(c["asset_id"])
             uniq.append(c)
-    return uniq
+    ok = await asyncio.gather(*[servable(c["asset_id"]) for c in uniq])
+    return [c for c, good in zip(uniq, ok) if good]
+
+
+SERVABLE = {}  # asset id → (checked at, ok): a cover choice must load (its stored thumb answers)
+
+
+async def servable(aid):
+    import time
+    from storage import get_object
+    hit = SERVABLE.get(aid)
+    if hit and time.time() - hit[0] < 600:
+        return hit[1]
+    a = await db.assets.find_one({"id": aid}, {"_id": 0, "variants": 1}) or {}
+    v = (a.get("variants") or {})
+    path = (v.get("thumb") or v.get("card") or {}).get("path")
+    good = False
+    if path and v.get("large"):
+        try:
+            data, _ = await run_in_threadpool(get_object, path)
+            good = bool(data)
+        except Exception:  # noqa: BLE001 — missing in the store / store not answering → not offered
+            good = False
+    SERVABLE[aid] = (time.time(), good)
+    return good
 
 
 async def plan_page(uid):
@@ -110,7 +136,10 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
                 [x for c in sp["categories"] for x in c["items"]] + sp["products"]
             groups.append({"name": short(sp["name"], 40), "size": sp.get("size"), "items": [{**x, "title": short(x.get("title"))} for x in its],
                            "missing": [m["category"] for m in sp["missing"]]})
-        pages += pre5.sel_pages(lambda g: g["name"], groups, eyebrow)
+        from book1 import EMPTY
+        for g in groups:  # every room gets a page; nothing hearted yet → the older book's gentle line
+            got = pre5.sel_pages(lambda x: x["name"], [g], eyebrow)
+            pages += got or [{"kind": "selections", "title": g["name"], "size": g.get("size"), "eyebrow": eyebrow, "items": [], "missing": [], "note": EMPTY}]
     if on(opts, "inspiration"):
         gs = [(sp["name"], [i for i in sp["picks"] if i.get("kind") not in LOOKS]) for sp in rooms]
         gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") not in LOOKS]))
@@ -129,6 +158,13 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
     if draft:
         out["draft"] = date
     return out
+
+
+async def leaves_out(fid, uid):
+    """Chapters switched off in Book options (labels) — shown on the Confirm sheet before a version is frozen with them."""
+    o = await options(fid, uid)
+    lab = {"home": "Your home", "indesign": "InDesign hearts", "rooms": "Each room", "inspiration": "Inspiration", "closing": "Closing"}
+    return [lab[k] for k in VV_CHAPTERS if not on(o, k)]
 
 
 async def older_filtered(fid, uid, book):

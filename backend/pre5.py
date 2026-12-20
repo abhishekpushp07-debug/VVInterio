@@ -142,7 +142,8 @@ async def hub(sid: str, user=Depends(front)):
     s, fid, uid, lst = await flat_of(sid)
     if not lst:
         return {"vv": False}
-    return await hub_for(fid, uid, lst)
+    import book2
+    return {**await hub_for(fid, uid, lst), "book_leaves_out": await book2.leaves_out(fid, uid)}  # BOOK2: shown on the Confirm sheet
 
 
 # ---------- the book (BOOK1 look) ----------

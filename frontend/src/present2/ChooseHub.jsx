@@ -65,7 +65,8 @@ export function ConfirmSheet({ d, busy, onConfirm, onClose }) {
   return <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose} data-testid="hub-confirm-sheet">
     <div className="w-full max-w-md space-y-4 rounded-t-3xl bg-[#F7F3EC] p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
       <p className="font-serif text-2xl text-ink">{d.n_missing ? `${d.n_missing} still to choose` : "Confirm these choices?"}</p>
-      {d.n_missing > 0 && <ul className="space-y-1 text-sm text-ink/70" data-testid="hub-confirm-missing">{d.missing.map((m) => <li key={m.category_id}>{m.space} · {m.category}</li>)}</ul>}
+      {d.n_missing > 0 && <ul className="space-y-1 text-sm text-ink/70" data-testid="hub-confirm-missing">{d.missing.map((m) => <li key={`${m.space_id}-${m.category_id}`}>{m.space} · {m.category}</li>)}</ul>}
+      {d.book_leaves_out?.length > 0 && <p className="rounded-2xl bg-[#F1E4D8] px-3 py-2 text-sm text-ink" data-testid="hub-confirm-leaves-out">This version will leave out: {d.book_leaves_out.join(", ")}</p>}
       <p className="text-xs text-ink/50">This saves version {(d.version?.n || 0) + 1} and makes the family's book.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={onConfirm} className="min-h-[44px] rounded-full bg-ink px-5 text-sm font-semibold text-white disabled:opacity-60" data-testid="hub-confirm-anyway">
