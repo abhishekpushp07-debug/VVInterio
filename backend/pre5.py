@@ -8,6 +8,7 @@ import re
 import uuid
 from datetime import datetime
 from fastapi import APIRouter, Depends, Response
+from pymongo.errors import DuplicateKeyError
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
@@ -229,6 +230,26 @@ async def pdf_of(book):
     return data
 
 
+async def confirm_book(fid, uid, lst, snap, n, at):
+    """GAL2: Confirm always gets a book — rich → rich without pictures → the simple VV book; each step down is logged with its Ref."""
+    import book2
+    try:
+        book = await book2.vv_rich(fid, uid, lst, n, at)  # BOOK2: new versions get the richer book (earlier versions are never rebuilt)
+    except Exception as e:  # noqa: BLE001
+        ref = failure("Confirm", "rich book", e, "book_failed").message[-8:]
+        book = await vv_book(fid, uid, lst, snap, n, at)
+        return book, await pdf_of(book), f"made as the simple book (Ref {ref})"
+    try:
+        return book, await pdf_of(book), None
+    except Exception as e:  # noqa: BLE001 — a picture reportlab can't handle: the same book without pictures
+        ref = failure("Confirm", "book pictures", e, "book_failed").message[-8:]
+        try:
+            from book1_pdf import render
+            return book, await run_in_threadpool(render, book, {}), f"made without pictures (Ref {ref})"
+        except Exception as e2:  # noqa: BLE001
+            raise failure("Couldn't confirm", "the book couldn't be made — try again", e2, "book_failed")
+
+
 class ConfirmIn(BaseModel):
     anyway: bool = False
 
@@ -236,6 +257,15 @@ class ConfirmIn(BaseModel):
 @router.post("/{sid}/confirm", summary="PRE5 staff: freeze version N (choices + images + sources), its book and PDF — never altered later. "
              "Items 'Not chosen' → 409 with the list unless anyway=true. The TV / share token / signed-out can't call this")
 async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
+    try:
+        return await _confirm(sid, b, user)
+    except AppError:
+        raise
+    except Exception as e:  # noqa: BLE001 — GAL2: every unexpected failure gets a plain message + Ref
+        raise failure("Couldn't confirm", "something went wrong — try again", e, "confirm_failed")
+
+
+async def _confirm(sid, b, user):
     from storage import put_object
     s, fid, uid, lst = await flat_of(sid)
     if not lst:  # GAL2: plain words, never "Confirm is for Veena Vatika flats"
@@ -249,12 +279,7 @@ async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
     await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
     last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1}, sort=[("n", -1)])
     n, at = (last or {}).get("n", 0) + 1, now_iso()
-    import book2
-    try:
-        book = await book2.vv_rich(fid, uid, lst, n, at)  # BOOK2: new versions get the richer book (earlier versions are never rebuilt)
-        data = await pdf_of(book)
-    except Exception as e:  # noqa: BLE001
-        raise failure("Couldn't confirm", "the book couldn't be made — try again", e, "book_failed")
+    book, data, note = await confirm_book(fid, uid, lst, snap, n, at)
     path = f"pre5/{fid}/{uid}/v{n}-{hashlib.sha256(data).hexdigest()[:12]}.pdf"
     try:
         await run_in_threadpool(put_object, path, data, "application/pdf")  # Emergent storage, written once
@@ -263,14 +288,17 @@ async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
     counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
               "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
-         "snapshot": snap, "hash": digest(snap), "book": book, "pdf_path": path, "pdf_sha256": hashlib.sha256(data).hexdigest(), "pdf_pages": book["total"], "pdf_bytes": len(data)}
+         "snapshot": snap, "hash": digest(snap), "book": book, "pdf_path": path, "pdf_sha256": hashlib.sha256(data).hexdigest(), "pdf_pages": book["total"], "pdf_bytes": len(data), **({"book_note": note} if note else {})}
     try:
         await db.pre5_versions.insert_one(v)
-    except Exception:  # two taps at once: the unique (family, flat, n) index keeps one
+    except DuplicateKeyError:  # two taps at once: the unique (family, flat, n) index keeps one
         raise AppError(409, "Someone just confirmed — please refresh")
     await card1.audit(user, fid, "confirm", f"v{n}", f"Version {n}", [f"{counts['picked']} picked · {counts['default']} default · {counts['missing']} not chosen"])
     await card1.ping(sid, None)
-    return await hub_for(fid, uid, lst)
+    out = await hub_for(fid, uid, lst)
+    if note:
+        out["confirm_note"] = f"Confirmed — the book was {note}"
+    return out
 
 
 async def version_doc(fid, uid, n):

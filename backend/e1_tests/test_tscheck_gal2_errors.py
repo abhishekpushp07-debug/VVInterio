@@ -17,6 +17,8 @@ def test_every_confirm_path_has_a_plain_message():
     assert re.fullmatch(r"500 Couldn't confirm — the book couldn't be made — try again\. Ref [0-9A-F]{8}", rows["PDF render exception"])
     d = rows["Draft PDF with render exception"]
     assert re.match(r"500 Couldn't build the book — try again\. Ref [0-9A-F]{8} \| cors=\S+", d) and "cors=None" not in d
+    assert re.fullmatch(r"200 Confirmed — the book was made without pictures \(Ref [0-9A-F]{8}\)", rows["A picture reportlab cannot draw"])
+    assert re.fullmatch(r"200 Confirmed — the book was made as the simple book \(Ref [0-9A-F]{8}\)", rows["Rich book fails"])
     assert rows["Missing asset in the book"].startswith("200")  # the broken image is skipped, the PDF still builds
     for ref in re.findall(r"Ref ([0-9A-F]{8})", out):
         assert f"failed ref={ref}" in out  # logged with its stack trace

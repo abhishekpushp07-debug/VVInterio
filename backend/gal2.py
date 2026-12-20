@@ -1,7 +1,9 @@
 """GAL2: each model imports its photos by itself — when its link is saved or the first time Present opens it — one import at a time, 3 tries then a 6 h pause."""
 import asyncio
 import logging
+import re
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
 
 import gal1
 import mod1
@@ -40,6 +42,9 @@ async def kick(m, request=None, url=None):
         return
     if m.get("gallery_items") and (not saved or (m.get("gallery_import") or {}).get("url") == url):  # Present: photos already there; save: same link already imported
         return
+    site = await db.sites.find_one({"id": m.get("site_id")}, {"_id": 0, "test_only": 1, "name": 1}) or {}
+    if (site.get("test_only") or re.match(r"(uitest|tscheck)", site.get("name") or "")) and urlparse(url).hostname not in ("127.0.0.1", "localhost"):
+        return  # test societies only ever read the local fake sites — never an outside site, never a fixture changed behind a test's back
     st = await db.gal2_imports.find_one({"model_id": m["id"]}, {"_id": 0}) or {}
     tries = st.get("tries", 0) if st.get("url") == url else 0  # a new link starts afresh
     if st.get("state") == "importing" and _ago(st.get("started_at"), STALE):

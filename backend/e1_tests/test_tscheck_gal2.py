@@ -10,7 +10,6 @@ from conftest import client_for  # noqa: E402
 from uitest_card1_fixture import db  # noqa: E402
 import gal1_fake_site as fake  # noqa: E402
 
-NAME = "tscheck GAL2"
 FAIL = "Couldn't read photos from this link — add photos manually"
 
 
@@ -21,6 +20,7 @@ def o():
 
 @pytest.fixture(scope="module")
 def fx(o):
+    from gal2_borrow import borrow, give_back
     srv = base = None
     for port in range(8770, 8800):
         try:
@@ -28,23 +28,9 @@ def fx(o):
             break
         except OSError:
             continue
-    from uitest_gal1_fixture import SUGGEST, drop
-    drop(NAME)
-    p = o.post("/vv/projects", json={"name": NAME}).json()
-    tw = {t["name"]: t["id"] for t in p["towers"]}
-    out = {"base": base, "project": p["project"]["id"]}
-    for t in ("Olive", "Marine", "Pearl"):
-        assert o.post(f"/vv/towers/{tw[t]}/paste", json={"text": "101", "anyway": True}).status_code == 200
-        u = db.units.find_one({"tower_id": tw[t]}, {"_id": 0, "id": 1})["id"]
-        m = o.post(f"/vv/towers/{tw[t]}/models", json={"ref_unit_id": u}).json()
-        o.put(f"/vv/models/{m['id']}/spaces", json={"spaces": [{"name": x, "size_l": 10, "size_w": 12} for x in SUGGEST]})
-        assert o.post(f"/vv/towers/{tw[t]}/apply-model", json={"ids": [u], "model_id": m["id"]}).status_code == 200
-        c = o.post(f"/vv/projects/{out['project']}/customers", json={"name": f"{NAME} {t}", "mobile": f"65{int(time.time()) % 10**7:07d}{len(out)}", "unit_id": u})
-        assert c.status_code == 200, c.text
-        out[t] = {"model": m["id"], "unit": u, "customer": c.json()["id"]}
-    yield out
-    drop(NAME)
-    db.gal2_imports.delete_many({"model_id": {"$in": [out[t]["model"] for t in ("Olive", "Marine", "Pearl")]}})
+    b = borrow(o, "auto", towers=("Olive", "Marine", "Pearl"))
+    yield {**b, "base": base}
+    give_back(b)
     srv.shutdown()
 
 
