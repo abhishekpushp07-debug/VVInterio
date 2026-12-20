@@ -226,7 +226,8 @@ async def status():
     inr, n = await month_spent()
     by = {x["_id"]: x["n"] async for x in db.lib1_live_queue.aggregate([{"$group": {"_id": "$status", "n": {"$sum": 1}}}])}
     return {"on": await paid_ai.is_on("lib1_live"), "month_inr": inr, "calls": n, "cap_inr": CAP, "warn_inr": WARN, "warning": inr >= WARN, "capped": inr >= CAP - 0.05,
-            "queue": by, "line": f"This month ₹{inr:.2f} of ₹{CAP:.0f} · {by.get('queued', 0)} queued"}
+            "queue": by, "waiting_for_6": await __import__("woa_lib1").waiting(),
+            "line": f"This month ₹{inr:.2f} of ₹{CAP:.0f} · {by.get('queued', 0)} queued"}
 
 
 @router.get("/status", summary="LIB1-LIVE: switch, this month's spend (₹200 cap, warning ₹160) and the queue")

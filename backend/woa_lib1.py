@@ -86,6 +86,7 @@ async def build():
     await crop_provenance(out)
     await public_flags(out)
     await db.woa_lib1.delete_many({})
+    await db.woa_lib1_waiting.delete_many({"key": {"$in": [d["key"] for d in out]}})
     if out:
         await db.woa_lib1.insert_many([dict(d) for d in out])
     await db.woa_lib1.create_index("key", unique=True)
@@ -125,10 +126,23 @@ async def upsert(inv_ids):
     if out:
         await crop_provenance(out)
         await public_flags(out)
-        for d in out:
-            await db.woa_lib1.update_one({"key": d["key"]}, {"$set": d}, upsert=True)
+        for d in out:  # a brand-new aisle stays hidden ("waiting for 6") until its category has MIN_NEW cards
+            coll = db.woa_lib1
+            if d["new_aisle"] and await db.woa_lib1.count_documents({"family": d["family"]}) == 0:
+                coll = db.woa_lib1_waiting
+            await coll.update_one({"key": d["key"]}, {"$set": d}, upsert=True)
+        for fam in {d["family"] for d in out if d["new_aisle"]}:
+            if await db.woa_lib1_waiting.count_documents({"family": fam}) >= MIN_NEW:
+                async for w in db.woa_lib1_waiting.find({"family": fam}, {"_id": 0}):
+                    await db.woa_lib1.update_one({"key": w["key"]}, {"$set": w}, upsert=True)
+                await db.woa_lib1_waiting.delete_many({"family": fam})
         forget()
     return len(out)
+
+
+async def waiting():
+    """Studio → Image library: cards held back because their new aisle has fewer than 6 yet."""
+    return {x["_id"]: x["n"] async for x in db.woa_lib1_waiting.aggregate([{"$group": {"_id": "$family_name", "n": {"$sum": 1}}}])}
 
 
 async def crop_provenance(out):

@@ -82,6 +82,7 @@ function LiveReader() {
   const now = async (id) => { try { const r = await api.post(`/lib1/live/read-now/${id}`); toast.success(`Read: ${r.data.status}`); load(); } catch (e) { toast.error(errMsg(e)); } };
   return <section className="rounded-3xl bg-white/70 px-6 py-4 ring-1 ring-ink/5" data-testid="lib1-live">
     <p className="text-sm text-ink/80"><span className="font-semibold">Live reader</span> · {s.on ? "on" : "paused"} · <span data-testid="lib1-live-line">{s.line}</span>{s.warning && <span className="ml-2 font-semibold text-amber-700" data-testid="lib1-live-warning">Past ₹{s.warn_inr} this month</span>}</p>
+    {!!Object.keys(s.waiting_for_6 || {}).length && <p className="mt-1 text-xs text-ink/60" data-testid="lib1-live-waiting">Waiting for 6: {Object.entries(s.waiting_for_6).map(([k, n]) => `${k} ${n}/6`).join(" · ")}</p>}
     {!!q.length && <ul className="mt-2 space-y-1 text-xs text-ink/65" data-testid="lib1-live-queue">{q.slice(0, 5).map((x) => <li key={x.id} className="flex items-center gap-3">
       <span>{x.kind === "board" ? `Board ${x.board}` : "Image"} · {x.why || "waiting"}</span><QuietButton onClick={() => now(x.id)} testid={`lib1-live-read-now-${x.id}`}>Read now</QuietButton></li>)}</ul>}
   </section>;

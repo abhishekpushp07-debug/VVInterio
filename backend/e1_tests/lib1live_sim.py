@@ -89,6 +89,17 @@ async def live(out):
     r["board"] = {"flag": br["flag"], "items": [i["item"] for i in br["items"]], "seen": len(br["seen_products"])}
     r["crops"] = await db.lib1_crops2.count_documents({})
     r["woa"] = await db.woa_lib1.count_documents({})
+    r["woa_families"] = sorted(await db.woa_lib1.distinct("family"))
+    r["waiting"] = sorted(await db.woa_lib1_waiting.distinct("family"))
+    import woa_lib1
+    for i in range(6):  # five more Lights cards arrive → the Lights aisle appears with all six
+        await db.lib1_inventory.insert_one({"id": f"simlight{i:02d}", "kind": "product", "category": "pendant", "filed": True, "owned": True, "assets": [f"simasset{i}"],
+                                            "title": f"Sim pendant {i}", "rooms": ["Living"], "sources": ["Gallery"], "w": 600, "h": 600})
+        await woa_lib1.upsert([f"simlight{i:02d}"])
+        if i == 3:
+            r["waiting_at_5"] = await db.woa_lib1_waiting.count_documents({"family": "lib1:lights"})
+    r["lights_visible"] = await db.woa_lib1.count_documents({"family": "lib1:lights"})
+    r["waiting_after"] = await db.woa_lib1_waiting.count_documents({})
     r["image_ai"] = await db.lib1_inventory.count_documents({"ai": {"$exists": True}, "sources": {"$ne": "Board crop v2"}})
     await db.ai_calls.insert_one({"kind": "lib1_live_board", "cost_inr": 200.0, "fake": True, "at": now_iso()})  # the month is now past ₹200
     await seed("LT-2", 40)

@@ -34,7 +34,9 @@ def test_live_reader_cap_queue_switch_and_bundle_round_trip(tmp_path):
         assert r["off"] == ["queued"] and r["calls_off"] == 0  # switch off: nothing read, nothing dropped
         assert r["on"] == ["done", "done"] and r["calls_on"].count("lib1_live_board") == 1 and r["calls_on"].count("lib1_live_verify") == 4
         assert r["board"] == {"flag": None, "items": ["Sapphire velvet sofa", "Oak coffee table", "Rattan pendant"], "seen": 1}
-        assert r["crops"] == 4 and r["woa"] >= 2 and r["image_ai"] == 1
+        assert r["crops"] == 4 and r["woa"] >= 1 and r["image_ai"] == 1
+        assert "lib1:lights" not in r["woa_families"] and r["waiting"] == ["lib1:lights"]  # pocket 0: a new aisle below 6 cards stays hidden
+        assert r["waiting_at_5"] == 5 and r["lights_visible"] == 7 and r["waiting_after"] == 0  # at 6+ the aisle appears with all its cards
         assert r["capped"] == ["queued"] and r["calls_capped"] == 0 and r["queue_after_cap"] == "queued"  # past ₹200: queued, never dropped
         assert r["status"]["warning"] and r["status"]["capped"] and r["status"]["queue"]["queued"] >= 1
         assert r["read_now"] == "done" == r["after_read_now"]  # the Owner's Read now goes past the cap
