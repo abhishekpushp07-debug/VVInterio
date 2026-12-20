@@ -11,6 +11,7 @@ from families import display_name, front, get_family
 from routes_studio import roles_only
 from selection import ITEM_FIELDS, context, favourites_of, tag_item, write
 from packages import specs, uid
+import woa_lib1
 
 router = APIRouter(prefix="/api", tags=["World of Aesthetics (cycle 6)"])
 staff = Depends(current_user)
@@ -45,12 +46,31 @@ async def menu(level: Optional[str] = None, user=staff):
     base = {**level_q(level), "status": {"$ne": "draft"}}
     fams = {x["_id"]: x["n"] async for x in db.items.aggregate([{"$match": base}, {"$group": {"_id": "$family", "n": {"$sum": 1}}}])}
     names = {x["_id"]: x["name"] async for x in db.items.aggregate([{"$match": base}, {"$group": {"_id": "$family", "name": {"$first": "$family_name"}}}])}
-    rooms = [{"code": a["code"], "name": a["name"], "count": sum(fams.get(f, 0) for f in a.get("families", []))} async for a in db.area_types.find({}, {"_id": 0}).sort("order", 1)]
+    lib = [d for d in await woa_lib1.docs() if not level or level in d["approved_themes"]]  # LIB1-W: joins existing aisles / forms new ones
+    for d in lib:
+        fams[d["family"]] = fams.get(d["family"], 0) + 1
+        names.setdefault(d["family"], d["family_name"])
+    newin = {}
+    for d in lib:
+        for a in d["areas"] if d["new_aisle"] else []:
+            newin[a] = newin.get(a, 0) + 1
+    rooms = [{"code": a["code"], "name": a["name"], "count": sum(fams.get(f, 0) for f in a.get("families", [])) + newin.get(a["code"], 0)}
+             async for a in db.area_types.find({}, {"_id": 0}).sort("order", 1)]
     cats = sorted([{"code": k, "name": names.get(k) or k, "count": v} for k, v in fams.items()], key=lambda x: x["name"])
     return {"entries": [{"key": "rooms", "label": "Shop by room"}, {"key": "categories", "label": "Shop by category"},
                         {"key": "moodboards", "label": "Mood boards & colours", "count": await db.boards.count_documents({})},
                         {"key": "films", "label": "Inspiration & films", "count": await db.films.count_documents({"archived": False})}],
             "rooms": [r for r in rooms if r["count"]], "categories": cats, "total": sum(fams.values()), "level": level}
+
+
+async def lib_rows(room, category, level, q, public_safe):
+    lib = await woa_lib1.docs()
+    if not lib:
+        return []
+    fams = set((await db.area_types.find_one({"code": room}, {"_id": 0, "families": 1}) or {}).get("families", [])) if room else set()
+    ql = q.lower()[:80]
+    return [d for d in lib if (not room or d["family"] in fams or (d["new_aisle"] and room in d["areas"])) and (not category or d["family"] == category)
+            and (not level or level in d["approved_themes"]) and (not ql or ql in d["search_text"]) and (not public_safe or d["public_safe"])]
 
 
 @router.get("/woa/items", summary="Product grid (48 per page): filter by room / category / level / search / colour / material; Public-safe mode; 'Fits your flat' when a family is open")
@@ -70,6 +90,7 @@ async def items(room: Optional[str] = None, category: Optional[str] = None, leve
     if public_safe:
         ok = await public_assets(i.get("hero_asset") for i in rows)
         rows = [i for i in rows if i.get("hero_asset") in ok]
+    rows += await lib_rows(room, category, level, q, public_safe)  # LIB1-W: after the curated members, best first
     sp = await specs(i["key"] for i in rows) if (colour or material) else {}
     rows = [tag_item(i, sp.get(i["key"])) for i in rows]
     rows = [i for i in rows if (not colour or colour in i["colours"]) and (not material or material in i["materials"])]
@@ -77,6 +98,7 @@ async def items(room: Optional[str] = None, category: Optional[str] = None, leve
     favs = {x["item_key"] for x in c["sel"]["favourites"]} if c else {x["item_key"] for x in (await guest(user))["items"]}
     page = rows[offset:offset + limit]
     return {"items": [{**{k: i.get(k) for k in ("key", "title", "hero_asset", "family", "family_name", "approved_themes", "colours", "materials")},
+                       **({"credit": i.get("credit"), "source": i["source"]} if woa_lib1.is_lib(i["key"]) else {}),
                        "image": next(({"w": x["w"], "h": x["h"]} for x in i.get("images", []) if x["asset_id"] == i.get("hero_asset")), None),
                        "fits": i["family"] in fits, "favourite": i["key"] in favs} for i in page],
             "count": len(rows), "offset": offset, "limit": limit, **({"message": "No matching items"} if not rows else {})}
@@ -86,6 +108,8 @@ async def items(room: Optional[str] = None, category: Optional[str] = None, leve
 async def item(key: str, public_safe: bool = False, family_id: Optional[str] = None, user=staff):
     if family_id and user["role"] not in FRONT_ROLES:
         raise AppError(403, "Only the owner, consultants, designers or front desk can open a family")
+    if woa_lib1.is_lib(key):
+        return await lib_item(key, public_safe, family_id, user)
     i = await db.items.find_one({"key": key}, ITEM_FIELDS | {"form": 1, "rooms": 1, "dimension_text": 1})
     if not i:
         raise AppError(404, "Item not found")
@@ -103,10 +127,24 @@ async def item(key: str, public_safe: bool = False, family_id: Optional[str] = N
     return {**tag_item(i, sp), "spec": sp, "similar": sim, "favourite": key in favs}
 
 
+async def lib_item(key, public_safe, family_id, user):
+    d = (await woa_lib1.by_keys([key])).get(key)
+    if not d:
+        raise AppError(404, "Item not found")
+    if public_safe and not d["public_safe"]:
+        raise AppError(404, "This item is not Public")
+    favs = {x["item_key"] for x in (await context(family_id))["sel"]["favourites"]} if family_id else {x["item_key"] for x in (await guest(user))["items"]}
+    sim = [{k: x.get(k) for k in ("key", "title", "hero_asset")} for x in await woa_lib1.docs() if x["family"] == d["family"] and x["key"] != key][:8]
+    await db.users.update_one({"id": user["id"]}, {"$pull": {"recent_items": key}})
+    await db.users.update_one({"id": user["id"]}, {"$push": {"recent_items": {"$each": [key], "$position": 0, "$slice": 12}}})
+    return {**tag_item(d), "spec": None, "similar": sim, "favourite": key in favs}
+
+
 @router.get("/woa/recent", summary="Recently viewed products (this staff member)")
 async def recent(user=staff):
     keys = (await db.users.find_one({"id": user["id"]}, {"recent_items": 1}) or {}).get("recent_items", [])
     got = {x["key"]: x async for x in db.items.find({"key": {"$in": keys}}, {"_id": 0, "key": 1, "title": 1, "hero_asset": 1})}
+    got.update(await woa_lib1.by_keys(keys, {"_id": 0, "key": 1, "title": 1, "hero_asset": 1}))
     return {"items": [got[k] for k in keys if k in got]}
 
 
@@ -124,12 +162,13 @@ class GuestIn(BaseModel):
 async def guest_board(user=staff):
     g = await guest(user)
     got = {x["key"]: x async for x in db.items.find({"key": {"$in": [i["item_key"] for i in g["items"]]}}, {"_id": 0, "key": 1, "title": 1, "hero_asset": 1, "family_name": 1})}
+    got.update(await woa_lib1.by_keys([i["item_key"] for i in g["items"]], {"_id": 0, "key": 1, "title": 1, "hero_asset": 1, "family_name": 1}))
     return {"items": [{**i, **got.get(i["item_key"], {})} for i in g["items"]]}
 
 
 @router.post("/woa/guest", summary="Heart an item onto the guest board (toggle)")
 async def guest_toggle(b: GuestIn, user=staff):
-    if not await db.items.find_one({"key": b.item_key}, {"_id": 1}):
+    if not await db.items.find_one({"key": b.item_key}, {"_id": 1}) and not await woa_lib1.by_keys([b.item_key]):
         raise AppError(404, "Item not found")
     g = await guest(user)
     on = not any(i["item_key"] == b.item_key for i in g["items"])
@@ -201,5 +240,6 @@ async def report(user=Depends(owner)):
         for i in g.get("items", []):
             n.setdefault(i["item_key"], [0, 0])[1] += 1
     got = {x["key"]: x async for x in db.items.find({"key": {"$in": list(n)}}, {"_id": 0, "key": 1, "title": 1, "family_name": 1, "hero_asset": 1})}
+    got.update(await woa_lib1.by_keys(list(n), {"_id": 0, "key": 1, "title": 1, "family_name": 1, "hero_asset": 1}))
     rows = sorted([{**got.get(k, {"key": k}), "families": v[0], "guest": v[1], "total": v[0] + v[1]} for k, v in n.items()], key=lambda x: (-x["total"], x.get("title") or ""))
     return {"items": rows[:50]}

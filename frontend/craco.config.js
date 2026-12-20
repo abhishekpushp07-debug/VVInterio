@@ -133,6 +133,7 @@ let webpackConfig = {
       if (emergentOverlay) {
         webpackConfig.plugins.push(emergentOverlay.webpackPlugin);
       }
+      if (process.env.NODE_ENV !== "production") webpackConfig.cache = { type: "memory" };  // disk relief: no 360 MB webpack cache on the small disk
       return webpackConfig;
     },
   },

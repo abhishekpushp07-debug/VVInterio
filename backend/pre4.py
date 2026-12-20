@@ -110,6 +110,11 @@ async def woa_cards(cats):
         out.append({**card(f"item:{i['key']}", "item", i.get("title") or cn or "Item", i["hero_asset"], details={"name": i.get("title"), "room": ", ".join(rooms[:3]) or None, "source": "World of Aesthetics"}),
                     "group": (f"c:{cat_key(cn)}", cn) if cn else ("other", "More ideas"), "sha": shas.get(i["hero_asset"]), "rooms": rooms, "room_name": rooms[0] if rooms else None,
                     "source": "World of Aesthetics", "needs_category": True, "category_name": prefill(cn, cats)})
+    import woa_lib1
+    for d in await woa_lib1.docs():  # LIB1-W: board crops + filed library products, after the curated items (empty when the Owner switch is off)
+        out.append({**card(f"item:{d['key']}", "item", d["title"], d["hero_asset"], details={"name": d["title"], "room": ", ".join(d["rooms"][:3]) or None, "source": d.get("credit") or "World of Aesthetics"}),
+                    "group": (f"c:{cat_key(d['family_name'])}", d["family_name"]), "sha": d["inv_id"], "rooms": d["rooms"], "room_name": (d["rooms"] or [None])[0],
+                    "source": "World of Aesthetics", "needs_category": True, "category_name": prefill(d["family_name"], cats), "lib1": True})
     import insp1
     for b in await insp1.gallery_rows():
         out.append({**card(f"poster:{b['code']}", "poster", b.get("title") or "Board", b.get("asset_id"), b.get("thumb_url"), b.get("large_url"),
@@ -130,7 +135,7 @@ TTL = 90
 AISLES = [("sofa", {"sofa", "sofas", "sectional", "sectionals", "couch"}), ("chair", {"chair", "chairs", "armchair", "armchairs", "recliner", "recliners"}), ("coffee table", {"coffee"}),
           ("tv unit", {"tv"}), ("dining table", {"dining"}), ("crockery", {"crockery", "sideboard", "sideboards"}),
           ("bed", {"bed", "beds"}), ("bedside", {"bedside", "nightstand", "nightstands"}), ("wardrobe", {"wardrobe", "wardrobes"}), ("headboard", {"headboard", "headboards"}),
-          ("study", {"study", "desk", "desks"}), ("shoe", {"shoe", "shoes"}), ("kitchen", {"kitchen", "modular"}), ("light", {"light", "lights", "lighting", "lamp", "lamps", "pendant", "pendants"}),
+          ("study", {"study", "desk", "desks"}), ("shoe", {"shoe", "shoes"}), ("kitchen", {"kitchen", "modular"}), ("light", {"light", "lights", "lighting", "lamp", "lamps", "pendant", "pendants", "chandelier", "chandeliers", "jhoomar", "sconce", "sconces"}),
           ("rug", {"rug", "rugs", "carpet", "carpets"}), ("curtain", {"curtain", "curtains", "blind", "blinds"}), ("mirror", {"mirror", "mirrors"}), ("wall", {"wall", "panel", "panelling"}),
           ("art", {"art", "artwork", "painting", "paintings", "frame", "frames"}), ("decor", {"decor", "accessory", "accessories", "vase", "vases"}), ("plant", {"plant", "plants", "planter", "planters"})]
 
@@ -183,7 +188,7 @@ async def ranked(tab, fid, uid):
         uniq.append(c)
     _, style, _lv = await pool1.family_wants(fid, uid)
     for c in uniq:  # REQ-1911: this flat's spaces first, then its categories, then the chosen style; other VV homes before the pool on a tie
-        c["_rank"] = (not any(matches(c, sp) for sp in lst), not any(same_cat(c["group"][1], n) for n in cats), not (style and pool1.style_key(c.get("style")) == style),
+        c["_rank"] = (bool(c.get("lib1")), not any(matches(c, sp) for sp in lst), not any(same_cat(c["group"][1], n) for n in cats), not (style and pool1.style_key(c.get("style")) == style),
                       not str(c.get("source") or "").startswith("From"))
     uniq.sort(key=lambda c: c["_rank"])
     if len(_cache) > 200:

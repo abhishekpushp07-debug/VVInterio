@@ -400,7 +400,8 @@ async def selection(fid: str, b: SelOp, user=Depends(front)):
         sel["extras"][room_id] = [x for x in sel["extras"][room_id] if x["id"] != b.target_id]
         change(sel, user, c, room_id, "Extra", await item_brief(e["item_key"]), None, "Extra removed", {"extra_remove": e, "room_id": room_id})
     elif b.op == "fav_add":
-        if not await db.items.find_one({"key": b.item_key}, {"_id": 1}):
+        import woa_lib1
+        if not await db.items.find_one({"key": b.item_key}, {"_id": 1}) and not await woa_lib1.by_keys([b.item_key]):
             raise AppError(404, "Item not found")
         k = f"{b.room_id}:{b.slot_id}" if b.room_id and b.slot_id else None
         if not any(x["item_key"] == b.item_key and x.get("room_id") == b.room_id and x.get("slot_key") == k for x in sel["favourites"]):
@@ -485,6 +486,9 @@ async def favourites_of(fid, unit_id=None, public=False):
     c = await context(fid, unit_id)
     favs = c["sel"]["favourites"]
     items = {i["key"]: i async for i in db.items.find({"key": {"$in": [x["item_key"] for x in favs]}}, ITEM_FIELDS)}
+    import woa_lib1
+    for k, d in (await woa_lib1.by_keys([x["item_key"] for x in favs])).items():  # LIB1-W crops / library products (public only when public_safe)
+        items[k] = {**d, "audience": "public" if d.get("public_safe") else None}
     rows = []
     for x in favs:
         i = items.get(x["item_key"]) or {}

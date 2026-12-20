@@ -35,6 +35,7 @@ export function WoaNav() {
       {fam ? <span className="pearl flex items-center gap-2 rounded-full py-1 pl-4 pr-1" data-testid="woa-open-family">Saving to <b>{fam.name}</b>
         <button type="button" onClick={() => openFamily.set(null)} className="glass flex h-7 w-7 items-center justify-center rounded-full" aria-label="Close family" data-testid="woa-close-family"><X className="h-3.5 w-3.5" /></button></span>
         : <span className="text-ink/60" data-testid="woa-guest-mode">No family open — hearts go to your guest board</span>}
+      {user?.role === "Owner" && <Lib1Switch />}
       <span className="ml-auto flex items-center gap-2 font-semibold text-ink/70"><Toggle checked={ps} onChange={setPs} label="Public-safe mode" testid="woa-public-safe" />Public-safe mode</span>
     </div></div>;
 }
@@ -49,12 +50,22 @@ export async function toggleHeart(fam, item, roomCode) {
   return !mine;
 }
 
+function Lib1Switch() {
+  const [d, setD] = useState(null);
+  useEffect(() => { api.get("/woa/lib1-switch").then((r) => setD(r.data)).catch(() => {}); }, []);
+  if (!d) return null;
+  const flip = async (on) => { const r = await api.put("/woa/lib1-switch", { on }); setD(r.data); toast.success(on ? "Board products and library images are in World of Aesthetics" : "World of Aesthetics is back to its original aisles"); setTimeout(() => window.location.reload(), 400); };
+  return <span className="flex items-center gap-2 font-semibold text-ink/70" data-testid="woa-lib1-switch-wrap"><Toggle checked={d.on} onChange={flip} label="Board products & library" testid="woa-lib1-switch" />
+    Board products & library <span className="text-xs font-normal text-ink/50" data-testid="woa-lib1-switch-count">{d.docs.toLocaleString()} cards · {d.new_aisles.length} new aisles</span></span>;
+}
+
 export function ItemCard({ i, fam, roomCode, onHeart }) {
   return <div className="glass flex flex-col overflow-hidden rounded-[22px]" data-testid={`woa-item-${i.key}`}>
     <Link to={`/woa/item/${encodeURIComponent(i.key)}`} className="block"><ProductImg id={i.hero_asset} w={i.image?.w} alt={i.title} className="aspect-[4/3] w-full" /></Link>
     <div className="flex flex-1 flex-col gap-1.5 p-3"><div className="flex items-start justify-between gap-2"><Link to={`/woa/item/${encodeURIComponent(i.key)}`} className="text-sm font-semibold text-ink hover:underline">{i.title}</Link>
       <HeartBtn on={i.favourite} testid={`woa-heart-${i.key}`} onClick={async () => { try { onHeart(i.key, await toggleHeart(fam, i, roomCode)); } catch (e) { toast.error(errMsg(e)); } }} /></div>
       <div className="text-xs text-ink/55">{i.family_name}</div>
+      {i.credit && <div className="text-[11px] italic text-ink/50" data-testid={`woa-credit-${i.key}`}>{i.credit}</div>}
       <div className="flex flex-wrap gap-1">{fam && i.fits && <StatusPill tone="sky" data-testid={`woa-fits-${i.key}`}>Fits your flat</StatusPill>}</div></div></div>;
 }
 
@@ -121,6 +132,7 @@ export function WoaItem() {
           className={`overflow-hidden rounded-xl ${i === img ? "ring-2 ring-blush-edge" : ""}`}><ProductImg id={x.asset_id} variant="thumb" className="h-16 w-20" /></button>)}</div></div>
       <div className="space-y-3"><div className="eyebrow">{d.family_name}</div><h1 className="font-serif text-4xl text-ink" data-testid="woa-item-title">{d.title}</h1>
         <p className="text-sm text-ink/70">{d.finish}</p>
+        {d.credit && <p className="text-sm italic text-ink/60" data-testid="woa-item-credit">{d.credit}</p>}
         <div className="flex flex-wrap gap-1.5">{(d.approved_themes || []).map((t) => <Chip key={t}>{t === "royal" ? "Luxe" : t[0].toUpperCase() + t.slice(1)}</Chip>)}{d.materials.map((m) => <Chip key={m} tone="pink">{m}</Chip>)}</div>
         {d.spec?.width_mm && <div className="text-sm text-ink/60">Width ≈ {d.spec.width_mm} mm (estimate)</div>}
         <div className="flex gap-2"><HeartBtn testid="woa-item-heart" on={hearted} onClick={() => toggleHeart(fam, d).then(setHearted).catch((e) => toast.error(errMsg(e)))} /><QuietButton onClick={() => { navigator.clipboard?.writeText(window.location.href); toast.success("Link copied"); }} data-testid="woa-copy-link">Copy link</QuietButton></div>

@@ -34,3 +34,13 @@ Paid switch `lib1` is OFF. No test may make a paid call. Do not deploy and do no
 - `python e1_tests/uitest_audit1_fixture.py` now makes its own exact-ID older-shape family "uitest Veena Vatika audit older family". It is registered in test_registry with tag `audit1-older`, and its Present URL is in the output under `older.present`.
 - The seeded Anita Kapoor family (c2e14e50a00b) is no longer handed out. Leave it untouched.
 - TEST WRITE GUARD: local (127.0.0.1) non-GET requests may only change families / selections / versions / meetings listed in test_registry. Anything else gets a 409.
+
+## LIB1-W: LIB1 in the one World of Aesthetics (/woa/menu, /woa/items, /woa/items/{key}, and the meeting WoA tab)
+- Meeting to open WoA: family **74e1d986fb5a** ("uitest audit family", Olive 101, uitest Veena Vatika audit), session **a20e47f9dedf**. Open /present/a20e47f9dedf → Inspiration → tab "World of Aesthetics" (data-testid p3-tab-woa). Staff WoA: /woa.
+- One crop key: **crop:0172856d0968f6eec304311c2f42d0658d182c93ea6816d7e60b5130080ccb74** ("Coffee table", From the Cinnamon Oak vibe, board MB-198, aisle coffee). In the meeting its card key is item:crop:….
+- New aisle key: **lib1:lights** (Lights, 208 cards: pendant, chandelier, table/floor lamp, sconce, ceiling light). Others: lib1:rug, lib1:mirror, lib1:wall_art, lib1:planters, lib1:curtains, lib1:vases, … (22 new, each with ≥6 cards).
+- Existing aisle with crops: **coffee** (Coffee Tables). Its 26 old members come first, in their old order, then the LIB1 members (meeting group c:coffee table).
+- 1,717 LIB1 WoA cards (808 board crops). 19 existing aisles gained members; none lost any (before: woa_members_before.json / woa_menu_before.json).
+- Owner switch: GET/PUT /api/woa/lib1-switch {on}. Default ON. OFF gives exactly the old menu and aisles. In the Studio it is the "Board products & library" toggle on the WoA bar (data-testid woa-lib1-switch). Rebuild (free): POST /api/woa/lib1-rebuild.
+- public_safe: library cards when their own picture is Public with rights; crops only when every source board picture is (8 cards today).
+- Tests: e1_tests/test_tscheck_lib1w.py (6) — old members a subset and first, hidden kinds never, heart crop + Undo (guest and meeting), switch OFF identical, warm ≤800 ms.
