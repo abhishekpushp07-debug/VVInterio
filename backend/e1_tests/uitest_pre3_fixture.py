@@ -12,7 +12,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
-from uitest_card1_fixture import BOOK1, db, drop  # noqa: E402
+from uitest_card1_fixture import book1, db, drop  # noqa: E402
 
 NAME = "uitest PRE3"
 SPACES = ["Living room", "Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Kids room", "Study", "Balcony"]
@@ -64,9 +64,10 @@ def make(name=NAME):
     o.post(f"/card1/{sa}/heart", json={"key": f"product:{sofa[2]['id']}", "kind": "product", "title": "Old sofa", "asset_id": sofa[2].get("asset_id"),
                                        "category_id": cats["Sofa"], "rooms": [spa["Living room"]]})
     o.post(f"/vv/products/{sofa[2]['id']}/archive", json={"archived": True})
-    s = o.post(f"/families/{BOOK1}/present").json()
+    bk = book1(name)
+    s = o.post(f"/families/{bk}/present").json()
     return {"project": p["project"]["id"], "A": {"family": fa, "present": f"/present/{sa}", "session": sa}, "B": {"family": fb, "present": f"/present/{sb}", "session": sb},
-            "older_non_vv": {"family": BOOK1, "present": f"/present/{s['id']}", "session": s["id"]}}
+            "older_non_vv": {"family": bk, "present": f"/present/{s['id']}", "session": s["id"]}}
 
 
 if __name__ == "__main__":

@@ -45,8 +45,11 @@ def phone(pre):
 
 def vv_project(o, name):
     """INSP5 carry-over: reuse the single existing VV test project of this name (created once), never a second one."""
+    name = name if name.lower().startswith(("tscheck", "uitest")) else f"uitest {name}"  # only test-named projects may sit beside Veena Vatika
     s = db.sites.find_one({"vv1": True, "test_only": True, "name": name}, {"_id": 0, "id": 1})
-    return o.get(f"/vv/projects/{s['id']}").json() if s else o.post("/vv/projects", json={"name": name}).json()
+    r = o.get(f"/vv/projects/{s['id']}") if s else o.post("/vv/projects", json={"name": name})
+    assert r.status_code == 200 and "towers" in r.json(), r.text
+    return r.json()
 
 
 def make(name=NAME, pre="65"):

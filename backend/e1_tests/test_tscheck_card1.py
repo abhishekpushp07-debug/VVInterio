@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from conftest import BASE, client_for  # noqa: E402
-from uitest_card1_fixture import BOOK1, db, drop, make  # noqa: E402
+from uitest_card1_fixture import db, drop, make  # noqa: E402
 from scripts.card1_hearts_guard import snap  # noqa: E402
 
 NAME = "tscheck CARD1"
@@ -26,7 +26,7 @@ def fx():
     o = client_for("owner@vvinterio.test")
     a = d["families"]["A"]["session"]
     rooms = o.get(f"/card1/{a}/cards/rooms").json()
-    yield {"o": o, "d": d, "a": a, "b": d["families"]["B"]["session"], "rooms": rooms, "before": before}
+    yield {"o": o, "d": d, "a": a, "b": d["families"]["B"]["session"], "rooms": rooms, "before": before, "seeded": snap()}
     drop(NAME)
 
 
@@ -149,7 +149,9 @@ def test_earlier_hearts_read_as_selections_originals_untouched(fx):
     sid = fx["d"]["families"]["BOOK1"]["session"]
     sel = get(fx, "/selections", sid)
     legacy = [s for s in sel["selections"] if s.get("legacy")]
-    orig = sum(v["count"] for k, v in fx["before"]["hearts"].items() if k.startswith(f"{BOOK1}:"))
+    bk = fx["d"]["families"]["BOOK1"]["family"]
+    orig = sum(v["count"] for k, v in fx["seeded"].items() if k.startswith(f"{bk}:"))
+    assert all(fx["seeded"][k]["sha"] == v["sha"] for k, v in snap().items() if k.startswith(f"{bk}:")), "BOOK1 hearts only read"
     assert len(legacy) == orig == 6 and all(sel["hearts"][s["key"]]["chip"] == "Whole home" for s in legacy)
     now = snap()
     for k, v in fx["before"]["hearts"].items():  # Q-1838: every family's original hearts unchanged

@@ -17,7 +17,30 @@ load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 from conftest import client_for  # noqa: E402
 
 NAME = "uitest CARD1"
-BOOK1 = "7211078ba654"
+
+
+def book1(name=NAME):
+    """An older non-VV family of this fixture's own, BOOK1-style: 6 earlier hearts saved without a room (read only by the tests)."""
+    o = client_for("owner@vvinterio.test")
+    drop_book1(name)
+    ready = set(db.packages.distinct("layout_id", {"active_rev": {"$ne": None}}))
+    lays = [x["id"] for x in db.layouts.find({"variant_of": None}, {"id": 1}).sort("code", 1) if x["id"] in ready]
+    taken = set(db.projects.distinct("flats.unit_id", {"kind": "family"}))
+    u = next(u for u in db.units.find({"layout_id": {"$in": lays}, "site_id": {"$nin": db.sites.distinct("id", {"vv1": True})}}, {"_id": 0, "id": 1}).sort("label", 1) if u["id"] not in taken)
+    r = o.post("/families", json={"name": f"{name} BOOK1", "mobile": f"64{random.SystemRandom().randint(10000000, 99999999)}", "unit_id": u["id"], "consent": True})
+    assert r.status_code == 200, r.text
+    fid = r.json()["id"]
+    pics = list(db.assets.find({"variants.card": {"$exists": True}}, {"_id": 0, "id": 1}).limit(6))
+    hearts = {f"insp:{a['id']}": {"kind": "inspiration", "title": f"Earlier heart {i + 1}", "asset_id": a["id"], "at": f"2026-01-0{i + 1}T10:00:00+00:00"} for i, a in enumerate(pics)}
+    db.projects.update_one({"id": fid}, {"$set": {f"sels.{u['id']}.insp_hearts": hearts}})
+    return fid
+
+
+def drop_book1(name=NAME):
+    for f in db.projects.find({"kind": "family", "name": f"{name} BOOK1", "project_scope": {"$exists": False}}, {"id": 1}):  # exactly this fixture's family
+        for c in ("present_sessions", "card1_selections", "card1_undo", "tv_links"):
+            db[c].delete_many({"family_id": f["id"]})
+        db.projects.delete_one({"id": f["id"]})
 db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 
 
@@ -45,6 +68,7 @@ def drop(name=NAME):
         for c in ("vv_items", "vv_categories", "units", "floors", "towers", "vv1_log", "models"):
             db[c].delete_many({"site_id": sid})
         db.sites.delete_one({"id": sid})
+    drop_book1(name)
 
 
 def make(name=NAME):
@@ -72,8 +96,9 @@ def make(name=NAME):
         s = o.post(f"/families/{fid}/present").json()
         assert "id" in s, (f, s)
         out["families"][case] = {"family": fid, "flat": code, "present": f"/present/{s['id']}", "session": s["id"]}
-    s = o.post(f"/families/{BOOK1}/present").json()  # resumes BOOK1's meeting; its hearts are only read
-    out["families"]["BOOK1"] = {"family": BOOK1, "present": f"/present/{s['id']}", "session": s["id"], "share": "/share/iUFCyTjSnL9tFYaOJQ6uLMTIKDFyiPBk"}
+    bk = book1(name)
+    s = o.post(f"/families/{bk}/present").json()  # BOOK1-style older family of its own; its hearts are only read
+    out["families"]["BOOK1"] = {"family": bk, "present": f"/present/{s['id']}", "session": s["id"], "hearts": 6}
     return out
 
 
