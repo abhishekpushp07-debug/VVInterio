@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 import card1
 import present2
+from book1 import clean_title
 from core import AppError, db, now_iso
 from families import front
 from pre4 import AISLES
@@ -31,7 +32,6 @@ def norm(name):
 
 
 def entry(cat, source, title, asset_id=None, item_ref=None, **kw):
-    from book1 import clean_title
     return {"category": cat, "source": source, "label": LABEL[source], "title": clean_title(title), "asset_id": asset_id, "item_ref": item_ref, **kw}
 
 
@@ -166,7 +166,7 @@ async def plan(fid, uid):
             dflt = next((x for x in c.get("products") or [] if x.get("default")), None)
             if k not in by and dflt:
                 by[k] = [entry(k, "default", dflt.get("name") or dflt.get("title"), dflt.get("asset_id"), f"default:{dflt.get('id')}")]
-        out.append({"id": rm["id"], "name": rm["name"], "vibe": vibe and {"kind": vibe["kind"], "key": vibe["key"], "title": vibe.get("title"), "asset_id": vibe.get("asset_id"),
+        out.append({"id": rm["id"], "name": rm["name"], "vibe": vibe and {"kind": vibe["kind"], "key": vibe["key"], "title": clean_title(vibe.get("title")), "asset_id": vibe.get("asset_id"),
                                                                        "whole_home": vibe is whole},
                     "pattern": ({"title": pat.get("title"), "asset_id": pat.get("asset_id"), "source": "hearted"} if pat else
                                 {"title": dp.get("name"), "asset_id": dp.get("asset_id"), "source": "default"} if dp else None),
@@ -219,6 +219,8 @@ async def skip(sid: str, b: SkipIn, user=Depends(front)):
 @router.post("/{sid}/tick", summary="SEL1: tick a vibe product back (also the Undo of an untick)")
 async def tick(sid: str, b: SkipIn, user=Depends(front)):
     _, fid, uid = await card1.ctx(sid)
+    if b.room_id not in {r["id"] for r in (await rooms_of(fid, uid))[1]} and not await db.card1_vibe_skips.find_one({"family_id": fid, "unit_id": uid, "room_id": b.room_id}):
+        raise AppError(404, "That room isn't part of this flat")
     if (await db.card1_vibe_skips.delete_one({"family_id": fid, "unit_id": uid, "room_id": b.room_id, "category": b.category})).deleted_count:
         await edited(fid, uid)
     return await plan(fid, uid)

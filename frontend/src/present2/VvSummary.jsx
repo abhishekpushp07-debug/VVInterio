@@ -11,7 +11,7 @@ export function VvSummary({ sid, onPage, onDraftPage, fid, unitId, family, fallb
   const [book, setBook] = useState(null);
   const [busy, setBusy] = useState(false);
   const n = d?.version?.n;
-  useEffect(() => { if (n) api.get(`/card1/${sid}/versions/${n}`).then((r) => setBook(r.data)).catch(() => setBook(null)); }, [sid, n]);
+  useEffect(() => { if (n) api.get(`/card1/${sid}/versions/${n}`).then((r) => setBook(r.data)).catch(() => setBook({ failed: true })); }, [sid, n]);
   if (!d) return <div className="mx-auto mt-8 aspect-[297/210] max-w-[1180px] animate-pulse rounded-[6px] bg-[#EFE8DC]" data-testid="vv-summary-loading" />;
   if (!d.vv) return fallback;
   const tools = <><YourChoices sid={sid} /><DraftTools sid={sid} fid={fid} unitId={unitId} family={family} onDraftPage={onDraftPage} /></>;  // BOOK2: any time, before or after Confirm
@@ -21,7 +21,8 @@ export function VvSummary({ sid, onPage, onDraftPage, fid, unitId, family, fallb
   return <main className="mt-8 space-y-6" data-testid="vv-summary">
     {tools}
     <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-end gap-2"><Badge v={d.version} /><Versions sid={sid} d={d} name={book?.family} /></div>
-    {book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onPage} onDownload={dl} downloading={busy} downloadLabel="Download book (PDF)" />
+    {book?.failed ? <p className="mx-auto max-w-[1180px] rounded-3xl bg-white/70 px-6 py-8 text-center text-sm text-ink/65" data-testid="version-book-error">Couldn't open the book — refresh to try again</p>
+      : book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onPage} onDownload={dl} downloading={busy} downloadLabel="Download book (PDF)" />
       : <div className="mx-auto grid aspect-[297/210] max-w-[1180px] animate-pulse place-items-center rounded-[6px] bg-[#EFE8DC] text-sm text-ink/55" data-testid="version-book-loading">Opening the book…</div>}
   </main>;
 }
@@ -32,12 +33,13 @@ export function OlderVersion({ sid, onPage }) {
   const [book, setBook] = useState(null);
   const [busy, setBusy] = useState(false);
   const n = d?.older && d.version?.n;
-  useEffect(() => { if (n) api.get(`/card1/${sid}/versions/${n}`).then((r) => setBook(r.data)).catch(() => setBook(null)); }, [sid, n]);
+  useEffect(() => { if (n) api.get(`/card1/${sid}/versions/${n}`).then((r) => setBook(r.data)).catch(() => setBook({ failed: true })); }, [sid, n]);
   if (!n) return null;
   const dl = async () => { setBusy(true); try { await downloadVersion(sid, n, book?.family); } catch { toast.error("Couldn't download — try again"); } finally { setBusy(false); } };
   return <section className="mb-10 space-y-4" data-testid="older-version">
     <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-end gap-2"><Badge v={d.version} /><Versions sid={sid} d={d} name={book?.family} /></div>
-    {book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onPage} onDownload={dl} downloading={busy} downloadLabel="Download book (PDF)" />
+    {book?.failed ? <p className="mx-auto max-w-[1180px] rounded-3xl bg-white/70 px-6 py-8 text-center text-sm text-ink/65" data-testid="version-book-error">Couldn't open the book — refresh to try again</p>
+      : book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onPage} onDownload={dl} downloading={busy} downloadLabel="Download book (PDF)" />
       : <div className="mx-auto grid aspect-[297/210] max-w-[1180px] animate-pulse place-items-center rounded-[6px] bg-[#EFE8DC] text-sm text-ink/55" data-testid="version-book-loading">Opening the book…</div>}
   </section>;
 }

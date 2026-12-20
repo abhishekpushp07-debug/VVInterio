@@ -903,3 +903,11 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 
 ## Phase 25 GAL2 — full-screen gallery everywhere + no raw errors (20 Dec 2026) — DONE (root verified iteration_138, 9/9)
 - Auto-import on link save / first Present (one at a time, 3 tries then 6 h), Studio status; "Getting the photos ready…"; full-bleed stage shared with Welcome + browser fullscreen; sandboxed embed fallback; Confirm/book/draft PDF errors with "Ref XXXXXXXX"; Confirm falls back rich → no pictures → simple book.
+
+
+## Phase 26 SEL1 — one room plan: hearted products win, the vibe fills the rest (20 Dec 2026) — BUILT, awaiting root verification (E1 testing iteration_139 → fixes → iteration_140 100%)
+- `roomplan.py` read-only resolver (GET /api/roomplan/{sid}; POST skip/tick = untick/tick a vibe product, with Undo). Per room: vibe (latest room look, else Whole home), pattern, products per normalised category (pre4 AISLES / INSP5 synonyms + centre table). Order: hearted → older Items & swaps (read only; off = Not included) → vibe's own products (board furniture/lighting/decor; design → package room slots; older chosen look) → VV defaults. Unticks live in `card1_vibe_skips` (never projects.sels, never a CARD1 kind).
+- Heart hub room-plan strip (labels, tick + Undo, "Replaces X" 10 s), Summary "Your choices", older Summary, TV Heart read the plan. Vibe-filled / left-out categories are never "to choose" (Heart + Confirm sheet).
+- Book: room pages from the plan with labels; Your home adds ≤4 2D plan pages + 3D plan (PDF pages, else GLB poster saved once from model-viewer → POST /api/present2/{sid}/plans/3d-poster).
+- Confirm for every family: older families freeze their plan (pre5 pipeline, GAL2 fallback + Ref); Summary opens on the new version. Versions store plan_sig + plan; tick/untick flips "Changed since" (pre-SEL1 versions only by later edits).
+- Fixture uitest SEL1 (e1_tests/uitest_sel1_fixture.py; ids in memory/product/sel1/fixture.json). Tests: e1_tests/test_tscheck_sel1.py (14). Plan 10–16 ms. SHA: frozen 8 / older 6 / versions 139 → zero diff.
