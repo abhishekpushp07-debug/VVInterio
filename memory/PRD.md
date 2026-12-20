@@ -884,7 +884,7 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Frontend: VvSummary "Your choices" + Preview book + Download draft PDF (navigator.share on phones) + Book options; older BookChapter gets Book options.
 - SHA-256 snapshot (older default book PDFs normalised for build time / ID, frozen selection PDFs, stored VV version PDFs): 0 diff. Draft PDF 29 pages ≈ 7–8 s.
 
-## Phase 21 HJ2 — Home Jewels library complete (20 Dec 2026) — IN PROGRESS (collection running)
+## Phase 21 HJ2 — Home Jewels library complete (20 Dec 2026) — PAUSED (run + finisher stopped, hj OFF; 319 items, ₹597.75; memory/product/hj2/finish.json has the resume command; 28 untagged, 0 approved)
 - Food reject (word filter + AI flag "Food is the subject"), per-category judge hints + room-overview reject, Indian terms for thin categories; collection stops at ₹850, hard cap ₹1,000.
 - hj2.py: 7 tags (k-means palette free + one vision call with confidence), Check tags queue (< 0.6), Studio API/UI: review (Owner approve/un-approve; Designer hold/reject/edit) single + bulk with Undo, tag editor + audit/history, facets, coverage + gap report, near-dupes (pHash ≤ 10), similar, CSV (Owner), CTO banner.
 - Scripts: hj2_tag.py (tagging run, switch ON/OFF), hj2_sheet.py, hj2_reject.py, hj2_approve.py (CTO on Owner's behalf), hj2_status.py; hj2_bundle.py reversible production bundle (NOT run).
@@ -895,3 +895,8 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Fixture uitest HJ3 (14 tiny approved jewels + 1 ready + 1 rejected), tests e1_tests/test_tscheck_hj3.py 7/0, testing agent iteration_133 11/11 flows.
 
 ## Phase 23 APP4a/APP4b — phone app (Expo specialist) — DONE (root verified iteration_134, iteration_137)
+
+## Phase 24 REL2 — perfect pass + sign-off (20 Dec 2026) — PAUSED for GitHub save + deploy
+- Steps 1–9 committed (known failures, CAT1/N+1/orphans, speed, 528-flat load, roles audit 0/0/0, AI + lightness audit, polish sweep, production pack, deploy health, Owner material). Step 10 not started.
+- Owner identity (owner_identity_v1): production renames the seed Owner in place to Manishankar / mani@vvinterio.com (same id), preview adds him as an extra Owner; password only from OWNER_LOGIN_PASSWORD; marker keeps later password changes; production restarts never re-create owner@vvinterio.test.
+- FRESH1 Fresh start (Studio setup → Fresh start, Owner only): groups (customers + meetings/books/money, demo/test entries, optional staff) and per-society ticks; real Veena Vatika + built-in personal homes locked; society shells holding flat types/designs become hidden library holders; restore point in object storage; 30-day restore; fresh-start marker stops seeds re-creating demo data. Proof on a throwaway Mongo: memory/product/rel2/fresh_start_proof.md. Post-publish steps: memory/product/rel2/after_deploy.md.
