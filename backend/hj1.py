@@ -101,7 +101,6 @@ async def ensure():
 
 
 WM_AI_CAP = 15
-WM_AI_CAP_THIN = 60  # HJ2: thin categories may judge more Commons photos per run (≈ ₹2.7 each category)
 WM_WORDS = re.compile(r"\b(museum|palace|church|cathedral|mosque|temple|basilica|monastery|castle|exhibit\w*|archaeolog\w*|ancient|century|antique|collection|gallery|hall|interior of|ceiling of|tomb|fort|haveli|ship|train|station|airport|cemetery|fragment|findid|medieval|geograph|inn|mansion|kirche|church|chapel|library|escalier|burg|schloss|museo|musée|\d{3,4}s?)\b", re.I)
 
 
@@ -217,8 +216,6 @@ def _search(cat_terms, page=1, key=""):
     t2 = HJ2_TERMS.get(key, [])
     if not BULK and page <= len(t2) and READY.get(key, 0) < MIN_READY:  # HJ2: fresh Indian terms get one Pixabay page each while the category is thin
         calls.append((ps.pixabay, t2[page - 1], {"per_page": 100, "page": 1}))
-    if page <= 2 * len(t2) and READY.get(key, 0) < MIN_READY:  # HJ2: Commons beyond Quality images, Indian terms, while thin
-        calls.append((ps.wikimedia, t2[(page - 1) % len(t2)], {"per_page": 40, "page": 1 + (page - 1) // len(t2)}))
     while not calls and time.time() < _UNSPLASH["until"]:
         time.sleep(20)
     if page == 1 and t2:
@@ -307,7 +304,7 @@ async def _page(key, name, terms, page, ready, known_sha, known_ph, rep):
             continue
         if row["source"] == "wikimedia":  # Commons is mostly documentary photos: few AI checks per category per run
             rep.setdefault("wm_ai", {})[key] = rep.get("wm_ai", {}).get(key, 0) + 1
-            if rep["wm_ai"][key] > (WM_AI_CAP_THIN if key in HJ2_TERMS and READY.get(key, 0) < MIN_READY else WM_AI_CAP):
+            if rep["wm_ai"][key] > WM_AI_CAP:
                 continue
         try:
             j = await judge(data, name)
