@@ -198,11 +198,32 @@ async def store_pdf(name, data):
     import supa1
     sha = hashlib.sha256(data).hexdigest()
     f = await db.gal1_files.find_one({"sha256": sha}, {"_id": 0})
-    if not f:
+    if not f or not await run_in_threadpool(_readable, f.get("path")):  # same rule as DRM1 dedupe: never an empty, unreadable or (outside tests) fake:// row
         path = (await run_in_threadpool(supa1.put_bytes, f"gal1/{sha[:24]}.pdf", data, "application/pdf", "gal1"))["path"]
         f = {"sha256": sha, "path": path, "name": name, "size": len(data), "content_type": "application/pdf", "at": now_iso()}
-        await db.gal1_files.update_one({"sha256": sha}, {"$setOnInsert": f}, upsert=True)
+        await db.gal1_files.update_one({"sha256": sha}, {"$set": f, "$unset": {"file_swept": 1}}, upsert=True)
     return f
+
+
+def _readable(path):
+    import supa1
+    from storage import get_object
+    if not path or (path.startswith("fake://") and not supa1.TEST.get()):
+        return False
+    try:
+        get_object(path)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+async def _pages_ok(pages):
+    import supa1
+    ids = [p.get("asset_id") for p in pages or []]
+    if not ids or not all(ids):
+        return False
+    q = {"id": {"$in": ids}, "gone": {"$ne": True}, **({} if supa1.TEST.get() else {"variants.large.path": {"$not": {"$regex": "^fake://"}}})}
+    return await db.assets.count_documents(q) == len(set(ids))
 
 
 async def collect(url, user):
@@ -470,8 +491,8 @@ def render_pdf(data):
 
 async def pdf_pages(path):
     """PDF → page images, rendered once per stored file and cached (each page stored once by sha256)."""
-    hit = await db.gal1_pages.find_one({"path": path}, {"_id": 0, "pages": 1})
-    if hit:
+    hit = path and await db.gal1_pages.find_one({"path": path}, {"_id": 0, "pages": 1})
+    if hit and await _pages_ok(hit["pages"]):
         return hit["pages"]
     from storage import get_object
     data, _ = await run_in_threadpool(get_object, path)
