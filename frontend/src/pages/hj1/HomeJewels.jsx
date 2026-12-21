@@ -8,6 +8,7 @@ import { Categories, Report, STATUSES, dark, pill } from "./parts";
 import { Banner, BulkTags, Coverage, Dupes, Facets, Hj3Settings, exportCsv, undoToast } from "./curate";
 import { Jewel } from "./Jewel";
 import { BundlePanel } from "./BundlePanel";
+import { Hj4Switch, Upload, useHj4On } from "../hj4/Upload";
 
 // HJ1/HJ2 — Studio → Home Jewels: categories, review queue with facets (Owner approves / un-approves; Designer holds, rejects, edits tags) with bulk + Undo,
 // Check tags, coverage + gaps, near-duplicates, run report, CSV export (Owner).
@@ -79,12 +80,13 @@ export default function HomeJewels() {
     api.get("/hj2/summary").then((r) => setSum(r.data)).catch(() => {});
     return api.get("/hj/categories").then((r) => setCats(r.data.categories)).catch((e) => setError(e?.response?.status === 403 ? "403" : errMsg(e)));
   }, []);
+  const [hj4On, setHj4On] = useHj4On();  // HJ4: the Upload tab only while the Owner switch is on
   useEffect(() => { loadCats(); api.get("/hj/run").then((r) => setRep(r.data)).catch(() => {}); }, [loadCats]);
   const live = cats.filter((c) => !c.excluded);
   const total = live.reduce((n, c) => n + c.ready + c.approved, 0);
   if (error === "403") return <div className="glass mx-auto mt-16 max-w-md rounded-2xl p-8 text-center" data-testid="hj-no-access"><Lock className="mx-auto mb-3 h-6 w-6 text-ink/40" /><h2 className="text-lg font-semibold">No access</h2><p className="mt-1 text-sm text-ink/60">Home Jewels is for the Owner and Designers.</p></div>;
   if (error) return <p className="text-sm text-red-700" data-testid="hj-error">{error}</p>;
-  const tabs = [["categories", "Categories"], ["queue", "Review queue"], ["check", `Check tags${sum?.check_tags ? ` (${sum.check_tags})` : ""}`], ["coverage", "Coverage"], ["dupes", "Near-duplicates"], ["report", "Run report"]];
+  const tabs = [["categories", "Categories"], ["queue", "Review queue"], ["check", `Check tags${sum?.check_tags ? ` (${sum.check_tags})` : ""}`], ["coverage", "Coverage"], ["dupes", "Near-duplicates"], ["report", "Run report"], ...(hj4On ? [["upload", "Upload"]] : [])];
   return <div data-testid="hj-page">
     <PageHead eyebrow="Studio · not shown to clients yet" title="Home Jewels" testid="hj-title">
       <span className="text-sm text-ink/60" data-testid="hj-total">{total} ready or approved · {sum?.by_status?.approved || 0} approved · {live.length} categories</span>
@@ -93,6 +95,7 @@ export default function HomeJewels() {
     <Banner sum={sum} />
     {owner && <Hj3Settings />}
     {owner && <BundlePanel />}
+    {owner && hj4On !== null && <Hj4Switch on={hj4On} setOn={setHj4On} />}
     <div className="mb-6 flex flex-wrap gap-2">
       {tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={tab === k ? dark : pill} data-testid={`hj-tab-${k}`}>{l}</button>)}
       {["queue", "check"].includes(tab) && <select value={cat || ""} onChange={(e) => setCat(e.target.value || null)} className="glass min-h-[40px] rounded-full px-4 text-xs font-semibold" data-testid="hj-queue-category">
@@ -104,5 +107,6 @@ export default function HomeJewels() {
     {tab === "coverage" && <Coverage />}
     {tab === "dupes" && <Dupes act={reviewAct} />}
     {tab === "report" && <Report rep={rep} />}
+    {tab === "upload" && hj4On && <Upload cats={cats} vocab={sum?.vocab} />}
   </div>;
 }

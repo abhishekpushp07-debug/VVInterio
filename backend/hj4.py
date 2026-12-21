@@ -136,7 +136,10 @@ def public(r):
 @router.post("/check", summary="HJ4: free pre-check of one picture before saving — quality, exact / near duplicate, guessed category, title and palette (nothing is stored)")
 async def check(file: UploadFile = File(...), user=Depends(writer)):
     data, mime = await _file(file)
-    return public(await inspect(data, mime, file.filename))
+    r = public(await inspect(data, mime, file.filename))
+    if r.get("duplicate"):
+        r["duplicate_item"] = mine(await db.hj_items.find_one({"id": r["duplicate"]}, {"_id": 0, "ai": 0}))
+    return r
 
 
 def tags_of(category, raw):
@@ -209,7 +212,7 @@ async def picture(file: UploadFile = File(...), category: str = Form(""), tags: 
     if not r["ok"]:
         raise AppError(422, r["refused"], fields=["file"])
     if r["duplicate"]:
-        return {"skipped": "Already in Home Jewels", "open": r["duplicate"]}
+        return {"skipped": "Already in Home Jewels", "open": r["duplicate"], "item": mine(await db.hj_items.find_one({"id": r["duplicate"]}, {"_id": 0, "ai": 0}))}
     if r["near"] and not keep_near:
         return {"near": r["near"], "message": "Looks like a jewel already in Home Jewels — Keep anyway?"}
     it = await save(r, category, raw, (title.strip() or r["title"] or "Home Jewel")[:80], brand, batch, user, {"file": file.filename})
@@ -248,14 +251,49 @@ async def _job(jid):
     return j
 
 
-def _cand(c, names):
+_SIDE = {}
+
+
+def side_captions(j, cands):
+    """Free: for embedded photos with no caption above / below, the nearest typed text line in any direction (a caption beside the photo).
+    Read once per PDF from its own text layer (scanned pages are already named by OCR)."""
+    if j["id"] in _SIDE:
+        return _SIDE[j["id"]]
+    import fitz
+    import pdf2_text
+    from storage import get_object
+    want = [c for c in cands if c["kind"] == "embedded" and not ((c.get("pdf2") or {}).get("name"))]
+    out = {}
+    if want:
+        doc = fitz.open(stream=get_object(j["pdf_path"])[0], filetype="pdf")
+        for n in {c["page"] for c in want}:
+            page = doc[n - 1]
+            boxes = {im["xref"]: im["bbox"] for im in page.get_image_info(xrefs=True) if im.get("xref")}
+            lines = [(" ".join(sp["text"] for sp in ln["spans"]).strip(), ln["bbox"]) for bl in page.get_text("dict")["blocks"] if bl.get("type") == 0 for ln in bl["lines"]]
+            lines = [(t, b) for t, b in lines if 3 <= len(t) <= 70 and re.search(r"[A-Za-z]{3}", t) and not pdf2_text.size_of(t) and not pdf2_text.SKIP_NAME.search(t)]
+            for c in (c for c in want if c["page"] == n):
+                box = c.get("bbox") or boxes.get(c.get("xref"))
+                if not box:
+                    continue
+                x0, y0, x1, y1 = box
+                gap = lambda b: max(0, b[0] - x1, x0 - b[2]) + max(0, b[1] - y1, y0 - b[3])  # noqa: E731 — 0 inside / touching
+                best = min(lines, key=lambda tb: gap(tb[1]), default=None)
+                if best and gap(best[1]) < 120 and not (best[1][1] < y0 and best[1][3] < y0 - 40 and best[1][0] < x0):  # not the page title far above
+                    out[c["id"]] = best[0]
+    _SIDE[j["id"]] = out
+    return out
+
+
+def _cand(c, names, side=None):
     import pdf2
     s, ai, pick = c.get("pdf2") or {}, c.get("pdf2_ai") or {}, c.get("hj4_pick") or {}
+    beside = not s.get("name") and (side or {}).get(c["id"])
+    s = {**s, "name": s.get("name") or beside}
     words = " ".join(x for x in (ai.get("category"), ai.get("name"), s.get("category"), s.get("name")) if x)
     cat, sure = guess(words)
     conf = pdf2.confidence(c)
     return {"id": c["id"], "page": c["page"], "thumb": f"/api/hj4/candidates/{c['id']}/thumb", "w": c.get("w"), "h": c.get("h"),
-            "title": hj2.words_max(ai.get("name") or s.get("name") or "", 6), "category": cat, "category_name": names.get(cat), "confident": sure and (conf is None or conf >= 0.6),
+            "title": hj2.words_max(ai.get("name") or s.get("name") or "", 6), "category": cat, "category_name": names.get(cat), "confident": sure and (bool(beside) or conf is None or conf >= 0.6),
             "on": sure, "status": c["status"], "small": min(c.get("w") or 0, c.get("h") or 0) < MIN_SHORT, "jewel": c.get("hj4_item")}
 
 
@@ -271,7 +309,8 @@ async def pdf_status(jid: str, user=Depends(hj1.reviewer)):
     if st == "review":
         names = {c["key"]: c["name"] for c in await db.hj_categories.find({"excluded": None}, {"_id": 0, "key": 1, "name": 1}).to_list(50)}
         cs = await db.pdf_candidates.find({"job_id": jid, "kind": "embedded", "status": {"$in": ["candidate", "added"]}}, {"_id": 0}).sort([("page", 1), ("id", 1)]).to_list(400)
-        out["items"] = [_cand(c, names) for c in cs]
+        side = await run_in_threadpool(side_captions, j, cs)
+        out["items"] = [_cand(c, names, side) for c in cs]
         if not out["items"]:
             out["message"] = "No pictures found in this PDF"
     return out
@@ -283,6 +322,7 @@ async def pdf_retry(jid: str, user=Depends(writer)):
     j = await _job(jid)
     if j["status"] != "failed":
         raise AppError(409, "Only a stopped PDF can be run again")
+    _SIDE.pop(jid, None)
     await db.pdf_jobs.update_one({"id": jid}, {"$set": {"status": "queued", "error": None, "page": 0, "counts": None, "finished_at": None}})
     await pdf1.ensure()
     return {"job_id": jid, "status": "reading"}

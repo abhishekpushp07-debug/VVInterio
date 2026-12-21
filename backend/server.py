@@ -116,6 +116,13 @@ app = FastAPI(title="VV Interio Studio API", version="phase-4", openapi_url="/ap
                           "the httpOnly session cookie (or Bearer token). Errors: {error:{status,code,message,reference}}.")
 
 
+async def _uitest_key_ok(key):
+    from datetime import datetime, timezone
+    from core import db as _db
+    row = await _db.settings.find_one({"id": {"$regex": "^uitest_key:"}, "key": key}, {"_id": 0})  # one row per check run
+    return bool(row and len(key) >= 24 and row.get("key") == key and row.get("expires_at", "") > datetime.now(timezone.utc).isoformat())
+
+
 @app.middleware("http")
 async def supa1_test_tag(request: Request, call_next):  # SUPA1: local test runs (127.0.0.1 only) write under tscheck/ in Supabase
     import supa1
@@ -124,6 +131,8 @@ async def supa1_test_tag(request: Request, call_next):  # SUPA1: local test runs
     supa1.ENVF.set("preview" if sfx and host.endswith(sfx) else "local" if host in ("localhost", "127.0.0.1") else "live")
     import twg
     twg.ON.set(bool(request.client and request.client.host in ("127.0.0.1", "::1") and request.method != "GET"))  # local requests are tests
+    if request.headers.get("x-vv-uitest-key") and supa1.ENVF.get() == "preview" and await _uitest_key_ok(request.headers["x-vv-uitest-key"]):
+        supa1.TEST.set(True)  # HJ4: a preview browser check (key from a local test script, 1 h) uses the fake store + uitest rows, like a local test
     if request.headers.get("x-vv-test") == "tscheck" and request.client and request.client.host in ("127.0.0.1", "::1"):
         supa1.TEST.set(True)
         if request.headers.get("x-vv-test-now"):  # SUPA2 test clock

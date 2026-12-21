@@ -102,7 +102,7 @@ def test_owner_save_approved_in_meeting_dupes_and_designer_ready(o):
         from gal2_borrow import give_back
         give_back(fx["borrow"])
     d = save(o, "brass-table-lamp.jpg", b, "lamps").json()
-    assert d == {"skipped": "Already in Home Jewels", "open": a["id"]}  # REQ-2625
+    assert d["skipped"] == "Already in Home Jewels" and d["open"] == a["id"] and d["item"]["card"]  # REQ-2625
     n = save(o, "near-brass-table-lamp.jpg", b, "lamps").json()
     assert n["near"] == a["id"] and "Keep anyway" in n["message"]
     k = save(o, "near-brass-table-lamp.jpg", b, "lamps", keep_near=True).json()
@@ -154,7 +154,7 @@ def test_pdf_free_reader_review_add(o):
     print(f"HJ4 PDF upload → review grid: {took:.1f} s")
     assert s["status"] == "review" and took <= 120, s  # Q-2621 Must ≤ 120 s
     items = s["items"]
-    open("/tmp/hj4_items.json", "w").write(json.dumps(items))
+    open("/tmp/hj4_items.json", "w").write(json.dumps(items))  # for a failing run
     assert len(items) >= 4, [(i["page"], i["title"]) for i in items]
     assert {i["page"] for i in items} == {1, 2}  # the scanned page 2 was read too (OCR)
     lamp = next((i for i in items if i["category"] == "lamps"), None)

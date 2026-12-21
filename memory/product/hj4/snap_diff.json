@@ -1,0 +1,86 @@
+{
+ "hj_items": {
+  "before": 47025,
+  "now": 47025,
+  "changed": [],
+  "n_changed": 0,
+  "gone": [],
+  "n_gone": 0,
+  "new": [],
+  "n_new": 0
+ },
+ "hj_audit": {
+  "before": 97,
+  "now": 97,
+  "changed": [],
+  "n_changed": 0,
+  "gone": [],
+  "n_gone": 0,
+  "new": [],
+  "n_new": 0
+ },
+ "hj_undo": {
+  "before": 98,
+  "now": 98,
+  "changed": [],
+  "n_changed": 0,
+  "gone": [],
+  "n_gone": 0,
+  "new": [],
+  "n_new": 0
+ },
+ "hj_categories": {
+  "before": 25,
+  "now": 25,
+  "changed": [],
+  "n_changed": 0,
+  "gone": [],
+  "n_gone": 0,
+  "new": [],
+  "n_new": 0
+ },
+ "hj3_palettes": {
+  "before": 2,
+  "now": 2,
+  "changed": [],
+  "n_changed": 0,
+  "gone": [],
+  "n_gone": 0,
+  "new": [],
+  "n_new": 0
+ },
+ "hj_dupe_keep": {
+  "before": 0,
+  "now": 0,
+  "changed": [],
+  "n_changed": 0,
+  "gone": [],
+  "n_gone": 0,
+  "new": [],
+  "n_new": 0
+ },
+ "card1_selections": {
+  "before": 0,
+  "now": 0,
+  "changed": [],
+  "n_changed": 0,
+  "gone": [],
+  "n_gone": 0,
+  "new": [],
+  "n_new": 0
+ },
+ "settings": {
+  "before": 1,
+  "now": 2,
+  "changed": [
+   "hj3"
+  ],
+  "n_changed": 1,
+  "gone": [],
+  "n_gone": 0,
+  "new": [
+   "hj4"
+  ],
+  "n_new": 1
+ }
+}

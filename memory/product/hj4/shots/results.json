@@ -1,0 +1,73 @@
+{
+ "owner_1280": {
+  "switch_shown": true,
+  "cards": 3,
+  "guessed": "lamps",
+  "small_note": true,
+  "save_blocked_without_category": true,
+  "added": 3,
+  "pic_errors": [],
+  "dupe_notice": true,
+  "pdf_items": 5,
+  "pdf_ticked": 4,
+  "pdf_result": "Added 4",
+  "broken_pdf_toast": "Couldn't read this PDF \u2014 broken.pdf has no pages \u00b7 Ref VV-F5D22DBAE112",
+  "undo_restore": true,
+  "overflow": 0
+ },
+ "wiped": [
+  7,
+  7,
+  7
+ ],
+ "owner_1024": {
+  "switch_shown": true,
+  "cards": 3,
+  "guessed": "lamps",
+  "small_note": true,
+  "save_blocked_without_category": true,
+  "added": 3,
+  "pic_errors": [],
+  "dupe_notice": true,
+  "pdf_items": 5,
+  "pdf_ticked": 4,
+  "pdf_result": "Added 4",
+  "broken_pdf_toast": "Couldn't read this PDF \u2014 broken.pdf has no pages \u00b7 Ref VV-610B34DD29D5",
+  "undo_restore": true,
+  "overflow": 0
+ },
+ "owner_390": {
+  "switch_shown": true,
+  "cards": 3,
+  "guessed": "lamps",
+  "small_note": true,
+  "save_blocked_without_category": true,
+  "added": 3,
+  "pic_errors": [],
+  "dupe_notice": true,
+  "pdf_items": 5,
+  "pdf_ticked": 4,
+  "pdf_result": "Added 4",
+  "broken_pdf_toast": "Couldn't read this PDF \u2014 broken.pdf has no pages \u00b7 Ref VV-DD23D046EDDB",
+  "undo_restore": true,
+  "overflow": 0
+ },
+ "designer": {
+  "switch_hidden": true,
+  "added": "Added \u00b7 ready for the Owner"
+ },
+ "frontdesk": {
+  "no_access": true,
+  "upload_tab": 0
+ },
+ "switch_off": {
+  "upload_tab": 0,
+  "switch_card": 1
+ },
+ "cleanup": {
+  "items": 1,
+  "pdf_jobs": 3,
+  "real_upload_rows": 0
+ },
+ "paid_ai_calls": 0
+}
