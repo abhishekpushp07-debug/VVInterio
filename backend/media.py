@@ -15,6 +15,26 @@ VARIANTS = {"thumb": (320, 320, 66), "card": (640, 640, 70), "large": (1600, 160
 EXT = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png"}
 
 
+def usable(a: dict) -> bool:
+    """SHA dedupe guard: an asset is reused only if none of its files is a test fake:// file (outside a test request) and its original reads back."""
+    import supa1
+    ps = [v.get("path") or "" for v in (a.get("variants") or {}).values()]
+    if not ps or a.get("gone") or (not supa1.TEST.get() and any(p.startswith("fake://") for p in ps)):
+        return False
+    try:
+        get_object((a["variants"].get("original") or {}).get("path") or ps[0])
+        return True
+    except Exception:  # noqa: BLE001 — unreadable → treated as no match, stored fresh
+        return False
+
+
+async def reusable(q: dict):
+    async for a in db.assets.find(q, {"_id": 0}).sort("created_at", -1).limit(5):
+        if await run_in_threadpool(usable, a):
+            return a
+    return None
+
+
 def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict, put=None, derived: int | None = None, only_original: bool = False) -> dict:
     """Blocking: hash, derive, upload. Returns the asset document. STO3: derived files (HJ candidates, LIB1 crops) pass derived=<long side> —
     WebP only (thumb, card, large ≤ that side), no original; real uploads keep their original."""

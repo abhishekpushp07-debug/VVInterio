@@ -93,10 +93,10 @@ async def store_image(data, mime, name):
     import supa1
     data, mime = await run_in_threadpool(_image, data, mime)
     sha = hashlib.sha256(data).hexdigest()
-    a = await db.assets.find_one({"sha256": sha, "source": "drm1"}, {"_id": 0})  # sha dedupe: one stored file per picture
+    a = await media.reusable({"sha256": sha, "source": "drm1"})  # sha dedupe: one stored file per picture — never a fake:// / unreadable one
     if not a:
         a = await run_in_threadpool(media.make_asset, "drm1", f"drm1/{sha}", data, mime, {"label": "Dream upload", "file": name}, supa1.asset_put("drm1"), None, True)
-        await db.assets.update_one({"id": a["id"]}, {"$setOnInsert": a}, upsert=True)
+        await db.assets.update_one({"id": a["id"]}, {"$set": a, "$unset": {"gone": 1}}, upsert=True)  # same stable id as a broken (fake:// / unreadable) copy → repaired in place
         _bg.add(t := asyncio.get_running_loop().create_task(variants_later(a["id"], data, mime)))
         t.add_done_callback(_bg.discard)
     return a

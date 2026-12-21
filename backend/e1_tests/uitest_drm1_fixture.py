@@ -60,6 +60,17 @@ def restore(fams):
     return len(ups)
 
 
+LOCK = "/tmp/vv_drm1_fixture.lock"
+
+
+def lock():
+    """One user of the DRM1 fixture at a time across processes: the pytest module holds it for its whole run, a browser restore waits for it."""
+    import fcntl
+    fh = open(LOCK, "w")
+    fcntl.flock(fh, fcntl.LOCK_EX)
+    return fh
+
+
 def standing():
     n = json.load(open("/app/memory/product/note1/fixture.json"))
     fx = {"vb1": n["vb1"], "older": n["older"], "files": DIR}
@@ -72,4 +83,5 @@ def standing():
 
 
 if __name__ == "__main__":
+    _held = lock()
     print(json.dumps(standing(), indent=1))

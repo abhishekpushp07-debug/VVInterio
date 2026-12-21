@@ -188,7 +188,8 @@ async def post_sweep(user=Depends(owner)):
     for f in os.listdir(FAKE_DIR) if os.path.isdir(FAKE_DIR) else []:
         if os.path.getmtime(os.path.join(FAKE_DIR, f)) < cut:
             os.remove(os.path.join(FAKE_DIR, f))
-    return {"deleted": n}
+    import fakesweep
+    return {"deleted": n, "fake_refs": await run_in_threadpool(fakesweep.neutralise, _sdb)}  # no row keeps pointing at a swept fake:// file
 
 
 @router.get("/health", summary="Owner: Supabase connection, private bucket vv-assets, plan per-file limit, usage (never returns the key)")

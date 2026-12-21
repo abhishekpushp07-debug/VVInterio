@@ -1,0 +1,2 @@
+applied {"assets_repointed": 6041, "assets_gone": 262, "inventory_repointed": 0, "inventory_hidden": 228, "store_files_deleted": 0, "fields_cleared": {"plan_files": 3, "gal1_pages": 68, "pre5_versions": 1, "payments": 117, "family_docs": 6, "gal1_files": 68, "agreements": 2, "tours": 12}}
+remaining {}
