@@ -53,10 +53,10 @@ export function useLeaveGuard(onAsk) {
   }, []);
 }
 
-export function leaveMeeting() {
+export function leaveMeeting(go) {  // go: navigate explicitly (to the family's profile) — never history-back, which can land on /present → meeting
   guard = null;
   stack.length = 0;
-  window.history.go(-2);  // past the guard entry and the meeting's own entry
+  go();
 }
 
 // "‹ Back · Inspiration › World of Aesthetics › Sofas" — Back goes one level up, a crumb jumps to its level

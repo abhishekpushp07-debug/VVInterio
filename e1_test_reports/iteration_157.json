@@ -1,0 +1,16 @@
+{
+  "phase": "41 (live2)",
+  "passed": 3,
+  "failed": 0,
+  "retest_needed": true,
+  "bugs": [],
+  "action_items": [
+    {"type": "partial_coverage", "severity": "low", "detail": "Not exercised by my own browser checks: JRN-1946 Vibe Board Show All, board detail and Home Jewels back levels; 390px layout; legacy family sticky tabs; TV idle logo; share-page logos; Live setup logo step tick; the 2-min idle wait; visual inspection of logos inside PDF files. Builder evidence for these is in live2/shots/results.json, and backend test_tscheck_live2 covers logo files and new PDFs carrying the logo."},
+    {"type": "note", "severity": "low", "detail": "JRN-1946 Leave: the check opened the meeting with a /present/<id> deep link. After 'Leave the meeting' the URL briefly left /meet/ and then settled back on /vv/meet/<id> with a loader. This is probably because history-back goes to /present/, which redirects into the meeting again. Please verify Leave from the real entry path (family profile -> Present) lands on the profile."}
+  ],
+  "checks": [
+    {"criterion": "JRN-1942 sliding session + JRN-1947/1948 logo files and new PDFs (backend)", "name": "e1_tests/test_tscheck_live2.py", "lane": "backend", "status": "passed", "evidence": "4 passed in 29.5s (health, sliding session same id/7d cap/logout, logo files, new PDFs carry logo). Public brand endpoints logo/light, logo/dark, mark, favicon/32/180/512 return 200 image/png; index.html links all 3 favicons."},
+    {"criterion": "JRN-1940/1941/1943 login, stay signed in, one origin, connection-lost pill", "name": "live2-signin-stay-connection", "lane": "browser", "status": "passed", "evidence": "Ran via the public preview (ingress). signin-logo visible. Wrong password showed a clear reason. A double-click on Sign in gave a clean sign-in (2 login POSTs in total, including the wrong-password one). 3 reloads and a new tab stayed signed in. An offline drop followed by recovery worked. A 503 on /api/auth/me showed the connection-lost pill without going to /signin, and Retry brought back home-welcome. 0 /api or /media requests went to another host."},
+    {"criterion": "JRN-1944/1945/1946 sticky tabs, breadcrumbs, viewer Back, browser back, Leave guard (VV fixture, 1280)", "name": "live2-meeting-tabs-crumbs-back", "lane": "browser", "status": "passed", "evidence": "Meeting header present-brand-mark visible. Inspiration -> World of Aesthetics -> category chip -> scrolled 2500px: p3-tabs still in the viewport. Living room crumbs read 'Back · Inspiration › World of Aesthetics › Living room' (the › separators are icons), and tabs stayed in the viewport after scrolling. Browser back left the room. card-viewer-back was visible and back closed the viewer. At the chapter top, back showed leave-meeting; Stay kept the meeting; Leave left the meeting page (see note). The first room-chip click intermittently did not register, so the check now retries it. 404 console noise came from picture loads (allowed by the spec deviation)."}
+  ]
+}

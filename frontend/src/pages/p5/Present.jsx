@@ -152,7 +152,7 @@ export default function Present({ vv } = {}) {
         <div className="glass w-full max-w-sm space-y-4 rounded-[26px] p-6"><p className="font-serif text-2xl text-ink">Leave the meeting?</p>
           <p className="text-sm text-ink/60">Everything chosen so far is saved.</p>
           <div className="flex justify-end gap-2"><QuietButton onClick={() => setAsking(false)} data-testid="leave-meeting-stay">Stay</QuietButton>
-            <PrimaryButton onClick={() => { setAsking(false); leaveMeeting(); }} data-testid="leave-meeting-leave">Leave</PrimaryButton></div></div></div>}
+            <PrimaryButton onClick={() => { setAsking(false); leaveMeeting(() => nav(vv ? vv.profile : `/families/${f?.id || s?.family_id}`, { replace: true })); }} data-testid="leave-meeting-leave">Leave</PrimaryButton></div></div></div>}
       {end && <div className="fixed inset-0 z-40 flex items-center justify-center bg-[rgba(246,241,232,.62)] p-6"><div className="pearl w-full max-w-md space-y-3 rounded-[30px] p-7" data-testid="meeting-summary" role="dialog" aria-label="Meeting summary">
         <div className="eyebrow">Meeting summary</div><div className="font-serif text-4xl text-ink">{end.minutes} min</div><p className="text-sm text-ink/70">Chapters: {end.visited.map((k) => CHAPTERS.find((c) => c.key === k)?.title).join(" · ")}</p>
         <p className="text-xs text-ink/55">Saved to the family timeline. The TV has returned to its pairing screen.</p><PrimaryButton onClick={() => nav(vv ? vv.profile : `/families/${end.family_id}`)} data-testid="summary-done-btn">{vv ? "Back to profile" : "Back to the family"}</PrimaryButton></div></div>}
