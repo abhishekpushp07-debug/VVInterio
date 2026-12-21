@@ -101,10 +101,16 @@ function useRoomInView(d, onRoom) {
   }, [d, onRoom]);
 }
 
+const pdfFlag = { p: null };
+export const pdfInMeeting = () => (pdfFlag.p ||= api.get("/meet3/settings").then((r) => r.data.pdf_in_meeting).catch(() => false));  // MEET3 switch, default OFF
+
 function VvTools({ sid, hub, onConfirm }) {
-  if (!hub?.vv && !hub?.older) return null;
-  return <div className="flex flex-wrap items-center gap-2"><Versions sid={sid} d={hub} />
-    {hub.version && <button type="button" onClick={() => downloadVersion(sid, hub.version.n).catch(() => toast.error("Couldn't download — try again"))} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-semibold text-ink" data-testid="hub-download"><Download className="h-4 w-4" />Download book (PDF)</button>}
+  const [pdf, setPdf] = useState(false);
+  useEffect(() => { pdfInMeeting().then(setPdf); }, []);
+  if (!hub || hub.error) return null;
+  if (hub.no_flat) return <p className="text-sm text-ink/60" data-testid="hub-confirm-no-flat">Add the family's flat to confirm their selections.</p>;
+  return <div className="flex flex-wrap items-center gap-2">{pdf && <Versions sid={sid} d={hub} />}
+    {pdf && hub.version && <button type="button" onClick={() => downloadVersion(sid, hub.version.n).catch(() => toast.error("Couldn't download — try again"))} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-semibold text-ink" data-testid="hub-download"><Download className="h-4 w-4" />Download book (PDF)</button>}
     <button type="button" onClick={onConfirm} disabled={hub.version && !hub.version.changed} className="min-h-[44px] rounded-full bg-ink px-5 text-sm font-semibold text-white disabled:opacity-40" data-testid="hub-confirm">
       {hub.version ? (hub.version.changed ? `Confirm v${hub.version.n + 1}` : "Confirmed") : "Confirm"}</button></div>;
 }
@@ -147,7 +153,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   };
   const confirm = async () => {
     setBusy(true);
-    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); vvHub.setD(r.data); setSheet(false); toast.success(`v${r.data.version.n} confirmed — the book is ready`); patch?.({ chapter: "review" }); if (r.data.confirm_note) toast.warning(r.data.confirm_note, { duration: 15000 }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
+    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); vvHub.setD(r.data); setSheet(false); toast.success(r.data.confirm_note || `v${r.data.version.n} confirmed`); patch?.({ chapter: "review" }); if (r.data.confirm_note) toast.warning(r.data.confirm_note, { duration: 15000 }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
   };
   return <main className="mt-8 space-y-10" data-testid="heart-hub">
     <header className="flex flex-wrap items-end justify-between gap-4">
@@ -164,7 +170,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
       onOpen={(u, all) => { const pics = all.filter((x) => x.asset_id); a.open(pics.map((x) => ({ key: `drm1:${x.id}`, asset_id: x.asset_id, title: [x.kind === "vibe" ? "Vibe" : x.category_label, x.room].filter(Boolean).join(" · "),
         description: maskAmount(x.caption), credit: ["Your upload", ...(x.tags || []).map(maskAmount)].join(" · ") })), pics.findIndex((x) => x.id === u.id)); }}
       onPages={(u, pages) => a.open(pages.map((x) => ({ key: `drm1:${u.id}:p${x.page}`, asset_id: x.asset_id, title: `Page ${x.page}`, description: maskAmount(x.title), credit: ["Your upload", ...(u.tags || []).map(maskAmount)].join(" · ") })), 0)} />
-    {(hub?.vv || hub?.older) && <div className="flex justify-end" data-testid="hub-confirm-bottom-row"><button type="button" onClick={() => setSheet(true)} disabled={hub.version && !hub.version.changed}
+    {hub && !hub.error && !hub.no_flat && <div className="flex justify-end" data-testid="hub-confirm-bottom-row"><button type="button" onClick={() => setSheet(true)} disabled={hub.version && !hub.version.changed}
       className="min-h-[48px] rounded-full bg-ink px-7 text-sm font-semibold text-white disabled:opacity-40" data-testid="hub-confirm-bottom">{hub.version ? (hub.version.changed ? `Confirm v${hub.version.n + 1}` : "Confirmed") : "Confirm"}</button></div>}
     {view && <Viewer list={view.list} index={view.i} onIndex={(i) => { setView((v) => ({ ...v, i })); patch({ viewer: { asset_id: view.list[i].asset_id, caption: view.list[i].title, key: view.list[i].key } }); }}
       onClose={() => { setView(null); patch({ viewer: {} }); }} chipOf={() => null} />}

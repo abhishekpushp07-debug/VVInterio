@@ -193,7 +193,7 @@ async def hub_for(fid, uid, lst):
 async def hub(sid: str, user=Depends(front)):
     s, fid, uid, lst = await flat_of(sid)
     if not lst:  # SEL1: older families confirm too (a VV flat without a model still can't)
-        return {"vv": False} if not uid or await vv_site(uid) else await older_hub(fid, uid)
+        return {"vv": False, "no_flat": True} if not uid else await older_hub(fid, uid)  # MEET3: a VV flat without a model confirms too
     import book2
     return {**await hub_for(fid, uid, lst), "book_leaves_out": await book2.leaves_out(fid, uid)}  # BOOK2: shown on the Confirm sheet
 
@@ -339,33 +339,25 @@ async def confirm(sid: str, b: ConfirmIn, user=Depends(front)):
 
 
 async def _confirm(sid, b, user):
-    from storage import put_object
+    """MEET3: Confirm only FREEZES the version (choices, snapshot, plan) — no book, no PDF, no storage write. Works with nothing chosen and
+    for every family kind (VV with or without a model, older, new). Idempotent: nothing changed since the last version → that version."""
     s, fid, uid, lst = await flat_of(sid)
-    older = False
-    if not lst:  # GAL2: plain words
-        if await vv_site(uid):
-            raise AppError(400, f"Couldn't confirm — {NO_MODEL}", code="no_model")
-        snap, lst = await older_snap(fid, uid)  # SEL1: Confirm works for every family
-        if not lst and not snap["whole"]:
-            raise AppError(400, "Couldn't confirm — nothing is chosen for this flat yet: heart a look or items first", code="nothing_chosen")
-        older = True
-    else:
-        snap = await hub_data(fid, uid, lst)
+    older = not lst
+    snap, lst = (await older_snap(fid, uid)) if older else (await hub_data(fid, uid, lst), lst)
     if snap["missing"] and not b.anyway:
         raise AppError(409, f"{len(snap['missing'])} to choose", fields=[f"{m['space']} · {m['category']}" for m in snap["missing"]])
     await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
-    last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1}, sort=[("n", -1)])
+    last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1, "hash": 1}, sort=[("n", -1)])
+    h = digest(snap)
+    if last and last.get("hash") == h:  # a second tap / nothing new: the same version, no duplicate
+        out = await older_hub(fid, uid) if older else await hub_for(fid, uid, lst)
+        out["confirm_note"] = f"Already confirmed as version {last['n']}"
+        return out
     n, at = (last or {}).get("n", 0) + 1, now_iso()
-    book, data, note = await confirm_book(fid, uid, lst, snap, n, at, older)
-    path = f"pre5/{fid}/{uid}/v{n}-{hashlib.sha256(data).hexdigest()[:12]}.pdf"
-    try:
-        await run_in_threadpool(put_object, path, data, "application/pdf")  # Emergent storage, written once
-    except Exception as e:  # noqa: BLE001
-        raise failure("Couldn't confirm", "Saving the PDF failed — try again", e, "storage_failed")
     counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
               "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
-         "snapshot": snap, "hash": digest(snap), "book": book, "pdf_path": path, "pdf_sha256": hashlib.sha256(data).hexdigest(), "pdf_pages": book["total"], "pdf_bytes": len(data), **({"book_note": note} if note else {}),
+         "snapshot": snap, "hash": h, "lst": lst, "older": older, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
          **await plan_record(fid, uid)}
     try:
         await db.pre5_versions.insert_one(v)
@@ -374,9 +366,22 @@ async def _confirm(sid, b, user):
     await card1.audit(user, fid, "confirm", f"v{n}", f"Version {n}", [f"{counts['picked']} picked · {counts['default']} default · {counts['missing']} not chosen"])
     await card1.ping(sid, None)
     out = await older_hub(fid, uid) if older else await hub_for(fid, uid, lst)
-    if note:
-        out["confirm_note"] = f"Confirmed — the book was {note}"
+    out["confirm_note"] = f"Confirmed as version {n}"
     return out
+
+
+async def book_of(v):
+    """MEET3: a version frozen without a book → its book made from the FROZEN snapshot (the same builder Confirm used; not stored)."""
+    if v.get("book"):
+        return v["book"]
+    import book2
+    if v.get("older"):
+        return await vv_book(v["family_id"], v["unit_id"], v.get("lst") or [], v["snapshot"], v["n"], v["at"])
+    try:
+        return await book2.vv_rich(v["family_id"], v["unit_id"], v.get("lst") or [], v["n"], v["at"])
+    except Exception as e:  # noqa: BLE001
+        failure("Book", "rich book", e, "book_failed")
+        return await vv_book(v["family_id"], v["unit_id"], v.get("lst") or [], v["snapshot"], v["n"], v["at"])
 
 
 async def version_doc(fid, uid, n):
@@ -390,7 +395,7 @@ async def version_doc(fid, uid, n):
 async def version(sid: str, n: int, user=Depends(front)):
     s, fid, uid = await card1.ctx(sid)
     v = await version_doc(fid, uid, n)
-    return v["book"]
+    return await book_of(v)
 
 
 @router.get("/{sid}/versions/{n}/pdf", summary="PRE5: a confirmed version's PDF, byte-for-byte as made at Confirm")
@@ -398,9 +403,13 @@ async def version_pdf(sid: str, n: int, user=Depends(front)):
     from storage import get_object
     s, fid, uid = await card1.ctx(sid)
     v = await version_doc(fid, uid, n)
-    data, _ = await run_in_threadpool(get_object, v["pdf_path"])
-    name = f"{v['book']['family']} - Your selections v{n}.pdf".encode("ascii", "ignore").decode() or "book.pdf"
-    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}"', "X-Content-SHA256": v["pdf_sha256"]})
+    last = (v.get("pdfs") or [None])[-1]
+    path, sha = (v["pdf_path"], v.get("pdf_sha256")) if v.get("pdf_path") else ((last["path"], last["sha256"]) if last else (None, None))
+    if not path:
+        raise AppError(404, "No PDF yet — create it from the family profile (Confirmed selections)", code="no_pdf")
+    data, _ = await run_in_threadpool(get_object, path)
+    name = f"{(v.get('book') or {}).get('family') or 'Family'} - Your selections v{n}.pdf".encode("ascii", "ignore").decode() or "book.pdf"
+    return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}"', "X-Content-SHA256": sha})
 
 
 # ---------- share link + TV ----------
@@ -415,8 +424,9 @@ async def is_vv(uid):
 async def share_book(fid, uid):
     """The latest confirmed version's book, else a single calm page."""
     import book1
-    v = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "book": 1}, sort=[("n", -1)])
-    if v:  # REL1: a share link can be forwarded — the cover shows project · tower, never the flat code (the stored version stays as it is)
+    v = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0}, sort=[("n", -1)])
+    if v:
+        v["book"] = await book_of(v)  # REL1: a share link can be forwarded — the cover shows project · tower, never the flat code (the stored version stays as it is)
         code = (await present2.names(uid)).get("code")
         pages = [{**pg, "place": " · ".join(x for x in pg["place"].split(" · ") if x != code)} if pg.get("kind") == "cover" and pg.get("place") and code else pg for pg in v["book"]["pages"]]
         return {**v["book"], "pages": pages}, book1.assets_of(v["book"])
