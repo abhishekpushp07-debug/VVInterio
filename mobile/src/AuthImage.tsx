@@ -2,12 +2,18 @@
 // request, web fetches the bytes with the header and shows a blob URL. Public URLs pass through.
 // TST1 REQ-2016: grid images (lazy) load only near the screen, through a shared queue of 6 at a time,
 // and a failed picture is retried once after a short pause before a calm placeholder shows.
+// LIVE1: on the customer screens (Present / TV / share) that placeholder stays calm (icon + title); on staff screens it reads
+// "Picture missing", is reported once per asset (POST /live1/missing) and Owner / Designer get "Re-upload" with Undo.
 import { Feather } from "@expo/vector-icons";
 import { Image, type ImageStyle } from "expo-image";
+import { usePathname } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Platform, StyleProp, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleProp, StyleSheet, Text, View } from "react-native";
 
-import { authHeaders, BASE } from "@/src/api";
+import { api, authHeaders, BASE, errMsg, upload } from "@/src/api";
+import { useAuth } from "@/src/auth";
+import { pickAssets } from "@/src/files";
+import { useToast } from "@/src/toast";
 
 const needsAuth = (u: string) => u.startsWith(`${BASE}/api/media/`) || u.startsWith(`${BASE}/api/cus/`);
 
@@ -114,14 +120,15 @@ function useQueued(uri: string | null, near: boolean) {
   return { src, failed, onLoad: free, onError: () => fail(attempt) };
 }
 
-function LazyImage({ uri, style, testID, alt, fit }: { uri: string | null; style: StyleProp<ImageStyle>; testID?: string; alt?: string; fit: "cover" | "contain" }) {
+function LazyImage({ uri, style, testID, alt, fit, onFail }: { uri: string | null; style: StyleProp<ImageStyle>; testID?: string; alt?: string; fit: "cover" | "contain"; onFail: () => void }) {
   const { ref, near } = useNear();
   const q = useQueued(uri, near);
+  useEffect(() => { if (q.failed) onFail(); }, [q.failed]); // eslint-disable-line react-hooks/exhaustive-deps
   const local = !!uri && webAuth(uri);
   const source = !q.src ? null : local || !uri || !needsAuth(uri) ? { uri: q.src } : { uri: q.src, headers: authHeaders() };
   return (
     <View ref={ref} style={[style as object, s.wrap]} testID={testID ? `${testID}-box` : undefined}>
-      {q.failed ? <View style={s.ph} testID={testID ? `${testID}-unavailable` : undefined}><Feather name="image" size={22} color="#A39E96" /></View>
+      {q.failed ? null
         : <Image testID={testID} source={source} style={StyleSheet.absoluteFill} contentFit={fit} accessibilityLabel={alt} transition={200}
             onLoad={local ? undefined : q.onLoad} onError={local ? undefined : q.onError} />}
     </View>
@@ -148,7 +155,7 @@ export function prefetch(uri?: string | null) {
   Image.prefetch(uri, needsAuth(uri) ? { headers: authHeaders() } : undefined).catch(() => {});
 }
 
-function useWebBlob(uri: string | null) {
+function useWebBlob(uri: string | null, onFail: () => void) {
   const [src, setSrc] = useState<string | null>(() => (uri && cache.get(uri)) || null);
   useEffect(() => {
     if (!uri || Platform.OS !== "web" || !needsAuth(uri)) return undefined;
@@ -156,25 +163,80 @@ function useWebBlob(uri: string | null) {
     if (hit) { setSrc(hit); return undefined; }
     let live = true;
     setSrc(null);
-    fetchBlob(uri).then((u) => { if (live && u) setSrc(u); });
+    const got = (u: string | null) => { if (live && u) setSrc(u); return u; };
+    fetchBlob(uri).then(got).then((u) => { if (u || !live) return; setTimeout(() => { if (live) fetchBlob(uri).then(got).then((v) => { if (!v && live) onFail(); }); }, 1500); });  // one retry, then the tile
     return () => { live = false; };
-  }, [uri]);
+  }, [uri]); // eslint-disable-line react-hooks/exhaustive-deps
   return src;
 }
 
-export function AuthImage({ uri, style, testID, alt, fit = "cover", lazy = false }: { uri: string | null; style: StyleProp<ImageStyle>; testID?: string; alt?: string; fit?: "cover" | "contain"; lazy?: boolean }) {
-  if (lazy) return <LazyImage uri={uri} style={style} testID={testID} alt={alt} fit={fit} />;
-  return <EagerImage uri={uri} style={style} testID={testID} alt={alt} fit={fit} />;
+// ---- LIVE1 missing-picture tiles ----
+const CUSTOMER = /^\/(present|vv\/meet|tv|share|s|q|book)(\/|$)/;
+const reported = new Set<string>();
+const assetOf = (u?: string | null) => (String(u || "").match(/\/api\/media\/([^/?#]+)\//) || [])[1];
+
+function Missing({ uri, alt, style, onFixed }: { uri: string | null; alt?: string; style: StyleProp<ImageStyle>; onFixed: () => void }) {
+  const path = usePathname() || "";
+  const { user } = useAuth();
+  const toast = useToast();
+  const [w, setW] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const aid = assetOf(uri);
+  const staff = !!aid && !CUSTOMER.test(path);
+  const small = w > 0 && w < 120;
+  useEffect(() => {
+    if (!staff || !user?.role || !aid || reported.has(aid)) return;
+    reported.add(aid);
+    api("/live1/missing", { method: "POST", body: { asset_id: aid, surface: path.split("/").slice(0, 3).join("/") } }).catch(() => {});
+  }, [staff, aid, user?.role]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reup = async () => {
+    const [a] = await pickAssets("gallery", () => {});
+    if (!a) return;
+    setBusy(true);
+    try {
+      const r = await upload(`/live1/reupload/${aid}`, { uri: a.uri, mimeType: a.mimeType || "image/jpeg", name: a.fileName || `reupload-${Date.now()}.jpg` }, {});
+      onFixed();
+      toast("Picture replaced — every link keeps working", "info", { label: "Undo", onPress: () => api(`/live1/reupload/undo/${r.undo}`, { method: "POST" }).then(() => { toast("Previous picture is back", "info"); onFixed(); }).catch((e) => toast(errMsg(e, "Couldn't undo"), "error")) });
+    } catch (e) { toast(errMsg(e, "Couldn't re-upload"), "error"); } finally { setBusy(false); }
+  };
+  const box = [style as object, s.wrap, s.tile, staff && s.staffTile];
+  if (!staff) return <View style={box} accessibilityRole="image" accessibilityLabel={alt || "Picture unavailable"} onLayout={(e) => setW(e.nativeEvent.layout.width)} testID="img-fallback">
+    <Feather name="image" size={small ? 14 : 22} color="#A39E96" />
+    {alt && !small ? <Text style={s.tileText} numberOfLines={3}>{alt}</Text> : null}
+  </View>;
+  const can = ["Owner", "Designer"].includes(user?.role || "");
+  return <View style={box} accessibilityRole="image" accessibilityLabel="Picture missing" onLayout={(e) => setW(e.nativeEvent.layout.width)} testID="img-missing">
+    <Feather name="slash" size={small ? 14 : 20} color="#8A5A1F" />
+    <Text style={[s.missText, small && { fontSize: 9 }]}>Picture missing</Text>
+    {can && !small && <Pressable onPress={reup} disabled={busy} accessibilityRole={Platform.OS === "web" ? undefined : "button"} accessibilityLabel="Re-upload this picture" style={[s.reup, busy && { opacity: 0.5 }]} testID="img-missing-reupload">
+      <Feather name="upload" size={14} color="#FFFFFF" /><Text style={s.reupText}>{busy ? "Uploading…" : "Re-upload"}</Text></Pressable>}
+  </View>;
 }
 
-function EagerImage({ uri, style, testID, alt, fit }: { uri: string | null; style: StyleProp<ImageStyle>; testID?: string; alt?: string; fit: "cover" | "contain" }) {
-  const blob = useWebBlob(uri);
+export function AuthImage({ uri, style, testID, alt, fit = "cover", lazy = false }: { uri: string | null; style: StyleProp<ImageStyle>; testID?: string; alt?: string; fit?: "cover" | "contain"; lazy?: boolean }) {
+  const [bad, setBad] = useState(false);
+  const [v, setV] = useState(0);  // LIVE1: after a re-upload / undo the same link is fetched fresh
+  useEffect(() => { setBad(false); }, [uri]);
+  const u = uri && v ? `${uri}${uri.includes("?") ? "&" : "?"}r=${v}` : uri;
+  const fail = () => setBad(true);
+  if (bad) return <Missing uri={uri} alt={alt} style={style} onFixed={() => { setV((n) => n + 1); setBad(false); }} />;
+  if (lazy) return <LazyImage uri={u} style={style} testID={testID} alt={alt} fit={fit} onFail={fail} />;
+  return <EagerImage key={u || ""} uri={u} style={style} testID={testID} alt={alt} fit={fit} onFail={fail} />;
+}
+
+function EagerImage({ uri, style, testID, alt, fit, onFail }: { uri: string | null; style: StyleProp<ImageStyle>; testID?: string; alt?: string; fit: "cover" | "contain"; onFail: () => void }) {
+  const blob = useWebBlob(uri, onFail);
   const web = Platform.OS === "web" && uri && needsAuth(uri);
   const source = !uri ? null : web ? (blob ? { uri: blob } : null) : needsAuth(uri) ? { uri, headers: authHeaders() } : { uri };
-  return <Image testID={testID} source={source} style={style} contentFit={fit} accessibilityLabel={alt} transition={blob && web ? 0 : 200} />;
+  return <Image testID={testID} source={source} style={style} contentFit={fit} accessibilityLabel={alt} transition={blob && web ? 0 : 200} onError={web ? undefined : onFail} />;
 }
 
 const s = StyleSheet.create({
   wrap: { overflow: "hidden" },
-  ph: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center", backgroundColor: "#F3EFE8" },
+  tile: { alignItems: "center", justifyContent: "center", gap: 6, padding: 8, backgroundColor: "#F3EFE8" },
+  staffTile: { backgroundColor: "#F6EDE4", borderWidth: 1, borderColor: "rgba(201,162,39,0.4)" },
+  tileText: { fontSize: 13, color: "#5B6676", textAlign: "center" },
+  missText: { fontSize: 12, fontWeight: "600", color: "#7A4B0B" },
+  reup: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, borderRadius: 999, backgroundColor: "#1F2A37", paddingHorizontal: 14 },
+  reupText: { fontSize: 12, fontWeight: "600", color: "#FFFFFF" },
 });

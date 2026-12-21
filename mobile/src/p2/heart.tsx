@@ -12,6 +12,7 @@ import { useToast } from "@/src/toast";
 import { Banner, Btn, F, Loading, Pill } from "@/src/ui";
 import { Sheet } from "@/src/vv/parts";
 import { ZoomViewer, type ViewItem } from "@/src/ZoomViewer";
+import { DreamPanel } from "./dream";
 
 const FAIL = "Couldn't save — try again";
 const BOOK_FAIL = "Couldn't build the book — try again";
@@ -103,7 +104,7 @@ function Tile({ it, name, t, a, go, onOpen }: { it: any; name: string; t: string
   </View>;
 }
 
-function Room({ sp, a, vv, onLayoutY }: { sp: any; a: any; vv: boolean; onLayoutY: (id: string, y: number) => void }) {
+function Room({ sp, a, vv, onLayoutY, plan }: { sp: any; a: any; vv: boolean; onLayoutY: (id: string, y: number) => void; plan?: React.ReactNode }) {
   const s = useStyles();
   const { width } = useWindowDimensions();
   const cols = width >= 1100 ? 6 : width >= 700 ? 4 : 2;
@@ -123,6 +124,7 @@ function Room({ sp, a, vv, onLayoutY }: { sp: any; a: any; vv: boolean; onLayout
     {rows.length ? <View style={s.grid}>{rows.map(([it, name, go], i) => <View key={`${it.id || it.key || name}${i}`} style={{ width: `${100 / cols}%`, padding: 5 }}>
       <Tile it={it} name={name} t={`heart-${rid}-${i}`} a={a} go={vv ? go : null} onOpen={() => a.open(list, list.indexOf(it))} /></View>)}</View>
       : <Text style={s.small} testID={`heart-room-${rid}-empty`}>Nothing hearted here yet</Text>}
+    {plan}
   </View>;
 }
 
@@ -130,8 +132,9 @@ type HubProps = { sid: string; canConfirm: boolean; older: boolean; name?: strin
 export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo, onJewels }: HubProps) {
   const s = useStyles();
   const toast = useToast();
-  const { d, setD } = useHeart(sid);
+  const { d, setD, load: reload } = useHeart(sid);
   const hub = useHub(sid);
+  const rp = useRoomPlan(sid, d?.n);  // SEL1: each room's plan under its hearts
   const [view, setView] = useState<{ list: ViewItem[]; i: number } | null>(null);
   const [move, setMove] = useState<any>(null);
   const [ask, setAsk] = useState<any>(null);
@@ -164,9 +167,10 @@ export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo
     </View>
     {older && <Banner tone="neutral" text="Items & swaps — open on the tablet" testID="heart-older-note" />}
     {!d.n && <Text style={s.empty} testID="heart-empty">No hearts yet — tap ♥ on anything you love</Text>}
-    {d.rooms.filter((sp: any) => d.vv || sp.n).map((sp: any) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} onLayoutY={at} />)}
+    {d.rooms.filter((sp: any) => d.vv || sp.n).map((sp: any) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} onLayoutY={at} plan={rp.plan ? <PlanStrip sid={sid} room={rp.plan.rooms?.find((r: any) => r.id === sp.id)} onChange={() => { rp.load(); hub.load(); }} /> : null} />)}
     {!d.vv && d.rooms.some((sp: any) => !sp.n) && <Text style={s.small} testID="heart-empty-rooms">Nothing hearted yet in {d.rooms.filter((sp: any) => !sp.n).map((sp: any) => sp.name).join(", ")}</Text>}
     {(d.whole.items.length > 0 || d.n === 0) && <Room sp={d.whole} a={a} vv={d.vv} onLayoutY={at} />}
+    <DreamPanel sid={sid} onChanged={() => { reload(); rp.load(); hub.load(); }} />
     {view && <ZoomViewer items={view.list} index={view.i} onClose={() => setView(null)} testID="heart-viewer" />}
     {move && <Sheet title="Move to" sub={move.title} onClose={() => setMove(null)} testID="heart-move-sheet">
       {a.targets.filter((r: any) => r.id !== move.room_id).map((r: any) => <Btn key={r.id} kind="quiet" label={r.name} onPress={() => { const x = move; setMove(null); doMove(x, r); }} testID={`heart-move-to-${r.id}`} full />)}
@@ -203,6 +207,19 @@ function VibeKeep({ sid, room, p, onChange }: { sid: string; room: any; p: any; 
       <Text style={[s.body, !keep && { color: "#8A8276", textDecorationLine: "line-through" }]} numberOfLines={2}>{p.title}</Text></View>
     {!keep && <Text style={s.rejected} testID="summary-vibe-rejected">Rejected</Text>}
     <Switch value={keep} onValueChange={set} accessibilityLabel={keep ? "Keep — on" : "Keep — off"} trackColor={{ true: "#1F1A14", false: "#D8D0C4" }} thumbColor="#FFFFFF" {...({ activeThumbColor: "#FFFFFF" } as object)} testID="summary-vibe-keep" />
+  </View>;
+}
+function PlanStrip({ sid, room, onChange }: { sid: string; room: any; onChange: () => void }) {  // RoomPlan.jsx PlanStrip
+  const s = useStyles();
+  if (!room || (!room.products?.length && !room.vibe)) return null;
+  const v = room.vibe;
+  return <View style={s.strip} testID={`plan-room-${room.id}`}>
+    {v?.planner === "vb1" ? <View style={s.vibeHead} testID={`plan-vibe-${room.id}`}>
+      {v.asset_id ? <AuthImage uri={mediaUrl(v.asset_id)} style={s.vibePic} alt={v.title} /> : <View style={s.vibePic} />}
+      <View style={{ flex: 1, minWidth: 0 }}><Text style={s.eyebrow}>{v.whole_home ? "Whole home vibe" : "This room's vibe"}</Text><Text style={s.vibeTitle} numberOfLines={1}>{v.title}</Text></View>
+      {room.pattern ? <Text style={s.small} numberOfLines={1}>Pattern: {room.pattern.title}</Text> : null}</View>
+      : <Text style={s.small}>Room plan{v ? ` · vibe: ${v.title}${v.whole_home ? " (Whole home)" : ""}` : ""}{room.pattern ? ` · pattern: ${room.pattern.title}` : ""}</Text>}
+    <PlanList sid={sid} room={room} onChange={onChange} />
   </View>;
 }
 function PlanList({ sid, room, onChange }: { sid: string; room: any; onChange: () => void }) {
@@ -339,5 +356,9 @@ const useStyles = makeStyles((c) => ({
   planRow: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
   tone: { fontFamily: F.semi, fontSize: 10, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, overflow: "hidden", maxWidth: 140 },
   rejected: { fontFamily: F.semi, fontSize: 10, color: "#A2384B", backgroundColor: "#F6E1E4", borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, overflow: "hidden" },
+  strip: { gap: 8, borderRadius: 24, backgroundColor: "rgba(255,255,255,0.75)", borderWidth: 1, borderColor: "#EFE9E0", padding: 14 },
+  vibeHead: { flexDirection: "row", alignItems: "center", gap: 10 },
+  vibePic: { width: 44, height: 56, borderRadius: 8, backgroundColor: "#EFE9E0" },
+  vibeTitle: { fontFamily: F.serif, fontSize: 18, color: "#1F2A37" },
   vibeBox: { backgroundColor: "#F3EEE6", borderRadius: 16, padding: 12, gap: 6 },
 }));

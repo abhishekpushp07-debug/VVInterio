@@ -10,6 +10,8 @@ import { Home3 } from "@/src/p2/home";
 import { JewelStore, useJewelsOn } from "@/src/p2/jewels";
 import { Welcome2 } from "@/src/p2/meeting";
 import { InDesign, Inspiration, ScrollCtx } from "@/src/p2/views";
+import { DreamPanel } from "@/src/p2/dream";
+import { SummaryNotes } from "@/src/p2/notes";
 import { Screen } from "@/src/screen";
 import { NoteSheet, ShareSheet } from "@/src/sheets";
 import { makeStyles } from "@/src/theme";
@@ -119,7 +121,7 @@ export default function Present() {
         {p.chapter === "customise" && <HeartHub onJewels={jw ? (room) => { setJroom(room); sub({ focus: { jewel_room: room } }); go("jewels"); } : null} sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
           setInspo({ sub: k, space, cat }); setInspoKey((n) => n + 1); setBack(true); sub({ sub: k, focus: { p3_space: space, p3_cat: cat || null } }); go("inspiration");
         }} />}
-        {p.chapter === "review" && <Summary3 sid={sid} fid={f.id} unitId={flat?.unit_id} family={f.name} staff={canReadSites(user?.role)} />}
+        {p.chapter === "review" && <><Summary3 sid={sid} fid={f.id} unitId={flat?.unit_id} family={f.name} staff={canReadSites(user?.role)} /><View style={{ gap: 18, marginTop: 18 }}><DreamPanel sid={sid} /><SummaryNotes sid={sid} /></View></>}
         {next && <Btn kind="quiet" icon="arrow-right" label={`Next: ${next.title}`} onPress={() => go(next.key)} testID="present-next-btn" full />}
       </ScrollView>
       </ScrollCtx.Provider>

@@ -1,8 +1,10 @@
 // GAL1 Your home on the phone: present2/HomeDetails + GalleryHome + PlansInline. One photo at a time on black (contain,
 // never stretched), "<Room> · n/N", swipe / arrows, ±3 prefetch; tap → ♥ sheet with the photo's room. Plans: 2D pages with
 // zoom (+ full-screen pinch) and page next/prev; 3D GLB in a lazy web view with Reset, or the tablet/TV note.
+import { Feather } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
-import { PanResponder, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { Modal, PanResponder, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { api, authHeaders, BASE, errMsg, mediaUrl } from "@/src/api";
 import { AuthImage, prefetch } from "@/src/AuthImage";
@@ -32,21 +34,31 @@ export function GalleryPlayer({ items, onTap, chipOf, testID = "gal" }: { items:
     onPanResponderRelease: (_, g) => { const r = ref.current; if (Math.abs(g.dx) > 40 && Math.abs(g.dx) > Math.abs(g.dy)) r.go(r.i + (g.dx < 0 ? 1 : -1)); else if (Math.abs(g.dx) < 8 && Math.abs(g.dy) < 8) r.onTap(r.it); },
   })).current;
   const it = items[i];
-  const stageH = width >= 768 ? Math.min(height * 0.62, width * 0.62) : Math.max(260, width * 0.78);
+  const [fs, setFs] = useState(false);
+  const insets = useSafeAreaInsets();
+  const stageH = width >= 768 ? Math.max(420, height * 0.82 - 120) : Math.max(260, Math.min(height * 0.6, width * 1.05));  // GAL2: the stage, ≥ 82vh on a tablet
   const chip = chipOf(it);
+  const stage = (full: boolean) => <View style={[s.stage, full ? s.stageFull : { height: stageH }]} {...pan.panHandlers} testID={full ? `${testID}-fs-player` : `${testID}-player`}>
+    <AuthImage uri={big(it.asset_id)} style={{ width: "100%", height: "100%" }} fit="contain" alt={`${it.label} photo`} testID={full ? `${testID}-fs-img` : `${testID}-img`} />
+    <View style={[s.label, full && { top: 12 + insets.top }]} pointerEvents="none"><Text style={s.labelText} testID={full ? `${testID}-fs-label` : `${testID}-label`}>{it.label} · {i + 1}/{n}</Text></View>
+    {chip ? <View style={[s.chip, full && { top: 12 + insets.top, right: 68 }]} pointerEvents="none"><Text style={s.chipText} testID={full ? `${testID}-fs-chip` : `${testID}-chip`}>♥ {chip}</Text></View> : null}
+    {n > 1 && <><Pressable onPress={() => go(i - 1)} style={[s.arrow, { left: 8 }]} accessibilityRole="button" accessibilityLabel="Previous photo" testID={full ? `${testID}-fs-prev` : `${testID}-prev`}><Text style={s.arrowText}>‹</Text></Pressable>
+      <Pressable onPress={() => go(i + 1)} style={[s.arrow, { right: 8 }]} accessibilityRole="button" accessibilityLabel="Next photo" testID={full ? `${testID}-fs-next` : `${testID}-next`}><Text style={s.arrowText}>›</Text></Pressable></>}
+    {full ? <><Pressable onPress={() => setFs(false)} style={[s.round, { top: 8 + insets.top, right: 8 }]} accessibilityRole="button" accessibilityLabel="Exit full screen" testID={`${testID}-fs-close`}><Feather name="x" size={22} color="#FFFFFF" /></Pressable>
+      <Pressable onPress={() => onTap(it)} style={[s.heartBtn, { bottom: 96 + insets.bottom }]} accessibilityRole="button" accessibilityLabel="Heart this photo" testID={`${testID}-fs-heart`}><Feather name="heart" size={22} color="#A2384B" /></Pressable></>
+      : <Pressable onPress={() => setFs(true)} style={[s.round, { bottom: 10, right: 10 }]} accessibilityRole="button" accessibilityLabel="Full screen" testID={`${testID}-full`}><Feather name="maximize-2" size={20} color="#FFFFFF" /></Pressable>}
+    {full && n > 1 && <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[s.fsThumbs, { bottom: 12 + insets.bottom }]} contentContainerStyle={{ gap: 8, paddingHorizontal: 12 }} testID={`${testID}-fs-thumbs`}>
+      {items.map((x, k) => <Pressable key={x.id} onPress={() => go(k)} style={[s.thumb, k === i && s.thumbFs]} accessibilityRole="button" accessibilityLabel={`${x.label} photo ${k + 1}`} testID={`${testID}-fs-thumb-${k}`}>
+        <AuthImage uri={mediaUrl(x.asset_id, "thumb")} style={{ width: "100%", height: "100%" }} alt="" lazy /></Pressable>)}</ScrollView>}
+  </View>;
   return <View style={{ gap: 10 }} testID={testID}>
-    <View style={[s.stage, { height: stageH }]} {...pan.panHandlers} testID={`${testID}-player`}>
-      <AuthImage uri={big(it.asset_id)} style={{ width: "100%", height: "100%" }} fit="contain" alt={`${it.label} photo`} testID={`${testID}-img`} />
-      <View style={s.label} pointerEvents="none"><Text style={s.labelText} testID={`${testID}-label`}>{it.label} · {i + 1}/{n}</Text></View>
-      {chip ? <View style={s.chip} pointerEvents="none"><Text style={s.chipText} testID={`${testID}-chip`}>♥ {chip}</Text></View> : null}
-      {n > 1 && <><Pressable onPress={() => go(i - 1)} style={[s.arrow, { left: 8 }]} accessibilityRole="button" accessibilityLabel="Previous photo" testID={`${testID}-prev`}><Text style={s.arrowText}>‹</Text></Pressable>
-        <Pressable onPress={() => go(i + 1)} style={[s.arrow, { right: 8 }]} accessibilityRole="button" accessibilityLabel="Next photo" testID={`${testID}-next`}><Text style={s.arrowText}>›</Text></Pressable></>}
-    </View>
+    {stage(false)}
     <Text style={s.hint}>Tap the photo to ♥ it for a room</Text>
     {n > 1 && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} testID={`${testID}-thumbs`}>
       {items.map((x, k) => <Pressable key={x.id} onPress={() => go(k)} style={[s.thumb, k === i && s.thumbOn]} accessibilityRole="button" accessibilityLabel={`${x.label} photo ${k + 1}`} testID={`${testID}-thumb-${k}`}>
         <AuthImage uri={mediaUrl(x.asset_id, "thumb")} style={{ width: "100%", height: "100%" }} alt="" lazy /></Pressable>)}
     </ScrollView>}
+    {fs && <Modal visible animationType="fade" onRequestClose={() => setFs(false)} supportedOrientations={["portrait", "landscape"]}><View style={{ flex: 1, backgroundColor: "#000000" }} testID={`${testID}-fullscreen`}>{stage(true)}</View></Modal>}
   </View>;
 }
 
@@ -109,11 +121,17 @@ export function Plans({ sid }: { sid: string }) {
 }
 
 export function Home3({ sid }: { sid: string }) {
+  const s = useStyles();
   const toast = useToast();
   const [g, setG] = useState<any>(null);
   const [sheet, setSheet] = useState<any>(null);
-  useEffect(() => { api(`/present2/${sid}/gallery`).then(setG).catch(() => setG({ items: [] })); }, [sid]);
+  const getG = () => api(`/present2/${sid}/gallery`).then(setG).catch(() => setG({ items: [] }));
+  useEffect(() => { getG(); }, [sid]); // eslint-disable-line react-hooks/exhaustive-deps
+  const waiting = !!g && !g.items?.length && g.import?.state === "importing";
+  // GAL2: while the model imports its photos, check every 3 s for at most 60 s, then switch to the player by itself
+  useEffect(() => { if (!waiting) return undefined; const t = setInterval(getG, 3000); const stop = setTimeout(() => { clearInterval(t); setG((x: any) => ({ ...x, import: { ...x.import, state: "timeout" } })); }, 60000); return () => { clearInterval(t); clearTimeout(stop); }; }, [waiting]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!g) return <Loading testID="p2-home-loading" />;
+  if (waiting) return <View style={[s.stage, s.wait]} testID="p2-home-importing"><Text style={s.waitTitle}>Getting the photos ready…</Text><Text style={s.waitSub}>This takes a few seconds the first time.</Text></View>;
   if (!g.items?.length) return <View style={{ gap: 20 }}><Home2 sid={sid} /><Plans sid={sid} /></View>;  // no imported photos: APP3 behaviour
   const card = (it: any): Card => ({ key: `gallery:${it.id}`, kind: "gallery_vibe", title: `${it.label} photo`, asset_id: it.asset_id, look_ok: true, source: "Your home gallery" });
   const keep = (r: any) => setG((x: any) => ({ ...x, hearts: Object.fromEntries(Object.entries(r.hearts || {}).filter(([k]) => k.startsWith("gallery:"))) }));
@@ -129,6 +147,14 @@ export function Home3({ sid }: { sid: string }) {
 
 const useStyles = makeStyles((c) => ({
   stage: { width: "100%", borderRadius: 22, overflow: "hidden", backgroundColor: "#000000" },
+  stageFull: { flex: 1, borderRadius: 0 },
+  round: { position: "absolute", width: 48, height: 48, borderRadius: 24, backgroundColor: "rgba(0,0,0,0.5)", alignItems: "center", justifyContent: "center" },
+  heartBtn: { position: "absolute", right: 16, width: 52, height: 52, borderRadius: 26, backgroundColor: "rgba(255,255,255,0.92)", alignItems: "center", justifyContent: "center" },
+  fsThumbs: { position: "absolute", left: 0, right: 0, flexGrow: 0 },
+  thumbFs: { borderColor: "#FFFFFF", opacity: 1 },
+  wait: { height: 420, alignItems: "center", justifyContent: "center", gap: 8, padding: 24 },
+  waitTitle: { fontFamily: F.serif, fontSize: 28, color: "#FFFFFF", textAlign: "center" },
+  waitSub: { fontFamily: F.sans, fontSize: 14, color: "rgba(255,255,255,0.65)", textAlign: "center" },
   label: { position: "absolute", left: 12, top: 12, backgroundColor: "rgba(0,0,0,0.55)", borderRadius: 18, paddingHorizontal: 14, paddingVertical: 7 },
   labelText: { fontFamily: F.semi, fontSize: 14, color: "#FFFFFF" },
   chip: { position: "absolute", right: 12, top: 12, backgroundColor: "rgba(255,255,255,0.92)", borderRadius: 18, paddingHorizontal: 14, paddingVertical: 7 },
