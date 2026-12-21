@@ -27,14 +27,21 @@ function Chip({ on, label, count, dot, onClick, testid }) {
     {dot && <span className="h-3 w-3 rounded-full ring-1 ring-black/10" style={{ background: dot }} />}{label}<span className={`tabular-nums text-[11px] ${on ? "text-white/70" : "text-ink/40"}`}>{count}</span></button>;
 }
 
+// VB2: a search word that names a colour family ("burgundy", "wine", "sage", "olive") lights up that chip too
+export const colourOfQuery = (q, chips) => {
+  const t = (q || "").toLowerCase().split(/\s+/).filter((x) => x.length > 2);
+  return (chips || []).find((c) => t.some((w) => c.key === w || c.label.toLowerCase().split(/[\s/]+/).includes(w)))?.key || null;
+};
+
 function ChipRow({ name, k, chips, f, set, all }) {
+  const lit = k === "colour" ? colourOfQuery(f.q, chips) : null;
   const list = useMemo(() => chips.map((c) => ({ ...c, n: all.filter((v) => matches(v, f, k) && (k === "colour" ? (v.colour_families || []).includes(c.key) : k === "room" ? (v.room_kinds || []).includes(c.key) : c.key === "whole" ? v.whole_home : v.family === c.key)).length }))
     .filter((c) => c.n || f[k] === c.key), [chips, f, all, k]);
   if (!list.length) return null;
   return <div className="flex items-center gap-3" data-testid={`vb-chips-${k}`}>
     <span className="w-14 shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/40">{name}</span>
     <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-      {list.map((c) => <Chip key={c.key} on={f[k] === c.key} label={c.label} count={c.n} dot={k === "colour" ? FAM_HEX[c.key] : null} testid={`vb-chip-${k}-${c.key.replace(/\s+/g, "-").toLowerCase()}`}
+      {list.map((c) => <Chip key={c.key} on={f[k] === c.key || lit === c.key} label={c.label} count={c.n} dot={k === "colour" ? FAM_HEX[c.key] : null} testid={`vb-chip-${k}-${c.key.replace(/\s+/g, "-").toLowerCase()}`}
         onClick={() => set({ ...f, [k]: f[k] === c.key ? null : c.key })} />)}
     </div>
   </div>;

@@ -31,9 +31,7 @@ def board(pg, w, h=900):
     pg.wait_for_selector('[data-testid="vb-board"]', timeout=30000)
     pg.wait_for_selector('[data-testid^="vb-card-"] img', timeout=30000)
     print(f"{w}: vibe board painted {time.perf_counter() - t:.2f}s after navigation (cold page load)")
-    if w < 1024:
-        return
-    pg.click('[data-testid="present-chapters-welcome"]')
+    pg.evaluate("""() => document.querySelector('[data-testid="present-chapters-welcome"]').click()""")
     pg.wait_for_selector('[data-testid="vb-board"]', state="detached")
     warm = pg.evaluate("""() => new Promise((r) => { const t = performance.now(); document.querySelector('[data-testid="present-chapters-indesign"]').click();
         const tick = () => { const i = document.querySelector('[data-testid^="vb-card-"] img'); if (i && i.complete && i.naturalWidth) r(performance.now() - t); else requestAnimationFrame(tick); }; tick(); })""")
@@ -66,6 +64,29 @@ def scene_a(pg):
         pg.click('[data-testid="vb-showall-back"]')
 
 
+def scene_scan(pg):
+    """Every Show All page: every card's picture must load (naturalWidth > 0)."""
+    board(pg, 1280)
+    pg.click('[data-testid="vb-show-all-everything"]')
+    pg.wait_for_selector('[data-testid="vb-showall-grid"]')
+    pages = int(pg.inner_text('[data-testid="vb-showall-page"]').split("/")[-1].strip().split()[0])
+    bad, cards = [], 0
+    for p in range(pages):
+        js_cards = "[...document.querySelectorAll('[data-testid=vb-showall-grid] article')]"
+        try:
+            pg.wait_for_function(f"() => {js_cards}.length && {js_cards}.every((c) => {{ const i = c.querySelector('img'); return !i || (i.complete && i.naturalWidth > 0); }})", timeout=15000)
+        except Exception:  # noqa: BLE001 — counted below
+            pass
+        top = pg.evaluate(f"() => {js_cards}.map((c) => {{ const i = c.querySelector('img'); return [c.getAttribute('data-testid'), i ? i.naturalWidth : -1, !!c.querySelector('span[style]')]; }})")
+        cards += len(top)
+        bad += [(p + 1, g[0]) for g in top if g[1] == 0 or (g[1] == -1 and not g[2])]
+        if p == 6:
+            shot(pg, "a_1280_show_all_page7_after_fix")
+        if p < pages - 1:
+            pg.click('[data-testid="vb-showall-next"]')
+    print(f"Show All scan: {pages} pages, {cards} cards, without a loaded picture: {len(bad)}", bad[:10])
+
+
 def scene_s(pg):
     pg.set_viewport_size({"width": 1280, "height": 1000})
     pg.goto(f"{URL}/studio/vibe-sources")
@@ -85,7 +106,7 @@ def main(which):
         pg.fill('[data-testid="signin-password-input"]', PW)
         pg.press('[data-testid="signin-password-input"]', "Enter")
         pg.wait_for_selector('[data-testid="signin-form"]', state="detached", timeout=30000)
-        {"a": scene_a, "s": scene_s}[which](pg)
+        {"a": scene_a, "s": scene_s, "scan": scene_scan}[which](pg)
         b.close()
 
 

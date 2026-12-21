@@ -18,7 +18,7 @@ def owner():
 def test_rows_and_counts(owner):
     d = httpx.get(f"{B}/vb1/boards", headers=owner, timeout=30).json()
     bs = d["by_source"]  # VB2 supersedes VB1's 101: Home Vibe + Designs now join the 41 Inspirational vibes and the 60 palettes
-    assert d["count"] == sum(bs.values()) >= 500 and bs["palette"] == 60 and bs["inspirational"] == 41
+    assert d["count"] == sum(bs.values()) and d["looks_total"] >= 500 and bs["palette"] == 60 and bs["inspirational"] == 41
     codes = [b["code"] for s in d["sections"] for b in s["boards"]]
     assert "UVB1M" not in codes
     assert d["sections"][0]["key"] == "whole"

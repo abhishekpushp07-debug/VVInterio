@@ -75,6 +75,9 @@ async def _vibe_products(vibe, room, layout_id):
         slots = (await _rev_rooms(layout_id=layout_id, style_id=ref)).get(norm_room(room), [])
     elif kind == "board":
         b = await db.boards.find_one({"$or": [{"code": ref}, {"id": ref}]}, {"_id": 0, "code": 1, "style_id": 1, "furniture": 1, "lighting": 1, "decor": 1, "room_items": 1, "collection": 1})
+        if not b and ref.startswith("VB-"):  # VB2: a Home Vibe look → its source board's products by VB1 room rules (records read, never changed)
+            hv = await db.vibe_boards.find_one({"id": ref.split("@", 1)[0]}, {"_id": 0, "source_code": 1})
+            b = hv and hv.get("source_code") and await db.boards.find_one({"code": hv["source_code"]}, {"_id": 0, "code": 1, "furniture": 1, "lighting": 1, "decor": 1, "room_items": 1})
         if b and b.get("style_id"):
             slots = (await _rev_rooms(layout_id=layout_id, style_id=b["style_id"])).get(norm_room(room), [])
             if not slots and b.get("collection") == "Meeting upload":  # DRM1: a flat without that style's package → the style's look by room name (any layout)

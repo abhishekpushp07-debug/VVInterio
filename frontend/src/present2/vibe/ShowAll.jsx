@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { VibeCard } from "./VibeCard";
-import { around } from "../../lib/imageCache";
+import { around, sized } from "../../lib/imageCache";
 import { src } from "../cards/Card";
 import { useBelowBar } from "./useBelowBar";
 
@@ -17,7 +17,7 @@ export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
   const touch = useRef(null);
   const go = useCallback((d) => setPage((p) => Math.min(pages - 1, Math.max(0, p + d))), [pages]);
   useEffect(() => { const r = () => setPer(perPage()); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
-  useEffect(() => { onPage?.(page); around(row.boards, page * per, (v) => v.thumb_url && src(v.thumb_url), 1, Math.min(per, 25)); }, [page, per]);  // eslint-disable-line react-hooks/exhaustive-deps -- warm the next page
+  useEffect(() => { onPage?.(page); around(row.boards, page * per, (v) => v.thumb_url && sized(src(v.thumb_url), 480), 1, Math.min(per, 25)); }, [page, per]);  // eslint-disable-line react-hooks/exhaustive-deps -- warm the next page
   useEffect(() => {
     const k = (e) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", k);

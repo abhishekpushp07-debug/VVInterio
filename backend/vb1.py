@@ -142,7 +142,8 @@ async def merged(force=False):
         if not c["included"]:
             continue
         base = {"source": c["source"], "style": c["style"], "level": c["level"] if c["level"] in ("minimal", "modern", "royal") else "modern", "title": c["title"],
-                "colours": [p["hex"] for p in c["palette"]], "palette": c["palette"], "story": c["story"], "mood_words": c["mood_words"], "at": c.get("at"), "tags": [], "vb2": True}
+                "colours": [p["hex"] for p in c["palette"]], "palette": c["palette"], "story": c["story"], "mood_words": c["mood_words"], "at": c.get("at"), "tags": [], "vb2": True,
+                "source_code": c.get("source_code")}
         if c["source"] == "homevibe":
             rms = [r for r in c["rooms"] if r.get("room")] or [{"room": "Whole home", "asset_id": c["asset_id"]}]
             for i, r in enumerate(rms):
@@ -160,7 +161,7 @@ async def merged(force=False):
         v = by.get(k) if k[0] else None
         if v is None:
             v = by[k] = {**{f: r.get(f) for f in ("code", "source", "style", "level", "title", "colours", "palette", "asset_id", "story", "mood_words", "at", "tags")},
-                         **({"asset_id": r["cover"]} if r.get("vb2") else {}),
+                         **({"asset_id": r["cover"], "source_code": r.get("source_code")} if r.get("vb2") else {}),
                          "colours_only": r.get("colours_only", False), "boards": [], "dupes": []}
             out.append(v)
         room = (r.get("room") or "Whole home").strip()
@@ -174,8 +175,43 @@ async def merged(force=False):
         v["whole_home"] = not v["colours_only"] and whole_ok(v)
         v["colour_families"] = vb2.families_of(v["palette"])  # VB2 filters
         v["room_kinds"] = sorted({k for b in v["boards"] for k in space_kinds(b["room"])})
+    _looks(out)
     _cache.update(at=time.time(), v=out, stamp=stamp)
     return out
+
+
+LEVEL_LABEL = {"minimal": "Minimal", "modern": "Modern", "royal": "Luxe"}
+
+
+def _looks(out):
+    """VB2: boards with the same title (Inspirational, Designs, Home Vibe) are ONE card with N looks; the first is the card, the others are
+    versions inside the detail. Order: Inspirational, Design, then Home Vibe with the most rooms."""
+    groups = {}
+    for v in out:
+        if v["source"] in ("inspirational", "design", "homevibe") and (v.get("title") or "").strip():
+            groups.setdefault(v["title"].strip().lower(), []).append(v)
+    rank = {"inspirational": 0, "design": 1, "homevibe": 2}
+    for g in groups.values():
+        g.sort(key=lambda v: (rank[v["source"]], -len(v["boards"]), v["code"]))
+        seen = {}
+        looks = []
+        for v in g:
+            rms = [b["room"] for b in v["boards"]]
+            lbl = ("Inspiration" if v["source"] == "inspirational" else f"Design {v['code']}" if v["source"] == "design"
+                   else f"{LEVEL_LABEL.get(v.get('level'), 'Modern')} · {rms[0] if rms else 'Whole home'}{f' + {len(rms) - 1}' if len(rms) > 1 else ''}")
+            seen[lbl] = seen.get(lbl, 0) + 1
+            looks.append({"code": v["code"], "label": lbl if seen[lbl] == 1 else f"{lbl} · look {seen[lbl]}", "source": v["source"], "level": v.get("level"),
+                          "thumb_url": media(v["asset_id"]), "rooms": [b["room"] for b in v["boards"]]})
+        for i, v in enumerate(g):
+            v["primary"], v["looks"] = i == 0, looks
+            if i == 0 and len(g) > 1:  # the card answers filters for every look it stands for
+                v["colour_families"] = list(dict.fromkeys(f for x in g for f in vb2_fams(x)))
+                v["room_kinds"] = sorted({k for x in g for k in x["room_kinds"]})
+
+
+def vb2_fams(v):
+    import vb2
+    return vb2.families_of(v["palette"])
 
 
 async def group_of(code):
@@ -201,9 +237,10 @@ def card(v):
     """A light Vibe Board card (no prices, no product lists)."""
     return {"code": v["code"], "title": v["title"], "style": v["style"], "source": v["source"], "family": v["family"], "palette": v["palette"][:6],
             "colours_only": v["colours_only"], "whole_home": v["whole_home"], "rooms": [b["room"] for b in v["boards"]], "story": v.get("story"),
-            "board_codes": [b["code"] for b in v["boards"]], "dupes": v["dupes"],
+            "board_codes": [b["code"] for b in v["boards"]] + [lk["code"] for lk in v.get("looks") or [] if lk["code"] != v["code"]], "dupes": v["dupes"],
             "thumb_url": media(v["asset_id"]), "large_url": media(v["asset_id"], "large"), "asset_id": v["asset_id"],
-            "level": v.get("level"), "mood_words": (v.get("mood_words") or [])[:6], "colour_families": v.get("colour_families") or [], "room_kinds": v.get("room_kinds") or []}
+            "level": v.get("level"), "mood_words": (v.get("mood_words") or [])[:6], "colour_families": v.get("colour_families") or [], "room_kinds": v.get("room_kinds") or [],
+            "looks": len(v.get("looks") or []) or 1}
 
 
 @router.get("/room-fit", summary="VB1: the LIB1 room-fit table (category → room kinds) and a space-name matcher check")
@@ -214,7 +251,8 @@ async def get_room_fit(space: str = "", category: str = "", user=Depends(front))
 
 @router.get("/boards", summary="VB1: every vibe board this environment has — curated + Inspirational + colour palettes, deduplicated, as sectioned rows")
 async def get_boards(user=Depends(front)):
-    rows = await merged()
+    allrows = await merged()
+    rows = [v for v in allrows if v.get("primary", True)]  # VB2: one card per title; the other looks open inside it
     secs = []
     for k, name in FAMILIES:
         vs = [v for v in rows if (v["whole_home"] if k == "whole" else v["family"] == k)]
@@ -226,7 +264,7 @@ async def get_boards(user=Depends(front)):
     chips = {"colour": [{"key": k, "label": lbl, "count": sum(k in r["colour_families"] for r in rows)} for k, lbl in vb2.FAMS],
              "room": [{"key": k, "label": k, "count": n} for k, n in sorted(__import__("collections").Counter(x for r in rows for x in r["room_kinds"]).items(), key=lambda x: -x[1])],
              "style": [{"key": k, "label": name, "count": sum((r["whole_home"] if k == "whole" else r["family"] == k) for r in rows)} for k, name in FAMILIES]}
-    return {"count": len(rows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette", "meeting", "homevibe", "design")},
+    return {"count": len(rows), "looks_total": len(allrows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette", "meeting", "homevibe", "design")},
             "chips": {k: [c for c in v if c["count"]] for k, v in chips.items()},
             "dupes_collapsed": sum(len(r["dupes"]) for r in rows), "sections": secs}
 
@@ -246,7 +284,14 @@ async def get_board(code: str, user=Depends(front)):
            "boards": [{**x, "thumb_url": media(x["asset_id"])} for x in v["boards"]], "in_board": [], "also": [], "flag": None}
     if v["colours_only"]:
         return {**out, "empty": None}
-    d = await lib1.board_items(b["code"], user)
+    out["looks"] = [{**lk, "on": lk["code"] == v["code"]} for lk in v.get("looks") or []]  # VB2: the versions of this title
+    src = v.get("source_code") if v["source"] == "homevibe" else b["code"]  # VB2: a Home Vibe room reads its source board's products (room rules)
+    try:
+        d = await lib1.board_items(src, user) if src else {"items": [], "seen_products": [], "flag": None}
+    except AppError:
+        d = {"items": [], "seen_products": [], "flag": None}
+    if v["source"] == "homevibe":
+        d["items"] = [i for i in d["items"] if not i.get("category") or fits(i["category"], b["room"])]
     out["flag"] = d.get("flag")
     for i in d["items"]:
         th = i["thumb"]

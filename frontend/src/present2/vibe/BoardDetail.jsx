@@ -49,6 +49,10 @@ export function BoardDetail({ code, inUse, onUse, onClose, onBoard }) {
         {v.story && <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/65">{v.story}</p>}
         <div className="mt-6" data-testid="vb-detail-swatches"><Swatch palette={v.palette} className="h-3" />
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">{v.palette.map((p, i) => <span key={i} className="text-[11px] text-ink/55">{p.name || p.hex}</span>)}</div></div>
+        {d.looks?.length > 1 && <div className="mt-7" data-testid="vb-detail-looks"><p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/45">{d.looks.length} looks of this vibe</p>
+          <div className="flex gap-2 overflow-x-auto pb-1">{d.looks.map((lk, i) => <button key={lk.code} type="button" onClick={() => setCur(lk.code)} aria-pressed={lk.on} data-testid={`vb-detail-look-${i}`}
+            className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border py-1 pl-1 pr-4 text-sm font-semibold transition-colors ${lk.on ? "border-ink bg-ink text-white" : "border-ink/10 bg-white text-ink hover:border-ink/30"}`}>
+            <SafeImg src={src(lk.thumb_url)} alt="" small className="h-9 w-9 rounded-full object-cover" />{lk.label}</button>)}</div></div>}
         {inUse(v) && <p className="mt-4 inline-flex rounded-full bg-paper-2 px-3 py-1 text-xs font-semibold text-ink" data-testid="vb-detail-in-use">In use · {inUse(v)}</p>}
         {d.boards.length > 1 && <div className="mt-7"><p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/45">Rooms in this vibe</p>
           <div className="flex gap-2 overflow-x-auto pb-1" data-testid="vb-detail-rooms">{d.boards.map((b) => <button key={b.code} type="button" onClick={() => setCur(b.code)} aria-pressed={b.code === d.board.code} data-testid={`vb-detail-room-${b.code}`}
