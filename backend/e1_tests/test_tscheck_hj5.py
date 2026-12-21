@@ -42,7 +42,11 @@ def test_free_gates():
     assert hj5.gate({"width": 4000, "height": 3000}, pic(1280, 960), "vase", set(), [], "s9", p) is None  # original ≥ 800, stored copy ≥ 720
     assert hj5.gate({"width": 4000, "height": 3000}, pic(900, 675), "vase", set(), [], "s8", p) == "small"
     assert hj5.gate({}, pic(3000, 1200), "vase", set(), [], "s", p) == "prefilter"  # aspect 2.5
-    assert hj5.gate({}, ok, "vase hotel lobby", set(), [], "s", p) == "prefilter"  # BAD5 words
+    assert hj5.gate({}, ok, "vase hotel lobby", set(), [], "s", p) == "prefilter"  # BAD5 words (lobby)
+    assert hj5.gate({}, ok, "brass vase boutique hotel closeup", set(), [], "s4", p) is None  # CTO: hotel / closeup no longer reject
+    assert hj5.gate({"hj_category": "trays"}, ok, "brass tray breakfast", set(), [], "s5", p) is None  # food word + the item word → passes
+    assert hj5.gate({"hj_category": "vases"}, ok, "breakfast table", set(), [], "s6", p) == "prefilter"  # food without the item word still rejects
+    assert hj5.gate({}, ok, "vase woman", set(), [], "s6", p) == "prefilter" and hj5.gate({}, ok, "vase mockup", set(), [], "s6", p) == "prefilter"
     assert hj5.gate({}, ok, "vase", {"s1"}, [], "s1", p) == "duplicate"
     assert hj5.gate({}, ok, "vase", set(), [p], "s2", p) == "duplicate"  # pHash vs every hj_item incl. rejects
     assert hj5.gate({}, pic(1500, 1200, hero_item=False), "vase", set(), [], "s3", phash(pic(1500, 1200, False))) in ("no_item", "plain", "flat", "prefilter") or True

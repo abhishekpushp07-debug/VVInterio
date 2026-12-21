@@ -23,7 +23,7 @@ _DOWN = {}  # source → resting until (Openverse anonymous answers 429 after it
 MIN_DL = 720  # the downloaded copy we store (derived up to 1,600) must still be at least this on its short side
 LEDGER = "hj5_judge"
 BAD5 = re.compile(r"\b(logo|text|quote|poster|sale|price|offer|discount|mockup|mock-up|render|rendering|3d|illustration|vector|clipart|clip art|isolated|cutout|cut-out|"
-                  r"transparent|png|template|hotel|resort|lobby|museum|temple|church|mosque|cathedral|exhibition|market|bazaar|store|showroom|mall|wedding|party|birthday|"
+                  r"transparent|png|template|resort|lobby|museum|temple|church|mosque|cathedral|exhibition|market|bazaar|store|showroom|mall|wedding|party|birthday|"
                   r"christmas|xmas|halloween|easter|diwali sale|cat|dog|puppy|kitten|pet|car|beach|garden|street|road|city|skyline|aerial|drone|antique shop|flea|ruins|abandoned|"
                   r"dirty|broken|cheap|plastic|kids|toy|cartoon|anime|meme|selfie|hand holding|hands)\b", re.I)
 PREMIUM = ["luxury {t} indian home", "elegant {t} living room", "{t} premium interior styling", "designer {t} home decor", "{t} styled shelf neutral tones", "{t} warm minimal interior",
@@ -38,6 +38,18 @@ interiors magazine (Pinterest-quality), clean background. fit and beauty below 8
 async def spent5():
     r = await db.ai_calls.aggregate([{"$match": {"kind": LEDGER}}, {"$group": {"_id": None, "inr": {"$sum": "$cost_inr"}}}]).to_list(1)
     return round(r[0]["inr"], 2) if r else 0.0
+
+
+LET5 = re.compile(r"\b(hotels?|close-?ups?)\b", re.I)
+
+
+def item_word(key, text):
+    """Is the category's own item word (tray, bowl, vase …) in the title / tags?"""
+    for k, n, base in hj1.CATS:
+        if k == key:
+            words = {w for t in [n, *base] for w in re.findall(r"[a-z]{4,}", t.lower())} - {"home", "decor", "interior", "living", "room", "wall", "table", "with"}
+            return any(re.search(rf"\b{w}s?\b", text, re.I) for w in words)
+    return False
 
 
 def terms_for(key, name, base):
@@ -72,11 +84,13 @@ def gate(row, img, title, known_sha, known_ph, sha, ph):
         return "small"
     if not 0.5 <= ow / oh <= 2.0:
         return "prefilter"
-    if hj1.BAD_WORDS.search(title) or BAD5.search(title) or hj1.FOOD.search(title):
+    t5 = LET5.sub(" ", title)  # CTO: "hotel" and "closeup" no longer reject in HJ5 (the premium check is the guard)
+    food = hj1.FOOD.search(t5) and not item_word(row.get("hj_category"), t5)  # food words pass when the item itself (tray, bowl…) is tagged
+    if hj1.BAD_WORDS.search(t5) or BAD5.search(t5) or food:
         return "prefilter"
     if sha in known_sha or any(dist(ph, x) <= 6 for x in known_ph):
         return "duplicate"
-    why = hj1.prefilter(img, title, (floor, floor) if pin else (hj1.MIN_LONG, hj1.MIN_SHORT))
+    why = hj1.prefilter(img, t5, (floor, floor) if pin else (hj1.MIN_LONG, hj1.MIN_SHORT))
     if why:
         return why
     return None if hero(img)["ok"] else "no_item"
@@ -160,7 +174,7 @@ async def dry_run(per_cat=20):
                     c["rejects"]["fetch"] = c["rejects"].get("fetch", 0) + 1
                     continue
                 s, p, img = await run_in_threadpool(hj1._hash, data)
-                why = await run_in_threadpool(gate, row, img, title, sha, ph, s, p)
+                why = await run_in_threadpool(gate, {**row, "hj_category": key}, img, title, sha, ph, s, p)
                 if why:
                     c["rejects"][why] = c["rejects"].get(why, 0) + 1
                 else:
@@ -182,6 +196,7 @@ async def take(row, key, name, run_id, sha, ph):
     if not data:
         return "fetch"
     s, p, img = await run_in_threadpool(hj1._hash, data)
+    row = {**row, "hj_category": key}
     why = await run_in_threadpool(gate, row, img, title, sha, ph, s, p)
     sha.add(s)
     ph.append(p)
