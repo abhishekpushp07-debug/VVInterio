@@ -227,7 +227,9 @@ app.include_router(live1.router)
 import vb2 as _vb2  # noqa: E402
 app.include_router(_vb2.router)
 import meet3  # noqa: E402
+import insp6  # noqa: E402
 app.include_router(meet3.router)
+app.include_router(insp6.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)

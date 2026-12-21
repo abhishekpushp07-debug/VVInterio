@@ -32,6 +32,18 @@ function PdfInMeeting() {  // MEET3: Owner switch, default OFF — no PDF made /
   </section>;
 }
 
+function FcSwap() {  // INSP6: Owner switch, default ON — the Inspiration chapter's Inspirational and WoA "False ceiling" trade places
+  const [on, setOn] = useState(null);
+  useEffect(() => { api.get("/insp6/settings").then((r) => setOn(r.data.fc_swap)).catch(() => {}); }, []);
+  const set = async (v) => { try { const r = await api.patch("/insp6/settings", { fc_swap: v }); setOn(r.data.fc_swap); toast.success(v ? "False ceiling swap is on" : "False ceiling swap is off"); } catch (e) { toast.error(errMsg(e)); } };
+  if (on === null) return null;
+  return <section className="glass flex flex-wrap items-center gap-4 rounded-[22px] p-5" data-testid="fc-swap-setting">
+    <Toggle checked={on} onChange={set} label="False ceiling swap" testid="fc-swap-toggle" />
+    <div className="min-w-0 flex-1"><div className="font-semibold">False ceiling swap</div>
+      <p className="text-sm text-ink/60">On: in the meeting's Inspiration chapter, Inspirational → False ceiling shows the World of Aesthetics false ceilings, and World of Aesthetics shows the former Inspirational pictures. Off: as before. Nothing is moved; hearts stay linked.</p></div>
+  </section>;
+}
+
 const ISSUER = [["legal_name", "Legal name"], ["gstin", "GSTIN"], ["address", "Registered address"], ["email", "Billing email"], ["phone", "Phone"]];
 
 function useIstClock() {
@@ -74,6 +86,7 @@ export default function Studio() {
         <WhereBanner testid="studio-sto3-where" />
         <MeetingPrices />
         <PdfInMeeting />
+        <FcSwap />
         <section>
           <Label htmlFor="studio-name">Studio name</Label>
           <input id="studio-name" className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} data-testid="studio-name-input" />

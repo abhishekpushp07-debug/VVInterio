@@ -1,0 +1,113 @@
+{
+ "specific_1280": {
+  "chips": 3,
+  "sticky": "sticky",
+  "chip_scrolled_row_top_px": 464,
+  "page_overflow_px": 0
+ },
+ "fc_inspirational_1280": "World of Aesthetics",
+ "fc_woa_1280": "Made for a VV home Pool",
+ "woa_search": {
+  "order_no_search": [
+   "Sofas & Sectionals",
+   "Sofa Cushions",
+   "TV Consoles & Media Walls",
+   "Bed Frames",
+   "Headboards",
+   "False ceiling",
+   "Kitchen Base, Wall & Loft",
+   "Full-Wall Wardrobes",
+   "Dining Tables",
+   "Dining Benches",
+   "Pooja & Mandir Designs",
+   "Study Chairs",
+   "Crockery Units",
+   "Shoe Cabinets"
+  ],
+  "ms": [
+   44,
+   68,
+   32,
+   30,
+   50,
+   27,
+   28,
+   44,
+   28,
+   19
+  ],
+  "max_ms": 68,
+  "found": {
+   "tv cabinet": [
+    "TV Consoles & Media Walls"
+   ],
+   "beds": [
+    "Bed Frames",
+    "Bedside Tables",
+    "Bedspreads & Coverlets"
+   ],
+   "ceiling": [
+    "False ceiling"
+   ],
+   "almirah": [
+    "Full-Wall Wardrobes"
+   ],
+   "sofa": [
+    "Sofas & Sectionals",
+    "Sofa Cushions"
+   ],
+   "couch": [
+    "Sofas & Sectionals",
+    "Sofa Cushions"
+   ],
+   "mandir": [
+    "Pooja & Mandir Designs"
+   ],
+   "desk": [
+    "Study Chairs"
+   ],
+   "shoe rack": [
+    "Shoe Cabinets"
+   ],
+   "xyzq": []
+  },
+  "nomatch": "No category matches 'xyzq'\nClear",
+  "after_clear_chips": 60,
+  "rows_shown_first": [
+   "Sofas & Sectionals",
+   "Sofa Cushions",
+   "TV Consoles & Media Walls",
+   "Bed Frames"
+  ]
+ },
+ "specific_390": {
+  "chips": 3,
+  "sticky": "sticky",
+  "chip_scrolled_row_top_px": 394,
+  "page_overflow_px": 0
+ },
+ "fc_inspirational_390": "World of Aesthetics",
+ "fc_woa_390": "Made for a VV home Pool",
+ "staff_woa": {
+  "order": [
+   "Sofas & Sectionals",
+   "TV Consoles & Media Walls",
+   "Bed Frames",
+   "Beds",
+   "Headboards",
+   "False ceiling",
+   "Kitchen Base, Wall & Loft",
+   "Full-Wall Wardrobes",
+   "Wardrobes with Integrated Lofts",
+   "Dining Benches",
+   "Dining Tables",
+   "Dining chair",
+   "Pooja & Mandir Designs",
+   "Desks"
+  ],
+  "almirah": [
+   "Full-Wall Wardrobes 45",
+   "Wardrobes with Integrated Lofts 12"
+  ]
+ }
+}

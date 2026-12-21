@@ -7,6 +7,8 @@ import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, QuietButton, Segmented } from "../../components/glass";
 import { StatusPill, Toggle } from "../../components/kit";
 import { HeartBtn, ProductImg, openFamily, useOpenFamily } from "./common";
+import { filterCats, orderMain } from "../../lib/catsearch";
+import { CatSearch, NoCat } from "../../present2/InspoBrowse";
 
 const LEVELS = [{ value: "", label: "All levels" }, { value: "minimal", label: "Minimal" }, { value: "modern", label: "Modern" }, { value: "royal", label: "Luxe" }];
 const PS = "vv_public_safe";
@@ -101,11 +103,16 @@ export function WoaHome({ by = "rooms" }) {
   const { code } = useParams();
   const [m, setM] = useState(null);
   useEffect(() => { api.get("/woa/menu").then((r) => setM(r.data)); }, []);
-  const list = by === "rooms" ? m?.rooms : m?.categories;
-  const cur = list?.find((x) => x.code === code);
+  const [q, setQ] = useState("");
+  const cats = by === "categories";  // INSP6: categories main items first, with a search by name + synonyms
+  const all = by === "rooms" ? m?.rooms : m?.categories && orderMain(m.categories);
+  const list = cats && q ? filterCats(all || [], q) : all;
+  const cur = all?.find((x) => x.code === code);
   return <div className="space-y-6 pb-24" data-testid="woa-page">
     <PageHead eyebrow="World of Aesthetics" title={cur ? cur.name : by === "rooms" ? "Shop by room" : "Shop by category"} testid="woa-title" />
     <WoaNav />
+    {cats && <CatSearch q={q} setQ={setQ} testid="woa-cat-search" />}
+    {cats && q && list && !list.length && <NoCat q={q} onClear={() => setQ("")} testid="woa-cat-nomatch" />}
     <div className="flex flex-wrap gap-2" data-testid={`woa-${by}-list`}>{list?.map((x) => <Link key={x.code} to={`/woa/${by}/${x.code}`} data-testid={`woa-${by}-${x.code}`}
       className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${x.code === code ? "droplet-pill font-semibold" : "glass hover:bg-white/70"}`}>{x.name} <span className="text-ink/45">{x.count}</span></Link>)}</div>
     {code ? <Grid params={by === "rooms" ? { room: code } : { category: code }} roomCode={by === "rooms" ? code : undefined} /> : <Grid params={{}} />}

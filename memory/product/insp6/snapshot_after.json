@@ -1,0 +1,53 @@
+{
+ "phase_start": "2026-12-21T14:06:22+00:00",
+ "items": {
+  "docs": 2653,
+  "touched_since_start": 0,
+  "sha": "a15e17748f433f89"
+ },
+ "tags": {
+  "docs": 1276,
+  "touched_since_start": 0,
+  "sha": "b6fa6d230070636c"
+ },
+ "woa_lib1": {
+  "docs": 1782,
+  "touched_since_start": 0,
+  "sha": "33478a948d362c92"
+ },
+ "pictures": {
+  "docs": 34128,
+  "touched_since_start": 0,
+  "sha": "b7da074ba094e57d"
+ },
+ "spec_items": {
+  "docs": 789,
+  "touched_since_start": 0,
+  "sha": "5fd4130a8cc8b7df"
+ },
+ "area_types": {
+  "docs": 20,
+  "touched_since_start": 0,
+  "sha": "2ff62eb781e9967a"
+ },
+ "card1_selections": {
+  "docs": 265,
+  "touched_since_start": 0,
+  "sha": "cf542bb69e2ad787"
+ },
+ "boards": {
+  "docs": 268,
+  "touched_since_start": 0,
+  "sha": "8d19805d39c0b8f6"
+ },
+ "vibe_boards": {
+  "docs": 423,
+  "touched_since_start": 0,
+  "sha": "f59b8f6a3b14c4ba"
+ },
+ "pre5_versions": {
+  "docs": 240,
+  "touched_since_start": 0,
+  "sha": "da5ba4e6f938edaa"
+ }
+}

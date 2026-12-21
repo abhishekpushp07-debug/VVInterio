@@ -6,7 +6,7 @@ import { Toggle } from "../components/kit";
 import InspirationChapter from "../pages/insp2/InspirationChapter";
 import { Card, Details, Viewer, src } from "./cards/Card";
 import { HeartSheet } from "./cards/HeartSheet";
-import { InspoBrowse } from "./InspoBrowse";
+import { CatBar, InspoBrowse, scrollToAisle } from "./InspoBrowse";
 import { backKey } from "./ChooseHub";
 import { SafeImg } from "../components/SafeImg";
 
@@ -126,6 +126,8 @@ function SpecificView({ sid, patch, onDone, init }) {
       <label className="flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs text-ink/60" data-testid="p3-hearted-only">Hearted only<Toggle checked={only} onChange={setOnly} label="Hearted only" testid="p3-hearted-only-toggle" /></label></div>
     {top && <div className="flex items-center gap-3" data-testid="p3-top-pattern"><SafeImg src={src(top.img)} alt="" title={top.title} small className="h-14 w-14 rounded-2xl object-cover" />
       <span className="text-xs text-ink/55">{d.hearts[top.key] ? "Chosen pattern" : "Default pattern"}</span></div>}
+    {d.space.categories.length > 0 && <CatBar prefix="p3" items={d.space.categories.map((r) => ({ id: r.id, name: r.name, count: r.cards.filter((c) => !only || d.hearts[c.key]).length }))}
+      onPick={(id) => scrollToAisle(id, 8, "p3-row")} />}{/* INSP6 REQ-2542: the World of Aesthetics category bar; rows and their order unchanged */}
     {!d.space.categories.length ? <Empty /> : d.space.categories.map((r) => <Row key={r.id} r={r} d={d} h={h} only={only} onOpen={(c) => { h.setView(flat.findIndex((x) => x.key === c.key)); h.mirror(c); }} />)}
     <Overlays h={h} list={flat.map((c) => ({ ...c, hearted: !!d.hearts[c.key] }))} d={d} current={space} chipOf={chipFor(d)} />
   </section>;

@@ -198,9 +198,31 @@ async def ranked(tab, fid, uid):
     return lst, cats, uniq
 
 
-async def build(tab, sid, room=None, cat=None, group=None):
-    s, fid, uid = await ctx(sid)
+def _fc(c):
+    return "ceiling" in str(c["group"][1] or "").lower()
+
+
+async def shown_cards(tab, fid, uid):
+    """INSP6: while 'False ceiling swap' is on, the two tabs trade their False ceiling cards (display only; same keys, so hearts stay linked)."""
+    import insp6
     lst, cats, uniq = await ranked(tab, fid, uid)
+    if not await insp6.fc_swap_on():
+        return lst, cats, uniq
+    other = (await ranked("woa" if tab == "inspirational" else "inspirational", fid, uid))[2]
+    mine, theirs = [c for c in uniq if _fc(c)], [c for c in other if _fc(c)]
+    if not theirs and not mine:
+        return lst, cats, uniq
+    g = mine[0]["group"] if mine else (aisle(theirs[0]["group"]) if tab == "woa" else theirs[0]["group"])
+    at = next((i for i, c in enumerate(uniq) if _fc(c)), len(uniq))
+    rest = [c for c in uniq if not _fc(c)]
+    rest[at:at] = [{**c, "group": g} for c in theirs]
+    return lst, cats, rest
+
+
+async def build(tab, sid, room=None, cat=None, group=None):
+    import insp6
+    s, fid, uid = await ctx(sid)
+    lst, cats, uniq = await shown_cards(tab, fid, uid)
     sp = next((x for x in lst if x["id"] == room), None)
     in_room = [c for c in uniq if not sp or matches(c, sp)]
     shown = [c for c in in_room if not cat or c["group"][0] == cat]
@@ -223,7 +245,8 @@ async def build(tab, sid, room=None, cat=None, group=None):
         gcount[c["group"][0]] = gcount.get(c["group"][0], 0) + 1
     out_g = [{"id": g, "name": names[g][0], "count": len(v), "cards": [clean(c, st) for c in (v if group == g else v[:FIRST])]} for g, v in groups.items()]
     seen = list(groups) + [g for g in sorted(gcount, key=lambda g: -gcount[g]) if g not in groups]
-    order = sorted(seen, key=lambda g: (aisle_rank(g), seen.index(g))) if tab == "woa" else seen  # INSP5: ONE ordered list for aisles and chips
+    # INSP5: ONE ordered list for aisles and chips; INSP6: main items first (Sofa, TV unit, Bed, Headboard, False ceiling, Kitchen, Wardrobe, …), then today's order
+    order = sorted(seen, key=lambda g: (insp6.main_rank(names[g][0]), aisle_rank(g), seen.index(g))) if tab == "woa" else seen
     if tab == "woa":
         out_g.sort(key=lambda x: order.index(x["id"]))
     return {"tab": tab, "vv": bool(lst), "room": room, "category": cat, "total": len(shown),

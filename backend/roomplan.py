@@ -1,5 +1,6 @@
 """SEL1 — one room plan per room (read-only resolver): the vibe, the pattern and one product per category (several where allowed).
 Order per category: hearted → Items & swaps (older families, read only) → the vibe's own products (untickable) → defaults. Never writes projects.sels."""
+import functools
 import hashlib
 import json
 import re
@@ -19,6 +20,25 @@ router = APIRouter(prefix="/api/roomplan", tags=["SEL1 room plan"])
 LOOKS = ("board", "vibe", "palette", "gallery_vibe", "design", "poster")
 PRODUCTS = ("product", "specific", "item")
 LABEL = {"hearted": "You chose ♥", "upload": "Your upload", "swapped": "Your swap", "vibe": "From your vibe", "default": "Suggested", "off": "Not included", "skipped": "Not included"}
+
+
+@functools.lru_cache(maxsize=4096)
+def friendly(cat, title=None):
+    """INSP6: the LIB1 taxonomy name for a plan row ('bookshelves mahogany' → 'Bookshelf'); else the category in Title Case."""
+    import taxonomy as tx
+    for text in (cat, title):
+        k = tx.of(text or "")
+        if not k:
+            for w in re.findall(r"[a-z]+", (text or "").lower()):
+                for v in (w[:-3] + "f" if w.endswith("ves") else None, w[:-2] if w.endswith("es") else None, w[:-1] if w.endswith("s") else None):
+                    if v and tx.of(v):
+                        k = tx.of(v)
+                        break
+                if k:
+                    break
+        if k and k != "other":
+            return tx.label(k)
+    return " ".join(x[:1].upper() + x[1:] for x in str(cat or "Other").split())
 
 
 def norm(name):
@@ -383,6 +403,9 @@ async def plan(fid, uid):
                                 {"title": dp.get("name"), "asset_id": dp.get("asset_id"), "source": "default"} if dp else None),
                     "products": [x for c in sorted(by) for x in by[c]],
                     "missing": [c["name"] for c in rm["categories"] if norm(c["name"]) not in by and not c.get("optional")]})
+    for r in out:  # INSP6 REQ-2541: a friendly category name to show (display only; `category` stays the key)
+        for p in r.get("products") or []:
+            p["category_label"] = friendly(p.get("category"), p.get("title"))
     return {"family_id": fid, "unit_id": uid, "kind": kind, "rooms": out, "ms": round((time.perf_counter() - t0) * 1000, 1)}
 
 

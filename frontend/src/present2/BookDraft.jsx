@@ -20,9 +20,9 @@ function VibeKeep({ sid, room, p, onChange }) {  // MEET3: Keep ON = in the plan
     done();
     toast.success(on ? `${p.title} kept` : `${p.title} rejected`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/${on ? "skip" : "tick"}`, body).then(done).catch((e) => toast.error(errMsg(e))) } });
   }).catch((e) => toast.error(errMsg(e) || "Couldn't save — try again"));
-  return <li className="flex items-center gap-2" data-testid={`summary-vibe-item-${room.id}-${p.category}`}>
-    <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
-    <span className={`min-w-0 flex-1 truncate ${keep ? "text-ink" : "text-ink/40 line-through"}`}>{p.title}</span>
+  return <li className="flex min-w-0 items-center gap-2" data-testid={`summary-vibe-item-${room.id}-${p.category}`}>
+    <span className="min-w-0 flex-1"><span className="block truncate text-[11px] leading-4 text-ink/50" data-testid="summary-vibe-cat">{p.category_label || p.category}</span>
+      <span className={`block truncate ${keep ? "text-ink" : "text-ink/40 line-through"}`}>{p.title}</span></span>
     {!keep && <span className="shrink-0 rounded-full bg-[#F6E1E4] px-2 py-0.5 text-[10px] font-semibold text-[#A2384B]" data-testid="summary-vibe-rejected">Rejected</span>}
     <button type="button" role="switch" aria-checked={keep} aria-label={keep ? "Keep — on" : "Keep — off"} onClick={() => set(!keep)}
       className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${keep ? "bg-ink" : "bg-ink/20"}`} data-testid="summary-vibe-keep">
@@ -36,13 +36,13 @@ function PlanList({ sid, room, onChange }) {  // SEL1: the room plan, each produ
   const own = room.products.filter((p) => !VIBE.includes(p.source));
   const vibe = room.products.filter((p) => VIBE.includes(p.source));
   return <>{vb && <div className="mt-3"><VibeHead room={room} testid={`book2-vibe-${room.id}`} /></div>}
-    {own.length > 0 && <ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{own.map((p, i) => <li key={i} className="flex items-baseline gap-2">
-      <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
-      <span className={`min-w-0 flex-1 truncate ${p.source === "off" ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
+    {own.length > 0 && <ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{own.map((p, i) => <li key={i} className="flex min-w-0 items-center gap-2">
+      <span className="min-w-0 flex-1"><span className="block truncate text-[11px] leading-4 text-ink/50" data-testid="book2-plan-cat">{p.category_label || p.category}</span>
+        <span className={`block truncate ${p.source === "off" ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span></span>
       <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${TONE[p.source]}`} data-testid="book2-plan-label">{p.label}{vb && p.source === "hearted" && p.replaces ? ` · replaces ${p.replaces}` : ""}</span></li>)}</ul>}
     {vibe.length > 0 && <div className="mt-4 rounded-2xl bg-paper-2/70 p-3" data-testid={`summary-vibe-${room.id}`}>
       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">Products from the vibe</p>
-      <ul className="mt-2 space-y-1.5 text-xs">{vibe.map((p, i) => <VibeKeep key={i} sid={sid} room={room} p={p} onChange={onChange} />)}</ul></div>}</>;
+      <ul className="mt-2 space-y-2 text-xs">{vibe.map((p, i) => <VibeKeep key={i} sid={sid} room={room} p={p} onChange={onChange} />)}</ul></div>}</>;
 }
 
 export function YourChoices({ sid }) {

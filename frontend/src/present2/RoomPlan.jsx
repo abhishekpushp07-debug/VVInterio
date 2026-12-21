@@ -48,7 +48,7 @@ function Row({ p, room, sid, setPlan }) {
     {p.asset_id ? <SafeImg src={src(`/api/media/${p.asset_id}/card`)} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
       : p.board_item ? <PickPicture p={p} sid={sid} setPlan={setPlan} />
         : <span className="h-11 w-11 shrink-0 rounded-xl bg-paper-2" />}
-    <span className="min-w-0 flex-1"><span className="block text-[11px] uppercase tracking-[0.14em] text-ink/45">{p.category}</span>
+    <span className="min-w-0 flex-1"><span className="block text-[11px] tracking-[0.02em] text-ink/50">{p.category_label || p.category}</span>
       <span className={`block truncate text-sm ${p.source === "skipped" || p.source === "off" ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
       {p.credit?.name && <span className="block text-[10px] text-ink/45" data-testid="plan-credit">Photo: {p.credit.name}{p.credit.licence ? ` · ${p.credit.licence}` : ""}</span>}
       {replacing(p, room) && <span className="text-xs font-semibold text-[#A2384B]" data-testid="plan-replaces">Replaces {p.replaces}</span>}</span>

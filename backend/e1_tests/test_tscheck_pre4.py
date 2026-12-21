@@ -105,7 +105,7 @@ def test_pool_without_category_saved_with_chosen_category(fx):
 
 def test_woa_cards_board_look_and_whole_home(fx):
     d = get(fx, "woa")
-    cs = cards(d)
+    cs = [c for g in d["groups"] if "ceiling" not in g["name"].lower() for c in g["cards"]]  # INSP6: with the False ceiling swap on, WoA's False ceiling shows Inspirational's
     assert cs and {c["source"] for c in cs} == {"World of Aesthetics"}
     boards = next(g for g in d["groups"] if g["id"] == "boards")["cards"]
     assert len(boards) >= 2 and all(b["look_ok"] for b in boards)

@@ -929,3 +929,10 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Show All page turns: 1280 max 119 ms (median 50), 390 max 44 ms. 0 cards without a picture.
 - Home Vibe and Design vibes in the room plan, Heart, Summary, TV and the Create PDF book; Studio Vibe search finds them; planner edge cases covered.
 - Moved out: WoA category search goes to INSP6.
+
+## Phase 36 · INSP6 (Dec 2026)
+- Summary vibe rows fit at 390/1024/1280.
+- Friendly category names in Heart and Summary, from the LIB1 taxonomy (display only).
+- Specific uses WoA's sticky category bar.
+- New Owner switch "False ceiling swap" (default ON, display only; OFF matches today byte for byte).
+- WoA category search with synonyms, main items first, in the meeting and on the staff WoA page.
