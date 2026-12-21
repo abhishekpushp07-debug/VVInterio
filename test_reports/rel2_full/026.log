@@ -1,0 +1,69 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+....................F................................F...........s.s.... [ 82%]
+s..F...s.......                                                          [100%]
+=================================== FAILURES ===================================
+______________ TestSim1.test_17_hidden_plan_not_in_meeting_media _______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_sim1_simple_add.TestSim1 object at 0xff01bde9fa50>
+
+    def test_17_hidden_plan_not_in_meeting_media(self):
+        import json
+        import subprocess
+        a, b = S["f303"], S["t1_flats"]["403"]
+        c = S["t1_flats"]["503"]
+        out = subprocess.run(["python", "/app/backend/tests/sim1_media_probe.py", a, b, c], capture_output=True, text=True, cwd="/app/backend")
+>       d = json.loads(out.stdout.strip().splitlines()[-1])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_simple_add.py:205: IndexError
+________________ TestSim2.test_12_archive_script_usage_and_dry _________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_sim2_present.TestSim2 object at 0xff01bdee0650>
+
+    def test_12_archive_script_usage_and_dry(self):
+        p = subprocess.run(["python", "scripts/archive_tscheck.py"], cwd="/app/backend", capture_output=True, text=True)
+>       assert p.returncode != 0 and "usage" in (p.stderr + p.stdout).lower()
+E       assert (1 != 0 and 'usage' in 'traceback (most recent call last):\n  file "/app/backend/scripts/archive_tscheck.py", line 6, in <module>\n    from dotenv import load_dotenv\nmodulenotfounderror: no module named \'dotenv\'\n')
+E        +  where 1 = CompletedProcess(args=['python', 'scripts/archive_tscheck.py'], returncode=1, stdout='', stderr='Traceback (most recen...check.py", line 6, in <module>\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n').returncode
+E        +  and   'traceback (most recent call last):\n  file "/app/backend/scripts/archive_tscheck.py", line 6, in <module>\n    from dotenv import load_dotenv\nmodulenotfounderror: no module named \'dotenv\'\n' = <built-in method lower of str object at 0xff01bde18120>()
+E        +    where <built-in method lower of str object at 0xff01bde18120> = ('Traceback (most recent call last):\n  File "/app/backend/scripts/archive_tscheck.py", line 6, in <module>\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n' + '').lower
+E        +      where 'Traceback (most recent call last):\n  File "/app/backend/scripts/archive_tscheck.py", line 6, in <module>\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n' = CompletedProcess(args=['python', 'scripts/archive_tscheck.py'], returncode=1, stdout='', stderr='Traceback (most recen...check.py", line 6, in <module>\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n').stderr
+E        +      and   '' = CompletedProcess(args=['python', 'scripts/archive_tscheck.py'], returncode=1, stdout='', stderr='Traceback (most recen...check.py", line 6, in <module>\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n').stdout
+
+test_sim2_present.py:194: AssertionError
+_______________ TestReferrals.test_confirmed_code_link_and_paid ________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_t1_c10_3_slice2.TestReferrals object at 0xff01bdf1f7d0>
+O = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiI3MTRmOWI4Mzc2OGI0NjY3YjM4MGUxYjYwZWU1NzU3OSIsImV4cCI6MTc5NzgxNDE1NH0.pC_70tENpHHQ7X8V_u3T73F9lFAW_VpaQa2eJF8z0QQ'}
+C = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIzOThiOWQ2ZDBlZGM0Y2I4OGM2OGIzMzM0OGFhOGRmZSIsImV4cCI6MTc5NzgxNDE1M30.6U5NUzMtaaHelmDN_JqbNmbgzNmUd0Yi60sUwawT1Lk'}
+E = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxY2I4NzEwMS04NDg2LTRmNDMtODM0ZS03ZjZjMjQ4OTU...kiOiJiNjhiMTA4NDkyMjg0Y2Q2YWM0YzRhODZiMDEyNjYxZiIsImV4cCI6MTc5NzgxNDE1NH0.9VRUaotkMwtoUcRzzbjY2FDe_VWRkbgOGQiDPMes8fs'}
+
+    def test_confirmed_code_link_and_paid(self, O, C, E):
+>       had = DB.projects.find_one({"id": CONF_FID}, {"referral_code": 1}).get("referral_code")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'get'
+
+test_t1_c10_3_slice2.py:152: AttributeError
+=========================== short test summary info ============================
+FAILED test_sim1_simple_add.py::TestSim1::test_17_hidden_plan_not_in_meeting_media
+FAILED test_sim2_present.py::TestSim2::test_12_archive_script_usage_and_dry
+FAILED test_t1_c10_3_slice2.py::TestReferrals::test_confirmed_code_link_and_paid
+3 failed, 80 passed, 4 skipped in 44.53s

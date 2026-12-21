@@ -23,16 +23,30 @@ def mobile(n, pre="61"):
     return f"{pre}{n:08d}"
 
 
+def register(name, kind, ids):
+    """LIVE1 P38 test hygiene: every record this fixture makes is registered by exact id; drop() deletes only those."""
+    ids = [i for i in ids if i]
+    if ids:
+        db.fixture_registry.update_one({"fixture": name}, {"$addToSet": {kind: {"$each": ids}}}, upsert=True)
+        if kind == "families":  # the app's TEST WRITE GUARD only lets a test write to families in test_registry (the old 409 "Request refused")
+            for i in ids:
+                db.test_registry.update_one({"id": i}, {"$set": {"id": i, "by": f"fixture {name}"}}, upsert=True)
+
+
 def drop(name=NAME):
-    sids = [s["id"] for s in db.sites.find({"vv1": True, "test_only": True, "name": name}, {"id": 1})]
-    fids = [f["id"] for f in db.projects.find({"$or": [{"project_scope": {"$in": sids}}, {"project_scope": {"$exists": False}, "name": {"$in": [f"{name} {p}{s}" for p in ("outside",) for s in ("", " family")]}}], "kind": {"$in": ["family", "family_deleted"]}}, {"id": 1})]
+    """LIVE1 P38: deletes only exact registered ids — the fixture's own test-only site(s) and the families it registered or that live on that site."""
+    reg = db.fixture_registry.find_one({"fixture": name}) or {}
+    sids = [x["id"] for x in db.sites.find({"id": {"$in": reg.get("sites", [])}, "vv1": True, "test_only": True}, {"id": 1})]
+    fids = [f["id"] for f in db.projects.find({"$or": [{"id": {"$in": reg.get("families", [])}}, {"project_scope": {"$in": sids}}], "kind": {"$in": ["family", "family_deleted"]}}, {"id": 1})]
     db.pre5_versions.delete_many({"family_id": {"$in": fids}})
     db.visits.delete_many({"family_id": {"$in": fids}})
     sess = db.present_sessions.distinct("id", {"family_id": {"$in": fids}})
     db.tv_links.delete_many({"session_id": {"$in": sess}})
     db.present_sessions.delete_many({"id": {"$in": sess}})
     db.projects.delete_many({"id": {"$in": fids}})
-    drop_site(name)
+    drop_site(name, site_ids=sids)
+    db.test_registry.delete_many({"id": {"$in": fids}})
+    db.fixture_registry.delete_one({"fixture": name})
 
 
 def version_pdf(vid, family):
@@ -86,6 +100,8 @@ def make(name=NAME, n=600, models=True):
                      "created_by": "fixture", "created_at": at, "updated_at": at})
         _ = r
     db.projects.insert_many(docs)
+    register(name, "sites", [site["id"]])
+    register(name, "families", [d["id"] for d in docs])
     mk = lambda body: o.post(f"/vv/projects/{site['id']}/customers", json=body)  # noqa: E731
     me = mk({"name": f"{name} Mehta", "mobile": f"{pre}00000001", "members": [{"name": "Raj Mehta", "relation": "Self", "phone": f"{pre}00000001", "primary": True},
                                                                          {"name": "Asha Mehta", "relation": "Spouse", "email": "asha@example.com"}], "unit_id": units[("Olive", "101")]["id"]})
@@ -95,6 +111,7 @@ def make(name=NAME, n=600, models=True):
                                  "counts": {"picked": 0, "default": 0, "missing": 0}, "snapshot": {}, "hash": "fixture", "book": {}, "pdf_path": None, "test_only": True})
     version_pdf(f"vvc1v{ka['id'][:7]}", ka["name"])
     out_f = o.post("/families", json={"name": f"{name} outside", "mobile": f"{pre}00000003"}).json()
+    register(name, "families", [me.json().get("id"), ka.get("id"), out_f.get("id")])
     out = {}
     if models:  # VVC2: Olive / Pearl / Marine models with their own walkthrough and spaces, so wrong-flat content is easy to spot
         from uitest_audit1_fixture import files
@@ -109,6 +126,7 @@ def make(name=NAME, n=600, models=True):
             assert r.status_code == 200, r.text
             out[t] = {"model": m["id"], "space": extra, "walk": f"https://vv-{t.lower()}-walk.example.com/"}
         two = mk({"name": f"{name} Two-flat", "mobile": f"{pre}00000004", "unit_id": units[("Olive", "121")]["id"]}).json()
+        register(name, "families", [two.get("id")])
         o.post(f"/vv/customers/{two['id']}/flats", json={"unit_id": units[("Pearl", "205")]["id"]})
         ma = mk({"name": f"{name} Marine", "mobile": f"{pre}00000005", "unit_id": units[("Marine", "101")]["id"]}).json()
         out.update(two_flat=two["id"], marine=ma["id"], olive_121=units[("Olive", "121")]["id"], pearl_205=units[("Pearl", "205")]["id"], marine_101=units[("Marine", "101")]["id"])

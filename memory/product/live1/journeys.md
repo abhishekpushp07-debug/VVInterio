@@ -10,3 +10,9 @@ superseded: none.
 - JRN-1845 · steps: Owner runs Import library from preview (throwaway or fixture bundle) and watches the card · expected: a progress bar with stage names, counts and an estimate, updating every ≤5 s; a reload mid-run shows the same progress; a second Start is refused; at the end "Done" with counts and Undo; Live setup step 3 is ticked.
 - JRN-1846 · steps: force a failure in the "crops" stage (test hook) · expected: "Import stopped at Crops — Ref XXXXXXXX"; data as before that stage; Retry resumes from Crops.
 - JRN-1847 · steps: Consultant or Front desk opens Live setup or Import · expected: no link visible; the API returns 403. A Designer can re-upload missing pictures; an Estimator cannot.
+
+## Phase 38 addendum
+- JRN-1910 · steps: as the Owner, simulate a new deploy → Live setup · expected: steps appear in order (storage, Library, Home Jewels, Vibe boards, the "504 vibes" check, the "372 jewels" check); on a throwaway "live" DB they tick as each import completes.
+- JRN-1911 · steps: run the Vibe boards and Home Jewels imports on a throwaway DB from their cards · expected: "Working…" then "Done" without a reload; a forced failure shows "Stopped · Ref …" and nothing changes.
+- JRN-1912 · steps: a fixture family hearts 3 Home Jewels → Confirm → profile Create PDF · expected: the PDF has a Home Jewels page with 3 photos, names, credits and rooms, and no prices; a version without jewels has no such page.
+- JRN-1913 · steps: run the VVC2 suite and then the snapshot diff · expected: 0 non-registered families are gone; the snapshot lists the id, name and site of every record.

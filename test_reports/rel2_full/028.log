@@ -1,0 +1,45 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+...........s.s...........................................F.............. [ 67%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+___________________ test_rights_summary_supplied_public_zero ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiJlMGMyNWU3NTc5MWI0NTdjOGJmZWI4YzI3ZGMxMDM1MSIsImV4cCI6MTc5NzgxNDIzNn0.ag_wy-XfctSiKgpXLfszVP9TJcDssV5j6yIWAqKOF38'}
+
+    def test_rights_summary_supplied_public_zero(tok):
+        s, r = call("GET", "/rights/summary", token=tok["owner"])
+        assert s == 200, r
+        print(r)
+>       assert r.get("supplied_public", 0) == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <built-in method get of dict object at 0xfdb656f76540>('supplied_public', 0)
+E        +    where <built-in method get of dict object at 0xfdb656f76540> = {'ai_editorial_eligible': 329, 'ai_concepts_eligible': 162, 'supplied_public': 2, 'supplied_private': 4844, ...}.get
+
+test_vv_c10b_step0_and_hygiene.py:29: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{'ai_editorial_eligible': 329, 'ai_concepts_eligible': 162, 'supplied_public': 2, 'supplied_private': 4844, 'rule': 'AI images generated for VV Interio (approved editorial board images, approved concepts) are Public-eligible by rule; supplied catalogue images stay private until marked Public here.'}
+=============================== warnings summary ===============================
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_vv_c10b_step0_and_hygiene.py::test_rights_summary_supplied_public_zero
+1 failed, 104 passed, 2 skipped, 2 warnings in 121.49s (0:02:01)

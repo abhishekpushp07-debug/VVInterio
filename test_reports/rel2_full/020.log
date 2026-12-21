@@ -1,0 +1,104 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 51%]
+.F..............................F.......F.....F....................      [100%]
+=================================== FAILURES ===================================
+_______________________ TestCUS1.test_measurement_apply ________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_cus1.TestCUS1 object at 0xfa3b9de1e9d0>
+owner = <requests.sessions.Session object at 0xfa3b9de5cb10>
+
+    def test_measurement_apply(self, owner):
+        fam = owner.get(f"{BASE_URL}/api/families/{S['fam']}").json()
+        fl = [x for x in fam["flats"] if x["unit_id"] == S["flat305"]][0]
+        rid = fl["rooms"][0]["room_id"]
+        before = owner.get(f"{BASE_URL}/api/sim/flats/{S['flat305']}").json()["rooms"]
+        m = owner.post(f"{BASE_URL}/api/cus/families/{S['fam']}/measurements", json={"unit_id": S["flat305"], "date": "2026-12-01", "measured_by": "TEST tape",
+                                                                                     "rooms": [{"room_id": rid, "name": "Living", "L": 15.5, "W": 12.25, "H": 10}], "notes": "x"})
+        assert m.status_code == 200, m.text
+        mid = m.json()["id"]
+        hist = owner.get(f"{BASE_URL}/api/cus/families/{S['fam']}/measurements").json()["measurements"]
+        assert hist[0]["rooms"][0]["dL"] == 1.5, hist[0]
+        a = owner.post(f"{BASE_URL}/api/cus/measurements/{mid}/apply")
+        assert a.status_code == 200
+        fam2 = owner.get(f"{BASE_URL}/api/families/{S['fam']}").json()
+        r0 = [r for r in [x for x in fam2["flats"] if x["unit_id"] == S["flat305"]][0]["rooms"] if r["room_id"] == rid][0]
+        print("family room after apply:", r0)
+        assert r0.get("L") == 15.5 and r0.get("W") == 12.25
+>       after = owner.get(f"{BASE_URL}/api/sim/flats/{S['flat305']}").json()["rooms"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'rooms'
+
+test_cus1.py:163: KeyError
+----------------------------- Captured stdout call -----------------------------
+family room after apply: {'room_id': 'LIV01', 'name': 'Living', 'area_type': 'living', 'L': 15.5, 'W': 12.25, 'scope': 'in', 'retained': '', 'member': ''}
+___________________ TestDraftBook.test_older_session_refused ___________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_book2_api.TestDraftBook object at 0xfa3b9e40e2d0>
+c = <requests.sessions.Session object at 0xfa3b9c14a150>
+
+    def test_older_session_refused(self, c):
+        r = c.get(f"{API}/book2/{SO}/book", timeout=30)
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404]>.status_code
+
+test_book2_api.py:72: AssertionError
+___________________ TestOptions.test_older_filter_and_reset ____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_book2_api.TestOptions object at 0xfa3b9e40fad0>
+c = <requests.sessions.Session object at 0xfa3b9c14a150>
+
+    def test_older_filter_and_reset(self, c):
+        base = c.get(f"{API}/book/families/{FO}", params={"unit_id": UO}, timeout=60)
+>       assert base.status_code == 200, base.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-534939C874E9"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_book2_api.py:121: AssertionError
+_____________________________ test_history_paging ______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <requests.sessions.Session object at 0xfa3b9c159f90>
+
+    def test_history_paging(o):
+        p = o.get(f"{BASE_URL}/tags/history?limit=5").json()
+        q = o.get(f"{BASE_URL}/tags/history?skip=2&limit=3").json()
+>       assert len(p) == 5 and [x["id"] for x in q] == [x["id"] for x in p[2:5]]
+E       AssertionError: assert (5 == 5 and ['cba507e2684...7fc016116389'] == ['2f2c6ab6165...27353c97f34b']
+E        +  where 5 = len([{'id': '7685bd34fc7b', 'at': '2026-12-20T12:24:37.892540+00:00', 'by': 'Meera Kapoor', 'by_id': '47cf3e29-9811-4218-9... 'at': '2026-12-20T12:24:37.372685+00:00', 'by': 'Meera Kapoor', 'by_id': '47cf3e29-9811-4218-9242-71d3be643ae8', ...}])
+E         
+E         At index 0 diff: 'cba507e26840' != '2f2c6ab61658'
+E         Use -v to get more diff)
+
+test_cat1_iter81_probes.py:62: AssertionError
+=============================== warnings summary ===============================
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_cus1.py::TestCUS1::test_measurement_apply - KeyError: 'rooms'
+FAILED test_book2_api.py::TestDraftBook::test_older_session_refused - assert ...
+FAILED test_book2_api.py::TestOptions::test_older_filter_and_reset - Assertio...
+FAILED test_cat1_iter81_probes.py::test_history_paging - AssertionError: asse...
+4 failed, 135 passed, 2 warnings in 80.29s (0:01:20)

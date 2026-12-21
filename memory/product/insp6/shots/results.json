@@ -25,18 +25,18 @@
    "Shoe Cabinets"
   ],
   "ms": [
-   44,
-   68,
-   32,
-   30,
-   50,
-   27,
-   28,
-   44,
-   28,
-   19
+   67,
+   64,
+   54,
+   25,
+   42,
+   36,
+   53,
+   26,
+   40,
+   14
   ],
-  "max_ms": 68,
+  "max_ms": 67,
   "found": {
    "tv cabinet": [
     "TV Consoles & Media Walls"
@@ -109,5 +109,71 @@
    "Full-Wall Wardrobes 45",
    "Wardrobes with Integrated Lofts 12"
   ]
+ },
+ "summary_390": {
+  "page_overflow_px": 0,
+  "rows_past_edge_px": 0,
+  "labels": [
+   "Bench",
+   "Bookshelf",
+   "Ceiling light",
+   "Chairs",
+   "Dining table",
+   "Pendant",
+   "Sofa",
+   "Storage",
+   "Throws",
+   "Vases & urli",
+   "Wall art"
+  ],
+  "raw_labels": []
+ },
+ "heart_390": {
+  "page_overflow_px": 0,
+  "raw_labels": []
+ },
+ "summary_1024": {
+  "page_overflow_px": 0,
+  "rows_past_edge_px": 0,
+  "labels": [
+   "Bench",
+   "Bookshelf",
+   "Ceiling light",
+   "Chairs",
+   "Dining table",
+   "Pendant",
+   "Sofa",
+   "Storage",
+   "Throws",
+   "Vases & urli",
+   "Wall art"
+  ],
+  "raw_labels": []
+ },
+ "heart_1024": {
+  "page_overflow_px": 0,
+  "raw_labels": []
+ },
+ "summary_1280": {
+  "page_overflow_px": 0,
+  "rows_past_edge_px": 0,
+  "labels": [
+   "Bench",
+   "Bookshelf",
+   "Ceiling light",
+   "Chairs",
+   "Dining table",
+   "Pendant",
+   "Sofa",
+   "Storage",
+   "Throws",
+   "Vases & urli",
+   "Wall art"
+  ],
+  "raw_labels": []
+ },
+ "heart_1280": {
+  "page_overflow_px": 0,
+  "raw_labels": []
  }
 }

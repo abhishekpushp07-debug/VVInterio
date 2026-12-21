@@ -1,0 +1,244 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+............FFFFF..............................F...F...s................ [ 62%]
+........F.....................F........F....                             [100%]
+=================================== FAILURES ===================================
+________________________ TestRetest.test_04_films_stack ________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_sim1_retest_iter27.TestRetest object at 0xfaf714e09d10>
+
+    def test_04_films_stack(self):
+>       d = probe(S["f303"], S["f403"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab', '3f2196720c4f')
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+>       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError
+________________________ TestRetest.test_05_tours_stack ________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_sim1_retest_iter27.TestRetest object at 0xfaf714e0a550>
+
+    def test_05_tours_stack(self):
+>       d = probe(S["f303"])
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+>       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError
+________________________ TestRetest.test_06_plans_stack ________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_sim1_retest_iter27.TestRetest object at 0xfaf714e0add0>
+
+    def test_06_plans_stack(self):
+>       p = probe(S["f303"])[S["f303"]]["plans"]
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+>       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError
+__________________ TestRetest.test_07_hide_tower_video_on_303 __________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_sim1_retest_iter27.TestRetest object at 0xfaf714e0b690>
+owner = <requests.sessions.Session object at 0xfaf724e24310>
+
+    def test_07_hide_tower_video_on_303(self, owner):
+        inh = owner.get(f"{API}/sim/flats/{S['f303']}").json()["inherited"]
+        k = [x["key"] for x in inh if x["type"] == "Video" and x["from"] == "Tower T1"]
+        assert k, inh
+        assert owner.post(f"{API}/sim/flats/{S['f303']}/hide", json={"key": k[0], "hidden": True}).status_code == 200
+>       f = probe(S["f303"])[S["f303"]]["films"]
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+>       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError
+__________________ TestRetest.test_08_legacy_single_per_level __________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_sim1_retest_iter27.TestRetest object at 0xfaf714e0bf10>
+
+    def test_08_legacy_single_per_level(self):
+        units = [u["id"] for u in DB.units.find({"sim": {"$ne": True}, "archived": {"$ne": True}}, {"_id": 0, "id": 1}).limit(40)]
+>       d = probe(*units)
+            ^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('d0cdf361ad09', '8829023a5824', '64b39dd2b04c', '7eb2a5466d45', '1e7e4456e26e', '117a69477de3', ...)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+>       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError
+_________________________ test_pricing_matches_engine __________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+who = {'owner': {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03M...NDIxMWNkMTMyNTM0ODgzOTEzZjNlYzNiMGZkMzc0NiIsImV4cCI6MTc5NzgxNDAxNX0.jzy9HYWnUoS6F_6pc42vnX8jjU72XsrNLr3w-iTRtYc'}, ...}
+
+    def test_pricing_matches_engine(who):
+        for fid in (P101, C1102):
+            p = requests.get(f"{BASE}/families/{fid}/pricing", headers=who["consultant"]).json()
+            e = requests.get(f"{BASE}/families/{fid}/price", headers=who["consultant"]).json()
+>           assert p["total"] == e["total"]
+                   ^^^^^^^^^^
+E           KeyError: 'total'
+
+test_pres4.py:79: KeyError
+____________________ TestPlans.test_none_for_unplanned_flat ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_pres1.TestPlans object at 0xfaf724ee22d0>
+H = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiI2YTVhNzdhNGY0OGM0NzBiODM0MzUwNzMxZDIwY2U4NSIsImV4cCI6MTc5NzgxNDAyMn0.UVwZl6cZTtaqMdf6uPKJPUsYjMywY-JvTHe6dl0VfGM'}
+
+    def test_none_for_unplanned_flat(self, H):
+>       assert requests.get(f"{BASE}/families/{C1102_FAM}/your-flat", headers=H, params={"unit_id": C1102}).json()["plans"] is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'plans'
+
+test_pres1.py:198: KeyError
+________________________ TestFilms.test_c1102_flat_wins ________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_pres1.TestFilms object at 0xfdf22e15d2d0>
+H = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiJjYWI4YzZmNGU2MGE0NTRlYThlNGNlMzA0MDcyMjkxOSIsImV4cCI6MTc5NzgxNDEwMn0.5_D_wY3VeRTJxmxn0uHtEpZRDXj7_9qdQlhTJHWv01c'}
+
+    def test_c1102_flat_wins(self, H):
+>       lv = levels(requests.get(f"{BASE}/families/{C1102_FAM}/your-flat", headers=H, params={"unit_id": C1102}).json())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_pres1.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+d = {'error': {'status': 404, 'code': 'not_found', 'message': 'Family not found', 'reference': 'VV-63BDCE6A2368'}}
+
+    def levels(d):
+>       return {x["level"]: x for x in d["films"]}
+                                       ^^^^^^^^^^
+E       KeyError: 'films'
+
+test_pres1.py:58: KeyError
+______________________ TestReviewGapsPdf.test_carry_check ______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_pres3_iter48.TestReviewGapsPdf object at 0xfdf22d9fd110>
+
+    def test_carry_check(self):
+        p = subprocess.run(["python", "/app/test_reports/pres3/carry_check.py", "--check"], capture_output=True, text=True, timeout=200, cwd="/app/backend")
+        out = p.stdout + p.stderr
+        print(out[-1500:])
+>       assert p.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['python', '/app/test_reports/pres3/carry_check.py', '--check'], returncode=1, stdout='', stderr.../pres3/carry_check.py", line 8, in <module>\n    import requests\nModuleNotFoundError: No module named \'requests\'\n').returncode
+
+test_pres3_iter48.py:176: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Traceback (most recent call last):
+  File "/app/test_reports/pres3/carry_check.py", line 8, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+
+_____________ TestDeleteFamily.test_delete_blocked_when_confirmed ______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_pres3_iter48.TestDeleteFamily object at 0xfaf7246fe150>
+H = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiI5M2ZkNGNmMTk4NTc0MzMzODU3MjQ2MmMxNGE4MmQyMCIsImV4cCI6MTc5NzgxNDExOX0.XNSDVAj9YzYbhJUyU-7rCf50PWtXbqahpTmdqyTggYI'}
+
+    def test_delete_blocked_when_confirmed(self, H):
+        r = requests.post(f"{BASE}/families/{CONFIRMED_FID}/delete", headers=H)
+        if r.status_code == 200:  # safety: undo immediately
+            requests.post(f"{BASE}/families/{CONFIRMED_FID}/restore", headers=H)
+>       assert r.status_code == 400 and "confirmed" in r.text.lower()
+E       assert (404 == 400)
+E        +  where 404 = <Response [404]>.status_code
+
+test_pres3_iter48.py:209: AssertionError
+=============================== warnings summary ===============================
+tests/test_pres1.py::TestPlans::test_signed_out_401
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_sim1_retest_iter27.py::TestRetest::test_04_films_stack - IndexErr...
+FAILED test_sim1_retest_iter27.py::TestRetest::test_05_tours_stack - IndexErr...
+FAILED test_sim1_retest_iter27.py::TestRetest::test_06_plans_stack - IndexErr...
+FAILED test_sim1_retest_iter27.py::TestRetest::test_07_hide_tower_video_on_303
+FAILED test_sim1_retest_iter27.py::TestRetest::test_08_legacy_single_per_level
+FAILED test_pres4.py::test_pricing_matches_engine - KeyError: 'total'
+FAILED test_pres1.py::TestPlans::test_none_for_unplanned_flat - KeyError: 'pl...
+FAILED test_pres1.py::TestFilms::test_c1102_flat_wins - KeyError: 'films'
+FAILED test_pres3_iter48.py::TestReviewGapsPdf::test_carry_check - assert 1 == 0
+FAILED test_pres3_iter48.py::TestDeleteFamily::test_delete_blocked_when_confirmed
+10 failed, 105 passed, 1 skipped, 1 warning in 120.46s (0:02:00)

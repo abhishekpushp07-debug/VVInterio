@@ -1,0 +1,230 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+FF.FFFF.EEEF.........................................F.................. [ 72%]
+............................                                             [100%]
+==================================== ERRORS ====================================
+_______________ ERROR at setup of test_meeting_gallery_and_plans _______________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+fd = <requests.sessions.Session object at 0xffc5444629d0>
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-89E1E8E93862"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:140: AssertionError
+_________________ ERROR at setup of test_bad_gal_patch_no_500 __________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+fd = <requests.sessions.Session object at 0xffc5444629d0>
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-89E1E8E93862"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:140: AssertionError
+______________________ ERROR at setup of test_tv_gallery _______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+fd = <requests.sessions.Session object at 0xffc5444629d0>
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-89E1E8E93862"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:140: AssertionError
+=================================== FAILURES ===================================
+______________________ test_studio_gallery_9_and_unmapped ______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def test_studio_gallery_9_and_unmapped(owner):
+>       g = gal(owner)
+            ^^^^^^^^^^
+
+test_gal1_gallery_api.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-3343855DE1E1"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:36: AssertionError
+_____________________ test_frontdesk_consultant_cannot_map _____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+fd = <requests.sessions.Session object at 0xffc5444629d0>
+
+    def test_frontdesk_consultant_cannot_map(fd):
+        for s in (fd, login("consultant@vvinterio.test")):
+            r = s.put(f"{BASE}/vv/models/{OLIVE_M}/gallery/map", json={"room": "Ensuite", "skip": True})
+            assert r.status_code == 403, r.text
+            g = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery").json()
+>           assert g["can_edit"] is False
+                   ^^^^^^^^^^^^^
+E           KeyError: 'can_edit'
+
+test_gal1_gallery_api.py:58: KeyError
+_______________________ test_broken_link_nothing_changes _______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def test_broken_link_nothing_changes(owner):
+>       before = [i["id"] for i in gal(owner)["items"]]
+                                   ^^^^^^^^^^
+
+test_gal1_gallery_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-0BC857B4771B"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:36: AssertionError
+___________________________ test_refresh_apply_undo ____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def test_refresh_apply_undo(owner):
+        r = owner.post(f"{BASE}/vv/models/{OLIVE_M}/gallery/refresh", json={"url": "http://127.0.0.1:8765/olive-b/"})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-E220F875716C"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:78: AssertionError
+_________________________ test_map_and_skip_then_clear _________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def test_map_and_skip_then_clear(owner):
+>       g = gal(owner)
+            ^^^^^^^^^^
+
+test_gal1_gallery_api.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-A881A74DB0CB"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:36: AssertionError
+____________________________ test_order_remove_add _____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def test_order_remove_add(owner):
+>       ids = [i["id"] for i in gal(owner)["items"]]
+                                ^^^^^^^^^^
+
+test_gal1_gallery_api.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = <requests.sessions.Session object at 0xffc544f0bc10>
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-A0551938C117"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_gal1_gallery_api.py:36: AssertionError
+____________________________ test_pearl_no_gallery _____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+fd = <requests.sessions.Session object at 0xffc5444629d0>
+
+    def test_pearl_no_gallery(fd):
+>       s = fd.post(f"{BASE}/families/{PEARL_F}/present").json()["id"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+test_gal1_gallery_api.py:184: KeyError
+_________________________ test_older_earlier_readonly __________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+s = <requests.sessions.Session object at 0xffc5303f4550>
+
+    def test_older_earlier_readonly(s):
+>       d = heart(s, OLD)
+            ^^^^^^^^^^^^^
+
+test_hrt1_heart_t1.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = <requests.sessions.Session object at 0xffc5303f4550>, sid = None
+
+    def heart(s, sid):
+        r = s.get(f"{BASE_URL}/api/hrt1/{sid}/heart")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Presentation not found","reference":"VV-7ABF1962DAAC"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_hrt1_heart_t1.py:29: AssertionError
+=============================== warnings summary ===============================
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_gal1_gallery_api.py::test_studio_gallery_9_and_unmapped - Asserti...
+FAILED test_gal1_gallery_api.py::test_frontdesk_consultant_cannot_map - KeyEr...
+FAILED test_gal1_gallery_api.py::test_broken_link_nothing_changes - Assertion...
+FAILED test_gal1_gallery_api.py::test_refresh_apply_undo - AssertionError: {"...
+FAILED test_gal1_gallery_api.py::test_map_and_skip_then_clear - AssertionErro...
+FAILED test_gal1_gallery_api.py::test_order_remove_add - AssertionError: {"er...
+FAILED test_gal1_gallery_api.py::test_pearl_no_gallery - KeyError: 'id'
+FAILED test_hrt1_heart_t1.py::test_older_earlier_readonly - AssertionError: {...
+ERROR test_gal1_gallery_api.py::test_meeting_gallery_and_plans - AssertionErr...
+ERROR test_gal1_gallery_api.py::test_bad_gal_patch_no_500 - AssertionError: {...
+ERROR test_gal1_gallery_api.py::test_tv_gallery - AssertionError: {"error":{"...
+8 failed, 89 passed, 2 warnings, 3 errors in 159.00s (0:02:38)

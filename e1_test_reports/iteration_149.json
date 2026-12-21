@@ -1,0 +1,20 @@
+{
+  "phase": "34 (meet3)",
+  "passed": 3, "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {"severity": "high", "criterion": "JRN-1862/1865 Keep/Rejected change makes next confirm a new version; Final confirm reads confirmed until something changes",
+     "summary": "Summary 'summary-final-confirm' stays disabled ('v7 confirmed') after turning a vibe product's Keep switch OFF. The 'Rejected' label appears and the change is saved, but the user cannot confirm the new state in the meeting. Reproduced on 2 runs.",
+     "evidence": "Browser: after summary-vibe-keep click, summary-vibe-rejected count +1, but summary-final-confirm is still <button disabled>v5/v7 confirmed</button> 8s later (screenshot meet3-heart-summary-confirm-keep-final-stale.png). API cross-check: GET /api/roomplan/1a5ab5c416c1 shows coffee table source=skipped; POST /api/card1/1a5ab5c416c1/confirm -> 200 'Confirmed as version 6'. So the backend handles it correctly and the problem is in the frontend: the confirm-button state in ChooseHub (probably also HeartHub hub-confirm) isn't refreshed after a skip/tick."}
+  ],
+  "action_items": [
+    {"type": "fixture_note", "detail": "The tester created VN versions v5-v7 on the VV fixture session 1a5ab5c416c1 while confirming. Fixture restored: coffee table kept (From your vibe), rug Not included, sofa hearted, pdf_in_meeting=false."},
+    {"type": "coverage_note", "detail": "These were covered only by the builder backend suite test_tscheck_meet3.py, which passed: 'PDF in meeting' switch ON at 390/TV in the UI, and PDF r2 'Make again' in the UI. They were not browser-checked this iteration."}
+  ],
+  "checks": [
+    {"criterion": "JRN-1860/1861/1862/1866/1867-1869/1873 confirm freeze, idempotent, no-model VV, pdf_off 403, Owner-only switch, PDF from frozen snapshot, old PDFs byte-identical, 0 AI calls", "name": "test_tscheck_meet3.py", "lane": "backend", "status": "passed", "evidence": "7 passed in 44.5s"},
+    {"criterion": "JRN-1872 Estimator/Front desk see status but can't Create PDF", "name": "test_tscheck_meet3_roles.py", "lane": "backend", "status": "passed", "evidence": "GET /meet3/families/64b2b99c2cb9/confirmed 200 for both; POST .../versions/{vid}/pdf refused (401/403)"},
+    {"criterion": "JRN-1863/1864/1865/1866 Summary Keep toggle + Final confirm + Heart has no PDF controls", "name": "meet3-heart-summary-confirm-keep", "lane": "browser", "status": "failed", "evidence": "Passed: no 'From your vibe' caption, no PDF/preview/options buttons, Rejected toggles on and off. Failed: Final confirm stays disabled after a Keep change"},
+    {"criterion": "JRN-1867 Profile Confirmed selections card", "name": "meet3-profile-confirmed-card", "lane": "browser", "status": "passed", "evidence": "confirmed-selections shows rows, 'Ready for PDF', and the Create PDF button on /families/64b2b99c2cb9"}
+  ]
+}

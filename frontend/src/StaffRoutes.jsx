@@ -14,6 +14,7 @@ import { PATH_FLOW } from "./lib/calc";
 import { useAuth } from "./lib/auth";
 import Shell from "./components/Shell";
 import Home from "./pages/Home";
+import { LiveSetup, MissingPictures } from "./pages/studio/LiveSetup";
 import Library from "./pages/Library";
 import ItemDetail from "./pages/ItemDetail";
 import Starter from "./pages/Starter";
@@ -227,6 +228,8 @@ export default function StaffRoutes() {
         <Route path="studio/ai" element={<AiSettings />} />
         <Route path="studio/fresh-start" element={<FreshStart />} />
         <Route path="studio/library-import" element={<LibraryImport />} />
+        <Route path="studio/live-setup" element={<LiveSetup />} />
+        <Route path="studio/missing-pictures" element={<MissingPictures />} />
         <Route path="studio/vibe-sources" element={<VibeSources />} />
         <Route path="studio/unused" element={<UnusedPictures />} />
         <Route path="studio/demo" element={<DemoData />} />

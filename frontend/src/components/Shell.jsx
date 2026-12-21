@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LiveSetupAutoShow } from "../pages/studio/LiveSetup";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, KeyRound, LogOut, Menu, Lock, Search } from "lucide-react";
 import { useArea } from "../lib/lg";
@@ -147,6 +148,7 @@ export default function Shell() {
         </div>
         <div className="mx-auto w-full max-w-[1480px] px-4 pb-24 pt-6 sm:px-6 md:px-10 lg:pt-8">
           <div className="mb-4 empty:hidden"><Breadcrumbs /></div>
+          <LiveSetupAutoShow />
           <Outlet />
         </div>
       </main>

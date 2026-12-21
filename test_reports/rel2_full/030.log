@@ -1,0 +1,171 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+....................s.....F.FF.......F.................................F [ 76%]
+........F.............                                                   [100%]
+=================================== FAILURES ===================================
+______________________________ test_bulk_activate ______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_bulk_activate():
+        gid = proj("Green Meadows")["id"]
+        assert call("POST", f"/societies/{gid}/looks/activate", token=D)[0] == 403
+        r = call("POST", f"/societies/{gid}/looks/activate", token=P)[1]
+        ph = next(x for x in r["not_ready"] if x["flat_type"] == "PH" and x["style"] == "Champagne Mist")
+        assert any("Terrace has no included default" in w for w in ph["reasons"])
+>       assert {x["flat_type"] for x in r["activated"]} == {"9Z"}
+E       AssertionError: assert {'9Z', 'TQ8'} == {'9Z'}
+E         
+E         Extra items in the left set:
+E         'TQ8'
+E         Use -v to get more diff
+
+test_vv_phase4b.py:186: AssertionError
+_____________________ test_copy_to_target_active_untouched _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+ft = {'id': '158bc0d68d9c', 'key': 'GM-TQ8', 'code': 'TQ8', 'site_id': 'dcd379aacebe', ...}
+
+    def test_copy_to_target_active_untouched(ft):
+        tgt = pkg(ft["id"], "modern")
+>       (st, j), _ = activate_pkg(tgt)
+                     ^^^^^^^^^^^^^^^^^
+
+test_vv_phase4b_iter8.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+p = {'id': '89b8363284ee', 'layout_id': '158bc0d68d9c', 'layout_key': 'GM-TQ8', 'theme': 'modern', ...}
+
+    def activate_pkg(p):
+        r = db.package_revs.find_one({"package_id": p["id"], "rev": p["draft_rev"]}, {"_id": 0})
+>       return call("POST", f"/package-revs/{r['id']}/activate", token=P), r
+                                             ^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+test_vv_phase4b_iter8.py:74: TypeError
+________________________ test_copy_to_stale_pointer_409 ________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+ft = {'id': '158bc0d68d9c', 'key': 'GM-TQ8', 'code': 'TQ8', 'site_id': 'dcd379aacebe', ...}
+
+    def test_copy_to_stale_pointer_409(ft):
+        tgt = pkg(ft["id"], "royal")
+>       (st, j), r = activate_pkg(tgt)
+                     ^^^^^^^^^^^^^^^^^
+
+test_vv_phase4b_iter8.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+p = {'id': '4f6b43438cf4', 'layout_id': '158bc0d68d9c', 'layout_key': 'GM-TQ8', 'theme': 'royal', ...}
+
+    def activate_pkg(p):
+        r = db.package_revs.find_one({"package_id": p["id"], "rev": p["draft_rev"]}, {"_id": 0})
+>       return call("POST", f"/package-revs/{r['id']}/activate", token=P), r
+                                             ^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+test_vv_phase4b_iter8.py:74: TypeError
+________________________ test_matrix_flat_view_and_l05 _________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_matrix_flat_view_and_l05():
+        aid, gid = proj("Aranya Heights")["id"], proj("Green Meadows")["id"]
+        t0 = time.time()
+        m = call("GET", f"/societies/{aid}/matrix", token=D)[1]
+        assert time.time() - t0 < 5 and len(m["rows"]) == 25 and m["coverage"] == {"active": 25 * live(), "cells": 25 * live()}
+        for c in (c for r in m["rows"] for g in r["categories"] for c in g["cells"]):
+            assert c["rooms_filled"] == c["rooms_in_scope"] and c["cover_asset"] and c["price"]["low"] > 0 and c["price_label"] == "Indicative — GST extra — before site measurement"
+        l05 = next(r for r in m["rows"] if r["code"] == "L05")
+        modern = next(g for g in l05["categories"] if g["theme"] == "modern")["cells"][0]
+        assert modern["style"] == "Graphite Line" and modern["package_id"] == db.packages.find_one({"layout_key": "L05", "theme": "modern", "style_no": 1})["id"]
+        v = call("GET", f"/societies/{gid}/flats/C-1102?theme=modern", token=D)[1]
+        assert v["flat_type"]["name"] == "3 BHK Type C" and [c["label"] for c in v["categories"]] == ["Minimal", "Modern", "Luxe"] and len(v["styles"]) == live("minimal")
+        for s in v["styles"]:
+            assert s["prepared"] and s["price"]["low"] > 0 and all(r["cover"]["kind"] in ("board", "render") for r in s["rooms"])
+>       ref = next(r["cover"]["reference"] for r in v["styles"][0]["rooms"] if r["cover"].get("reference"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+test_vv_phase4b.py:240: StopIteration
+__________________________ test_tv_privacy_and_follow __________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiIyOTE1Njc4OWE5NjA0ZTdjOThjYzk0NzNjNGE0MTlkMSIsImV4cCI6MTc5NzgxNDQ1MH0.TqlRt6MgAXi-wpWq59bUrbA0x1m-BjGHvm9ZawDX21Q'}
+fam = {'id': '2c028839082b', 'kind': 'family', 'ref': 'FS-2026-13834', 'name': 'TEST Six family', ...}
+
+    def test_tv_privacy_and_follow(tok, fam):
+        fid = fam["id"]
+        p = call("POST", f"/families/{fid}/present", token=tok["consultant"])[1]
+        code = call("POST", f"/present/{p['id']}/tv", token=tok["consultant"])[1]["code"]
+        t = call("POST", "/public/tv/claim", {"code": code})[1]["token"]
+        call("PATCH", f"/present/{p['id']}", {"chapter": "indesign", "show_prices": False, "focus": {"theme": "modern"}}, tok["consultant"])
+        st = call("GET", f"/public/tv/state?token={t}")[1]
+        blob = str(st)
+        assert st["indesign"]["theme"] == "modern" and "secretstaffnote" not in blob and "'price'" not in blob and "reaction" not in blob and "why" not in blob
+        call("PATCH", f"/present/{p['id']}", {"show_prices": True}, tok["consultant"])
+        assert "'price'" not in str(call("GET", f"/public/tv/state?token={t}")[1])  # QA1 (stale after PRES4): prices never reach the TV, even when asked
+        call("PATCH", f"/present/{p['id']}", {"chapter": "customise", "focus": {"room_id": fam["living"]}}, tok["consultant"])
+        st = call("GET", f"/public/tv/state?token={t}")[1]
+>       assert st["customise"]["focus_room"] == fam["living"] and "note" not in str(st["customise"]) and "favourites" not in str(st["customise"])
+               ^^^^^^^^^^^^^^^
+E       KeyError: 'customise'
+
+test_vv_phase6.py:154: KeyError
+____________________ test_override_reprices_only_that_flat _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+D = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTg0NDIyZC1kZTkzLTQ3MTgtYTI2Ny05ZTQ3NTJiYzA...kiOiJhNWJkMjc0NWNmMDc0ZDEzOTk0YTY0NDVmOTgyNzJhMiIsImV4cCI6MTc5NzgxNDQ3MH0.Yz9yokHqIbEDpKVLFBvu3AacKEhZg1GnqOryW2vuPuM'}
+gm = 'dcd379aacebe'
+
+    def test_override_reprices_only_that_flat(D, gm):
+        prof = requests.get(B + f"/masters/projects/{gm}/towers/C/flats/1102", headers=D, timeout=60).json()
+        fid = prof.get("id") or prof["flat"]["id"]
+        c0, _ = prices(D, gm, "C-1102")
+        d0, _ = prices(D, gm, "D-1102")
+        r = requests.patch(B + f"/masters/flats/{fid}/areas/MBR01", json={"L": 22, "W": 18}, headers=D, timeout=60)
+        assert r.status_code == 200, r.text
+        try:
+            c1, v = prices(D, gm, "C-1102")
+            d1, _ = prices(D, gm, "D-1102")
+            print("C before", c0["minimal-1"], "after", c1["minimal-1"])
+            assert d1 == d0
+            assert c1 != c0, "price did not change after override"
+        finally:
+            rr = requests.patch(B + f"/masters/flats/{fid}/areas/MBR01", json={"reset": True}, headers=D, timeout=60)
+            assert rr.status_code == 200
+        c2, _ = prices(D, gm, "C-1102")
+>       assert c2 == c0
+E       AssertionError: assert {'minimal-1':...7900000}, ...} == {'minimal-1':...6800000}, ...}
+E         
+E         Differing items:
+E         {'minimal-16': {'low': 90400000, 'high': 127900000}} != {'minimal-16': {'low': 96400000, 'high': 136800000}}
+E         {'minimal-20': {'low': 90200000, 'high': 129100000}} != {'minimal-20': {'low': 96700000, 'high': 138400000}}
+E         {'minimal-5': {'low': 87100000, 'high': 125600000}} != {'minimal-5': {'low': 93700000, 'high': 135200000}}
+E         {'minimal-19': {'low': 89600000, 'high': 127700000}} != {'minimal-19': {'low': 96500000, 'high': 137700000}}
+E         {'minimal-24': {'low': 89200000, 'high': 127600000}} != {'minimal-24': {'low': 95700000, 'high': 136900000}}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_vv_phase4b_iter7.py:46: AssertionError
+----------------------------- Captured stdout call -----------------------------
+C before {'low': 96500000, 'high': 137700000} after {'low': 96000000, 'high': 137000000}
+=========================== short test summary info ============================
+FAILED test_vv_phase4b.py::test_bulk_activate - AssertionError: assert {'9Z',...
+FAILED test_vv_phase4b_iter8.py::test_copy_to_target_active_untouched - TypeE...
+FAILED test_vv_phase4b_iter8.py::test_copy_to_stale_pointer_409 - TypeError: ...
+FAILED test_vv_phase4b.py::test_matrix_flat_view_and_l05 - StopIteration
+FAILED test_vv_phase6.py::test_tv_privacy_and_follow - KeyError: 'customise'
+FAILED test_vv_phase4b_iter7.py::test_override_reprices_only_that_flat - Asse...
+6 failed, 87 passed, 1 skipped in 265.68s (0:04:25)

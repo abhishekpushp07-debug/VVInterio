@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api, errWithRef } from "../../lib/api";
 import { PageHead } from "../../components/glass";
-import { VibeBoardsPart } from "./VibeImport";
+import { ImportState, VibeBoardsPart } from "./VibeImport";
 
 // Deploy: preview publishes its LIB1 reads (tags, decisions, crops by sb:// reference, seen products, flags, VB1 look-alikes); live imports them —
 // dry run with counts → type IMPORT → apply → Undo. Owner only.
@@ -21,7 +21,8 @@ function HomeJewelsPart() {
   const [typed, setTyped] = useState("");
   const [done, setDone] = useState(null);
   const [busy, setBusy] = useState(false);
-  const run = async (fn) => { setBusy(true); try { await fn(); } catch (e) { toast.error(errWithRef(e, "That didn't work")); } finally { setBusy(false); } };
+  const [err, setErr] = useState("");
+  const run = async (fn) => { setBusy(true); setErr(""); try { await fn(); } catch (e) { setErr(errWithRef(e, "That didn't work")); } finally { setBusy(false); } };
   const publish = () => run(async () => { const r = await api.post("/lib1/live/hj/publish"); toast.success(`Published · ${r.data.jewels} approved jewels`); });
   const dryRun = () => run(async () => { setDone(null); setDry((await api.post("/lib1/live/hj/import-from-preview", { dry_run: true })).data); });
   const apply = () => run(async () => { const r = await api.post("/lib1/live/hj/import-from-preview", { dry_run: false, confirm: typed }); setDone(r.data); setDry(null); setTyped(""); toast.success(`${r.data.jewels_to_add} Home Jewels added`); });
@@ -33,6 +34,7 @@ function HomeJewelsPart() {
     <div className="flex flex-wrap gap-2">
       <button type="button" disabled={busy} onClick={dryRun} className={`${btn} bg-ink text-white`} data-testid="hj-import-dry">Dry run</button>
       <button type="button" disabled={busy} onClick={publish} className={`${btn} text-ink ring-1 ring-ink/20`} data-testid="hj-import-publish">Publish Home Jewels (preview)</button>
+      <ImportState prefix="hj-import" busy={busy} err={err} done={!!done} />
     </div>
     {dry && <div className="space-y-3 rounded-2xl bg-paper p-4" data-testid="hj-import-dry-result">
       <p className="text-sm font-semibold text-ink">Bundle from {String(dry.bundle?.made_at || "").slice(0, 16).replace("T", " ")}</p>
@@ -53,10 +55,17 @@ function LibraryPart() {
   const [typed, setTyped] = useState("");
   const [done, setDone] = useState(null);
   const [busy, setBusy] = useState(false);
-  const run = async (fn) => { setBusy(true); try { await fn(); } catch (e) { toast.error(errWithRef(e, "That didn't work")); } finally { setBusy(false); } };
+  const [err, setErr] = useState("");
+  const run = async (fn) => { setBusy(true); setErr(""); try { await fn(); } catch (e) { setErr(errWithRef(e, "That didn't work")); } finally { setBusy(false); } };
   const publish = () => run(async () => { const r = await api.post("/lib1/live/bundle/publish"); toast.success(`Published · ${r.data.counts.inventory} pictures`, { description: r.data.path }); });
   const dryRun = () => run(async () => { setDone(null); setDry((await api.post("/lib1/live/bundle/import-from-preview", { dry_run: true })).data); });
-  const apply = () => run(async () => { const r = await api.post("/lib1/live/bundle/import-from-preview", { dry_run: false, confirm: typed }); setDone(r.data); setDry(null); setTyped(""); toast.success("Library imported"); });
+  const [job, setJob] = useState(null);  // LIVE1 P8: the import runs as a background job — % and stage without a reload
+  useEffect(() => {
+    if (!job || !["running", "queued"].includes(job.state)) return undefined;
+    const t = setInterval(() => api.get("/lib1/live/bundle/import-job").then((r) => { const j = r.data.job; setJob(j); if (j?.state === "done") { setDone({ batch: j.batch || r.data.undo_batch, ...j }); toast.success("Library imported"); } if (j?.state === "failed" || j?.state === "stopped") setErr(`Stopped at ${j.stage_label} · Ref ${j.ref || j.id?.slice(0, 8)}`); }).catch(() => {}), 1500);
+    return () => clearInterval(t);
+  }, [job]);
+  const apply = () => run(async () => { const r = await api.post("/lib1/live/bundle/import-job", { confirm: typed }); setJob(r.data); setDry(null); setTyped(""); });
   const undo = () => run(async () => { await api.post(`/lib1/live/bundle/undo/${done.batch}`); setDone(null); toast("Import undone"); });
   const counts = (r) => Object.entries(r).filter(([, v]) => typeof v === "number");
   return <div className="space-y-8" data-testid="library-import">
@@ -66,6 +75,7 @@ function LibraryPart() {
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={dryRun} className={`${btn} bg-ink text-white`} data-testid="library-import-dry">Dry run</button>
         <button type="button" disabled={busy} onClick={publish} className={`${btn} text-ink ring-1 ring-ink/20`} data-testid="library-import-publish">Publish this library (preview)</button>
+        <ImportState prefix="library-import" busy={busy || ["running", "queued"].includes(job?.state)} err={err} done={!!done} pct={job?.state === "running" ? job.pct : null} stage={job?.stage_label} />
       </div>
       {dry && <div className="space-y-3 rounded-2xl bg-paper p-4" data-testid="library-import-dry-result">
         <p className="text-sm font-semibold text-ink">Bundle from {String(dry.bundle?.made_at || "").slice(0, 16).replace("T", " ")} · would change:</p>

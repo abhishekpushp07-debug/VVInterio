@@ -1,0 +1,72 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+.....................................................s......FF.F         [100%]
+=================================== FAILURES ===================================
+___________________________ test_load_p75_528_flats ____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_load_p75_528_flats():
+        o = client_for("owner@vvinterio.test")
+        sid, liv = FX["session"], FX["spaces_marine"]["Living room"]
+        calls = {
+            "pack": lambda: o.get(f"/vv/flats/{FX['unit']}/pack"),
+            "inspo": lambda: o.get(f"/card1/{sid}/inspo", params={"space": liv}),
+            "hub": lambda: o.get(f"/card1/{sid}/hub"),
+            "copy_preview": lambda: o.post("/vv/copy/preview", json=FX["copy_body"]),
+        }
+        res = {}
+        for k, f in calls.items():
+            r, p = _p75(f)
+>           assert r.status_code == 200, (k, r.status_code, r.text[:200])
+E           AssertionError: ('pack', 404, '{"error":{"status":404,"code":"not_found","message":"Flat not found","reference":"VV-A74818E8ECE6"}}')
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+test_tscheck_rel1_load.py:35: AssertionError
+___________________________ test_coverage_six_towers ___________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_coverage_six_towers():
+        o = client_for("owner@vvinterio.test")
+        r = o.get("/vv/coverage", params={"include_tests": True})
+        rows = [x for x in r.json()["rows"] if FX["project"] in json.dumps(x) or "REL1" in str(x.get("project"))]
+        print(len(rows), {x.get("tower") for x in rows})
+        txt = json.dumps(rows)
+        assert r.status_code == 200, r.text[:200]
+        for t in ["Aqua", "Marine", "Olive", "Pearl", "Aries", "Orion"]:
+>           assert t in txt, t
+E           AssertionError: Aqua
+E           assert 'Aqua' in '[]'
+
+test_tscheck_rel1_load.py:49: AssertionError
+----------------------------- Captured stdout call -----------------------------
+0 set()
+______________________________ test_tv_state_fast ______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_tv_state_fast():
+        r, p = _p75(lambda: httpx.get(f"{API}/public/tv/state", params={"token": FX["tv"]}), n=20)
+>       assert r.status_code == 200 and p <= 2000, (r.status_code, p)
+E       AssertionError: (410, 33.22327899513766)
+E       assert (410 == 200)
+E        +  where 410 = <Response [410 Gone]>.status_code
+
+test_tscheck_rel1_load.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED test_tscheck_rel1_load.py::test_load_p75_528_flats - AssertionError: (...
+FAILED test_tscheck_rel1_load.py::test_coverage_six_towers - AssertionError: ...
+FAILED test_tscheck_rel1_load.py::test_tv_state_fast - AssertionError: (410, ...
+3 failed, 60 passed, 1 skipped in 44.68s

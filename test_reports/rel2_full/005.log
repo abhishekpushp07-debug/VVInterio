@@ -1,0 +1,39 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_safety_no_prices_fit1_frozen _______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <httpx.Client object at 0xfd8e4483d810>
+
+    def test_safety_no_prices_fit1_frozen(owner):
+        n_ai = ai_calls()
+        for t in ("minimal", "modern", "royal"):
+            d = meet(owner, t)
+            assert d["mode"] == "fit" and d["has_sizes"] is True and len(d["made_for_flat"]) >= 3
+            s = json.dumps(d, ensure_ascii=False)
+            assert "₹" not in s and not re.search(r'"(price|rate|amount|mrp|cost)"\s*:', s), t
+        fid = "a0780b1361d8"
+        rv = owner.get(f"/families/{fid}/review").json()
+>       assert rv["versions"]
+               ^^^^^^^^^^^^^^
+E       KeyError: 'versions'
+
+test_tscheck_fm2_tag_cov_safety.py:59: KeyError
+=========================== short test summary info ============================
+FAILED test_tscheck_fm2_tag_cov_safety.py::test_safety_no_prices_fit1_frozen
+1 failed, 19 passed in 28.61s

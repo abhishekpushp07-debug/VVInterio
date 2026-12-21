@@ -1,0 +1,140 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+..............................................F....F..............F.F... [ 74%]
+...........s.............                                                [100%]
+=================================== FAILURES ===================================
+________________________________ test_refusals _________________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <httpx.Client object at 0xfb5bd3c2ba50>
+S = {'sid': '1cab78b80dd5', 'towers': {'T1': '2e52e16c48cd', 'T2': 'b68e9f1b2a51'}, 'flats': {'T1': '5346627d174b', 'T2': ...f-d875305a583a', 'place_kind': 'tower', 'place_id': '2e52e16c48cd', 'name': 'tscheck Hettich catalogue.pdf', ...}, ...}
+
+    def test_refusals(owner, S):
+        import pymupdf
+        t = S["towers"]["T2"]
+        before = len(owner.get(f"/spec-pdf/tower/{t}").json()["pdfs"])
+        many = pymupdf.open()
+        for _ in range(301):
+            many.new_page()
+        cases = {"enc.pdf": (encrypted_pdf(), "password-protected"), "broken.pdf": (broken_pdf(), "damaged"), "notes.pdf": (b"hello", "not a PDF"),
+                 "many.pdf": (many.tobytes(), "301 pages — the limit is 300")}
+        for name, (data, why) in cases.items():
+            r = owner.post(f"/spec-pdf/tower/{t}", files={"file": (name, data, "application/pdf")})
+            assert r.status_code == 400 and why in r.json()["error"]["message"], (name, r.text[:200])
+>       assert len(owner.get(f"/spec-pdf/tower/{t}").json()["pdfs"]) == before
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+test_pdf1_catalogue_public.py:189: AssertionError
+_________________________________ test_rights __________________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <httpx.Client object at 0xfb5bd3c2ba50>
+consultant = <httpx.Client object at 0xfb5bd02bb990>
+S = {'sid': '1cab78b80dd5', 'towers': {'T1': '2e52e16c48cd', 'T2': 'b68e9f1b2a51'}, 'flats': {'T1': '5346627d174b', 'T2': ...f-d875305a583a', 'place_kind': 'tower', 'place_id': '2e52e16c48cd', 'name': 'tscheck Hettich catalogue.pdf', ...}, ...}
+
+    def test_rights(owner, consultant, S):
+        fd = client_for("frontdesk@vvinterio.test")
+        t, jid = S["towers"]["T1"], S["job"]["id"]
+        cid = S["d"]["pages"][5]["candidates"][0]["id"]
+        for c in (consultant, fd):
+            assert c.post(f"/spec-pdf/tower/{t}", files={"file": ("a.pdf", PDF, "application/pdf")}).status_code == 403
+            assert c.get(f"/spec-pdf/jobs/{jid}").status_code == 403
+            assert c.post(f"/spec-pdf/jobs/{jid}/add", json={"ids": [cid], "category_id": "x"}).status_code == 403
+            assert c.post(f"/spec-pdf/candidates/{cid}/crop", json={"x": 0, "y": 0, "w": 0.5, "h": 0.5}).status_code == 403
+            assert c.get(f"/spec-pdf/candidates/{cid}/thumb").status_code == 403
+            assert c.get(f"/spec-pdf/tower/{t}").status_code == 200
+>           assert c.get(f"/spec-pdf/jobs/{jid}/original").status_code == 200
+E           AssertionError: assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+E            +    where <Response [404 Not Found]> = get('/spec-pdf/jobs/pdf-d875305a583a/original')
+E            +      where get = <httpx.Client object at 0xfb5bd02bb990>.get
+
+test_pdf1_catalogue_public.py:225: AssertionError
+_________________________ test_q1421_leaks_five_flats __________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+O = <httpx.Client object at 0xffbe0bc24b90>
+W = {'sid': '74c2502ff306', 'towers': {'T1': 'c00095256732'}, 'flats': {'T1': {'101': '16f808e937d3', '201': '5d94cec897fb'}}, 'tower_items': ['sp-45ecf4e680a3', 'sp-d30f01c7421f', 'sp-619b1fdef919'], ...}
+
+    def test_q1421_leaks_five_flats(O, W):
+        bad = {f"pic:{p['id']}" for p in DB.pictures.find({"$or": [{"status": {"$nin": SHOWN}}, {"reuse_blocked": {"$exists": True}}, {"test_only": True}]}, {"_id": 0, "id": 1})}
+        bad |= {f"card:{a['id']}" for a in DB.asset_cards.find({"status": "draft"}, {"_id": 0, "id": 1})}
+        bad |= {f"board:{b['code']}" for b in DB.boards.find({"mb23_status": {"$ne": "approved"}}, {"_id": 0, "code": 1})}
+        bad |= {f"item:{i['id']}" for i in DB.items.find({"status": {"$ne": "approved"}}, {"_id": 0, "id": 1})}
+        bad |= {f"spec:{s['id']}" for s in DB.spec_items.find({"archived_at": {"$ne": None}}, {"_id": 0, "id": 1})}
+        assert "board:MB-512" in bad
+        iid = W["other_item"]
+        flats = [W["unit"], W["flats"]["T1"]["201"]] + [u["id"] for u in DB.units.find({"site_id": {"$nin": ["personal-homes", W["other"]["sid"], W["sid"]]}}, {"_id": 0, "id": 1}).limit(3)]
+        try:
+>           assert O.patch(f"/spec/items/{iid}", json={"private": True}).json()["private"] is True
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'private'
+
+test_pool1_review.py:112: KeyError
+
+During handling of the above exception, another exception occurred:
+
+O = <httpx.Client object at 0xffbe0bc24b90>
+W = {'sid': '74c2502ff306', 'towers': {'T1': 'c00095256732'}, 'flats': {'T1': {'101': '16f808e937d3', '201': '5d94cec897fb'}}, 'tower_items': ['sp-45ecf4e680a3', 'sp-d30f01c7421f', 'sp-619b1fdef919'], ...}
+
+    def test_q1421_leaks_five_flats(O, W):
+        bad = {f"pic:{p['id']}" for p in DB.pictures.find({"$or": [{"status": {"$nin": SHOWN}}, {"reuse_blocked": {"$exists": True}}, {"test_only": True}]}, {"_id": 0, "id": 1})}
+        bad |= {f"card:{a['id']}" for a in DB.asset_cards.find({"status": "draft"}, {"_id": 0, "id": 1})}
+        bad |= {f"board:{b['code']}" for b in DB.boards.find({"mb23_status": {"$ne": "approved"}}, {"_id": 0, "code": 1})}
+        bad |= {f"item:{i['id']}" for i in DB.items.find({"status": {"$ne": "approved"}}, {"_id": 0, "id": 1})}
+        bad |= {f"spec:{s['id']}" for s in DB.spec_items.find({"archived_at": {"$ne": None}}, {"_id": 0, "id": 1})}
+        assert "board:MB-512" in bad
+        iid = W["other_item"]
+        flats = [W["unit"], W["flats"]["T1"]["201"]] + [u["id"] for u in DB.units.find({"site_id": {"$nin": ["personal-homes", W["other"]["sid"], W["sid"]]}}, {"_id": 0, "id": 1}).limit(3)]
+        try:
+            assert O.patch(f"/spec/items/{iid}", json={"private": True}).json()["private"] is True
+            leaks = {}
+            for f in flats:
+                keys = {x["key"] for x in all_pool(O, f)[0]}
+                leaks[f] = sorted(keys & (bad | {f"spec:{iid}"}))[:5]
+            # inside its own place the private item still shows in the Specific list, so not in pool; elsewhere excluded
+            print("leaks", leaks)
+            assert not any(leaks.values())
+        finally:
+>           assert O.patch(f"/spec/items/{iid}", json={"private": False}).json()["private"] is False
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'private'
+
+test_pool1_review.py:121: KeyError
+____________________ test_cache_invalidation_on_spec_change ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+O = <httpx.Client object at 0xffbe0bc24b90>
+W = {'sid': '74c2502ff306', 'towers': {'T1': 'c00095256732'}, 'flats': {'T1': {'101': '16f808e937d3', '201': '5d94cec897fb'}}, 'tower_items': ['sp-45ecf4e680a3', 'sp-d30f01c7421f', 'sp-619b1fdef919'], ...}
+
+    def test_cache_invalidation_on_spec_change(O, W):
+        iid = W["other_item"]
+        ward = cat(O, "Wardrobe")["id"]
+        sofa = cat(O, "Sofa")["id"]
+        try:
+            O.patch(f"/spec/items/{iid}", json={"category_id": ward})
+>           x = next(i for i in all_pool(O, W["unit"], source="home")[0] if i["id"] == iid)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+test_pool1_review.py:147: StopIteration
+=========================== short test summary info ============================
+FAILED test_pdf1_catalogue_public.py::test_refusals - assert 0 == 1
+FAILED test_pdf1_catalogue_public.py::test_rights - AssertionError: assert 40...
+FAILED test_pool1_review.py::test_q1421_leaks_five_flats - KeyError: 'private'
+FAILED test_pool1_review.py::test_cache_invalidation_on_spec_change - StopIte...
+4 failed, 92 passed, 1 skipped in 98.53s (0:01:38)

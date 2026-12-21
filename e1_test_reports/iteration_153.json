@@ -1,0 +1,18 @@
+{
+  "phase": "37 (vvc3)",
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "notes": "Fixtures: borrowed VV family 44a70c393ea3 (tscheck GAL2 tscheck-vvc3-ui), returned afterwards. Its deals, payments, agreements, docs and receipts were deleted and the family no longer exists. The pytest fixtures clean up after themselves. Settings: pdf_in_meeting=false, fc_swap=true. Receipt and agreement PDFs open through a blob URL in a new tab or download (Money.jsx openPdf). There is no embedded viewer, but this behaves the same as on the Families profile. I did not separately check for paid AI calls; nothing in these flows calls AI.",
+  "checks": [
+    {"criterion": "JRN-1900 rename", "name": "vv-list-renamed", "lane": "browser", "status": "passed", "evidence": "h1 and tab read 'Families of Veena Vatika'; search box 'Search families'; 'Add family' button shown; 0 visible lines containing customer(s); 0 overflow at 1280"},
+    {"criterion": "JRN-1901/1902/1903/1906 VV profile sections, payment with GST, receipt, agreement, overflow 1280/1024, no 'customer'", "name": "vv-profile-sections-payment-agreement", "lane": "browser", "status": "passed", "evidence": "All 10 vv-sec-* sections in the specified order; payment of 11,800 at 18% GST showed the GST split and appeared with a VV-R- receipt; receipt PDF opened; agreement made, sent and signed copy uploaded, versions list shows Signed; Confirmed selections section present; 0 'customer' lines; 0 overflow at 1280/1024"},
+    {"criterion": "JRN-1901/1906 phone 390 folded sections", "name": "vv-profile-390-folded", "lane": "browser", "status": "passed", "evidence": "Sections measure through timeline start with aria-expanded=false; tapping the payments toggle opens it and shows the VV-R- receipt; 0 overflow at 390"},
+    {"criterion": "JRN-1904 front desk hidden controls", "name": "vv-profile-frontdesk-no-money", "lane": "browser", "status": "passed", "evidence": "Front desk VV profile has 0 vv-sec-payments, 0 vv-sec-agreement, 0 pay-add, 0 agreement-make; fixture amounts not visible"},
+    {"criterion": "JRN-1902/1903 payment+receipt+agreement API", "name": "test_tscheck_vvc3_sdet.py::test_payment_receipt_and_agreement", "lane": "backend", "status": "passed", "evidence": "PUT deal with gst_pct 18 -> 200; POST payments -> 200, receipt_no VV-R-*; GET receipt.pdf -> 200 %PDF; POST agreements -> 200; agreement pdf %PDF; send -> 200; signed upload -> 200; GET money lists agreement status Signed"},
+    {"criterion": "JRN-1904 front desk API 403", "name": "test_tscheck_vvc3_sdet.py::test_frontdesk_money_403", "lane": "backend", "status": "passed", "evidence": "Front desk: GET money, POST payments, POST agreements and PUT deal all return 403"},
+    {"criterion": "JRN-1902/1905 same record + no amounts in Heart/Summary/book/TV", "name": "test_tscheck_vvc3.py (builder suite, 3 tests)", "lane": "backend", "status": "passed", "evidence": "3 passed in 40s: same record, payment shown on both profiles, amounts absent from meeting, book and TV, renamed messages API unchanged"}
+  ]
+}

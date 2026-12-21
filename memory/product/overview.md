@@ -105,6 +105,12 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-84 | Beautiful family profile: one place for flat, rooms, sizes, designs, hearts, PDFs, measurement, documents, payments, agreement, timeline; Present from it | Consultant / Owner | CUS1–CUS2 |
 | F-85 | Site measurement + documents on the family (sizes, photos, files in object storage, private) | Consultant / Designer | CUS1 |
 | F-86 | Deal, payments (GST optional — percentage and/or amount, both optional), receipts, deal agreement PDF + signed copy | Owner / Sales Manager / Consultant | CUS2 |
+| F-87 | Meeting Confirm always works: Heart Confirm and a Summary "Final confirmation" freeze a version with no selection needed, and never build a PDF | Consultant / Family | MEET3 |
+| F-88 | Summary "Products from the vibe": one section per room, each vibe product with a Keep toggle (default ON = accept; OFF = rejected) | Consultant / Family | MEET3 |
+| F-89 | PDF out of the presentation: the family profile (Families + Families of Veena Vatika) lists confirmed versions with Create PDF → Download (staff make it 24–72 h later) | Owner / Consultant / Designer | MEET3 |
+| F-90 | Vibe boards on live: Home Vibe + Designs boards travel to production through "Import library from preview"; Vibe Board finish (book/TV for new kinds, every look in Show All) | Owner / Consultant | VBL1 |
+| F-91 | Inspiration polish: Specific section categories as the same horizontal chip bar + rows as World of Aesthetics; False ceiling sources swapped (WoA's good set first in Inspirational); WoA category search with main items first | Consultant / Family | INSP6 |
+| F-92 | Families of Veena Vatika: rename "Customers", and the VV family profile gets the full family profile (measurement, documents, quotation, payments, receipts, agreement, timeline, confirmed selections) | Owner / Consultant | VVC3 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |
@@ -175,6 +181,8 @@ Build cycles (each has its own requirement.md + journeys.md, written right befor
 - 20 Dec 2026 (later): VV1 passed independent E2E. Phase 2 MOD1 builder-done — model flats + spaces (/vv/models/:id), Model dropdown + bulk apply on the tower page, one pack resolver (flat → model → tower → project). Programme code stays self-contained: backend vv1.py + mod1.py, frontend src/pages/vv/.
 - 20 Dec 2026 (later): MOD1 passed independent E2E. Phase 3 PAT1 builder-done — patterns per space (3–10, shared from tower / project, one In walkthrough, hide per flat, Needs attention on confirmed models); backend pat1.py plugs into mod1 hooks.
 - Dec 2026 (Present 2.0 programme closeout): PAT1 (it95/retest), PROD1 (it97), PDF2 (it98), SYNC1 (it99), PRE1 (it100), SUPA1 (it101; new Supabase project us-east-1, 50 MB/file, Mirror OFF, no existing asset copied), SUPA2 7-day trial (it102; preview only, ends 25 Dec 23:03 IST), CARD1 (it103), PRE3 (it104→105), PRE4 (it106), PRE5 (it107), COPY1 (it108→109), REL1 web release readiness (it110→111; production_pack.md + signoff.md in rel1/), APP3 phone parity (it112→113) — all passed independent E2E. Nothing deployed; Owner publishes. Region decision: keep us-east-1 (media streams through our US server). Next: Owner sign-off + real-phone checklist, then NEON phases 13–17.
+
+- OWNER LIVE FEEDBACK (after the 21 Dec evening deploy; full CTO authority, no questions): MEET3 → [meet3/requirement](meet3/requirement.md) · [journeys](meet3/journeys.md) (Confirm always works, vibe Keep toggle, PDF moved to the family profile) → VBL1 (Vibe boards to live + VB2 finish) → INSP6 (Specific horizontal, False ceiling swap, WoA category search main-first) → VVC3 (Families of Veena Vatika + full profile) → LIVE1 UI finish + HJ book page → APP5 phone/tablet parity → REL3. Plan: [plan_vibe.md](plan_vibe.md).
 
 Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updates the in-app ledger only for pockets that were actually tested.
 

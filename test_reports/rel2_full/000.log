@@ -1,0 +1,67 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+.......s..E..ss....................F...F..                               [100%]
+==================================== ERRORS ====================================
+___________________ ERROR at setup of test_retitles_library ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+s = <requests.sessions.Session object at 0xf8ecc868e550>
+
+    @pytest.fixture(scope="module")
+    def library(s):
+        r = s.get(f"{BASE}/api/families/{FAM}/posters")
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-25BF84BCA282"}}
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_t1_m57h.py:38: AssertionError
+=================================== FAILURES ===================================
+_____________________ test_caught_blocked_call_still_fails _____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_caught_blocked_call_still_fails():
+        d = "/app/backend/qa1_inner_tmp"
+        os.makedirs(d, exist_ok=True)
+        try:
+            open(f"{d}/test_inner.py", "w").write(INNER)
+            env = {k: v for k, v in os.environ.items() if k != "VV_ALLOW_PAID_TESTS" and not k.startswith("PYTEST_XDIST")}
+            r = subprocess.run(["python3", "-m", "pytest", "-q", "-n", "0", "-p", "no:cacheprovider", f"{d}/test_inner.py"], cwd="/app/backend",
+                               capture_output=True, text=True, timeout=120, env=env)
+            assert r.returncode != 0, r.stdout[-500:]
+>           assert "QA1: test attempted an AI provider call" in r.stdout and "api.openai.com" in r.stdout, r.stdout[-800:]
+E           AssertionError: 
+E           assert ('QA1: test attempted an AI provider call' in '')
+E            +  where '' = CompletedProcess(args=['python3', '-m', 'pytest', '-q', '-n', '0', '-p', 'no:cacheprovider', '/app/backend/qa1_inner_tmp/test_inner.py'], returncode=1, stdout='', stderr='/usr/local/bin/python3: No module named pytest\n').stdout
+
+test_qa1_zero_spend.py:52: AssertionError
+_______________ test_heart_kitchen_pattern_visible_then_removed ________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <httpx.Client object at 0xf8ecb8c1b410>
+
+    def test_heart_kitchen_pattern_visible_then_removed(owner):
+        d = owner.get(f"/card1/{SID}/inspo", params={"space": KITCHEN}).json()
+>       assert d["vv"] is True
+               ^^^^^^^
+E       KeyError: 'vv'
+
+test_tscheck_app3_mobile.py:12: KeyError
+=========================== short test summary info ============================
+FAILED test_qa1_zero_spend.py::test_caught_blocked_call_still_fails - Asserti...
+FAILED test_tscheck_app3_mobile.py::test_heart_kitchen_pattern_visible_then_removed
+ERROR test_t1_m57h.py::test_retitles_library - AssertionError: {"error":{"sta...
+2 failed, 36 passed, 3 skipped, 1 error in 18.85s

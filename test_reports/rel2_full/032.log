@@ -1,0 +1,51 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+........s.......s.Fs..............s......s.............................. [ 97%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________ test_x912_count_once_guard __________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_x912_count_once_guard():
+        # QA1 (isolation): the app's Motor client binds to the first event loop in a worker; run the guard in its own process
+        import json
+        import subprocess
+        c = db.concepts.find_one({}, {"_id": 0, "family": 1, "name": 1, "form": 1, "mechanism": 1})
+        code = ("import asyncio, json, sys; sys.path.insert(0, '/app/backend'); from dotenv import load_dotenv; load_dotenv('/app/backend/.env'); import growth\n"
+                "c = json.loads(sys.argv[1])\n"
+                "async def go():\n"
+                "    return [await growth.guard(c['family'], {'name': 'Another ' + c['name'], 'form': c['form'], 'mechanism': c['mechanism']}),\n"
+                "            await growth.guard(c['family'], {'name': 'Hanging pod chair', 'form': 'suspended pod', 'mechanism': 'ceiling hook swivel'})]\n"
+                "print(json.dumps(asyncio.run(go())))")
+        p = subprocess.run(["python3", "-c", code, json.dumps(c)], capture_output=True, text=True, timeout=120, cwd="/app/backend")
+>       dup, new = json.loads(p.stdout.strip().splitlines()[-1])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_vv_phase9a.py:104: IndexError
+=============================== warnings summary ===============================
+tests/test_vvc2_present_api.py::TestTestCustomer::test_next_due_today_overdue_clear
+  /root/.venv/lib/python3.11/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Class-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'cust' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_vv_phase9a.py::test_x912_count_once_guard - IndexError: list inde...
+1 failed, 68 passed, 5 skipped, 1 warning in 83.13s (0:01:23)

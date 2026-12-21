@@ -1,0 +1,135 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+........F.................F.......F.......F...FF...F.................    [100%]
+=================================== FAILURES ===================================
+___________________ test_mbr5_boards_in_meeting_and_gallery ____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <httpx.Client object at 0xfcb0cf1a5650>
+
+    def test_mbr5_boards_in_meeting_and_gallery(o):
+        bs = {b["code"] for b in DB.boards.find({"mbr5": "rescued", "mb23_status": "approved"}, {"code": 1})}
+        moved = DB.boards.count_documents({"mbr5": "rescued", "mbr6": {"$regex": "^held"}})  # MBR6: held for a truth fix
+        assert len(bs) + moved == 9  # M5.7g: MB-474, MB-123 rejected; 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
+>       lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+test_tscheck_mbr5.py:57: KeyError
+____________________ test_mbr4_boards_credited_and_visible _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <httpx.Client object at 0xf81f5f0d4790>
+
+    def test_mbr4_boards_credited_and_visible(o):
+        bs = list(DB.boards.find({"mbr4": "rescued", "mb23_status": "approved"}, {"code": 1, "mb23_credits": 1}))
+        assert len(bs) + DB.boards.count_documents({"mbr4": "rescued", "mbr6": {"$regex": "^held"}}) == 30  # MBR6 held some for a truth fix
+        ai = {p["id"] for p in DB.pictures.find({"source": "AI (Gemini)"}, {"id": 1})}
+        n = 0
+        for b in bs:
+            for c in b["mb23_credits"]:
+                if c.get("picture_id") in ai:
+                    n += 1
+                    assert c["name"] in ("AI-made picture · VV Interio", "AI-made for VV Interio") and c["source"] == "AI (Gemini)", b["code"]  # MBR6 may place VIBE AI photos
+        assert n >= 30
+>       lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+test_tscheck_mbr4.py:64: KeyError
+______________________________ test_meeting_count ______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <httpx.Client object at 0xfcb0cee51f90>
+
+    def test_meeting_count(o):
+>       p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+test_tscheck_mbr4_sdet.py:60: KeyError
+________________________ test_meeting_354_all_approved _________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+own = <httpx.Client object at 0xfcb0cee50e10>
+
+    def test_meeting_354_all_approved(mdb, own):
+>       shown = {p["code"] for p in own.get(f"/families/{FID}/posters").json()["posters"] if p["code"].startswith("MB-")}
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+test_tscheck_mbr2_sdet.py:76: KeyError
+____________________ test_rejected_hidden_and_meeting_count ____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <httpx.Client object at 0xfcb0cf477490>
+
+    def test_rejected_hidden_and_meeting_count(o):
+        B = {b["code"]: b for b in o.get("/mb23/boards").json()["boards"]}
+        assert all(B[c]["mb23_status"] == "rejected" for c in REJ)
+        for c in REJ:
+            d = DB.boards.find_one({"code": c})
+            assert d["mb23_review"]["decision"] == "rejected" and d["mb23_review"]["reason"], c
+>       p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+test_tscheck_mbr3_sdet.py:49: KeyError
+______________________________ test_spend_safety _______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <httpx.Client object at 0xfcb0cf477490>
+
+    def test_spend_safety(o):
+        assert DB.ai_calls.count_documents({"kind": "mbr3_image"}) == 139  # scoped to MBR3: its own ledger lines (later phases add their own kinds)
+        sw = o.get("/paid-ai").json()["switches"]
+        assert sw["mbr3"] is False and sw["price_narrative"] is True
+>       assert not any(v for k, v in sw.items() if k != "price_narrative")
+E       assert not True
+E        +  where True = any(<generator object test_spend_safety.<locals>.<genexpr> at 0xfcb0e7985460>)
+
+test_tscheck_mbr3_sdet.py:59: AssertionError
+______________________________ test_jrn912_counts ______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <httpx.Client object at 0xfcb0cecbbb10>
+
+    def test_jrn912_counts(o):
+        g = o.get("/inspiration/boards", params={"per": 1}).json()
+        tog = DB.boards.count_documents({"mb23_review.reason": {"$regex": "^tscheck"}})  # mbr2_sdet may briefly un-approve one in parallel
+        assert approved() - tog <= g["total"] <= approved() and not set(g["order"]) & REJ  # TST1: live approved library, not the 423 snapshot
+>       p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+test_tscheck_mbr5_sdet.py:29: KeyError
+=============================== warnings summary ===============================
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_tscheck_mbr5.py::test_mbr5_boards_in_meeting_and_gallery - KeyErr...
+FAILED test_tscheck_mbr4.py::test_mbr4_boards_credited_and_visible - KeyError...
+FAILED test_tscheck_mbr4_sdet.py::test_meeting_count - KeyError: 'posters'
+FAILED test_tscheck_mbr2_sdet.py::test_meeting_354_all_approved - KeyError: '...
+FAILED test_tscheck_mbr3_sdet.py::test_rejected_hidden_and_meeting_count - Ke...
+FAILED test_tscheck_mbr3_sdet.py::test_spend_safety - assert not True
+FAILED test_tscheck_mbr5_sdet.py::test_jrn912_counts - KeyError: 'posters'
+7 failed, 62 passed, 2 warnings in 13.89s

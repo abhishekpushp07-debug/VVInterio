@@ -81,9 +81,10 @@ def pics(n, seed):
     return out
 
 
-def drop(name=NAME):
+def drop(name=NAME, site_ids=None):
+    """site_ids (LIVE1 P38): only these exact registered test sites — never a site matched by name alone."""
     o = client_for("owner@vvinterio.test")
-    for s in db.sites.find({"vv1": True, "test_only": True, "name": name}):
+    for s in db.sites.find({"vv1": True, "test_only": True, "name": name, **({"id": {"$in": list(site_ids)}} if site_ids is not None else {})}):
         sid = s["id"]
         o.post(f"/storage/supabase/trial/drop-site/{sid}")
         units = [u["id"] for u in db.units.find({"site_id": sid})]

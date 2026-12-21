@@ -1,0 +1,227 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+....F........................s.F...............................FFFFFFFF. [ 69%]
+......................FF........                                         [100%]
+=================================== FAILURES ===================================
+____________________________ test_complex_free_read ____________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <requests.sessions.Session object at 0xfb55a5877250>
+
+    def test_complex_free_read(owner):
+        p = review(owner)
+        p2 = emb(p[2])
+        assert len(p2) == 4 and {c["pick"]["name"] for c in p2} >= {"Aria lamp"} and "LA-300" in {c["suggested"].get("code") for c in p2}
+        p3 = emb(p[3])
+        assert len(p3) == 6 and all(c["pick"]["name"] for c in p3)
+        p6 = emb(p[6])
+        assert len(p6) == 3 and {c["pick"]["category"] for c in p6} == {"Cushion", "Lamp", "Vase"}
+        p7 = emb(p[7])
+>       assert len(p7) == 1 and p7[0]["confidence"] < 0.6 and p7[0]["review"] is True
+E       AssertionError: assert (4 == 1)
+E        +  where 4 = len([{'id': 'pc-07aaefba5c59', 'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-84a11edff9e2', 'page': 7, 'kind':...'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-eff55a2413d0', 'page': 7, 'kind': 'embedded', 'w': 316, ...}])
+
+test_iter116_pdfpower_api.py:90: AssertionError
+___________________________ test_indesign_hero_strip ___________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+consultant = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIzYmE3ZTNiYzI2ZTc0MWRkODgwNmVmMDdhYzhmODBmZCIsImV4cCI6MTc5NzgxMzc4NH0.TUquMoLcElI1DZB8ukaXxNcJQ-NgW5MtmmWJRKaQhx8'}
+
+    def test_indesign_hero_strip(consultant):
+        r = requests.get(f"{BASE_URL}/api/families/{FAM}/indesign", params={"theme": "minimal"}, headers=consultant, timeout=T)
+        assert r.status_code == 200, r.text[:300]
+        sts = r.json()["styles"]
+        assert sts
+        for s in sts:
+>           assert s.get("hero"), s["style_id"]
+E           AssertionError: minimal-6
+E           assert None
+E            +  where None = <built-in method get of dict object at 0xfb963eb32b40>('hero')
+E            +    where <built-in method get of dict object at 0xfb963eb32b40> = {'style_id': 'minimal-6', 'name': 'Chalk Linen', 'label': 'Minimal 06', 'code': 'MIN-06', ...}.get
+
+test_id3_pictures_api.py:146: AssertionError
+______________________________ test_vv_model_type ______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+o = <requests.sessions.Session object at 0xfb963e76f850>
+k = <requests.sessions.Session object at 0xfb963e744d10>
+
+    def test_vv_model_type(o, k):
+        t = o.get(f"{BASE}/vv/models/{VV_MODEL}/indesign-type").json()
+>       assert t["guessed"] is True and t["bedrooms"] == 3 and t["label"] == "3 BHK · 3C", t
+               ^^^^^^^^^^^^
+E       KeyError: 'guessed'
+
+test_ind2_iter123.py:53: KeyError
+_______________________________ test_heart_rooms _______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+k = <requests.sessions.Session object at 0xfb963e744d10>
+
+    def test_heart_rooms(k):
+        for sid, first in ((OLD_SID, "Main bedroom"), (VV_SID, "Living room")):
+            d = k.get(f"{BASE}/card1/{sid}/heart-rooms").json()
+>           assert d["spaces"] and d["spaces"][0]["name"] == first
+                   ^^^^^^^^^^^
+E           KeyError: 'spaces'
+
+test_ind2_iter123.py:69: KeyError
+_________________________ test_covers_unique[minimal] __________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+k = <requests.sessions.Session object at 0xfb963e744d10>, theme = 'minimal'
+
+    @pytest.mark.parametrize("theme", ["minimal", "modern", "royal"])
+    def test_covers_unique(k, theme):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": theme, "unit_id": OLD_UNIT}).json()
+>       assert d["styles"], f"no styles for {theme}"
+               ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:76: KeyError
+__________________________ test_covers_unique[modern] __________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+k = <requests.sessions.Session object at 0xfb963e744d10>, theme = 'modern'
+
+    @pytest.mark.parametrize("theme", ["minimal", "modern", "royal"])
+    def test_covers_unique(k, theme):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": theme, "unit_id": OLD_UNIT}).json()
+>       assert d["styles"], f"no styles for {theme}"
+               ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:76: KeyError
+__________________________ test_covers_unique[royal] ___________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+k = <requests.sessions.Session object at 0xfb963e744d10>, theme = 'royal'
+
+    @pytest.mark.parametrize("theme", ["minimal", "modern", "royal"])
+    def test_covers_unique(k, theme):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": theme, "unit_id": OLD_UNIT}).json()
+>       assert d["styles"], f"no styles for {theme}"
+               ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:76: KeyError
+_________________________ test_earlier_reactions_read __________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+k = <requests.sessions.Session object at 0xfb963e744d10>
+
+    def test_earlier_reactions_read(k):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": "minimal", "unit_id": OLD_UNIT}).json()
+>       r = {s["style_id"]: s.get("reaction") for s in d["styles"]}
+                                                       ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:93: KeyError
+_______________________ test_heart_maybe_keeps_reactions _______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+k = <requests.sessions.Session object at 0xfb963e744d10>
+
+    def test_heart_maybe_keeps_reactions(k):
+>       before = mongo_reactions()
+                 ^^^^^^^^^^^^^^^^^
+
+test_ind2_iter123.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def mongo_reactions():
+        env = dict(l.split("=", 1) for l in open("/app/backend/.env").read().splitlines() if "=" in l)
+        url, dbn = env["MONGO_URL"].strip('"'), env["DB_NAME"].strip('"')
+>       out = subprocess.run(["mongosh", "--quiet", f"{url}/{dbn}", "--eval",
+                              f'JSON.stringify((db.projects.findOne({{id:"{OLD_FAM}"}},{{_id:0,sels:1}})||{{}}).sels["{OLD_UNIT}"].reactions)'],
+                             capture_output=True, text=True).stdout.strip().splitlines()[-1]
+E       IndexError: list index out of range
+
+test_ind2_iter123.py:37: IndexError
+_______________________ test_vv_hearts_all_kinds_and_tv ________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+k = <requests.sessions.Session object at 0xfb963e744d10>
+
+    def test_vv_hearts_all_kinds_and_tv(k):
+>       sp = k.get(f"{BASE}/card1/{VV_SID}/heart-rooms").json()["spaces"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'spaces'
+
+test_ind2_iter123.py:114: KeyError
+_____________________ test_per_design_marks_and_analytics ______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+cons = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIwZTdjYTA3NmVmYzA0NzllOGVjOTAzMWNhYWMyZGYxOSIsImV4cCI6MTc5NzgxMzg3OX0.o3DV8UAUg48E_6fNZ2AVUlM1-6KucEzZksRlacnp6a8'}
+owner = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiI4MTJlYzQzZDZlMGY0NzVmOTAyOTU0YzhlZmYzNWRlZSIsImV4cCI6MTc5NzgxMzg3OX0.Ci-EGOlMn2aYLSQPOFz_Zh1DvhG9AIlAfusv9oRF5zw'}
+
+    def test_per_design_marks_and_analytics(cons, owner):
+>       pair = find_shared(cons)
+               ^^^^^^^^^^^^^^^^^
+
+test_iter40_fixes.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_iter40_fixes.py:35: in find_shared
+    v = view(h, theme)
+        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+h = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIwZTdjYTA3NmVmYzA0NzllOGVjOTAzMWNhYWMyZGYxOSIsImV4cCI6MTc5NzgxMzg3OX0.o3DV8UAUg48E_6fNZ2AVUlM1-6KucEzZksRlacnp6a8'}
+theme = 'minimal'
+
+    def view(h, theme):
+        r = requests.get(f"{BASE}/families/{FID}/indesign?theme={theme}", headers=h, timeout=30)
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_iter40_fixes.py:29: AssertionError
+_____________________ test_react_pic_wrong_design_rejected _____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+cons = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIwZTdjYTA3NmVmYzA0NzllOGVjOTAzMWNhYWMyZGYxOSIsImV4cCI6MTc5NzgxMzg3OX0.o3DV8UAUg48E_6fNZ2AVUlM1-6KucEzZksRlacnp6a8'}
+
+    def test_react_pic_wrong_design_rejected(cons):
+>       v = view(cons, "minimal")
+            ^^^^^^^^^^^^^^^^^^^^^
+
+test_iter40_fixes.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+h = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIwZTdjYTA3NmVmYzA0NzllOGVjOTAzMWNhYWMyZGYxOSIsImV4cCI6MTc5NzgxMzg3OX0.o3DV8UAUg48E_6fNZ2AVUlM1-6KucEzZksRlacnp6a8'}
+theme = 'minimal'
+
+    def view(h, theme):
+        r = requests.get(f"{BASE}/families/{FID}/indesign?theme={theme}", headers=h, timeout=30)
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+test_iter40_fixes.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED test_iter116_pdfpower_api.py::test_complex_free_read - AssertionError:...
+FAILED test_id3_pictures_api.py::test_indesign_hero_strip - AssertionError: m...
+FAILED test_ind2_iter123.py::test_vv_model_type - KeyError: 'guessed'
+FAILED test_ind2_iter123.py::test_heart_rooms - KeyError: 'spaces'
+FAILED test_ind2_iter123.py::test_covers_unique[minimal] - KeyError: 'styles'
+FAILED test_ind2_iter123.py::test_covers_unique[modern] - KeyError: 'styles'
+FAILED test_ind2_iter123.py::test_covers_unique[royal] - KeyError: 'styles'
+FAILED test_ind2_iter123.py::test_earlier_reactions_read - KeyError: 'styles'
+FAILED test_ind2_iter123.py::test_heart_maybe_keeps_reactions - IndexError: l...
+FAILED test_ind2_iter123.py::test_vv_hearts_all_kinds_and_tv - KeyError: 'spa...
+FAILED test_iter40_fixes.py::test_per_design_marks_and_analytics - assert 404...
+FAILED test_iter40_fixes.py::test_react_pic_wrong_design_rejected - assert 40...
+12 failed, 91 passed, 1 skipped in 137.11s (0:02:17)

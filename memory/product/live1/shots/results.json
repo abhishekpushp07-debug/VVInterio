@@ -1,0 +1,52 @@
+{
+ "live_setup_1280": {
+  "steps": [
+   "live-step-owner-done",
+   "live-step-supabase-done",
+   "live-step-import-todo",
+   "live-step-hj_import-done",
+   "live-step-vibe_import-done",
+   "live-step-vibe_504-done",
+   "live-step-hj_372-done",
+   "live-step-reader-todo",
+   "live-step-fresh-todo",
+   "live-step-looked-todo"
+  ],
+  "state": "6 of 9 done",
+  "overflow": 0
+ },
+ "missing_1280": {
+  "rows": 2,
+  "tile_reupload": 1,
+  "overflow": 0
+ },
+ "live_setup_390": {
+  "steps": [
+   "live-step-owner-done",
+   "live-step-supabase-done",
+   "live-step-import-todo",
+   "live-step-hj_import-done",
+   "live-step-vibe_import-done",
+   "live-step-vibe_504-done",
+   "live-step-hj_372-done",
+   "live-step-reader-todo",
+   "live-step-fresh-todo",
+   "live-step-looked-todo"
+  ],
+  "state": "6 of 9 done",
+  "overflow": 0
+ },
+ "missing_390": {
+  "rows": 2,
+  "tile_reupload": 1,
+  "overflow": 0
+ },
+ "banner": "2 pictures are missing\nRe-upload or mark as gone",
+ "vibe_state_while": "Working\u2026",
+ "vibe_state_after": 0,
+ "designer_live_setup": {
+  "page": 0,
+  "text": "Search\nCtrl K\nNew\n\nOnly the owner can open Live setup \u00b7 Ref VV-BC7E9A08E509"
+ },
+ "designer_banner": 1
+}

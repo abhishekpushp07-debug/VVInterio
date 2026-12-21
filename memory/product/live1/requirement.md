@@ -67,3 +67,22 @@ Q-2470 Tag: Live.Broken  Scale: broken-image icons visible on any surface for a 
 Q-2471 Tag: Live.Reup  Scale: taps from the missing tile to the fixed picture  Meter: browser script  Must: ≤ 3  Plan: 2
 Q-2472 Tag: Live.Kept  Scale: asset keys changed or confirmed version SHAs changed by a re-upload  Meter: DB + SHA diff  Must: 0  Plan: 0
 Q-2473 Tag: Live.Prog  Scale: seconds between progress updates while importing  Meter: API poll  Must: ≤ 5  Plan: ≤ 2
+
+## Phase 38 addendum: resume after MEET3, VBL1, INSP6, VVC3 (CTO decisions)
+Resume the LIVE1 UI pockets listed in PAUSED.md: P2, P4, P6, P8, P10 and P11. Add these items:
+- **Live setup lists every import step, in order.** The steps are: sign in → storage status → Import library → Import Home Jewels → Import Vibe boards → check the Vibe Board shows "504 vibes" → check Home Jewels shows 372.
+  - Each step auto-ticks from real state on live. For example, the Vibe boards step ticks when live has Home Vibe boards.
+- **Import progress (P8) covers the Library card.** The Home Jewels and Vibe boards cards show at least a "Working… / Done / Stopped · Ref" state, and their Undo stays one tap.
+- **The Home Jewels book page is checked.** When a family hearts jewels and confirms, the profile's Create PDF includes a Home Jewels page with each jewel's photo, name, credit and room.
+  - The page appears only when the family has hearted jewels. No prices are shown.
+- **Test hygiene.**
+  - `e1_tests/test_tscheck_vvc2.py`'s fixture must create and delete only exact registered ids. The site-wide drop removed 45 test-site families during VVC3; I verified all 45 were test (vvc1c54 prefix or in test_registry).
+  - Every snapshot from now on stores the id, name and site of each record, not only a hash.
+  - Fix or explain the pre-existing failures `test_vvc2::test_visit_booking…` (409) and `test_tscheck_fix1_public` (4 failing with "Model not found").
+- **Trash archiving** runs in small chunks under the disk guard. It never restarts the container. Report how many rows remain.
+
+- REQ-2580 [always] Live setup shall list the Library, Home Jewels and Vibe boards imports as steps that auto-tick from live state.
+- REQ-2581 [event] When the Owner starts any import card, the system shall show its state (working, done, stopped with a Ref) without a page reload.
+- REQ-2582 [event] When Create PDF runs for a version with hearted jewels, the system shall include a Home Jewels page with each jewel's photo, name, credit and room.
+- REQ-2583 [unwanted] If the version has no hearted jewels, then the system shall leave out the Home Jewels page.
+- REQ-2584 [always] Test fixtures shall delete only records whose exact ids they registered.

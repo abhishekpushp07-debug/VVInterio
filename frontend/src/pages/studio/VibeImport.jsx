@@ -25,6 +25,13 @@ function GateState({ batch }) {
     <Link to="/studio/vibe-sources" className="font-semibold underline underline-offset-2" data-testid="vibe-import-sources-link">See Vibe Board sources</Link></p>;
 }
 
+export function ImportState({ prefix, busy, err, done, pct = null, stage }) {  // LIVE1 P38: Working / Done / Stopped · Ref, live
+  if (busy) return <p className="w-full text-sm font-semibold text-ink/70" role="status" data-testid={`${prefix}-state`}>Working…{pct !== null && pct !== undefined ? ` ${pct}%` : ""}{stage ? ` · ${stage}` : ""}</p>;
+  if (err) return <p className="w-full text-sm font-semibold text-[#A2384B]" role="alert" data-testid={`${prefix}-state`}>Stopped · {err}</p>;
+  if (done) return <p className="w-full text-sm font-semibold text-[#1E5B2E]" data-testid={`${prefix}-state`}>Done</p>;
+  return null;
+}
+
 export function VibeBoardsPart() {
   const [dry, setDry] = useState(null);
   const [typed, setTyped] = useState("");
@@ -42,6 +49,7 @@ export function VibeBoardsPart() {
     <div className="flex flex-wrap gap-2">
       <button type="button" disabled={busy} onClick={dryRun} className={`${btn} bg-ink text-white`} data-testid="vibe-import-dry">{busy && !done ? "Working…" : "Dry run"}</button>
       <button type="button" disabled={busy} onClick={publish} className={`${btn} text-ink ring-1 ring-ink/20`} data-testid="vibe-import-publish">Publish vibe boards (preview)</button>
+      <ImportState prefix="vibe-import" busy={busy} err={err} done={!!done} />
     </div>
     {err && <p role="alert" className="rounded-2xl bg-[#F6E1E4] p-3 text-sm font-semibold text-[#A2384B]" data-testid="vibe-import-error">{err} · nothing was changed</p>}
     {dry && <div className="space-y-3 rounded-2xl bg-paper p-4" data-testid="vibe-import-dry-result">

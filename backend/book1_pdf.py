@@ -288,6 +288,8 @@ def page(c, b, p, cache):
             if im:
                 cover_img(c, im, x, y, gw, gh, 8)
             text(c, h.get("title") or "", x, y - 13, "BkSans", 7.5, MUTED, gw)
+            if h.get("credit"):  # LIVE1 P38: Home Jewels carry their photo credit
+                text(c, h["credit"], x, y - 23, "BkSans", 6, MUTED, gw)
         if p.get("more"):
             c.setFont("BkSerifIt", 11)
             c.setFillColorRGB(*MUTED)

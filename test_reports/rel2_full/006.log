@@ -1,0 +1,88 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+..........................F.........FF.F.....                            [100%]
+=================================== FAILURES ===================================
+_________________________ test_coverage_matches_after __________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+owner = <httpx.Client object at 0xfbe5e33aac10>
+
+    def test_coverage_matches_after(owner):
+        after = json.load(open("/app/test_reports/qa1/coverage_now.json"))  # latest snapshot (QA1 m8: size checks use the group's smallest room)
+        for cat in ("False ceiling", "Crockery / bar"):
+            assert after["per_category"][cat]["pictures"] > 50
+        lays = owner.get("/fm2br/layouts").json()["layouts"]
+        exp = {x["id"]: x for x in after["per_flat_type"]}
+        checked = 0
+        for l in lays[:6]:
+            r = owner.get(f"/fm2br/coverage/{l['id']}")
+            assert r.status_code == 200, r.text
+            tot = r.json()["totals"]
+            if l["id"] in exp:
+>               assert tot["pictures"] == exp[l["id"]]["pictures"], (l, tot, exp[l["id"]])
+E               AssertionError: ({'id': 'cd629889a000', 'name': '2 BHK Type A', 'code': '2A'}, {'pictures': 56, 'gap': 94}, {'flat_type': '2 BHK Type ...{'Exact fit': 64, 'Rooms like yours': 0, 'Approved VV visualisation': 6, 'Similar look': 5, ...}, 'pictures': 75, ...})
+E               assert 56 == 75
+
+test_tscheck_fm4a_http.py:60: AssertionError
+______________ test_share_link_private_no_prices_expires_revokes _______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = <httpx.Client object at 0xfa3ad8250b90>
+
+    def test_share_link_private_no_prices_expires_revokes(mdb, owner):
+        d, made = mdb
+        r = owner.post(f"/families/{FID}/shares", json={})
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+test_tscheck_fm5.py:34: AssertionError
+_______________________ test_note_staff_only_to_timeline _______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = <httpx.Client object at 0xfa3ad8250b90>
+
+    def test_note_staff_only_to_timeline(mdb, owner):
+        d, _ = mdb
+        assert httpx.post(f"{BASE}/families/{FID}/notes", json={"text": NOTE}, timeout=30).status_code == 401
+>       assert owner.post(f"/families/{FID}/notes", json={"text": "   "}).status_code in (400, 422)  # 422 in practice (accepted)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 404 in (400, 422)
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = post('/families/1741ed7d2279/notes', json={'text': '   '})
+E        +      where post = <httpx.Client object at 0xfa3ad8250b90>.post
+
+test_tscheck_fm5.py:71: AssertionError
+________________________ test_note_timeline_and_rights _________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_note_timeline_and_rights():
+        o = client_for("owner@vvinterio.test")
+        assert o.post(f"/families/{FID}/notes", json={"text": ""}).status_code in (400, 422)
+        r = o.post(f"/families/{FID}/notes", json={"text": "tscheck-gaps note"})
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+test_tscheck_fm5_gaps.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED test_tscheck_fm4a_http.py::test_coverage_matches_after - AssertionErro...
+FAILED test_tscheck_fm5.py::test_share_link_private_no_prices_expires_revokes
+FAILED test_tscheck_fm5.py::test_note_staff_only_to_timeline - AssertionError...
+FAILED test_tscheck_fm5_gaps.py::test_note_timeline_and_rights - assert 404 =...
+4 failed, 41 passed in 66.20s (0:01:06)

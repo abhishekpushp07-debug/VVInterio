@@ -1,0 +1,20 @@
+{
+  "iteration": 150,
+  "phase": "34 (meet3)",
+  "mode": "retest",
+  "passed": 6,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Tester residue: the first rerun of the old meet3-heart-summary-confirm-keep script (it assumed Final confirmation goes straight through, but now it opens hub-confirm-sheet) left the fixture coffee table set to 'skipped'. I put it back with POST /roomplan/1a5ab5c416c1/tick, and the fixture now matches its baseline (coffee table kept / rug rejected / sofa hearted; pdf_in_meeting=false). The make-again check added PDF revisions r2 and r3 to Version 9 (87e717a96b5e), a version an earlier backend test run created. These are new revisions only; r1 is unchanged."}
+  ],
+  "checks": [
+    {"criterion": "Retest iteration_149 HIGH bug (JRN-1862/1865)", "name": "meet3-heart-summary-confirm-keep", "lane": "browser", "status": "passed", "evidence": "Heart: 'Confirmed' (disabled) -> untick plan-tick -> enabled 'Confirm v10' -> re-tick -> 'Confirmed' disabled. Summary: 'v9 confirmed' disabled -> Keep OFF -> enabled 'Final confirmation · v10' -> opens confirm sheet -> Keep choosing (no version made) -> Keep ON -> 'v9 confirmed' disabled. No 'From your vibe' text and no PDF/preview/options/versions controls while switch OFF."},
+    {"criterion": "Coverage gap: PDF in meeting switch ON", "name": "meet3-pdf-switch-on-390-tv", "lane": "browser", "status": "passed", "evidence": "At 390: Studio toggle ON -> Summary shows book2-preview-btn, book2-options-btn, hub-versions-btn; Preview book opens book-reader and paired TV shows tv-book. Toggle OFF -> after reload none of these controls show and tv-book is gone. Switch left OFF (API confirms pdf_in_meeting=false)."},
+    {"criterion": "Coverage gap: Make again in UI", "name": "meet3-profile-make-again", "lane": "browser", "status": "passed", "evidence": "/families/64b2b99c2cb9 row Version 9: Make again -> 'Download r2' (rerun: r3); confirmed-revs lists 'Earlier: r1'; clicking r1 downloads 'Version 9 r1.pdf' (1,021,446 bytes)."},
+    {"criterion": "Regression of passed checks", "name": "meet3-profile-confirmed-card", "lane": "browser", "status": "passed", "evidence": "confirmed-selections card shows rows, 'Ready for PDF' and make buttons."},
+    {"criterion": "Regression of passed checks", "name": "test_tscheck_meet3.py", "lane": "backend", "status": "passed", "evidence": "pytest test_tscheck_meet3.py + test_tscheck_meet3_roles.py: 8 passed in 45.6s"},
+    {"criterion": "Regression of passed checks", "name": "test_tscheck_meet3_roles.py", "lane": "backend", "status": "passed", "evidence": "included in 8 passed run"}
+  ]
+}

@@ -1,0 +1,68 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+.........................................F......                         [100%]
+=================================== FAILURES ===================================
+________________________________ test_no_spend _________________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python
+
+h = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiIxZmI4MDNlMTU2OWI0MTkxOWU5ZDc3NzQyMTg0NjdhZCIsImV4cCI6MTc5NzgxMjU5Nn0.Y7elezsmKl8r65NMThAhh2Gj2Q6XjM-YMWJgJt67cts'}
+
+    def test_no_spend(h):
+        r = httpx.get(f"{B}/paid-ai", headers=h)
+        assert r.status_code == 200, r.text
+        sw = r.json()["switches"]
+        assert sw["mbr3"] is False and sw["mbr4"] is False and sw["mbr5"] is False
+>       assert DB.ai_calls.count_documents({"kind": {"$nin": ["vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}}) == 1810  # VIBE2/VIBE3 spend on their own ledger kinds and caps
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 15443 == 1810
+E        +  where 15443 = count_documents({'kind': {'$nin': ['vibe2_image', 'vibe3_image', 'mbr6_image', 'mbr6b_image']}})
+E        +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls').count_documents
+E        +      where Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls') = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database').ai_calls
+
+test_tscheck_vibe1_nospend.py:20: AssertionError
+=============================== warnings summary ===============================
+e1_tests/test_tscheck_tst1_cors.py::test_unhandled_500_has_cors_headers
+  /app/backend/server.py:315: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+e1_tests/test_tscheck_tst1_cors.py::test_unhandled_500_has_cors_headers
+e1_tests/test_tscheck_tst1_cors.py::test_unhandled_500_has_cors_headers
+  /root/.venv/lib/python3.11/site-packages/fastapi/applications.py:4681: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+e1_tests/test_tscheck_tst1_cors.py::test_unhandled_500_has_cors_headers
+  /app/backend/server.py:326: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_tscheck_vibe1_nospend.py::test_no_spend - AssertionError: assert ...
+1 failed, 47 passed, 4 warnings in 26.48s

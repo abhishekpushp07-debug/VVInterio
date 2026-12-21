@@ -114,8 +114,18 @@ async def plan_pages(uid):
     return out
 
 
-def jewel_tile(i):  # HJ3: jewels print from the large variant; the JSON reader gets the same large URL
-    return {**tile(i), "img": f"/api/media/{i['asset_id']}/large", "variant": "large"} if i.get("asset_id") else tile(i)
+def jewel_tile(i):  # HJ3: jewels print from the large variant; the JSON reader gets the same large URL. LIVE1 P38: + the photo credit, never a price
+    t = {**tile(i), "img": f"/api/media/{i['asset_id']}/large", "variant": "large"} if i.get("asset_id") else tile(i)
+    return {**t, "credit": i["credit"]} if i.get("credit") else t
+
+
+async def jewel_groups(rooms):
+    """Hearted jewels per room with their photo credit (Home Jewels page); rooms without jewels are left out — no jewels, no page."""
+    import hj3
+    ids = [(str(j["key"]).split(":", 1)[-1] if str(j.get("key", "")).startswith("jewel:") else str(j.get("id"))) for sp in rooms for j in sp.get("jewels") or []]
+    cr = {i["id"]: f"Photo: {i.get('author') or 'Unknown'} · {hj3.licence_label(i.get('licence'))}"
+          async for i in db.hj_items.find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "author": 1, "licence": 1})} if ids else {}
+    return [(sp["name"], [{**j, "credit": cr.get((str(j["key"]).split(":", 1)[-1] if str(j.get("key", "")).startswith("jewel:") else str(j.get("id"))))} for j in sp["jewels"]]) for sp in rooms if sp.get("jewels")]
 
 
 def vbr(room_plan):
@@ -208,7 +218,7 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False, frozen=None):  # 
         gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") not in LOOKS]))
         pages += loved_pages("Inspiration", [g for g in gs if g[1]], eyebrow)
     if on(opts, "jewels"):  # HJ3: hearted (approved) jewels per room, up to 6 a page
-        pages += loved_pages("Home Jewels", [(sp["name"], sp["jewels"]) for sp in rooms if sp.get("jewels")], eyebrow, PER_JEWEL)
+        pages += loved_pages("Home Jewels", await jewel_groups(rooms), eyebrow, PER_JEWEL)
     pages += note1.pages_of("Notes · Whole home", nts.get("whole") or [], 1, eyebrow)
     if on(opts, "remarks"):
         pages += note1.pages_of("Remarks", rem, 1, eyebrow)
@@ -241,7 +251,7 @@ async def older_filtered(fid, uid, book):
     jw = []
     if on(opts, "jewels"):  # HJ3: hearted jewels per room (only when there are some — otherwise the very same book)
         h = await hrt1.heart_data(fid, uid)
-        jw = loved_pages("Home Jewels", [(sp["name"], sp["jewels"]) for sp in h["rooms"] if sp.get("jewels")], (book["pages"][-1] if book["pages"] else {}).get("eyebrow"), PER_JEWEL)
+        jw = loved_pages("Home Jewels", await jewel_groups(h["rooms"]), (book["pages"][-1] if book["pages"] else {}).get("eyebrow"), PER_JEWEL)
     if not off and not jw:
         return book
     pages = [{k: v for k, v in p.items() if "notes" not in off or k not in ("notes", "notes_more")} for p in book["pages"] if p["kind"] not in off]

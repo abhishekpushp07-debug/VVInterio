@@ -7,6 +7,7 @@ import { Chip, Photo, PrimaryButton, QuietButton } from "../components/glass";
 import { StartMeeting } from "../components/meeting/StartMeeting";
 import { StartHere } from "../components/nav/StartHere";
 import { WhereBanner } from "./studio/Sto3Panel";
+import { MissingBanner } from "./studio/LiveSetup";
 
 const VVR = ["Owner", "Designer", "Consultant", "Front desk"];
 
@@ -57,6 +58,7 @@ export default function Home() {
   const ref = (code) => s.refs?.find((r) => r.code === code)?.asset_id;
   return (
     <div>
+      <MissingBanner />
       <FocusProject role={user?.role} />
       <section className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
         <div className="animate-rise">

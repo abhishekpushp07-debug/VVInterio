@@ -179,10 +179,20 @@ async def setup(user=Depends(owner)):
     fr = await db.fresh_start_runs.find_one({}, {"_id": 0, "at": 1, "by": 1, "restored": 1}, sort=[("at", -1)])
     owner_ok = user["role"] == "Owner" and (not live or user.get("email", "").lower() == "mani@vvinterio.com")
     looked = st.get("looked_version") == VERSION
+    import vb1  # LIVE1 P38: each import step ticks from what this site really has
+    hj = await db.hj_items.count_documents({"status": "approved", "uitest": {"$exists": False}, "fixture": {"$exists": False}})  # what the Home Jewels page shows (bundle rule)
+    hv, ds = await db.vibe_boards.count_documents({}), await db.boards.count_documents({"type": "design"})
+    looks = len(await vb1.merged())
+    hjb = await db.hj_bundle_imports.find_one({"reverted_at": None}, {"_id": 0, "id": 1}, sort=[("at", -1)])
+    vbb = await db.vibe_bundle_imports.find_one({"reverted_at": None}, {"_id": 0, "id": 1}, sort=[("at", -1)])
     steps = [
         {"id": "owner", "label": "Signed in as the Owner (Manishankar)", "done": owner_ok, "detail": user.get("email"), "go": "/studio/home"},
         {"id": "supabase", "label": "New uploads go to Supabase", "done": where == "supabase" and bool(last), "detail": (last or {}).get("created_at") or "no real upload yet" if where == "supabase" else "going to Emergent", "go": "/studio/asset-sync"},
         {"id": "import", "label": "The library import is done", "done": bool(imp), "detail": {"batch": (imp or {}).get("batch"), "at": (job or {}).get("finished_at"), "counts": (job or {}).get("counts")} if imp else None, "go": "/studio/library-import"},
+        {"id": "hj_import", "label": "Home Jewels imported", "done": hj > 0, "detail": {"approved": hj, "batch": (hjb or {}).get("id")}, "go": "/studio/library-import"},
+        {"id": "vibe_import", "label": "Vibe boards imported", "done": hv > 0, "detail": {"home_vibe": hv, "designs": ds, "batch": (vbb or {}).get("id")}, "go": "/studio/library-import"},
+        {"id": "vibe_504", "label": "The Vibe Board shows 504 vibes", "done": looks == 504, "detail": {"vibes": looks}, "go": "/studio/vibe-sources"},
+        {"id": "hj_372", "label": "Home Jewels shows 372", "done": hj == 372, "detail": {"jewels": hj}, "go": "/studio/home-jewels"},
         {"id": "reader", "label": "The live reader is ON", "done": bool(sw.get("lib1_live")), "detail": {"on": bool(sw.get("lib1_live")), "month_inr": spend}, "go": "/studio/ai"},
         {"id": "fresh", "label": "Fresh start (optional, status only)", "done": None, "status_only": True, "detail": fr, "go": "/studio/fresh-start"},
         {"id": "looked", "label": "Looked at the new parts", "done": looked, "manual": True, "go": "/gallery",

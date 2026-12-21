@@ -1,0 +1,61 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+bringing up nodes...
+
+.......................................................FF                [100%]
+=================================== FAILURES ===================================
+_________________________ test_book1_book_hearts_share _________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_book1_book_hearts_share():
+        c = client_for("consultant@vvinterio.test")
+>       assert c.get(f"/book/families/{F}").status_code == 200
+E       AssertionError: assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = get('/book/families/7211078ba654')
+E        +      where get = <httpx.Client object at 0xfcfd6a3b1210>.get
+
+test_tscheck_book1_vibe2.py:20: AssertionError
+_____________________ test_frozen_selection_pdfs_unchanged _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_frozen_selection_pdfs_unchanged():
+        ref = json.load(open("/app/memory/product/vibe1/guard_v2_end.json"))["selection_pdfs"]
+        now = {}
+        for p in DB.projects.find({"kind": "family", "name": {"$not": {"$regex": "tscheck", "$options": "i"}}}, {"_id": 0, "id": 1, "sels": 1}):
+            for s in (p.get("sels") or {}).values():
+                for v in s.get("versions") or []:
+                    now[f"{p['id']}:{v.get('ref')}"] = v.get("pdf_hash")
+>       assert now == ref
+E       AssertionError: assert {'8275bbe47ca...ce433f8b9e5b'} == {'a0780b1361d...bd2b188', ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Right contains 3 more items:
+E         {'a0780b1361d8:SEL-2026-00201-v1': 'e7313441f5c92648605044f859948bc7b32fac3d26c0651ddadb7ba2d344eb2c',
+E          'a0780b1361d8:SEL-2026-00201-v2': '37c3df1c2a91ddf7ff721174615a8a25d2598dae33491cbf13262bcc74d27533',
+E          'a0780b1361d8:SEL-2026-00201-v3': 'b1dd0ebef1e4d69e47c2561c7eb906f08f357ca3d8aea1830e48d581ec8b3497'}
+E         Use -v to get more diff
+
+test_tscheck_book1_vibe2.py:42: AssertionError
+=============================== warnings summary ===============================
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_tscheck_book1_vibe2.py::test_book1_book_hearts_share - AssertionE...
+FAILED test_tscheck_book1_vibe2.py::test_frozen_selection_pdfs_unchanged - As...
+2 failed, 55 passed, 2 warnings in 81.00s (0:01:20)

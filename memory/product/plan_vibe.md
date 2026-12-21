@@ -29,3 +29,15 @@ The Owner delegated every decision to the CTO. The earlier plan_perfect phases 1
 | 31b | LIVE1 | Missing picture tile + one-tap re-upload (staff), Live setup page (auto-ticked post-deploy checks), Import progress bar (background job, resumable). Web. 12 pockets. Spec: live1/. |
 | 32 | APP5 | Phone/tablet (Expo) parity for phases 25–31: full-screen gallery, effective room plan, Vibe Board, Notes/Remarks, Upload your dream, missing tile. Built by the Expo specialist. |
 | 33 | REL3 | Final full verification, HJ approval + bundle, release sign-off. |
+
+## Owner live feedback after the 21 Dec evening deploy (CTO order, Owner: "you decide, don't stop")
+Live shows ~100 vibes because production has no Home Vibe `vibe_boards` (no import path existed) and likely no Design boards: 41 Inspirational + 60 palettes = 101.
+| # | Code | Scope |
+|---|---|---|
+| 34 | MEET3 | Heart Confirm always works (no selection needed); Summary "Products from the vibe" section with a Keep toggle (default ON); Summary "Final confirmation"; no PDF in the presentation (switch "PDF in meeting" OFF); family profile "Confirmed selections" → Create PDF → Download (Families + VV profile). P0: resume preview jobs, trace the 2 missing hearts. Spec: meet3/. |
+| 35 | VBL1 | Vibe boards bundle (Home Vibe + Designs + posters/renders by reference, insert-only, dry run/IMPORT/Undo) in "Import library from preview"; Show All lists every look; VB2 P13–P15, P18–P19 finish (book/TV for new kinds, Vibe search, speed, diff). |
+| 36 | INSP6 | Specific categories as the WoA horizontal chip bar + rows; False ceiling swap Inspirational ↔ WoA (Inspiration tab only, Owner switch, reversible); WoA category search, main items first (VB2 P16–P17). |
+| 37 | VVC3 | Rename "Customers" → "Families of Veena Vatika"; VV profile reuses the Families profile sections (measurement, documents, quotation, payments, receipts, agreement, timeline) on the same record and with the same role gates. |
+| 38 | LIVE1 | Finish the UI (missing picture tile, Missing pictures page, Live setup page, import progress), the HJ book page check, and safe chunked trash archiving. |
+| 39 | APP5 | Phone/tablet (Expo) parity for 25–38. |
+| 40 | REL3 | Final full verification and release sign-off. |
