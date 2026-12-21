@@ -7,6 +7,7 @@ import { src } from "../cards/Card";
 import { ProductTile } from "./ProductTile";
 import { Swatch } from "./VibeCard";
 import { useBelowBar } from "./useBelowBar";
+import { useBackLevel } from "../backstack";
 
 // VB1 — board detail: the board exactly as stored (never altered), its swatches and room boards, then "In this board" and "Also in this vibe" by category.
 const byCat = (list) => list.reduce((a, p) => { const k = p.category_label || "More pieces"; (a[k] = a[k] || []).push(p); return a; }, {});
@@ -24,6 +25,7 @@ function Group({ title, note, list, palette, testid }) {
 }
 
 export function BoardDetail({ code, inUse, onUse, onClose, onBoard }) {
+  useBackLevel(true, onClose);  // LIVE2: phone / browser back closes this level
   const [d, setD] = useState(null);
   const [cur, setCur] = useState(code);
   useEffect(() => { setD(null); api.get(`/vb1/boards/${cur}`).then((r) => { setD(r.data); onBoard?.(r.data); }).catch((e) => { if (e?.response?.status === 404 && e.response.data?.error?.code === "vibe_removed") { toast("This vibe was removed"); onClose(); } else setD({ error: errMsg(e) }); }); }, [cur]);  // eslint-disable-line react-hooks/exhaustive-deps -- the TV follows
@@ -32,7 +34,7 @@ export function BoardDetail({ code, inUse, onUse, onClose, onBoard }) {
   const top = useBelowBar();
   return <div className="fixed inset-x-0 bottom-0 z-[15] overflow-y-auto rounded-t-[28px] bg-paper shadow-[0_-20px_40px_-30px_rgba(31,42,55,0.4)]" style={{ top }} role="dialog" aria-modal="true" aria-label={v?.title || "Vibe board"} data-testid="vb-detail">
     <header className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-paper/90 px-4 py-3 backdrop-blur-xl sm:px-8">
-      <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink hover:bg-paper-2" data-testid="vb-detail-back"><ArrowLeft className="h-4 w-4" />Back</button>
+      <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink hover:bg-paper-2" data-testid="vb-detail-back"><ArrowLeft className="h-4 w-4" />Back</button><span className="truncate text-sm text-ink/55" data-testid="vb-detail-crumbs">InDesign › Vibe Board › <b className="font-semibold text-ink">{d?.title || d?.name || code}</b></span>
       {v && <button type="button" onClick={() => onUse(v, d.board)} className="min-h-[44px] rounded-full bg-ink px-6 text-sm font-semibold text-white transition-transform active:scale-[0.98]" data-testid="vb-detail-use">{v.colours_only ? "Use these colours" : "Use this vibe"}</button>}
     </header>
     {!d && <div className="mx-auto grid max-w-[1500px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.15fr_1fr]" data-testid="vb-detail-loading"><div className="aspect-[4/5] animate-pulse rounded-[28px] bg-paper-2" /><div className="space-y-4"><div className="h-10 w-2/3 animate-pulse rounded-full bg-paper-2" /><div className="h-4 w-1/2 animate-pulse rounded-full bg-paper-2" /></div></div>}

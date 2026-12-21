@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AlertTriangle, Archive, Check, Circle, Eye, FileText, Footprints, Images, Trash2, Upload } from "lucide-react";
@@ -68,7 +69,7 @@ function Plan({ m, kind, onSaved }) {
   };
   return <div id={`vv-target-plan${kind}`} className="rounded-2xl border border-forest/10 bg-white/50 p-4" data-testid={`vv-plan-${kind}`}>
     <div className="mb-3 text-sm font-semibold">{kind.toUpperCase()} plan</div>
-    {p ? <a href={`${process.env.REACT_APP_BACKEND_URL}/api${p.file}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl bg-paper-2" data-testid={`vv-plan-${kind}-open`}>
+    {p ? <a href={`${API_BASE}/api${p.file}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl bg-paper-2" data-testid={`vv-plan-${kind}-open`}>
       {p.asset_id ? <img src={media(p.asset_id, "card")} alt={p.name} className="aspect-[4/3] w-full object-cover" data-testid={`vv-plan-${kind}-thumb`} />
         : <div className="grid aspect-[4/3] place-items-center text-sm font-semibold text-ink/60" data-testid={`vv-plan-${kind}-model`}>3D model · {p.ext?.toUpperCase()}</div>}
       <div className="flex items-center gap-1.5 px-3 py-2 text-xs text-ink/60"><FileText className="h-3.5 w-3.5" />{p.name}</div></a>

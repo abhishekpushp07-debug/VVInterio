@@ -72,6 +72,8 @@ export function LiveSetup() {
       {s.done ? <Check className="h-5 w-5 shrink-0 text-[#1E5B2E]" data-testid={`live-step-${s.id}-done`} /> : <Circle className="h-5 w-5 shrink-0 text-ink/30" data-testid={`live-step-${s.id}-todo`} />}
       <div className="min-w-0 flex-1"><p className="font-semibold text-ink">{s.label}{s.status_only ? " · status only" : ""}</p>
         {s.detail && <p className="truncate text-xs text-ink/55">{typeof s.detail === "string" ? s.detail : Object.entries(s.detail).filter(([, v]) => v !== null && v !== undefined && typeof v !== "object").map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`).join(" · ")}</p>}</div>
+      {s.action && !s.done && <button type="button" onClick={() => api.post(s.action.post, {}, { timeout: 120000 }).then(() => { toast.success(s.action.done); load(); }, (e) => toast.error(errWithRef(e, "Couldn't do that")))}
+        className={`${btn} bg-ink text-white`} data-testid={`live-step-${s.id}-action`}>{s.action.label}</button>}
       {s.manual && !s.done && <button type="button" onClick={looked} className={`${btn} bg-ink text-white`} data-testid="live-step-looked-tick">I've looked</button>}
       {s.go && <Link to={s.go} className={`${btn} text-ink ring-1 ring-ink/20`} data-testid={`live-step-${s.id}-go`}>Go there<ExternalLink className="h-3.5 w-3.5" /></Link>}
     </li>)}</ol>

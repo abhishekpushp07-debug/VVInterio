@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../lib/api";
 import { createContext, useContext, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { MessageCircle, Menu, X } from "lucide-react";
@@ -6,7 +7,7 @@ import { BrandLogo } from "../components/BrandLogo";
 import { useAuth } from "../lib/auth";
 import { T } from "./i18n";
 
-const BASE = process.env.REACT_APP_BACKEND_URL;
+const BASE = API_BASE;
 export const pget = (p) => fetch(`${BASE}/api${p}`, { credentials: "omit" }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j?.error?.message || "Something went wrong"), { status: r.status, body: j }); return j; });
 export const ppost = (p, body) => fetch(`${BASE}/api${p}`, { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
   .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j?.error?.message || "Something went wrong"), { status: r.status, body: j }); return j; });
@@ -67,7 +68,7 @@ function Footer({ t, site }) {
   const br = site?.content?.branches || [];
   return <footer className="mt-24 border-t border-white/70 bg-white/50" data-testid="site-footer">
     <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
-      <div><BrandLogo className="h-10 w-auto" testid="site-footer-logo" /><p className="mt-3 max-w-xs text-sm text-ink/70">{site?.brand?.tagline}</p></div>
+      <div><BrandLogo className="h-16 w-auto" testid="site-footer-logo" /><p className="mt-3 max-w-xs text-sm text-ink/70">{site?.brand?.tagline}</p></div>
       <div className="space-y-3" data-testid="site-branches">{br.map((b) => <div key={b.name} className="text-sm"><div className="font-semibold text-ink">{b.name}</div><div className="text-ink/70">{b.address}</div><div className="text-ink/70">{b.hours}</div>
         {b.map_url && <a href={b.map_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#17628D] underline-offset-4 hover:underline">{t("map")}</a>}</div>)}</div>
       <div className="flex flex-col gap-2 text-sm"><Link to="/privacy" className="text-ink/75 hover:text-ink" data-testid="site-privacy-link">{t("privacy")}</Link><Link to="/terms" className="text-ink/75 hover:text-ink" data-testid="site-terms-link">{t("terms")}</Link>

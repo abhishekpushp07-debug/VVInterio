@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
@@ -7,7 +8,7 @@ import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { imgUrl, useViewer } from "../../components/viewer/Viewer";
 
-const BASE = process.env.REACT_APP_BACKEND_URL;
+const BASE = API_BASE;
 const field = "h-10 w-full rounded-full glass px-4 text-sm";
 const tone = (s) => (s === "Ready" || s === "done" ? "ok" : s === "Needs images" || s === "failed" || s === "blocked" ? "pink" : "soft");
 

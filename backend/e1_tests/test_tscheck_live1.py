@@ -101,7 +101,7 @@ def test_mark_as_gone_and_guard(fx, o):
 
 def test_live_setup_state_and_dismiss(fx, o):
     s = o.get("/live1/setup").json()
-    assert s["label"] == "Preview" and [x["id"] for x in s["steps"]] == ["owner", "supabase", "import", "hj_import", "vibe_import", "vibe_504", "hj_372", "reader", "fresh", "looked"]  # LIVE1 P38 adds 4 steps
+    assert s["label"] == "Preview" and [x["id"] for x in s["steps"]] == ["owner", "origin", "logo", "supabase", "import", "hj_import", "vibe_import", "vibe_504", "hj_372", "reader", "fresh", "looked"]  # LIVE1 P38 adds 4 steps
     st = {x["id"]: x for x in s["steps"]}
     assert st["owner"]["done"] is True and st["fresh"]["status_only"] and st["fresh"]["done"] is None and st["looked"]["manual"]
     assert all(x["go"].startswith("/") for x in s["steps"])

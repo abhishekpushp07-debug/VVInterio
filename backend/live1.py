@@ -5,7 +5,7 @@ import hashlib
 import os
 import uuid
 
-from fastapi import APIRouter, Depends, File, UploadFile
+from fastapi import APIRouter, Depends, File, Request, UploadFile
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
@@ -164,8 +164,13 @@ async def _state():
 
 
 @router.get("/setup", summary="Owner: Live setup steps, each from real state (+ whether to auto-show it for this build)")
-async def setup(user=Depends(owner)):
+async def setup(request: Request, user=Depends(owner)):
+    import brand
     import paid_ai
+    from urllib.parse import urlparse
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip().lower()
+    page = urlparse(request.headers.get("origin") or request.headers.get("referer") or "").netloc.lower()
+    origin_ok = not page or page == host  # LIVE2: the page and its API are on one host, so the session cookie travels
     live = supa1.HOME_ENV == "live"
     st = await _state()
     where = "emergent" if await run_in_threadpool(supa1._route, 0, "") else "supabase"
@@ -187,6 +192,10 @@ async def setup(user=Depends(owner)):
     vbb = await db.vibe_bundle_imports.find_one({"reverted_at": None}, {"_id": 0, "id": 1}, sort=[("at", -1)])
     steps = [
         {"id": "owner", "label": "Signed in as the Owner (Manishankar)", "done": owner_ok, "detail": user.get("email"), "go": "/studio/home"},
+        {"id": "origin", "label": "This address reaches the app, so sign-in stays", "done": origin_ok,
+         "detail": host if origin_ok else f"{page} isn't routed to the app's API ({host}) — ask Emergent Support to check the domain setting", "go": "/studio/home"},
+        {"id": "logo", "label": "Brand logo · Use the VV Interio logo", "done": await brand.vv_logo_set(), "detail": "Shown on the site, staff app, meetings, TV, share pages and new PDFs",
+         "action": {"post": "/brand/logo-vv", "label": "Use the VV Interio logo", "done": "VV Interio logo is now the brand logo"}, "go": "/studio/brand"},
         {"id": "supabase", "label": "New uploads go to Supabase", "done": where == "supabase" and bool(last), "detail": (last or {}).get("created_at") or "no real upload yet" if where == "supabase" else "going to Emergent", "go": "/studio/asset-sync"},
         {"id": "import", "label": "The library import is done", "done": bool(imp), "detail": {"batch": (imp or {}).get("batch"), "at": (job or {}).get("finished_at"), "counts": (job or {}).get("counts")} if imp else None, "go": "/studio/library-import"},
         {"id": "hj_import", "label": "Home Jewels imported", "done": hj > 0, "detail": {"approved": hj, "batch": (hjb or {}).get("id")}, "go": "/studio/library-import"},

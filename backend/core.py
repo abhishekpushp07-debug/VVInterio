@@ -127,7 +127,25 @@ async def current_user(request: Request) -> dict:
     if not user:
         raise AppError(401, "Your access has been revoked")
     request.state.session_jti = claims["jti"]
+    await _slide(request, claims, sess)
     return user
+
+
+ABS_DAYS = 7  # LIVE2: a session renews while used (idle limit SESSION_HOURS) but never beyond 7 days from sign-in
+
+
+async def _slide(request: Request, claims, sess):
+    """Renew a used session once less than half its time is left: same jti, new exp = now + SESSION_HOURS, capped at sign-in + 7 days."""
+    now = datetime.now(timezone.utc)
+    exp = datetime.fromtimestamp(claims["exp"], timezone.utc)
+    if exp - now > timedelta(hours=SESSION_HOURS / 2):
+        return
+    cap = datetime.fromisoformat(sess["created_at"]) + timedelta(days=ABS_DAYS)
+    new = min(now + timedelta(hours=SESSION_HOURS), cap)
+    if new <= exp + timedelta(minutes=1):
+        return
+    await db.sessions.update_one({"jti": claims["jti"]}, {"$set": {"expires_at": new.isoformat(), "renewed_at": now.isoformat()}})
+    request.state.renew = (jwt.encode({"sub": claims["sub"], "jti": claims["jti"], "exp": new}, JWT_SECRET, algorithm="HS256"), int((new - now).total_seconds()))
 
 
 def owner_only(message: str):

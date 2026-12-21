@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { Walkthrough } from "../../present2/Welcome";
 import { EditorialCollage } from "../p8/Collage";
 import { BrandLogo } from "../../components/BrandLogo";
@@ -47,7 +48,7 @@ function TvFit({ f, v, t }) {
   const r = f.room;
   return <div className="space-y-6" data-testid="tv-fit"><Reveal text="Made for your flat" className="text-5xl xl:text-6xl" />
     <div className="grid grid-cols-3 gap-5">{made.map((x) => <div key={x.style_id} className="glass overflow-hidden rounded-[26px]" data-testid={`tv-fit-style-${x.style_id}`}>
-      {x.hero ? <img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${process.env.REACT_APP_BACKEND_URL}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="aspect-[4/3] w-full object-cover" /> : <Cover cover={x.rooms[0]?.cover} tvToken={t} className="aspect-[4/3] w-full" />}
+      {x.hero ? <img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${API_BASE}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="aspect-[4/3] w-full object-cover" /> : <Cover cover={x.rooms[0]?.cover} tvToken={t} className="aspect-[4/3] w-full" />}
       <div className="p-4 font-serif text-2xl text-ink">{x.label ? `${x.label} · ` : ""}{x.name}</div></div>)}</div>
     {r && <div className="space-y-3"><div className="font-serif text-3xl text-ink">{r.name} · {r.size}</div>
       <div className="grid grid-cols-4 gap-4">{r.categories[0].options.slice(0, 4).map((o) => <div key={o.id} className="glass overflow-hidden rounded-[22px]"><TvFitVisual o={o} t={t} className="aspect-[4/3] w-full" /><p className="p-3 text-sm text-ink/75">{o.caption}</p></div>)}</div></div>}
@@ -90,7 +91,7 @@ function TvInDesign({ v, t, family }) {
   }
   return <div className="space-y-6" data-testid="tv-indesign"><TvHeart h={v.heart} /><Reveal text={v.theme_label} className="text-5xl xl:text-6xl" />
     <div className="grid grid-cols-5 gap-5">{v.styles.map((x) => <div key={x.style_id} className={`glass overflow-hidden rounded-[26px] ${x.chosen ? "ring-2 ring-blush-edge" : ""}`} data-testid={`tv-style-${x.style_id}`}>
-      {x.hero ? <div className="relative aspect-[4/3] w-full overflow-hidden" data-testid={`tv-style-hero-${x.style_id}`}><img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${process.env.REACT_APP_BACKEND_URL}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="h-full w-full object-cover" />
+      {x.hero ? <div className="relative aspect-[4/3] w-full overflow-hidden" data-testid={`tv-style-hero-${x.style_id}`}><img src={x.hero.source === "unsplash" ? x.hero.display?.src : `${API_BASE}/api/public/designs/picture/${x.hero.id}/large`} alt={x.name} className="h-full w-full object-cover" />
         {x.label && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-forest">{x.label}</span>}</div>
         : <Cover cover={x.rooms[0]?.cover} tvToken={t} className="aspect-[4/3] w-full" />}
       <div className="space-y-2 p-4"><div className="font-serif text-2xl text-ink">{x.name}</div>{x.fit?.badge && <span className={`inline-block rounded-full px-3 py-1 text-sm font-semibold ${x.fit.fits ? "bg-sky-100 text-sky-900" : "bg-amber-100 text-amber-900"}`} data-testid={`tv-style-fit-${x.style_id}`}>{x.fit.badge}</span>}<p className="text-sm text-ink/60">{x.story.join(" ")}</p><Palette colors={x.palette} />

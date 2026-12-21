@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ArrowDown, ArrowUp, Check, EyeOff, History, Images, Pencil, Pin, Undo2, X } from "lucide-react";
@@ -128,7 +129,7 @@ export function OptionTools({ o, room, cat, flat, setFlat, onDone }) {
     </div>
     {o.note && <p className="rounded-xl bg-amber-50 px-2 py-1 text-[11px] text-amber-900" data-testid={`fm2-note-${o.id}`}>Staff note: {o.note}</p>}
     {(o.made || []).map((p) => { const ok = p.judge?.pass; const done = p.judge?.manual || ok; return <div key={p.id} className="flex flex-wrap items-center gap-1.5 text-[11px]" data-testid={`fm2-review-${p.id}`}>
-      <img src={`${process.env.REACT_APP_BACKEND_URL}/api/fm2/vv/${p.id}.jpg`} alt="Dropped VV picture" className="h-9 w-12 rounded-lg object-cover" />
+      <img src={`${API_BASE}/api/fm2/vv/${p.id}.jpg`} alt="Dropped VV picture" className="h-9 w-12 rounded-lg object-cover" />
       <span className="text-ink/60" data-testid={`fm2-verdict-${p.id}`}>{ok ? "Approved" : done ? "Rejected" : "Waiting for your review"}</span>
       {!ok && <button type="button" onClick={() => verdict(p, "approve")} className={`${btn} pearl text-ink`} data-testid={`fm2-approve-${p.id}`}><Check className="h-3.5 w-3.5" />Approve</button>}
       {(ok || !done) && <button type="button" onClick={() => verdict(p, "reject")} className={`${btn} glass text-ink/65`} data-testid={`fm2-reject-${p.id}`}><X className="h-3.5 w-3.5" />Reject</button>}

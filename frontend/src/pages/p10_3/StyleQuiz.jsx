@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -5,7 +6,7 @@ import { Sparkles } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
 import { PageHead, QuietButton } from "../../components/glass";
 
-const src = (u) => `${process.env.REACT_APP_BACKEND_URL}${u}`;
+const src = (u) => `${API_BASE}${u}`;
 
 export default function StyleQuiz() {
   const { id } = useParams();

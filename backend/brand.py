@@ -29,7 +29,8 @@ async def brand():
 
 
 def public(b):
-    return {**{k: b[k] for k in ("studio_name", "tagline", "website")}, "logo": {v: {"url": f"/api/public/brand/logo/{v}", "uploaded": bool(b[f"logo_{v}"]),
+    return {**{k: b[k] for k in ("studio_name", "tagline", "website")}, "vv_logo": bool((b.get("logo_dark") or {}).get("vv")),
+            "mark": "/api/public/brand/mark", "logo": {v: {"url": f"/api/public/brand/logo/{v}", "uploaded": bool(b[f"logo_{v}"]),
                                                                                     "version": (b[f"logo_{v}"] or {}).get("at", "interim")} for v in ("light", "dark")}}
 
 
@@ -131,6 +132,91 @@ async def public_logo(variant: str):
         raise AppError(404, "Logo variant is light or dark")
     data, mime = await logo_bytes(variant)
     return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "script-src 'none'"})
+
+
+# ---------- LIVE2: the VV Interio logo (black background) as the default brand ----------
+VV_LOGO_URL = "https://customer-assets-lxgj4vgw.emergentagent.net/job_vv-interiors--7a7aqah4/artifacts/4f5b6c7cac27cc82_IMG-20261220-WA0214.jpg"
+MARK_BOX = (300, 80, 1380, 720)  # house + "VV", above "INTERIO" and the tagline (on the 1599×1066 original)
+FAVICONS = (32, 180, 512)
+
+
+def _png(im):
+    b = io.BytesIO()
+    im.save(b, "PNG", optimize=True)
+    return b.getvalue()
+
+
+def derive_vv(data):
+    """Original → (full PNG, square mark PNG on black, {size: favicon PNG}). Never stretched: the mark is padded, not squeezed."""
+    im = Image.open(io.BytesIO(data)).convert("RGB")
+    sx, sy = im.width / 1599, im.height / 1066
+    crop = im.crop(tuple(int(v * (sx if i % 2 == 0 else sy)) for i, v in enumerate(MARK_BOX)))
+    side = max(crop.size)
+    mark = Image.new("RGB", (side, side), (0, 0, 0))
+    mark.paste(crop, ((side - crop.width) // 2, (side - crop.height) // 2))
+    return _png(im), _png(mark.resize((512, 512), Image.LANCZOS)), {n: _png(mark.resize((n, n), Image.LANCZOS)) for n in FAVICONS}, im.size
+
+
+def install_vv_sync(by):
+    """Blocking: fetch the logo once, store full / mark / favicons (Supabase-first), make it the light + dark brand logo."""
+    import hashlib
+    import httpx
+    import supa1
+    b = _sync_db().brand.find_one({"id": "brand"}) or {}
+    raw = httpx.get(VV_LOGO_URL, timeout=60, follow_redirects=True).content
+    sha = hashlib.sha256(raw).hexdigest()
+    if (b.get("vv_logo") or {}).get("sha") == sha and (b.get("logo_dark") or {}).get("vv"):
+        return {"already": True, "sha": sha}
+    full, mark, fav, (w, h) = derive_vv(raw)
+    at = now_iso()
+    put = lambda key, data: supa1.put_bytes(f"brand/vv/{sha[:12]}/{key}", data, "image/png", "brand")["path"]  # noqa: E731
+    lg = {"path": put("full.png", full), "mime": "image/png", "w": w, "h": h, "at": at, "by": by, "vv": True}
+    vv = {"sha": sha, "source": VV_LOGO_URL, "mark": put("mark.png", mark), "favicons": {str(n): put(f"favicon-{n}.png", d) for n, d in fav.items()}, "at": at, "by": by}
+    _sync_db().brand.update_one({"id": "brand"}, {"$set": {"id": "brand", "logo_light": lg, "logo_dark": lg, "vv_logo": vv}}, upsert=True)
+    return {"already": False, "sha": sha}
+
+
+async def vv_logo_set():
+    b = await brand()
+    return bool((b.get("logo_dark") or {}).get("vv")) and bool(b.get("vv_logo"))
+
+
+@router.post("/brand/logo-vv", summary="LIVE2 (Owner): use the VV Interio logo — fetched once, stored as the full logo, a square mark and favicons; becomes the light + dark brand logo")
+async def use_vv_logo(user=Depends(owner)):
+    r = await run_in_threadpool(install_vv_sync, user["name"])
+    return {**r, "brand": public(await brand())}
+
+
+async def _vv_file(key):
+    b = await brand()
+    vv = b.get("vv_logo")
+    path = vv and (vv["mark"] if key == "mark" else vv["favicons"].get(key))
+    if not path:
+        if key == "mark":
+            return await logo_bytes("dark")
+        raise AppError(404, "No favicon yet")
+    data, _ = await run_in_threadpool(get_object, path)
+    return data, "image/png"
+
+
+@router.get("/public/brand/mark", summary="LIVE2: the square brand mark (house + VV on black) for small places")
+async def public_mark():
+    data, mime = await _vv_file("mark")
+    return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=300"})
+
+
+@router.get("/public/brand/favicon/{size}", summary="LIVE2: favicon PNG (32 / 180 / 512) made from the mark")
+async def public_favicon(size: str):
+    if size not in {str(n) for n in FAVICONS}:
+        raise AppError(404, "Favicon sizes are 32, 180 and 512")
+    data, mime = await _vv_file(size)
+    return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=3600"})
+
+
+def mark_png_sync():
+    """For PDF page headers / footers: the mark when the VV logo is set, else None (callers keep their old look)."""
+    vv = (_sync_db().brand.find_one({"id": "brand"}) or {}).get("vv_logo")
+    return get_object(vv["mark"])[0] if vv else None
 
 
 def logo_pdf(data, mime):

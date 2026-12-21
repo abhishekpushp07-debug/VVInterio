@@ -1,4 +1,4 @@
-import { BrandLogo } from "../../components/BrandLogo";
+import { BrandLogo, BrandMark } from "../../components/BrandLogo";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { BASE } from "../../lib/api";
@@ -48,7 +48,7 @@ export default function Tv() {
   if (!token || !s) return (
     <div className="flex min-h-screen items-center justify-center px-6 py-10 text-center" data-testid="tv-pairing">
       <div className="lg-glass lg-t3 lg-glint flex w-full max-w-5xl flex-col items-center gap-8 rounded-[44px] px-3 py-12 sm:px-16 sm:py-14"><i className="lg-glint-ring" aria-hidden />
-        <BrandLogo className="h-16" testid="tv-brand-logo" />
+        <BrandLogo variant="dark" className="h-32 sm:h-40" testid="tv-brand-logo" />
         <div className="eyebrow !text-[0.8rem]">Showroom</div>
         <h1 className="font-serif text-[clamp(1.9rem,8.2vw,3.75rem)] leading-[1.12] text-ink [text-wrap:balance] sm:text-6xl">Enter the code from your designer</h1>
         <CodeInput value={code} onChange={setCode} testid="tv-code-input" />
@@ -58,6 +58,7 @@ export default function Tv() {
   );
   return (
     <div className="min-h-screen px-[5vw] py-[5vh]" data-testid="tv-screen">
+      <div className="pointer-events-none fixed bottom-5 left-5 z-30 opacity-90" data-testid="tv-corner-mark"><BrandMark className="h-12 w-12" testid="tv-brand-mark" /></div>
       {offline && <div className="glass fixed right-6 top-6 rounded-full px-4 py-1.5 text-xs font-semibold text-ink/60" data-testid="tv-offline">Reconnecting…</div>}
       {s.p3 ? <TvInspo p={s.p3} token={token} /> : s.hub ? <TvHub h={s.hub} token={token} /> : s.jewels ? <TvJewels j={s.jewels} token={token} /> : <Stage s={s} tvToken={token} />}
       <TvMoment mo={s.moment} token={token} />

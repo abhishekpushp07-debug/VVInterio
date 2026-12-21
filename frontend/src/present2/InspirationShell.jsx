@@ -6,7 +6,7 @@ import { Toggle } from "../components/kit";
 import InspirationChapter from "../pages/insp2/InspirationChapter";
 import { Card, Details, Viewer, src } from "./cards/Card";
 import { HeartSheet } from "./cards/HeartSheet";
-import { CatBar, InspoBrowse, scrollToAisle } from "./InspoBrowse";
+import { CatBar, InspoBrowse, headTop, scrollToAisle } from "./InspoBrowse";
 import { backKey } from "./ChooseHub";
 import { SafeImg } from "../components/SafeImg";
 
@@ -143,7 +143,7 @@ export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, 
   if (legacy) return <div data-testid="p3-legacy"><p className="mb-5 text-sm text-ink/55" data-testid="p3-coming-soon">Patterns for this home are coming soon</p>{fallback}</div>;
   const toLegacy = () => { setTimeout(() => setLegacy(true)); return null; };
   return <div data-testid="p3-inspiration">
-    <div className="mb-6 flex gap-6 overflow-x-auto border-b border-ink/10" role="tablist" data-testid="p3-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => pick(k)} data-testid={`p3-tab-${k}`}
+    <div className="sticky z-30 -mx-2 mb-6 flex gap-6 overflow-x-auto border-b border-ink/10 bg-[#F4EFE7]/92 px-2 backdrop-blur-xl" style={{ top: headTop() }} data-sticky-tabs role="tablist" data-testid="p3-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => pick(k)} data-testid={`p3-tab-${k}`}
       className={`-mb-px min-h-[44px] shrink-0 border-b-2 pb-3 font-serif text-lg transition-colors duration-200 ${tab === k ? "border-ink text-ink" : "border-transparent text-ink/45 hover:text-ink/75"}`}>{l}</button>)}</div>
     {tab === "pattern" && <PatternView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}
     {tab === "specific" && <SpecificView sid={sid} patch={patch} onDone={toLegacy} init={init?.space} />}

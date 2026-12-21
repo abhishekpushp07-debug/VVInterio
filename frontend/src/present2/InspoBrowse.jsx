@@ -5,6 +5,7 @@ import { filterCats } from "../lib/catsearch";
 import { api, errMsg } from "../lib/api";
 import { Card } from "./cards/Card";
 import { Overlays, chipFor, useHearts } from "./InspirationShell";
+import { Crumbs, useBackLevel } from "./backstack";
 
 // PRE4 — Inspirational (pool + "From other homes") and World of Aesthetics as CARD1 cards by category: room chips, category toggles, lazy rows.
 const FIRST = 12;
@@ -19,6 +20,7 @@ function More({ onMore }) {
   }, [onMore]);
   return <div ref={ref} className="h-24 animate-pulse rounded-3xl bg-paper-2" data-testid="p4-more" />;
 }
+const TAB_NAME = { inspirational: "Inspirational", woa: "World of Aesthetics" };
 const pill = (on) => `flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${on ? "bg-ink text-white" : "bg-white/60 text-ink/75 hover:bg-white"}`;
 
 function useBrowse(sid, tab, init, patch) {
@@ -68,7 +70,8 @@ function Filters({ b, jump, cats }) {
 }
 
 // INSP5: sticky category chips scroll to their aisle (the aisle filter stays for "See all" and when the aisle isn't on the page)
-export const stickTop = () => (document.querySelector("[data-testid=present-header]")?.getBoundingClientRect().height || 0) + 20;
+export const headTop = () => (document.querySelector("[data-testid=present-header]")?.getBoundingClientRect().height || 0) + 20;
+export const stickTop = () => headTop() + (document.querySelector("[data-sticky-tabs]")?.getBoundingClientRect().height || 0);  // LIVE2: CatBar stacks under the sticky section tabs
 export const scrollToAisle = (id, tries = 8, row = "p4-row") => {
   const el = document.querySelector(`[data-testid="${row}-${id}"]`);
   if (!el) { if (tries) requestAnimationFrame(() => scrollToAisle(id, tries - 1, row)); return; }
@@ -107,12 +110,19 @@ export function InspoBrowse({ sid, tab, patch, init, onDone }) {
     if (i >= shown) setShown(i + 1);
     scrollToAisle(id);
   };
+  useBackLevel(!!room, () => b.setRoom(null));  // LIVE2: phone / browser back steps out of a room, then a category
+  useBackLevel(!!cat, () => b.setCat(null));
   const all = (g) => api.get(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined, group: g.id } })
     .then((r) => setD((x) => ({ ...x, groups: x.groups.map((y) => (y.id === g.id ? r.data.groups.find((z) => z.id === g.id) || y : y)) }))).catch((e) => toast.error(errMsg(e)));
   if (!d) return <div className="space-y-3" data-testid="p4-loading">{[0, 1].map((i) => <div key={i} className="h-48 animate-pulse rounded-3xl bg-paper-2" />)}</div>;
   if (!d.error && !d.vv) return onDone(d);  // older (non-VV) flats keep the existing Inspiration chapter
   const cats = [...new Set([...(d.flat_categories || []), ...d.categories.map((x) => x.name).filter((x) => x !== "More ideas" && x !== "Boards" && x !== "Patterns")])].slice(0, 16);
   return <section className="space-y-5" data-testid={`p4-${tab}`}>
+    {(room || cat) && <Crumbs testid="p4-crumbs" onBack={() => (cat ? b.setCat(null) : b.setRoom(null))} items={[
+      { label: "Inspiration", onClick: () => { b.setCat(null); b.setRoom(null); } },
+      { label: TAB_NAME[tab], onClick: () => { b.setCat(null); b.setRoom(null); } },
+      ...(room ? [{ label: d.rooms?.find((x) => x.id === room)?.name || "Room", onClick: () => b.setCat(null) }] : []),
+      ...(cat ? [{ label: d.categories?.find((x) => x.id === cat)?.name || "Category" }] : [])]} />}
     {tab === "woa" && <CatSearch q={q} setQ={setQ} />}
     <Filters b={b} jump={jump} cats={catList} />
     <p className="text-xs text-ink/50" data-testid="p4-count">{q ? `${groups.reduce((n, g) => n + g.count, 0)} ideas in ${groups.length} ${groups.length === 1 ? "category" : "categories"}` : `${d.total} ${d.total === 1 ? "idea" : "ideas"}`}</p>

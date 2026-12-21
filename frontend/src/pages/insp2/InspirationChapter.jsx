@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { headTop } from "../../present2/InspoBrowse";
 import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
@@ -36,7 +37,7 @@ export default function InspirationChapter({ fam, flatRooms, role, sid, back, on
       {back && <button type="button" onClick={back.onBack} className="ml-auto flex min-h-[40px] items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-4 text-sm font-semibold text-ink/75 transition-colors duration-200 hover:border-ink/40" data-testid="insp2-back">
         <ArrowLeft className="h-4 w-4" />Back to {back.title}</button>}
     </div>
-    <div className={`flex gap-6 overflow-x-auto border-b border-ink/10 ${forceTab ? "hidden" : ""}`} role="tablist" data-testid="insp2-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} data-testid={`insp2-tab-${k}`}
+    <div className={`sticky z-30 -mx-2 flex gap-6 overflow-x-auto border-b border-ink/10 bg-[#F4EFE7]/92 px-2 backdrop-blur-xl ${forceTab ? "hidden" : ""}`} style={{ top: headTop() }} data-sticky-tabs role="tablist" data-testid="insp2-tabs">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} data-testid={`insp2-tab-${k}`}
       className={`-mb-px shrink-0 border-b-2 pb-3 font-serif text-lg transition-colors duration-200 sm:text-xl ${tab === k ? "border-ink text-ink" : "border-transparent text-ink/45 hover:text-ink/75"}`}>
       {l}{k === "specific" && res ? <span className="ml-1.5 font-sans text-xs text-ink/45">{res.count}</span> : null}</button>)}</div>
     {!res || !tab ? <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">{[...Array(6)].map((_, i) => <div key={i} className="lg-skeleton mb-4 h-64 rounded-[22px]" />)}</div>

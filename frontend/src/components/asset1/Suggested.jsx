@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useState } from "react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
@@ -6,7 +7,7 @@ import { absPic } from "../fit";
 
 const Option = ({ o, owner, done, onUse, onUndo, flats }) => (
   <li className="flex flex-wrap items-center gap-3 rounded-xl border border-sand bg-white/60 p-2 text-sm" data-testid={`suggest-opt-${o.option_id}`}>
-    {o.picture ? (absPic(o.picture).display ? <img src={absPic(o.picture).display.src} alt={o.type || ""} className="h-14 w-20 rounded-lg object-cover" /> : <div className="h-14 w-20 overflow-hidden rounded-lg"><Photo id={o.picture.asset_id} variant="card" alt={o.type || ""} ratio="aspect-[10/7]" /></div>) : <img src={`${process.env.REACT_APP_BACKEND_URL}${o.sketch}`} alt="To-scale sketch" className="h-14 w-20 rounded-lg bg-white object-contain" />}
+    {o.picture ? (absPic(o.picture).display ? <img src={absPic(o.picture).display.src} alt={o.type || ""} className="h-14 w-20 rounded-lg object-cover" /> : <div className="h-14 w-20 overflow-hidden rounded-lg"><Photo id={o.picture.asset_id} variant="card" alt={o.type || ""} ratio="aspect-[10/7]" /></div>) : <img src={`${API_BASE}${o.sketch}`} alt="To-scale sketch" className="h-14 w-20 rounded-lg bg-white object-contain" />}
     <div className="min-w-0 flex-1"><p className="font-semibold text-ink">{o.type} <Chip>{o.tier}</Chip> <Chip>{o.level}</Chip></p>
       <p className="text-xs text-ink/60" data-testid={`suggest-size-${o.option_id}`}>{o.size_line}</p><p className="text-xs text-ink/50">{o.spacing_line}</p></div>
     {owner && o.picture && (done ? <QuietButton onClick={onUndo} className="min-h-[44px]" data-testid={`suggest-undo-${o.option_id}`}>Undo</QuietButton>

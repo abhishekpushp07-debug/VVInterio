@@ -100,8 +100,11 @@ def text(c, s, x, y, font="BkSans", size=10, color=INK, width=None, leading=None
 def frame(c, b, p):
     c.setFillColorRGB(*PAPER)
     c.rect(0, 0, W, H, stroke=0, fill=1)
+    mk = (b.get("_brand") or {}).get("mark")
     if p["kind"] != "cover":
-        text(c, b["title"].upper(), M, 26, "BkSans", 6.5, MUTED)
+        if mk:  # LIVE2: the VV Interio mark in every page footer (new PDFs only)
+            c.drawImage(mk, M, 19, 18, 18, mask=None)
+        text(c, b["title"].upper(), M + (24 if mk else 0), 26, "BkSans", 6.5, MUTED)
         c.setFont("BkSans", 7.5)
         c.setFillColorRGB(*MUTED)
         c.drawRightString(W - M, 26, f"{p['n']} / {b['total']}")
@@ -194,6 +197,9 @@ def page(c, b, p, cache):
         c.line(tx, y - 18, tx + 60, y - 18)
         y = text(c, p.get("place") or "", tx, y - 46, "BkSans", 10, INK, W * 0.46 - 2 * M)
         text(c, " · ".join(x for x in (p.get("style"), p.get("date")) if x), tx, y - 6, "BkSans", 9, MUTED, W * 0.46 - 2 * M)
+        full = (b.get("_brand") or {}).get("full")
+        if full:  # LIVE2: the full VV Interio logo on the cover, black background kept, never stretched (1599×1066)
+            c.drawImage(full, tx, M, 108, 108 * 1066 / 1599, mask=None)
     elif k == "home":
         text(c, p["title"], M, H - 86, "BkSerif", 32)
         text(c, p.get("flat_type") or "", M, H - 108, "BkSans", 9, MUTED)
@@ -374,8 +380,23 @@ def draft_mark(c, when, p):
         text(c, f"DRAFT · {when}".upper(), M, H - 34, "BkSansB", 7, MUTED)
 
 
+def brand_images():
+    """LIVE2: (full logo, mark) as reportlab images when the VV Interio logo is the brand; else {} (older look)."""
+    import brand
+    from reportlab.lib.utils import ImageReader
+    from storage import get_object
+    b = brand._sync_db().brand.find_one({"id": "brand"}, {"_id": 0, "logo_dark": 1, "vv_logo": 1}) or {}
+    if not ((b.get("logo_dark") or {}).get("vv") and b.get("vv_logo")):
+        return {}
+    try:
+        return {"full": ImageReader(io.BytesIO(get_object(b["logo_dark"]["path"])[0])), "mark": ImageReader(io.BytesIO(get_object(b["vv_logo"]["mark"])[0]))}
+    except Exception:  # noqa: BLE001 — a missing logo never stops a book
+        return {}
+
+
 def render(book, paths, skipped=None):
     buf, cache = io.BytesIO(), {"_paths": paths}
+    book = {**book, "_brand": brand_images()}
     c = canvas.Canvas(buf, pagesize=(W, H))
     c.setTitle(f"{book['family']} — {book['title']}")
     for p in book["pages"]:

@@ -180,9 +180,23 @@ async def server_error(request: Request, e: Exception):
     return r
 
 
-@app.get("/api/health", tags=["platform"], summary="Health check (public)")
-async def health():
-    return {"ok": True}
+@app.get("/api/health", tags=["platform"], summary="Health check (public). LIVE2: origin_ok — the page that called (Origin / Referer) is on the same host as this API")
+async def health(request: Request):
+    from urllib.parse import urlparse
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip().lower()
+    page = request.headers.get("origin") or request.headers.get("referer") or ""
+    page_host = urlparse(page).netloc.lower() if page else None
+    return {"ok": True, "host": host, "page_host": page_host, "origin_ok": None if page_host is None else page_host == host}
+
+
+@app.middleware("http")
+async def live2_session_renew(request: Request, call_next):  # LIVE2: sliding session — current_user leaves a renewed token on request.state
+    response = await call_next(request)
+    r = getattr(request.state, "renew", None)
+    if r:
+        from core import COOKIE
+        response.set_cookie(COOKIE, r[0], httponly=True, secure=True, samesite="lax", max_age=r[1], path="/")
+    return response
 
 
 @app.get("/health", include_in_schema=False)

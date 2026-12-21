@@ -68,7 +68,7 @@ export function SharedEstimate() {
   if (!e) return <div className="h-96 lg-skeleton rounded-[30px]" />;
   return (
     <div className="space-y-10" data-testid="shared-estimate">
-      <BrandLogo className="h-12" testid="shared-estimate-brand-logo" />
+      <BrandLogo className="h-16" testid="shared-estimate-brand-logo" />
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div><div className="eyebrow mb-3">Saved estimate</div><h1 className="font-serif text-4xl font-medium text-forest sm:text-5xl lg:text-6xl">{e.flow_name}</h1>
           <div className="mt-4 flex flex-wrap gap-2"><Chip tone="forest" data-testid="shared-ref">{e.ref}</Chip><Chip tone="line" data-testid="shared-rate-version">Rate book v{e.rate_version}</Chip><Chip tone="soft">{e.created_label}</Chip><Chip tone="soft">{e.result.city.name} · contingency {e.result.contingency_pct}% · GST {e.result.gst ? "included" : "not included"}</Chip></div></div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BrandMark } from "./BrandLogo";
 import { LiveSetupAutoShow } from "../pages/studio/LiveSetup";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, KeyRound, LogOut, Menu, Lock, Search } from "lucide-react";
@@ -65,7 +66,7 @@ function NavBody({ onNavigate }) {
   return (
     <div className="flex h-full flex-col">
       <div className="px-7 pb-4 pt-8">
-        <div className="font-serif text-[28px] font-medium leading-none tracking-tight text-ink">VV Interio</div>
+        <div className="flex items-center gap-3"><BrandMark className="h-11 w-11" testid="sidebar-brand-mark" /><div className="font-serif text-[28px] font-medium leading-none tracking-tight text-ink">VV Interio</div></div>
         <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass" data-testid="sidebar-studio-name">{studio?.name}</div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-4 pb-6" data-testid="sidebar-nav">
@@ -125,7 +126,7 @@ export default function Shell() {
         <NavBody />
       </aside>
       <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-sand/70 bg-paper/75 px-4 py-2 backdrop-blur-2xl lg:hidden">
-        <div className="font-serif text-2xl font-medium text-forest">VV Interio</div>
+        <div className="flex items-center gap-2"><BrandMark className="h-9 w-9" testid="topbar-brand-mark" /><div className="font-serif text-2xl font-medium text-forest">VV Interio</div></div>
         <div className="flex items-center gap-1.5">
           <SearchBtn compact onClick={() => setFind(true)} />
           <NewMenu compact />

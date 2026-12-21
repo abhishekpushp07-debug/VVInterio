@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Heart, ImageOff, Info, X } from "lucide-reac
 import { BASE } from "../../lib/api";
 import { around, ready, sized, warm } from "../../lib/imageCache";
 import { SafeImg } from "../../components/SafeImg";
+import { useBackLevel } from "../backstack";
 
 // CARD1 — universal image card, full-screen viewer, View details. Image only: no text block, no price.
 export const src = (u) => (!u ? null : /^https?:/.test(u) ? u : `${BASE}${u}`);
@@ -54,6 +55,7 @@ export function Card({ c, chip, onOpen, onInfo, onHeart, big }) {
 const big = (c) => (!c ? null : c.original ? src(c.original).replace(/\/original(\?|$)/, "/large$1") : src(c.large || c.img));  // the 1600 px copy
 
 export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
+  useBackLevel(true, onClose);  // LIVE2: phone / browser back closes the viewer
   const c = list[index];
   const touch = useRef(null);
   const dir = useRef(1);
@@ -88,10 +90,11 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
     {c.large || c.img ? <SafeImg src={full || shown.url} alt={c.title || ""} title={c.title} className="max-h-[92vh] max-w-[94vw] object-contain" box="h-[60vh] w-[min(80vw,900px)] rounded-3xl" draggable={false} data-original={full || c.original === (c.large || c.img) ? "true" : "false"}
       data-index={shown.i} data-sharp={shown.url === big(c) || !!full ? "true" : "false"} testid="card-viewer-img" />
       : <div className="h-[60vh] w-[80vw] overflow-hidden rounded-2xl"><Swatches list={c.swatches || []} /></div>}
+    <button type="button" onClick={onClose} className="absolute left-4 top-4 z-10 flex min-h-[44px] items-center gap-1 rounded-full bg-black/55 px-4 text-sm font-semibold text-white backdrop-blur transition-colors duration-200 hover:bg-black/75" data-testid="card-viewer-back"><ChevronLeft className="h-4 w-4" />Back</button>
     <button type="button" onClick={onClose} className={`${round} absolute right-4 top-4`} aria-label="Close" data-testid="card-viewer-close"><X className="h-5 w-5" /></button>
     {list.length > 1 && <><button type="button" onClick={() => go(-1)} className={`${round} absolute left-3 top-1/2 -translate-y-1/2`} aria-label="Previous" data-testid="card-viewer-prev"><ChevronLeft className="h-5 w-5" /></button>
       <button type="button" onClick={() => go(1)} className={`${round} absolute right-3 top-1/2 -translate-y-1/2`} aria-label="Next" data-testid="card-viewer-next"><ChevronRight className="h-5 w-5" /></button></>}
-    {(c.description || c.credit) && <div className="absolute left-5 top-5 max-w-md rounded-2xl bg-black/45 p-4 text-white backdrop-blur" data-testid="card-viewer-text">
+    {(c.description || c.credit) && <div className="absolute left-5 top-20 max-w-md rounded-2xl bg-black/45 p-4 text-white backdrop-blur" data-testid="card-viewer-text">
       <p className="font-serif text-2xl" data-testid="card-viewer-title">{c.title}</p>{c.description && <p className="mt-1 text-sm text-white/85" data-testid="card-viewer-description">{c.description}</p>}
       {c.credit && <p className="mt-2 text-[11px] text-white/65" data-testid="card-viewer-credit">{c.credit}</p>}</div>}
     <div className="absolute bottom-5 flex items-center gap-2">
@@ -104,6 +107,7 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
 const FIELDS = [["name", "Name"], ["room", "Room"], ["size", "Size W×D×H"], ["material", "Material"], ["finish", "Finish"], ["notes", "Notes"], ["source", "Source"]];
 
 export function Details({ c, onClose, staff, onRefile }) {
+  useBackLevel(true, onClose);
   const rows = FIELDS.filter(([k]) => c.details?.[k]);
   const rich = rows.some(([k]) => !["room", "source"].includes(k));  // room / source alone are not details
   const small = rows.filter(([k]) => k === "room" || k === "source");

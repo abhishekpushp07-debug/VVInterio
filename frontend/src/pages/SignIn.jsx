@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { BrandLogo } from "../components/BrandLogo";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../lib/auth";
-import { errMsg } from "../lib/api";
+import { errMsg, errWithRef } from "../lib/api";
 import { PrimaryButton } from "../components/glass";
 
 const Field = ({ label, children }) => (
@@ -22,18 +23,22 @@ export default function SignIn() {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
   if (user) return <Navigate to="/studio/home" replace />;
 
   const submit = async (e) => {
     e.preventDefault();
+    if (inFlight.current) return;  // LIVE2: a double tap never sends a second login
+    inFlight.current = true;
     setError("");
     setBusy(true);
     try {
       await login(email, password);
       nav(loc.state?.from || "/studio/home", { replace: true });
     } catch (er) {
-      setError(errMsg(er, "Email or password is incorrect"));
+      setError(er?.response?.status === 401 || er?.response?.status === 422 ? errMsg(er, "Email or password is incorrect") : errWithRef(er, "Couldn't sign in"));
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   };
@@ -55,7 +60,7 @@ export default function SignIn() {
       </section>
       <section className="paper-grain flex items-center justify-center px-5 py-14 sm:px-10">
         <form onSubmit={submit} className="w-full max-w-[420px] animate-rise" data-testid="signin-form">
-          <div className="font-serif text-[40px] font-medium leading-none text-forest">VV Interio</div>
+          <BrandLogo variant="dark" className="h-28 sm:h-32" testid="signin-logo" />
           <div className="eyebrow mt-3">Studio sign-in</div>
           <p className="mt-8 text-[15px] leading-relaxed text-ink/70">Sign in with the email and password the studio owner gave you.</p>
           <div className="mt-8 space-y-5">

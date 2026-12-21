@@ -1,10 +1,11 @@
+import { BASE as API_BASE } from "../lib/api";
 import { Component, Suspense, lazy, useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { mediaReachable, setMediaBase } from "../experience/paths";
 import SiteShell from "./SiteShell";
 import { NotFound } from "./Pages";
 
-const API = process.env.REACT_APP_BACKEND_URL;
+const API = API_BASE;
 // Viewer code is fetched only after the release setting resolves to Marine/All
 const ExperienceRoutes = lazy(() => import("../experience"));
 const HostedTour = lazy(() => import("./HostedTour"));

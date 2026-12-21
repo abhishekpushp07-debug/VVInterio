@@ -1,9 +1,10 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../ui/dialog";
 
-const BASE = process.env.REACT_APP_BACKEND_URL;
+const BASE = API_BASE;
 // staff images use the signed-in route; public pages only ever pass public-eligible ids
 export const imgUrl = (id, variant = "large", pub = false) => (id ? `${BASE}/api/${pub ? "public/" : ""}media/${id}/${variant}` : null);
 export const AI_LABEL = { concept: "AI concept — VV Interio", visual: "AI visualisation" };

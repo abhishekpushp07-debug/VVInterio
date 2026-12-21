@@ -6,6 +6,7 @@ import { api, errMsg, media } from "../../lib/api";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
 import { TagSelects, useSpecTags } from "../../components/spec1/TagSelects";
 import { captionOf, provenance } from "./specGroups";
+import { useBackLevel } from "../../present2/backstack";
 
 const Btn = ({ onClick, label, children, testid, on }) => <button type="button" onClick={onClick} aria-label={label} title={label} data-testid={testid}
   className={`flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${on ? "bg-[#F6F1E8] text-[#1F1A14]" : "bg-white/10 text-paper hover:bg-white/20"}`}>{children}</button>;
@@ -48,6 +49,7 @@ export function SpecViewer({ items, index, hearts, onHeart, onClose, sid, unitId
   onTv.current = tv;
   useEffect(() => () => { if (onTv.current) mirror(null); }, [mirror]);  // leaving the chapter takes the picture off the TV
   const close = useCallback(() => { if (tv) mirror(null); onClose(); }, [tv, mirror, onClose]);
+  useBackLevel(true, close);  // LIVE2: phone / browser back closes the viewer
   useEffect(() => { const k = (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); if (e.key === "Escape" && !ask) close(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [go, close, ask]);
   if (!x) return null;
   const hearted = hearts.has(`specific:${x.id}`);
@@ -62,6 +64,7 @@ export function SpecViewer({ items, index, hearts, onHeart, onClose, sid, unitId
   const moveTo = async (p) => { try { await api.patch(`/spec/items/${x.id}`, p); toast.success("Moved — every flat showing it sees the change"); onChanged(); } catch (e) { toast.error(errMsg(e)); } };
   return createPortal(<div className="fixed inset-0 z-[70] flex flex-col bg-[#17140f]/95 text-paper backdrop-blur-xl" role="dialog" aria-label={captionOf(x)} data-testid="insp2-viewer">
     <div className="flex items-center gap-2 px-4 pt-4 sm:px-6">
+      <button type="button" onClick={close} className="flex min-h-[44px] items-center gap-1 rounded-full bg-white/10 px-4 text-sm font-semibold text-paper hover:bg-white/20" data-testid="insp2-viewer-back"><ChevronLeft className="h-4 w-4" />Back</button>
       <span className="text-xs text-paper/60" data-testid="insp2-viewer-pos">{i + 1} / {items.length}</span>
       <div className="ml-auto flex items-center gap-2">
         <Btn onClick={() => zm.setZ((v) => v / 1.4)} label="Zoom out" testid="insp2-viewer-zoom-out"><Minus className="h-4 w-4" /></Btn>

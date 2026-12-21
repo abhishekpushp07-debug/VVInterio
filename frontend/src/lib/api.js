@@ -1,6 +1,9 @@
 import axios from "axios";
 
-export const BASE = process.env.REACT_APP_BACKEND_URL;
+// LIVE2: every API / media call goes to the page's own origin (vvinterio.com, b2bpe.com, preview …) so the host-only session cookie always travels.
+// Only local dev (localhost) uses the build-time REACT_APP_BACKEND_URL.
+const LOCAL = typeof window === "undefined" || /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(window.location.hostname);
+export const BASE = LOCAL ? process.env.REACT_APP_BACKEND_URL : window.location.origin;
 export const api = axios.create({ baseURL: `${BASE}/api`, withCredentials: true });
 
 // P0 (DRM1): a failure without the {error:{reference}} envelope (proxy 502/504, no reply) gets a client-made 8-character Ref, logged to the backend with URL + status

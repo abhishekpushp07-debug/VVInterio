@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { DemoChip } from "../../components/nav/DemoChip";
@@ -139,7 +140,7 @@ function Flats({ s, tower = "" }) {
       <select className={inp} value={f.flat_type} onChange={(e) => setF({ ...f, flat_type: e.target.value })} aria-label="Flat type" data-testid="flats-type">{["", ...s.flat_types.map((x) => x.code)].map((x) => <option key={x} value={x}>{x || "Any flat type"}</option>)}</select>
       <input className={inp} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="Label contains…" aria-label="Search flats" data-testid="flats-q" />
     </div>
-    {d && <div className="text-xs text-ink/60" data-testid="flats-total">{d.total} {d.total === 1 ? "flat" : "flats"}{d.total > d.flats.length ? ` · showing ${d.flats.length}` : ""} · <a href={`${process.env.REACT_APP_BACKEND_URL}/api/masters/projects/${s.id}/flats.csv`} className="font-semibold text-brass underline" data-testid="flats-export">Export CSV</a></div>}
+    {d && <div className="text-xs text-ink/60" data-testid="flats-total">{d.total} {d.total === 1 ? "flat" : "flats"}{d.total > d.flats.length ? ` · showing ${d.flats.length}` : ""} · <a href={`${API_BASE}/api/masters/projects/${s.id}/flats.csv`} className="font-semibold text-brass underline" data-testid="flats-export">Export CSV</a></div>}
     <div className="max-h-[420px] overflow-auto rounded-3xl glass"><table className="w-full text-sm"><thead className="sticky top-0 bg-paper-2 text-left text-[11px] uppercase tracking-[0.14em] text-ink/55"><tr><th className="p-2.5">Flat</th><th className="p-2.5">Floor</th><th className="p-2.5">Flat type</th><th className="p-2.5">Exceptions</th><th className="p-2.5">Status</th><th className="p-2.5"><span className="sr-only">Delete</span></th></tr></thead>
       <tbody>{d?.flats.map((u) => <tr key={u.id} className="border-t border-sand" data-testid={`flat-row-${u.label}`}><td className="p-2.5 font-semibold text-forest">{u.label}</td><td className="p-2.5">{u.floor ?? "—"}</td><td className="p-2.5">{u.flat_type || <Chip tone="line">Unmapped</Chip>}</td>
         <td className="p-2.5 text-xs">{[u.type_override && `type → ${u.type_override}`, u.mirrored && "mirrored", u.altered && "altered", u.has_overrides && "sizes differ"].filter(Boolean).join(" · ")}</td>

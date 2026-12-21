@@ -415,7 +415,14 @@ def render(secs, title, footer):
     w.close()
     doc = pymupdf.open("pdf", buf.getvalue())
     n = doc.page_count
+    import brand
+    try:
+        mark = brand.mark_png_sync()  # LIVE2: receipts / agreements carry the VV Interio mark (new PDFs only)
+    except Exception:  # noqa: BLE001
+        mark = None
     for i, pg in enumerate(doc):
+        if mark:
+            pg.insert_image(pymupdf.Rect(a4.width - 54 - 34, 16, a4.width - 54, 50), stream=mark, keep_proportion=True)
         pg.draw_rect(pg.rect, color=None, fill=(0.992, 0.988, 0.980), overlay=False)
         pg.draw_rect(pymupdf.Rect(0, 0, a4.width, 6), color=None, fill=(0.62, 0.78, 0.86), overlay=False)
         pg.insert_text((54, a4.height - 30), f"VV Interio · {footer} · {i + 1} / {n}", fontsize=7, color=(0.36, 0.40, 0.45))

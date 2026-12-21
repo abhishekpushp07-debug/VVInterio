@@ -1,0 +1,102 @@
+{
+ "other_origin": [
+  "https://assets.emergent.sh/scripts/emergent-main.js",
+  "https://cdn.tailwindcss.com/",
+  "https://cdn.tailwindcss.com/3.4.17",
+  "https://images.unsplash.com/photo-1609081144289-eacc3108cd03?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8Nnx8bWluaW1hbGlzdCUyMHdoaX",
+  "https://images.unsplash.com/photo-1618221639244-c1a8502c0eb9?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MTd8fHdhcm0lMjBuZXV0cmFsJT",
+  "https://images.unsplash.com/photo-1625579002297-aeebbf69de89?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MTd8fGluZHVzdHJpYWwlMjBsb2",
+  "https://images.unsplash.com/photo-1634638415860-cef1aafb60c4?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MTV8fHNvZnQlMjBibHVlJTIwbW",
+  "https://images.unsplash.com/photo-1637412816281-f80ec9948fea?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8M3x8dHJhdmVydGluZSUyMG1pbm",
+  "https://images.unsplash.com/photo-1642497589194-b0c5f6e16db4?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MjB8fHRyYXZlcnRpbmUlMjBtaW",
+  "https://images.unsplash.com/photo-1645237455598-e8f02d706a4e?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MTJ8fG5hdnklMjBibHVlJTIwbH",
+  "https://images.unsplash.com/photo-1672345158827-7f4aa9467b49?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8N3x8d2FybSUyMG5ldXRyYWwlMj",
+  "https://images.unsplash.com/photo-1678762200388-51e11225d4de?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8OXx8d2FybSUyMG5ldXRyYWwlMj",
+  "https://images.unsplash.com/photo-1691036561573-4b76998b60de?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MTZ8fHdhcm0lMjBuZXV0cmFsJT",
+  "https://images.unsplash.com/photo-1721742634928-89b863eaeb90?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MjV8fG1pbmltYWxpc3QlMjB3aG",
+  "https://images.unsplash.com/photo-1722248239370-d134a49eefa0?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MTd8fG1vZGVybiUyMG9hayUyMH",
+  "https://images.unsplash.com/photo-1755062291836-3df312a193ff?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MjN8fG1vZGVybiUyMG9hayUyMH",
+  "https://images.unsplash.com/photo-1756906838783-af20777a584c?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MjR8fG5hdnklMjBibHVlJTIwbH",
+  "https://images.unsplash.com/photo-1756906838843-c80118e2416e?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8M3x8bmF2eSUyMGJsdWUlMjBsdX",
+  "https://images.unsplash.com/photo-1758565811430-3423f31396f9?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8Mjh8fGNvbmNyZXRlJTIwbWluaW",
+  "https://images.unsplash.com/photo-1759722665629-29df6ee4f9a5?ixid=M3wxMTYxNDg0fDB8MXxzZWFyY2h8MjR8fG5ldXRyYWwlMjBtaW5pbW"
+ ],
+ "signed_out": 0,
+ "logos": {
+  "signin": "true",
+  "favicons": [
+   "/api/public/brand/favicon/32",
+   "/api/public/brand/favicon/180",
+   "/api/public/brand/favicon/512"
+  ],
+  "title": "VV Interio \u00b7 Interior design for your flat",
+  "site_header": 1,
+  "site_footer": "true",
+  "staff_home": "true",
+  "sidebar_mark": 1,
+  "meeting_mark": 1,
+  "welcome_logo": 1,
+  "stretched": 0
+ },
+ "connection": {
+  "network_drop_banner": true,
+  "still_on": "/studio/home",
+  "retry_signed_in": true,
+  "503_not_signed_out": true,
+  "new_tab_signed_in": true
+ },
+ "vv_1280": {
+  "scrolled": 4577,
+  "tabs_visible_after_jump": true,
+  "catbar_visible": null,
+  "crumbs": "Back \u00b7 Inspiration World of Aesthetics Living room",
+  "tabs_visible_in_room": true,
+  "back_left_room": true,
+  "viewer_back_visible": true,
+  "back_closed_viewer": true,
+  "stay_kept_meeting": true,
+  "overflow": 0
+ },
+ "legacy_1280": {
+  "tabs": "[data-testid=\"p3-tabs\"]",
+  "scrolled": 0,
+  "tabs_visible_scrolled": null,
+  "overflow": 0
+ },
+ "vv_1024": {
+  "scrolled": 6085,
+  "tabs_visible_after_jump": true,
+  "catbar_visible": null,
+  "crumbs": "Back \u00b7 Inspiration World of Aesthetics Living room",
+  "tabs_visible_in_room": true,
+  "back_left_room": true,
+  "viewer_back_visible": true,
+  "back_closed_viewer": true,
+  "stay_kept_meeting": true,
+  "overflow": 0
+ },
+ "legacy_1024": {
+  "tabs": "[data-testid=\"insp2-tabs\"]",
+  "scrolled": 0,
+  "tabs_visible_scrolled": true,
+  "overflow": 0
+ },
+ "vv_390": {
+  "scrolled": 5597,
+  "tabs_visible_after_jump": true,
+  "catbar_visible": null,
+  "crumbs": "Back \u00b7 Inspiration World of Aesthetics Living room",
+  "tabs_visible_in_room": true,
+  "back_left_room": true,
+  "viewer_back_visible": true,
+  "back_closed_viewer": true,
+  "stay_kept_meeting": true,
+  "overflow": 0
+ },
+ "legacy_390": {
+  "tabs": "[data-testid=\"insp2-tabs\"]",
+  "scrolled": 2500,
+  "tabs_visible_scrolled": true,
+  "overflow": 0
+ }
+}

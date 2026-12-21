@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -54,7 +55,7 @@ export function TourPanel() {
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-2" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} data-testid="tour-progress">
         <div className="h-full rounded-full bg-[#1C6E9E] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div>
-      {s.pdf && <a href={`${process.env.REACT_APP_BACKEND_URL}${s.pdf}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#17628D] underline" data-testid="tour-open-pdf"><FileText className="h-4 w-4" />Open the Selection PDF</a>}
+      {s.pdf && <a href={`${API_BASE}${s.pdf}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#17628D] underline" data-testid="tour-open-pdf"><FileText className="h-4 w-4" />Open the Selection PDF</a>}
       <div className="mt-3 flex items-center justify-between gap-2">
         <button type="button" disabled={busy || t.i === 0} onClick={() => move(-1)} className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-sand px-4 text-sm font-semibold text-ink disabled:opacity-40" data-testid="tour-back"><ArrowLeft className="h-4 w-4" />Back</button>
         {t.i < t.steps.length - 1

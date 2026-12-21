@@ -64,7 +64,7 @@ export function SharedFavourites() {
   const [d, setD] = useState(null);
   useEffect(() => { fetch(`${BASE}/api/public/favourites/${token}`).then(async (r) => { const j = await r.json(); setD(r.ok ? j : { error: j.error?.message || "This link has expired" }); }); }, [token]);
   return <div className="mx-auto max-w-4xl space-y-6 px-5 py-10" data-testid="shared-favourites">
-    <BrandLogo className="h-12" testid="shared-fav-brand-logo" />
+    <BrandLogo className="h-16" testid="shared-fav-brand-logo" />
     <div className="eyebrow">Favourites</div>
     {!d ? <div className="h-40 lg-skeleton rounded-3xl" /> : d.error ? <h1 className="font-serif text-4xl text-ink" data-testid="shared-expired">{d.error}</h1> : <>
       <h1 className="font-serif text-5xl text-ink">{d.family}</h1><p className="text-sm text-ink/60">{d.count} favourites · read-only</p>

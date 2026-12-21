@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BrandLogo } from "../components/BrandLogo";
 import { api } from "../lib/api";
 import { Stage } from "./Stage";
 
@@ -32,5 +33,6 @@ export function Welcome({ sid, s, patch, onNext, fallback }) {
     <Walkthrough w={d.walkthrough} view="auto" mode={s.walk} onMode={(m) => patch({ walk: m })} onNext={onNext} />
     <div className="pointer-events-none absolute left-6 top-6 rounded-full bg-black/35 px-4 py-2 text-white backdrop-blur" data-testid="p2-welcome-names">
       <span className="font-serif text-lg">{d.project || "Welcome"}</span>{d.tower && <span className="ml-2 text-sm text-white/75">· {d.tower}</span>}</div>
+    <div className="pointer-events-none absolute right-6 top-6" data-testid="p2-welcome-logo"><BrandLogo variant="dark" className="h-24 sm:h-32" testid="welcome-logo" /></div>
   </Stage></main>;
 }

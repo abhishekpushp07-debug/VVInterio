@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Upload, Undo2 } from "lucide-react";
@@ -6,7 +7,7 @@ import { PageHead, PrimaryButton, QuietButton } from "../../components/glass";
 import { StatusPill } from "../../components/kit";
 import { resetBrandCache } from "../../components/BrandLogo";
 
-const BASE = process.env.REACT_APP_BACKEND_URL;
+const BASE = API_BASE;
 const FIELDS = [["studio_name", "Studio name"], ["tagline", "Tagline"], ["address", "Address"], ["phone", "Phone"], ["email", "Email"], ["gstin", "GSTIN"],
   ["website", "Website"], ["signatory_name", "Signatory name"], ["signatory_title", "Signatory title"]];
 

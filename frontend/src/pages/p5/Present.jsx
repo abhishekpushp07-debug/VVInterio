@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BrandMark } from "../../components/BrandLogo";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Images, X } from "lucide-react";
@@ -27,6 +28,7 @@ import YourFlat, { LinkFlat } from "./YourFlat";
 import { InspirationShell } from "../../present2/InspirationShell";
 import { loadPicks, PicksStrip } from "../../present2/PicksStrip";
 import { JewelStore, jewelsOn } from "../../present2/JewelStore";
+import { leaveMeeting, useLeaveGuard } from "../../present2/backstack";
 
 function Untyped({ sid, k }) {
   return <main className="mt-8" data-testid={`chapter-${k}-vv`}><PicksStrip sid={sid} testid={`p3-picks-${k}`} />
@@ -38,6 +40,8 @@ export default function Present({ vv } = {}) {
   const { sid } = useParams();
   const nav = useNavigate();
   const [s, setS] = useState(null);
+  const [asking, setAsking] = useState(false);
+  useLeaveGuard(() => setAsking(true));  // LIVE2 REQ-2647: back at a chapter's top level asks first
   const pdfOn = usePdfOn();  // MEET3: the book chapter only while "PDF in meeting" is on
   const [f, setF] = useState(null);
   const [film, setFilm] = useState(undefined);
@@ -106,6 +110,7 @@ export default function Present({ vv } = {}) {
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
+        <BrandMark className="h-9 w-9" testid="present-brand-mark" />
         <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={chapters} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
         <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
@@ -143,6 +148,11 @@ export default function Present({ vv } = {}) {
           {s.show_prices && <p className="text-xs text-ink/55" data-testid="present-price-note">Prices shown on this chapter · GST extra</p>}
           {next && <QuietButton onClick={() => patch({ chapter: next.key })} data-testid="present-next-btn">Next: {next.title}</QuietButton>}</aside>}
       </main>)}
+      {asking && <div className="fixed inset-0 z-[120] flex items-center justify-center bg-ink/40 p-6" role="dialog" aria-label="Leave the meeting?" data-testid="leave-meeting">
+        <div className="glass w-full max-w-sm space-y-4 rounded-[26px] p-6"><p className="font-serif text-2xl text-ink">Leave the meeting?</p>
+          <p className="text-sm text-ink/60">Everything chosen so far is saved.</p>
+          <div className="flex justify-end gap-2"><QuietButton onClick={() => setAsking(false)} data-testid="leave-meeting-stay">Stay</QuietButton>
+            <PrimaryButton onClick={() => { setAsking(false); leaveMeeting(); }} data-testid="leave-meeting-leave">Leave</PrimaryButton></div></div></div>}
       {end && <div className="fixed inset-0 z-40 flex items-center justify-center bg-[rgba(246,241,232,.62)] p-6"><div className="pearl w-full max-w-md space-y-3 rounded-[30px] p-7" data-testid="meeting-summary" role="dialog" aria-label="Meeting summary">
         <div className="eyebrow">Meeting summary</div><div className="font-serif text-4xl text-ink">{end.minutes} min</div><p className="text-sm text-ink/70">Chapters: {end.visited.map((k) => CHAPTERS.find((c) => c.key === k)?.title).join(" · ")}</p>
         <p className="text-xs text-ink/55">Saved to the family timeline. The TV has returned to its pairing screen.</p><PrimaryButton onClick={() => nav(vv ? vv.profile : `/families/${end.family_id}`)} data-testid="summary-done-btn">{vv ? "Back to profile" : "Back to the family"}</PrimaryButton></div></div>}

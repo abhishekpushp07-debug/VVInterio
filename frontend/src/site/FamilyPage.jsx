@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../lib/api";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CalendarCheck2, FileText, Heart, PlayCircle } from "lucide-react";
@@ -6,7 +7,7 @@ import { Eyebrow, H1, H2 } from "./Home";
 import { PublicFilm } from "./Flat";
 import { OfferCountdown } from "../pages/p10_3/Offers";
 
-const BASE = process.env.REACT_APP_BACKEND_URL;
+const BASE = API_BASE;
 
 export default function FamilyPage() {
   const { token } = useParams();

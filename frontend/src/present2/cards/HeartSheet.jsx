@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Heart, X } from "lucide-react";
 import { Toggle } from "../../components/kit";
+import { useBackLevel } from "../backstack";
 
 // CARD1 — Heart sheet: current room ON, "Also use in…" toggles for this flat's spaces, "Whole home" for designs / boards / vibes / colours.
 const WHOLE = ["design", "poster", "vibe", "colour", "gallery_vibe"];  // GAL1: a Your home photo
 
 export function HeartSheet({ c, spaces, current, saved, onSave, onRemove, onClose, cats = [] }) {
+  useBackLevel(true, onClose);  // LIVE2
   const start = saved?.rooms?.length ? saved.rooms : current ? [current] : [];
   const [rooms, setRooms] = useState(new Set(start.filter(Boolean)));
   const [whole, setWhole] = useState(WHOLE.includes(c.kind) && (saved ? saved.rooms.includes(null) : !current));

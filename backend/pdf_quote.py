@@ -15,11 +15,27 @@ TERMS = ("Rates are the middle of VV Interio's rate book range for the chosen le
          "and are confirmed after the site visit. GST is charged on the amount after discount. This quotation is valid for 30 days.")
 
 
+def brand_head():
+    """LIVE2: the full VV Interio logo (black background, kept to its 1599×1066 shape) when it is the brand; else the old wordmark."""
+    import brand
+    from reportlab.platypus import Image as RLImage
+    b = brand._sync_db().brand.find_one({"id": "brand"}, {"_id": 0, "logo_dark": 1}) or {}
+    if (b.get("logo_dark") or {}).get("vv"):
+        try:
+            from storage import get_object
+            im = RLImage(io.BytesIO(get_object(b["logo_dark"]["path"])[0]), width=42 * mm, height=42 * mm * 1066 / 1599)
+            im.hAlign = "LEFT"
+            return im
+        except Exception:  # noqa: BLE001
+            pass
+    return Paragraph("VV Interio", S("brand", font="VVSerif", size=13, color=BRASS))
+
+
 def build(q, inr, family):
     title = f"VV Interio quotation {q['number']} v{q['version']}"
     def make():
         when = (q.get("sent_at") or q["created_at"])[:10]
-        story = [Paragraph("VV Interio", S("brand", font="VVSerif", size=13, color=BRASS)), Spacer(1, 3 * mm),
+        story = [brand_head(), Spacer(1, 3 * mm),
                  Paragraph(f"Quotation {q['number']} \u00b7 v{q['version']}", H1),
                  Paragraph(f"{escape(family)} \u00b7 Flat {q.get('flat') or ''} \u00b7 {q.get('design') or ''} \u00b7 {q['level_label']} \u00b7 "
                            f"{'Sent' if q['status'] == 'sent' else 'Draft'} {when} \u00b7 rate book v{q['rate_book_version']}", SMALL), Spacer(1, 4 * mm)]

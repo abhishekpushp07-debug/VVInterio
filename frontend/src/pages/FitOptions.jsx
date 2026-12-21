@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../lib/api";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
@@ -77,7 +78,7 @@ function Detail({ lid }) {
           {r.assumed ? <StatusPill tone="amber" data-testid={`fit-assumed-${r.room_id}`}>Door / window positions assumed</StatusPill> : <StatusPill tone="sky">Doors / windows from the plan</StatusPill>}</div>
         {r.categories.map((c) => <div key={c.category} className="space-y-2" data-testid={`fit-cat-${r.room_id}-${c.category.replace(/\s/g, "-").toLowerCase()}`}>
           <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-ink/70"><span>{c.label || c.category}</span><MinProgress c={c} testid={`fm2b-progress-${r.room_id}-${c.category.replace(/[^a-z]/gi, "").toLowerCase()}`} /></div>
-          <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2">{c.options.map((o) => <FitOptionCard key={o.id} o={o} staff testid={`fit-opt-${o.id}`} onOpen={() => window.open(`${process.env.REACT_APP_BACKEND_URL}${o.sketch}`, "_blank")}>
+          <div className="flex snap-x items-stretch gap-3 overflow-x-auto pb-2">{c.options.map((o) => <FitOptionCard key={o.id} o={o} staff testid={`fit-opt-${o.id}`} onOpen={() => window.open(`${API_BASE}${o.sketch}`, "_blank")}>
             {flat && <OptionTools o={o} room={r} cat={c} flat={flat} setFlat={setFlat} onDone={load} />}
             <RegenerateButton o={o} lid={lid} onDone={load} />
             {["Owner", "Consultant"].includes(user?.role) && <Quantities o={o} testid={`fit-qty-${o.id}`} />}

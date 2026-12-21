@@ -5,6 +5,7 @@ import { api, errMsg } from "../lib/api";
 import { Card, Viewer, src } from "./cards/Card";
 import { HeartSheet } from "./cards/HeartSheet";
 import { SafeImg } from "../components/SafeImg";
+import { Crumbs, useBackLevel } from "./backstack";
 
 // HJ3 — Home Jewels: a calm boutique per room (approved jewels only). ♥ = CARD1 kind `jewel`, several per room, 10 s Undo.
 const FILTERS = [["style", "Style"], ["material", "Material"], ["colours", "Colour"], ["placement", "Placement"], ["size", "Size"]];
@@ -42,6 +43,9 @@ export function JewelStore({ sid, patch, initRoom, onFocus }) {
   const [view, setView] = useState(null);
   const [sheet, setSheet] = useState(null);
   const [hearts, setHearts] = useState(d?.hearts || {});
+  const filtered = Object.values(f).some(Boolean);
+  useBackLevel(grid, () => setGrid(false));  // LIVE2: back leaves the grid, then the filter
+  useBackLevel(filtered, () => setF({}));
   const load = useCallback(() => api.get(`/hj3/${sid}/store`, { params: { room: room || undefined } }).then((r) => { cache.set(`${sid}:${room || ""}`, r.data); setD(r.data); setHearts(r.data.hearts); })
     .catch((e) => setD({ rooms: [], items: [], aisles: [], goes: [], mine: [], message: errMsg(e) })), [sid, room]);
   useEffect(() => { load(); }, [load]);
@@ -58,7 +62,13 @@ export function JewelStore({ sid, patch, initRoom, onFocus }) {
   if (!d) return <div className="mx-auto mt-8 h-[60vh] max-w-[1500px] animate-pulse rounded-[32px] bg-paper-2" data-testid="jewels-loading" />;
   const goes = d.goes.map((k) => by[k]).filter(Boolean);
   const aisles = [...(goes.length ? [{ key: "goes", name: "Goes with your pattern", cards: goes }] : []), ...d.aisles.map((a) => ({ ...a, cards: a.keys.map((k) => by[k]).filter(Boolean) })).filter((a) => a.cards.length)];
+  const roomName = [...d.rooms, { id: "whole", name: "Whole home" }].find((r) => r.id === (d.room || "whole"))?.name;
   return <main className="mx-auto mt-8 max-w-[1500px] space-y-8 pb-28" data-testid="chapter-jewels">
+    {(grid || filtered) && <Crumbs testid="jewels-crumbs" onBack={() => (grid ? setGrid(false) : setF({}))} items={[
+      { label: "Home Jewels", onClick: () => { setGrid(false); setF({}); } },
+      ...(roomName ? [{ label: roomName, onClick: () => { setGrid(false); setF({}); } }] : []),
+      ...(filtered ? [{ label: Object.values(f).filter(Boolean).join(" · "), onClick: grid ? () => setGrid(false) : undefined }] : []),
+      ...(grid ? [{ label: "All in a grid" }] : [])]} />}
     <div className="flex gap-2 overflow-x-auto pb-1" data-testid="jewels-rooms">{[...d.rooms, { id: "whole", name: "Whole home" }].map((r) => <button key={r.id} type="button" onClick={() => { setRoom(r.id); setF({}); }}
       className={`min-h-[44px] whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors ${(d.room || "whole") === r.id ? "bg-ink text-white" : "bg-white/60 text-ink/70"}`} data-testid={`jewels-room-${r.id}`}>{r.name}</button>)}</div>
     {d.message && <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid="jewels-message">{d.message}</p>}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BrandLogo } from "../components/BrandLogo";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useAuth } from "../lib/auth";
@@ -63,6 +64,7 @@ export default function Home() {
       <section className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
         <div className="animate-rise">
           <div className="eyebrow mb-4">{studio?.name} · {today}</div>
+          <BrandLogo variant="dark" className="mb-5 h-20" testid="home-logo" />
           <h1 className="display text-5xl leading-[1.02] sm:text-6xl" data-testid="home-welcome">Welcome, {user?.first_name}</h1>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <Chip tone="forest" data-testid="home-role">{user?.role}</Chip>

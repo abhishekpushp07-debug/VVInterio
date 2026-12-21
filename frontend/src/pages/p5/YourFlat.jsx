@@ -1,3 +1,4 @@
+import { BASE as API_BASE } from "../../lib/api";
 import { useCallback, useEffect, useState } from "react";
 import { WalkthroughSection } from "../../components/fm1/Walkthrough";
 import { toast } from "sonner";
@@ -80,7 +81,7 @@ export function PlansSection({ plans, src = (id) => media(id, "large"), tv }) {
       {p2 && <figure className="pearl overflow-hidden rounded-[30px] p-3" data-testid="plan-2d">
         <button type="button" onClick={() => view(0)} className="block w-full overflow-hidden rounded-[22px] bg-white"><img src={src(p2.asset_id)} alt={p2.label || "2D plan"} className="max-h-[70vh] w-full object-contain" style={p2.mirrored ? { transform: "scaleX(-1)" } : undefined} data-testid="plan-2d-img" /></button>
         <figcaption className="flex items-center justify-between gap-3 px-2 pt-2 text-sm text-ink/65"><span data-testid="plan-2d-label">{p2.label || "2D plan"}{p2.mirrored && <span className="ml-2 text-xs text-ink/45">(labels on the drawing read mirrored)</span>}</span>
-          {p2.pdf && !tv && <a href={`${process.env.REACT_APP_BACKEND_URL}/api/plans/${p2.id}/pdf`} target="_blank" rel="noreferrer" className="font-semibold underline" data-testid="plan-2d-pdf">Open PDF</a>}</figcaption></figure>}
+          {p2.pdf && !tv && <a href={`${API_BASE}/api/plans/${p2.id}/pdf`} target="_blank" rel="noreferrer" className="font-semibold underline" data-testid="plan-2d-pdf">Open PDF</a>}</figcaption></figure>}
       {v3.length > 0 && <div className={`grid gap-3 ${p2 ? "content-start" : "sm:grid-cols-2 lg:grid-cols-3"}`} data-testid="plan-3d">{v3.map((v, i) => <button key={v.asset_id} type="button" onClick={() => view(p2 ? i + 1 : i)}
         className="glass overflow-hidden rounded-[24px] p-2" data-testid={`plan-3d-${i}`}><img src={src(v.asset_id)} alt={v.caption || `3D view ${i + 1}`} className="aspect-[4/3] w-full rounded-[18px] object-cover" />{v.caption && <span className="block px-1 pt-1 text-left text-xs text-ink/60">{v.caption}</span>}</button>)}</div>}
     </div>
