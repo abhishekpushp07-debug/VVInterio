@@ -52,13 +52,19 @@ def main():
             pg.wait_for_selector('[data-testid="book2-choices"]', timeout=30000)
             vibe = pg.locator('[data-testid^="summary-vibe-"][data-testid$="0"], [data-testid^="summary-vibe-item-"]')
             print(w, "summary: vibe items", pg.locator('[data-testid^="summary-vibe-item-"]').count(), "| 'From your vibe' captions:",
-                  pg.locator('text=From your vibe').count(), "| draft PDF btn:", pg.locator('[data-testid="book2-draft-pdf-btn"]').count())
+                  pg.locator('text=From your vibe').count(), "| draft PDF btn:", pg.locator('[data-testid="book2-draft-pdf-btn"]').count(),
+                  "| preview/options/book reader:", pg.locator('[data-testid="book2-preview-btn"], [data-testid="book2-options-btn"], [data-testid="book-reader"], [data-testid="book1-chapter"]').count(),
+                  "| 'Your beautiful home as imagined':", pg.locator("text=Your beautiful home as imagined").count())
             shot(pg, f"summary_vibe_{w}", '[data-testid^="summary-vibe-item-"]' if vibe.count() else '[data-testid="book2-choices"]')
             shot(pg, f"summary_final_{w}", '[data-testid="summary-final-confirm"]')
             for fid, tag in ((OLD_FID, "older"), (VV_FID, "vv")):
                 pg.goto(f"{URL}/families/{fid}")
                 pg.wait_for_selector('[data-testid="confirmed-selections"] li', timeout=30000)
                 shot(pg, f"profile_card_{tag}_{w}", '[data-testid="confirmed-selections"]')
+                if tag == "vv":
+                    pg.locator('[data-testid^="confirmed-book-options-"]').first.click()
+                    pg.wait_for_selector('[data-testid="book2-options-save"]', timeout=30000)
+                    shot(pg, f"profile_book_options_{w}")
         pg.set_viewport_size({"width": 1280, "height": 900})
         pg.goto(f"{URL}/families")
         pg.wait_for_selector('[data-testid^="family-row-"]', timeout=30000)

@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
 from uitest_live1_fixture import db  # noqa: E402
 
+PDFQ = {"area": "pdf"}  # files Confirm used to store (jobs elsewhere keep adding other areas)
 FX = json.load(open("/app/memory/product/sel1/fixture.json"))
 
 
@@ -24,7 +25,7 @@ def o():
 @pytest.fixture(scope="module")
 def guard():
     before = {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({}, {"_id": 0, "id": 1, "pdf_sha256": 1})}
-    ai0, files0 = db.ai_calls.count_documents({}), db.store_files.count_documents({})
+    ai0, files0 = db.ai_calls.count_documents({}), db.store_files.count_documents(PDFQ)
     yield files0
     assert {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({"id": {"$in": list(before)}}, {"_id": 0, "id": 1, "pdf_sha256": 1})} == before
     assert db.ai_calls.count_documents({}) == ai0
@@ -39,13 +40,13 @@ def confirm(o, sid):
 @pytest.mark.parametrize("kind", ["older", "vv"])
 def test_confirm_freezes_only_and_is_idempotent(o, guard, kind):
     sid = FX[kind]["session"]
-    files0 = db.store_files.count_documents({})
+    files0 = db.store_files.count_documents(PDFQ)
     r, took = confirm(o, sid)
     assert r.status_code == 200, r.text[:300]
     n = r.json()["version"]["n"]
     cnt = db.pre5_versions.count_documents({})
     print(kind, f"confirm {took:.2f}s", "v", n, r.json().get("confirm_note"))
-    assert took < 5 and db.store_files.count_documents({}) == files0  # nothing stored by Confirm
+    assert took < 5 and db.store_files.count_documents(PDFQ) == files0  # nothing stored by Confirm
     r2, _ = confirm(o, sid)
     assert r2.json()["version"]["n"] == n and r2.json()["confirm_note"].startswith("Already confirmed")
     assert db.pre5_versions.count_documents({}) == cnt  # idempotent: no duplicate version
@@ -60,17 +61,23 @@ def test_vv_flat_without_model_confirms(o, guard):
         sid = o.post(f"/vv/customers/{b['Olive']['customer']}/present", json={"unit_id": b["Olive"]["unit"]}).json()["id"]
         h = o.get(f"/card1/{sid}/hub").json()
         assert h.get("older") is True and not h.get("no_flat")
-        files0 = db.store_files.count_documents({})
+        files0 = db.store_files.count_documents(PDFQ)
         r, took = confirm(o, sid)
         assert r.status_code == 200 and took < 5, r.text[:200]
         v = db.pre5_versions.find_one({"unit_id": b["Olive"]["unit"]}, {"_id": 0}, sort=[("n", -1)])
-        assert v["meet3"] and v["book"] is None and v["pdf_path"] is None and db.store_files.count_documents({}) == files0
+        assert v["meet3"] and v["book"] is None and v["pdf_path"] is None and db.store_files.count_documents(PDFQ) == files0
         assert o.get(f"/card1/{sid}/versions/{v['n']}").status_code == 200  # book made from the frozen snapshot on view
         p = o.get(f"/card1/{sid}/versions/{v['n']}/pdf")
         assert p.status_code == 404 and p.json()["error"]["code"] == "no_pdf"
         profile_card_creates_pdf_in_background(o, v["family_id"])
     finally:
         gal2_borrow.give_back(b)
+
+
+def test_family_link_pdf_refused_while_off(o):
+    import httpx
+    r = httpx.get(str(o.base_url).rstrip("/") + "/public/microsite/any-token/pdf")
+    assert r.status_code == 403 and r.json()["error"]["code"] == "pdf_off"
 
 
 def test_pdf_switch_default_off_owner_only(o):

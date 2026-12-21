@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Download, FileText, Loader2, RotateCcw } from "lucide-react";
+import { CheckCircle2, Download, FileText, Loader2, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
+import { BookOptions } from "../../present2/BookDraft";
 
 // MEET3 — the family's confirmed selections (meeting versions + Selection reviews). The PDF is made here, in the background, from the frozen version.
 const when = (s) => new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -39,13 +40,18 @@ function Row({ fid, r, can, reload }) {
 
 export function ConfirmedSelections({ fid, className = "glass rounded-[26px] p-5" }) {
   const [d, setD] = useState(null);
+  const [opts, setOpts] = useState(null);
   const load = useCallback(() => api.get(`/meet3/families/${fid}/confirmed`).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [fid]);
   useEffect(() => { load(); }, [load]);
   const making = d?.rows?.some((r) => r.pdf === "making");
   useEffect(() => { if (!making) return undefined; const t = setInterval(load, 2500); return () => clearInterval(t); }, [making, load]);
   return <section className={className} data-testid="confirmed-selections">
     <div className="flex flex-wrap items-center gap-2"><div className="eyebrow">Confirmed selections</div>
-      {d?.to_make > 0 && <span className="rounded-full bg-[#F4E3C7] px-2.5 py-0.5 text-xs font-semibold text-[#7A4B0B]" data-testid="confirmed-to-make">{d.to_make} ready for PDF</span>}</div>
+      {d?.to_make > 0 && <span className="rounded-full bg-[#F4E3C7] px-2.5 py-0.5 text-xs font-semibold text-[#7A4B0B]" data-testid="confirmed-to-make">{d.to_make} ready for PDF</span>}
+      {d?.can_make && [...new Set(d.rows.filter((r) => r.kind === "meeting").map((r) => r.unit_id))].map((u, i, all) => <button key={u} type="button" onClick={() => setOpts(u)}
+        className={`${btn} ml-auto text-ink/70 hover:bg-white/60`} data-testid={`confirmed-book-options-${u}`}><SlidersHorizontal className="h-4 w-4" />Book options{all.length > 1 ? ` · flat ${i + 1}` : ""}</button>)}</div>
+    {d?.can_make && <p className="mt-1 text-xs text-ink/55">Book options are used by the next Create PDF / Make again.</p>}
+    {opts && <BookOptions fid={fid} unitId={opts} onClose={() => setOpts(null)} onSaved={load} />}
     {!d ? <div className="mt-3 h-16 animate-pulse rounded-2xl bg-white/40" /> : d.error ? <p className="mt-2 text-sm text-ink/60">{d.error}</p>
       : <ul className="mt-3 space-y-2">{d.rows.map((r) => <Row key={r.id} fid={fid} r={r} can={d.can_make} reload={load} />)}
         {!d.rows.length && <li className="text-sm text-ink/55" data-testid="confirmed-empty">Nothing confirmed yet — Confirm in the meeting freezes their choices here.</li>}</ul>}

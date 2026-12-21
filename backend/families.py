@@ -539,7 +539,8 @@ async def tv_chapter(link, s, f):
         if v and (v.get("render") or {}).get("asset_id"):
             await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": [v["render"]["asset_id"]]}})
             return {"vibe": {"title": v["title"], "asset_id": v["render"]["asset_id"]}}
-    if s["chapter"] == "review" and (s.get("focus") or {}).get("book_page"):  # BOOK1: the TV mirrors the open spread
+    import meet3
+    if s["chapter"] == "review" and (s.get("focus") or {}).get("book_page") and await meet3.pdf_in_meeting():  # BOOK1: the TV mirrors the open spread (MEET3: only while "PDF in meeting" is on)
         import book1
         import pre5
         uid = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")

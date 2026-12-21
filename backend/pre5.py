@@ -376,7 +376,7 @@ async def book_of(v):
         return v["book"]
     import book2
     if v.get("older"):
-        return await vv_book(v["family_id"], v["unit_id"], v.get("lst") or [], v["snapshot"], v["n"], v["at"])
+        return await book2.older_filtered(v["family_id"], v["unit_id"], await vv_book(v["family_id"], v["unit_id"], v.get("lst") or [], v["snapshot"], v["n"], v["at"]))  # Book options
     try:
         return await book2.vv_rich(v["family_id"], v["unit_id"], v.get("lst") or [], v["n"], v["at"])
     except Exception as e:  # noqa: BLE001

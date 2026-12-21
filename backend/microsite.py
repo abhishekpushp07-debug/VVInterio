@@ -119,6 +119,9 @@ async def public_site(token: str, request: Request):
 
 @router.get("/public/microsite/{token}/pdf", summary="The family's latest frozen Selection PDF through the family page link")
 async def public_pdf(token: str):
+    import meet3
+    if not await meet3.pdf_in_meeting():  # MEET3: staff deliver the PDF from the profile; a family link gets none while the switch is off
+        raise AppError(403, "The PDF is shared by your designer", code="pdf_off")
     m, f = await live(token)
     from selreview import pdf_bytes, pdf_response, version_of
     info = await flat_info(f)

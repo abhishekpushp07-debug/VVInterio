@@ -99,8 +99,15 @@ def test_tv_mirrors_draft_page(fx):
     o.patch(f"/present/{sid}", json={"chapter": "review", "focus": {"book_page": 3, "book_draft": True}})
     code = o.post(f"/present/{sid}/tv").json()["code"]
     t = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}, timeout=30).json()["token"]
-    st = httpx.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()
-    assert st["book"]["n"] == 3 and st["book"]["draft"]
+    was = o.get("/meet3/settings").json()["pdf_in_meeting"]
+    try:
+        o.patch("/meet3/settings", json={"pdf_in_meeting": False})
+        assert "book" not in httpx.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()  # MEET3: no book on the TV while "PDF in meeting" is off
+        o.patch("/meet3/settings", json={"pdf_in_meeting": True})
+        st = httpx.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()
+        assert st["book"]["n"] == 3 and st["book"]["draft"]
+    finally:
+        o.patch("/meet3/settings", json={"pdf_in_meeting": was})
 
 
 def test_health():
