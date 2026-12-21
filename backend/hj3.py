@@ -49,7 +49,8 @@ async def put_settings(b: SettingsIn, user=Depends(owner)):
 
 async def approved():
     if time.time() - _CACHE["at"] > 15:
-        _CACHE["rows"] = await db.hj_items.find({"status": "approved", "asset_id": {"$ne": None}}, {"_id": 0, "id": 1, "category": 1, "tags": 1, "jewel_title": 1, "description": 1,
+        hide_pin = (await db.settings.find_one({"id": "pinterest"}, {"_id": 0, "show": 1}) or {}).get("show") is False  # HJ5: Owner switch "Show Pinterest jewels"
+        _CACHE["rows"] = await db.hj_items.find({"status": "approved", "asset_id": {"$ne": None}, **({"source": {"$ne": "pinterest"}} if hide_pin else {})}, {"_id": 0, "id": 1, "category": 1, "tags": 1, "jewel_title": 1, "description": 1,
                                                                                                     "author": 1, "licence": 1, "asset_id": 1, "score": 1, "uitest": 1}).to_list(5000)
         _CACHE["at"] = time.time()
     import supa1

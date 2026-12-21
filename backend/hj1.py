@@ -106,9 +106,9 @@ WM_WORDS = re.compile(r"\b(museum|palace|church|cathedral|mosque|temple|basilica
 
 
 # ---------- pipeline steps (pure functions are tested with tiny local images) ----------
-def prefilter(img: Image.Image, title: str = "") -> Optional[str]:
+def prefilter(img: Image.Image, title: str = "", sizes=(MIN_LONG, MIN_SHORT)) -> Optional[str]:
     w, h = img.size
-    if max(w, h) < MIN_LONG or min(w, h) < MIN_SHORT:
+    if max(w, h) < sizes[0] or min(w, h) < sizes[1]:
         return "small"
     if not 0.5 <= w / h <= 2.0 or BAD_WORDS.search(title or ""):
         return "prefilter"

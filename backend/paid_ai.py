@@ -18,6 +18,7 @@ FEATURES = {"growth": "Growth concepts (AI specs, vision checks, images)", "pric
             "mbr6": "MBR6 — AI-made photos to replace flawed room-board pictures (own ₹800 cap; turns itself off after each batch)",
             "mbr6b": "MBR6b — portrait / square AI photos for room-board slots (own ₹800 cap; turns itself off after each batch)",
             "hj": "HJ1/HJ2 — Home Jewels picture checks (₹1,000 cap shared; turns itself off after each run)",
+            "hj5": "HJ5 — Home Jewels premium check toward 2,000 (own ₹1,000 cap, warning at ₹800; turns itself off when the run stops)",
             "lib1": "LIB1 — AI reading of vibe boards and library images the free passes couldn't file (hard cap ₹1,000, warning at ₹800; turns itself off after the run)",
             "lib1_live": "LIB1 live — AI reading of new boards and images added on live (₹200 per calendar month IST, warning at ₹160; queues past the cap, never drops)",
             "pdf2": "Improve PDF with AI (Claude; max $0.50 per PDF; runs only when staff tap Run)"}

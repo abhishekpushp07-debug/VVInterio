@@ -55,8 +55,10 @@ def gate(row, img, title, known_sha, known_ph, sha, ph):
     """Every free gate in order → reject reason or None."""
     from pdf1_filters import dist
     w, h = img.size
+    pin = row.get("source") == "pinterest"  # Pinterest serves 736 / 1200 px: its own floor (the Owner's agreement)
+    floor, floor_dl = (736, 736) if pin else (MIN_SHORT5, MIN_DL)
     ow, oh = row.get("width") or w, row.get("height") or h  # the source original (Pixabay serves ≤ 1,280 px; the original is larger)
-    if min(ow, oh) < MIN_SHORT5 or min(w, h) < MIN_DL:
+    if min(ow, oh) < floor or min(w, h) < floor_dl:
         return "small"
     if not 0.5 <= ow / oh <= 2.0:
         return "prefilter"
@@ -64,7 +66,7 @@ def gate(row, img, title, known_sha, known_ph, sha, ph):
         return "prefilter"
     if sha in known_sha or any(dist(ph, x) <= 6 for x in known_ph):
         return "duplicate"
-    why = hj1.prefilter(img, title)
+    why = hj1.prefilter(img, title, (floor, floor) if pin else (hj1.MIN_LONG, hj1.MIN_SHORT))
     if why:
         return why
     return None if hero(img)["ok"] else "no_item"
@@ -86,7 +88,7 @@ async def judge5(data, cat):
     from emergentintegrations.llm.chat import ImageContent, LlmChat, UserMessage
     import base64
     import paid_ai
-    if not await paid_ai.is_on("hj"):
+    if not await paid_ai.is_on("hj5"):
         raise RuntimeError("AI switch off")
     if await spent5() >= CAP5 - 1:
         raise RuntimeError("cap")
@@ -156,6 +158,43 @@ async def dry_run(per_cat=20):
     return rep
 
 
+async def take(row, key, name, run_id, sha, ph):
+    """One candidate: free gates → paid premium check (HJ5 cap) → stored as ready. → "ready" | "rejected" | "fetch" | stop reason."""
+    import diskguard
+    import media
+    import supa1
+    title = f"{row.get('title', '')} {' '.join(row.get('tags') or [])}"
+    b = {"id": uuid.uuid4().hex, "category": key, "source": row["source"], "source_id": str(row["source_id"]), "source_url": row.get("landing_url"), "title": row.get("title", ""),
+         "author": (row.get("credit") or {}).get("name"), "credit": row.get("credit"), "licence": row.get("licence"), "created_at": now_iso(), "hj5": True, "hj5_run": run_id}
+    data = await run_in_threadpool(hj1._download, row)
+    if not data:
+        return "fetch"
+    s, p, img = await run_in_threadpool(hj1._hash, data)
+    why = await run_in_threadpool(gate, row, img, title, sha, ph, s, p)
+    sha.add(s)
+    ph.append(p)
+    if why:
+        await db.hj_items.insert_one({**b, "status": "rejected", "reason": why, "reason_label": hj1.REASONS.get(why, why), "sha256": s, "phash": p})
+        return "rejected"
+    try:
+        j = await judge5(data, name)
+    except RuntimeError as e:
+        return str(e)
+    why = verdict5(j)
+    if why:
+        await db.hj_items.insert_one({**b, "status": "rejected", "reason": why, "reason_label": hj1.REASONS.get(why, why), "sha256": s, "phash": p, "ai": j})
+        return "rejected"
+    await diskguard.wait("HJ5 collect")
+    mime = "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png"
+    asset = await run_in_threadpool(media.make_asset, "hj", f"hj:{row['source']}:{row['source_id']}", data, mime, {"title": b["title"], "credit": row.get("credit")}, supa1.asset_put("hj"), 1600)
+    if not await db.assets.find_one({"id": asset["id"]}, {"_id": 1}):
+        await db.assets.insert_one(asset)
+    await db.hj_items.insert_one({**b, "status": "ready", "sha256": s, "phash": p, "asset_id": asset["id"], "width": img.size[0], "height": img.size[1], "ai": j,
+                                  "fit": j.get("fit"), "fit_score": round((j.get("fit") or 0) / 10, 2), "beauty": j.get("beauty"), "score": (j.get("fit") or 0) + (j.get("beauty") or 0),
+                                  "food_checked": "collect", "check_tags": True})
+    return "ready"
+
+
 # ---------- P2: the collector (background script scripts/hj5_run.py) ----------
 async def ready5(key=None):
     return await db.hj_items.count_documents({"hj5": True, "status": "ready", **({"category": key} if key else {})})
@@ -182,10 +221,7 @@ async def stop_reason():
 
 async def collect(run_id, per_query=40):
     """Round-robin over categories, premium queries; free gates, then the paid check; stores only what passes (Supabase-first)."""
-    import diskguard
-    import media
     import pictures_sources as ps
-    import supa1
     sha, ph, seen = await known()
     rnd = 0
     while True:
@@ -200,40 +236,13 @@ async def collect(run_id, per_query=40):
             moved = True
             for row in (await _rows(key, name, base, rnd))[:per_query]:
                 k = f"{row['source']}:{row['source_id']}"
-                if k in seen or not ps.licence_ok(row):
+                if k in seen or not (ps.licence_ok(row) or row.get("licence", {}).get("code") == "pinterest_agreement"):
                     continue
                 seen.add(k)
-                title = f"{row.get('title', '')} {' '.join(row.get('tags') or [])}"
-                b = {"id": uuid.uuid4().hex, "category": key, "source": row["source"], "source_id": str(row["source_id"]), "source_url": row.get("landing_url"), "title": row.get("title", ""),
-                     "author": (row.get("credit") or {}).get("name"), "credit": row.get("credit"), "licence": row.get("licence"), "created_at": now_iso(), "hj5": True, "hj5_run": run_id}
-                data = await run_in_threadpool(hj1._download, row)
-                if not data:
-                    continue
-                s, p, img = await run_in_threadpool(hj1._hash, data)
-                why = await run_in_threadpool(gate, row, img, title, sha, ph, s, p)
-                sha.add(s)
-                ph.append(p)
-                if why:
-                    await db.hj_items.insert_one({**b, "status": "rejected", "reason": why, "reason_label": hj1.REASONS.get(why, why), "sha256": s, "phash": p})
-                    continue
-                try:
-                    j = await judge5(data, name)
-                except RuntimeError as e:
-                    await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "stopped", "stopped": str(e), "at_end": now_iso()}})
-                    return str(e)
-                why = verdict5(j)
-                if why:
-                    await db.hj_items.insert_one({**b, "status": "rejected", "reason": why, "reason_label": hj1.REASONS.get(why, why), "sha256": s, "phash": p, "ai": j})
-                    continue
-                await diskguard.wait("HJ5 collect")
-                mime = "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png"
-                asset = await run_in_threadpool(media.make_asset, "hj", f"hj:{row['source']}:{row['source_id']}", data, mime, {"title": b["title"], "credit": row.get("credit")}, supa1.asset_put("hj"), 1600)
-                if not await db.assets.find_one({"id": asset["id"]}, {"_id": 1}):
-                    await db.assets.insert_one(asset)
-                await db.hj_items.insert_one({**b, "status": "ready", "sha256": s, "phash": p, "asset_id": asset["id"], "width": img.size[0], "height": img.size[1], "ai": j,
-                                              "fit": j.get("fit"), "fit_score": round((j.get("fit") or 0) / 10, 2), "beauty": j.get("beauty"), "score": (j.get("fit") or 0) + (j.get("beauty") or 0),
-                                              "food_checked": "collect", "check_tags": True})
-                del data
+                r = await take(row, key, name, run_id, sha, ph)
+                if r not in ("ready", "rejected", "fetch"):
+                    await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "stopped", "stopped": r, "at_end": now_iso()}})
+                    return r
             sp = await spent5()
             await db.hj_runs.update_one({"id": run_id}, {"$set": {"spent_inr": sp, "ready": await ready5(), "warn": sp >= WARN5, "round": rnd, "last": key, "updated_at": now_iso()}})
         rnd += 1

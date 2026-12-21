@@ -225,6 +225,8 @@ import hj3  # noqa: E402
 app.include_router(hj3.router)
 import hj4  # noqa: E402
 app.include_router(hj4.router)
+import pinterest_src  # noqa: E402
+app.include_router(pinterest_src.router)
 import fresh1  # noqa: E402
 app.include_router(fresh1.router)
 import hj2b  # noqa: E402
