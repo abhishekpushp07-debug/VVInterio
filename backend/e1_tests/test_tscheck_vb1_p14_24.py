@@ -126,3 +126,11 @@ def test_usage_on_studio_cards_matches_vibe_search(o):
     assert client_for("consultant@vvinterio.test").get("/vb1/search").status_code == 403
     assert client_for("sales.manager@vvinterio.test").get("/vb1/usage").status_code == 200
     assert client_for("frontdesk@vvinterio.test").get("/vb1/usage").status_code == 200
+
+
+def test_test_only_boards_never_in_search_or_usage(o, fx):
+    u = o.get("/vb1/usage").json()["usage"]
+    test = {b["code"] for b in db.boards.find({"$or": [{"test_only": True}, {"name": {"$regex": "^uitest", "$options": "i"}}]}, {"_id": 0, "code": 1})}
+    assert fx["board"] in test and not (set(u) & test)
+    for q in ("uitest", "Moonlight", fx["board"]):
+        assert not [r for r in o.get("/vb1/search", params={"q": q}).json()["results"] if set(r["board_codes"]) & test or r["code"] in test]

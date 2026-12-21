@@ -108,3 +108,13 @@ def test_use_this_vibe_state_per_room(o):
 def test_openapi_lists_vb1(o):
     paths = o.get("/openapi.json").json()["paths"]
     assert {"/api/vb1/boards", "/api/vb1/boards/{code}", "/api/vb1/settings", "/api/vb1/{sid}/state"} <= set(paths)
+
+
+def test_flag_note_is_true_for_the_board(o):
+    d = o.get("/vb1/boards/MB-089").json()  # flagged, and the board reader saw nothing in its picture
+    if not d.get("flag"):
+        pytest.skip("MB-089 is not flagged in this environment")
+    assert not d["in_board"] and d["flag_note"] == "This board's list doesn't match its picture; pieces are shown as listed."
+    d = o.get("/vb1/boards/MB-004").json()
+    if d.get("flag") and d["in_board"]:
+        assert "above" in d["flag_note"]

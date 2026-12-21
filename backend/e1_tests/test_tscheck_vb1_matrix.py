@@ -42,7 +42,8 @@ def test_usage_roles():
 
 
 def test_moonlight_state(owner):
-    d = httpx.get(f"{B}/vb1/cdb6885d6d01/state", headers=owner, timeout=30).json()
+    sid = json.load(open("/app/memory/product/vb1/fixture.json"))["moonlight"]["session"]
+    d = httpx.get(f"{B}/vb1/{sid}/state", headers=owner, timeout=30).json()
     assert d["use"]["whole"]["code"] == "UVB1M"
     assert len(d["spaces"]) == 5
 

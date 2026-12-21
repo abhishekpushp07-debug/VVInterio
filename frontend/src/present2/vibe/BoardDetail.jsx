@@ -5,6 +5,7 @@ import { SafeImg } from "../../components/SafeImg";
 import { src } from "../cards/Card";
 import { ProductTile } from "./ProductTile";
 import { Swatch } from "./VibeCard";
+import { useBelowBar } from "./useBelowBar";
 
 // VB1 — board detail: the board exactly as stored (never altered), its swatches and room boards, then "In this board" and "Also in this vibe" by category.
 const byCat = (list) => list.reduce((a, p) => { const k = p.category_label || "More pieces"; (a[k] = a[k] || []).push(p); return a; }, {});
@@ -27,7 +28,8 @@ export function BoardDetail({ code, inUse, onUse, onClose, onBoard }) {
   useEffect(() => { setD(null); api.get(`/vb1/boards/${cur}`).then((r) => { setD(r.data); onBoard?.(r.data); }).catch((e) => setD({ error: errMsg(e) })); }, [cur]);  // eslint-disable-line react-hooks/exhaustive-deps -- the TV follows
   useEffect(() => { const k = (e) => e.key === "Escape" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
   const v = d?.vibe;
-  return <div className="fixed inset-0 z-[60] overflow-y-auto bg-paper" role="dialog" aria-modal="true" aria-label={v?.title || "Vibe board"} data-testid="vb-detail">
+  const top = useBelowBar();
+  return <div className="fixed inset-x-0 bottom-0 z-[15] overflow-y-auto rounded-t-[28px] bg-paper shadow-[0_-20px_40px_-30px_rgba(31,42,55,0.4)]" style={{ top }} role="dialog" aria-modal="true" aria-label={v?.title || "Vibe board"} data-testid="vb-detail">
     <header className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-paper/90 px-4 py-3 backdrop-blur-xl sm:px-8">
       <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink hover:bg-paper-2" data-testid="vb-detail-back"><ArrowLeft className="h-4 w-4" />Back</button>
       {v && <button type="button" onClick={() => onUse(v, d.board)} className="min-h-[44px] rounded-full bg-ink px-6 text-sm font-semibold text-white transition-transform active:scale-[0.98]" data-testid="vb-detail-use">{v.colours_only ? "Use these colours" : "Use this vibe"}</button>}
@@ -55,7 +57,7 @@ export function BoardDetail({ code, inUse, onUse, onClose, onBoard }) {
         {d.empty && <p className="mt-10 rounded-2xl border border-dashed border-ink/15 px-6 py-10 text-center text-sm text-ink/55" data-testid="vb-detail-empty">{d.empty}</p>}
         <Group title="In this board" list={d.in_board} palette={v.palette} testid="vb-in-board" />
         <Group title="Also in this vibe" list={d.also} palette={v.palette} testid="vb-also"
-          note={d.flag ? "This board's list doesn't match its picture exactly — the pieces seen in the picture are above, its listed pieces are here." : null} />
+          note={d.flag_note || null} />
       </div>
     </div>}
   </div>;

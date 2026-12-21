@@ -231,6 +231,9 @@ async def get_board(code: str, user=Depends(front)):
     for g in ("in_board", "also"):
         out[g].sort(key=lambda x: (order.get(x["category"], 999), x["name"]))
     out["empty"] = None if out["in_board"] or out["also"] else "No products listed for this board"
+    if out["flag"]:  # VB1: the note must be true for this board — seen pieces above, or (none seen) its pieces as listed
+        out["flag_note"] = ("This board's list doesn't match its picture exactly — the pieces seen in the picture are above, its listed pieces are here."
+                            if out["in_board"] else "This board's list doesn't match its picture; pieces are shown as listed.")
     return out
 
 
@@ -320,8 +323,11 @@ def can_search(user):
 
 async def family_usage(codes=None):
     """{board code: {(family_id, unit_id): [rows]}} — the Vibe search counting rule: a room / Whole home choice of that board by a family that still
-    exists (hearts left by a deleted family are not usage); one count per family flat."""
+    exists (hearts left by a deleted family are not usage), never a test-only board; one count per family flat."""
     use = await usage(codes)
+    test = {b["code"] async for b in db.boards.find({"code": {"$in": list(use)}, "$or": [{"test_only": True}, {"name": {"$regex": "^uitest", "$options": "i"}}]},
+                                                    {"_id": 0, "code": 1})}
+    use = {c: rs for c, rs in use.items() if c not in test}  # test-only boards (Moonlight UVB1M, any uitest board) are never usage
     fids = {r["family_id"] for rs in use.values() for r in rs}
     live = {f["id"] async for f in db.projects.find({"id": {"$in": list(fids)}, "kind": "family"}, {"_id": 0, "id": 1})}
     out = {}

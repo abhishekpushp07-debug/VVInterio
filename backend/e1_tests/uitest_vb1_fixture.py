@@ -2,7 +2,8 @@
 Board UVB1M "uitest Moonlight" (test-only, never in the Vibe Board): bed, bedside table, sofa, dining table, pendant, jute rug.
   moonlight: a VV flat (Living room, Dining, Master bedroom, Bedroom 2, Guest bedroom) with Moonlight as the Whole home vibe.
   beds3:     the same flat shape, Moonlight Whole home + 3 different hearted beds (Master bedroom, Bedroom 2, Guest bedroom).
-Idempotent: reuses the standing fixture in vb1/fixture.json; --reset recreates it, --drop removes it. Run: python uitest_vb1_fixture.py [--reset|--drop]"""
+A plain run RESTORES the standing fixture (vb1/fixture.json) to its clean state with the same IDs (extra VB1 choices, hearts, unticks and edits
+from tests removed); --reset rebuilds it with new IDs, --drop removes it. Run: python uitest_vb1_fixture.py [--reset|--drop]"""
 import json
 import os
 import sys
@@ -69,11 +70,35 @@ def drop(fx):
     db.roomplan_board_map.delete_many({"code": fx["board"]})
 
 
+def restore(o, fx):
+    """Back to the clean fixture, same IDs: only Moonlight as Whole home (both flats) + the 3 hearted beds (3-beds); every other VB1 choice, heart,
+    untick or edit added by a test is removed, and the meeting goes back to the InDesign chapter."""
+    want = {"moonlight": {f"board:{fx['board']}"}, "beds3": {f"board:{fx['board']}"} | {f"specific:uvb1-bed-{n}" for n in (1, 2, 3)}}
+    for k in ("moonlight", "beds3"):
+        f = fx[k]
+        fam = {"family_id": f["family"], "unit_id": f["unit"]}
+        db.card1_selections.delete_many({**fam, "key": {"$nin": list(want[k])}})
+        db.card1_selections.delete_many({**fam, "key": f"board:{fx['board']}", "room_id": {"$ne": None}})  # Moonlight only as Whole home
+        for c in ("card1_vibe_skips", "roomplan_edits", "card1_undo"):
+            db[c].delete_many(fam)
+        have = {r["key"] for r in db.card1_selections.find(fam, {"_id": 0, "key": 1})}
+        if f"board:{fx['board']}" not in have:
+            whole(o, f["session"], fx["board"], pic=fx["pic"])
+        if k == "beds3":
+            for n, room in enumerate(BEDROOMS, 1):
+                if f"specific:uvb1-bed-{n}" not in have:
+                    heart_bed(o, f, room, n, fx["pic"])
+        db.present_sessions.update_one({"id": f["session"]}, {"$set": {"chapter": "indesign", "sub": "vibeboard", "focus": {}}})
+    return fx
+
+
 def standing(o, reset=False):
     if os.path.exists(FILE) and not reset:
         fx = json.load(open(FILE))
         if db.present_sessions.find_one({"id": fx["moonlight"]["session"]}) and db.present_sessions.find_one({"id": fx["beds3"]["session"]}):
-            return fx
+            if not db.boards.find_one({"code": fx["board"]}):
+                db.boards.insert_one(dict(board()))
+            return restore(o, fx)
     if os.path.exists(FILE):
         drop(json.load(open(FILE)))
     fx = make(o)

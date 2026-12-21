@@ -144,3 +144,17 @@ def test_pre_vb1_vibe_keeps_the_exact_sel1_reading(o, fx):
     assert all(vb1.fits(tx.of(p["board_item"]), "Living room") for p in room["products"] if p.get("board") and tx.of(p["board_item"]))
     assert "Platform bed" not in {p.get("board_item") for p in room["products"]}
     assert o.post(f"/card1/{f['session']}/unheart", json={"key": "board:MB-010"}).status_code == 200
+
+
+def test_plain_fixture_run_restores_clean_state_same_ids(o, fx):
+    f = fx["moonlight"]
+    living = f["rooms"]["Living room"]
+    o.post(f"/card1/{f['session']}/heart", json={"key": "board:MB-010", "kind": "board", "title": "Japandi", "rooms": [living], "look": True, "planner": "vb1"})
+    o.post(f"/roomplan/{f['session']}/skip", json={"room_id": living, "category": "rug"})
+    fxm.heart_bed(o, fx["beds3"], "Master bedroom", 7, fx["pic"])
+    assert check_key(vibe_rows(o.get(f"/roomplan/{f['session']}").json()), KEY) != []
+    fxm.restore(o, fx)
+    assert check_key(vibe_rows(o.get(f"/roomplan/{f['session']}").json()), KEY) == []
+    hearted = {room: f"uitest Hearted bed {n}" for n, room in enumerate(fxm.BEDROOMS, 1)}
+    assert check_key(vibe_rows(o.get(f"/roomplan/{fx['beds3']['session']}").json()), KEY, hearted) == []
+    assert db.present_sessions.find_one({"id": f["session"]}, {"_id": 0, "id": 1})  # same IDs

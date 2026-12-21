@@ -3,6 +3,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { VibeCard } from "./VibeCard";
 import { around } from "../../lib/imageCache";
 import { src } from "../cards/Card";
+import { useBelowBar } from "./useBelowBar";
 
 // VB1 — Show All: an in-presentation overlay grid of one row — 5×5 per page at 1280, 4×4 at 1024, 2 columns on a phone; arrows, keys, swipe, Back.
 const perPage = () => (window.innerWidth >= 1280 ? 25 : window.innerWidth >= 1024 ? 16 : 10);
@@ -21,8 +22,9 @@ export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [go, onClose]);
+  const top = useBelowBar();
   const btn = "flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white text-ink transition-colors hover:bg-paper-2 disabled:opacity-30";
-  return <div className="fixed inset-0 z-50 overflow-y-auto bg-paper" role="dialog" aria-modal="true" aria-label={`${row.name} — all vibes`} data-testid="vb-showall"
+  return <div className="fixed inset-x-0 bottom-0 z-[14] overflow-y-auto rounded-t-[28px] bg-paper shadow-[0_-20px_40px_-30px_rgba(31,42,55,0.4)]" style={{ top }} role="dialog" aria-modal="true" aria-label={`${row.name} — all vibes`} data-testid="vb-showall"
     onTouchStart={(e) => { touch.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (touch.current ?? 0); if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); }}>
     <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink/10 bg-paper/90 px-4 py-3 backdrop-blur-xl sm:px-8">
       <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink hover:bg-paper-2" data-testid="vb-showall-back"><ArrowLeft className="h-4 w-4" />Back to Vibe Board</button>
