@@ -16,10 +16,13 @@ export async function downloadVersion(sid, n, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
+export const HUB_EVENT = "meet3:hub";  // MEET3: a Confirm, Keep / Rejected or its Undo → every hub (Heart, Summary) reloads its version state
+export const hubChanged = () => window.dispatchEvent(new Event(HUB_EVENT));
+
 export function useHub(sid) {
   const [d, setD] = useState(null);
   const load = useCallback(() => api.get(`/card1/${sid}/hub`).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [sid]);
-  useEffect(() => { load(); const on = () => load(); window.addEventListener("meet3:confirmed", on); return () => window.removeEventListener("meet3:confirmed", on); }, [load]);
+  useEffect(() => { load(); const on = () => load(); window.addEventListener(HUB_EVENT, on); return () => window.removeEventListener(HUB_EVENT, on); }, [load]);
   return { d, setD, load };
 }
 
@@ -32,7 +35,7 @@ export function usePdfOn() {
 }
 export async function confirmNow(sid) {  // MEET3: Heart Confirm and Summary's Final confirmation — the same freeze, no PDF
   const r = await api.post(`/card1/${sid}/confirm`, { anyway: true });
-  window.dispatchEvent(new Event("meet3:confirmed"));
+  hubChanged();
   return r;
 }
 

@@ -6,7 +6,7 @@ import { BookReader } from "../pages/book1/BookReader";
 import { TONE, VibeHead, useRoomPlan } from "./RoomPlan";
 import { SafeImg } from "../components/SafeImg";
 import { useHeart } from "./HeartHub";
-import { FinalConfirm, usePdfOn } from "./ChooseHub";
+import { FinalConfirm, hubChanged, usePdfOn } from "./ChooseHub";
 
 // BOOK2 — Summary for every VV family, any time: "Your choices" by room (HRT1 data), Preview book (Draft), staff Draft PDF + Book options. No prices.
 const LABEL = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", notes: "Notes", remarks: "Remarks", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
@@ -15,9 +15,10 @@ const VIBE = ["vibe", "skipped"];
 function VibeKeep({ sid, room, p, onChange }) {  // MEET3: Keep ON = in the plan; OFF = Rejected (card1_vibe_skips via skip / tick, with Undo)
   const keep = p.source === "vibe";
   const body = { room_id: room.id, category: p.category, item_ref: p.item_ref || "" };
+  const done = () => { onChange(); hubChanged(); };
   const set = (on) => api.post(`/roomplan/${sid}/${on ? "tick" : "skip"}`, body).then(() => {
-    onChange();
-    toast.success(on ? `${p.title} kept` : `${p.title} rejected`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/${on ? "skip" : "tick"}`, body).then(onChange).catch((e) => toast.error(errMsg(e))) } });
+    done();
+    toast.success(on ? `${p.title} kept` : `${p.title} rejected`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/${on ? "skip" : "tick"}`, body).then(done).catch((e) => toast.error(errMsg(e))) } });
   }).catch((e) => toast.error(errMsg(e) || "Couldn't save — try again"));
   return <li className="flex items-center gap-2" data-testid={`summary-vibe-item-${room.id}-${p.category}`}>
     <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
