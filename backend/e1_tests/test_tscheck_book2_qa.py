@@ -75,6 +75,9 @@ def test_confirm_prompt_then_rich_version_sha(fx):
     v = o.get(f"/card1/{sid}/versions/{n}").json()
     assert "Draft ·" not in json.dumps(v) and v["pages"][1]["kind"] == "home"
     doc = db.pre5_versions.find_one({"family_id": fid, "n": n})
+    if doc.get("meet3"):  # MEET3: Confirm stores no PDF; the profile's Confirmed selections makes it from the frozen version
+        assert doc["pdf_path"] is None and o.get(f"/card1/{sid}/versions/{n}/pdf").status_code == 404
+        return
     pdf = o.get(f"/card1/{sid}/versions/{n}/pdf").content
     assert pdf[:4] == b"%PDF" and hashlib.sha256(pdf).hexdigest() == doc["pdf_sha256"]
 

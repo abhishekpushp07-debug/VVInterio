@@ -34,6 +34,13 @@ def hub(fx, who="A"):
 
 def pdf_sha(fx, n):
     r = fx["o"].get(f"/card1/{fx['A']['session']}/versions/{n}/pdf")
+    if r.status_code == 404:  # MEET3: Confirm only freezes — the PDF is made from the profile's Confirmed selections (background job)
+        v = db.pre5_versions.find_one({"family_id": fx["A"]["family"], "n": n}, {"_id": 0, "id": 1})
+        assert fx["o"].post(f"/meet3/families/{fx['A']['family']}/versions/{v['id']}/pdf").status_code == 200
+        t = time.time()
+        while time.time() - t < 150 and db.meet3_pdf_jobs.find_one({"version_id": v["id"], "state": "running"}):
+            time.sleep(1)
+        r = fx["o"].get(f"/card1/{fx['A']['session']}/versions/{n}/pdf")
     assert r.status_code == 200 and r.content[:4] == b"%PDF"
     return hashlib.sha256(r.content).hexdigest(), r.content
 
@@ -75,8 +82,10 @@ def test_v1_frozen_changed_v2_share_and_audit(fx):
     r = o.post(f"/card1/{sa}/confirm", json={"anyway": True})
     assert r.status_code == 200 and r.json()["version"] == {"n": 1, "at": r.json()["version"]["at"], "changed": False} and time.time() - t0 < 60
     v1 = db.pre5_versions.find_one({"family_id": fx["A"]["family"], "n": 1}, {"_id": 0})
+    assert v1["pdf_path"] is None and v1["book"] is None  # MEET3: Confirm stores no PDF
     sha1, data = pdf_sha(fx, 1)
-    assert sha1 == v1["pdf_sha256"]
+    v1 = db.pre5_versions.find_one({"family_id": fx["A"]["family"], "n": 1}, {"_id": 0})
+    assert sha1 == v1["pdfs"][-1]["sha256"]
     snap1 = hashlib.sha256(json.dumps(v1, sort_keys=True, default=str).encode()).hexdigest()
     b = o.get(f"/card1/{sa}/versions/1").json()
     kinds = [p["kind"] for p in b["pages"]]

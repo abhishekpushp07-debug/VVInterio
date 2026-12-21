@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { FileText, Paperclip, Plus, Trash2, Unlink } from "lucide-react";
+import { ConfirmedSelections } from "../../components/cus/ConfirmedSelections";
 import { Books, Hearts, Meetings, NextStep, PresentButtons, Viewer, Visits } from "./custMeet";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
@@ -140,7 +141,7 @@ export default function VvCustomer() {
         <Members c={c} save={save} />
         <Flats c={c} reload={load} pid={c.project.id} />
       </div>
-      <div className="space-y-5"><Meetings c={c} /><Hearts c={c} /><Books c={c} open={setFile} /><Visits c={c} reload={load} /><Log c={c} reload={load} /><Files c={c} reload={load} view={setFile} /></div>
+      <div className="space-y-5"><Meetings c={c} /><Hearts c={c} /><ConfirmedSelections fid={c.id} className="glass rounded-[22px] p-5 md:p-6" /><Books c={c} open={setFile} sharesOnly /><Visits c={c} reload={load} /><Log c={c} reload={load} /><Files c={c} reload={load} view={setFile} /></div>
     </div>
     <Viewer file={file} onClose={() => setFile(null)} />
   </VvShell>;

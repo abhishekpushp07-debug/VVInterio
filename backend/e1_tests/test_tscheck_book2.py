@@ -91,7 +91,7 @@ def test_confirm_version_is_rich_and_not_draft(fx):
     v = o.get(f"/card1/{sid}/versions/{n}").json()
     assert "draft" not in v and v["pages"][1]["kind"] == "home" and v["pages"][0]["style"].startswith("Your selections · v")
     doc = db.pre5_versions.find_one({"family_id": fid, "n": n})
-    assert doc["pdf_sha256"] and "Draft" not in str(doc.get("book", {}).get("pages", [{}])[0].get("style"))
+    assert doc.get("pdf_path") is None and doc.get("book") is None  # MEET3: Confirm only freezes; the book is made from the frozen snapshot on view
 
 
 def test_tv_mirrors_draft_page(fx):

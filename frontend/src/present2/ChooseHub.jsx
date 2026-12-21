@@ -19,8 +19,37 @@ export async function downloadVersion(sid, n, name) {
 export function useHub(sid) {
   const [d, setD] = useState(null);
   const load = useCallback(() => api.get(`/card1/${sid}/hub`).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [sid]);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); const on = () => load(); window.addEventListener("meet3:confirmed", on); return () => window.removeEventListener("meet3:confirmed", on); }, [load]);
   return { d, setD, load };
+}
+
+const pdfFlag = { p: null };
+export const pdfInMeeting = () => (pdfFlag.p ||= api.get("/meet3/settings").then((r) => r.data.pdf_in_meeting).catch(() => false));  // MEET3 switch, default OFF
+export function usePdfOn() {
+  const [on, setOn] = useState(false);
+  useEffect(() => { pdfInMeeting().then(setOn); }, []);
+  return on;
+}
+export async function confirmNow(sid) {  // MEET3: Heart Confirm and Summary's Final confirmation — the same freeze, no PDF
+  const r = await api.post(`/card1/${sid}/confirm`, { anyway: true });
+  window.dispatchEvent(new Event("meet3:confirmed"));
+  return r;
+}
+
+export function FinalConfirm({ sid }) {
+  const { d, setD } = useHub(sid);
+  const [sheet, setSheet] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!d || d.error || d.no_flat) return null;
+  const done = d.version && !d.version.changed;
+  const go = async () => {
+    setBusy(true);
+    try { const r = await confirmNow(sid); setD(r.data); setSheet(false); toast.success(r.data.confirm_note || `v${r.data.version.n} confirmed`); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
+  };
+  return <div className="flex justify-center pt-4" data-testid="summary-final-row">
+    <button type="button" onClick={() => setSheet(true)} disabled={done} className={`min-h-[56px] rounded-full bg-ink px-9 text-base font-semibold text-white transition-shadow disabled:opacity-50 ${done ? "" : "meet3-glow"}`} data-testid="summary-final-confirm">
+      {done ? `v${d.version.n} confirmed` : d.version ? `Final confirmation · v${d.version.n + 1}` : "Final confirmation"}</button>
+    {sheet && <ConfirmSheet d={d} busy={busy} onConfirm={go} onClose={() => setSheet(false)} />}</div>;
 }
 
 export function Badge({ v }) {
@@ -67,17 +96,18 @@ export function ConfirmSheet({ d, busy, onConfirm, onClose }) {
       <p className="font-serif text-2xl text-ink">{d.n_missing ? `${d.n_missing} still to choose` : "Confirm these choices?"}</p>
       {d.n_missing > 0 && <ul className="space-y-1 text-sm text-ink/70" data-testid="hub-confirm-missing">{d.missing.map((m) => <li key={`${m.space_id}-${m.category_id}`}>{m.space} · {m.category}</li>)}</ul>}
       {d.book_leaves_out?.length > 0 && <p className="rounded-2xl bg-[#F1E4D8] px-3 py-2 text-sm text-ink" data-testid="hub-confirm-leaves-out">This version will leave out: {d.book_leaves_out.join(", ")}</p>}
-      <p className="text-xs text-ink/50">This saves version {(d.version?.n || 0) + 1} and makes the family's book.</p>
+      <p className="text-xs text-ink/50">This saves version {(d.version?.n || 0) + 1} — their choices are frozen as they are now.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={onConfirm} className="min-h-[44px] rounded-full bg-ink px-5 text-sm font-semibold text-white disabled:opacity-60" data-testid="hub-confirm-anyway">
-          {busy ? "Making the book…" : d.n_missing ? "Confirm anyway" : "Confirm"}</button>
+          {busy ? "Confirming…" : d.n_missing ? "Confirm anyway" : "Confirm"}</button>
         <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-ink/20 px-5 text-sm font-semibold text-ink" data-testid="hub-keep-choosing">Keep choosing</button>
       </div></div></div>;
 }
 
 export function Versions({ sid, d, name }) {
   const [open, setOpen] = useState(false);
-  if (!d.versions?.length) return null;
+  const pdf = usePdfOn();
+  if (!pdf || !d.versions?.length) return null;
   return <div className="relative">
     <button type="button" onClick={() => setOpen(!open)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/15 px-4 text-sm text-ink/75" data-testid="hub-versions-btn"><History className="h-4 w-4" />Versions</button>
     {open && <ul className="absolute right-0 z-20 mt-2 w-64 space-y-1 rounded-2xl bg-white p-2 shadow-xl" data-testid="hub-versions">{d.versions.map((v) => <li key={v.n}>
@@ -90,6 +120,7 @@ export function ChooseHub({ sid, patch, fallback }) {
   const { d, setD } = useHub(sid);
   const [sheet, setSheet] = useState(false);
   const [busy, setBusy] = useState(false);
+  const pdf = usePdfOn();
   useEffect(() => {  // REQ-1930: back from Inspiration lands on the same space
     const b = d?.spaces && JSON.parse(sessionStorage.getItem(backKey(sid)) || "null");
     if (!b) return;
@@ -102,7 +133,7 @@ export function ChooseHub({ sid, patch, fallback }) {
   const go = (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat })); patch({ chapter: "inspiration", sub, focus: { p3_space: space } }); };
   const confirm = async () => {
     setBusy(true);
-    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); setD(r.data); setSheet(false); toast.success(`v${r.data.version.n} confirmed — the book is ready`); if (r.data.confirm_note) toast.warning(r.data.confirm_note, { duration: 15000 }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
+    try { const r = await confirmNow(sid); setD(r.data); setSheet(false); toast.success(r.data.confirm_note || `v${r.data.version.n} confirmed`); if (r.data.confirm_note) toast.warning(r.data.confirm_note, { duration: 15000 }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
   };
   return <main className="mt-8 space-y-10" data-testid="hub">
     <header className="flex flex-wrap items-end justify-between gap-4">
@@ -110,7 +141,7 @@ export function ChooseHub({ sid, patch, fallback }) {
         <p className="text-sm text-ink/60" data-testid="hub-missing">{d.n_missing ? <><b className="font-semibold text-[#A2384B]">{d.n_missing} to choose</b> · {d.missing.map((m) => `${m.category} (${m.space})`).join(", ")}</> : "Everything has a pick or a default"}</p></div>
       <div className="flex flex-wrap items-center gap-2">
         <Versions sid={sid} d={d} />
-        {d.version && <button type="button" onClick={() => downloadVersion(sid, d.version.n).catch(() => toast.error("Couldn't download — try again"))} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-semibold text-ink" data-testid="hub-download">
+        {pdf && d.version && <button type="button" onClick={() => downloadVersion(sid, d.version.n).catch(() => toast.error("Couldn't download — try again"))} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-semibold text-ink" data-testid="hub-download">
           <Download className="h-4 w-4" />Download book (PDF)</button>}
         <button type="button" onClick={() => setSheet(true)} disabled={d.version && !d.version.changed} className="min-h-[44px] rounded-full bg-ink px-5 text-sm font-semibold text-white disabled:opacity-40" data-testid="hub-confirm">
           {d.version ? (d.version.changed ? `Confirm v${d.version.n + 1}` : "Confirmed") : "Confirm"}</button>

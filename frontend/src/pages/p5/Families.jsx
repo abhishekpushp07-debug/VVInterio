@@ -81,6 +81,8 @@ export function Families() {
   const [paid, setPaid] = useState({});
   useEffect(() => { if (["Owner", "Consultant"].includes(me?.role)) api.get("/cus2/summary").then((r) => setPaid(r.data.families)).catch(() => {}); }, [me?.role]);
   const [d, setD] = useState(null);
+  const [toMake, setToMake] = useState({});
+  useEffect(() => { api.get("/meet3/to-make").then((r) => setToMake(r.data)).catch(() => {}); }, []);
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
   const [sp] = useSP();
@@ -105,7 +107,8 @@ export function Families() {
           <div className="flex items-center gap-2"><span className="font-mono text-xs text-brass">{f.ref}</span>{f.demo && <DemoChip testid={`demo-chip-${f.ref}`} />}<StatusPill tone={TONE[f.status]} className="ml-auto" data-testid={`family-status-${f.ref}`}>{f.status}</StatusPill></div>
           <div className="font-serif text-2xl text-ink">{f.name}</div><div className="text-xs text-ink/55">{f.phone} · {f.city || "—"}</div>
           <div className="text-sm text-ink/70" data-testid={`family-home-${f.ref}`}>{f.home ? `${f.home.label}${f.home.society ? ` · ${f.home.society}` : ""}${f.flats.length > 1 ? ` · +${f.flats.length - 1} more` : ""}` : "No home yet"}</div>
-          {paid[f.id] && <div className="text-xs font-semibold text-sky-900" data-testid={`family-paid-${f.ref}`}>{paid[f.id].label}</div>}</Link>
+          {paid[f.id] && <div className="text-xs font-semibold text-sky-900" data-testid={`family-paid-${f.ref}`}>{paid[f.id].label}</div>}
+          {toMake[f.id] > 0 && <span className="inline-flex w-fit rounded-full bg-[#F4E3C7] px-2.5 py-0.5 text-xs font-semibold text-[#7A4B0B]" data-testid={`family-pdf-to-make-${f.ref}`}>PDF to make</span>}</Link>
         <div className="flex justify-end border-t border-white/60 px-3 py-2"><PresentFamily f={f} /></div></div>)}
         {d && !d.families.length && <p className="text-sm text-ink/55 md:col-span-2 xl:col-span-3">No families yet.</p>}</div>
     </div>

@@ -163,3 +163,8 @@
 /* HJ3: the Room complete moment on the TV — soft fade in, hold, fade out (4 s) */
 @keyframes hj3-moment { 0% { opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
 .hj3-moment { animation: hj3-moment 4s ease-in-out forwards; }
+
+/* MEET3: Summary's glowing Final confirmation */
+@keyframes meet3-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.55), 0 8px 24px -8px rgba(31, 26, 20, 0.5); } 50% { box-shadow: 0 0 0 10px rgba(201, 162, 39, 0), 0 8px 32px -6px rgba(201, 162, 39, 0.65); } }
+.meet3-glow { animation: meet3-glow 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .meet3-glow { animation: none; box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.6); } }

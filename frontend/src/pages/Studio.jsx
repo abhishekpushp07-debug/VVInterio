@@ -20,6 +20,18 @@ function MeetingPrices() {
   </section>;
 }
 
+function PdfInMeeting() {  // MEET3: Owner switch, default OFF — no PDF made / downloaded / shared inside a meeting or on the TV
+  const [on, setOn] = useState(null);
+  useEffect(() => { api.get("/meet3/settings").then((r) => setOn(r.data.pdf_in_meeting)).catch(() => {}); }, []);
+  const set = async (v) => { try { const r = await api.patch("/meet3/settings", { pdf_in_meeting: v }); setOn(r.data.pdf_in_meeting); toast.success(v ? "PDF in meeting is on" : "PDF in meeting is off"); } catch (e) { toast.error(errMsg(e)); } };
+  if (on === null) return null;
+  return <section className="glass flex flex-wrap items-center gap-4 rounded-[22px] p-5" data-testid="pdf-in-meeting-setting">
+    <Toggle checked={on} onChange={set} label="PDF in meeting" testid="pdf-in-meeting-toggle" />
+    <div className="min-w-0 flex-1"><div className="font-semibold">PDF in meeting</div>
+      <p className="text-sm text-ink/60">Off: Confirm only freezes the version — PDFs are made from each family's profile (Confirmed selections). On: Heart, Summary and the versions list offer the book PDF again.</p></div>
+  </section>;
+}
+
 const ISSUER = [["legal_name", "Legal name"], ["gstin", "GSTIN"], ["address", "Registered address"], ["email", "Billing email"], ["phone", "Phone"]];
 
 function useIstClock() {
@@ -61,6 +73,7 @@ export default function Studio() {
       <div className="space-y-10">
         <WhereBanner testid="studio-sto3-where" />
         <MeetingPrices />
+        <PdfInMeeting />
         <section>
           <Label htmlFor="studio-name">Studio name</Label>
           <input id="studio-name" className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} data-testid="studio-name-input" />

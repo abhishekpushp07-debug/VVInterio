@@ -6,22 +6,47 @@ import { BookReader } from "../pages/book1/BookReader";
 import { TONE, VibeHead, useRoomPlan } from "./RoomPlan";
 import { SafeImg } from "../components/SafeImg";
 import { useHeart } from "./HeartHub";
+import { FinalConfirm, usePdfOn } from "./ChooseHub";
 
 // BOOK2 — Summary for every VV family, any time: "Your choices" by room (HRT1 data), Preview book (Draft), staff Draft PDF + Book options. No prices.
 const LABEL = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", notes: "Notes", remarks: "Remarks", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
 
-function PlanList({ room }) {  // SEL1: the room plan, each product with its source (VB1: the room's vibe board first)
+const VIBE = ["vibe", "skipped"];
+function VibeKeep({ sid, room, p, onChange }) {  // MEET3: Keep ON = in the plan; OFF = Rejected (card1_vibe_skips via skip / tick, with Undo)
+  const keep = p.source === "vibe";
+  const body = { room_id: room.id, category: p.category, item_ref: p.item_ref || "" };
+  const set = (on) => api.post(`/roomplan/${sid}/${on ? "tick" : "skip"}`, body).then(() => {
+    onChange();
+    toast.success(on ? `${p.title} kept` : `${p.title} rejected`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/roomplan/${sid}/${on ? "skip" : "tick"}`, body).then(onChange).catch((e) => toast.error(errMsg(e))) } });
+  }).catch((e) => toast.error(errMsg(e) || "Couldn't save — try again"));
+  return <li className="flex items-center gap-2" data-testid={`summary-vibe-item-${room.id}-${p.category}`}>
+    <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
+    <span className={`min-w-0 flex-1 truncate ${keep ? "text-ink" : "text-ink/40 line-through"}`}>{p.title}</span>
+    {!keep && <span className="shrink-0 rounded-full bg-[#F6E1E4] px-2 py-0.5 text-[10px] font-semibold text-[#A2384B]" data-testid="summary-vibe-rejected">Rejected</span>}
+    <button type="button" role="switch" aria-checked={keep} aria-label={keep ? "Keep — on" : "Keep — off"} onClick={() => set(!keep)}
+      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${keep ? "bg-ink" : "bg-ink/20"}`} data-testid="summary-vibe-keep">
+      <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${keep ? "translate-x-6" : "translate-x-1"}`} /></button>
+    <span className="w-9 shrink-0 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink/55">Keep</span></li>;
+}
+
+function PlanList({ sid, room, onChange }) {  // SEL1: the room plan, each product with its source (VB1: the room's vibe board first)
   if (!room?.products.length) return null;
   const vb = room.vibe?.planner === "vb1";
-  return <>{vb && <div className="mt-3"><VibeHead room={room} testid={`book2-vibe-${room.id}`} /></div>}<ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{room.products.map((p, i) => <li key={i} className="flex items-baseline gap-2">
-    <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
-    <span className={`min-w-0 flex-1 truncate ${["off", "skipped"].includes(p.source) ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
-    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${TONE[p.source]}`} data-testid="book2-plan-label">{p.label}{vb && p.source === "hearted" && p.replaces ? ` · replaces ${p.replaces}` : ""}</span></li>)}</ul></>;
+  const own = room.products.filter((p) => !VIBE.includes(p.source));
+  const vibe = room.products.filter((p) => VIBE.includes(p.source));
+  return <>{vb && <div className="mt-3"><VibeHead room={room} testid={`book2-vibe-${room.id}`} /></div>}
+    {own.length > 0 && <ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{own.map((p, i) => <li key={i} className="flex items-baseline gap-2">
+      <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
+      <span className={`min-w-0 flex-1 truncate ${p.source === "off" ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
+      <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${TONE[p.source]}`} data-testid="book2-plan-label">{p.label}{vb && p.source === "hearted" && p.replaces ? ` · replaces ${p.replaces}` : ""}</span></li>)}</ul>}
+    {vibe.length > 0 && <div className="mt-4 rounded-2xl bg-paper-2/70 p-3" data-testid={`summary-vibe-${room.id}`}>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">Products from the vibe</p>
+      <ul className="mt-2 space-y-1.5 text-xs">{vibe.map((p, i) => <VibeKeep key={i} sid={sid} room={room} p={p} onChange={onChange} />)}</ul></div>}</>;
 }
 
 export function YourChoices({ sid }) {
   const { d } = useHeart(sid);
-  const { plan } = useRoomPlan(sid, d);
+  const { plan, load } = useRoomPlan(sid, d);
   if (!d || d.error) return null;
   const rooms = [...d.rooms, ...(d.whole.items.length ? [{ ...d.whole, id: "whole" }] : [])];
   const all = (sp) => (sp.id === "whole" ? sp.items : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c) => c.items), ...sp.products, ...sp.picks]);
@@ -34,9 +59,10 @@ export function YourChoices({ sid }) {
         {(it.asset_id || it.img) && <SafeImg src={it.asset_id ? media(it.asset_id, "thumb") : it.img} alt="" title={it.title} small className="h-full w-full object-cover" />}</span>)}
         {!its.length && <span className="py-1 text-xs text-ink/45">Nothing hearted yet</span>}
         {its.length > 6 && <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-ink/5 text-xs font-semibold text-ink/60">+{its.length - 6}</span>}</div>
-      <PlanList room={plan?.rooms.find((r) => r.id === sp.id)} />
+      <PlanList sid={sid} room={plan?.rooms.find((r) => r.id === sp.id)} onChange={load} />
       {sp.missing?.length > 0 && <p className="mt-2 text-xs text-ink/60" data-testid={`book2-choices-missing-${sp.id}`}>Still to choose: {sp.missing.map((m) => m.category).join(", ")}</p>}
     </div>; })}</div>
+    <FinalConfirm sid={sid} />
   </section>;
 }
 
@@ -90,6 +116,7 @@ export function DraftTools({ sid, fid, unitId, family, onDraftPage }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [opts, setOpts] = useState(false);
+  const pdf = usePdfOn();
   const load = () => api.get(`/book2/${sid}/book`).then((r) => setBook(r.data)).catch((e) => toast.error(errMsg(e)));
   useEffect(() => () => onDraftPage?.(null), []);  // eslint-disable-line react-hooks/exhaustive-deps
   const toggle = () => {
@@ -103,7 +130,7 @@ export function DraftTools({ sid, fid, unitId, family, onDraftPage }) {
   return <section className="mx-auto max-w-[1180px] space-y-4" data-testid="book2-draft">
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={toggle} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white" data-testid="book2-preview-btn"><BookOpen className="h-4 w-4" />{open ? "Close preview" : "Preview book"}</button>
-      <button type="button" onClick={dl} disabled={busy} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 text-sm font-semibold text-ink disabled:opacity-60" data-testid="book2-draft-pdf-btn"><Download className="h-4 w-4" />{busy ? "Making your draft…" : "Download draft PDF"}</button>
+      {pdf && <button type="button" onClick={dl} disabled={busy} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 text-sm font-semibold text-ink disabled:opacity-60" data-testid="book2-draft-pdf-btn"><Download className="h-4 w-4" />{busy ? "Making your draft…" : "Download draft PDF"}</button>}
       {fid && <button type="button" onClick={() => setOpts(true)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink/70 hover:bg-white/60" data-testid="book2-options-btn"><SlidersHorizontal className="h-4 w-4" />Book options</button>}
     </div>
     {open && (book ? <BookReader book={book} img={(id) => media(id, "large")} himg={(h) => (h?.asset_id ? media(h.asset_id, "large") : h?.img || null)} onPage={onDraftPage} />

@@ -8,7 +8,7 @@ import { SafeImg } from "../components/SafeImg";
 import { PlanStrip, useRoomPlan } from "./RoomPlan";
 import { DreamPanel } from "./dream/DreamPanel";
 import { maskAmount } from "./notes/NumberedList";
-import { Badge, ConfirmSheet, Versions, backKey, downloadVersion, useHub } from "./ChooseHub";
+import { Badge, ConfirmSheet, Versions, backKey, confirmNow, downloadVersion, pdfInMeeting, useHub } from "./ChooseHub";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "../components/ui/dropdown-menu";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../components/ui/alert-dialog";
 
@@ -101,8 +101,6 @@ function useRoomInView(d, onRoom) {
   }, [d, onRoom]);
 }
 
-const pdfFlag = { p: null };
-export const pdfInMeeting = () => (pdfFlag.p ||= api.get("/meet3/settings").then((r) => r.data.pdf_in_meeting).catch(() => false));  // MEET3 switch, default OFF
 
 function VvTools({ sid, hub, onConfirm }) {
   const [pdf, setPdf] = useState(false);
@@ -153,7 +151,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   };
   const confirm = async () => {
     setBusy(true);
-    try { const r = await api.post(`/card1/${sid}/confirm`, { anyway: true }); vvHub.setD(r.data); setSheet(false); toast.success(r.data.confirm_note || `v${r.data.version.n} confirmed`); patch?.({ chapter: "review" }); if (r.data.confirm_note) toast.warning(r.data.confirm_note, { duration: 15000 }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
+    try { const r = await confirmNow(sid); vvHub.setD(r.data); setSheet(false); toast.success(r.data.confirm_note || `v${r.data.version.n} confirmed`); patch?.({ chapter: "review" }); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
   };
   return <main className="mt-8 space-y-10" data-testid="heart-hub">
     <header className="flex flex-wrap items-end justify-between gap-4">

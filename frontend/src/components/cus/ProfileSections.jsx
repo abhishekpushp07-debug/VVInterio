@@ -5,6 +5,7 @@ import { api, errMsg, media } from "../../lib/api";
 import { PrimaryButton, QuietButton } from "../glass";
 import { StatusPill } from "../kit";
 import { FtIn, ftin } from "../sim/RoomsEditor";
+import { ConfirmedSelections } from "./ConfirmedSelections";
 
 export const SECTIONS = [["overview", "Overview"], ["home", "Home & rooms"], ["designs", "Designs & choices"], ["measure", "Measurement"], ["docs", "Documents"], ["quotation", "Quotation"], ["payments", "Payments"], ["agreement", "Agreement"], ["timeline", "Timeline"]];
 const card = "glass rounded-[26px] p-5";
@@ -48,13 +49,11 @@ export function DesignsChoices({ fid, unitId, children }) {
   if (!unitId) return <p className={`${card} text-ink/70`}>Add their home to see designs and choices.</p>;
   if (!d) return <div className="lg-skeleton h-32 rounded-3xl" />;
   return <div className="space-y-3">
-    <div className="grid gap-3 lg:grid-cols-3">
+    <div className="grid gap-3 lg:grid-cols-2">
       <div className={card} data-testid="profile-chosen"><div className="eyebrow">Chosen design</div><div className="mt-1 font-serif text-2xl text-ink">{d.style?.name || "Not chosen yet"}</div>{d.style?.category && <div className="text-sm text-ink/60">{d.style.category}</div>}</div>
       <div className={card} data-testid="profile-loved"><div className="eyebrow">Designs they loved</div><div className="mt-2 flex flex-wrap gap-2">{(d.loved_designs || []).map((x) => <span key={x.style_id} className="rounded-full bg-pink-50 px-3 py-1 text-sm font-semibold text-ink">{x.name}</span>)}{!d.loved_designs?.length && <span className="text-sm text-ink/55">None yet</span>}</div></div>
-      <div className={card} data-testid="profile-pdfs"><div className="eyebrow">Summary / Selection PDFs</div><div className="mt-2 space-y-1">{(d.versions || []).map((v) => <button key={v.ref} type="button" onClick={() => openBlob(`/families/${fid}/selections/${v.ref}/pdf`, `${v.ref}.pdf`, true)}
-        className="flex min-h-[44px] w-full items-center gap-2 rounded-xl px-2 text-left text-sm font-semibold text-ink hover:bg-white/60" data-testid={`profile-pdf-${v.ref}`}><Download className="h-4 w-4" />{v.ref}<span className="ml-auto text-xs font-normal text-ink/55">{v.ist}</span></button>)}
-        {!d.versions?.length && <span className="text-sm text-ink/55">No PDF yet</span>}</div></div>
     </div>
+    <ConfirmedSelections fid={fid} />
     {!!d.hearts?.length && <div className={card} data-testid="profile-hearts"><div className="eyebrow">Pictures they hearted</div><div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6">{d.hearts.map((h, i) => <figure key={i} className="overflow-hidden rounded-2xl bg-white/60">
       {h.asset_id ? <img src={media(h.asset_id, "card")} alt={h.title} className="aspect-[4/3] w-full object-cover" loading="lazy" /> : <div className="aspect-[4/3]" />}<figcaption className="truncate px-2 py-1 text-xs text-ink/70">{h.title}</figcaption></figure>)}</div></div>}
     {children}

@@ -70,7 +70,7 @@ export function Hearts({ c }) {
     {d && !d.flats?.length && <p className="text-sm text-ink/50">Connect a flat to see hearts.</p>}</section>;
 }
 
-export function Books({ c, open }) {
+export function Books({ c, open, sharesOnly }) {
   const [d] = useGet(`/vv/customers/${c.id}/versions`);
   const [s, loadS] = useGet(`/families/${c.id}/shares`);
   const [fresh, setFresh] = useState(null);
@@ -78,11 +78,11 @@ export function Books({ c, open }) {
   const share = async (unit) => { try { const r = await api.post(`/families/${c.id}/shares`, { unit_id: unit }); const u = `${window.location.origin}${r.data.path}`; setFresh({ id: r.data.id, url: u }); copy(u); loadS(); } catch (e) { toast.error(errMsg(e)); } };
   const revoke = (x) => api.post(`/families/${c.id}/shares/${x.id}/revoke`).then(() => { toast.success("Link revoked"); loadS(); }).catch((e) => toast.error(errMsg(e)));
   const live = (s?.shares || []).filter((x) => x.status === "Active");
-  return <section className={card} data-testid="vv-cust-books"><H>Book &amp; share</H>
-    <ul className="space-y-1.5">{(d?.versions || []).map((v) => <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/10 bg-white/60 pl-4 text-sm" data-testid={`vv-cust-version-${v.n}`}>
+  return <section className={card} data-testid="vv-cust-books"><H>{sharesOnly ? "Share" : <>Book &amp; share</>}</H>
+    {!sharesOnly && <ul className="space-y-1.5">{(d?.versions || []).map((v) => <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/10 bg-white/60 pl-4 text-sm" data-testid={`vv-cust-version-${v.n}`}>
       <span>Version {v.n} · {v.flat} · {when(v.at)} · {v.by}</span>
       {v.pdf && <VvQuiet onClick={() => open({ src: `/vv/customers/${c.id}/versions/${v.id}/pdf`, name: `Book v${v.n}.pdf`, mime: "application/pdf" })} className="min-h-[44px]" data-testid={`vv-cust-version-pdf-${v.n}`}>Open PDF</VvQuiet>}</li>)}
-      {d && !d.versions?.length && <li className="text-sm text-ink/50">No confirmed book yet.</li>}</ul>
+      {d && !d.versions?.length && <li className="text-sm text-ink/50">No confirmed book yet.</li>}</ul>}
     {c.can_edit && <div className="mt-3 space-y-1.5">
       {live.map((x) => <div key={x.id} className="flex flex-wrap items-center gap-2 text-sm" data-testid={`vv-cust-share-${x.id}`}><span className="min-w-0 flex-1 truncate text-ink/70">Share link · {x.flat} · until {new Date(x.expires_at).toLocaleDateString("en-IN")} · {x.opens} open{x.opens === 1 ? "" : "s"}</span>
         {fresh?.id === x.id && <button onClick={() => copy(fresh.url)} className="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5" aria-label="Copy link" data-testid={`vv-cust-share-copy-${x.id}`}><Copy className="h-4 w-4" /></button>}
