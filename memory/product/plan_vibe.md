@@ -49,4 +49,5 @@ Production is now https://vvinterio.com.
 | 41 | LIVE2 | URGENT, live. (a) Login stays signed in on vvinterio.com: same-origin API at runtime, logout only on a real 401, sliding session. (b) Presentation navigation: section tabs always visible, a Back + breadcrumb on every drill-down, and phone/browser back closes the drill-down. (c) The new VV Interio logo everywhere: site, staff app, presentation, TV, share pages, every PDF, favicon, plus a Live setup step. Spec: live2/. |
 | 40 | HJ4 | Finish Home Jewels upload (pictures + PDFs) after LIVE2. Spec: hj4/. |
 | 42 | APP6 | Phone/tablet parity for LIVE2 (logo, back/breadcrumb, session) + HJ4 upload from the phone camera. |
+| 44 | HJ5 | Owner (night of 22 Dec): Home Jewels to 2,000 premium pieces from free-licence libraries (no Pinterest; licence risk), HJ5 cap ₹1,000 more, CEO sheet review before approval. Spec: hj5/. Runs in the background alongside REL3; REL3 signs off after HJ5. |
 | 43 | REL3 | Error-free release: full regression of every phase's journeys (web + phone), a console-error / 4xx-5xx / broken-image scan of every page, stale-test cleanup (fix1_public), the production checklist, sign-off. |

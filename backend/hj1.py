@@ -84,7 +84,8 @@ beauty: magazine quality, sharp, bright natural light, clean background."""
 
 
 async def spent():
-    r = await db.ai_calls.aggregate([{"$match": {"kind": {"$regex": "^hj"}}}, {"$group": {"_id": None, "inr": {"$sum": "$cost_inr"}}}]).to_list(1)
+    # HJ5 keeps its own ledger (kind hj5_judge, own ₹1,000 cap); this one stays HJ1 + HJ2 only
+    r = await db.ai_calls.aggregate([{"$match": {"kind": {"$regex": "^hj(?!5)"}}}, {"$group": {"_id": None, "inr": {"$sum": "$cost_inr"}}}]).to_list(1)
     return round(r[0]["inr"], 2) if r else 0.0
 
 
