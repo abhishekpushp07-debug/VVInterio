@@ -566,8 +566,10 @@ async def sitemap(req: Request):
     for s in await shown_sites():
         sl = slug(s["name"])
         urls.append(f"/homes/{sl}")
-        async for u in db.units.find({"site_id": s["id"], "layout_id": {"$ne": None}}, {"_id": 0, "number": 1, "tower_id": 1}):
+        async for u in db.units.find({"site_id": s["id"], "layout_id": {"$ne": None}, "tower_id": {"$ne": None}, "number": {"$ne": None}}, {"_id": 0, "number": 1, "tower_id": 1}):
             t = await db.towers.find_one({"id": u["tower_id"]}, {"_id": 0, "code": 1})
+            if not t:  # REL3: a flat whose tower is gone is skipped, never a 500
+                continue
             urls.append(f"/homes/{sl}/{t['code'].lower()}/{u['number'].lower()}")
     ok = await eligible_ids()
     async for b in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0, "name": 1, "images": 1}):

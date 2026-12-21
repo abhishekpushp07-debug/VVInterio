@@ -745,7 +745,7 @@ async def matrix(sid: str, block: Optional[str] = None):
     towers = {t["id"]: t["code"] async for t in db.towers.find({"site_id": sid}, {"id": 1, "code": 1})}
     agg = {}
     async for c in db.units.aggregate([{"$match": {"site_id": sid, "layout_id": {"$ne": None}}}, {"$group": {"_id": {"l": "$layout_id", "t": "$tower_id"}, "n": {"$sum": 1}}}]):
-        agg.setdefault(c["_id"]["l"], {})[towers.get(c["_id"]["t"])] = c["n"]
+        agg.setdefault(c["_id"]["l"], {})[towers.get(c["_id"].get("t"))] = c["n"]  # REL3: a flat without a tower no longer 500s the matrix
     from mas1 import used_type_ids
     lays = [x async for x in db.layouts.find({"id": {"$in": list(await used_type_ids(sid))}, "variant_of": None}, {"_id": 0}).sort("code", 1)]
     if block:

@@ -9,7 +9,7 @@ export function AuthProvider({ children }) {
 
   const refresh = useCallback(async () => {
     try {
-      const { data } = await api.get("/auth/me");
+      const { data } = await api.get("/auth/session");  // REL3: 200 + user null when signed out
       setState({ loading: false, user: data.user, studio: data.studio });
       setLost(false);
     } catch (e) {

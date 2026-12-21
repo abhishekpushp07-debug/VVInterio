@@ -1,0 +1,39 @@
+"""REL3 fixes: /auth/session (200 + null when signed out), and one odd row (a flat without tower / number, a board without colour roles)
+never 500s the society matrix, the public sitemap or the mood-board gallery. Exact-id rows, removed after."""
+import os
+import sys
+
+import httpx
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from conftest import BASE, client_for  # noqa: E402
+from uitest_card1_fixture import db  # noqa: E402
+
+UNIT, BOARD = "rel3-odd-unit", "REL3ODD"
+
+
+@pytest.fixture
+def odd():
+    site = db.sites.find_one({"id": "5c38b20e89f9"}, {"_id": 0, "id": 1}) or db.sites.find_one({}, {"_id": 0, "id": 1})
+    lay = db.layouts.find_one({"site_id": site["id"]}, {"_id": 0, "id": 1})
+    db.units.insert_one({"id": UNIT, "site_id": site["id"], "layout_id": lay and lay["id"], "label": "rel3 odd", "test_only": True})
+    db.boards.insert_one({"id": BOARD, "code": BOARD, "name": "rel3 odd board", "hidden": False, "approved_levels": [], "status": "approved", "test_only": True})
+    yield site["id"]
+    db.units.delete_one({"id": UNIT})
+    db.boards.delete_one({"id": BOARD})
+
+
+def test_session_signed_out_is_200_null():
+    r = httpx.get(f"{BASE}/auth/session", timeout=30)
+    assert r.status_code == 200 and r.json() == {"user": None, "studio": None}
+    c = client_for("owner@vvinterio.test")
+    j = c.get("/auth/session").json()
+    assert j["user"]["email"] == "owner@vvinterio.test" and j["studio"]["name"]
+
+
+def test_odd_rows_never_500(odd):
+    c = client_for("owner@vvinterio.test")
+    assert c.get(f"/societies/{odd}/matrix").status_code == 200
+    assert c.get("/moodboards").status_code == 200 and BOARD not in {b["code"] for b in c.get("/moodboards").json()["boards"]}
+    assert httpx.get(f"{BASE}/public/sitemap.xml", timeout=60).status_code == 200

@@ -56,6 +56,17 @@ async def me(user=Depends(current_user)):
     return {"user": public_user(user), "studio": {"name": s["name"], "timezone": s["timezone"]}}
 
 
+@auth.get("/session", summary="REL3: the signed-in staff member, or {user: null} with 200 when signed out (no 401 console noise on public pages)")
+async def session(request: Request):
+    try:
+        user = await current_user(request)
+    except AppError as e:
+        if e.status == 401:
+            return {"user": None, "studio": None}
+        raise
+    return await me(user)
+
+
 class PasswordIn(BaseModel):
     current_password: str = Field(max_length=200)
     new_password: str = Field(max_length=200)

@@ -103,7 +103,7 @@ async def gallery(level: Optional[str] = None, collection: Optional[str] = None,
         q["approved_levels"] = level
     if collection:
         q["collection"] = collection
-    rows = [board_out(b) async for b in db.boards.find(q, {"_id": 0}).sort("code", 1)]
+    rows = [board_out(b) async for b in db.boards.find({**q, "roles": {"$type": "array"}}, {"_id": 0}).sort("code", 1)]  # REL3: a half-made board (no colour roles) never 500s the gallery
     return {"boards": rows, "total": len(rows), "collections": sorted(await db.boards.distinct("collection", kind)), "levels": list(LEVELS)}
 
 
