@@ -347,17 +347,19 @@ async def _confirm(sid, b, user):
     if snap["missing"] and not b.anyway:
         raise AppError(409, f"{len(snap['missing'])} to choose", fields=[f"{m['space']} · {m['category']}" for m in snap["missing"]])
     await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
-    last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1, "hash": 1}, sort=[("n", -1)])
+    last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1, "hash": 1, "at": 1, "plan_sig": 1}, sort=[("n", -1)])
     h = digest(snap)
-    if last and last.get("hash") == h:  # a second tap / nothing new: the same version, no duplicate
+    if last and not await changed(last, fid, uid, h):  # a second tap / nothing new (hearts and room plan, as the badge): the same version, no duplicate
         out = await older_hub(fid, uid) if older else await hub_for(fid, uid, lst)
         out["confirm_note"] = f"Already confirmed as version {last['n']}"
         return out
     n, at = (last or {}).get("n", 0) + 1, now_iso()
+    import book2
+    rich = None if older else await book2.rich_inputs(fid, uid)  # MEET3: the choices the VV book is built from, frozen with the version
     counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
               "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
-         "snapshot": snap, "hash": h, "lst": lst, "older": older, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
+         "snapshot": snap, "hash": h, "lst": lst, "older": older, "rich": None if older else rich, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
          **await plan_record(fid, uid)}
     try:
         await db.pre5_versions.insert_one(v)
@@ -378,7 +380,9 @@ async def book_of(v):
     if v.get("older"):
         return await book2.older_filtered(v["family_id"], v["unit_id"], await vv_book(v["family_id"], v["unit_id"], v.get("lst") or [], v["snapshot"], v["n"], v["at"]))  # Book options
     try:
-        return await book2.vv_rich(v["family_id"], v["unit_id"], v.get("lst") or [], v["n"], v["at"])
+        if v.get("rich"):
+            return await book2.vv_rich(v["family_id"], v["unit_id"], v.get("lst") or [], v["n"], v["at"], frozen=v["rich"])
+        return {**await book2.vv_rich(v["family_id"], v["unit_id"], v.get("lst") or [], v["n"], v["at"]), "footer_note": "Built from current choices"}  # a version frozen before MEET3 stored its choices
     except Exception as e:  # noqa: BLE001
         failure("Book", "rich book", e, "book_failed")
         return await vv_book(v["family_id"], v["unit_id"], v.get("lst") or [], v["snapshot"], v["n"], v["at"])

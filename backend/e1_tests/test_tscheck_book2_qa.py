@@ -144,6 +144,11 @@ def test_tv_on_version_never_draft(fx):
     o.patch(f"/present/{sid}", json={"chapter": "review", "focus": {"book_page": 2}})
     code = o.post(f"/present/{sid}/tv").json()["code"]
     t = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}, timeout=30).json()["token"]
-    st = httpx.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()
-    assert st.get("book") and not st["book"].get("draft"), st.get("book")
-    assert "Draft ·" not in json.dumps(st)
+    was = o.get("/meet3/settings").json()["pdf_in_meeting"]
+    try:
+        o.patch("/meet3/settings", json={"pdf_in_meeting": True})  # MEET3: the TV shows the book only while "PDF in meeting" is on
+        st = httpx.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()
+        assert st.get("book") and not st["book"].get("draft"), st.get("book")
+        assert "Draft ·" not in json.dumps(st)
+    finally:
+        o.patch("/meet3/settings", json={"pdf_in_meeting": was})

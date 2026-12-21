@@ -105,6 +105,8 @@ def frame(c, b, p):
         c.setFont("BkSans", 7.5)
         c.setFillColorRGB(*MUTED)
         c.drawRightString(W - M, 26, f"{p['n']} / {b['total']}")
+        if b.get("footer_note"):  # MEET3: an older version's PDF made from today's choices says so
+            c.drawCentredString(W / 2, 26, b["footer_note"])
 
 
 def swatches(c, sw, x, y, size=18, cols=3, colw=110):

@@ -107,3 +107,64 @@ def profile_card_creates_pdf_in_background(o, fid):
         time.sleep(1)
     revs = next(r for r in o.get(f"/meet3/families/{fid}/confirmed").json()["rows"] if r["id"] == row["id"])["revisions"]
     assert [x["rev"] for x in revs][-2:] == [rev, rev + 1]
+
+
+def _text(pdf):
+    import fitz
+    return " ".join(pg.get_text() for pg in fitz.open(stream=pdf, filetype="pdf"))
+
+
+def _wait_pdf(o, fid, vid):
+    assert o.post(f"/meet3/families/{fid}/versions/{vid}/pdf").status_code == 200
+    t = time.time()
+    while time.time() - t < 150:
+        row = next(r for r in o.get(f"/meet3/families/{fid}/confirmed").json()["rows"] if r["id"] == vid)
+        if row["pdf"] != "making":
+            break
+        time.sleep(1)
+    assert row["pdf"] == "ready", row
+    return o.get(f"/meet3/families/{fid}/versions/{vid}/pdf/{row['revisions'][-1]['rev']}").content
+
+
+def test_vv_pdf_is_built_from_the_frozen_version(o):
+    """REQ-2513 / JRN-1868: confirm → change a heart and a Keep toggle → Create PDF → the PDF shows the confirmed state."""
+    sid = FX["vv"]["session"]
+    plan = o.get(f"/roomplan/{sid}").json()
+    liv = next(r for r in plan["rooms"] if any(p["source"] in ("vibe", "skipped") for p in r["products"]))
+    keep = next(p for p in liv["products"] if p["source"] == "vibe")
+    body = {"room_id": liv["id"], "category": keep["category"], "item_ref": keep.get("item_ref") or ""}
+    sofa = next(i for sp in o.get(f"/hrt1/{sid}/heart").json()["rooms"] for i in sp["products"] + sp["picks"] + sp["looks"] if "sofa" in (i.get("title") or "").lower())
+    undo = None
+    try:
+        o.post(f"/roomplan/{sid}/skip", json=body)  # make the plan differ from any earlier version so Confirm freezes a new one
+        o.post(f"/roomplan/{sid}/tick", json=body)
+        o.post(f"/roomplan/{sid}/skip", json=body)
+        r = o.post(f"/card1/{sid}/confirm", json={"anyway": True})
+        assert r.status_code == 200, r.text[:200]
+        o.post(f"/roomplan/{sid}/tick", json=body)
+        r = o.post(f"/card1/{sid}/confirm", json={"anyway": True})  # confirmed: the kept vibe product + the hearted sofa
+        v = db.pre5_versions.find_one({"family_id": r.json().get("family_id") or db.present_sessions.find_one({"id": sid})["family_id"], "unit_id": FX["vv"]["unit"]},
+                                      {"_id": 0}, sort=[("n", -1)])
+        assert v["rich"] and v["meet3"]
+        fid = v["family_id"]
+        # after Confirm: the vibe product is Rejected and the sofa heart removed
+        assert o.post(f"/roomplan/{sid}/skip", json=body).status_code == 200
+        rm = o.post(f"/hrt1/{sid}/remove", json={"id": sofa["id"]})
+        assert rm.status_code == 200, rm.text[:200]
+        undo = rm.json()["undo_id"]
+        live = " ".join(i["title"] for r in o.get(f"/roomplan/{sid}").json()["rooms"] for i in r["products"] if i["source"] not in ("off", "skipped"))
+        assert keep["title"] not in live
+        txt = _text(_wait_pdf(o, fid, v["id"]))
+        assert keep["title"] in txt and sofa["title"] in txt and "Built from current choices" not in txt
+    finally:
+        o.post(f"/roomplan/{sid}/skip", json={**body, "category": next((p["category"] for p in liv["products"] if p["source"] == "skipped"), body["category"])})
+        o.post(f"/roomplan/{sid}/tick", json=body)
+        if undo:
+            o.post(f"/hrt1/{sid}/undo", json={"undo_id": undo})
+
+
+def test_pre_meet3_rich_less_version_is_labelled(o):
+    v = db.pre5_versions.find_one({"meet3": True, "older": False, "rich": {"$exists": False}}, {"_id": 0, "id": 1, "family_id": 1})
+    if not v:
+        pytest.skip("no VV version frozen between MEET3 and the frozen-choices fix")
+    assert "Built from current choices" in _text(_wait_pdf(o, v["family_id"], v["id"]))

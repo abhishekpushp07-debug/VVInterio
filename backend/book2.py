@@ -132,15 +132,31 @@ def loved_pages(title, groups, eyebrow, per=PER_LOVED):
     return out
 
 
-async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):  # noqa: C901
-    """The VV book. `draft` → every page carries the Draft mark (book['draft'] = date); a version (n) is built only by PRE5 Confirm."""
+async def rich_inputs(fid, uid):
+    """MEET3: the family's choices the VV book is built from — hearts, the room plan (vibe Keep / Rejected), notes / remarks, the vibe choice, uploads.
+    Frozen into a version at Confirm, so its PDF made days later shows exactly what was confirmed."""
+    import note1
+    import roomplan
+    nts, rem = await note1.for_book(fid, uid)
+    drm = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid, "drm1": {"$exists": True}}, {"_id": 0, "key": 1, "caption": 1, "title": 1, "drm1": 1,
+                                                                                                                   "pdf_page": 1, "room": 1, "category": 1})]
+    ups = {u["id"]: u.get("caption") async for u in db.drm1_uploads.find({"id": {"$in": list({r["drm1"] for r in drm if r.get("pdf_page")})}}, {"_id": 0, "id": 1, "caption": 1})}
+    return {"heart": await hrt1.heart_data(fid, uid), "notes": [[k, v] for k, v in nts.items()], "remarks": rem,
+            "vb": bool(await db.card1_selections.find_one({"family_id": fid, "unit_id": uid, "planner": "vb1"}, {"_id": 1})),
+            "plan": (await roomplan.plan(fid, uid))["rooms"], "drm": drm, "uploads": [[k, v] for k, v in ups.items()]}
+
+
+async def vv_rich(fid, uid, lst, n=None, at=None, draft=False, frozen=None):  # noqa: C901
+    """The VV book. `draft` → every page carries the Draft mark (book['draft'] = date); a version (n) is built only by PRE5 Confirm.
+    `frozen` (MEET3) → the choices saved at Confirm (rich_inputs) instead of today's."""
+    x = frozen or await rich_inputs(fid, uid)
     at = at or now_iso()
     date = datetime.fromisoformat(at).strftime("%-d %B %Y")
     eyebrow = f"Draft · {date}" if draft else f"Your selections · v{n} · {date}"
     f = await db.projects.find_one({"id": fid}, {"_id": 0, "family": 1})
     fam = display_name(((f or {}).get("family") or {}).get("name"))
     nm = await present2.names(uid)
-    h = await hrt1.heart_data(fid, uid)
+    h = x["heart"]
     opts = await options(fid, uid)
     cv = await covers(fid, uid, h)
     hero = opts["cover"] if opts["cover"] and any(c["asset_id"] == opts["cover"] for c in cv) else (cv[0]["asset_id"] if cv else None)
@@ -153,19 +169,17 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):  # noqa: C901
         pages += await plan_pages(uid)
     rooms = h["rooms"]
     import note1
-    nts, rem = await note1.for_book(fid, uid)  # NOTE1: numbered Notes per room + Remarks (nothing saved → the book is exactly as before)
+    nts, rem = dict(x["notes"]), x["remarks"]  # NOTE1: numbered Notes per room + Remarks (nothing saved → the book is exactly as before)
     nts = nts if on(opts, "notes") else {}
-    vb = bool(await db.card1_selections.find_one({"family_id": fid, "unit_id": uid, "planner": "vb1"}, {"_id": 1}))  # VB1: books of families without a VB1 choice stay as they were
+    vb = x["vb"]  # VB1: books of families without a VB1 choice stay as they were
     if on(opts, "indesign"):
         gs = [(sp["name"], [i for i in sp["looks"] + sp["picks"] if i.get("kind") in LOOKS]) for sp in rooms]
         whole = ("Whole home", [i for i in h["whole"]["items"] if i.get("kind") in LOOKS])
         gs = [whole] + gs if vb else gs + [whole]  # VB1: the Whole home vibe page first, with its board picture, then each room's own vibe
         pages += loved_pages("Your vibe" if vb else "InDesign", [g for g in gs if g[1]], eyebrow)
     if on(opts, "rooms"):
-        import roomplan  # SEL1: room pages come from the plan — hearted wins, the vibe fills the rest, each row with its source
-        pl = {r["id"]: r for r in (await roomplan.plan(fid, uid))["rooms"]}
-        drm = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid, "drm1": {"$exists": True}}, {"_id": 0, "key": 1, "caption": 1, "title": 1, "drm1": 1,
-                                                                                                                       "pdf_page": 1, "room": 1, "category": 1})]
+        pl = {r["id"]: r for r in x["plan"]}  # SEL1: room pages come from the plan — hearted wins, the vibe fills the rest, each row with its source
+        drm = x["drm"]
         cap = {r["key"]: r.get("caption") for r in drm}  # DRM1: an upload's caption prints under its picture (amounts already masked)
         groups = []
         for sp in rooms:
@@ -185,9 +199,9 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):  # noqa: C901
         for r in drm:  # DRM1: a "From your PDF" note per PDF — which products came from it (title, room, category, page); raw pages are never reprinted
             if r.get("pdf_page"):
                 pdfs.setdefault(r["drm1"], []).append(r)
+        ups = dict(x["uploads"])
         for upid, rs in pdfs.items():
-            u = await db.drm1_uploads.find_one({"id": upid}, {"_id": 0, "caption": 1})
-            pages += note1.pages_of(f"From your PDF · {short(note1.mask((u or {}).get('caption') or 'PDF'), 50)}",
+            pages += note1.pages_of(f"From your PDF · {short(note1.mask(ups.get(upid) or 'PDF'), 50)}",
                                     [f"{r['title']} — {r['room']} · {r['category']} · p.{r['pdf_page']}" for r in sorted(rs, key=lambda x: x["pdf_page"])], 1, eyebrow)
     if on(opts, "inspiration"):
         gs = [(sp["name"], [i for i in sp["picks"] if i.get("kind") not in LOOKS]) for sp in rooms]
