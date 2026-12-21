@@ -70,11 +70,11 @@ export default function Customers() {
     if (params.project || chosen || !others || !d || d.total > 0) return;
     if (others.length === 1) setChosen(others[0].id); else if (others.length > 1) setPicker(true);
   }, [others, d, params.project, chosen]);
-  if (!canCustomers(user?.role)) return <Screen testID="vv-customers"><TopBar title="Customers" back /><View style={{ padding: 16 }}><Banner tone="neutral" text="Not available for your role" testID="vv-no-access" /></View></Screen>;
+  if (!canCustomers(user?.role)) return <Screen testID="vv-customers"><TopBar title="Families of Veena Vatika" back /><View style={{ padding: 16 }}><Banner tone="neutral" text="Not available for your role" testID="vv-no-access" /></View></Screen>;
   const list = (d?.customers || []).slice(0, more);
   return (
     <Screen testID="vv-customers">
-      <TopBar title="Customers" eyebrow={d ? `${d.total} famil${d.total === 1 ? "y" : "ies"} · ${d.project?.name}` : "Veena Vatika"} back
+      <TopBar title="Families of Veena Vatika" eyebrow={d ? `${d.total} famil${d.total === 1 ? "y" : "ies"} · ${d.project?.name}` : "Veena Vatika"} back
         right={<View style={{ flexDirection: "row" }}>
           {!params.project && (others?.length || 0) > 1 && <IconBtn name="layers" label="Change project" onPress={() => setPicker(true)} testID="vv-project-picker-open" />}
           {d?.can_edit && <IconBtn name="user-plus" label="Add customer" onPress={() => setAdd(true)} testID="vv-add-customer-open" />}</View>} />

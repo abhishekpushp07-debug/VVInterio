@@ -18,7 +18,7 @@ export const when = (at: string) => new Date(at).toLocaleString("en-IN", { day: 
 
 export function StaffTabs({ active }: { active: "families" | "customers" }) {
   return <Seg value={active} onChange={(k) => k !== active && router.replace(k === "customers" ? "/customers" : "/families")} testID="staff-tabs"
-    options={[{ value: "families", label: "Families" }, { value: "customers", label: "Customers" }]} />;
+    options={[{ value: "families", label: "Families" }, { value: "customers", label: "Families of Veena Vatika" }]} />;
 }
 
 export function Section({ title, right, children, testID }: { title: string; right?: ReactNode; children: ReactNode; testID: string }) {
