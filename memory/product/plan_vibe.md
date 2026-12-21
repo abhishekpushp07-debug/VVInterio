@@ -39,7 +39,14 @@ Live shows ~100 vibes because production has no Home Vibe `vibe_boards` (no impo
 | 36 | INSP6 | Specific categories as the WoA horizontal chip bar + rows; False ceiling swap Inspirational ↔ WoA (Inspiration tab only, Owner switch, reversible); WoA category search, main items first (VB2 P16–P17). |
 | 37 | VVC3 | Rename "Customers" → "Families of Veena Vatika"; VV profile reuses the Families profile sections (measurement, documents, quotation, payments, receipts, agreement, timeline) on the same record and with the same role gates. |
 | 38 | LIVE1 | Finish the UI (missing picture tile, Missing pictures page, Live setup page, import progress), the HJ book page check, and safe chunked trash archiving. |
-| 39 | APP5 | Phone/tablet (Expo) parity for 25–38. |
-| 40 | REL3 | Final full verification and release sign-off. |
+| 39 | APP5 | Phone/tablet (Expo) parity for 25–38. **DONE**: tester iteration_156, 9/0. |
 | 40 | HJ4 | Owner request: Studio → Home Jewels → Upload (pictures with category + tags; PDFs through the shared PDF processor → review → add). Behind the switch "Home Jewels upload" until tested. Spec: hj4/. |
-| 41 | REL3 | Final full verification and release sign-off (moved after HJ4). |
+
+## Remaining plan after the vvinterio.com move (Owner, 22 Dec: "plan every phase first, then make it error-free")
+Production is now https://vvinterio.com.
+| # | Code | Scope |
+|---|---|---|
+| 41 | LIVE2 | URGENT, live. (a) Login stays signed in on vvinterio.com: same-origin API at runtime, logout only on a real 401, sliding session. (b) Presentation navigation: section tabs always visible, a Back + breadcrumb on every drill-down, and phone/browser back closes the drill-down. (c) The new VV Interio logo everywhere: site, staff app, presentation, TV, share pages, every PDF, favicon, plus a Live setup step. Spec: live2/. |
+| 40 | HJ4 | Finish Home Jewels upload (pictures + PDFs) after LIVE2. Spec: hj4/. |
+| 42 | APP6 | Phone/tablet parity for LIVE2 (logo, back/breadcrumb, session) + HJ4 upload from the phone camera. |
+| 43 | REL3 | Error-free release: full regression of every phase's journeys (web + phone), a console-error / 4xx-5xx / broken-image scan of every page, stale-test cleanup (fix1_public), the production checklist, sign-off. |
