@@ -68,7 +68,7 @@ function NavBody({ onNavigate }) {
         <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brass" data-testid="sidebar-studio-name">{studio?.name}</div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-4 pb-6" data-testid="sidebar-nav">
-        {visibleGroups(user?.role).map((g) => <Group key={g.id} g={g} onNavigate={onNavigate} owner={owner} loc={loc} open={open} toggle={toggle} />)}
+        {visibleGroups(user?.role, user).map((g) => <Group key={g.id} g={g} onNavigate={onNavigate} owner={owner} loc={loc} open={open} toggle={toggle} />)}
       </nav>
       <div className="glass-dark mx-4 mb-5 rounded-2xl p-3">
         <div className="flex items-center gap-3 px-1">

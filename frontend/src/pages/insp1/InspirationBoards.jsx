@@ -24,7 +24,7 @@ export default function InspirationBoards() {
     <PageHead eyebrow="World of Aesthetics" title="Inspiration boards" testid="insp-title" />
     <WoaNav />
     <Segmented value={tab} onChange={(v) => setSp(v === "rooms" ? {} : { tab: v })} options={TABS} testid="insp-tabs" />
-    {tab === "rooms" && <BoardGallery fam={fam} canMove={MOVERS.includes(user?.role)} canReport={REPORTERS.includes(user?.role)} />}
+    {tab === "rooms" && <BoardGallery fam={fam} canMove={MOVERS.includes(user?.role)} canReport={REPORTERS.includes(user?.role)} showUsage={!fam && (["Owner", "Designer", "Front desk"].includes(user?.role) || !!user?.sales_manager)} />}
     {tab === "vibe" && <HomeVibeSoon />}
     {tab === "colours" && <div data-testid="insp-colours"><Boards /></div>}
   </div>;

@@ -112,3 +112,17 @@ def test_speed_first_paint_and_detail(o):
     t = time.time()
     assert o.get(f"/vb1/boards/{code}").status_code == 200
     assert time.time() - t < 1.0
+
+
+def test_usage_on_studio_cards_matches_vibe_search(o):
+    u = o.get("/vb1/usage").json()["usage"]
+    d = o.get("/vb1/search").json()
+    for r in d["results"][:20]:
+        codes = set(r["board_codes"]) | set(r["dupes"]) | {r["code"]}
+        assert sum(u.get(c, 0) for c in codes) >= r["usage"]  # a family that chose two boards of one vibe counts once in search
+        fams = {(f["family_id"]) for f in r["families"]}
+        assert len(fams) <= r["usage"]
+    assert client_for("consultant@vvinterio.test").get("/vb1/usage").status_code == 403
+    assert client_for("consultant@vvinterio.test").get("/vb1/search").status_code == 403
+    assert client_for("sales.manager@vvinterio.test").get("/vb1/usage").status_code == 200
+    assert client_for("frontdesk@vvinterio.test").get("/vb1/usage").status_code == 200

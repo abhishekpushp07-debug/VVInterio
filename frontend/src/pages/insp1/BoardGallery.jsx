@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api, errMsg, media } from "../../lib/api";
@@ -29,20 +30,24 @@ const Select = ({ label, value, onChange, opts, testid }) => (  // INSP5: the ap
   </UiSelect>
 );
 
-function Card({ b, i, onOpen, fam, onHeart, heartSlot }) {
+function Card({ b, i, onOpen, fam, onHeart, heartSlot, used }) {
   return <div className="glass animate-rise group overflow-hidden rounded-[22px]" style={{ animationDelay: `${(i % 12) * 25}ms` }} data-testid={`insp-card-${b.code}`}>
     <button type="button" onClick={onOpen} className="block w-full" data-testid={`insp-open-${b.code}`}>
       <SafeImg src={media(b.asset_id, "card")} alt={`${b.title} · ${b.room}`} title={b.title} loading="lazy" decoding="async" className="aspect-[4/5] w-full bg-paper-2 object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
     </button>
     <div className="flex items-start justify-between gap-2 p-3"><div className="min-w-0"><div className="truncate text-sm font-semibold text-ink" data-testid={`insp-title-${b.code}`}>{b.title}</div>
-      <div className="truncate text-xs text-ink/55">{b.room} · {b.level_label} · {b.code}</div></div>
+      <div className="truncate text-xs text-ink/55">{b.room} · {b.level_label} · {b.code}</div>
+      {used != null && <Link to={`/studio/vibe-search?q=${encodeURIComponent(b.code)}`} className="mt-1 inline-flex rounded-full bg-paper-2 px-2 py-0.5 text-[11px] font-semibold text-ink/75 hover:bg-paper-3" data-testid={`insp-usage-${b.code}`}>
+        {used} {used === 1 ? "family" : "families"}</Link>}</div>
       {heartSlot ? heartSlot(b) : fam && <HeartBtn on={b.hearted} testid={`insp-heart-${b.code}`} label="Save board" onClick={() => onHeart(b)} />}</div></div>;
 }
 
 // CAT1: the Owner's order and names; values stay the existing strings
 const liveOpts = (live, counts) => (live || Object.keys(counts).map((v) => ({ value: v, name: v }))).filter((r) => counts[r.value] != null).map((r) => [r.value, counts[r.value], r.name]);
 
-export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canReport, heartSlot }) {
+export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canReport, heartSlot, showUsage }) {
+  const [usage, setUsage] = useState(null);  // VB1: per-board usage on the Studio card (same counting as Vibe search)
+  useEffect(() => { if (showUsage) api.get("/vb1/usage").then((r) => setUsage(r.data.usage)).catch(() => setUsage(null)); }, [showUsage]);
   const [f, setF] = useState({ room: "", style: "", category: "", level: "", colour: "", q: "", sort: "room_style", rooms: [], ...preset });
   const [d, setD] = useState(null);
   const [rows, setRows] = useState([]);
@@ -72,7 +77,7 @@ export function BoardGallery({ preset = {}, fam, tv, onViewing, canMove, canRepo
       {f.rooms.length > 0 && <Chip tone="sky" onClick={() => set("rooms")([])} data-testid="insp-family-rooms">Family rooms: {f.rooms.join(", ")} ×</Chip>}
       {filtered && <QuietButton onClick={() => setF((x) => ({ ...x, room: "", style: "", category: "", level: "", colour: "", q: "", rooms: [] }))} data-testid="insp-show-all">Show all</QuietButton>}</div>}
     {!d ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{Array.from({ length: 12 }, (_, i) => <div key={i} className="lg-skeleton aspect-[4/5] rounded-[22px]" />)}</div>
-      : <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-testid="insp-grid">{rows.map((b, i) => <Card key={b.code} b={b} i={i} fam={fam} onOpen={() => show(b.code)} onHeart={onHeart} heartSlot={heartSlot} />)}</div>}
+      : <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-testid="insp-grid">{rows.map((b, i) => <Card key={b.code} b={b} i={i} fam={fam} onOpen={() => show(b.code)} onHeart={onHeart} heartSlot={heartSlot} used={usage ? usage[b.code] || 0 : null} />)}</div>}
     {d && !rows.length && <p className="text-sm text-ink/55" data-testid="insp-empty">No boards match — try Show all.</p>}
     {d && rows.length < d.total && <QuietButton onClick={more} data-testid="insp-more">Show more ({d.total - rows.length} left)</QuietButton>}
     {open && <BoardViewer code={open} order={d.order} fam={fam} tv={tv} onGo={show} onHeart={onHeart} heartSlot={heartSlot} onClose={() => { setOpen(null); onViewing?.(null); }}

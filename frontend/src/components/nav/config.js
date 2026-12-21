@@ -34,7 +34,8 @@ export const GROUPS = [
     { to: "/studio/moodboards", label: "Mood board setup", icon: Palette, id: "moodboards-admin", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/tags", label: "Categories & tags", icon: Tag, id: "tags-admin", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/image-library", label: "Image library", icon: Images, id: "image-library", roles: ["Owner", "Designer"], sub: true },
-    { to: "/studio/vibe-search", label: "Vibe search", icon: Images, id: "vibe-search", roles: ["Owner", "Designer", "Consultant", "Front desk"], sub: true },
+    { to: "/studio/vibe-search", label: "Vibe search", icon: Images, id: "vibe-search", roles: ["Owner", "Designer", "Consultant", "Front desk"], sub: true,
+      when: (u) => u?.role !== "Consultant" || !!u?.sales_manager },  // VB1: Consultants only when they are Sales Managers (same rule as the API)
     { to: "/studio/unused", label: "Unused pictures", icon: Tag, id: "unused-pictures", roles: ["Owner", "Designer"], sub: true },
     { to: "/studio/editorial", label: "Editorial boards", icon: Images, id: "editorial-admin", roles: ["Owner", "Designer"] },
     { to: "/studio/assets", label: "Assets", icon: Images, id: "assets", roles: ["Owner", "Designer"] },
@@ -95,6 +96,6 @@ export const GROUPS = [
   ] },
 ];
 
-export const allowed = (l, role) => (l.owner ? role === "Owner" : !l.roles || l.roles.includes(role));
+export const allowed = (l, role, user) => (l.owner ? role === "Owner" : (!l.roles || l.roles.includes(role)) && (!l.when || l.when(user)));
 
-export const visibleGroups = (role) => GROUPS.map((g) => ({ ...g, items: g.items.filter((l) => allowed(l, role)) })).filter((g) => g.items.length);
+export const visibleGroups = (role, user) => GROUPS.map((g) => ({ ...g, items: g.items.filter((l) => allowed(l, role, user)) })).filter((g) => g.items.length);

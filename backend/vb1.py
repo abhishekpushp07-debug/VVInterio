@@ -314,10 +314,35 @@ async def usage(codes=None):
     return out
 
 
+def can_search(user):
+    return bool(user.get("sales_manager")) or user["role"] in ("Owner", "Designer", "Front desk")
+
+
+async def family_usage(codes=None):
+    """{board code: {(family_id, unit_id): [rows]}} — the Vibe search counting rule: a room / Whole home choice of that board by a family that still
+    exists (hearts left by a deleted family are not usage); one count per family flat."""
+    use = await usage(codes)
+    fids = {r["family_id"] for rs in use.values() for r in rs}
+    live = {f["id"] async for f in db.projects.find({"id": {"$in": list(fids)}, "kind": "family"}, {"_id": 0, "id": 1})}
+    out = {}
+    for c, rs in use.items():
+        for r in rs:
+            if r["family_id"] in live:
+                out.setdefault(c, {}).setdefault((r["family_id"], r["unit_id"]), []).append(r)
+    return out
+
+
+@router.get("/usage", summary="VB1: per-board usage count for the Studio board cards — the same counting rule as Vibe search (families that still exist, one per flat)")
+async def get_usage(user=Depends(front)):
+    if not can_search(user):
+        raise AppError(403, "Only the Owner, Sales Managers, Designers and Front desk can see vibe usage")
+    return {"usage": {c: len(v) for c, v in (await family_usage()).items()}}
+
+
 @router.get("/search", summary="VB1 Vibe search (Studio): which families chose a vibe — by board name / code, style or colour; Front desk sees names and masked phones only")
 async def search(q: str = "", style: str = "", colour: str = "", user=Depends(front)):
     sales = user.get("sales_manager") or user["role"] in ("Owner", "Designer")
-    if not sales and user["role"] != "Front desk":
+    if not can_search(user):
         raise AppError(403, "Only the Owner, Sales Managers, Designers and Front desk can search vibes")
     ql, sl, cl = q.strip().lower(), style.strip().lower(), colour.strip().lower()
     hits = []
@@ -331,15 +356,15 @@ async def search(q: str = "", style: str = "", colour: str = "", user=Depends(fr
         if cl and not any(cl in (p.get("name") or "").lower() or cl == (p.get("hex") or "").lower() for p in v["palette"]):
             continue
         hits.append((v, codes))
-    use = await usage({c for _, cs in hits for c in cs})
-    fids = {r["family_id"] for _, cs in hits for c in cs for r in use.get(c, [])}
+    use = await family_usage({c for _, cs in hits for c in cs})
+    fids = {fid for _, cs in hits for c in cs for fid, _u in use.get(c, {})}
     fams = {f["id"]: f async for f in db.projects.find({"id": {"$in": list(fids)}, "kind": "family"}, {"_id": 0, "id": 1, "name": 1, "family": 1, "status": 1, "flats": 1, "vv.stage": 1})}
     out = []
     for v, cs in hits[:60]:
         by = {}
         for c in cs:
-            for r in use.get(c, []):
-                by.setdefault((r["family_id"], r["unit_id"]), []).append(r)
+            for k, rs in use.get(c, {}).items():
+                by.setdefault(k, []).extend(rs)
         fam_rows = []
         for (fid, uid), rs in by.items():
             f = fams.get(fid)

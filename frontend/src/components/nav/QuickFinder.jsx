@@ -17,7 +17,7 @@ export function QuickFinder({ open, onOpenChange }) {
   const [res, setRes] = useState([]);
   const [i, setI] = useState(0);
   const seq = useRef(0);
-  const pages = useMemo(() => visibleGroups(user?.role).flatMap((g) => g.items.map((l) => ({ kind: "page", id: l.id, title: l.label, sub: g.label, to: l.to }))), [user?.role]);
+  const pages = useMemo(() => visibleGroups(user?.role, user).flatMap((g) => g.items.map((l) => ({ kind: "page", id: l.id, title: l.label, sub: g.label, to: l.to }))), [user?.role]);
   useEffect(() => { if (!open) { setQ(""); setRes([]); } }, [open]);
   useEffect(() => {
     const t = q.trim();

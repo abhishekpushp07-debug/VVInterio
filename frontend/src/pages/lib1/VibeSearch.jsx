@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
 import { SafeImg } from "../../components/SafeImg";
@@ -25,7 +25,8 @@ function Result({ r, full }) {
 }
 
 export default function VibeSearch() {
-  const [q, setQ] = useState("");
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get("q") || "");
   const [d, setD] = useState(null);
   useEffect(() => {
     const t = setTimeout(() => api.get("/vb1/search", { params: { q, style: "", colour: "" } }).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), 250);
