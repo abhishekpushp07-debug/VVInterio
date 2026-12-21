@@ -6,6 +6,8 @@ import { api, errMsg, errWithRef } from "../lib/api";
 import { src, Viewer } from "./cards/Card";
 import { SafeImg } from "../components/SafeImg";
 import { PlanStrip, useRoomPlan } from "./RoomPlan";
+import { DreamPanel } from "./dream/DreamPanel";
+import { maskAmount } from "./notes/NumberedList";
 import { Badge, ConfirmSheet, Versions, backKey, downloadVersion, useHub } from "./ChooseHub";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "../components/ui/dropdown-menu";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../components/ui/alert-dialog";
@@ -23,7 +25,8 @@ export function useHeart(sid) {
 }
 
 const pic = (it) => (it.asset_id ? src(`/api/media/${it.asset_id}/card`) : src(it.img));
-const asCard = (it) => ({ key: it.key || it.id, title: it.title, asset_id: it.asset_id, img: it.asset_id ? `/api/media/${it.asset_id}/card` : it.img });
+const asCard = (it) => ({ key: it.key || it.id, title: it.title, asset_id: it.asset_id, img: it.asset_id ? `/api/media/${it.asset_id}/card` : it.img,
+  ...(it.description ? { description: it.description } : {}), ...(it.credit ? { credit: it.credit } : {}) });  // DRM1: an upload's caption + "Your upload · tags"
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
@@ -134,7 +137,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
     sid, targets: d.targets, whole: d.kinds_whole || [], items: onItems,
     jewels: jw ? (room) => patch({ chapter: "jewels", focus: { jewel_room: room } }) : null,  // HJ3
     go: (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat, y: window.scrollY })); patch({ chapter: "inspiration", sub, focus: { p3_space: space, p3_cat: cat || null } }); },
-    open: (list, i) => { if (i < 0) return; setView({ list: list.map(asCard), i }); patch({ viewer: { asset_id: list[i].asset_id, caption: list[i].title, key: list[i].key } }); },
+    open: (list, i) => { if (i < 0) return; setView({ list: list.map(asCard), i }); patch({ viewer: { asset_id: list[i].asset_id, caption: list[i].description || list[i].title, key: list[i].key } }); },
     remove: async (it) => { try { after(await api.post(`/hrt1/${sid}/remove`, { id: it.id }), `Removed ${it.title}`); } catch (e) { toast.error(e?.response?.status === 409 ? errMsg(e) : FAIL); } },
     move: async (it, to, replace = false) => {
       try { after(await api.post(`/hrt1/${sid}/move`, { id: it.id, room_id: to.id, replace }), `Moved to ${to.name}`); } catch (e) {
@@ -157,6 +160,12 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
     {d.rooms.filter((sp) => d.vv || sp.n).map((sp) => <Room key={sp.id} sp={sp} a={a} vv={d.vv} plan={rp.plan && { ...rp.plan, set: (x) => { rp.setPlan(x); vvHub.load(); } }} />)}
     {!d.vv && d.rooms.some((sp) => !sp.n) && <p className="text-sm text-ink/50" data-testid="heart-empty-rooms">Nothing hearted yet in {d.rooms.filter((sp) => !sp.n).map((sp) => sp.name).join(", ")}</p>}
     {(d.whole.items.length > 0 || d.n === 0) && <Room sp={d.whole} a={a} vv={d.vv} />}
+    <DreamPanel sid={sid} onChanged={() => { load(); rp.load(); vvHub.load(); }}
+      onOpen={(u, all) => { const pics = all.filter((x) => x.asset_id); a.open(pics.map((x) => ({ key: `drm1:${x.id}`, asset_id: x.asset_id, title: [x.kind === "vibe" ? "Vibe" : x.category_label, x.room].filter(Boolean).join(" · "),
+        description: maskAmount(x.caption), credit: ["Your upload", ...(x.tags || []).map(maskAmount)].join(" · ") })), pics.findIndex((x) => x.id === u.id)); }}
+      onPages={(u, pages) => a.open(pages.map((x) => ({ key: `drm1:${u.id}:p${x.page}`, asset_id: x.asset_id, title: `Page ${x.page}`, description: maskAmount(x.title), credit: ["Your upload", ...(u.tags || []).map(maskAmount)].join(" · ") })), 0)} />
+    {(hub?.vv || hub?.older) && <div className="flex justify-end" data-testid="hub-confirm-bottom-row"><button type="button" onClick={() => setSheet(true)} disabled={hub.version && !hub.version.changed}
+      className="min-h-[48px] rounded-full bg-ink px-7 text-sm font-semibold text-white disabled:opacity-40" data-testid="hub-confirm-bottom">{hub.version ? (hub.version.changed ? `Confirm v${hub.version.n + 1}` : "Confirmed") : "Confirm"}</button></div>}
     {view && <Viewer list={view.list} index={view.i} onIndex={(i) => { setView((v) => ({ ...v, i })); patch({ viewer: { asset_id: view.list[i].asset_id, caption: view.list[i].title, key: view.list[i].key } }); }}
       onClose={() => { setView(null); patch({ viewer: {} }); }} chipOf={() => null} />}
     {sheet && hub && <ConfirmSheet d={hub} busy={busy} onConfirm={confirm} onClose={() => setSheet(false)} />}

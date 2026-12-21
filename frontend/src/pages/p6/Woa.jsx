@@ -80,7 +80,7 @@ export function Grid({ params, roomCode, testid = "woa-grid" }) {
   const [n, setN] = useState(48);
   const load = useCallback(() => api.get("/woa/items", { params: { ...params, level: level || undefined, q: q || undefined, colour: colour || undefined, material: material || undefined, public_safe: ps, family_id: fam?.id, limit: n } }).then((r) => setD(r.data)),
     [JSON.stringify(params), level, q, colour, material, ps, fam?.id, n]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { const t = setTimeout(() => load().catch((e) => toast.error(errMsg(e))), q ? 250 : 0); return () => clearTimeout(t); }, [load, q]);
+  useEffect(() => { const t = setTimeout(() => load().catch((e) => { toast.error(errMsg(e)); setD((x) => x || { items: [], count: 0, error: errMsg(e) }); }), q ? 250 : 0); return () => clearTimeout(t); }, [load, q]);  // never an endless spinner
   return <div className="space-y-4" data-testid={testid}>
     <div className="flex flex-wrap items-center gap-2">
       <Segmented value={level} onChange={setLevel} testid="woa-level" options={LEVELS} />
@@ -89,8 +89,9 @@ export function Grid({ params, roomCode, testid = "woa-grid" }) {
       <select value={material} onChange={(e) => setMaterial(e.target.value)} className="glass h-10 rounded-full px-3 text-sm" aria-label="Material" data-testid="woa-material"><option value="">Any material</option>{["leather", "linen", "velvet", "cotton", "boucle", "wool", "oak", "walnut", "teak", "marble", "glass", "brass", "metal", "cane", "rattan", "laminate", "veneer", "lacquer", "stone", "fabric", "wood"].map((c) => <option key={c}>{c}</option>)}</select>
     </div>
     {!d ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{[...Array(8)].map((_, i) => <div key={i} className="aspect-[4/5] lg-skeleton rounded-[22px]" />)}</div>
+      : d.error ? <p className="text-sm text-[#A2384B]" role="alert" data-testid="woa-error">{d.error}</p>
       : !d.items.length ? <p className="text-sm text-ink/55" data-testid="woa-empty">{ps ? "No matching items with Public rights yet." : "No matching items"}</p>
-        : <><div className="text-xs text-ink/55" data-testid="woa-count">{d.count} items</div>
+        : <>{d.note && <p className="text-xs text-ink/65" role="status" data-testid="woa-note">{d.note}</p>}<div className="text-xs text-ink/55" data-testid="woa-count">{d.count} items</div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{d.items.map((i) => <ItemCard key={i.key} i={i} fam={fam} roomCode={roomCode} onHeart={(k, on) => setD({ ...d, items: d.items.map((x) => (x.key === k ? { ...x, favourite: on } : x)) })} />)}</div>
           {d.count > d.items.length && <QuietButton onClick={() => setN(n + 48)} data-testid="woa-more-btn">Show more</QuietButton>}</>}
   </div>;

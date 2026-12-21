@@ -20,17 +20,19 @@ async def now():
 
 
 async def main():
+    import woa_snap
     p1 = json.load(open(f"{OUT}/snap_p1.json"))
     cur = await now()
-    rep = {}
+    woa_old = p1.pop("woa", None)
+    rep = {"woa_named": woa_snap.diff(woa_old, await woa_snap.cards(db))} if woa_old is not None else {}
     for k, old in p1.items():
         changed = [i for i, v in old.items() if i in cur[k] and cur[k][i] != v]
         gone = [i for i in old if i not in cur[k]]
         test = {t["id"] async for t in db.test_registry.find({"id": {"$in": changed + gone}}, {"_id": 0, "id": 1})} if k == "sels" else set()
         rep[k] = {"at_pocket_1": len(old), "now": len(cur[k]), "changed": len(changed), "gone": len(gone), "of_which_test_families": len(test),
                   "changed_ids": changed[:20], "gone_ids": gone[:20]}
-    rep["total_changed"] = sum(v["changed"] + v["gone"] for v in rep.values() if isinstance(v, dict))
-    rep["total_changed_real"] = rep["total_changed"] - sum(v["of_which_test_families"] for v in rep.values() if isinstance(v, dict))
+    rep["total_changed"] = sum(v["changed"] + v["gone"] for k, v in rep.items() if isinstance(v, dict) and k != "woa_named")
+    rep["total_changed_real"] = rep["total_changed"] - sum(v["of_which_test_families"] for k, v in rep.items() if isinstance(v, dict) and k != "woa_named")
     json.dump(rep, open(f"{OUT}/snap_diff.json", "w"), indent=1)
     print(json.dumps({k: (v if not isinstance(v, dict) else {x: v[x] for x in ("at_pocket_1", "now", "changed", "gone", "of_which_test_families")}) for k, v in rep.items()}))
 

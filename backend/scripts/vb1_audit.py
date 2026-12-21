@@ -70,6 +70,8 @@ async def main():
             "versions": {v["id"]: v.get("pdf_sha256") async for v in db.pre5_versions.find({}, {"_id": 0, "id": 1, "pdf_sha256": 1})},
             "board_files": {r["asset_id"]: (await db.assets.find_one({"id": r["asset_id"]}, {"_id": 0, "sha256": 1}) or {}).get("sha256")
                             async for r in db.lib1_board_results.find({}, {"_id": 0, "asset_id": 1})}}
+    import woa_snap
+    snap["woa"] = await woa_snap.cards(db)  # title / category / rooms / image / aisle per card → a diff names the field
     json.dump(snap, open(f"{OUT}/snap_p1.json", "w"))
     print(json.dumps(rep, ensure_ascii=False), {k: len(v) for k, v in snap.items()})
 

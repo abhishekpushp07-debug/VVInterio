@@ -37,8 +37,23 @@ async def fits_of(family_id, unit_id=None):
     return c, {f for r in rev["rooms"] if r["room_id"] in live for s in r["slots"] for f in s.get("families", [])}
 
 
+async def favs_of(family_id, user):
+    """The family's favourites (or the staff guest list); a flat without a type yet has none — never a 400 for a detail page."""
+    if family_id:
+        try:
+            return {x["item_key"] for x in (await context(family_id))["sel"]["favourites"]}
+        except AppError as e:
+            if e.status != 400:
+                raise
+            return set()
+    return {x["item_key"] for x in (await guest(user))["items"]}
+
+
 def level_q(level):
     return {"approved_themes": level} if level else {"approved_themes": {"$exists": True, "$ne": []}}
+
+
+CUSTOMER_BOARDS = {"test_only": {"$ne": True}, "name": {"$not": re.compile(r"^uitest", re.I)}}  # test-only / uitest boards never count for customers
 
 
 @router.get("/woa/menu", summary="World of Aesthetics top menu: Shop by room · Shop by category · Mood boards & colours · Inspiration & films, with counts")
@@ -58,7 +73,7 @@ async def menu(level: Optional[str] = None, user=staff):
              async for a in db.area_types.find({}, {"_id": 0}).sort("order", 1)]
     cats = sorted([{"code": k, "name": names.get(k) or k, "count": v} for k, v in fams.items()], key=lambda x: x["name"])
     return {"entries": [{"key": "rooms", "label": "Shop by room"}, {"key": "categories", "label": "Shop by category"},
-                        {"key": "moodboards", "label": "Mood boards & colours", "count": await db.boards.count_documents({})},
+                        {"key": "moodboards", "label": "Mood boards & colours", "count": await db.boards.count_documents(CUSTOMER_BOARDS)},
                         {"key": "films", "label": "Inspiration & films", "count": await db.films.count_documents({"archived": False})}],
             "rooms": [r for r in rooms if r["count"]], "categories": cats, "total": sum(fams.values()), "level": level}
 
@@ -94,14 +109,20 @@ async def items(room: Optional[str] = None, category: Optional[str] = None, leve
     sp = await specs(i["key"] for i in rows) if (colour or material) else {}
     rows = [tag_item(i, sp.get(i["key"])) for i in rows]
     rows = [i for i in rows if (not colour or colour in i["colours"]) and (not material or material in i["materials"])]
-    c, fits = await fits_of(family_id)
+    note = None
+    try:
+        c, fits = await fits_of(family_id)
+    except AppError as e:  # a family whose flat has no type yet: the grid still loads, without the family-specific "fits" filter
+        if e.status != 400:
+            raise
+        c, fits, note = None, set(), "This flat has no type yet — showing all rooms"
     favs = {x["item_key"] for x in c["sel"]["favourites"]} if c else {x["item_key"] for x in (await guest(user))["items"]}
     page = rows[offset:offset + limit]
     return {"items": [{**{k: i.get(k) for k in ("key", "title", "hero_asset", "family", "family_name", "approved_themes", "colours", "materials")},
                        **({"credit": i.get("credit"), "source": i["source"]} if woa_lib1.is_lib(i["key"]) else {}),
                        "image": next(({"w": x["w"], "h": x["h"]} for x in i.get("images", []) if x["asset_id"] == i.get("hero_asset")), None),
                        "fits": i["family"] in fits, "favourite": i["key"] in favs} for i in page],
-            "count": len(rows), "offset": offset, "limit": limit, **({"message": "No matching items"} if not rows else {})}
+            "count": len(rows), "offset": offset, "limit": limit, **({"message": "No matching items"} if not rows else {}), **({"note": note} if note else {})}
 
 
 @router.get("/woa/items/{key:path}", summary="Product detail (deep link): all image views with native sizes, spec, similar products; records recently viewed")
@@ -118,7 +139,7 @@ async def item(key: str, public_safe: bool = False, family_id: Optional[str] = N
     sp = (await specs([key])).get(key)
     if family_id and user["role"] not in FRONT_ROLES:
         raise AppError(403, "Only the owner, consultants, designers or front desk can open a family")
-    favs = {x["item_key"] for x in (await context(family_id))["sel"]["favourites"]} if family_id else {x["item_key"] for x in (await guest(user))["items"]}
+    favs = await favs_of(family_id, user)
     sim = [x async for x in db.items.find({"family": i["family"], "key": {"$ne": key}, "approved_themes": {"$in": i.get("approved_themes") or ["-"]},
                                            "status": {"$ne": "draft"}, "category_retired": {"$ne": True}},
                                           {"_id": 0, "key": 1, "title": 1, "hero_asset": 1}).limit(8)]
@@ -133,7 +154,7 @@ async def lib_item(key, public_safe, family_id, user):
         raise AppError(404, "Item not found")
     if public_safe and not d["public_safe"]:
         raise AppError(404, "This item is not Public")
-    favs = {x["item_key"] for x in (await context(family_id))["sel"]["favourites"]} if family_id else {x["item_key"] for x in (await guest(user))["items"]}
+    favs = await favs_of(family_id, user)
     sim = [{k: x.get(k) for k in ("key", "title", "hero_asset")} for x in await woa_lib1.docs() if x["family"] == d["family"] and x["key"] != key][:8]
     await db.users.update_one({"id": user["id"]}, {"$pull": {"recent_items": key}})
     await db.users.update_one({"id": user["id"]}, {"$push": {"recent_items": {"$each": [key], "$position": 0, "$slice": 12}}})
