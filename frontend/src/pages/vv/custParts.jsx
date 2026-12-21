@@ -13,7 +13,7 @@ const input = "glass mt-1 min-h-[44px] w-full rounded-2xl px-4 text-base font-no
 
 export function VvTabs({ pid, active, towers = true }) {
   const tab = (to, label, key) => <Link to={to} className={cx("inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold transition-colors", active === key ? "vv-btn" : "vv-quiet")} data-testid={`vv-tab-${key}`}>{label}</Link>;
-  return <nav className="mb-8 flex flex-wrap gap-2" data-testid="vv-tabs">{towers && tab(`/vv${q(pid)}`, "Towers", "towers")}{tab(`/vv/customers${q(pid)}`, "Customers", "customers")}</nav>;
+  return <nav className="mb-8 flex flex-wrap gap-2" data-testid="vv-tabs">{towers && tab(`/vv${q(pid)}`, "Towers", "towers")}{tab(`/vv/customers${q(pid)}`, "Families of Veena Vatika", "customers")}</nav>;
 }
 
 export function Duplicate({ dup, pid }) {
@@ -57,7 +57,7 @@ export function FlatPicker({ pid, open, onClose, onPick, title = "Connect a flat
       <div className="glass flex min-h-[44px] items-center gap-2 rounded-full px-4"><Search className="h-4 w-4 text-ink/40" /><input value={text} onChange={(e) => setText(e.target.value)} placeholder="Flat code, e.g. 116" className="flex-1 bg-transparent text-base outline-none" data-testid="vv-picker-search" /></div>
       <ul className="max-h-[46vh] space-y-1.5 overflow-y-auto pr-1" data-testid="vv-picker-flats">
         {(rows || []).map((u) => <li key={u.unit_id}><button onClick={() => onPick(u)} className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-2xl border border-forest/10 bg-white/70 px-4 text-left hover:bg-white" data-testid={`vv-picker-flat-${u.code}`}>
-          <span className="font-semibold">{u.name}</span><span className={cx("truncate text-xs", u.owner ? "text-ink/70" : "text-ink/40")}>{u.owner ? u.owner.name : "No customer"}</span></button></li>)}
+          <span className="font-semibold">{u.name}</span><span className={cx("truncate text-xs", u.owner ? "text-ink/70" : "text-ink/40")}>{u.owner ? u.owner.name : "No family"}</span></button></li>)}
         {rows && !rows.length && <li className="p-3 text-sm text-ink/55">No flat with that code in this tower.</li>}
       </ul>
     </DialogContent>
@@ -85,7 +85,7 @@ export function AddCustomer({ pid, open, onClose, unit, onSaved, ask }) {
   };
   return <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
     <DialogContent className="vv max-h-[92vh] max-w-lg overflow-y-auto" data-testid="vv-add-customer">
-      <DialogTitle className="display text-2xl">Add customer</DialogTitle>
+      <DialogTitle className="display text-2xl">Add family</DialogTitle>
       <DialogDescription>{unit ? `For ${unit.name}` : "Family name and the primary phone are enough to start."}</DialogDescription>
       <form onSubmit={save} className="grid gap-3">
         <label className="text-sm font-semibold text-ink/70">Family name<input value={b.name} onChange={(e) => setB({ ...b, name: e.target.value })} placeholder="Sharma" maxLength={80} required className={input} data-testid="vv-add-name" /></label>
@@ -100,7 +100,7 @@ export function AddCustomer({ pid, open, onClose, unit, onSaved, ask }) {
           <label className="col-span-2 flex min-h-[44px] items-center gap-2 text-sm"><input type="radio" checked={m.primary} onChange={() => mem(i, "primary", true)} className="h-5 w-5" data-testid={`vv-add-member-primary-${i}`} />Primary contact</label>
         </div>)}
         <VvQuiet type="button" onClick={() => setB({ ...b, members: [...b.members, { name: "", relation: "", phone: "", email: "", primary: false }] })} data-testid="vv-add-member">+ Add member</VvQuiet>
-        <VvButton type="submit" loading={busy} data-testid="vv-add-save">Save customer</VvButton>
+        <VvButton type="submit" loading={busy} data-testid="vv-add-save">Save family</VvButton>
       </form>
     </DialogContent>
   </Dialog>;

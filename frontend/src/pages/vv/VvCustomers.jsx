@@ -63,13 +63,13 @@ export default function VvCustomers() {
   const pid = d.project.id;
   const exportCsv = async () => { try { const r = await api.get("/vv/customers.csv", { params: { project: pid }, responseType: "blob" }); const a = document.createElement("a"); a.href = URL.createObjectURL(r.data); a.download = (r.headers["content-disposition"] || "").match(/filename="([^"]+)"/)?.[1] || "veena-vatika-customers.csv"; a.click(); toast.success("Customers exported"); } catch (e) { toast.error(errMsg(e)); } };
   const closeAdd = () => { sp.delete("add"); sp.delete("unit"); sp.delete("flat"); setSp(sp); };
-  return <VvShell title="Customers" sub={`${d.total} famil${d.total === 1 ? "y" : "ies"} in ${d.project.name}`} back={d.towers_access ? `/vv${qs(pid0)}` : undefined} viewOnly={!d.can_edit} testid="vv-customers"
+  return <VvShell title="Families of Veena Vatika" sub={`${d.total} famil${d.total === 1 ? "y" : "ies"} in ${d.project.name}`} back={d.towers_access ? `/vv${qs(pid0)}` : undefined} viewOnly={!d.can_edit} testid="vv-customers"
     right={<div className="flex flex-wrap gap-2">{d.can_move && <button onClick={exportCsv} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-customers-export">Export CSV</button>}
       {d.is_owner && <button onClick={() => setAdopt(true)} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-adopt-open"><UserPlus className="h-4 w-4" />Move a family in</button>}
-      {d.can_edit && <button onClick={() => { sp.set("add", "1"); setSp(sp); }} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[var(--vv-red)]" data-testid="vv-add-customer-open"><Plus className="h-4 w-4" />Add customer</button>}</div>}>
+      {d.can_edit && <button onClick={() => { sp.set("add", "1"); setSp(sp); }} className="flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[var(--vv-red)]" data-testid="vv-add-customer-open"><Plus className="h-4 w-4" />Add family</button>}</div>}>
     <VvTabs pid={pid0} active="customers" towers={d.towers_access} />
     <div className="mb-4 flex flex-wrap items-center gap-3">
-      <div className="glass flex min-h-[44px] min-w-[220px] flex-1 items-center gap-2 rounded-full px-4"><Search className="h-4 w-4 text-ink/40" /><input value={text} onChange={(e) => setText(e.target.value)} placeholder="Name, phone or flat" className="flex-1 bg-transparent text-base outline-none" aria-label="Search customers" data-testid="vv-customers-search" /></div>
+      <div className="glass flex min-h-[44px] min-w-[220px] flex-1 items-center gap-2 rounded-full px-4"><Search className="h-4 w-4 text-ink/40" /><input value={text} onChange={(e) => setText(e.target.value)} placeholder="Name, phone or flat" className="flex-1 bg-transparent text-base outline-none" aria-label="Search families" data-testid="vv-customers-search" /></div>
       <select value={tower} onChange={(e) => setTower(e.target.value)} className="glass min-h-[44px] rounded-full px-4 text-sm font-semibold" data-testid="vv-customers-tower"><option value="">All towers</option>{d.towers.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
     </div>
     <div className="mb-6 flex flex-wrap gap-2" data-testid="vv-customers-stages">
@@ -79,7 +79,7 @@ export default function VvCustomers() {
     <p className="mb-3 text-xs font-semibold text-ink/55" data-testid="vv-customers-shown">{d.shown} shown</p>
     <div className={cx("grid gap-2")} data-testid="vv-customers-list">{d.customers.slice(0, more).map((c) => <Row key={c.id} c={c} pid={pid0} />)}</div>
     {d.shown > more && <VvQuiet onClick={() => setMore(more + 100)} className="mt-3 min-h-[44px]" data-testid="vv-customers-more">Show more ({d.shown - more} left)</VvQuiet>}
-    {!d.shown && <div className="glass rounded-2xl p-6 text-sm text-ink/60" data-testid="vv-customers-empty">No customers match. {d.can_edit && <VvQuiet onClick={() => { sp.set("add", "1"); setSp(sp); }}>Add customer</VvQuiet>}</div>}
+    {!d.shown && <div className="glass rounded-2xl p-6 text-sm text-ink/60" data-testid="vv-customers-empty">No families match. {d.can_edit && <VvQuiet onClick={() => { sp.set("add", "1"); setSp(sp); }}>Add family</VvQuiet>}</div>}
     <AddCustomer pid={pid} open={sp.get("add") === "1"} unit={unit} ask={ask} onClose={closeAdd} onSaved={(c) => nav(`/vv/customers/${c.id}${qs(pid0)}`)} />
     <Adopt pid={pid} open={adopt} onClose={() => setAdopt(false)} onDone={load} />
     {askNode}

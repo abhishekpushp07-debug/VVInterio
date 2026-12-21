@@ -936,3 +936,9 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Specific uses WoA's sticky category bar.
 - New Owner switch "False ceiling swap" (default ON, display only; OFF matches today byte for byte).
 - WoA category search with synonyms, main items first, in the meeting and on the staff WoA page.
+
+## Phase 37 · VVC3 (Dec 2026)
+- VV customers renamed "Families of Veena Vatika" (labels only; API names unchanged).
+- The VV profile now reuses the Families profile sections on the same record: measurement, quotation, deal & payments with receipts, agreement, documents and timeline.
+- Sections follow the spec's order; long sections fold on phones.
+- Amounts never appear in the meeting, book or TV.

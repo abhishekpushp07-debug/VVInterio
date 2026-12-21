@@ -1,0 +1,76 @@
+{
+ "list": {
+  "title": "Families of Veena Vatika",
+  "tab": "Families of Veena Vatika",
+  "customer_lines": [],
+  "search_label": "Search families",
+  "overflow": 0
+ },
+ "profile_1280": {
+  "order": [
+   "Overview",
+   "Home & rooms",
+   "Confirmed selections",
+   "Measurement",
+   "Quotation",
+   "Deal & payments",
+   "Agreement",
+   "Documents & VV files",
+   "Visits & log",
+   "Timeline"
+  ],
+  "folded_on_open": [],
+  "overflow": 0,
+  "payment_shown": true,
+  "customer_lines": []
+ },
+ "profile_1024": {
+  "order": [
+   "Overview",
+   "Home & rooms",
+   "Confirmed selections",
+   "Measurement",
+   "Quotation",
+   "Deal & payments",
+   "Agreement",
+   "Documents & VV files",
+   "Visits & log",
+   "Timeline"
+  ],
+  "folded_on_open": [],
+  "overflow": 0,
+  "payment_shown": true,
+  "customer_lines": []
+ },
+ "profile_390": {
+  "order": [
+   "Overview",
+   "Home & rooms",
+   "Confirmed selections",
+   "Measurement",
+   "Quotation",
+   "Deal & payments",
+   "Agreement",
+   "Documents & VV files",
+   "Visits & log",
+   "Timeline"
+  ],
+  "folded_on_open": [
+   "Measurement",
+   "Quotation",
+   "Deal & payments",
+   "Agreement",
+   "Documents & VV files",
+   "Visits & log",
+   "Timeline"
+  ],
+  "overflow": 0,
+  "payment_shown": true,
+  "customer_lines": []
+ },
+ "families_list_paid": [
+  "Paid \u20b950,000 of \u20b917,59,822.50",
+  "Paid \u20b90 of \u20b917,31,502.50",
+  "Paid \u20b950,000 of \u20b917,59,822.50"
+ ]
+}

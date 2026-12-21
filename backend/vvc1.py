@@ -21,7 +21,7 @@ router = APIRouter(prefix="/api/vv", tags=["VVC1 Veena Vatika customers"])
 STAGES = ["Lead", "Visit booked", "Presented", "Confirmed", "Handover"]
 LOG_KINDS = {"note": "Note", "call": "Call", "visit": "Visit", "whatsapp": "WhatsApp", "email": "Email"}
 EDIT = ("Owner", "Consultant", "Front desk")  # a Sales Manager is a Consultant with the sales_manager flag
-view = roles_only(["Owner", "Consultant", "Front desk", "Designer", "Estimator"], "Customers are for the owner, consultants, front desk, designers and estimators")
+view = roles_only(["Owner", "Consultant", "Front desk", "Designer", "Estimator"], "Families of Veena Vatika are for the owner, consultants, front desk, designers and estimators")
 edit = roles_only(list(EDIT), "Only the owner, consultants, sales managers or front desk can change customers")
 FILE_TYPES = {"application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic"}
 MAX_FILE = 20 * 1024 * 1024
@@ -59,7 +59,7 @@ async def flat_names(ids):
 async def customer(fid):
     f = await db.projects.find_one({"id": fid, "kind": "family"}, {"_id": 0})
     if not f or not f.get("project_scope"):
-        raise AppError(404, "Customer not found in Veena Vatika")
+        raise AppError(404, "Family not found in Veena Vatika")
     return f
 
 
@@ -190,7 +190,7 @@ async def add_customer(pid: str, b: CustomerIn, user=Depends(edit)):
 async def profile_of(fid, user):
     f = await fam.family(fid, user)
     if not f.get("project_scope"):
-        raise AppError(404, "Customer not found in Veena Vatika")
+        raise AppError(404, "Family not found in Veena Vatika")
     names = await flat_names([x["unit_id"] for x in f.get("flats") or []])
     vv = f.get("vv") or {}
     members = f["family"].get("members") or []
@@ -319,7 +319,7 @@ async def connect_flat(fid: str, b: FlatIn, user=Depends(edit)):
     f = await customer(fid)
     await flat_in(f["project_scope"], b.unit_id)
     if any(x["unit_id"] == b.unit_id for x in f.get("flats") or []):
-        raise AppError(409, "This flat is already on this customer", fields=["unit_id"])
+        raise AppError(409, "This flat is already on this family", fields=["unit_id"])
     undo = await connect(fid, b.unit_id, b.move, user)
     return {**await profile_of(fid, user), "undo": undo}
 
@@ -328,7 +328,7 @@ async def connect_flat(fid: str, b: FlatIn, user=Depends(edit)):
 async def unlink_flat(fid: str, unit_id: str, user=Depends(edit)):
     f = await customer(fid)
     if not any(x["unit_id"] == unit_id for x in f.get("flats") or []):
-        raise AppError(404, "This flat isn't on this customer")
+        raise AppError(404, "This flat isn't on this family")
     n = (await flat_names([unit_id])).get(unit_id, {}).get("name", "flat")
     await db.projects.update_one({"id": fid}, {"$pull": {"flats": {"unit_id": unit_id}}, "$set": {"updated_at": now_iso()}})
     await fam.log(fid, user["name"], f"Unlinked flat {n}")
@@ -395,7 +395,7 @@ async def restore_customer(fid: str, user=Depends(edit)):
     mover(user)
     f = await db.projects.find_one({"id": fid, "kind": "family_deleted"}, {"_id": 0, "project_scope": 1})
     if not f or not f.get("project_scope"):
-        raise AppError(404, "Deleted customer not found")
+        raise AppError(404, "Deleted family not found")
     return await fam.restore_family(fid, user)
 
 
@@ -408,7 +408,7 @@ async def archive_customer(fid: str, b: ArchiveIn, user=Depends(edit)):
     mover(user)
     f = await db.projects.find_one({"id": fid, "kind": "family", "project_scope": {"$exists": True}}, {"_id": 0, "id": 1})
     if not f:
-        raise AppError(404, "Customer not found in Veena Vatika")
+        raise AppError(404, "Family not found in Veena Vatika")
     await fam.patch_family(fid, fam.FamilyPatch(archived=b.archived), user)
     return {"ok": True, "archived": b.archived}
 

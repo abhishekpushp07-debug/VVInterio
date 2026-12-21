@@ -49,7 +49,7 @@ function TowerCard({ t, i, st }) {
       <div className={cx("flex items-center gap-2 text-xs font-semibold", w ? (w.ok ? "text-ink/70" : "vv-text") : "text-ink/45")} data-testid={`vv-tower-walk-${t.code.toLowerCase()}`}>
         <Footprints className="h-3.5 w-3.5" />{w ? (w.ok ? "Walkthrough linked" : "Check the walkthrough link") : "No walkthrough yet"}
       </div>
-      {st && <div className="text-xs font-semibold text-ink/65" data-testid={`vv-tower-stats-${t.code.toLowerCase()}`}>{st.customers} customer{st.customers === 1 ? "" : "s"} · {st.presented} presented · {st.confirmed} confirmed</div>}
+      {st && <div className="text-xs font-semibold text-ink/65" data-testid={`vv-tower-stats-${t.code.toLowerCase()}`}>{st.customers} famil{st.customers === 1 ? "y" : "ies"} · {st.presented} presented · {st.confirmed} confirmed</div>}
     </Link>
   );
 }

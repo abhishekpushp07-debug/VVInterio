@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { FileText, Paperclip, Plus, Trash2, Unlink } from "lucide-react";
 import { ConfirmedSelections } from "../../components/cus/ConfirmedSelections";
+import { DocsFold, Fold, MeasureFold, MoneyFolds, QuoteFold, TimelineFold, useFamilyRecord } from "./custFamily";
 import { Books, Hearts, Meetings, NextStep, PresentButtons, Viewer, Visits } from "./custMeet";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
@@ -107,11 +108,14 @@ export default function VvCustomer() {
   const [dup, setDup] = useState(null);
   const [mobile, setMobile] = useState("");
   const [file, setFile] = useState(null);
+  const fam = useFamilyRecord(fid);  // VVC3: the same family record, for the Families profile's sections
+  const [mk, setMk] = useState(0);
+  const [docsKey, setDocsKey] = useState(0);
   const load = useCallback(() => api.get(`/vv/customers/${fid}`).then((r) => { setC(r.data); setMobile(r.data.phone); }).catch((e) => setErr(errMsg(e))), [fid]);
   useEffect(() => { load(); }, [load]);
   if (err) return <p className="glass rounded-[22px] p-6 text-ink/70" data-testid="vv-no-access">{err}</p>;
   if (!c) return null;
-  const back = `/vv/customers${qs(pid0)}`;  // Customers is reachable for every role that can open a profile
+  const back = `/vv/customers${qs(pid0)}`;  // Families of Veena Vatika is reachable for every role that can open a profile
   const save = async (body) => { setDup(null); try { const r = await api.patch(`/vv/customers/${fid}`, body); setC(r.data); toast.success("Saved"); return true; } catch (e) { if (e?.response?.data?.error?.code === "duplicate_phone") setDup(errFields(e)); else toast.error(errMsg(e)); return false; } };
   const stage = async (s) => { try { const r = await api.post(`/vv/customers/${fid}/stage`, { stage: s }); setC(r.data); toast.success(`Stage → ${s}`); } catch (e) { toast.error(errMsg(e)); } };
   const del = async () => {
@@ -121,27 +125,42 @@ export default function VvCustomer() {
       nav(back);
     } catch (e) { toast.error(errMsg(e)); }
   };
-  const archive = async () => { try { await api.post(`/vv/customers/${fid}/archive`, { archived: !c.archived }); toast.success(c.archived ? "Back in Customers" : "Archived"); load(); } catch (e) { toast.error(errMsg(e)); } };
+  const archive = async () => { try { await api.post(`/vv/customers/${fid}/archive`, { archived: !c.archived }); toast.success(c.archived ? "Back in Families of Veena Vatika" : "Archived"); load(); } catch (e) { toast.error(errMsg(e)); } };
   return <VvShell title={<InlineName value={c.family_name} canEdit={c.can_edit} onSave={(name) => save({ name })} testid="vv-cust-name" />} sub={`${c.ref} · ${c.project?.name}${c.archived ? " · Archived" : ""}`} back={back} viewOnly={!c.can_edit} testid="vv-customer"
     right={<div className="flex flex-wrap gap-2">
       {c.can_present && <PresentButtons c={c} />}
       {c.can_move && <button onClick={archive} className="min-h-[44px] rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-cust-archive">{c.archived ? "Unarchive" : "Archive"}</button>}
       {c.can_move && <button onClick={del} className="min-h-[44px] rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25" data-testid="vv-cust-delete">Delete</button>}
     </div>}>
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-      <div className="space-y-5">
-        <section className={card} data-testid="vv-cust-phone">
-          <h2 className="mb-2 text-base font-semibold md:text-lg">Primary phone</h2>
-          <div className="flex flex-wrap gap-2"><input value={mobile} disabled={!c.can_edit} onChange={(e) => setMobile(e.target.value)} inputMode="tel" className={cx(field, "max-w-xs")} data-testid="vv-cust-mobile" />
-            {c.can_edit && mobile !== c.phone && <VvButton onClick={() => save({ mobile })} data-testid="vv-cust-mobile-save">Save phone</VvButton>}</div>
-          <div className="mt-2"><Duplicate dup={dup} /></div>
-        </section>
-        <Stage c={c} set={stage} />
-        <NextStep key={c.next?.at || "none"} c={c} reload={load} />
-        <Members c={c} save={save} />
-        <Flats c={c} reload={load} pid={c.project.id} />
-      </div>
-      <div className="space-y-5"><Meetings c={c} /><Hearts c={c} /><ConfirmedSelections fid={c.id} className="glass rounded-[22px] p-5 md:p-6" /><Books c={c} open={setFile} sharesOnly /><Visits c={c} reload={load} /><Log c={c} reload={load} /><Files c={c} reload={load} view={setFile} /></div>
+    <div className="space-y-12">{/* VVC3: the spec's order; the Families profile's sections on the same record */}
+      <Fold id="overview" n={1} title="Overview">
+        <div className="grid items-start gap-5 lg:grid-cols-2">
+          <div className="min-w-0 space-y-5">
+            <section className={card} data-testid="vv-cust-phone">
+              <h2 className="mb-2 text-base font-semibold md:text-lg">Primary phone</h2>
+              <div className="flex flex-wrap gap-2"><input value={mobile} disabled={!c.can_edit} onChange={(e) => setMobile(e.target.value)} inputMode="tel" className={cx(field, "max-w-xs")} data-testid="vv-cust-mobile" />
+                {c.can_edit && mobile !== c.phone && <VvButton onClick={() => save({ mobile })} data-testid="vv-cust-mobile-save">Save phone</VvButton>}</div>
+              <div className="mt-2"><Duplicate dup={dup} /></div>
+            </section>
+            <Stage c={c} set={stage} />
+            <NextStep key={c.next?.at || "none"} c={c} reload={load} />
+          </div>
+          <div className="min-w-0"><Members c={c} save={save} /></div>
+        </div>
+      </Fold>
+      <Fold id="home" n={2} title="Home & rooms"><Flats c={c} reload={() => { load(); fam.reload(); }} pid={c.project.id} /></Fold>
+      <Fold id="selections" n={3} title="Confirmed selections">
+        <div className="grid items-start gap-5 lg:grid-cols-2"><div className="min-w-0 space-y-5"><ConfirmedSelections fid={c.id} className={card} /><Books c={c} open={setFile} sharesOnly /></div>
+          <div className="min-w-0 space-y-5"><Meetings c={c} /><Hearts c={c} /></div></div>
+      </Fold>
+      {fam.f && <>
+        <MeasureFold n={4} fam={fam} />
+        <QuoteFold n={5} fam={fam} onChange={() => { fam.load(); setMk((k) => k + 1); }} />
+        {fam.money && <MoneyFolds key={mk} n={6} fam={fam} onDocs={() => setDocsKey((k) => k + 1)} />}
+        <DocsFold n={8} fam={fam} docsKey={docsKey}><Files c={c} reload={load} view={setFile} /></DocsFold>
+      </>}
+      <Fold id="visits" n={9} title="Visits & log" long><div className="grid items-start gap-5 lg:grid-cols-2"><div className="min-w-0"><Visits c={c} reload={load} /></div><div className="min-w-0"><Log c={c} reload={load} /></div></div></Fold>
+      {fam.f && <TimelineFold n={10} fam={fam} />}
     </div>
     <Viewer file={file} onClose={() => setFile(null)} />
   </VvShell>;

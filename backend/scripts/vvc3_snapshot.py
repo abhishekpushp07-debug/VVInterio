@@ -1,0 +1,44 @@
+"""VVC3 before/after snapshot (read only): per-record hashes of families, deals, payments, agreements, documents, measurements, VV visits/logs and files.
+  python scripts/vvc3_snapshot.py          → writes vvc3/snap_before.json (only if missing — the before-snapshot is never overwritten)
+  python scripts/vvc3_snapshot.py --diff   → vvc3/snap_diff.json: changed / gone per collection (new records are counted, not judged)"""
+import asyncio
+import hashlib
+import json
+import os
+import sys
+
+from core import db
+
+OUT = "/app/memory/product/vvc3"
+COLLS = {"families": ("projects", {"kind": "family"}), "deals": ("deals", {}), "payments": ("payments", {}), "agreements": ("agreements", {}),
+         "documents": ("family_docs", {}), "measurements": ("measurements", {}), "visits": ("visits", {}), "vvc1_adopted": ("vvc1_adopted", {}),
+         "store_files_cus": ("store_files", {"area": {"$in": ["cus1", "cus2", "vv", "vvc1", "family_docs", "agreements"]}})}
+
+
+async def snap():
+    out = {}
+    for name, (c, q) in COLLS.items():
+        rows = {}
+        async for d in db[c].find(q, {"_id": 0}):
+            rows[str(d.get("id") or d.get("key") or json.dumps(d, sort_keys=True, default=str)[:80])] = hashlib.sha256(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:20]
+        out[name] = rows
+    return out
+
+
+async def main():
+    os.makedirs(OUT, exist_ok=True)
+    now = await snap()
+    if "--diff" in sys.argv:
+        before = json.load(open(f"{OUT}/snap_before.json"))
+        rep = {k: {"before": len(v), "now": len(now[k]), "changed": sorted(i for i in v if i in now[k] and now[k][i] != v[i])[:20],
+                   "gone": sorted(i for i in v if i not in now[k])[:20], "new": len(set(now[k]) - set(v))} for k, v in before.items()}
+        json.dump(rep, open(f"{OUT}/snap_diff.json", "w"), indent=1)
+        print(json.dumps({k: (v["before"], v["now"], len(v["changed"]), len(v["gone"]), v["new"]) for k, v in rep.items()}))
+    elif not os.path.exists(f"{OUT}/snap_before.json"):
+        json.dump(now, open(f"{OUT}/snap_before.json", "w"))
+        print(json.dumps({k: len(v) for k, v in now.items()}))
+    else:
+        print("snap_before.json exists — kept")
+
+
+asyncio.run(main())

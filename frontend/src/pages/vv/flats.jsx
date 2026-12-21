@@ -138,8 +138,8 @@ function FlatCustomer({ flat }) {  // VVC1 REQ-2085: the flat's family → Open 
   if (!d) return null;
   const q = `project=${d.project}`;
   return <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/10 bg-white/70 px-4 py-2" data-testid="vv-flat-customer">
-    <span className="text-sm font-semibold" data-testid="vv-flat-customer-name">{d.family ? `${d.family.name}${d.family.vv ? ` · ${d.family.stage}` : ""}` : "No customer"}</span>
+    <span className="text-sm font-semibold" data-testid="vv-flat-customer-name">{d.family ? `${d.family.name}${d.family.vv ? ` · ${d.family.stage}` : ""}` : "No family"}</span>
     {d.family ? (d.family.vv && <Link to={`/vv/customers/${d.family.id}?${q}`} className="vv-quiet inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold" data-testid="vv-flat-open-profile">Open profile</Link>)
-      : d.can_edit && <Link to={`/vv/customers?${q}&add=1&unit=${flat.id}&flat=${encodeURIComponent(d.name)}`} className="vv-quiet inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold" data-testid="vv-flat-connect-customer">Connect customer</Link>}
+      : d.can_edit && <Link to={`/vv/customers?${q}&add=1&unit=${flat.id}&flat=${encodeURIComponent(d.name)}`} className="vv-quiet inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold" data-testid="vv-flat-connect-customer">Connect family</Link>}
   </div>;
 }

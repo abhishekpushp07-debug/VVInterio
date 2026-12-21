@@ -34,7 +34,7 @@ async def present(fid: str, b: PresentIn, user=Depends(fam.front)):
     if not unit:
         raise AppError(400, "Choose which flat to present", code="choose_flat", fields=["unit_id"])
     if unit not in flats:
-        raise AppError(404, "That flat isn't on this customer")
+        raise AppError(404, "That flat isn't on this family")
     s = await db.present_sessions.find_one({"family_id": fid, "ended_at": None}, {"_id": 0, "id": 1, "unit_id": 1, "chapter": 1, "visited": 1})
     if s and s.get("unit_id") != unit:  # an open meeting for another flat ends (kept in Meetings); the chosen flat gets its own meeting
         await fam.end_present(s["id"], user)

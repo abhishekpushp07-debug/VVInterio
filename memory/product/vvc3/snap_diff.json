@@ -1,0 +1,86 @@
+{
+ "families": {
+  "before": 2723,
+  "now": 2678,
+  "changed": [],
+  "gone": [
+   "1341c0d1312f",
+   "5df6d5b9df8f",
+   "8bc6620a72ab",
+   "9e7f12447cb0",
+   "9e934443f4de",
+   "vvc1c5400000000",
+   "vvc1c5400000001",
+   "vvc1c5400000002",
+   "vvc1c5400000003",
+   "vvc1c5400000004",
+   "vvc1c5400000005",
+   "vvc1c5400000006",
+   "vvc1c5400000007",
+   "vvc1c5400000008",
+   "vvc1c5400000009",
+   "vvc1c5400000010",
+   "vvc1c5400000011",
+   "vvc1c5400000012",
+   "vvc1c5400000013",
+   "vvc1c5400000014"
+  ],
+  "new": 0
+ },
+ "deals": {
+  "before": 160,
+  "now": 160,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "payments": {
+  "before": 242,
+  "now": 242,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "agreements": {
+  "before": 22,
+  "now": 22,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "documents": {
+  "before": 22,
+  "now": 22,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "measurements": {
+  "before": 42,
+  "now": 42,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "visits": {
+  "before": 91,
+  "now": 91,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "vvc1_adopted": {
+  "before": 0,
+  "now": 0,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "store_files_cus": {
+  "before": 0,
+  "now": 0,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ }
+}
