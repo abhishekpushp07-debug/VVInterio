@@ -1,0 +1,29 @@
+{
+  "iteration": 160,
+  "phase": "42 (app6, Expo mobile)",
+  "passed": 9,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "notes": [
+    "JRN-1962: the section tabs and the category bar stay in the sticky slot while you scroll (390 wide). The crumbs ('Back · Inspiration › World of Aesthetics › Sofas & Sectionals') show at the top of the category but scroll away on a long scroll. tester_facts only asks for the tabs and category bar to be sticky, so this is a note, not a bug.",
+    "JRN-1964: the save worked without adding room or style tags first. Tags were not tested.",
+    "JRN-1965: the PDF review grid appeared in about 7 s this run (the briefing said about 148 s). The 'Edit → Save' step ('Saved — the meeting shows it now') was not tested. 'Read with AI' was never tapped, and any read-with-ai route was blocked in the check.",
+    "JRN-1964 and JRN-1965: the not-tested items are wall-mirror-small 'Small picture' and IMG_2041 'needs a category'.",
+    "APP5 regression: only 504 vibes and no overflow at 820 were checked. 'almirah' gives 1 category, 25 confirmed rows, Summary Keep and NOTE1 were not re-run this iteration; the existing app5-* checks cover them.",
+    "The two HJ upload checks contain this run's uitest key, which cleanup has now deleted. Before re-running them, run app6_key.py start and put the new key into the KEY constant.",
+    "Data hygiene: before the run, real_rows was 0. After cleanup: real_rows 0, uitest_rows 0, paid_ai_calls 0, and the hj4 switch row was restored exactly (upload:true). Cleanup deleted 6 uitest hj_items and 1 pdf_job by exact id."
+  ],
+  "action_items": [],
+  "checks": [
+    {"criterion": "JRN-1960 logo + sign-in", "name": "app6-logo-signin-single-login", "lane": "browser", "status": "passed", "evidence": "390x844: signin-logo ratio 1.50 and home-logo ratio 1.50 (matches 1599x1066, not stretched); topbar-brand-mark visible; double-click on Sign in sent 1 POST /auth/login"},
+    {"criterion": "JRN-1961 connection lost", "name": "app6-connection-lost-retry", "lane": "browser", "status": "passed", "evidence": "/api/families forced to 503 -> connection-lost pill 'Connection lost', still signed in; Retry cleared it; forced 401 -> signin-screen"},
+    {"criterion": "JRN-1962 meeting back levels + leave", "name": "app6-meeting-back-levels-leave", "lane": "browser", "status": "passed", "evidence": "Opened via profile Present; crumbs 'Back · Inspiration › World of Aesthetics › Sofas & Sectionals'; p3-tabs and category bar in view after scrolling; back 1 closed card-viewer, back 2 closed the category, back 3 showed leave-meeting; Stay kept the meeting; Leave went to /customers/64b2b99c2cb9?project=2bfedfae3e5f"},
+    {"criterion": "JRN-1963 Vibe Board + Home Jewels back", "name": "app6-vibe-jewels-back-levels", "lane": "browser", "status": "passed", "evidence": "820x1180: hero '504 vibes', scrollWidth 820; Show All crumbs 'Vibe Board › For your whole home' and back closed it; board detail crumbs 'Vibe Board › Board' and back closed it; Jewels crumbs 'Home Jewels › Living room › Modern › Grid'; back 1 grid off, back 2 filter cleared, back 3 Leave the meeting? and Stay worked"},
+    {"criterion": "JRN-1964 HJ upload pictures (fake store)", "name": "app6-hj-upload-pictures-mobile", "lane": "browser", "status": "passed", "evidence": "Ran with the uitest key header on /api/hj4/** and live1/missing stubbed. Toast 'tiny-tray.jpg: Too small (520×400)…'; guesses 'Table & floor lamps' and 'Vases'; 'Save 2 to Home Jewels' -> 2x '✓ Added · approved' and 'Added 2 to Home Jewels'; picking brass-table-lamp again -> 'Already in Home Jewels'"},
+    {"criterion": "JRN-1965 HJ PDF + My uploads undo/restore", "name": "app6-hj-pdf-undo-restore-mobile", "lane": "browser", "status": "passed", "evidence": "broken.pdf -> 'Couldn't read this PDF'; decor-catalogue.pdf -> 'Reading page', review grid in 7 s with 'p2 · too small' and 'Add 4 to Home Jewels' -> 'Added 4'; My uploads Undo -> 'Upload undone — 4 jewels hidden'; Restore -> 'Restored 4 jewels'"},
+    {"criterion": "JRN-1966 front desk no HJ + 820 tablet", "name": "app6-frontdesk-no-hj-tablet", "lane": "browser", "status": "passed", "evidence": "820x1180 as Front desk: scrollWidth 820; menu has no menu-home-jewels-btn; /studio/home-jewels shows 'No access' (API 403)"},
+    {"criterion": "JRN-1966 switch OFF hides Upload", "name": "app6-hj-switch-off-hides-upload", "lane": "browser", "status": "passed", "evidence": "Switch turned off with app6_key.py off -> Owner Studio · Home Jewels has no hj-tab-upload and no hj4-choose; switch then restored exactly (upload:true)"},
+    {"criterion": "JRN-1966 HJ4 API roles", "name": "test_tscheck_app6_hj4_roles.py", "lane": "backend", "status": "passed", "evidence": "Owner: GET /api/hj4/settings 200, GET /api/hj4/uploads 200. Front desk: GET /api/hj4/uploads 401/403, POST /api/hj4/check not 200. 2 passed"}
+  ]
+}

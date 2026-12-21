@@ -18,6 +18,7 @@ from core import db, now_iso
 
 CAP5, WARN5, GOAL, PER_CAT, MIN_CAT = 1000.0, 800.0, 2000, 95, 50
 MIN_SHORT5 = 1000
+MIN_DL = 720  # the downloaded copy we store (derived up to 1,600) must still be at least this on its short side
 LEDGER = "hj5_judge"
 BAD5 = re.compile(r"\b(logo|text|quote|poster|sale|price|offer|discount|mockup|mock-up|render|rendering|3d|illustration|vector|clipart|clip art|isolated|cutout|cut-out|"
                   r"transparent|png|template|hotel|resort|lobby|museum|temple|church|mosque|cathedral|exhibition|market|bazaar|store|showroom|mall|wedding|party|birthday|"
@@ -54,9 +55,10 @@ def gate(row, img, title, known_sha, known_ph, sha, ph):
     """Every free gate in order → reject reason or None."""
     from pdf1_filters import dist
     w, h = img.size
-    if min(w, h) < MIN_SHORT5:
+    ow, oh = row.get("width") or w, row.get("height") or h  # the source original (Pixabay serves ≤ 1,280 px; the original is larger)
+    if min(ow, oh) < MIN_SHORT5 or min(w, h) < MIN_DL:
         return "small"
-    if not 0.5 <= w / h <= 2.0:
+    if not 0.5 <= ow / oh <= 2.0:
         return "prefilter"
     if hj1.BAD_WORDS.search(title) or BAD5.search(title) or hj1.FOOD.search(title):
         return "prefilter"
@@ -129,7 +131,7 @@ async def dry_run(per_cat=20):
     rep = {}
     for key, name, base in hj1.CATS:
         c, n, tried = {"tried": 0, "pass": 0, "rejects": {}}, 0, set()
-        while c["tried"] < per_cat and n < 6:
+        while c["tried"] < per_cat and n < len(terms_for(key, name, base)):
             for row in await _rows(key, name, base, n):
                 if c["tried"] >= per_cat:
                     break
@@ -152,3 +154,149 @@ async def dry_run(per_cat=20):
             n += 1
         rep[key] = c
     return rep
+
+
+# ---------- P2: the collector (background script scripts/hj5_run.py) ----------
+async def ready5(key=None):
+    return await db.hj_items.count_documents({"hj5": True, "status": "ready", **({"category": key} if key else {})})
+
+
+async def live_total():
+    """Pieces toward 2,000: approved (non-test, non-upload) + HJ5 ready."""
+    a = await db.hj_items.count_documents({"status": "approved", "uitest": {"$exists": False}, "source": {"$ne": "upload"}})
+    return a + await ready5()
+
+
+async def stop_reason():
+    import diskguard
+    if await spent5() >= CAP5 - 0.5:
+        return f"cap ₹{CAP5:.0f} reached"
+    if await live_total() >= GOAL:
+        return f"{GOAL} ready"
+    if os.path.exists("/tmp/hj5.stop"):
+        return "stopped by hand"
+    if (await db.settings.find_one({"id": "jobs_pause"}) or {}).get("hj5"):
+        return "deploy pause"
+    return None
+
+
+async def collect(run_id, per_query=40):
+    """Round-robin over categories, premium queries; free gates, then the paid check; stores only what passes (Supabase-first)."""
+    import diskguard
+    import media
+    import pictures_sources as ps
+    import supa1
+    sha, ph, seen = await known()
+    rnd = 0
+    while True:
+        moved = False
+        for key, name, base in hj1.CATS:
+            why = await stop_reason()
+            if why:
+                await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "stopped", "stopped": why, "at_end": now_iso(), "spent_inr": await spent5(), "ready": await ready5()}})
+                return why
+            if await ready5(key) >= PER_CAT or rnd >= len(terms_for(key, name, base)):
+                continue
+            moved = True
+            for row in (await _rows(key, name, base, rnd))[:per_query]:
+                k = f"{row['source']}:{row['source_id']}"
+                if k in seen or not ps.licence_ok(row):
+                    continue
+                seen.add(k)
+                title = f"{row.get('title', '')} {' '.join(row.get('tags') or [])}"
+                b = {"id": uuid.uuid4().hex, "category": key, "source": row["source"], "source_id": str(row["source_id"]), "source_url": row.get("landing_url"), "title": row.get("title", ""),
+                     "author": (row.get("credit") or {}).get("name"), "credit": row.get("credit"), "licence": row.get("licence"), "created_at": now_iso(), "hj5": True, "hj5_run": run_id}
+                data = await run_in_threadpool(hj1._download, row)
+                if not data:
+                    continue
+                s, p, img = await run_in_threadpool(hj1._hash, data)
+                why = await run_in_threadpool(gate, row, img, title, sha, ph, s, p)
+                sha.add(s)
+                ph.append(p)
+                if why:
+                    await db.hj_items.insert_one({**b, "status": "rejected", "reason": why, "reason_label": hj1.REASONS.get(why, why), "sha256": s, "phash": p})
+                    continue
+                try:
+                    j = await judge5(data, name)
+                except RuntimeError as e:
+                    await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "stopped", "stopped": str(e), "at_end": now_iso()}})
+                    return str(e)
+                why = verdict5(j)
+                if why:
+                    await db.hj_items.insert_one({**b, "status": "rejected", "reason": why, "reason_label": hj1.REASONS.get(why, why), "sha256": s, "phash": p, "ai": j})
+                    continue
+                await diskguard.wait("HJ5 collect")
+                mime = "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png"
+                asset = await run_in_threadpool(media.make_asset, "hj", f"hj:{row['source']}:{row['source_id']}", data, mime, {"title": b["title"], "credit": row.get("credit")}, supa1.asset_put("hj"), 1600)
+                if not await db.assets.find_one({"id": asset["id"]}, {"_id": 1}):
+                    await db.assets.insert_one(asset)
+                await db.hj_items.insert_one({**b, "status": "ready", "sha256": s, "phash": p, "asset_id": asset["id"], "width": img.size[0], "height": img.size[1], "ai": j,
+                                              "fit": j.get("fit"), "fit_score": round((j.get("fit") or 0) / 10, 2), "beauty": j.get("beauty"), "score": (j.get("fit") or 0) + (j.get("beauty") or 0),
+                                              "food_checked": "collect", "check_tags": True})
+                del data
+            sp = await spent5()
+            await db.hj_runs.update_one({"id": run_id}, {"$set": {"spent_inr": sp, "ready": await ready5(), "warn": sp >= WARN5, "round": rnd, "last": key, "updated_at": now_iso()}})
+        rnd += 1
+        if not moved:
+            await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "stopped", "stopped": "queries used up", "at_end": now_iso()}})
+            return "queries used up"
+
+
+# ---------- P3: review sheets (48 numbered tiles) ----------
+def sheet(rows, path):
+    """rows: [(n, jpeg bytes, label)] → one PNG of 48 numbered tiles (8 × 6)."""
+    from PIL import ImageDraw, ImageFont
+    T, C = 240, 8
+    im = Image.new("RGB", (C * T, ((len(rows) + C - 1) // C) * (T + 28)), (250, 248, 244))
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
+    for i, (n, data, label) in enumerate(rows):
+        x, y = (i % C) * T, (i // C) * (T + 28)
+        t = Image.open(io.BytesIO(data)).convert("RGB")
+        t.thumbnail((T - 8, T - 8))
+        im.paste(t, (x + (T - t.width) // 2, y + 4 + (T - 8 - t.height) // 2))
+        d.rectangle([x + 6, y + 6, x + 44, y + 30], fill=(0, 0, 0))
+        d.text((x + 10, y + 8), str(n), fill=(255, 255, 255), font=f)
+        d.text((x + 6, y + T), label[:28], fill=(40, 40, 40), font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12))
+    im.save(path, optimize=True)
+
+
+async def make_sheets(out="/app/memory/product/hj5"):
+    """Every HJ5 ready jewel not yet on a sheet → review_<cat>_<n>.png + .json {tile: item id}."""
+    from storage import get_object
+    made = []
+    for key, _, _ in hj1.CATS:
+        rows = await db.hj_items.find({"hj5": True, "status": "ready", "category": key, "hj5_sheet": None}, {"_id": 0, "id": 1, "asset_id": 1, "title": 1}).sort("score", -1).to_list(2000)
+        for s in range(0, len(rows), 48):
+            part = rows[s:s + 48]
+            n = await db.hj_runs.count_documents({"kind": "hj5_sheet", "category": key}) + 1
+            tiles = []
+            for i, r in enumerate(part, 1):
+                a = await db.assets.find_one({"id": r["asset_id"]}, {"_id": 0, "variants": 1})
+                data, _ = await run_in_threadpool(get_object, a["variants"]["card"]["path"])
+                tiles.append((i, data, r.get("title") or ""))
+            name = f"review_{key}_{n}"
+            await run_in_threadpool(sheet, tiles, f"{out}/{name}.png")
+            json.dump({str(i): r["id"] for i, r in enumerate(part, 1)}, open(f"{out}/{name}.json", "w"), indent=1)
+            await db.hj_items.update_many({"id": {"$in": [r["id"] for r in part]}}, {"$set": {"hj5_sheet": name}})
+            await db.hj_runs.insert_one({"id": uuid.uuid4().hex, "kind": "hj5_sheet", "category": key, "name": name, "n": len(part), "at": now_iso()})
+            made.append({"sheet": name, "tiles": len(part)})
+    return made
+
+
+# ---------- P4: approve a sheet from the CTO's reject list (Undo-able, audited) ----------
+async def approve_sheet(name, reject_tiles, by="CTO list"):
+    import hj2
+    import hj3
+    m = json.load(open(f"/app/memory/product/hj5/{name}.json"))
+    bad = {m[str(t)] for t in reject_tiles if str(t) in m}
+    good = [i for t, i in m.items() if i not in bad]
+    user = {"name": by, "role": "Owner"}
+    ids = [i["id"] for i in await db.hj_items.find({"id": {"$in": list(m.values())}, "status": "ready", "hj5": True}, {"id": 1}).to_list(100)]
+    _, uid = await hj2._snapshot(ids)
+    at = now_iso()
+    await db.hj_items.update_many({"id": {"$in": [i for i in good if i in ids]}}, {"$set": {"status": "approved", "approved_by": by, "approved_at": at}})
+    await db.hj_items.update_many({"id": {"$in": [i for i in bad if i in ids]}}, {"$set": {"status": "rejected", "reason": "reviewer", "reason_label": "Rejected in review"}})
+    await hj2._audit(ids, "hj5_review", user, {"sheet": name, "approved": len(good), "rejected": len(bad)}, uid)
+    hj3._CACHE["at"] = 0
+    return {"approved": len([i for i in good if i in ids]), "rejected": len([i for i in bad if i in ids]), "undo": uid}

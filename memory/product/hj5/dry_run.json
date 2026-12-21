@@ -1,0 +1,151 @@
+{
+ "total": {
+  "tried": 148,
+  "pass": 17
+ },
+ "categories": {
+  "jhoomar": {
+   "tried": 20,
+   "pass": 3,
+   "rejects": {
+    "small": 5,
+    "no_item": 4,
+    "prefilter": 8
+   }
+  },
+  "pendant": {
+   "tried": 20,
+   "pass": 6,
+   "rejects": {
+    "no_item": 6,
+    "prefilter": 6,
+    "small": 2
+   }
+  },
+  "lamps": {
+   "tried": 20,
+   "pass": 8,
+   "rejects": {
+    "no_item": 7,
+    "prefilter": 4,
+    "small": 1
+   }
+  },
+  "sconces": {
+   "tried": 2,
+   "pass": 0,
+   "rejects": {
+    "small": 2
+   }
+  },
+  "vases": {
+   "tried": 6,
+   "pass": 0,
+   "rejects": {
+    "small": 6
+   }
+  },
+  "mirrors": {
+   "tried": 0,
+   "pass": 0,
+   "rejects": {}
+  },
+  "clocks": {
+   "tried": 4,
+   "pass": 0,
+   "rejects": {
+    "small": 4
+   }
+  },
+  "wall_art": {
+   "tried": 0,
+   "pass": 0,
+   "rejects": {}
+  },
+  "wall_plates": {
+   "tried": 3,
+   "pass": 0,
+   "rejects": {
+    "small": 3
+   }
+  },
+  "wall_shelves": {
+   "tried": 1,
+   "pass": 0,
+   "rejects": {
+    "small": 1
+   }
+  },
+  "brass_urli": {
+   "tried": 7,
+   "pass": 0,
+   "rejects": {
+    "small": 7
+   }
+  },
+  "diyas": {
+   "tried": 20,
+   "pass": 0,
+   "rejects": {
+    "small": 19,
+    "prefilter": 1
+   }
+  },
+  "planters": {
+   "tried": 6,
+   "pass": 0,
+   "rejects": {
+    "small": 6
+   }
+  },
+  "trays": {
+   "tried": 2,
+   "pass": 0,
+   "rejects": {
+    "small": 2
+   }
+  },
+  "frames": {
+   "tried": 0,
+   "pass": 0,
+   "rejects": {}
+  },
+  "bookends": {
+   "tried": 2,
+   "pass": 0,
+   "rejects": {
+    "small": 2
+   }
+  },
+  "boxes": {
+   "tried": 13,
+   "pass": 0,
+   "rejects": {
+    "small": 12,
+    "prefilter": 1
+   }
+  },
+  "rugs": {
+   "tried": 1,
+   "pass": 0,
+   "rejects": {
+    "small": 1
+   }
+  },
+  "baskets": {
+   "tried": 20,
+   "pass": 0,
+   "rejects": {
+    "small": 17,
+    "prefilter": 3
+   }
+  },
+  "wall_hangings": {
+   "tried": 1,
+   "pass": 0,
+   "rejects": {
+    "small": 1
+   }
+  }
+ }
+}
