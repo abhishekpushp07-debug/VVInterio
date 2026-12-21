@@ -37,5 +37,8 @@ def test_drop_orphans_after_purge():
     db.packages.insert_one({"id": "rel2-orphan-pkg", "layout_id": lid})
     db.package_revs.insert_one({"package_id": "rel2-orphan-pkg", "rev": 1})  # an older revision without layout_id
     db.fit_rooms.insert_one({"id": "rel2-orphan-room", "layout_id": lid})
-    n = asyncio.run(mas1.drop_orphans(lid))
+    try:
+        n = asyncio.run(mas1.drop_orphans(lid))
+    finally:  # never leave the orphan room behind (startup fit.build_all would warn on it)
+        db.fit_rooms.delete_one({"id": "rel2-orphan-room"})
     assert n == 3 and not db.packages.find_one({"layout_id": lid}) and not db.package_revs.find_one({"package_id": "rel2-orphan-pkg"}) and not db.fit_rooms.find_one({"layout_id": lid})
