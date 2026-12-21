@@ -1,5 +1,6 @@
 """BOOK2 test helper: older families' default book PDFs built in-process with the cover date pinned (the date of the sha_before snapshot), so a
-byte comparison means 'the same pages' on any day. Prints {family id: sha_live | error}. Usage: python book2_pinned.py "<date>" fid,fid,…"""
+byte comparison means 'the same pages' on any day. Prints {family id: sha_live | error}. Usage: python book2_pinned.py "<date>" fid,fid,… [no-note1]
+(no-note1: NOTE1 notes / remarks left out, to prove the rest of each book is byte-identical)"""
 import asyncio
 import json
 import os
@@ -14,8 +15,14 @@ from book2_snapshot import sha_live  # noqa: E402
 from core import db  # noqa: E402
 
 
-async def main(date, fids):
+async def main(date, fids, no_note1=False):
     book1.today = lambda: date
+    if no_note1:
+        import note1
+
+        async def none(fid, unit):
+            return {}, []
+        note1.for_book = none
     u = await db.users.find_one({"email": "owner@vvinterio.test"}, {"_id": 0})
     out = {}
     for fid in fids:
@@ -31,4 +38,4 @@ async def main(date, fids):
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1], sys.argv[2].split(",")))
+    asyncio.run(main(sys.argv[1], sys.argv[2].split(","), "no-note1" in sys.argv[3:]))

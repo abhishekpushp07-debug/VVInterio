@@ -126,6 +126,9 @@ async def build(fid, unit_id, user):
     pages.append({"kind": "home", "title": "Your home", "plan": (snap.get("plan2d") or {}).get("asset_id"), "rooms": [{"name": r["name"], "size": size_of(r)} for r in rooms],
                   "flat_type": (fl.get("flat_type") or {}).get("name")})
     swatches, materials = [], []
+    import note1
+    nts, rem = await note1.for_book(fid, c["u"]["id"])  # NOTE1: numbered Notes per room + Remarks (nothing saved → the book is exactly as before)
+    rid = {x["name"]: x["id"] for x in await note1.rooms_of(fid, c["u"]["id"])} if nts else {}
     for r in rooms:
         s = by_name.get(r["name"]) or {}
         k = key_of(r.get("area_type") or r["name"])
@@ -147,13 +150,16 @@ async def build(fid, unit_id, user):
         page["empty"] = not (page["design"] or page["hearts"] or page["pieces"] or page["items"])
         if page["empty"]:
             page["note"] = EMPTY
-        pages.append(page)
+        block, more = note1.room_split(r["name"], nts.get(r.get("id")) or nts.get(rid.get(r["name"])) or [])
+        note1.attach(page, block, more)
+        pages += [page] + more
     pages.append({"kind": "palette", "title": "Your palette", "swatches": swatches[:12], "materials": materials[:6], "style": (snap.get("style") or {}).get("label")})
     rest = [h for h in hearts if h["key"] not in used]
     pages.append({"kind": "loved", "title": "Inspirations you loved", "hearts": [card(h) for h in rest[:9]], "more": max(len(rest) - 9, 0),
                   "note": None if rest else "Hearts you add in the meeting appear here"})
     from pre5 import older_pages
     pages += await older_pages(fid, c["u"]["id"])  # PRE5 REQ-1941: only when the family has CARD1 selections
+    pages += note1.pages_of("Notes · Whole home", nts.get("whole") or []) + note1.pages_of("Remarks", rem)
     st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}  # the studio's own details from Settings, nothing invented
     pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": pages[0]["family"]})
     for i, p in enumerate(pages):

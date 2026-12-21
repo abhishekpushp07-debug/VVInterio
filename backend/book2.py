@@ -18,8 +18,9 @@ from families import display_name, front
 
 router = APIRouter(prefix="/api/book2", tags=["BOOK2 book for every family"])
 
-VV_CHAPTERS = ("home", "indesign", "rooms", "inspiration", "jewels", "closing")
-OLDER_CHAPTERS = {"home": ("home",), "rooms": ("room",), "colours": ("palette",), "loved": ("loved",), "selections": ("selections",), "closing": ("closing",)}
+VV_CHAPTERS = ("home", "indesign", "rooms", "inspiration", "jewels", "notes", "remarks", "closing")  # NOTE1: Notes / Remarks, on by default
+OLDER_CHAPTERS = {"home": ("home",), "rooms": ("room",), "colours": ("palette",), "loved": ("loved",), "selections": ("selections",), "notes": ("notes",), "remarks": ("remarks",),
+                  "closing": ("closing",)}
 LOOKS = set(hrt1.LOOK_KINDS)
 PRICE = re.compile(r"₹|\bprice|\bcost|\bmrp\b|\brs\.?\s?\d", re.I)
 PER_LOVED = 9
@@ -131,7 +132,7 @@ def loved_pages(title, groups, eyebrow, per=PER_LOVED):
     return out
 
 
-async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
+async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):  # noqa: C901
     """The VV book. `draft` → every page carries the Draft mark (book['draft'] = date); a version (n) is built only by PRE5 Confirm."""
     at = at or now_iso()
     date = datetime.fromisoformat(at).strftime("%-d %B %Y")
@@ -151,6 +152,9 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
                       "flat_type": " · ".join(x for x in (nm.get("code") and f"Flat {nm['code']}", nm.get("tower"), floor) if x)})
         pages += await plan_pages(uid)
     rooms = h["rooms"]
+    import note1
+    nts, rem = await note1.for_book(fid, uid)  # NOTE1: numbered Notes per room + Remarks (nothing saved → the book is exactly as before)
+    nts = nts if on(opts, "notes") else {}
     vb = bool(await db.card1_selections.find_one({"family_id": fid, "unit_id": uid, "planner": "vb1"}, {"_id": 1}))  # VB1: books of families without a VB1 choice stay as they were
     if on(opts, "indesign"):
         gs = [(sp["name"], [i for i in sp["looks"] + sp["picks"] if i.get("kind") in LOOKS]) for sp in rooms]
@@ -160,24 +164,40 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
     if on(opts, "rooms"):
         import roomplan  # SEL1: room pages come from the plan — hearted wins, the vibe fills the rest, each row with its source
         pl = {r["id"]: r for r in (await roomplan.plan(fid, uid))["rooms"]}
+        drm = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid, "drm1": {"$exists": True}}, {"_id": 0, "key": 1, "caption": 1, "title": 1, "drm1": 1,
+                                                                                                                       "pdf_page": 1, "room": 1, "category": 1})]
+        cap = {r["key"]: r.get("caption") for r in drm}  # DRM1: an upload's caption prints under its picture (amounts already masked)
         groups = []
         for sp in rooms:
             rp = pl.get(sp["id"]) or {"products": [], "missing": [m["category"] for m in sp["missing"]]}
             its = sp["looks"] + ([sp["pattern"]] if sp["pattern"] and sp["pattern"]["state"] != "missing" else []) + sp["patterns"] + \
                 [{"title": p["title"], "asset_id": p.get("asset_id"), "label": f"{p['category'].capitalize()} · {p['label']}" + (f" · replaces {p['replaces']}" if vbr(rp) and p.get("replaces") else ""),
-                  "plan": True} for p in rp["products"] if p["source"] not in ("off", "skipped")]
+                  "plan": True, **({"details": cap[p["item_ref"]]} if cap.get(p.get("item_ref")) else {})} for p in rp["products"] if p["source"] not in ("off", "skipped")]
             groups.append({"name": short(sp["name"], 40), "size": sp.get("size"), "items": [{**x, "title": short(x.get("title"))} for x in its],
                            "missing": rp["missing"]})
         from book1 import EMPTY
-        for g in groups:  # every room gets a page; nothing hearted yet → the older book's gentle line
-            got = pre5.sel_pages(lambda x: x["name"], [g], eyebrow)
-            pages += got or [{"kind": "selections", "title": g["name"], "size": g.get("size"), "eyebrow": eyebrow, "items": [], "missing": [], "note": EMPTY}]
+        for sp, g in zip(rooms, groups):  # every room gets a page; nothing hearted yet → the older book's gentle line
+            got = pre5.sel_pages(lambda x: x["name"], [g], eyebrow) or [{"kind": "selections", "title": g["name"], "size": g.get("size"), "eyebrow": eyebrow, "items": [], "missing": [], "note": EMPTY}]
+            block, more = note1.room_split(g["name"], nts.get(sp["id"]) or [], eyebrow)
+            note1.attach(got[0], block, more)
+            pages += got + more
+        pdfs = {}
+        for r in drm:  # DRM1: a "From your PDF" note per PDF — which products came from it (title, room, category, page); raw pages are never reprinted
+            if r.get("pdf_page"):
+                pdfs.setdefault(r["drm1"], []).append(r)
+        for upid, rs in pdfs.items():
+            u = await db.drm1_uploads.find_one({"id": upid}, {"_id": 0, "caption": 1})
+            pages += note1.pages_of(f"From your PDF · {short(note1.mask((u or {}).get('caption') or 'PDF'), 50)}",
+                                    [f"{r['title']} — {r['room']} · {r['category']} · p.{r['pdf_page']}" for r in sorted(rs, key=lambda x: x["pdf_page"])], 1, eyebrow)
     if on(opts, "inspiration"):
         gs = [(sp["name"], [i for i in sp["picks"] if i.get("kind") not in LOOKS]) for sp in rooms]
         gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") not in LOOKS]))
         pages += loved_pages("Inspiration", [g for g in gs if g[1]], eyebrow)
     if on(opts, "jewels"):  # HJ3: hearted (approved) jewels per room, up to 6 a page
         pages += loved_pages("Home Jewels", [(sp["name"], sp["jewels"]) for sp in rooms if sp.get("jewels")], eyebrow, PER_JEWEL)
+    pages += note1.pages_of("Notes · Whole home", nts.get("whole") or [], 1, eyebrow)
+    if on(opts, "remarks"):
+        pages += note1.pages_of("Remarks", rem, 1, eyebrow)
     if on(opts, "closing"):
         st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}
         pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": fam})
@@ -196,7 +216,7 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
 async def leaves_out(fid, uid):
     """Chapters switched off in Book options (labels) — shown on the Confirm sheet before a version is frozen with them."""
     o = await options(fid, uid)
-    lab = {"home": "Your home", "indesign": "InDesign hearts", "rooms": "Each room", "inspiration": "Inspiration", "jewels": "Home Jewels", "closing": "Closing"}
+    lab = {"home": "Your home", "indesign": "InDesign hearts", "rooms": "Each room", "inspiration": "Inspiration", "jewels": "Home Jewels", "notes": "Notes", "remarks": "Remarks", "closing": "Closing"}
     return [lab[k] for k in VV_CHAPTERS if not on(o, k)]
 
 
@@ -210,7 +230,7 @@ async def older_filtered(fid, uid, book):
         jw = loved_pages("Home Jewels", [(sp["name"], sp["jewels"]) for sp in h["rooms"] if sp.get("jewels")], (book["pages"][-1] if book["pages"] else {}).get("eyebrow"), PER_JEWEL)
     if not off and not jw:
         return book
-    pages = [dict(p) for p in book["pages"] if p["kind"] not in off]
+    pages = [{k: v for k, v in p.items() if "notes" not in off or k not in ("notes", "notes_more")} for p in book["pages"] if p["kind"] not in off]
     if jw:
         at = next((i for i, p in enumerate(pages) if p["kind"] == "closing"), len(pages))
         pages[at:at] = jw
@@ -309,4 +329,4 @@ async def tv_page(s, f, n):
         b = await vv_rich(f["id"], uid, lst, draft=True)
         TV_CACHE[(f["id"], uid)] = (time.time(), stamp, b)
     n = min(max(int(n), 1), b["total"])
-    return b, n
+    return b, n  # NOTE1: the caller shows note1.tv_safe(b, n)

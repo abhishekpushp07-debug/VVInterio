@@ -3,6 +3,9 @@ import { GripVertical } from "lucide-react";
 
 // NOTE1 — a numbered list editor: Enter → the next number, Backspace on an empty point removes it, paste several lines → several points
 // (bullets / numbers already in the text are trimmed), drag to reorder or Alt+↑/↓, every point wraps. Read-only for the Estimator.
+export const AMOUNT = /₹|\binr\.?\s?\d|\brs\.?\s?\d|\d\s*\/-|\d\s*(?:lakhs?|lacs?|crores?|cr)\b/i;  // NOTE1: kept as typed; masked in the book
+const MONEY = /(?:₹|\binr\b\.?|\brs\b\.?)\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:lakhs?|lacs?|crores?|cr|k|l)\b)?(?:\s*\/-)?|\d[\d,]*(?:\.\d+)?\s*(?:lakhs?|lacs?|crores?)\b(?:\s*rupees)?|\d[\d,]*(?:\.\d+)?\s*\/-|₹/gi;  // = note1.AMOUNT
+export const maskAmount = (t) => (t || "").replace(MONEY, "(amount discussed)");  // TV / viewer: like the book
 const clean = (t) => t.replace(/^\s*(?:[-*•–·]|\(?\d{1,3}[.)])\s+/, "").trim();
 
 export function NumberedList({ points, onChange, readOnly, testid, placeholder = "Type a note — Enter for the next one" }) {
@@ -61,16 +64,18 @@ export function NumberedList({ points, onChange, readOnly, testid, placeholder =
     set(n);
   };
   if (readOnly) {
-    return list.filter(Boolean).length ? <ol className="space-y-2" data-testid={testid}>{list.filter(Boolean).map((p, i) => <li key={i} className="flex gap-4"><span className="w-7 shrink-0 text-right font-serif text-xl leading-7 text-ink/45 dark:text-white/55">{i + 1}</span>
-      <span className="whitespace-pre-wrap text-[15px] leading-7 text-ink dark:text-white/90">{p}</span></li>)}</ol>
-      : <p className="text-sm text-ink/50 dark:text-white/60" data-testid={`${testid}-empty`}>No notes yet</p>;
+    return list.filter(Boolean).length ? <ol className="space-y-2" data-testid={testid}>{list.filter(Boolean).map((p, i) => <li key={i} className="flex gap-4"><span className="w-8 shrink-0 text-right font-serif text-[21px] font-bold leading-7 text-ink [font-variant-numeric:lining-nums_tabular-nums]">{i + 1}</span>
+      <span className="whitespace-pre-wrap text-[15px] leading-7 text-ink">{p}</span></li>)}</ol>
+      : <p className="text-sm text-ink/60" data-testid={`${testid}-empty`}>No notes yet</p>;
   }
-  return <ol className="space-y-1" data-testid={testid}>{list.map((p, i) => <li key={i} className="group flex items-start gap-2 rounded-xl px-1 transition-colors focus-within:bg-white/70 dark:focus-within:bg-white/5"
+  return <ol className="space-y-1" data-testid={testid}>{list.map((p, i) => <li key={i} className="group flex items-start gap-1 rounded-xl transition-colors sm:gap-2 sm:px-1"
     draggable onDragStart={() => { drag.current = i; }} onDragOver={(e) => e.preventDefault()} onDrop={() => drop(i)} data-testid={`${testid}-point-${i + 1}`}>
-    <span className="mt-1.5 flex h-7 w-5 shrink-0 cursor-grab items-center justify-center text-ink/25 opacity-0 transition-opacity group-hover:opacity-100 dark:text-white/40" aria-hidden><GripVertical className="h-4 w-4" /></span>
-    <span className="w-7 shrink-0 pt-1 text-right font-serif text-xl leading-7 text-ink/45 dark:text-white/55">{i + 1}</span>
-    <textarea ref={(el) => { refs.current[i] = el; grow(el); }} rows={1} value={p} placeholder={i === 0 ? placeholder : ""} aria-label={`Point ${i + 1}`}
+    <span className="mt-2 hidden h-7 w-5 shrink-0 cursor-grab items-center justify-center text-ink/30 opacity-0 transition-opacity group-hover:opacity-100 sm:flex" aria-hidden><GripVertical className="h-4 w-4" /></span>
+    <span className="w-7 shrink-0 pt-1.5 text-right font-serif text-[21px] font-bold leading-7 text-ink [font-variant-numeric:lining-nums_tabular-nums] sm:w-8" aria-hidden>{i + 1}</span>
+    <div className="min-w-0 flex-1"><textarea ref={(el) => { refs.current[i] = el; grow(el); }} rows={1} value={p} placeholder={i === 0 ? placeholder : ""} aria-label={`Point ${i + 1}`}
       onChange={(e) => { grow(e.target); set(list.map((x, j) => (j === i ? e.target.value : x))); }} onKeyDown={(e) => key(e, i)} onPaste={(e) => paste(e, i)}
-      className="min-h-[40px] w-full resize-none overflow-hidden rounded-lg bg-transparent px-2 py-1.5 outline-none ring-0 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/15 dark:focus-visible:ring-white/25 text-[15px] leading-7 text-ink outline-none placeholder:text-ink/35 dark:text-white/90 dark:placeholder:text-white/40" data-testid={`${testid}-input-${i + 1}`} />
+      style={{ outline: "none" }}
+      className="min-h-[40px] w-full resize-none overflow-hidden rounded-lg border-0 bg-transparent px-2 py-1.5 text-[15px] leading-7 text-ink shadow-none ring-0 placeholder:text-ink/45 focus:bg-white focus:ring-2 focus:ring-[#5AB4E5]/45" data-testid={`${testid}-input-${i + 1}`} />
+      {AMOUNT.test(p) && <p className="px-2 pb-1 text-xs text-ink/65" data-testid={`${testid}-amount-${i + 1}`}>Amounts never print in the book or show on TV</p>}</div>
   </li>)}</ol>;
 }

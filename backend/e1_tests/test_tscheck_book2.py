@@ -59,7 +59,7 @@ def test_isolation_same_model(fx):
 def test_vv_options_toggle_and_cover(fx):
     o, sid, fid, uid = fx["o"], fx["d"]["vv_a"]["session"], fx["d"]["vv_a"]["family"], fx["d"]["vv_a"]["unit"]
     op = o.get(f"/book2/options/{fid}", params={"unit_id": uid}).json()
-    assert list(op["chapters"]) == ["home", "indesign", "rooms", "inspiration", "jewels", "closing"] and len(op["covers"]) >= 8
+    assert list(op["chapters"]) == ["home", "indesign", "rooms", "inspiration", "jewels", "notes", "remarks", "closing"] and len(op["covers"]) >= 8
     pick = op["covers"][3]["asset_id"]
     assert o.put(f"/book2/options/{fid}", json={"unit_id": uid, "chapters": {"indesign": False}, "cover": pick}).status_code == 200
     b = o.get(f"/book2/{sid}/book").json()

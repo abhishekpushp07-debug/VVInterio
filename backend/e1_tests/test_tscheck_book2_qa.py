@@ -87,12 +87,14 @@ def test_older_books_unchanged_vs_sha_before(fx):
     import subprocess
     sb = json.load(open("/app/memory/product/book2/sha_before.json"))["older_books"]
     fids = [fid for fid, want in list(sb.items())[:15] if isinstance(want, str)]
-    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "book2_pinned.py"), SNAP_DATE, ",".join(fids)],
-                       capture_output=True, text=True, timeout=280)
-    got = json.loads(r.stdout.strip().splitlines()[-1])  # REL2: a uitest family rebuilt since the snapshot (new id) is simply absent
+    run = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "book2_pinned.py"), SNAP_DATE, ",".join(fids)]
+    got = json.loads(subprocess.run(run + ["no-note1"], capture_output=True, text=True, timeout=280).stdout.strip().splitlines()[-1])  # REL2: a rebuilt uitest family is absent
     bad = [(fid, got[fid]) for fid in got if got[fid] != sb[fid]]
     print("checked", len(got))
-    assert got and not bad, bad
+    assert got and not bad, bad  # NOTE1 left out → every older book byte-identical
+    on = json.loads(subprocess.run(run, capture_output=True, text=True, timeout=280).stdout.strip().splitlines()[-1])
+    p7 = {fid for fid in on if any((v or {}).get("remarks") for v in ((db.projects.find_one({"id": fid}, {"sels": 1}) or {}).get("sels") or {}).values())}
+    assert {fid for fid in on if on[fid] != sb[fid]} <= p7  # NOTE1 on: only books with a p7 Remarks text change (they gain the Remarks page)
 
 
 def test_cover_date_is_today_in_ist():

@@ -8,7 +8,7 @@ import { SafeImg } from "../components/SafeImg";
 import { useHeart } from "./HeartHub";
 
 // BOOK2 — Summary for every VV family, any time: "Your choices" by room (HRT1 data), Preview book (Draft), staff Draft PDF + Book options. No prices.
-const LABEL = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
+const LABEL = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", notes: "Notes", remarks: "Remarks", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
 
 function PlanList({ room }) {  // SEL1: the room plan, each product with its source (VB1: the room's vibe board first)
   if (!room?.products.length) return null;

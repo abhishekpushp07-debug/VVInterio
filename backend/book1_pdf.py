@@ -120,6 +120,50 @@ def swatches(c, sw, x, y, size=18, cols=3, colw=110):
     return y - ((len(sw) + cols - 1) // cols) * (size + 16)
 
 
+GUT = 22  # NOTE1: the numeral gutter
+ROOM_BLOCK = {"cols": 2, "lines": 7, "width": (W - 2 * M - 28) / 2 - GUT, "size": 8.5}  # the Notes block at the foot of a room page
+PAGE_BLOCK = {"cols": 2, "lines": 24, "width": (W - 2 * M - 40) / 2 - GUT - 6, "size": 11}  # a "Notes · <Room>" / "Remarks" page
+NOTES_H = 112  # height the room-page block takes (label + 7 lines)
+
+
+def flow(points, cols, lines, width, size):
+    """NOTE1: where each point goes — [(col, first line, its lines)] for the points that fit whole, in order (a point is never cut)."""
+    out, col, used = [], 0, 0.0
+    for pt in points:
+        ls = simpleSplit(pt, "BkSans", size, width) or [""]
+        if used and used + len(ls) > lines:
+            col, used = col + 1, 0.0
+        if col >= cols or len(ls) > lines:
+            break
+        out.append((col, used, ls))
+        used += len(ls) + 0.45
+    return out
+
+
+def numbered(c, points, start, x, top, w, blk):
+    """NOTE1: numbered points in columns — the numeral in a fixed right-aligned gutter, on the first text line's baseline."""
+    lead, cw = blk["size"] * 1.35, (w - (blk["cols"] - 1) * 28) / blk["cols"]
+    for i, (col, at, ls) in enumerate(flow(points, **blk)):
+        cx, y = x + col * (cw + 28), top - at * lead
+        c.setFont("BkSerif", blk["size"] * 1.6)
+        c.setFillColorRGB(*INK)
+        c.drawRightString(cx + GUT - 6, y, str(start + i))
+        for j, ln in enumerate(ls):
+            text(c, ln, cx + GUT, y - j * lead, "BkSans", blk["size"], INK)
+
+
+def notes_block(c, p, y0):
+    """NOTE1: the room page's Notes block (from y0 up); points that didn't fit are on the next "Notes · <Room>" page."""
+    c.setStrokeColorRGB(*LINE)
+    c.line(M, y0 + NOTES_H - 4, W - M, y0 + NOTES_H - 4)
+    text(c, "NOTES", M, y0 + NOTES_H - 18, "BkSansB", 6.5, MUTED)
+    if p.get("notes_more"):
+        c.setFont("BkSerifIt", 8.5)
+        c.setFillColorRGB(*MUTED)
+        c.drawRightString(W - M, y0 + NOTES_H - 18, "continued on the next page")
+    numbered(c, p["notes"], 1, M, y0 + NOTES_H - 34, W - 2 * M, ROOM_BLOCK)
+
+
 def gentle(c, x, y, w, h, note):
     c.setStrokeColorRGB(*LINE)
     c.setDash(2, 4)
@@ -171,8 +215,11 @@ def page(c, b, p, cache):
     elif k == "room":
         text(c, p["title"], M, H - 86, "BkSerif", 32)
         text(c, p.get("size") or "", M, H - 108, "BkSans", 9, MUTED)
+        bot = 70 + NOTES_H if p.get("notes") else 70
+        if p.get("notes"):
+            notes_block(c, p, 58)
         if p.get("empty"):
-            gentle(c, M, 70, W - 2 * M, H - 200, p["note"])
+            gentle(c, M, bot, W - 2 * M, H - 130 - bot, p["note"])
             return
         shown = p["hearts"] + p.get("pieces", [])  # the family's hearts first, then the chosen design's own pieces
         main = {"asset_id": p["design"]} if p.get("design") else (shown[0] if shown else None)
@@ -181,14 +228,14 @@ def page(c, b, p, cache):
         img = pic(main, cache) if main else None
         if img and not p.get("design") and main.get("kind") == "poster":  # a board poster is shown whole, never cropped
             c.setFillColorRGB(*CARD)
-            c.roundRect(M, 70, bw, H - 200, 10, stroke=0, fill=1)
+            c.roundRect(M, bot, bw, H - 130 - bot, 10, stroke=0, fill=1)
             iw, ih = img.size
-            sc = min((bw - 24) / iw, (H - 224) / ih)
-            c.drawImage(jpeg(img), M + (bw - iw * sc) / 2, 70 + (H - 200 - ih * sc) / 2, iw * sc, ih * sc)
+            sc = min((bw - 24) / iw, (H - 154 - bot) / ih)
+            c.drawImage(jpeg(img), M + (bw - iw * sc) / 2, bot + (H - 130 - bot - ih * sc) / 2, iw * sc, ih * sc)
         elif img:
-            cover_img(c, img, M, 70, bw, H - 200, 10)
+            cover_img(c, img, M, bot, bw, H - 130 - bot, 10)
         else:
-            gentle(c, M, 70, bw, H - 200, "Your design picture")
+            gentle(c, M, bot, bw, H - 130 - bot, "Your design picture")
         x, y, cw = M + bw + 28, H - 140, W - M - (M + bw + 28)
         if not p.get("design") and main and p["hearts"]:
             y = text(c, "YOU LOVED", x, y, "BkSansB", 6.5, MUTED) - 4
@@ -210,7 +257,7 @@ def page(c, b, p, cache):
         if p.get("items"):
             y = text(c, "CHOSEN", x, y, "BkSansB", 6.5, MUTED) - 2
             for i, it in enumerate(p["items"]):
-                if y < 78 and i < len(p["items"]) - 1:
+                if y < bot + 8 and i < len(p["items"]) - 1:
                     text(c, f"and {len(p['items']) - i} more", x, y, "BkSans", 8, MUTED, cw)
                     break
                 y = text(c, it, x, y, "BkSans", 8.5, INK, cw)
@@ -252,6 +299,9 @@ def page(c, b, p, cache):
             c.drawRightString(W - M, H - 92, p["size"])
         its = p["items"]
         bottom = 92 if p.get("missing") else 64
+        if p.get("notes"):  # NOTE1: the Notes block sits above "Still to choose"
+            notes_block(c, p, bottom - 10)
+            bottom += NOTES_H
         if not its:
             gentle(c, M, bottom, W - 2 * M, H - 140 - bottom, p.get("note") or "Still to choose")
         else:
@@ -284,6 +334,12 @@ def page(c, b, p, cache):
             contain_img(c, img, M, 60, W - 2 * M, H - 170)
         else:
             gentle(c, M, 60, W - 2 * M, H - 170, "Your plan appears here")
+    elif k in ("notes", "remarks"):  # NOTE1: "Notes · <Room>" (overflow / Whole home) and the final numbered "Remarks"
+        text(c, (p.get("eyebrow") or "").upper(), M, H - 62, "BkSansB", 7, MUTED)
+        text(c, p["title"], M, H - 96, "BkSerif", 30, INK, W - 2 * M)
+        c.setStrokeColorRGB(*LINE)
+        c.line(M, H - 116, W - M, H - 116)
+        numbered(c, p["points"], p.get("start") or 1, M, H - 146, W - 2 * M, PAGE_BLOCK)
     elif k == "pending":
         gentle(c, M, 90, W - 2 * M, H - 200, p["note"])
     elif k == "closing":
@@ -310,7 +366,7 @@ def draft_mark(c, when, p):
     c.rotate(28)
     c.drawCentredString(0, -50, "Draft")
     c.restoreState()
-    if p["kind"] != "selections":  # selection pages already carry "Draft · <date>" as their eyebrow
+    if p["kind"] not in ("selections", "notes", "remarks"):  # these pages already carry "Draft · <date>" as their eyebrow
         text(c, f"DRAFT · {when}".upper(), M, H - 34, "BkSansB", 7, MUTED)
 
 
