@@ -37,6 +37,9 @@ def test_odd_rows_never_500(odd):
     assert c.get(f"/societies/{odd}/matrix").status_code == 200
     assert c.get("/moodboards").status_code == 200 and BOARD not in {b["code"] for b in c.get("/moodboards").json()["boards"]}
     assert httpx.get(f"{BASE}/public/sitemap.xml", timeout=60).status_code == 200
+    tw = db.towers.find_one({"site_id": odd}, {"_id": 0, "id": 1})
+    if tw:
+        assert c.get(f"/sim/flats-like/{tw['id']}").status_code == 200
 
 
 def test_live_setup_hj_target_reads_the_bundle_pointer(monkeypatch):

@@ -120,6 +120,51 @@ def test_show_switch_hides_pinterest_from_meetings(ps):
         hj3._CACHE["at"] = 0
 
 
+def test_session_ended_is_a_calm_error_cached_10_min(monkeypatch):
+    import httpx
+    import pinterest_src as p
+    n = []
+
+    class R:
+        status_code, content, headers = 401, b"{}", {}
+
+        def json(self):
+            return {"code": 2, "message": "Session is no longer valid for this access token."}
+
+    class C:
+        def __init__(self, *a, **k):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def get(self, *a, **k):
+            n.append(1)
+            return R()
+
+    async def tok(cid, fresh=False):
+        return "t"
+    monkeypatch.setattr(p, "provider_token", tok)
+    monkeypatch.setattr(httpx, "AsyncClient", C)
+    monkeypatch.setattr(p, "conf", lambda: _conf())
+    p._FAIL.clear()
+    calls0 = db.settings.find_one({"id": "pinterest_calls"}, {"_id": 0})
+    for _ in range(3):
+        with pytest.raises(p.ConnectorError) as e:
+            run(p.cached("rel3-probe", lambda: p.pages("/boards")))
+        assert e.value.code == "reconnect"
+    assert len(n) == 2  # token retried once, then the failure is remembered: no more Pinterest calls
+    p._FAIL.clear()
+    db.settings.replace_one({"id": "pinterest_calls"}, calls0, upsert=True) if calls0 else db.settings.delete_one({"id": "pinterest_calls"})
+
+
+async def _conf():
+    return {"connection_id": "uitest-conn"}
+
+
 def test_never_writes_to_pinterest():
     src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pinterest_src.py")).read()
     assert "c.get(f\"{API}" in src and not any(w in src for w in ("c.post(f\"{API}", "c.patch(", "c.delete(", "c.put("))

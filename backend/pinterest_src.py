@@ -66,15 +66,29 @@ async def get(path, **params):
             continue
         if r.status_code == 429:
             raise ConnectorError("rate_limited", f"retry after {r.headers.get('x-ratelimit-reset')} s")
-        r.raise_for_status()
+        if r.status_code == 401:
+            raise ConnectorError("reconnect", "Pinterest asks to be connected again (its session ended) — reconnect Pinterest, then reload")
+        if r.status_code >= 400:
+            raise ConnectorError(f"pinterest_{r.status_code}", (r.json() if r.content else {}).get("message") or f"Pinterest answered {r.status_code}")
         return r.json()
 
 
+_FAIL = {}  # key → (until, ConnectorError): a failed read is not retried for 10 minutes (no hammering the shared trial budget)
+
+
 async def cached(key, fn, fresh=False):
+    until, err = _FAIL.get(key, (0, None))
+    if err and time.time() < until and not fresh:
+        raise err
     row = await db.pinterest_cache.find_one({"id": key}, {"_id": 0})
     if row and not fresh and row["at"] > (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat():
         return row["data"]
-    data = await fn()
+    try:
+        data = await fn()
+    except ConnectorError as e:
+        _FAIL[key] = (time.time() + 600, e)
+        raise
+    _FAIL.pop(key, None)
     await db.pinterest_cache.replace_one({"id": key}, {"id": key, "data": data, "at": now_iso()}, upsert=True)
     return data
 

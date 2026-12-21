@@ -374,7 +374,7 @@ async def flats_like(tid: str, user=Depends(editor)):
         if u["layout_id"] in seen and len(out) > 30:
             continue
         seen.add(u["layout_id"])
-        out.append({"id": u["id"], "label": f"{towers.get(u['tower_id'], '')} {u['label'].split('-', 1)[-1]}".strip(), "rooms": await rooms_of(u["layout_id"])})
+        out.append({"id": u["id"], "label": f"{towers.get(u.get('tower_id'), '')} {(u.get('label') or '').split('-', 1)[-1]}".strip(), "rooms": await rooms_of(u["layout_id"])})
     return {"flats": out}
 
 
