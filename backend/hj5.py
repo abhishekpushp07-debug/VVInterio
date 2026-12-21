@@ -246,11 +246,9 @@ async def collect(run_id, per_query=40):
             if await ready5(key) >= PER_CAT or rnd >= len(steps(key, name, base)):
                 continue
             moved = True
-            for row in (await _rows(key, name, base, rnd))[:per_query]:
-                k = f"{row['source']}:{row['source_id']}"
-                if k in seen or not (ps.licence_ok(row) or row.get("licence", {}).get("code") == "pinterest_agreement"):
-                    continue
-                seen.add(k)
+            fresh = [r for r in await _rows(key, name, base, rnd) if f"{r['source']}:{r['source_id']}" not in seen and ps.licence_ok(r)]
+            for row in fresh[:per_query]:  # the cap applies to NEW candidates (was cutting Unsplash off behind 60 already-seen Pixabay rows)
+                seen.add(f"{row['source']}:{row['source_id']}")
                 r = await take(row, key, name, run_id, sha, ph)
                 if r not in ("ready", "rejected", "fetch"):
                     await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "stopped", "stopped": r, "at_end": now_iso()}})
