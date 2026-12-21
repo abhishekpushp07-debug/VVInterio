@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { Modal, PanResponder, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useBackLevel } from "@/src/backstack";
+
 import { api, authHeaders, BASE, errMsg, mediaUrl } from "@/src/api";
 import { AuthImage, prefetch } from "@/src/AuthImage";
 import { makeStyles } from "@/src/theme";
@@ -35,6 +37,7 @@ export function GalleryPlayer({ items, onTap, chipOf, testID = "gal" }: { items:
   })).current;
   const it = items[i];
   const [fs, setFs] = useState(false);
+  useBackLevel(fs, () => setFs(false));  // LIVE2: back leaves full screen first
   const insets = useSafeAreaInsets();
   const stageH = width >= 768 ? Math.max(420, height * 0.82 - 120) : Math.max(260, Math.min(height * 0.6, width * 1.05));  // GAL2: the stage, ≥ 82vh on a tablet
   const chip = chipOf(it);
@@ -44,7 +47,8 @@ export function GalleryPlayer({ items, onTap, chipOf, testID = "gal" }: { items:
     {chip ? <View style={[s.chip, full && { top: 12 + insets.top, right: 68 }]} pointerEvents="none"><Text style={s.chipText} testID={full ? `${testID}-fs-chip` : `${testID}-chip`}>♥ {chip}</Text></View> : null}
     {n > 1 && <><Pressable onPress={() => go(i - 1)} style={[s.arrow, { left: 8 }]} accessibilityRole="button" accessibilityLabel="Previous photo" testID={full ? `${testID}-fs-prev` : `${testID}-prev`}><Text style={s.arrowText}>‹</Text></Pressable>
       <Pressable onPress={() => go(i + 1)} style={[s.arrow, { right: 8 }]} accessibilityRole="button" accessibilityLabel="Next photo" testID={full ? `${testID}-fs-next` : `${testID}-next`}><Text style={s.arrowText}>›</Text></Pressable></>}
-    {full ? <><Pressable onPress={() => setFs(false)} style={[s.round, { top: 8 + insets.top, right: 8 }]} accessibilityRole="button" accessibilityLabel="Exit full screen" testID={`${testID}-fs-close`}><Feather name="x" size={22} color="#FFFFFF" /></Pressable>
+    {full ? <><Pressable onPress={() => setFs(false)} style={[s.fsBack, { top: 8 + insets.top }]} accessibilityRole="button" accessibilityLabel="Back" testID={`${testID}-fs-back`}><Feather name="chevron-left" size={20} color="#FFFFFF" /><Text style={s.fsBackText}>Back</Text></Pressable>
+      <Pressable onPress={() => setFs(false)} style={[s.round, { top: 8 + insets.top, right: 8 }]} accessibilityRole="button" accessibilityLabel="Exit full screen" testID={`${testID}-fs-close`}><Feather name="x" size={22} color="#FFFFFF" /></Pressable>
       <Pressable onPress={() => onTap(it)} style={[s.heartBtn, { bottom: 96 + insets.bottom }]} accessibilityRole="button" accessibilityLabel="Heart this photo" testID={`${testID}-fs-heart`}><Feather name="heart" size={22} color="#A2384B" /></Pressable></>
       : <Pressable onPress={() => setFs(true)} style={[s.round, { bottom: 10, right: 10 }]} accessibilityRole="button" accessibilityLabel="Full screen" testID={`${testID}-full`}><Feather name="maximize-2" size={20} color="#FFFFFF" /></Pressable>}
     {full && n > 1 && <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[s.fsThumbs, { bottom: 12 + insets.bottom }]} contentContainerStyle={{ gap: 8, paddingHorizontal: 12 }} testID={`${testID}-fs-thumbs`}>
@@ -148,6 +152,8 @@ export function Home3({ sid }: { sid: string }) {
 const useStyles = makeStyles((c) => ({
   stage: { width: "100%", borderRadius: 22, overflow: "hidden", backgroundColor: "#000000" },
   stageFull: { flex: 1, borderRadius: 0 },
+  fsBack: { position: "absolute", left: 8, minHeight: 48, flexDirection: "row", alignItems: "center", gap: 2, borderRadius: 24, backgroundColor: "rgba(0,0,0,0.5)", paddingLeft: 10, paddingRight: 16 },
+  fsBackText: { fontFamily: F.semi, fontSize: 14, color: "#FFFFFF" },
   round: { position: "absolute", width: 48, height: 48, borderRadius: 24, backgroundColor: "rgba(0,0,0,0.5)", alignItems: "center", justifyContent: "center" },
   heartBtn: { position: "absolute", right: 16, width: 52, height: 52, borderRadius: 26, backgroundColor: "rgba(255,255,255,0.92)", alignItems: "center", justifyContent: "center" },
   fsThumbs: { position: "absolute", left: 0, right: 0, flexGrow: 0 },

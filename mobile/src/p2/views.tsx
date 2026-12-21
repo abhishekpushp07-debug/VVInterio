@@ -5,6 +5,7 @@ import { Feather } from "@expo/vector-icons";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
+import { Crumbs, useBackLevel } from "@/src/backstack";
 import { filterCats } from "@/src/catsearch";
 import { makeStyles } from "@/src/theme";
 import { Btn, F, Loading, Seg, ToggleRow } from "@/src/ui";
@@ -246,6 +247,8 @@ function Browse({ sid, tab }: { sid: string; tab: string }) {
   const catList = useMemo<any[]>(() => (tab === "woa" && q ? filterCats(d?.categories || [], q) : d?.categories || []), [d, q, tab]);
   const jump = (id: string) => { if (cat || !groups.some((g) => g.id === id)) { setCat(cat === id ? "" : id); return; } sc?.scrollToView(refs.current[id]); };
   const sig = `${catList.map((x) => x.id).join("|")}#${cat}`;
+  useBackLevel(!!room, () => setRoom(""));  // LIVE2: back steps out of a room, then a category
+  useBackLevel(!!cat, () => setCat(""));
   useEffect(() => {
     if (!sc || !catList.length) return undefined;
     sc.setSticky(<CatBar prefix="p4" items={catList} active={cat || null} onPick={jump} />);
@@ -258,6 +261,11 @@ function Browse({ sid, tab }: { sid: string; tab: string }) {
   const ideas = q ? `${groups.reduce((n: number, g: any) => n + g.count, 0)} ideas in ${groups.length} ${groups.length === 1 ? "category" : "categories"}` : `${d.total ?? 0} ${d.total === 1 ? "idea" : "ideas"}`;
   return (
     <View style={{ gap: 12 }} testID={`p4-${tab}`}>
+      {!!(room || cat) && !!d && <Crumbs testID="p4-crumbs" onBack={() => (cat ? setCat("") : setRoom(""))} items={[
+        { label: "Inspiration", onPress: () => { setCat(""); setRoom(""); } },
+        { label: tab === "woa" ? "World of Aesthetics" : "Inspirational", onPress: () => { setCat(""); setRoom(""); } },
+        ...(room ? [{ label: d.rooms?.find((x: any) => x.id === room)?.name || "Room", onPress: () => setCat("") }] : []),
+        ...(cat ? [{ label: d.categories?.find((x: any) => x.id === cat)?.name || "Category" }] : [])]} />}
       {tab === "woa" && <CatSearch q={q} setQ={setQ} />}
       <Seg value={room} onChange={setRoom} testID={`p4-room-${tab}`} options={[{ value: "", label: "All rooms" }, ...(d.rooms || []).map((r: any) => ({ value: r.id, label: `${r.name} ${r.count ?? ""}`.trim() }))]} />
       {!sc && catList.length > 0 && <CatBar prefix="p4" items={catList} active={cat || null} onPick={jump} />}
@@ -270,7 +278,8 @@ function Browse({ sid, tab }: { sid: string; tab: string }) {
         const cards = full[g.id] || g.cards;
         return (
           <View key={g.id} ref={(v) => { refs.current[g.id] = v; }} style={{ gap: 8 }} testID={`p4-row-${g.id}`}>
-            <Text style={s.groupTitle}>{g.name} <Text style={s.groupN}>{g.count}</Text></Text>
+            <Pressable onPress={() => !cat && setCat(g.id)} disabled={!!cat} accessibilityRole="button" accessibilityLabel={`Open ${g.name}`} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }} testID={`p4-open-${g.id}`}>
+              <Text style={s.groupTitle}>{g.name} <Text style={s.groupN}>{g.count}</Text>{!cat ? <Text style={s.groupN}>  ›</Text> : null}</Text></Pressable>
             <CardList cards={cards} hearts={h.hearts} spaces={d.all_spaces || []} current={room || null} cats={cats} onSave={h.save} onRemove={h.remove} testID={`p4-grid-${g.id}`} />
             {!full[g.id] && g.count > g.cards.length && <Btn kind="quiet" label={`Show all (${g.count})`} onPress={() => all(g)} testID={`p4-all-${g.id}`} />}
           </View>
@@ -283,13 +292,25 @@ function Browse({ sid, tab }: { sid: string; tab: string }) {
 export function Inspiration({ sid, init, onSub }: { sid: string; init?: { sub?: string; space?: string | null; cat?: string | null }; onSub: (k: string, space?: string | null) => void }) {
   const [tab, setTab] = useState(TABS.some(([k]) => k === init?.sub) ? init!.sub! : "pattern");
   useEffect(() => { api(`/card1/${sid}/inspirational`, { params: { warm: true } }).catch(() => {}); }, [sid]);  // PRE4: Inspirational opens fast
+  // LIVE2: the section tabs stay sticky under the chapter bar; a section's category bar stacks under them
+  const outer = useContext(ScrollCtx);
+  const [bar, setBar] = useState<ReactNode | null>(null);
+  const inner = useMemo(() => (outer ? { setSticky: setBar, scrollToView: outer.scrollToView } : null), [outer]);
+  const tabs = <Seg value={tab} onChange={(k) => { setTab(k); setBar(null); onSub(k); }} testID="p3-tabs" options={opts(TABS)} />;
+  useEffect(() => {
+    if (!outer) return undefined;
+    outer.setSticky(<View style={{ gap: 6 }}>{tabs}{bar}</View>);
+    return () => outer.setSticky(null);
+  }, [outer, tab, bar]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
+    <ScrollCtx.Provider value={inner}>
     <View style={{ gap: 14 }} testID="p3-inspiration">
-      <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p3-tabs" options={opts(TABS)} />
+      {!outer && tabs}
       {tab === "pattern" && <PatternView sid={sid} init={init?.space} />}
       {tab === "specific" && <SpecificView sid={sid} init={init?.space} cat={init?.cat} />}
       {(tab === "inspirational" || tab === "woa") && <Browse key={tab} sid={sid} tab={tab} />}
     </View>
+    </ScrollCtx.Provider>
   );
 }
 

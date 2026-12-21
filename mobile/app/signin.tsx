@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ApiError } from "@/src/api";
 import { useAuth } from "@/src/auth";
+import { BrandLogo } from "@/src/brand";
 import { makeStyles, useTheme } from "@/src/theme";
 import { Banner, Btn, F, Input } from "@/src/ui";
 
@@ -25,6 +26,7 @@ export default function SignIn() {
   if (user) return <Redirect href="/families" />;
 
   const submit = async () => {
+    if (busy) return;  // LIVE2: double-tap safe (login() also joins a sign-in already on its way)
     setError("");
     if (!email.trim() || !password) return setError(WRONG);
     setBusy(true);
@@ -42,7 +44,7 @@ export default function SignIn() {
     <SafeAreaView style={s.root} testID="signin-screen">
       <KeyboardAvoidingView behavior="padding" style={s.root}>
         <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
-          <Text style={s.brand}>VV Interio</Text>
+          <BrandLogo height={112} testID="signin-logo" />
           <Text style={s.eyebrow}>Studio sign-in</Text>
           <Text style={s.lead}>Sign in with the email and password the studio owner gave you.</Text>
           <View style={s.fields}>

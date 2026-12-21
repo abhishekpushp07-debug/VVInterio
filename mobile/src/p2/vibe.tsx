@@ -13,6 +13,7 @@ import { AuthImage, prefetch } from "@/src/AuthImage";
 import { makeStyles } from "@/src/theme";
 import { useToast } from "@/src/toast";
 import { Btn, F, IconBtn, Loading } from "@/src/ui";
+import { Crumbs, useBackLevel } from "@/src/backstack";
 import { Sheet } from "@/src/vv/parts";
 import { sized } from "./cards";
 
@@ -140,9 +141,10 @@ function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }: { row: any; inU
   useEffect(() => { setPage(0); }, [row.key, row.boards.length]);
   useEffect(() => { const t = setTimeout(() => { onPage(page); for (const n of [page + 1, page - 1]) row.boards.slice(n * per, n * per + per).forEach((v: V) => v.thumb_url && prefetch(thumb(v.thumb_url))); }, 120); return () => clearTimeout(t); }, [page, per]); // eslint-disable-line react-hooks/exhaustive-deps
   const cw = (width - 32 - (cols - 1) * 12) / cols;
+  useBackLevel(true, onClose);  // LIVE2: back closes Show All
   return <Overlay testID="vb-showall" onClose={onClose}>
     <View style={s.bar}>
-      <Btn kind="plain" icon="arrow-left" label="Back to Vibe Board" onPress={onClose} testID="vb-showall-back" />
+      <View style={{ flex: 1, minWidth: 0, paddingLeft: 4 }}><Crumbs testID="vb-showall-crumbs" onBack={onClose} items={[{ label: "Vibe Board", onPress: onClose }, { label: row.name }]} /></View>
       <View style={s.pager}>
         <Text style={s.small} testID="vb-showall-page">{page + 1} / {pages}</Text>
         <IconBtn name="chevron-left" label="Previous page" onPress={() => go(-1)} testID="vb-showall-prev" />
@@ -201,7 +203,8 @@ function Pick({ on, label, img, onPress, testID }: { on: boolean; label: string;
     {img ? <AuthImage uri={thumb(img, 480)} style={s.lookPic} alt="" /> : null}<Text style={[s.chipText, on && { color: "#FFFFFF" }]} numberOfLines={1}>{label}</Text></Pressable>;
 }
 
-function BoardDetail({ code, inUse, onUse, onClose, onBoard }: { code: string; inUse: (v: V) => string | null; onUse: (v: V, board: any) => void; onClose: () => void; onBoard: (c: string) => void }) {
+function BoardDetail({ code, inUse, onUse, onClose, onBoard, from }: { code: string; inUse: (v: V) => string | null; onUse: (v: V, board: any) => void; onClose: () => void; onBoard: (c: string) => void; from?: string }) {
+  useBackLevel(true, onClose);  // LIVE2: back closes the board detail (then Show All)
   const s = useStyles();
   const toast = useToast();
   const { width } = useWindowDimensions();
@@ -216,7 +219,7 @@ function BoardDetail({ code, inUse, onUse, onClose, onBoard }: { code: string; i
   const picH = Math.min(width >= 768 ? 620 : 460, (Math.min(width, 900) - 32) * 1.25);
   return <Overlay testID="vb-detail" onClose={onClose}>
     <View style={s.bar}>
-      <Btn kind="plain" icon="arrow-left" label="Back" onPress={onClose} testID="vb-detail-back" />
+      <View style={{ flex: 1, minWidth: 0, paddingLeft: 4 }}><Crumbs testID="vb-detail-crumbs" onBack={onClose} items={[{ label: "Vibe Board", onPress: onClose }, ...(from ? [{ label: from, onPress: onClose }] : []), { label: d?.vibe?.title || "Board" }]} /></View>
       {v && <Btn label={v.colours_only ? "Use these colours" : "Use this vibe"} onPress={() => onUse(v, d.board)} testID="vb-detail-use" />}
     </View>
     {!d && <Loading testID="vb-detail-loading" />}
@@ -312,7 +315,7 @@ export function VibeBoard({ sid, patch }: { sid: string; patch?: (b: Record<stri
     {!rows.length && <Text style={s.emptyBox} testID="vb-no-match">No vibes match — try another colour, room or word.</Text>}
     {rows.map((r: any) => <Row key={r.key} r={r} inUse={inUse} onOpen={openBoard} cardW={cardW} onAll={() => { setAll(r); tv({ row: r.key, page: 0 }); }} />)}
     {all && <ShowAll row={all} inUse={inUse} onOpen={openBoard} onUse={(v) => setUse({ v, board: { code: v.code, asset_id: v.asset_id } })} onClose={() => { setAll(null); tv({}); }} onPage={(p) => tv({ row: all.key, page: p })} />}
-    {open && <BoardDetail code={open} inUse={(v) => inUse(codesOf[v.code] ? { ...v, ...codesOf[v.code] } : v)} onUse={(v, board) => setUse({ v, board })} onBoard={(c) => tv({ board: c })}
+    {open && <BoardDetail code={open} from={all?.name} inUse={(v) => inUse(codesOf[v.code] ? { ...v, ...codesOf[v.code] } : v)} onUse={(v, board) => setUse({ v, board })} onBoard={(c) => tv({ board: c })}
       onClose={() => { setOpen(null); tv(all ? { row: all.key } : {}); }} />}
     {use && <UsePicker sid={sid} v={use.v} board={use.board} st={st} onDone={load} onClose={() => setUse(null)} onSaved={(text) => { setOpen(null); setAll(null); tv({ board: use.board.code, toast: text }); }} />}
   </View>;

@@ -1,4 +1,5 @@
 // PRE1 Welcome (resolved walkthrough, Auto walk) + Your home (this flat only, Gallery mode); PRE5 Choose items hub + Confirm + book; Summary.
+import { BrandLogo } from "@/src/brand";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Linking, Modal, Pressable, Text, useWindowDimensions, View } from "react-native";
 
@@ -41,6 +42,7 @@ export function Welcome2({ sid, family }: { sid: string; family: string }) {
   useEffect(() => { api(`/present2/${sid}/welcome`).then(setD).catch(() => setD({})); }, [sid]);
   return (
     <View style={{ gap: 14 }} testID="p2-welcome">
+      <View style={{ alignSelf: "flex-end" }} testID="p2-welcome-logo"><BrandLogo height={96} testID="welcome-logo" /></View>
       <Text style={s.hero}>Welcome, {family}</Text>
       {!d ? <Loading /> : <>
         <Text style={s.lead}>{[d.project, d.tower].filter(Boolean).join(" · ")}</Text>

@@ -7,6 +7,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import { api, errMsg } from "@/src/api";
 import { canEditSites, canLibrary, canMoney, canReadSites, useAuth } from "@/src/auth";
 import { STATUS_TONE, startPresent } from "@/src/family";
+import { BrandLogo } from "@/src/brand";
 import { Screen, TopBar } from "@/src/screen";
 import { canCustomers, StaffTabs } from "@/src/vv/parts";
 import { makeStyles, useTheme } from "@/src/theme";
@@ -74,6 +75,7 @@ export default function Families() {
         <View style={s.menu} testID="families-menu">
           {canEditSites(user?.role) && <Btn kind="quiet" icon="aperture" label="Site camera" testID="menu-camera-btn" onPress={() => { setMenu(false); router.push("/camera"); }} full />}
           {canReadSites(user?.role) && <Btn kind="quiet" icon="camera" label="Site photos" testID="menu-sites-btn" onPress={() => { setMenu(false); router.push("/sites"); }} full />}
+          {canLibrary(user?.role) && <Btn kind="quiet" icon="star" label="Studio · Home Jewels" testID="menu-home-jewels-btn" onPress={() => { setMenu(false); router.push("/studio/home-jewels" as any); }} full />}
           {canLibrary(user?.role) && <Btn kind="quiet" icon="film" label="Films & walkthroughs library" testID="menu-library-btn" onPress={() => { setMenu(false); router.push("/library"); }} full />}
           <Btn kind="quiet" icon="log-out" label="Sign out" testID="menu-signout-btn" onPress={async () => { await logout(); router.replace("/signin"); }} full />
         </View>
@@ -86,6 +88,7 @@ export default function Families() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.brandPrimary} />}
         ListHeaderComponent={
           <View style={s.head}>
+            <BrandLogo height={80} testID="home-logo" />
             {canCustomers(user?.role) && <StaffTabs active="families" />}
             <View style={s.search}>
               <Feather name="search" size={18} color={colors.muted} />

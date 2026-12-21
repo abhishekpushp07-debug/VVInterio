@@ -8,6 +8,7 @@ import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AuthImage, prefetch } from "@/src/AuthImage";
+import { useBackLevel } from "@/src/backstack";
 import { makeStyles } from "@/src/theme";
 import { F } from "@/src/ui";
 
@@ -62,12 +63,14 @@ export function ZoomViewer({ items, index, onClose, onHeart, extra, testID }: Pr
   const stageH = Math.max(240, height - 260);
   const x = items[i];
   useEffect(() => { for (let d = 1; d <= 3; d++) { prefetch(items[i + d]?.uri); prefetch(items[i - d]?.uri); } }, [i, items]);  // INSP5 ±3
+  useBackLevel(true, onClose);  // LIVE2: back closes the viewer first
   const go = (d: number) => { const n = Math.min(items.length - 1, Math.max(0, i + d)); list.current?.scrollToIndex({ index: n, animated: true }); setI(n); setCmd({ n: 0, f: 1 }); };
   return (
     <Modal visible animationType="fade" onRequestClose={onClose} supportedOrientations={["portrait", "landscape"]}>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <SafeAreaView style={s.root} testID={testID}>
           <View style={s.top}>
+            <Pressable onPress={onClose} style={s.back} accessibilityRole="button" accessibilityLabel="Back" testID={`${testID}-back`}><Feather name="chevron-left" size={20} color="#F7F3EC" /><Text style={s.backText}>Back</Text></Pressable>
             <Text style={s.pos} testID={`${testID}-pos`}>{i + 1} / {items.length}</Text>
             <View style={{ flex: 1 }} />
             <Dark icon="minus" label="Zoom out" onPress={() => setCmd((c) => ({ n: c.n + 1, f: 1 / 1.4 }))} testID={`${testID}-zoom-out`} />
@@ -120,6 +123,8 @@ const useStyles = makeStyles(() => ({
   root: { flex: 1, backgroundColor: "#17140F" },
   top: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
   pos: { fontFamily: F.semi, fontSize: 13, color: "rgba(247,243,236,0.7)" },
+  back: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 2, borderRadius: 24, backgroundColor: "rgba(255,255,255,0.12)", paddingLeft: 10, paddingRight: 16 },
+  backText: { fontFamily: F.semi, fontSize: 14, color: "#F7F3EC" },
   dark: { width: 48, height: 48, borderRadius: 24, backgroundColor: "rgba(255,255,255,0.12)", alignItems: "center", justifyContent: "center" },
   foot: { padding: 12, gap: 10, flex: 1, justifyContent: "flex-end" },
   row: { flexDirection: "row", alignItems: "center", gap: 10, flexWrap: "wrap" },

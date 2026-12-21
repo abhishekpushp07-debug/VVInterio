@@ -5,6 +5,7 @@ import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { OFFLINE } from "@/src/api";
+import { BrandMark } from "@/src/brand";
 import { makeStyles } from "@/src/theme";
 import { Banner, F, IconBtn } from "@/src/ui";
 
@@ -32,6 +33,7 @@ export function TopBar({ title, eyebrow, back, right, testID = "top-bar" }: BarP
   return (
     <View style={s.bar} testID={testID}>
       {back && <IconBtn name="chevron-left" label="Back" onPress={goBack} testID="back-btn" />}
+      <BrandMark size={36} testID="topbar-brand-mark" />
       <View style={s.titles}>
         {eyebrow ? <Text style={s.eyebrow} numberOfLines={1}>{eyebrow}</Text> : null}
         <Text style={s.title} numberOfLines={2} testID={`${testID}-title`}>{title}</Text>

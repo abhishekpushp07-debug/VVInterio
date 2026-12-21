@@ -11,6 +11,7 @@ import { useToast } from "@/src/toast";
 import { Btn, F, Loading, Seg } from "@/src/ui";
 import { Chip, Sheet } from "@/src/vv/parts";
 import { ZoomViewer } from "@/src/ZoomViewer";
+import { Crumbs, useBackLevel } from "@/src/backstack";
 import { CardTile, HeartSheet, type Card, type Hearts } from "./cards";
 
 const FILTERS: [string, string][] = [["style", "Style"], ["material", "Material"], ["colours", "Colour"], ["placement", "Placement"], ["size", "Size"]];
@@ -48,6 +49,9 @@ export function JewelStore({ sid, initRoom, onRoom }: { sid: string; initRoom?: 
   const [f, setF] = useState<Record<string, string>>({});
   const [grid, setGrid] = useState(false);
   const [view, setView] = useState<{ list: any[]; i: number } | null>(null);
+  const filtered = Object.values(f).some(Boolean);
+  useBackLevel(grid, () => setGrid(false));  // LIVE2: back leaves the grid, then the filter
+  useBackLevel(filtered, () => setF({}));
   const [sheet, setSheet] = useState<any>(null);
   const load = useCallback(() => api(`/hj3/${sid}/store`, { params: { room: room || undefined } })
     .then((r) => { cache.set(`${sid}:${room || ""}`, r); setD(r); setHearts(r.hearts || {}); })
@@ -68,6 +72,11 @@ export function JewelStore({ sid, initRoom, onRoom }: { sid: string; initRoom?: 
   const pick = (id: string) => { setRoom(id); setF({}); onRoom?.(id); };
   const tile = (c: any, list: any[], t: string) => <CardTile c={{ ...c, look_ok: false } as Card} chip={chipOf(c)} hearted={!!hearts[c.key]} onOpen={() => open(c, list)} onInfo={() => open(c, list)} onHeart={() => setSheet(c)} testID={t} w={tablet ? 960 : 480} />;
   return <View style={{ gap: 20 }} testID="chapter-jewels">
+    {(grid || filtered) && <Crumbs testID="jewels-crumbs" onBack={() => (grid ? setGrid(false) : setF({}))} items={[
+      { label: "Home Jewels", onPress: () => { setGrid(false); setF({}); } },
+      { label: d.room_name || (d.room ? "Room" : "Whole home"), onPress: () => { setGrid(false); setF({}); } },
+      ...(filtered ? [{ label: Object.values(f).filter(Boolean).join(" · "), onPress: grid ? () => setGrid(false) : undefined }] : []),
+      ...(grid ? [{ label: "Grid" }] : [])]} />}
     <Seg value={cur} onChange={pick} testID="jewels-rooms" options={[...d.rooms.map((r: any) => ({ value: r.id, label: r.name })), { value: "whole", label: "Whole home" }]} />
     {d.message ? <Text style={s.note} testID="jewels-message">{d.message}</Text> : null}
     {d.hero && <View style={[s.hero, { height: tablet ? 360 : 280 }]} testID="jewels-hero">

@@ -1,10 +1,12 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, usePreventRemove } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Feather } from "@expo/vector-icons";
 import { Modal, Pressable, ScrollView, type ScrollViewInstance, Text, useWindowDimensions, View } from "react-native";
 
 import { api, errMsg, setCompleteListener } from "@/src/api";
 import { canReadSites, useAuth } from "@/src/auth";
+import { clearLevels, popLevel } from "@/src/backstack";
+import { BrandMark } from "@/src/brand";
 import { HeartHub, Summary3 } from "@/src/p2/heart";
 import { Home3 } from "@/src/p2/home";
 import { JewelStore, useJewelsOn } from "@/src/p2/jewels";
@@ -49,6 +51,12 @@ export default function Present() {
   const [jroom, setJroom] = useState<string | null>(null);  // "See Home Jewels for <Room>" from Heart  // HJ3: the chapter shows when the web shows it
   const { width } = useWindowDimensions();
   const done = useRef(new Set<string>());
+  // LIVE2 REQ-2646/2647: hardware back / swipe-back / browser back close one open level; at a chapter's top level ask first
+  const [asking, setAsking] = useState(false);
+  const [leaving, setLeaving] = useState<string | null>(null);
+  usePreventRemove(!leaving, () => { if (!popLevel()) setAsking(true); });
+  const leave = useCallback((to: string, replace = false) => { clearLevels(); setAsking(false); setLeaving(`${replace ? "r:" : ""}${to}`); }, []);
+  useEffect(() => { if (!leaving) return; const to = leaving.replace(/^r:/, "") as any; if (leaving.startsWith("r:")) router.replace(to); else router.dismissTo(to); }, [leaving]);
   useEffect(() => {  // HJ3: "<Room> is complete" after any heart action (once per room per meeting)
     setCompleteListener((c) => { if (done.current.has(c.room_id)) return; done.current.add(c.room_id); toast(c.message, "info"); });
     return () => setCompleteListener(null);
@@ -64,7 +72,7 @@ export default function Present() {
     api(`/present/${sid}`).then(async (r) => {
       const fam = await api(`/families/${r.family_id}`, { params: { meeting: true } });
       const m = fam.project_scope ? await api(`/vv/meet/${sid}`).catch(() => null) : null;
-      if (r.ended_at) { toast("This meeting has ended"); router.replace((m ? `/customers/${m.family_id}?project=${m.project}` : `/families/${r.family_id}`) as any); return; }
+      if (r.ended_at) { toast("This meeting has ended"); leave(m ? `/customers/${m.family_id}?project=${m.project}` : `/families/${r.family_id}`, true); return; }
       setVv(m); setP(r); setF(fam);
     }).catch((e) => setErr(errMsg(e)));
     api("/films").then((r) => setFilm(r.films.find((x: any) => x.welcome) || null)).catch(() => setFilm(null));
@@ -93,11 +101,12 @@ export default function Present() {
   return (
     <Screen testID="present-mode">
       {vv && <View style={s.vvBar} testID="vv-meet-bar">
-        <Pressable onPress={() => router.dismissTo(home)} style={s.vvBack} accessibilityRole="button" accessibilityLabel="Back to profile" testID="vv-meet-back"><Feather name="arrow-left" size={16} color="#FFFFFF" /><Text style={s.vvTitle}>Profile</Text></Pressable>
+        <Pressable onPress={() => leave(home)} style={s.vvBack} accessibilityRole="button" accessibilityLabel="Back to profile" testID="vv-meet-back"><Feather name="arrow-left" size={16} color="#FFFFFF" /><Text style={s.vvTitle}>Profile</Text></Pressable>
         <Text style={s.vvName} numberOfLines={2} testID="vv-meet-title">Veena Vatika · {vv.family} · {vv.flat}</Text>
       </View>}
       <View style={s.header} testID="present-header">
-        {!vv && <IconBtn name="chevron-left" label="Back to the family" onPress={() => (router.canGoBack() ? router.back() : router.replace(home))} testID="present-back-btn" />}
+        {!vv && <IconBtn name="chevron-left" label="Back to the family" onPress={() => leave(home)} testID="present-back-btn" />}
+        <BrandMark size={36} testID="present-brand-mark" />
         <Text style={s.fam} numberOfLines={1}>{vv ? "Present" : f.name}</Text>
         <IconBtn name="more-horizontal" label="Staff tools" onPress={() => setMenu(!menu)} testID="present-staff-menu" />
         <Btn label="End" onPress={finish} testID="end-meeting-btn" />
@@ -125,16 +134,28 @@ export default function Present() {
         {next && <Btn kind="quiet" icon="arrow-right" label={`Next: ${next.title}`} onPress={() => go(next.key)} testID="present-next-btn" full />}
       </ScrollView>
       </ScrollCtx.Provider>
+      <Modal visible={asking} transparent animationType="fade" onRequestClose={() => setAsking(false)}>
+        <View style={s.leaveWrap}>
+          <View style={s.leaveCard} accessibilityRole="alert" accessibilityLabel="Leave the meeting?" testID="leave-meeting">
+            <Text style={s.leaveTitle}>Leave the meeting?</Text>
+            <Text style={s.leaveSub}>Everything chosen so far is saved.</Text>
+            <View style={s.leaveRow}>
+              <Btn kind="quiet" label="Stay" onPress={() => setAsking(false)} testID="leave-meeting-stay" />
+              <Btn label="Leave" onPress={() => leave(home)} testID="leave-meeting-leave" />
+            </View>
+          </View>
+        </View>
+      </Modal>
       <ShareSheet open={sheet === "share"} onClose={() => setSheet(null)} fid={f.id} unitId={flat?.unit_id} />
       <NoteSheet open={sheet === "note"} onClose={() => setSheet(null)} fid={f.id} unitId={flat?.unit_id} />
-      <Modal visible={!!end} transparent animationType="fade" onRequestClose={() => router.dismissTo(home)}>
+      <Modal visible={!!end} transparent animationType="fade" onRequestClose={() => leave(home)}>
         <View style={s.dim}>
           <View style={s.summary} testID="meeting-summary">
             <Text style={s.eyebrow}>Meeting summary</Text>
             <Text style={s.big}>{end?.minutes} min</Text>
             <Text style={s.muted}>Chapters: {(end?.visited || []).map((k: string) => CHAPTERS.find((c) => c.key === k)?.title).join(" · ")}</Text>
             <Text style={s.muted}>Saved to the family timeline.</Text>
-            <Btn label={vv ? "Back to profile" : "Back to the family"} onPress={() => { setEnd(null); router.dismissTo(home); }} testID="summary-done-btn" full />
+            <Btn label={vv ? "Back to profile" : "Back to the family"} onPress={() => { setEnd(null); leave(home); }} testID="summary-done-btn" full />
           </View>
         </View>
       </Modal>
@@ -151,6 +172,11 @@ const useStyles = makeStyles((c) => ({
   vvBack: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, backgroundColor: "rgba(255,255,255,0.16)", borderRadius: 22 },
   vvName: { flex: 1, fontFamily: F.semi, fontSize: 13, lineHeight: 17, color: "#FFFFFF" },
   vvTitle: { flexShrink: 1, fontFamily: F.semi, fontSize: 14, color: "#FFFFFF" },
+  leaveWrap: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: "rgba(31,42,55,0.4)" },
+  leaveCard: { width: "100%", maxWidth: 380, gap: 14, borderRadius: 26, backgroundColor: c.surface, padding: 24 },
+  leaveTitle: { fontFamily: F.serif, fontSize: 26, color: c.onSurface },
+  leaveSub: { fontFamily: F.sans, fontSize: 14, color: c.muted },
+  leaveRow: { flexDirection: "row", justifyContent: "flex-end", gap: 8 },
   sticky: { paddingHorizontal: 12, paddingVertical: 6, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.divider },
   bar: { paddingHorizontal: 12, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: c.divider },
   body: { padding: 16, gap: 20, paddingBottom: 64 },
