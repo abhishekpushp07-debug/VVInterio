@@ -37,8 +37,9 @@ def test_free_gates():
     ok = pic(1500, 1200)
     p = phash(ok)
     assert hj5.gate({}, ok, "brass vase living room", set(), [], "s1", p) is None
-    assert hj5.gate({}, pic(1400, 900), "vase", set(), [], "s", p) == "small"  # short side < 1,000
-    assert hj5.gate({"width": 4000, "height": 3000}, pic(1280, 960), "vase", set(), [], "s9", p) is None  # original ≥ 1,000, stored copy ≥ 720
+    assert hj5.gate({}, pic(1400, 700), "vase", set(), [], "s", p) == "small"  # short side < 800
+    assert hj5.gate({}, pic(1280, 850), "vase", set(), [], "s7", p) is None  # 850 ≥ 800 (CTO: the VB2 floor)
+    assert hj5.gate({"width": 4000, "height": 3000}, pic(1280, 960), "vase", set(), [], "s9", p) is None  # original ≥ 800, stored copy ≥ 720
     assert hj5.gate({"width": 4000, "height": 3000}, pic(900, 675), "vase", set(), [], "s8", p) == "small"
     assert hj5.gate({}, pic(3000, 1200), "vase", set(), [], "s", p) == "prefilter"  # aspect 2.5
     assert hj5.gate({}, ok, "vase hotel lobby", set(), [], "s", p) == "prefilter"  # BAD5 words
@@ -54,6 +55,8 @@ def test_premium_queries_never_pinterest():
     for key, name, base in hj1.CATS:
         qs = hj5.terms_for(key, name, base)
         assert qs and not any("pinterest" in q.lower() for q in qs)
+        st = hj5.steps(key, name, base)
+        assert len(st) == 5 * len(qs) and st[0][1] == 1 and st[-1][1] == 5
     assert "upper-middle / upper-class Indian home" in hj5.PROMPT5 and "hero" in hj5.PROMPT5
 
 

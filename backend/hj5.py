@@ -1,5 +1,5 @@
 """HJ5: Home Jewels to 2,000 premium pieces. Free-licence sources only (Unsplash, Pexels, Pixabay, Openverse / Wikimedia CC0 / BY / BY-SA) — never Pinterest.
-Free gates first (extended words, short side ≥ 1,000 px, aspect 0.5–2, sha / pHash against EVERY hj_item incl. rejects, a free hero signal), then the
+Free gates first (extended words, short side ≥ 800 px (Pinterest 736), aspect 0.5–2, sha / pHash against EVERY hj_item incl. rejects, a free hero signal), then the
 gemini-2.5-flash check with a premium prompt. Own ledger (ai_calls kind "hj5_judge"): ≤ ₹1,000, warning at ₹800; stops itself at the cap or 2,000 ready.
 Everything collected is status "ready" (hj5: true) — nothing is approved without the CTO's reject list."""
 import asyncio
@@ -17,14 +17,18 @@ import hj1
 from core import db, now_iso
 
 CAP5, WARN5, GOAL, PER_CAT, MIN_CAT = 1000.0, 800.0, 2000, 95, 50
-MIN_SHORT5 = 1000
+MIN_SHORT5 = 800  # CTO: same as the VB2 gate (was 1,000); earlier rejects stay rejected — never re-checked
+PAGES = 5
 MIN_DL = 720  # the downloaded copy we store (derived up to 1,600) must still be at least this on its short side
 LEDGER = "hj5_judge"
 BAD5 = re.compile(r"\b(logo|text|quote|poster|sale|price|offer|discount|mockup|mock-up|render|rendering|3d|illustration|vector|clipart|clip art|isolated|cutout|cut-out|"
                   r"transparent|png|template|hotel|resort|lobby|museum|temple|church|mosque|cathedral|exhibition|market|bazaar|store|showroom|mall|wedding|party|birthday|"
                   r"christmas|xmas|halloween|easter|diwali sale|cat|dog|puppy|kitten|pet|car|beach|garden|street|road|city|skyline|aerial|drone|antique shop|flea|ruins|abandoned|"
                   r"dirty|broken|cheap|plastic|kids|toy|cartoon|anime|meme|selfie|hand holding|hands)\b", re.I)
-PREMIUM = ["luxury {t} indian home", "elegant {t} living room", "{t} premium interior styling", "designer {t} home decor", "{t} styled shelf neutral tones", "{t} warm minimal interior"]
+PREMIUM = ["luxury {t} indian home", "elegant {t} living room", "{t} premium interior styling", "designer {t} home decor", "{t} styled shelf neutral tones", "{t} warm minimal interior",
+           "boutique hotel {t} decor", "villa {t} decor", "luxury apartment {t} decor", "{t} west elm style", "{t} anthropologie style", "{t} good earth india style",
+           "brass {t} interior", "marble {t} interior", "handcrafted {t} home", "artisan {t} styling", "{t} natural materials decor", "{t} editorial interior photo"]
+CRAFT = ["dhokra {t}", "bidri {t}", "blue pottery {t}", "marble inlay {t}", "channapatna {t}", "moradabad brass {t}", "jaipur block print {t}"]
 PROMPT5 = hj1.PROMPT + """
 PREMIUM (HJ5): this is for an upper-middle / upper-class Indian home catalogue. The {cat} item must be the hero, beautifully lit, styled like a premium
 interiors magazine (Pinterest-quality), clean background. fit and beauty below 8 for anything ordinary, cheap-looking, cluttered or stock-catalogue-like."""
@@ -38,7 +42,12 @@ async def spent5():
 def terms_for(key, name, base):
     """Pinterest-style premium phrasing around the category's own search terms (Pinterest itself is never searched)."""
     seeds = list(dict.fromkeys([base[0], *(hj1.HJ2_FRESH.get(key) or [])[:2], *base[1:3]]))
-    return [p.format(t=s) for s in seeds for p in PREMIUM]
+    return [p.format(t=s) for s in seeds for p in PREMIUM] + [c.format(t=base[0]) for c in CRAFT]
+
+
+def steps(key, name, base):
+    """(query, page) — every query's page 1 first, then pages 2–5."""
+    return [(q, pg) for pg in range(1, PAGES + 1) for q in terms_for(key, name, base)]
 
 
 def hero(img: Image.Image):
@@ -115,9 +124,9 @@ def verdict5(j):
 async def _rows(key, name, base, n):
     import pictures_sources as ps
     out = []
-    for q in terms_for(key, name, base)[n:n + 1]:
-        for fn, kw in ((ps.pixabay, {"per_page": 60, "page": 1}), (ps.openverse, {"page": 1, "licence": "cc0,by,by-sa"}), *(((ps.pexels, {"page": 1}),) if ps.enabled()["pexels"] else ()),
-                       *(((hj1._unsplash, {"page": 1}),) if time.time() > hj1._UNSPLASH["until"] else ())):
+    for q, pg in steps(key, name, base)[n:n + 1]:
+        for fn, kw in ((ps.pixabay, {"per_page": 60, "page": pg}), (ps.openverse, {"page": pg, "licence": "cc0,by,by-sa"}), *(((ps.pexels, {"page": pg}),) if ps.enabled()["pexels"] else ()),
+                       *(((hj1._unsplash, {"page": pg}),) if time.time() > hj1._UNSPLASH["until"] else ())):
             try:
                 out += (await run_in_threadpool(fn, q, **kw))[0]
             except Exception:  # noqa: BLE001 — one source down never stops the run
@@ -133,7 +142,7 @@ async def dry_run(per_cat=20):
     rep = {}
     for key, name, base in hj1.CATS:
         c, n, tried = {"tried": 0, "pass": 0, "rejects": {}}, 0, set()
-        while c["tried"] < per_cat and n < len(terms_for(key, name, base)):
+        while c["tried"] < per_cat and n < len(steps(key, name, base)):
             for row in await _rows(key, name, base, n):
                 if c["tried"] >= per_cat:
                     break
@@ -231,7 +240,7 @@ async def collect(run_id, per_query=40):
             if why:
                 await db.hj_runs.update_one({"id": run_id}, {"$set": {"state": "stopped", "stopped": why, "at_end": now_iso(), "spent_inr": await spent5(), "ready": await ready5()}})
                 return why
-            if await ready5(key) >= PER_CAT or rnd >= len(terms_for(key, name, base)):
+            if await ready5(key) >= PER_CAT or rnd >= len(steps(key, name, base)):
                 continue
             moved = True
             for row in (await _rows(key, name, base, rnd))[:per_query]:
