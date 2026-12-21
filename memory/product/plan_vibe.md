@@ -41,3 +41,5 @@ Live shows ~100 vibes because production has no Home Vibe `vibe_boards` (no impo
 | 38 | LIVE1 | Finish the UI (missing picture tile, Missing pictures page, Live setup page, import progress), the HJ book page check, and safe chunked trash archiving. |
 | 39 | APP5 | Phone/tablet (Expo) parity for 25–38. |
 | 40 | REL3 | Final full verification and release sign-off. |
+| 40 | HJ4 | Owner request: Studio → Home Jewels → Upload (pictures with category + tags; PDFs through the shared PDF processor → review → add). Behind the switch "Home Jewels upload" until tested. Spec: hj4/. |
+| 41 | REL3 | Final full verification and release sign-off (moved after HJ4). |

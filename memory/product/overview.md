@@ -110,6 +110,7 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-89 | PDF out of the presentation: the family profile (Families + Families of Veena Vatika) lists confirmed versions with Create PDF → Download (staff make it 24–72 h later) | Owner / Consultant / Designer | MEET3 |
 | F-90 | Vibe boards on live: Home Vibe + Designs boards travel to production through "Import library from preview"; Vibe Board finish (book/TV for new kinds, every look in Show All) | Owner / Consultant | VBL1 |
 | F-91 | Inspiration polish: Specific section categories as the same horizontal chip bar + rows as World of Aesthetics; False ceiling sources swapped (WoA's good set first in Inspirational); WoA category search with main items first | Consultant / Family | INSP6 |
+| F-93 | Home Jewels upload: Owner/Designer upload pictures with category + tags, and PDFs processed by the shared PDF processor into Home Jewels | Owner / Designer | HJ4 |
 | F-92 | Families of Veena Vatika: rename "Customers", and the VV family profile gets the full family profile (measurement, documents, quotation, payments, receipts, agreement, timeline, confirmed selections) | Owner / Consultant | VVC3 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |

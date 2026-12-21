@@ -180,7 +180,7 @@ async def setup(user=Depends(owner)):
     owner_ok = user["role"] == "Owner" and (not live or user.get("email", "").lower() == "mani@vvinterio.com")
     looked = st.get("looked_version") == VERSION
     import vb1  # LIVE1 P38: each import step ticks from what this site really has
-    hj = await db.hj_items.count_documents({"status": "approved", "uitest": {"$exists": False}, "fixture": {"$exists": False}})  # what the Home Jewels page shows (bundle rule)
+    hj = await db.hj_items.count_documents({"status": "approved", "uitest": {"$exists": False}, "fixture": {"$exists": False}, "source": {"$ne": "upload"}})  # HJ4 uploads are extra  # what the Home Jewels page shows (bundle rule)
     hv, ds = await db.vibe_boards.count_documents({}), await db.boards.count_documents({"type": "design"})
     looks = len(await vb1.merged())
     hjb = await db.hj_bundle_imports.find_one({"reverted_at": None}, {"_id": 0, "id": 1}, sort=[("at", -1)])
