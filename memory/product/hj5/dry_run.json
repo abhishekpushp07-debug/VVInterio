@@ -1,16 +1,16 @@
 {
  "total": {
-  "tried": 148,
-  "pass": 17
+  "tried": 226,
+  "pass": 36
  },
  "categories": {
   "jhoomar": {
    "tried": 20,
    "pass": 3,
    "rejects": {
-    "small": 5,
+    "prefilter": 12,
     "no_item": 4,
-    "prefilter": 8
+    "small": 1
    }
   },
   "pendant": {
@@ -18,8 +18,7 @@
    "pass": 6,
    "rejects": {
     "no_item": 6,
-    "prefilter": 6,
-    "small": 2
+    "prefilter": 8
    }
   },
   "lamps": {
@@ -27,34 +26,39 @@
    "pass": 8,
    "rejects": {
     "no_item": 7,
-    "prefilter": 4,
-    "small": 1
+    "prefilter": 5
    }
   },
   "sconces": {
-   "tried": 2,
+   "tried": 13,
    "pass": 0,
    "rejects": {
-    "small": 2
+    "prefilter": 11,
+    "no_item": 1,
+    "small": 1
    }
   },
   "vases": {
-   "tried": 6,
-   "pass": 0,
+   "tried": 8,
+   "pass": 3,
    "rejects": {
-    "small": 6
+    "no_item": 1,
+    "prefilter": 3,
+    "small": 1
    }
   },
   "mirrors": {
-   "tried": 0,
-   "pass": 0,
-   "rejects": {}
-  },
-  "clocks": {
-   "tried": 4,
+   "tried": 2,
    "pass": 0,
    "rejects": {
-    "small": 4
+    "prefilter": 2
+   }
+  },
+  "clocks": {
+   "tried": 12,
+   "pass": 1,
+   "rejects": {
+    "prefilter": 11
    }
   },
   "wall_art": {
@@ -63,88 +67,97 @@
    "rejects": {}
   },
   "wall_plates": {
-   "tried": 3,
+   "tried": 9,
    "pass": 0,
    "rejects": {
-    "small": 3
-   }
-  },
-  "wall_shelves": {
-   "tried": 1,
-   "pass": 0,
-   "rejects": {
+    "prefilter": 8,
     "small": 1
    }
   },
-  "brass_urli": {
-   "tried": 7,
-   "pass": 0,
+  "wall_shelves": {
+   "tried": 5,
+   "pass": 1,
    "rejects": {
-    "small": 7
+    "prefilter": 4
+   }
+  },
+  "brass_urli": {
+   "tried": 20,
+   "pass": 3,
+   "rejects": {
+    "prefilter": 13,
+    "small": 4
    }
   },
   "diyas": {
    "tried": 20,
-   "pass": 0,
+   "pass": 1,
    "rejects": {
-    "small": 19,
-    "prefilter": 1
+    "prefilter": 16,
+    "small": 3
    }
   },
   "planters": {
-   "tried": 6,
-   "pass": 0,
+   "tried": 10,
+   "pass": 3,
    "rejects": {
-    "small": 6
+    "prefilter": 6,
+    "no_item": 1
    }
   },
   "trays": {
-   "tried": 2,
-   "pass": 0,
+   "tried": 6,
+   "pass": 2,
    "rejects": {
-    "small": 2
+    "prefilter": 3,
+    "small": 1
    }
   },
   "frames": {
-   "tried": 0,
-   "pass": 0,
-   "rejects": {}
-  },
-  "bookends": {
    "tried": 2,
    "pass": 0,
    "rejects": {
-    "small": 2
+    "prefilter": 2
+   }
+  },
+  "bookends": {
+   "tried": 4,
+   "pass": 1,
+   "rejects": {
+    "prefilter": 2,
+    "small": 1
    }
   },
   "boxes": {
-   "tried": 13,
-   "pass": 0,
+   "tried": 20,
+   "pass": 2,
    "rejects": {
-    "small": 12,
-    "prefilter": 1
+    "prefilter": 15,
+    "duplicate": 1,
+    "small": 2
    }
   },
   "rugs": {
-   "tried": 1,
+   "tried": 2,
    "pass": 0,
    "rejects": {
-    "small": 1
+    "prefilter": 1,
+    "no_item": 1
    }
   },
   "baskets": {
    "tried": 20,
-   "pass": 0,
+   "pass": 2,
    "rejects": {
-    "small": 17,
-    "prefilter": 3
+    "prefilter": 17,
+    "small": 1
    }
   },
   "wall_hangings": {
-   "tried": 1,
+   "tried": 13,
    "pass": 0,
    "rejects": {
-    "small": 1
+    "fetch": 13
    }
   }
  }

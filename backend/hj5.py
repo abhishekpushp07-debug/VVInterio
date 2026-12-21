@@ -19,6 +19,7 @@ from core import db, now_iso
 CAP5, WARN5, GOAL, PER_CAT, MIN_CAT = 1000.0, 800.0, 2000, 95, 50
 MIN_SHORT5 = 800  # CTO: same as the VB2 gate (was 1,000); earlier rejects stay rejected — never re-checked
 PAGES = 5
+_DOWN = {}  # source → resting until (Openverse anonymous answers 429 after its small daily allowance)
 MIN_DL = 720  # the downloaded copy we store (derived up to 1,600) must still be at least this on its short side
 LEDGER = "hj5_judge"
 BAD5 = re.compile(r"\b(logo|text|quote|poster|sale|price|offer|discount|mockup|mock-up|render|rendering|3d|illustration|vector|clipart|clip art|isolated|cutout|cut-out|"
@@ -127,10 +128,12 @@ async def _rows(key, name, base, n):
     for q, pg in steps(key, name, base)[n:n + 1]:
         for fn, kw in ((ps.pixabay, {"per_page": 60, "page": pg}), (ps.openverse, {"page": pg, "licence": "cc0,by,by-sa"}), *(((ps.pexels, {"page": pg}),) if ps.enabled()["pexels"] else ()),
                        *(((hj1._unsplash, {"page": pg}),) if time.time() > hj1._UNSPLASH["until"] else ())):
+            if time.time() < _DOWN.get(fn.__name__, 0):
+                continue
             try:
                 out += (await run_in_threadpool(fn, q, **kw))[0]
-            except Exception:  # noqa: BLE001 — one source down never stops the run
-                pass
+            except Exception:  # noqa: BLE001 — one source down never stops the run; a 429 / error rests that source for an hour
+                _DOWN[fn.__name__] = time.time() + 3600
             await asyncio.sleep(0.7)
     return out
 
