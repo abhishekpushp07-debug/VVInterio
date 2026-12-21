@@ -81,6 +81,11 @@ class _LRU:
                 self.d.move_to_end(k)
             return v
 
+    def drop(self, asset_id):  # LIVE1: a re-upload / undo replaced this asset's files
+        with self.lock:
+            for k in [k for k in self.d if k.startswith(f"{asset_id}/")]:
+                self.size -= len(self.d.pop(k)[0])
+
     def put(self, k, v):
         with self.lock:
             if k in self.d:

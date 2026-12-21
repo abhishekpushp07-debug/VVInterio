@@ -14,12 +14,10 @@ import os
 import storage
 
 MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
-MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
-MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
-MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
-MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
-MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
-MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
+import diskguard  # noqa: E402
+
+if diskguard.paused("trash tidy"):
+    sys.exit("disk guard: paused")
 MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
 MAX = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--max=")), 10 ** 9))  # rows per run (big docs: keep a run short)
 TEST = re.compile(r"tscheck|uitest|^TEST_|sdet|borrow|gal2", re.I)
@@ -28,6 +26,8 @@ SITE_RX = re.compile(r"'site_id': '([0-9a-f]{12})'")
 
 def main(apply):
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    if db.settings.find_one({"id": "jobs_pause", "trash": True}):
+        sys.exit("jobs_pause: trash archiving paused")
     sites = {t["record_id"] for t in db.trash.find({"collection": "sites"}, {"_id": 0, "record_id": 1, "label": 1}) if TEST.search(t.get("label") or "")}
     live_test = {s["id"] for s in db.sites.find({"name": TEST}, {"_id": 0, "id": 1})}
     test_sites = sites | live_test

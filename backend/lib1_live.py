@@ -351,3 +351,63 @@ async def bundle_undo(batch: str, user=Depends(owner)):
 @router.get("/queue", summary="LIB1-LIVE: queued items (oldest first) with why they wait")
 async def get_queue(user=Depends(owner)):
     return {"items": [q async for q in db.lib1_live_queue.find({"status": "queued"}, {"_id": 0}).sort("at", 1).limit(20)]}
+
+
+# ---------- LIVE1 P7/P8: the import as a staged background job (progress, resume, single run) ----------
+class JobIn(__import__("pydantic").BaseModel):
+    confirm: str = ""
+    fail_at: str | None = None  # test hooks (local test requests only): stop in a stage / pause per chunk
+    slow: float = 0
+
+
+def _hook(v):
+    import twg
+    import supa1
+    return v if (twg.ON.get() or supa1.TEST.get()) else None
+
+
+@router.post("/bundle/import-job", summary="LIVE1 (Owner): start Import library from preview as a background job — typed IMPORT; refused while one runs")
+async def import_job(b: JobIn, user=Depends(owner)):
+    import lib1_import
+    if b.confirm != "IMPORT":
+        raise AppError(400, "Type IMPORT to apply", fields=["confirm"])
+    if _hook(True):  # a local test request imports the LIVE1 fixture bundle, never the real preview bundle
+        bundle = await _test_bundle()
+        if not bundle:
+            raise AppError(404, "No LIVE1 fixture bundle — run uitest_live1_fixture.py")
+        j = await lib1_import.start("import", user["name"], fail_at=b.fail_at, bundle=bundle, slow=b.slow)
+    else:
+        await _stored_bundle()  # a clear 404 before anything starts
+        j = await lib1_import.start("import", user["name"])
+    return lib1_import.progress(j)
+
+
+async def _test_bundle():
+    """Local test requests import a tiny built-in bundle (no Supabase, no real rows touched beyond the LIVE1 fixture ids)."""
+    import json as _j
+    p = "/app/memory/product/live1/fixture_bundle.json"
+    return _j.load(open(p)) if __import__("os").path.exists(p) else None
+
+
+@router.get("/bundle/import-job", summary="LIVE1 (Owner): the latest import / undo job with % / stage / counts / elapsed / estimate (poll ≤ 5 s)")
+async def import_job_status(user=Depends(owner)):
+    import lib1_import
+    j = await db.lib1_import_jobs.find_one({}, {"_id": 0, "bundle": 0}, sort=[("started_at", -1)])
+    last_import = await db.lib1_import_jobs.find_one({"kind": "import", "state": "done", "undone": {"$ne": True}}, {"_id": 0, "id": 1}, sort=[("started_at", -1)])
+    return {"job": lib1_import.progress(j) if j else None, "undo_batch": (last_import or {}).get("id")}
+
+
+@router.post("/bundle/import-job/{jid}/resume", summary="LIVE1 (Owner): retry a stopped import / undo from the stage it stopped at")
+async def import_job_resume(jid: str, user=Depends(owner)):
+    import lib1_import
+    await lib1_import.resume(jid, user["name"])
+    return {"ok": True}
+
+
+@router.post("/bundle/undo-job/{batch}", summary="LIVE1 (Owner): undo an import as a background job with its own progress")
+async def undo_job(batch: str, user=Depends(owner)):
+    import lib1_import
+    if not await db.lib1_import_jobs.find_one({"id": batch, "kind": "import", "state": "done", "undone": {"$ne": True}}, {"_id": 1}):
+        raise AppError(404, "No finished import with that batch to undo")
+    j = await lib1_import.start("undo", user["name"], batch=batch)
+    return lib1_import.progress(j)
