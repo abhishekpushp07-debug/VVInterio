@@ -1,9 +1,11 @@
 // PRE1 InDesign sub-tabs + PRE3/PRE4 Inspiration (Pattern · Specific · Inspirational · World of Aesthetics) on the phone.
 // Mirrors present2/InDesignShell, cards/CardGrid, InspirationShell and InspoBrowse: same endpoints and params.
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Feather } from "@expo/vector-icons";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
+import { filterCats } from "@/src/catsearch";
 import { makeStyles } from "@/src/theme";
 import { Btn, F, Loading, Seg, ToggleRow } from "@/src/ui";
 import { useToast } from "@/src/toast";
@@ -165,10 +167,24 @@ function CatRow({ r, h, only, spaces, space }: { r: any; h: ReturnType<typeof us
   );
 }
 
+// INSP6 REQ-2542: Specific uses the WoA category bar (sticky under the chapter bar); rows and their order unchanged
+function SpecBar({ rows, only, hearts, refs }: { rows: any[]; only: boolean; hearts: Record<string, unknown>; refs: React.MutableRefObject<Record<string, any>> }) {
+  const sc = useContext(ScrollCtx);
+  const items = rows.map((r: any) => ({ id: r.id, name: r.name, count: r.cards.filter((c: Card) => !only || hearts[c.key]).length }));
+  const sig = items.map((x) => `${x.id}:${x.count}`).join("|");
+  useEffect(() => {
+    if (!sc || !items.length) return undefined;
+    sc.setSticky(<CatBar prefix="p3" items={items} onPick={(id) => sc.scrollToView(refs.current[id])} />);
+    return () => sc.setSticky(null);
+  }, [sc, sig]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
+
 function SpecificView({ sid, init, cat }: { sid: string; init?: string | null; cat?: string | null }) {
   const s = useStyles();
   const { d, space, setSpace, load } = useInspo(sid, init);
   const [only, setOnly] = useState(false);
+  const refs = useRef<Record<string, any>>({});
   const h = useCardHearts(sid, {}, () => load(space));
   useEffect(() => { if (d?.hearts) h.setHearts(d.hearts); }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return <Loading testID="p3-loading" />;
@@ -178,48 +194,83 @@ function SpecificView({ sid, init, cat }: { sid: string; init?: string | null; c
   return (
     <View style={{ gap: 12 }} testID="p3-specific">
       <Chips d={d} cur={space} onPick={setSpace} mode="specific" />
+      <SpecBar rows={d.space.categories} only={only} hearts={h.hearts} refs={refs} />
       {sp && <Text style={s.progress} testID="p3-progress">{sp.chosen}/{sp.categories} chosen in {sp.name}</Text>}
       <ToggleRow label="Hearted only" value={only} onChange={setOnly} testID="p3-hearted-only-toggle" />
-      {!rows.length ? <Msg text="Nothing here yet" testID="p3-empty" /> : rows.map((r: any) => <CatRow key={`${space}-${r.id}`} r={r} h={h} only={only} spaces={d.all_spaces || d.spaces} space={space} />)}
+      {!rows.length ? <Msg text="Nothing here yet" testID="p3-empty" /> : rows.map((r: any) => <View key={`${space}-${r.id}`} ref={(v) => { refs.current[r.id] = v; }}><CatRow r={r} h={h} only={only} spaces={d.all_spaces || d.spaces} space={space} /></View>)}
     </View>
   );
+}
+
+// INSP6: the WoA horizontal category bar (shared with Specific), the category search (names + synonyms) and "No category matches"
+export function CatBar({ items, active, onPick, prefix }: { items: { id: string; name: string; count?: number }[]; active?: string | null; onPick: (id: string) => void; prefix: string }) {
+  const s = useStyles();
+  return <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8, paddingRight: 12 }} testID={`${prefix}-cats`}>
+    {items.map((x) => { const on = active === x.id; return <Pressable key={x.id} onPress={() => onPick(x.id)} accessibilityRole="button" accessibilityState={{ selected: on }} style={[s.cat, on && s.catOn]} testID={`${prefix}-cat-${x.id}`}>
+      <Text style={[s.catText, on && { color: "#FFFFFF" }]} numberOfLines={1}>{x.name}</Text>{x.count != null && <Text style={[s.catN, on && { color: "rgba(255,255,255,0.7)" }]}>{x.count}</Text>}</Pressable>; })}
+  </ScrollView>;
+}
+
+function CatSearch({ q, setQ }: { q: string; setQ: (q: string) => void }) {
+  const s = useStyles();
+  return <View style={s.search}>
+    <Feather name="search" size={16} color="#8A93A0" />
+    <TextInput value={q} onChangeText={setQ} placeholder="Find a category — sofa, TV unit, almirah…" placeholderTextColor="#8A93A0" accessibilityLabel="Find a category" style={s.input} autoCorrect={false} autoCapitalize="none" testID="p4-cat-search" />
+    {q ? <Pressable onPress={() => setQ("")} accessibilityRole="button" accessibilityLabel="Clear" style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }} testID="p4-cat-search-clear"><Feather name="x" size={18} color="#5B6676" /></Pressable> : null}
+  </View>;
 }
 
 // INSP5: the meeting screen gives a sticky slot under the chapter bar and scrolls a view to the top
 export const ScrollCtx = createContext<{ setSticky: (n: ReactNode | null) => void; scrollToView: (v: any) => void } | null>(null);
 
-// PRE4 /card1/{sid}/{inspirational|woa}?room&category(&group for Show all) — source labels only, category picker when unknown
+// PRE4 /card1/{sid}/{inspirational|woa}?room&category(&group for Show all) — rooms, the INSP6 sticky category bar (a chip jumps to its row;
+// with a category filter on it stays a filter), WoA category search with synonyms, main items first (server order; search re-orders)
 function Browse({ sid, tab }: { sid: string; tab: string }) {
+  const s = useStyles();
   const [room, setRoom] = useState("");
   const [cat, setCat] = useState("");
+  const [q, setQ] = useState("");
   const [d, setD] = useState<any>(null);
   const [full, setFull] = useState<Record<string, Card[]>>({});
   const h = useCardHearts(sid);
   const sc = useContext(ScrollCtx);
   const refs = useRef<Record<string, any>>({});
-  useEffect(() => {  // WoA aisles in the server order, sticky chips that jump to their aisle
-    if (tab !== "woa" || !sc || !d?.groups?.length) return undefined;
-    sc.setSticky(<Seg value="" onChange={(id) => sc.scrollToView(refs.current[id])} testID="p4-aisles" options={d.groups.map((g: any) => ({ value: g.id, label: g.name }))} />);
-    return () => sc.setSticky(null);
-  }, [tab, d, sc]);
+  const seq = useRef(0);
   useEffect(() => {
+    const n = ++seq.current;  // REQ-1947: only the newest room / category answer is shown
     setD(null); setFull({});
-    api(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined } }).then((r) => { setD(r); h.setHearts(r.hearts || {}); }).catch((e) => setD({ groups: [], rooms: [], categories: [], message: errMsg(e) }));
+    api(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined } }).then((r) => { if (n === seq.current) { setD(r); h.setHearts(r.hearts || {}); } })
+      .catch((e) => { if (n === seq.current) setD({ groups: [], rooms: [], categories: [], message: errMsg(e) }); });
   }, [sid, tab, room, cat]); // eslint-disable-line react-hooks/exhaustive-deps
+  const groups = useMemo<any[]>(() => (tab === "woa" && q ? filterCats(d?.groups || [], q) : d?.groups || []), [d, q, tab]);
+  const catList = useMemo<any[]>(() => (tab === "woa" && q ? filterCats(d?.categories || [], q) : d?.categories || []), [d, q, tab]);
+  const jump = (id: string) => { if (cat || !groups.some((g) => g.id === id)) { setCat(cat === id ? "" : id); return; } sc?.scrollToView(refs.current[id]); };
+  const sig = `${catList.map((x) => x.id).join("|")}#${cat}`;
+  useEffect(() => {
+    if (!sc || !catList.length) return undefined;
+    sc.setSticky(<CatBar prefix="p4" items={catList} active={cat || null} onPick={jump} />);
+    return () => sc.setSticky(null);
+  }, [sc, sig, groups]); // eslint-disable-line react-hooks/exhaustive-deps
   const all = (g: any) => api(`/card1/${sid}/${tab}`, { params: { room: room || undefined, category: cat || undefined, group: g.id } })
     .then((r) => setFull((x) => ({ ...x, [g.id]: r.groups?.find((y: any) => y.id === g.id)?.cards || r.groups?.[0]?.cards || [] }))).catch(() => {});
   if (!d) return <Loading testID={`p4-loading-${tab}`} />;
   const cats = (d.flat_categories || []).map((x: any) => x.name || x);
+  const ideas = q ? `${groups.reduce((n: number, g: any) => n + g.count, 0)} ideas in ${groups.length} ${groups.length === 1 ? "category" : "categories"}` : `${d.total ?? 0} ${d.total === 1 ? "idea" : "ideas"}`;
   return (
     <View style={{ gap: 12 }} testID={`p4-${tab}`}>
+      {tab === "woa" && <CatSearch q={q} setQ={setQ} />}
       <Seg value={room} onChange={setRoom} testID={`p4-room-${tab}`} options={[{ value: "", label: "All rooms" }, ...(d.rooms || []).map((r: any) => ({ value: r.id, label: `${r.name} ${r.count ?? ""}`.trim() }))]} />
-      {(d.categories || []).length > 0 && <Seg value={cat} onChange={setCat} testID={`p4-cat-${tab}`} options={[{ value: "", label: "All categories" }, ...d.categories.map((r: any) => ({ value: r.id, label: `${r.name} ${r.count ?? ""}`.trim() }))]} />}
+      {!sc && catList.length > 0 && <CatBar prefix="p4" items={catList} active={cat || null} onPick={jump} />}
+      {cat ? <Btn kind="plain" icon="x" label="All categories" onPress={() => setCat("")} testID="p4-cat-all" /> : null}
+      <Text style={s.count} testID="p4-count">{ideas}</Text>
       {d.message ? <Msg text={d.message} testID={`p4-message-${tab}`} /> : null}
-      {(d.groups || []).map((g: any) => {
+      {q && !groups.length ? <View style={s.noCat} testID="p4-cat-nomatch"><Text style={s.progress}>No category matches &apos;{q}&apos;</Text><Btn label="Clear" onPress={() => setQ("")} testID="p4-cat-nomatch-clear" /></View>
+        : !groups.length && !d.message ? <Msg text="No items in this category yet" testID="p4-empty" /> : null}
+      {groups.map((g: any) => {
         const cards = full[g.id] || g.cards;
         return (
-          <View key={g.id} ref={(v) => { refs.current[g.id] = v; }} style={{ gap: 8 }} testID={`p4-group-${g.id}`}>
-            <Text style={{ fontFamily: F.serif, fontSize: 24, color: "#1F2A37" }}>{g.name} <Text style={{ fontFamily: F.sans, fontSize: 13, color: "#5B6676" }}>{g.count}</Text></Text>
+          <View key={g.id} ref={(v) => { refs.current[g.id] = v; }} style={{ gap: 8 }} testID={`p4-row-${g.id}`}>
+            <Text style={s.groupTitle}>{g.name} <Text style={s.groupN}>{g.count}</Text></Text>
             <CardList cards={cards} hearts={h.hearts} spaces={d.all_spaces || []} current={room || null} cats={cats} onSave={h.save} onRemove={h.remove} testID={`p4-grid-${g.id}`} />
             {!full[g.id] && g.count > g.cards.length && <Btn kind="quiet" label={`Show all (${g.count})`} onPress={() => all(g)} testID={`p4-all-${g.id}`} />}
           </View>
@@ -246,4 +297,14 @@ const useStyles = makeStyles((c) => ({
   muted: { fontFamily: F.sans, fontSize: 14, color: c.muted, paddingVertical: 12 },
   progress: { fontFamily: F.semi, fontSize: 14, color: c.onSurfaceSecondary },
   rowHead: { alignSelf: "flex-start", paddingHorizontal: 4 },
+  cat: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary, paddingHorizontal: 14 },
+  catOn: { backgroundColor: c.onSurface, borderColor: c.onSurface },
+  catText: { fontFamily: F.semi, fontSize: 13, color: c.onSurface },
+  catN: { fontFamily: F.sans, fontSize: 12, color: c.muted },
+  search: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary, paddingLeft: 16, paddingRight: 4 },
+  input: { flex: 1, minHeight: 44, fontFamily: F.sans, fontSize: 15, color: c.onSurface },
+  noCat: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12, borderWidth: 1, borderStyle: "dashed", borderColor: c.border, borderRadius: 18, padding: 18 },
+  count: { fontFamily: F.sans, fontSize: 12, color: c.muted },
+  groupTitle: { fontFamily: F.serif, fontSize: 24, color: c.onSurface },
+  groupN: { fontFamily: F.sans, fontSize: 13, color: c.muted },
 }));
