@@ -67,6 +67,8 @@ function LibraryPart() {
   }, [job]);
   const apply = () => run(async () => { const r = await api.post("/lib1/live/bundle/import-job", { confirm: typed }); setJob(r.data); setDry(null); setTyped(""); });
   const undo = () => run(async () => { await api.post(`/lib1/live/bundle/undo/${done.batch}`); setDone(null); toast("Import undone"); });
+  const stopped = ["failed", "stopped"].includes(job?.state);
+  const retry = () => run(async () => { await api.post(`/lib1/live/bundle/import-job/${job.id}/resume`); setErr(null); setJob({ ...job, state: "running" }); });
   const counts = (r) => Object.entries(r).filter(([, v]) => typeof v === "number");
   return <div className="space-y-8" data-testid="library-import">
     <PageHead eyebrow="Studio setup · Owner" title="Import library from preview" testid="library-import-title" />
@@ -76,6 +78,7 @@ function LibraryPart() {
         <button type="button" disabled={busy} onClick={dryRun} className={`${btn} bg-ink text-white`} data-testid="library-import-dry">Dry run</button>
         <button type="button" disabled={busy} onClick={publish} className={`${btn} text-ink ring-1 ring-ink/20`} data-testid="library-import-publish">Publish this library (preview)</button>
         <ImportState prefix="library-import" busy={busy || ["running", "queued"].includes(job?.state)} err={err} done={!!done} pct={job?.state === "running" ? job.pct : null} stage={job?.stage_label} />
+        {stopped && <button type="button" disabled={busy} onClick={retry} className={`${btn} bg-ink text-white`} data-testid="library-import-retry">Retry from {job.stage_label}</button>}
       </div>
       {dry && <div className="space-y-3 rounded-2xl bg-paper p-4" data-testid="library-import-dry-result">
         <p className="text-sm font-semibold text-ink">Bundle from {String(dry.bundle?.made_at || "").slice(0, 16).replace("T", " ")} · would change:</p>

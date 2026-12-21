@@ -1,0 +1,21 @@
+{
+  "phase": "38 live1",
+  "passed": 6,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "flaky_test", "severity": "low", "detail": "test_tscheck_live1.py::test_reupload_keeps_id_and_key_and_undo_restores failed when run together with test_tscheck_live1_p38.py and passed when rerun on its own. It compares pdf_sha256 across ALL pre5_versions, which the p38 Create PDF test changes. Scope that comparison to fixture version ids."},
+    {"type": "not_browser_verified", "severity": "medium", "detail": "JRN-1842 customer fallback (meeting/TV/book) and JRN-1845/1846/1911 import cards (%/stage, Stopped at Crops · Ref, Retry) were checked by backend tests only, not by a browser check. Real imports were never applied to the preview DB."},
+    {"type": "test_harness", "severity": "low", "detail": "When a browser check calls page.request.post('/api/live1/missing') on localhost:3000 it gets 401 (cookie/proxy). The first run of the re-upload check failed for this reason; the fault is in the check setup, not the app. The missing report was seeded through the API on :8001 instead."},
+    {"type": "note", "severity": "low", "detail": "The staff SafeImg re-upload shows a 'Picture replaced' toast but no Undo button. Undo exists in the API (POST /live1/reupload/undo/{id}) and was verified by the backend test. Please confirm whether the UI also needs an Undo button."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1840/1841/1843/1844/1845/1846/1847/1910/1911 live1 backend", "name": "e1_tests/test_tscheck_live1.py", "lane": "backend", "status": "flaky", "evidence": "1 failed, 6 passed together with p38; the reupload test passed when rerun on its own. Covers dedup of missing reports, roles 403 (consultant/frontdesk/estimator, and Designer on /live1/setup), re-upload keeps id/key with undo back to 502, mark as gone, setup dismiss, and the import job failure/resume on a throwaway DB."},
+    {"criterion": "JRN-1910/1912 setup steps + Home Jewels PDF page", "name": "e1_tests/test_tscheck_live1_p38.py", "lane": "backend", "status": "passed", "evidence": "3 passed: steps tick from state; the Home Jewels page has hearted jewels only with credit and no ₹; a version with no jewels has no such page"},
+    {"criterion": "JRN-1913 + regression", "name": "e1_tests/test_tscheck_vvc2.py", "lane": "backend", "status": "passed", "evidence": "7 passed. GET /api/live1/setup shows vibe_504 done (504) and hj_372 done (372)"},
+    {"criterion": "JRN-1840/1841 staff missing tile + Designer re-upload", "name": "live1-designer-reupload-missing", "lane": "browser", "status": "passed", "evidence": "img-missing tile reads 'Picture missing'. After the file was set: 'Picture replaced' toast and GET /api/media/live1-missing-1/card returned 200. Fixture restored afterwards."},
+    {"criterion": "JRN-1843/1844 banner, Mark as gone, Live setup (Owner)", "name": "live1-owner-missing-gone-banner-setup", "lane": "browser", "status": "passed", "evidence": "home-missing-banner visible. missing-row-live1-missing-2 disappeared after Mark as gone. Live setup shows the import/hj_import/vibe_import steps, and vibe_504-done and hj_372-done with 504 and 372."},
+    {"criterion": "JRN-1847 Designer refused Live setup", "name": "live1-designer-live-setup-refused", "lane": "browser", "status": "passed", "evidence": "'Only the owner can open Live setup' shown; no live-setup-state"}
+  ]
+}

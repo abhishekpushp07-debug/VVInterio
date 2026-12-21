@@ -359,6 +359,21 @@ class JobIn(__import__("pydantic").BaseModel):
     confirm: str = ""
     fail_at: str | None = None  # test hooks (local test requests only): stop in a stage / pause per chunk
     slow: float = 0
+    throwaway: bool = False  # test hook: run the job on the throwaway DB below (browser checks via a local proxy)
+
+
+_TW = None
+
+
+def _target(throwaway):
+    """Local test requests may run the job on a throwaway DB; everything else uses the app DB."""
+    global _TW
+    if not (throwaway and _hook(True)):
+        return db
+    if _TW is None:
+        from motor.motor_asyncio import AsyncIOMotorClient
+        _TW = AsyncIOMotorClient(__import__("os").environ["MONGO_URL"])["vvtest_live1_ui"]
+    return _TW
 
 
 def _hook(v):
@@ -376,7 +391,7 @@ async def import_job(b: JobIn, user=Depends(owner)):
         bundle = await _test_bundle()
         if not bundle:
             raise AppError(404, "No LIVE1 fixture bundle — run uitest_live1_fixture.py")
-        j = await lib1_import.start("import", user["name"], fail_at=b.fail_at, bundle=bundle, slow=b.slow)
+        j = await lib1_import.start("import", user["name"], db=_target(b.throwaway), fail_at=b.fail_at, bundle=bundle, slow=b.slow)
     else:
         await _stored_bundle()  # a clear 404 before anything starts
         j = await lib1_import.start("import", user["name"])
@@ -391,17 +406,18 @@ async def _test_bundle():
 
 
 @router.get("/bundle/import-job", summary="LIVE1 (Owner): the latest import / undo job with % / stage / counts / elapsed / estimate (poll ≤ 5 s)")
-async def import_job_status(user=Depends(owner)):
+async def import_job_status(throwaway: bool = False, user=Depends(owner)):
     import lib1_import
-    j = await db.lib1_import_jobs.find_one({}, {"_id": 0, "bundle": 0}, sort=[("started_at", -1)])
-    last_import = await db.lib1_import_jobs.find_one({"kind": "import", "state": "done", "undone": {"$ne": True}}, {"_id": 0, "id": 1}, sort=[("started_at", -1)])
+    t = _target(throwaway)
+    j = await t.lib1_import_jobs.find_one({}, {"_id": 0, "bundle": 0}, sort=[("started_at", -1)])
+    last_import = await t.lib1_import_jobs.find_one({"kind": "import", "state": "done", "undone": {"$ne": True}}, {"_id": 0, "id": 1}, sort=[("started_at", -1)])
     return {"job": lib1_import.progress(j) if j else None, "undo_batch": (last_import or {}).get("id")}
 
 
 @router.post("/bundle/import-job/{jid}/resume", summary="LIVE1 (Owner): retry a stopped import / undo from the stage it stopped at")
-async def import_job_resume(jid: str, user=Depends(owner)):
+async def import_job_resume(jid: str, throwaway: bool = False, user=Depends(owner)):
     import lib1_import
-    await lib1_import.resume(jid, user["name"])
+    await lib1_import.resume(jid, user["name"], db=_target(throwaway))
     return {"ok": True}
 
 

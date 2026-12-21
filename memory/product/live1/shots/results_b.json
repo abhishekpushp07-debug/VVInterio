@@ -1,0 +1,125 @@
+{
+ "t0": "2026-12-21T15:43:30.111346+00:00",
+ "session": "2a030eed3feb",
+ "meeting": {
+  "refs": 1,
+  "staff_tile": 0,
+  "broken_visible": 0,
+  "missing_text": false
+ },
+ "book_preview": {
+  "refs": 2,
+  "staff_tile": 0,
+  "broken_visible": 0,
+  "missing_text": false,
+  "in_reader": [
+   "hidden"
+  ]
+ },
+ "tv": {
+  "refs": 1,
+  "staff_tile": 0,
+  "broken_visible": 0,
+  "missing_text": false,
+  "book_page": 4
+ },
+ "pdf_in_meeting_after": false,
+ "stopped_text": "Stopped at Crops \u00b7 Ref 6650B2BC",
+ "calls_tail": [
+  [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200,
+   "{\"job\":{\"id\":\"b-7ca31e8cc9\",\"kind\":\"import\",\"state\":\"running\",\"stage\":\"copy\",\"pos\":0,\"total\":0,\"counts\":{\"bytes\":0,\"staged\":2400},\"started_at\":\"2026-12-21T15:44"
+  ],
+  [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200,
+   "{\"job\":{\"id\":\"b-7ca31e8cc9\",\"kind\":\"import\",\"state\":\"failed\",\"stage\":\"crops\",\"pos\":0,\"total\":0,\"counts\":{\"bytes\":0,\"staged\":2400,\"copied\":600,\"match_existing\":6"
+  ],
+  [
+   "POST",
+   "/lib1/live/bundle/import-job/b-7ca31e8cc9/resume",
+   200,
+   "{\"ok\":true}"
+  ],
+  [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200,
+   "{\"job\":{\"id\":\"b-7ca31e8cc9\",\"kind\":\"import\",\"state\":\"done\",\"stage\":\"done\",\"pos\":600,\"total\":600,\"counts\":{\"bytes\":0,\"staged\":2400,\"copied\":600,\"match_existing\":"
+  ]
+ ],
+ "after_retry": "Done",
+ "calls": [
+  [
+   "POST",
+   "/lib1/live/bundle/import-job",
+   200
+  ],
+  [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200
+  ],
+  [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200
+  ],
+  [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200
+  ],
+  [
+   "POST",
+   "/lib1/live/bundle/import-job/b-7ca31e8cc9/resume",
+   200
+  ],
+  [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200
+  ]
+ ],
+ "import_progress": {
+  "pcts": [
+   "0",
+   "20",
+   "25"
+  ],
+  "stages": [
+   "Copy decisions",
+   "Download",
+   "Read"
+  ],
+  "real_import_blocked": 0
+ },
+ "throwaway_job": {
+  "state": "done",
+  "stage": "done",
+  "done_stages": [
+   "download",
+   "read",
+   "copy",
+   "crops",
+   "boards",
+   "woa"
+  ]
+ },
+ "app_db_jobs_by_this_run": 0,
+ "live_setup_1024": {
+  "overflow": 0,
+  "items": 31
+ },
+ "missing_pictures_1024": {
+  "overflow": 0,
+  "items": 1
+ },
+ "jrn1841_undo": {
+  "replaced": true,
+  "restored": true
+ }
+}

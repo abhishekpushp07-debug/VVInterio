@@ -27,7 +27,7 @@ function GateState({ batch }) {
 
 export function ImportState({ prefix, busy, err, done, pct = null, stage }) {  // LIVE1 P38: Working / Done / Stopped · Ref, live
   if (busy) return <p className="w-full text-sm font-semibold text-ink/70" role="status" data-testid={`${prefix}-state`}>Working…{pct !== null && pct !== undefined ? ` ${pct}%` : ""}{stage ? ` · ${stage}` : ""}</p>;
-  if (err) return <p className="w-full text-sm font-semibold text-[#A2384B]" role="alert" data-testid={`${prefix}-state`}>Stopped · {err}</p>;
+  if (err) return <p className="w-full text-sm font-semibold text-[#A2384B]" role="alert" data-testid={`${prefix}-state`}>{String(err).startsWith("Stopped") ? err : `Stopped · ${err}`}</p>;
   if (done) return <p className="w-full text-sm font-semibold text-[#1E5B2E]" data-testid={`${prefix}-state`}>Done</p>;
   return null;
 }

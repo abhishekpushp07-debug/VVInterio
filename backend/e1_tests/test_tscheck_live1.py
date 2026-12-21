@@ -68,7 +68,8 @@ def test_roles(fx):
 
 def test_reupload_keeps_id_and_key_and_undo_restores(fx, de, o):
     before = db.assets.find_one({"id": M1}, {"_id": 0})
-    ver0 = {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({}, {"_id": 0, "id": 1, "pdf_sha256": 1})}
+    vids = [v["id"] for v in db.pre5_versions.find({"family_id": fx["family"]}, {"_id": 0, "id": 1})]  # exact fixture version ids only
+    ver0 = {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({"id": {"$in": vids}}, {"_id": 0, "id": 1, "pdf_sha256": 1})}
     o.post("/live1/missing", json={"asset_id": M1, "surface": "studio-image-library"})
     r = de.post(f"/live1/reupload/{M1}", files={"file": ("new.png", png(), "image/png")})
     assert r.status_code == 200, r.text
@@ -85,7 +86,7 @@ def test_reupload_keeps_id_and_key_and_undo_restores(fx, de, o):
     back = db.assets.find_one({"id": M1}, {"_id": 0})
     assert back["variants"] == before["variants"] and back["id"] == M1
     assert o.get(f"/media/{M1}/card").status_code == 502
-    assert {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({}, {"_id": 0, "id": 1, "pdf_sha256": 1})} == ver0  # REQ-2473
+    assert {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({"id": {"$in": vids}}, {"_id": 0, "id": 1, "pdf_sha256": 1})} == ver0  # REQ-2473
 
 
 def test_mark_as_gone_and_guard(fx, o):

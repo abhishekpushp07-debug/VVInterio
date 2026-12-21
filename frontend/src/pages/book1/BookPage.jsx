@@ -1,5 +1,6 @@
 // BOOK1: one page of "Your beautiful home as imagined" — editorial, calm paper, serif titles, large pictures. Shared by Present, the TV and the share link. No prices.
-const Pic = ({ src, alt, className = "", testid }) => (src ? <img src={src} alt={alt || ""} loading="lazy" className={`h-full w-full object-cover ${className}`} data-testid={testid} />
+const calm = (e) => { e.currentTarget.style.visibility = "hidden"; };  // LIVE1 JRN-1842: a missing picture stays a calm tile
+const Pic = ({ src, alt, className = "", testid }) => (src ? <img onError={calm} src={src} alt={alt || ""} loading="lazy" className={`h-full w-full object-cover ${className}`} data-testid={testid} />
   : <div className={`h-full w-full bg-[#ECE5D9] ${className}`} />);
 
 const Gentle = ({ note, testid }) => <div className="grid h-full min-h-[240px] place-items-center rounded-[20px] border border-dashed border-[#C9BBA6]" data-testid={testid}>
@@ -24,7 +25,7 @@ function Selections({ p, himg }) {  // PRE5 "Your selections": large images show
   const n = p.items.length;
   return <><p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A7065]" data-testid="book-sel-eyebrow">{p.eyebrow}</p><Head p={p} />
     {n ? <div className={`grid gap-5 ${n === 1 ? "" : n === 2 ? "sm:grid-cols-2" : "grid-cols-2 md:grid-cols-3"}`} data-testid="book-sel-items">{p.items.map((it, i) => <figure key={i} className="min-w-0 space-y-1.5" data-testid={`book-sel-item-${i}`}>
-      <div className={`${n === 1 ? "h-[min(48vh,440px)]" : "aspect-[4/3]"} overflow-hidden rounded-[12px] bg-[#ECE5D9]`}>{himg(it) ? <img src={himg(it)} alt={it.title} loading="lazy" className="h-full w-full object-contain p-2" /> : null}</div>
+      <div className={`${n === 1 ? "h-[min(48vh,440px)]" : "aspect-[4/3]"} overflow-hidden rounded-[12px] bg-[#ECE5D9]`}>{himg(it) ? <img onError={calm} src={himg(it)} alt={it.title} loading="lazy" className="h-full w-full object-contain p-2" /> : null}</div>
       <figcaption><p className="truncate text-sm font-semibold text-[#1F1A14]">{it.title}</p>{it.label && <p className="truncate text-xs text-[#7A7065]">{it.label}</p>}{it.details && <p className="truncate text-xs text-[#7A7065]">{it.details}</p>}</figcaption></figure>)}</div>
       : <Gentle note={p.note || "Still to choose"} />}
     <NotesBlock p={p} />
@@ -59,9 +60,9 @@ export function BookPage({ p, img, himg }) {
       <div className="aspect-[4/3] md:aspect-auto"><Pic src={img(p.hero)} alt="Your home" testid="book-cover-hero" /></div></div>
       : <div className="p-7 sm:p-12">
         {k === "home" && <><Head p={p} /><div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
-          <div className="grid min-h-[260px] place-items-center rounded-[16px] bg-white/50">{p.plan ? <img src={img(p.plan)} alt="Your plan" className="max-h-[52vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div>
+          <div className="grid min-h-[260px] place-items-center rounded-[16px] bg-white/50">{p.plan ? <img onError={calm} src={img(p.plan)} alt="Your plan" className="max-h-[52vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div>
           <ul className="divide-y divide-[#C9BBA6]/70" data-testid="book-home-rooms">{p.rooms.map((r) => <li key={r.name} className="flex items-baseline justify-between py-2.5"><span className="font-serif text-xl">{r.name}</span><span className="text-xs text-[#7A7065]">{r.size}</span></li>)}</ul></div></>}
-        {k === "planpage" && <><Head p={p} /><div className="grid min-h-[300px] place-items-center rounded-[16px] bg-white/50" data-testid="book-planpage">{p.asset_id ? <img src={img(p.asset_id)} alt={p.title} className="max-h-[62vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div></>}
+        {k === "planpage" && <><Head p={p} /><div className="grid min-h-[300px] place-items-center rounded-[16px] bg-white/50" data-testid="book-planpage">{p.asset_id ? <img onError={calm} src={img(p.asset_id)} alt={p.title} className="max-h-[62vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div></>}
         {k === "room" && <Room p={p} img={img} himg={himg} />}
         {k === "selections" && <Selections p={p} himg={himg} />}
         {(k === "notes" || k === "remarks") && <>{p.eyebrow && <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A7065]">{p.eyebrow}</p>}<Head p={p} />

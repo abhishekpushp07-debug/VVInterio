@@ -5,7 +5,7 @@ import { api, errWithRef } from "../lib/api";
 import { useAuth } from "../lib/auth";
 
 // LIVE1 P2: staff surfaces (not the meeting, TV, book or share pages) show "Picture missing · Re-upload" and report the asset once
-const CUSTOMER = /^\/(present|tv|share|s|q|estimate|experience|price-calculator|signin)(\/|$)/;
+const CUSTOMER = /^\/(present|vv\/meet|tv|share|s|q|estimate|experience|price-calculator|signin)(\/|$)/;
 const reported = new Set();
 const assetOf = (u) => (String(u || "").match(/\/api\/media\/([^/?#]+)\//) || [])[1];
 const staffSurface = () => typeof window !== "undefined" && !CUSTOMER.test(window.location.pathname);
@@ -25,7 +25,8 @@ function Missing({ aid, cls, small, onFixed }) {
     if (!f) return;
     setBusy(true);
     const fd = new FormData(); fd.append("file", f);
-    try { await api.post(`/live1/reupload/${aid}`, fd, { timeout: 120000 }); toast.success("Picture replaced — every link keeps working"); onFixed(); } catch (e) { toast.error(errWithRef(e, "Couldn't re-upload")); } finally { setBusy(false); }
+    try { const { data } = await api.post(`/live1/reupload/${aid}`, fd, { timeout: 120000 }); onFixed();
+      toast.success("Picture replaced — every link keeps working", { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/live1/reupload/undo/${data.undo}`).then(() => { toast.success("Previous picture is back"); onFixed(); }, (e) => toast.error(errWithRef(e, "Couldn't undo"))) } }); } catch (e) { toast.error(errWithRef(e, "Couldn't re-upload")); } finally { setBusy(false); }
   };
   return <span role="img" aria-label="Picture missing" className={`${cls} flex flex-col items-center justify-center gap-1.5 overflow-hidden bg-[#F6EDE4] p-2 text-center ring-1 ring-inset ring-[#C9A227]/40`} data-testid="img-missing">
     <ImageOff className={small ? "h-3.5 w-3.5 text-[#8A5A1F]" : "h-5 w-5 text-[#8A5A1F]"} />
@@ -46,7 +47,7 @@ export function SafeImg({ src, retry, alt = "", title, className = "", box = "",
     const pos = /\babsolute\b/.test(className) ? "absolute inset-0" : "";
     const aid = src && assetOf(src);
     if (aid && staffSurface()) return <Missing aid={aid} cls={`${pos} ${shape} ${box}`} small={small} onFixed={() => { setV((n) => n + 1); setBad(0); }} />;
-    return <span role="img" aria-label={title || alt || "Picture unavailable"} className={`${pos} ${shape} ${box} flex flex-col items-center justify-center gap-1 overflow-hidden bg-paper-2 p-2 text-center`} data-testid={testid ? `${testid}-fallback` : "img-fallback"}>
+    return <span role="img" aria-label={title || alt || "Picture unavailable"} className={`${pos} ${shape} ${box} flex flex-col items-center justify-center gap-1 overflow-hidden bg-paper-2 p-2 text-center`} data-asset={aid || undefined} data-testid={testid ? `${testid}-fallback` : "img-fallback"}>
       <ImageOff className={small ? "h-3.5 w-3.5 text-ink/30" : "h-5 w-5 text-ink/30"} />
       {!small && (title || alt) && <span className="line-clamp-3 text-sm font-medium text-ink/70">{title || alt}</span>}
       {small && (title || alt) && <span className="line-clamp-2 text-[9px] font-medium leading-tight text-ink/60">{title || alt}</span>}
