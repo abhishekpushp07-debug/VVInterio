@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AlertTriangle, Check, Circle, ExternalLink, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { api, errWithRef, media } from "../../lib/api";
@@ -23,10 +23,18 @@ export function MissingBanner() {  // Studio home: Owner + Designer only
 export function LiveSetupAutoShow() {  // after a new deploy the Owner lands on Live setup once (until done or dismissed)
   const { user } = useAuth();
   const nav = useNavigate();
+  const { pathname } = useLocation();
   useEffect(() => {
-    if (user?.role !== "Owner") return;
-    api.get("/live1/setup").then((r) => { const k = `live1-shown-${r.data.version}`; if (r.data.auto_show && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); nav("/studio/live-setup"); } }).catch(() => {});
-  }, [user, nav]);
+    // LIVE2/HJ4 P0: only right after sign-in or on the staff home — never redirects a profile, meeting or any other page
+    const after = sessionStorage.getItem("vv_after_signin") === pathname;
+    if (user?.role !== "Owner" || !(after || pathname === "/studio/home")) return;
+    sessionStorage.removeItem("vv_after_signin");
+    api.get("/live1/setup").then((r) => {
+      const k = `live1-shown-${r.data.version}`;
+      if (window.location.pathname !== pathname) return;  // they moved on meanwhile: leave them be
+      if (r.data.auto_show && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); nav("/studio/live-setup"); }
+    }).catch(() => {});
+  }, [user, nav, pathname]);
   return null;
 }
 

@@ -1,32 +1,38 @@
 {
  "vv_deeplink": {
+  "live_setup_hijack": false,
   "meeting": "/vv/meet/1a5ab5c416c1",
   "landed": "/vv/customers/64b2b99c2cb9?project=2bfedfae3e5f",
   "in_meeting": false
  },
  "vv_fresh_tab": {
+  "live_setup_hijack": false,
   "meeting": "/vv/meet/1a5ab5c416c1",
   "landed": "/vv/customers/64b2b99c2cb9?project=2bfedfae3e5f",
   "in_meeting": false
  },
  "vv_profile_button": "vv-cust-present",
  "vv_from_profile": {
+  "live_setup_hijack": false,
   "meeting": "/vv/meet/1a5ab5c416c1",
   "landed": "/vv/customers/64b2b99c2cb9?project=2bfedfae3e5f",
   "in_meeting": false
  },
  "older_deeplink": {
+  "live_setup_hijack": false,
   "meeting": "/present/b82298b33d70",
   "landed": "/families/efa12c7b5c58",
   "in_meeting": false
  },
  "older_fresh_tab": {
+  "live_setup_hijack": false,
   "meeting": "/present/b82298b33d70",
   "landed": "/families/efa12c7b5c58",
   "in_meeting": false
  },
  "older_profile_button": "start-present-btn",
  "older_from_profile": {
+  "live_setup_hijack": false,
   "meeting": "/present/b82298b33d70",
   "landed": "/families/efa12c7b5c58",
   "in_meeting": false

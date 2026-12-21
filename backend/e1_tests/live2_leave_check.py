@@ -13,19 +13,24 @@ def login(b):
     pg.fill('[data-testid="signin-email-input"]', "owner@vvinterio.test"); pg.fill('[data-testid="signin-password-input"]', PW)
     pg.press('[data-testid="signin-password-input"]', "Enter")
     pg.wait_for_selector('[data-testid="signin-form"]', state="detached", timeout=30000)
-    try: pg.wait_for_url("**/studio/live-setup", timeout=6000)
-    except Exception: pass
+    pg.evaluate("() => Object.keys(sessionStorage).filter(k => k.startsWith('live1-shown-')).forEach(k => sessionStorage.removeItem(k))")
     return pg
 
 def leave(pg, name):
     pg.wait_for_selector('[data-testid="present-chapters"]', timeout=30000)
     pg.wait_for_timeout(1500)
     meet = pg.url
+    pg.evaluate("() => Object.keys(sessionStorage).filter(k => k.startsWith('live1-shown-')).forEach(k => sessionStorage.removeItem(k))")
+    pg.click('[data-testid="present-chapters-inspiration"]')
+    pg.wait_for_timeout(2500)
+    img = pg.locator('[data-testid="p4-woa"] img, [data-testid^="insp2-item-"]').first
+    if img.count():  # drill/viewer history first, like the tester's run
+        img.click(); pg.wait_for_timeout(1200); pg.go_back(); pg.wait_for_timeout(800)
     pg.go_back()
     pg.wait_for_selector('[data-testid="leave-meeting"]', timeout=10000)
     pg.click('[data-testid="leave-meeting-leave"]')
     pg.wait_for_timeout(2500)
-    res[name] = {"meeting": meet.split(URL)[-1], "landed": pg.url.split(URL)[-1], "in_meeting": pg.locator('[data-testid="present-chapters"]').count() > 0}
+    res[name] = {"live_setup_hijack": "/studio/live-setup" in pg.url, "meeting": meet.split(URL)[-1], "landed": pg.url.split(URL)[-1], "in_meeting": pg.locator('[data-testid="present-chapters"]').count() > 0}
     pg.screenshot(path=f"{OUT}/leave_{name}.jpeg", type="jpeg", quality=50)
 
 with sync_playwright() as p:

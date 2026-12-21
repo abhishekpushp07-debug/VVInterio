@@ -1,0 +1,90 @@
+{
+  "phase": "41 (live2) retest",
+  "passed": 7,
+  "failed": 0,
+  "flaky": 2,
+  "retest_needed": true,
+  "bugs": [],
+  "action_items": [
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "JRN-1946 Leave: the persisted check live2-meeting-tabs-crumbs-back opens /present/1a5ab5c416c1 by deep link, drills Inspiration > WoA > Living room, opens a product viewer, closes each level with back, picks Stay, then presses back and picks Leave. In that run Leave landed on /studio/live-setup (the owner's home), not /vv/customers/64b2b99c2cb9. None of the matrix paths reproduce it: deep link, fresh tab and profile > Present, for both families, plus profile > Present > drill > back > Leave. The check only asserts that the meeting was left, so it still passes. Please look at the Leave target when a deep-linked meeting has drill/viewer history entries."
+    },
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "Flaky (environment): live2-vibe-jewels-back-levels failed once. The dev server returned HTTP 429 (rate limit) and the emergent overlay host covered present-chapters-jewels. It passed unchanged on rerun. live2-leave-lands-on-profile failed once on its first case: after a deep link into a meeting that resumed on Inspiration > World of Aesthetics, one back press showed no leave guard within 10s. It passed on rerun, where every case reached the guard with 1 back press."
+    },
+    {
+      "type": "partial_coverage",
+      "severity": "low",
+      "detail": "Not checked: the TV corner mark tv-corner-mark, which only renders on a paired TV, and pairing was not exercised. The meeting header mark and sidebar mark (same BrandMark component) were checked instead. The PDF visual check renders page 1 and page 2 of a new fixture book (the test deletes its fixture), not the Home Jewels page specifically."
+    }
+  ],
+  "checks": [
+    {
+      "criterion": "JRN-1942/1947/1948 sliding session, logo files, new PDFs carry the logo (regression)",
+      "name": "e1_tests/test_tscheck_live2.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "4 passed in 30.5s. Book PDF page 1 has the 1599x1066 image and page 2 has the 512x512 image. Rendered PNGs in live2/shots/pdf_book_page1.png and pdf_book_page2.png were inspected visually: the full VV Interio logo sits bottom-left on the cover (not stretched), and the small mark is in the page-2 footer ('YOUR BEAUTIFUL HOME AS IMAGINED · 2/8'). pdf_receipt_header.png shows the mark top-right."
+    },
+    {
+      "criterion": "JRN-1948 older frozen PDF unchanged",
+      "name": "e1_tests/test_tscheck_live2_frozen_pdf.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Picks the oldest Sent agreement from before 2026-12-21 and calls GET /api/cus2/agreements/{id}/pdf twice: 200 both times, identical sha256, and no 512x512 or 1599x1066 logo image on any page (frozen bytes not rebuilt). Read-only. Old meet3 book PDFs could not be used: every pre-LIVE2 meet3_pdf_jobs row returns 404 'No such confirmed version' because those test families were deleted."
+    },
+    {
+      "criterion": "JRN-1940/1941/1943 login, stay signed in, connection-lost (regression)",
+      "name": "live2-signin-stay-connection",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Re-run by name, no script resent, on the public preview (ingress); passed. Leaving it alone was deliberate: this phase's matrix does not change it."
+    },
+    {
+      "criterion": "JRN-1944/1945/1946 sticky tabs, crumbs, viewer Back, back levels (VV, 1280)",
+      "name": "live2-meeting-tabs-crumbs-back",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Re-run by name: passed. p3-tabs stayed in the viewport after a 2500px scroll. Crumbs read 'Back · Inspiration › World of Aesthetics › Living room'. Back closed the room, then the viewer, then showed leave-meeting; Stay and Leave both worked. After Leave the URL was /studio/live-setup (see note)."
+    },
+    {
+      "criterion": "JRN-1946 Leave fix: lands on family profile and stays; Stay keeps meeting",
+      "name": "live2-leave-lands-on-profile",
+      "lane": "browser",
+      "status": "flaky",
+      "evidence": "Run 2 passed. Each case pressed back once and saw 'Leave the meeting?'. Stay kept present-chapters. Leave landed on the family profile, which still showed after load: VV deep link, VV profile > Present (vv-cust-present) and VV fresh tab all landed on /vv/customers/64b2b99c2cb9?project=2bfedfae3e5f. Older deep link, older profile > Present (start-present-btn) and older fresh tab all landed on /families/efa12c7b5c58. VV profile > Present > WoA > Living room > back x2 > Leave also landed on /vv/customers/64b2b99c2cb9. Run 1 failed once: no guard after the first back on a resumed WoA tab."
+    },
+    {
+      "criterion": "JRN-1946 back levels: Vibe Board Show All, board detail, Home Jewels",
+      "name": "live2-vibe-jewels-back-levels",
+      "lane": "browser",
+      "status": "flaky",
+      "evidence": "Rerun passed. Show All crumbs read 'InDesign › Vibe Board › For your whole home', vb-showall-back was visible, and back closed the grid. Board detail crumbs read 'InDesign › Vibe Board › MB-002', vb-detail-back was visible, and back closed the detail. Home Jewels Living room grid: 347 items; crumbs read 'Back · Home Jewels › Living room › All in a grid'. The brass filter cut it to 36; back cleared the filter (347 again), and another back closed the grid to the chapter top (still /vv/meet/58deda59a987). The earlier failures were a hard-coded count of 9 (the data has grown; my script, fixed) and an HTTP 429 overlay from the dev server."
+    },
+    {
+      "criterion": "JRN-1944/1945 at 390 + legacy family sticky tabs",
+      "name": "live2-390-and-legacy-sticky",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Viewport 390x844. VV: crumbs 'Back · Inspiration World of Aesthetics Living room' were in the viewport. Scrolled to scrollY 3000 with p3-tabs still in the viewport and overflowX 0. Legacy /present/b82298b33d70 Inspiration: scrolled to scrollY 649 with insp2-tabs in the viewport and overflowX 0."
+    },
+    {
+      "criterion": "JRN-1947/1949 logo places",
+      "name": "live2-logo-places",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Full logo (natural ratio 1.5, rendered box 1.5, object-fit contain, so not stretched) on TV idle (tv-brand-logo, /api/public/brand/logo/dark), on the estimate share page (shared-estimate-brand-logo, own fixture EST-2026-000572) and on the favourites share page (shared-fav-brand-logo). Square marks (ratio 1:1) on sidebar-brand-mark and present-brand-mark. Live setup step live-step-logo reads 'Brand logo · Use the VV Interio logo', and live-step-logo-done is visible."
+    },
+    {
+      "criterion": "JRN-1948 PDF logo visual",
+      "name": "e1_tests/test_tscheck_live2.py::test_new_pdfs_carry_the_logo (visual render)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Page 1 and page 2 of a newly created fixture book PDF, and the receipt PDF, were rendered to PNG in this run (timestamps 20:51) and viewed: full logo on the cover, mark in the page footer, receipt mark top-right. No stretching."
+    }
+  ]
+}

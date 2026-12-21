@@ -34,7 +34,9 @@ export default function SignIn() {
     setBusy(true);
     try {
       await login(email, password);
-      nav(loc.state?.from || "/studio/home", { replace: true });
+      const to = loc.state?.from || "/studio/home";
+      sessionStorage.setItem("vv_after_signin", to.split("?")[0]);  // Live setup may open once, only on this first landing
+      nav(to, { replace: true });
     } catch (er) {
       setError(er?.response?.status === 401 || er?.response?.status === 422 ? errMsg(er, "Email or password is incorrect") : errWithRef(er, "Couldn't sign in"));
     } finally {
