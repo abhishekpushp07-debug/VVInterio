@@ -34,7 +34,7 @@ export function TopBar({ title, eyebrow, back, right, testID = "top-bar" }: BarP
       {back && <IconBtn name="chevron-left" label="Back" onPress={goBack} testID="back-btn" />}
       <View style={s.titles}>
         {eyebrow ? <Text style={s.eyebrow} numberOfLines={1}>{eyebrow}</Text> : null}
-        <Text style={s.title} numberOfLines={1} testID={`${testID}-title`}>{title}</Text>
+        <Text style={s.title} numberOfLines={2} testID={`${testID}-title`}>{title}</Text>
       </View>
       {right}
     </View>
