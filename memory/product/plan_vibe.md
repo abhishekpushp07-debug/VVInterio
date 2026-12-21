@@ -21,3 +21,11 @@ The Owner delegated every decision to the CTO. The earlier plan_perfect phases 1
 ## Human checks after deploy (Owner said: "after deploy and all phases")
 - On b2bpe.com, go to Studio → Asset sync: check for "Supabase connected · bucket ok" and that new uploads go to Supabase. If the trial is not started, start it or use Keep Supabase on (STO2). Upload one picture and confirm it appears under "On Supabase".
 - Live uses its own database, so the Supabase switch starts OFF there. Until the Owner turns it on, live uploads land on Emergent.
+
+## After the 21 Dec deploy (Owner-picked next items)
+| # | Code | Scope |
+|---|---|---|
+| 31 | VB2 | PRIORITY (Owner, live feedback): Vibe Board with every presentable board (Home Vibe 163 + incomplete ones that pass the gate, Designs 59 incl. Burgundy Club, Inspirational as 41 vibes, 60 palettes), colour/room/style filters, search, Show All; WoA category search with main items first. 20 pockets. Spec: vb2/. |
+| 31b | LIVE1 | Missing picture tile + one-tap re-upload (staff), Live setup page (auto-ticked post-deploy checks), Import progress bar (background job, resumable). Web. 12 pockets. Spec: live1/. |
+| 32 | APP5 | Phone/tablet (Expo) parity for phases 25–31: full-screen gallery, effective room plan, Vibe Board, Notes/Remarks, Upload your dream, missing tile. Built by the Expo specialist. |
+| 33 | REL3 | Final full verification, HJ approval + bundle, release sign-off. |
