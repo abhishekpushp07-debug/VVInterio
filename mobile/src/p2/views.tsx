@@ -8,6 +8,7 @@ import { makeStyles } from "@/src/theme";
 import { Btn, F, Loading, Seg, ToggleRow } from "@/src/ui";
 import { useToast } from "@/src/toast";
 import { CardList, Sheet, useCardHearts, type Card } from "./cards";
+import { VibeBoard } from "./vibe";
 
 export const SUBS = [["designs", "Designs"], ["inspiration", "Inspiration"], ["vibe", "Home Vibe"], ["rooms", "Room by Room"], ["colours", "Colours"]];
 export const TABS = [["pattern", "Pattern"], ["specific", "Specific"], ["inspirational", "Inspirational"], ["woa", "World of Aesthetics"]];
@@ -89,14 +90,22 @@ function CardTab({ sid, tab, classic, fid, unitId }: { sid: string; tab: string;
   );
 }
 
-export function InDesign({ sid, sub, onSub, fid, unitId }: { sid: string; sub?: string; onSub: (k: string) => void; fid?: string; unitId?: string }) {
-  const [tab, setTab] = useState(SUBS.some(([k]) => k === sub) ? sub! : "designs");
+const VB = ["vibeboard", "Vibe Board"];  // VB1: the only InDesign sub-tab unless the Owner brings the old ones back (/vb1/settings legacy_tabs)
+export function InDesign({ sid, sub, onSub, fid, unitId, patch }: { sid: string; sub?: string; onSub: (k: string) => void; fid?: string; unitId?: string; patch?: (b: Record<string, unknown>) => void }) {
+  const [legacy, setLegacy] = useState<boolean | null>(null);
+  useEffect(() => { api("/vb1/settings").then((r) => setLegacy(!!r.legacy_tabs)).catch(() => setLegacy(false)); }, []);
+  const subs = legacy ? [VB, ...SUBS] : [VB];
+  const [want, setTab] = useState(sub || "vibeboard");
+  const tab = subs.some(([k]) => k === want) ? want : "vibeboard";
+  useEffect(() => { if (legacy !== null && sub !== tab) onSub(tab); }, [legacy]); // eslint-disable-line react-hooks/exhaustive-deps -- a stale old sub-tab → the meeting / TV move to Vibe Board
   const [view, setView] = useState<string | null>(null);  // IND2: classic (one ♥ → room) by default, or the card grid (Studio setting)
   useEffect(() => { api("/studio/settings/indesign-view").then((r) => setView(r.view)).catch(() => setView("classic")); }, []);
+  if (legacy === null) return <Loading testID="p2-indesign-loading" />;
   return (
     <View style={{ gap: 14 }} testID="p2-indesign">
-      <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p2-sub" options={opts(SUBS)} />
-      {view ? <CardTab key={tab} sid={sid} tab={tab} classic={view === "classic"} fid={fid} unitId={unitId} /> : <Loading />}
+      {subs.length > 1 && <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p2-sub" options={opts(subs)} />}
+      {tab === "vibeboard" ? <View testID="p2-vibeboard"><VibeBoard sid={sid} patch={patch} /></View>
+        : view ? <CardTab key={tab} sid={sid} tab={tab} classic={view === "classic"} fid={fid} unitId={unitId} /> : <Loading />}
     </View>
   );
 }

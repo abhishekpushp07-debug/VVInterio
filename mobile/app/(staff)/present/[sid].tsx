@@ -113,7 +113,7 @@ export default function Present() {
         {back && p.chapter === "inspiration" && <Btn kind="quiet" icon="arrow-left" label="Back to Heart" onPress={() => { setBack(false); setOrigin(inspo ? { space: inspo.space, cat: inspo.cat } : null); go("customise"); }} testID="back-to-heart" />}
         {p.chapter === "welcome" && <Welcome2 sid={sid} family={f.name} />}
         {p.chapter === "flat" && <Home3 sid={sid} />}
-        {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} fid={f.id} unitId={p.unit_id} />}
+        {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} fid={f.id} unitId={p.unit_id} patch={sub} />}
         {p.chapter === "inspiration" && <Inspiration key={inspoKey} sid={sid} init={inspo || { sub: p.sub, space: p.focus?.p3_space }} onSub={(k) => sub({ sub: k })} />}
         {p.chapter === "jewels" && <JewelStore key={jroom || "jw"} sid={sid} initRoom={jroom || p.focus?.jewel_room} onRoom={(room) => sub({ focus: { jewel_room: room, jewel_aisle: null } })} />}
         {p.chapter === "customise" && <HeartHub onJewels={jw ? (room) => { setJroom(room); sub({ focus: { jewel_room: room } }); go("jewels"); } : null} sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
