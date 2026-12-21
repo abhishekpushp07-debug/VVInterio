@@ -467,3 +467,94 @@ async def hj_import(b: HjIn, user=Depends(owner)):
 async def hj_undo(batch: str, user=Depends(owner)):
     import hj2_bundle
     return await hj2_bundle.revert_ref(db, batch)
+
+
+# ---------- VBL1: Vibe boards part of "Import library from preview" ----------
+VIBE_POINTER = "preview/bundles/vibe-latest.json"
+
+
+@router.post("/vibe/publish", summary="Preview (Owner): publish Home Vibe + Design boards, posters, pictures (by reference) to preview/bundles/vibe-<date>.json.gz + latest pointer")
+async def vibe_publish(user=Depends(owner)):
+    import gzip as _gz
+    import json as _j
+    import supa1
+    import vibe_bundle
+    b = await vibe_bundle.export_ref(db)
+    b["made_at"] = now_iso()
+    data = _gz.compress(_j.dumps(b, default=str).encode())
+    put = await run_in_threadpool(supa1.put_bytes, f"preview/bundles/vibe-{b['made_at'][:10]}.json.gz", data, "application/gzip", "bundles")
+    ptr = {"path": put["path"], "made_at": b["made_at"], **b["counts"], "bytes": len(data)}
+    await run_in_threadpool(supa1.put_bytes, VIBE_POINTER, _j.dumps(ptr).encode(), "application/json", "bundles")  # a fresh pointer every publish
+    return ptr
+
+
+async def _vibe_stored():
+    import gzip as _gz
+    import json as _j
+    import supa1
+    from storage import get_object
+    try:
+        ptr = _j.loads((await run_in_threadpool(supa1.read, supa1.sb_path(VIBE_POINTER), False))[0])  # never a cached pointer
+        m = _j.loads(_gz.decompress((await run_in_threadpool(get_object, ptr["path"]))[0]))
+        assert m.get("kind") == "vibe"
+        return ptr, m
+    except Exception:  # noqa: BLE001
+        log.exception("vibe bundle read")
+        raise AppError(502, "Couldn't read the vibe boards bundle", code="vibe_bundle_unreadable")
+
+
+async def _vibe_reachable(m, n=12):
+    """A sample of the bundle's pictures must load here (same stored keys) — else nothing is imported."""
+    import random
+    import vb2
+    sample = random.Random(7).sample(m["assets"], min(n, len(m["assets"])))
+    bad = [a["id"] for a in sample if (await run_in_threadpool(vb2._check, a))[1] in ("not_loading", "no_picture")]
+    if bad:
+        log.warning("vibe bundle pictures not reachable: %s", bad)
+        raise AppError(502, f"Couldn't reach {len(bad)} of {len(sample)} sample pictures — nothing was imported", code="vibe_pictures_unreachable")
+
+
+async def vibe_gate_after(batch_id, covers):
+    """REQ-2525: after an import, the Vibe Board quality gate checks the new boards' pictures (free), then the board list rebuilds."""
+    import vb1
+    import vb2
+    try:
+        r = await vb2.gate_refresh(ids=covers, max_age_h=0)
+        await vb1.merged(force=True)
+        await db.vibe_bundle_imports.update_one({"id": batch_id}, {"$set": {"gate": {**r, "at": now_iso()}}})
+    except Exception:  # noqa: BLE001
+        log.exception("vibe gate after import")
+        await db.vibe_bundle_imports.update_one({"id": batch_id}, {"$set": {"gate": {"failed": True, "at": now_iso()}}})
+
+
+@router.post("/vibe/import-from-preview", summary="Live (Owner): Vibe boards from preview — dry run → typed IMPORT → apply; insert-only, then the quality gate re-checks")
+async def vibe_import(b: HjIn, user=Depends(owner)):
+    import asyncio
+    import vibe_bundle
+    if not b.dry_run and b.confirm != "IMPORT":
+        raise AppError(400, "Type IMPORT to apply", fields=["confirm"])
+    ptr, m = await _vibe_stored()
+    await _vibe_reachable(m)
+    r = await vibe_bundle.import_ref(db, m, dry_run=b.dry_run)
+    if not b.dry_run:
+        await db.vibe_bundle_imports.update_one({"id": r["batch"]}, {"$set": {"by": user["name"], "bundle_made_at": ptr.get("made_at")}})
+        covers = [x for x in (await db.vibe_bundle_imports.find_one({"id": r["batch"]}, {"_id": 0, "covers": 1}))["covers"]]
+        asyncio.create_task(vibe_gate_after(r["batch"], covers))
+    return {**r, "bundle": {"made_at": ptr.get("made_at"), **{k: ptr.get(k) for k in ("homevibe", "designs", "posters", "pictures")}}}
+
+
+@router.get("/vibe/import/{batch}", summary="Live (Owner): one Vibe boards import — counts and the quality gate's re-check")
+async def vibe_import_state(batch: str, user=Depends(owner)):
+    b = await db.vibe_bundle_imports.find_one({"id": batch}, {"_id": 0, "added": 0, "covers": 0})
+    if not b:
+        raise AppError(404, "No such import")
+    return b
+
+
+@router.post("/vibe/undo/{batch}", summary="Live (Owner): undo one Vibe boards import exactly")
+async def vibe_undo(batch: str, user=Depends(owner)):
+    import vb1
+    import vibe_bundle
+    r = await vibe_bundle.revert_ref(db, batch)
+    await vb1.merged(force=True)
+    return r

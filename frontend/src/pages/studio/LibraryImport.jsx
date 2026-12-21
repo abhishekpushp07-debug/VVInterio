@@ -2,6 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { api, errWithRef } from "../../lib/api";
 import { PageHead } from "../../components/glass";
+import { VibeBoardsPart } from "./VibeImport";
 
 // Deploy: preview publishes its LIB1 reads (tags, decisions, crops by sb:// reference, seen products, flags, VB1 look-alikes); live imports them —
 // dry run with counts → type IMPORT → apply → Undo. Owner only.
@@ -11,6 +12,7 @@ export default function LibraryImport() {
   return <div className="space-y-8" data-testid="library-import-page">
     <LibraryPart />
     <HomeJewelsPart />
+    <VibeBoardsPart />
   </div>;
 }
 

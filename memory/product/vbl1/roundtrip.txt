@@ -1,0 +1,4 @@
+dry run {"homevibe": {"in_bundle": 423, "to_add": 423, "to_skip": 0}, "designs": {"in_bundle": 57, "to_add": 57, "to_skip": 0}, "source_boards": {"in_bundle": 423, "to_add": 0, "to_skip": 423}, "posters": {"in_bundle": 235, "to_add": 235, "to_skip": 0}, "pictures": {"in_bundle": 1041, "to_add": 1041, "to_skip": 0}, "picture_records": {"in_bundle": 625, "to_add": 625, "to_skip": 0}}
+gate re-check on the new pictures {'checked': 1041, 'cached': 0}
+parity 100.0% · preview 403 Home Vibe + Design looks · live 403 · total preview 504 live 504
+pre-existing records changed: 0

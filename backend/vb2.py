@@ -120,7 +120,7 @@ async def gate_refresh(ids=None, max_age_h=24):
         old = time.time() - max_age_h * 3600
         todo = [i for i in ids if i not in have or have[i].get("path") != _card(assets.get(i)) or have[i].get("t", 0) < old]
         sem = asyncio.Semaphore(8)
-        phash = {r["id"]: (r.get("clip") or {}).get("phash") async for r in db.lib1_inventory.find({"id": {"$in": [(assets.get(i) or {}).get("sha256") for i in todo]}}, {"_id": 0, "id": 1, "clip.phash": 1})}
+        phash = await phash_of([(assets.get(i) or {}).get("sha256") for i in todo])
 
         async def one(i):
             a = assets.get(i)
@@ -132,6 +132,16 @@ async def gate_refresh(ids=None, max_age_h=24):
         if todo:
             await db.settings.update_one({"id": "vb2_gate_stamp"}, {"$inc": {"n": 1}}, upsert=True)
         return {"checked": len(todo), "cached": len(ids) - len(todo)}
+
+
+async def phash_of(shas):
+    """sha → pHash from the library index; VBL1: on live, the pHash carried by the Vibe boards bundle (vb2_phash) fills what the index lacks."""
+    shas = [x for x in shas if x]
+    ph = {r["id"]: (r.get("clip") or {}).get("phash") async for r in db.lib1_inventory.find({"id": {"$in": shas}}, {"_id": 0, "id": 1, "clip.phash": 1})}
+    miss = [x for x in shas if not ph.get(x)]
+    if miss:
+        ph.update({r["sha"]: r["phash"] async for r in db.vb2_phash.find({"sha": {"$in": miss}}, {"_id": 0})})
+    return ph
 
 
 def _card(a):
@@ -209,7 +219,7 @@ async def audit(inspirational_covers=None):
 async def inspirational_covers(rows):
     ids = [r["asset_id"] for r in rows if r.get("asset_id")]
     shas = {a["id"]: a.get("sha256") async for a in db.assets.find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "sha256": 1})}
-    ph = {r["id"]: (r.get("clip") or {}).get("phash") async for r in db.lib1_inventory.find({"id": {"$in": list(shas.values())}}, {"_id": 0, "id": 1, "clip.phash": 1})}
+    ph = await phash_of(list(shas.values()))
     return [(shas.get(r["asset_id"]), ph.get(shas.get(r["asset_id"])), r["code"]) for r in rows if r.get("asset_id")]
 
 
