@@ -443,23 +443,31 @@ def put_file(key: str, fpath: str, mime: str, area: str, sha: str | None = None)
     return _put(key, size, sha, mime, "tscheck" if area.startswith("mirror:") or area == "tscheck" else area, sb, em)
 
 
+class NotStored(RuntimeError):
+    """REL3: Supabase answered 'not found' and there is no Emergent copy — the file is gone (a 404), not an outage (a 502)."""
+
+
 def read(path: str, fallback=True) -> tuple[bytes, str]:
     """Blocking read of an sb://bucket/key path (storage.get_object routes here); Emergent copy when Supabase can't answer."""
     from storage import get_object
     rec = _sdb.store_files.find_one({"path": path}, {"_id": 0, "emergent_path": 1, "project_ref": 1, "served_from_backup": 1}, sort=[("created_at", -1)]) if fallback else None
     bucket, key = path[len(SB):].split("/", 1)
+    missing = False
     if configured() and not (rec or {}).get("served_from_backup") and (not rec or rec.get("project_ref") in (None, project_ref())):
         try:
             bust = "" if fallback else f"?v={uuid.uuid4().hex[:8]}"  # integrity checks must see the stored object, never a CDN copy
             r = _s.get(f"{_base()}/object/authenticated/{bucket}/{key}{bust}", headers=_h(), timeout=120)
             if r.status_code == 200:
                 return r.content, r.headers.get("Content-Type", "application/octet-stream")
-            if r.status_code not in (400, 404) or "not_found" not in r.text and "not found" not in r.text.lower():  # a missing object is not an outage
+            missing = r.status_code in (400, 404) and ("not_found" in r.text or "not found" in r.text.lower())
+            if not missing:  # a missing object is not an outage
                 mark_down(_why(r))
         except requests.RequestException as e:
             mark_down(_why(e))
     if rec and rec.get("emergent_path"):
         return get_object(rec["emergent_path"])
+    if missing:
+        raise NotStored("This file is not in the store (and has no Emergent copy)")
     raise RuntimeError("Supabase read failed and no Emergent copy exists")
 
 

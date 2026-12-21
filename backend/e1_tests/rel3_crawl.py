@@ -24,6 +24,7 @@ PUBLIC = ["/", "/homes", "/portfolio", "/process", "/visit", "/book-visit", "/wh
           "/estimate/rel3-not-a-token", "/experience/"]
 SKIP = {"*", "/signin"}
 WIDTHS = (1280, 390)
+HOST = URL.split("://", 1)[1].rstrip("/")
 IGNORE = re.compile(r"Failed to load resource|Download the React DevTools|\[HMR\]|webpack|ResizeObserver loop|net::ERR_ABORTED|favicon", re.I)
 
 
@@ -89,11 +90,16 @@ def run(role, filt=None):
             st = {"console": [], "calls": [], "writes": 0}
 
             def on_route(route, req):
-                if req.method != "GET" and "/api/auth/" not in req.url:
+                if "/api/" in req.url and req.method != "GET" and "/api/auth/" not in req.url:
                     st["writes"] += 1
                     return route.fulfill(status=204, body="")
-                return route.continue_()
-            pg.route(re.compile(r"/api/"), on_route)
+                rest = req.url.split(HOST, 1)[1]  # served from inside the pod (the app itself), so the preview edge's bot check never rate-limits the crawl
+                local = ("http://127.0.0.1:8001" if rest.startswith("/api/") else "http://127.0.0.1:3000") + rest
+                try:
+                    return route.fulfill(response=route.fetch(url=local, headers={**req.headers, "host": "127.0.0.1"}, max_redirects=0, timeout=60000))
+                except Exception:  # noqa: BLE001 — a page navigated away mid-request
+                    return route.abort()
+            pg.route(lambda u: u.startswith(URL), on_route)
             pg.on("console", lambda m: m.type == "error" and not IGNORE.search(m.text) and st["console"].append(m.text[:240]))
             pg.on("pageerror", lambda e: st["console"].append(f"pageerror: {str(e)[:240]}"))
             pg.on("response", lambda r: "/api/" in r.url and r.status >= 400 and r.status not in (401, 403) and not ("rel3-not-a-token" in r.url and r.status in (404, 410)) and st["calls"].append(f"{r.status} {r.request.method} {r.url.split('/api', 1)[1][:120]}"))

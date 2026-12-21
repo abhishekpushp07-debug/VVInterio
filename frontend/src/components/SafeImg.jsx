@@ -31,8 +31,9 @@ function Missing({ aid, cls, small, onFixed }) {
   return <span role="img" aria-label="Picture missing" className={`${cls} flex flex-col items-center justify-center gap-1.5 overflow-hidden bg-[#F6EDE4] p-2 text-center ring-1 ring-inset ring-[#C9A227]/40`} data-testid="img-missing">
     <ImageOff className={small ? "h-3.5 w-3.5 text-[#8A5A1F]" : "h-5 w-5 text-[#8A5A1F]"} />
     <span className={`${small ? "text-[9px]" : "text-xs"} font-semibold text-[#7A4B0B]`}>Picture missing</span>
-    {can && !small && <><button type="button" disabled={busy} onClick={(e) => { e.preventDefault(); e.stopPropagation(); pick.current?.click(); }}
-      className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-ink px-3 text-xs font-semibold text-white disabled:opacity-50" data-testid="img-missing-reupload"><Upload className="h-3.5 w-3.5" />{busy ? "Uploading…" : "Re-upload"}</button>
+    {can && !small && <><span role="button" tabIndex={0} aria-disabled={busy} onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!busy) pick.current?.click(); }}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); if (!busy) pick.current?.click(); } }}
+      className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full bg-ink px-3 text-xs font-semibold text-white ${busy ? "opacity-50" : ""}`} data-testid="img-missing-reupload"><Upload className="h-3.5 w-3.5" />{busy ? "Uploading…" : "Re-upload"}</span>{/* REL3: a span, so a missing picture inside a clickable tile never nests a button in a button */}
       <input ref={pick} type="file" accept="image/*" hidden onChange={(e) => up(e.target.files?.[0])} data-testid="img-missing-file" /></>}
   </span>;
 }

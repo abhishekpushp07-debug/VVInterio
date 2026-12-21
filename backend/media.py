@@ -159,8 +159,8 @@ async def _sized(asset_id, w):
             await db.assets.update_one({"id": asset_id}, {"$set": {f"variants.w{w}": {"path": path, "mime": "image/webp", "width": ww, "height": hh}}})
     except AppError:
         raise
-    except Exception:
-        raise AppError(502, "The image store is not answering. Try again shortly")
+    except Exception as e:
+        raise _store_error(e)
     hit = (data, "image/webp")
     cache.put(key, hit)
     return hit
@@ -176,9 +176,15 @@ async def _serve(asset_id, variant):
         v = asset["variants"][variant]
         try:
             data, _ = await run_in_threadpool(get_object, v["path"])
-        except Exception:
-            raise AppError(502, "The image store is not answering. Try again shortly")
+        except Exception as e:
+            raise _store_error(e)
         hit = (data, v["mime"])
         if variant != "original" and not v.get("pending"):  # DRM1: an original standing in for a variant is not cached as that variant
             cache.put(key, hit)
     return hit
+
+
+def _store_error(e):
+    """REL3: a file that is gone is a 404 (the page shows its calm 'Picture missing' tile); only a store that can't answer is a 502."""
+    import supa1
+    return AppError(404, "Image not found") if isinstance(e, supa1.NotStored) else AppError(502, "The image store is not answering. Try again shortly")

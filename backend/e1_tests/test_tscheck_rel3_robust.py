@@ -52,3 +52,17 @@ def test_live_setup_hj_target_reads_the_bundle_pointer(monkeypatch):
     run = asyncio.new_event_loop().run_until_complete
     assert run(live1.hj_target(True, 999)) == 1234 and run(live1.hj_target(False, 385)) == 385
     live1._HJN.update(at=0.0, n=None)
+
+
+def test_missing_file_is_404_outage_is_502():
+    import media
+    import supa1
+    assert media._store_error(supa1.NotStored("gone")).status == 404
+    assert media._store_error(RuntimeError("Supabase read failed and no Emergent copy exists")).status == 502
+    assert issubclass(supa1.NotStored, RuntimeError)  # every older `except RuntimeError` still catches it
+
+
+def test_safeimg_reupload_is_not_a_nested_button():
+    src = open("/app/frontend/src/components/SafeImg.jsx").read()
+    i = src.index('data-testid="img-missing-reupload"')
+    assert '<span role="button"' in src[i - 900:i] and "<button" not in src[i - 900:i]

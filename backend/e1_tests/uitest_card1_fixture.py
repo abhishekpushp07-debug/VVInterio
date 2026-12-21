@@ -93,6 +93,11 @@ def drop(name=NAME, site_ids=None):
         for c, q in (("card1_selections", {"family_id": {"$in": fams}}), ("card1_undo", {"family_id": {"$in": fams}}), ("tv_links", {"session_id": {"$in": sess}}),
                      ("present_sessions", {"id": {"$in": sess}}), ("projects", {"id": {"$in": fams}, "kind": "family"})):
             db[c].delete_many(q)
+        aids = [a for a in db.vv_items.distinct("asset_id", {"site_id": sid}) if a]  # REL3: the site's own picture records + library rows go too
+        aids = [a for a in aids if not db.vv_items.find_one({"asset_id": a, "site_id": {"$ne": sid}}, {"_id": 1})]
+        if aids:
+            db.lib1_inventory.delete_many({"assets": {"$in": aids, "$not": {"$elemMatch": {"$nin": aids}}}})
+            db.assets.delete_many({"id": {"$in": aids}})
         for c in ("vv_items", "vv_categories", "units", "floors", "towers", "vv1_log", "models", "pdf_jobs"):
             db[c].delete_many({"site_id": sid})
         db.sites.delete_one({"id": sid})
