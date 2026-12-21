@@ -26,13 +26,22 @@ export function useHeart(sid: string) {
   useEffect(() => { load(); }, [load]);
   return { d, setD, load };
 }
+// web hubChanged(): a Keep switch or a heart elsewhere refreshes every hub on screen (Final confirmation turns into vN+1)
+const hubs = new Set<() => void>();
+const hubChanged = () => hubs.forEach((f) => f());
 function useHub(sid: string) {
   const [d, setD] = useState<any>(null);
   const load = useCallback(() => api(`/card1/${sid}/hub`).then(setD).catch(() => setD({})), [sid]);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); hubs.add(load); return () => { hubs.delete(load); }; }, [load]);
   return { d, setD, load };
 }
 const roomItems = (sp: any) => (sp.id === "whole" || !sp.looks ? sp.items || [] : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c: any) => c.items), ...sp.products, ...sp.picks, ...(sp.jewels || [])]);
+
+// MEET3: the "PDF in meeting" switch (default OFF) — OFF hides every book / draft / PDF / version download in the meeting
+let pdfFlag: Promise<boolean> | null = null;
+export const pdfInMeeting = () => (pdfFlag ||= api("/meet3/settings").then((r) => !!r.pdf_in_meeting).catch(() => { pdfFlag = null; return false; }));
+function usePdfOn() { const [on, setOn] = useState(false); useEffect(() => { pdfInMeeting().then(setOn); }, []); return on; }
+const confirmNow = (sid: string) => api(`/card1/${sid}/confirm`, { method: "POST", body: { anyway: true } }).then((r) => { setTimeout(() => hubs.forEach((f) => f()), 0); return r; });  // Heart Confirm = Summary's Final confirmation: one freeze, no PDF
 
 export function Badge({ v }: { v: any }) {
   if (!v) return null;
@@ -44,26 +53,28 @@ export function ConfirmSheet({ d, busy, onConfirm, onClose }: { d: any; busy: bo
   return <Sheet title={d.n_missing ? `${d.n_missing} still to choose` : "Confirm these choices?"} onClose={onClose} testID="hub-confirm-sheet">
     {d.n_missing > 0 && <View testID="hub-confirm-missing">{d.missing.map((m: any) => <Text key={`${m.space_id}-${m.category_id}`} style={s.body}>{m.space} · {m.category}</Text>)}</View>}
     {d.book_leaves_out?.length > 0 && <Text style={s.leave} testID="hub-confirm-leaves-out">This version will leave out: {d.book_leaves_out.join(", ")}</Text>}
-    <Text style={s.small}>This saves version {(d.version?.n || 0) + 1} and makes the family{"'"}s book.</Text>
-    <Btn label={busy ? "Making the book…" : d.n_missing ? "Confirm anyway" : "Confirm"} loading={busy} onPress={onConfirm} testID="hub-confirm-anyway" full />
+    <Text style={s.small}>This saves version {(d.version?.n || 0) + 1}.</Text>
+    <Btn label={busy ? "Confirming…" : d.n_missing ? "Confirm anyway" : "Confirm"} loading={busy} onPress={onConfirm} testID="hub-confirm-anyway" full />
     <Btn kind="quiet" label="Keep choosing" onPress={onClose} testID="hub-keep-choosing" full />
   </Sheet>;
 }
 
 function VvTools({ sid, hub, setHub, canConfirm, name }: { sid: string; hub: any; setHub: (d: any) => void; canConfirm: boolean; name?: string }) {
   const toast = useToast();
+  const pdf = usePdfOn();
   const [sheet, setSheet] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!hub?.vv) return null;
+  if (hub.no_flat) return <Text style={{ fontFamily: F.sans, fontSize: 14 }} testID="hub-confirm-no-flat">Add the family{"'"}s flat to confirm</Text>;
   const confirm = async () => {
     setBusy(true);
-    try { const r = await api(`/card1/${sid}/confirm`, { method: "POST", body: { anyway: true } }); setHub(r); setSheet(false); toast(`v${r.version.n} confirmed — the book is ready`); }
+    try { const r = await confirmNow(sid); setHub(r); setSheet(false); toast(r.confirm_note || `v${r.version.n} confirmed`); }
     catch (e) { toast(errMsg(e), "error"); } finally { setBusy(false); }
   };
   const dl = () => sharePdf(`/card1/${sid}/versions/${hub.version.n}/pdf`, `${name || "Your selections"} v${hub.version.n}`).catch(() => toast(BOOK_FAIL, "error"));
   return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }} testID="heart-vv-tools">
     <Badge v={hub.version} />
-    {hub.version && <Btn kind="quiet" icon="download" label="Download book (PDF)" onPress={dl} testID="hub-download" />}
+    {pdf && hub.version && <Btn kind="quiet" icon="download" label="Download book (PDF)" onPress={dl} testID="hub-download" />}
     {canConfirm && <Btn label={hub.version ? (hub.version.changed ? `Confirm v${hub.version.n + 1}` : "Confirmed") : "Confirm"} disabled={!!hub.version && !hub.version.changed} onPress={() => setSheet(true)} testID="hub-confirm" />}
     {sheet && <ConfirmSheet d={hub} busy={busy} onConfirm={confirm} onClose={() => setSheet(false)} />}
   </View>;
@@ -168,11 +179,67 @@ export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo
   </View>;
 }
 
+// ---- SEL1 room plan + MEET3 "Products from the vibe" Keep switches (present2/BookDraft.jsx PlanList / VibeKeep) ----------------
+const VIBE = ["vibe", "skipped"];
+const TONE: Record<string, [string, string]> = { hearted: ["#A2384B", "#FFFFFF"], upload: ["#8A4F0E", "#FFFFFF"], swapped: ["#17628D", "#FFFFFF"], vibe: ["#3A332B", "#FFFFFF"], default: ["#FFFFFF", "#6B6459"], off: ["#EFE9E0", "#8A8276"], skipped: ["#EFE9E0", "#8A8276"] };
+function useRoomPlan(sid: string, dep: unknown) {
+  const [plan, setPlan] = useState<any>(null);
+  const load = useCallback(() => api(`/roomplan/${sid}`).then(setPlan).catch(() => setPlan(null)), [sid]);
+  useEffect(() => { load(); }, [load, dep]);
+  return { plan, load };
+}
+function VibeKeep({ sid, room, p, onChange }: { sid: string; room: any; p: any; onChange: () => void }) {
+  const s = useStyles();
+  const toast = useToast();
+  const keep = p.source === "vibe";
+  const body = { room_id: room.id, category: p.category, item_ref: p.item_ref || "" };
+  const done = () => { onChange(); hubChanged(); };
+  const set = (on: boolean) => api(`/roomplan/${sid}/${on ? "tick" : "skip"}`, { method: "POST", body }).then(() => {
+    done();
+    toast(on ? `${p.title} kept` : `${p.title} rejected`, "info", { label: "Undo", onPress: () => api(`/roomplan/${sid}/${on ? "skip" : "tick"}`, { method: "POST", body }).then(done).catch((e) => toast(errMsg(e), "error")) });
+  }).catch((e) => toast(errMsg(e) || FAIL, "error"));
+  return <View style={s.planRow} testID={`summary-vibe-item-${room.id}-${p.category}`}>
+    <View style={{ flex: 1, minWidth: 0 }}><Text style={s.small} numberOfLines={1} testID="summary-vibe-cat">{p.category_label || p.category}</Text>
+      <Text style={[s.body, !keep && { color: "#8A8276", textDecorationLine: "line-through" }]} numberOfLines={2}>{p.title}</Text></View>
+    {!keep && <Text style={s.rejected} testID="summary-vibe-rejected">Rejected</Text>}
+    <Switch value={keep} onValueChange={set} accessibilityLabel={keep ? "Keep — on" : "Keep — off"} trackColor={{ true: "#1F1A14", false: "#D8D0C4" }} thumbColor="#FFFFFF" {...({ activeThumbColor: "#FFFFFF" } as object)} testID="summary-vibe-keep" />
+  </View>;
+}
+function PlanList({ sid, room, onChange }: { sid: string; room: any; onChange: () => void }) {
+  const s = useStyles();
+  if (!room?.products?.length) return null;
+  const own = room.products.filter((p: any) => !VIBE.includes(p.source));
+  const vibe = room.products.filter((p: any) => VIBE.includes(p.source));
+  return <View style={{ gap: 8 }}>
+    {own.length > 0 && <View style={{ gap: 6 }} testID={`book2-plan-${room.id}`}>{own.map((p: any, i: number) => <View key={i} style={s.planRow}>
+      <View style={{ flex: 1, minWidth: 0 }}><Text style={s.small} numberOfLines={1} testID="book2-plan-cat">{p.category_label || p.category}</Text><Text style={[s.body, p.source === "off" && { color: "#8A8276", textDecorationLine: "line-through" }]} numberOfLines={2}>{p.title}</Text></View>
+      <Text style={[s.tone, { backgroundColor: (TONE[p.source] || TONE.default)[0], color: (TONE[p.source] || TONE.default)[1] }]} testID="book2-plan-label">{p.label}</Text></View>)}</View>}
+    {vibe.length > 0 && <View style={s.vibeBox} testID={`summary-vibe-${room.id}`}><Text style={s.eyebrow}>Products from the vibe</Text>
+      {vibe.map((p: any, i: number) => <VibeKeep key={i} sid={sid} room={room} p={p} onChange={onChange} />)}</View>}
+  </View>;
+}
+
+function FinalConfirm({ sid }: { sid: string }) {
+  const toast = useToast();
+  const hub = useHub(sid);
+  const [sheet, setSheet] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const d = hub.d;
+  if (!d || d.error || d.no_flat || !d.vv) return null;
+  const done = d.version && !d.version.changed;
+  const go = async () => { setBusy(true); try { const r = await confirmNow(sid); hub.setD(r); setSheet(false); toast(r.confirm_note || `v${r.version.n} confirmed`); } catch (e) { toast(errMsg(e, "Couldn't confirm"), "error"); } finally { setBusy(false); } };
+  return <View style={{ alignItems: "center", paddingTop: 8 }} testID="summary-final-row">
+    <Btn label={done ? `v${d.version.n} confirmed` : d.version ? `Final confirmation · v${d.version.n + 1}` : "Final confirmation"} disabled={!!done} onPress={() => setSheet(true)} testID="summary-final-confirm" />
+    {sheet && <ConfirmSheet d={d} busy={busy} onConfirm={go} onClose={() => setSheet(false)} />}
+  </View>;
+}
+
 // ---- BOOK2 Summary -------------------------------------------------------------------------------
 function YourChoices({ sid }: { sid: string }) {
   const s = useStyles();
   const { width } = useWindowDimensions();
   const { d } = useHeart(sid);
+  const { plan, load } = useRoomPlan(sid, d);
   if (!d || d.error) return null;
   const rooms = [...d.rooms, ...(d.whole.items.length ? [{ ...d.whole, id: "whole" }] : [])];
   return <View style={{ gap: 12 }} testID="book2-choices">
@@ -183,8 +250,10 @@ function YourChoices({ sid }: { sid: string }) {
         <View style={{ flexDirection: "row", gap: 6 }}>{its.slice(0, 5).map((it: any, i: number) => <View key={i} style={s.thumb}>{(it.asset_id || it.img) ? <AuthImage uri={it.asset_id ? mediaUrl(it.asset_id, "thumb") : abs(it.img)} style={{ width: "100%", height: "100%" }} alt={it.title} lazy /> : null}</View>)}
           {its.length > 5 && <View style={[s.thumb, { alignItems: "center", justifyContent: "center" }]}><Text style={s.small}>+{its.length - 5}</Text></View>}
           {!its.length && <Text style={s.small}>Nothing hearted yet</Text>}</View>
+        <PlanList sid={sid} room={plan?.rooms?.find((r: any) => r.id === sp.id)} onChange={load} />
         {sp.missing?.length > 0 && <Text style={s.small} testID={`book2-choices-missing-${sp.id}`}>Still to choose: {sp.missing.map((m: any) => m.category).join(", ")}</Text>}
       </View></View>; })}</View>
+    <FinalConfirm sid={sid} />
   </View>;
 }
 
@@ -212,6 +281,7 @@ export function Summary3({ sid, fid, unitId, family, staff }: { sid: string; fid
   const s = useStyles();
   const toast = useToast();
   const hub = useHub(sid);
+  const pdf = usePdfOn();
   const [book, setBook] = useState<any>(null);  // draft preview
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -223,6 +293,7 @@ export function Summary3({ sid, fid, unitId, family, staff }: { sid: string; fid
   const load = () => { setFailed(false); api(`/book2/${sid}/book`).then(setBook).catch(() => setFailed(true)); };
   const dl = async (path: string, name: string) => { setBusy(true); try { await sharePdf(path, name); } catch { toast(BOOK_FAIL, "error"); } finally { setBusy(false); } };
   if (!hub.d) return <Loading testID="vv-summary-loading" />;
+  if (!pdf) return <View style={{ gap: 18 }} testID="vv-summary"><YourChoices sid={sid} /></View>;  // MEET3: no book / draft / PDF in the meeting while the switch is off
   return <View style={{ gap: 18 }} testID={n ? "vv-summary" : "vv-summary-pending"}>
     <YourChoices sid={sid} />
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }} testID="book2-draft">
@@ -265,4 +336,8 @@ const useStyles = makeStyles((c) => ({
   optRow: { minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 },
   cover: { width: "31%", margin: "1%", aspectRatio: 4 / 3, borderRadius: 14, overflow: "hidden", borderWidth: 2, borderColor: "transparent", backgroundColor: c.surfaceSecondary, alignItems: "center", justifyContent: "center" },
   coverOn: { borderColor: "#1F1A14" },
+  planRow: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
+  tone: { fontFamily: F.semi, fontSize: 10, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, overflow: "hidden", maxWidth: 140 },
+  rejected: { fontFamily: F.semi, fontSize: 10, color: "#A2384B", backgroundColor: "#F6E1E4", borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, overflow: "hidden" },
+  vibeBox: { backgroundColor: "#F3EEE6", borderRadius: 16, padding: 12, gap: 6 },
 }));
