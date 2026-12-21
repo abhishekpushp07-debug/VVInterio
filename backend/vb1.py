@@ -177,7 +177,7 @@ def card(v):
     """A light Vibe Board card (no prices, no product lists)."""
     return {"code": v["code"], "title": v["title"], "style": v["style"], "source": v["source"], "family": v["family"], "palette": v["palette"][:6],
             "colours_only": v["colours_only"], "whole_home": v["whole_home"], "rooms": [b["room"] for b in v["boards"]], "story": v.get("story"),
-            "board_codes": [b["code"] for b in v["boards"]],
+            "board_codes": [b["code"] for b in v["boards"]], "dupes": v["dupes"],
             "thumb_url": media(v["asset_id"]), "large_url": media(v["asset_id"], "large"), "asset_id": v["asset_id"]}
 
 
@@ -262,4 +262,95 @@ async def get_state(sid: str, user=Depends(front)):
     for r in looks:  # latest wins (rows come oldest first); earlier design / vibe / palette hearts count too (rule 18, read only)
         use[r.get("room_id") or "whole"] = {"key": r["key"], "code": r["key"].split(":", 1)[-1], "kind": r["kind"], "title": r.get("title"), "at": r.get("at"),
                                             "planner": r.get("planner"), "earlier": r.get("planner") != "vb1"}
-    return {"spaces": [{"id": x["id"], "name": x["name"]} for x in sp], "use": use}
+    cols = {}
+    for r in rows:
+        if r["kind"] == "colour":
+            cols[r.get("room_id") or "whole"] = {"key": r["key"], "code": r["key"].split(":", 1)[-1], "title": r.get("title"), "at": r.get("at"), "planner": r.get("planner")}
+    return {"spaces": [{"id": x["id"], "name": x["name"]} for x in sp], "use": use, "colours": cols}
+
+
+async def tv_view(fc, sub):
+    """VB1 TV: mirrors the tablet — the rows, a Show All page, or the open board (with the chosen-room toast). None → not the Vibe Board."""
+    if sub != "vibeboard" and fc is None:  # an old / unset sub-tab: the old InDesign TV (the tablet moves a stale one to Vibe Board itself)
+        return None, []
+    fc = fc or {}
+    toast = fc.get("toast")
+    if fc.get("board"):
+        try:
+            d = await get_board(fc["board"], None)
+        except AppError:
+            d = None
+        if d:
+            tiles = (d["in_board"] + d["also"])[:12]
+            ids = [d["board"]["asset_id"]] + [t["asset_id"] for t in tiles if t.get("asset_id")]
+            return {"mode": "board", "vibe": d["vibe"], "board": d["board"], "tiles": tiles, "toast": toast, "flag": d["flag"]}, [i for i in ids if i]
+    secs = (await get_boards(None))["sections"]
+    if fc.get("row"):
+        r = next((x for x in secs if x["key"] == fc["row"]), None)
+        if r:
+            page = max(0, int(fc.get("page") or 0))
+            got = r["boards"][page * 25:page * 25 + 25]
+            return {"mode": "showall", "row": r["name"], "page": page, "pages": -(-len(r["boards"]) // 25), "boards": got, "toast": toast}, [b["asset_id"] for b in got if b["asset_id"]]
+    rows = [{**x, "boards": x["boards"][:6]} for x in secs]
+    return {"mode": "rows", "sections": rows, "toast": toast}, [b["asset_id"] for x in rows for b in x["boards"] if b["asset_id"]]
+
+
+SEARCH_ROLES = ("Owner", "Designer", "Front desk", "Consultant")
+
+
+def _mask(p):
+    p = re.sub(r"\D", "", p or "")
+    return f"{p[:2]}••••{p[-4:]}" if p else ""
+
+
+async def usage(codes=None):
+    """{board code: [selection rows]} — every room / Whole home that chose a board (VB1 'Use this vibe' and earlier board hearts)."""
+    q = {"kind": {"$in": ["board", "poster", "gallery_vibe", "vibe"]}}
+    out = {}
+    async for r in db.card1_selections.find(q, {"_id": 0, "family_id": 1, "unit_id": 1, "key": 1, "room": 1, "at": 1, "planner": 1}):
+        code = r["key"].split(":", 1)[-1].split("-v")[0] if r["key"].startswith(("board:", "poster:")) else None
+        if code and (codes is None or code in codes):
+            out.setdefault(code, []).append(r)
+    return out
+
+
+@router.get("/search", summary="VB1 Vibe search (Studio): which families chose a vibe — by board name / code, style or colour; Front desk sees names and masked phones only")
+async def search(q: str = "", style: str = "", colour: str = "", user=Depends(front)):
+    sales = user.get("sales_manager") or user["role"] in ("Owner", "Designer")
+    if not sales and user["role"] != "Front desk":
+        raise AppError(403, "Only the Owner, Sales Managers, Designers and Front desk can search vibes")
+    ql, sl, cl = q.strip().lower(), style.strip().lower(), colour.strip().lower()
+    hits = []
+    for v in await merged():
+        codes = {b["code"] for b in v["boards"]} | set(v["dupes"]) | {v["code"]}
+        if ql and not (ql in (v["title"] or "").lower() or any(ql == c.lower() for c in codes) or ql in f"{v['style']} {v['section']}".lower()
+                       or any(ql in (p.get("name") or "").lower() for p in v["palette"])):
+            continue
+        if sl and sl not in f"{v['style']} {v['section']}".lower():
+            continue
+        if cl and not any(cl in (p.get("name") or "").lower() or cl == (p.get("hex") or "").lower() for p in v["palette"]):
+            continue
+        hits.append((v, codes))
+    use = await usage({c for _, cs in hits for c in cs})
+    fids = {r["family_id"] for _, cs in hits for c in cs for r in use.get(c, [])}
+    fams = {f["id"]: f async for f in db.projects.find({"id": {"$in": list(fids)}, "kind": "family"}, {"_id": 0, "id": 1, "name": 1, "family": 1, "status": 1, "flats": 1, "vv.stage": 1})}
+    out = []
+    for v, cs in hits[:60]:
+        by = {}
+        for c in cs:
+            for r in use.get(c, []):
+                by.setdefault((r["family_id"], r["unit_id"]), []).append(r)
+        fam_rows = []
+        for (fid, uid), rs in by.items():
+            f = fams.get(fid)
+            if not f:  # hearts left by a family that no longer exists are not usage
+                continue
+            fl = next((x for x in f.get("flats") or [] if x.get("unit_id") == uid), {})
+            row = {"family_id": fid, "name": f.get("name") or (f.get("family") or {}).get("name") or "Family", "phone": _mask((f.get("family") or {}).get("mobile"))}
+            if sales:
+                row.update({"flat": " · ".join(x for x in ((fl.get("project") or {}).get("name"), fl.get("label")) if x), "rooms": sorted({r.get("room") or "Whole home" for r in rs}),
+                            "date": max(r.get("at") or "" for r in rs)[:10], "stage": (f.get("vv") or {}).get("stage") or f.get("status"), "profile": f"/families/{fid}"})
+            fam_rows.append(row)
+        out.append({**card(v), "usage": len(fam_rows), "families": sorted(fam_rows, key=lambda x: x.get("date") or "", reverse=True)})
+    out.sort(key=lambda x: -x["usage"])
+    return {"count": len(out), "results": out, "full": bool(sales)}

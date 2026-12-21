@@ -1,0 +1,45 @@
+{
+ "hearts": {
+  "at_pocket_1": 364,
+  "now": 369,
+  "changed": 0,
+  "gone": 0,
+  "of_which_test_families": 0,
+  "changed_ids": [],
+  "gone_ids": []
+ },
+ "sels": {
+  "at_pocket_1": 2655,
+  "now": 2685,
+  "changed": 0,
+  "gone": 4,
+  "of_which_test_families": 4,
+  "changed_ids": [],
+  "gone_ids": [
+   "6285856a998a",
+   "5e12d703c6cc",
+   "1fb6e3775487",
+   "c42c03aeaa6e"
+  ]
+ },
+ "versions": {
+  "at_pocket_1": 194,
+  "now": 200,
+  "changed": 0,
+  "gone": 0,
+  "of_which_test_families": 0,
+  "changed_ids": [],
+  "gone_ids": []
+ },
+ "board_files": {
+  "at_pocket_1": 764,
+  "now": 764,
+  "changed": 0,
+  "gone": 0,
+  "of_which_test_families": 0,
+  "changed_ids": [],
+  "gone_ids": []
+ },
+ "total_changed": 4,
+ "total_changed_real": 0
+}

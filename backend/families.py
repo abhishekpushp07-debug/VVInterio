@@ -325,7 +325,7 @@ class PresentPatch(BaseModel):
     focus: Optional[dict] = Field(default=None, description="What the tablet is looking at: theme, style_id, room_id, item_key (TV follows)")
     viewer: Optional[dict] = Field(default=None, description="Shared image viewer on the tablet: {asset_id, caption, label} mirrored on the TV; {} closes it")
     tour: Optional[dict] = Field(default=None, description="FM1 Show on TV: {tour_id, room} opens that walkthrough full screen on the TV; {} closes it")
-    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|pattern|specific|inspirational|woa|hub|items)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
+    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|vibeboard|pattern|specific|inspirational|woa|hub|items)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
     walk: Optional[str] = Field(default=None, pattern="^(auto|gallery|fallback|unavailable)$", description="PRE1: Welcome / Your home walkthrough mode (TV follows)")
     gal: Optional[dict] = Field(default=None, description="GAL1: Your home player {i, tab photos|2d|3d, page, orbit} (TV follows)")
 
@@ -551,6 +551,12 @@ async def tv_chapter(link, s, f):
         n = min(max(int(s["focus"]["book_page"]), 1), b["total"])
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(book1.assets_of({"pages": [b["pages"][n - 1]]}))}})
         return {"book": {**b["pages"][n - 1], "total": b["total"], "book_title": b["title"]}}
+    if s["chapter"] == "indesign":  # VB1: the Vibe Board on the TV follows the tablet's row / Show All page / board
+        import vb1
+        v, ids = await vb1.tv_view((s.get("focus") or {}).get("vb1"), s.get("sub"))
+        if v:
+            await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(set(ids))}})
+            return {"vb1": v}
     if (s.get("focus") or {}).get("insp_board"):  # INSP1 REQ-1285: the board opened in Present's gallery, full screen on the TV
         import insp1
         b = await insp1.tv_board(s["focus"]["insp_board"])

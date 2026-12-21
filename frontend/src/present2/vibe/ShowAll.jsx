@@ -36,8 +36,8 @@ export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
     <div className="mx-auto grid max-w-[1720px] grid-cols-2 gap-x-4 gap-y-6 px-4 py-6 sm:px-8 lg:grid-cols-4 xl:grid-cols-5" data-testid="vb-showall-grid">
       {list.map((v) => <div key={v.code} className="space-y-2">
         <VibeCard v={v} size="grid" use={inUse(v)} onOpen={() => onOpen(v)} testid={`vb-showall-card-${v.code}`} />
-        {!v.colours_only && <div className="flex gap-2">
-          <button type="button" onClick={() => onUse(v)} className="min-h-[40px] flex-1 rounded-full bg-ink px-3 text-xs font-semibold text-white transition-transform active:scale-[0.98]" data-testid={`vb-showall-use-${v.code}`}>Use this vibe</button>
+        {<div className="flex gap-2">
+          <button type="button" onClick={() => onUse(v)} className="min-h-[40px] flex-1 rounded-full bg-ink px-3 text-xs font-semibold text-white transition-transform active:scale-[0.98]" data-testid={`vb-showall-use-${v.code}`}>{v.colours_only ? "Use these colours" : "Use this vibe"}</button>
           <button type="button" onClick={() => onUse(v)} className={`flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-white ${inUse(v) ? "text-[#A2384B]" : "text-ink"}`} aria-label="Heart this vibe" data-testid={`vb-showall-heart-${v.code}`}>
             <Heart className="h-4 w-4" fill={inUse(v) ? "currentColor" : "none"} /></button>
         </div>}

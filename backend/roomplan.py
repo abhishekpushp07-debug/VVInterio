@@ -358,7 +358,7 @@ async def plan(fid, uid):
             if k not in by and dflt:
                 by[k] = [entry(k, "default", dflt.get("name") or dflt.get("title"), dflt.get("asset_id"), f"default:{dflt.get('id')}")]
         out.append({"id": rm["id"], "name": rm["name"], "vibe": vibe and {"kind": vibe["kind"], "key": vibe["key"], "title": clean_title(vibe.get("title")), "asset_id": vibe.get("asset_id"),
-                                                                       "whole_home": vibe is whole},
+                                                                       "whole_home": vibe is whole, **({"planner": "vb1"} if vibe.get("planner") == "vb1" else {})},
                     "pattern": ({"title": pat.get("title"), "asset_id": pat.get("asset_id"), "source": "hearted"} if pat else
                                 {"title": dp.get("name"), "asset_id": dp.get("asset_id"), "source": "default"} if dp else None),
                     "products": [x for c in sorted(by) for x in by[c]],

@@ -4,7 +4,7 @@ import hashlib
 import json
 
 from pymongo import MongoClient
-from conftest import arun, client_for
+from conftest import client_for
 
 _E = __import__("dotenv").dotenv_values("/app/backend/.env")
 __import__("os").environ.update({k: v for k, v in _E.items() if v is not None})
@@ -37,8 +37,7 @@ def test_merge_covers_every_shown_board_and_alters_nothing():
     assert _boards_sha() == before
     rows = list({v["code"]: v for s in d["sections"] for v in s["boards"] if s["key"] != "whole"}.values())  # "For your whole home" repeats vibes of the style rows
     assert d["count"] == len(rows) and d["by_source"]["inspirational"] == sum(v["source"] == "inspirational" for v in rows)
-    full = {v["code"]: v for v in arun(vb1.merged(force=True))}
-    codes = [b for v in rows for b in v["board_codes"]] + [c for v in rows for c in full[v["code"]]["dupes"]]
+    codes = [b for v in rows for b in v["board_codes"]] + [c for v in rows for c in v["dupes"]]
     assert len(codes) == len(set(codes))
     gallery, page = set(), 0
     while True:

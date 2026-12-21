@@ -16,7 +16,7 @@ export function InDesignShell({ sub, onSub, fid, unitId, flat, showPrices, onFoc
   const [chip, setChip] = useState(null);  // the ♥ just saved, mirrored on the TV
   const [legacy, setLegacy] = useState(false);
   useEffect(() => { api.get("/studio/settings/indesign-view").then((r) => setView(r.data.view)).catch(() => setView("classic")); }, []);
-  useEffect(() => { api.get("/vb1/settings").then((r) => setLegacy(r.data.legacy_tabs)).catch(() => {}); }, []);
+  useEffect(() => { api.get("/vb1/settings").then((r) => { setLegacy(r.data.legacy_tabs); setLegacyKnown(true); }).catch(() => {}); }, []);
   const subs = legacy ? [VB, ...SUBS] : [VB];
   const classic = view === "classic";
   const [seen, setSeen] = useState(new Set());
@@ -24,6 +24,8 @@ export function InDesignShell({ sub, onSub, fid, unitId, flat, showPrices, onFoc
   useEffect(() => { if (want.current && sub !== want.current) return; want.current = null; setLocal(sub); }, [sub]);
   const tab = subs.some(([k]) => k === local) ? local : "vibeboard";
   const pick = (k) => { want.current = k; setLocal(k); onSub(k); };  // switch at once; the meeting / TV follow when the save lands
+  const [legacyKnown, setLegacyKnown] = useState(false);
+  useEffect(() => { if (legacyKnown && local !== tab) pick(tab); }, [legacyKnown, local, tab]);  // eslint-disable-line react-hooks/exhaustive-deps -- VB1: a stale old sub-tab → the meeting / TV move to Vibe Board
   return <main className="mt-8" data-testid="p2-indesign">
     <nav className="mx-auto mb-6 flex max-w-[1500px] gap-6 overflow-x-auto border-b border-ink/10" data-testid="p2-indesign-tabs">{subs.map(([k, l]) => <button key={k} onClick={() => pick(k)}
       className={`-mb-px whitespace-nowrap border-b-2 pb-3 text-sm font-semibold transition-colors ${tab === k ? "border-ink text-ink" : "border-transparent text-ink/45 hover:text-ink/80"}`} data-testid={`p2-sub-${k}`}>{l}</button>)}</nav>

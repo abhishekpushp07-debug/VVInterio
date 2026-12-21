@@ -20,6 +20,7 @@ import Starter from "./pages/Starter";
 import InspirationBoards from "./pages/insp1/InspirationBoards";
 import TagsStudio from "./pages/cat1/TagsStudio";
 import ImageLibrary from "./pages/lib1/ImageLibrary";
+import VibeSearch from "./pages/lib1/VibeSearch";
 import HomeJewels from "./pages/hj1/HomeJewels";
 import AiSettings from "./pages/studio/AiSettings";
 import FreshStart from "./pages/studio/FreshStart";
@@ -219,6 +220,7 @@ export default function StaffRoutes() {
         <Route path="studio/moodboards" element={<BoardsAdmin />} />
         <Route path="studio/tags" element={<TagsStudio />} />
         <Route path="studio/image-library" element={<ImageLibrary />} />
+        <Route path="studio/vibe-search" element={<VibeSearch />} />
         <Route path="studio/home-jewels" element={<HomeJewels />} />
         <Route path="studio/ai" element={<AiSettings />} />
         <Route path="studio/fresh-start" element={<FreshStart />} />

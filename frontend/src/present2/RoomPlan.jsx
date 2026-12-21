@@ -18,6 +18,19 @@ export function useRoomPlan(sid, dep) {
   return { plan, setPlan, load };
 }
 
+// VB1: the room's vibe board as a thumbnail with where it comes from (this room's own board or the Whole home one)
+export function VibeHead({ room, testid }) {
+  if (!room?.vibe) return null;
+  const v = room.vibe;
+  return <div className="flex items-center gap-3" data-testid={testid}>
+    {v.asset_id ? <SafeImg src={src(`/api/media/${v.asset_id}/card`)} alt="" title={v.title} small className="h-14 w-11 shrink-0 rounded-lg object-cover ring-1 ring-ink/10" /> : <span className="h-14 w-11 shrink-0 rounded-lg bg-paper-2" />}
+    <span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/45">{v.whole_home ? "Whole home vibe" : "This room's vibe"}</span>
+      <span className="block truncate font-serif text-lg text-ink">{v.title}</span></span>
+  </div>;
+}
+
+const replacing = (p, room) => p.source === "hearted" && p.replaces && (room.vibe?.planner === "vb1" || fresh(p.at));
+
 function Row({ p, room, sid, setPlan }) {
   const toggle = (on) => api.post(`/roomplan/${sid}/${on ? "tick" : "skip"}`, { room_id: room.id, category: p.category, item_ref: p.item_ref || "" })
     .then((r) => {
@@ -38,7 +51,7 @@ function Row({ p, room, sid, setPlan }) {
     <span className="min-w-0 flex-1"><span className="block text-[11px] uppercase tracking-[0.14em] text-ink/45">{p.category}</span>
       <span className={`block truncate text-sm ${p.source === "skipped" || p.source === "off" ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
       {p.credit?.name && <span className="block text-[10px] text-ink/45" data-testid="plan-credit">Photo: {p.credit.name}{p.credit.licence ? ` · ${p.credit.licence}` : ""}</span>}
-      {p.source === "hearted" && p.replaces && fresh(p.at) && <span className="text-xs font-semibold text-[#A2384B]" data-testid="plan-replaces">Replaces {p.replaces}</span>}</span>
+      {replacing(p, room) && <span className="text-xs font-semibold text-[#A2384B]" data-testid="plan-replaces">Replaces {p.replaces}</span>}</span>
     <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${TONE[p.source]}`} data-testid="plan-label">{p.label}</span>
     {tickable && <button type="button" onClick={() => toggle(p.source === "skipped")} aria-label={p.source === "skipped" ? "Include" : "Leave out"}
       className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors ${p.source === "skipped" ? "border-ink/20 text-transparent hover:text-ink/40" : "border-ink bg-ink text-white"}`} data-testid="plan-tick"><Check className="h-4 w-4" /></button>}
@@ -81,7 +94,8 @@ function PickPicture({ p, sid, setPlan }) {
 export function PlanStrip({ room, sid, setPlan }) {
   if (!room || (!room.products.length && !room.vibe)) return null;
   return <div className="rounded-3xl bg-white/70 px-5 py-3 ring-1 ring-ink/5" data-testid={`plan-room-${room.id}`}>
-    <p className="text-xs text-ink/55">Room plan{room.vibe ? ` · vibe: ${room.vibe.title}${room.vibe.whole_home ? " (Whole home)" : ""}` : ""}{room.pattern ? ` · pattern: ${room.pattern.title}` : ""}</p>
+    {room.vibe?.planner === "vb1" ? <div className="flex flex-wrap items-center justify-between gap-2 pb-2"><VibeHead room={room} testid={`plan-vibe-${room.id}`} />{room.pattern && <span className="text-xs text-ink/55">Pattern: {room.pattern.title}</span>}</div>
+      : <p className="text-xs text-ink/55">Room plan{room.vibe ? ` · vibe: ${room.vibe.title}${room.vibe.whole_home ? " (Whole home)" : ""}` : ""}{room.pattern ? ` · pattern: ${room.pattern.title}` : ""}</p>}
     <ul className="divide-y divide-ink/5">{room.products.map((p, i) => <Row key={`${p.category}${i}`} p={p} room={room} sid={sid} setPlan={setPlan} />)}</ul>
   </div>;
 }

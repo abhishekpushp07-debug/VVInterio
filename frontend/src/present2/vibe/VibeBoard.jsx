@@ -31,7 +31,7 @@ export function useVibeState(sid) {
   useEffect(() => { load(); }, [load]);
   const inUse = useCallback((v) => {
     const codes = new Set([v.code, ...(v.boards || []).map((b) => b.code)]);
-    const names = Object.entries(st.use).filter(([, u]) => codes.has(u.code) || (v.board_codes || []).includes(u.code)).map(([k]) => (k === "whole" ? "Whole home" : st.spaces.find((s) => s.id === k)?.name)).filter(Boolean);
+    const names = Object.entries(v.colours_only ? st.colours || {} : st.use).filter(([, u]) => codes.has(u.code) || (v.board_codes || []).includes(u.code)).map(([k]) => (k === "whole" ? "Whole home" : st.spaces.find((s) => s.id === k)?.name)).filter(Boolean);
     return names.length ? (names.length > 2 ? `${names[0]} +${names.length - 1}` : names.join(" · ")) : null;
   }, [st]);
   return { st, load, inUse };
@@ -60,6 +60,6 @@ export default function VibeBoard({ sid, patch }) {
     {all && <ShowAll row={all} inUse={inUse} onOpen={openBoard} onUse={(v) => setUse({ v, board: { code: v.code, asset_id: v.asset_id } })} onClose={() => { setAll(null); tv({}); }} onPage={(p) => tv({ row: all.key, page: p })} />}
     {open && <BoardDetail code={open} inUse={(v) => inUse(codesOf[v.code] ? { ...v, ...codesOf[v.code] } : v)} onUse={(v, board) => setUse({ v, board })} onClose={() => { setOpen(null); tv(all ? { row: all.key } : {}); }}
       onBoard={(x) => tv({ board: x.board.code })} />}
-    {use && <UsePicker sid={sid} v={use.v} board={use.board} st={st} onDone={load} onClose={() => setUse(null)} />}
+    {use && <UsePicker sid={sid} v={use.v} board={use.board} st={st} onDone={load} onClose={() => setUse(null)} onSaved={(text) => tv({ board: use.board.code, toast: text })} />}
   </div>;
 }

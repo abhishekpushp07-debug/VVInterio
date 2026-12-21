@@ -3,19 +3,20 @@ import { toast } from "sonner";
 import { BookOpen, Download, SlidersHorizontal, X } from "lucide-react";
 import { api, errMsg, media } from "../lib/api";
 import { BookReader } from "../pages/book1/BookReader";
-import { TONE, useRoomPlan } from "./RoomPlan";
+import { TONE, VibeHead, useRoomPlan } from "./RoomPlan";
 import { SafeImg } from "../components/SafeImg";
 import { useHeart } from "./HeartHub";
 
 // BOOK2 — Summary for every VV family, any time: "Your choices" by room (HRT1 data), Preview book (Draft), staff Draft PDF + Book options. No prices.
 const LABEL = { home: "Your home", indesign: "InDesign hearts", rooms: "Each room", inspiration: "Inspiration", closing: "Closing", colours: "Colours", loved: "Loved", selections: "Selections" };
 
-function PlanList({ room }) {  // SEL1: the room plan, each product with its source
+function PlanList({ room }) {  // SEL1: the room plan, each product with its source (VB1: the room's vibe board first)
   if (!room?.products.length) return null;
-  return <ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{room.products.map((p, i) => <li key={i} className="flex items-baseline gap-2">
+  const vb = room.vibe?.planner === "vb1";
+  return <>{vb && <div className="mt-3"><VibeHead room={room} testid={`book2-vibe-${room.id}`} /></div>}<ul className="mt-3 space-y-1 text-xs" data-testid={`book2-plan-${room.id}`}>{room.products.map((p, i) => <li key={i} className="flex items-baseline gap-2">
     <span className="w-28 shrink-0 break-words text-[10px] uppercase leading-4 tracking-[0.1em] text-ink/45">{p.category}</span>
     <span className={`min-w-0 flex-1 truncate ${["off", "skipped"].includes(p.source) ? "text-ink/40 line-through" : "text-ink"}`}>{p.title}</span>
-    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${TONE[p.source]}`} data-testid="book2-plan-label">{p.label}</span></li>)}</ul>;
+    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${TONE[p.source]}`} data-testid="book2-plan-label">{p.label}{vb && p.source === "hearted" && p.replaces ? ` · replaces ${p.replaces}` : ""}</span></li>)}</ul></>;
 }
 
 export function YourChoices({ sid }) {

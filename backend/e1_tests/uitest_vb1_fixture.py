@@ -32,8 +32,8 @@ def flat(o, tag):
     return {"borrow": b, "family": v["customer"], "unit": v["unit"], "session": sid, "rooms": rooms}
 
 
-def whole(o, sid, code, title="uitest Moonlight"):
-    r = o.post(f"/card1/{sid}/heart", json={"key": f"board:{code}", "kind": "board", "title": title, "whole": True, "look": True, "planner": "vb1"})
+def whole(o, sid, code, title="uitest Moonlight", pic=None):
+    r = o.post(f"/card1/{sid}/heart", json={"key": f"board:{code}", "kind": "board", "title": title, "whole": True, "look": True, "planner": "vb1", "asset_id": pic})
     assert r.status_code == 200, r.text
     return r.json()
 
@@ -50,9 +50,9 @@ def make(o, own=""):
     db.boards.insert_one(dict(b))
     pic = db.assets.find_one({"source": "gal1", "width": {"$gte": 1200}}, {"_id": 0, "id": 1})["id"]
     moon = flat(o, "VB1 moonlight" + own)
-    whole(o, moon["session"], b["code"])
+    whole(o, moon["session"], b["code"], pic=pic)
     beds = flat(o, "VB1 beds3" + own)
-    whole(o, beds["session"], b["code"])
+    whole(o, beds["session"], b["code"], pic=pic)
     for n, room in enumerate(BEDROOMS, 1):
         heart_bed(o, beds, room, n, pic)
     return {"board": b["code"], "moonlight": moon, "beds3": beds, "pic": pic}

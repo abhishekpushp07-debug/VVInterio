@@ -117,6 +117,11 @@ def jewel_tile(i):  # HJ3: jewels print from the large variant; the JSON reader 
     return {**tile(i), "img": f"/api/media/{i['asset_id']}/large", "variant": "large"} if i.get("asset_id") else tile(i)
 
 
+def vbr(room_plan):
+    """VB1: this room follows a 'Use this vibe' choice — its hearted products say what they replace."""
+    return (room_plan.get("vibe") or {}).get("planner") == "vb1"
+
+
 def loved_pages(title, groups, eyebrow, per=PER_LOVED):
     out = []
     for name, its in groups:
@@ -146,10 +151,12 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
                       "flat_type": " · ".join(x for x in (nm.get("code") and f"Flat {nm['code']}", nm.get("tower"), floor) if x)})
         pages += await plan_pages(uid)
     rooms = h["rooms"]
+    vb = bool(await db.card1_selections.find_one({"family_id": fid, "unit_id": uid, "planner": "vb1"}, {"_id": 1}))  # VB1: books of families without a VB1 choice stay as they were
     if on(opts, "indesign"):
         gs = [(sp["name"], [i for i in sp["looks"] + sp["picks"] if i.get("kind") in LOOKS]) for sp in rooms]
-        gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") in LOOKS]))
-        pages += loved_pages("InDesign", [g for g in gs if g[1]], eyebrow)
+        whole = ("Whole home", [i for i in h["whole"]["items"] if i.get("kind") in LOOKS])
+        gs = [whole] + gs if vb else gs + [whole]  # VB1: the Whole home vibe page first, with its board picture, then each room's own vibe
+        pages += loved_pages("Your vibe" if vb else "InDesign", [g for g in gs if g[1]], eyebrow)
     if on(opts, "rooms"):
         import roomplan  # SEL1: room pages come from the plan — hearted wins, the vibe fills the rest, each row with its source
         pl = {r["id"]: r for r in (await roomplan.plan(fid, uid))["rooms"]}
@@ -157,7 +164,8 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False):
         for sp in rooms:
             rp = pl.get(sp["id"]) or {"products": [], "missing": [m["category"] for m in sp["missing"]]}
             its = sp["looks"] + ([sp["pattern"]] if sp["pattern"] and sp["pattern"]["state"] != "missing" else []) + sp["patterns"] + \
-                [{"title": p["title"], "asset_id": p.get("asset_id"), "label": f"{p['category'].capitalize()} · {p['label']}", "plan": True} for p in rp["products"] if p["source"] not in ("off", "skipped")]
+                [{"title": p["title"], "asset_id": p.get("asset_id"), "label": f"{p['category'].capitalize()} · {p['label']}" + (f" · replaces {p['replaces']}" if vbr(rp) and p.get("replaces") else ""),
+                  "plan": True} for p in rp["products"] if p["source"] not in ("off", "skipped")]
             groups.append({"name": short(sp["name"], 40), "size": sp.get("size"), "items": [{**x, "title": short(x.get("title"))} for x in its],
                            "missing": rp["missing"]})
         from book1 import EMPTY

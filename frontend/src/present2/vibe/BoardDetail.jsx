@@ -30,7 +30,7 @@ export function BoardDetail({ code, inUse, onUse, onClose, onBoard }) {
   return <div className="fixed inset-0 z-[60] overflow-y-auto bg-paper" role="dialog" aria-modal="true" aria-label={v?.title || "Vibe board"} data-testid="vb-detail">
     <header className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-paper/90 px-4 py-3 backdrop-blur-xl sm:px-8">
       <button type="button" onClick={onClose} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink hover:bg-paper-2" data-testid="vb-detail-back"><ArrowLeft className="h-4 w-4" />Back</button>
-      {v && !v.colours_only && <button type="button" onClick={() => onUse(v, d.board)} className="min-h-[44px] rounded-full bg-ink px-6 text-sm font-semibold text-white transition-transform active:scale-[0.98]" data-testid="vb-detail-use">Use this vibe</button>}
+      {v && <button type="button" onClick={() => onUse(v, d.board)} className="min-h-[44px] rounded-full bg-ink px-6 text-sm font-semibold text-white transition-transform active:scale-[0.98]" data-testid="vb-detail-use">{v.colours_only ? "Use these colours" : "Use this vibe"}</button>}
     </header>
     {!d && <div className="mx-auto grid max-w-[1500px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.15fr_1fr]" data-testid="vb-detail-loading"><div className="aspect-[4/5] animate-pulse rounded-[28px] bg-paper-2" /><div className="space-y-4"><div className="h-10 w-2/3 animate-pulse rounded-full bg-paper-2" /><div className="h-4 w-1/2 animate-pulse rounded-full bg-paper-2" /></div></div>}
     {d?.error && <p className="px-8 py-16 text-center text-sm text-[#A2384B]" role="alert" data-testid="vb-detail-error">Couldn't load this board — try again. {d.error}</p>}

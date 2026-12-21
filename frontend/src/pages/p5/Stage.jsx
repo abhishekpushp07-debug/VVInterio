@@ -14,6 +14,7 @@ import { BookPage } from "../book1/BookPage";
 import { DraftMark } from "../book1/BookReader";
 import { WelcomeTableau } from "../../components/meeting/WelcomeTableau";
 import { TvGallery } from "../../present2/TvGallery";
+import { TvVibe } from "../../present2/vibe/TvVibe";
 
 // FIT1 REQ-815: the TV follows Fits my rooms / World of Aesthetics: pictures and fit captions only (no specs, prices or staff notes)
 const TvFitVisual = ({ o, t, className }) => (o.picture ? <img src={tvPic(o.picture, t)} alt={o.caption} className={`object-cover ${className}`} /> : null);  // LIB1: never a to-scale sketch on the TV
@@ -132,6 +133,7 @@ export function Stage({ s, onPlay, tvToken }) {
   if (s.vibe) return <div className="mx-auto flex h-full max-w-[1100px] justify-center overflow-y-auto" data-testid="tv-vibe"><img src={tvMedia(s.vibe.asset_id, tvToken, "large")} alt={s.vibe.title} className="w-full max-w-[900px] object-contain" /></div>;
   if (s.book) return <div className="relative mx-auto max-w-[1500px]" data-testid="tv-book">{s.book.draft && <DraftMark when={s.book.draft} tv />}<BookPage p={s.book} img={(id) => tvMedia(id, tvToken, "large")} himg={(h) => (h?.asset_id ? tvMedia(h.asset_id, tvToken, "large") : h?.img || null)} /></div>;
   if (s.inspiration) return <><TvHeart h={s.inspiration.heart} /><TvInspiration b={s.inspiration} t={tvToken} /></>;
+  if (s.vb1 && tvToken) return <TvVibe v={s.vb1} t={tvToken} />;  // VB1
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
   if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <><TvHeart h={s.colours.heart} /><TvColours v={s.colours} t={tvToken} /></>;
   if (tvToken && ch.key === "flat" && s.gallery) return <TvGallery g={s.gallery} token={tvToken} />;  // GAL1
