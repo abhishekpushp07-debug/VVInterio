@@ -1,6 +1,6 @@
 // MEET3 components/cus/ConfirmedSelections.jsx on the phone: frozen meeting versions + Selection reviews; the PDF is made here
 // in the background (Create PDF / Make again / Retry), then Download / Share opens the system share sheet. Earlier revisions stay.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
@@ -39,7 +39,10 @@ export function ConfirmedSelections({ fid }: { fid: string }) {
   const [d, setD] = useState<any>(null);
   const load = useCallback(() => api(`/meet3/families/${fid}/confirmed`).then(setD).catch((e) => setD({ error: errMsg(e), rows: [] })), [fid]);
   useEffect(() => { load(); }, [load]);
+  const toast = useToast();
   const making = d?.rows?.some((r: any) => r.pdf === "making");
+  const was = useRef(false);
+  useEffect(() => { if (was.current && !making && d && !d.error) toast("PDF ready"); was.current = !!making; }, [making]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!making) return undefined; const t = setInterval(load, 3000); return () => clearInterval(t); }, [making, load]);  // "PDF ready" without a reload
   if (!d) return <Loading testID="confirmed-loading" />;
   return <View style={{ gap: 10 }} testID="confirmed-selections">
