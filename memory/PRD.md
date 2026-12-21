@@ -912,3 +912,11 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - Confirm for every family: older families freeze their plan (pre5 pipeline, GAL2 fallback + Ref); Summary opens on the new version. Versions store plan_sig + plan; tick/untick flips "Changed since" (pre-SEL1 versions only by later edits).
 - Fixture uitest SEL1 (e1_tests/uitest_sel1_fixture.py; ids in memory/product/sel1/fixture.json). Tests: e1_tests/test_tscheck_sel1.py (14). Plan 10–16 ms. SHA: frozen 8 / older 6 / versions 139 → zero diff.
 - SEL1 follow-ups: older plan = Customise view; board items → library pictures (precision-first: all words + same head noun, or fuzzy ≥0.75 + head with only shape words missing; 233/3,142 = 7.4%, 50/50 sample), 'Pick a picture' per-board staff override with Undo; 360 plan PDF → 3D pages; TV plan rows with pictures.
+
+## Phase 34 · MEET3 (Dec 2026)
+- Confirm only freezes the version: no book, no PDF, no storage. It is idempotent and works with nothing chosen, for a VV flat with or without a model and for older families.
+- New Owner switch "PDF in meeting", default OFF.
+- Summary: "Products from the vibe" with a Keep toggle per product, plus a glowing Final confirmation button.
+- New "Confirmed selections" card on the Families and VV profiles: a background PDF job (r1…rN) and in-app download. The Families list gets a "PDF to make" chip.
+- Not changed: selection-review confirm.
+- Pre-existing failures: test_tscheck_fix1_public (4 tests, "Model not found" fixture).
