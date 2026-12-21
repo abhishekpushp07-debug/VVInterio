@@ -2,7 +2,6 @@
 import hashlib
 import json
 import os
-import re
 import sys
 import time
 
@@ -13,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
 from uitest_book2_fixture import drop, make  # noqa: E402
 from uitest_card1_fixture import db  # noqa: E402
-from book2_snapshot import sha_live  # noqa: E402
+from book2_snapshot import sha_live  # noqa: E402,F401  (kept for other BOOK2 checks)
 
 NAME = "tscheck-book2-qa"
 
@@ -80,27 +79,42 @@ def test_confirm_prompt_then_rich_version_sha(fx):
     assert pdf[:4] == b"%PDF" and hashlib.sha256(pdf).hexdigest() == doc["pdf_sha256"]
 
 
+SNAP_DATE = "20 December 2026"  # the cover date printed when sha_before.json was taken (20 Dec 2026, 03:11 UTC = 08:41 IST)
+
+
 def test_older_books_unchanged_vs_sha_before(fx):
-    o = fx["o"]
+    """Older books are rebuilt on request and their cover carries the build date (IST); compared with the cover date pinned to the snapshot's."""
+    import subprocess
     sb = json.load(open("/app/memory/product/book2/sha_before.json"))["older_books"]
-    norm = lambda b: re.sub(rb"/CreationDate \(.*?\)|/ModDate \(.*?\)|/ID\s*\[.*?\]", b"", b, flags=re.S)
-    bad, checked = [], 0
-    for fid, want in list(sb.items())[:15]:
-        if not isinstance(want, str):
-            continue
-        f = db.projects.find_one({"id": fid}, {"flats": 1})
-        if not f:  # REL2: a uitest family rebuilt since the snapshot (new id) — nothing to compare
-            continue
-        uid = ((f.get("flats") or [{}])[0]).get("unit_id")
-        r = o.get(f"/book/families/{fid}/pdf", params={"unit_id": uid}, timeout=120)
-        if r.status_code != 200:
-            bad.append((fid, r.status_code)); continue
-        checked += 1
-        got = (sha_live(r.content),)
-        if want not in got:
-            bad.append((fid, "sha"))
-    print("checked", checked)
-    assert checked and not bad, bad
+    fids = [fid for fid, want in list(sb.items())[:15] if isinstance(want, str)]
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "book2_pinned.py"), SNAP_DATE, ",".join(fids)],
+                       capture_output=True, text=True, timeout=280)
+    got = json.loads(r.stdout.strip().splitlines()[-1])  # REL2: a uitest family rebuilt since the snapshot (new id) is simply absent
+    bad = [(fid, got[fid]) for fid in got if got[fid] != sb[fid]]
+    print("checked", len(got))
+    assert got and not bad, bad
+
+
+def test_cover_date_is_today_in_ist():
+    import book1
+    from datetime import datetime as real, timezone
+
+    class At(real):
+        t = None
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.t.astimezone(tz) if tz else cls.t
+
+    was = book1.datetime
+    book1.datetime = At
+    try:
+        At.t = real(2026, 12, 20, 20, 0, tzinfo=timezone.utc)  # 01:30 IST on 21 Dec — the UTC date is still the 20th
+        assert book1.today() == "21 December 2026"
+        At.t = real(2026, 12, 20, 18, 0, tzinfo=timezone.utc)  # 23:30 IST on 20 Dec
+        assert book1.today() == "20 December 2026"
+    finally:
+        book1.datetime = was
 
 
 def test_draft_pdf_content_and_speed(fx):

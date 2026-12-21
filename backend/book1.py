@@ -1,8 +1,9 @@
 """BOOK1 — "Your beautiful home as imagined": the Summary as a book. Pages come from the Selection snapshot (when a design is chosen), the flat's rooms in
 flat order, and the family's hearts (Specific, Inspirational, WoA) placed in their rooms. No prices anywhere. A4 landscape PDF via reportlab."""
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Response
 from starlette.concurrency import run_in_threadpool
@@ -10,6 +11,13 @@ from starlette.concurrency import run_in_threadpool
 import selection as SEL
 from core import db
 from families import display_name, front
+
+IST = ZoneInfo("Asia/Kolkata")
+
+
+def today():
+    """The book's cover date: today in India (IST), never the UTC date (a book built 00:00–05:30 IST is dated that Indian day)."""
+    return datetime.now(IST).strftime("%-d %B %Y")
 from pres2 import area_room
 from pool1 import AREA_KEY, BED, base_rows
 
@@ -114,7 +122,7 @@ async def build(fid, unit_id, user):
     sp = st and st.get("hero") and await db.pictures.find_one({"id": st["hero"]}, {"_id": 0, "asset_id": 1})
     hero = (sp or {}).get("asset_id") or next((p for r in snap["rooms"] for p in r.get("pictures") or []), None) or next((h.get("asset_id") for h in hearts if h.get("asset_id")), None)
     pages.append({"kind": "cover", "title": TITLE, "title_hi": TITLE_HI, "family": display_name(c["f"]["family"]["name"]), "place": " · ".join(x for x in (proj, fl.get("label")) if x),
-                  "date": datetime.now(timezone.utc).strftime("%-d %B %Y"), "hero": hero, "style": (snap.get("style") or {}).get("label")})
+                  "date": today(), "hero": hero, "style": (snap.get("style") or {}).get("label")})
     pages.append({"kind": "home", "title": "Your home", "plan": (snap.get("plan2d") or {}).get("asset_id"), "rooms": [{"name": r["name"], "size": size_of(r)} for r in rooms],
                   "flat_type": (fl.get("flat_type") or {}).get("name")})
     swatches, materials = [], []
