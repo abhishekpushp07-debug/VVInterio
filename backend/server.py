@@ -218,6 +218,10 @@ import vb1  # noqa: E402
 app.include_router(vb1.router)
 import note1  # noqa: E402
 app.include_router(note1.router)
+import drm1  # noqa: E402
+import clientlog  # noqa: E402
+app.include_router(drm1.router)
+app.include_router(clientlog.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)

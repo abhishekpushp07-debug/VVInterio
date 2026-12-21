@@ -1,0 +1,15 @@
+{
+ "counts": {
+  "selections": 368,
+  "versions": 215,
+  "boards": 675,
+  "woa": 1732
+ },
+ "pdf2_entry": "pdf_jobs row (place_kind drm1, pdf2 block) \u2192 pdf1.ensure() \u2192 pdf1_worker.process \u2192 pdf2_text.run (free: text, OCR via pdf3_free with the memory guard, suggestions)",
+ "woa": "lib1_inventory row (method staff) \u2192 woa_lib1.upsert([sha]) (new aisle waits for 6 in woa_lib1_waiting)",
+ "vibe_board": "boards (collection 'Meeting upload') \u2192 vb1.merged() source 'meeting' \u2192 row 'From our meetings'",
+ "planner": "card1_selections row (drm1, planner vb1) \u2192 roomplan.plan: source 'upload' / 'Your upload', newer wins only in rooms with an upload",
+ "drm1_uploads_real": 0,
+ "families_with_hearts": 81,
+ "test_families_like": "uitest|tscheck"
+}

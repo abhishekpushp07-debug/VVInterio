@@ -1,6 +1,6 @@
-# DRM1 — "Upload your dream": every upload becomes company library + the family's choice (Phase 29)
+# DRM1 — "Upload your dream": every upload becomes company library + the family's choice (Phase 30, 25 pockets)
 
-Phase version: phase-29 (drm1). Plan: plan_vibe.md → 29. This supersedes the "Upload your dream" part of note1/requirement.md: NOTE1 keeps only Notes + Remarks.
+Phase version: phase-30 (drm1). Plan: plan_vibe.md → 30. This supersedes the "Upload your dream" part of note1/requirement.md: NOTE1 keeps only Notes + Remarks.
 
 **Owner, 20 Dec:**
 - "At last page just above confirm add a tab named Upload your dream where the presenter can add images with tags in caption or a PDF with caption from their computer… the user might upload a picture which the customer gives them or from somewhere."
@@ -44,6 +44,46 @@ Right above Confirm, staff can drop in anything the customer brings: product pic
 - **Fresh start:** uploads and their family links belong to group (a). Library items that are already published belong to the company and are kept.
 - **Tests:** tiny local files; pdf2 free path only; AI blocked by the test gate.
 
+
+## Alignment with LIB1 / VB1 / NOTE1 (CTO, 21 Dec — overrides older wording above where they differ)
+- **Categories:** use the LIB1 taxonomy (54 categories, `GET /api/lib1/taxonomy`) and its room-fit table. The chips are the room's fitting categories plus "Other…". Preselection is free: `taxonomy.of()` on the file name and caption.
+- **Staff choice wins:** the category and room staff pick are stored as a **staff** decision in `lib1_inventory` (precedence staff > AI > rule > CLIP > metadata). On live, LIB1-LIVE may read the picture within its ₹200/month cap to add tags and palette only. It never changes a staff category.
+- **WoA:** product uploads and saved PDF products are inventory rows with source "Meeting upload" (family/unit link, caption, tags), filed through `woa_lib1.upsert()` into their category aisle at once. If the category has no aisle yet (<6 cards), the item is shown in Studio → Image library ("waiting for 6") and still counts for the family.
+- **Vibe Board:** vibe uploads are VB1 library boards with source "Meeting upload". They appear in a Vibe Board row "From our meetings" (newest first) and in Vibe search. A vibe upload with a style fills the room's empty categories from that style's look (as specified). Seen products read from it never auto-fill (VB1 rule).
+- **Room plan:** uploads enter the SEL1/VB1 planner as "Your upload" with planner stamp vb1. Families without a VB1 stamp are otherwise read with the legacy rules; only the room that received the upload changes.
+- **Book:** uploads appear on the SEL1/VB1 room pages next to the NOTE1 notes blocks. Amounts in captions print as "(amount discussed)" (NOTE1 rule).
+- **PDF on live:** the free reader runs in the separate worker with the free-memory guard. If OCR is skipped for memory, the review sheet still opens with what the text layer gave and says "Some pages couldn't be read — add products by hand".
+- **Errors:** every failure shows a Ref, including envelope-less proxy errors. The client makes a Ref and logs it.
+- **Journey IDs:** JRN-1777 to JRN-1790 (no clash with NOTE1 1764–1770 or LIB1 1792–1807).
+
+## The 25 pockets
+0. Client-side Ref for envelope-less errors (NOTE1 tester note), shared helper.
+1. Audit + snapshot: pdf2 pipeline entry points, WoA/woa_lib1 upsert, VB1 sources, planner hooks; hearts/selections/versions/board SHAs.
+2. `drm1_uploads` model + API (create via storage adapter, sha dedupe, limits 15/25 MB, 40 per home, heic→jpg), OpenAPI.
+3. Upload panel above Confirm in Heart + Summary (one component); drag-drop, multi-file, per-file progress.
+4. Per-file kind chip (Product / Vibe / PDF) with smart defaults; caption (required, ≤120), tag chips.
+5. Room + category chips from the room-fit table; free preselection from file name + caption.
+6. Save product upload → staff-decision inventory row + woa_lib1.upsert (aisle at once; "waiting for 6" rule).
+7. Product upload → planner "Your upload", replaces the vibe product; newer-wins with a heart; "Replaces …" + Undo.
+8. Vibe upload → VB1 board (source Meeting upload) + room vibe; style look fill; "From our meetings" row.
+9. PDF upload → existing free reader in the worker; status chip; memory-guard message.
+10. In-meeting review sheet (reuse pdf2 components): thumbnails, boxes, title/category/room, untick, box adjust + Undo.
+11. "Read with AI" button (estimate, $0.50 cap, pdf2 switch, never automatic).
+12. "Add N products" → inventory + WoA + planner, "Needs review" for low confidence.
+13. Remove upload + Undo (10 s); published library items never deleted.
+14. Studio → Image library / WoA "From meetings" and Vibe Board "From meetings": re-categorise, move room, retitle, hide, with Undo; Owner/Designer only.
+15. Live visibility to other families ≤10 s (cache invalidation).
+16. Viewer: uploads in the shared viewer with caption + tags; PDFs in the in-app PDF viewer (no new tab).
+17. TV mirror of an opened upload / PDF page ≤2 s; no prices.
+18. Book: uploaded products on room pages by category with picture, title, caption; uploaded vibe as the room vibe image.
+19. Book: "From your PDF" note (caption + pages); no raw PDF pages; amounts masked.
+20. Errors: too large, caption missing, 41st upload, unreadable PDF, storage fault, all with Ref.
+21. Roles (Estimator view-only; publish-edit Owner/Designer); Fresh start group (a) for uploads, library items kept.
+22. Speed: 5 MB jpg to room plan ≤6 s (plan ≤3); FIX1 complex PDF to review ≤3 min.
+23. Layouts 1280 / 1024 / 390 + TV; Q-2003 screenshots.
+24. Tests (fixture with tiny local files, AI gated, 0 calls) + snapshot diff.
+25. Independent E2E (CTO-run tester).
+
 ## Functional requirements
 - REQ-2398 [always] An "Upload your dream" panel shall appear directly above Confirm in Heart and in Summary.
 - REQ-2399 [event] When files are dropped or chosen, the system shall upload each with its own progress.
@@ -73,7 +113,7 @@ Right above Confirm, staff can drop in anything the customer brings: product pic
 
 ## Quality
 Q-1997 Tag: Drm.Speed  Scale: s from dropping a 5 MB jpg to it showing in the room plan (preview)  Meter: timing, 3 runs  Must: ≤ 6  Plan: ≤ 3
-Q-1998 Tag: Drm.Pdf  Scale: min from uploading the 12-page complex FIX1 PDF to the review sheet (free path)  Meter: timing  Must: ≤ 3  Plan: ≤ 1.5
+Q-1998 Tag: Drm.Pdf  Scale: min from uploading the 8-page complex FIX1 PDF (the real fixture) to the review sheet (free path)  Meter: timing  Must: ≤ 3  Plan: ≤ 1.5
 Q-1999 Tag: Drm.Place  Scale: % of fixture product uploads + PDF products landing in the right room + category without a staff fix  Meter: fixture answer key  Must: ≥ 80  Plan: ≥ 90 (estimate)
 Q-2000 Tag: Drm.Live  Scale: s from saving an upload to it showing in another family's WoA aisle  Meter: API timing  Must: ≤ 10  Plan: ≤ 3
 Q-2001 Tag: Drm.Taps  Scale: taps from dropping a picture to it saved in the right room/category (preselection correct)  Meter: browser script  Must: ≤ 4  Plan: 2

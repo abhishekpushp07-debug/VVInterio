@@ -1,0 +1,14 @@
+{
+ "vb1": {
+  "family": "83932600f4d6",
+  "unit": "aaf80f8556ec",
+  "session": "2a030eed3feb"
+ },
+ "older": {
+  "family": "470ed08153df",
+  "unit": "d8b0946e3718",
+  "session": "b3c7cdd5bdc3"
+ },
+ "files": "/app/memory/product/drm1/files",
+ "removed": 1
+}

@@ -15,7 +15,7 @@ VARIANTS = {"thumb": (320, 320, 66), "card": (640, 640, 70), "large": (1600, 160
 EXT = {"image/webp": "webp", "image/jpeg": "jpg", "image/png": "png"}
 
 
-def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict, put=None, derived: int | None = None) -> dict:
+def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict, put=None, derived: int | None = None, only_original: bool = False) -> dict:
     """Blocking: hash, derive, upload. Returns the asset document. STO3: derived files (HJ candidates, LIB1 crops) pass derived=<long side> —
     WebP only (thumb, card, large ≤ that side), no original; real uploads keep their original."""
     sha = hashlib.sha256(data).hexdigest()
@@ -30,6 +30,10 @@ def make_asset(source: str, source_key: str, data: bytes, mime: str, meta: dict,
     if not derived:
         orig = put(f"{base}/original.{EXT.get(mime, 'bin')}", data, mime)
         variants["original"] = {"path": orig["path"], "w": w, "h": h, "bytes": len(data), "mime": mime, "store": "supabase" if orig["path"].startswith("sb://") else "emergent"}
+    if only_original:  # DRM1: the original first; card / large / thumb follow in the background (readers fall back to the original until then)
+        variants.update({k: {**variants["original"], "pending": True} for k in VARIANTS})
+        return {"id": asset_id, "source": source, "source_key": source_key, "sha256": sha, "mime": mime, "width": w, "height": h, "variants": variants,
+                "audience": "Private", "meta": meta, "status": "stored", "created_at": now_iso()}
     rgb = img.convert("RGB") if img.mode not in ("RGB", "RGBA") else img
     for name, (mw, mh, q) in ({**VARIANTS, "large": (derived, derived, 82)} if derived else VARIANTS).items():
         d = rgb.copy()
@@ -150,6 +154,6 @@ async def _serve(asset_id, variant):
         except Exception:
             raise AppError(502, "The image store is not answering. Try again shortly")
         hit = (data, v["mime"])
-        if variant != "original":
+        if variant != "original" and not v.get("pending"):  # DRM1: an original standing in for a variant is not cached as that variant
             cache.put(key, hit)
     return hit

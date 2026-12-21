@@ -41,7 +41,34 @@ def drop_book1(name=NAME):
         for c in ("present_sessions", "card1_selections", "card1_undo", "tv_links"):
             db[c].delete_many({"family_id": f["id"]})
         db.projects.delete_one({"id": f["id"]})
-db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+_raw = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+
+
+class _StampedBoards:  # fixture resets bump the same boards stamp as the app (twg.STAMPED), so no process serves a removed board
+    def __init__(self, c):
+        self._c = c
+
+    def __getattr__(self, a):
+        fn = getattr(self._c, a)
+        if not a.startswith(("insert", "update", "delete", "replace", "bulk", "find_one_and")):
+            return fn
+
+        def w(*x, **k):
+            r = fn(*x, **k)
+            _raw.settings.update_one({"id": "boards_stamp"}, {"$inc": {"n": 1}}, upsert=True)
+            return r
+        return w
+
+
+class _DB:
+    def __getattr__(self, n):
+        return _StampedBoards(_raw[n]) if n == "boards" else getattr(_raw, n)
+
+    def __getitem__(self, n):
+        return self.__getattr__(n)
+
+
+db = _DB()
 
 
 def pics(n, seed):

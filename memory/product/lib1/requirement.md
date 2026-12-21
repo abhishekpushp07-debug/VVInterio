@@ -22,6 +22,7 @@ Every image we own gets a kind, a normalised product category (where it shows a 
 - later, meeting uploads (DRM1).
 
 Each board's product list shows a small picture for every item. It comes from a matching library product where one exists precisely, else a thumbnail view of that product's area on the board. The board picture itself is never changed. Every library aisle (including Lights, Rugs, Art, Mirrors, Decor, Plants, Curtains) is full and searchable, and nothing we have is left unfiled.
+- **Board item picture order (agreed with VB1, 21 Dec; root, DRM1 milestone b):** staff override → the board's own crop → precise library title match → `ai_lookalike` (a verified library look-alike, VB1) → CLIP text→image → named tile. A whole board picture never stands in for a product.
 
 ## Decisions (CTO)
 - **One product taxonomy (`taxonomy.py`).** Normalised categories with synonyms and room fit, extending the SEL1 normaliser.

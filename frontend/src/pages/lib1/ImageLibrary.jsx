@@ -4,6 +4,7 @@ import { Check, Search } from "lucide-react";
 import { api, errMsg, media } from "../../lib/api";
 import { SafeImg } from "../../components/SafeImg";
 import { PrimaryButton, QuietButton, Segmented } from "../../components/glass";
+import { FromMeetings } from "./FromMeetings";
 
 // LIB1: every image filed — coverage, search across all sources, and the "Need a look" queue (one tap or bulk, with Undo)
 const inp = "rounded-xl border border-ink/15 bg-white/80 px-3 py-2 text-sm";
@@ -99,7 +100,7 @@ export default function ImageLibrary() {
       <PrimaryButton onClick={cov} testid="lib1-refresh">Refresh</PrimaryButton></div>
     <Coverage c={c} />
     <LiveReader />
-    <Segmented testid="lib1-tabs" value={tab} onChange={setTab} options={[{ value: "need", label: "Need a look" }, { value: "search", label: "Search" }]} />
-    {tab === "need" ? <NeedTab cats={cats} onChanged={cov} /> : <SearchTab cats={cats} />}
+    <Segmented testid="lib1-tabs" value={tab} onChange={setTab} options={[{ value: "need", label: "Need a look" }, { value: "search", label: "Search" }, { value: "meetings", label: "From meetings" }]} />
+    {tab === "need" ? <NeedTab cats={cats} onChanged={cov} /> : tab === "search" ? <SearchTab cats={cats} /> : <FromMeetings cats={cats} />}
   </div>;
 }

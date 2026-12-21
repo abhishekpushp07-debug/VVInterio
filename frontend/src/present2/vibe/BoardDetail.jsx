@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, Info } from "lucide-react";
+import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { SafeImg } from "../../components/SafeImg";
 import { src } from "../cards/Card";
@@ -25,7 +26,7 @@ function Group({ title, note, list, palette, testid }) {
 export function BoardDetail({ code, inUse, onUse, onClose, onBoard }) {
   const [d, setD] = useState(null);
   const [cur, setCur] = useState(code);
-  useEffect(() => { setD(null); api.get(`/vb1/boards/${cur}`).then((r) => { setD(r.data); onBoard?.(r.data); }).catch((e) => setD({ error: errMsg(e) })); }, [cur]);  // eslint-disable-line react-hooks/exhaustive-deps -- the TV follows
+  useEffect(() => { setD(null); api.get(`/vb1/boards/${cur}`).then((r) => { setD(r.data); onBoard?.(r.data); }).catch((e) => { if (e?.response?.status === 404 && e.response.data?.error?.code === "vibe_removed") { toast("This vibe was removed"); onClose(); } else setD({ error: errMsg(e) }); }); }, [cur]);  // eslint-disable-line react-hooks/exhaustive-deps -- the TV follows
   useEffect(() => { const k = (e) => e.key === "Escape" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
   const v = d?.vibe;
   const top = useBelowBar();

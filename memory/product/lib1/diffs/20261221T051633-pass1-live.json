@@ -1,0 +1,122 @@
+{
+ "tag": "pass1-live",
+ "at": "2026-12-21T05:16:33.783218+00:00",
+ "rows": 13,
+ "changed": 7,
+ "new": 0,
+ "gone": 0,
+ "changed_with_ai": 0,
+ "changed_with_staff": 0,
+ "by_change": {
+  "None\u2192None": 6,
+  "None\u2192metadata": 1
+ },
+ "changed_rows": [
+  {
+   "id": "simlight00",
+   "before": [
+    "product",
+    "pendant",
+    null
+   ],
+   "after": [
+    null,
+    null,
+    null
+   ],
+   "ai": false,
+   "staff": false
+  },
+  {
+   "id": "simlight01",
+   "before": [
+    "product",
+    "pendant",
+    null
+   ],
+   "after": [
+    null,
+    null,
+    null
+   ],
+   "ai": false,
+   "staff": false
+  },
+  {
+   "id": "simlight02",
+   "before": [
+    "product",
+    "pendant",
+    null
+   ],
+   "after": [
+    null,
+    null,
+    null
+   ],
+   "ai": false,
+   "staff": false
+  },
+  {
+   "id": "simlight03",
+   "before": [
+    "product",
+    "pendant",
+    null
+   ],
+   "after": [
+    null,
+    null,
+    null
+   ],
+   "ai": false,
+   "staff": false
+  },
+  {
+   "id": "simlight04",
+   "before": [
+    "product",
+    "pendant",
+    null
+   ],
+   "after": [
+    null,
+    null,
+    null
+   ],
+   "ai": false,
+   "staff": false
+  },
+  {
+   "id": "simlight05",
+   "before": [
+    "product",
+    "pendant",
+    null
+   ],
+   "after": [
+    null,
+    null,
+    null
+   ],
+   "ai": false,
+   "staff": false
+  },
+  {
+   "id": "9c27f3c0bb903ca5ade4429c5a2b335d73ea83ef7f4864a6853324a7a0861196",
+   "before": [
+    null,
+    null,
+    null
+   ],
+   "after": [
+    "board",
+    null,
+    "metadata"
+   ],
+   "ai": false,
+   "staff": false
+  }
+ ],
+ "gone_ids": []
+}

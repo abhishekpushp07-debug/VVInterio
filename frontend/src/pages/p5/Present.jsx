@@ -16,6 +16,7 @@ import CustomiseChapter from "../p6/CustomiseChapter";
 import { openFamily } from "../p6/common";
 import ColoursChapter from "../p7/ColoursChapter";
 import { SummaryNotes } from "../../present2/notes/SummaryNotes";
+import { DreamPanel } from "../../present2/dream/DreamPanel";
 import BookChapter from "../book1/BookChapter";
 import { HeartHub, HeartTabs } from "../../present2/HeartHub";
 import { OlderVersion, VvSummary } from "../../present2/VvSummary";
@@ -129,7 +130,7 @@ export default function Present({ vv } = {}) {
       {typed && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
       {untyped && s.chapter === "review" && <VvSummary sid={sid} onPage={bookFocus} onDraftPage={(n) => (n ? focus({ book_page: n, book_draft: true }) : focus(null))} fid={f.id} unitId={flat?.unit_id} family={f.family?.name} fallback={<Untyped sid={sid} k="summary" />} />}
       {typed && s.chapter === "review" && <main className="mt-8"><OlderVersion sid={sid} onPage={bookFocus} /><PicksStrip sid={sid} testid="p3-picks-summary" /><div className="mt-8"><YourChoices sid={sid} /></div><BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} /></main>}
-      {s.chapter === "review" && sid && <div className="mx-auto mt-10 max-w-[1180px]"><SummaryNotes sid={sid} /></div>}
+      {s.chapter === "review" && sid && <div className="mx-auto mt-10 max-w-[1180px] space-y-6"><DreamPanel sid={sid} /><SummaryNotes sid={sid} /></div>}
       {s.chapter === "flat" && <main className="mt-8"><HomeDetails sid={sid} s={s} patch={patch} onWalk={setP2Walk} /><YourFlat hideWalk={p2Walk} f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
       {!["indesign", "inspiration", "jewels", "customise", "moodboards", "review", "flat"].includes(s.chapter) && wrapWelcome(<main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
         <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>

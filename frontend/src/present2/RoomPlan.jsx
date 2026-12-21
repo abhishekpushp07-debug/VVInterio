@@ -8,7 +8,7 @@ import { Input } from "../components/ui/input";
 import { src } from "./cards/Card";
 
 // SEL1: the room plan under each Heart room — hearted wins, the vibe fills the rest (untick = Not included, with Undo).
-export const TONE = { hearted: "bg-[#A2384B] text-white", swapped: "bg-[#17628D] text-white", vibe: "bg-ink/80 text-white", default: "bg-white text-ink/70 ring-1 ring-ink/15", off: "bg-paper-2 text-ink/50", skipped: "bg-paper-2 text-ink/50" };
+export const TONE = { hearted: "bg-[#A2384B] text-white", upload: "bg-[#8A4F0E] text-white", swapped: "bg-[#17628D] text-white", vibe: "bg-ink/80 text-white", default: "bg-white text-ink/70 ring-1 ring-ink/15", off: "bg-paper-2 text-ink/50", skipped: "bg-paper-2 text-ink/50" };
 const fresh = (at) => at && Date.now() - new Date(at).getTime() < 10000;
 
 export function useRoomPlan(sid, dep) {
@@ -29,7 +29,7 @@ export function VibeHead({ room, testid }) {
   </div>;
 }
 
-const replacing = (p, room) => p.source === "hearted" && p.replaces && (room.vibe?.planner === "vb1" || fresh(p.at));
+const replacing = (p, room) => (p.source === "hearted" || p.source === "upload") && p.replaces && (room.vibe?.planner === "vb1" || fresh(p.at));
 
 function Row({ p, room, sid, setPlan }) {
   const toggle = (on) => api.post(`/roomplan/${sid}/${on ? "tick" : "skip"}`, { room_id: room.id, category: p.category, item_ref: p.item_ref || "" })

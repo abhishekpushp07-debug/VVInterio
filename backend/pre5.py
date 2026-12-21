@@ -276,7 +276,7 @@ async def older_snap(fid, uid):
     rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid, "kind": {"$ne": "jewel"}}, {"_id": 0}).sort("at", 1)]
     det = await vv_details(rows)
     ids = {rm["id"] for rm in pl["rooms"]}
-    st = {"hearted": "picked", "swapped": "picked", "vibe": "default", "default": "default"}
+    st = {"hearted": "picked", "upload": "picked", "swapped": "picked", "vibe": "default", "default": "default"}
     spaces = []
     for rm in pl["rooms"]:
         mine = [r for r in rows if r.get("room_id") == rm["id"]]

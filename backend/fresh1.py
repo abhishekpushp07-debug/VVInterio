@@ -27,7 +27,7 @@ SET = {"$nin": [None, ""]}
 GROUPS = [  # key, label, note, ticked by default, [(collection, filter)]
     ("customers", "Customers & families", "Families and everything entered for them: leads, visits, notes, measurements, documents, referrals, queued messages. Flats stay — only the family links go.", True,
      [("projects", {}), ("enquiries", {}), ("lead_audit", {}), ("lead_migrations", {}), ("visits", {}), ("visit_waitlist", {}), ("slot_claims", {}), ("followup_notes", {}),
-      ("measurements", {}), ("family_docs", {}), ("referrals", {}), ("outbox", {}), ("plan_files", {"family_id": SET})]),
+      ("measurements", {}), ("family_docs", {}), ("referrals", {}), ("outbox", {}), ("plan_files", {"family_id": SET}), ("sum_notes", {}), ("sum_notes_audit", {}), ("drm1_uploads", {}), ("drm1_undo", {})]),
     ("meetings", "Meetings, TV and hearts", "Meetings, TV pairings, hearts, reactions, completed rooms and selection shares.", True,
      [("present_sessions", {}), ("tv_links", {}), ("card1_selections", {}), ("card1_undo", {}), ("card1_audit", {}), ("sel_shares", {}), ("fav_shares", {})]),
     ("books", "Books and shares", "Draft and confirmed books, versions, frozen PDF records, book options and share links (the stored PDF files stay).", True,
@@ -42,8 +42,10 @@ GROUPS = [  # key, label, note, ticked by default, [(collection, filter)]
 GROUP = {g[0]: g for g in GROUPS}
 CUSTOMER_PARTS = ("meetings", "books", "money")  # clearing customers always clears what hangs off them
 FAMILY_COLLS = ["enquiries", "visits", "followup_notes", "measurements", "family_docs", "referrals", "wa_reminders", "present_sessions", "card1_selections", "card1_undo",
-                "card1_audit", "sel_shares", "fav_shares", "pre5_versions", "share_links", "quotations", "quote_links", "deals", "payments", "receipt_shares", "agreements", "plan_files"]
-UNIT_COLLS = ["present_sessions", "card1_selections", "card1_undo", "sel_shares", "fav_shares", "share_links", "pre5_versions", "quotations", "deals", "measurements"]
+                "card1_audit", "sel_shares", "fav_shares", "pre5_versions", "share_links", "quotations", "quote_links", "deals", "payments", "receipt_shares", "agreements", "plan_files",
+                "sum_notes", "sum_notes_audit", "drm1_uploads", "drm1_undo"]
+UNIT_COLLS = ["present_sessions", "card1_selections", "card1_undo", "sel_shares", "fav_shares", "share_links", "pre5_versions", "quotations", "deals", "measurements",
+              "sum_notes", "sum_notes_audit", "drm1_uploads", "drm1_undo"]
 SHELL = ["units", "towers", "floors", "models", "vv1_log"]  # a society's shell; its design library stays
 LIBRARY_REFS = ["layouts", "spec_items", "vv_items", "vv_categories", "pdf_jobs", "plan_files"]
 KEPT = [("Flat types (design library)", "layouts", {}), ("Design packages", "packages", {}), ("Design revisions", "package_revs", {}), ("Fit cards", "fit_cards", {}),

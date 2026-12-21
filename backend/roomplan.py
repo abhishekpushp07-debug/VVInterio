@@ -18,7 +18,7 @@ from pre4 import AISLES
 router = APIRouter(prefix="/api/roomplan", tags=["SEL1 room plan"])
 LOOKS = ("board", "vibe", "palette", "gallery_vibe", "design", "poster")
 PRODUCTS = ("product", "specific", "item")
-LABEL = {"hearted": "You chose ♥", "swapped": "Your swap", "vibe": "From your vibe", "default": "Suggested", "off": "Not included", "skipped": "Not included"}
+LABEL = {"hearted": "You chose ♥", "upload": "Your upload", "swapped": "Your swap", "vibe": "From your vibe", "default": "Suggested", "off": "Not included", "skipped": "Not included"}
 
 
 def norm(name):
@@ -74,9 +74,20 @@ async def _vibe_products(vibe, room, layout_id):
     if kind == "design":
         slots = (await _rev_rooms(layout_id=layout_id, style_id=ref)).get(norm_room(room), [])
     elif kind == "board":
-        b = await db.boards.find_one({"$or": [{"code": ref}, {"id": ref}]}, {"_id": 0, "code": 1, "style_id": 1, "furniture": 1, "lighting": 1, "decor": 1, "room_items": 1})
+        b = await db.boards.find_one({"$or": [{"code": ref}, {"id": ref}]}, {"_id": 0, "code": 1, "style_id": 1, "furniture": 1, "lighting": 1, "decor": 1, "room_items": 1, "collection": 1})
         if b and b.get("style_id"):
             slots = (await _rev_rooms(layout_id=layout_id, style_id=b["style_id"])).get(norm_room(room), [])
+            if not slots and b.get("collection") == "Meeting upload":  # DRM1: a flat without that style's package → the style's look by room name (any layout)
+                pk = await db.packages.find_one({"style_id": b["style_id"], "active_rev": {"$ne": None}}, {"_id": 0, "id": 1, "active_rev": 1})
+                rv = pk and await db.package_revs.find_one({"package_id": pk["id"], "rev": int(pk["active_rev"] or 0)}, {"_id": 0, "id": 1})
+                got = (await _rev_rooms(rev_id=rv["id"])) if rv else {}
+                slots = got.get(norm_room(room)) or []
+                if rv and not slots:  # "Master bedroom" ↔ "Main bedroom": the first look room of the same kind
+                    import vb1
+                    kinds = set(vb1.space_kinds(room))
+                    rr = await db.package_revs.find_one({"id": rv["id"]}, {"_id": 0, "rooms.name": 1})
+                    nm = next((x["name"] for x in (rr or {}).get("rooms") or [] if kinds & set(vb1.space_kinds(x["name"]))), None)
+                    slots = got.get(norm_room(nm), []) if nm else []
         if b and not slots and vibe.get("planner") != "vb1":  # VB1: a vibe chosen before VB1 keeps the exact SEL1 reading (never disturb what's built)
             texts = ((b.get("room_items") or {}).get(room) or (b.get("furniture") or []) + (b.get("lighting") or []))
             code = b.get("code") or ref
@@ -330,10 +341,16 @@ async def plan(fid, uid):
         vibe_by = {}
         for e in vp + [e for e in cus if e["source"] == "vibe"]:
             vibe_by.setdefault(e["category"], e)
+        drm = any(r.get("drm1") for r in mine)  # DRM1: only a room that received an upload reads "newer wins"; every other room as before
         for r in mine:
             if r["kind"] in PRODUCTS:
                 c = norm((cats.get(r.get("category_id")) or {}).get("name") or r.get("category") or r.get("title"))
-                by.setdefault(c, []).append(entry(c, "hearted", r.get("title"), r.get("asset_id"), r["key"], replaces=(vibe_by.get(c) or {}).get("title"), at=r.get("at")))
+                e = entry(c, "upload" if r.get("drm1") else "hearted", r.get("title"), r.get("asset_id"), r["key"], replaces=(vibe_by.get(c) or {}).get("title"), at=r.get("at"))
+                if drm and c not in several and by.get(c):  # one per category: the newer upload / heart wins, "Replaces …" names the one it took over from
+                    e["replaces"] = by[c][-1]["title"]
+                    by[c] = [e]
+                else:
+                    by.setdefault(c, []).append(e)
         if cus:  # every Customise row, in order; a hearted product of the same kind takes the look item's place
             hearted = set(by)
             for e in cus:
@@ -349,7 +366,7 @@ async def plan(fid, uid):
         for c, e in vibe_by.items():
             if c in by and c not in several:
                 continue
-            if c in several and any(x["source"] == "hearted" for x in by.get(c, [])):
+            if c in several and any(x["source"] in ("hearted", "upload") for x in by.get(c, [])):
                 continue
             by[c] = [{**e, "source": "skipped", "label": LABEL["skipped"], "unticked": True}] if (rm["id"], c) in skips else [{**e, "unticked": False}]
         for c in rm["categories"]:

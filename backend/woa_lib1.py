@@ -92,6 +92,7 @@ async def build():
     await db.woa_lib1.create_index("key", unique=True)
     await db.woa_lib1.create_index([("family", 1), ("rank", 1)])
     forget()
+    await upsert([r["id"] async for r in db.lib1_inventory.find({"sources": "Meeting upload"}, {"_id": 0, "id": 1})])  # DRM1: meeting uploads stay in their aisles
     fams = {d["family"] for d in out}
     return {"docs": len(out), "crops": sum(d["source"] == "Board crop" for d in out), "joined_aisles": len([f for f in fams if not f.startswith("lib1:")]),
             "new_aisles": sorted(f for f in fams if f.startswith("lib1:")), "at": now_iso()}
@@ -101,6 +102,7 @@ def doc_of(r, names, areas, rank, same_room):
     """One LIB1 inventory row → its WoA item doc (key crop:<sha> / lib:<sha>)."""
     fam, label = family_of(r["category"])
     crop = "Board crop v2" in (r.get("sources") or [])
+    meet = "Meeting upload" in (r.get("sources") or [])  # DRM1: the staff's caption + tags travel with the card
     pal = [p.get("name") for p in (r.get("palette") or []) if p.get("name")]
     rooms = r.get("rooms") or tx.rooms(r["category"])[:2]
     st = str(r.get("style") or "").split("-")[0]
@@ -110,8 +112,10 @@ def doc_of(r, names, areas, rank, same_room):
                 "approved_themes": [st] if st in THEMES else [], "status": "live", "rooms": rooms,
                 "areas": [x["code"] for x in areas if any(same_room(x["name"], rm) for rm in rooms)],
                 "finish": " ".join(pal + (r.get("material") or [])).lower(), "palette": r.get("palette") or [], "material": r.get("material") or [],
-                "tags": r.get("tags") or [], "credit": r.get("credit"), "source": "Board crop" if crop else "Library", "rank": rank,
-                "search_text": " ".join([r.get("title") or "", tx.label(r["category"]), " ".join(r.get("tags") or []), r.get("credit") or ""]).lower()}
+                "tags": list(dict.fromkeys((r.get("tags") or []) + (r.get("drm_tags") or []))), "credit": r.get("credit"),
+                "source": "Board crop" if crop else "Meeting upload" if meet else "Library", "rank": rank,
+                "search_text": " ".join([r.get("title") or "", tx.label(r["category"]), " ".join((r.get("tags") or []) + (r.get("drm_tags") or [])), r.get("credit") or ""]).lower(),
+                **({"drm1": list((r.get("drm1") or {}).values())[:5]} if meet else {})}
 
 
 async def upsert(inv_ids):
@@ -120,7 +124,7 @@ async def upsert(inv_ids):
     names = {x["_id"]: x["name"] async for x in db.items.aggregate([{"$group": {"_id": "$family", "name": {"$first": "$family_name"}}}])}
     areas = [a async for a in db.area_types.find({}, {"_id": 0, "code": 1, "name": 1})]
     out = []
-    async for r in db.lib1_inventory.find({"id": {"$in": list(inv_ids)}, "kind": "product", "filed": True, "category": {"$nin": [None, ""]}, "low_res": {"$ne": True},
+    async for r in db.lib1_inventory.find({"id": {"$in": list(inv_ids)}, "kind": "product", "filed": True, "category": {"$nin": [None, ""]}, "low_res": {"$ne": True}, "hidden": {"$ne": True},
                                            "dup_of": {"$exists": False}, "gate_rejected": {"$ne": True}}, {"_id": 0, "clip": 0, "meta": 0}):
         out.append(doc_of(r, names, areas, 10_000 + await db.woa_lib1.count_documents({}), same_room))
     if out:
@@ -162,7 +166,7 @@ async def crop_provenance(out):
 
 async def public_flags(out):
     """public_safe: library → its own picture Public with rights; crop → every source board picture Public with rights (most restrictive wins)."""
-    ids = {d["hero_asset"] for d in out if d["source"] == "Library"} | {b for d in out for b in d.get("board_assets") or []}
+    ids = {d["hero_asset"] for d in out if d["source"] in ("Library", "Meeting upload")} | {b for d in out for b in d.get("board_assets") or []}
     ok = {a["id"] async for a in db.assets.find({"id": {"$in": list(ids - {None})}, "audience": "Public", "rights": {"$in": PUBLIC_RIGHTS}}, {"_id": 0, "id": 1})}
     for d in out:
         src = d.get("board_assets") if d["source"] == "Board crop" else [d["hero_asset"]]

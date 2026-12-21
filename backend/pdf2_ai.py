@@ -64,6 +64,9 @@ def batches(index, text, scans, allowed):
 
 
 async def allowed_for(j):
+    if (j.get("pdf2") or {}).get("drm1"):  # DRM1: a meeting upload reads into the LIB1 taxonomy
+        import taxonomy
+        return sorted(taxonomy.label(k) for k in taxonomy.T)
     m = await db.models.find_one({"id": j["pdf2"]["model_id"]}, {"_id": 0, "id": 1})
     return sorted({c["name"] async for c in db.vv_categories.find({"owner_kind": "model", "owner_id": m["id"], "deleted_at": None, "archived_at": None}, {"name": 1})}) if m else []
 

@@ -4,7 +4,7 @@ import os
 from collections import Counter
 from datetime import datetime, timezone
 
-DIR = "/app/memory/product/lib1/diffs"
+DIR = os.environ.get("LIB1_DIFF_DIR") or "/app/memory/product/lib1/diffs"  # a throwaway-DB test writes its report elsewhere
 P = {"_id": 0, "id": 1, "kind": 1, "category": 1, "method": 1, "ai": 1, "staff": 1}
 
 

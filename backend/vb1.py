@@ -71,6 +71,8 @@ def _hidden(b):
 
 
 def _source(b):
+    if b.get("collection") == "Meeting upload":  # DRM1
+        return "meeting"
     if b.get("collection") == "Board library":
         return "inspirational"
     if b.get("collection") == "Editorial" or b.get("type") == "design" or not b.get("collection"):
@@ -86,11 +88,13 @@ def _colours(b):
 INDIAN = {"indian", "heritage", "jaipur", "kerala", "chettinad", "mughal", "goan", "rajasthani", "banarasi", "konkan", "bengal", "himalayan", "pondicherry",
           "mysore", "mumbai", "kutch", "ladakh", "hyderabadi", "nizam", "courtyard", "sandalwood"}
 FAMILIES = [("whole", "For your whole home"), ("indian", "Indian & heritage"), ("minimal", "Minimal & calm"), ("modern", "Modern"), ("royal", "Luxe"),
-            ("curated", "Designs"), ("palette", PALETTE_SECTION)]
+            ("curated", "Designs"), ("palette", PALETTE_SECTION), ("meeting", "From our meetings")]  # DRM1: last, so every earlier row stays where it was
 WHOLE_KINDS = {"Living", "Master bedroom", "Dining"}
 
 
 def family(v):
+    if v["source"] == "meeting":
+        return "meeting"
     if v["source"] == "palette":
         return "palette"
     if v["source"] == "curated":
@@ -109,7 +113,8 @@ async def merged(force=False):
     whatever this environment shows (never a fixed 41); curated only when approved (drafts never), palettes as colour boards; one vibe = same title +
     same colours, its boards are its room boards. A second board for the SAME room with the SAME item list — or an exact repeat across sources — is a
     duplicate and collapses into the first (kept in `dupes`, never deleted). Cached 2 min."""
-    if _cache["v"] is not None and not force and time.time() - _cache["at"] < 120:
+    stamp = (await db.settings.find_one({"id": "boards_stamp"}, {"_id": 0, "n": 1}) or {}).get("n", 0)  # any boards write, in any process, bumps it
+    if _cache["v"] is not None and not force and _cache.get("stamp") == stamp and time.time() - _cache["at"] < 120:
         return _cache["v"]
     import insp1
     rows = []
@@ -125,7 +130,7 @@ async def merged(force=False):
             continue
         roles = [r for r in b.get("roles") or [] if isinstance(r, dict) and r.get("hex")]
         im = next((i for i in b.get("images") or [] if isinstance(i, dict) and i.get("asset_id")), None)
-        rows.append({"code": b["code"], "source": src, "style": b.get("name"), "level": str(b.get("level") or (b.get("approved_levels") or ["modern"])[0]).lower(),
+        rows.append({"code": b["code"], "source": src, "style": b.get("name"), "at": b.get("created_at"), "tags": b.get("tags") or [], "level": str(b.get("level") or (b.get("approved_levels") or ["modern"])[0]).lower(),
                      "title": b.get("name"), "room": b.get("hero_room"), "colours": [r["hex"] for r in roles],
                      "palette": [{"hex": r["hex"], "name": r.get("name") or r.get("role")} for r in roles], "asset_id": None if src == "palette" else (im or {}).get("asset_id"),
                      "story": b.get("story") or b.get("subtitle"), "mood_words": b.get("mood_words") or [], "colours_only": src == "palette"})
@@ -135,10 +140,10 @@ async def merged(force=False):
         sig[b["code"]] = "|".join(names)
     out, by = [], {}
     for r in rows:
-        k = ((r["title"] or "").strip().lower(), tuple(str(c).lower() for c in r["colours"] if c))
+        k = (r["code"],) if r["source"] == "meeting" else ((r["title"] or "").strip().lower(), tuple(str(c).lower() for c in r["colours"] if c))
         v = by.get(k) if k[0] else None
         if v is None:
-            v = by[k] = {**{f: r[f] for f in ("code", "source", "style", "level", "title", "colours", "palette", "asset_id", "story", "mood_words")},
+            v = by[k] = {**{f: r.get(f) for f in ("code", "source", "style", "level", "title", "colours", "palette", "asset_id", "story", "mood_words", "at", "tags")},
                          "colours_only": r.get("colours_only", False), "boards": [], "dupes": []}
             out.append(v)
         room = (r.get("room") or "Whole home").strip()
@@ -150,7 +155,7 @@ async def merged(force=False):
         v["family"] = family(v)
         v["section"] = dict(FAMILIES)[v["family"]]
         v["whole_home"] = not v["colours_only"] and whole_ok(v)
-    _cache.update(at=time.time(), v=out)
+    _cache.update(at=time.time(), v=out, stamp=stamp)
     return out
 
 
@@ -193,9 +198,11 @@ async def get_boards(user=Depends(front)):
     secs = []
     for k, name in FAMILIES:
         vs = [v for v in rows if (v["whole_home"] if k == "whole" else v["family"] == k)]
+        if k == "meeting":
+            vs.sort(key=lambda v: v.get("at") or "", reverse=True)
         if vs:
             secs.append({"key": k, "name": name, "count": len(vs), "boards": [card(v) for v in vs]})
-    return {"count": len(rows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette")},
+    return {"count": len(rows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette", "meeting")},
             "dupes_collapsed": sum(len(r["dupes"]) for r in rows), "sections": secs}
 
 
@@ -208,7 +215,7 @@ async def get_board(code: str, user=Depends(front)):
     import lib1
     v = await vibe_of(code)
     if not v:
-        raise AppError(404, "No such vibe board")
+        raise AppError(404, "This vibe was removed", code="vibe_removed")  # gone (hidden / deleted / reset): the app says so and goes back
     b = next((x for x in v["boards"] if x["code"] == code), None) or v["boards"][0]
     out = {"vibe": card(v), "board": {**b, "large_url": media(b["asset_id"], "large"), "thumb_url": media(b["asset_id"])},
            "boards": [{**x, "thumb_url": media(x["asset_id"])} for x in v["boards"]], "in_board": [], "also": [], "flag": None}

@@ -1,0 +1,27 @@
+{
+ "woa_named": {
+  "members_added": 50,
+  "gone": [],
+  "changed": 55,
+  "by_field": "not recorded (hash-only snapshot)"
+ },
+ "selections": {
+  "at_p1": 368,
+  "now": 368,
+  "changed": [],
+  "gone": []
+ },
+ "versions": {
+  "at_p1": 215,
+  "now": 217,
+  "changed": [],
+  "gone": []
+ },
+ "boards": {
+  "at_p1": 675,
+  "now": 675,
+  "changed": [],
+  "gone": []
+ },
+ "total_changed": 0
+}

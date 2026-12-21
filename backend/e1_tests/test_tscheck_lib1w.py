@@ -87,10 +87,17 @@ def test_heart_a_crop_and_undo(o):
         db.test_registry.delete_one({"id": f["id"]})
 
 
+TEST_BOARDS_IN_SNAPSHOT = ["USEL1"]  # test-only boards that existed when woa_menu_before.json was stored (UVB1M came later with VB1)
+
+
 def test_switch_off_is_exactly_the_old_woa_then_on_again(o):
     assert o.put("/woa/lib1-switch", json={"on": False}).json()["on"] is False
     try:
-        assert o.get("/woa/menu").json() == json.load(open(P + "woa_menu_before.json"))
+        before = json.load(open(P + "woa_menu_before.json"))
+        for e in before["entries"]:  # test-only rows excluded on both sides: on 20 Dec the stored count still held the one test board then present (USEL1)
+            if e["key"] == "moodboards":
+                e["count"] -= len(TEST_BOARDS_IN_SNAPSHOT)
+        assert o.get("/woa/menu").json() == before
         assert keys(o, "coffee") == json.load(open(P + "woa_members_before.json"))["coffee"]
     finally:
         assert o.put("/woa/lib1-switch", json={"on": True}).json()["on"] is True

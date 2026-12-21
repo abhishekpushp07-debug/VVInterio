@@ -80,16 +80,20 @@ def test_board_item_thumbnails_follow_the_lib1_order():
     a = [x["id"] for x in db.assets.find({"source": "pictures/pixabay"}, {"_id": 0, "id": 1}).limit(4)]
     code = "ULIB1"
     db.boards.delete_many({"code": code})
-    db.boards.insert_one({"id": "uitest-lib1-board", "code": code, "name": "uitest LIB1 board", "test_only": True, "furniture": ["Uitest velvet sofa", "Jute rug"], "lighting": ["Paper cloud pendant"]})
+    db.boards.insert_one({"id": "uitest-lib1-board", "code": code, "name": "uitest LIB1 board", "test_only": True, "furniture": ["Uitest velvet sofa", "Jute rug"], "lighting": ["Paper cloud pendant", "Uitest clip-only lamp"]})
     db.lib1_board_pictures.insert_many([{"board": code, "name": "Uitest velvet sofa", "how": "board picture", "asset_id": a[0]},
                                         {"board": code, "name": "Uitest velvet sofa", "how": "board crop", "asset_id": a[1]},
-                                        {"board": code, "name": "Paper cloud pendant", "how": "clip", "asset_id": a[2]}])
+                                        {"board": code, "name": "Paper cloud pendant", "how": "clip", "asset_id": a[2]},
+                                        {"board": code, "name": "Uitest clip-only lamp", "how": "clip", "asset_id": a[2]}])
     db.roomplan_board_overrides.insert_one({"code": code, "name": "Jute rug", "pick": {"key": "x:1", "title": "Picked rug", "asset_id": a[3]}})
     try:
         d = {x["name"]: x for x in o.get(f"/lib1/boards/{code}/items").json()["items"]}
         assert d["Uitest velvet sofa"]["thumb"] == {"asset_id": a[1], "how": "board crop", "title": None} and d["Uitest velvet sofa"]["category"] == "sofa"
         assert d["Jute rug"]["thumb"]["how"] == "picked by staff" and d["Jute rug"]["rooms"]
-        assert d["Paper cloud pendant"]["thumb"]["how"] == "clip" and d["Paper cloud pendant"]["group"] == "Lighting"
+        # agreed order (LIB1 + VB1): staff override → own board crop → precise title match → ai_lookalike → CLIP → named tile
+        has_la = bool(db.vb1_lookalikes.find_one({"key": "paper cloud pendant", "ok": True}))
+        assert d["Paper cloud pendant"]["thumb"]["how"] == ("ai_lookalike" if has_la else "clip") and d["Paper cloud pendant"]["group"] == "Lighting"  # a verified look-alike beats CLIP
+        assert d["Uitest clip-only lamp"]["thumb"]["how"] == "clip"  # no look-alike → CLIP
         assert o.get("/lib1/boards/NOPE-X/items").status_code == 404
         t = o.get("/lib1/taxonomy").json()
         assert t["room_fit"]["bed"] and "Lighting" in [g["group"] for g in t["groups"]]
@@ -100,11 +104,16 @@ def test_board_item_thumbnails_follow_the_lib1_order():
         db.roomplan_board_map.delete_many({"code": code})
 
 
-def test_paid_pass_never_runs_with_the_switch_off():
+def test_paid_pass_never_runs_with_the_switch_off(monkeypatch):
+    """Isolated from the shared Owner switch (other workers flip it in the full parallel run): this process sees the switch OFF."""
     import asyncio
     import lib1 as L
+    import paid_ai
     from core import AppError
-    db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"lib1": False}}, upsert=True)
+
+    async def off(name):
+        return False
+    monkeypatch.setattr(paid_ai, "is_on", off)
     loop = asyncio.new_event_loop()
     with pytest.raises(AppError) as e:
         loop.run_until_complete(L.ai_call(b"", "x"))
