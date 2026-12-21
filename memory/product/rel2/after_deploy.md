@@ -1,6 +1,17 @@
 # After deploy (production, b2bpe.com): checks for the Owner
 
-Do these in order. Each step says what you should see.
+## Live order (5 minutes)
+1. **Sign in** as Manishankar (`mani@vvinterio.com`, your Owner password).
+2. **Live setup opens by itself.** It lists each step and ticks it when it's done. You can reopen it from Studio → Live setup.
+3. **Import, one card at a time** (Studio setup → Import library from preview). On each card press **Dry run**, check the counts, type **IMPORT**, then press Import:
+   - **Import library**: the card shows "Working… %" and the stage, then **Done**.
+   - **Import Home Jewels**: **Done**.
+   - **Import Vibe boards**: **Done**.
+   If a card says **"Stopped at … · Ref …"**, press **Retry**, or send us the Ref.
+4. **Check the two counts on Live setup**. Both should be ticked: **"Vibe Board shows 504 vibes"** and **"Home Jewels shows 372"**.
+5. **Open a meeting** with a Veena Vatika family. The Vibe Board header says 504 vibes, and the Home Jewels chapter shows the jewels.
+
+The detailed steps follow below, if you need them.
 
 1. **Sign in as Manishankar** with `mani@vvinterio.com` and the Owner password you saved. The greeting says "Manishankar". The old `owner@vvinterio.test` login no longer works on the live site.
 2. **Studio setup → Asset sync.** The top line says **"New uploads are going to Supabase ✓"**. If it says "going to Emergent", stop and tell us the reason shown.

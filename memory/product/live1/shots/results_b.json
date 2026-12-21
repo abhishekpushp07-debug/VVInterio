@@ -1,5 +1,5 @@
 {
- "t0": "2026-12-21T15:43:30.111346+00:00",
+ "t0": "2026-12-21T15:49:06.723318+00:00",
  "session": "2a030eed3feb",
  "meeting": {
   "refs": 1,
@@ -24,23 +24,23 @@
   "book_page": 4
  },
  "pdf_in_meeting_after": false,
- "stopped_text": "Stopped at Crops \u00b7 Ref 6650B2BC",
+ "stopped_text": "Stopped at Crops \u00b7 Ref F159B549",
  "calls_tail": [
   [
    "GET",
    "/lib1/live/bundle/import-job",
    200,
-   "{\"job\":{\"id\":\"b-7ca31e8cc9\",\"kind\":\"import\",\"state\":\"running\",\"stage\":\"copy\",\"pos\":0,\"total\":0,\"counts\":{\"bytes\":0,\"staged\":2400},\"started_at\":\"2026-12-21T15:44"
+   "{\"job\":{\"id\":\"b-f92b503921\",\"kind\":\"import\",\"state\":\"running\",\"stage\":\"crops\",\"pos\":0,\"total\":0,\"counts\":{\"bytes\":0,\"staged\":2400,\"copied\":600,\"match_existing\":"
   ],
   [
    "GET",
    "/lib1/live/bundle/import-job",
    200,
-   "{\"job\":{\"id\":\"b-7ca31e8cc9\",\"kind\":\"import\",\"state\":\"failed\",\"stage\":\"crops\",\"pos\":0,\"total\":0,\"counts\":{\"bytes\":0,\"staged\":2400,\"copied\":600,\"match_existing\":6"
+   "{\"job\":{\"id\":\"b-f92b503921\",\"kind\":\"import\",\"state\":\"failed\",\"stage\":\"crops\",\"pos\":0,\"total\":0,\"counts\":{\"bytes\":0,\"staged\":2400,\"copied\":600,\"match_existing\":6"
   ],
   [
    "POST",
-   "/lib1/live/bundle/import-job/b-7ca31e8cc9/resume",
+   "/lib1/live/bundle/import-job/b-f92b503921/resume",
    200,
    "{\"ok\":true}"
   ],
@@ -48,7 +48,7 @@
    "GET",
    "/lib1/live/bundle/import-job",
    200,
-   "{\"job\":{\"id\":\"b-7ca31e8cc9\",\"kind\":\"import\",\"state\":\"done\",\"stage\":\"done\",\"pos\":600,\"total\":600,\"counts\":{\"bytes\":0,\"staged\":2400,\"copied\":600,\"match_existing\":"
+   "{\"job\":{\"id\":\"b-f92b503921\",\"kind\":\"import\",\"state\":\"done\",\"stage\":\"done\",\"pos\":600,\"total\":600,\"counts\":{\"bytes\":0,\"staged\":2400,\"copied\":600,\"match_existing\":"
   ]
  ],
  "after_retry": "Done",
@@ -74,8 +74,13 @@
    200
   ],
   [
+   "GET",
+   "/lib1/live/bundle/import-job",
+   200
+  ],
+  [
    "POST",
-   "/lib1/live/bundle/import-job/b-7ca31e8cc9/resume",
+   "/lib1/live/bundle/import-job/b-f92b503921/resume",
    200
   ],
   [
@@ -88,10 +93,12 @@
   "pcts": [
    "0",
    "20",
-   "25"
+   "25",
+   "60"
   ],
   "stages": [
    "Copy decisions",
+   "Crops",
    "Download",
    "Read"
   ],
