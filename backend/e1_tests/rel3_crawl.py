@@ -37,6 +37,21 @@ def routes():
     return list(dict.fromkeys(out))
 
 
+def seeds():
+    """One real id per param route the pages don't link to (read-only visits; writes are faked)."""
+    from uitest_card1_fixture import db
+    one = lambda c, q=None, f="id": (db[c].find_one(q or {}, {"_id": 0, f: 1}, sort=[("_id", -1)]) or {}).get(f)  # noqa: E731
+    soc = one("sites", {"vv1": {"$ne": True}, "test_only": {"$ne": True}}) or "5c38b20e89f9"
+    fam, ps = one("projects", {"kind": "family"}), one("present_sessions")
+    unit = one("units", {"site_id": soc, "tower_id": {"$exists": True}, "label": {"$exists": True}}, "label")
+    out = {"/present/:sid": f"/present/{ps}", "/vv/meet/:sid": f"/vv/meet/{ps}", "/vv/models/:mid": f"/vv/models/{one('models', {'deleted_at': None})}",
+           "/vv/pdfs/:jid": f"/vv/pdfs/{one('pdf_jobs', {'status': 'done'})}", "/vv/customers/:fid": f"/vv/customers/{fam}",
+           "/add/towers/:tid/flats/new": f"/add/towers/{one('towers')}/flats/new", "/societies/:id": f"/societies/{soc}", "/societies/:id/looks": f"/societies/{soc}/looks",
+           "/societies/:id/flats/:label": f"/societies/{soc}/flats/{unit}", "/flat-types/:id": f"/flat-types/{one('layouts', {'site_id': soc})}",
+           "/families/:id/pricing": f"/families/{fam}/pricing", "/studio/quotations/:qid": f"/studio/quotations/{one('quotations')}"}
+    return {k: v for k, v in out.items() if "None" not in v}
+
+
 def pattern(r):
     return re.compile("^" + re.sub(r":[a-z]+", r"[^/]+", r.rstrip("*")) + "$", re.I)
 
@@ -51,7 +66,7 @@ def login(pg, email):
 
 
 def visit(pg, path, st):
-    st.update(console=[], calls=[], writes=0)
+    st.update(console=[], calls=[], writes=0, missing=[])
     t = time.time()
     try:
         pg.goto(URL + path, wait_until="domcontentloaded", timeout=30000)
@@ -70,7 +85,7 @@ def visit(pg, path, st):
       broken: [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.offsetParent !== null && !i.closest('[data-fallback]')).map(i => i.currentSrc || i.src).slice(0, 5),
       links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('/')).slice(0, 400),
       final: location.pathname})""")
-    return {"path": path, "final": info["final"], "first_s": first, "console": st["console"][:6], "calls": st["calls"][:6], "writes_blocked": st["writes"],
+    return {"path": path, "final": info["final"], "first_s": first, "console": st["console"][:6], "calls": st["calls"][:6], "writes_blocked": st["writes"], "missing_pictures": len(st["missing"]),
             "broken": info["broken"], "overflow": info["overflow"], "links": info["links"]}
 
 
@@ -87,7 +102,7 @@ def run(role, filt=None):
         for w in WIDTHS:
             ctx = b.new_context(viewport={"width": w, "height": 900})
             pg = ctx.new_page()
-            st = {"console": [], "calls": [], "writes": 0}
+            st = {"console": [], "calls": [], "writes": 0, "missing": []}
 
             def on_route(route, req):
                 if "/api/" in req.url and req.method != "GET" and "/api/auth/" not in req.url:
@@ -102,10 +117,11 @@ def run(role, filt=None):
             pg.route(lambda u: u.startswith(URL), on_route)
             pg.on("console", lambda m: m.type == "error" and not IGNORE.search(m.text) and st["console"].append(m.text[:240]))
             pg.on("pageerror", lambda e: st["console"].append(f"pageerror: {str(e)[:240]}"))
-            pg.on("response", lambda r: "/api/" in r.url and r.status >= 400 and r.status not in (401, 403) and not ("rel3-not-a-token" in r.url and r.status in (404, 410)) and st["calls"].append(f"{r.status} {r.request.method} {r.url.split('/api', 1)[1][:120]}"))
+            pg.on("response", lambda r: "/api/media/" in r.url and r.status == 404 and st["missing"].append(r.url.split("/api", 1)[1][:80]))  # a gone picture → its calm tile
+            pg.on("response", lambda r: "/api/" in r.url and r.status >= 400 and not ("/api/media/" in r.url and r.status == 404) and r.status not in (401, 403) and not ("rel3-not-a-token" in r.url and r.status in (404, 410)) and st["calls"].append(f"{r.status} {r.request.method} {r.url.split('/api', 1)[1][:120]}"))
             if role != "public":
                 login(pg, ROLES[role])
-            queue = list(static)
+            queue = list(static) + ([] if role == "public" or filt else list(seeds().values()))
             seen = set()
             while queue:
                 path = queue.pop(0)

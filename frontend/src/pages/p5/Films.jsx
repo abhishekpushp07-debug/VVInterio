@@ -7,6 +7,7 @@ import { useAuth } from "../../lib/auth";
 import { Chip, PageHead, PrimaryButton, QuietButton, Segmented } from "../../components/glass";
 import { FlatFinder } from "../../components/meeting/FlatFinder";
 import { LgBubbles, StatusPill } from "../../components/kit";
+import { SafeImg } from "../../components/SafeImg";
 
 const inp = "glass h-11 rounded-xl px-3 text-sm";
 
@@ -53,7 +54,7 @@ function Card({ f, admin, reload }) {
   const play = () => { setOn(true); api.post(`/films/${f.id}/play`).catch(() => {}); };
   return <div className="glass overflow-hidden rounded-[26px]" data-testid={`film-${f.video_id}`}>
     {on ? <iframe title={f.title} src={f.embed} className="aspect-video w-full" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen data-testid={`film-iframe-${f.video_id}`} />
-      : <button type="button" onClick={play} className="relative block aspect-video w-full" data-testid={`film-play-${f.video_id}`}><img src={f.thumbnail} alt={f.title} loading="lazy" className="h-full w-full object-cover" />
+      : <button type="button" onClick={play} className="relative block aspect-video w-full" data-testid={`film-play-${f.video_id}`}><SafeImg src={f.thumbnail} alt={f.title} title={f.title} className="h-full w-full object-cover" />
         <span className="absolute inset-0 flex items-center justify-center"><span className="glow-primary flex h-14 w-14 items-center justify-center rounded-full"><Play className="h-6 w-6" /></span></span></button>}
     <div className="space-y-2 p-4"><div className="font-semibold text-ink">{f.title}</div>
       <div className="flex flex-wrap gap-1.5">{f.welcome && <StatusPill tone="pink">Welcome film</StatusPill>}{f.featured && <StatusPill tone="sky">Featured</StatusPill>}{f.where_used.map((w) => <Chip key={w}>{w}</Chip>)}</div>
