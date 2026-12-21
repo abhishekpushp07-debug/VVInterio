@@ -31,7 +31,8 @@ def paused_message(feature):
 async def switches():
     s = await db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0}) or {}
     import supa1
-    on = DEFAULT_ON | ({"lib1_live"} if supa1.HOME_ENV == "live" else set())  # LIB1-LIVE: ON by default only on live, OFF in preview
+    imported = supa1.HOME_ENV == "live" and bool(await db.settings.find_one({"id": "lib1_bundle_imported"}, {"_id": 1}))
+    on = DEFAULT_ON | ({"lib1_live"} if imported else set())  # LIB1-LIVE: OFF until the preview bundle is imported on live (or the Owner turns it on); OFF in preview
     return {k: bool(s.get(k, k in on)) for k in FEATURES}
 
 

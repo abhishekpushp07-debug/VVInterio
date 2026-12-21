@@ -1,13 +1,27 @@
-# After deploy (production, b2bpe.com) — checks for the Owner
+# After deploy (production, b2bpe.com): checks for the Owner
 
-1. **Sign in as mani@vvinterio.com** with the Owner password you saved. The greeting says "Manishankar"; Studio → Team lists Manishankar as Owner. The old `owner@vvinterio.test` login no longer works in production (it was renamed in place, so your ideas, settings and history stay with you).
-2. Open **/api/health** — 200. Studio home loads; Veena Vatika shows its towers and 528 flats.
-3. **Gallery → Import from link** once for each real model (VV1 / GAL1). Production never fetches local/loopback links, whatever `GAL1_ALLOW_LOOPBACK` says (that switch only works on the preview host).
-4. Present one VV flat on the TV: Welcome → InDesign → Inspiration → Heart → draft book opens. Home Jewels stays hidden until you approve jewels.
-5. Studio → Settings → AI: every paid switch is Off unless you turned it on. Nothing paid runs at start-up.
-6. **Fresh start** (Studio setup → Fresh start, Owner only), when you want production to start from zero:
-   - Check the ticks: Customers & families (meetings, books and money come with it), Demo / test entries, and every test or demo society. Veena Vatika (real one) is locked as Kept; staff accounts are not ticked unless you tick them.
-   - The "Kept" box lists what is never touched: Veena Vatika's flats, models and assets, all libraries (flat types and designs, fit cards, looks, boards, pictures, Inspiration / WoA, Home Jewels, Marine and pattern items), settings, and every stored file. Societies whose flat types feed InDesign are kept as hidden design-library holders — only their towers, flats and families go.
-   - Type **FRESH START** and press Start fresh. A restore point is saved first; progress shows on the page.
-7. **Restore** (only if needed, within 30 days): on the same page, type **RESTORE** on the last run card. Old entries come back without overwriting anything you created since; the result counts show per list.
-8. After a Fresh start no seed or importer brings demo data back on restart. Add your first real customer from Veena Vatika → Add customer.
+Do these in order. Each step says what you should see.
+
+1. **Sign in as Manishankar** with `mani@vvinterio.com` and the Owner password you saved. The greeting says "Manishankar". The old `owner@vvinterio.test` login no longer works on the live site.
+2. **Studio setup → Asset sync.** The top line says **"New uploads are going to Supabase ✓"**. If it says "going to Emergent", stop and tell us the reason shown.
+3. **Upload one picture** anywhere (for example a family's "Upload your dream", or Gallery). Go back to Asset sync: it shows under **"Last 10 real uploads"**.
+4. **Studio setup → Import library from preview.** This brings in the picture tags, decisions, crops, seen products and look-alikes that preview already read, so the live site never pays to read them again.
+   - Press **Dry run**. You see counts (pictures, ones already on live, decisions to copy, boards, crops). Nothing has changed yet.
+   - If the counts look right, type **IMPORT** and press **Import**.
+   - Changed your mind? Press **Undo this import** on the same card. It puts everything back exactly as it was.
+   - (In preview, the button "Publish this library" makes the newest copy. We publish it just before deploy.)
+5. **The live reader switch** (Studio → AI → "LIB1 live"). It stays **Off** on the live site until the import in step 4 is done. After the import, it turns on and reads only pictures added after the first start of the live site, up to ₹200 a month. Turn it Off at any time.
+6. **Fresh start** (Studio setup → Fresh start, Owner only), only when you want production to begin from zero customers:
+   - Tick: Customers & families, Demo / test entries, and every test or demo society. Veena Vatika (the real one) stays locked as Kept, along with all libraries and staff accounts.
+   - Type **FRESH START** and press Start fresh. A restore point is saved first.
+   - If needed within 30 days, type **RESTORE** on the last run card to bring the old entries back.
+7. **Quick look at the new parts** with one Veena Vatika family:
+   - **Gallery full screen:** open any picture and swipe through. It is sharp and has no prices.
+   - **Vibe Board:** open a board. The items and the "seen in this picture" names show, and hearts stick.
+   - **Notes:** in a meeting, add a numbered note to a room and one to Remarks. Leave the chapter and come back: it is still there. Amounts you type are printed as "(amount discussed)" in the book and never show on the TV.
+   - **Upload your dream:** upload a product picture with a caption. It shows in the room and in World of Aesthetics, and opening it shows the caption and tags. Upload a vibe picture: it shows in Vibe Board → "From our meetings". On the TV it shows with no prices and no notes.
+8. **/api/health** returns 200. Nothing paid runs at start-up. Every paid switch in Studio → AI is Off unless you turned it on.
+
+## For us (engineering), once the Owner says "deployed"
+- Resume the paused preview jobs: `db.settings.deleteOne({id: "jobs_pause"})` in preview (this resumes the LIB1 worker; HJ2 collect and trash archiving are run by hand with their scripts and honour the same note).
+- HJ (Home Jewels) bundle moves later, with REL3, and is not part of this import.

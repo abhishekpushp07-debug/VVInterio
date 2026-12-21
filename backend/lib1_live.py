@@ -50,6 +50,21 @@ async def enqueue(kind, key, **kw):
     return bool(r.upserted_id)
 
 
+async def baseline():
+    """Deploy safety: the first ingest in an environment records a baseline; pictures that existed before it are never queued for paid reading
+    (their reads come with the preview bundle) — only pictures added after it are."""
+    b = await db.settings.find_one({"id": "lib1_live_baseline"}, {"_id": 0})
+    if not b:
+        b = {"id": "lib1_live_baseline", "at": now_iso()}
+        await db.settings.update_one({"id": "lib1_live_baseline"}, {"$setOnInsert": b}, upsert=True)
+        b = await db.settings.find_one({"id": "lib1_live_baseline"}, {"_id": 0})
+    return b["at"]
+
+
+async def after(base, asset_ids):
+    return bool(asset_ids) and bool(await db.assets.find_one({"id": {"$in": list(asset_ids)}, "created_at": {"$gt": base}}, {"_id": 1}))
+
+
 async def ingest():
     """Free, at once: pass-1 metadata (+ palette) for every new picture; new board pictures and new library images join the queue."""
     import lib1
@@ -60,14 +75,15 @@ async def ingest():
         await lib1.build(only=new)
         await palettes(new)
     n = 0
+    base = await baseline()
     boards = await lib1_ai.board_sources()
     bas = {s["asset_id"] for s in boards}
     async for r in db.lib1_inventory.find({"id": {"$in": list(new)}, "owned": True, "ai": {"$exists": False}}, {"_id": 0, "id": 1, "assets": 1}):
-        if not bas & set(r.get("assets") or []):  # a board picture is read once, as a board
+        if not bas & set(r.get("assets") or []) and await after(base, r.get("assets") or []):  # a board picture is read once, as a board
             n += await enqueue("image", f"image:{r['id']}", inv_id=r["id"])
     done = {r["asset_id"] async for r in db.lib1_board_results.find({}, {"_id": 0, "asset_id": 1})}
     for s in boards:
-        if s["asset_id"] not in done:
+        if s["asset_id"] not in done and await after(base, [s["asset_id"]]):
             n += await enqueue("board", f"board:{s['asset_id']}", board=s["board"], asset_id=s["asset_id"], source=s["source"])
     return {"new_pictures": len(new), "queued": n}
 
@@ -212,7 +228,7 @@ async def worker():
     import supa1
     while True:
         await asyncio.sleep(60)
-        if supa1.HOME_ENV != "live":
+        if supa1.HOME_ENV != "live" or await db.settings.find_one({"id": "jobs_pause", "lib1": True}, {"_id": 1}):  # deploy pause: settings.jobs_pause
             continue
         try:
             await ingest()
@@ -265,10 +281,71 @@ async def bundle_import(b: BundleIn, user=Depends(owner)):
     return await lib1_bundle.import_(b.bundle, dry_run=b.dry_run)
 
 
+POINTER = "preview/bundles/lib1-latest.json"
+
+
+@router.post("/bundle/publish", summary="LIB1 bundle (deploy): export this environment's reads to Supabase preview/bundles/lib1-<date>.json.gz + a 'latest' pointer live can read")
+async def bundle_publish(user=Depends(owner)):
+    import gzip
+    import json as _j
+    import lib1_bundle
+    import supa1
+    from starlette.concurrency import run_in_threadpool
+    b = await lib1_bundle.export()
+    try:  # VB1 look-alikes travel too (verified library look-alikes for board item pictures)
+        b["lookalikes"] = [r async for r in db.vb1_lookalikes.find({}, {"_id": 0})]
+    except Exception:  # noqa: BLE001
+        b["lookalikes"] = []
+    data = gzip.compress(_j.dumps(b, default=str).encode())
+    day = now_iso()[:10]
+    rec = await run_in_threadpool(supa1.put_bytes, f"preview/bundles/lib1-{day}.json.gz", data, "application/gzip", "lib1_bundle")
+    counts = {"inventory": len(b["inventory"]), "boards": len(b["boards"]), "crops": len(b["crops"]), "lookalikes": len(b["lookalikes"])}
+    ptr = {"path": rec.get("path"), "made_at": b["made_at"], "counts": counts, "bytes": len(data)}
+    await run_in_threadpool(supa1.put_bytes, POINTER, _j.dumps(ptr).encode(), "application/json", "lib1_bundle")
+    return ptr
+
+
+class StoreImportIn(__import__("pydantic").BaseModel):
+    dry_run: bool = True
+    confirm: str = ""
+
+
+async def _stored_bundle():
+    import gzip
+    import json as _j
+    import supa1
+    from starlette.concurrency import run_in_threadpool
+    from storage import get_object
+    try:
+        ptr = _j.loads((await run_in_threadpool(get_object, supa1.sb_path(POINTER)))[0])
+        return ptr, _j.loads(gzip.decompress((await run_in_threadpool(get_object, ptr["path"]))[0]))
+    except Exception as e:  # noqa: BLE001
+        raise AppError(404, "No library bundle from preview yet — publish one in preview first") from e
+
+
+@router.post("/bundle/import-from-preview", summary="LIB1 bundle (deploy, Owner): import the latest preview bundle — dry run with counts, then typed IMPORT applies; Undo by batch")
+async def bundle_import_from_preview(b: StoreImportIn, user=Depends(owner)):
+    import lib1_bundle
+    ptr, bundle = await _stored_bundle()
+    if not b.dry_run and b.confirm != "IMPORT":
+        raise AppError(400, "Type IMPORT to apply", fields=["confirm"])
+    r = await lib1_bundle.import_(bundle, dry_run=b.dry_run)
+    if not b.dry_run:
+        n = 0
+        for x in bundle.get("lookalikes") or []:
+            n += (await db.vb1_lookalikes.update_one({"key": x["key"]}, {"$setOnInsert": {**x, "_batch": r["batch"]}}, upsert=True)).upserted_id is not None
+        await db.settings.update_one({"id": "lib1_bundle_imported"}, {"$set": {"at": now_iso(), "batch": r["batch"], "from": ptr.get("made_at"), "by": user["name"]}}, upsert=True)
+        r["lookalikes_added"] = n
+    return {**r, "bundle": {k: ptr.get(k) for k in ("made_at", "counts", "bytes")}, "lookalikes": len(bundle.get("lookalikes") or [])}
+
+
 @router.post("/bundle/undo/{batch}", summary="LIB1 bundle (REL3): undo one import exactly")
 async def bundle_undo(batch: str, user=Depends(owner)):
     import lib1_bundle
-    return await lib1_bundle.undo(batch)
+    r = await lib1_bundle.undo(batch)
+    await db.vb1_lookalikes.delete_many({"_batch": batch})
+    await db.settings.delete_one({"id": "lib1_bundle_imported", "batch": batch})
+    return r
 
 
 @router.get("/queue", summary="LIB1-LIVE: queued items (oldest first) with why they wait")

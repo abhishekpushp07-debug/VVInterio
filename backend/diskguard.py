@@ -15,6 +15,8 @@ def free() -> int:
 
 
 def paused(who: str = "") -> bool:
+    if not os.path.exists("/data/db"):  # deploy: production uses a managed Mongo (no local /data/db) — the guard is preview-only and never blocks there
+        return False
     f = free()
     if os.path.exists(FLAG):
         if f > HIGH:

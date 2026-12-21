@@ -78,6 +78,7 @@ async def live(out):
     await seed("LT-1")
     import gal1
     await gal1.store_image(lib_png(), {"kind": "gallery"}, derived=1200)
+    await db.settings.update_one({"id": "lib1_live_baseline"}, {"$set": {"at": "2000-01-01T00:00:00+00:00"}}, upsert=True)  # deploy baseline: these sim pictures arrive after it
     r["ingest"] = await lib1_live.ingest()
     await db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"lib1_live": False}}, upsert=True)
     r["off"] = await lib1_live.run_queue(10)
@@ -125,6 +126,7 @@ async def bundle(path):
     await seed("LT-1")  # the same board picture (same sha) is added on "live"
     import gal1
     await gal1.store_image(lib_png(), {"kind": "gallery"}, derived=1200)
+    await db.settings.update_one({"id": "lib1_live_baseline"}, {"$set": {"at": "2000-01-01T00:00:00+00:00"}}, upsert=True)  # deploy baseline: these sim pictures arrive after it
     r["ingest"] = await lib1_live.ingest()
     before = {x["id"]: {k: x.get(k) for k in ("ai", "staff", "rule", "category", "method")} async for x in db.lib1_inventory.find({}, {"_id": 0})}
     r["dry"] = await lib1_bundle.import_(b, dry_run=True)

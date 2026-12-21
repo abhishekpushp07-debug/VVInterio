@@ -51,9 +51,13 @@ def test_live_reader_cap_queue_switch_and_bundle_round_trip(tmp_path):
             cli.drop_database(n)
 
 
-def test_switch_default_on_only_on_live():
+def test_switch_on_live_only_after_bundle_import():
     code = "import asyncio, paid_ai; print(asyncio.run(paid_ai.switches())['lib1_live'])"
-    assert run(["-c", code], DB_NAME="vvtest_lib1live_sw", APP_URL="https://b2bpe.com", PUBLIC_BASE_URL="https://b2bpe.com") == "True"
+    live = {"DB_NAME": "vvtest_lib1live_sw", "APP_URL": "https://b2bpe.com", "PUBLIC_BASE_URL": "https://b2bpe.com"}
+    cli.drop_database("vvtest_lib1live_sw")
+    assert run(["-c", code], **live) == "False"  # deploy: a fresh live never re-reads what preview already read
+    cli["vvtest_lib1live_sw"].settings.insert_one({"id": "lib1_bundle_imported", "batch": "b-test"})
+    assert run(["-c", code], **live) == "True"  # after the preview bundle import
     assert run(["-c", code], DB_NAME="vvtest_lib1live_sw") == "False"  # preview
     cli.drop_database("vvtest_lib1live_sw")
 
