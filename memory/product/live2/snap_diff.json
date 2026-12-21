@@ -1,0 +1,199 @@
+{
+ "families": {
+  "before": 2689,
+  "now": 2689,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "deals": {
+  "before": 164,
+  "now": 164,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "payments": {
+  "before": 245,
+  "now": 245,
+  "changed": [
+   {
+    "id": "40d9d9b8b5d5",
+    "name": null,
+    "site": "b5803988f7c2",
+    "h": "38048fe55687ae659d93"
+   },
+   {
+    "id": "4cc1f09553a5",
+    "name": null,
+    "site": "5b0253f3b75d",
+    "h": "0c796305697022a931db"
+   },
+   {
+    "id": "903d28372890",
+    "name": null,
+    "site": "8b594da34a0b",
+    "h": "bc6f6c456a7e96dece23"
+   }
+  ],
+  "gone": [],
+  "new": 0
+ },
+ "agreements": {
+  "before": 22,
+  "now": 22,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "documents": {
+  "before": 22,
+  "now": 22,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "measurements": {
+  "before": 42,
+  "now": 42,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "visits": {
+  "before": 91,
+  "now": 91,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "vvc1_adopted": {
+  "before": 0,
+  "now": 0,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "hj_jewels": {
+  "before": 0,
+  "now": 0,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "vibe_boards": {
+  "before": 423,
+  "now": 423,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "boards": {
+  "before": 675,
+  "now": 675,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "pre5_versions": {
+  "before": 253,
+  "now": 255,
+  "changed": [
+   {
+    "id": "5678b0b6e727",
+    "name": null,
+    "site": "a652b24bc3ee",
+    "h": "65abbef34c4601ee6f60"
+   }
+  ],
+  "gone": [],
+  "new": 2
+ },
+ "hearts": {
+  "before": 369,
+  "now": 369,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ },
+ "media_missing": {
+  "before": 3,
+  "now": 1,
+  "changed": [],
+  "gone": [
+   {
+    "id": "{\"asset_id\": \"live1-missing-1\", \"first_seen\": \"2026-12-21T15:50:26.552587+00:00\"",
+    "name": "Brass floor lamp (fixture)",
+    "site": null,
+    "h": "65d721bf763c152207cd"
+   },
+   {
+    "id": "{\"asset_id\": \"live1-missing-2\", \"first_seen\": \"2026-12-21T15:50:26.801414+00:00\"",
+    "name": "Cane side chair (fixture)",
+    "site": null,
+    "h": "e9379ab21bd11471ec1f"
+   }
+  ],
+  "new": 0
+ },
+ "sessions": {
+  "before": 46167,
+  "now": 46214,
+  "changed": [],
+  "gone": [],
+  "new": 47
+ },
+ "brand": {
+  "before": 1,
+  "now": 1,
+  "changed": [
+   {
+    "id": "brand",
+    "name": null,
+    "site": null,
+    "h": "f140391b639efb0d2a12"
+   }
+  ],
+  "gone": [],
+  "new": 0
+ },
+ "present_sessions": {
+  "before": 1688,
+  "now": 1688,
+  "changed": [
+   {
+    "id": "1a5ab5c416c1",
+    "name": null,
+    "site": "64b2b99c2cb9",
+    "h": "3a9f2681f5ccb4655fe7"
+   },
+   {
+    "id": "42762828a734",
+    "name": null,
+    "site": "9b2c5672a893",
+    "h": "11e902b1c6f8376b28d0"
+   },
+   {
+    "id": "b82298b33d70",
+    "name": null,
+    "site": "efa12c7b5c58",
+    "h": "99e1dd89f0199f661478"
+   },
+   {
+    "id": "dd837279d4d6",
+    "name": null,
+    "site": "06e0990c8389",
+    "h": "4b13247b13e5d718160e"
+   }
+  ],
+  "gone": [],
+  "new": 0
+ },
+ "hj_items_approved": {
+  "before": 385,
+  "now": 385,
+  "changed": [],
+  "gone": [],
+  "new": 0
+ }
+}

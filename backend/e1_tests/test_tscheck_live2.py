@@ -109,6 +109,10 @@ def test_new_pdfs_carry_the_logo(o):
                 break
             time.sleep(1)
         pdf = fitz.open(stream=o.get(f"/meet3/families/{f['family']}/versions/{v['id']}/pdf/{row['revisions'][-1]['rev']}").content, filetype="pdf")
+        os.makedirs("/app/memory/product/live2/shots", exist_ok=True)
+        for n in (0, 1):
+            pdf[n].get_pixmap(dpi=60).save(f"/app/memory/product/live2/shots/pdf_book_page{n + 1}.png")
+        fitz.open(stream=cus2.render(["<h1>Receipt</h1><p>uitest</p>"], "uitest", "uitest"), filetype="pdf")[0].get_pixmap(dpi=60).save("/app/memory/product/live2/shots/pdf_receipt_header.png")
         sizes = [(i[2], i[3]) for i in pdf[0].get_images(full=True)]
         assert (1599, 1066) in sizes  # cover: the full logo, its own shape
         assert any((i[2], i[3]) == (512, 512) for i in pdf[1].get_images(full=True))  # later pages: the mark in the footer

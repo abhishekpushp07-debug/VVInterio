@@ -48,6 +48,9 @@
  "vv_1280": {
   "scrolled": 4577,
   "tabs_visible_after_jump": true,
+  "before_fix_repro": {
+   "tabs_visible_without_sticky": false
+  },
   "catbar_visible": null,
   "crumbs": "Back \u00b7 Inspiration World of Aesthetics Living room",
   "tabs_visible_in_room": true,
@@ -58,14 +61,17 @@
   "overflow": 0
  },
  "legacy_1280": {
-  "tabs": "[data-testid=\"p3-tabs\"]",
+  "tabs": "[data-testid=\"insp2-tabs\"]",
   "scrolled": 0,
-  "tabs_visible_scrolled": null,
+  "tabs_visible_scrolled": true,
   "overflow": 0
  },
  "vv_1024": {
   "scrolled": 6085,
   "tabs_visible_after_jump": true,
+  "before_fix_repro": {
+   "tabs_visible_without_sticky": false
+  },
   "catbar_visible": null,
   "crumbs": "Back \u00b7 Inspiration World of Aesthetics Living room",
   "tabs_visible_in_room": true,
@@ -84,6 +90,9 @@
  "vv_390": {
   "scrolled": 5597,
   "tabs_visible_after_jump": true,
+  "before_fix_repro": {
+   "tabs_visible_without_sticky": false
+  },
   "catbar_visible": null,
   "crumbs": "Back \u00b7 Inspiration World of Aesthetics Living room",
   "tabs_visible_in_room": true,
