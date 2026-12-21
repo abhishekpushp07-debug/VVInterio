@@ -11,6 +11,13 @@ Do these in order. Each step says what you should see.
    - Changed your mind? Press **Undo this import** on the same card. It puts everything back exactly as it was.
    - (In preview, the button "Publish this library" makes the newest copy. We publish it just before deploy.)
 4b. **Home Jewels (same page, lower card "Home Jewels").** Press **Dry run**. It should say **372 jewels in the bundle, 372 to add** (fewer if some are already on live; those are kept exactly as they are). Type **IMPORT** and press **Import Home Jewels**. **Undo this import** takes them out again. Then open a meeting: the **Home Jewels** chapter shows the 372 approved jewels by category, each with its photo and credit.
+4c. **Vibe boards (VBL1; same page, card "Vibe boards").**
+   - Press **Dry run**. You should see, as "to add": Home Vibe boards **423**, Design boards **57**, Posters **235**, Pictures **1041**. Boards already on live count as "to skip" and are never changed; source boards are usually all "to skip".
+   - Type **IMPORT** and press **Import vibe boards**. The card then shows "Quality check is looking at the new pictures…", which changes to "Quality check done" after 1–3 minutes.
+   - Open **Studio → Vibe Board sources**. Home Vibe should show 347 included and Designs 56.
+   - Open a meeting → **InDesign → Vibe Board**. The header should say **504 vibes**, and Show All should list 504.
+   - **Undo this import** removes exactly what it added. If it says "Couldn't read the vibe boards bundle · Ref …" or "Couldn't reach … sample pictures", nothing was imported; send us the Ref.
+
 5. **The live reader switch** (Studio → AI → "LIB1 live"). It stays **Off** on the live site until the import in step 4 is done. After the import, it turns on and reads only pictures added after the first start of the live site, up to ₹200 a month. Turn it Off at any time.
 6. **Fresh start** (Studio setup → Fresh start, Owner only), only when you want production to begin from zero customers:
    - Tick: Customers & families, Demo / test entries, and every test or demo society. Veena Vatika (the real one) stays locked as Kept, along with all libraries and staff accounts.

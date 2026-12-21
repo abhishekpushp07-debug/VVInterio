@@ -920,3 +920,12 @@ Premium interior-design studio platform + ERP (FastAPI + React + MongoDB), 10 ph
 - New "Confirmed selections" card on the Families and VV profiles: a background PDF job (r1…rN) and in-app download. The Families list gets a "PDF to make" chip.
 - Not changed: selection-review confirm.
 - Pre-existing failures: test_tscheck_fix1_public (4 tests, "Model not found" fixture).
+
+## Phase 35 · VBL1 (Dec 2026)
+- Vibe boards bundle (by reference): Home Vibe 423, Designs 57, posters 235, pictures 1041, plus pHash hints. Publish writes preview/bundles/vibe-<date>.json.gz and a fresh latest pointer.
+- New "Vibe boards" card in Import library from preview: dry run → IMPORT → Undo. Insert-only; the quality gate re-checks after import.
+- Throwaway-live round trip: parity 100%, 0 pre-existing records changed.
+- Show All lists every look (504) and the header shows "504 vibes". The rows stay grouped (159).
+- Show All page turns: 1280 max 119 ms (median 50), 390 max 44 ms. 0 cards without a picture.
+- Home Vibe and Design vibes in the room plan, Heart, Summary, TV and the Create PDF book; Studio Vibe search finds them; planner edge cases covered.
+- Moved out: WoA category search goes to INSP6.

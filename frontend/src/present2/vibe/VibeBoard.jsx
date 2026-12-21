@@ -47,9 +47,9 @@ export default function VibeBoard({ sid, patch }) {
   const [use, setUse] = useState(null);
   const { st, load, inUse } = useVibeState(sid);
   useEffect(() => { api.get("/vb1/boards").then((r) => { last.d = r.data; setD(r.data); }).catch((e) => setD((x) => x || { error: errMsg(e) })); }, []);  // VB2: last list paints at once, refreshed behind
-  const codesOf = useMemo(() => Object.fromEntries((d?.sections || []).flatMap((s) => s.boards).map((v) => [v.code, v])), [d]);
+  const codesOf = useMemo(() => Object.fromEntries([...(d?.every || []), ...(d?.sections || []).flatMap((s) => s.boards)].map((v) => [v.code, v])), [d]);
   const [f, setF] = useState({ q: "", colour: null, room: null, style: null });
-  const every = useMemo(() => Object.values(codesOf), [codesOf]);  // VB2: one entry per vibe across all rows
+  const every = useMemo(() => d?.every || Object.values(codesOf), [d, codesOf]);  // VBL1: every look, each its own card (the rows stay grouped)
   const shown = useMemo(() => every.filter((v) => matches(v, f)), [every, f]);
   const rows = useMemo(() => (d?.sections || []).map((s) => { const b = s.boards.filter((v) => matches(v, f)); return { ...s, boards: b, count: b.length }; }).filter((s) => s.count), [d, f]);
   const everything = { key: "all", name: f.q || f.colour || f.room || f.style ? "Matching vibes" : "All vibes", boards: shown, count: shown.length };
@@ -65,7 +65,7 @@ export default function VibeBoard({ sid, patch }) {
       <div><p className="text-xs font-semibold uppercase tracking-[0.24em] text-ink/45">Vibe Board</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold leading-[0.98] text-ink sm:text-5xl lg:text-6xl">Find your home's vibe</h1></div>
       <p className="max-w-md text-[15px] leading-relaxed text-ink/60 lg:justify-self-end">Open a board to see the pieces in it, then use it for one room or the whole home. Anything you heart takes the board's place in that room only.
-        <span className="mt-2 block text-xs text-ink/40" data-testid="vb-count">{d.count} vibes</span></p>
+        <span className="mt-2 block text-xs text-ink/40" data-testid="vb-count">{d.looks_total ?? d.count} vibes</span></p>
     </header>
     <VibeFilters chips={d.chips || {}} f={f} set={setF} all={every} shown={shown.length} />
     <div className="-mt-6 mb-10 flex justify-end"><button type="button" onClick={() => { setAll(everything); tv({ row: "all", page: 0 }); }} disabled={!shown.length}

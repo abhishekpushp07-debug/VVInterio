@@ -233,6 +233,13 @@ def media(aid, size="card"):
     return f"/api/media/{aid}/{size}" if aid else None
 
 
+def look_card(v):
+    """VBL1: one look as its own Show All card — its own title, no "N looks" badge; look_label = its name in the board's look switcher."""
+    lbl = next((lk["label"] for lk in v.get("looks") or [] if lk["code"] == v["code"]), None)
+    c = {k: x for k, x in card(v).items() if k not in ("large_url", "dupes", "look_codes")}
+    return {**c, "story": (c.get("story") or "")[:140], "looks": 1, "look_label": lbl}
+
+
 def card(v):
     """A light Vibe Board card (no prices, no product lists)."""
     return {"code": v["code"], "title": v["title"], "style": v["style"], "source": v["source"], "family": v["family"], "palette": v["palette"][:6],
@@ -266,7 +273,8 @@ async def get_boards(user=Depends(front)):
              "style": [{"key": k, "label": name, "count": sum((r["whole_home"] if k == "whole" else r["family"] == k) for r in rows)} for k, name in FAMILIES]}
     return {"count": len(rows), "looks_total": len(allrows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette", "meeting", "homevibe", "design")},
             "chips": {k: [c for c in v if c["count"]] for k, v in chips.items()},
-            "dupes_collapsed": sum(len(r["dupes"]) for r in rows), "sections": secs}
+            "dupes_collapsed": sum(len(r["dupes"]) for r in rows), "sections": secs,
+            "every": [look_card(v) for v in allrows]}  # VBL1: Show All lists every look as its own card (the rows stay grouped)
 
 
 def _tile(i):
@@ -366,7 +374,7 @@ async def tv_view(fc, sub):
             return {"mode": "board", "vibe": d["vibe"], "board": d["board"], "tiles": tiles, "toast": toast, "flag": d["flag"]}, [i for i in ids if i]
     secs = (await get_boards(None))["sections"]
     if fc.get("row"):
-        r = next((x for x in secs if x["key"] == fc["row"]), None)
+        r = {"key": "all", "name": "All vibes", "boards": (await get_boards(None))["every"]} if fc["row"] == "all" else next((x for x in secs if x["key"] == fc["row"]), None)
         if r:
             page = max(0, int(fc.get("page") or 0))
             got = r["boards"][page * 25:page * 25 + 25]

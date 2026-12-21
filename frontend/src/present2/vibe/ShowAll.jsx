@@ -6,6 +6,7 @@ import { src } from "../cards/Card";
 import { useBelowBar } from "./useBelowBar";
 
 // VB1 — Show All: an in-presentation overlay grid of one row — 5×5 per page at 1280, 4×4 at 1024, 2 columns on a phone; arrows, keys, swipe, Back.
+const CELL = { contentVisibility: "auto", containIntrinsicSize: "auto 460px" };  // VBL1: a page turn paints only the cards on screen (≤150 ms at 504 looks)
 const perPage = () => (window.innerWidth >= 1280 ? 25 : window.innerWidth >= 1024 ? 16 : 10);
 
 export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
@@ -17,7 +18,10 @@ export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
   const touch = useRef(null);
   const go = useCallback((d) => setPage((p) => Math.min(pages - 1, Math.max(0, p + d))), [pages]);
   useEffect(() => { const r = () => setPer(perPage()); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
-  useEffect(() => { onPage?.(page); around(row.boards, page * per, (v) => v.thumb_url && sized(src(v.thumb_url), 480), 1, Math.min(per, 25)); }, [page, per]);  // eslint-disable-line react-hooks/exhaustive-deps -- warm the next page
+  useEffect(() => {  // VBL1: the TV sync and the next page's warm-up wait until this page has painted (a tap's effects otherwise run before the paint)
+    const t = setTimeout(() => { onPage?.(page); around(row.boards, page * per, (v) => v.thumb_url && sized(src(v.thumb_url), 480), 1, Math.min(per, 25)); }, 80);
+    return () => clearTimeout(t);
+  }, [page, per]);  // eslint-disable-line react-hooks/exhaustive-deps -- warm the next page
   useEffect(() => {
     const k = (e) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", k);
@@ -37,7 +41,7 @@ export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
       </div>
     </header>
     <div className="mx-auto grid max-w-[1720px] grid-cols-2 gap-x-4 gap-y-6 px-4 py-6 sm:px-8 lg:grid-cols-4 xl:grid-cols-5" data-testid="vb-showall-grid">
-      {list.map((v) => <div key={v.code} className="space-y-2">
+      {list.map((v, i) => <div key={i} className="space-y-2" style={CELL}>{/* VBL1: slots are reused page to page (only pictures and words change) */}
         <VibeCard v={v} size="grid" use={inUse(v)} onOpen={() => onOpen(v)} testid={`vb-showall-card-${v.code}`} />
         {<div className="flex gap-2">
           <button type="button" onClick={() => onUse(v)} className="min-h-[40px] flex-1 rounded-full bg-ink px-3 text-xs font-semibold text-white transition-transform active:scale-[0.98]" data-testid={`vb-showall-use-${v.code}`}>{v.colours_only ? "Use these colours" : "Use this vibe"}</button>
