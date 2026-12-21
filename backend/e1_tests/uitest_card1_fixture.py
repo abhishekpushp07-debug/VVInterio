@@ -93,7 +93,7 @@ def drop(name=NAME, site_ids=None):
         for c, q in (("card1_selections", {"family_id": {"$in": fams}}), ("card1_undo", {"family_id": {"$in": fams}}), ("tv_links", {"session_id": {"$in": sess}}),
                      ("present_sessions", {"id": {"$in": sess}}), ("projects", {"id": {"$in": fams}, "kind": "family"})):
             db[c].delete_many(q)
-        for c in ("vv_items", "vv_categories", "units", "floors", "towers", "vv1_log", "models"):
+        for c in ("vv_items", "vv_categories", "units", "floors", "towers", "vv1_log", "models", "pdf_jobs"):
             db[c].delete_many({"site_id": sid})
         db.sites.delete_one({"id": sid})
     drop_book1(name)

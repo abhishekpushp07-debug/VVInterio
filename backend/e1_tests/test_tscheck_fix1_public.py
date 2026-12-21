@@ -9,9 +9,24 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 B = open("/app/frontend/.env").read().split("REACT_APP_BACKEND_URL=")[1].split()[0].strip().strip('"').rstrip("/") + "/api"
 PW = [l.split("=", 1)[1].strip().strip('"') for l in open("/app/backend/.env") if l.startswith("SEED_STAFF_PASSWORD")][0]
-MID = "07e6b8ade998"
-PDF = (__import__("uitest_card1_fixture").db.pdf_jobs.find_one({"name": "fix1-catalogue.pdf", "status": "done", "archived_at": None, "place_id": {"$in": __import__("uitest_card1_fixture").db.models.distinct("id", {"deleted_at": None})}}, {"id": 1}, sort=[("created_at", -1)]) or {}).get("id")  # the uitest FIX1 fixture's catalogue
 TMP = "tscheck FIX1 public"
+
+
+FX = "tscheck FIX1 model"  # REL3: its own exact-id fixture model (was the stale real id 07e6b8ade998)
+MID = PDF = None
+
+
+@pytest.fixture(scope="module", autouse=True)
+def model():
+    """Olive 101 → Model 101 (Living room 1 pattern, Kitchen 3, Study 0) + the answer-key catalogue, made fresh; dropped by its exact name after."""
+    global MID, PDF
+    from uitest_card1_fixture import drop
+    from uitest_fix1_fixture import make
+    drop(FX)
+    fx = make(FX, family=False, catalogue=True, complex=False)
+    MID, PDF = fx["model"], fx["pdf"]
+    yield fx
+    drop(FX)
 
 
 def login(email):
@@ -46,10 +61,11 @@ def test_health_and_openapi():
 
 # Model status + Still to add
 def test_model_status_and_gaps(o):
+    assert MID and PDF
     m = o.get(f"{B}/vv/models/{MID}").json()
     assert m["status_label"] in ("In progress", "Ready")
     assert m["gaps"] == len(m["gaps_list"]) and m["gaps"] > 0
-    assert "Living room: add 1 more pattern" in [g["text"] for g in m["gaps_list"]]
+    assert "Living room: add 2 more patterns" in [g["text"] for g in m["gaps_list"]]
     assert all(g["target"] for g in m["gaps_list"])
 
 
