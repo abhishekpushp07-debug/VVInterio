@@ -1,0 +1,20 @@
+{
+  "summary": "SEL1 retest of iteration_139 findings. Backend: new file tests/test_sel1_roomplan_iter140.py, 9/9 pass over the public URL. Covered: Living room plan titles are cleaned ('Uitest Specific sofa'). After a VV Confirm the hub shows changed False; skipping the coffee table makes it True, ticking it back makes it False, and the version stores plan_sig and plan. For a pre-SEL1 version (plan_sig unset on my own test version), only an edit made after the version counts. Skip validation: unknown room gives 404 \"That room isn't part of this flat\"; 'zz-test' and the hearted 'sofa' give 400 'Nothing from the vibe to leave out there', and nothing is stored. Front desk can skip and tick (200); estimator gets 403 on skip, tick and GET. Regression passes: older plan labels, older Confirm (labels, %PDF, sha256 matches the header), book2 Living labels with no rug, planpages. In the DB, 148 pre-SEL1 versions exist with 0 roomplan_edits; 2 sampled hubs show changed False. UI (1920): in Heart, unticking the coffee table turns 'Confirmed' (disabled) into 'Confirm v3' and the badge into 'Changed since v2' without a reload; Undo in the toast brings back 'Confirmed' and 'v2 confirmed'. Confirm v4 from the UI goes to Summary and shows the 'Opening the book…' placeholder (version-book-loading), which then gives way to the book. In Summary 'Your choices', 'coffee table' is not truncated and the labels have per-source tones (vibe ink/80, Not included paper-2, You chose maroon). Your home embed: the 'Photos not imported' note is at bottom-left (16,1036). Full screen is at top 136, below the walkthrough's 'Open full screen' row, with no overlap.",
+  "backend_issues": {"critical": [], "minor": [
+    {"endpoint": "POST /api/roomplan/{sid}/tick", "issue": "No validation (unknown room or category returns 200 with the plan and stores nothing). Harmless, but it does not match skip."},
+    {"endpoint": "pre5.changed (pre-SEL1 versions)", "issue": "Rule is 'any roomplan edit after the version'. So untick and then tick back on a pre-SEL1 version stays 'Changed since' (seen: changed=True after tick back). This is by design but worth knowing."}
+  ]},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [
+    {"screen": "Heart room plan header", "issues": ["'Room plan · vibe: uitest SEL1 board' is lowercase while the Look card says 'Uitest SEL1 board'. The vibe title is not cleaned like the product titles."]},
+    {"screen": "Summary (VvSummary / OlderVersion)", "issues": ["If GET /versions/{n} fails, the catch sets book=null and 'Opening the book…' pulses forever with no error or retry"]}
+  ]},
+  "test_report_links": ["/app/backend/tests/test_sel1_roomplan_iter140.py", "/app/test_reports/pytest/pytest_sel1_iter140.xml"],
+  "action_items": ["Optional: clean the vibe title in the roomplan room.vibe.title (book1.clean_title)", "Optional: show an error or retry state when the version book fetch fails in Summary", "Optional: validate /roomplan tick the same way as skip"],
+  "critical_code_review_comments": ["The PlanStrip setPlan wrapper calls vvHub.load(), so the toast Undo also refreshes the hub (verified)", "hrt1 tv badge uses pre5.changed (code-reviewed only; TV not paired)"],
+  "updated_files": ["/app/backend/tests/test_sel1_roomplan_iter140.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created new pre5 versions: the VV fixture now has v2 (API test), v3 and v4 (UI); the older fixture got one more version. plan_sig was unset and then restored on my own VV version. Fixture left as coffee table ticked, rug unticked, v4 confirmed, changed False.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_sel1_roomplan_iter140.py -n0 (it creates VV and older versions on each run). The UI meeting URL is /vv/meet/0fb2534dddc2. Heart = present-chapters-customise, row = plan-5f6818823d-coffee-table > plan-tick. Not tested: TV badge live, the 10 s 'Replaces' hint."
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="2.494" timestamp="2026-12-20T19:37:07.749328+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_app3_mobile" name="test_heart_kitchen_pattern_visible_then_removed" time="0.682"><failure message="KeyError: 'vv'">owner = &lt;httpx.Client object at 0xff73f13dfed0&gt;
+
+    def test_heart_kitchen_pattern_visible_then_removed(owner):
+        d = owner.get(f"/card1/{SID}/inspo", params={"space": KITCHEN}).json()
+&gt;       assert d["vv"] is True
+               ^^^^^^^
+E       KeyError: 'vv'
+
+e1_tests/test_tscheck_app3_mobile.py:12: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_app3_mobile" name="test_site_camera_upload_rejected_for_consultant" time="0.557" /></testsuite></testsuites>

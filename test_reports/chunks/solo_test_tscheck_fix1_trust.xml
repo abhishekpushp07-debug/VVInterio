@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="11" time="18.790" timestamp="2026-12-20T19:08:27.974684+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_mark_ready_needs_only_essentials_and_owner_can_revert" time="13.037" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_mark_ready_without_walkthrough_or_gallery_is_refused_and_delete_ignores_source_flat" time="0.889" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_model_with_a_family_on_its_flat_asks_to_archive" time="0.007" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_product_soft_delete_undo_and_hearted_refusal" time="0.453" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_glb_3d_upload" time="0.109" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_reader_parses_round_and_labelled_sizes_and_codes" time="0.003" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_scanned_page_splits_into_product_blocks" time="0.223" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_answer_key_catalogue_recall_and_reread" time="1.842"><failure message="AssertionError: {'recall': 0.0, 'parsed': 0.0, 'products': 21, 'found': 0}&#10;assert (0.0 &gt;= 0.95)">fx = {'project': 'bca0fe4aafcd', 'tower': '6f9a78eb9fc8', 'model': 'e6d46aa11989', 'flats': {'101': '036cefe192b6', '102': 'a3f1615ca988'}, ...}
+o = &lt;httpx.Client object at 0xfbb76b937650&gt;
+
+    def test_answer_key_catalogue_recall_and_reread(fx, o):
+        from fix1_catalogue import build, score
+        _, ans = build()
+        cands = list(db.pdf_candidates.find({"job_id": fx["pdf"]}, {"_id": 0}))
+        s = score(cands, ans)
+&gt;       assert s["recall"] &gt;= 0.95 and s["parsed"] &gt;= 0.9, s
+E       AssertionError: {'recall': 0.0, 'parsed': 0.0, 'products': 21, 'found': 0}
+E       assert (0.0 &gt;= 0.95)
+
+e1_tests/test_tscheck_fix1_trust.py:112: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_pdf_ai_switch_errors_and_real_spend" time="0.327"><failure message="AssertionError: assert (409 == 423)&#10; +  where 409 = AppError(409, 'Wait until the PDF is read').status&#10; +    where AppError(409, 'Wait until the PDF is read') = &lt;ExceptionInfo AppError(409, 'Wait until the PDF is read') tblen=3&gt;.value">fx = {'project': 'bca0fe4aafcd', 'tower': '6f9a78eb9fc8', 'model': 'e6d46aa11989', 'flats': {'101': '036cefe192b6', '102': 'a3f1615ca988'}, ...}
+o = &lt;httpx.Client object at 0xfbb76b937650&gt;
+
+    def test_pdf_ai_switch_errors_and_real_spend(fx, o):
+        import paid_ai
+        import pdf2_ai
+        assert "pdf2" in paid_ai.FEATURES and "pdf2" in paid_ai.DEFAULT_ON
+        prev = db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0, "pdf2": 1}) or {}
+        db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"pdf2": False}}, upsert=True)
+        import pdf2
+        from core import AppError
+        from conftest import LOOP as loop
+        try:  # in-process (the conftest gate skips any HTTP POST to /ai/run): switched off → 423 and no call
+            with pytest.raises(AppError) as e:
+                loop.run_until_complete(pdf2.ai_run(fx["pdf"], {"name": "tscheck", "role": "Owner", "email": "owner@vvinterio.test"}))
+&gt;           assert e.value.status == 423 and "switched off" in str(e.value.message)
+E           AssertionError: assert (409 == 423)
+E            +  where 409 = AppError(409, 'Wait until the PDF is read').status
+E            +    where AppError(409, 'Wait until the PDF is read') = &lt;ExceptionInfo AppError(409, 'Wait until the PDF is read') tblen=3&gt;.value
+
+e1_tests/test_tscheck_fix1_trust.py:134: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_ai_overview_lists_every_paid_feature" time="0.356" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_toasts_are_solid_and_high_contrast" time="0.388" /></testsuite></testsuites>

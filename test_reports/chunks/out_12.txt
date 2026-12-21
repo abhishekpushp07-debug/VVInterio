@@ -1,0 +1,382 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+
+...........................FFFFFFF......EEEEEEEE........................ [ 77%]
+.....................                                                    [100%]
+==================================== ERRORS ====================================
+________________ ERROR at setup of test_coverage_set_difference ________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+_________________ ERROR at setup of test_leak_sweep_five_flats _________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+_________ ERROR at setup of test_other_home_label_and_staff_only_place _________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+_______________ ERROR at setup of test_private_on_then_restored ________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+_____________ ERROR at setup of test_hidden_specific_moves_to_pool _____________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+____________ ERROR at setup of test_heart_pool_picture_into_summary ____________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+_______________ ERROR at setup of test_filters_counts_and_views ________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+__________________ ERROR at setup of test_unused_add_to_place __________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+owner = <httpx.Client object at 0xfe2aebb7f590>
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+>       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.Client object at 0xfe2aebb7f590>, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+>       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError
+=================================== FAILURES ===================================
+_______________________ test_sort_catalogue_suggestions ________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = <httpx.Client object at 0xfe2ad01886d0>
+
+    def test_sort_catalogue_suggestions(ctx, owner):  # REQ-1750/1751/1752 (JRN-1320/1321)
+        j = upload(owner, ctx, ctx["cat"], "sort", "Living room")
+        assert j["status"] == "queued" and j["pages"] == 14 and "Sort into categories" in j["into"]
+>       r = wait(owner, j["id"])
+            ^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pdf2.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner = <httpx.Client object at 0xfe2ad01886d0>, jid = 'pdf-4ce9865fc974'
+s = 240
+
+    def wait(owner, jid, s=240):
+        for _ in range(s):
+            r = owner.get(f"/vv/pdfs/{jid}").json()
+            if r["job"]["status"] in ("done", "failed"):
+>               assert r["job"]["status"] == "done", r["job"]
+E               AssertionError: {'id': 'pdf-4ce9865fc974', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'cat14.pdf', ...}
+E               assert 'failed' == 'done'
+E                 
+E                 - done
+E                 + failed
+
+e1_tests/test_tscheck_pdf2.py:67: AssertionError
+___________________________ test_no_prices_anywhere ____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = <httpx.Client object at 0xfe2ad01886d0>
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_no_prices_anywhere(ctx, owner, mdb):  # REQ-1757 (JRN-1326)
+>       jid = ctx["jobs"]["sort"]
+              ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:107: KeyError
+_____________________ test_add_products_once_dup_and_limit _____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = <httpx.Client object at 0xfe2ad01886d0>
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_add_products_once_dup_and_limit(ctx, owner, mdb):  # REQ-1753 (JRN-1322)
+>       jid = ctx["jobs"]["sort"]
+              ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:115: KeyError
+________________________ test_undo_reopens_pdf_pictures ________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = <httpx.Client object at 0xfe2ad01886d0>
+
+    def test_undo_reopens_pdf_pictures(ctx, owner):  # iteration_98: Undo of a PDF add lets those pictures be added again
+>       jid = ctx["jobs"]["sort"]
+              ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:152: KeyError
+________________________ test_patterns_target_and_limit ________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = <httpx.Client object at 0xfe2ad01886d0>
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_patterns_target_and_limit(ctx, owner, mdb):  # REQ-1753 (JRN-1323)
+        j = upload(owner, ctx, ctx["cat"], "patterns", "Kitchen")
+>       r = wait(owner, j["id"])
+            ^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pdf2.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner = <httpx.Client object at 0xfe2ad01886d0>, jid = 'pdf-020af8a16818'
+s = 240
+
+    def wait(owner, jid, s=240):
+        for _ in range(s):
+            r = owner.get(f"/vv/pdfs/{jid}").json()
+            if r["job"]["status"] in ("done", "failed"):
+>               assert r["job"]["status"] == "done", r["job"]
+E               AssertionError: {'id': 'pdf-020af8a16818', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'cat14.pdf', ...}
+E               assert 'failed' == 'done'
+E                 
+E                 - done
+E                 + failed
+
+e1_tests/test_tscheck_pdf2.py:67: AssertionError
+_____________________________ test_view_only_roles _____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+
+    def test_view_only_roles(ctx):  # REQ-1758 (JRN-1327)
+        for who in ("consultant@vvinterio.test", "frontdesk@vvinterio.test"):
+            c = client_for(who)
+>           jid = ctx["jobs"]["sort"]
+                  ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:177: KeyError
+___________________ test_ai_estimate_then_mocked_run_and_cap ___________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = <httpx.Client object at 0xfe2ad01886d0>
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_ai_estimate_then_mocked_run_and_cap(ctx, owner, mdb):  # REQ-1754/1755/1756 (JRN-1324/1325) — fake caller only
+        j = upload(owner, ctx, ctx["scan"], "sort", "Living room")
+>       wait(owner, j["id"])
+
+e1_tests/test_tscheck_pdf2.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner = <httpx.Client object at 0xfe2ad01886d0>, jid = 'pdf-1e05a055362f'
+s = 240
+
+    def wait(owner, jid, s=240):
+        for _ in range(s):
+            r = owner.get(f"/vv/pdfs/{jid}").json()
+            if r["job"]["status"] in ("done", "failed"):
+>               assert r["job"]["status"] == "done", r["job"]
+E               AssertionError: {'id': 'pdf-1e05a055362f', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'scan3.pdf', ...}
+E               assert 'failed' == 'done'
+E                 
+E                 - done
+E                 + failed
+
+e1_tests/test_tscheck_pdf2.py:67: AssertionError
+=============================== warnings summary ===============================
+e1_tests/test_tscheck_pre5.py::test_v1_frozen_changed_v2_share_and_audit
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED e1_tests/test_tscheck_pdf2.py::test_sort_catalogue_suggestions - Asser...
+FAILED e1_tests/test_tscheck_pdf2.py::test_no_prices_anywhere - KeyError: 'sort'
+FAILED e1_tests/test_tscheck_pdf2.py::test_add_products_once_dup_and_limit - ...
+FAILED e1_tests/test_tscheck_pdf2.py::test_undo_reopens_pdf_pictures - KeyErr...
+FAILED e1_tests/test_tscheck_pdf2.py::test_patterns_target_and_limit - Assert...
+FAILED e1_tests/test_tscheck_pdf2.py::test_view_only_roles - KeyError: 'sort'
+FAILED e1_tests/test_tscheck_pdf2.py::test_ai_estimate_then_mocked_run_and_cap
+ERROR e1_tests/test_tscheck_pool1.py::test_coverage_set_difference - Assertio...
+ERROR e1_tests/test_tscheck_pool1.py::test_leak_sweep_five_flats - AssertionE...
+ERROR e1_tests/test_tscheck_pool1.py::test_other_home_label_and_staff_only_place
+ERROR e1_tests/test_tscheck_pool1.py::test_private_on_then_restored - Asserti...
+ERROR e1_tests/test_tscheck_pool1.py::test_hidden_specific_moves_to_pool - As...
+ERROR e1_tests/test_tscheck_pool1.py::test_heart_pool_picture_into_summary - ...
+ERROR e1_tests/test_tscheck_pool1.py::test_filters_counts_and_views - Asserti...
+ERROR e1_tests/test_tscheck_pool1.py::test_unused_add_to_place - AssertionErr...
+7 failed, 78 passed, 1 warning, 8 errors in 56.03s

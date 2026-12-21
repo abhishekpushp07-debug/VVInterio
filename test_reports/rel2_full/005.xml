@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="20" time="28.134" timestamp="2026-12-20T11:56:00.908658+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_coverage" time="4.160" /><testcase classname="e1_tests.test_tscheck_fm1b" name="test_jrn609_tour_file_download" time="0.897" /><testcase classname="e1_tests.test_tscheck_fm1b" name="test_jrn610_use_as_plan_and_restore" time="0.979" /><testcase classname="e1_tests.test_tscheck_fm1b" name="test_jrn611_plan_on_new_library_type" time="0.374" /><testcase classname="e1_tests.test_tscheck_fm1b" name="test_jrn612_unit_override_history_restore" time="0.532" /><testcase classname="e1_tests.test_tscheck_fm1b" name="test_jrn613_remove_plan" time="0.337" /><testcase classname="e1_tests.test_tscheck_fm1_link" name="test_create_tour_and_panel_tick_untick" time="10.598" /><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_tag_fix_changes_matching" time="6.649" /><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_safety_no_prices_fit1_frozen" time="1.231"><failure message="KeyError: 'versions'">owner = &lt;httpx.Client object at 0xfd8e4483d810&gt;
+
+    def test_safety_no_prices_fit1_frozen(owner):
+        n_ai = ai_calls()
+        for t in ("minimal", "modern", "royal"):
+            d = meet(owner, t)
+            assert d["mode"] == "fit" and d["has_sizes"] is True and len(d["made_for_flat"]) &gt;= 3
+            s = json.dumps(d, ensure_ascii=False)
+            assert "₹" not in s and not re.search(r'"(price|rate|amount|mrp|cost)"\s*:', s), t
+        fid = "a0780b1361d8"
+        rv = owner.get(f"/families/{fid}/review").json()
+&gt;       assert rv["versions"]
+               ^^^^^^^^^^^^^^
+E       KeyError: 'versions'
+
+test_tscheck_fm2_tag_cov_safety.py:59: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm2_choose" name="test_choose_warn_meeting_undo" time="1.073" /><testcase classname="e1_tests.test_tscheck_fm2_choose" name="test_sales_cannot_choose" time="0.320" /><testcase classname="e1_tests.test_tscheck_fm2_kit_bulk" name="test_needed_ranked" time="4.008" /><testcase classname="e1_tests.test_tscheck_fm1_link" name="test_panel_denied_finance" time="0.274" /><testcase classname="e1_tests.test_tscheck_fm1_meeting" name="test_p101_owner_tour_13_rooms" time="0.019" /><testcase classname="e1_tests.test_tscheck_fm1_meeting" name="test_flat_without_tour_empty" time="0.048" /><testcase classname="e1_tests.test_tscheck_fm2_kit_bulk" name="test_kit_zip_and_bulk_drop_20" time="3.319" /><testcase classname="e1_tests.test_tscheck_fm2_shape" name="test_shape_and_revert" time="7.750" /><testcase classname="e1_tests.test_tscheck_fm2_reuse" name="test_reuse_within_4in" time="2.163" /><testcase classname="e1_tests.test_tscheck_fm2_vv_review" name="test_approve_reject_by_hand" time="5.023" /><testcase classname="e1_tests.test_tscheck_fm2b_hard_off" name="test_fm2b_refuses_when_off" time="0.264" /></testsuite></testsuites>

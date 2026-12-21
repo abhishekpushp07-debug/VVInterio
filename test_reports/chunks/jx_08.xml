@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="7" skipped="0" tests="49" time="67.536" timestamp="2026-12-20T18:40:26.911671+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_signed_out_401" time="0.330" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_taxonomy_maps_every_woa_aisle_and_board_names" time="0.010" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_clip_decides_only_where_metadata_could_not" time="0.000" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_need_a_look_one_tap_bulk_and_undo" time="1.629" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_gallery_total" time="0.792" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_gallery_rejects_absent" time="2.391" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_search_by_category_material_and_words" time="0.324" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_no_to_scale_sketch_reaches_a_family_surface" time="0.592" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_board_item_thumbnails_follow_the_lib1_order" time="0.440" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_paid_pass_never_runs_with_the_switch_off" time="0.012" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m1_review_rounds" time="0.345" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m1_reject_requires_reason" time="0.091" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m2_credits_and_palette" time="0.046"><failure message="KeyError: 'posters'">owner = &lt;httpx.Client object at 0xffb738233110&gt;
+
+    def test_m2_credits_and_palette(owner):
+&gt;       ps = owner.get(f"/families/{FAM}/posters").json()["posters"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mb23r.py:34: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_gallery_approved_present" time="0.955" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m3_gating" time="0.047"><failure message="KeyError: 'posters'">owner = &lt;httpx.Client object at 0xffb738233110&gt;
+
+    def test_m3_gating(owner):
+&gt;       ps = owner.get(f"/families/{FAM}/posters").json()["posters"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mb23r.py:44: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m3_toggle_restores_exact" time="62.055"><failure message="KeyError: 'posters'">owner = &lt;httpx.Client object at 0xffb738233110&gt;
+
+    def test_m3_toggle_restores_exact(owner):
+        code = "MB-001"
+        keys = {"mb23_review": 1, "mb23_status": 1, "hidden": 1, "_id": 0}
+        snap = db.boards.find_one({"code": code}, keys)
+        assert snap["mb23_status"] == "approved"
+        try:
+            r = owner.post(f"/mb23/boards/{code}/review", json={"decision": "rejected", "reason": "tscheck toggle"})
+            assert r.status_code == 200, r.text
+            time.sleep(62)  # posters cache 60s
+&gt;           codes = {p["code"] for p in owner.get(f"/families/{FAM}/posters").json()["posters"]}
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'posters'
+
+e1_tests/test_tscheck_mb23r.py:71: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_library" time="0.088"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Family not found&quot;,&quot;reference&quot;:&quot;VV-21EE95810D2F&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code&quot;">s = &lt;requests.sessions.Session object at 0xfddd03d7c110&gt;
+
+    @pytest.fixture(scope="module")
+    def library(s):
+        r = s.get(f"{BASE}/api/families/{FAM}/posters")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-21EE95810D2F"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+e1_tests/test_tscheck_m57_t1.py:34: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_mb474_title" time="0.110" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_paid_ai" time="0.079" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_held_tab_needs_and_rights" time="0.607" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_failed_renders_in_plain_words" time="0.028" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_edge_fix_template_and_redrafts" time="0.007"><failure message="KeyError: 'posters'">mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+owner = &lt;httpx.Client object at 0xfddd03fb5f50&gt;
+
+    def test_edge_fix_template_and_redrafts(mdb, owner):
+        sys.path.insert(0, "/app/backend")
+        import posters_templates as PT
+        assert {t: PT.edge_ok(t) for t in PT.TEMPLATE_IDS} == {t: [] for t in PT.TEMPLATE_IDS}
+        red = list(mdb.boards.find({"mbr2": "edge-fix"}, {"_id": 0, "code": 1, "mb23_status": 1, "mb23_review_history": 1, "hidden": 1}))
+        assert red and all(b["mb23_review_history"] for b in red)
+&gt;       shown = {p["code"] for p in owner.get(f"/families/{FID}/posters").json()["posters"]}
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr2.py:54: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr2" name="test_meeting_shows_only_approved" time="0.045"><failure message="KeyError: 'posters'">mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+owner = &lt;httpx.Client object at 0xfddd03fb5f50&gt;
+
+    def test_meeting_shows_only_approved(mdb, owner):
+&gt;       shown = {p["code"] for p in owner.get(f"/families/{FID}/posters").json()["posters"] if p["code"].startswith("MB-")}
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr2.py:61: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr2" name="test_approved_rights_and_hero_reuse" time="0.017" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_pack_v8_add_only_approved" time="0.134" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_review_phases_kept_apart" time="0.131" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_family_counts_sum" time="0.328" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_search_boucle" time="0.054" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_modern_empty" time="0.050" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_free_refs_swatches_models" time="0.105" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_idea_save" time="0.140" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_boards_guides" time="0.243" /><testcase classname="e1_tests.test_tscheck_ledger" name="test_ledger_counts" time="0.044" /><testcase classname="e1_tests.test_tscheck_ledger" name="test_ledger_rejections" time="0.319" /><testcase classname="e1_tests.test_tscheck_ledger" name="test_openapi" time="0.033" /><testcase classname="e1_tests.test_tscheck_mas1" name="test_library_search_and_usage" time="0.285" /><testcase classname="e1_tests.test_tscheck_mas1" name="test_create_without_project_dup_edit_delete_restore" time="3.835" /><testcase classname="e1_tests.test_tscheck_mas1" name="test_reuse_add_flats_and_warn_and_refuse" time="0.451" /><testcase classname="e1_tests.test_tscheck_insp5_rules_woa_heart" name="test_pattern_and_product_replace_with_undo" time="1.068" /><testcase classname="e1_tests.test_tscheck_insp5_rules_woa_heart" name="test_woa_heart_master_bedroom_in_hub_and_undo" time="0.636" /><testcase classname="e1_tests.test_tscheck_m57i" name="test_compose_caps_and_blocked" time="1.194" /><testcase classname="e1_tests.test_tscheck_m57i" name="test_composers_use_the_caps" time="0.003" /><testcase classname="e1_tests.test_tscheck_mb23r_builder" name="test_review_rules" time="1.064" /><testcase classname="e1_tests.test_tscheck_mb23r_builder" name="test_meeting_only_approved_with_credits" time="0.050"><failure message="assert (set())">mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+owner = &lt;httpx.Client object at 0xfddd03c48110&gt;
+
+    def test_meeting_only_approved_with_credits(mdb, owner):
+        ps = owner.get(f"/families/{FID}/posters").json()
+        txt = json.dumps(ps)
+        codes = set(re.findall(r'"code": "(MB-\d+)"', txt))
+        # a parallel test may briefly un-approve one board with a "tscheck" reason (posters cache 60s); everything else must be approved
+        toggled = {b["code"] for b in mdb.boards.find({"mb23_review.reason": {"$regex": "^tscheck"}, "code": {"$regex": "^MB-"}}, {"code": 1})}
+        st = {b["code"]: b.get("mb23_status") for b in mdb.boards.find({"code": {"$in": list(codes - toggled)}}, {"code": 1, "mb23_status": 1})}
+&gt;       assert codes and set(st.values()) == {"approved"}
+E       assert (set())
+
+e1_tests/test_tscheck_mb23r_builder.py:54: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_insp5_card_thumbs" name="test_woa_cards_are_thumbnails_and_w_resizes" time="1.165" /><testcase classname="e1_tests.test_tscheck_insp5_fixture_nonvv" name="test_fixture_make_twice_and_older_family_inspiration" time="2.705" /><testcase classname="e1_tests.test_tscheck_lg_pdf" name="test_tscheck_lg_selection_pdf_no_prices" time="1.590" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m4_rights" time="0.311" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m5_m6_originals_and_spend" time="0.009"><failure message="AssertionError: assert 16277 == 1488&#10; +  where 16277 = count_documents({'kind': {'$nin': ['mbr3_image', 'mbr4_image', 'mbr5_image', 'vibe2_image', 'vibe3_image', 'mbr6_image', ...]}})&#10; +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls').count_documents&#10;[+1 more line; full report in element text]">owner = &lt;httpx.Client object at 0xffb738233110&gt;
+
+    def test_m5_m6_originals_and_spend(owner):
+&gt;       assert db.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}}) == 1488  # own ledgers (VIBE2/3, MBR6) excluded;  # MBR3 (P15) + MBR4 (P16) spend under their shared ₹1,500 cap
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 16277 == 1488
+E        +  where 16277 = count_documents({'kind': {'$nin': ['mbr3_image', 'mbr4_image', 'mbr5_image', 'vibe2_image', 'vibe3_image', 'mbr6_image', ...]}})
+E        +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls').count_documents
+E        +      where Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls') = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database').ai_calls
+
+e1_tests/test_tscheck_mb23r.py:93: AssertionError</failure></testcase></testsuite></testsuites>

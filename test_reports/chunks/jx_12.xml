@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="8" failures="7" skipped="0" tests="93" time="55.609" timestamp="2026-12-20T18:47:39.791706+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_pol2" name="test_list_fields_estimator" time="1.266" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_versions" time="0.100" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_qty_added_total" time="1.361" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_remove_line_and_rules" time="0.330" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_estimator_edits" time="0.318" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_estimator_family_403" time="0.050" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_privacy[designer@vvinterio.test-403]" time="0.493" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_privacy[designer@vvinterio.test-403]" time="0.739" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_privacy[frontdesk@vvinterio.test-403]" time="0.274" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_privacy[None-401]" time="0.245" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_privacy[frontdesk@vvinterio.test-403]" time="0.326" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_draft_refused_sent_shared" time="0.394" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_privacy[None-401]" time="0.049" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_first_open" time="1.236" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_expired" time="0.085" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_privacy[designer@vvinterio.test-403]" time="0.415" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_privacy[frontdesk@vvinterio.test-403]" time="0.388" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_privacy[None-401]" time="0.138" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_open_line_hidden_from_non_money[designer@vvinterio.test]" time="0.288" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_robots_and_sitemap" time="0.197" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_queue_lists_flagged_cards" time="0.361" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_open_line_hidden_from_non_money[frontdesk@vvinterio.test]" time="0.288" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_open_race" time="0.470" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_fill_confirm_leaves_queue_undo" time="0.373" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_rules" time="0.425" /><testcase classname="e1_tests.test_tscheck_pol2" name="test_pol1_compare_and_revoke" time="0.731" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_placements_unchanged" time="9.423" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_free_processor_pure" time="0.002" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_sort_catalogue_suggestions" time="1.808"><failure message="AssertionError: {'id': 'pdf-4ce9865fc974', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'cat14.pdf', ...}&#10;assert 'failed' == 'done'&#10;  &#10;  - done&#10;  + failed">ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;
+
+    def test_sort_catalogue_suggestions(ctx, owner):  # REQ-1750/1751/1752 (JRN-1320/1321)
+        j = upload(owner, ctx, ctx["cat"], "sort", "Living room")
+        assert j["status"] == "queued" and j["pages"] == 14 and "Sort into categories" in j["into"]
+&gt;       r = wait(owner, j["id"])
+            ^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pdf2.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;, jid = 'pdf-4ce9865fc974'
+s = 240
+
+    def wait(owner, jid, s=240):
+        for _ in range(s):
+            r = owner.get(f"/vv/pdfs/{jid}").json()
+            if r["job"]["status"] in ("done", "failed"):
+&gt;               assert r["job"]["status"] == "done", r["job"]
+E               AssertionError: {'id': 'pdf-4ce9865fc974', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'cat14.pdf', ...}
+E               assert 'failed' == 'done'
+E                 
+E                 - done
+E                 + failed
+
+e1_tests/test_tscheck_pdf2.py:67: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf2" name="test_no_prices_anywhere" time="0.000"><failure message="KeyError: 'sort'">ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_no_prices_anywhere(ctx, owner, mdb):  # REQ-1757 (JRN-1326)
+&gt;       jid = ctx["jobs"]["sort"]
+              ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:107: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf2" name="test_add_products_once_dup_and_limit" time="0.000"><failure message="KeyError: 'sort'">ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_add_products_once_dup_and_limit(ctx, owner, mdb):  # REQ-1753 (JRN-1322)
+&gt;       jid = ctx["jobs"]["sort"]
+              ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:115: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf2" name="test_undo_reopens_pdf_pictures" time="0.000"><failure message="KeyError: 'sort'">ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;
+
+    def test_undo_reopens_pdf_pictures(ctx, owner):  # iteration_98: Undo of a PDF add lets those pictures be added again
+&gt;       jid = ctx["jobs"]["sort"]
+              ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:152: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf2" name="test_patterns_target_and_limit" time="3.088"><failure message="AssertionError: {'id': 'pdf-020af8a16818', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'cat14.pdf', ...}&#10;assert 'failed' == 'done'&#10;  &#10;  - done&#10;  + failed">ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_patterns_target_and_limit(ctx, owner, mdb):  # REQ-1753 (JRN-1323)
+        j = upload(owner, ctx, ctx["cat"], "patterns", "Kitchen")
+&gt;       r = wait(owner, j["id"])
+            ^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pdf2.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;, jid = 'pdf-020af8a16818'
+s = 240
+
+    def wait(owner, jid, s=240):
+        for _ in range(s):
+            r = owner.get(f"/vv/pdfs/{jid}").json()
+            if r["job"]["status"] in ("done", "failed"):
+&gt;               assert r["job"]["status"] == "done", r["job"]
+E               AssertionError: {'id': 'pdf-020af8a16818', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'cat14.pdf', ...}
+E               assert 'failed' == 'done'
+E                 
+E                 - done
+E                 + failed
+
+e1_tests/test_tscheck_pdf2.py:67: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf2" name="test_view_only_roles" time="0.265"><failure message="KeyError: 'sort'">ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+
+    def test_view_only_roles(ctx):  # REQ-1758 (JRN-1327)
+        for who in ("consultant@vvinterio.test", "frontdesk@vvinterio.test"):
+            c = client_for(who)
+&gt;           jid = ctx["jobs"]["sort"]
+                  ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'sort'
+
+e1_tests/test_tscheck_pdf2.py:177: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf2" name="test_ai_estimate_then_mocked_run_and_cap" time="3.083"><failure message="AssertionError: {'id': 'pdf-1e05a055362f', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'scan3.pdf', ...}&#10;assert 'failed' == 'done'&#10;  &#10;  - done&#10;  + failed">ctx = {'sid': '586a23fc21a4', 'mid': '01e9bf1196fa', 'sp': {'Living room': 'ec9a706b3b', 'Dining': '7328ede189', 'Kitchen': '470a5aa157', 'Master bedroom': 'd53fd2c0b4', ...}, 'cats': {'Sofa': '0c8c582dc34e', 'TV cabinet': '50eb3f3fb964'}, ...}
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_ai_estimate_then_mocked_run_and_cap(ctx, owner, mdb):  # REQ-1754/1755/1756 (JRN-1324/1325) — fake caller only
+        j = upload(owner, ctx, ctx["scan"], "sort", "Living room")
+&gt;       wait(owner, j["id"])
+
+e1_tests/test_tscheck_pdf2.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner = &lt;httpx.Client object at 0xfe2ad01886d0&gt;, jid = 'pdf-1e05a055362f'
+s = 240
+
+    def wait(owner, jid, s=240):
+        for _ in range(s):
+            r = owner.get(f"/vv/pdfs/{jid}").json()
+            if r["job"]["status"] in ("done", "failed"):
+&gt;               assert r["job"]["status"] == "done", r["job"]
+E               AssertionError: {'id': 'pdf-1e05a055362f', 'place_kind': 'vv_model', 'place_id': '01e9bf1196fa', 'name': 'scan3.pdf', ...}
+E               assert 'failed' == 'done'
+E                 
+E                 - done
+E                 + failed
+
+e1_tests/test_tscheck_pdf2.py:67: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf2" name="test_pdf1_specific_flow_still_routes" time="0.036" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[designer@vvinterio.test-403]" time="0.361" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[frontdesk@vvinterio.test-403]" time="0.362" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[consultant@vvinterio.test-403]" time="0.370" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[None-401]" time="0.112" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_undo_one_field_out_of_order" time="0.503" /><testcase classname="e1_tests.test_tscheck_pool1" name="test_coverage_set_difference" time="2.057"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_leak_sweep_five_flats" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_other_home_label_and_staff_only_place" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_private_on_then_restored" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_hidden_specific_moves_to_pool" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_heart_pool_picture_into_summary" time="0.270"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_filters_counts_and_views" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_unused_add_to_place" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;conflict&quot;,&quot;message&quot;:&quot;A society with this name already exists&quot;,&quot;reference&quot;:&quot;VV-6BCA5E2321B4&quot;,&quot;fields&quot;:[&quot;name&quot;]}}&quot;">owner = &lt;httpx.Client object at 0xfe2aebb7f590&gt;
+
+    @pytest.fixture(scope="module")
+    def W(owner):
+        w = world(owner)
+&gt;       other = society(owner, "pool-other", towers="T1", flats=("101",))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+e1_tests/test_tscheck_pool1.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = &lt;httpx.Client object at 0xfe2aebb7f590&gt;, suffix = 'pool-other'
+towers = 'T1', flats = ('101',)
+
+    def society(c, suffix, towers="T1-T2", flats=("101", "201", "301")):
+        """A tscheck society with towers × flats: {"sid", "towers": {code: id}, "flats": {code: {flat code: id}}}."""
+        r = c.post("/sim/societies", json={"name": f"tscheck-spec1-{suffix}", "city": "Pune"})
+&gt;       assert r.status_code == 200, r.text
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"error":{"status":409,"code":"conflict","message":"A society with this name already exists","reference":"VV-6BCA5E2321B4","fields":["name"]}}
+
+e1_tests/spec1_helpers.py:18: AssertionError</error></testcase><testcase classname="e1_tests.test_tscheck_pol1" name="test_old_version_link_says_newer_sent" time="0.996" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_inspirational_groups_labels_own_excluded_dedupe" time="5.846" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_chips_model_order_patterns_default_and_fallback" time="4.428" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_one_pattern_per_space_progress_and_undo" time="1.447" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_lazy_rows_and_filters_with_counts" time="0.335" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_pearl_sofa_counts_in_specific_then_pool_replaces_and_undo" time="0.900" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_specific_rows_rules_and_progress" time="1.251" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_pool_without_category_saved_with_chosen_category" time="0.392" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_woa_cards_board_look_and_whole_home" time="0.754" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_archived_heart_kept_as_no_longer_available" time="0.120" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_tv_mirrors_tab_room_and_labels" time="0.408" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_isolation_and_roles" time="0.086" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_r1_tv_follows_tab_and_space_and_reopen_restores" time="1.348" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_coverage_owner_only" time="0.377" /><testcase classname="e1_tests.test_tscheck_pre4" name="test_isolation_family_b" time="0.680" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_r3_product_heart_keeps_pattern_default_and_r4_no_details" time="0.772" /><testcase classname="e1_tests.test_tscheck_pre3" name="test_r6_vv_flat_has_no_flat_type" time="0.881" /><testcase classname="e1_tests.test_tscheck_pre1_sdet" name="test_welcome_walkthrough_resolution" time="2.298" /><testcase classname="e1_tests.test_tscheck_pre1_sdet" name="test_your_home_only_own_flat" time="0.625" /><testcase classname="e1_tests.test_tscheck_pre1_sdet" name="test_indesign_subtabs_and_old_colours" time="0.392" /><testcase classname="e1_tests.test_tscheck_pre1_sdet" name="test_tv_mirror_follows_no_prices" time="0.412" /><testcase classname="e1_tests.test_tscheck_pre1_sdet" name="test_source_url_edit_validation" time="0.486" /><testcase classname="e1_tests.test_tscheck_pre1_sdet" name="test_regression_share_book" time="0.394" /><testcase classname="e1_tests.test_tscheck_pre5" name="test_hub_spaces_states_sources_whole_and_missing" time="7.169" /><testcase classname="e1_tests.test_tscheck_pre5" name="test_confirm_rules_and_access" time="0.376" /><testcase classname="e1_tests.test_tscheck_pre5" name="test_v1_frozen_changed_v2_share_and_audit" time="4.513" /><testcase classname="e1_tests.test_tscheck_pre1" name="test_walkthrough_resolution_every_case" time="3.102" /><testcase classname="e1_tests.test_tscheck_pre1" name="test_your_home_only_this_flat_no_prices" time="0.361" /><testcase classname="e1_tests.test_tscheck_pre1" name="test_indesign_sub_tabs_and_tv_mirror" time="0.638" /><testcase classname="e1_tests.test_tscheck_pre1" name="test_old_colours_meetings_reopen_on_indesign_colours" time="0.438" /><testcase classname="e1_tests.test_tscheck_pre1" name="test_roles" time="0.714" /><testcase classname="e1_tests.test_tscheck_pre5" name="test_isolation_family_b" time="0.097" /><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_compare_versions" time="1.397" /><testcase classname="e1_tests.test_tscheck_pre5" name="test_tv_mirrors_hub" time="0.667" /><testcase classname="e1_tests.test_tscheck_pre5" name="test_older_family_unchanged_and_no_vv_hub" time="0.465" /><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_whatsapp_public_revoke" time="0.891" /><testcase classname="e1_tests.test_tscheck_pre5" name="test_older_family_with_card1_selections_gains_chapter" time="2.059" /><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_rights" time="1.279" /><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_review_queue_edit_undo" time="10.905" /><testcase classname="e1_tests.test_tscheck_pdf_ratefreeze" name="test_pdf_contents" time="0.121" /><testcase classname="e1_tests.test_tscheck_pdf_ratefreeze" name="test_rate_publish_does_not_change_saved" time="0.449" /><testcase classname="e1_tests.test_tscheck_pre5_older_baseline" name="test_older_family_matches_baseline" time="2.096" /><testcase classname="e1_tests.test_tscheck_pool1_sdet" name="test_first_page_fast_no_prices" time="1.417" /><testcase classname="e1_tests.test_tscheck_pool1_sdet" name="test_heart_linked_library_photo" time="0.470" /></testsuite></testsuites>

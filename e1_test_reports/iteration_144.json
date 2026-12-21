@@ -1,0 +1,18 @@
+{
+  "phase": "29 NOTE1",
+  "passed": 4,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "When a save fails and the 500 response has no error envelope (e.g. a proxy 500), the message reads 'Couldn't save — try again — the server took too long or the connection dropped (500)…' with no Ref. With the app's normal {error:{message,reference}} envelope it shows 'Ref XXXXXXXX' as specified."},
+    {"type": "coverage", "severity": "low", "detail": "Book/PDF, Estimator 403, TV isolation, masking amounts, confirmed-version SHAs and the p7 byte-identical check are covered by the backend suite test_tscheck_note1_api.py (14 tests). There is no separate browser check for the book reader. Contrast and focus-ring colour were checked by eye on screenshots only. The chapter-switch 'Save … notes?' toast was not checked in the browser; 'Unsaved changes' after Next room was."},
+    {"type": "info", "detail": "The fixture was restored with uitest_note1_fixture.py after the run."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-1764/1765/1766 notes, editor, unsaved", "name": "note1-living-notes-save-reload", "lane": "browser", "status": "passed", "evidence": "Typed 3 points with Enter. Backspace on an empty 4th point removed it. Alt+Up twice moved point 3 to point 1. Save showed 'Saved ·' with Undo. After reload the order was kept. The ₹2L point got the amount note; low-cost tiles got none. Dining edit + Next room showed 'Unsaved changes'."},
+    {"criterion": "JRN-1767/1769 remarks, failure, layouts", "name": "note1-remarks-save-and-failure", "lane": "browser", "status": "passed", "evidence": "The forced 500 showed 'Couldn't save … Ref AB12CD34' and the text stayed. A retry saved it. Rs 500 got the amount note. Screenshots at 390 and 1024: status sits on the second line, no clipping, blue accents."},
+    {"criterion": "JRN-1768 older family remark", "name": "note1-older-family-legacy-remark", "lane": "browser", "status": "passed", "evidence": "Point 1 is the p7 remark, and the legacy hint is visible. Adding a second point and saving shows Saved."},
+    {"criterion": "API/roles/TV/book/PDF/versions (JRN-1764..1770, Roles)", "name": "test_tscheck_note1_api.py", "lane": "backend", "status": "passed", "evidence": "14 passed in 24.5s (API, roles incl. Estimator 403, undo, book, overflow/whole/remarks pages, options, TV, amounts masked in PDF, versions unchanged)"}
+  ]
+}

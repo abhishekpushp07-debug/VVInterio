@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="1" tests="63" time="136.833" timestamp="2026-12-20T12:19:10.531897+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_pdf2" name="test_free_processor_pure" time="0.004" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_sort_catalogue_suggestions" time="25.013" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_qty_added_total" time="1.300" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_remove_line_and_rules" time="0.423" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_privacy[designer@vvinterio.test-403]" time="0.257" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_privacy[frontdesk@vvinterio.test-403]" time="0.254" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_compare_privacy[None-401]" time="0.025" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_draft_refused_sent_shared" time="0.461" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_expired" time="0.098" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_privacy[designer@vvinterio.test-403]" time="0.440" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_privacy[frontdesk@vvinterio.test-403]" time="0.372" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_link_privacy[None-401]" time="0.133" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_robots_and_sitemap" time="1.061" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_queue_lists_flagged_cards" time="0.194" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_fill_confirm_leaves_queue_undo" time="0.469" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_rules" time="0.467" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_placements_unchanged" time="11.083" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[designer@vvinterio.test-403]" time="0.353" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[frontdesk@vvinterio.test-403]" time="0.365" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[consultant@vvinterio.test-403]" time="0.370" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_review_privacy[None-401]" time="0.121" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_undo_one_field_out_of_order" time="0.365" /><testcase classname="e1_tests.test_tscheck_pol1" name="test_old_version_link_says_newer_sent" time="0.647" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_job_progress_and_filters" time="10.462" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_no_prices_anywhere" time="0.073" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_add_products_once_dup_and_limit" time="27.657" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_add_from_pages_and_crop" time="2.887" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_download_bytes_match" time="0.436" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_refusals" time="2.564" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_rights" time="1.037" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_load_report" time="0.002" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_iteration85_fixes" time="15.154" /><testcase classname="e1_tests.test_tscheck_pat1" name="test_upload_limit_and_refusals" time="1.576" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_undo_reopens_pdf_pictures" time="1.131" /><testcase classname="e1_tests.test_tscheck_pat1" name="test_details_default_order_replace_archive" time="4.148" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_patterns_target_and_limit" time="27.601" /><testcase classname="e1_tests.test_tscheck_pat1" name="test_confirm_rule_and_needs_attention" time="2.632" /><testcase classname="e1_tests.test_tscheck_pat1" name="test_shared_hide_pack" time="4.741" /><testcase classname="e1_tests.test_tscheck_pat1" name="test_upload_speed_10_phone_jpgs" time="4.005" /><testcase classname="e1_tests.test_tscheck_pat1" name="test_undo_bulk_upload_and_roles" time="1.251" /><testcase classname="e1_tests.test_tscheck_p8_editorial" name="test_gallery_collage_labels_no_owner_refs" time="0.137"><skipped type="pytest.skip" message="ENV — /opt/vv_source/design_refs/moodboard_refs/ missing after a container move; the 9 Owner reference boards are not in the uploads">/app/backend/e1_tests/test_tscheck_p8_editorial.py:38: ENV — /opt/vv_source/design_refs/moodboard_refs/ missing after a container move; the 9 Owner reference boards are not in the uploads</skipped></testcase><testcase classname="e1_tests.test_tscheck_p8_editorial" name="test_approve_reject_roles_and_forced_failure" time="0.659" /><testcase classname="e1_tests.test_tscheck_p8_editorial" name="test_styles_link_editorial_and_keep_anchor" time="0.034" /><testcase classname="e1_tests.test_tscheck_p8_editorial" name="test_board_card_pdf" time="2.204" /><testcase classname="e1_tests.test_tscheck_pdf1_sdet" name="test_resume_listing" time="9.358" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_view_only_roles" time="0.925" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_ai_estimate_then_mocked_run_and_cap" time="15.766" /><testcase classname="e1_tests.test_tscheck_pdf1_sdet" name="test_refuse_and_unicode_download" time="0.849" /><testcase classname="e1_tests.test_tscheck_pdf1_sdet" name="test_rights" time="1.762" /><testcase classname="e1_tests.test_tscheck_pdf1_sdet" name="test_health_under_load" time="12.585" /><testcase classname="e1_tests.test_tscheck_p8_selection_v2" name="test_frozen_v1_pdfs_unchanged" time="0.049"><failure message="AssertionError: 0&#10;assert 0 &gt;= 18">owner = &lt;httpx.Client object at 0xfc28a3deca50&gt;
+
+    def test_frozen_v1_pdfs_unchanged(owner):
+        import sys
+        sys.path.insert(0, "/app/backend")
+        from storage import get_object
+        n = 0
+        for p in DB.projects.find({"sels": {"$exists": True}}, {"id": 1, "kind": 1, "sels": 1}):
+            for s in (p.get("sels") or {}).values():
+                for v in s.get("versions", []):
+                    if v.get("template_version", "v1") == "v1":
+                        # archived tscheck families are soft-deleted (their PDF route is 404): check the stored frozen file itself
+                        body = pdf(owner, p["id"], v["ref"]) if p.get("kind") == "family" else get_object(v["pdf_path"])[0]
+                        assert hashlib.sha256(body).hexdigest() == v["pdf_hash"], v["ref"]
+                        n += 1
+&gt;       assert n &gt;= 18, n
+E       AssertionError: 0
+E       assert 0 &gt;= 18
+
+test_tscheck_p8_selection_v2.py:37: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_p8_selection_v2" name="test_assign_tv_v2_pdf" time="26.443" /><testcase classname="e1_tests.test_tscheck_pdf2" name="test_pdf1_specific_flow_still_routes" time="0.757" /><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_compare_versions" time="6.116" /><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_whatsapp_public_revoke" time="0.619"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:410,&quot;code&quot;:&quot;link_inactive&quot;,&quot;message&quot;:&quot;This link is no longer active&quot;,&quot;reference&quot;:&quot;VV-266EA73E65A8&quot;}}&#10;assert 410 == 200&#10; +  where 410 = &lt;Response [410 Gone]&gt;.status_code">fam = {'fid': '028e600f6e2a', 'v1': 'e0b3b3727668', 'v2': '39f265567ea8', 'line': {'id': '65ef8aa529', 'room_id': 'MBR01', 'room': 'Master bedroom', 'slot': 'Bed (King)', ...}, ...}
+
+    def test_whatsapp_public_revoke(fam):
+        c = client_for("consultant@vvinterio.test")
+        r = c.post(f"/quotations/{fam['v2']}/links", json={})
+        assert r.status_code == 400 and "Send the quotation first" in r.text
+        r = c.post(f"/quotations/{fam['v1']}/links", json={})
+        assert r.status_code == 200, r.text
+        d = r.json()
+        tok = d["token"]
+        assert d["url"].startswith("https://wa.me/")
+        text = urllib.parse.unquote(d["url"])
+        assert "/q/" in text
+        # only hash stored
+        raw = json_util.dumps(list(DB.list_collection_names()))
+        for n in DB.list_collection_names():
+            if "link" in n or "quot" in n:
+                assert DB[n].count_documents({"$or": [{"token": tok}, {"raw_token": tok}]}) == 0, n
+        p = httpx.get(f"{API}/public/q/{tok}")
+&gt;       assert p.status_code == 200, p.text
+E       AssertionError: {"error":{"status":410,"code":"link_inactive","message":"This link is no longer active","reference":"VV-266EA73E65A8"}}
+E       assert 410 == 200
+E        +  where 410 = &lt;Response [410 Gone]&gt;.status_code
+
+test_tscheck_pol1_sdet.py:65: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_rights" time="1.119" /><testcase classname="e1_tests.test_tscheck_pol1_sdet" name="test_review_queue_edit_undo" time="20.562" /><testcase classname="e1_tests.test_tscheck_p8_selection_v2" name="test_no_board_family_falls_back_to_style_editorial" time="6.561" /><testcase classname="e1_tests.test_tscheck_pdf_ratefreeze" name="test_pdf_contents" time="0.315" /><testcase classname="e1_tests.test_tscheck_pdf_ratefreeze" name="test_rate_publish_does_not_change_saved" time="1.166" /><testcase classname="e1_tests.test_tscheck_pat1_sdet" name="test_confirm_refused_names_study" time="3.002"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;incomplete&quot;,&quot;message&quot;:&quot;Add a walkthrough or a gallery link first&quot;,&quot;reference&quot;:&quot;VV-A8868044844A&quot;}}&#10;assert 'Add a walkth...ry link first' == 'Study: 1 of min 3 patterns'&#10;  &#10;  - Study: 1 of min 3 patterns&#10;  + Add a walkthrough or a gallery link first">ctx = {'sid': 'c6aa8836904f', 'aqua': '107aee097165', 'flats': {'101': '46a4520d2450', '102': '7a537d5a4726', '103': '1c0b5163d4f7'}, 'mid': 'c88e5791fc0d', ...}
+owner = &lt;httpx.Client object at 0xfc28a1c57790&gt;
+
+    def test_confirm_refused_names_study(ctx, owner):
+        for name, s in ctx["sp"].items():
+            n = 1 if name == "Study" else 3
+            assert owner.post(f"/vv/models/{ctx['mid']}/spaces/{s}/patterns", files=files(n, len(name) * 5)).json()["added"] == n
+        r = owner.post(f"/vv/models/{ctx['mid']}/confirm")
+        assert r.status_code == 409, r.text
+&gt;       assert r.json()["error"]["message"] == "Study: 1 of min 3 patterns", r.text
+E       AssertionError: {"error":{"status":409,"code":"incomplete","message":"Add a walkthrough or a gallery link first","reference":"VV-A8868044844A"}}
+E       assert 'Add a walkth...ry link first' == 'Study: 1 of min 3 patterns'
+E         
+E         - Study: 1 of min 3 patterns
+E         + Add a walkthrough or a gallery link first
+
+test_tscheck_pat1_sdet.py:67: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pat1_sdet" name="test_tower_shared_living_counts_and_pack" time="0.456" /><testcase classname="e1_tests.test_tscheck_pat1_sdet" name="test_consultant_cannot_edit_pattern" time="0.424" /></testsuite></testsuites>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="8" time="37.270" timestamp="2026-12-20T19:46:44.294551+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_pool1" name="test_coverage_set_difference" time="7.722" /><testcase classname="e1_tests.test_tscheck_pool1" name="test_leak_sweep_five_flats" time="24.497" /><testcase classname="e1_tests.test_tscheck_pool1" name="test_other_home_label_and_staff_only_place" time="0.120"><failure message="StopIteration">owner = &lt;httpx.Client object at 0xff8a6c9ddcd0&gt;
+W = {'sid': '447b24fa0073', 'towers': {'T1': 'c638ffc8825e'}, 'flats': {'T1': {'101': 'f8104fc7810d', '201': '3ad59927a5ee'}}, 'tower_items': ['sp-c118a6f5d3cf', 'sp-35837de1f05f', 'sp-1e3605d92f93'], ...}
+
+    def test_other_home_label_and_staff_only_place(owner, W):
+        items, _ = all_pool(owner, W["unit"], source="home")
+&gt;       x = next(i for i in items if i["id"] == W["other_item"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+e1_tests/test_tscheck_pool1.py:83: StopIteration</failure></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_private_on_then_restored" time="0.705"><failure message="AssertionError: assert 'sp-68b83331655a' in {'sp-0244b6137269', 'sp-13697b473e3a', 'sp-13879ae01dfe', 'sp-15738c41ed6b', 'sp-172641af963a', 'sp-19584425b77a', ...}">owner = &lt;httpx.Client object at 0xff8a6c9ddcd0&gt;
+W = {'sid': '447b24fa0073', 'towers': {'T1': 'c638ffc8825e'}, 'flats': {'T1': {'101': 'f8104fc7810d', '201': '3ad59927a5ee'}}, 'tower_items': ['sp-c118a6f5d3cf', 'sp-35837de1f05f', 'sp-1e3605d92f93'], ...}
+
+    def test_private_on_then_restored(owner, W):
+        iid = W["other_item"]
+        try:
+            assert owner.patch(f"/spec/items/{iid}", json={"private": True}).json()["private"] is True
+            assert iid not in {x["id"] for x in all_pool(owner, W["unit"], source="home")[0]}
+        finally:
+            assert owner.patch(f"/spec/items/{iid}", json={"private": False}).json()["private"] is False
+&gt;       assert iid in {x["id"] for x in all_pool(owner, W["unit"], source="home")[0]}
+E       AssertionError: assert 'sp-68b83331655a' in {'sp-0244b6137269', 'sp-13697b473e3a', 'sp-13879ae01dfe', 'sp-15738c41ed6b', 'sp-172641af963a', 'sp-19584425b77a', ...}
+
+e1_tests/test_tscheck_pool1.py:96: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pool1" name="test_hidden_specific_moves_to_pool" time="0.746" /><testcase classname="e1_tests.test_tscheck_pool1" name="test_heart_pool_picture_into_summary" time="0.626" /><testcase classname="e1_tests.test_tscheck_pool1" name="test_filters_counts_and_views" time="0.522" /><testcase classname="e1_tests.test_tscheck_pool1" name="test_unused_add_to_place" time="1.077" /></testsuite></testsuites>

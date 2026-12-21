@@ -1,0 +1,138 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+
+s..FF........FF.....FF....................sss.............               [100%]
+=================================== FAILURES ===================================
+______________________ test_worker_then_mocked_ai_vision _______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+o = <httpx.Client object at 0xfaac18ba7e90>
+ans = (b'%PDF-1.7\n%\xc2\xb5\xc2\xb6\n% Written by MuPDF 1.28.6\n\n1 0 obj\n<</Type/Catalog/Pages 2 0 R/Info<</Producer(MuPD...: 3, ...}, {'name': 'Mira planter', 'code': 'PL-305', 'size': {'w': 45.0, 'd': 40.0, 'h': 75.0}, 'page': 3, ...}, ...])
+
+    def test_worker_then_mocked_ai_vision(fx, o, ans):  # REQ-2071/2072/2074, Q-1907 with AI ≥ 95 %, Q-1908
+        import pdf2_ai
+        import pdf3_vision
+        from fix1_complex import score
+        jid = fx["complex"]
+        _, key = ans
+        j = db.pdf_jobs.find_one({"id": jid})
+>       assert j["status"] == "done"
+E       AssertionError: assert 'failed' == 'done'
+E         
+E         - done
+E         + failed
+
+e1_tests/test_tscheck_fix1_pdfpower.py:94: AssertionError
+____________________________ test_box_fix_and_undo _____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+o = <httpx.Client object at 0xfaac18ba7e90>
+
+    def test_box_fix_and_undo(fx, o):  # REQ-2073
+        jid = fx["complex"]
+        c = db.pdf_candidates.find_one({"job_id": jid, "page": 4, "kind": "embedded", "status": "candidate"}, {"_id": 0})
+>       before = c["pbox"]
+                 ^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+e1_tests/test_tscheck_fix1_pdfpower.py:119: TypeError
+_________________ test_answer_key_catalogue_recall_and_reread __________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+fx = {'project': '8f310866b280', 'tower': '0b4fca1fb6af', 'model': '9ade32e9f872', 'flats': {'101': '2d7fc710ddff', '102': '3118a450f54c'}, ...}
+o = <httpx.Client object at 0xfd101c814b10>
+
+    def test_answer_key_catalogue_recall_and_reread(fx, o):
+        from fix1_catalogue import build, score
+        _, ans = build()
+        cands = list(db.pdf_candidates.find({"job_id": fx["pdf"]}, {"_id": 0}))
+        s = score(cands, ans)
+>       assert s["recall"] >= 0.95 and s["parsed"] >= 0.9, s
+E       AssertionError: {'recall': 0.0, 'parsed': 0.0, 'products': 21, 'found': 0}
+E       assert (0.0 >= 0.95)
+
+e1_tests/test_tscheck_fix1_trust.py:112: AssertionError
+___________________ test_pdf_ai_switch_errors_and_real_spend ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+fx = {'project': '8f310866b280', 'tower': '0b4fca1fb6af', 'model': '9ade32e9f872', 'flats': {'101': '2d7fc710ddff', '102': '3118a450f54c'}, ...}
+o = <httpx.Client object at 0xfd101c814b10>
+
+    def test_pdf_ai_switch_errors_and_real_spend(fx, o):
+        import paid_ai
+        import pdf2_ai
+        assert "pdf2" in paid_ai.FEATURES and "pdf2" in paid_ai.DEFAULT_ON
+        prev = db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0, "pdf2": 1}) or {}
+        db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"pdf2": False}}, upsert=True)
+        import pdf2
+        from core import AppError
+        from conftest import LOOP as loop
+        try:  # in-process (the conftest gate skips any HTTP POST to /ai/run): switched off → 423 and no call
+            with pytest.raises(AppError) as e:
+                loop.run_until_complete(pdf2.ai_run(fx["pdf"], {"name": "tscheck", "role": "Owner", "email": "owner@vvinterio.test"}))
+>           assert e.value.status == 423 and "switched off" in str(e.value.message)
+E           AssertionError: assert (409 == 423)
+E            +  where 409 = AppError(409, 'Wait until the PDF is read').status
+E            +    where AppError(409, 'Wait until the PDF is read') = <ExceptionInfo AppError(409, 'Wait until the PDF is read') tblen=3>.value
+
+e1_tests/test_tscheck_fix1_trust.py:134: AssertionError
+_______________________ test_ocr_engine_label_in_panels ________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+o = <httpx.Client object at 0xfaac18ba7e90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xfaac18c33cd0>
+
+    def test_ocr_engine_label_in_panels(fx, o, monkeypatch):
+        import pdf3_free
+        want = pdf3_free.ENGINE_LABEL[pdf3_free.engine()]
+        assert o.get(f"/vv/models/{fx['model']}/pdfs").json()["ocr"] == want
+        r = o.get(f"/vv/pdfs/{fx['complex']}").json()
+>       assert r["ocr"] == want and r["ocr_used"] >= 3
+E       AssertionError: assert ('OCR: built-in' == 'OCR: built-in'
+E         
+E           OCR: built-in and 0 >= 3)
+
+e1_tests/test_tscheck_fix1_pdfpower.py:155: AssertionError
+____________________ test_vision_only_pages_and_first_model ____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+ans = (b'%PDF-1.7\n%\xc2\xb5\xc2\xb6\n% Written by MuPDF 1.28.6\n\n1 0 obj\n<</Type/Catalog/Pages 2 0 R/Info<</Producer(MuPD...: 3, ...}, {'name': 'Mira planter', 'code': 'PL-305', 'size': {'w': 45.0, 'd': 40.0, 'h': 75.0}, 'page': 3, ...}, ...])
+
+    def test_vision_only_pages_and_first_model(fx, ans):
+        import pdf3_vision
+        _, key = ans
+        call, seen = mocked(key)
+        st = LOOP.run_until_complete(pdf3_vision.run(fx["complex"], {"name": "tscheck"}, call=call, only=[2, 4], model="opus"))
+>       assert st["status"] == "done" and seen == [("opus", 2), ("opus", 4)] and st["escalated"] == 0
+E       AssertionError: assert ('done' == 'done'
+E         
+E           done and [] == [('opus', 2), ('opus', 4)]
+E         
+E         Right contains 2 more items, first extra item: ('opus', 2)
+E         Use -v to get more diff)
+
+e1_tests/test_tscheck_fix1_pdfpower.py:164: AssertionError
+=========================== short test summary info ============================
+FAILED e1_tests/test_tscheck_fix1_pdfpower.py::test_worker_then_mocked_ai_vision
+FAILED e1_tests/test_tscheck_fix1_pdfpower.py::test_box_fix_and_undo - TypeEr...
+FAILED e1_tests/test_tscheck_fix1_trust.py::test_answer_key_catalogue_recall_and_reread
+FAILED e1_tests/test_tscheck_fix1_trust.py::test_pdf_ai_switch_errors_and_real_spend
+FAILED e1_tests/test_tscheck_fix1_pdfpower.py::test_ocr_engine_label_in_panels
+FAILED e1_tests/test_tscheck_fix1_pdfpower.py::test_vision_only_pages_and_first_model
+6 failed, 48 passed, 4 skipped in 64.95s (0:01:04)

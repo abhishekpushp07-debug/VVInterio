@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="2.564" timestamp="2026-12-20T19:41:29.365997+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fm5" name="test_share_link_private_no_prices_expires_revokes" time="0.744"><failure message="AssertionError: assert ([{'id': 'minimal-1', 'name': 'Rice Paper', 'level': 'Minimal', 'chosen': True, ...}] and 'A-207' == 'C-1102'&#10;  &#10;  - C-1102&#10;  + A-207)">mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), ['4da8524aed8b'])
+owner = &lt;httpx.Client object at 0xf875f36eef50&gt;
+
+    def test_share_link_private_no_prices_expires_revokes(mdb, owner):
+        d, made = mdb
+        r = owner.post(f"/families/{FID}/shares", json={})
+        assert r.status_code == 200
+        s = r.json()
+        made.append(s["id"])
+        tok = s["token"]
+        assert s["path"] == f"/s/{tok}" and s["status"] == "Active"
+        days = (datetime.fromisoformat(s["expires_at"]) - datetime.fromisoformat(s["created_at"])).total_seconds() / 86400
+        assert abs(days - 7) &lt; 0.01
+        assert d.share_links.count_documents({"token_hash": {"$exists": True}, "id": s["id"]}) == 1 and not d.share_links.find_one({"token": tok})  # only the hash is stored
+        pub = httpx.get(f"{BASE}/public/share/{tok}", timeout=60)
+        assert pub.status_code == 200 and "noindex" in pub.headers.get("x-robots-tag", "")
+        txt = json.dumps(pub.json()).lower()
+        for bad in ("price", "₹", "rate", "quantity", "meera", "rohan", "consultant", "token_hash", "created_by"):
+            assert bad not in txt, bad
+        p = pub.json()
+&gt;       assert p["designs"] and p["flat"] == "C-1102"
+E       AssertionError: assert ([{'id': 'minimal-1', 'name': 'Rice Paper', 'level': 'Minimal', 'chosen': True, ...}] and 'A-207' == 'C-1102'
+E         
+E         - C-1102
+E         + A-207)
+
+e1_tests/test_tscheck_fm5.py:48: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm5" name="test_note_staff_only_to_timeline" time="0.276" /></testsuite></testsuites>

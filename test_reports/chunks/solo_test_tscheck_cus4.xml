@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="4.557" timestamp="2026-12-20T19:49:14.894066+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_cus4" name="test_cus3b_fifo_ist" time="0.494" /><testcase classname="e1_tests.test_tscheck_cus4" name="test_month_pack" time="0.317"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:500,&quot;code&quot;:&quot;server_error&quot;,&quot;message&quot;:&quot;Something went wrong. Quote the reference to support&quot;,&quot;reference&quot;:&quot;VV-D56B86065407&quot;}}&#10;assert 500 == 200&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">owner = &lt;httpx.Client object at 0xfe6afadab050&gt;
+
+    def test_month_pack(owner):
+        month = "2026-12"
+        fid, _ = fam(owner, "pack")
+        deal(owner, fid)
+        p = owner.post(f"/cus2/families/{fid}/payments", json=dict(PAY, amount=1180, date="2026-12-10")).json()
+        c = owner.post(f"/cus2/families/{fid}/payments", json=dict(PAY, amount=500, date="2026-12-10")).json()
+        assert owner.post(f"/cus2/payments/{c['id']}/cancel", json={"reason": "tscheck"}).status_code == 200
+        g0 = owner.get(f"/cus3/gst?month={month}").json()  # snapshot of receipt numbers before the pack (others may add more meanwhile)
+        before = {x["receipt_no"] for x in g0["receipts"]} | {x["receipt_no"] for x in g0["cancelled"]}
+        r = owner.get(f"/cus4/pack.zip?month={month}", timeout=600)
+&gt;       assert r.status_code == 200, r.text[:200]
+E       AssertionError: {"error":{"status":500,"code":"server_error","message":"Something went wrong. Quote the reference to support","reference":"VV-D56B86065407"}}
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+e1_tests/test_tscheck_cus4.py:77: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_cus4" name="test_whatsapp_reminder" time="0.168" /><testcase classname="e1_tests.test_tscheck_cus4" name="test_receipt_share_link" time="0.723" /><testcase classname="e1_tests.test_tscheck_cus4" name="test_no_mobile_and_roles" time="1.871" /></testsuite></testsuites>

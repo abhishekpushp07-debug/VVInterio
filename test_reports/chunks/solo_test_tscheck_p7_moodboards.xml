@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.623" timestamp="2026-12-20T19:44:41.327309+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_p7_moodboards" name="test_gallery_detail_inherit_custom_flat_undo_compare_samples_tv" time="1.428"><failure message="KeyError: 'boards'">consultant = &lt;httpx.Client object at 0xfe47ab2f7810&gt;
+designer = &lt;httpx.Client object at 0xfe479b373a90&gt;, suffix = '6f928b5f'
+
+    def test_gallery_detail_inherit_custom_flat_undo_compare_samples_tv(consultant, designer, suffix):
+        g = consultant.get("/moodboards").json()
+&gt;       assert g["total"] &gt;= 60 if "total" in g else len(g["boards"]) &gt;= 60
+                                                         ^^^^^^^^^^^
+E       KeyError: 'boards'
+
+e1_tests/test_tscheck_p7_moodboards.py:10: KeyError</failure></testcase></testsuite></testsuites>

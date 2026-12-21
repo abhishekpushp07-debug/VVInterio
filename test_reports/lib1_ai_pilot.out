@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/app/backend/lib1_ai.py", line 193, in <module>
+    print(asyncio.run({"pilot": pilot}[sys.argv[1]]()), flush=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/lib1_ai.py", line 182, in pilot
+    np_ += bool(await read_photo(r, pilot=True))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/lib1_ai.py", line 154, in read_photo
+    + f"\nIts current title (may be empty or wrong): {(r.get('title') or '')[:80]!r}", get_object(r["path"])[0])
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/storage.py", line 54, in get_object
+    return supa1.read(path)
+           ^^^^^^^^^^^^^^^^
+  File "/app/backend/supa1.py", line 405, in read
+    raise RuntimeError("Supabase read failed and no Emergent copy exists")
+RuntimeError: Supabase read failed and no Emergent copy exists

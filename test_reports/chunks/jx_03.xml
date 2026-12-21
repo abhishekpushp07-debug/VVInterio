@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="4" tests="58" time="64.031" timestamp="2026-12-20T18:32:54.691275+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_free_tier_on_the_complex_catalogue" time="0.000"><skipped type="pytest.skip" message="written for the Tesseract engine (it keeps the space in 'Mira vase' on the sideways scan); without the binary the RapidOCR-only expectations are test_builtin_pip_ocr_engine_alone">/app/backend/e1_tests/test_tscheck_fix1_pdfpower.py:40: written for the Tesseract engine (it keeps the space in 'Mira vase' on the sideways scan); without the binary the RapidOCR-only expectations are test_builtin_pip_ocr_engine_alone</skipped></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_free_helpers" time="0.659" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_vision_parse_is_strict" time="0.161" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_worker_then_mocked_ai_vision" time="8.768"><failure message="AssertionError: assert 'failed' == 'done'&#10;  &#10;  - done&#10;  + failed">fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+o = &lt;httpx.Client object at 0xfaac18ba7e90&gt;
+ans = (b'%PDF-1.7\n%\xc2\xb5\xc2\xb6\n% Written by MuPDF 1.28.6\n\n1 0 obj\n&lt;&lt;/Type/Catalog/Pages 2 0 R/Info&lt;&lt;/Producer(MuPD...: 3, ...}, {'name': 'Mira planter', 'code': 'PL-305', 'size': {'w': 45.0, 'd': 40.0, 'h': 75.0}, 'page': 3, ...}, ...])
+
+    def test_worker_then_mocked_ai_vision(fx, o, ans):  # REQ-2071/2072/2074, Q-1907 with AI ≥ 95 %, Q-1908
+        import pdf2_ai
+        import pdf3_vision
+        from fix1_complex import score
+        jid = fx["complex"]
+        _, key = ans
+        j = db.pdf_jobs.find_one({"id": jid})
+&gt;       assert j["status"] == "done"
+E       AssertionError: assert 'failed' == 'done'
+E         
+E         - done
+E         + failed
+
+e1_tests/test_tscheck_fix1_pdfpower.py:94: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_box_fix_and_undo" time="0.011"><failure message="TypeError: 'NoneType' object is not subscriptable">fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+o = &lt;httpx.Client object at 0xfaac18ba7e90&gt;
+
+    def test_box_fix_and_undo(fx, o):  # REQ-2073
+        jid = fx["complex"]
+        c = db.pdf_candidates.find_one({"job_id": jid, "page": 4, "kind": "embedded", "status": "candidate"}, {"_id": 0})
+&gt;       before = c["pbox"]
+                 ^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+e1_tests/test_tscheck_fix1_pdfpower.py:119: TypeError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_real_vision_call_refuses_under_tests" time="0.000" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_builtin_pip_ocr_engine_alone" time="9.609" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_mark_ready_needs_only_essentials_and_owner_can_revert" time="13.696" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_mark_ready_without_walkthrough_or_gallery_is_refused_and_delete_ignores_source_flat" time="0.906" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_model_with_a_family_on_its_flat_asks_to_archive" time="0.008" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_product_soft_delete_undo_and_hearted_refusal" time="0.476" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_glb_3d_upload" time="0.111" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_reader_parses_round_and_labelled_sizes_and_codes" time="0.003" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_scanned_page_splits_into_product_blocks" time="0.234" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_answer_key_catalogue_recall_and_reread" time="1.806"><failure message="AssertionError: {'recall': 0.0, 'parsed': 0.0, 'products': 21, 'found': 0}&#10;assert (0.0 &gt;= 0.95)">fx = {'project': '8f310866b280', 'tower': '0b4fca1fb6af', 'model': '9ade32e9f872', 'flats': {'101': '2d7fc710ddff', '102': '3118a450f54c'}, ...}
+o = &lt;httpx.Client object at 0xfd101c814b10&gt;
+
+    def test_answer_key_catalogue_recall_and_reread(fx, o):
+        from fix1_catalogue import build, score
+        _, ans = build()
+        cands = list(db.pdf_candidates.find({"job_id": fx["pdf"]}, {"_id": 0}))
+        s = score(cands, ans)
+&gt;       assert s["recall"] &gt;= 0.95 and s["parsed"] &gt;= 0.9, s
+E       AssertionError: {'recall': 0.0, 'parsed': 0.0, 'products': 21, 'found': 0}
+E       assert (0.0 &gt;= 0.95)
+
+e1_tests/test_tscheck_fix1_trust.py:112: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_pdf_ai_switch_errors_and_real_spend" time="0.345"><failure message="AssertionError: assert (409 == 423)&#10; +  where 409 = AppError(409, 'Wait until the PDF is read').status&#10; +    where AppError(409, 'Wait until the PDF is read') = &lt;ExceptionInfo AppError(409, 'Wait until the PDF is read') tblen=3&gt;.value">fx = {'project': '8f310866b280', 'tower': '0b4fca1fb6af', 'model': '9ade32e9f872', 'flats': {'101': '2d7fc710ddff', '102': '3118a450f54c'}, ...}
+o = &lt;httpx.Client object at 0xfd101c814b10&gt;
+
+    def test_pdf_ai_switch_errors_and_real_spend(fx, o):
+        import paid_ai
+        import pdf2_ai
+        assert "pdf2" in paid_ai.FEATURES and "pdf2" in paid_ai.DEFAULT_ON
+        prev = db.paid_ai_switch.find_one({"id": "owner"}, {"_id": 0, "pdf2": 1}) or {}
+        db.paid_ai_switch.update_one({"id": "owner"}, {"$set": {"pdf2": False}}, upsert=True)
+        import pdf2
+        from core import AppError
+        from conftest import LOOP as loop
+        try:  # in-process (the conftest gate skips any HTTP POST to /ai/run): switched off → 423 and no call
+            with pytest.raises(AppError) as e:
+                loop.run_until_complete(pdf2.ai_run(fx["pdf"], {"name": "tscheck", "role": "Owner", "email": "owner@vvinterio.test"}))
+&gt;           assert e.value.status == 423 and "switched off" in str(e.value.message)
+E           AssertionError: assert (409 == 423)
+E            +  where 409 = AppError(409, 'Wait until the PDF is read').status
+E            +    where AppError(409, 'Wait until the PDF is read') = &lt;ExceptionInfo AppError(409, 'Wait until the PDF is read') tblen=3&gt;.value
+
+e1_tests/test_tscheck_fix1_trust.py:134: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_ai_overview_lists_every_paid_feature" time="0.358" /><testcase classname="e1_tests.test_tscheck_fix1_trust" name="test_toasts_are_solid_and_high_contrast" time="0.488" /><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_health_and_openapi" time="0.387" /><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_model_status_and_gaps" time="0.442" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_ocr_engine_label_in_panels" time="0.057"><failure message="AssertionError: assert ('OCR: built-in' == 'OCR: built-in'&#10;  &#10;    OCR: built-in and 0 &gt;= 3)">fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+o = &lt;httpx.Client object at 0xfaac18ba7e90&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xfaac18c33cd0&gt;
+
+    def test_ocr_engine_label_in_panels(fx, o, monkeypatch):
+        import pdf3_free
+        want = pdf3_free.ENGINE_LABEL[pdf3_free.engine()]
+        assert o.get(f"/vv/models/{fx['model']}/pdfs").json()["ocr"] == want
+        r = o.get(f"/vv/pdfs/{fx['complex']}").json()
+&gt;       assert r["ocr"] == want and r["ocr_used"] &gt;= 3
+E       AssertionError: assert ('OCR: built-in' == 'OCR: built-in'
+E         
+E           OCR: built-in and 0 &gt;= 3)
+
+e1_tests/test_tscheck_fix1_pdfpower.py:155: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_vision_only_pages_and_first_model" time="0.633"><failure message="AssertionError: assert ('done' == 'done'&#10;  &#10;    done and [] == [('opus', 2), ('opus', 4)]&#10;  &#10;  Right contains 2 more items, first extra item: ('opus', 2)&#10;  Use -v to get more diff)">fx = {'project': '59267d0151d9', 'tower': '4fd08df34088', 'model': '820b7fd2ec87', 'flats': {'101': '73d95e15210b', '102': '671eb3af5b04'}, ...}
+ans = (b'%PDF-1.7\n%\xc2\xb5\xc2\xb6\n% Written by MuPDF 1.28.6\n\n1 0 obj\n&lt;&lt;/Type/Catalog/Pages 2 0 R/Info&lt;&lt;/Producer(MuPD...: 3, ...}, {'name': 'Mira planter', 'code': 'PL-305', 'size': {'w': 45.0, 'd': 40.0, 'h': 75.0}, 'page': 3, ...}, ...])
+
+    def test_vision_only_pages_and_first_model(fx, ans):
+        import pdf3_vision
+        _, key = ans
+        call, seen = mocked(key)
+        st = LOOP.run_until_complete(pdf3_vision.run(fx["complex"], {"name": "tscheck"}, call=call, only=[2, 4], model="opus"))
+&gt;       assert st["status"] == "done" and seen == [("opus", 2), ("opus", 4)] and st["escalated"] == 0
+E       AssertionError: assert ('done' == 'done'
+E         
+E           done and [] == [('opus', 2), ('opus', 4)]
+E         
+E         Right contains 2 more items, first extra item: ('opus', 2)
+E         Use -v to get more diff)
+
+e1_tests/test_tscheck_fix1_pdfpower.py:164: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_mark_ready_and_revert" time="0.908" /><testcase classname="e1_tests.test_tscheck_exp6" name="test_glb_mime_etag_cache" time="0.442" /><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_designer_can_mark_ready" time="0.264" /><testcase classname="e1_tests.test_tscheck_exp6" name="test_range_206_and_bytes_match" time="0.415" /><testcase classname="e1_tests.test_tscheck_exp6" name="test_if_none_match_304" time="0.024" /><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_item_delete_restore" time="0.941" /><testcase classname="e1_tests.test_tscheck_exp6" name="test_unknown_and_traversal_404" time="0.049" /><testcase classname="e1_tests.test_tscheck_exp6" name="test_six_originals_stored_61_of_61" time="3.449" /><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_glb_upload_temp_project" time="7.413" /><testcase classname="e1_tests.test_tscheck_exp6" name="test_production_host_media_base_stays_empty" time="0.234" /><testcase classname="e1_tests.test_tscheck_fit1" name="test_fit_default_and_small_bedroom" time="0.381" /><testcase classname="e1_tests.test_tscheck_fit1" name="test_guest_family_no_sizes" time="0.096" /><testcase classname="e1_tests.test_tscheck_fit1" name="test_layout_detail_and_rebuild" time="0.293" /><testcase classname="e1_tests.test_tscheck_fit1" name="test_sketch_png" time="0.302" /><testcase classname="e1_tests.test_tscheck_fit1" name="test_consultant_cannot_eng0" time="0.885" /><testcase classname="e1_tests.test_tscheck_cus5" name="test_reminder_history" time="2.868" /><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_pdf_pages_and_reread" time="6.648" /><testcase classname="e1_tests.test_tscheck_cus5" name="test_studio_phone_signoff" time="4.350" /><testcase classname="e1_tests.test_tscheck_cus5" name="test_thanks" time="9.843" /><testcase classname="e1_tests.test_tscheck_fix1_public" name="test_ai_overview" time="1.129" /><testcase classname="e1_tests.test_tscheck_estimates_enquiry" name="test_save_share_pdf_send_enquiry" time="7.799" /><testcase classname="e1_tests.test_tscheck_exp1_settings" name="test_switch_off_hides_sitemap" time="0.000"><skipped type="pytest.skip" message="superseded by EXP2 (test_tscheck_exp2_settings.py)">/app/backend/e1_tests/test_tscheck_exp1_settings.py:23: superseded by EXP2 (test_tscheck_exp2_settings.py)</skipped></testcase><testcase classname="e1_tests.test_tscheck_exp1_settings" name="test_media_base_validation" time="0.000"><skipped type="pytest.skip" message="superseded by EXP2 (test_tscheck_exp2_settings.py)">/app/backend/e1_tests/test_tscheck_exp1_settings.py:31: superseded by EXP2 (test_tscheck_exp2_settings.py)</skipped></testcase><testcase classname="e1_tests.test_tscheck_exp1_settings" name="test_no_experience_api_no_new_deps" time="0.000"><skipped type="pytest.skip" message="superseded by EXP2 (test_tscheck_exp2_settings.py)">/app/backend/e1_tests/test_tscheck_exp1_settings.py:40: superseded by EXP2 (test_tscheck_exp2_settings.py)</skipped></testcase><testcase classname="e1_tests.test_tscheck_exp2_settings" name="test_media_base_https_root_only" time="3.184" /><testcase classname="e1_tests.test_tscheck_estimates_enquiry" name="test_staff_revisions" time="1.070" /><testcase classname="e1_tests.test_tscheck_estimates_enquiry" name="test_rate_book_guards" time="0.982" /><testcase classname="e1_tests.test_tscheck_fields_tree" name="test_fields_validation_required_conditional" time="6.407" /><testcase classname="e1_tests.test_tscheck_exp2_settings" name="test_live_host_always_off" time="1.586" /><testcase classname="e1_tests.test_tscheck_exp2_settings" name="test_no_experience_api" time="0.310" /><testcase classname="e1_tests.test_tscheck_fix1" name="test_new_layout_fetched_immediately_never_500" time="6.305" /><testcase classname="e1_tests.test_tscheck_fields_tree" name="test_order_clone_merge_retire_impact" time="8.648" /><testcase classname="e1_tests.test_tscheck_fix1" name="test_missing_fit_design_is_404_not_ready" time="0.083" /><testcase classname="e1_tests.test_tscheck_fix1" name="test_unknown_layout_still_404" time="0.243" /><testcase classname="e1_tests.test_tscheck_fields_tree" name="test_tree_versions_listed" time="0.128" /><testcase classname="e1_tests.test_tscheck_fm1_analytics" name="test_open_watch_counts" time="1.028" /></testsuite></testsuites>

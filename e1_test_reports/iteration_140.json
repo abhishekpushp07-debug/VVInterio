@@ -1,0 +1,25 @@
+{
+ "iteration": 140, "phase": "27 LIB1", "passed": 8, "failed": 1, "retest_needed": true,
+ "bugs": [
+  {"severity": "medium", "criterion": "JRN-1793 board product list", "title": "MB-062 flag not reported by GET /api/lib1/boards/MB-062/items",
+   "evidence": "GET /api/lib1/boards/MB-062/items -> 200 keys {board,name,items(12)}; no 'flag' field. db.lib1_board_results has {board:'MB-062', flag:\"item list doesn't match picture\"} but the endpoint does not expose it. Items get clip look-alikes (not crops), so no invented crop products."},
+  {"severity": "medium", "criterion": "JRN-1793 board product list", "title": "MB-444 items never use its own board crops",
+   "evidence": "GET /api/lib1/boards/MB-444/items thumb.how counts: name tile 7, clip 3, board crop 0 (MB-518: tile 6, clip 2). Yet db.lib1_crops2 has 19 crops with sources.board=MB-444 (item:null, kind:'seen'), so 'own board crop where available' is not met. MB-344 has 1 board-crop thumb."}
+ ],
+ "action_items": [
+  {"type": "note", "detail": "paid-ai overview label/cap for lib1 still reads 'hard cap ₹300' (cap 300.0) though the briefing says the Owner raised it to ₹1,000. Spend ₹137.10, switch OFF."},
+  {"type": "note", "detail": "A second inventory row lib:774cf… titled 'Perimeter Cubby Base' (kind product, category storage) does show in WoA; the technical row 6eda8… is correctly hidden. Check whether that product row is really a product."},
+  {"type": "coverage", "detail": "Board original-picture sha unchanged, sketches-on-customer-surfaces, Need-a-look set/bulk/undo, heart crop+undo and switch OFF/ON are covered by the main agent's e1_tests/test_tscheck_lib1.py + test_tscheck_lib1w.py (13/13 passed this run); no separate browser check for the heart flow or older-family sketch walk."}
+ ],
+ "checks": [
+  {"criterion": "WoA Lights aisle + coffee crops, no dups", "name": "test_tscheck_lib1_iter140.py::test_lights_aisle_and_coffee_crops_no_dups", "lane": "backend", "status": "passed", "evidence": "lib1:lights 208 cards, 208 unique hero_assets; coffee 86 cards unique, old members first, crop cards have the credit 'From the Cinnamon Oak vibe'"},
+  {"criterion": "WoA staff /woa Lights aisle", "name": "staff-woa-lights-aisle", "lane": "browser", "status": "passed", "evidence": "Shop by category -> Lights -> '208 items' in 607 ms"},
+  {"criterion": "Meeting WoA tab", "name": "lib1-meeting-woa-tab", "lane": "browser", "status": "passed", "evidence": "/present/a20e47f9dedf Inspiration -> p3-tab-woa -> Lights aisle opens"},
+  {"criterion": "Old WoA protected / switch reversible + hearting crop + undo", "name": "test_tscheck_lib1w.py (6 tests)", "lane": "backend", "status": "passed", "evidence": "6 passed; switch GET -> on:true at end"},
+  {"criterion": "JRN-1793 board product list", "name": "test_tscheck_lib1_iter140.py::test_board_items_and_flag", "lane": "backend", "status": "failed", "evidence": "AssertionError: no MB-444 item has thumb.how=='board crop'; MB-062 response has no flag"},
+  {"criterion": "Hidden kinds never reach customers", "name": "test_tscheck_lib1_iter140.py::test_hidden_kinds_absent", "lane": "backend", "status": "passed", "evidence": "off_topic c643… and technical 6eda8… ids absent; no TEST_ titled cards in q=TEST_ / lights / coffee / storage"},
+  {"criterion": "Image library search + coverage + need-a-look", "name": "test_tscheck_lib1_iter140.py::test_search_coverage + test_tscheck_lib1.py", "lane": "backend", "status": "passed", "evidence": "jhoola -> 'Carved swing (jhoola)' method board crop; Coffee table+slate -> 6 slate results; coverage line exact; need-a-look set/bulk/undo test passed"},
+  {"criterion": "Image library UI", "name": "lib1-image-library-search", "lane": "browser", "status": "passed", "evidence": "Designer: coverage line '20,538 images · 17,667 filed · 2,871 need a look'; Search tab jhoola -> Carved swing visible"},
+  {"criterion": "JRN-1800 safety and cost", "name": "test_tscheck_lib1_iter140.py::test_safety_cost_and_switch", "lane": "backend", "status": "passed", "evidence": "no torch/open_clip in requirements; lib1 paid on:false, month_inr 137.10; woa_lib1 on:true"}
+ ]
+}

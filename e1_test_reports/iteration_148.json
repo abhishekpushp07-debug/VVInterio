@@ -1,0 +1,20 @@
+{
+  "iteration": 148,
+  "mode": "retest",
+  "passed": 6,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "drm1-viewer-tv-mirror must be run with session=owner. Without it the first attempt landed on the sign-in page (a test-setup issue, not an app bug). The persisted check only uploads lamp.png, so bed-ref.jpg was not exercised in the browser this iteration. The backend suite covers the media card and TV media endpoints."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "Backend suite stable", "name": "test_tscheck_drm1.py run 1", "lane": "backend", "status": "passed", "evidence": "22 passed in 75.58s"},
+    {"criterion": "Backend suite stable", "name": "test_tscheck_drm1.py run 2", "lane": "backend", "status": "passed", "evidence": "22 passed in 73.77s"},
+    {"criterion": "DRM1-VIEWER-PICTURE-502 fixed + DRM1-TV-MEDIA-502 fixed", "name": "drm1-viewer-tv-mirror", "lane": "browser", "status": "passed", "evidence": "card-viewer: 'Table lamp · Living room | tscheck lamp tv 102987 budget (amount discussed) | Your upload · brass'; VIEWER image loaded true (naturalWidth>0); TV shows caption with masked amount in 11 ms; no 12,000 on TV"},
+    {"criterion": "Regression: staff WoA no-flat-type fallback", "name": "drm1-woa-no-flat-type-loads", "lane": "browser", "status": "passed", "evidence": "staff woa/items 200, 2394 items, note 'This flat has no type yet — showing all rooms'; meeting 181 product cards"},
+    {"criterion": "Regression: review hint", "name": "drm1-review-pick-category-hint", "lane": "browser", "status": "passed", "evidence": "30 rows, 2 hints; Add 28 -> 29 after picking category; Read with AI visible, not pressed"},
+    {"criterion": "Regression: Living room 'Your upload · Replaces'", "name": "drm1-sofa-upload-living-only", "lane": "browser", "status": "passed", "evidence": "LIGHT: tscheck upload 'Replaces Moonlight paper pendant' 'Your upload'; rug/sofa 'From your vibe'"}
+  ],
+  "fixture_restore": "python e1_tests/uitest_drm1_fixture.py exit 0 (removed 3), run after pytest finished"
+}

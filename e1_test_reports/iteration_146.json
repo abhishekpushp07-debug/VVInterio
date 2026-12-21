@@ -1,0 +1,46 @@
+{
+  "iteration": 146,
+  "phase": "30 (DRM1) browser-lane retest after iteration_145",
+  "passed": 6,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "id": "DRM1-VIEWER-CAPTION",
+      "severity": "medium",
+      "criterion": "JRN-1787 viewer + TV in the browser",
+      "type": "frontend",
+      "summary": "When you click a saved picture upload in Heart > Upload your dream, the in-app viewer (data-testid=card-viewer) opens and shows only the picture. The caption and tags never appear.",
+      "evidence": "Check drm1-viewer-tv-mirror logged 'VIEWER caption visible: false testid card-viewer'. Screenshot: /root/.emergent/automation_output/20261221_054026_020/drm1-viewer-tv-mirror-viewer.png. Cause in the code: present2/cards/Card.jsx line 94 renders card-viewer-title only when {(c.description || c.credit)}. present2/HeartHub.jsx line 163 calls a.open() with {key, asset_id, title} only (the caption and tags are joined into title, and there is no description or credit). So the title block is never rendered. The backend is healthy: the upload tile shows the caption 'tscheck lamp tv 588286', and the paired TV page contained the caption 5 ms after the viewer opened.",
+      "suggested_fix": "Either pass description (the tags) or credit from HeartHub onOpen/onPages, or render card-viewer-title whenever c.title is set."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "note",
+      "severity": "medium",
+      "detail": "Staff /woa never finishes loading when the saved 'Saving to' family is the VV fixture family 83932600f4d6. GET /api/woa/items?public_safe=false&family_id=83932600f4d6&limit=48 returns 400 {code:bad_request, message:'This flat has no flat type yet', reference:VV-6CAA4EE7AB29}. The Grid (pages/p6/Woa.jsx line 91) only sends the error to a toast, so the cards stay as skeletons forever. The same request without family_id returns 200 and includes the uploads. To test hide/Undo, the check closes the family chip (woa-close-family). Probably a gap in the fixture's flat type, but the endless skeleton on a 4xx is a UX gap worth an inline error."
+    },
+    {
+      "type": "note",
+      "detail": "Review sheet: 'Add N' counts ticked rows that have a category (DreamReview.jsx line 64: on && !added && category). Of 30 rows found, 28 were ticked and had a category. After unticking one row the button read 'Add 27 products' and 27 were added. Rows without a category are left out by design. 'Read with AI' was visible and never pressed."
+    },
+    {
+      "type": "note",
+      "detail": "Fixture: python e1_tests/uitest_drm1_fixture.py exited 0 both times. Before the run it reported removed:0. After the run it reported removed:8 (all test uploads), and a second run reported removed:0. This fixes the exit 1 from last time."
+    },
+    {
+      "type": "note",
+      "detail": "TV pairing: the code came from POST /api/present/2a030eed3feb/tv, was claimed via /api/public/tv/claim, and the token was set in /tv localStorage (the same method as the existing hrt1-tv check). The code-entry UI on /tv was not typed into. The session was ended with POST /tv/end."
+    }
+  ],
+  "checks": [
+    {"criterion": "Backend suite (all DRM1 journeys)", "name": "test_tscheck_drm1.py", "lane": "backend", "status": "passed", "evidence": "18 passed in 38.3s (0 AI calls)"},
+    {"criterion": "JRN-1778 in the browser", "name": "drm1-sofa-upload-living-only", "lane": "browser", "status": "passed", "evidence": "After uploading sofa-grey.jpg (caption 'tscheck sofa living'), heart-room-6211eae92d shows 'SOFA | Tscheck sofa living | Replaces Moonlight curved sofa | Your upload'. heart-room-131ce4c06f (Dining) innerText is the same before and after, with no 'Your upload'."},
+    {"criterion": "JRN-1781 / JRN-1782 review sheet in the browser", "name": "drm1-pdf-review-add", "lane": "browser", "status": "passed", "evidence": "fix1-complex.pdf: chip went 'Reading…' to 'Ready to review'. drm1-review opened in-app (no new tab) with 7 page groups and 30 product rows. Category select table_lamp->sofa saved (200). Unticking one row changed 'Add 28' to 'Add 27 products'. After Add, the chip reads 'Products added' and the Living room Heart shows the products as 'Your upload'. AI button not pressed."},
+    {"criterion": "JRN-1783 / JRN-1785 Studio From meetings in the browser (Owner)", "name": "drm1-studio-from-meetings-undo", "lane": "browser", "status": "passed", "evidence": "/studio/image-library > From meetings lists 27 'tscheck fix1 cat' products marked live in WoA. Category sofa->lounge_chair, then toast Undo restored sofa. Hiding 'Kesar chair' took the staff /woa search from 1 card to 0; Undo brought it back to 1. Note: the WoA family chip had to be closed (see action_items)."},
+    {"criterion": "JRN-1786 book in the browser", "name": "drm1-book-upload-pages", "lane": "browser", "status": "passed", "evidence": "Summary > Preview book: stepped through 11 pages in book-reader. Living room page shows 'Bench · Your upload · replaces Aria bench' with the PDF products and 'tscheck sofa living'. A 'From your PDF · tscheck fix1 cat…' note exists. No ₹<digit> on any page and no new tab."},
+    {"criterion": "JRN-1787 viewer + TV in the browser", "name": "drm1-viewer-tv-mirror", "lane": "browser", "status": "failed", "evidence": "The in-app card-viewer opens for the lamp upload, and the paired TV showed the caption 5 ms after opening (2 s limit). PDF 'Pages' opens an in-app dialog with 1 image. Tabs: presenter + TV only, no extra windows. FAIL: the viewer shows no caption/tags (card-viewer-title absent). See bug DRM1-VIEWER-CAPTION."},
+    {"criterion": "JRN-1788 / JRN-1789 in the browser + fixture", "name": "drm1-caption-required-remove-undo", "lane": "browser", "status": "passed", "evidence": "Empty caption leaves drm1-file-0-save disabled. After filling it, Save is enabled and saves. Remove takes the tile out of the list and shows an Undo toast. Undo brings the tile back. Fixture script then exited 0 (removed:8, then removed:0 on the next run)."}
+  ]
+}

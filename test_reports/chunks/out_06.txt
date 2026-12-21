@@ -1,0 +1,34 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+
+...........................................Fss...........                [100%]
+=================================== FAILURES ===================================
+_________________ test_home_jewels_stay_out_of_client_surfaces _________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+    def test_home_jewels_stay_out_of_client_surfaces():
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        users = [f for f in os.listdir(here) if f.endswith(".py") and f not in ("hj1.py", "hj2.py", "hj2_bundle.py", "hj2b.py", "hj3.py", "fresh1.py") and "hj_items" in open(os.path.join(here, f)).read()]
+>       assert users == []  # only Studio (hj1/hj2), the production bundle (+ its Owner panel hj2b), Fresh start's Kept count and HJ3's approved-only store read hj_items
+        ^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['roomplan.py...y', 'sto3.py'] == []
+E         
+E         Left contains 3 more items, first extra item: 'roomplan.py'
+E         Use -v to get more diff
+
+e1_tests/test_tscheck_hj1.py:100: AssertionError
+=========================== short test summary info ============================
+FAILED e1_tests/test_tscheck_hj1.py::test_home_jewels_stay_out_of_client_surfaces
+1 failed, 54 passed, 2 skipped in 89.02s (0:01:29)

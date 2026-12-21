@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="2.242" timestamp="2026-12-20T18:52:33.102874+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_pat1_sdet" name="test_confirm_refused_names_study" time="1.076"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:409,&quot;code&quot;:&quot;incomplete&quot;,&quot;message&quot;:&quot;Add a walkthrough or a gallery link first&quot;,&quot;reference&quot;:&quot;VV-C8838A0D1C0E&quot;}}&#10;assert 'Add a walkth...ry link first' == 'Study: 1 of min 3 patterns'&#10;  &#10;  - Study: 1 of min 3 patterns&#10;  + Add a walkthrough or a gallery link first">ctx = {'sid': '782ceace2709', 'aqua': '9de2aa7a333a', 'flats': {'101': 'f7df097a2e06', '102': '84f2dd6301a2', '103': '128625729a79'}, 'mid': 'bd90228e6b36', ...}
+owner = &lt;httpx.Client object at 0xfb265bcd4e10&gt;
+
+    def test_confirm_refused_names_study(ctx, owner):
+        for name, s in ctx["sp"].items():
+            n = 1 if name == "Study" else 3
+            assert owner.post(f"/vv/models/{ctx['mid']}/spaces/{s}/patterns", files=files(n, len(name) * 5)).json()["added"] == n
+        r = owner.post(f"/vv/models/{ctx['mid']}/confirm")
+        assert r.status_code == 409, r.text
+&gt;       assert r.json()["error"]["message"] == "Study: 1 of min 3 patterns", r.text
+E       AssertionError: {"error":{"status":409,"code":"incomplete","message":"Add a walkthrough or a gallery link first","reference":"VV-C8838A0D1C0E"}}
+E       assert 'Add a walkth...ry link first' == 'Study: 1 of min 3 patterns'
+E         
+E         - Study: 1 of min 3 patterns
+E         + Add a walkthrough or a gallery link first
+
+e1_tests/test_tscheck_pat1_sdet.py:67: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pat1_sdet" name="test_tower_shared_living_counts_and_pack" time="0.165" /><testcase classname="e1_tests.test_tscheck_pat1_sdet" name="test_consultant_cannot_edit_pattern" time="0.377" /></testsuite></testsuites>

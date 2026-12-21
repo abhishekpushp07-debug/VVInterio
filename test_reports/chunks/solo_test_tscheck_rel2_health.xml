@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="11.980" timestamp="2026-12-20T19:47:28.159745+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_rel2_health" name="test_cat1_rebuild_never_empty_and_idempotent" time="11.090" /><testcase classname="e1_tests.test_tscheck_rel2_health" name="test_drop_orphans_after_purge" time="0.228"><failure message="pymongo.errors.DuplicateKeyError: E11000 duplicate key error collection: test_database.packages index: one_look_per_flat_type_style dup key: { layout_id: &quot;rel2-orphan-layout&quot;, theme: null, style_no: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: test_database.packages index: one_look_per_flat_type_style dup key: { layout_id: &quot;rel2-orphan-layout&quot;, theme: null, style_no: null }', 'keyPattern': {'layout_id': 1, 'theme': 1, 'style_no': 1}, 'keyValue...&#10;[truncated; full report in element text]">def test_drop_orphans_after_purge():
+        import mas1
+        lid = "rel2-orphan-layout"
+&gt;       db.packages.insert_one({"id": "rel2-orphan-pkg", "layout_id": lid})
+
+e1_tests/test_tscheck_rel2_health.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:875: in insert_one
+    self._insert_one(
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:815: in _insert_one
+    self._database.client._retryable_write(
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2099: in _retryable_write
+    return self._retry_with_session(retryable, func, s, bulk, operation, operation_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:1969: in _retry_with_session
+    return self._retry_internal(
+/root/.venv/lib/python3.11/site-packages/pymongo/_csot.py:126: in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2022: in _retry_internal
+    ).run()
+      ^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2890: in run
+    res = self._read() if self._is_read else self._write()
+                                             ^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:3103: in _write
+    return self._func(self._session, conn, self._retryable)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:813: in _insert_command
+    _check_write_command_response(result)
+/root/.venv/lib/python3.11/site-packages/pymongo/helpers_shared.py:365: in _check_write_command_response
+    _raise_last_write_error(write_errors)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+write_errors = [{'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: test_database.packages index: one_look_... "rel2-orphan-layout", theme: null, style_no: null }', 'keyPattern': {'layout_id': 1, 'theme': 1, 'style_no': 1}, ...}]
+
+    def _raise_last_write_error(write_errors: list[Any]) -&gt; NoReturn:
+        # If the last batch had multiple errors only report
+        # the last error to emulate continue_on_error.
+        error = write_errors[-1]
+        if error.get("code") == 11000:
+&gt;           raise DuplicateKeyError(error.get("errmsg"), 11000, error)
+E           pymongo.errors.DuplicateKeyError: E11000 duplicate key error collection: test_database.packages index: one_look_per_flat_type_style dup key: { layout_id: "rel2-orphan-layout", theme: null, style_no: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: test_database.packages index: one_look_per_flat_type_style dup key: { layout_id: "rel2-orphan-layout", theme: null, style_no: null }', 'keyPattern': {'layout_id': 1, 'theme': 1, 'style_no': 1}, 'keyValue': {'layout_id': 'rel2-orphan-layout', 'theme': None, 'style_no': None}}
+
+/root/.venv/lib/python3.11/site-packages/pymongo/helpers_shared.py:335: DuplicateKeyError</failure></testcase></testsuite></testsuites>

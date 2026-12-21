@@ -1,0 +1,94 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+
+............F..FFF                                                       [100%]
+=================================== FAILURES ===================================
+________________________ test_note_timeline_and_rights _________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+    def test_note_timeline_and_rights():
+        o = client_for("owner@vvinterio.test")
+        assert o.post(f"/families/{FID}/notes", json={"text": ""}).status_code in (400, 422)
+        r = o.post(f"/families/{FID}/notes", json={"text": "tscheck-gaps note"})
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+e1_tests/test_tscheck_fm5_gaps.py:18: AssertionError
+______________________ test_sketches_never_carry_a_credit ______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_sketches_never_carry_a_credit(mdb):
+        # FM4-B: a to-scale sketch is our own drawing; it must never show a source / licence credit line
+        import fit
+    
+        async def go():
+            n = 0
+            async for lay in fit.db.fit_layouts.find({}, {"_id": 0, "layout_id": 1}):
+                d = await fit.fit_of(lay["layout_id"])
+                if not d:
+                    continue
+                for r in await fit.fit_rooms_view(d, layout_id=lay["layout_id"], meeting=True):
+                    for c in r["categories"]:
+                        for o in c["options"]:
+                            if not o.get("picture"):
+                                n += 1
+                                assert not any(k in o for k in ("credit", "licence", "provider", "landing_url")), (r["name"], c["category"], o["id"])
+            return n
+>       assert run(fit, go()) > 0
+E       AssertionError: assert 0 > 0
+E        +  where 0 = run(<module 'fit' from '/app/backend/fit.py'>, <coroutine object test_sketches_never_carry_a_credit.<locals>.go at 0xf928425b82e0>)
+E        +    where <coroutine object test_sketches_never_carry_a_credit.<locals>.go at 0xf928425b82e0> = <function test_sketches_never_carry_a_credit.<locals>.go at 0xf92842bcb100>()
+
+e1_tests/test_tscheck_fm4a.py:81: AssertionError
+______________ test_share_link_private_no_prices_expires_revokes _______________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = <httpx.Client object at 0xf9285adba590>
+
+    def test_share_link_private_no_prices_expires_revokes(mdb, owner):
+        d, made = mdb
+        r = owner.post(f"/families/{FID}/shares", json={})
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+e1_tests/test_tscheck_fm5.py:34: AssertionError
+_______________________ test_note_staff_only_to_timeline _______________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = <httpx.Client object at 0xf9285adba590>
+
+    def test_note_staff_only_to_timeline(mdb, owner):
+        d, _ = mdb
+        assert httpx.post(f"{BASE}/families/{FID}/notes", json={"text": NOTE}, timeout=30).status_code == 401
+>       assert owner.post(f"/families/{FID}/notes", json={"text": "   "}).status_code in (400, 422)  # 422 in practice (accepted)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 404 in (400, 422)
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = post('/families/1741ed7d2279/notes', json={'text': '   '})
+E        +      where post = <httpx.Client object at 0xf9285adba590>.post
+
+e1_tests/test_tscheck_fm5.py:71: AssertionError
+=========================== short test summary info ============================
+FAILED e1_tests/test_tscheck_fm5_gaps.py::test_note_timeline_and_rights - ass...
+FAILED e1_tests/test_tscheck_fm4a.py::test_sketches_never_carry_a_credit - As...
+FAILED e1_tests/test_tscheck_fm5.py::test_share_link_private_no_prices_expires_revokes
+FAILED e1_tests/test_tscheck_fm5.py::test_note_staff_only_to_timeline - Asser...
+4 failed, 14 passed in 61.50s (0:01:01)

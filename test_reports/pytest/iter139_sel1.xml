@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="10" time="5.035" timestamp="2026-12-20T13:28:34.334738+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_sel1_roomplan_iter139" name="test_health_and_openapi" time="1.581" /><testcase classname="tests.test_sel1_roomplan_iter139" name="test_vv_plan" time="0.093" /><testcase classname="tests.test_sel1_roomplan_iter139" name="test_tick_then_skip_rug" time="0.275" /><testcase classname="tests.test_sel1_roomplan_iter139" name="test_skip_validation" time="0.161" /><testcase classname="tests.test_sel1_roomplan_iter139" name="test_roomplan_requires_auth" time="0.221" /><testcase classname="tests.test_sel1_roomplan_iter139" name="test_older_plan_and_sels_unchanged" time="0.008"><failure message="ImportError: cannot import name 'client_for' from 'conftest' (/app/backend/conftest.py)">tests/test_sel1_roomplan_iter139.py:84: in test_older_plan_and_sels_unchanged
+    before = sels_hash()
+             ^^^^^^^^^^^
+tests/test_sel1_roomplan_iter139.py:37: in sels_hash
+    from uitest_card1_fixture import db
+e1_tests/uitest_card1_fixture.py:17: in &lt;module&gt;
+    from conftest import client_for  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ImportError: cannot import name 'client_for' from 'conftest' (/app/backend/conftest.py)</failure></testcase><testcase classname="tests.test_sel1_roomplan_iter139" name="test_book2_draft" time="1.156" /><testcase classname="tests.test_sel1_roomplan_iter139" name="test_older_confirm" time="0.001"><failure message="ImportError: cannot import name 'client_for' from 'conftest' (/app/backend/conftest.py)">tests/test_sel1_roomplan_iter139.py:114: in test_older_confirm
+    before = sels_hash()
+             ^^^^^^^^^^^
+tests/test_sel1_roomplan_iter139.py:37: in sels_hash
+    from uitest_card1_fixture import db
+e1_tests/uitest_card1_fixture.py:17: in &lt;module&gt;
+    from conftest import client_for  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ImportError: cannot import name 'client_for' from 'conftest' (/app/backend/conftest.py)</failure></testcase><testcase classname="tests.test_sel1_roomplan_iter139" name="test_vv_confirm" time="1.442" /><testcase classname="tests.test_sel1_roomplan_iter139" name="test_vv_no_model_confirm" time="0.000"><failure message="ImportError: cannot import name 'client_for' from 'conftest' (/app/backend/conftest.py)">tests/test_sel1_roomplan_iter139.py:144: in test_vv_no_model_confirm
+    from conftest import client_for
+E   ImportError: cannot import name 'client_for' from 'conftest' (/app/backend/conftest.py)</failure></testcase></testsuite></testsuites>

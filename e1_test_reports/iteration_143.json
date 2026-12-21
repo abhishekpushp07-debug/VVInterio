@@ -1,0 +1,36 @@
+{
+  "iteration": 143,
+  "phase": "28 (VB1) retest after iteration_142",
+  "mode": "retest",
+  "passed": 12,
+  "failed": 0,
+  "retest_needed": true,
+  "bugs": [],
+  "action_items": [
+    {
+      "type": "environment_disk_low",
+      "severity": "high",
+      "detail": "The /app (/data/db) disk has only 1.48 GB free (df: 1518 MB of 9980 MB). backend/diskguard.py set the pause flag /opt/vv_disk_paused at 2026-12-21T00:42:07Z (see /var/log/vv_diskguard.log). The new file e1_tests/test_tscheck_vb1_testonly_excluded.py therefore waits forever in conftest wait_sync('pytest') and never runs (timeout 124, no output). The same pause also stops the app's HJ2 collect and LIB1 runs. Please free disk space so it is back above 2 GB; this was done before by moving the dotslash cache to /tmp. Then re-run: cd /app/backend && python -m pytest -q -p no:cacheprovider e1_tests -k 'vb1'. Its assertions were confirmed by hand with curl in the meantime (see checks[])."
+    }
+  ],
+  "checks": [
+    {"criterion": "Regression: backend API suite (VB1 engine/matrix/p123/p14_24/ui_api)", "name": "test_tscheck_vb1_engine/matrix/p123/p14_24/ui_api", "lane": "backend", "status": "passed", "evidence": "pytest e1_tests -k vb1 -> 32 passed in 14.37s (run at start, before the disk-guard pause)"},
+    {"criterion": "Test-only boards excluded (API)", "name": "test_tscheck_vb1_testonly_excluded.py", "lane": "backend", "status": "blocked", "evidence": "pytest is held by diskguard (1.48 GB free < 1.5 GB). Checked by hand with curl: GET /api/vb1/search?q=Moonlight -> 200 {count:0, results:[]}; ?q=uitest -> 200 {count:0}; GET /api/vb1/boards -> 0 matches for UVB1M or uitest; GET /api/vb1/usage -> 200, no UVB1*/uitest keys. In the DB, UVB1M is test_only:true, hidden:true."},
+    {"criterion": "Flagged-board detail (MB-004 seen products; MB-089 no seen products)", "name": "vb1-board-detail", "lane": "browser", "status": "passed", "evidence": "Opened Scandinavian (MB-002) and its Kitchen room tab MB-004. 'In this board' shows 1 piece, 'Greige pendant · Seen in this board'. 'Also in this vibe' shows 11 pieces with the note '...the pieces seen in the picture are above, its listed pieces are here.' MB-089 (Contemporary Indian · Kitchen) has no vb-in-board section; 'Also in this vibe' shows 10 pieces and the note 'This board's list doesn't match its picture; pieces are shown as listed.' No prices. Fix: the check was updated to the Moonlight session and to reach MB-004 through its parent vibe."},
+    {"criterion": "Chapter bar stays clickable", "name": "vb1-chapter-bar-clickable", "lane": "browser", "status": "passed", "evidence": "3-beds session c16686cd82ab. With the MB-010 detail open, clicking Heart removes vb-detail and shows the plan-room cards. With Show All open, clicking Heart removes vb-showall and shows Heart. Note: the URL keeps ?chapter=indesign after moving to Heart; the content is correct."},
+    {"criterion": "JRN-1833 TV mirror", "name": "vb1-tv-mirror", "lane": "browser", "status": "passed", "evidence": "One-browser method: POST /api/present/2a030eed3feb/tv -> 200 with a code; the second page at /tv paired and showed tv-vb-rows. Mirror times: Show All page 2 -> tv-vb-showall-grid in 496 ms; MB-010 detail -> tv-vb-board titled Japandi in 583 ms; Use this vibe for Living -> tv-vb-toast 'Living room now uses Japandi' in 1027 ms. No prices on any TV state. The pairing was ended with /tv/end and the fixture restored afterwards."},
+    {"criterion": "JRN-1829 untick + fixture restore", "name": "vb1-use-vibe-room-undo-untick", "lane": "browser", "status": "passed", "evidence": "Moonlight fixture: unticking plan-6211eae92d-rug (Moonlight jute rug, Living) shows 'Not included'. Dining (131ce4c06f) and Master bedroom (4e0a0828df) rugs are not 'Not included'. Ticked again afterwards. Use this vibe Japandi for Living, then Undo, then reapply: toast 'Living room now uses Japandi', Living becomes Japandi and Dining stays Moonlight. Then a plain run of uitest_vb1_fixture.py -> rc 0, same IDs in fixture.json (83932600f4d6/2a030eed3feb, 667dc20ec447/c16686cd82ab), and state use={whole: UVB1M}, colours={}."},
+    {"criterion": "JRN-1829 answer key holds after restore / regression whole-home + 3 beds", "name": "vb1-heart-whole-home-fixtures", "lane": "browser", "status": "passed", "evidence": "Living: light, rug, sofa. Dining: dining-table, light, rug. Each bedroom: bed, bedside, light, rug (all Moonlight, 'From your vibe'). 3-beds: 'Uitest Hearted bed 1/2/3 · Replaces Moonlight upholstered bed · You chose ♥'. The check had a JS syntax error (unquoted object key '6211eae92d'); this was fixed in the check, not the app."},
+    {"criterion": "JRN-1828 / JRN-1831 Preview book page + palette", "name": "vb1-book-page-palette", "lane": "browser", "status": "passed", "evidence": "Summary > Preview book has 9 pages. Page 3 is 'Your vibe · Whole home — Uitest Moonlight' with a board image. Page 4 is the Living room page with Moonlight paper pendant, jute rug, etc. No prices. Palette M01 'Use these colours' for Living -> state colours {6211eae92d: colour:M01 'Rice Paper'} (curl). Living products are the same before and after (pendant, rug, sofa). The fixture was restored afterwards (colours {})."},
+    {"criterion": "Regression: Vibe Board / Show All + Moonlight absent", "name": "vb1-vibe-board-showall", "lane": "browser", "status": "passed", "evidence": "Moved to session 2a030eed3feb. The hero, whole-home row and MB-010 are visible; 0 UVB1M cards; no prices. Show All shows a 25-card grid; page turn took 74 ms; ArrowLeft goes back; no new tab opened."},
+    {"criterion": "Regression: Living-only + Undo", "name": "vb1-use-vibe-room-undo-untick", "lane": "browser", "status": "passed", "evidence": "Same run as the JRN-1829 entry above: the Undo toast works and only Living changes."},
+    {"criterion": "Regression: Summary", "name": "vb1-summary-your-vibe", "lane": "browser", "status": "passed", "evidence": "Your choices: each room shows WHOLE HOME VIBE Uitest Moonlight with its Moonlight products 'From your vibe'."},
+    {"criterion": "Regression: Vibe search masking (front desk)", "name": "vb1-vibe-search-frontdesk", "lane": "browser", "status": "passed", "evidence": "MB-217 Kerala Teak Courtyard shows 5 families with masked phones (97••••6872 ...). MB-010 shows 0 families."},
+    {"criterion": "0 paid AI calls", "name": "vb1-paid-ai-calls", "lane": "backend", "status": "passed", "evidence": "No AI endpoints were exercised. The conftest runs with VV_ALLOW_PAID_TESTS unset and VV_FAKE_STORE=1. The browser checks only used the board, state, present and book endpoints."}
+  ],
+  "notes": [
+    "Checks that are not passed: 1 blocked, a backend file held by the disk-guard pause, an environment problem. All 6 criteria were exercised in the UI.",
+    "/api/vb1/usage contains non-board keys such as hrt1-poster and book2-*. They are not UVB1/uitest boards (GET /api/vb1/boards/<key> -> 404), so they are not part of this criterion. Worth a look to confirm they are expected.",
+    "All fixture changes made by the checks were undone with a plain uitest_vb1_fixture.py run (same IDs). No seeded data was changed."
+  ]
+}

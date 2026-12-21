@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="31.493" timestamp="2026-12-20T19:39:45.461901+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_coverage" time="12.382" /><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_tag_fix_changes_matching" time="9.837" /><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_safety_no_prices_fit1_frozen" time="7.806"><failure message="KeyError: 'versions'">owner = &lt;httpx.Client object at 0xfd06b90e5590&gt;
+
+    def test_safety_no_prices_fit1_frozen(owner):
+        n_ai = ai_calls()
+        for t in ("minimal", "modern", "royal"):
+            d = meet(owner, t)
+            assert d["mode"] == "fit" and d["has_sizes"] is True and len(d["made_for_flat"]) &gt;= 3
+            s = json.dumps(d, ensure_ascii=False)
+            assert "₹" not in s and not re.search(r'"(price|rate|amount|mrp|cost)"\s*:', s), t
+        fid = "64b2b99c2cb9"
+        rv = owner.get(f"/families/{fid}/review").json()
+&gt;       assert rv["versions"]
+               ^^^^^^^^^^^^^^
+E       KeyError: 'versions'
+
+e1_tests/test_tscheck_fm2_tag_cov_safety.py:59: KeyError</failure></testcase></testsuite></testsuites>

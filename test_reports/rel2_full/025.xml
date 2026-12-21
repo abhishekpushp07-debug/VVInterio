@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="1" tests="116" time="120.046" timestamp="2026-12-20T12:46:45.003680+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_01_setup" time="1.778" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_02_shared_edit" time="0.592" /><testcase classname="tests.test_pres4_iter49" name="test_family_meeting_strips_budget_band" time="2.373" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_03_uploads" time="6.976" /><testcase classname="tests.test_pres4_iter49" name="test_compare_no_price_when_off" time="0.248" /><testcase classname="tests.test_pres4_iter49" name="test_patch_show_prices_false_allowed" time="0.428" /><testcase classname="tests.test_pres4_iter49" name="test_setting_toggle_resets_open_meetings_and_tv" time="2.422" /><testcase classname="tests.test_pres4_iter49" name="test_settings_can_show_per_role" time="0.661" /><testcase classname="tests.test_pres4_iter49" name="test_price_roles" time="1.240" /><testcase classname="tests.test_pres4_iter49" name="test_pricing_no_design" time="0.298" /><testcase classname="tests.test_pres4_iter49" name="test_pricing_custom_items" time="0.267" /><testcase classname="tests.test_pres4_iter49" name="test_people_sales_manager" time="0.712" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_04_films_stack" time="0.059"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfaf714e09d10&gt;
+
+    def test_04_films_stack(self):
+&gt;       d = probe(S["f303"], S["f403"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab', '3f2196720c4f')
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_05_tours_stack" time="0.055"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfaf714e0a550&gt;
+
+    def test_05_tours_stack(self):
+&gt;       d = probe(S["f303"])
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_06_plans_stack" time="0.055"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfaf714e0add0&gt;
+
+    def test_06_plans_stack(self):
+&gt;       p = probe(S["f303"])[S["f303"]]["plans"]
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_07_hide_tower_video_on_303" time="0.282"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfaf714e0b690&gt;
+owner = &lt;requests.sessions.Session object at 0xfaf724e24310&gt;
+
+    def test_07_hide_tower_video_on_303(self, owner):
+        inh = owner.get(f"{API}/sim/flats/{S['f303']}").json()["inherited"]
+        k = [x["key"] for x in inh if x["type"] == "Video" and x["from"] == "Tower T1"]
+        assert k, inh
+        assert owner.post(f"{API}/sim/flats/{S['f303']}/hide", json={"key": k[0], "hidden": True}).status_code == 200
+&gt;       f = probe(S["f303"])[S["f303"]]["films"]
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('8ea7248f99ab',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_08_legacy_single_per_level" time="0.061"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfaf714e0bf10&gt;
+
+    def test_08_legacy_single_per_level(self):
+        units = [u["id"] for u in DB.units.find({"sim": {"$ne": True}, "archived": {"$ne": True}}, {"_id": 0, "id": 1}).limit(40)]
+&gt;       d = probe(*units)
+            ^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('d0cdf361ad09', '8829023a5824', '64b39dd2b04c', '7eb2a5466d45', '1e7e4456e26e', '117a69477de3', ...)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_09_pearl_tour" time="0.002" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_10_fm2b_off" time="0.494" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_99_cleanup" time="1.187" /><testcase classname="tests.test_pres4" name="test_setting_owner_only" time="2.927" /><testcase classname="tests.test_pres4" name="test_off_nobody_can_show" time="2.183" /><testcase classname="tests.test_pricing" name="test_s1_kitchen_l_shape_base_run" time="0.000" /><testcase classname="tests.test_pricing" name="test_s2_kitchen_u_loft_tall_gst_contingency_city" time="0.001" /><testcase classname="tests.test_pricing" name="test_s3_wardrobe_sliding_ceiling_loft" time="0.000" /><testcase classname="tests.test_pricing" name="test_s4_living_room" time="0.000" /><testcase classname="tests.test_pricing" name="test_s5_ceiling_design_rate" time="0.000" /><testcase classname="tests.test_pricing" name="test_s6_full_home_per_room" time="0.001" /><testcase classname="tests.test_pricing" name="test_full_home_every_bhk_defaults_price" time="0.002" /><testcase classname="tests.test_pricing" name="test_validation_messages" time="0.001" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_01_role_403_message" time="1.032" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_02_setup" time="0.666" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_03_tower_rename_dup_and_blank" time="0.326" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_04_expand_variants" time="0.375" /><testcase classname="tests.test_pres4" name="test_on_owner_and_sales_manager_only" time="2.101" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_05_flat_sort" time="0.595" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_06_legacy_floor_none_sort_and_plain_save" time="0.384" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_07_hide_and_unlink_errors" time="0.486" /><testcase classname="tests.test_sim1_fixes.TestSim1Fixes" name="test_99_cleanup_and_layout_archive" time="1.220" /><testcase classname="tests.test_pres4" name="test_pricing_access" time="2.764" /><testcase classname="tests.test_pres1.TestStart" name="test_guest_office_zero_fields" time="0.785" /><testcase classname="tests.test_pres1.TestStart" name="test_bad_place" time="0.122" /><testcase classname="tests.test_pres1.TestStart" name="test_find_flat_and_family" time="0.258" /><testcase classname="tests.test_pres1.TestStart" name="test_project_tower_flat" time="0.518" /><testcase classname="tests.test_pres1.TestStart" name="test_known_family_by_unit" time="0.129" /><testcase classname="tests.test_pres1.TestStart" name="test_flat_without_family_makes_guest" time="0.520" /><testcase classname="tests.test_pres4" name="test_pricing_matches_engine" time="1.232"><failure message="KeyError: 'total'">who = {'owner': {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03M...NDIxMWNkMTMyNTM0ODgzOTEzZjNlYzNiMGZkMzc0NiIsImV4cCI6MTc5NzgxNDAxNX0.jzy9HYWnUoS6F_6pc42vnX8jjU72XsrNLr3w-iTRtYc'}, ...}
+
+    def test_pricing_matches_engine(who):
+        for fid in (P101, C1102):
+            p = requests.get(f"{BASE}/families/{fid}/pricing", headers=who["consultant"]).json()
+            e = requests.get(f"{BASE}/families/{fid}/price", headers=who["consultant"]).json()
+&gt;           assert p["total"] == e["total"]
+                   ^^^^^^^^^^
+E           KeyError: 'total'
+
+test_pres4.py:79: KeyError</failure></testcase><testcase classname="tests.test_pres1.TestStart" name="test_role_blocked" time="0.486" /><testcase classname="tests.test_pres1.TestPlans" name="test_owner_flat_plan" time="0.382" /><testcase classname="tests.test_pres4" name="test_pricing_shows_custom_and_off" time="0.268" /><testcase classname="tests.test_pres1.TestPlans" name="test_mirror" time="0.134" /><testcase classname="tests.test_pres1.TestPlans" name="test_none_for_unplanned_flat" time="0.140"><failure message="KeyError: 'plans'">self = &lt;test_pres1.TestPlans object at 0xfaf724ee22d0&gt;
+H = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiI2YTVhNzdhNGY0OGM0NzBiODM0MzUwNzMxZDIwY2U4NSIsImV4cCI6MTc5NzgxNDAyMn0.UVwZl6cZTtaqMdf6uPKJPUsYjMywY-JvTHe6dl0VfGM'}
+
+    def test_none_for_unplanned_flat(self, H):
+&gt;       assert requests.get(f"{BASE}/families/{C1102_FAM}/your-flat", headers=H, params={"unit_id": C1102}).json()["plans"] is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'plans'
+
+test_pres1.py:198: KeyError</failure></testcase><testcase classname="tests.test_pres4" name="test_review_payload_has_no_price" time="0.588" /><testcase classname="tests.test_pres1.TestPlans" name="test_reject_docx_and_big" time="1.595" /><testcase classname="tests.test_pres4" name="test_frozen_pdf_still_identical" time="1.066" /><testcase classname="tests.test_pres1.TestPlans" name="test_3d_on_type_and_family_override" time="1.801" /><testcase classname="tests.test_pres2.TestColours" name="test_demo_no_design" time="0.703"><skipped type="pytest.skip" message="PRES3 evidence: the proof family now has a design chosen">/app/backend/tests/test_pres2.py:132: PRES3 evidence: the proof family now has a design chosen</skipped></testcase><testcase classname="tests.test_pres2.TestColours" name="test_pick_edit" time="3.455" /><testcase classname="tests.test_pres1.TestPlans" name="test_family_plan_rejects_flat_not_on_family" time="0.154" /><testcase classname="tests.test_pres1.TestPlans" name="test_signed_out_401" time="71.369" /><testcase classname="tests.test_pres2.TestColours" name="test_max6" time="38.869" /><testcase classname="tests.test_pres2.TestColours" name="test_errors" time="1.113" /><testcase classname="tests.test_pres2.TestColours" name="test_chosen_level_rows" time="0.451" /><testcase classname="tests.test_pres2.TestColours" name="test_review_and_pdf" time="8.911" /><testcase classname="tests.test_pres2.TestColours" name="test_tv_colours_and_posters" time="2.295" /><testcase classname="tests.test_pres3_iter48.TestOptionsFit" name="test_bed01_hides_king_queen" time="0.496" /><testcase classname="tests.test_pres3_iter48.TestOptionsFit" name="test_bed02_hides_king_only" time="0.139" /><testcase classname="tests.test_pres3_iter48.TestOptionsFit" name="test_liv01_hides_sectionals" time="0.138" /><testcase classname="tests.test_pres3_iter48.TestOptionsFit" name="test_fit_warning_on_design_king_bed" time="0.163" /><testcase classname="tests.test_pres3_iter48.TestOptionsFit" name="test_filters" time="0.565" /><testcase classname="tests.test_pres3_iter48.TestOptionsFit" name="test_unknown_slot" time="0.132" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_01_create_society_tower_flat" time="0.722" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_02_ranking_matches_active_packages" time="11.006" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_03_family_and_meeting_fit" time="1.203" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_04_no_rebuild_when_current" time="2.157" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_05_stale_partial_ranking_rebuilds" time="1.321" /><testcase classname="tests.test_pres3" name="test_options_groups_and_fit" time="0.509" /><testcase classname="tests.test_pres3" name="test_options_filters" time="0.368" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_06_studio_fit_layout_ok" time="0.324" /><testcase classname="tests.test_pres3" name="test_off_on_excluded_from_totals" time="2.393" /><testcase classname="tests.test_pres1.TestFilms" name="test_p101_three_levels" time="0.491" /><testcase classname="tests.test_pres1.TestFilms" name="test_c1102_flat_wins" time="0.167"><failure message="KeyError: 'films'">self = &lt;test_pres1.TestFilms object at 0xfdf22e15d2d0&gt;
+H = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiJjYWI4YzZmNGU2MGE0NTRlYThlNGNlMzA0MDcyMjkxOSIsImV4cCI6MTc5NzgxNDEwMn0.5_D_wY3VeRTJxmxn0uHtEpZRDXj7_9qdQlhTJHWv01c'}
+
+    def test_c1102_flat_wins(self, H):
+&gt;       lv = levels(requests.get(f"{BASE}/families/{C1102_FAM}/your-flat", headers=H, params={"unit_id": C1102}).json())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_pres1.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+d = {'error': {'status': 404, 'code': 'not_found', 'message': 'Family not found', 'reference': 'VV-63BDCE6A2368'}}
+
+    def levels(d):
+&gt;       return {x["level"]: x for x in d["films"]}
+                                       ^^^^^^^^^^
+E       KeyError: 'films'
+
+test_pres1.py:58: KeyError</failure></testcase><testcase classname="tests.test_pres1.TestFilms" name="test_link_crud_plays_for" time="1.866" /><testcase classname="tests.test_pres3" name="test_lib_add_and_custom" time="3.656" /><testcase classname="tests.test_pres1.TestFilms" name="test_demo_plays_for" time="0.135" /><testcase classname="tests.test_pres1.TestFilms" name="test_consultant_cannot_link" time="0.982" /><testcase classname="tests.test_pres2.TestPosters" name="test_posters_80" time="0.753" /><testcase classname="tests.test_pres2.TestPosters" name="test_min06_linked" time="0.191" /><testcase classname="tests.test_pres2.TestPosters" name="test_newest_render" time="0.215" /><testcase classname="tests.test_pres2.TestPosters" name="test_unauth_and_role" time="0.600" /><testcase classname="tests.test_pres2.TestPosters" name="test_unknown_family_404" time="0.123" /><testcase classname="tests.test_pres3_iter48.TestOffToggle" name="test_touch_off" time="1.769" /><testcase classname="tests.test_pres3" name="test_review_depth_and_groups" time="0.241" /><testcase classname="tests.test_pres3" name="test_gaps" time="0.199" /><testcase classname="tests.test_pres2.TestWoa" name="test_scenes_only" time="10.177" /><testcase classname="tests.test_pres3_iter48.TestOffToggle" name="test_extra_off" time="1.377" /><testcase classname="tests.test_pres3_iter48.TestOffToggle" name="test_custom_off" time="1.486" /><testcase classname="tests.test_pres3_iter48.TestOffToggle" name="test_stale_version_rejected" time="0.442" /><testcase classname="tests.test_pres3_iter48.TestAddCustom" name="test_catalogue_categories_and_fridge" time="0.279" /><testcase classname="tests.test_pres3_iter48.TestAddCustom" name="test_lib_add_too_big" time="0.661" /><testcase classname="tests.test_pres3_iter48.TestAddCustom" name="test_custom_photo_and_items" time="2.607" /><testcase classname="tests.test_pres3_iter48.TestReviewGapsPdf" name="test_review_groups" time="0.316" /><testcase classname="tests.test_pres3_iter48.TestReviewGapsPdf" name="test_gaps_decor" time="0.126" /><testcase classname="tests.test_pres3_iter48.TestReviewGapsPdf" name="test_carry_check" time="0.056"><failure message="assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['python', '/app/test_reports/pres3/carry_check.py', '--check'], returncode=1, stdout='', stderr.../pres3/carry_check.py&quot;, line 8, in &lt;module&gt;\n    import requests\nModuleNotFoundError: No module named \'requests\'\n').returncode">self = &lt;test_pres3_iter48.TestReviewGapsPdf object at 0xfdf22d9fd110&gt;
+
+    def test_carry_check(self):
+        p = subprocess.run(["python", "/app/test_reports/pres3/carry_check.py", "--check"], capture_output=True, text=True, timeout=200, cwd="/app/backend")
+        out = p.stdout + p.stderr
+        print(out[-1500:])
+&gt;       assert p.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['python', '/app/test_reports/pres3/carry_check.py', '--check'], returncode=1, stdout='', stderr.../pres3/carry_check.py", line 8, in &lt;module&gt;\n    import requests\nModuleNotFoundError: No module named \'requests\'\n').returncode
+
+test_pres3_iter48.py:176: AssertionError</failure></testcase><testcase classname="tests.test_pres1.TestLinkFlat" name="test_link_keeps_edits" time="1.357" /><testcase classname="tests.test_pres1.TestLinkFlat" name="test_link_bad_unit" time="0.128" /><testcase classname="tests.test_pres1.TestEdits" name="test_family_edits" time="1.842" /><testcase classname="tests.test_pres2.TestWoa" name="test_room_level_filter" time="0.130" /><testcase classname="tests.test_pres2.TestWoa" name="test_all_levels" time="0.478" /><testcase classname="tests.test_pres3_iter48.TestDeleteFamily" name="test_delete_restore_flow" time="2.452" /><testcase classname="tests.test_pres1.TestEdits" name="test_tv_payload_private" time="1.952" /><testcase classname="tests.test_pres3_iter48.TestDeleteFamily" name="test_delete_blocked_when_confirmed" time="0.120"><failure message="assert (404 == 400)&#10; +  where 404 = &lt;Response [404]&gt;.status_code">self = &lt;test_pres3_iter48.TestDeleteFamily object at 0xfaf7246fe150&gt;
+H = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiI5M2ZkNGNmMTk4NTc0MzMzODU3MjQ2MmMxNGE4MmQyMCIsImV4cCI6MTc5NzgxNDExOX0.XNSDVAj9YzYbhJUyU-7rCf50PWtXbqahpTmdqyTggYI'}
+
+    def test_delete_blocked_when_confirmed(self, H):
+        r = requests.post(f"{BASE}/families/{CONFIRMED_FID}/delete", headers=H)
+        if r.status_code == 200:  # safety: undo immediately
+            requests.post(f"{BASE}/families/{CONFIRMED_FID}/restore", headers=H)
+&gt;       assert r.status_code == 400 and "confirmed" in r.text.lower()
+E       assert (404 == 400)
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_pres3_iter48.py:209: AssertionError</failure></testcase><testcase classname="tests.test_pres2" name="test_ai_calls_unchanged" time="0.005" /><testcase classname="tests.test_sim1_made_for_flat" name="test_99_cleanup" time="0.567" /><testcase classname="tests.test_pres2.TestHearts" name="test_heart_toggle_persist" time="1.820" /><testcase classname="tests.test_pres2.TestHearts" name="test_heart_bad" time="0.882" /></testsuite></testsuites>

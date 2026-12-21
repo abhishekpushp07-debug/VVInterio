@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="6" failures="1" skipped="1" tests="51" time="18.826" timestamp="2026-12-20T18:40:02.637172+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fol1" name="test_opened_today_ist_and_yesterday_2350" time="2.063" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_expiring_not_opened" time="0.906" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_silent_7_days" time="1.165" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_import_maps_rooms_and_plans" time="3.724" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_same_link_twice_stores_nothing_new" time="0.300" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_unreadable_link_changes_nothing" time="1.560" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[owner@vvinterio.test-200]" time="0.306" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[estimator@vvinterio.test-403]" time="0.305" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[designer@vvinterio.test-403]" time="0.300" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[frontdesk@vvinterio.test-403]" time="0.313" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[None-401]" time="0.028" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_resend_expiring_and_silent" time="1.323" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_refresh_preview_apply_undo" time="0.717" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_map_rooms_skip_and_present_follows" time="0.593" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_resend_refused_for_roles_and_drafts" time="0.879" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_manual_add_reorder_remove" time="0.846" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_one_card_per_number" time="0.690" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_meeting_plans_and_heart_vibe_without_studio_rights" time="0.890" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_used_as_deal_not_expiring" time="0.519" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_tv_mirrors_photo_and_plans" time="1.123" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_chip_note_card_history_timeline" time="1.617" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_no_imported_photos_keeps_the_embed" time="0.971" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_rules" time="0.685" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_non_vv_family_unchanged" time="0.105" /><testcase classname="e1_tests.test_tscheck_gal1" name="test_bad_gal_values_and_stale_preview" time="1.737" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[estimator@vvinterio.test-403]" time="0.822" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[designer@vvinterio.test-403]" time="0.611" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[frontdesk@vvinterio.test-403]" time="1.259" /><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_footer_once[MB-001]" time="0.272"><error message="failed on setup with &quot;KeyError: 'posters'&quot;">o = &lt;httpx.Client object at 0xff32c8478610&gt;
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+&gt;       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError</error></testcase><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_footer_once[MB-002]" time="0.000"><error message="failed on setup with &quot;KeyError: 'posters'&quot;">o = &lt;httpx.Client object at 0xff32c8478610&gt;
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+&gt;       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError</error></testcase><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_footer_once[MB-063]" time="0.000"><error message="failed on setup with &quot;KeyError: 'posters'&quot;">o = &lt;httpx.Client object at 0xff32c8478610&gt;
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+&gt;       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError</error></testcase><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_footer_once[MB-176]" time="0.000"><error message="failed on setup with &quot;KeyError: 'posters'&quot;">o = &lt;httpx.Client object at 0xff32c8478610&gt;
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+&gt;       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError</error></testcase><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_footer_once[MB-529]" time="0.000"><error message="failed on setup with &quot;KeyError: 'posters'&quot;">o = &lt;httpx.Client object at 0xff32c8478610&gt;
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+&gt;       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError</error></testcase><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_meeting_count" time="0.000"><error message="failed on setup with &quot;KeyError: 'posters'&quot;">o = &lt;httpx.Client object at 0xff32c8478610&gt;
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+&gt;       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError</error></testcase><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_held" time="0.027" /><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_pixel_diff" time="0.001" /><testcase classname="e1_tests.test_tscheck_foot1_sdet" name="test_spend_rights" time="0.343" /><testcase classname="e1_tests.test_tscheck_foot1" name="test_reviewed_posters_moved_to_footer_fixed_render" time="0.000"><skipped type="pytest.skip" message="TST1 retired: FOOT1 render-chain ids (-f1/-t1/-n1) are an implementation snapshot; later phases re-rendered boards. Footer-once stays covered by test_tscheck_foot1_sdet::test_footer_once — see memory/product/tst1/retired.md">/app/backend/e1_tests/test_tscheck_foot1.py:18: TST1 retired: FOOT1 render-chain ids (-f1/-t1/-n1) are an implementation snapshot; later phases re-rendered boards. Footer-once stays covered by test_tscheck_foot1_sdet::test_footer_once — see memory/product/tst1/retired.md</skipped></testcase><testcase classname="e1_tests.test_tscheck_foot1" name="test_pixel_diff_outside_footer_is_zero" time="0.003" /><testcase classname="e1_tests.test_tscheck_foot1" name="test_meeting_shows_footer_fixed_posters" time="0.496"><failure message="KeyError: 'posters'">o = &lt;httpx.Client object at 0xff32c8462410&gt;
+
+    def test_meeting_shows_footer_fixed_posters(o):
+&gt;       lib = {x["code"]: x["id"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1.py:46: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_foot1" name="test_summary_number_single_prefix" time="0.052" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[None-401]" time="0.736" /><testcase classname="e1_tests.test_tscheck_foot1" name="test_no_paid_calls" time="0.006" /><testcase classname="e1_tests.test_tscheck_foot1" name="test_pack_v12_guarded_swaps" time="0.001" /><testcase classname="e1_tests.test_tscheck_fresh1" name="test_non_owner_roles_get_403" time="1.426" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_callback_waiting_then_today" time="1.298" /><testcase classname="e1_tests.test_tscheck_fresh1" name="test_owner_preview_lists_groups_societies_and_kept" time="1.879" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_callback_ist_date_edges" time="0.669" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_callback_skips_used_as_deal" time="0.445" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_long_text_and_far_date_plain_400" time="0.694" /><testcase classname="e1_tests.test_tscheck_fresh1" name="test_wrong_phrase_never_starts" time="0.004" /></testsuite></testsuites>

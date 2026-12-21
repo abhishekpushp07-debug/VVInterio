@@ -1,0 +1,12 @@
+/app/backend/e1_tests/test_tscheck_cus5.py
+/app/backend/e1_tests/test_tscheck_estimates_enquiry.py
+/app/backend/e1_tests/test_tscheck_exp1_settings.py
+/app/backend/e1_tests/test_tscheck_exp2_settings.py
+/app/backend/e1_tests/test_tscheck_exp6.py
+/app/backend/e1_tests/test_tscheck_fields_tree.py
+/app/backend/e1_tests/test_tscheck_fit1.py
+/app/backend/e1_tests/test_tscheck_fix1.py
+/app/backend/e1_tests/test_tscheck_fix1_pdfpower.py
+/app/backend/e1_tests/test_tscheck_fix1_public.py
+/app/backend/e1_tests/test_tscheck_fix1_trust.py
+/app/backend/e1_tests/test_tscheck_fm1_analytics.py

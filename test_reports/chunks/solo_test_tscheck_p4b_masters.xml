@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="8" time="22.048" timestamp="2026-12-20T19:44:17.283023+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_seeded_projects_and_search" time="1.135"><failure message="assert (3, 529, 25) == (3, 528, 25)&#10;  &#10;  At index 1 diff: 529 != 528&#10;  Use -v to get more diff">designer = &lt;httpx.Client object at 0xfbc38a0ff910&gt;
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_seeded_projects_and_search(designer, mdb):
+        a, g = proj(designer, "Aranya Heights"), proj(designer, "Green Meadows")
+&gt;       assert (a["towers"], a["flats"], a["flat_types"]) == (3, 528, 25)
+E       assert (3, 529, 25) == (3, 528, 25)
+E         
+E         At index 1 diff: 529 != 528
+E         Use -v to get more diff
+
+e1_tests/test_tscheck_p4b_masters.py:44: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_tower_preview_create_skip_regenerate" time="9.337" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_csv_import_and_dup_code" time="0.196" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_create_15_looks_and_bulk_activate_roles" time="8.110" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_styles_15" time="0.016" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_matrix_and_flat_view_readonly" time="0.539"><failure message="KeyError: 'rows'">designer = &lt;httpx.Client object at 0xfbc38a0ff910&gt;
+
+    def test_matrix_and_flat_view_readonly(designer):
+        aid, gid = proj(designer, "Aranya Heights")["id"], proj(designer, "Green Meadows")["id"]
+        t0 = time.time()
+        m = designer.get(f"/societies/{aid}/matrix").json()
+&gt;       assert time.time() - t0 &lt; 5 and len(m["rows"]) == 25
+                                            ^^^^^^^^^
+E       KeyError: 'rows'
+
+e1_tests/test_tscheck_p4b_masters.py:121: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_profile_quick_entry_and_area_edit" time="0.632" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_ledger_v4" time="0.756" /></testsuite></testsuites>

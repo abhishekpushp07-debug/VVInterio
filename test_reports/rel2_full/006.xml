@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="45" time="65.514" timestamp="2026-12-20T11:56:35.525044+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fol1" name="test_opened_today_ist_and_yesterday_2350" time="4.746" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_chip_note_card_history_timeline" time="4.210" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_rules" time="1.266" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_expiring_not_opened" time="1.000" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[estimator@vvinterio.test-403]" time="1.300" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_silent_7_days" time="2.499" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[designer@vvinterio.test-403]" time="1.200" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[frontdesk@vvinterio.test-403]" time="2.141" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[owner@vvinterio.test-200]" time="0.624" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[estimator@vvinterio.test-403]" time="1.103" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[designer@vvinterio.test-403]" time="0.598" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_note_roles[None-401]" time="1.498" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[frontdesk@vvinterio.test-403]" time="0.594" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_follow_ups_roles[None-401]" time="0.079" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_resend_expiring_and_silent" time="1.898" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_callback_waiting_then_today" time="1.120" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_callback_ist_date_edges" time="0.995" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_resend_refused_for_roles_and_drafts" time="1.901" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_callback_skips_used_as_deal" time="1.522" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_one_card_per_number" time="1.014" /><testcase classname="e1_tests.test_tscheck_fol2" name="test_long_text_and_far_date_plain_400" time="0.778" /><testcase classname="e1_tests.test_tscheck_fol1" name="test_used_as_deal_not_expiring" time="1.093" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_coverage_owner_only" time="0.771" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_only_approved_items_shown" time="0.344" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_tier_order_in_meetings" time="0.606" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_fit_no_rejected_and_size" time="0.370" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_coverage_matches_after" time="0.348"><failure message="AssertionError: ({'id': 'cd629889a000', 'name': '2 BHK Type A', 'code': '2A'}, {'pictures': 56, 'gap': 94}, {'flat_type': '2 BHK Type ...{'Exact fit': 64, 'Rooms like yours': 0, 'Approved VV visualisation': 6, 'Similar look': 5, ...}, 'pictures': 75, ...})&#10;assert 56 == 75">owner = &lt;httpx.Client object at 0xfbe5e33aac10&gt;
+
+    def test_coverage_matches_after(owner):
+        after = json.load(open("/app/test_reports/qa1/coverage_now.json"))  # latest snapshot (QA1 m8: size checks use the group's smallest room)
+        for cat in ("False ceiling", "Crockery / bar"):
+            assert after["per_category"][cat]["pictures"] &gt; 50
+        lays = owner.get("/fm2br/layouts").json()["layouts"]
+        exp = {x["id"]: x for x in after["per_flat_type"]}
+        checked = 0
+        for l in lays[:6]:
+            r = owner.get(f"/fm2br/coverage/{l['id']}")
+            assert r.status_code == 200, r.text
+            tot = r.json()["totals"]
+            if l["id"] in exp:
+&gt;               assert tot["pictures"] == exp[l["id"]]["pictures"], (l, tot, exp[l["id"]])
+E               AssertionError: ({'id': 'cd629889a000', 'name': '2 BHK Type A', 'code': '2A'}, {'pictures': 56, 'gap': 94}, {'flat_type': '2 BHK Type ...{'Exact fit': 64, 'Rooms like yours': 0, 'Approved VV visualisation': 6, 'Similar look': 5, ...}, 'pictures': 75, ...})
+E               assert 56 == 75
+
+test_tscheck_fm4a_http.py:60: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm2br" name="test_switch_off_hides_free_tier_extras" time="0.358" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_credits_on_approved" time="0.077" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_paid_off_and_spend" time="0.251" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_paid_generation_stays_off" time="0.303" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_review_records" time="0.075" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_placements_follow_review" time="22.750" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_new_categories_have_credited_pictures" time="0.086" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_fit_truth_no_rejected_and_size" time="0.130" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_coverage_new_rows" time="0.417" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_paid_off_and_spend" time="0.223" /><testcase classname="e1_tests.test_tscheck_fm5" name="test_share_link_private_no_prices_expires_revokes" time="0.277"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = &lt;httpx.Client object at 0xfa3ad8250b90&gt;
+
+    def test_share_link_private_no_prices_expires_revokes(mdb, owner):
+        d, made = mdb
+        r = owner.post(f"/families/{FID}/shares", json={})
+&gt;       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+test_tscheck_fm5.py:34: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm5" name="test_note_staff_only_to_timeline" time="0.031"><failure message="AssertionError: assert 404 in (400, 422)&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code&#10; +    where &lt;Response [404 Not Found]&gt; = post('/families/1741ed7d2279/notes', json={'text': '   '})&#10; +      where post = &lt;httpx.Client object at 0xfa3ad8250b90&gt;.post">mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = &lt;httpx.Client object at 0xfa3ad8250b90&gt;
+
+    def test_note_staff_only_to_timeline(mdb, owner):
+        d, _ = mdb
+        assert httpx.post(f"{BASE}/families/{FID}/notes", json={"text": NOTE}, timeout=30).status_code == 401
+&gt;       assert owner.post(f"/families/{FID}/notes", json={"text": "   "}).status_code in (400, 422)  # 422 in practice (accepted)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 404 in (400, 422)
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+E        +    where &lt;Response [404 Not Found]&gt; = post('/families/1741ed7d2279/notes', json={'text': '   '})
+E        +      where post = &lt;httpx.Client object at 0xfa3ad8250b90&gt;.post
+
+test_tscheck_fm5.py:71: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm5_gaps" name="test_robots_disallows_share" time="0.307" /><testcase classname="e1_tests.test_tscheck_fm5_gaps" name="test_note_timeline_and_rights" time="0.320"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">def test_note_timeline_and_rights():
+        o = client_for("owner@vvinterio.test")
+        assert o.post(f"/families/{FID}/notes", json={"text": ""}).status_code in (400, 422)
+        r = o.post(f"/families/{FID}/notes", json={"text": "tscheck-gaps note"})
+&gt;       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+test_tscheck_fm5_gaps.py:18: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm2br_fit_truth" name="test_fit_truth_owner3" time="0.242" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_sketches_never_carry_a_credit" time="19.109" /><testcase classname="e1_tests.test_tscheck_fm4b" name="test_pack_v5_only_approved_fm4b" time="0.542" /><testcase classname="e1_tests.test_tscheck_fm4b" name="test_coverage_after_matches_endpoint" time="0.829" /></testsuite></testsuites>

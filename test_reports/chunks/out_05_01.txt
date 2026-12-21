@@ -1,0 +1,117 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+
+...........................EEEEEE...s.F............                      [100%]
+==================================== ERRORS ====================================
+__________________ ERROR at setup of test_footer_once[MB-001] __________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xff32c8478610>
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+>       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError
+__________________ ERROR at setup of test_footer_once[MB-002] __________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xff32c8478610>
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+>       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError
+__________________ ERROR at setup of test_footer_once[MB-063] __________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xff32c8478610>
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+>       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError
+__________________ ERROR at setup of test_footer_once[MB-176] __________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xff32c8478610>
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+>       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError
+__________________ ERROR at setup of test_footer_once[MB-529] __________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xff32c8478610>
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+>       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError
+_____________________ ERROR at setup of test_meeting_count _____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xff32c8478610>
+
+    @pytest.fixture(scope="module")
+    def posters(o):
+>       return {p["code"]: p for p in o.get("/families/1741ed7d2279/posters").json()["posters"]}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1_sdet.py:18: KeyError
+=================================== FAILURES ===================================
+___________________ test_meeting_shows_footer_fixed_posters ____________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xff32c8462410>
+
+    def test_meeting_shows_footer_fixed_posters(o):
+>       lib = {x["code"]: x["id"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_foot1.py:46: KeyError
+=============================== warnings summary ===============================
+../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED e1_tests/test_tscheck_foot1.py::test_meeting_shows_footer_fixed_posters
+ERROR e1_tests/test_tscheck_foot1_sdet.py::test_footer_once[MB-001] - KeyErro...
+ERROR e1_tests/test_tscheck_foot1_sdet.py::test_footer_once[MB-002] - KeyErro...
+ERROR e1_tests/test_tscheck_foot1_sdet.py::test_footer_once[MB-063] - KeyErro...
+ERROR e1_tests/test_tscheck_foot1_sdet.py::test_footer_once[MB-176] - KeyErro...
+ERROR e1_tests/test_tscheck_foot1_sdet.py::test_footer_once[MB-529] - KeyErro...
+ERROR e1_tests/test_tscheck_foot1_sdet.py::test_meeting_count - KeyError: 'po...
+1 failed, 43 passed, 1 skipped, 2 warnings, 6 errors in 19.23s

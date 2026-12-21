@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="41" time="30.608" timestamp="2026-12-20T12:49:31.783195+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_vv_c10_3_pitch" name="test_plan_rule_unit" time="0.231" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[2026-13]" time="1.303" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[2027-00]" time="0.213" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[abcd-ef]" time="0.129" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[2027-5]" time="0.229" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[27-05]" time="0.148" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_good_and_empty_move_in_accepted" time="0.442"><failure message="AssertionError: assert (200 == 200 and '2027-02' == '2027-05'&#10;  &#10;  - 2027-05&#10;  ?       ^&#10;  + 2027-02&#10;  ?       ^)">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiIzZmMwYTkwNzQxMzA0NWFlYjhkZGUxYmM2MjQ5YTViOSIsImV4cCI6MTc5NzgxNDE3M30.JoOnqFW5ePt5LP4w3UXsHj1ASjqR8ir7ypULhgQo1WM'}
+
+    def test_good_and_empty_move_in_accepted(tok):
+        assert call("PATCH", f"/families/{FID}", {"move_in": "2027-05"}, tok["consultant"])[0] == 200
+        s, p = call("GET", f"/families/{FID}/move-in-plan", token=tok["consultant"])
+&gt;       assert s == 200 and p["move_in"] == "2027-05"
+E       AssertionError: assert (200 == 200 and '2027-02' == '2027-05'
+E         
+E         - 2027-05
+E         ?       ^
+E         + 2027-02
+E         ?       ^)
+
+test_vv_c10_3_retest_iter30.py:35: AssertionError</failure></testcase><testcase classname="tests.test_vv_c10_3_pitch" name="test_jrn383_move_in_two_months" time="2.327"><failure message="assert (400 == 200)">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...xN2FhNGVjMTMzZmU0OWRhYTkzNTE1OWYxNDgzZDMyNCIsImV4cCI6MTc5NzgxNDE3NH0.7ZJmKG_1Jr3NgCq7m4_vCWBJ-MrpiEwdBxrMPGsJ9B8', ...}
+
+    def test_jrn383_move_in_two_months(tok):
+        t = datetime.now(IST).date()
+        m = (t.replace(day=1) + timedelta(days=62)).strftime("%Y-%m")
+        assert call("PATCH", f"/families/{FID}", {"move_in": m}, tok["consultant"])[0] == 200
+        s, p = call("GET", f"/families/{FID}/move-in-plan", token=tok["consultant"])
+&gt;       assert s == 200 and p["move_in"] == m and p["tight"] and p["message"].startswith("Tight — book by ")
+E       assert (400 == 200)
+
+test_vv_c10_3_pitch.py:43: AssertionError</failure></testcase><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_stored_move_in_returns_400" time="0.134" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_settings_owner_only_and_validated" time="0.821"><failure message="KeyError: 'total_weeks'">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...xN2FhNGVjMTMzZmU0OWRhYTkzNTE1OWYxNDgzZDMyNCIsImV4cCI6MTc5NzgxNDE3NH0.7ZJmKG_1Jr3NgCq7m4_vCWBJ-MrpiEwdBxrMPGsJ9B8', ...}
+
+    def test_settings_owner_only_and_validated(tok):
+        cur = call("GET", "/pitch-settings", token=tok["consultant"])[1]
+        body = {"weeks": cur["weeks"], "milestones": cur["milestones"], "emi_rate_pct": 10.5}
+        assert call("PUT", "/pitch-settings", body, tok["consultant"])[0] == 403
+        assert call("PUT", "/pitch-settings", {**body, "milestones": [{"label": "All", "pct": 90}]}, tok["owner"])[0] == 400
+        assert call("PUT", "/pitch-settings", {**body, "weeks": {**cur["weeks"], "production": 40}}, tok["owner"])[0] == 400
+        s, d = call("PUT", "/pitch-settings", {**body, "weeks": {**cur["weeks"], "production": 6}}, tok["owner"])
+        assert s == 200 and d["emi_rate_pct"] == 10.5 and d["weeks"]["production"] == 6
+&gt;       assert call("GET", f"/families/{FID}/move-in-plan", token=tok["owner"])[1]["total_weeks"] == 12
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'total_weeks'
+
+test_vv_c10_3_pitch.py:59: KeyError</failure></testcase><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_whyvv_partial_row_hidden" time="0.446" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_whyvv_placeholder_cell_hidden" time="0.432" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_jrn384_payment_comfort_toggle_and_privacy" time="0.685" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_whyvv_full_rows_shown" time="0.435" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_leads_consultants_no_tscheck" time="0.142" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_bad_move_in_month_rejected" time="3.459" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_pres4_payment_comfort_is_sales_only" time="0.518" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn396_finder_c1102_fast_and_role_aware" time="4.909"><failure message="AssertionError: [0.20884195101098157, 0.16028134600492194, 0.1429477549972944, 0.5383558879839256, 0.37220532199717127]&#10;assert 0.5383558879839256 &lt;= 0.5&#10; +  where 0.5383558879839256 = max([0.20884195101098157, 0.16028134600492194, 0.1429477549972944, 0.5383558879839256, 0.37220532199717127])">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiIzNmQzZGMyMTc5NTU0YTkzOTgwNTNiYzgzODVlYzg2MiIsImV4cCI6MTc5NzgxNDE3OX0.MUwZEzXUjHQ3_eI2CQC-FA_XQ86FMtJNi0voOaXfMBU'}
+
+    def test_jrn396_finder_c1102_fast_and_role_aware(tok):
+        ms = []
+        for _ in range(5):
+            t0 = time.perf_counter()
+            s, d = call("GET", "/nav/find?q=C-1102", token=tok["owner"])
+            ms.append(time.perf_counter() - t0)
+            assert s == 200
+&gt;       assert max(ms) &lt;= 0.5, ms
+E       AssertionError: [0.20884195101098157, 0.16028134600492194, 0.1429477549972944, 0.5383558879839256, 0.37220532199717127]
+E       assert 0.5383558879839256 &lt;= 0.5
+E        +  where 0.5383558879839256 = max([0.20884195101098157, 0.16028134600492194, 0.1429477549972944, 0.5383558879839256, 0.37220532199717127])
+
+test_vv_c10_5a_nav_demo.py:38: AssertionError</failure></testcase><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn394_breadcrumbs" time="0.453" /><testcase classname="tests.test_vv_c10_3_microsite" name="test_jrn386_link_seen_private_payload" time="1.806" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn400_402_403_demo_dataset" time="0.226"><failure message="assert not True&#10; +  where True = any(&lt;generator object test_jrn400_402_403_demo_dataset.&lt;locals&gt;.&lt;genexpr&gt; at 0xfb4dcde67e60&gt;)">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiIzNmQzZGMyMTc5NTU0YTkzOTgwNTNiYzgzODVlYzg2MiIsImV4cCI6MTc5NzgxNDE3OX0.MUwZEzXUjHQ3_eI2CQC-FA_XQ86FMtJNi0voOaXfMBU'}
+
+    def test_jrn400_402_403_demo_dataset(tok):
+        names = [p["name"] for p in call("GET", "/masters/projects", token=tok["owner"])[1]["projects"]]
+        # QA1 (stale): later phases added real projects (e.g. the Owner's plan projects); the demo dataset is still all there
+        assert {"Aranya Heights", "Green Meadows", "Lotus Crest", "Skyline Residency", "Palm Grove", "Sea Breeze Towers"} &lt;= set(names)
+        from datetime import datetime, timedelta, timezone
+        from bson import ObjectId  # QA1 (isolation): tscheck projects made by the other worker during this run are archived at the end
+        fresh = {x["name"] for x in db.sites.find({"_id": {"$gte": ObjectId.from_datetime(datetime.now(timezone.utc) - timedelta(minutes=30))}}, {"name": 1})}
+&gt;       assert not any("tscheck" in n.lower() for n in names if n not in fresh)
+E       assert not True
+E        +  where True = any(&lt;generator object test_jrn400_402_403_demo_dataset.&lt;locals&gt;.&lt;genexpr&gt; at 0xfb4dcde67e60&gt;)
+
+test_vv_c10_5a_nav_demo.py:60: AssertionError</failure></testcase><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn405_407_isolation" time="1.292" /><testcase classname="tests.test_vv_c10_3_microsite" name="test_revoke_and_expiry_410" time="0.861" /><testcase classname="tests.test_vv_c10_3_microsite" name="test_jrn387_reminders_2d_5d_once_and_stop_on_booking" time="0.921" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn406_remove_and_restore_without_duplicates" time="2.553" /><testcase classname="tests.test_vv_c10_3_proof" name="test_jrn381_proof_hidden_below_three_then_shown" time="7.935" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_include_demo_reports_audit" time="2.045" /><testcase classname="tests.test_vv_c10_3_step0" name="test_public_enquiry_is_a_lead_immediately" time="1.616" /><testcase classname="tests.test_vv_c10_3_step0" name="test_residue_archived_not_deleted" time="0.459" /><testcase classname="tests.test_vv_c10_3_step0" name="test_footer_reads_real_branches_else_content" time="0.824" /><testcase classname="tests.test_vv_c10_3_whyvv" name="test_seed_is_placeholder_and_public_hides_it" time="1.128" /><testcase classname="tests.test_vv_c10_3_proof" name="test_jrn390_testimonials_need_consent" time="4.036" /><testcase classname="tests.test_vv_c10_3_whyvv" name="test_owner_edit_publishes_only_real_blocks" time="0.921" /><testcase classname="tests.test_vv_c10_3_whyvv" name="test_half_filled_comparison_row_stays_private" time="0.269" /><testcase classname="tests.test_vv_c10_3_quiz" name="test_jrn377_pairs_contrast_and_public_images" time="1.435" /><testcase classname="tests.test_vv_c10_3_quiz" name="test_scoring_saved_with_reason" time="0.682" /><testcase classname="tests.test_vv_c10_3_offers" name="test_jrn385_offer_crud_and_countdown" time="2.732" /><testcase classname="tests.test_vv_c10_3_proof" name="test_jrn391_referral_pending_earned_paid" time="1.141" /><testcase classname="tests.test_vv_c10_5b_viewer" name="test_jrn410_inspiration_board_public_only" time="0.820" /><testcase classname="tests.test_vv_c10_5b_viewer" name="test_jrn411_public_look_gallery_room_by_room" time="2.367" /><testcase classname="tests.test_vv_c10_5b_viewer" name="test_jrn414_present_viewer_mirror_sanitised" time="1.904" /></testsuite></testsuites>

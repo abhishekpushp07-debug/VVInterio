@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="3.692" timestamp="2026-12-20T19:42:23.243591+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_held_spend" time="0.600" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_ai_credits_on_approved_mbr3_boards" time="0.015" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_rejected_hidden_and_meeting_count" time="0.239" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_spend_safety" time="0.051"><failure message="assert not True&#10; +  where True = any(&lt;generator object test_spend_safety.&lt;locals&gt;.&lt;genexpr&gt; at 0xfce4f22c83c0&gt;)">o = &lt;httpx.Client object at 0xfce4f96957d0&gt;
+
+    def test_spend_safety(o):
+        assert DB.ai_calls.count_documents({"kind": "mbr3_image"}) == 139  # scoped to MBR3: its own ledger lines (later phases add their own kinds)
+        sw = o.get("/paid-ai").json()["switches"]
+        assert sw["mbr3"] is False and sw["price_narrative"] is True
+&gt;       assert not any(v for k, v in sw.items() if k != "price_narrative")
+E       assert not True
+E        +  where True = any(&lt;generator object test_spend_safety.&lt;locals&gt;.&lt;genexpr&gt; at 0xfce4f22c83c0&gt;)
+
+e1_tests/test_tscheck_mbr3_sdet.py:59: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_rights" time="1.475" /></testsuite></testsuites>

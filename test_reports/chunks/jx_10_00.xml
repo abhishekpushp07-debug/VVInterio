@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="15" time="125.178" timestamp="2026-12-20T18:43:33.063987+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_p102_visits" name="test_public_booking_and_double_booking" time="1.125" /><testcase classname="e1_tests.test_tscheck_p102_visits" name="test_50_concurrent_one_slot" time="2.644" /><testcase classname="e1_tests.test_tscheck_p102_visits" name="test_hold_expiry_and_closed_hours" time="0.207" /><testcase classname="e1_tests.test_tscheck_p102_visits" name="test_staff_site_visit_prefill_and_video_link" time="0.433" /><testcase classname="e1_tests.test_tscheck_p102_visits" name="test_reschedule_waitlist_desk_noshow_calendar" time="1.601" /><testcase classname="e1_tests.test_tscheck_p4_digest" name="test_digest_upgrade_mapping" time="1.882" /><testcase classname="e1_tests.test_tscheck_p10_public" name="test_film_manifest_mp4_cache_revision_studio" time="39.189" /><testcase classname="e1_tests.test_tscheck_p4_layouts" name="test_layouts" time="0.486" /><testcase classname="e1_tests.test_tscheck_p4_packages" name="test_packages" time="0.933" /><testcase classname="e1_tests.test_tscheck_p4_projects" name="test_project_resolution" time="1.257" /><testcase classname="e1_tests.test_tscheck_p10_public" name="test_rights_bulk_confirm_audit_restore" time="11.346"><failure message="assert 2 == 0">owner = &lt;httpx.Client object at 0xfb7ae159a150&gt;
+consultant = &lt;httpx.Client object at 0xfb7ae8235090&gt;
+
+    def test_rights_bulk_confirm_audit_restore(owner, consultant):
+        assert consultant.get("/rights/images").status_code == 403
+        assert consultant.post("/rights/bulk", json={"audience": "Public", "asset_ids": ["x"], "confirm_count": 1}).status_code == 403
+        items = owner.get("/rights/images", params={"limit": 50}).json()["items"]
+        ids = [x["asset_id"] for x in items if x["audience"] == "Private"][:3]
+        assert len(ids) == 3
+        assert PUB.get(f"/public/img/{ids[0]}/card").status_code == 404
+        pv = owner.post("/rights/bulk", json={"audience": "Public", "asset_ids": ids, "preview": True}).json()
+        assert pv["would_change"] == 3
+        assert owner.post("/rights/bulk", json={"audience": "Public", "asset_ids": ids, "confirm_count": 2}).status_code == 409
+        try:
+            r = owner.post("/rights/bulk", json={"audience": "Public", "asset_ids": ids, "confirm_count": 3})
+            assert r.status_code == 200 and r.json()["changed"] == 3, r.text
+            aud = owner.get("/rights/audit", params={"limit": 50}).json()
+            rows = aud.get("rows") or aud.get("items") or aud.get("audit") or aud
+            assert sum(1 for x in rows if x.get("batch") == r.json()["batch"]) == 3
+            assert PUB.get(f"/public/img/{ids[0]}/card").status_code == 200
+        finally:
+            owner.post("/rights/bulk", json={"audience": "Private", "asset_ids": ids, "confirm_count": 3})
+        for _ in range(10):  # QA1 (c): another worker's test may hold one of its own uploads Public for a moment
+            if owner.get("/rights/summary").json()["supplied_public"] == 0:
+                break
+            time.sleep(1)
+&gt;       assert owner.get("/rights/summary").json()["supplied_public"] == 0
+E       assert 2 == 0
+
+e1_tests/test_tscheck_p10_public.py:106: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_p10_public" name="test_find_flat_not_found_prices" time="9.029" /><testcase classname="e1_tests.test_tscheck_p10_public" name="test_public_privacy_crawl" time="3.499" /><testcase classname="e1_tests.test_tscheck_p10_public" name="test_enquiry_validation_inbox_honeypot_ratelimit" time="61.487" /><testcase classname="e1_tests.test_tscheck_p10_public" name="test_seo_content_counts_health" time="0.015"><failure message="assert (500 == 200)&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">owner = &lt;httpx.Client object at 0xfb7ae159a150&gt;
+consultant = &lt;httpx.Client object at 0xfb7ae8235090&gt;
+
+    def test_seo_content_counts_health(owner, consultant):
+        sm = PUB.get("/public/sitemap.xml")
+&gt;       assert sm.status_code == 200 and "&lt;urlset" in sm.text
+E       assert (500 == 200)
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+e1_tests/test_tscheck_p10_public.py:179: AssertionError</failure></testcase></testsuite></testsuites>

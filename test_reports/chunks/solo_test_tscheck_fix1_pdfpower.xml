@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="1" tests="9" time="21.356" timestamp="2026-12-20T19:08:05.222556+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_free_tier_on_the_complex_catalogue" time="0.000"><skipped type="pytest.skip" message="written for the Tesseract engine (it keeps the space in 'Mira vase' on the sideways scan); without the binary the RapidOCR-only expectations are test_builtin_pip_ocr_engine_alone">/app/backend/e1_tests/test_tscheck_fix1_pdfpower.py:40: written for the Tesseract engine (it keeps the space in 'Mira vase' on the sideways scan); without the binary the RapidOCR-only expectations are test_builtin_pip_ocr_engine_alone</skipped></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_free_helpers" time="0.863" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_vision_parse_is_strict" time="0.158" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_worker_then_mocked_ai_vision" time="8.990"><failure message="AssertionError: assert 'failed' == 'done'&#10;  &#10;  - done&#10;  + failed">fx = {'project': '83eab34abd99', 'tower': 'd6ca70f5e9ea', 'model': '98c2dd6613e9', 'flats': {'101': '85936784c629', '102': 'e6ab669567c7'}, ...}
+o = &lt;httpx.Client object at 0xf92bb9335a10&gt;
+ans = (b'%PDF-1.7\n%\xc2\xb5\xc2\xb6\n% Written by MuPDF 1.28.6\n\n1 0 obj\n&lt;&lt;/Type/Catalog/Pages 2 0 R/Info&lt;&lt;/Producer(MuPD...: 3, ...}, {'name': 'Mira planter', 'code': 'PL-305', 'size': {'w': 45.0, 'd': 40.0, 'h': 75.0}, 'page': 3, ...}, ...])
+
+    def test_worker_then_mocked_ai_vision(fx, o, ans):  # REQ-2071/2072/2074, Q-1907 with AI ≥ 95 %, Q-1908
+        import pdf2_ai
+        import pdf3_vision
+        from fix1_complex import score
+        jid = fx["complex"]
+        _, key = ans
+        j = db.pdf_jobs.find_one({"id": jid})
+&gt;       assert j["status"] == "done"
+E       AssertionError: assert 'failed' == 'done'
+E         
+E         - done
+E         + failed
+
+e1_tests/test_tscheck_fix1_pdfpower.py:94: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_box_fix_and_undo" time="0.005"><failure message="TypeError: 'NoneType' object is not subscriptable">fx = {'project': '83eab34abd99', 'tower': 'd6ca70f5e9ea', 'model': '98c2dd6613e9', 'flats': {'101': '85936784c629', '102': 'e6ab669567c7'}, ...}
+o = &lt;httpx.Client object at 0xf92bb9335a10&gt;
+
+    def test_box_fix_and_undo(fx, o):  # REQ-2073
+        jid = fx["complex"]
+        c = db.pdf_candidates.find_one({"job_id": jid, "page": 4, "kind": "embedded", "status": "candidate"}, {"_id": 0})
+&gt;       before = c["pbox"]
+                 ^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+e1_tests/test_tscheck_fix1_pdfpower.py:119: TypeError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_real_vision_call_refuses_under_tests" time="0.000" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_builtin_pip_ocr_engine_alone" time="9.892" /><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_ocr_engine_label_in_panels" time="0.062"><failure message="AssertionError: assert ('OCR: built-in' == 'OCR: built-in'&#10;  &#10;    OCR: built-in and 0 &gt;= 3)">fx = {'project': '83eab34abd99', 'tower': 'd6ca70f5e9ea', 'model': '98c2dd6613e9', 'flats': {'101': '85936784c629', '102': 'e6ab669567c7'}, ...}
+o = &lt;httpx.Client object at 0xf92bb9335a10&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xf92b51e9c8d0&gt;
+
+    def test_ocr_engine_label_in_panels(fx, o, monkeypatch):
+        import pdf3_free
+        want = pdf3_free.ENGINE_LABEL[pdf3_free.engine()]
+        assert o.get(f"/vv/models/{fx['model']}/pdfs").json()["ocr"] == want
+        r = o.get(f"/vv/pdfs/{fx['complex']}").json()
+&gt;       assert r["ocr"] == want and r["ocr_used"] &gt;= 3
+E       AssertionError: assert ('OCR: built-in' == 'OCR: built-in'
+E         
+E           OCR: built-in and 0 &gt;= 3)
+
+e1_tests/test_tscheck_fix1_pdfpower.py:155: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fix1_pdfpower" name="test_vision_only_pages_and_first_model" time="0.394"><failure message="AssertionError: assert ('done' == 'done'&#10;  &#10;    done and [] == [('opus', 2), ('opus', 4)]&#10;  &#10;  Right contains 2 more items, first extra item: ('opus', 2)&#10;  Use -v to get more diff)">fx = {'project': '83eab34abd99', 'tower': 'd6ca70f5e9ea', 'model': '98c2dd6613e9', 'flats': {'101': '85936784c629', '102': 'e6ab669567c7'}, ...}
+ans = (b'%PDF-1.7\n%\xc2\xb5\xc2\xb6\n% Written by MuPDF 1.28.6\n\n1 0 obj\n&lt;&lt;/Type/Catalog/Pages 2 0 R/Info&lt;&lt;/Producer(MuPD...: 3, ...}, {'name': 'Mira planter', 'code': 'PL-305', 'size': {'w': 45.0, 'd': 40.0, 'h': 75.0}, 'page': 3, ...}, ...])
+
+    def test_vision_only_pages_and_first_model(fx, ans):
+        import pdf3_vision
+        _, key = ans
+        call, seen = mocked(key)
+        st = LOOP.run_until_complete(pdf3_vision.run(fx["complex"], {"name": "tscheck"}, call=call, only=[2, 4], model="opus"))
+&gt;       assert st["status"] == "done" and seen == [("opus", 2), ("opus", 4)] and st["escalated"] == 0
+E       AssertionError: assert ('done' == 'done'
+E         
+E           done and [] == [('opus', 2), ('opus', 4)]
+E         
+E         Right contains 2 more items, first extra item: ('opus', 2)
+E         Use -v to get more diff)
+
+e1_tests/test_tscheck_fix1_pdfpower.py:164: AssertionError</failure></testcase></testsuite></testsuites>

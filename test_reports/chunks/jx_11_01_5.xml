@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="7" time="7.622" timestamp="2026-12-20T18:52:36.650799+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_pdf1" name="test_job_progress_and_filters" time="1.796"><failure message="AssertionError: {'id': 'pdf-ff0871393a37', 'place_kind': 'tower', 'place_id': '5741066cd5a4', 'name': 'tscheck Hettich catalogue.pdf', ...}&#10;assert ('failed' == 'done'&#10;  &#10;  - done&#10;  + failed)">owner = &lt;httpx.Client object at 0xfe61624e9550&gt;
+S = {'sid': 'ad46030fe133', 'towers': {'T1': '5741066cd5a4', 'T2': '0e1ef6cef884'}, 'flats': {'T1': {'101': 'c4f1a724841d'...: 'pdf-ff0871393a37', 'place_kind': 'tower', 'place_id': '5741066cd5a4', 'name': 'tscheck Hettich catalogue.pdf', ...}}
+
+    def test_job_progress_and_filters(owner, S):
+        j = S["job"]
+        assert j["status"] == "queued" and j["pages"] == 10 and j["progress"] == "Page 0 of 10" and j["title"] == "tscheck Hettich catalogue"
+        lst = owner.get(f"/spec-pdf/tower/{S['towers']['T1']}").json()["pdfs"]
+        assert lst[0]["id"] == j["id"] and lst[0]["progress"].startswith("Page ")
+        d = wait(owner, j["id"])
+&gt;       assert d["job"]["status"] == "done" and d["job"]["page"] == 10, d["job"]
+E       AssertionError: {'id': 'pdf-ff0871393a37', 'place_kind': 'tower', 'place_id': '5741066cd5a4', 'name': 'tscheck Hettich catalogue.pdf', ...}
+E       assert ('failed' == 'done'
+E         
+E         - done
+E         + failed)
+
+e1_tests/test_tscheck_pdf1.py:40: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf1" name="test_add_from_pages_and_crop" time="0.000"><failure message="KeyError: 'd'">owner = &lt;httpx.Client object at 0xfe61624e9550&gt;
+S = {'sid': 'ad46030fe133', 'towers': {'T1': '5741066cd5a4', 'T2': '0e1ef6cef884'}, 'flats': {'T1': {'101': 'c4f1a724841d'...: 'pdf-ff0871393a37', 'place_kind': 'tower', 'place_id': '5741066cd5a4', 'name': 'tscheck Hettich catalogue.pdf', ...}}
+
+    def test_add_from_pages_and_crop(owner, S):
+&gt;       pages = S["d"]["pages"]
+                ^^^^^^
+E       KeyError: 'd'
+
+e1_tests/test_tscheck_pdf1.py:56: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf1" name="test_download_bytes_match" time="0.278" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_refusals" time="2.201" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_rights" time="0.289"><failure message="KeyError: 'd'">owner = &lt;httpx.Client object at 0xfe61624e9550&gt;
+consultant = &lt;httpx.Client object at 0xfe61612fd4d0&gt;
+S = {'sid': 'ad46030fe133', 'towers': {'T1': '5741066cd5a4', 'T2': '0e1ef6cef884'}, 'flats': {'T1': {'101': 'c4f1a724841d'...: 'pdf-ff0871393a37', 'place_kind': 'tower', 'place_id': '5741066cd5a4', 'name': 'tscheck Hettich catalogue.pdf', ...}}
+
+    def test_rights(owner, consultant, S):
+        fd = client_for("frontdesk@vvinterio.test")
+        t, jid = S["towers"]["T1"], S["job"]["id"]
+&gt;       cid = S["d"]["pages"][5]["candidates"][0]["id"]
+              ^^^^^^
+E       KeyError: 'd'
+
+e1_tests/test_tscheck_pdf1.py:104: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_pdf1" name="test_load_report" time="0.000" /><testcase classname="e1_tests.test_tscheck_pdf1" name="test_iteration85_fixes" time="2.151"><failure message="AssertionError: assert 200 == 409&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code&#10; +    where &lt;Response [200 OK]&gt; = post('/spec-pdf/jobs/pdf-14310649c579/retry')&#10; +      where post = &lt;httpx.Client object at 0xfe61624e9550&gt;.post">owner = &lt;httpx.Client object at 0xfe61624e9550&gt;
+S = {'sid': 'ad46030fe133', 'towers': {'T1': '5741066cd5a4', 'T2': '0e1ef6cef884'}, 'flats': {'T1': {'101': 'c4f1a724841d'...: 'pdf-ff0871393a37', 'place_kind': 'tower', 'place_id': '5741066cd5a4', 'name': 'tscheck Hettich catalogue.pdf', ...}}
+
+    def test_iteration85_fixes(owner, S):
+        from concurrent.futures import ThreadPoolExecutor
+        from urllib.parse import quote
+        t = S["towers"]["T2"]
+        name = 'tscheck Häfele — 2026 ₹ catalogue.pdf'
+        small = make_pdf(pages=2, seed=9)
+        j = owner.post(f"/spec-pdf/tower/{t}", files={"file": (name, small, "application/pdf")}).json()
+        r = owner.get(f"/spec-pdf/jobs/{j['id']}/original")
+        assert r.status_code == 200 and r.content == small and quote(name) in r.headers["content-disposition"]  # non-Latin-1 names download
+        d = wait(owner, j["id"])
+&gt;       assert owner.post(f"/spec-pdf/jobs/{j['id']}/retry").status_code == 409  # only a stopped PDF runs again
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 200 == 409
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+E        +    where &lt;Response [200 OK]&gt; = post('/spec-pdf/jobs/pdf-14310649c579/retry')
+E        +      where post = &lt;httpx.Client object at 0xfe61624e9550&gt;.post
+
+e1_tests/test_tscheck_pdf1.py:135: AssertionError</failure></testcase></testsuite></testsuites>

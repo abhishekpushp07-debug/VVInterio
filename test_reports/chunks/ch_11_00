@@ -1,0 +1,6 @@
+/app/backend/e1_tests/test_tscheck_p7_bands.py
+/app/backend/e1_tests/test_tscheck_p7_confirm_pdf.py
+/app/backend/e1_tests/test_tscheck_p7_moodboards.py
+/app/backend/e1_tests/test_tscheck_p7_narrative.py
+/app/backend/e1_tests/test_tscheck_p7_price.py
+/app/backend/e1_tests/test_tscheck_p8_brand.py

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="18" time="61.084" timestamp="2026-12-20T18:39:00.246273+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_new_categories_have_credited_pictures" time="0.599" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_fit_no_rejected_and_size" time="0.617" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_fit_truth_no_rejected_and_size" time="0.127" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_coverage_matches_after" time="0.682" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_coverage_new_rows" time="0.488" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_paid_off_and_spend" time="0.251" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_credits_on_approved" time="0.111" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_paid_off_and_spend" time="0.253" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_review_records" time="0.078" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_placements_follow_review" time="29.796" /><testcase classname="e1_tests.test_tscheck_fm4b" name="test_pack_v5_only_approved_fm4b" time="0.267" /><testcase classname="e1_tests.test_tscheck_fm4b" name="test_coverage_after_matches_endpoint" time="0.525" /><testcase classname="e1_tests.test_tscheck_fm5_gaps" name="test_robots_disallows_share" time="0.248" /><testcase classname="e1_tests.test_tscheck_fm5_gaps" name="test_note_timeline_and_rights" time="0.365"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">def test_note_timeline_and_rights():
+        o = client_for("owner@vvinterio.test")
+        assert o.post(f"/families/{FID}/notes", json={"text": ""}).status_code in (400, 422)
+        r = o.post(f"/families/{FID}/notes", json={"text": "tscheck-gaps note"})
+&gt;       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+e1_tests/test_tscheck_fm5_gaps.py:18: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm2br_fit_truth" name="test_fit_truth_owner3" time="0.564" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_sketches_never_carry_a_credit" time="28.128"><failure message="AssertionError: assert 0 &gt; 0&#10; +  where 0 = run(&lt;module 'fit' from '/app/backend/fit.py'&gt;, &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf928425b82e0&gt;)&#10; +    where &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf928425b82e0&gt; = &lt;function test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf92842bcb100&gt;()">mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_sketches_never_carry_a_credit(mdb):
+        # FM4-B: a to-scale sketch is our own drawing; it must never show a source / licence credit line
+        import fit
+    
+        async def go():
+            n = 0
+            async for lay in fit.db.fit_layouts.find({}, {"_id": 0, "layout_id": 1}):
+                d = await fit.fit_of(lay["layout_id"])
+                if not d:
+                    continue
+                for r in await fit.fit_rooms_view(d, layout_id=lay["layout_id"], meeting=True):
+                    for c in r["categories"]:
+                        for o in c["options"]:
+                            if not o.get("picture"):
+                                n += 1
+                                assert not any(k in o for k in ("credit", "licence", "provider", "landing_url")), (r["name"], c["category"], o["id"])
+            return n
+&gt;       assert run(fit, go()) &gt; 0
+E       AssertionError: assert 0 &gt; 0
+E        +  where 0 = run(&lt;module 'fit' from '/app/backend/fit.py'&gt;, &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf928425b82e0&gt;)
+E        +    where &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf928425b82e0&gt; = &lt;function test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf92842bcb100&gt;()
+
+e1_tests/test_tscheck_fm4a.py:81: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm5" name="test_share_link_private_no_prices_expires_revokes" time="0.275"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = &lt;httpx.Client object at 0xf9285adba590&gt;
+
+    def test_share_link_private_no_prices_expires_revokes(mdb, owner):
+        d, made = mdb
+        r = owner.post(f"/families/{FID}/shares", json={})
+&gt;       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+e1_tests/test_tscheck_fm5.py:34: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm5" name="test_note_staff_only_to_timeline" time="0.073"><failure message="AssertionError: assert 404 in (400, 422)&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code&#10; +    where &lt;Response [404 Not Found]&gt; = post('/families/1741ed7d2279/notes', json={'text': '   '})&#10; +      where post = &lt;httpx.Client object at 0xf9285adba590&gt;.post">mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), [])
+owner = &lt;httpx.Client object at 0xf9285adba590&gt;
+
+    def test_note_staff_only_to_timeline(mdb, owner):
+        d, _ = mdb
+        assert httpx.post(f"{BASE}/families/{FID}/notes", json={"text": NOTE}, timeout=30).status_code == 401
+&gt;       assert owner.post(f"/families/{FID}/notes", json={"text": "   "}).status_code in (400, 422)  # 422 in practice (accepted)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 404 in (400, 422)
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+E        +    where &lt;Response [404 Not Found]&gt; = post('/families/1741ed7d2279/notes', json={'text': '   '})
+E        +      where post = &lt;httpx.Client object at 0xf9285adba590&gt;.post
+
+e1_tests/test_tscheck_fm5.py:71: AssertionError</failure></testcase></testsuite></testsuites>

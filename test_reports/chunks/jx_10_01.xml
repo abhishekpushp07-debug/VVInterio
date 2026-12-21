@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="22" time="19.058" timestamp="2026-12-20T18:45:39.621070+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_indesign_chapter_flat_type_tour_draft" time="1.609" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_seeded_projects_and_search" time="0.752"><failure message="assert (3, 529, 25) == (3, 528, 25)&#10;  &#10;  At index 1 diff: 529 != 528&#10;  Use -v to get more diff">designer = &lt;httpx.Client object at 0xf8b989583c50&gt;
+mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_seeded_projects_and_search(designer, mdb):
+        a, g = proj(designer, "Aranya Heights"), proj(designer, "Green Meadows")
+&gt;       assert (a["towers"], a["flats"], a["flat_types"]) == (3, 528, 25)
+E       assert (3, 529, 25) == (3, 528, 25)
+E         
+E         At index 1 diff: 529 != 528
+E         Use -v to get more diff
+
+e1_tests/test_tscheck_p4b_masters.py:44: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_reactions_compare_notes_choose_undo_why" time="4.471" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_tower_preview_create_skip_regenerate" time="5.704" /><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_tv_state_privacy_follows" time="0.988" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_csv_import_and_dup_code" time="0.168" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_create_15_looks_and_bulk_activate_roles" time="4.914" /><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_customise_swap_restore_extra_fav_retained_undo" time="3.683" /><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_customise_search_fit_apply_conflict_switch" time="2.740" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_styles_15" time="0.023" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_matrix_and_flat_view_readonly" time="0.406"><failure message="KeyError: 'rows'">designer = &lt;httpx.Client object at 0xf8b989583c50&gt;
+
+    def test_matrix_and_flat_view_readonly(designer):
+        aid, gid = proj(designer, "Aranya Heights")["id"], proj(designer, "Green Meadows")["id"]
+        t0 = time.time()
+        m = designer.get(f"/societies/{aid}/matrix").json()
+&gt;       assert time.time() - t0 &lt; 5 and len(m["rows"]) == 25
+                                            ^^^^^^^^^
+E       KeyError: 'rows'
+
+e1_tests/test_tscheck_p4b_masters.py:121: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_profile_quick_entry_and_area_edit" time="0.463" /><testcase classname="e1_tests.test_tscheck_p4b_masters" name="test_ledger_v4" time="0.387" /><testcase classname="e1_tests.test_tscheck_p5_families" name="test_family_create_validate_dup_rooms_search_archive" time="1.000" /><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_check_fit_flag_exists" time="2.334" /><testcase classname="e1_tests.test_tscheck_p5_families" name="test_present_tv_flow_and_privacy" time="0.471" /><testcase classname="e1_tests.test_tscheck_p5_families" name="test_tv_family_name_not_doubled" time="0.288" /><testcase classname="e1_tests.test_tscheck_p4_sites" name="test_sites_units" time="0.058"><failure message="AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Differing items:&#10;  {'total': 529} != {'total': 528}&#10;  {'mapped': 463} != {'mapped': 462}&#10;  Use -v to get more diff">designer = &lt;httpx.Client object at 0xf8b989583c50&gt;
+
+    def test_sites_units(designer):
+        s = designer.get("/sites", params={"q": "AH"}).json()["sites"]
+        assert [x["name"] for x in s] == ["Aranya Heights"]
+        v = designer.get(f"/sites/{s[0]['id']}").json()
+&gt;       assert v["coverage"] == {"total": 528, "mapped": 462, "unmapped": 66}
+E       AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'total': 529} != {'total': 528}
+E         {'mapped': 463} != {'mapped': 462}
+E         Use -v to get more diff
+
+e1_tests/test_tscheck_p4_sites.py:5: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_p5_films" name="test_films_links_play_roles" time="0.879" /><testcase classname="e1_tests.test_tscheck_p5_tv_fixes" name="test_name_as_typed_flat_type_retained_in_tv_state" time="0.493" /><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_isolation_second_family" time="0.982" /><testcase classname="e1_tests.test_tscheck_p6_selection" name="test_woa_guest_share_report" time="1.689" /></testsuite></testsuites>

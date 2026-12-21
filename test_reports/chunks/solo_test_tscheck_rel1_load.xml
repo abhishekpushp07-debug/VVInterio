@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="3.886" timestamp="2026-12-20T19:47:22.959027+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_rel1_load" name="test_load_p75_528_flats" time="2.637"><failure message="AssertionError: ('pack', 404, '{&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Flat not found&quot;,&quot;reference&quot;:&quot;VV-E08E99E8EBE0&quot;}}')&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">def test_load_p75_528_flats():
+        o = client_for("owner@vvinterio.test")
+        sid, liv = FX["session"], FX["spaces_marine"]["Living room"]
+        calls = {
+            "pack": lambda: o.get(f"/vv/flats/{FX['unit']}/pack"),
+            "inspo": lambda: o.get(f"/card1/{sid}/inspo", params={"space": liv}),
+            "hub": lambda: o.get(f"/card1/{sid}/hub"),
+            "copy_preview": lambda: o.post("/vv/copy/preview", json=FX["copy_body"]),
+        }
+        res = {}
+        for k, f in calls.items():
+            r, p = _p75(f)
+&gt;           assert r.status_code == 200, (k, r.status_code, r.text[:200])
+E           AssertionError: ('pack', 404, '{"error":{"status":404,"code":"not_found","message":"Flat not found","reference":"VV-E08E99E8EBE0"}}')
+E           assert 404 == 200
+E            +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+e1_tests/test_tscheck_rel1_load.py:35: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_rel1_load" name="test_coverage_six_towers" time="0.283"><failure message="AssertionError: Aqua&#10;assert 'Aqua' in '[]'">def test_coverage_six_towers():
+        o = client_for("owner@vvinterio.test")
+        r = o.get("/vv/coverage", params={"include_tests": True})
+        rows = [x for x in r.json()["rows"] if FX["project"] in json.dumps(x) or "REL1" in str(x.get("project"))]
+        print(len(rows), {x.get("tower") for x in rows})
+        txt = json.dumps(rows)
+        assert r.status_code == 200, r.text[:200]
+        for t in ["Aqua", "Marine", "Olive", "Pearl", "Aries", "Orion"]:
+&gt;           assert t in txt, t
+E           AssertionError: Aqua
+E           assert 'Aqua' in '[]'
+
+e1_tests/test_tscheck_rel1_load.py:49: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_rel1_load" name="test_tv_state_fast" time="0.437"><failure message="AssertionError: (410, 21.792310988530517)&#10;assert (410 == 200)&#10; +  where 410 = &lt;Response [410 Gone]&gt;.status_code">def test_tv_state_fast():
+        r, p = _p75(lambda: httpx.get(f"{API}/public/tv/state", params={"token": FX["tv"]}), n=20)
+&gt;       assert r.status_code == 200 and p &lt;= 2000, (r.status_code, p)
+E       AssertionError: (410, 21.792310988530517)
+E       assert (410 == 200)
+E        +  where 410 = &lt;Response [410 Gone]&gt;.status_code
+
+e1_tests/test_tscheck_rel1_load.py:54: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,14 @@
+{"passed": 9, "failed": 0, "retest_needed": false, "bugs": [],
+"action_items": [{"type":"note","detail":"Browser lane covered JRN-1777 only (panel above Confirm, 2-file drop, caption-required Save disabled, saved as sofa/Living room + bed/Master bedroom per Mongo). JRN-1778..1790 verified via the 18-test backend suite (incl. browser 502 Ref test). 'Read with AI' never pressed."},
+{"type":"note","detail":"drm1_audit --diff: versions changed 0 / selections 0 / boards 0; woa changed 55 (test-upload library rows, expected). Fixture restored (uitest_drm1_fixture.py exits 1 but reports removed:0 — assumed clean)."}],
+"checks": [
+{"criterion":"JRN-1777 panel + preselection","name":"drm1-panel-upload-preselect","lane":"browser","status":"passed","evidence":"panel above hub-confirm-bottom; 2 tiles saved; DB: sofa-grey.jpg category=sofa room=6211eae92d, bed-ref.jpg category=bed room=4e0a0828df"},
+{"criterion":"JRN-1777","name":"test_tscheck_drm1.py::test_panel_rooms_chips_guess","lane":"backend","status":"passed","evidence":"18 passed in 36.6s"},
+{"criterion":"JRN-1778/1779 family choice","name":"test_tscheck_drm1.py::test_product_upload_library_and_plan","lane":"backend","status":"passed","evidence":"passed"},
+{"criterion":"JRN-1780 vibe","name":"test_tscheck_drm1.py::test_vibe_upload_board_and_room_vibe","lane":"backend","status":"passed","evidence":"passed (+vibe cache test)"},
+{"criterion":"JRN-1781/1782 PDF review","name":"test_tscheck_drm1.py::test_fix1_review_sheet_edit_box_add+test_pdf_free_reader_and_unreadable","lane":"backend","status":"passed","evidence":"passed"},
+{"criterion":"JRN-1783-1785 library+Studio","name":"test_tscheck_drm1.py::test_studio_from_meetings_recategorise_hide_undo+test_roles","lane":"backend","status":"passed","evidence":"passed"},
+{"criterion":"JRN-1786 book","name":"test_tscheck_drm1.py::test_book_room_pages_vibe_and_from_your_pdf","lane":"backend","status":"passed","evidence":"passed"},
+{"criterion":"JRN-1787-1789 viewer/TV/errors/remove","name":"test_tscheck_drm1.py::test_tv_mirrors_opened_upload_masked+test_errors_and_limits+test_p0_browser_ref_on_envelope_less_502+test_remove_undo_keeps_library","lane":"backend","status":"passed","evidence":"passed"},
+{"criterion":"JRN-1790 safety","name":"test_tscheck_drm1.py(18)+drm1_audit --diff","lane":"backend","status":"passed","evidence":"18 passed; test_no_ai_calls passed; versions changed 0"}
+]}

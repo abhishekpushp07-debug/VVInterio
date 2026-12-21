@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="80" time="16.349" timestamp="2026-12-20T18:41:35.772729+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_mbr5" name="test_qa1_blocks_mbr5_calls" time="0.027" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_mbr6_switch_listed_and_off" time="0.512" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_shared_cap_2100_and_spend" time="0.513" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_mbr6_guard_refuses_under_tests" time="0.028" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_mbr6_ledger_and_cap" time="0.007" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_switch_off" time="0.045" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_no_known_rejected_picture_on_approved_room_boards" time="0.121" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_review_rounds_and_rejects" time="0.052" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_mbr5_boards_in_meeting_and_gallery" time="0.049"><failure message="KeyError: 'posters'">o = &lt;httpx.Client object at 0xfdbab9f95ed0&gt;
+
+    def test_mbr5_boards_in_meeting_and_gallery(o):
+        bs = {b["code"] for b in DB.boards.find({"mbr5": "rescued", "mb23_status": "approved"}, {"code": 1})}
+        moved = DB.boards.count_documents({"mbr5": "rescued", "mbr6": {"$regex": "^held"}})  # MBR6: held for a truth fix
+        assert len(bs) + moved == 9  # M5.7g: MB-474, MB-123 rejected; 21 approved in M5.3, 3 rejected in M5.7a, 7 more in M5.7c (6 recomposed and re-approved in round 4)
+&gt;       lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr5.py:57: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr6" name="test_changes_logged_and_restorable" time="0.025" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_held_boards_hidden_with_needs" time="0.001" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_bc2b_rejection_scope" time="0.008" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_bc2c_mbr6b_switch_ledger_cap_and_never_under_tests" time="0.017" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_bc2c_checks_and_blocks" time="0.008" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_bc2c_render_bookkeeping" time="0.148" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_pack_v13_add_only" time="0.100" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_title1_arch_titles_clear_and_swapped" time="0.030" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_mb474_renamed" time="0.001" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_pack_v14_proofs_and_guard" time="0.116" /><testcase classname="e1_tests.test_tscheck_mbr6" name="test_bc2c_queue_only_unchecked_current_renders" time="0.041" /><testcase classname="e1_tests.test_tscheck_mbr4" name="test_qa1_blocks_mbr4_calls" time="0.002" /><testcase classname="e1_tests.test_tscheck_mbr5" name="test_m57h_repeats_and_retitles" time="0.005" /><testcase classname="e1_tests.test_tscheck_mbr4" name="test_shared_cap_spend_and_held" time="0.518" /><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_footer_once[MB-298]" time="0.779" /><testcase classname="e1_tests.test_tscheck_mbr4" name="test_switches_off" time="0.045" /><testcase classname="e1_tests.test_tscheck_mbr4" name="test_review_phase_mbr4" time="0.049" /><testcase classname="e1_tests.test_tscheck_mbr4" name="test_mbr4_boards_credited_and_visible" time="0.065"><failure message="KeyError: 'posters'">o = &lt;httpx.Client object at 0xfa0287045150&gt;
+
+    def test_mbr4_boards_credited_and_visible(o):
+        bs = list(DB.boards.find({"mbr4": "rescued", "mb23_status": "approved"}, {"code": 1, "mb23_credits": 1}))
+        assert len(bs) + DB.boards.count_documents({"mbr4": "rescued", "mbr6": {"$regex": "^held"}}) == 30  # MBR6 held some for a truth fix
+        ai = {p["id"] for p in DB.pictures.find({"source": "AI (Gemini)"}, {"id": 1})}
+        n = 0
+        for b in bs:
+            for c in b["mb23_credits"]:
+                if c.get("picture_id") in ai:
+                    n += 1
+                    assert c["name"] in ("AI-made picture · VV Interio", "AI-made for VV Interio") and c["source"] == "AI (Gemini)", b["code"]  # MBR6 may place VIBE AI photos
+        assert n &gt;= 30
+&gt;       lib = {x["code"] for x in o.get("/families/1741ed7d2279/posters").json()["posters"] if x.get("collection") == "Board library"}
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr4.py:64: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr4" name="test_footer_number_not_doubled" time="0.006" /><testcase classname="e1_tests.test_tscheck_mbr4" name="test_mb287_retitled_and_rendered" time="0.001" /><testcase classname="e1_tests.test_tscheck_mbr4" name="test_pack_v11_add_only" time="0.136" /><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_footer_once[MB-287]" time="0.413" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_create_spaces_sizes" time="0.665" /><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_mb287_and_failed_empty" time="0.531" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_walk_gallery_plans_checklist" time="0.738" /><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_held_spend" time="0.069" /><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_eye_boards_approved_with_ai_credits" time="0.003" /><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_meeting_count" time="0.048"><failure message="KeyError: 'posters'">o = &lt;httpx.Client object at 0xfdbaab668d50&gt;
+
+    def test_meeting_count(o):
+&gt;       p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr4_sdet.py:60: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_spend_safety" time="0.051" /><testcase classname="e1_tests.test_tscheck_mbr4_sdet" name="test_rights" time="0.293" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_confirm_needs_a_space" time="0.656" /><testcase classname="e1_tests.test_tscheck_p102_leads" name="test_website_enquiry_in_leads_and_migration" time="0.707" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_apply_used_by_pack_light" time="4.035" /><testcase classname="e1_tests.test_tscheck_p102_leads" name="test_walkin_duplicate_merge" time="0.274" /><testcase classname="e1_tests.test_tscheck_p102_leads" name="test_assign_call_followups_overdue" time="1.172" /><testcase classname="e1_tests.test_tscheck_p102_leads" name="test_lost_reason_required" time="0.380" /><testcase classname="e1_tests.test_tscheck_p102_leads" name="test_privacy_other_consultant_and_masking" time="1.166" /><testcase classname="e1_tests.test_tscheck_p102_leads" name="test_convert_to_family" time="0.437" /><testcase classname="e1_tests.test_tscheck_p102_leads" name="test_template_csv_score" time="0.446" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_delete_archive_undo" time="1.011" /><testcase classname="e1_tests.test_tscheck_mbr2_sdet" name="test_held_109_with_need_chips" time="0.302" /><testcase classname="e1_tests.test_tscheck_mbr2_sdet" name="test_failed_renders_plain" time="0.069" /><testcase classname="e1_tests.test_tscheck_mbr2_sdet" name="test_rights" time="0.353" /><testcase classname="e1_tests.test_tscheck_mbr2_sdet" name="test_credits_and_hero_reuse" time="0.032" /><testcase classname="e1_tests.test_tscheck_mbr2_sdet" name="test_meeting_354_all_approved" time="0.047"><failure message="KeyError: 'posters'">mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+own = &lt;httpx.Client object at 0xfdbab9e608d0&gt;
+
+    def test_meeting_354_all_approved(mdb, own):
+&gt;       shown = {p["code"] for p in own.get(f"/families/{FID}/posters").json()["posters"] if p["code"].startswith("MB-")}
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr2_sdet.py:76: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr2_sdet" name="test_originals_and_spend" time="0.283" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_view_only_roles" time="2.005" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_held_spend" time="0.519" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_ai_credits_on_approved_mbr3_boards" time="0.010" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_rejected_hidden_and_meeting_count" time="0.118"><failure message="KeyError: 'posters'">o = &lt;httpx.Client object at 0xfdbaab66ab50&gt;
+
+    def test_rejected_hidden_and_meeting_count(o):
+        B = {b["code"]: b for b in o.get("/mb23/boards").json()["boards"]}
+        assert all(B[c]["mb23_status"] == "rejected" for c in REJ)
+        for c in REJ:
+            d = DB.boards.find_one({"code": c})
+            assert d["mb23_review"]["decision"] == "rejected" and d["mb23_review"]["reason"], c
+&gt;       p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr3_sdet.py:49: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_spend_safety" time="0.051"><failure message="assert not True&#10; +  where True = any(&lt;generator object test_spend_safety.&lt;locals&gt;.&lt;genexpr&gt; at 0xfdbab9fa4740&gt;)">o = &lt;httpx.Client object at 0xfdbaab66ab50&gt;
+
+    def test_spend_safety(o):
+        assert DB.ai_calls.count_documents({"kind": "mbr3_image"}) == 139  # scoped to MBR3: its own ledger lines (later phases add their own kinds)
+        sw = o.get("/paid-ai").json()["switches"]
+        assert sw["mbr3"] is False and sw["price_narrative"] is True
+&gt;       assert not any(v for k, v in sw.items() if k != "price_narrative")
+E       assert not True
+E        +  where True = any(&lt;generator object test_spend_safety.&lt;locals&gt;.&lt;genexpr&gt; at 0xfdbab9fa4740&gt;)
+
+e1_tests/test_tscheck_mbr3_sdet.py:59: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_rights" time="0.820" /><testcase classname="e1_tests.test_tscheck_mbr5_sdet" name="test_jrn910_held_spend" time="0.521" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_apply_144_speed" time="0.726" /><testcase classname="e1_tests.test_tscheck_mbr5_sdet" name="test_jrn912_counts" time="0.356"><failure message="KeyError: 'posters'">o = &lt;httpx.Client object at 0xfdbaab6747d0&gt;
+
+    def test_jrn912_counts(o):
+        g = o.get("/inspiration/boards", params={"per": 1}).json()
+        tog = DB.boards.count_documents({"mb23_review.reason": {"$regex": "^tscheck"}})  # mbr2_sdet may briefly un-approve one in parallel
+        assert approved() - tog &lt;= g["total"] &lt;= approved() and not set(g["order"]) &amp; REJ  # TST1: live approved library, not the 423 snapshot
+&gt;       p = o.get("/families/1741ed7d2279/posters").json()["posters"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'posters'
+
+e1_tests/test_tscheck_mbr5_sdet.py:29: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr5_sdet" name="test_jrn911_ai_credit_text" time="0.001" /><testcase classname="e1_tests.test_tscheck_mbr5_sdet" name="test_jrn913_spend_safety" time="0.051" /><testcase classname="e1_tests.test_tscheck_mbr5_sdet" name="test_review_rounds_and_rights" time="0.070" /><testcase classname="e1_tests.test_tscheck_migration" name="test_dry_run_totals" time="0.006"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Source file not found&quot;,&quot;reference&quot;:&quot;VV-BCDB5C69B2FE&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">owner = &lt;httpx.Client object at 0xfdbaab668990&gt;
+
+    def test_dry_run_totals(owner):
+        r = owner.post("/imports/wholeflat/dry-run", json={})
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Source file not found","reference":"VV-BCDB5C69B2FE"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+e1_tests/test_tscheck_migration.py:9: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_migration" name="test_changed_digest_refused" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html'">owner = &lt;httpx.Client object at 0xfdbaab668990&gt;
+
+    def test_changed_digest_refused(owner):
+        dst = "/tmp/tscheck-migration-copy.html"
+        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(SRC):
+&gt;           shutil.copyfile(SRC, dst)
+
+e1_tests/test_tscheck_migration.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html'
+dst = '/tmp/tscheck-migration-copy.html', follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+&gt;           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html'
+
+/usr/local/lib/python3.11/shutil.py:256: FileNotFoundError</failure></testcase><testcase classname="e1_tests.test_tscheck_migration" name="test_sofas1_fields" time="0.007" /><testcase classname="e1_tests.test_tscheck_migration" name="test_checklist_and_ceiling" time="0.156" /><testcase classname="e1_tests.test_tscheck_owner_identity" name="test_production_renames_in_place_and_is_idempotent" time="1.151" /><testcase classname="e1_tests.test_tscheck_mod1" name="test_paste_undo_and_remove_keep_model_flats" time="0.278" /><testcase classname="e1_tests.test_tscheck_mbr3" name="test_paid_path_blocked_under_pytest" time="0.001" /><testcase classname="e1_tests.test_tscheck_mbr3" name="test_held_tab_spend_and_switches" time="0.337" /><testcase classname="e1_tests.test_tscheck_mbr3" name="test_switch_and_held_roles[designer@vvinterio.test-403]" time="0.268" /><testcase classname="e1_tests.test_tscheck_mbr3" name="test_switch_and_held_roles[None-401]" time="0.067" /><testcase classname="e1_tests.test_tscheck_owner_identity" name="test_preview_adds_an_extra_owner" time="0.701" /><testcase classname="e1_tests.test_tscheck_owner_identity" name="test_skip_with_warning_when_unset" time="0.240" /><testcase classname="e1_tests.test_tscheck_owner_identity" name="test_production_restart_never_recreates_the_seed_owner" time="1.226" /></testsuite></testsuites>

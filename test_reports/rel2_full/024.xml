@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="1" tests="97" time="98.156" timestamp="2026-12-20T12:45:05.534208+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_mas1_t1" name="test_library_search_variants" time="1.677" /><testcase classname="tests.test_pol1_quote_review_public" name="test_cost1_send_freezes_pdf_deal" time="2.561" /><testcase classname="tests.test_mas1_t1" name="test_library_detail_usage" time="0.396" /><testcase classname="tests.test_mas1_t1" name="test_create_validation" time="0.379" /><testcase classname="tests.test_mas1_t1" name="test_created_type_is_library" time="0.454" /><testcase classname="tests.test_mas1_t1" name="test_duplicate_copy_and_conflict" time="0.755" /><testcase classname="tests.test_pol1_quote_review_public" name="test_add_remove_roles" time="0.981" /><testcase classname="tests.test_pol1_quote_review_public" name="test_compare" time="0.182" /><testcase classname="tests.test_mas1_t1" name="test_duplicate_owner3_keeps_original" time="0.945" /><testcase classname="tests.test_pol1_quote_review_public" name="test_compare_privacy[designer@vvinterio.test]" time="0.484" /><testcase classname="tests.test_pol1_quote_review_public" name="test_compare_privacy[frontdesk@vvinterio.test]" time="0.425" /><testcase classname="tests.test_mas1_t1" name="test_edit_validation_and_confirm" time="1.000" /><testcase classname="tests.test_pol1_quote_review_public" name="test_compare_privacy[None]" time="0.170" /><testcase classname="tests.test_pol1_quote_review_public" name="test_links_full" time="1.183" /><testcase classname="tests.test_mas1_t1" name="test_add_flats_edit_pin_and_delete_chain" time="3.726" /><testcase classname="tests.test_pol1_quote_review_public" name="test_links_privacy[designer@vvinterio.test]" time="0.680" /><testcase classname="tests.test_pol1_quote_review_public" name="test_links_privacy[frontdesk@vvinterio.test]" time="0.800" /><testcase classname="tests.test_pol1_quote_review_public" name="test_links_privacy[None]" time="0.399" /><testcase classname="tests.test_pol1_quote_review_public" name="test_robots_sitemap" time="1.016" /><testcase classname="tests.test_pol1_quote_review_public" name="test_review_flow" time="0.809" /><testcase classname="tests.test_mas1_t1" name="test_duplicate_numbers_in_one_request" time="0.714" /><testcase classname="tests.test_pol1_quote_review_public" name="test_review_privacy[consultant@vvinterio.test]" time="0.636" /><testcase classname="tests.test_mas1_t1" name="test_project_delete_restore" time="1.323" /><testcase classname="tests.test_pol1_quote_review_public" name="test_review_privacy[designer@vvinterio.test]" time="0.578" /><testcase classname="tests.test_pol1_quote_review_public" name="test_review_privacy[frontdesk@vvinterio.test]" time="0.844" /><testcase classname="tests.test_mas1_t1" name="test_trash_roles" time="5.803" /><testcase classname="tests.test_pol1_quote_review_public" name="test_review_privacy[None]" time="0.488" /><testcase classname="tests.test_pol2_quotations_public" name="test_list_fields_estimator" time="1.383" /><testcase classname="tests.test_pol2_quotations_public" name="test_versions" time="0.155" /><testcase classname="tests.test_pol2_quotations_public" name="test_estimator_edits" time="0.479" /><testcase classname="tests.test_pol2_quotations_public" name="test_estimator_family_403" time="0.148" /><testcase classname="tests.test_pol2_quotations_public" name="test_privacy[designer@vvinterio.test-403]" time="0.503" /><testcase classname="tests.test_pol2_quotations_public" name="test_privacy[frontdesk@vvinterio.test-403]" time="0.513" /><testcase classname="tests.test_pol2_quotations_public" name="test_privacy[None-401]" time="0.201" /><testcase classname="tests.test_pol2_quotations_public" name="test_first_open" time="2.105" /><testcase classname="tests.test_mas1_t1" name="test_item_board_in_use" time="0.949" /><testcase classname="tests.test_pol2_quotations_public" name="test_open_line_hidden_from_non_money[designer@vvinterio.test]" time="0.426" /><testcase classname="tests.test_pol2_quotations_public" name="test_open_line_hidden_from_non_money[frontdesk@vvinterio.test]" time="0.620" /><testcase classname="tests.test_pol2_quotations_public" name="test_open_race" time="1.202" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_upload_progress_filters" time="6.565" /><testcase classname="tests.test_pol2_quotations_public" name="test_pol1_compare_and_revoke" time="1.286" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_candidate_images" time="1.561" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_add" time="3.438" /><testcase classname="tests.test_pool1_review" name="test_structure_labels_no_price" time="22.152" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_crop" time="1.851" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_download" time="0.951" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_download_non_ascii_name" time="0.434" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_refusals" time="0.929"><failure message="assert 0 == 1&#10; +  where 0 = len([])">owner = &lt;httpx.Client object at 0xfb5bd3c2ba50&gt;
+S = {'sid': '1cab78b80dd5', 'towers': {'T1': '2e52e16c48cd', 'T2': 'b68e9f1b2a51'}, 'flats': {'T1': '5346627d174b', 'T2': ...f-d875305a583a', 'place_kind': 'tower', 'place_id': '2e52e16c48cd', 'name': 'tscheck Hettich catalogue.pdf', ...}, ...}
+
+    def test_refusals(owner, S):
+        import pymupdf
+        t = S["towers"]["T2"]
+        before = len(owner.get(f"/spec-pdf/tower/{t}").json()["pdfs"])
+        many = pymupdf.open()
+        for _ in range(301):
+            many.new_page()
+        cases = {"enc.pdf": (encrypted_pdf(), "password-protected"), "broken.pdf": (broken_pdf(), "damaged"), "notes.pdf": (b"hello", "not a PDF"),
+                 "many.pdf": (many.tobytes(), "301 pages — the limit is 300")}
+        for name, (data, why) in cases.items():
+            r = owner.post(f"/spec-pdf/tower/{t}", files={"file": (name, data, "application/pdf")})
+            assert r.status_code == 400 and why in r.json()["error"]["message"], (name, r.text[:200])
+&gt;       assert len(owner.get(f"/spec-pdf/tower/{t}").json()["pdfs"]) == before
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+test_pdf1_catalogue_public.py:189: AssertionError</failure></testcase><testcase classname="tests.test_pdf1_catalogue_public" name="test_refusal_over_200mb_public" time="8.091" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_bad_place" time="0.274" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_flat_and_project_upload" time="5.386" /><testcase classname="tests.test_pool1_review" name="test_q1420_coverage" time="9.233" /><testcase classname="tests.test_pdf1_catalogue_public" name="test_rights" time="1.222"><failure message="AssertionError: assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code&#10; +    where &lt;Response [404 Not Found]&gt; = get('/spec-pdf/jobs/pdf-d875305a583a/original')&#10; +      where get = &lt;httpx.Client object at 0xfb5bd02bb990&gt;.get">owner = &lt;httpx.Client object at 0xfb5bd3c2ba50&gt;
+consultant = &lt;httpx.Client object at 0xfb5bd02bb990&gt;
+S = {'sid': '1cab78b80dd5', 'towers': {'T1': '2e52e16c48cd', 'T2': 'b68e9f1b2a51'}, 'flats': {'T1': '5346627d174b', 'T2': ...f-d875305a583a', 'place_kind': 'tower', 'place_id': '2e52e16c48cd', 'name': 'tscheck Hettich catalogue.pdf', ...}, ...}
+
+    def test_rights(owner, consultant, S):
+        fd = client_for("frontdesk@vvinterio.test")
+        t, jid = S["towers"]["T1"], S["job"]["id"]
+        cid = S["d"]["pages"][5]["candidates"][0]["id"]
+        for c in (consultant, fd):
+            assert c.post(f"/spec-pdf/tower/{t}", files={"file": ("a.pdf", PDF, "application/pdf")}).status_code == 403
+            assert c.get(f"/spec-pdf/jobs/{jid}").status_code == 403
+            assert c.post(f"/spec-pdf/jobs/{jid}/add", json={"ids": [cid], "category_id": "x"}).status_code == 403
+            assert c.post(f"/spec-pdf/candidates/{cid}/crop", json={"x": 0, "y": 0, "w": 0.5, "h": 0.5}).status_code == 403
+            assert c.get(f"/spec-pdf/candidates/{cid}/thumb").status_code == 403
+            assert c.get(f"/spec-pdf/tower/{t}").status_code == 200
+&gt;           assert c.get(f"/spec-pdf/jobs/{jid}/original").status_code == 200
+E           AssertionError: assert 404 == 200
+E            +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+E            +    where &lt;Response [404 Not Found]&gt; = get('/spec-pdf/jobs/pdf-d875305a583a/original')
+E            +      where get = &lt;httpx.Client object at 0xfb5bd02bb990&gt;.get
+
+test_pdf1_catalogue_public.py:225: AssertionError</failure></testcase><testcase classname="tests.test_mbr3_iter76" name="test_held_spend_exact" time="0.496" /><testcase classname="tests.test_mbr3_iter76" name="test_held_count" time="0.000" /><testcase classname="tests.test_mbr3_iter76" name="test_switches_all_paid_off_except_price_narrative" time="0.089" /><testcase classname="tests.test_mbr3_iter76" name="test_library_boards_status" time="0.178" /><testcase classname="tests.test_mbr3_iter76" name="test_coverage_approved" time="0.347" /><testcase classname="tests.test_mbr3_iter76" name="test_designer_forbidden_patch" time="0.525" /><testcase classname="tests.test_mbr3_iter76" name="test_signed_out_401" time="0.233" /><testcase classname="tests.test_mbr3_iter76" name="test_owner_patch_unknown_feature_400" time="0.084" /><testcase classname="tests.test_mbr3_iter76" name="test_mbr3_still_off_after_role_tests" time="0.091" /><testcase classname="tests.test_ops1_deploy" name="test_main_env_has_no_torch_stack" time="0.001" /><testcase classname="tests.test_ops1_deploy" name="test_requirements_resolvable_names" time="0.001" /><testcase classname="tests.test_ops1_deploy" name="test_tokenizers_restored" time="0.044" /><testcase classname="tests.test_ops1_deploy" name="test_no_top_level_heavy_imports" time="0.586" /><testcase classname="tests.test_ops1_deploy" name="test_models_run_in_separate_env_only" time="7.271" /><testcase classname="tests.test_pool1_review" name="test_q1421_leaks_five_flats" time="0.304"><failure message="KeyError: 'private'">O = &lt;httpx.Client object at 0xffbe0bc24b90&gt;
+W = {'sid': '74c2502ff306', 'towers': {'T1': 'c00095256732'}, 'flats': {'T1': {'101': '16f808e937d3', '201': '5d94cec897fb'}}, 'tower_items': ['sp-45ecf4e680a3', 'sp-d30f01c7421f', 'sp-619b1fdef919'], ...}
+
+    def test_q1421_leaks_five_flats(O, W):
+        bad = {f"pic:{p['id']}" for p in DB.pictures.find({"$or": [{"status": {"$nin": SHOWN}}, {"reuse_blocked": {"$exists": True}}, {"test_only": True}]}, {"_id": 0, "id": 1})}
+        bad |= {f"card:{a['id']}" for a in DB.asset_cards.find({"status": "draft"}, {"_id": 0, "id": 1})}
+        bad |= {f"board:{b['code']}" for b in DB.boards.find({"mb23_status": {"$ne": "approved"}}, {"_id": 0, "code": 1})}
+        bad |= {f"item:{i['id']}" for i in DB.items.find({"status": {"$ne": "approved"}}, {"_id": 0, "id": 1})}
+        bad |= {f"spec:{s['id']}" for s in DB.spec_items.find({"archived_at": {"$ne": None}}, {"_id": 0, "id": 1})}
+        assert "board:MB-512" in bad
+        iid = W["other_item"]
+        flats = [W["unit"], W["flats"]["T1"]["201"]] + [u["id"] for u in DB.units.find({"site_id": {"$nin": ["personal-homes", W["other"]["sid"], W["sid"]]}}, {"_id": 0, "id": 1}).limit(3)]
+        try:
+&gt;           assert O.patch(f"/spec/items/{iid}", json={"private": True}).json()["private"] is True
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'private'
+
+test_pool1_review.py:112: KeyError
+
+During handling of the above exception, another exception occurred:
+
+O = &lt;httpx.Client object at 0xffbe0bc24b90&gt;
+W = {'sid': '74c2502ff306', 'towers': {'T1': 'c00095256732'}, 'flats': {'T1': {'101': '16f808e937d3', '201': '5d94cec897fb'}}, 'tower_items': ['sp-45ecf4e680a3', 'sp-d30f01c7421f', 'sp-619b1fdef919'], ...}
+
+    def test_q1421_leaks_five_flats(O, W):
+        bad = {f"pic:{p['id']}" for p in DB.pictures.find({"$or": [{"status": {"$nin": SHOWN}}, {"reuse_blocked": {"$exists": True}}, {"test_only": True}]}, {"_id": 0, "id": 1})}
+        bad |= {f"card:{a['id']}" for a in DB.asset_cards.find({"status": "draft"}, {"_id": 0, "id": 1})}
+        bad |= {f"board:{b['code']}" for b in DB.boards.find({"mb23_status": {"$ne": "approved"}}, {"_id": 0, "code": 1})}
+        bad |= {f"item:{i['id']}" for i in DB.items.find({"status": {"$ne": "approved"}}, {"_id": 0, "id": 1})}
+        bad |= {f"spec:{s['id']}" for s in DB.spec_items.find({"archived_at": {"$ne": None}}, {"_id": 0, "id": 1})}
+        assert "board:MB-512" in bad
+        iid = W["other_item"]
+        flats = [W["unit"], W["flats"]["T1"]["201"]] + [u["id"] for u in DB.units.find({"site_id": {"$nin": ["personal-homes", W["other"]["sid"], W["sid"]]}}, {"_id": 0, "id": 1}).limit(3)]
+        try:
+            assert O.patch(f"/spec/items/{iid}", json={"private": True}).json()["private"] is True
+            leaks = {}
+            for f in flats:
+                keys = {x["key"] for x in all_pool(O, f)[0]}
+                leaks[f] = sorted(keys &amp; (bad | {f"spec:{iid}"}))[:5]
+            # inside its own place the private item still shows in the Specific list, so not in pool; elsewhere excluded
+            print("leaks", leaks)
+            assert not any(leaks.values())
+        finally:
+&gt;           assert O.patch(f"/spec/items/{iid}", json={"private": False}).json()["private"] is False
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'private'
+
+test_pool1_review.py:121: KeyError</failure></testcase><testcase classname="tests.test_pool1_review" name="test_hidden_to_pool" time="1.237" /><testcase classname="tests.test_pool1_review" name="test_cache_invalidation_on_spec_change" time="0.516"><failure message="StopIteration">O = &lt;httpx.Client object at 0xffbe0bc24b90&gt;
+W = {'sid': '74c2502ff306', 'towers': {'T1': 'c00095256732'}, 'flats': {'T1': {'101': '16f808e937d3', '201': '5d94cec897fb'}}, 'tower_items': ['sp-45ecf4e680a3', 'sp-d30f01c7421f', 'sp-619b1fdef919'], ...}
+
+    def test_cache_invalidation_on_spec_change(O, W):
+        iid = W["other_item"]
+        ward = cat(O, "Wardrobe")["id"]
+        sofa = cat(O, "Sofa")["id"]
+        try:
+            O.patch(f"/spec/items/{iid}", json={"category_id": ward})
+&gt;           x = next(i for i in all_pool(O, W["unit"], source="home")[0] if i["id"] == iid)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+test_pool1_review.py:147: StopIteration</failure></testcase><testcase classname="tests.test_pool1_review" name="test_filter_counts_match" time="3.753" /><testcase classname="tests.test_pool1_review" name="test_search_null_room_not_matched" time="0.415" /><testcase classname="tests.test_ops1_deploy" name="test_missing_env_reports_not_installed" time="0.001" /><testcase classname="tests.test_ops1_deploy" name="test_models_endpoint_and_auth" time="0.375" /><testcase classname="tests.test_pool1_review" name="test_bad_params" time="0.695" /><testcase classname="tests.test_ops1_deploy" name="test_gitignore_and_tracked_env" time="0.005" /><testcase classname="tests.test_ops1_t1_public" name="test_health" time="0.339" /><testcase classname="tests.test_ops1_t1_public" name="test_openapi_paths" time="0.166" /><testcase classname="tests.test_pool1_review" name="test_unused_roles_and_add" time="20.959" /><testcase classname="tests.test_ops1_t1_public" name="test_families_indesign_review_pdf" time="2.542" /><testcase classname="tests.test_ops1_t1_public" name="test_public_design" time="0.414" /><testcase classname="tests.test_ops1_t1_public" name="test_models_requires_auth" time="0.121" /><testcase classname="tests.test_ops1_t1_public" name="test_models_status" time="0.503" /><testcase classname="tests.test_ops1_t1_public" name="test_stats_classifier_flag" time="0.367" /><testcase classname="tests.test_ops1_t1_public" name="test_batch_409_when_missing" time="0.000"><skipped type="pytest.skip" message="batch only exercised while models are missing (no real sourcing run)">/app/backend/tests/test_ops1_t1_public.py:96: batch only exercised while models are missing (no real sourcing run)</skipped></testcase><testcase classname="tests.test_pdf1_iter86_fixes" name="test_download_non_ascii_header" time="1.655" /><testcase classname="tests.test_pdf1_iter86_fixes" name="test_concurrent_add" time="4.143" /><testcase classname="tests.test_pdf1_iter86_fixes" name="test_retry" time="7.939" /><testcase classname="tests.test_pdf1_iter86_fixes" name="test_back_to_back_and_late" time="19.319" /><testcase classname="tests.test_pool1_review" name="test_speed_warm" time="0.818" /><testcase classname="tests.test_pol2_retest_iter72" name="test_money_roles_see_open_line[owner@vvinterio.test]" time="1.688" /><testcase classname="tests.test_pol2_retest_iter72" name="test_money_roles_see_open_line[consultant@vvinterio.test]" time="0.439" /><testcase classname="tests.test_pol2_retest_iter72" name="test_money_roles_see_open_line[sales.manager@vvinterio.test]" time="0.422" /><testcase classname="tests.test_pol2_retest_iter72" name="test_non_money_roles_no_open_line[designer@vvinterio.test]" time="0.414" /><testcase classname="tests.test_pol2_retest_iter72" name="test_non_money_roles_no_open_line[frontdesk@vvinterio.test]" time="0.408" /><testcase classname="tests.test_pol2_retest_iter72" name="test_versions_estimator_no_deal_fields" time="0.978" /><testcase classname="tests.test_pol2_retest_iter72" name="test_estimator_other_endpoints_deal_fields" time="0.526" /></testsuite></testsuites>

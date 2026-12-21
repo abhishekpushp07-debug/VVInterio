@@ -1,0 +1,45 @@
+{
+  "summary": "SEL1 room plan tested (backend + UI). Backend: new pytest file /app/backend/tests/test_sel1_roomplan_iter139.py — 10/10 pass over the public URL (VV plan labels/replaces/no price/ms 9.3; tick/skip rug; older plan sofa Your swap / coffee table You chose ♥ w/ replaces / tv unit Not included, projects.sels hash unchanged; book2 draft Living labels 'Sofa · You chose ♥' + 'Coffee table · From your vibe', no rug, planpages '2D plan' + '3D plan', draft.pdf %PDF; older hub {vv:false, older:true, version:null} → Confirm 200 v1 with labels, PDF %PDF and sha256 matches X-Content-SHA256; VV Confirm 200; VV flat without model → 400 'Couldn't confirm — This flat has no model yet — add one in Studio' + hub {vv:false}). GAL2 fault script (gal2_confirm_paths.py) re-run: all paths print plain message + 'Ref XXXXXXXX'; older family Confirm now 200. UI: Heart room plan strip shows From your vibe / Not included / You chose ♥ with 2 tick buttons; untick coffee table → toast 'Glass coffee table — not included' + Undo → restored; persisted after reload. Summary 'Your choices' shows book2-plan-<living> with labels. Your home → Plans → 3D loads model-viewer (loaded=true), no 3d-poster POST (poster exists). Heart Confirm → success toast 'v1 confirmed — the book is ready' and auto-navigates to Summary showing v1 book (9 pages incl. planpages). One real bug found: VV 'Changed since' ignores vibe tick/untick.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/card1/{sid}/hub (VV) + POST /api/roomplan/{sid}/skip|tick", "issue": "pre5.digest(hub_data) does not include room-plan vibe rows/skips. After unticking 'coffee table' (book2 draft then drops Coffee table) hub.hash stays identical and version.changed stays false, so Heart keeps 'Confirmed' disabled — staff cannot confirm a new version that reflects the untick (and vice versa). Repro: confirmed VV fixture → POST skip coffee table → GET hub: hash 47195dd0 unchanged, changed:false.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/roomplan/{sid}/skip", "issue": "Accepts any category string (e.g. 'zz-test') and stores a card1_vibe_skips row even if no such category/vibe product exists in that room; no check that room_id belongs to the flat."},
+      {"endpoint": "POST /api/roomplan/{sid}/skip|tick", "issue": "Front desk role (view-only in VV1) can write skips (200). Confirm whether Front desk may change the plan in meetings; estimator correctly 403."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "RoomPlan PlanStrip / HeartHub", "issue": "After tick/untick, only the plan state is refreshed; hub (Confirm button / Changed since badge) is not reloaded — combined with backend digest bug the Confirm button stays 'Confirmed'.", "selector": "[data-testid=hub-confirm]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Summary · Your choices", "issues": ["Category column truncates 'COFFEE TAB…' — widen the label column or wrap", "All labels (incl. 'Not included') use the same maroon colour; Heart strip uses tones per source — inconsistent"]},
+      {"screen": "Summary right after Confirm", "issues": ["The version book frame shows as a large blank beige box for ~5 s with no loading indicator"]},
+      {"screen": "Your home (top)", "issues": ["'Photos not imported — Studio → Gallery' pill overlaps the flat heading ('…BHK'), and 'Open' overlaps the 'Full screen' button at 1920px"]},
+      {"screen": "Heart", "issues": ["Card title 'Uitest Specific sofa' vs plan row 'uitest Specific sofa' — capitalisation differs between card and plan"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_sel1_roomplan_iter139.py", "/app/test_reports/pytest/iter139_sel1.xml"],
+  "action_items": [
+    "Include the room plan (vibe products + skips, i.e. roomplan.plan products per room) in pre5.hub_data/digest for VV flats so tick/untick flips 'Changed since' and re-enables Confirm",
+    "Reload the hub (or recompute version.changed) in HeartHub after PlanStrip tick/untick/Undo",
+    "Validate /roomplan skip: room_id must be a room of this flat and category must be one of that room's vibe products",
+    "Decide Front desk write access to /roomplan skip/tick",
+    "Minor design: Summary category truncation, label tones, loading indicator for version book, Your home pill overlap"
+  ],
+  "critical_code_review_comments": [
+    "pre5.digest only hashes snap whole/spaces; VV snap categories don't carry plan vibe rows, but vv_rich book does — snapshot and book diverge (version snapshot doesn't record vibe items/unticks)",
+    "roomplan.plan does N+1 queries per room (_vibe_products → boards/packages per room); fine at 9 ms now but cache board/package lookups per vibe key",
+    "older_snap maps 'off' rows out of the book (st lacks 'off'/'skipped') — fine, but the book never says 'Not included' for older dropped items; confirm that's intended",
+    "RoomPlan.Row Undo has no .catch — a failed Undo silently does nothing"
+  ],
+  "updated_files": ["/app/backend/tests/test_sel1_roomplan_iter139.py"],
+  "success_rate": {"backend": "95% (10/10 tests pass; 1 logic bug found via extra probe)", "frontend": "90% (all requested flows pass; Confirm stays disabled after untick)"},
+  "seed_data_creation": "No seeding. Created: pre5_versions v1 for VV fixture family deb15f6b80ed (via UI Confirm; I deleted my own earlier API-made v1 first) and v1 for usel1-older (API Confirm). gal2_confirm_paths.py run (twice) added versions v2,v3 to uitest family 06e0990c8389 and borrowed/returned its own tscheck flats. A no-model tscheck borrow was created and given back. Pre-existing leftovers NOT from this run: 3 'tscheck GAL2 confirm A Olive family' projects (e39e98e3ad35, 853e84e33195, 576f0360ce71, created 12:47) — E1 should clean them. Final fixture state restored: coffee table ticked, rug unticked.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fixture: VV session c5e7b28bce40 (living 80b8a280a2), older session usel1-older-s. Heart = present-chapters-customise, Summary = present-chapters-review, Your home = present-chapters-flat. Run tests with: cd /app/backend && python -m pytest tests/test_sel1_roomplan_iter139.py -n0 (test_older_confirm/test_vv_confirm create new versions each run). Not tested: 'Replaces <vibe item>' 10 s hint after a fresh heart, TV plan rendering (only code-checked: hrt1.tv_heart adds sp.plan, TvHub renders tv-hub-plan-i), p7 Review older UI route, 360-plan-PDF 3D pages path, first-time poster upload POST (fixture already has a poster).",
+  "rca of the issue": "Changed-since bug: pre5.hub_data builds categories from card1 selections + defaults only and uses plan_filled() solely to suppress 'to choose'; vibe products and card1_vibe_skips never enter snap, so digest(snap) is unchanged by /roomplan skip|tick. Fix: add per-space plan products (category, source, item_ref, unticked) into the snap (or into digest input)."
+}

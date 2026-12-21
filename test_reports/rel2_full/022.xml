@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="3" failures="8" skipped="0" tests="100" time="158.189" timestamp="2026-12-20T12:33:11.958698+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_gal1_gallery_api" name="test_studio_gallery_9_and_unmapped" time="1.015"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-3343855DE1E1&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def test_studio_gallery_9_and_unmapped(owner):
+&gt;       g = gal(owner)
+            ^^^^^^^^^^
+
+test_gal1_gallery_api.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-3343855DE1E1"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_fol1_followups_iter73" name="test_shape_and_route_order" time="3.663" /><testcase classname="tests.test_gal1_gallery_api" name="test_frontdesk_consultant_cannot_map" time="1.246"><failure message="KeyError: 'can_edit'">fd = &lt;requests.sessions.Session object at 0xffc5444629d0&gt;
+
+    def test_frontdesk_consultant_cannot_map(fd):
+        for s in (fd, login("consultant@vvinterio.test")):
+            r = s.put(f"{BASE}/vv/models/{OLIVE_M}/gallery/map", json={"room": "Ensuite", "skip": True})
+            assert r.status_code == 403, r.text
+            g = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery").json()
+&gt;           assert g["can_edit"] is False
+                   ^^^^^^^^^^^^^
+E           KeyError: 'can_edit'
+
+test_gal1_gallery_api.py:58: KeyError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_estimator_no_present" time="0.858" /><testcase classname="tests.test_gal1_gallery_api" name="test_broken_link_nothing_changes" time="0.089"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-0BC857B4771B&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def test_broken_link_nothing_changes(owner):
+&gt;       before = [i["id"] for i in gal(owner)["items"]]
+                                   ^^^^^^^^^^
+
+test_gal1_gallery_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-0BC857B4771B"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_refresh_apply_undo" time="0.126"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-E220F875716C&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def test_refresh_apply_undo(owner):
+        r = owner.post(f"{BASE}/vv/models/{OLIVE_M}/gallery/refresh", json={"url": "http://127.0.0.1:8765/olive-b/"})
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-E220F875716C"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:78: AssertionError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_map_and_skip_then_clear" time="0.088"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-A881A74DB0CB&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def test_map_and_skip_then_clear(owner):
+&gt;       g = gal(owner)
+            ^^^^^^^^^^
+
+test_gal1_gallery_api.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-A881A74DB0CB"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_order_remove_add" time="0.086"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-A0551938C117&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def test_order_remove_add(owner):
+&gt;       ids = [i["id"] for i in gal(owner)["items"]]
+                                ^^^^^^^^^^
+
+test_gal1_gallery_api.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xffc544f0bc10&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-A0551938C117"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[owner@vvinterio.test-200]" time="0.684" /><testcase classname="tests.test_gal1_gallery_api" name="test_meeting_gallery_and_plans" time="0.088"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Family not found&quot;,&quot;reference&quot;:&quot;VV-89E1E8E93862&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code&quot;">fd = &lt;requests.sessions.Session object at 0xffc5444629d0&gt;
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-89E1E8E93862"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:140: AssertionError</error></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_bad_gal_patch_no_500" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Family not found&quot;,&quot;reference&quot;:&quot;VV-89E1E8E93862&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code&quot;">fd = &lt;requests.sessions.Session object at 0xffc5444629d0&gt;
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-89E1E8E93862"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:140: AssertionError</error></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_tv_gallery" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Family not found&quot;,&quot;reference&quot;:&quot;VV-89E1E8E93862&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code&quot;">fd = &lt;requests.sessions.Session object at 0xffc5444629d0&gt;
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-89E1E8E93862"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:140: AssertionError</error></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_pearl_no_gallery" time="0.082"><failure message="KeyError: 'id'">fd = &lt;requests.sessions.Session object at 0xffc5444629d0&gt;
+
+    def test_pearl_no_gallery(fd):
+&gt;       s = fd.post(f"{BASE}/families/{PEARL_F}/present").json()["id"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+test_gal1_gallery_api.py:184: KeyError</failure></testcase><testcase classname="tests.test_fol2_notes_iter75" name="test_group_order_and_card_fields" time="1.678" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[consultant@vvinterio.test-200]" time="0.572" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[sales.manager@vvinterio.test-200]" time="0.490" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[estimator@vvinterio.test-403]" time="0.678" /><testcase classname="tests.test_fol2_notes_iter75" name="test_timeline_exact_and_one_per_note" time="4.068" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[designer@vvinterio.test-403]" time="0.806" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[frontdesk@vvinterio.test-403]" time="0.549" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[publisher@vvinterio.test-403]" time="0.603" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[finance.maker@vvinterio.test-403]" time="0.750" /><testcase classname="tests.test_fol1_followups_iter73" name="test_signed_out_401" time="0.131" /><testcase classname="tests.test_fol1_followups_iter73" name="test_opened_today_via_public_open" time="1.434" /><testcase classname="tests.test_fol2_notes_iter75" name="test_validation_edges" time="1.673" /><testcase classname="tests.test_fol1_followups_iter73" name="test_ist_boundary" time="1.413" /><testcase classname="tests.test_fol2_notes_iter75" name="test_callback_full_cycle" time="1.517" /><testcase classname="tests.test_fol1_followups_iter73" name="test_opened_today_two_links_same_number" time="1.371" /><testcase classname="tests.test_fol2_notes_iter75" name="test_callback_removes_from_opened_today" time="1.699" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_boundaries_and_resend" time="2.928" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[estimator@vvinterio.test-403]" time="2.661" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_revoked_newest_falls_back" time="1.535" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[designer@vvinterio.test-403]" time="1.313" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_two_versions" time="1.136" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[frontdesk@vvinterio.test-403]" time="1.269" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_rules_and_resend_48h" time="1.382" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[None-401]" time="0.995" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_excludes_used_as_deal" time="0.604" /><testcase classname="tests.test_fol2_notes_iter75" name="test_unknown_and_archived_404" time="0.745" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_latest_version_only" time="1.094" /><testcase classname="tests.test_hrt1_heart_t1" name="test_family_a_hearts" time="0.449" /><testcase classname="tests.test_fol1_followups_iter73" name="test_draft_not_listed_and_resend_refused" time="0.691" /><testcase classname="tests.test_hrt1_heart_t1" name="test_isolation_b" time="0.372" /><testcase classname="tests.test_hrt1_heart_t1" name="test_unauth_401" time="0.139" /><testcase classname="tests.test_hrt1_heart_t1" name="test_remove_undo" time="1.165" /><testcase classname="tests.test_hrt1_heart_t1" name="test_move_undo" time="1.119" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_check_fills_files" time="1.339" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_recheck_no_duplicates" time="0.926" /><testcase classname="tests.test_hrt1_heart_t1" name="test_move_look_clash_409" time="0.334" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_download_attachment" time="0.297" /><testcase classname="tests.test_hrt1_heart_t1" name="test_errors" time="0.942" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_download_unknown_and_unauth" time="0.540" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_your_flat_tour_files" time="0.174" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_use_as_plan_then_restore_owner" time="2.260" /><testcase classname="tests.test_hrt1_heart_t1" name="test_older_earlier_readonly" time="0.070"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Presentation not found&quot;,&quot;reference&quot;:&quot;VV-7ABF1962DAAC&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">s = &lt;requests.sessions.Session object at 0xffc5303f4550&gt;
+
+    def test_older_earlier_readonly(s):
+&gt;       d = heart(s, OLD)
+            ^^^^^^^^^^^^^
+
+test_hrt1_heart_t1.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xffc5303f4550&gt;, sid = None
+
+    def heart(s, sid):
+        r = s.get(f"{BASE_URL}/api/hrt1/{sid}/heart")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Presentation not found","reference":"VV-7ABF1962DAAC"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_hrt1_heart_t1.py:29: AssertionError</failure></testcase><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_layout_roles" time="3.416" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_use_as_plan_roles_and_404" time="1.339" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_file_rules" time="2.531" /><testcase classname="tests.test_fm2_warnings" name="test_kitchen_card_on_bedroom_warns" time="0.727" /><testcase classname="tests.test_fm2_warnings" name="test_bedroom_card_on_bedroom_no_room_warning" time="0.298" /><testcase classname="tests.test_fm2_warnings" name="test_ceiling_closeups_on_false_ceiling_no_room_warning" time="0.513" /><testcase classname="tests.test_fm2_warnings" name="test_ceiling_closeup_on_beds_does_warn" time="0.163" /><testcase classname="tests.test_fm2_warnings" name="test_tv_wardrobe_walls_on_storage_no_room_warning" time="0.637" /><testcase classname="tests.test_fm2_warnings" name="test_dining_on_living_and_dining_no_warning_but_bedroom_warns" time="0.401" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_unit_three_replacements_all_restorable" time="3.601" /><testcase classname="tests.test_fm2_warnings" name="test_curated_25_zero_warnings" time="19.833" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_delete_then_restore" time="1.289" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_remove_type_plan_hides_plans" time="0.797" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_same_filename_different_content" time="0.956" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_history_requires_scope" time="0.934" /><testcase classname="tests.test_fol1_followups_iter74" name="test_revoked_v2_link_card_v2_and_resend_targets_v2" time="2.736" /><testcase classname="tests.test_fol1_followups_iter74" name="test_used_as_deal_via_api_not_expiring" time="1.374" /><testcase classname="tests.test_fol1_followups_iter74" name="test_v1_used_as_deal_while_v2_sent" time="1.726" /><testcase classname="tests.test_fol1_followups_iter74" name="test_opened_today_latest_open_and_no_dupes" time="1.234" /><testcase classname="tests.test_fol1_followups_iter74" name="test_no_duplicate_numbers_in_any_group" time="0.134" /><testcase classname="tests.test_fm2_curation.TestKitBulkVV" name="test_needed_ranked" time="13.489" /><testcase classname="tests.test_fm2_curation.TestKitBulkVV" name="test_coverage" time="11.206" /><testcase classname="tests.test_fm2_curation.TestKitBulkVV" name="test_kit_bulk_approve_reject" time="7.447" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_library_with_warnings" time="27.441" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_library_roles" time="0.512" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_choose_meeting_history_undo" time="3.018" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_choose_unknown_and_unapproved_vv" time="1.476" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_undo_nothing_409" time="0.280" /><testcase classname="tests.test_fm2_retest.TestShare" name="test_share_choose_history_undo_null" time="7.917" /><testcase classname="tests.test_hj3_moment_tv" name="test_moment" time="7.828" /><testcase classname="tests.test_fm2_retest.TestShare" name="test_twin_own_choice_then_undo_then_null" time="2.050" /><testcase classname="tests.test_fm2_retest.TestShare" name="test_curated_choices_untouched" time="0.018" /><testcase classname="tests.test_fm2_curation.TestCaptionNote" name="test_caption_note_never_in_meeting_or_tv" time="4.713" /><testcase classname="tests.test_hj3_moment_tv" name="test_tv_jewels" time="0.888" /><testcase classname="tests.test_hj3_moment_tv" name="test_settings_perms" time="1.503" /><testcase classname="tests.test_fm2_curation.TestCaptionNote" name="test_caption_too_long_and_role" time="1.096" /><testcase classname="tests.test_fm2_curation.TestFlatCuration" name="test_hide_pin_order_made_for_and_undo" time="5.509" /><testcase classname="tests.test_fm2_curation.TestFlatCuration" name="test_patch_unknown_layout_and_undo_409" time="0.381" /><testcase classname="tests.test_fm2_curation.TestFM1bMinors" name="test_your_flat_family_check" time="6.329" /><testcase classname="tests.test_fm2_curation.TestFM1bMinors" name="test_archive_undo_restores_flat_plan" time="2.356" /><testcase classname="tests.test_fm2_retest.TestState" name="test_coverage_owner_3bhk" time="12.789" /><testcase classname="tests.test_fm1b_plans" name="test_your_flat_refuses_a_foreign_flat" time="0.996" /><testcase classname="tests.test_fm2_retest.TestState" name="test_no_tscheck_fm2_layouts_and_card_clean" time="0.007" /><testcase classname="tests.test_fm2_retest.TestBulkDrop" name="test_bulk_drop_20_fast_and_progress" time="49.600" /><testcase classname="tests.test_fm2_curation.TestTags" name="test_tag_fix_and_invalid" time="42.697" /></testsuite></testsuites>

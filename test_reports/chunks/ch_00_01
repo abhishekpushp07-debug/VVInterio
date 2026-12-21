@@ -1,0 +1,6 @@
+/app/backend/e1_tests/test_tscheck_approval.py
+/app/backend/e1_tests/test_tscheck_asset1.py
+/app/backend/e1_tests/test_tscheck_auth_people.py
+/app/backend/e1_tests/test_tscheck_book1.py
+/app/backend/e1_tests/test_tscheck_book1_hearts_sdet.py
+/app/backend/e1_tests/test_tscheck_book1_overflow.py

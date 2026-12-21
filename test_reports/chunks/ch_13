@@ -1,0 +1,13 @@
+/app/backend/e1_tests/test_tscheck_pres1.py
+/app/backend/e1_tests/test_tscheck_pres2.py
+/app/backend/e1_tests/test_tscheck_pres3.py
+/app/backend/e1_tests/test_tscheck_pres4.py
+/app/backend/e1_tests/test_tscheck_pres4_jrn580.py
+/app/backend/e1_tests/test_tscheck_prod1.py
+/app/backend/e1_tests/test_tscheck_rel1_load.py
+/app/backend/e1_tests/test_tscheck_rel1_roles.py
+/app/backend/e1_tests/test_tscheck_rel2_health.py
+/app/backend/e1_tests/test_tscheck_rights_replace.py
+/app/backend/e1_tests/test_tscheck_sel1.py
+/app/backend/e1_tests/test_tscheck_sel1_sdet.py
+/app/backend/e1_tests/test_tscheck_sim1.py

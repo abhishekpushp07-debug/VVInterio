@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="8.582" timestamp="2026-12-20T18:52:13.565928+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_p8_selection_v2" name="test_frozen_v1_pdfs_unchanged" time="0.334"><failure message="AssertionError: 0&#10;assert 0 &gt;= 18">owner = &lt;httpx.Client object at 0xfe8fe40d60d0&gt;
+
+    def test_frozen_v1_pdfs_unchanged(owner):
+        import sys
+        sys.path.insert(0, "/app/backend")
+        from storage import get_object
+        n = 0
+        for p in DB.projects.find({"sels": {"$exists": True}}, {"id": 1, "kind": 1, "sels": 1}):
+            for s in (p.get("sels") or {}).values():
+                for v in s.get("versions", []):
+                    if v.get("template_version", "v1") == "v1":
+                        # archived tscheck families are soft-deleted (their PDF route is 404): check the stored frozen file itself
+                        body = pdf(owner, p["id"], v["ref"]) if p.get("kind") == "family" else get_object(v["pdf_path"])[0]
+                        assert hashlib.sha256(body).hexdigest() == v["pdf_hash"], v["ref"]
+                        n += 1
+&gt;       assert n &gt;= 18, n
+E       AssertionError: 0
+E       assert 0 &gt;= 18
+
+e1_tests/test_tscheck_p8_selection_v2.py:37: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_p8_selection_v2" name="test_assign_tv_v2_pdf" time="6.047" /><testcase classname="e1_tests.test_tscheck_p8_selection_v2" name="test_no_board_family_falls_back_to_style_editorial" time="1.390" /></testsuite></testsuites>

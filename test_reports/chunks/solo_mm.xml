@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="9" time="8.218" timestamp="2026-12-20T19:59:01.137433+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_held_spend" time="3.633" /><testcase classname="e1_tests.test_tscheck_migration" name="test_dry_run_totals" time="3.604"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Source file not found&quot;,&quot;reference&quot;:&quot;VV-954050C5A9EB&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">owner = &lt;httpx.Client object at 0xfdde107fff50&gt;
+
+    def test_dry_run_totals(owner):
+        r = owner.post("/imports/wholeflat/dry-run", json={})
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Source file not found","reference":"VV-954050C5A9EB"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+e1_tests/test_tscheck_migration.py:9: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_migration" name="test_changed_digest_refused" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html'">owner = &lt;httpx.Client object at 0xfdde107fff50&gt;
+
+    def test_changed_digest_refused(owner):
+        dst = "/tmp/tscheck-migration-copy.html"
+        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(SRC):
+&gt;           shutil.copyfile(SRC, dst)
+
+e1_tests/test_tscheck_migration.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html'
+dst = '/tmp/tscheck-migration-copy.html', follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+&gt;           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/opt/vv_source/VV-Interio_Interactive-Whole-Flat-Catalogue.html'
+
+/usr/local/lib/python3.11/shutil.py:256: FileNotFoundError</failure></testcase><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_ai_credits_on_approved_mbr3_boards" time="0.059" /><testcase classname="e1_tests.test_tscheck_migration" name="test_sofas1_fields" time="0.323" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_rejected_hidden_and_meeting_count" time="1.142" /><testcase classname="e1_tests.test_tscheck_migration" name="test_checklist_and_ceiling" time="0.775" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_spend_safety" time="0.353" /><testcase classname="e1_tests.test_tscheck_mbr3_sdet" name="test_rights" time="1.414" /></testsuite></testsuites>

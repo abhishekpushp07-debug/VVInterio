@@ -1,0 +1,41 @@
+{
+  "iteration": 147,
+  "phase": "30 (DRM1) retest of iteration_146 failures",
+  "passed": 4,
+  "failed": 2,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "id": "DRM1-VIEWER-PICTURE-502",
+      "severity": "medium",
+      "criterion": "DRM1-VIEWER-CAPTION fixed (JRN-1787)",
+      "type": "data-state",
+      "summary": "The caption fix works: the viewer shows 'tscheck lamp tv 476285 budget (amount discussed)' and 'Your upload · brass', the amount is masked, the TV shows the same caption in 8-309 ms, and no new tab opens. But the picture itself never loads. The viewer shows the broken-image placeholder.",
+      "evidence": "Uploading lamp.png is deduped onto the existing asset 819639b9-5ab2-51df-bf66-3d0c85bcb89e. That asset's thumb, card and large paths are 'fake://supabase/tscheck/preview/catalogue/drm1/657dd6fa-.../large.webp' (leftover data from a test that used a fake store). GET /api/media/819639b9.../large, card and original all return 502 {message:'The image store is not answering. Try again shortly'}. The backend log also says 'book PDF ... 1 image(s) skipped: [819639b9...]'. There are 6303 assets in total whose variants.large.path starts with fake://. Screenshot: /root/.emergent/automation_output/20261221_073435_465/drm1-viewer-tv-mirror-viewer.png",
+      "suggested_fix": "Content-hash dedupe should not reuse an asset whose stored paths can't be read (fake://). Re-store the file instead, or clean the fake:// tscheck assets out of the preview DB. Then re-run drm1-viewer-tv-mirror."
+    },
+    {
+      "id": "DRM1-TV-MEDIA-502",
+      "severity": "medium",
+      "criterion": "Regression: pytest e1_tests/test_tscheck_drm1.py",
+      "type": "data-state",
+      "summary": "test_tv_mirrors_opened_upload_masked fails. The TV mirror and the amount masking both pass, but GET /api/public/tv/media/{asset}/large returns 502.",
+      "evidence": "assert 502 in (200, 404): httpx.get('http://localhost:8001/api/public/tv/media/da3abc7a-e2d0-5802-a2b1-03f19d65a5b8/large'). This failed on 2 of 2 reruns. Probably the same cause as above: the deduped bed-ref.jpg asset has unreadable fake:// paths. The other 19 tests pass. On the first run, 3 more tests (incl. test_vibe_cache_invalidates_on_any_boards_write) failed and then passed on rerun, so they are flaky."
+    }
+  ],
+  "action_items": [
+    {"type": "note", "detail": "In the viewer, the card-viewer-title is now the category and room (e.g. 'Sofa · Living room'). The caption and amount appear in card-viewer-description, and the tags appear as 'Your upload · brass'. I updated the check to assert on the viewer's whole text."},
+    {"type": "note", "detail": "drm1-studio-from-meetings-undo failed because it depends on 'tscheck fix1 cat' PDF uploads that the fixture restore removes. That is a problem with my check, not the app. A new focused check, drm1-woa-no-flat-type-loads, now covers the staff WoA criterion."},
+    {"type": "note", "detail": "Review sheet: the fix1-complex.pdf review showed 30 rows. 2 had no category and showed 'Pick a category to add', and the button read 'Add 28 products'. After I picked a category for one of them, the hint disappeared and the button read 'Add 29 products'. 'Read with AI' was visible and was never pressed. I did not press Add."},
+    {"type": "note", "detail": "Fixture restored: python e1_tests/uitest_drm1_fixture.py ran with exit 0 and removed 5 (the test uploads)."},
+    {"type": "flaky", "detail": "test_tscheck_drm1.py first run: 4 tests failed. On rerun only test_tv_mirrors_opened_upload_masked still failed (the 502 above). The other 3 are flaky."}
+  ],
+  "checks": [
+    {"criterion": "Regression: backend suite", "name": "test_tscheck_drm1.py", "lane": "backend", "status": "failed", "evidence": "19 passed, 1 failed (test_tv_mirrors_opened_upload_masked: tv/media large -> 502). This was consistent over 2 reruns."},
+    {"criterion": "DRM1-VIEWER-CAPTION fixed (JRN-1787)", "name": "drm1-viewer-tv-mirror", "lane": "browser", "status": "failed", "evidence": "VIEWER TEXT 'Sofa · Living room | tscheck lamp tv 476285 budget (amount discussed) | Your upload · brass'; TV caption shown in 8-309 ms with '(amount discussed)' and no 12,000; no new tab. The picture did not load: media large returns 502 (fake:// asset)."},
+    {"criterion": "Staff WoA loads for a flat without a flat type", "name": "drm1-woa-no-flat-type-loads", "lane": "browser", "status": "passed", "evidence": "With 'Saving to' set to family 83932600f4d6, GET /api/woa/items returns 200. The page shows woa-note 'This flat has no type yet — showing all rooms' and woa-count '2394 items'. The meeting 2a030eed3feb WoA Lights aisle loaded 181 cards."},
+    {"criterion": "Review sheet hint", "name": "drm1-review-pick-category-hint", "lane": "browser", "status": "passed", "evidence": "30 rows; 2 hints 'Pick a category to add'; picking a category removed the hint and the button went from Add 28 to Add 29 products. Read with AI was not pressed."},
+    {"criterion": "Regression: JRN-1778 Living room 'Your upload · Replaces'", "name": "drm1-sofa-upload-living-only", "lane": "browser", "status": "passed", "evidence": "Living shows 'Replaces Moonlight paper pendant / Your upload'. Dining is unchanged."},
+    {"criterion": "Regression: fixture restore", "name": "uitest_drm1_fixture.py", "lane": "backend", "status": "passed", "evidence": "exit 0, removed: 5"}
+  ]
+}

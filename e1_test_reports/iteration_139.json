@@ -1,0 +1,118 @@
+{
+ "iteration": 139,
+ "phase": "26 (SEL1)",
+ "passed": 9,
+ "failed": 0,
+ "retest_needed": true,
+ "summary": "All 8 acceptance criteria were tested. 8 browser checks and 2 backend files pass, and no app bugs were found. One test-infrastructure problem needs fixing: the builder's own test file, test_tscheck_sel1.py, deletes the standing older-family fixture when it finishes (details in action_items). The SDET rebuilt that family and updated fixture.json. The first run of sel1-vibe-plan-living failed and passed on rerun; it is recorded as flaky.",
+ "bugs": [],
+ "action_items": [
+  {
+   "type": "test_infra_fixture_destroyed",
+   "severity": "high",
+   "detail": "When test_tscheck_sel1.py finishes, its module fixture calls uitest_sel1_fixture.drop(). drop() deletes every family named 'uitest SEL1 older family', plus board USEL1, its board map and its overrides. That removes the standing older fixture (family e1b260ed7a5e, session aaefd767ab91, now 404 'Presentation not found', ref VV-9B2555F78E66). It also leaves the VV fixture's Living plan briefly without its vibe products (seen at 14:32: GET /api/roomplan/1a5ab5c416c1 returned only the hearted sofa, then the full plan a minute later). Fix: drop() should delete only the ids the test itself created, not everything matching the name. The SDET rebuilt the older family with uitest_sel1_fixture.older(): family efa12c7b5c58, session b82298b33d70. fixture.json 'older' now points to these ids."
+  },
+  {
+   "type": "fixture_cli_broken",
+   "severity": "low",
+   "detail": "`python e1_tests/uitest_sel1_fixture.py` fails with ModuleNotFoundError: storage. It needs PYTHONPATH=/app/backend:/app/backend/e1_tests."
+  },
+  {
+   "type": "flaky_rerun",
+   "severity": "low",
+   "detail": "sel1-vibe-plan-living failed on its first run because /api/roomplan returned the Living room without vibe products (the fixture race described above). It passed on rerun with the same script."
+  },
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "Summary 'Your choices' shows the board and the sofa as picture tiles with no text label, so the board name 'Uitest SEL1 board' is not readable there (JRN-1754 says 'the board'). The Heart plan header does show 'vibe: Uitest SEL1 board'."
+  },
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "WoA has no rug items, so the 'Pick a picture' search for 'rug' returns nothing. The dialog falls back to all categories, as designed, and the check searched 'bench' instead."
+  },
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "The VV standing fixture 1a5ab5c416c1 now has a confirmed v1, made by sel1-vv-confirm-version. The older fixture b82298b33d70 has v1, made by the backend test. Rug is unticked and pictureless again (Undo restored the picture pick)."
+  },
+  {
+   "type": "residue",
+   "severity": "low",
+   "detail": "Rows created by the SDET and still in the DB: tscheck family 126e494a2d5b ('tscheck-sel1rep-*'), unit b53815a2194d in the Olive tower, session 8ef3b6ce7abc (used by sel1-heart-replaces-vibe-sofa). The isolation test deletes its own unit and family itself."
+  }
+ ],
+ "checks": [
+  {
+   "criterion": "JRN-1751 + JRN-1752 vibe products (standing VV fixture)",
+   "name": "sel1-vibe-plan-living",
+   "lane": "browser",
+   "status": "flaky",
+   "evidence": "1st run: plan-room showed only 'SOFA Uitest Specific sofa You chose ♥'. The API returned the same (vibe products missing) during the fixture-drop race. Rerun: coffee-table 'Fluted Oak Drum Coffee Table From your vibe' | rug 'Jute rug Not included' | sofa 'Uitest Specific sofa You chose ♥'"
+  },
+  {
+   "criterion": "JRN-1752 hearted wins + 'Replaces' ~10 s",
+   "name": "sel1-heart-replaces-vibe-sofa",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Own tscheck family on model 1f3d673899e7: vibe sofa (Loveseat) 'From your vibe'. After the heart: 'You chose ♥' + plan-replaces 'Replaces Modern Bouclé Curved Loveseat'. Coffee table and rug stay 'From your vibe'. The Replaces label is gone within 15 s."
+  },
+  {
+   "criterion": "JRN-1753 untick / Undo / untick",
+   "name": "sel1-rug-untick-undo",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Rug: 'Not included' → toast Undo → 'From your vibe' → untick → 'Not included'. Coffee table unchanged."
+  },
+  {
+   "criterion": "JRN-1754 Summary 'Your choices'",
+   "name": "sel1-summary-your-choices",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Living room: COFFEE TABLE Fluted Oak Drum Coffee Table From your vibe / RUG Jute rug Not included / SOFA Uitest Specific sofa You chose ♥. No Loveseat, no ₹. (Board shown only as a picture tile, see note.)"
+  },
+  {
+   "criterion": "JRN-1757 Confirm VV",
+   "name": "sel1-vv-confirm-version",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Heart → hub-confirm → sheet → hub-confirm-anyway: POST /card1/1a5ab5c416c1/confirm 200, toast 'v1 confirmed', Summary 'Your choices' shown. hub-download gave 'tscheck GAL2 SEL1 Olive family v1.pdf'."
+  },
+  {
+   "criterion": "JRN-1758 older family (UI)",
+   "name": "sel1-older-family-plan",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "/present/b82298b33d70 Heart: plan-LIV-sofa 'Your swap' (Minimal Nesting Twin Two-Seater Benches), plan-LIV-tv-unit 'Not included', plan-LIV-coffee-table 'You chose ♥' (one row only), no ₹."
+  },
+  {
+   "criterion": "JRN-1761 TV mirrors Heart plan",
+   "name": "sel1-tv-mirrors-heart-plan",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "/tv paired by code. Staff PATCH chapter=customise → tv-hub visible in 911 ms. Plan shows Fluted Oak Drum Coffee Table, Uitest Specific sofa, 'Not included', with pictures. No ₹ or 'price'."
+  },
+  {
+   "criterion": "Pick a picture + Undo",
+   "name": "sel1-pick-a-picture-undo",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Rug plan-pick-picture → dialog → search 'bench' → picked balcony:bal-79. The picture shows. Owner API sees asset d0c93696…, match 'picked by staff'. Toast Undo → Pick button is back."
+  },
+  {
+   "criterion": "Builder SEL1 suite (resolver, untick, older plan, book, 360 plan, confirm, pick-picture)",
+   "name": "test_tscheck_sel1.py",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "18 passed in 19.5 s. Its teardown deleted the standing older fixture (see action_items)."
+  },
+  {
+   "criterion": "JRN-1754/1760 agreement, JRN-1755/1756 book, JRN-1758 older Confirm + sels, JRN-1761 TV, JRN-1763 isolation, JRN-1762 SHA",
+   "name": "test_tscheck_sel1_sdet.py",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "6 passed. Agreement: GET /roomplan, /book2/{sid}/book and /card1/{sid}/versions/1 list the same Living items for the VV fixture, and the same for the older family incl. 'Living (continued)'. Draft PDF: the Living page has the sofa and coffee table, no Jute rug, no Loveseat; 2D + 3D plan pages; no ₹. Older POST /confirm 200 with projects.sels byte-identical before and after. TV /public/tv/state plan equals /roomplan in <2 s, no prices. Isolation: a new tscheck flat on the same model sees only its own heart. SHA: every pre5 version PDF and frozen selection PDF in /tmp/sel1_before.json is unchanged."
+  }
+ ]
+}

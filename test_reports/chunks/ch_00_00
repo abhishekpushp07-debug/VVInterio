@@ -1,0 +1,7 @@
+/app/backend/e1_tests/test_qa1_zero_spend.py
+/app/backend/e1_tests/test_t1_m57h.py
+/app/backend/e1_tests/test_tscheck_app1_sdet.py
+/app/backend/e1_tests/test_tscheck_app2_book.py
+/app/backend/e1_tests/test_tscheck_app2_upload.py
+/app/backend/e1_tests/test_tscheck_app3_mobile.py
+/app/backend/e1_tests/test_tscheck_app4_present_flat.py

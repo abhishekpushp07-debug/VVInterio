@@ -1,0 +1,31 @@
+{
+ "phase": "28 (VB1 Vibe Board)",
+ "passed": 8,
+ "failed": 1,
+ "retest_needed": true,
+ "bugs": [
+  {"severity": "high", "criterion": "JRN-1823 / JRN-1834 board detail (flagged MB-089)",
+   "title": "The flagged board MB-089 has no 'In this board' section, but its note says the seen pieces are 'above'",
+   "evidence": "GET /api/vb1/boards/MB-089 (Owner) -> 200, in_board: [], flag: \"item list doesn't match picture\", also: 10 listed items (Teak-and-cane sofa, ...). UI: vb-in-board is missing. The note reads 'the pieces seen in the picture are above, its listed pieces are here', so it points to nothing (screenshot vb1-board-detail-failure.png). Expected: MB-089 shows its seen products first. MB-010 is fine: 'In this board' lists Taupe sofa, Cane lounge chair and others with 'Seen in this board'."}
+ ],
+ "action_items": [
+  {"type": "blocked", "item": "JRN-1833 TV mirror at 1920 (row, Show All page 2, board detail, 'Use this vibe' within 2 s). This needs a paired /tv device with a 6-digit code across two browser contexts. Not exercised this iteration; needs a human or a dedicated check."},
+  {"type": "coverage_gap", "item": "JRN-1828 / JRN-1831: Summary 'Your choices' was verified. Not exercised: the Preview book 'Your vibe · Whole home' page, the board picture there, and palette M01 'Use these colours'."},
+  {"type": "coverage_gap", "item": "JRN-1829 untick: the Japandi Living plan has no rug. The check unticks the coffee table instead and checks that Dining keeps its rug. Japandi Living lists bowls, thali, chair, coffee table, console, cushions, lantern and lamp."},
+  {"type": "fixture_ids_changed", "item": "I ran uitest_vb1_fixture.py --reset twice to restore Moonlight after the 'Use this vibe' test. The plain run did not remove the Living room's Japandi choice. The fixture IDs in the briefing are now stale. New IDs: Moonlight family 83932600f4d6 / session 2a030eed3feb; 3-beds family 667dc20ec447 / session c16686cd82ab (see vb1/fixture.json). The fixture is back to a clean state (whole = UVB1M only). Checks vb1-heart-whole-home-fixtures and vb1-use-vibe-room-undo-untick have these IDs hardcoded, and the latter is not rerun-safe without a fixture reset first."},
+  {"type": "note", "item": "Live /api/vb1/boards reports room_boards = 258; tester_facts says 198. All other counts match: 101 vibes, 41 inspirational + 60 palettes, 83 duplicates collapsed, rows 26/20/8/9/4/60."},
+  {"type": "note", "item": "Vibe search for UVB1M or 'Moonlight' returns 0 results, yet /api/vb1/usage counts UVB1M at 2. This is probably deliberate because it is a test-only board. Verified with MB-224 instead: it maps to MB-217 (5 families) and Front desk sees names and masked phones like 97••••6872."},
+  {"type": "improvement", "item": "While a board detail is open, its sticky header and picture intercept clicks on the presentation chapter tabs, so 'Heart' can't be clicked until you press Back."}
+ ],
+ "checks": [
+  {"criterion": "API suite (existing VB1 files)", "name": "test_tscheck_vb1_engine/p123/p14_24/ui_api", "lane": "backend", "status": "passed", "evidence": "24 passed in 13.7s"},
+  {"criterion": "JRN-1821/1822/1830/1832 API: rows, counts, no prices, no UVB1M, usage roles, legacy + snap diffs", "name": "test_tscheck_vb1_matrix.py", "lane": "backend", "status": "passed", "evidence": "5 passed. GET /api/vb1/boards count=101, palette=60, first row 'whole', no duplicate codes per row. GET /api/vb1/usage Consultant -> 403, Front desk -> 200. legacy_plan_diff identical=checked=70 (2 VB1-stamped skipped), newly_changed_since_version=0. snap_diff hearts/versions changed=0."},
+  {"criterion": "JRN-1821/1822 Vibe Board + Show All", "name": "vb1-vibe-board-showall", "lane": "browser", "status": "passed", "evidence": "Hero 'Find your home…' and the whole-home row show; MB-010 card is present and UVB1M is absent. No prices. Show All grid has 25 cards; Next turned the page in 130 ms; ArrowLeft goes back; 'Back to Vibe Board' works; no new tab opened."},
+  {"criterion": "JRN-1823/1834 board detail MB-010 + flagged MB-089", "name": "vb1-board-detail", "lane": "browser", "status": "failed", "evidence": "MB-010: picture, swatches, In this board (Taupe sofa, Cane lounge chair, 'Seen in this board'), Also in this vibe tiles, no prices. MB-089: note shown but vb-in-board is missing (API in_board=[])."},
+  {"criterion": "JRN-1824/1825/1826 Whole home spread + 3-beds hearts", "name": "vb1-heart-whole-home-fixtures", "lane": "browser", "status": "passed", "evidence": "Living: sofa, paper pendant, rug. Dining: oak dining table, pendant, rug. Each bedroom: upholstered bed, bedside table, pendant, rug. 3-beds: 'Uitest Hearted bed 1/2/3 Replaces Moonlight upholstered bed You chose ♥'; Living stays 'From your vibe'."},
+  {"criterion": "JRN-1827/1829 room vibe beats Whole home, Undo, untick", "name": "vb1-use-vibe-room-undo-untick", "lane": "browser", "status": "passed", "evidence": "Clean fixture run: toast 'Living room now uses Japandi' with Undo. Undo removed the Living choice; state GET then showed whole only (verified on the clean run before it re-applied). Living then showed 'THIS ROOM'S VIBE Japandi' products while Dining kept Moonlight. Coffee-table untick in Living -> 'Not included' while the Dining rug was unaffected. Fixture restored with --reset."},
+  {"criterion": "JRN-1828 Summary 'Your choices'", "name": "vb1-summary-your-vibe", "lane": "browser", "status": "passed", "evidence": "Summary: 'Your choices' lists each room with WHOLE HOME VIBE Uitest Moonlight and its products (curved sofa, oak dining table, upholstered bed…). No ₹."},
+  {"criterion": "JRN-1832 Vibe search (Front desk)", "name": "vb1-vibe-search-frontdesk", "lane": "browser", "status": "passed", "evidence": "/studio/vibe-search as Front desk: MB-224 -> 'Kerala Teak Courtyard · MB-217, 5 families', names with masked phones only (97••••6872). Consultant usage 403 is covered by the backend test."},
+  {"criterion": "JRN-1833/1835 TV mirror", "name": "vb1-tv-mirror", "lane": "browser", "status": "blocked", "evidence": "Not run; needs TV pairing across two contexts. snap_diff.json (0 changed hearts/versions) is covered by the backend test."}
+ ]
+}

@@ -1,0 +1,141 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+
+..................................................................s..... [ 76%]
+..........F.FFF.....F.                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_earlier_versions_and_frozen_pdfs_unchanged ________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+o = <httpx.Client object at 0xf9df28f5ead0>
+
+    def test_earlier_versions_and_frozen_pdfs_unchanged(o):
+>       base = json.load(open("/tmp/sel1_before.json"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/sel1_before.json'
+
+e1_tests/test_tscheck_sel1_sdet.py:142: FileNotFoundError
+___________________________ test_load_p75_528_flats ____________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+    def test_load_p75_528_flats():
+        o = client_for("owner@vvinterio.test")
+        sid, liv = FX["session"], FX["spaces_marine"]["Living room"]
+        calls = {
+            "pack": lambda: o.get(f"/vv/flats/{FX['unit']}/pack"),
+            "inspo": lambda: o.get(f"/card1/{sid}/inspo", params={"space": liv}),
+            "hub": lambda: o.get(f"/card1/{sid}/hub"),
+            "copy_preview": lambda: o.post("/vv/copy/preview", json=FX["copy_body"]),
+        }
+        res = {}
+        for k, f in calls.items():
+            r, p = _p75(f)
+>           assert r.status_code == 200, (k, r.status_code, r.text[:200])
+E           AssertionError: ('pack', 404, '{"error":{"status":404,"code":"not_found","message":"Flat not found","reference":"VV-6BA5E54D6F87"}}')
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+e1_tests/test_tscheck_rel1_load.py:35: AssertionError
+___________________________ test_coverage_six_towers ___________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+    def test_coverage_six_towers():
+        o = client_for("owner@vvinterio.test")
+        r = o.get("/vv/coverage", params={"include_tests": True})
+        rows = [x for x in r.json()["rows"] if FX["project"] in json.dumps(x) or "REL1" in str(x.get("project"))]
+        print(len(rows), {x.get("tower") for x in rows})
+        txt = json.dumps(rows)
+        assert r.status_code == 200, r.text[:200]
+        for t in ["Aqua", "Marine", "Olive", "Pearl", "Aries", "Orion"]:
+>           assert t in txt, t
+E           AssertionError: Aqua
+E           assert 'Aqua' in '[]'
+
+e1_tests/test_tscheck_rel1_load.py:49: AssertionError
+----------------------------- Captured stdout call -----------------------------
+0 set()
+______________________________ test_tv_state_fast ______________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+    def test_tv_state_fast():
+        r, p = _p75(lambda: httpx.get(f"{API}/public/tv/state", params={"token": FX["tv"]}), n=20)
+>       assert r.status_code == 200 and p <= 2000, (r.status_code, p)
+E       AssertionError: (410, 22.21010299399495)
+E       assert (410 == 200)
+E        +  where 410 = <Response [410 Gone]>.status_code
+
+e1_tests/test_tscheck_rel1_load.py:54: AssertionError
+________________________ test_drop_orphans_after_purge _________________________
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+
+    def test_drop_orphans_after_purge():
+        import mas1
+        lid = "rel2-orphan-layout"
+>       db.packages.insert_one({"id": "rel2-orphan-pkg", "layout_id": lid})
+
+e1_tests/test_tscheck_rel2_health.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:875: in insert_one
+    self._insert_one(
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:815: in _insert_one
+    self._database.client._retryable_write(
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2099: in _retryable_write
+    return self._retry_with_session(retryable, func, s, bulk, operation, operation_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:1969: in _retry_with_session
+    return self._retry_internal(
+/root/.venv/lib/python3.11/site-packages/pymongo/_csot.py:126: in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2022: in _retry_internal
+    ).run()
+      ^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2890: in run
+    res = self._read() if self._is_read else self._write()
+                                             ^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:3103: in _write
+    return self._func(self._session, conn, self._retryable)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:813: in _insert_command
+    _check_write_command_response(result)
+/root/.venv/lib/python3.11/site-packages/pymongo/helpers_shared.py:365: in _check_write_command_response
+    _raise_last_write_error(write_errors)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+write_errors = [{'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: test_database.packages index: one_look_... "rel2-orphan-layout", theme: null, style_no: null }', 'keyPattern': {'layout_id': 1, 'theme': 1, 'style_no': 1}, ...}]
+
+    def _raise_last_write_error(write_errors: list[Any]) -> NoReturn:
+        # If the last batch had multiple errors only report
+        # the last error to emulate continue_on_error.
+        error = write_errors[-1]
+        if error.get("code") == 11000:
+>           raise DuplicateKeyError(error.get("errmsg"), 11000, error)
+E           pymongo.errors.DuplicateKeyError: E11000 duplicate key error collection: test_database.packages index: one_look_per_flat_type_style dup key: { layout_id: "rel2-orphan-layout", theme: null, style_no: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: test_database.packages index: one_look_per_flat_type_style dup key: { layout_id: "rel2-orphan-layout", theme: null, style_no: null }', 'keyPattern': {'layout_id': 1, 'theme': 1, 'style_no': 1}, 'keyValue': {'layout_id': 'rel2-orphan-layout', 'theme': None, 'style_no': None}}
+
+/root/.venv/lib/python3.11/site-packages/pymongo/helpers_shared.py:335: DuplicateKeyError
+=============================== warnings summary ===============================
+../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED e1_tests/test_tscheck_sel1_sdet.py::test_earlier_versions_and_frozen_pdfs_unchanged
+FAILED e1_tests/test_tscheck_rel1_load.py::test_load_p75_528_flats - Assertio...
+FAILED e1_tests/test_tscheck_rel1_load.py::test_coverage_six_towers - Asserti...
+FAILED e1_tests/test_tscheck_rel1_load.py::test_tv_state_fast - AssertionErro...
+FAILED e1_tests/test_tscheck_rel2_health.py::test_drop_orphans_after_purge - ...
+5 failed, 88 passed, 1 skipped, 2 warnings in 45.27s

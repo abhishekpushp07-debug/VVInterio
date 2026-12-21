@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.276" timestamp="2026-12-20T19:43:56.948833+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_p4_sites" name="test_sites_units" time="0.800"><failure message="AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Differing items:&#10;  {'total': 529} != {'total': 528}&#10;  {'mapped': 463} != {'mapped': 462}&#10;  Use -v to get more diff">designer = &lt;httpx.Client object at 0xfa9b8c1dc410&gt;
+
+    def test_sites_units(designer):
+        s = designer.get("/sites", params={"q": "AH"}).json()["sites"]
+        assert [x["name"] for x in s] == ["Aranya Heights"]
+        v = designer.get(f"/sites/{s[0]['id']}").json()
+&gt;       assert v["coverage"] == {"total": 528, "mapped": 462, "unmapped": 66}
+E       AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'total': 529} != {'total': 528}
+E         {'mapped': 463} != {'mapped': 462}
+E         Use -v to get more diff
+
+e1_tests/test_tscheck_p4_sites.py:5: AssertionError</failure></testcase></testsuite></testsuites>

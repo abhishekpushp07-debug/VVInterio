@@ -1,0 +1,12 @@
+/app/backend/e1_tests/test_tscheck_copy1_qa.py
+/app/backend/e1_tests/test_tscheck_copy1x.py
+/app/backend/e1_tests/test_tscheck_cost1.py
+/app/backend/e1_tests/test_tscheck_cost1_sdet.py
+/app/backend/e1_tests/test_tscheck_cus1.py
+/app/backend/e1_tests/test_tscheck_cus2_agreement.py
+/app/backend/e1_tests/test_tscheck_cus2_deal.py
+/app/backend/e1_tests/test_tscheck_cus2_payments.py
+/app/backend/e1_tests/test_tscheck_cus2_privacy.py
+/app/backend/e1_tests/test_tscheck_cus2r_gst_concurrency.py
+/app/backend/e1_tests/test_tscheck_cus3.py
+/app/backend/e1_tests/test_tscheck_cus4.py

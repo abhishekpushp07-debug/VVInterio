@@ -1,0 +1,411 @@
+47 done · 11.1/s
+526 done · 15.0/s
+1000 done · 15.2/s
+1473 done · 15.3/s
+1946 done · 15.4/s
+2420 done · 15.4/s
+2896 done · 15.3/s
+3372 done · 14.8/s
+3847 done · 14.5/s
+4324 done · 14.3/s
+4803 done · 14.3/s
+518 done · 9.2/s
+993 done · 10.5/s
+1470 done · 11.4/s
+1943 done · 11.6/s
+2419 done · 12.0/s
+2894 done · 12.4/s
+3371 done · 12.3/s
+3840 done · 12.4/s
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+Traceback (most recent call last):
+  File "/app/backend/curation_env/lib1_clip.py", line 110, in <module>
+    main()
+  File "/app/backend/curation_env/lib1_clip.py", line 100, in main
+    "palette": Q.palette(im), "blur": round(float(Q.blur_score(im)), 1), "phash": Q.phash(im), "emb": e.astype(np.float16).tobytes(),
+               ^^^^^^^^^^^^^
+  File "/app/backend/curation_env/../pictures_quality.py", line 65, in palette
+    _, labels, centers = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/core/src/kmeans.cpp:259: error: (-2:Unspecified error) in function 'double cv::kmeans(InputArray, int, InputOutputArray, TermCriteria, int, int, OutputArray)'
+> There can't be more clusters than elements (expected: 'N >= K'), where
+>     'N' is 4
+> must be greater than or equal to
+>     'K' is 5
+
+521 done · 15.0/s
+994 done · 14.8/s
+1472 done · 14.9/s
+1951 done · 15.0/s
+2428 done · 15.0/s
+2901 done · 14.6/s
+3380 done · 14.6/s
+3854 done · 14.6/s
+4330 done · 14.5/s
+4808 done · 14.5/s
+5283 done · 14.6/s
+5804 done · 14.4/s
+6279 done · 14.3/s
+6753 done · 14.1/s
+7230 done · 14.0/s
+7706 done · 13.8/s
+8179 done · 13.7/s
+8656 done · 13.8/s
+9125 done · 13.8/s
+9601 done · 13.9/s
+lib1 clip pass complete 9993
+480 done · 8.7/s
+lib1 clip pass complete 839
+lib1 clip pass complete 0
+480 done · 8.3/s
+lib1 clip pass complete 600
+lib1 clip pass complete 0
+9 done · 2.8/s
+14 done · 2.6/s
+23 done · 3.3/s
+31 done · 3.7/s
+2 done · 0.6/s
+8 done · 1.6/s
+13 done · 2.0/s
+lib1 clip pass complete 13
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory
+nice: ‘/root/vv-curation-venv/bin/python’: No such file or directory

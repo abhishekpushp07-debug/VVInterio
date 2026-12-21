@@ -1,0 +1,12 @@
+/app/backend/e1_tests/test_tscheck_hot1_meeting.py
+/app/backend/e1_tests/test_tscheck_hrt1.py
+/app/backend/e1_tests/test_tscheck_hrt1_gaps.py
+/app/backend/e1_tests/test_tscheck_id3_pictures.py
+/app/backend/e1_tests/test_tscheck_ind2.py
+/app/backend/e1_tests/test_tscheck_ind2_sdet.py
+/app/backend/e1_tests/test_tscheck_ind2_sdet2.py
+/app/backend/e1_tests/test_tscheck_insp1.py
+/app/backend/e1_tests/test_tscheck_insp1_gallery_filters.py
+/app/backend/e1_tests/test_tscheck_insp2.py
+/app/backend/e1_tests/test_tscheck_insp2_hide_sdet.py
+/app/backend/e1_tests/test_tscheck_insp5.py
