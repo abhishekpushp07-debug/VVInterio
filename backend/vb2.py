@@ -254,6 +254,9 @@ async def warm():
     """Startup: check the covers in the background (the Vibe Board shows checked boards; the rest join when checked)."""
     try:
         await asyncio.sleep(5)
+        if await db.settings.find_one({"id": "jobs_pause", "vb2": True}, {"_id": 1}):  # deploy pause
+            log.info("vb2 gate warm paused (jobs_pause)")
+            return
         r = await gate_refresh()
         log.info("vb2 gate %s", r)
     except Exception:  # noqa: BLE001

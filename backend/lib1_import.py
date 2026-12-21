@@ -311,6 +311,8 @@ async def _finish(job, db):
 
 async def resume_running(db=main_db):
     """Startup: a job that was running when the backend stopped carries on from its stage."""
+    if await db.settings.find_one({"id": "jobs_pause", "lib1": True}, {"_id": 1}):  # deploy pause
+        return
     async for j in db.lib1_import_jobs.find({"state": "running"}, {"_id": 0, "id": 1}):
         log.info("lib1 import %s resumes after restart", j["id"])
         _spawn(j["id"], db)
