@@ -21,10 +21,12 @@ def o():
 def test_live_setup_steps_tick_from_state(o):
     d = o.get("/live1/setup").json()
     st = {s["id"]: s for s in d["steps"]}
-    for k in ("import", "hj_import", "vibe_import", "vibe_504", "hj_372"):
+    for k in ("import", "hj_import", "vibe_import", "vibe_504", "hj_count"):
         assert k in st, list(st)
     assert st["vibe_504"]["done"] is (st["vibe_504"]["detail"]["vibes"] == 504) and st["vibe_504"]["detail"]["vibes"] == 504
-    assert st["hj_372"]["done"] is True and st["hj_372"]["detail"]["jewels"] == 372 and st["hj_import"]["done"] and st["vibe_import"]["done"]
+    hjc = st["hj_count"]  # REL3/HJ5: "Home Jewels shows N" — N is the published bundle on live, the bundle rule's count on preview
+    n = __import__("uitest_card1_fixture").db.hj_items.count_documents({"status": "approved", "uitest": {"$exists": False}, "fixture": {"$exists": False}})
+    assert hjc["done"] is True and hjc["detail"] == {"jewels": n, "bundle": n} and hjc["label"] == f"Home Jewels shows {n}" and st["hj_import"]["done"] and st["vibe_import"]["done"]
     assert client_for("designer@vvinterio.test").get("/live1/setup").status_code == 403
 
 

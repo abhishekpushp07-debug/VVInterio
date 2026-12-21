@@ -185,7 +185,8 @@ async def setup(request: Request, user=Depends(owner)):
     owner_ok = user["role"] == "Owner" and (not live or user.get("email", "").lower() == "mani@vvinterio.com")
     looked = st.get("looked_version") == VERSION
     import vb1  # LIVE1 P38: each import step ticks from what this site really has
-    hj = await db.hj_items.count_documents({"status": "approved", "uitest": {"$exists": False}, "fixture": {"$exists": False}, "source": {"$ne": "upload"}})  # HJ4 uploads are extra  # what the Home Jewels page shows (bundle rule)
+    hj = await db.hj_items.count_documents({"status": "approved", "uitest": {"$exists": False}, "fixture": {"$exists": False}})  # the bundle rule (approved, incl. HJ4 uploads)
+    hj_n = await hj_target(live, hj)
     hv, ds = await db.vibe_boards.count_documents({}), await db.boards.count_documents({"type": "design"})
     looks = len(await vb1.merged())
     hjb = await db.hj_bundle_imports.find_one({"reverted_at": None}, {"_id": 0, "id": 1}, sort=[("at", -1)])
@@ -201,7 +202,7 @@ async def setup(request: Request, user=Depends(owner)):
         {"id": "hj_import", "label": "Home Jewels imported", "done": hj > 0, "detail": {"approved": hj, "batch": (hjb or {}).get("id")}, "go": "/studio/library-import"},
         {"id": "vibe_import", "label": "Vibe boards imported", "done": hv > 0, "detail": {"home_vibe": hv, "designs": ds, "batch": (vbb or {}).get("id")}, "go": "/studio/library-import"},
         {"id": "vibe_504", "label": "The Vibe Board shows 504 vibes", "done": looks == 504, "detail": {"vibes": looks}, "go": "/studio/vibe-sources"},
-        {"id": "hj_372", "label": "Home Jewels shows 372", "done": hj == 372, "detail": {"jewels": hj}, "go": "/studio/home-jewels"},
+        {"id": "hj_count", "label": f"Home Jewels shows {hj_n}", "done": bool(hj_n) and hj >= hj_n, "detail": {"jewels": hj, "bundle": hj_n}, "go": "/studio/home-jewels"},
         {"id": "reader", "label": "The live reader is ON", "done": bool(sw.get("lib1_live")), "detail": {"on": bool(sw.get("lib1_live")), "month_inr": spend}, "go": "/studio/ai"},
         {"id": "fresh", "label": "Fresh start (optional, status only)", "done": None, "status_only": True, "detail": fr, "go": "/studio/fresh-start"},
         {"id": "looked", "label": "Looked at the new parts", "done": looked, "manual": True, "go": "/gallery",
@@ -210,6 +211,26 @@ async def setup(request: Request, user=Depends(owner)):
     all_done = all(s["done"] for s in need)
     return {"env": "live" if live else "preview", "label": "Live" if live else "Preview", "version": VERSION, "steps": steps, "all_done": all_done,
             "auto_show": not all_done and st.get("dismissed_version") != VERSION, "dismissed": st.get("dismissed_version") == VERSION}
+
+
+_HJN = {"at": 0.0, "n": None}
+
+
+async def hj_target(live, here):
+    """REL3/HJ5: N = the jewels in the published bundle (preview/bundles/hj-latest.json; read ≤ once per 5 min) on live; on preview, what a publish carries now."""
+    import json as _j
+    import time as _t
+    if not live:
+        return here
+    if _t.time() - _HJN["at"] > 300:
+        import lib1_live
+        import supa1
+        try:
+            _HJN["n"] = _j.loads((await run_in_threadpool(supa1.read, supa1.sb_path(lib1_live.HJ_POINTER), False))[0]).get("jewels")
+        except Exception:  # noqa: BLE001 — no pointer yet: fall back to the count that was shipped before HJ5
+            _HJN["n"] = _HJN["n"] or 372
+        _HJN["at"] = _t.time()
+    return _HJN["n"]
 
 
 class Tick(BaseModel):

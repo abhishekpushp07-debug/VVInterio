@@ -37,3 +37,15 @@ def test_odd_rows_never_500(odd):
     assert c.get(f"/societies/{odd}/matrix").status_code == 200
     assert c.get("/moodboards").status_code == 200 and BOARD not in {b["code"] for b in c.get("/moodboards").json()["boards"]}
     assert httpx.get(f"{BASE}/public/sitemap.xml", timeout=60).status_code == 200
+
+
+def test_live_setup_hj_target_reads_the_bundle_pointer(monkeypatch):
+    import asyncio
+    import json
+    import live1
+    import supa1
+    monkeypatch.setattr(supa1, "read", lambda path, *a: (json.dumps({"jewels": 1234}).encode(), "application/json"))
+    live1._HJN.update(at=0.0, n=None)
+    run = asyncio.new_event_loop().run_until_complete
+    assert run(live1.hj_target(True, 999)) == 1234 and run(live1.hj_target(False, 385)) == 385
+    live1._HJN.update(at=0.0, n=None)
