@@ -87,6 +87,102 @@ def scene_scan(pg):
     print(f"Show All scan: {pages} pages, {cards} cards, without a loaded picture: {len(bad)}", bad[:10])
 
 
+def scene_detail(pg):
+    errs = []
+    pg.on("console", lambda m: m.type == "error" and errs.append(m.text[:160]))
+    pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+    board(pg, 1280)
+    pg.fill('[data-testid="vb-search"]', "burgundy")
+    pg.click('[data-testid$="-LUX-22-open"]')
+    pg.wait_for_selector('[data-testid="vb-detail-title"]')
+    pg.wait_for_selector('[data-testid="vb-detail-picture"]')
+    shot(pg, "b_1280_design_LUX-22_detail")
+    pg.keyboard.press("Escape")
+    pg.goto(f"{URL}/present/{SID}")
+    pg.wait_for_selector('[data-testid="present-chapters"]')
+    pg.click('[data-testid="present-chapters-indesign"]')
+    pg.wait_for_selector('[data-testid="vb-board"]')
+    pg.fill('[data-testid="vb-search"]', "jaipur")
+    pg.click('[data-testid$="-MB-207-open"]')
+    pg.wait_for_selector('[data-testid="vb-detail-looks"]')
+    pg.click('[data-testid="vb-detail-look-1"]')
+    pg.wait_for_selector('[data-testid="vb-detail-look-1"][aria-pressed="true"]')
+    pg.wait_for_selector('[data-testid="vb-detail-picture"]')
+    shot(pg, "b_1280_homevibe_look_detail")
+    print("console errors:", errs)
+
+
+def scene_jewels(pg):
+    out = "/app/memory/product/hj2/shots"
+    os.makedirs(out, exist_ok=True)
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+    for w in (1280, 390):
+        pg.set_viewport_size({"width": w, "height": 900})
+        pg.goto(f"{URL}/present/{SID}")
+        pg.wait_for_selector('[data-testid="present-chapters-jewels"]', timeout=30000)
+        pg.click('[data-testid="present-chapters-jewels"]')
+        pg.wait_for_selector('[data-testid^="jewels-aisle-"]', timeout=30000)
+        pg.locator('[data-testid^="jewels-aisle-"]').first.scroll_into_view_if_needed()
+        pg.wait_for_timeout(3000)
+        pg.screenshot(path=f"{out}/evening_{w}_categories.jpeg", type="jpeg", quality=55)
+        imgs = pg.evaluate("() => [...document.querySelectorAll('[data-testid^=jewel-] img')].map((i) => [i.complete, i.naturalWidth])")
+        ids = pg.evaluate("() => [...document.querySelectorAll('[data-testid^=jewel-]')].map((e) => e.getAttribute('data-testid'))")
+        print(w, "jewel tiles", len(ids), "uitest tiles", sum("uhj3" in i for i in ids), "images loaded", sum(1 for c, n in imgs if c and n > 0), "of", len(imgs))
+        pg.click('[data-testid="jewels-grid-toggle"]')
+        pg.wait_for_selector('[data-testid="jewels-grid"]')
+        pg.locator('[data-testid="jewels-grid"]').scroll_into_view_if_needed()
+        pg.wait_for_timeout(3000)
+        pg.screenshot(path=f"{out}/evening_{w}_category_open.jpeg", type="jpeg", quality=55)
+        h = pg.locator('[data-testid="jewels-grid"] [data-testid^="card-heart-jewel:"]').first
+        h.scroll_into_view_if_needed()
+        h.click()
+        pg.get_by_role("button", name="Save", exact=True).click()
+        pg.wait_for_timeout(2500)
+        print(w, "heart pressed:", h.get_attribute("aria-pressed"), "| tray:", pg.inner_text('[data-testid="jewels-tray"]')[:60].replace("\n", " "))
+        pg.screenshot(path=f"{out}/evening_{w}_heart.jpeg", type="jpeg", quality=55)
+        from uitest_live1_fixture import db as _db
+        _db.card1_selections.delete_many({"family_id": "83932600f4d6", "key": {"$regex": "^jewel:"}})  # the fixture family's test heart
+    print("page errors:", errs)
+
+
+def scene_use(pg):
+    """Use this vibe from a Design and from a Home Vibe look, in a browser, then take it off again (Undo toast)."""
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+    for q, card in (("burgundy", "LUX-22"), ("jaipur", "MB-207")):
+        board(pg, 1280)
+        pg.fill('[data-testid="vb-search"]', q)
+        pg.click(f'[data-testid$="-{card}-open"]')
+        pg.wait_for_selector('[data-testid="vb-detail-title"]')
+        if card == "MB-207":
+            pg.click('[data-testid="vb-detail-look-1"]')
+            pg.wait_for_selector('[data-testid="vb-detail-look-1"][aria-pressed="true"]')
+        pg.click('[data-testid="vb-detail-use"]')
+        pg.wait_for_selector('[data-testid="vb-use-picker"]')
+        pg.locator('[data-testid^="vb-use-room-"]').first.click()
+        pg.click('[data-testid="vb-use-save"]')
+        pg.wait_for_selector('[data-testid="vb-use-picker"]', state="detached", timeout=15000)
+        pg.wait_for_timeout(800)
+        shot(pg, f"b_1280_use_{card}")
+        print(card, "use saved; error shown:", pg.locator('[data-testid="vb-use-error"]').count())
+    from uitest_live1_fixture import db as _db
+    n = _db.card1_selections.delete_many({"family_id": "83932600f4d6", "key": {"$in": ["board:LUX-22"]}}).deleted_count + _db.card1_selections.delete_many({"family_id": "83932600f4d6", "key": {"$regex": "^board:VB-"}}).deleted_count
+    print("fixture vibe choices removed:", n, "page errors:", errs)
+
+
+def scene_import(pg):
+    pg.set_viewport_size({"width": 1280, "height": 1100})
+    pg.goto(f"{URL}/studio/library-import")
+    pg.wait_for_selector('[data-testid="hj-import-dry"]', timeout=30000)
+    pg.click('[data-testid="library-import-dry"]')
+    pg.wait_for_selector('[data-testid="library-import-dry-result"]', timeout=200000)
+    pg.click('[data-testid="hj-import-dry"]')
+    pg.wait_for_selector('[data-testid="hj-import-dry-result"]', timeout=60000)
+    pg.screenshot(path="/app/memory/product/hj2/shots/evening_import_dry_runs.jpeg", type="jpeg", quality=55, full_page=True)
+    print("import dry runs shown:", pg.inner_text('[data-testid="hj-import-dry-result"]')[:200].replace("\n", " | "))
+
+
 def scene_s(pg):
     pg.set_viewport_size({"width": 1280, "height": 1000})
     pg.goto(f"{URL}/studio/vibe-sources")
@@ -106,7 +202,7 @@ def main(which):
         pg.fill('[data-testid="signin-password-input"]', PW)
         pg.press('[data-testid="signin-password-input"]', "Enter")
         pg.wait_for_selector('[data-testid="signin-form"]', state="detached", timeout=30000)
-        {"a": scene_a, "s": scene_s, "scan": scene_scan}[which](pg)
+        {"a": scene_a, "s": scene_s, "scan": scene_scan, "detail": scene_detail, "jewels": scene_jewels, "use": scene_use, "import": scene_import}[which](pg)
         b.close()
 
 

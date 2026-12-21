@@ -64,7 +64,7 @@ async def s_download(job, db, tick):
     import lib1_live
     import supa1
     from storage import get_object
-    ptr = json.loads((await run_in_threadpool(get_object, supa1.sb_path(lib1_live.POINTER)))[0])
+    ptr = json.loads((await run_in_threadpool(supa1.read, supa1.sb_path(lib1_live.POINTER), False))[0])
     await tick(0, 1, force=True)
     data = (await run_in_threadpool(get_object, ptr["path"]))[0]
     _fail_here(job, "download")

@@ -8,6 +8,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends
+from starlette.concurrency import run_in_threadpool
 from PIL import Image
 
 import taxonomy as tx
@@ -317,7 +318,7 @@ async def _stored_bundle():
     from starlette.concurrency import run_in_threadpool
     from storage import get_object
     try:
-        ptr = _j.loads((await run_in_threadpool(get_object, supa1.sb_path(POINTER)))[0])
+        ptr = _j.loads((await run_in_threadpool(supa1.read, supa1.sb_path(POINTER), False))[0])
         return ptr, _j.loads(gzip.decompress((await run_in_threadpool(get_object, ptr["path"]))[0]))
     except Exception as e:  # noqa: BLE001
         raise AppError(404, "No library bundle from preview yet — publish one in preview first") from e
@@ -411,3 +412,58 @@ async def undo_job(batch: str, user=Depends(owner)):
         raise AppError(404, "No finished import with that batch to undo")
     j = await lib1_import.start("undo", user["name"], batch=batch)
     return lib1_import.progress(j)
+
+
+# ---------- evening release: Home Jewels part of "Import library from preview" ----------
+HJ_POINTER = "preview/bundles/hj-latest.json"
+
+
+@router.post("/hj/publish", summary="Preview (Owner): publish the APPROVED Home Jewels by sb:// reference to preview/bundles/hj-<date>.json.gz + latest pointer")
+async def hj_publish(user=Depends(owner)):
+    import gzip as _gz
+    import json as _j
+    import hj2_bundle
+    import supa1
+    b = await hj2_bundle.export_ref(db)
+    b["made_at"] = now_iso()
+    data = _gz.compress(_j.dumps(b, default=str).encode())
+    day = b["made_at"][:10]
+    put = await run_in_threadpool(supa1.put_bytes, f"preview/bundles/hj-{day}.json.gz", data, "application/gzip", "bundles")
+    ptr = {"path": put["path"], "made_at": b["made_at"], "jewels": len(b["items"]), "bytes": len(data)}
+    await run_in_threadpool(supa1.put_bytes, HJ_POINTER, _j.dumps(ptr).encode(), "application/json", "bundles")
+    return ptr
+
+
+async def _hj_stored():
+    import gzip as _gz
+    import json as _j
+    import supa1
+    from storage import get_object
+    try:
+        ptr = _j.loads((await run_in_threadpool(supa1.read, supa1.sb_path(HJ_POINTER), False))[0])
+        return ptr, _j.loads(_gz.decompress((await run_in_threadpool(get_object, ptr["path"]))[0]))
+    except Exception:  # noqa: BLE001
+        raise AppError(404, "No Home Jewels bundle published from preview yet")
+
+
+class HjIn(__import__("pydantic").BaseModel):
+    dry_run: bool = True
+    confirm: str = ""
+
+
+@router.post("/hj/import-from-preview", summary="Live (Owner): Home Jewels from preview — dry run → typed IMPORT → apply; insert-only, never overwrites a live jewel")
+async def hj_import(b: HjIn, user=Depends(owner)):
+    import hj2_bundle
+    if not b.dry_run and b.confirm != "IMPORT":
+        raise AppError(400, "Type IMPORT to apply", fields=["confirm"])
+    ptr, m = await _hj_stored()
+    r = await hj2_bundle.import_ref(db, m, dry_run=b.dry_run)
+    if not b.dry_run:
+        await db.hj_bundle_imports.update_one({"id": r["batch"]}, {"$set": {"by": user["name"], "bundle_made_at": ptr.get("made_at")}})
+    return {**r, "bundle": {"made_at": ptr.get("made_at"), "jewels": ptr.get("jewels")}}
+
+
+@router.post("/hj/undo/{batch}", summary="Live (Owner): undo one Home Jewels import exactly")
+async def hj_undo(batch: str, user=Depends(owner)):
+    import hj2_bundle
+    return await hj2_bundle.revert_ref(db, batch)

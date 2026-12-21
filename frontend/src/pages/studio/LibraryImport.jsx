@@ -8,6 +8,45 @@ import { PageHead } from "../../components/glass";
 const btn = "min-h-[44px] rounded-full px-6 text-sm font-semibold transition-opacity disabled:opacity-40";
 
 export default function LibraryImport() {
+  return <div className="space-y-8" data-testid="library-import-page">
+    <LibraryPart />
+    <HomeJewelsPart />
+  </div>;
+}
+
+function HomeJewelsPart() {
+  const [dry, setDry] = useState(null);
+  const [typed, setTyped] = useState("");
+  const [done, setDone] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const run = async (fn) => { setBusy(true); try { await fn(); } catch (e) { toast.error(errWithRef(e, "That didn't work")); } finally { setBusy(false); } };
+  const publish = () => run(async () => { const r = await api.post("/lib1/live/hj/publish"); toast.success(`Published · ${r.data.jewels} approved jewels`); });
+  const dryRun = () => run(async () => { setDone(null); setDry((await api.post("/lib1/live/hj/import-from-preview", { dry_run: true })).data); });
+  const apply = () => run(async () => { const r = await api.post("/lib1/live/hj/import-from-preview", { dry_run: false, confirm: typed }); setDone(r.data); setDry(null); setTyped(""); toast.success(`${r.data.jewels_to_add} Home Jewels added`); });
+  const undo = () => run(async () => { await api.post(`/lib1/live/hj/undo/${done.batch}`); setDone(null); toast("Home Jewels import undone"); });
+  const rows = (r) => [["Jewels in the bundle", r.jewels_in_bundle], ["Already here (kept as they are)", r.jewels_already_here], ["Jewels to add", r.jewels_to_add], ["Pictures to add", r.assets_to_add], ["Colour palettes", r.palettes_to_add], ["Categories", r.categories_to_add]];
+  return <section className="max-w-2xl space-y-4 rounded-[28px] bg-white/80 p-6 ring-1 ring-ink/10" data-testid="hj-import">
+    <h2 className="font-serif text-2xl text-ink">Home Jewels</h2>
+    <p className="text-sm text-ink/70">Brings in the approved Home Jewels from preview with their pictures, credits and colours. It only adds — a jewel already on this site is never changed.</p>
+    <div className="flex flex-wrap gap-2">
+      <button type="button" disabled={busy} onClick={dryRun} className={`${btn} bg-ink text-white`} data-testid="hj-import-dry">Dry run</button>
+      <button type="button" disabled={busy} onClick={publish} className={`${btn} text-ink ring-1 ring-ink/20`} data-testid="hj-import-publish">Publish Home Jewels (preview)</button>
+    </div>
+    {dry && <div className="space-y-3 rounded-2xl bg-paper p-4" data-testid="hj-import-dry-result">
+      <p className="text-sm font-semibold text-ink">Bundle from {String(dry.bundle?.made_at || "").slice(0, 16).replace("T", " ")}</p>
+      <ul className="grid grid-cols-2 gap-1 text-sm text-ink/80">{rows(dry).map(([k, v]) => <li key={k}>{k}: <b>{v}</b></li>)}</ul>
+      <label className="block text-sm text-ink/70">Type IMPORT to apply
+        <input value={typed} onChange={(e) => setTyped(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-xl bg-white px-3 ring-1 ring-ink/15" data-testid="hj-import-confirm" /></label>
+      <button type="button" disabled={busy || typed !== "IMPORT"} onClick={apply} className={`${btn} bg-ink text-white`} data-testid="hj-import-apply">Import Home Jewels</button>
+    </div>}
+    {done && <div className="space-y-2 rounded-2xl bg-paper p-4" data-testid="hj-import-done">
+      <p className="text-sm font-semibold text-ink">Added {done.jewels_to_add} Home Jewels (batch {done.batch.slice(0, 8)}).</p>
+      <button type="button" disabled={busy} onClick={undo} className={`${btn} text-ink ring-1 ring-ink/20`} data-testid="hj-import-undo">Undo this import</button>
+    </div>}
+  </section>;
+}
+
+function LibraryPart() {
   const [dry, setDry] = useState(null);
   const [typed, setTyped] = useState("");
   const [done, setDone] = useState(null);

@@ -62,7 +62,7 @@ def test_moment_setting_toggle_restores(c):
 
 def test_empty_room_message(c):
     d = c.get(f"/hj3/{C}/store", params={"room": "1e96752073"}).json()  # Kids' bedroom: no uhj3 jewel tagged
-    assert d["items"] == [], [i["title"] for i in d["items"]]
+    assert [i for i in d["items"] if i["id"].startswith("uhj3-")] == [], [i["title"] for i in d["items"]]  # (real approved jewels may fill it since 21 Dec)
 
 
 def test_isolation_two_families_same_model(c):

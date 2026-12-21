@@ -50,9 +50,12 @@ async def put_settings(b: SettingsIn, user=Depends(owner)):
 async def approved():
     if time.time() - _CACHE["at"] > 15:
         _CACHE["rows"] = await db.hj_items.find({"status": "approved", "asset_id": {"$ne": None}}, {"_id": 0, "id": 1, "category": 1, "tags": 1, "jewel_title": 1, "description": 1,
-                                                                                                    "author": 1, "licence": 1, "asset_id": 1, "score": 1}).to_list(5000)
+                                                                                                    "author": 1, "licence": 1, "asset_id": 1, "score": 1, "uitest": 1}).to_list(5000)
         _CACHE["at"] = time.time()
-    return _CACHE["rows"]
+    import supa1
+    if supa1.ENVF.get() == "local":  # local API tests still see the uitest fixture jewels
+        return _CACHE["rows"]
+    return [r for r in _CACHE["rows"] if not r.get("uitest")]  # evening release: a meeting never shows a test jewel
 
 
 def room_tag(name):

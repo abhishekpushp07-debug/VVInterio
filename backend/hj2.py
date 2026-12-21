@@ -186,7 +186,7 @@ async def run_tags(rep):
 
 # ---------- Studio API ----------
 owner, reviewer = hj1.owner, hj1.reviewer
-SNAP = ["status", "approved_by", "approved_at", "reviewed_by", "reviewed_at", "reason_label", "tags", "tag_conf", "check_tags", "jewel_title", "description"]
+SNAP = ["category", "status", "approved_by", "approved_at", "reviewed_by", "reviewed_at", "reason_label", "tags", "tag_conf", "check_tags", "jewel_title", "description"]
 
 
 def out(i):

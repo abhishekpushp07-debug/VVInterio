@@ -32,7 +32,7 @@ export function useVibeState(sid) {
   useEffect(() => { load(); }, [load]);
   const inUse = useCallback((v) => {
     const codes = new Set([v.code, ...(v.boards || []).map((b) => b.code)]);
-    const names = Object.entries(v.colours_only ? st.colours || {} : st.use).filter(([, u]) => codes.has(u.code) || (v.board_codes || []).includes(u.code)).map(([k]) => (k === "whole" ? "Whole home" : st.spaces.find((s) => s.id === k)?.name)).filter(Boolean);
+    const names = Object.entries(v.colours_only ? st.colours || {} : st.use).filter(([, u]) => codes.has(u.code) || (v.board_codes || []).includes(u.code) || (v.look_codes || []).some((c) => u.code === c || u.code.startsWith(`${c}@`))).map(([k]) => (k === "whole" ? "Whole home" : st.spaces.find((s) => s.id === k)?.name)).filter(Boolean);
     return names.length ? (names.length > 2 ? `${names[0]} +${names.length - 1}` : names.join(" · ")) : null;
   }, [st]);
   return { st, load, inUse };

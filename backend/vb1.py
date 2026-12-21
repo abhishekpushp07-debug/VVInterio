@@ -237,7 +237,7 @@ def card(v):
     """A light Vibe Board card (no prices, no product lists)."""
     return {"code": v["code"], "title": v["title"], "style": v["style"], "source": v["source"], "family": v["family"], "palette": v["palette"][:6],
             "colours_only": v["colours_only"], "whole_home": v["whole_home"], "rooms": [b["room"] for b in v["boards"]], "story": v.get("story"),
-            "board_codes": [b["code"] for b in v["boards"]] + [lk["code"] for lk in v.get("looks") or [] if lk["code"] != v["code"]], "dupes": v["dupes"],
+            "board_codes": [b["code"] for b in v["boards"]], "look_codes": [lk["code"] for lk in v.get("looks") or [] if lk["code"] != v["code"]], "dupes": v["dupes"],
             "thumb_url": media(v["asset_id"]), "large_url": media(v["asset_id"], "large"), "asset_id": v["asset_id"],
             "level": v.get("level"), "mood_words": (v.get("mood_words") or [])[:6], "colour_families": v.get("colour_families") or [], "room_kinds": v.get("room_kinds") or [],
             "looks": len(v.get("looks") or []) or 1}
