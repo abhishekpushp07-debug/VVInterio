@@ -11,6 +11,7 @@ const perPage = () => (window.innerWidth >= 1280 ? 25 : window.innerWidth >= 102
 export function ShowAll({ row, inUse, onOpen, onUse, onClose, onPage }) {
   const [per, setPer] = useState(perPage);
   const [page, setPage] = useState(0);
+  useEffect(() => { setPage(0); }, [row.key, row.boards.length]);
   const pages = Math.max(1, Math.ceil(row.boards.length / per));
   const list = useMemo(() => row.boards.slice(page * per, page * per + per), [row, page, per]);
   const touch = useRef(null);

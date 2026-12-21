@@ -224,6 +224,8 @@ app.include_router(drm1.router)
 app.include_router(clientlog.router)
 import live1  # noqa: E402
 app.include_router(live1.router)
+import vb2 as _vb2  # noqa: E402
+app.include_router(_vb2.router)
 import fix1  # noqa: E402
 app.include_router(fix1.router)
 app.include_router(helper.router)
@@ -338,6 +340,8 @@ app.add_middleware(CORSMiddleware, allow_credentials=True,
 async def startup():
     __import__("asyncio").get_running_loop().create_task(lib1_live.worker())  # LIB1-LIVE: live only (idle in preview)
     import lib1_import
+    import vb2
+    __import__("asyncio").get_running_loop().create_task(vb2.warm())  # VB2: check the board cover pictures in the background
     __import__("asyncio").get_running_loop().create_task(lib1_import.resume_running())  # LIVE1: an import running at shutdown carries on
     # Deploy-safe: nothing here may block or crash; every step runs in the background, isolated, status at /api/boot/status
     import rel1

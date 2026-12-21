@@ -97,7 +97,7 @@ def family(v):
         return "meeting"
     if v["source"] == "palette":
         return "palette"
-    if v["source"] == "curated":
+    if v["source"] in ("curated", "design"):  # VB2: Designs row
         return "curated"
     words = set(re.findall(r"[a-z]+", f"{v['title']} {v['style']}".lower()))
     return "indian" if words & INDIAN else v["level"] if v["level"] in ("minimal", "modern", "royal") else "modern"
@@ -113,7 +113,8 @@ async def merged(force=False):
     whatever this environment shows (never a fixed 41); curated only when approved (drafts never), palettes as colour boards; one vibe = same title +
     same colours, its boards are its room boards. A second board for the SAME room with the SAME item list — or an exact repeat across sources — is a
     duplicate and collapses into the first (kept in `dupes`, never deleted). Cached 2 min."""
-    stamp = (await db.settings.find_one({"id": "boards_stamp"}, {"_id": 0, "n": 1}) or {}).get("n", 0)  # any boards write, in any process, bumps it
+    stamp = ((await db.settings.find_one({"id": "boards_stamp"}, {"_id": 0, "n": 1}) or {}).get("n", 0),  # any boards write, in any process, bumps it
+             (await db.settings.find_one({"id": "vb2_gate_stamp"}, {"_id": 0, "n": 1}) or {}).get("n", 0), await db.vibe_boards.estimated_document_count())
     if _cache["v"] is not None and not force and _cache.get("stamp") == stamp and time.time() - _cache["at"] < 120:
         return _cache["v"]
     import insp1
@@ -126,6 +127,8 @@ async def merged(force=False):
     seen_codes = {r["code"] for r in rows}
     async for b in db.boards.find({"code": {"$nin": list(seen_codes)}, "test_only": {"$ne": True}}, {"_id": 0}):
         src, st = _source(b), str(b.get("status") or "").lower()
+        if b.get("type") == "design":  # VB2 reads Designs through its own rule (their stored `hidden` stays as it is)
+            continue
         if src == "inspirational" or _hidden(b) or st not in ("approved", "concept") or (src == "curated" and st != "approved"):
             continue
         roles = [r for r in b.get("roles") or [] if isinstance(r, dict) and r.get("hex")]
@@ -134,20 +137,34 @@ async def merged(force=False):
                      "title": b.get("name"), "room": b.get("hero_room"), "colours": [r["hex"] for r in roles],
                      "palette": [{"hex": r["hex"], "name": r.get("name") or r.get("role")} for r in roles], "asset_id": None if src == "palette" else (im or {}).get("asset_id"),
                      "story": b.get("story") or b.get("subtitle"), "mood_words": b.get("mood_words") or [], "colours_only": src == "palette"})
+    import vb2  # VB2: Home Vibe + Designs that pass the quality gate (read rule; records untouched)
+    for c in await vb2.audit(await vb2.inspirational_covers([r for r in rows if r["source"] == "inspirational"])):
+        if not c["included"]:
+            continue
+        base = {"source": c["source"], "style": c["style"], "level": c["level"] if c["level"] in ("minimal", "modern", "royal") else "modern", "title": c["title"],
+                "colours": [p["hex"] for p in c["palette"]], "palette": c["palette"], "story": c["story"], "mood_words": c["mood_words"], "at": c.get("at"), "tags": [], "vb2": True}
+        if c["source"] == "homevibe":
+            rms = [r for r in c["rooms"] if r.get("room")] or [{"room": "Whole home", "asset_id": c["asset_id"]}]
+            for i, r in enumerate(rms):
+                rows.append({**base, "code": c["code"] if i == 0 else f"{c['code']}@{r['room']}", "group": c["code"], "room": r["room"], "asset_id": r.get("asset_id") or c["asset_id"],
+                             "cover": c["asset_id"]})
+        else:
+            rows.append({**base, "code": c["code"], "group": c["code"], "room": c.get("hero_room") or "Living room", "asset_id": c["asset_id"], "cover": c["asset_id"]})
     sig = {}
     async for b in db.boards.find({"code": {"$in": [r["code"] for r in rows]}}, {"_id": 0, "code": 1, "furniture": 1, "lighting": 1, "decor": 1}):
         names = sorted(str(i.get("name") if isinstance(i, dict) else i).strip().lower() for f in ("furniture", "lighting", "decor") for i in b.get(f) or [])
         sig[b["code"]] = "|".join(names)
     out, by = [], {}
     for r in rows:
-        k = (r["code"],) if r["source"] == "meeting" else ((r["title"] or "").strip().lower(), tuple(str(c).lower() for c in r["colours"] if c))
+        k = (r["code"],) if r["source"] == "meeting" else (r["group"],) if r.get("vb2") else ((r["title"] or "").strip().lower(), tuple(str(c).lower() for c in r["colours"] if c))
         v = by.get(k) if k[0] else None
         if v is None:
             v = by[k] = {**{f: r.get(f) for f in ("code", "source", "style", "level", "title", "colours", "palette", "asset_id", "story", "mood_words", "at", "tags")},
+                         **({"asset_id": r["cover"]} if r.get("vb2") else {}),
                          "colours_only": r.get("colours_only", False), "boards": [], "dupes": []}
             out.append(v)
         room = (r.get("room") or "Whole home").strip()
-        if any(x["room"].lower() == room.lower() and sig.get(x["code"]) == sig.get(r["code"]) for x in v["boards"]) or (r["source"] != v["source"] and v["boards"]):
+        if not r.get("vb2") and (any(x["room"].lower() == room.lower() and sig.get(x["code"]) == sig.get(r["code"]) for x in v["boards"]) or (r["source"] != v["source"] and v["boards"])):
             v["dupes"].append(r["code"])
         else:
             v["boards"].append({"code": r["code"], "room": room, "asset_id": r.get("asset_id")})
@@ -155,6 +172,8 @@ async def merged(force=False):
         v["family"] = family(v)
         v["section"] = dict(FAMILIES)[v["family"]]
         v["whole_home"] = not v["colours_only"] and whole_ok(v)
+        v["colour_families"] = vb2.families_of(v["palette"])  # VB2 filters
+        v["room_kinds"] = sorted({k for b in v["boards"] for k in space_kinds(b["room"])})
     _cache.update(at=time.time(), v=out, stamp=stamp)
     return out
 
@@ -183,7 +202,8 @@ def card(v):
     return {"code": v["code"], "title": v["title"], "style": v["style"], "source": v["source"], "family": v["family"], "palette": v["palette"][:6],
             "colours_only": v["colours_only"], "whole_home": v["whole_home"], "rooms": [b["room"] for b in v["boards"]], "story": v.get("story"),
             "board_codes": [b["code"] for b in v["boards"]], "dupes": v["dupes"],
-            "thumb_url": media(v["asset_id"]), "large_url": media(v["asset_id"], "large"), "asset_id": v["asset_id"]}
+            "thumb_url": media(v["asset_id"]), "large_url": media(v["asset_id"], "large"), "asset_id": v["asset_id"],
+            "level": v.get("level"), "mood_words": (v.get("mood_words") or [])[:6], "colour_families": v.get("colour_families") or [], "room_kinds": v.get("room_kinds") or []}
 
 
 @router.get("/room-fit", summary="VB1: the LIB1 room-fit table (category → room kinds) and a space-name matcher check")
@@ -202,7 +222,12 @@ async def get_boards(user=Depends(front)):
             vs.sort(key=lambda v: v.get("at") or "", reverse=True)
         if vs:
             secs.append({"key": k, "name": name, "count": len(vs), "boards": [card(v) for v in vs]})
-    return {"count": len(rows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette", "meeting")},
+    import vb2
+    chips = {"colour": [{"key": k, "label": lbl, "count": sum(k in r["colour_families"] for r in rows)} for k, lbl in vb2.FAMS],
+             "room": [{"key": k, "label": k, "count": n} for k, n in sorted(__import__("collections").Counter(x for r in rows for x in r["room_kinds"]).items(), key=lambda x: -x[1])],
+             "style": [{"key": k, "label": name, "count": sum((r["whole_home"] if k == "whole" else r["family"] == k) for r in rows)} for k, name in FAMILIES]}
+    return {"count": len(rows), "room_boards": sum(len(r["boards"]) for r in rows), "by_source": {s: sum(r["source"] == s for r in rows) for s in ("curated", "inspirational", "palette", "meeting", "homevibe", "design")},
+            "chips": {k: [c for c in v if c["count"]] for k, v in chips.items()},
             "dupes_collapsed": sum(len(r["dupes"]) for r in rows), "sections": secs}
 
 

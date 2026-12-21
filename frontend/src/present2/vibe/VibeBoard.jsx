@@ -5,6 +5,7 @@ import { VibeCard } from "./VibeCard";
 import { ShowAll } from "./ShowAll";
 import { BoardDetail } from "./BoardDetail";
 import { UsePicker } from "./UsePicker";
+import { VibeFilters, matches } from "./VibeFilters";
 
 // VB1 — Vibe Board: a calm hero, sectioned horizontal rows of large cards (Show All on each), board detail and "Use this vibe" — all in-presentation.
 function Row({ r, inUse, onOpen, onAll }) {
@@ -37,16 +38,26 @@ export function useVibeState(sid) {
   return { st, load, inUse };
 }
 
+const last = { d: null };
+
 export default function VibeBoard({ sid, patch }) {
-  const [d, setD] = useState(null);
+  const [d, setD] = useState(last.d);
   const [all, setAll] = useState(null);
   const [open, setOpen] = useState(null);
   const [use, setUse] = useState(null);
   const { st, load, inUse } = useVibeState(sid);
-  useEffect(() => { api.get("/vb1/boards").then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })); }, []);
+  useEffect(() => { api.get("/vb1/boards").then((r) => { last.d = r.data; setD(r.data); }).catch((e) => setD((x) => x || { error: errMsg(e) })); }, []);  // VB2: last list paints at once, refreshed behind
   const codesOf = useMemo(() => Object.fromEntries((d?.sections || []).flatMap((s) => s.boards).map((v) => [v.code, v])), [d]);
+  const [f, setF] = useState({ q: "", colour: null, room: null, style: null });
+  const every = useMemo(() => Object.values(codesOf), [codesOf]);  // VB2: one entry per vibe across all rows
+  const shown = useMemo(() => every.filter((v) => matches(v, f)), [every, f]);
+  const rows = useMemo(() => (d?.sections || []).map((s) => { const b = s.boards.filter((v) => matches(v, f)); return { ...s, boards: b, count: b.length }; }).filter((s) => s.count), [d, f]);
+  const everything = { key: "all", name: f.q || f.colour || f.room || f.style ? "Matching vibes" : "All vibes", boards: shown, count: shown.length };
   const tv = (focus) => patch?.({ focus: { vb1: focus } });
-  const openBoard = (v) => { setOpen(v.code); tv({ board: v.code }); };
+  const live = useRef({});
+  live.current = { tv };
+  const openBoard = useCallback((v) => { setOpen(v.code); live.current.tv({ board: v.code }); }, []);
+  const rowsView = useMemo(() => rows.map((r) => <Row key={r.key} r={r} inUse={inUse} onOpen={openBoard} onAll={() => { setAll(r); live.current.tv({ row: r.key, page: 0 }); }} />), [rows, inUse, openBoard]);
   if (!d) return <div className="space-y-6" data-testid="vb-loading"><div className="h-40 animate-pulse rounded-[28px] bg-paper-2" /><div className="flex gap-5">{[0, 1, 2, 3].map((i) => <div key={i} className="aspect-[4/5] w-[300px] shrink-0 animate-pulse rounded-[24px] bg-paper-2" />)}</div></div>;
   if (d.error) return <p className="rounded-2xl border border-dashed border-ink/15 px-6 py-12 text-center text-sm text-[#A2384B]" role="alert" data-testid="vb-error">Couldn't load the Vibe Board — try again. {d.error}</p>;
   return <div className="mx-auto max-w-[1500px]" data-testid="vb-board">
@@ -56,7 +67,11 @@ export default function VibeBoard({ sid, patch }) {
       <p className="max-w-md text-[15px] leading-relaxed text-ink/60 lg:justify-self-end">Open a board to see the pieces in it, then use it for one room or the whole home. Anything you heart takes the board's place in that room only.
         <span className="mt-2 block text-xs text-ink/40" data-testid="vb-count">{d.count} vibes</span></p>
     </header>
-    {d.sections.map((r) => <Row key={r.key} r={r} inUse={inUse} onOpen={openBoard} onAll={() => { setAll(r); tv({ row: r.key, page: 0 }); }} />)}
+    <VibeFilters chips={d.chips || {}} f={f} set={setF} all={every} shown={shown.length} />
+    <div className="-mt-6 mb-10 flex justify-end"><button type="button" onClick={() => { setAll(everything); tv({ row: "all", page: 0 }); }} disabled={!shown.length}
+      className="min-h-[44px] rounded-full bg-ink px-5 text-sm font-semibold text-white transition-transform active:scale-[0.98] disabled:opacity-30" data-testid="vb-show-all-everything">Show All {shown.length}</button></div>
+    {!rows.length && <p className="rounded-2xl border border-dashed border-ink/15 px-6 py-12 text-center text-sm text-ink/60" data-testid="vb-no-match">No vibes match — try another colour, room or word.</p>}
+    {rowsView}
     {all && <ShowAll row={all} inUse={inUse} onOpen={openBoard} onUse={(v) => setUse({ v, board: { code: v.code, asset_id: v.asset_id } })} onClose={() => { setAll(null); tv({}); }} onPage={(p) => tv({ row: all.key, page: p })} />}
     {open && <BoardDetail code={open} inUse={(v) => inUse(codesOf[v.code] ? { ...v, ...codesOf[v.code] } : v)} onUse={(v, board) => setUse({ v, board })} onClose={() => { setOpen(null); tv(all ? { row: all.key } : {}); }}
       onBoard={(x) => tv({ board: x.board.code })} />}

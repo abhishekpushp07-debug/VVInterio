@@ -77,6 +77,7 @@ export const GROUPS = [
     { to: "/studio/testimonials", label: "Testimonials & referrals", icon: Quote, id: "testimonials", owner: true },
     { to: "/studio/website", label: "Website", icon: Globe, id: "website", owner: true },
     { to: "/studio/asset-sync", label: "Asset sync", icon: DownloadCloud, id: "asset-sync", owner: true },  // SYNC1
+    { to: "/studio/vibe-sources", label: "Vibe Board sources", icon: DownloadCloud, id: "vibe-sources", roles: ADV },  // VB2
     { to: "/studio/library-import", label: "Import library from preview", icon: DownloadCloud, id: "library-import", owner: true },  // deploy: LIB1 bundle
     { to: "/rate-book", label: "Rate book", icon: BookOpen, id: "rate-book" },
     { to: "/studio/bands", label: "Price bands", icon: Scale, id: "bands", roles: ["Owner", "Estimator"] },

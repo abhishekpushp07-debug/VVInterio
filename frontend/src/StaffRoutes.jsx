@@ -25,6 +25,7 @@ import HomeJewels from "./pages/hj1/HomeJewels";
 import AiSettings from "./pages/studio/AiSettings";
 import FreshStart from "./pages/studio/FreshStart";
 import LibraryImport from "./pages/studio/LibraryImport";
+import VibeSources from "./pages/studio/VibeSources";
 import Guides from "./pages/Guides";
 import People from "./pages/People";
 import ChangePassword from "./pages/ChangePassword";
@@ -226,6 +227,7 @@ export default function StaffRoutes() {
         <Route path="studio/ai" element={<AiSettings />} />
         <Route path="studio/fresh-start" element={<FreshStart />} />
         <Route path="studio/library-import" element={<LibraryImport />} />
+        <Route path="studio/vibe-sources" element={<VibeSources />} />
         <Route path="studio/unused" element={<UnusedPictures />} />
         <Route path="studio/demo" element={<DemoData />} />
         <Route path="studio/pictures" element={<Curation />} />
