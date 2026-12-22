@@ -42,7 +42,7 @@ def test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked(o, fx):
 def test_tick_back_is_the_undo(o, fx):
     s, living = fx["vv"]["session"], fx["vv"]["living"]
     p = room(o.post(f"/roomplan/{s}/tick", json={"room_id": living, "category": "rug"}).json(), "Living room")
-    assert p["rug"]["label"] == "From your vibe" and p["rug"]["title"] == "Jute rug"
+    assert p["rug"]["label"] == "From your vibe" and "jute rug" in p["rug"]["title"].lower()  # REL3: the library has a jute rug now, so the vibe line may carry its real title
     p = room(o.post(f"/roomplan/{s}/skip", json={"room_id": living, "category": "rug", "item_ref": "board:USEL1:2"}).json(), "Living room")
     assert p["rug"]["label"] == "Not included"
 
@@ -117,7 +117,8 @@ def test_vv_book_rooms_from_plan_and_plan_pages(o, fx):
     bk = o.get(f"/book2/{s}/book").json()
     living = next(p for p in bk["pages"] if p["kind"] == "selections" and p["title"] == "Living room")
     labels = [i["label"] for i in living["items"]]
-    assert "Sofa · You chose ♥" in labels and "Coffee table · From your vibe" in labels and not any("Rug" in x for x in labels)
+    assert "Sofa · You chose ♥" in labels and "Coffee table · From your vibe" in labels
+    assert all(x == "Rug · From your vibe" for x in labels if "Rug" in x)  # REL3: the vibe's rug now matches a library rug, so it may be included
     plans = [p for p in bk["pages"] if p["kind"] == "planpage"]
     two = [p for p in plans if "2D" in p["title"]]
     assert 1 <= len(two) <= 4 and not any("3D" in p["title"] for p in plans)  # a GLB without a saved picture yet
@@ -154,6 +155,26 @@ def test_vibe_filled_categories_are_not_to_choose(o, fx):
     assert not [m for m in hub["missing"] if m["category_id"] and norm(m["category"]) in fill.get(m["space_id"], set())]
 
 
+def made_pdf(o, s, n):
+    """Superseded by MEET3: Confirm freezes the version without a PDF; the profile makes the PDF in the background. Returns its bytes."""
+    import time
+    p = o.get(f"/card1/{s}/versions/{n}/pdf")
+    assert p.status_code == 404 and p.json()["error"]["code"] == "no_pdf"
+    fid = db.present_sessions.find_one({"id": s})["family_id"]
+    vid = db.pre5_versions.find_one({"family_id": fid, "n": n}, {"_id": 0, "id": 1})["id"]
+    assert o.post(f"/meet3/families/{fid}/versions/{vid}/pdf").status_code == 200
+    t = time.time()
+    while time.time() - t < 150:
+        row = next(r for r in o.get(f"/meet3/families/{fid}/confirmed").json()["rows"] if r["id"] == vid)
+        if row["pdf"] in ("ready", "failed"):
+            break
+        time.sleep(1)
+    assert row["pdf"] == "ready", row
+    f = o.get(f"/meet3/families/{fid}/versions/{vid}/pdf/{row['revisions'][-1]['rev']}")
+    assert f.status_code == 200 and f.content[:4] == b"%PDF"
+    return f
+
+
 def test_vv_confirm_uses_the_plan(o, fx):
     s = fx["vv"]["session"]
     r = o.post(f"/card1/{s}/confirm", json={"anyway": True})
@@ -162,8 +183,7 @@ def test_vv_confirm_uses_the_plan(o, fx):
     bk = o.get(f"/card1/{s}/versions/{n}").json()
     assert any(p["kind"] == "planpage" for p in bk["pages"])
     assert any("Coffee table · From your vibe" == i.get("label") for p in bk["pages"] for i in p.get("items") or [])
-    pdf = o.get(f"/card1/{s}/versions/{n}/pdf")
-    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+    pdf = made_pdf(o, s, n)  # superseded by MEET3: the PDF is made from the profile, not at Confirm
     open("/app/memory/product/sel1/vv_version.pdf", "wb").write(pdf.content)
     import fitz
     doc = fitz.open(stream=pdf.content, filetype="pdf")
@@ -186,21 +206,21 @@ def test_older_family_confirms_from_its_plan(o, fx):
     living = [i for p in bk["pages"] if p["kind"] == "selections" and p["title"].startswith("Living") for i in p["items"]]
     labels = [i["label"] for i in living]
     assert "Coffee table · You chose ♥" in labels and "Sofa · Your swap" in labels and not any(x and x.startswith("Tv unit") for x in labels)
-    pdf = o.get(f"/card1/{s}/versions/1/pdf")
-    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+    pdf = made_pdf(o, s, 1)  # superseded by MEET3: the PDF is made from the profile, not at Confirm
     open("/app/memory/product/sel1/older_version.pdf", "wb").write(pdf.content)
     assert json.dumps(db.projects.find_one({"id": fxm.OLD["family"]}, {"_id": 0, "sels": 1}), sort_keys=True, default=str) == before
     assert o.get(f"/card1/{s}/hub").json()["version"]["n"] == 1
 
 
-def test_vv_flat_without_model_still_says_so(o):
+def test_vv_flat_without_model_confirms(o):
+    """Superseded by MEET3 (CTO, REL3): Confirm never needs a model or a selection — a VV flat without a model confirms like any family."""
     from gal2_borrow import borrow, give_back
     b = borrow(o, "SEL1nm", model=False)
     try:
         sid = o.post(f"/vv/customers/{b['Olive']['customer']}/present", json={"unit_id": b["Olive"]["unit"]}).json()["id"]
-        assert o.get(f"/card1/{sid}/hub").json() == {"vv": False}
+        assert o.get(f"/card1/{sid}/hub").json()["vv"] is False
         r = o.post(f"/card1/{sid}/confirm", json={"anyway": True})
-        assert r.status_code == 400 and "no model" in r.text.lower()
+        assert r.status_code == 200 and r.json()["version"]["n"] >= 1, r.text
     finally:
         give_back(b)
 
@@ -253,7 +273,7 @@ def test_board_matching_rules_are_strict():
 def test_staff_pick_a_picture_for_everyone_with_undo(o, fx):
     s = fx["vv"]["session"]
     rug = next(p for r in o.get(f"/roomplan/{s}").json()["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
-    assert rug["asset_id"] is None and rug["board"] == "USEL1T"
+    assert rug["board"] == "USEL1T"  # REL3: the rug may already show a matched library picture (the library has a jute rug now)
     res = o.get(f"/roomplan/{s}/pictures", params={"category": rug["category"], "q": "sofa"}).json()
     assert res["same_category"] is False and res["items"] and all("sofa" in i["title"].lower() for i in res["items"])
     pick = res["items"][0]
@@ -263,6 +283,6 @@ def test_staff_pick_a_picture_for_everyone_with_undo(o, fx):
     fd = client_for("frontdesk@vvinterio.test")  # for everyone afterwards
     assert any(p.get("asset_id") == pick["asset_id"] for r in fd.get(f"/roomplan/{s}").json()["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
     d = o.post(f"/roomplan/{s}/board-pick", json={"board": rug["board"], "board_item": "Jute rug", "undo": True}).json()
-    assert next(p for r in d["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")["asset_id"] is None
+    assert next(p for r in d["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")["asset_id"] == rug["asset_id"]  # undo → back to before the pick
     assert o.post(f"/roomplan/{s}/board-pick", json={"board": rug["board"], "board_item": "Nope", "item_key": pick["key"]}).status_code == 404
     assert o.post(f"/roomplan/{s}/board-pick", json={"board": rug["board"], "board_item": "Jute rug", "item_key": "nope:1"}).status_code == 404
