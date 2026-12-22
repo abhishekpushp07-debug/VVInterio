@@ -42,7 +42,8 @@ def seeds():
     from uitest_card1_fixture import db
     one = lambda c, q=None, f="id": (db[c].find_one(q or {}, {"_id": 0, f: 1}, sort=[("_id", -1)]) or {}).get(f)  # noqa: E731
     soc = one("sites", {"vv1": {"$ne": True}, "test_only": {"$ne": True}}) or "5c38b20e89f9"
-    fam, ps = one("projects", {"kind": "family", "flats.0": {"$exists": True}, "archived": {"$ne": True}}), one("present_sessions")
+    fam = one("projects", {"kind": "family", "flats.0": {"$exists": True}, "archived": {"$ne": True}})
+    ps = one("present_sessions", {"family_id": {"$in": db.projects.distinct("id", {"kind": "family", "archived": {"$ne": True}})}, "ended_at": None})  # REL3: an open meeting of a live family
     unit = one("units", {"site_id": soc, "tower_id": {"$exists": True}, "label": {"$exists": True}}, "label")
     # /vv/meet/:sid and /vv/customers/:fid need a Veena Vatika family — preview has none (listed in findings, not seeded with a wrong-kind id)
     out = {"/present/:sid": f"/present/{ps}", "/vv/models/:mid": f"/vv/models/{one('models', {'deleted_at': None})}",

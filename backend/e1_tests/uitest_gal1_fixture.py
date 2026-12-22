@@ -54,6 +54,9 @@ def plan_png():
 
 
 def drop(name=NAME):
+    old = db.sites.distinct("id", {"name": name, "test_only": True, "vv1": True})  # REL3: sites made before the registry existed (exact name, test-only) go too
+    register(name, "sites", old)
+    register(name, "families", db.projects.distinct("id", {"project_scope": {"$in": old}, "kind": {"$in": ["family", "family_deleted"]}}))
     mids = [m["id"] for m in db.models.find({"site_id": {"$in": db.sites.distinct("id", {"name": name, "test_only": True})}}, {"id": 1})]
     db.gal1_undo.delete_many({"model_id": {"$in": mids}})
     db.gal1_previews.delete_many({"model_id": {"$in": mids}})

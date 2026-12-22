@@ -164,3 +164,12 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 | /studio/fresh-start | 3.6 s | 0.81 / 1.00 s (API 3.6 s → 0.07 s) |
 | /studio/fit | — | 0.87 / 1.25 s (fit-spend 1.24 / 0.88, a type 0.82 / 0.81, session 0.71 / 0.80) |
 - **Fresh start:** the per-society counts were about 10 queries × 287 societies. They are now one grouped count per collection plus one pass over units and families, with byte-identical output. Site_id indexes were added for projects, towers, layouts, spec_items, vv_categories, pdf_jobs and plan_files.
+
+## Step 6: Consultant / Designer re-crawl findings (fixed)
+- **A deleted family's profile crashed** (pageerror, 404) when an ended meeting redirected to it. The profile now shows a calm "This family isn't available" card with a link back (`p5/Families.jsx`). 219 orphan meetings whose family no longer exists were removed (ids in `rel3/tidy_sessions.json`).
+- **A guest meeting without a flat answered 400** on `GET /card1/{sid}/selections` (twice per Present page). It now reads as "nothing chosen yet" (`card1.py`).
+- **The crawler's meeting seed** now picks an open meeting of a live family.
+- **/studio/posters 5.1 s at 390 (Designer, under crawl load):** the cold list takes about 1.9 s. When nothing changed and only the 2-minute cache expired, the list is now answered at once and refreshed in the background. A poster_jobs index was added.
+- **Fixture hygiene:**
+  - GAL1 fixtures drop older same-name test sites and families made before the exact-id registry.
+  - The IND2 fixture never reuses an archived test project.

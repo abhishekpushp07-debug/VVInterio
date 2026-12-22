@@ -152,7 +152,8 @@ export function FamilyProfile() {
   const [addFlat, setAddFlat] = useState(false);
   const [homes, setHomes] = useState([]);
   const [docsKey, setDocsKey] = useState(0);
-  const load = useCallback(() => api.get(`/families/${id}`).then((r) => { if (r.data.project_scope) { nav(`/vv/customers/${id}?project=${r.data.project_scope}`, { replace: true }); return; } setF(r.data); setBrief((b) => b || { source: r.data.family.source || "", brief: r.data.family.brief || "", budget_band: r.data.family.budget_band || "", move_in: r.data.family.move_in || "", estimate_ref: r.data.family.estimate_ref || "" }); }), [id, nav]);
+  const [gone, setGone] = useState("");  // REL3: a deleted family (e.g. from an ended meeting link) shows a calm card, never a crash
+  const load = useCallback(() => api.get(`/families/${id}`).then((r) => { if (r.data.project_scope) { nav(`/vv/customers/${id}?project=${r.data.project_scope}`, { replace: true }); return; } setF(r.data); setBrief((b) => b || { source: r.data.family.source || "", brief: r.data.family.brief || "", budget_band: r.data.family.budget_band || "", move_in: r.data.family.move_in || "", estimate_ref: r.data.family.estimate_ref || "" }); }).catch((e) => setGone(errMsg(e))), [id, nav]);
   const loadHomes = useCallback(() => api.get(`/cus/families/${id}/homes`).then((r) => setHomes(r.data.homes)).catch(() => {}), [id]);
   const reload = useCallback(() => { load(); loadHomes(); }, [load, loadHomes]);
   useEffect(() => { reload(); }, [reload]);
@@ -164,6 +165,7 @@ export function FamilyProfile() {
   const linkHome = async (u) => {
     try { if (!u.linked) await api.post(`/families/${id}/flats`, { unit_id: u.id }); setAddFlat(false); toast.success("Home added"); reload(); } catch (e) { toast.error(errMsg(e)); }
   };
+  if (gone && !f) return <div className="glass rounded-[32px] p-8 space-y-3" data-testid="family-gone"><p className="font-serif text-2xl text-ink">This family isn't available</p><p className="text-sm text-ink/70">{gone}</p><Link to="/families" className="text-sm font-semibold text-sky-800 underline" data-testid="family-gone-back">Back to Families</Link></div>;
   if (!f) return <div className="h-96 lg-skeleton rounded-3xl" />;
   const members = f.family.members || [];
   const money = ["Owner", "Consultant"].includes(user?.role);  // Payments / Agreement: Owner, Sales Manager (a Consultant), Consultant

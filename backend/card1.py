@@ -226,6 +226,9 @@ async def get_cards(sid: str, tab: TABS, room: Optional[str] = None, theme: Opti
 
 @router.get("/{sid}/selections", summary="CARD1: this family's selections for this flat (new + earlier hearts read as selections)")
 async def get_selections(sid: str, user=Depends(front)):
+    s = await session(sid)
+    if not s.get("family_id") or not await present2.unit_of(sid):  # REL3: a guest meeting without a flat reads as "nothing chosen yet", not a 400
+        return {"selections": [], "hearts": summary([]), "unit_id": None}
     s, fid, uid = await ctx(sid)
     return {**(await state(fid, uid)), "unit_id": uid}
 
