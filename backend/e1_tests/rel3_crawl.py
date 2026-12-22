@@ -42,10 +42,11 @@ def seeds():
     from uitest_card1_fixture import db
     one = lambda c, q=None, f="id": (db[c].find_one(q or {}, {"_id": 0, f: 1}, sort=[("_id", -1)]) or {}).get(f)  # noqa: E731
     soc = one("sites", {"vv1": {"$ne": True}, "test_only": {"$ne": True}}) or "5c38b20e89f9"
-    fam, ps = one("projects", {"kind": "family"}), one("present_sessions")
+    fam, ps = one("projects", {"kind": "family", "flats.0": {"$exists": True}, "archived": {"$ne": True}}), one("present_sessions")
     unit = one("units", {"site_id": soc, "tower_id": {"$exists": True}, "label": {"$exists": True}}, "label")
-    out = {"/present/:sid": f"/present/{ps}", "/vv/meet/:sid": f"/vv/meet/{ps}", "/vv/models/:mid": f"/vv/models/{one('models', {'deleted_at': None})}",
-           "/vv/pdfs/:jid": f"/vv/pdfs/{one('pdf_jobs', {'status': 'done'})}", "/vv/customers/:fid": f"/vv/customers/{fam}",
+    # /vv/meet/:sid and /vv/customers/:fid need a Veena Vatika family — preview has none (listed in findings, not seeded with a wrong-kind id)
+    out = {"/present/:sid": f"/present/{ps}", "/vv/models/:mid": f"/vv/models/{one('models', {'deleted_at': None})}",
+           "/vv/pdfs/:jid": f"/vv/pdfs/{one('pdf_jobs', {'status': 'done', 'place_kind': 'vv_model', 'archived_at': None})}",
            "/add/towers/:tid/flats/new": f"/add/towers/{one('towers')}/flats/new", "/societies/:id": f"/societies/{soc}", "/societies/:id/looks": f"/societies/{soc}/looks",
            "/societies/:id/flats/:label": f"/societies/{soc}/flats/{unit}", "/flat-types/:id": f"/flat-types/{one('layouts', {'site_id': soc})}",
            "/families/:id/pricing": f"/families/{fam}/pricing", "/studio/quotations/:qid": f"/studio/quotations/{one('quotations')}"}

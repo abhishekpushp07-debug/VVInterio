@@ -55,7 +55,7 @@ const Judge = ({ j, testid }) => {
   return (
     <div className="text-xs" data-testid={testid}>
       <StatusPill tone={j.pass ? "sky" : "pink"}>{j.pass ? "Pass" : "Fail"} {j.mean}</StatusPill>
-      <span className="ml-2 text-ink/55">{Object.entries(j.scores).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(" · ")}</span>
+      <span className="ml-2 text-ink/55">{Object.entries(j.scores || {}).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(" · ")}</span>
       {j.reasons?.length > 0 && <ul className="mt-1 list-disc pl-4 text-ink/70">{j.reasons.map((r) => <li key={r} className="line-clamp-3">{r}</li>)}</ul>}
     </div>
   );
