@@ -4,6 +4,7 @@ import os
 import pytest
 import requests
 from dotenv import dotenv_values
+SERIAL = "c10_3"  # REL3: shares the C10.3 family / pitch settings with other modules (conftest.serial_shared_state)
 
 BASE = dotenv_values("/app/frontend/.env")["REACT_APP_BACKEND_URL"].rstrip("/") + "/api"
 PW = dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]

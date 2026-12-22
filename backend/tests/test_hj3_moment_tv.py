@@ -40,10 +40,11 @@ def test_moment(s):
     assert c and c["message"] == "Study is complete — see Home Jewels for Study"
     st = requests.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()
     assert st["moment"]["text"] == "Study is complete"
-    time.sleep(2)
-    assert requests.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json().get("moment")
-    time.sleep(3)
-    assert "moment" not in requests.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()
+    t0 = time.time()  # REL3: poll instead of fixed sleeps (under suite load one TV read can take > 2 s)
+    while "moment" in requests.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json():
+        assert time.time() - t0 < 20, "the moment never cleared"
+        time.sleep(0.5)
+    assert time.time() - t0 >= 2, "the moment cleared too early"
     s.post(f"{BASE}/card1/{SID}/unheart", json={"key": "uhj3:wallart"}, timeout=60)
     assert s.post(f"{BASE}/card1/{SID}/heart", json=pick, timeout=60).json()["complete"] is None
     s.post(f"{BASE}/card1/{SID}/unheart", json={"key": "uhj3:wallart"}, timeout=60)

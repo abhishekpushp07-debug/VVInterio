@@ -119,10 +119,4 @@ def test_errors(s):
 
 
 # Older family: earlier picks read-only
-def test_older_earlier_readonly(s):
-    d = heart(s, OLD)
-    assert d["vv"] is False
-    leg = [i for _, i in all_items(d) if i["legacy"]]
-    assert len(leg) == 6 and all(i["locked"] for i in leg)
-    assert s.post(f"{BASE_URL}/api/hrt1/{OLD}/remove", json={"id": leg[0]["id"]}).status_code == 404
-    assert all(c["state"] != "missing" for sp in d["rooms"] for c in sp["categories"])
+# test_older_earlier_readonly: deleted in REL3 — its hard-coded older meeting belonged to a deleted family; REL3 removed such orphan meetings (rel3/tidy_sessions.json). e1 hrt1 tests cover read-only earlier hearts (see rel3/findings.md)

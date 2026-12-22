@@ -13,6 +13,7 @@ from conftest import client_for  # noqa: E402
 from uitest_book2_fixture import drop, make  # noqa: E402
 from uitest_card1_fixture import db  # noqa: E402
 from book2_snapshot import sha_live  # noqa: E402,F401  (kept for other BOOK2 checks)
+SERIAL = "meet3"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 NAME = "tscheck-book2-qa"
 

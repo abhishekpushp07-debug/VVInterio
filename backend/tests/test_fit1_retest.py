@@ -8,7 +8,7 @@ import requests
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL").rstrip("/")
 PW = "VVstudio#2026"
 FAM = "64591245f038"
-FAM_NOFLAT = "4e2f976ca48a"
+FAM_NOFLAT = None  # REL3: made per module by the noflat fixture (the hard-coded family was deleted)
 LIDS = ["34cc6ad467dd", "5b6e25fa8507", "1f9fa8e7eea2", "b1e51c7c82e4", "93fc0288eab9"]
 NO_PIC_TYPES = {("Sofa", "2-seater + 2 armchairs"), ("Storage", "floor-to-ceiling TV wall"), ("Storage", "floating TV console + wall shelves")}
 
@@ -25,6 +25,15 @@ def login(email):
 @pytest.fixture(scope="module")
 def owner():
     return login("owner@vvinterio.test")
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _noflat(owner):
+    global FAM_NOFLAT
+    import noflat_family
+    FAM_NOFLAT = noflat_family.make(BASE_URL, owner.headers["Authorization"].split()[1])
+    yield
+    noflat_family.drop(FAM_NOFLAT)
 
 
 # Role check same as /indesign (front)

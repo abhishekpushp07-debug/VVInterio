@@ -4,14 +4,13 @@ import io
 import os
 import random
 import subprocess
-import time
 
 import pytest
 import requests
 
 BASE = os.environ["REACT_APP_BACKEND_URL"].rstrip("/") + "/api"
 FID = "64591245f038"  # P-101 proof family (do not leave changes)
-CONFIRMED_FID = "a0780b1361d8"  # QA1 (isolation): seeded TEST P7 Demo family (Confirmed); the old one was archived as test residue  # archived tscheck family with a confirmed Selection
+
 PW = "VVstudio#2026"
 
 
@@ -203,7 +202,15 @@ class TestDeleteFamily:
         assert requests.post(f"{BASE}/families/{fid}/delete", headers=H).status_code == 200  # leave deleted
 
     def test_delete_blocked_when_confirmed(self, H):
-        r = requests.post(f"{BASE}/families/{CONFIRMED_FID}/delete", headers=H)
-        if r.status_code == 200:  # safety: undo immediately
-            requests.post(f"{BASE}/families/{CONFIRMED_FID}/restore", headers=H)
-        assert r.status_code == 400 and "confirmed" in r.text.lower()
+        import noflat_family  # REL3: the seeded confirmed family was deleted — a throwaway family given a confirmed version, dropped by exact id
+        from pymongo import MongoClient
+        import os
+        fid = noflat_family.make(BASE.rsplit("/api", 1)[0], H["Authorization"].split()[1])
+        MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]].projects.update_one({"id": fid}, {"$set": {"sels": {"u1": {"versions": [{"ref": "SEL-TEST-v1"}]}}}})
+        try:
+            r = requests.post(f"{BASE}/families/{fid}/delete", headers=H)
+            if r.status_code == 200:  # safety: undo immediately
+                requests.post(f"{BASE}/families/{fid}/restore", headers=H)
+            assert r.status_code == 400 and "confirmed" in r.text.lower()
+        finally:
+            noflat_family.drop(fid)

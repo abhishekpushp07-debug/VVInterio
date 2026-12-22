@@ -51,13 +51,17 @@ def test_jrn394_breadcrumbs(tok):
 
 
 def test_jrn400_402_403_demo_dataset(tok):
+    import archive_residue  # REL3: like c10_3_step0, residue older than 10 min (earlier suite chunks) is archived first
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+    archive_residue.run(db, before=(_dt.now(_tz.utc) - _td(minutes=10)).isoformat(), keep_fixtures=True)
     names = [p["name"] for p in call("GET", "/masters/projects", token=tok["owner"])[1]["projects"]]
     # QA1 (stale): later phases added real projects (e.g. the Owner's plan projects); the demo dataset is still all there
     assert {"Aranya Heights", "Green Meadows", "Lotus Crest", "Skyline Residency", "Palm Grove", "Sea Breeze Towers"} <= set(names)
     from datetime import datetime, timedelta, timezone
     from bson import ObjectId  # QA1 (isolation): tscheck projects made by the other worker during this run are archived at the end
     fresh = {x["name"] for x in db.sites.find({"_id": {"$gte": ObjectId.from_datetime(datetime.now(timezone.utc) - timedelta(minutes=30))}}, {"name": 1})}
-    assert not any("tscheck" in n.lower() for n in names if n not in fresh)
+    standing = set(db.sites.distinct("name", {"test_only": True}))  # REL3: exact-id e1 fixtures (test_only) stand between runs by design
+    assert not any("tscheck" in n.lower() for n in names if n not in fresh and n not in standing)
     fams = [f for f in call("GET", "/families", token=tok["consultant"])[1]["families"] if f["demo"]]
     assert len(fams) == 12 and {f["status"] for f in fams} == {"New", "In meeting", "Selected", "Confirmed"}
     conf = [f for f in fams if f["status"] == "Confirmed"]

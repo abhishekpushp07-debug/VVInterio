@@ -241,12 +241,6 @@ async def boards(user=Depends(studio)):
            (await db.poster_renders.find_one({}, {"_id": 0, "rendered_at": 1}, sort=[("rendered_at", -1)]) or {}).get("rendered_at"))
     if _LIST.get("sig") == sig and time.time() - _LIST["at"] < 120:  # REL3: the poster list is cached until a board / render changes (≤ 2 min)
         return _LIST["out"]
-    if _LIST.get("sig") == sig:  # REL3: nothing changed, only the 2 min passed → answer now, refresh behind (a cold list took ~2–5 s under load)
-        if not (_LIST.get("task") and not _LIST["task"].done()):
-            async def refresh():
-                _LIST.update(out=await _boards(), at=time.time())
-            _LIST["task"] = asyncio.create_task(refresh())
-        return _LIST["out"]
     out = await _boards()
     _LIST.update(sig=sig, at=time.time(), out=out)
     return out

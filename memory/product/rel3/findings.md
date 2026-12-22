@@ -127,6 +127,9 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 | `test_vv_c10_5b_viewer.py::test_jrn414_present_viewer_mirror_sanitised` | TWG1 test write guard (it writes to a demo family → 409 "Request refused") | e1 `sel1_sdet::test_tv_mirrors_plan_no_prices` |
 | `test_fm1_media.py::test_no_link_empty` | LIVE1 P38 (hard-coded C-1102 family) | e1 `fm1` |
 | `test_vv_phase4b.py::test_profile_quick_entry_and_overrides`, `::test_matrix_flat_view_and_l05` | MAS1 / ID2 (demo C-1102 area overrides set carpet_flag; covers no longer carry a reference) | e1 `p4b_masters` |
+| `test_id3_pictures_api.py::test_indesign_hero_strip` | IND2 REQ-2133 (a stock-photo hero falls back to the design's collage, so a style can have no hero) | e1 `ind2` covers |
+| `test_vv_phase9a_iter20.py::test_discovery_import_messages` | REL3 P5 (its test_reports artefact was archived) | e1 research tests |
+| `test_hrt1_heart_t1.py::test_older_earlier_readonly` | REL3 step 6 (its hard-coded meeting belonged to a deleted family; such orphan meetings were removed) | e1 `hrt1` |
 
 ### Legacy tests fixed (stale expectations)
 - `book2_api::test_get_vv` — the chapter order now comes from `book2.VV_CHAPTERS` (NOTE1 added notes).
@@ -137,7 +140,22 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 - `ops1_t1_public` / `ops1_deploy` — the expected state follows whether the curation venv (outside /app) exists on this pod. **Written reason:** after a pod restart the CLIP models are missing on preview until the venv is reinstalled. Production deploys don't use it.
 - `sim2_present`, `vv_phase1` — no change. They need `REACT_APP_BACKEND_URL` in the environment, and the suite runner now exports it.
 
+- `fit1` / `fit1_retest` — no-flat checks now use a throwaway family with no flat (`tests/noflat_family.py`, dropped by exact id).
+- `pres3_iter48::test_delete_blocked_when_confirmed` — now uses a throwaway family given a confirmed version.
+- `pres4` — pricing uses P-101 only; the frozen-PDF check uses live families and skips swept files (calm 404).
+- `cus4::test_month_pack_exact` — receipts listed in summary.txt as "not stored yet" are counted.
+- `hj3_moment_tv` — polls instead of fixed sleeps.
+- `id3b_finish` poster check — bumps the board's `updated_at` like a real edit, because the poster list is cached until a board changes.
+- `vv_c10_5a` — archives residue older than 10 min first; standing test_only fixtures are allowed.
+- `vv_phase8a` v2 confirm — sets the signatory it checks and puts it back in the same test.
+- **e1 fixes:**
+  - `lib1_precedence` copies indexes into its throwaway DB (the rebuild went past 280 s without them). It checks that no *marked* test row is un-marked.
+  - `rel2_health` uses the shared loop and pre-cleans its rows.
+  - `meet3`/`vbl1`/`book*`/`note1`, `lib1*` and `cat1*`/`hj2` serialize on their shared live setting (`SERIAL` + `conftest.serial_shared_state`). The legacy `c10_3*` modules do the same.
+- **Live setting restored:** MEET3 "PDF in meeting" had been left ON by interleaved tests. It is back to the Owner default, OFF.
+
 ### App bugs found by the legacy run (fixed)
+- **A frozen Selection PDF whose stored file is gone answered 500.** Any missing object-store file now answers a calm 404 "This file is missing from storage" (`server.py`).
 - **Mood-board gallery collection chips leaked a hidden test board's collection ("uitest").** `/api/moodboards` took the collection list from every board. It now uses only visible, non-test boards (`moods.py`). The test board UVB1M was also found un-hidden and has been hidden again.
 - **17 `tscheck*` test sites were still listed under Masters → Projects.** They are archived now; the exact ids are in `rel3/tidy_sites.log`.
 

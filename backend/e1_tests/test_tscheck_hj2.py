@@ -15,6 +15,7 @@ from conftest import client_for  # noqa: E402
 
 import hj1  # noqa: E402
 import hj2  # noqa: E402
+SERIAL = "tags"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 PFX = "t-hj2-"
 CTO = "CTO (on Owner's behalf)"

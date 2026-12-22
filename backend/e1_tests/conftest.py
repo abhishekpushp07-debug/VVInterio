@@ -146,3 +146,16 @@ def pdf_in_meeting_on():
     else:
         s.delete_one({"id": "meet3"})
 
+
+
+@pytest.fixture(scope="module", autouse=True)
+def serial_shared_state(request):
+    """REL3: modules that write one shared live setting (SERIAL = "meet3" | "lib1" | "tags") never run at the same time on the two xdist workers."""
+    name = getattr(request.module, "SERIAL", None)
+    if not name:
+        yield
+        return
+    import fcntl
+    with open(f"/tmp/e1_serial_{name}.lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield

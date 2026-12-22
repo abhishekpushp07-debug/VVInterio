@@ -73,7 +73,7 @@ def test_pricing_access(who):
 
 
 def test_pricing_matches_engine(who):
-    for fid in (P101, C1102):
+    for fid in (P101,):  # REL3: the C-1102 family was deleted (LIVE1 P38 hygiene); P-101 still checks pricing == engine
         p = requests.get(f"{BASE}/families/{fid}/pricing", headers=who["consultant"]).json()
         e = requests.get(f"{BASE}/families/{fid}/price", headers=who["consultant"]).json()
         assert p["total"] == e["total"]
@@ -98,9 +98,15 @@ def test_frozen_pdf_still_identical(who):
     import os
     from pymongo import MongoClient
     mdb = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]  # BOOK2: the original family a0780b1361d8 no longer exists — any family with a frozen version
-    fid = next(x["id"] for x in mdb.projects.find({"kind": "family", "sels": {"$exists": True}}, {"id": 1, "sels": 1}).sort("id", 1)
-               if any(isinstance(v, dict) and v.get("versions") for v in (x.get("sels") or {}).values()))
-    rv = requests.get(f"{BASE}/families/{fid}/review", headers=who["owner"]).json()
-    v = rv["versions"][0]
-    data = requests.get(f"{BASE}/families/{fid}/selections/{v['ref']}/pdf", headers=who["owner"]).content
-    assert hashlib.sha256(data).hexdigest() == v["pdf_hash"]
+    fids = [x["id"] for x in mdb.projects.find({"kind": "family", "archived": {"$ne": True}, "sels": {"$exists": True}}, {"id": 1, "sels": 1}).sort("id", 1)
+            if any(isinstance(v, dict) and v.get("versions") for v in (x.get("sels") or {}).values())]
+    checked = 0
+    for fid in fids[:15]:  # REL3: live families only; a version whose stored file was swept answers a calm 404 (file_missing) and is skipped
+        v = requests.get(f"{BASE}/families/{fid}/review", headers=who["owner"]).json()["versions"][0]
+        r = requests.get(f"{BASE}/families/{fid}/selections/{v['ref']}/pdf", headers=who["owner"])
+        if r.status_code == 404:
+            assert r.json()["error"]["code"] in ("file_missing", "not_found"), r.text
+            continue
+        assert hashlib.sha256(r.content).hexdigest() == v["pdf_hash"]
+        checked += 1
+    assert checked, "no frozen PDF left to compare"

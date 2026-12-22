@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from pymongo import MongoClient
+SERIAL = "lib1"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 _E = __import__("dotenv").dotenv_values("/app/backend/.env")
 cli = MongoClient(_E["MONGO_URL"])
@@ -36,6 +37,9 @@ def clone():
     cli.drop_database(TMP)
     for c in COPY:
         real[c].aggregate([{"$match": {}}, {"$out": {"db": TMP, "coll": c}}])
+        for name, ix in real[c].index_information().items():  # REL3: $out copies no indexes; without them the rebuild ran past 280 s
+            if name != "_id_":
+                cli[TMP][c].create_index(ix["key"], name=name, **{k: ix[k] for k in ("unique", "sparse", "partialFilterExpression", "expireAfterSeconds") if k in ix})
 
 
 def run(code):
@@ -65,6 +69,7 @@ def test_staff_row_survives_full_rerun_and_rebuild():
         staff_rows = {x["id"]: x for x in db.lib1_inventory.find({"staff": {"$nin": [None, {}]}}, {"_id": 0, "id": 1, "kind": 1, "category": 1, "method": 1})}
         rules = {x["id"]: x for x in db.lib1_inventory.find({"rule": {"$exists": True}, "ai": {"$exists": False}, "staff": {"$exists": False}},
                                                            {"_id": 0, "id": 1, "kind": 1, "category": 1})}
+        tests_before = db.lib1_inventory.distinct("id", {"meta.title": {"$regex": "^TEST_"}, "kind": "test"})
         run("import asyncio, lib1, woa_lib1\nasync def go():\n    await lib1.build(); await lib1.build_aisles(); await woa_lib1.build()\nasyncio.run(go())")
         rebuilt_tmp = db.lib1_inventory.count_documents({"meta_at": {"$gte": t0}})
         assert rebuilt_tmp > 10000  # the full re-run really ran — in the throwaway copy
@@ -72,7 +77,8 @@ def test_staff_row_survives_full_rerun_and_rebuild():
         now = {x["id"]: x for x in db.lib1_inventory.find({"id": {"$in": list(staff_rows)}}, {"_id": 0, "id": 1, "kind": 1, "category": 1, "method": 1})}
         assert now == staff_rows and all(x["method"] == "staff" for x in now.values())
         assert {x["id"]: x for x in db.lib1_inventory.find({"id": {"$in": list(rules)}}, {"_id": 0, "id": 1, "kind": 1, "category": 1})} == rules
-        assert db.lib1_inventory.count_documents({"meta.title": {"$regex": "^TEST_"}, "kind": {"$ne": "test"}}) == 0
+        # REL3: test uploads made since the last curation pass are new rows (kind unset) — what matters is that no marked test row is un-marked
+        assert db.lib1_inventory.count_documents({"id": {"$in": tests_before}, "kind": {"$ne": "test"}}) == 0
         assert db.lib1_inventory.count_documents({"method_restored": False}) == 0
         run("import asyncio, lib1\nasync def go():\n    await lib1.undo(lib1.UndoIn(batch='%s'), %s)\nasyncio.run(go())" % (batch, USER))
         assert db.lib1_inventory.find_one({"id": r["id"]}, {"_id": 0, "method": 1})["method"] != "staff"

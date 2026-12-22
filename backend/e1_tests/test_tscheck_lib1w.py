@@ -6,6 +6,7 @@ import time
 import pytest
 from pymongo import MongoClient
 from conftest import client_for
+SERIAL = "lib1"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 _E = __import__("dotenv").dotenv_values("/app/backend/.env")
 db = MongoClient(_E["MONGO_URL"])[_E["DB_NAME"]]

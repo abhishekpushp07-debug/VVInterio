@@ -1,5 +1,4 @@
 """REL2 health pockets: CAT1 never leaves readers an empty set; MAS1 drop_orphans; fit cards projection keeps fills identical."""
-import asyncio
 import os
 import sys
 import threading
@@ -8,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
 from uitest_card1_fixture import db  # noqa: E402
+from aloop import run  # noqa: E402
 
 
 def test_cat1_rebuild_never_empty_and_idempotent():
@@ -34,11 +34,12 @@ def test_cat1_rebuild_never_empty_and_idempotent():
 def test_drop_orphans_after_purge():
     import mas1
     lid = "rel2-orphan-layout"
+    db.packages.delete_many({"layout_id": lid}); db.package_revs.delete_many({"package_id": "rel2-orphan-pkg"}); db.fit_rooms.delete_many({"layout_id": lid})  # noqa: E702  REL3: an interrupted run's rows
     db.packages.insert_one({"id": "rel2-orphan-pkg", "layout_id": lid})
     db.package_revs.insert_one({"package_id": "rel2-orphan-pkg", "rev": 1})  # an older revision without layout_id
     db.fit_rooms.insert_one({"id": "rel2-orphan-room", "layout_id": lid})
     try:
-        n = asyncio.run(mas1.drop_orphans(lid))
+        n = run(mas1.drop_orphans(lid))  # REL3: the shared loop (asyncio.run closes it; Motor stays bound)
     finally:  # never leave the orphan room behind (startup fit.build_all would warn on it)
         db.fit_rooms.delete_one({"id": "rel2-orphan-room"})
     assert n == 3 and not db.packages.find_one({"layout_id": lid}) and not db.package_revs.find_one({"package_id": "rel2-orphan-pkg"}) and not db.fit_rooms.find_one({"layout_id": lid})

@@ -7,6 +7,7 @@ import pytest
 import requests
 from smoke_api import call, login
 from p7_fixture import db
+SERIAL = "c10_3"  # REL3: shares the C10.3 family / pitch settings with other modules (conftest.serial_shared_state)
 
 LOCAL = "http://localhost:8001/api"
 FID = "c2e14e50a00b"

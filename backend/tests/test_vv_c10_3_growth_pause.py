@@ -7,6 +7,7 @@ sys.path[:0] = ["/app/backend", "/app/backend/tests"]
 import pytest
 from smoke_api import call, login
 from p7_fixture import db
+SERIAL = "c10_3"  # REL3: shares the C10.3 family / pitch settings with other modules (conftest.serial_shared_state)
 
 
 @pytest.fixture(scope="module")

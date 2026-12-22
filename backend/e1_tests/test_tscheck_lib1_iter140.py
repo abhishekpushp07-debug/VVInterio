@@ -1,5 +1,6 @@
 import re
 import hashlib, httpx, pathlib
+SERIAL = "lib1"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 B = "http://localhost:8001/api"
 CROP = "crop:0172856d0968f6eec304311c2f42d0658d182c93ea6816d7e60b5130080ccb74"

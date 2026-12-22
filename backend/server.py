@@ -181,8 +181,13 @@ ORIGINS = [o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o and o !
 
 @app.exception_handler(Exception)
 async def server_error(request: Request, e: Exception):
-    log.exception("unhandled error ref=%s", getattr(request.state, "ref", "?"))
-    r = err(request, 500, "Something went wrong. Quote the reference to support", "server_error")
+    resp = getattr(e, "response", None)
+    if resp is not None and getattr(resp, "status_code", None) == 404 and "/objects/" in str(getattr(resp, "url", "")):  # REL3: a stored file that is gone is a calm 404, not a 500
+        log.warning("stored file missing ref=%s url=%s", getattr(request.state, "ref", "?"), resp.url)
+        r = err(request, 404, "This file is missing from storage", "file_missing")
+    else:
+        log.exception("unhandled error ref=%s", getattr(request.state, "ref", "?"))
+        r = err(request, 500, "Something went wrong. Quote the reference to support", "server_error")
     origin = request.headers.get("origin")
     if origin and (not ORIGINS or origin in ORIGINS):  # TST1 REQ-2015: unhandled 500s are answered outside CORSMiddleware
         r.headers.update({"Access-Control-Allow-Origin": origin, "Access-Control-Allow-Credentials": "true", "Vary": "Origin"})

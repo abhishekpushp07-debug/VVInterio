@@ -12,6 +12,7 @@ from conftest import BASE, client_for
 from p7_helpers import p7_family
 from pdf1_helpers import photo
 from spec1_helpers import cat, up
+SERIAL = "meet3"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 PRICE = re.compile(r"₹|\bprice|\bGST\b|\bMRP\b|\brate\b|\bamount\b|\bRs\.?\s*\d|\blakh", re.I)
 

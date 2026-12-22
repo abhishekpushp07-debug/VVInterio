@@ -2,6 +2,7 @@
 import json
 import httpx
 from cat1_helpers import BASE, uid, cats, rooms, room_id, add_cat, usage, drop_usage, archive
+SERIAL = "tags"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 
 def test_jrn940_page_groups(owner):

@@ -88,6 +88,9 @@ def render(doc, i, name):
 
 def test_v2_confirm_template_versions_and_renders(tok):
     C = tok["consultant"]
+    # REL3: the brand details this PDF checks were set by the (deleted, LIVE2-superseded) brand test; set here and put back exactly in this test
+    brand0 = db.brand.find_one({"id": "brand"}, {"_id": 0, "signatory_name": 1, "signatory_title": 1, "gstin": 1}) or {}
+    assert call("PATCH", "/brand", {"signatory_name": "TEST Signatory", "signatory_title": "TEST title", "gstin": "27ABCDE1234F1Z5"}, tok["owner"])[0] == 200
     olds = list(walk(list(db.projects.find({}, {"_id": 0}))))
     f = fixture(C, "TEST P8 Kapoor family", "92" + SFX + "801")
     try:
@@ -121,6 +124,7 @@ def test_v2_confirm_template_versions_and_renders(tok):
                 w = im["bbox"][2] - im["bbox"][0]
                 assert w <= im["width"] * 0.75 + 1.5, "image upscaled"
     finally:
+        db.brand.update_one({"id": "brand"}, {"$set": {k: brand0.get(k, "") for k in ("signatory_name", "signatory_title", "gstin")}})
         db.projects.delete_one({"id": f["id"]})
     from storage import get_object
     v1 = [v for v in olds if v.get("template_version") == "v1"]

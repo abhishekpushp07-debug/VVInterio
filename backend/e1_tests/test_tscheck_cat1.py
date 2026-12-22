@@ -5,6 +5,7 @@ import httpx
 
 from conftest import BASE, client_for
 from fm2_helpers import DB
+SERIAL = "tags"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 
 def test_c11_groups_seed_and_rights():

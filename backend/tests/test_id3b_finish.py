@@ -208,12 +208,17 @@ def test_poster_outdated_hidden_until_rerendered(tok):
     b = db.boards.find_one({"code": code}, {"_id": 0, "poster_stored": 1})
     page = call("GET", f"/designs/{code}", token=tok["designer"])[1]
     assert page["poster"]["render"]
-    db.boards.update_one({"code": code}, {"$set": {"poster_stored": list(reversed(b["poster_stored"]))[:-3] + ["zz-none"]}})
+    import datetime
+    bump = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()  # noqa: E731  REL3: the poster list is cached until a board's updated_at moves
+    b0 = db.boards.find_one({"code": code}, {"_id": 0, "updated_at": 1})
+    db.boards.update_one({"code": code}, {"$set": {"poster_stored": list(reversed(b["poster_stored"]))[:-3] + ["zz-none"], "updated_at": bump()}})
     try:
         st = next(x for x in call("GET", "/posters/boards", token=tok["designer"])[1]["boards"] if x["code"] == code)
         assert st["status"] in ("Outdated", "Needs images") and st["latest"] is None
         assert call("GET", f"/designs/{code}", token=tok["designer"])[1]["poster"]["render"] is None
     finally:
-        db.boards.update_one({"code": code}, {"$set": {"poster_stored": b["poster_stored"]}})
+        db.boards.update_one({"code": code}, {"$set": {"poster_stored": b["poster_stored"], "updated_at": bump()}})
     st = next(x for x in call("GET", "/posters/boards", token=tok["designer"])[1]["boards"] if x["code"] == code)
     assert st["status"] == "Ready" and call("GET", f"/designs/{code}", token=tok["designer"])[1]["poster"]["render"]["id"] == page["poster"]["render"]["id"]
+    if b0.get("updated_at"):
+        db.boards.update_one({"code": code}, {"$set": {"updated_at": b0["updated_at"]}})

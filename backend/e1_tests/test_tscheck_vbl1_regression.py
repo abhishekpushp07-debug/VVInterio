@@ -1,5 +1,6 @@
 """VBL1 JRN-1888 regression: PDF in meeting stays OFF, board counts stable, meeting fixture still serves the vibe board (read-only)."""
 import httpx
+SERIAL = "meet3"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 API = "http://localhost:8001/api"
 

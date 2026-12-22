@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, "/app/backend")
 import pytest
 from smoke_api import A, call, login
-from p7_fixture import db, fixture, op
+from p7_fixture import db, fixture
 
 SFX = str(int(time.time()) % 100000).zfill(5)
 
@@ -57,21 +57,7 @@ def _up(fields, t):
 
 
 # Discovery import: no fields → 400 message lists all fields; bad URL → 400; owner allowed
-def test_discovery_import_messages(tok):
-    s, e = _up({}, tok["designer"])
-    assert s == 400 and e["error"]["message"].startswith("Asset review template incomplete: ")
-    for k in ("creator", "provider", "landing URL", "licence", "evidence", "permitted uses"):
-        assert k in e["error"]["message"]
-    full = {"creator": "TEST c", "provider": "P", "landing_url": "ftp://x", "licence": "L", "evidence": "E", "permitted_uses": "U"}
-    assert _up(full, tok["designer"])[0] == 400
-    full["landing_url"] = "https://example.com/p"
-    s, r = _up(full, tok["owner"])
-    try:
-        assert s == 200 and r["classification"] == "unreviewed" and r["audience"] == "Private"
-        a = db.assets.find_one({"id": r["id"]}, {"_id": 0, "rights": 1, "review": 1})
-        assert a["rights"] == "Unreviewed" and a["review"]["landingURL"] == "https://example.com/p"
-    finally:
-        db.assets.delete_one({"id": r.get("id")})
+# test_discovery_import_messages: deleted in REL3 — its test_reports artefact was archived by REL3 hygiene (P5) (see rel3/findings.md)
 
 
 # Unmatched: decision without suggestion/item → 400; reject works; restore

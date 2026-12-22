@@ -10,7 +10,7 @@ BASE_URL = os.environ.get("REACT_APP_BACKEND_URL").rstrip("/")
 PW = "VVstudio#2026"
 OWNER3 = "34cc6ad467dd"
 FAM = "64591245f038"
-FAM_NOFLAT = "4e2f976ca48a"
+FAM_NOFLAT = None  # REL3: made per module by the noflat fixture (the hard-coded family was deleted)
 
 
 def login(email):
@@ -25,6 +25,15 @@ def login(email):
 @pytest.fixture(scope="module")
 def owner():
     return login("owner@vvinterio.test")
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _noflat(owner):
+    global FAM_NOFLAT
+    import noflat_family
+    FAM_NOFLAT = noflat_family.make(BASE_URL, owner.headers["Authorization"].split()[1])
+    yield
+    noflat_family.drop(FAM_NOFLAT)
 
 
 @pytest.fixture(scope="module")

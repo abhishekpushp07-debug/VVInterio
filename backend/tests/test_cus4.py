@@ -80,8 +80,10 @@ class TestCUS4:
         names = z.namelist()
         rec = [n for n in names if n.startswith("receipts/")]
         can = [n for n in names if n.startswith("cancelled/")]
+        summ = z.read("summary.txt").decode("utf-8")  # REL3: receipts whose PDF isn't stored are listed in summary.txt, not packed
+        miss = next((ln.split(": ", 1)[1].split(", ") for ln in summ.splitlines() if ln.startswith("Receipt PDFs not stored yet")), [])
         if stable:
-            assert len(rec) == g["summary"]["receipts"] and len(can) == len(g["cancelled"])
+            assert len(rec) + len(can) + len(miss) == g["summary"]["receipts"] + len(g["cancelled"])
         assert f"cancelled/{S['cancelled']['receipt_no']}.pdf" in can and f"receipts/{S['pay']['receipt_no']}.pdf" in rec
         bad = 0
         where = {n.split("/")[1][:-4]: n for n in rec + can}
@@ -89,11 +91,11 @@ class TestCUS4:
             bad += hashlib.sha256(z.read(where[p["receipt_no"]])).hexdigest() != p["pdf_hash"]
         assert bad == 0, bad  # Pack.Exact: frozen bytes
         zcsv = z.read(f"VV-GST-{MONTH}.csv").decode("utf-8")
-        assert sorted(line.split(",")[0] for line in zcsv.splitlines()[1:]) == sorted(n.split("/")[1][:-4] for n in rec + can)  # pack is one snapshot
+        assert sorted(line.split(",")[0] for line in zcsv.splitlines()[1:]) == sorted([n.split("/")[1][:-4] for n in rec + can] + miss)  # pack is one snapshot
         if stable:
             assert zcsv == csv_now
-        summ = z.read("summary.txt").decode("utf-8")
-        assert f"Receipts (received): {len(rec)}" in summ and f"see cancelled/): {len(can)}" in summ
+        nrec = sum(1 for line in zcsv.splitlines()[1:] if ",Cancelled" not in line)  # REL3: the counts include receipts listed as "not stored yet"
+        assert f"Receipts (received): {nrec}" in summ and f"see cancelled/): {len(zcsv.splitlines()) - 1 - nrec}" in summ
         if not stable:
             return
         for k in ("received", "taxable", "gst"):

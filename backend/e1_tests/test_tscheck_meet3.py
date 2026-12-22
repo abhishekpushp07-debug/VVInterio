@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
 from uitest_live1_fixture import db  # noqa: E402
+SERIAL = "meet3"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 PDFQ = {"area": "pdf"}  # files Confirm used to store (jobs elsewhere keep adding other areas)
 FX = json.load(open("/app/memory/product/sel1/fixture.json"))

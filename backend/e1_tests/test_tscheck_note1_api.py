@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uitest_note1_fixture as fxm
 from conftest import BASE, PW, client_for
 from uitest_card1_fixture import db
+SERIAL = "meet3"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
 
 @pytest.fixture(scope="module")

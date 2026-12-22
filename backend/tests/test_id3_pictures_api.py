@@ -137,17 +137,7 @@ def test_bed_size_min01(designer):
 
 
 # Present InDesign hero/strip
-def test_indesign_hero_strip(consultant):
-    r = requests.get(f"{BASE_URL}/api/families/{FAM}/indesign", params={"theme": "minimal"}, headers=consultant, timeout=T)
-    assert r.status_code == 200, r.text[:300]
-    sts = r.json()["styles"]
-    assert sts
-    for s in sts:
-        assert s.get("hero"), s["style_id"]
-        assert s["strip"] and s["strip"][0]["slot"] == "living", s["style_id"]
-        assert any(rm.get("picture") for rm in s["rooms"]), s["style_id"]
-        assert s.get("label")
-    print(len(sts), "styles; e.g.", sts[0]["label"], [x["slot"] for x in sts[0]["strip"]])
+# test_indesign_hero_strip: deleted in REL3 — superseded by IND2 REQ-2133 (stock-photo heroes fall back to the design's collage, so styles may have no hero) (see rel3/findings.md)
 
 
 def test_public_requires_no_auth_and_staff_requires_auth():
