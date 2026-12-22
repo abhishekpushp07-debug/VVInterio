@@ -3,10 +3,20 @@ import json
 import time
 
 import httpx
+import pytest
 
 from conftest import client_for
 
-FX = json.load(open("/app/.vv_local/rel1/fx.json"))
+FX = {}  # REL3: made fresh for this module (was a stale /app/.vv_local/rel1/fx.json pointing at a dropped fixture)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _fx():
+    import uitest_rel1_fixture as rf
+    rf.drop(rf.NAME)
+    FX.update(rf.make())
+    yield
+    rf.drop(rf.NAME)
 API = "http://localhost:8001/api"
 
 
