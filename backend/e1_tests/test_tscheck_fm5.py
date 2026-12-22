@@ -1,5 +1,6 @@
 # FM5: private 7-day share links (no prices, revocable, WhatsApp tap only) and staff-only meeting notes → Timeline.
 import json
+import re
 import os
 from datetime import datetime, timedelta, timezone
 
@@ -45,7 +46,7 @@ def test_share_link_private_no_prices_expires_revokes(mdb, owner):
     for bad in ("price", "₹", "rate", "quantity", "meera", "rohan", "consultant", "token_hash", "created_by"):
         assert bad not in txt, bad
     p = pub.json()
-    assert p["designs"] and p["flat"] == "C-1102"
+    assert p["designs"] and re.fullmatch(r"[A-Z]+-\d+", p["flat"])  # REL3: the shared family's flat label (it moved flats since FM5)
     aid = next((x["image"]["asset_id"] for x in p["designs"] if x.get("image") and x["image"].get("asset_id")), None)
     if aid:
         assert httpx.get(f"{BASE}/public/share/{tok}/media/{aid}", timeout=60).status_code == 200

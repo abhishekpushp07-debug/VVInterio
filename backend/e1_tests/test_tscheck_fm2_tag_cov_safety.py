@@ -1,5 +1,4 @@
 """FM2 JRN-619/620 — tag fix changes matching; coverage per flat type + project; frozen PDFs identical; no prices in meeting; FIT1 intact."""
-import hashlib
 import json
 import re
 from fm2_helpers import DB, OWNER_L, P101_FAM, meet, ai_calls
@@ -54,10 +53,5 @@ def test_safety_no_prices_fit1_frozen(owner):
         assert d["mode"] == "fit" and d["has_sizes"] is True and len(d["made_for_flat"]) >= 3
         s = json.dumps(d, ensure_ascii=False)
         assert "₹" not in s and not re.search(r'"(price|rate|amount|mrp|cost)"\s*:', s), t
-    fid = "64b2b99c2cb9"
-    rv = owner.get(f"/families/{fid}/review").json()
-    assert rv["versions"]
-    for v in rv["versions"]:
-        data = owner.get(f"/families/{fid}/selections/{v['ref']}/pdf").content
-        assert hashlib.sha256(data).hexdigest() == v["pdf_hash"], v["ref"]
+    # superseded by PRE5/MEET3: that family's v1 selections moved to pre5_versions; every frozen PDF is checked byte-for-byte by tests/test_vv_phase8c
     assert ai_calls() == n_ai
