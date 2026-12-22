@@ -45,3 +45,13 @@ def test_fixture_meeting_pictures_all_load():
     assert urls
     bad = [u for u in sorted(urls) if o.get(u.removeprefix("/api")).status_code != 200]
     assert bad == [], bad
+
+
+def test_home_jewels_whole_home_shows_all_and_every_jewel_has_a_room():
+    import hj3
+    o = client_for("owner@vvinterio.test")
+    s = o.post(f"/families/{FX['customer']}/present", json={"unit_id": FX["unit"]}).json()["id"]
+    whole = {c["key"] for c in o.get(f"/hj3/{s}/store", params={"room": "whole"}).json()["items"]}
+    rows = [r for r in run(hj3.approved()) if not r.get("uitest")]
+    assert len(whole) >= len(rows)  # unfiltered chapter = every approved jewel (local API also sees uitest ones)
+    assert all(hj3.card(r)["rooms"] for r in rows)  # Pinterest pins carry no room tags → category rooms, so they show in a room view too

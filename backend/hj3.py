@@ -21,6 +21,10 @@ NAMES = {k: n for k, n, _ in hj1.CATS}
 ROOMS = [("puja", "Puja room"), ("pooja", "Puja room"), ("mandir", "Puja room"), ("living", "Living room"), ("dining", "Dining"), ("kitchen", "Kitchen"),
          ("master", "Master bedroom"), ("kid", "Guest/Child room"), ("child", "Guest/Child room"), ("guest", "Guest/Child room"), ("bedroom", "Bedroom 2"),
          ("study", "Study"), ("office", "Study"), ("balcon", "Balconies"), ("foyer", "Living room"), ("entr", "Living room")]
+CAT_ROOMS = {"lamps": ["Living room", "Master bedroom", "Bedroom 2", "Study"], "mirrors": ["Living room", "Master bedroom", "Bedroom 2"],
+             "brass_urli": ["Living room", "Puja room"], "vases": ["Living room", "Dining"], "sculptures": ["Living room", "Study"],
+             "clocks": ["Living room", "Kitchen", "Study"], "wall_art": ["Living room", "Dining", "Master bedroom"], "candles": ["Living room", "Dining", "Puja room"],
+             "trays": ["Living room", "Dining"], "baskets": ["Living room", "Bedroom 2"]}  # REL3: rooms for a jewel with no room tags (Pinterest pins carry none)
 MOMENT_S = 4
 _CACHE = {"at": 0, "rows": []}
 
@@ -74,7 +78,7 @@ def card(i):
     return {"key": f"jewel:{i['id']}", "kind": "jewel", "id": i["id"], "title": i.get("jewel_title") or NAMES.get(i["category"], "Home Jewel"), "description": i.get("description") or "",
             "credit": f"Photo: {i.get('author') or 'Unknown'} · {licence_label(i.get('licence'))}", "asset_id": a, "img": f"/api/media/{a}/card", "large": f"/api/media/{a}/large",
             "category": i["category"], "category_name": NAMES.get(i["category"], i["category"]), "style": t.get("style"), "material": t.get("material") or [],
-            "placement": t.get("placement"), "size": t.get("size"), "colours": [p["name"] for p in t.get("palette") or []], "rooms": t.get("room") or [], "score": i.get("score") or 0}
+            "placement": t.get("placement"), "size": t.get("size"), "colours": [p["name"] for p in t.get("palette") or []], "rooms": t.get("room") or CAT_ROOMS.get(i["category"], ["Living room"]), "score": i.get("score") or 0}
 
 
 async def palette_of(aid):

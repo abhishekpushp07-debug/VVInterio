@@ -214,3 +214,6 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
   - Logged ones stay in Studio → Missing pictures for re-upload. This one has no asset record, so it has nothing to show there.
   - Result: all 587 picture cards of the fixture meeting load with 200 (`test_tscheck_rel3_meeting_media`).
 - **Payments:** "cancel, not delete" is kept, as it is right for the audit trail.
+- **Home Jewels chapter showed 347 of 395 jewels.** The chapter opens on the flat's first room (Living room) and shows the jewels tagged for that room; "Whole home" shows all 395, and every picture loads with 200.
+  - **Bug:** the 23 Pinterest jewels (and 1 Unsplash basket) had no room tags, so they appeared only under Whole home.
+  - **Fix:** a jewel without room tags now uses its category's rooms (`hj3.CAT_ROOMS`). Living room now shows 371; the other 24 are tagged for other rooms, which is by design.
