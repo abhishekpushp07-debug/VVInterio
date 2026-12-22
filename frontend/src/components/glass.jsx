@@ -61,9 +61,10 @@ export const PrimaryButton = ({ children, loading, className, ...p }) => (
   </button>
 );
 
-export const QuietButton = ({ children, className, ...p }) => (
-  <button {...p}
+export const QuietButton = ({ children, loading, className, ...p }) => (
+  <button {...p} disabled={p.disabled || loading}
     className={cn("droplet-teal ripple inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,box-shadow] duration-200 hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50", className)}>
+    {loading && <Loader2 className="h-4 w-4 animate-spin" />}
     {children}
   </button>
 );
