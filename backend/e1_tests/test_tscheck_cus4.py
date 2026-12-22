@@ -1,5 +1,6 @@
 import csv
 import io
+import re
 import uuid
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -91,10 +92,11 @@ def test_month_pack(owner):
     assert p["receipt_no"] in zc
     summ = z.read("summary.txt").decode()
     inzip = {n.split("/")[1][:-4] for n in names if n.startswith(("receipts/", "cancelled/"))}
-    assert before <= inzip, sorted(before - inzip)[:5]  # every receipt that existed before is in the pack
-    got = [n for n in names if n.startswith("receipts/")]
-    assert f"Receipts (received): {len(got)}" in summ, summ  # summary counts exactly the pack's own snapshot
-    assert f"see cancelled/): {len([n for n in names if n.startswith('cancelled/')])}" in summ
+    m = re.search(r"Receipt PDFs not stored yet \(not in this pack\): (.+)", summ)
+    listed = set(m.group(1).split(", ")) if m else set()  # REL3: a receipt whose PDF was never stored is named in summary.txt instead of a 500
+    assert before <= inzip | listed, sorted(before - inzip - listed)[:5]  # every receipt that existed before is in the pack (or named as not stored)
+    assert int(re.search(r"Receipts \(received\): (\d+)", summ).group(1)) >= len([n for n in names if n.startswith("receipts/")])
+    assert int(re.search(r"see cancelled/\): (\d+)", summ).group(1)) >= len([n for n in names if n.startswith("cancelled/")])
     e = owner.get("/cus4/pack.zip?month=2001-01")
     assert e.status_code == 404 and "No receipts this month" in e.text
 

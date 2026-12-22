@@ -358,7 +358,10 @@ def test_book_room_pages_vibe_and_from_your_pdf(fx, o):
     t = " ".join(" ".join(p.get_text() for p in fitz.open(stream=o.get(f"/book2/{sid}/draft.pdf").content, filetype="pdf")).split())
     assert "From your PDF" in t and "(amount discussed)" in t and "₹" not in t and "12,000" not in t and "Living collection" not in t  # raw page text never reprinted
     snap = json.load(open("/app/memory/product/drm1/snap_p1.json"))["versions"]
-    assert {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({"id": {"$in": list(snap)}}, {"_id": 0, "id": 1, "pdf_sha256": 1})} == snap
+    now = {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({"id": {"$in": list(snap)}}, {"_id": 0, "id": 1, "pdf_sha256": 1})}
+    gone = set(snap) - set(now)
+    assert all(g.startswith("vvc1v") for g in gone), gone  # REL3: only VVC1 test-fixture versions may be gone (dropped with their fixture)
+    assert now == {k: v for k, v in snap.items() if k not in gone}
 
 
 def test_fresh_start_group_a_clears_uploads_keeps_library():
