@@ -66,3 +66,14 @@ def test_safeimg_reupload_is_not_a_nested_button():
     src = open("/app/frontend/src/components/SafeImg.jsx").read()
     i = src.index('data-testid="img-missing-reupload"')
     assert '<span role="button"' in src[i - 900:i] and "<button" not in src[i - 900:i]
+
+
+def test_deleted_family_is_not_a_package_project():
+    fid = "rel3-deleted-fam"
+    db.projects.insert_one({"id": fid, "kind": "family_deleted", "name": "rel3 deleted family", "created_at": "2026-12-22T00:00:00+00:00", "test_only": True})
+    try:
+        c = client_for("owner@vvinterio.test")
+        assert c.get(f"/projects/{fid}").status_code == 404
+        assert fid not in {p["id"] for p in c.get("/projects").json()["projects"]}
+    finally:
+        db.projects.delete_one({"id": fid})

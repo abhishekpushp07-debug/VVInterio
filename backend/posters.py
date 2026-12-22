@@ -1,5 +1,6 @@
 """MB1 poster engine API (/api/posters): board v2 poster sub-document on `boards`, slot assignment (focal crops, never upscale), Needs images, live template preview,
 render queue (worker = posters_render.py, preview only), versions in `poster_renders`. Unsplash only in the live view (hotlink rule); stored posters never contain it."""
+import asyncio
 import hashlib
 import json
 import os
@@ -235,7 +236,13 @@ async def summary(b):
 
 @router.get("/boards", summary="Editorial boards with poster status, latest render and Needs images")
 async def boards(user=Depends(studio)):
-    return {"boards": [await summary(b) async for b in db.boards.find({"type": {"$in": ["editorial", "design", "library"]}}, {"_id": 0}).sort("code", 1)], "renderer": renderer_available()}
+    rows = await db.boards.find({"type": {"$in": ["editorial", "design", "library"]}}, {"_id": 0}).sort("code", 1).to_list(5000)
+    gate = asyncio.Semaphore(16)  # REL3: summaries side by side (was one after another: ~3.7 s for the poster list)
+
+    async def one(b):
+        async with gate:
+            return await summary(b)
+    return {"boards": await asyncio.gather(*(one(b) for b in rows)), "renderer": renderer_available()}
 
 
 @router.get("/needs-images", summary="Boards whose current template has slots with no suitable picture (REQ-669)")

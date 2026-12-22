@@ -501,7 +501,7 @@ class ProjectIn(BaseModel):
 
 
 async def load_project(pid):
-    p = await db.projects.find_one({"id": pid}, {"_id": 0})
+    p = await db.projects.find_one({"id": pid, "kind": {"$nin": ["family", "family_deleted"]}}, {"_id": 0})  # REL3: families (live or deleted) → 404, never a 500
     if not p:
         raise AppError(404, "Project not found")
     return p
@@ -546,7 +546,7 @@ async def create_project(b: ProjectIn, user=Depends(project_editor)):
 @router.get("/projects", summary="Projects")
 async def projects():
     return {"projects": [{**{k: p.get(k) for k in ("id", "name", "unit_label", "theme", "layout_rev", "package_rev")}, "flags": len(p.get("flags", [])),
-                          "created_label": ist_label(p["created_at"])} async for p in db.projects.find({"kind": {"$ne": "family"}}, {"_id": 0}).sort("created_at", -1)]}
+                          "created_label": ist_label(p["created_at"])} async for p in db.projects.find({"kind": {"$nin": ["family", "family_deleted"]}}, {"_id": 0}).sort("created_at", -1)]}  # REL3: a deleted family is not a package project
 
 
 @router.get("/projects/{pid}", summary="Project with effective choice per slot (Included / Replaced / Omitted / Retained / Out of scope)")
