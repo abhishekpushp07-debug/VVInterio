@@ -147,6 +147,8 @@ def test_options_toggle(fx, o):
     assert [p for p in vv_book(o, sid) if p["kind"] == "remarks"]
 
 
+@pytest.mark.usefixtures("pdf_in_meeting_on")
+@pytest.mark.usefixtures("pdf_in_meeting_on")
 def test_tv_book_never_shows_notes(fx, o):
     sid = fx["vb1"]["session"]
     pages = vv_book(o, sid)
@@ -197,7 +199,9 @@ def test_older_book(fx, o):
 def test_versions_untouched(fx):
     snap = json.load(open("/app/memory/product/note1/snap_p1.json"))["versions"]  # pocket-1 snapshot: every confirmed version's PDF sha
     now = {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({"id": {"$in": list(snap)}}, {"_id": 0, "id": 1, "pdf_sha256": 1})}
-    assert now == snap
+    gone = set(snap) - set(now)
+    assert all(g.startswith("vvc1v") for g in gone), gone  # REL3: only VVC1 test-fixture versions may be gone (dropped with their fixture)
+    assert now == {k: v for k, v in snap.items() if k not in gone}  # every remaining version's PDF is byte-identical
 
 
 # ---- NOTE1 P9: a chapter switch never loses typed notes (browser) ----

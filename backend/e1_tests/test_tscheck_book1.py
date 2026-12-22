@@ -107,6 +107,8 @@ def test_frozen_selection_pdf_bytes_identical(owner, F):
     assert before == after and hashlib.sha256(after).hexdigest() == h
 
 
+@pytest.mark.usefixtures("pdf_in_meeting_on")
+@pytest.mark.usefixtures("pdf_in_meeting_on")
 def test_tv_mirrors_open_spread(owner, F, B):
     sid = owner.post(f"/families/{F['id']}/present", json={}).json()["id"]
     code = owner.post(f"/present/{sid}/tv").json()["code"]
@@ -199,6 +201,8 @@ def test_every_share_book_image_loads_and_nothing_else(owner, F):
     assert httpx.get(f"{BASE}/public/share/{s['token']}/media/{stranger}", params={"variant": "large"}).status_code == 404
 
 
+@pytest.mark.usefixtures("pdf_in_meeting_on")
+@pytest.mark.usefixtures("pdf_in_meeting_on")
 def test_every_tv_book_image_loads(owner, F, B):
     sid = owner.post(f"/families/{F['id']}/present", json={}).json()["id"]
     code = owner.post(f"/present/{sid}/tv").json()["code"]
