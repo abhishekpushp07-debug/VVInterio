@@ -19,6 +19,7 @@ def fx():
 
 
 def test_heart_kitchen_pattern_visible_then_removed(owner, fx):
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     sid = fx["session"]
     spaces = owner.get(f"/card1/{sid}/inspo").json()["spaces"]
     kitchen = next(x["id"] for x in spaces if x["name"] == "Kitchen")

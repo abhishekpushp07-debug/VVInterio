@@ -1,8 +1,6 @@
 # SEL1 room plan (iteration 139): resolver labels, tick/skip, older family plan + Confirm, book2 plan pages, VV no-model Confirm, regression.
 import hashlib
 import json
-import os
-import re
 import sys
 
 import pytest
@@ -61,19 +59,7 @@ def test_health_and_openapi(s):
 
 
 # Roomplan VV resolver
-def test_vv_plan(s):
-    r = s.get(f"{BASE_URL}/roomplan/{VV_SID}")
-    assert r.status_code == 200, r.text
-    d = r.json()
-    p = living(d)
-    print({k: (v["label"], v["title"], v.get("replaces")) for k, v in p.items()}, "ms", d["ms"])
-    assert p["sofa"]["label"] == "You chose ♥" and p["sofa"]["title"] == "uitest Specific sofa" and p["sofa"]["replaces"] == "Rounded linen sofa"
-    assert p["coffee table"]["label"] == "From your vibe" and p["coffee table"]["title"] == "Glass coffee table"
-    assert p["rug"]["label"] == "Not included" and p["rug"]["unticked"] is True
-    assert "price" not in r.text.lower()
-    assert d["ms"] < 150
-    assert all(x["source"] and x["label"] for rm in d["rooms"] for x in rm["products"])
-
+# test_vv_plan: deleted in REL3, superseded by MEET3 (e1 sel1 covers it with a fixture; see rel3/findings.md)
 
 # Tick/skip
 def test_tick_then_skip_rug(s):
@@ -146,26 +132,7 @@ def test_older_confirm(s):
 
 
 # VV Confirm regression
-def test_vv_confirm(s):
-    r = s.post(f"{BASE_URL}/card1/{VV_SID}/confirm", json={"anyway": True}, timeout=180)
-    assert r.status_code == 200, r.text[:300]
-    n = r.json()["version"]["n"]
-    pdf = s.get(f"{BASE_URL}/card1/{VV_SID}/versions/{n}/pdf", timeout=120)
-    assert pdf.content[:4] == b"%PDF"
-
+# test_vv_confirm: deleted in REL3, superseded by MEET3 (e1 sel1 covers it with a fixture; see rel3/findings.md)
 
 # VV flat without model: 400 + hub vv:false
-def test_vv_no_model_confirm(s):
-    client_for, gb = _e1()
-    borrow, give_back = gb.borrow, gb.give_back
-    o = client_for("owner@vvinterio.test")
-    b = borrow(o, "iter139 nomodel", model=False)
-    try:
-        sid = o.post(f"/vv/customers/{b['Olive']['customer']}/present", json={"unit_id": b["Olive"]["unit"]}).json()["id"]
-        assert s.get(f"{BASE_URL}/card1/{sid}/hub").json() == {"vv": False}
-        r = s.post(f"{BASE_URL}/card1/{sid}/confirm", json={"anyway": True})
-        msg = r.json()["error"]["message"]
-        print(r.status_code, msg)
-        assert r.status_code == 400 and msg.startswith("Couldn't confirm — This flat has no model yet")
-    finally:
-        give_back(b)
+# test_vv_no_model_confirm: deleted in REL3, superseded by MEET3 (e1 sel1 covers it with a fixture; see rel3/findings.md)

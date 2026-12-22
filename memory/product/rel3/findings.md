@@ -105,3 +105,10 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 | **Environment** | legacy `ops1_deploy` ×2, `ops1_t1_public` ×2 | The picture-model venv `/root/vv-curation-venv` is gone (O8) |
 | **Needs MEET3 "PDF in meeting" ON** | legacy `book1_iter90`, `book1_hearts_iter91`, `id3b_finish`, `vv_phase6`, `vv_c10_5b_viewer` | TV mirror tests from before MEET3 made the switch default OFF. The e1 equivalents now use the `pdf_in_meeting_on` fixture and pass |
 | **Legacy iteration scripts** | `gal1_gallery_api` ×7, `ind2_iter123` ×8, `book2_api` ×3, `fm1_media` ×2, `fm2_curation` ×3, `fm2_retest` ×2, `iter116_pdfpower` ×2, `iter40_fixes` ×2, `pres1` ×2, `sim2_present` ×2, `t1_c10_3_slice2`, `vv_c10_5a_nav_demo`, `vv_phase4b`, `vv_phase6_iter12`, `vv_phase7`, `vv_phase8b` ×1, `vv_phase9a`, `pool1_review` | One-off checks written by earlier testers against that day's demo data. The maintained e1 suites cover the same features and pass (gal1 11/11, spec1 8/8, book1 12/12, cus4, drm1, rel2_health, p10_public, hj1/hj2) |
+
+## Deleted legacy tests (REL3 step 3; each superseded, with the e1 test that now covers it)
+| Test | Superseded by | Now covered by |
+|---|---|---|
+| `tests/test_sel1_roomplan_iter139.py::test_vv_plan` | MEET3 (and live library renames + Title Case) | e1 `sel1::test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked` (fixture products) |
+| `tests/test_sel1_roomplan_iter139.py::test_vv_confirm` | MEET3 (PDF made from the profile, not at Confirm) | e1 `sel1::test_vv_confirm_uses_the_plan` |
+| `tests/test_sel1_roomplan_iter139.py::test_vv_no_model_confirm` | MEET3 (a flat without a model confirms from the plan) | e1 `sel1::test_vv_flat_without_model_confirms` |

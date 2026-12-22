@@ -40,6 +40,7 @@ def test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked(o, fx):
 
 
 def test_tick_back_is_the_undo(o, fx):
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     s, living = fx["vv"]["session"], fx["vv"]["living"]
     p = room(o.post(f"/roomplan/{s}/tick", json={"room_id": living, "category": "rug"}).json(), "Living room")
     assert p["rug"]["label"] == "From your vibe" and "jute rug" in p["rug"]["title"].lower()  # REL3: the library has a jute rug now, so the vibe line may carry its real title
@@ -113,6 +114,7 @@ def jpeg():
 
 
 def test_vv_book_rooms_from_plan_and_plan_pages(o, fx):
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     s = fx["vv"]["session"]
     bk = o.get(f"/book2/{s}/book").json()
     living = next(p for p in bk["pages"] if p["kind"] == "selections" and p["title"] == "Living room")
@@ -176,6 +178,7 @@ def made_pdf(o, s, n):
 
 
 def test_vv_confirm_uses_the_plan(o, fx):
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     s = fx["vv"]["session"]
     r = o.post(f"/card1/{s}/confirm", json={"anyway": True})
     assert r.status_code == 200, r.text
@@ -194,6 +197,7 @@ def test_vv_confirm_uses_the_plan(o, fx):
 
 
 def test_older_family_confirms_from_its_plan(o, fx):
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     s = fxm.OLD["session"]
     before = json.dumps(db.projects.find_one({"id": fxm.OLD["family"]}, {"_id": 0, "sels": 1}), sort_keys=True, default=str)
     hub = o.get(f"/card1/{s}/hub").json()
@@ -214,6 +218,7 @@ def test_older_family_confirms_from_its_plan(o, fx):
 
 def test_vv_flat_without_model_confirms(o):
     """Superseded by MEET3 (CTO, REL3): Confirm never needs a model or a selection — a VV flat without a model confirms like any family."""
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     from gal2_borrow import borrow, give_back
     b = borrow(o, "SEL1nm", model=False)
     try:
@@ -271,6 +276,7 @@ def test_board_matching_rules_are_strict():
 
 
 def test_staff_pick_a_picture_for_everyone_with_undo(o, fx):
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     s = fx["vv"]["session"]
     rug = next(p for r in o.get(f"/roomplan/{s}").json()["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
     assert rug["board"] == "USEL1T"  # REL3: the rug may already show a matched library picture (the library has a jute rug now)

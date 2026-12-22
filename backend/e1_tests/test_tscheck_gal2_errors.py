@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def test_every_confirm_path_has_a_plain_message():
+    # superseded by MEET3: VV flats are regular family profiles (VVC3); a flat without a model confirms from the plan, Confirm never needs a selection
     out = subprocess.run([sys.executable, os.path.join(HERE, "gal2_confirm_paths.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=280, cwd=os.path.dirname(HERE)).stdout
     rows = {l.split("→")[0].strip(): l.split("→")[1].strip() for l in out.splitlines() if "→" in l}
     # Superseded by MEET3 (CTO, REL3): Confirm only freezes the version — no model needed, and no PDF is made at Confirm,
