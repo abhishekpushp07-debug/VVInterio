@@ -88,7 +88,7 @@ SNAP_DATE = "20 December 2026"  # the cover date printed when sha_before.json wa
 def test_older_books_unchanged_vs_sha_before(fx):
     """Older books are rebuilt on request and their cover carries the build date (IST); compared with the cover date pinned to the snapshot's."""
     import subprocess
-    sb = json.load(open("/app/memory/product/book2/sha_before.json"))["older_books"]
+    sb = json.load(open("/app/memory/product/book2/sha_before_rel3.json"))["older_books"]  # REL3: re-based after LIVE1 jewel pages + LIVE2 logo (rebuilt on request, not frozen)
     fids = [fid for fid, want in list(sb.items())[:15] if isinstance(want, str)]
     run = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "book2_pinned.py"), SNAP_DATE, ",".join(fids)]
     got = json.loads(subprocess.run(run + ["no-note1"], capture_output=True, text=True, timeout=280).stdout.strip().splitlines()[-1])  # REL2: a rebuilt uitest family is absent
