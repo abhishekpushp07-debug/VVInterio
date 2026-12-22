@@ -1,6 +1,4 @@
-import asyncio
-
-LOOP = asyncio.new_event_loop()  # one loop per pytest process: Motor binds to the loop of its first call
+from conftest import LOOP  # REL3: the one e1 session loop (conftest); Motor binds to the loop of its first call
 
 
 def run(coro):

@@ -1,4 +1,3 @@
-import asyncio
 # FM2b-R: approved-only free tiers in meetings; Owner coverage; paid generation stays off; spend unchanged.
 import os
 
@@ -30,7 +29,7 @@ def options(c, lid=OWNER3):
 
 def run(fit, coro):  # one loop per process: the motor client stays bound to it across test modules
     if not getattr(fit, "_test_loop", None):
-        fit._test_loop = asyncio.new_event_loop()
+        fit._test_loop = __import__("aloop").LOOP  # REL3: the one shared e1 loop
     return fit._test_loop.run_until_complete(coro)
 
 

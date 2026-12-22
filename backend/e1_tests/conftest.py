@@ -160,13 +160,3 @@ def serial_shared_state(request):
         fcntl.flock(f, fcntl.LOCK_EX)
         yield
 
-
-def _one_loop():
-    """REL3: every asyncio.run in e1 shares one loop per worker; Motor binds to the loop of its first call, so mixed loops broke later modules."""
-    import asyncio
-
-    import aloop
-    asyncio.run = lambda coro, **_: aloop.run(coro)
-
-
-_one_loop()

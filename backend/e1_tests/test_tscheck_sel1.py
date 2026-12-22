@@ -261,10 +261,9 @@ def test_skip_only_a_vibe_product_of_this_flat(o, fx):
 
 
 def test_board_matching_rules_are_strict():
-    import asyncio
     import roomplan
-    loop = asyncio.new_event_loop()
-    lib = loop.run_until_complete(roomplan.library())
+    import aloop  # REL3: the one shared e1 loop
+    lib = aloop.run(roomplan.library())
     m = lambda t: (roomplan.match(t, lib) or {}).get("title")  # noqa: E731
     assert m("Oak dining table") == "Oval Fluted Oak Dining Table"  # all words + same head noun
     assert m("Platform bed") != "Under-Bed Drawer Platform"  # 'bed' inside 'Under-Bed' is not the same thing
@@ -272,7 +271,6 @@ def test_board_matching_rules_are_strict():
     assert m("Cane lounge chair") != "Eames-Style Lounge Chair"  # a missing material never matches
     assert m("Round oak coffee table") == "Fluted Oak Drum Coffee Table"  # only a shape word missing
     assert m("Paper cloud pendant") is None  # no lights in the library; no approved Home Jewels yet
-    loop.close()
 
 
 def test_staff_pick_a_picture_for_everyone_with_undo(o, fx):

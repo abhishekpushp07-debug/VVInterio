@@ -106,7 +106,6 @@ def test_board_item_thumbnails_follow_the_lib1_order():
 
 def test_paid_pass_never_runs_with_the_switch_off(monkeypatch):
     """Isolated from the shared Owner switch (other workers flip it in the full parallel run): this process sees the switch OFF."""
-    import asyncio
     import lib1 as L
     import paid_ai
     from core import AppError
@@ -114,8 +113,7 @@ def test_paid_pass_never_runs_with_the_switch_off(monkeypatch):
     async def off(name):
         return False
     monkeypatch.setattr(paid_ai, "is_on", off)
-    loop = asyncio.new_event_loop()
+    import aloop  # REL3: the one shared e1 loop (never closed)
     with pytest.raises(AppError) as e:
-        loop.run_until_complete(L.ai_call(b"", "x"))
-    loop.close()
+        aloop.run(L.ai_call(b"", "x"))
     assert e.value.status == 423
