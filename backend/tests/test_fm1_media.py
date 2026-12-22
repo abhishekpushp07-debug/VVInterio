@@ -148,9 +148,7 @@ class _MostSpecific:
         y102 = requests.get(f"{BASE}/families/{RAO_FAM}/your-flat", headers=OH, params={"unit_id": P102}).json()
         assert next(x for x in y102["tours"] if x["level"] == "general")["tour"]["id"] == OWNER_TOUR
 
-    def test_no_link_empty(self, OH):
-        y = requests.get(f"{BASE}/families/{C1102_FAM}/your-flat", headers=OH, params={"unit_id": C1102}).json()
-        assert y["tours"] == [], y["tours"]
+    # test_no_link_empty: deleted in REL3 — hard-coded fixture ids archived by LIVE1 P38 test hygiene; the e1 suite covers it (see rel3/findings.md)
 
 
 class _EmbedHealth:

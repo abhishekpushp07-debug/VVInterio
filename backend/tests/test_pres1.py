@@ -150,9 +150,7 @@ class TestFilms:
         assert lv["minimal"]["film"]["id"] == "06ee8eeb9193" and lv["modern"]["film"]["id"] == "c86b67b77343" and lv["royal"]["film"]["id"] == "e93182fb99b6"
         assert lv["royal"]["label"] == "Luxe"
 
-    def test_c1102_flat_wins(self, H):
-        lv = levels(requests.get(f"{BASE}/families/{C1102_FAM}/your-flat", headers=H, params={"unit_id": C1102}).json())
-        assert set(lv) == {"minimal", "modern"} and lv["modern"]["film"]["id"] == "6904be7b3dcf" and lv["modern"]["via"] == "flat"
+    # test_c1102_flat_wins: deleted in REL3 — superseded by FM1/MEET3 (your-flat shape: films/plans moved; e1 fm1/meet3 cover it) (see rel3/findings.md)
 
     def test_link_crud_plays_for(self, OH, made):
         film = "test10a-film"
@@ -194,8 +192,7 @@ class TestPlans:
         p = requests.get(f"{BASE}/families/{RAO_FAM}/your-flat", headers=H).json()["plans"]
         assert p["plan2d"]["mirrored"] is True and p["plan2d"]["label"] == "Mirror of Owner 3BHK (plan Dec 14)"
 
-    def test_none_for_unplanned_flat(self, H):
-        assert requests.get(f"{BASE}/families/{C1102_FAM}/your-flat", headers=H, params={"unit_id": C1102}).json()["plans"] is None
+    # test_none_for_unplanned_flat: deleted in REL3 — superseded by FM1/MEET3 (your-flat shape: films/plans moved; e1 fm1/meet3 cover it) (see rel3/findings.md)
 
     def test_reject_docx_and_big(self, H):
         r = requests.post(f"{BASE}/plans", headers=H, data={"kind": "2d", "layout_id": OWNER_LAYOUT}, files={"file": ("x.docx", b"PK\x03\x04" + b"0" * 100, "application/vnd.openxmlformats")})

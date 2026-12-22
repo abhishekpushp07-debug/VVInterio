@@ -17,7 +17,8 @@ import supa1
 
 JOB = re.compile(r"spec1/pdf/(pdf-[0-9a-f]+)/")
 TESTNAME = re.compile(r"^(fix1-|tscheck|uitest|fake|test)", re.I)
-SCAN = ("assets", "vv_items", "pdf2_pages", "spec_items", "lib1_inventory", "pictures", "models", "boards", "hj_items")
+SCAN = ("assets", "vv_items", "pdf2_pages", "spec_items", "lib1_inventory", "pictures", "models", "boards", "hj_items", "lib1_items", "library", "card1_selections", "pre5_versions", "projects")
+KEY = re.compile(r"preview/spec1/pdf/pdf-[0-9a-f]+/[^\"\\s]+")
 
 
 def plan(db):
@@ -26,38 +27,51 @@ def plan(db):
     test_sites = set(db.sites.distinct("id", {"test_only": True}))
     live = {j["id"]: j for j in db.pdf_jobs.find({"id": {"$in": list(jobs)}}, {"_id": 0, "id": 1, "name": 1, "site_id": 1})}
     testy = {j for j in jobs if j not in live or live[j].get("site_id") in test_sites or TESTNAME.match(live[j].get("name") or "")}
-    real_refs = set()
+    real_refs, real_keys = set(), set()
     for c in SCAN:  # any mention of a job id in a real (non-test) record keeps all its files
         for doc in db[c].find({"test_only": {"$ne": True}, "uitest": {"$exists": False}, "site_id": {"$nin": list(test_sites)}}, {"_id": 0}):
-            for m in JOB.finditer(json.dumps(doc, default=str)):
+            t = json.dumps(doc, default=str)
+            for m in JOB.finditer(t):
                 real_refs.add(m.group(1))
+            real_keys.update(KEY.findall(t))
     gone = testy - real_refs
     pick = [r for r in rows if JOB.search(r["key"]) and JOB.search(r["key"]).group(1) in gone]
+    assert not ({r["key"] for r in pick} & real_keys), "a key is referenced by a real record"  # per-key check on top of the per-job one
     return {"rows": len(rows), "jobs": len(jobs), "test_jobs": len(testy), "kept_referenced": len(testy & real_refs), "delete_jobs": len(gone),
             "delete_rows": len(pick), "delete_keys": len({r["key"] for r in pick}), "delete_bytes": sum(r.get("bytes") or 0 for r in {r["key"]: r for r in pick}.values())}, pick
 
 
 async def apply(db, pick, out):
     keys = sorted({r["key"] for r in pick})
-    man = {"at": datetime.now(timezone.utc).isoformat(), "keys": [{"key": k, "sha256": next(r.get("sha256") for r in pick if r["key"] == k)} for k in keys]}
+    sha = {r["key"]: r.get("sha256") for r in pick}
+    man = {"at": datetime.now(timezone.utc).isoformat(), "n": len(keys), "keys": [{"key": k, "sha256": sha[k]} for k in keys]}
     supa1.put_bytes("archive/rel3_o10_manifest.json", json.dumps(man).encode(), "application/json", "archive")
+    back = json.loads(supa1.read("archive/rel3_o10_manifest.json", fallback=False)[0])
+    assert back["n"] == len(keys) == len(back["keys"]), "manifest read-back mismatch"
+    out["manifest_keys"] = back["n"]
+    by_job = {}
+    for k in keys:
+        by_job.setdefault(JOB.search(k).group(1), []).append(k)
     async with supa1._client(60) as c:
-        for i in range(0, len(keys), 200):
-            if diskguard.paused("rel3 o10"):
-                out["stopped"] = "disk guard"
-                break
-            part = keys[i:i + 200]
-            r = await c.request("DELETE", f"/object/{supa1.BUCKET}", json={"prefixes": part})
-            if r.status_code != 200:
-                out["stopped"] = f"supabase {r.status_code}"
-                break
-            db.store_files.update_many({"key": {"$in": part}}, {"$set": {"deleted_at": datetime.now(timezone.utc).isoformat(), "deleted_by": "REL3 O10"}})
-            out["deleted_keys"] = out.get("deleted_keys", 0) + len(part)
+        for job, ks in sorted(by_job.items()):  # one job at a time, chunks of 200
+            for i in range(0, len(ks), 200):
+                if diskguard.paused("rel3 o10"):
+                    out["stopped"] = "disk guard"
+                    return
+                part = ks[i:i + 200]
+                r = await c.request("DELETE", f"/object/{supa1.BUCKET}", json={"prefixes": part})
+                if r.status_code != 200:
+                    out["stopped"] = f"supabase {r.status_code} on {job}"
+                    return
+                db.store_files.update_many({"key": {"$in": part}}, {"$set": {"deleted_at": datetime.now(timezone.utc).isoformat(), "deleted_by": "REL3 O10"}})
+                out["deleted_keys"] = out.get("deleted_keys", 0) + len(part)
+            out["jobs_done"] = out.get("jobs_done", 0) + 1
 
 
 def main(go):
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
     out, pick = plan(db)
+    out["before_rows_live"] = out["rows"]
     if go:
         asyncio.run(apply(db, pick, out))
         out["after_rows_live"] = db.store_files.count_documents({"key": {"$regex": "^preview/spec1/pdf/"}, "deleted_at": None})

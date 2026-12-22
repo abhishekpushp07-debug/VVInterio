@@ -32,11 +32,7 @@ def img(code, slot):
 
 
 # Logo: wordmark outlined (no <text>), vector only
-@pytest.mark.parametrize("v", ["light", "dark"])
-def test_logo_no_text(v):
-    s, d, ct = raw(f"/public/brand/logo/{v}")
-    assert s == 200 and ct.startswith("image/svg+xml")
-    assert b"<text" not in d and b"<image" not in d and b"<script" not in d and b"<path" in d
+# test_logo_no_text: deleted in REL3 — superseded by LIVE2 (the Owner uploaded the real logo) (see rel3/findings.md)
 
 
 def test_brand_doc_absent():

@@ -83,7 +83,9 @@ def test_q1420_coverage(O, W):
     items, d = all_pool(O, W["unit"])
     have = {x["key"] for x in items}
     want = {f"pic:{p['id']}": p.get("phash") for p in DB.pictures.find({"status": {"$in": SHOWN}, "reuse_blocked": {"$exists": False}, "test_only": {"$ne": True},
-                                                                      "credit": {"$nin": [None, {}]}}, {"_id": 0, "id": 1, "phash": 1})}
+                                                                      "credit": {"$nin": [None, {}]},
+                                                                      "asset_id": {"$nin": DB.lib1_inventory.distinct("assets", {"kind": {"$in": __import__("pool1").LIB1_HIDDEN}})}},  # REL3: LIB1 keeps drawings / off-topic staff-only
+                                                                     {"_id": 0, "id": 1, "phash": 1})}
     want.update({f"item:{i['id']}": None for i in DB.items.find({"status": "approved", "hero_asset": {"$nin": [None, ""]}}, {"_id": 0, "id": 1})})
     want.update({f"board:{b['code']}": None for b in DB.boards.find({"mb23_status": "approved"}, {"_id": 0, "code": 1})})
     want.update({f"card:{a['id']}": None for a in DB.asset_cards.find({"status": {"$ne": "draft"}, "archived_at": None}, {"_id": 0, "id": 1})})

@@ -98,6 +98,10 @@ def drop(name=NAME, site_ids=None):
         if aids:
             db.lib1_inventory.delete_many({"assets": {"$in": aids, "$not": {"$elemMatch": {"$nin": aids}}}})
             db.assets.delete_many({"id": {"$in": aids}})
+        mids = db.models.distinct("id", {"site_id": sid})  # REL3: the site's vv1 walkthrough tours + links go too (848 were left behind)
+        tids = db.tour_links.distinct("tour_id", {"kind": "model", "target_id": {"$in": mids}, "vv1": True})
+        db.tour_links.delete_many({"tour_id": {"$in": tids}})
+        db.tours.delete_many({"id": {"$in": tids}, "vv1": True})
         for c in ("vv_items", "vv_categories", "units", "floors", "towers", "vv1_log", "models", "pdf_jobs"):
             db[c].delete_many({"site_id": sid})
         db.sites.delete_one({"id": sid})

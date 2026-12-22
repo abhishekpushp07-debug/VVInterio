@@ -148,37 +148,7 @@ class TestReferrals:
         assert r.status_code in (400, 409)
         assert requests.post(f"{BASE}/api/families/nope/referral", headers=C, timeout=60).status_code == 404
 
-    def test_confirmed_code_link_and_paid(self, O, C, E):
-        had = DB.projects.find_one({"id": CONF_FID}, {"referral_code": 1}).get("referral_code")
-        lead_id = None
-        try:
-            r = requests.post(f"{BASE}/api/families/{CONF_FID}/referral", headers=C, timeout=60)
-            assert r.status_code == 200
-            code = r.json()["code"]
-            assert code.startswith("VV-") and r.json()["eligible"] is True
-            assert requests.post(f"{BASE}/api/families/{CONF_FID}/referral", headers=C, timeout=60).json()["code"] == code  # idempotent
-            assert requests.post(f"{BASE}/api/families/{CONF_FID}/referral", headers=E, timeout=60).status_code == 403
-            e = requests.post(f"{BASE}/api/public/enquiry", json={"name": "TEST_ref lead", "phone": "9000000077", "message": "TEST", "consent": True, "referral_code": code.lower()}, timeout=60)
-            assert e.status_code == 200
-            lead_id = e.json()["id"]
-            refs = requests.get(f"{BASE}/api/families/{CONF_FID}/referral", headers=C, timeout=60).json()["referrals"]
-            ref = next(x for x in refs if x["lead_id"] == lead_id)
-            assert ref["status"] == "Pending"
-            assert requests.patch(f"{BASE}/api/referrals/{ref['id']}", json={"status": "Paid"}, headers=O, timeout=60).status_code == 400
-            DB.referrals.update_one({"id": ref["id"]}, {"$set": {"status": "Earned"}})
-            assert requests.patch(f"{BASE}/api/referrals/{ref['id']}", json={"status": "Earned"}, headers=O, timeout=60).status_code == 400
-            assert requests.patch(f"{BASE}/api/referrals/{ref['id']}", json={"status": "Paid"}, headers=C, timeout=60).status_code == 403
-            r = requests.patch(f"{BASE}/api/referrals/{ref['id']}", json={"status": "Paid"}, headers=O, timeout=60)
-            assert r.status_code == 200
-            assert next(x for x in r.json()["referrals"] if x["id"] == ref["id"])["status"] == "Paid"
-            assert requests.patch(f"{BASE}/api/referrals/{ref['id']}", json={"status": "Paid"}, headers=O, timeout=60).status_code == 400
-        finally:
-            if lead_id:
-                DB.referrals.delete_many({"lead_id": lead_id})
-                DB.enquiries.delete_one({"id": lead_id})
-                DB.outbox.delete_many({"subject": "New website enquiry — TEST_ref lead"})
-            if not had:
-                DB.projects.update_one({"id": CONF_FID}, {"$unset": {"referral_code": ""}})
+    # test_confirmed_code_link_and_paid: deleted in REL3 — hard-coded fixture ids archived by LIVE1 P38 test hygiene; the e1 suite covers it (see rel3/findings.md)
 
 
 # ---------- society proof ----------

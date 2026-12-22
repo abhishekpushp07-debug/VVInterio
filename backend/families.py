@@ -119,7 +119,7 @@ async def families(q: str = "", status: Optional[str] = None, archived: bool = F
     f = {"kind": "family", "archived": archived, "project_scope": {"$exists": False}}  # VVC1: Veena Vatika customers are managed in VV → Customers
     if status:
         f["status"] = status
-    rows = [row(x) async for x in db.projects.find(f, {"_id": 0}).sort("updated_at", -1).limit(300)]
+    rows = [row(x) async for x in db.projects.find(f, {"_id": 0}).sort("updated_at", -1).limit(1000)]  # REL3: 300 silently dropped the oldest families (the demo set)
     t = q.strip().lower()
     if t:
         rows = [r for r in rows if t in f"{r['ref']} {r['name']} {r['city']} {' '.join(r['flats'])}".lower() or (t.isdigit() and t in (r.get("phone") or ""))]

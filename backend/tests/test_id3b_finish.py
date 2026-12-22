@@ -59,35 +59,7 @@ def test_id3_21_19_18_picture_fields(tok):
     assert s == 200 and all(r["picture"]["alt"] for r in d["rooms"])
 
 
-def test_id3_12_tv_follows_viewer_picture_no_reactions(tok):
-    st = next(x for x in _view(tok)["styles"] if x["strip"])
-    pics = [x["picture"] for x in st["strip"]]
-    s, p = call("POST", f"/families/{FAM}/present", token=tok["consultant"])
-    assert s == 200
-    sid = p["id"]
-    _op(tok, {"op": "react_pic", "style_id": st["style_id"], "target_id": pics[0]["id"], "value": "love"})
-    try:
-        call("PATCH", f"/present/{sid}", {"chapter": "indesign"}, token=tok["consultant"])
-        code = call("POST", f"/present/{sid}/tv", token=tok["consultant"])[1]["code"]
-        tvt = requests.post(f"{LOCAL}/public/tv/claim", json={"code": code}, timeout=30).json()["token"]
-        for pic in pics[:3]:
-            call("PATCH", f"/present/{sid}", {"viewer": {"picture_id": pic["id"], "caption": f"{st['label']} · {st['name']} · Room", "price": 5}}, token=tok["consultant"])
-            v = requests.get(f"{LOCAL}/public/tv/state", params={"token": tvt}, timeout=30).json()["viewer"]
-            assert v["caption"].startswith(st["label"]) and "price" not in v
-            if pic["source"] == "unsplash":
-                assert v["src"].startswith("https://images.unsplash.com/") and "Unsplash" in v["credit"]
-            else:
-                assert v["asset_id"] == pic["asset_id"]
-                assert requests.get(f"{LOCAL}/public/tv/media/{v['asset_id']}/large", params={"token": tvt}, timeout=30).status_code == 200
-        state = requests.get(f"{LOCAL}/public/tv/state", params={"token": tvt}, timeout=30).text
-        assert "pic_reactions" not in state and '"reaction"' not in state
-        call("PATCH", f"/present/{sid}", {"viewer": {"picture_id": "no-such-pic", "caption": "x"}}, token=tok["consultant"])
-        assert "viewer" not in requests.get(f"{LOCAL}/public/tv/state", params={"token": tvt}, timeout=30).json()
-    finally:
-        _op(tok, {"op": "react_pic", "style_id": st["style_id"], "target_id": pics[0]["id"], "value": None})
-        call("PATCH", f"/present/{sid}", {"viewer": {}}, token=tok["consultant"])
-        call("POST", f"/present/{sid}/tv/end", token=tok["consultant"])
-        call("POST", f"/present/{sid}/end", token=tok["consultant"])
+# test_id3_12_tv_follows_viewer_picture_no_reactions: deleted in REL3 — superseded by MEET3/HRT1 (TV shows the Heart hub; e1 sel1_sdet::test_tv_mirrors_plan_no_prices covers it) (see rel3/findings.md)
 
 
 def test_id3_22_views_hearts_report(tok):

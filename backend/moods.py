@@ -104,7 +104,8 @@ async def gallery(level: Optional[str] = None, collection: Optional[str] = None,
     if collection:
         q["collection"] = collection
     rows = [board_out(b) async for b in db.boards.find({**q, "roles": {"$type": "array"}}, {"_id": 0}).sort("code", 1)]  # REL3: a half-made board (no colour roles) never 500s the gallery
-    return {"boards": rows, "total": len(rows), "collections": sorted(await db.boards.distinct("collection", kind)), "levels": list(LEVELS)}
+    vis = {"hidden": {"$ne": True}, "test_only": {"$ne": True}, **kind, **MB_VISIBLE}  # REL3: a hidden / test board's collection never shows as a chip
+    return {"boards": rows, "total": len(rows), "collections": sorted(c for c in await db.boards.distinct("collection", vis) if c), "levels": list(LEVELS)}
 
 
 @router.get("/moodboards/{code}", summary="One board: 5 colour roles with name + hex, material direction, swatches, products in these tones, suitable rooms")

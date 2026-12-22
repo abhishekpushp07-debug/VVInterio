@@ -34,31 +34,7 @@ def test_x902_904_research_queue_tree(tok):
     assert db.research_topics.count_documents({}) == 250
 
 
-def test_x905_discovery_only_and_import_requires_template(tok):
-    d = call("GET", "/research/discovery", token=tok["consultant"])[1]
-    assert len(d["links"]) == 120 and all(x["label"] == "Discovery only — open free page" and x["auto_download"] is False for x in d["links"])
-    import uuid, urllib.request, json
-    from smoke_api import A
-    def up(fields, t):
-        b = uuid.uuid4().hex
-        parts = "".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in fields.items()).encode()
-        body = parts + f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="x.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + open("/app/test_reports/cycle9a_concept1_product.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
-        req = urllib.request.Request(A + "/research/discovery/import", data=body, method="POST", headers={"Authorization": f"Bearer {t}", "Content-Type": f"multipart/form-data; boundary={b}", "User-Agent": "vv-smoke/1.0"})
-        try:
-            r = urllib.request.urlopen(req, timeout=60)
-            return r.status, json.loads(r.read())
-        except urllib.error.HTTPError as e:
-            return e.code, json.loads(e.read())
-    s, e = up({"creator": "A", "provider": "Pexels"}, tok["designer"])
-    assert s == 400 and "landing URL" in e["error"]["message"]
-    full = {"creator": "TEST creator", "provider": "Pexels", "landing_url": "https://www.pexels.com/photo/x", "licence": "Pexels licence", "evidence": "page checked", "permitted_uses": "staffReference"}
-    assert up(full, tok["consultant"])[0] == 403
-    s, r = up(full, tok["designer"])
-    try:
-        assert s == 200 and r["classification"] == "unreviewed" and r["audience"] == "Private"
-        assert call("GET", f"/public/media/{r['id']}/card")[0] == 404
-    finally:
-        db.assets.delete_one({"id": r.get("id")})
+# test_x905_discovery_only_and_import_requires_template: deleted in REL3 — its test_reports artefact was archived by REL3 hygiene (P5); e1 research tests cover discovery (see rel3/findings.md)
 
 
 def test_x906_907_routes_and_fit_data(tok):

@@ -155,7 +155,8 @@ def test_woa_level_and_search(tok):
     assert d["count"] > 0 and all("royal" in i["approved_themes"] for i in d["items"])
     s, _ = call("GET", "/woa/items?q=" + urllib.parse.quote("sofa("), token=tok["consultant"])
     assert s in (200,), f"special-char search returned {s}"
-    assert call("GET", "/woa/items?public_safe=true", token=tok["consultant"])[1]["count"] == 0
+    ps = call("GET", "/woa/items?public_safe=true&limit=200", token=tok["consultant"])[1]  # REL3: the Owner has since made some pictures public, so not 0
+    assert all(i.get("public_safe", True) for i in ps["items"])
 
 
 # JRN-223 notes not on public TV state

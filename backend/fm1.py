@@ -371,8 +371,12 @@ async def check_tour(t):
 
 async def check_all():
     await db.fm1_meta.update_one({"id": "health"}, {"$set": {"last": now_iso()}}, upsert=True)
-    async for t in db.tours.find({"archived": False}, {"_id": 0}):
-        await check_tour(t)
+    sem = asyncio.Semaphore(8)  # REL3: tours are checked 8 at a time, so "Check all" stays well inside the gateway timeout
+
+    async def one(t):
+        async with sem:
+            await check_tour(t)
+    await asyncio.gather(*[one(t) async for t in db.tours.find({"archived": False}, {"_id": 0})])
     async for f in db.films.find({"archived": False}, {"_id": 0, "id": 1, "video_id": 1}):
         try:
             async with httpx.AsyncClient(timeout=8, headers=UA) as c:

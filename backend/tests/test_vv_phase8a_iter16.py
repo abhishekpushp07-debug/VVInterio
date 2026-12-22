@@ -73,7 +73,7 @@ def test_rbac(tok):
 def test_public_brand_shape():
     s, p = call("GET", "/public/brand")
     assert s == 200
-    assert set(p.keys()) == {"studio_name", "tagline", "website", "logo"}
+    assert set(p.keys()) == {"studio_name", "tagline", "website", "logo", "vv_logo", "mark"}  # REL3: LIVE2 added the VV logo flag + mark
     assert set(p["logo"].keys()) == {"light", "dark"}
     for v in ("light", "dark"):
         assert p["logo"][v]["url"] == f"/api/public/brand/logo/{v}"

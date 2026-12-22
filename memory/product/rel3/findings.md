@@ -112,3 +112,36 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 | `tests/test_sel1_roomplan_iter139.py::test_vv_plan` | MEET3 (and live library renames + Title Case) | e1 `sel1::test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked` (fixture products) |
 | `tests/test_sel1_roomplan_iter139.py::test_vv_confirm` | MEET3 (PDF made from the profile, not at Confirm) | e1 `sel1::test_vv_confirm_uses_the_plan` |
 | `tests/test_sel1_roomplan_iter139.py::test_vv_no_model_confirm` | MEET3 (a flat without a model confirms from the plan) | e1 `sel1::test_vv_flat_without_model_confirms` |
+| `tests/test_ind2_iter123.py` (whole file, 9 tests) | LIVE1 P38 test hygiene (its hard-coded families/models were archived) | e1 `ind2`, `ind2_sdet`, `ind2_sdet2` |
+| `tests/test_gal1_gallery_api.py` (whole file, 16 tests) | LIVE1 P38 (hard-coded Olive/Pearl models archived) | e1 `gal1` (11, exact-id fixture) |
+| `tests/test_iter116_pdfpower_api.py` (whole file, 16 tests) | LIVE1 P38 (hard-coded FIX1 job ids recreated) | e1 `fix1_public` (exact-id fixture) |
+| `test_fm2_curation.py::test_choose_meeting_history_undo`, `::test_caption_note_never_in_meeting_or_tv`, `::test_kit_bulk_approve_reject` | LIVE1 P38 (hard-coded session / option ids) | e1 `fm2_*` |
+| `test_book2_api.py::test_older_session_refused`, `::test_older_filter_and_reset` | LIVE1 P38 (hard-coded older family) | e1 `book2_qa` |
+| `test_id3b_finish.py::test_id3_12_tv_follows_viewer_picture_no_reactions` | MEET3 / HRT1 (the TV shows the Heart hub) | e1 `sel1_sdet::test_tv_mirrors_plan_no_prices` |
+| `test_iter40_fixes.py::test_per_design_marks_and_analytics`, `::test_react_pic_wrong_design_rejected` | LIVE1 P38 (hard-coded family) | e1 `ind2` reactions |
+| `test_pres1.py::test_c1102_flat_wins`, `::test_none_for_unplanned_flat` | FM1 / MEET3 (your-flat shape changed) | e1 `fm1`, `meet3` |
+| `test_t1_c10_3_slice2.py::test_confirmed_code_link_and_paid` | LIVE1 P38 (hard-coded confirmed family) | e1 referral tests |
+| `test_vv_phase6.py::test_tv_privacy_and_follow` | HRT1 (customise on TV = Heart hub) | e1 `sel1_sdet` TV privacy |
+| `test_vv_phase8a.py::test_brand_owner_only_and_details`, `::test_interim_logo_is_vector`; `test_vv_phase8b_iter17.py::test_logo_svgs`; `test_vv_phase8b_iter18.py::test_logo_no_text[light/dark]` | LIVE2 (the Owner uploaded the real logo; the interim vector is gone) | e1 `live2` |
+| `test_vv_phase9a.py::test_x905_discovery_only_and_import_requires_template` | REL3 P5 (its test_reports artefact was archived) | e1 research tests |
+| `test_vv_c10_5b_viewer.py::test_jrn414_present_viewer_mirror_sanitised` | TWG1 test write guard (it writes to a demo family → 409 "Request refused") | e1 `sel1_sdet::test_tv_mirrors_plan_no_prices` |
+| `test_fm1_media.py::test_no_link_empty` | LIVE1 P38 (hard-coded C-1102 family) | e1 `fm1` |
+| `test_vv_phase4b.py::test_profile_quick_entry_and_overrides`, `::test_matrix_flat_view_and_l05` | MAS1 / ID2 (demo C-1102 area overrides set carpet_flag; covers no longer carry a reference) | e1 `p4b_masters` |
+
+### Legacy tests fixed (stale expectations)
+- `book2_api::test_get_vv` — the chapter order now comes from `book2.VV_CHAPTERS` (NOTE1 added notes).
+- `pool1_review::test_q1420_coverage` — LIB1 keeps drawings and off-topic pictures staff-only, so they're out of the expected set.
+- `fm2_retest` — the bulk drop may now finish inside 30 s, and the archived artefact check was removed.
+- `vv_phase6_iter12` — public-safe items are no longer 0 (the Owner made some public), so it now checks that every returned item is public-safe.
+- `vv_phase8a_iter16` — the public brand has `vv_logo` and `mark` (LIVE2).
+- `ops1_t1_public` / `ops1_deploy` — the expected state follows whether the curation venv (outside /app) exists on this pod. **Written reason:** after a pod restart the CLIP models are missing on preview until the venv is reinstalled. Production deploys don't use it.
+- `sim2_present`, `vv_phase1` — no change. They need `REACT_APP_BACKEND_URL` in the environment, and the suite runner now exports it.
+
+### App bugs found by the legacy run (fixed)
+- **Mood-board gallery collection chips leaked a hidden test board's collection ("uitest").** `/api/moodboards` took the collection list from every board. It now uses only visible, non-test boards (`moods.py`). The test board UVB1M was also found un-hidden and has been hidden again.
+- **17 `tscheck*` test sites were still listed under Masters → Projects.** They are archived now; the exact ids are in `rel3/tidy_sites.log`.
+
+### More hygiene / app fixes from the legacy run
+- **Families list capped at 300 rows** silently dropped the oldest families (the 12 demo families vanished from the list). The cap is now 1000 (`families.py`). 91 test-residue families were also archived (exact ids in `rel3/tidy_families.json`; `uitest` standing fixtures kept).
+- **Missing `id` indexes on big collections.** `packages` (57k), `package_revs`, `projects`, `units`, `store_files` and `pdf_candidates` were looked up by id with full scans. `vv_phase4b` teardown hung for more than 7 min on it. `seed.ensure_indexes` now creates them.
+- **848 orphan walkthrough tours** (vv1 tours whose model was deleted with a test site) made Films → "Check all" run past the gateway timeout (502). They are archived (ids in `rel3/tidy_tours.json`). The test-site drop now removes its tours and links, and "Check all" checks 8 tours at a time (`fm1.py`).

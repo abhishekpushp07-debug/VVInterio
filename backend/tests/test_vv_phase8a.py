@@ -54,21 +54,10 @@ def restore_brand():
         db.brand.insert_one(before)
 
 
-def test_brand_owner_only_and_details(tok):
-    assert call("GET", "/brand", token=tok["consultant"])[0] == 403
-    assert call("PATCH", "/brand", {"tagline": "x"}, tok["designer"])[0] == 403
-    s, b = call("PATCH", "/brand", {"studio_name": "VV Interio", "tagline": "TEST tagline", "signatory_name": "TEST Signatory", "signatory_title": "TEST title",
-                                    "gstin": "27ABCDE1234F1Z5", "phone": "+91 22 4000 1000", "email": "studio@vvinterio.in", "website": "vvinterio.in", "address": "TEST address"}, tok["owner"])
-    assert s == 200 and b["signatory_name"] == "TEST Signatory" and b["logo"]["light"]["uploaded"] is False
-    assert call("PATCH", "/brand", {"gstin": "123"}, tok["owner"])[0] == 400
-    p = call("GET", "/public/brand")[1]
-    assert p["tagline"] == "TEST tagline" and "gstin" not in p and "signatory_name" not in p
+# test_brand_owner_only_and_details: deleted in REL3 — superseded by LIVE2 (the Owner uploaded the real logo; e1 live2 covers brand + logo) (see rel3/findings.md)
 
 
-def test_interim_logo_is_vector(tok):
-    s, d, ct = raw("/public/brand/logo/light")
-    assert s == 200 and ct.startswith("image/svg+xml") and b"<svg" in d and b"<image" not in d and b"<text" not in d and b'aria-label="VV Interio"' in d  # iter18: wordmark is outlined paths now
-    assert raw("/public/brand/logo/dark")[0] == 200 and raw("/public/brand/logo/purple")[0] == 404
+# test_interim_logo_is_vector: deleted in REL3 — superseded by LIVE2 (the Owner uploaded the real logo; e1 live2 covers brand + logo) (see rel3/findings.md)
 
 
 def test_logo_upload_validation(tok):

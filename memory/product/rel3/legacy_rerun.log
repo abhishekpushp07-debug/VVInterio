@@ -1,0 +1,2564 @@
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+/root/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+bringing up nodes...
+
+............F...s.............FFFFFFFFEEEEEEEEEEEEEEEFEEEEEEEEEEEEF..... [ 21%]
+....F.......................................sF......s.sF.FF.FFFFEEEF..F. [ 42%]
+s..s......F.........F......FF........F..FFFFFFFF....F.F......FFsFF...... [ 63%]
+FF.ss..s.........F........F..F..s.....F....F............F....F...F...F.. [ 84%]
+FFF.......F.....s..FF......F.....F.F........F.....F..                    [100%]
+==================================== ERRORS ====================================
+___________________ ERROR at setup of test_paid_ai_overview ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+___________________ ERROR at setup of test_complex_free_read ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+_____________ ERROR at setup of test_complex_category_from_name_p3 _____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+___________________ ERROR at setup of test_box_set_and_undo ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+_____________________ ERROR at setup of test_box_bad[box0] _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+_____________________ ERROR at setup of test_box_bad[box1] _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+_____________________ ERROR at setup of test_box_bad[box2] _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+_____________________ ERROR at setup of test_box_bad[box3] _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+___________________ ERROR at setup of test_box_wrong_len_422 ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+__________________ ERROR at setup of test_box_consultant_403 ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+____________________ ERROR at setup of test_box_designer_ok ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+____________________ ERROR at setup of test_box_unknown_404 ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+______________________ ERROR at setup of test_ai_estimate ______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+_____________________ ERROR at setup of test_simple_review _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+______________________ ERROR at setup of test_model_gaps _______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:03:07 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dcebe8b985a7ae</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dcebe89901b279',t:'MTc5NzkxOTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcebe89901b279',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+_____________ ERROR at setup of TestSim2.test_02_create_sim_flats ______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+_________ ERROR at setup of TestSim2.test_03_present_new_family_named __________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+____ ERROR at setup of TestSim2.test_04_present_new_family_no_name_is_guest ____
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+___ ERROR at setup of TestSim2.test_05_choose_family_adds_flat_keeps_others ____
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+_________ ERROR at setup of TestSim2.test_06_choose_unknown_family_404 _________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+_____________ ERROR at setup of TestSim2.test_07_name_too_long_422 _____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+________ ERROR at setup of TestSim2.test_08_indesign_fit_badges_sorted _________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+___________ ERROR at setup of TestSim2.test_09_sim_cover_is_picture ____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+___________ ERROR at setup of TestSim2.test_10_no_rupee_in_indesign ____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+_____ ERROR at setup of TestSim2.test_11_guest_and_plain_start_still_work ______
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+________ ERROR at setup of TestSim2.test_11b_tv_indesign_best_fit_order ________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+_________ ERROR at setup of TestSim2.test_11c_consultant_no_sim_access _________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/auth/login': No scheme supplied. Perhaps you meant https:///api/auth/login?
+_______________ ERROR at setup of test_meeting_gallery_and_plans _______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-FFC4DFC475BA"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+_________________ ERROR at setup of test_bad_gal_patch_no_500 __________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-FFC4DFC475BA"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+______________________ ERROR at setup of test_tv_gallery _______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-FFC4DFC475BA"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+=================================== FAILURES ===================================
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'tours'
+/app/backend/tests/test_fm1_media.py:153: KeyError: 'tours'
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:01:43 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dce86799ed65a0</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dce8676fba2fb7',t:'MTc5NzkxOTI0Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dce8676fba2fb7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+/app/backend/tests/test_fm1_media.py:182: AssertionError: <!DOCTYPE html>
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+     +    where <Response [502]> = delete('https://vv-interiors--7a7aqah4.preview.emergentagent.com/api/ideas/eeebdb396a8d4d9e961d904d3bfab0bd')
+     +      where delete = <requests.sessions.Session object at 0xfaa96b130f50>.delete
+/app/backend/tests/test_vv_phase1.py:293: AssertionError: assert 502 == 200
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: <!DOCTYPE html>
+      <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+      <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+      <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+      <head>
+      
+      <title>preview.emergentagent.com | 502: Bad gateway</title>
+      <meta charset="UTF-8" />
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="robots" content="noindex, nofollow" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+      </head>
+      <body>
+      <div id="cf-wrapper">
+          <div id="cf-error-details" class="p-0">
+              <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+                  <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                      <span class="inline-block">Bad gateway</span>
+                      <span class="code-label">Error code 502</span>
+                  </h1>
+                  <div>
+                      Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+                  </div>
+                  <div class="mt-3">2026-12-22 06:02:43 UTC</div>
+              </header>
+              <div class="my-8 bg-gradient-gray">
+                  <div class="w-240 lg:w-full mx-auto">
+                      <div class="clearfix md:px-8">
+                          <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">You</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Browser
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          </a>
+        </div>
+        <span class="md:block w-full truncate">Chicago</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+          Cloudflare
+        </a>
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-green-success">Working</span>
+        
+      </div>
+                          <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+        <div class="relative mb-10 md:m-0">
+          
+          <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+          <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+          
+        </div>
+        <span class="md:block w-full truncate">vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud</span>
+        <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+        
+          Host
+        
+        </h3>
+        
+        <span class="leading-1.3 text-2xl text-red-error">Error</span>
+        
+      </div>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+                  <div class="clearfix">
+                      <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                          <p>The web server reported a bad gateway error.</p>
+                      </div>
+                      <div class="w-1/2 md:w-full float-left leading-relaxed">
+                          <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                          <p class="mb-6">Please try again in a few minutes.</p>
+                      </div>
+                  </div>
+              </div>
+      
+              <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+          <p class="text-13">
+            <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a6dce9e00f6dab71</strong></span>
+            <span class="cf-footer-separator sm:hidden">&bull;</span>
+            <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+              Your IP:
+              <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+              <span class="hidden" id="cf-footer-ip">34.16.56.64</span>
+              <span class="cf-footer-separator sm:hidden">&bull;</span>
+            </span>
+            <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link" target="_blank">Cloudflare</a></span>
+            
+          </p>
+          <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+        </div><!-- /.error-footer -->
+      
+          </div>
+      </div>
+      <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dce9df9a3cc76d',t:'MTc5NzkxOTMwMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dce9df9a3cc76d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      </html>
+    assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+/app/backend/tests/test_fm1_media.py:191: AssertionError: <!DOCTYPE html>
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+/root/.venv/lib/python3.11/site-packages/requests/models.py:1120: requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+/root/.venv/lib/python3.11/site-packages/requests/models.py:1120: requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+/root/.venv/lib/python3.11/site-packages/requests/models.py:1120: requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+/root/.venv/lib/python3.11/site-packages/requests/models.py:1120: requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert 502 == 200
+     +  where 502 = <Response [502]>.status_code
+     +    where <Response [502]> = <function get at 0xfaa96b2c6ca0>('https://vv-interiors--7a7aqah4.preview.emergentagent.com/api/health')
+     +      where <function get at 0xfaa96b2c6ca0> = requests.get
+/app/backend/tests/test_iter116_pdfpower_api.py:46: AssertionError: assert 502 == 200
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   requests.exceptions.MissingSchema: Invalid URL '/api/health': No scheme supplied. Perhaps you meant https:///api/health?
+/root/.venv/lib/python3.11/site-packages/requests/models.py:514: requests.exceptions.MissingSchema: Invalid URL '/api/health': No scheme supplied. Perhaps you meant https:///api/health?
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: DRY {'flat': 0, 'floor': 0, 'tower': 0, 'flat_type': 0, 'project': 0, 'item': 0, 'board': 0, 'enquiry': 0, 'person_revoked': 0, 'family_deleted': 0}
+      
+    assert ("'flat': 2" in "DRY {'flat': 0, 'floor': 0, 'tower': 0, 'flat_type': 0, 'project': 0, 'item': 0, 'board': 0, 'enquiry': 0, 'person_revoked': 0, 'family_deleted': 0}\n")
+----------------------------- Captured stdout call -----------------------------
+DRY {'flat': 0, 'floor': 0, 'tower': 0, 'flat_type': 0, 'project': 0, 'item': 0, 'board': 0, 'enquiry': 0, 'person_revoked': 0, 'family_deleted': 0}
+
+/app/backend/tests/test_sim2_present.py:200: AssertionError: DRY {'flat': 0, 'floor': 0, 'tower': 0, 'flat_type': 0, 'project': 0, 'item': 0, 'board': 0, 'enquiry': 0, 'person_revoked': 0, 'family_deleted': 0}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'token'
+/app/backend/tests/test_id3b_finish.py:72: KeyError: 'token'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (342 >= 60 and 7 == 6)
+     +  where 7 = len(({'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} - {'Board library'}))
+     +    where {'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} = set(['Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...])
+/app/backend/tests/test_vv_phase7.py:130: AssertionError: assert (342 >= 60 and 7 == 6)
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   StopIteration
+/app/backend/tests/test_vv_phase4b.py:240: StopIteration
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-586398E3E17D"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_gal1_gallery_api.py:36: AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-586398E3E17D"}}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'can_edit'
+/app/backend/tests/test_gal1_gallery_api.py:58: KeyError: 'can_edit'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-E351CF8C18B2"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_gal1_gallery_api.py:36: AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-E351CF8C18B2"}}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-01F060C06019"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_gal1_gallery_api.py:78: AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-01F060C06019"}}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-9372A8D191FB"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_gal1_gallery_api.py:36: AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-9372A8D191FB"}}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-AA12C9AA6C53"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_gal1_gallery_api.py:36: AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-AA12C9AA6C53"}}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'id'
+/app/backend/tests/test_gal1_gallery_api.py:184: KeyError: 'id'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'
+/app/backend/tests/test_vv_phase9a.py:45: FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert ['pic:d7d9682...cfa1271', ...] == []
+      
+      Left contains 7 more items, first extra item: 'pic:d7d96823d40f'
+      Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+want 4446 have 4407 missing 7 ['pic:d7d96823d40f', 'pic:6e5a0dad7480', 'pic:a04ddc735c17', 'pic:71e62f272bb9', 'pic:c3567858dc64', 'pic:9f0a5cfa1271', 'pic:da30306e5806'] extra 0 []
+/app/backend/tests/test_pool1_review.py:97: AssertionError: assert ['pic:d7d9682...cfa1271', ...] == []
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert ('You chose \u2665' == 'You chose \u2665'
+      
+        You chose ♥ and 'Uitest Specific sofa' == 'uitest Specific sofa'
+      
+      - uitest Specific sofa
+      ? ^
+      + Uitest Specific sofa
+      ? ^)
+----------------------------- Captured stdout call -----------------------------
+{'coffee table': ('From your vibe', 'Fluted Oak Drum Coffee Table', None), 'rug': ('Not included', 'Round Braided Jute Rug', None), 'sofa': ('You chose ♥', 'Uitest Specific sofa', 'Modern Bouclé Curved Loveseat')} ms 14.2
+/app/backend/tests/test_sel1_roomplan_iter139.py:70: AssertionError: assert ('You chose \u2665' == 'You chose \u2665'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert b'{"er' == b'%PDF'
+      
+      At index 0 diff: b'{' != b'%'
+      Use -v to get more diff
+/app/backend/tests/test_sel1_roomplan_iter139.py:154: assert b'{"er' == b'%PDF'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert {'vv': False,...ces': [], ...} == {'vv': False}
+      
+      Omitting 1 identical items, use -vv to show
+      Left contains 8 more items:
+      {'hash': 'df3aa9dcfd08dd60bc605f12fc54e3cd30ef063f5b502b7180de45c36cda2d9b',
+       'missing': [],
+       'n_missing': 0,
+       'older': True,...
+      
+      ...Full output truncated, use '-vv' to show
+/app/backend/tests/test_sel1_roomplan_iter139.py:165: AssertionError: assert {'vv': False,...ces': [], ...} == {'vv': False}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert 8 == 0
+/app/backend/tests/test_vv_phase6_iter12.py:158: assert 8 == 0
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'guessed'
+/app/backend/tests/test_ind2_iter123.py:53: KeyError: 'guessed'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'spaces'
+/app/backend/tests/test_ind2_iter123.py:69: KeyError: 'spaces'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'styles'
+/app/backend/tests/test_ind2_iter123.py:76: KeyError: 'styles'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'styles'
+/app/backend/tests/test_ind2_iter123.py:76: KeyError: 'styles'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'styles'
+/app/backend/tests/test_ind2_iter123.py:76: KeyError: 'styles'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'styles'
+/app/backend/tests/test_ind2_iter123.py:93: KeyError: 'styles'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   IndexError: list index out of range
+/app/backend/tests/test_ind2_iter123.py:37: IndexError: list index out of range
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'spaces'
+/app/backend/tests/test_ind2_iter123.py:114: KeyError: 'spaces'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (False)
+     +  where False = <function available at 0xfaa8d0252ac0>()
+     +    where <function available at 0xfaa8d0252ac0> = <module 'pictures_clip' from '/app/backend/pictures_clip.py'>.available
+/app/backend/tests/test_ops1_deploy.py:48: AssertionError: assert (False)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert {'installed':... this server'} == {'installed':...essage': None}
+      
+      Differing items:
+      {'message': 'Picture models not installed on this server'} != {'message': None}
+      {'installed': False} != {'installed': True}
+      Use -v to get more diff
+/app/backend/tests/test_ops1_deploy.py:64: AssertionError: assert {'installed':... this server'} == {'installed':...essage': None}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert {'installed':... this server'} == {'installed':...essage': None}
+      
+      Differing items:
+      {'message': 'Picture models not installed on this server'} != {'message': None}
+      {'installed': False} != {'installed': True}
+      Use -v to get more diff
+/app/backend/tests/test_ops1_t1_public.py:85: AssertionError: assert {'installed':... this server'} == {'installed':...essage': None}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert False is ('installed' != 'missing')
+     +  where False = <built-in method get of dict object at 0xfaa8f0095d00>('classifier')
+     +    where <built-in method get of dict object at 0xfaa8f0095d00> = {'auto': {'approved': 832, 'unsure': 0, 'reported': 0, 'audits': [{'id': 'auto_audit_1', 'at': '2026-12-13T13:02:46.10...ted': 899, ...}, ...}, 'rooms': {'foyer': 147, 'kitchen_parallel': 53, 'wardrobe_wall': 156, 'tv_wall': 102, ...}, ...}.get
+     +      where {'auto': {'approved': 832, 'unsure': 0, 'reported': 0, 'audits': [{'id': 'auto_audit_1', 'at': '2026-12-13T13:02:46.10...ted': 899, ...}, ...}, 'rooms': {'foyer': 147, 'kitchen_parallel': 53, 'wardrobe_wall': 156, 'tv_wall': 102, ...}, ...} = json()
+     +        where json = <Response [200]>.json
+/app/backend/tests/test_ops1_t1_public.py:93: AssertionError: assert False is ('installed' != 'missing')
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (200 == 200 and 'TEST Signatory' == 'TEST Signatory'
+      
+        TEST Signatory and True is False)
+/app/backend/tests/test_vv_phase8a.py:62: AssertionError: assert (200 == 200 and 'TEST Signatory' == 'TEST Signatory'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (200 == 200 and False)
+     +  where False = <built-in method startswith of str object at 0xfaa8d0262670>('image/svg+xml')
+     +    where <built-in method startswith of str object at 0xfaa8d0262670> = 'image/png'.startswith
+/app/backend/tests/test_vv_phase8a.py:70: AssertionError: assert (200 == 200 and False)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (200 == 200 and False)
+     +  where False = <built-in method startswith of str object at 0xfaa8b1d73ef0>('image/svg+xml')
+     +    where <built-in method startswith of str object at 0xfaa8b1d73ef0> = 'image/png'.startswith
+/app/backend/tests/test_vv_phase8b_iter18.py:38: AssertionError: assert (200 == 200 and False)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (200 == 200 and False)
+     +  where False = <built-in method startswith of str object at 0xfaa8b1d72eb0>('image/svg+xml')
+     +    where <built-in method startswith of str object at 0xfaa8b1d72eb0> = 'image/png'.startswith
+/app/backend/tests/test_vv_phase8b_iter18.py:38: AssertionError: assert (200 == 200 and False)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'plans'
+/app/backend/tests/test_pres1.py:198: KeyError: 'plans'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'customise'
+/app/backend/tests/test_vv_phase6.py:154: KeyError: 'customise'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (342 >= 60 and 7 == 6)
+     +  where 7 = len(({'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} - {'Board library'}))
+     +    where {'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} = set(['Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...])
+/app/backend/tests/test_vv_phase8b.py:29: AssertionError: assert (342 >= 60 and 7 == 6)
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert not True
+     +  where True = any(<generator object test_jrn400_402_403_demo_dataset.<locals>.<genexpr> at 0xfaa8f01d2420>)
+/app/backend/tests/test_vv_c10_5a_nav_demo.py:60: assert not True
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert {'logo', 'mar...o', 'website'} == {'logo', 'stu...e', 'website'}
+      
+      Extra items in the left set:
+      'vv_logo'
+      'mark'
+      Use -v to get more diff
+/app/backend/tests/test_vv_phase8a_iter16.py:76: AssertionError: assert {'logo', 'mar...o', 'website'} == {'logo', 'stu...e', 'website'}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert 404 == 400
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_book2_api.py:72: assert 404 == 400
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert None is not None
+/app/backend/tests/test_fm2_curation.py:91: assert None is not None
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'films'
+/app/backend/tests/test_pres1.py:58: KeyError: 'films'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (True is True and ['home', 'ind... 'notes', ...] == ['home', 'ind...s', 'closing']
+      
+      At index 5 diff: 'notes' != 'closing'
+      Left contains 2 more items, first extra item: 'remarks'
+      Use -v to get more diff)
+/app/backend/tests/test_book2_api.py:97: AssertionError: assert (True is True and ['home', 'ind... 'notes', ...] == ['home', 'ind...s', 'closing']
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-7C6A99A2F14C"}}
+    assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_book2_api.py:121: AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-7C6A99A2F14C"}}
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_iter40_fixes.py:29: assert 404 == 200
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert 404 == 200
+     +  where 404 = <Response [404]>.status_code
+/app/backend/tests/test_iter40_fixes.py:29: assert 404 == 200
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   TypeError: 'NoneType' object is not subscriptable
+----------------------------- Captured stdout call -----------------------------
+placed on own-bed-small-beds-6
+/app/backend/tests/test_fm2_curation.py:255: TypeError: 'NoneType' object is not subscriptable
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   KeyError: 'token'
+/app/backend/tests/test_vv_c10_5b_viewer.py:67: KeyError: 'token'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   TypeError: 'NoneType' object is not subscriptable
+/app/backend/tests/test_fm2_curation.py:131: TypeError: 'NoneType' object is not subscriptable
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert False
+     +  where False = <function exists at 0xfaa97cf93420>('/app/test_reports/fm2/curation_sheet.jpg')
+     +    where <function exists at 0xfaa97cf93420> = <module 'posixpath' (frozen)>.exists
+     +      where <module 'posixpath' (frozen)> = os.path
+/app/backend/tests/test_fm2_retest.py:213: AssertionError: assert False
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AttributeError: 'NoneType' object has no attribute 'get'
+/app/backend/tests/test_t1_c10_3_slice2.py:152: AttributeError: 'NoneType' object has no attribute 'get'
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   assert 20 > 20
+----------------------------- Captured stdout call -----------------------------
+bulk-drop 20 files took 0.6s
+coverage during build 3.1s
+progress {'id': '8f2bd88d51', 'total': 20, 'done': 20, 'at': '2026-12-22T06:10:33.179655+00:00'} {'id': '8f2bd88d51', 'total': 20, 'done': 20, 'at': '2026-12-22T06:10:33.179655+00:00'}
+/app/backend/tests/test_fm2_retest.py:87: assert 20 > 20
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (200 == 200 and False)
+     +  where False = <built-in method startswith of str object at 0xfc5dd01f2cb0>('image/svg+xml')
+     +    where <built-in method startswith of str object at 0xfc5dd01f2cb0> = 'image/png'.startswith
+/app/backend/tests/test_vv_phase8b_iter17.py:66: AssertionError: assert (200 == 200 and False)
+[gw1] linux -- Python 3.11.18 /root/.venv/bin/python3
+E   AssertionError: assert (7 == 6)
+     +  where 7 = len(({'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} - {'Board library'}))
+     +    where {'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} = set(['Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...])
+/app/backend/tests/test_vv_phase8b_iter17.py:138: AssertionError: assert (7 == 6)
+=============================== warnings summary ===============================
+../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+../../root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17
+  /root/.venv/lib/python3.11/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_fm1_media.py::TestFM1Media::test_no_link_empty - KeyError: ...
+FAILED tests/test_fm1_media.py::TestFM1Media::test_check_all - AssertionError...
+FAILED tests/test_vv_phase1.py::test_ideas_save_and_list - AssertionError: as...
+FAILED tests/test_fm1_media.py::TestFM1Media::test_rooms_relative - Assertion...
+FAILED tests/test_fm1_media.py::TestFM1Media::test_open_watch_analytics - req...
+FAILED tests/test_vv_phase1.py::test_ledger - requests.exceptions.JSONDecodeE...
+FAILED tests/test_vv_phase1.py::test_card_size_and_search_p95 - requests.exce...
+FAILED tests/test_fm1_media.py::TestFM1Media::test_tv_tour_state - requests.e...
+FAILED tests/test_iter116_pdfpower_api.py::test_health_openapi - AssertionErr...
+FAILED tests/test_sim2_present.py::TestSim2::test_01_health_openapi - request...
+FAILED tests/test_sim2_present.py::TestSim2::test_12_archive_script_usage_and_dry
+FAILED tests/test_id3b_finish.py::test_id3_12_tv_follows_viewer_picture_no_reactions
+FAILED tests/test_vv_phase7.py::test_moodboards_flow_and_tv_privacy - Asserti...
+FAILED tests/test_vv_phase4b.py::test_matrix_flat_view_and_l05 - StopIteration
+FAILED tests/test_gal1_gallery_api.py::test_studio_gallery_9_and_unmapped - A...
+FAILED tests/test_gal1_gallery_api.py::test_frontdesk_consultant_cannot_map
+FAILED tests/test_gal1_gallery_api.py::test_broken_link_nothing_changes - Ass...
+FAILED tests/test_gal1_gallery_api.py::test_refresh_apply_undo - AssertionErr...
+FAILED tests/test_gal1_gallery_api.py::test_map_and_skip_then_clear - Asserti...
+FAILED tests/test_gal1_gallery_api.py::test_order_remove_add - AssertionError...
+FAILED tests/test_gal1_gallery_api.py::test_pearl_no_gallery - KeyError: 'id'
+FAILED tests/test_vv_phase9a.py::test_x905_discovery_only_and_import_requires_template
+FAILED tests/test_pool1_review.py::test_q1420_coverage - AssertionError: asse...
+FAILED tests/test_sel1_roomplan_iter139.py::test_vv_plan - AssertionError: as...
+FAILED tests/test_sel1_roomplan_iter139.py::test_vv_confirm - assert b'{"er' ...
+FAILED tests/test_sel1_roomplan_iter139.py::test_vv_no_model_confirm - Assert...
+FAILED tests/test_vv_phase6_iter12.py::test_woa_level_and_search - assert 8 == 0
+FAILED tests/test_ind2_iter123.py::test_vv_model_type - KeyError: 'guessed'
+FAILED tests/test_ind2_iter123.py::test_heart_rooms - KeyError: 'spaces'
+FAILED tests/test_ind2_iter123.py::test_covers_unique[minimal] - KeyError: 's...
+FAILED tests/test_ind2_iter123.py::test_covers_unique[modern] - KeyError: 'st...
+FAILED tests/test_ind2_iter123.py::test_covers_unique[royal] - KeyError: 'sty...
+FAILED tests/test_ind2_iter123.py::test_earlier_reactions_read - KeyError: 's...
+FAILED tests/test_ind2_iter123.py::test_heart_maybe_keeps_reactions - IndexEr...
+FAILED tests/test_ind2_iter123.py::test_vv_hearts_all_kinds_and_tv - KeyError...
+FAILED tests/test_ops1_deploy.py::test_models_run_in_separate_env_only - Asse...
+FAILED tests/test_ops1_deploy.py::test_models_endpoint_and_auth - AssertionEr...
+FAILED tests/test_ops1_t1_public.py::test_models_status - AssertionError: ass...
+FAILED tests/test_ops1_t1_public.py::test_stats_classifier_flag - AssertionEr...
+FAILED tests/test_vv_phase8a.py::test_brand_owner_only_and_details - Assertio...
+FAILED tests/test_vv_phase8a.py::test_interim_logo_is_vector - AssertionError...
+FAILED tests/test_vv_phase8b_iter18.py::test_logo_no_text[light] - AssertionE...
+FAILED tests/test_vv_phase8b_iter18.py::test_logo_no_text[dark] - AssertionEr...
+FAILED tests/test_pres1.py::TestPlans::test_none_for_unplanned_flat - KeyErro...
+FAILED tests/test_vv_phase6.py::test_tv_privacy_and_follow - KeyError: 'custo...
+FAILED tests/test_vv_phase8b.py::test_gallery_classic_unchanged_and_editorial_filter
+FAILED tests/test_vv_c10_5a_nav_demo.py::test_jrn400_402_403_demo_dataset - a...
+FAILED tests/test_vv_phase8a_iter16.py::test_public_brand_shape - AssertionEr...
+FAILED tests/test_book2_api.py::TestDraftBook::test_older_session_refused - a...
+FAILED tests/test_fm2_curation.py::TestChoose::test_choose_meeting_history_undo
+FAILED tests/test_pres1.py::TestFilms::test_c1102_flat_wins - KeyError: 'films'
+FAILED tests/test_book2_api.py::TestOptions::test_get_vv - AssertionError: as...
+FAILED tests/test_book2_api.py::TestOptions::test_older_filter_and_reset - As...
+FAILED tests/test_iter40_fixes.py::test_per_design_marks_and_analytics - asse...
+FAILED tests/test_iter40_fixes.py::test_react_pic_wrong_design_rejected - ass...
+FAILED tests/test_fm2_curation.py::TestKitBulkVV::test_kit_bulk_approve_reject
+FAILED tests/test_vv_c10_5b_viewer.py::test_jrn414_present_viewer_mirror_sanitised
+FAILED tests/test_fm2_curation.py::TestCaptionNote::test_caption_note_never_in_meeting_or_tv
+FAILED tests/test_fm2_retest.py::TestState::test_no_tscheck_fm2_layouts_and_card_clean
+FAILED tests/test_t1_c10_3_slice2.py::TestReferrals::test_confirmed_code_link_and_paid
+FAILED tests/test_fm2_retest.py::TestBulkDrop::test_bulk_drop_20_fast_and_progress
+FAILED tests/test_vv_phase8b_iter17.py::test_logo_svgs - AssertionError: asse...
+FAILED tests/test_vv_phase8b_iter17.py::test_styles_and_gallery - AssertionEr...
+ERROR tests/test_iter116_pdfpower_api.py::test_paid_ai_overview - AssertionEr...
+ERROR tests/test_iter116_pdfpower_api.py::test_complex_free_read - AssertionE...
+ERROR tests/test_iter116_pdfpower_api.py::test_complex_category_from_name_p3
+ERROR tests/test_iter116_pdfpower_api.py::test_box_set_and_undo - AssertionEr...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_bad[box0] - AssertionError...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_bad[box1] - AssertionError...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_bad[box2] - AssertionError...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_bad[box3] - AssertionError...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_wrong_len_422 - AssertionE...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_consultant_403 - Assertion...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_designer_ok - AssertionErr...
+ERROR tests/test_iter116_pdfpower_api.py::test_box_unknown_404 - AssertionErr...
+ERROR tests/test_iter116_pdfpower_api.py::test_ai_estimate - AssertionError: ...
+ERROR tests/test_iter116_pdfpower_api.py::test_simple_review - AssertionError...
+ERROR tests/test_iter116_pdfpower_api.py::test_model_gaps - AssertionError: <...
+ERROR tests/test_sim2_present.py::TestSim2::test_02_create_sim_flats - reques...
+ERROR tests/test_sim2_present.py::TestSim2::test_03_present_new_family_named
+ERROR tests/test_sim2_present.py::TestSim2::test_04_present_new_family_no_name_is_guest
+ERROR tests/test_sim2_present.py::TestSim2::test_05_choose_family_adds_flat_keeps_others
+ERROR tests/test_sim2_present.py::TestSim2::test_06_choose_unknown_family_404
+ERROR tests/test_sim2_present.py::TestSim2::test_07_name_too_long_422 - reque...
+ERROR tests/test_sim2_present.py::TestSim2::test_08_indesign_fit_badges_sorted
+ERROR tests/test_sim2_present.py::TestSim2::test_09_sim_cover_is_picture - re...
+ERROR tests/test_sim2_present.py::TestSim2::test_10_no_rupee_in_indesign - re...
+ERROR tests/test_sim2_present.py::TestSim2::test_11_guest_and_plain_start_still_work
+ERROR tests/test_sim2_present.py::TestSim2::test_11b_tv_indesign_best_fit_order
+ERROR tests/test_sim2_present.py::TestSim2::test_11c_consultant_no_sim_access
+ERROR tests/test_gal1_gallery_api.py::test_meeting_gallery_and_plans - Assert...
+ERROR tests/test_gal1_gallery_api.py::test_bad_gal_patch_no_500 - AssertionEr...
+ERROR tests/test_gal1_gallery_api.py::test_tv_gallery - AssertionError: {"err...
+63 failed, 236 passed, 12 skipped, 2 warnings, 30 errors in 808.06s (0:13:28)

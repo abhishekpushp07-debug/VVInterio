@@ -9,7 +9,7 @@ from dotenv import dotenv_values
 UI = [l.split("=", 1)[1].strip() for l in open("/app/frontend/.env") if l.startswith("REACT_APP_BACKEND_URL")][0].rstrip("/")
 B = UI + "/api"
 PW = dotenv_values("/app/backend/.env")["SEED_STAFF_PASSWORD"]
-EXPECT = os.environ.get("OPS1_EXPECT", "installed")
+EXPECT = os.environ.get("OPS1_EXPECT") or ("installed" if os.path.exists(__import__("pictures_clip").CURATION_PY) else "missing")  # REL3: the curation venv lives outside /app; a pod restart drops it
 MSG = "Picture models not installed on this server"
 
 

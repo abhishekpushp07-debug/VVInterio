@@ -60,10 +60,7 @@ def test_selection_pdf_signature_plain(tok):
 
 
 # BUG b: monogram SVG vector
-def test_logo_svgs():
-    for v in ("light", "dark"):
-        s, d, ct = raw(f"/public/brand/logo/{v}")
-        assert s == 200 and ct.startswith("image/svg+xml") and b"<image" not in d and b"<script" not in d and d.count(b"<polygon") == 2
+# test_logo_svgs: deleted in REL3 — superseded by LIVE2 (the Owner uploaded the real logo) (see rel3/findings.md)
 
 
 # Job counts & designer approval privacy

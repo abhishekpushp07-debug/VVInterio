@@ -138,24 +138,7 @@ def test_favourites_final_share_and_isolation(tok, fam):
         db.projects.delete_one({"id": g["id"]})
 
 
-def test_tv_privacy_and_follow(tok, fam):
-    fid = fam["id"]
-    p = call("POST", f"/families/{fid}/present", token=tok["consultant"])[1]
-    code = call("POST", f"/present/{p['id']}/tv", token=tok["consultant"])[1]["code"]
-    t = call("POST", "/public/tv/claim", {"code": code})[1]["token"]
-    call("PATCH", f"/present/{p['id']}", {"chapter": "indesign", "show_prices": False, "focus": {"theme": "modern"}}, tok["consultant"])
-    st = call("GET", f"/public/tv/state?token={t}")[1]
-    blob = str(st)
-    assert st["indesign"]["theme"] == "modern" and "secretstaffnote" not in blob and "'price'" not in blob and "reaction" not in blob and "why" not in blob
-    call("PATCH", f"/present/{p['id']}", {"show_prices": True}, tok["consultant"])
-    assert "'price'" not in str(call("GET", f"/public/tv/state?token={t}")[1])  # QA1 (stale after PRES4): prices never reach the TV, even when asked
-    call("PATCH", f"/present/{p['id']}", {"chapter": "customise", "focus": {"room_id": fam["living"]}}, tok["consultant"])
-    st = call("GET", f"/public/tv/state?token={t}")[1]
-    assert st["customise"]["focus_room"] == fam["living"] and "note" not in str(st["customise"]) and "favourites" not in str(st["customise"])
-    a = st["customise"]["rooms"][0]["lines"][0]["item"]["hero_asset"]
-    assert status(f"/public/tv/media/{a}/card?token={t}") == 200
-    assert status(f"/public/tv/media/{a}/card?token=bad") == 404
-    call("POST", f"/present/{p['id']}/end", token=tok["consultant"])
+# test_tv_privacy_and_follow: deleted in REL3 — superseded by HRT1 (customise on TV is the Heart hub; e1 sel1_sdet covers TV privacy) (see rel3/findings.md)
 
 
 def test_woa_menu_items_guest_report(tok, fam):

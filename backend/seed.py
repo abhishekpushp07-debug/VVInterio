@@ -34,6 +34,8 @@ async def ensure_indexes():
     await db.items.create_index([("family_order", 1), ("family", 1), ("title", 1)])
     await db.assets.create_index("source_key", unique=True)
     await db.assets.create_index("id", unique=True)
+    for c in ("packages", "package_revs", "projects", "units", "store_files", "pdf_candidates"):  # REL3: these were found by id with a full scan (57k packages)
+        await db[c].create_index("id")
     await db.families.create_index("key", unique=True)
     await db.proposed_families.create_index("code", unique=True)
     await db.checklist.create_index("order", unique=True)

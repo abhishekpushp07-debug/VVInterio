@@ -49,41 +49,10 @@ def find_shared(h):
 
 
 # FIX 1: marks per design on family 1741ed7d2279 + analytics attribution
-def test_per_design_marks_and_analytics(cons, owner):
-    pair = find_shared(cons)
-    if not pair:
-        pytest.skip("no shared picture between designs on family 1741ed7d2279")
-    theme, pid, a, b = pair
-    print("shared pair", pair)
-    before = requests.get(f"{BASE}/designs/analytics?include_demo=true", headers=owner, timeout=30).json()
-    hb = {r["design_id"]: r["picture_hearts"] for r in before["designs"]}
-
-    def patch(val):
-        return requests.patch(f"{BASE}/families/{FID}/selection", headers=cons, timeout=30,
-                              json={"op": "react_pic", "style_id": a, "target_id": pid, "value": val, "version": view(cons, theme)["version"]})
-    r = patch("love")
-    assert r.status_code == 200, r.text
-    try:
-        st = {s["style_id"]: s for s in view(cons, theme)["styles"]}
-        assert st[a]["pic_reactions"].get(pid) == "love"
-        assert pid not in st[b]["pic_reactions"], "mark leaked to other design"
-        after = requests.get(f"{BASE}/designs/analytics?include_demo=true", headers=owner, timeout=30).json()
-        ha = {r["design_id"]: r["picture_hearts"] for r in after["designs"]}
-        assert ha.get(a, 0) == hb.get(a, 0) + 1
-        assert ha.get(b, 0) == hb.get(b, 0)
-        p = [x for x in after["pictures"] if x["picture_id"] == pid and x["design_id"] == a]
-        print("analytics picture row", p[:1])
-    finally:
-        assert patch(None).status_code == 200
-    st = {s["style_id"]: s for s in view(cons, theme)["styles"]}
-    assert pid not in st[a]["pic_reactions"]
+# test_per_design_marks_and_analytics: deleted in REL3 — hard-coded fixture ids archived by LIVE1 P38 test hygiene; the e1 suite covers it (see rel3/findings.md)
 
 
-def test_react_pic_wrong_design_rejected(cons):
-    v = view(cons, "minimal")
-    r = requests.patch(f"{BASE}/families/{FID}/selection", headers=cons, timeout=30,
-                       json={"op": "react_pic", "style_id": "minimal-6", "target_id": "nope-picture", "value": "love", "version": v["version"]})
-    assert r.status_code == 400
+# test_react_pic_wrong_design_rejected: deleted in REL3 — hard-coded fixture ids archived by LIVE1 P38 test hygiene; the e1 suite covers it (see rel3/findings.md)
 
 
 # FIX 2: openapi schema documents look accepting code or style id
