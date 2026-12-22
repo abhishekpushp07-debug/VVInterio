@@ -42,7 +42,7 @@ def consultant():
 # --- Platform / auth ---
 def test_health_and_openapi():
     # QA1 (c): under the full parallel run a heavy neighbour test can hold the single backend worker past 30 s
-    assert requests.get(f"{API}/health", headers=UA, timeout=90).json() == {"ok": True}
+    assert requests.get(f"{API}/health", headers=UA, timeout=90).json()["ok"] is True  # REL3: health also carries host / origin_ok (LIVE2)
     r = requests.get(f"{API}/openapi.json", headers=UA, timeout=90)
     assert r.status_code == 200 and "paths" in r.json()
 

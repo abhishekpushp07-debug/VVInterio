@@ -1,0 +1,289 @@
+== /app/backend/e1_tests/test_qa1_zero_spend.py
+3 passed in 56.04s
+== /app/backend/e1_tests/test_tscheck_app3_mobile.py
+FAILED e1_tests/test_tscheck_app3_mobile.py::test_heart_kitchen_pattern_visible_then_removed
+1 failed, 1 passed in 27.78s
+== /app/backend/e1_tests/test_tscheck_book1.py
+12 passed, 2 warnings in 57.70s
+== /app/backend/e1_tests/test_tscheck_book1_vibe2.py
+FAILED e1_tests/test_tscheck_book1_vibe2.py::test_book1_book_hearts_share - A...
+FAILED e1_tests/test_tscheck_book1_vibe2.py::test_frozen_selection_pdfs_unchanged
+2 failed in 25.34s
+== /app/backend/e1_tests/test_tscheck_book2_qa.py
+FAILED e1_tests/test_tscheck_book2_qa.py::test_older_books_unchanged_vs_sha_before
+1 failed, 6 passed, 1 warning in 68.48s (0:01:08)
+== /app/backend/e1_tests/test_tscheck_cat1_tags.py
+8 passed in 27.84s
+== /app/backend/e1_tests/test_tscheck_cus4.py
+5 passed in 33.38s
+== /app/backend/e1_tests/test_tscheck_drm1.py
+22 passed, 1 warning in 73.85s (0:01:13)
+== /app/backend/e1_tests/test_tscheck_fm2_tag_cov_safety.py
+FAILED e1_tests/test_tscheck_fm2_tag_cov_safety.py::test_safety_no_prices_fit1_frozen
+1 failed, 2 passed in 37.24s
+== /app/backend/e1_tests/test_tscheck_fm4a.py
+FAILED e1_tests/test_tscheck_fm4a.py::test_sketches_never_carry_a_credit - As...
+1 failed, 2 passed in 79.48s (0:01:19)
+== /app/backend/e1_tests/test_tscheck_fm5.py
+FAILED e1_tests/test_tscheck_fm5.py::test_share_link_private_no_prices_expires_revokes
+1 failed, 1 passed in 25.71s
+== /app/backend/e1_tests/test_tscheck_gal1.py
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+E               AssertionError: {"error":{"status":409,"code":"duplicate_phone","message":"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)","reference":"VV-6EF679D452A7","fields":["existing:bdd2b84783a7","vv:da62abade331","name:tscheck GAL1 Olive family","place:tscheck GAL1"]}}
+1 passed, 10 errors in 27.77s
+== /app/backend/e1_tests/test_tscheck_gal2_errors.py
+e1_tests/test_tscheck_gal2_errors.py:14: AssertionError
+FAILED e1_tests/test_tscheck_gal2_errors.py::test_every_confirm_path_has_a_plain_message
+1 failed in 32.36s
+== /app/backend/e1_tests/test_tscheck_hj1.py
+5 passed in 27.64s
+== /app/backend/e1_tests/test_tscheck_hj2.py
+2 errors in 24.94s
+== /app/backend/e1_tests/test_tscheck_lib1_iter140.py
+FAILED e1_tests/test_tscheck_lib1_iter140.py::test_search_coverage - assert F...
+1 failed, 4 passed in 26.59s
+== /app/backend/e1_tests/test_tscheck_lib1w.py
+FAILED e1_tests/test_tscheck_lib1w.py::test_switch_off_is_exactly_the_old_woa_then_on_again
+1 failed, 5 passed in 29.06s
+== /app/backend/e1_tests/test_tscheck_m57i.py
+2 passed in 26.04s
+== /app/backend/e1_tests/test_tscheck_mb23r.py
+FAILED e1_tests/test_tscheck_mb23r.py::test_m1_review_rounds - assert 209 == 210
+FAILED e1_tests/test_tscheck_mb23r.py::test_m3_toggle_restores_exact - Assert...
+FAILED e1_tests/test_tscheck_mb23r.py::test_m5_m6_originals_and_spend - Asser...
+3 failed, 4 passed in 26.10s
+== /app/backend/e1_tests/test_tscheck_note1_api.py
+14 passed, 1 warning in 52.11s
+== /app/backend/e1_tests/test_tscheck_p10_public.py
+6 passed in 145.55s (0:02:25)
+== /app/backend/e1_tests/test_tscheck_p4_sites.py
+1 passed in 25.57s
+== /app/backend/e1_tests/test_tscheck_p4b_masters.py
+8 passed in 39.17s
+== /app/backend/e1_tests/test_tscheck_p8_selection_v2.py
+FAILED e1_tests/test_tscheck_p8_selection_v2.py::test_frozen_v1_pdfs_unchanged
+1 failed, 2 passed in 38.34s
+== /app/backend/e1_tests/test_tscheck_pat1_sdet.py
+>       assert r.json()["error"]["message"] == "Study: 1 of min 3 patterns", r.text
+E       AssertionError: {"error":{"status":409,"code":"incomplete","message":"Add a walkthrough or a gallery link first","reference":"VV-7F056ED3DBCF"}}
+FAILED e1_tests/test_tscheck_pat1_sdet.py::test_confirm_refused_names_study
+1 failed, 2 passed in 26.71s
+== /app/backend/e1_tests/test_tscheck_pdf_ratefreeze.py
+2 passed in 26.14s
+== /app/backend/e1_tests/test_tscheck_pool1.py
+FAILED e1_tests/test_tscheck_pool1.py::test_other_home_label_and_staff_only_place
+FAILED e1_tests/test_tscheck_pool1.py::test_private_on_then_restored - Assert...
+2 failed, 6 passed in 65.41s (0:01:05)
+== /app/backend/e1_tests/test_tscheck_rel1_load.py
+E           AssertionError: ('pack', 404, '{"error":{"status":404,"code":"not_found","message":"Flat not found","reference":"VV-8A24620C681B"}}')
+FAILED e1_tests/test_tscheck_rel1_load.py::test_load_p75_528_flats - Assertio...
+FAILED e1_tests/test_tscheck_rel1_load.py::test_coverage_six_towers - Asserti...
+FAILED e1_tests/test_tscheck_rel1_load.py::test_tv_state_fast - AssertionErro...
+3 failed in 27.98s
+== /app/backend/e1_tests/test_tscheck_rel2_health.py
+2 passed in 35.58s
+== /app/backend/e1_tests/test_tscheck_sel1.py
+FAILED e1_tests/test_tscheck_sel1.py::test_tick_back_is_the_undo - AssertionE...
+FAILED e1_tests/test_tscheck_sel1.py::test_vv_book_rooms_from_plan_and_plan_pages
+FAILED e1_tests/test_tscheck_sel1.py::test_vv_confirm_uses_the_plan - assert ...
+FAILED e1_tests/test_tscheck_sel1.py::test_older_family_confirms_from_its_plan
+FAILED e1_tests/test_tscheck_sel1.py::test_vv_flat_without_model_still_says_so
+FAILED e1_tests/test_tscheck_sel1.py::test_staff_pick_a_picture_for_everyone_with_undo
+6 failed, 12 passed, 1 warning in 36.58s
+== /app/backend/e1_tests/test_tscheck_spec1.py
+8 passed in 31.06s
+== /app/backend/e1_tests/test_tscheck_vibe1.py
+FAILED e1_tests/test_tscheck_vibe1.py::test_one_vibe_board_per_approved_board
+1 failed, 5 passed in 25.22s
+== /app/backend/tests/test_book1_hearts_iter91.py
+FAILED tests/test_book1_hearts_iter91.py::test_tv_book_page - KeyError: 'book'
+1 failed, 14 passed, 2 warnings in 64.23s (0:01:04)
+== /app/backend/tests/test_book1_iter90.py
+FAILED tests/test_book1_iter90.py::test_tv_mirror - KeyError: 'book'
+1 failed, 11 passed, 2 warnings in 48.29s
+== /app/backend/tests/test_book2_api.py
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-FFFB434B43A5"}}
+FAILED tests/test_book2_api.py::TestOptions::test_get_vv - AssertionError: as...
+FAILED tests/test_book2_api.py::TestDraftBook::test_older_session_refused - a...
+FAILED tests/test_book2_api.py::TestOptions::test_older_filter_and_reset - As...
+3 failed, 9 passed in 36.19s
+== /app/backend/tests/test_cus4.py
+2 errors in 25.14s
+== /app/backend/tests/test_fit1.py
+2 errors in 24.77s
+== /app/backend/tests/test_fit1_retest.py
+2 errors in 25.38s
+== /app/backend/tests/test_fm1_media.py
+E             <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+E           <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" target="_blank" rel="noopener noreferrer">
+E                             <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+E             <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+E           <span class="leading-1.3 text-2xl text-red-error">Error</span>
+E                             <p>The web server reported a bad gateway error.</p>
+E                 <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+E               <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&#38;utm_campaign=vv-interiors--7a7aqah4.cluster-1.preview.emergentcf.cloud" id="brand_link
+E           </div><!-- /.error-footer -->
+FAILED tests/test_fm1_media.py::TestFM1Media::test_no_link_empty - KeyError: ...
+FAILED tests/test_fm1_media.py::TestFM1Media::test_check_all - AssertionError...
+2 failed, 16 passed in 116.21s (0:01:56)
+== /app/backend/tests/test_fm2_curation.py
+FAILED tests/test_fm2_curation.py::TestKitBulkVV::test_kit_bulk_approve_reject
+FAILED tests/test_fm2_curation.py::TestCaptionNote::test_caption_note_never_in_meeting_or_tv
+FAILED tests/test_fm2_curation.py::TestChoose::test_choose_meeting_history_undo
+3 failed, 12 passed in 45.08s
+== /app/backend/tests/test_fm2_retest.py
+FAILED tests/test_fm2_retest.py::TestState::test_no_tscheck_fm2_layouts_and_card_clean
+FAILED tests/test_fm2_retest.py::TestBulkDrop::test_bulk_drop_20_fast_and_progress
+2 failed, 4 passed in 69.13s (0:01:09)
+== /app/backend/tests/test_gal1_gallery_api.py
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-D51D5DFF79D5"}}
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-56A9C4EE31B0"}}
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-A02D099F48BB"}}
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-EE5E7C98FDAB"}}
+FAILED tests/test_gal1_gallery_api.py::test_studio_gallery_9_and_unmapped - A...
+FAILED tests/test_gal1_gallery_api.py::test_frontdesk_consultant_cannot_map
+FAILED tests/test_gal1_gallery_api.py::test_broken_link_nothing_changes - Ass...
+FAILED tests/test_gal1_gallery_api.py::test_refresh_apply_undo - AssertionErr...
+FAILED tests/test_gal1_gallery_api.py::test_map_and_skip_then_clear - Asserti...
+FAILED tests/test_gal1_gallery_api.py::test_order_remove_add - AssertionError...
+FAILED tests/test_gal1_gallery_api.py::test_pearl_no_gallery - KeyError: 'id'
+7 failed, 1 passed, 3 errors in 26.94s
+== /app/backend/tests/test_hj3_moment_tv.py
+2 errors in 24.83s
+== /app/backend/tests/test_hrt1_heart_t1.py
+2 errors in 24.90s
+== /app/backend/tests/test_id3_pictures_api.py
+2 errors in 25.08s
+== /app/backend/tests/test_id3b_finish.py
+FAILED tests/test_id3b_finish.py::test_id3_12_tv_follows_viewer_picture_no_reactions
+1 failed, 12 passed in 49.12s
+== /app/backend/tests/test_ind2_iter123.py
+FAILED tests/test_ind2_iter123.py::test_vv_model_type - KeyError: 'guessed'
+FAILED tests/test_ind2_iter123.py::test_heart_rooms - KeyError: 'spaces'
+FAILED tests/test_ind2_iter123.py::test_covers_unique[minimal] - KeyError: 's...
+FAILED tests/test_ind2_iter123.py::test_covers_unique[modern] - KeyError: 'st...
+FAILED tests/test_ind2_iter123.py::test_covers_unique[royal] - KeyError: 'sty...
+FAILED tests/test_ind2_iter123.py::test_earlier_reactions_read - KeyError: 's...
+FAILED tests/test_ind2_iter123.py::test_heart_maybe_keeps_reactions - IndexEr...
+FAILED tests/test_ind2_iter123.py::test_vv_hearts_all_kinds_and_tv - KeyError...
+8 failed, 1 passed in 26.91s
+== /app/backend/tests/test_iter116_pdfpower_api.py
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-762583915CD0"}}
+FAILED tests/test_iter116_pdfpower_api.py::test_complex_free_read - Assertion...
+FAILED tests/test_iter116_pdfpower_api.py::test_model_gaps - AssertionError: ...
+2 failed, 14 passed in 29.68s
+== /app/backend/tests/test_iter40_fixes.py
+FAILED tests/test_iter40_fixes.py::test_per_design_marks_and_analytics - asse...
+FAILED tests/test_iter40_fixes.py::test_react_pic_wrong_design_rejected - ass...
+2 failed, 2 passed in 27.09s
+== /app/backend/tests/test_ops1_deploy.py
+FAILED tests/test_ops1_deploy.py::test_models_run_in_separate_env_only - Asse...
+FAILED tests/test_ops1_deploy.py::test_models_endpoint_and_auth - AssertionEr...
+2 failed, 6 passed in 26.06s
+== /app/backend/tests/test_ops1_t1_public.py
+FAILED tests/test_ops1_t1_public.py::test_models_status - AssertionError: ass...
+FAILED tests/test_ops1_t1_public.py::test_stats_classifier_flag - AssertionEr...
+2 failed, 5 passed, 1 skipped in 28.10s
+== /app/backend/tests/test_pool1_review.py
+FAILED tests/test_pool1_review.py::test_q1420_coverage - AssertionError: asse...
+1 failed, 9 passed in 119.23s (0:01:59)
+== /app/backend/tests/test_pres1.py
+d = {'error': {'status': 404, 'code': 'not_found', 'message': 'Family not found', 'reference': 'VV-99907A20D09F'}}
+FAILED tests/test_pres1.py::TestPlans::test_none_for_unplanned_flat - KeyErro...
+FAILED tests/test_pres1.py::TestFilms::test_c1102_flat_wins - KeyError: 'films'
+2 failed, 21 passed, 1 warning in 35.41s
+== /app/backend/tests/test_pres3_iter48.py
+2 errors in 24.95s
+== /app/backend/tests/test_pres4.py
+2 errors in 25.12s
+== /app/backend/tests/test_sel1_roomplan_iter139.py
+FAILED tests/test_sel1_roomplan_iter139.py::test_vv_plan - AssertionError: as...
+FAILED tests/test_sel1_roomplan_iter139.py::test_vv_confirm - assert b'{"er' ...
+FAILED tests/test_sel1_roomplan_iter139.py::test_vv_no_model_confirm - Assert...
+3 failed, 7 passed in 30.11s
+== /app/backend/tests/test_sim1_retest_iter27.py
+11 passed in 40.52s
+== /app/backend/tests/test_sim1_simple_add.py
+18 passed in 34.49s
+== /app/backend/tests/test_sim2_present.py
+FAILED tests/test_sim2_present.py::TestSim2::test_01_health_openapi - request...
+FAILED tests/test_sim2_present.py::TestSim2::test_12_archive_script_usage_and_dry
+2 failed, 12 errors in 27.35s
+== /app/backend/tests/test_spec1_specific_pictures.py
+15 passed in 38.14s
+== /app/backend/tests/test_t1_c10_3_slice2.py
+FAILED tests/test_t1_c10_3_slice2.py::TestReferrals::test_confirmed_code_link_and_paid
+1 failed, 9 passed, 1 skipped in 42.05s
+== /app/backend/tests/test_vv_c10_3_pitch.py
+6 passed in 30.65s
+== /app/backend/tests/test_vv_c10_5a_nav_demo.py
+FAILED tests/test_vv_c10_5a_nav_demo.py::test_jrn400_402_403_demo_dataset - a...
+1 failed, 5 passed in 33.17s
+== /app/backend/tests/test_vv_c10_5b_viewer.py
+FAILED tests/test_vv_c10_5b_viewer.py::test_jrn414_present_viewer_mirror_sanitised
+1 failed, 2 passed in 30.40s
+== /app/backend/tests/test_vv_c10b_step0_and_hygiene.py
+10 passed in 47.23s
+== /app/backend/tests/test_vv_phase1.py
+FAILED tests/test_vv_phase1.py::test_health_and_openapi - AssertionError: ass...
+1 failed, 17 passed, 1 skipped in 68.82s (0:01:08)
+== /app/backend/tests/test_vv_phase10a_films.py
+6 passed in 74.97s (0:01:14)
+== /app/backend/tests/test_vv_phase3_calculator.py
+2 errors in 24.96s
+== /app/backend/tests/test_vv_phase4.py
+6 passed in 35.93s
+== /app/backend/tests/test_vv_phase4_extended.py
+9 passed in 51.68s
+== /app/backend/tests/test_vv_phase4b.py
+FAILED tests/test_vv_phase4b.py::test_matrix_flat_view_and_l05 - StopIteration
+1 failed, 11 passed in 536.31s (0:08:56)
+== /app/backend/tests/test_vv_phase4b_iter7.py
+2 errors in 25.06s
+== /app/backend/tests/test_vv_phase6.py
+FAILED tests/test_vv_phase6.py::test_tv_privacy_and_follow - KeyError: 'custo...
+1 failed, 6 passed in 44.28s
+== /app/backend/tests/test_vv_phase6_iter12.py
+FAILED tests/test_vv_phase6_iter12.py::test_woa_level_and_search - assert 8 == 0
+1 failed, 9 passed in 36.00s
+== /app/backend/tests/test_vv_phase7.py
+FAILED tests/test_vv_phase7.py::test_moodboards_flow_and_tv_privacy - Asserti...
+1 failed, 8 passed, 3 skipped in 51.65s
+== /app/backend/tests/test_vv_phase8a.py
+FAILED tests/test_vv_phase8a.py::test_brand_owner_only_and_details - Assertio...
+FAILED tests/test_vv_phase8a.py::test_interim_logo_is_vector - AssertionError...
+2 failed, 6 passed in 44.39s
+== /app/backend/tests/test_vv_phase8a_iter16.py
+FAILED tests/test_vv_phase8a_iter16.py::test_public_brand_shape - AssertionEr...
+1 failed, 5 passed in 37.38s
+== /app/backend/tests/test_vv_phase8b.py
+FAILED tests/test_vv_phase8b.py::test_gallery_classic_unchanged_and_editorial_filter
+1 failed, 5 passed, 1 skipped in 34.63s
+== /app/backend/tests/test_vv_phase8b_iter17.py
+FAILED tests/test_vv_phase8b_iter17.py::test_logo_svgs - AssertionError: asse...
+FAILED tests/test_vv_phase8b_iter17.py::test_styles_and_gallery - AssertionEr...
+2 failed, 9 passed in 47.32s
+== /app/backend/tests/test_vv_phase8b_iter18.py
+FAILED tests/test_vv_phase8b_iter18.py::test_logo_no_text[light] - AssertionE...
+FAILED tests/test_vv_phase8b_iter18.py::test_logo_no_text[dark] - AssertionEr...
+2 failed, 3 passed, 3 skipped in 28.53s
+== /app/backend/tests/test_vv_phase8c.py
+        http_error_msg = ""
+            http_error_msg = (
+            http_error_msg = (
+        if http_error_msg:
+>           raise HTTPError(http_error_msg, response=self)
+FAILED tests/test_vv_phase8c.py::test_all_frozen_pdfs_unchanged - requests.ex...
+1 failed, 5 passed in 112.93s (0:01:52)
+== /app/backend/tests/test_vv_phase9a.py
+            except urllib.error.HTTPError as e:
+FAILED tests/test_vv_phase9a.py::test_x905_discovery_only_and_import_requires_template
+1 failed, 8 passed, 2 skipped in 31.64s

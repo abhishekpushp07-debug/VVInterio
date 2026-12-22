@@ -1,0 +1,151 @@
+== /app/backend/e1_tests/test_qa1_zero_spend.py
+3 passed in 55.91s
+== /app/backend/e1_tests/test_tscheck_app3_mobile.py
+E       KeyError: 'vv'
+FAILED e1_tests/test_tscheck_app3_mobile.py::test_heart_kitchen_pattern_visible_then_removed
+1 failed, 1 passed in 26.39s
+== /app/backend/e1_tests/test_tscheck_book1_vibe2.py
+E           AssertionError: []
+E           assert 'picture:pic:2476d44d6cfe' in []
+E       AssertionError: assert {'8275bbe47ca...ce433f8b9e5b'} == {'a0780b1361d...bd2b188', ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Right contains 3 more items:
+E         {'a0780b1361d8:SEL-2026-00201-v1': 'e7313441f5c92648605044f859948bc7b32fac3d26c0651ddadb7ba2d344eb2c',
+E          'a0780b1361d8:SEL-2026-00201-v2': '37c3df1c2a91ddf7ff721174615a8a25d2598dae33491cbf13262bcc74d27533',
+== /app/backend/e1_tests/test_tscheck_book2_qa.py
+E       AssertionError: [('007ef0bf162f', 'a54e352a625783d5f4773b49c0205e699671aab8affb0d538896c174310e1bdb'), ('00faa1496712', 'a3566849088ef...cf8e94421e54a8bb0b5103a646c58b'), ('06e0990c8389', '062c3b71eb8ae36c4e209ebf2267bc38cd35bde5e84e29febdbf199048f9989
+E       assert ({'007ef0bf162f': 'a54e352a625783d5f4773b49c0205e699671aab8affb0d538896c174310e1bdb', '00faa1496712': 'a3566849088ef082...eb0cf8e94421e54a8bb0b5103a646c58b', '06e0990c8389': '062c3b71eb8ae36c4e209ebf2267bc38cd35bde5e84e29febdbf199048f9989c'} and
+FAILED e1_tests/test_tscheck_book2_qa.py::test_older_books_unchanged_vs_sha_before
+1 failed, 6 passed, 1 warning in 70.39s (0:01:10)
+== /app/backend/e1_tests/test_tscheck_cat1_tags.py
+8 passed in 28.13s
+== /app/backend/e1_tests/test_tscheck_cus4.py
+E       AssertionError: ['VV-R-2026-3814', 'VV-R-2026-3815', 'VV-R-2026-3816', 'VV-R-2026-3817', 'VV-R-2026-3818']
+E       assert {'TST-2026-37...26-3691', ...} <= {'TST-2026-37...26-3691', ...}
+E         
+E         Extra items in the left set:
+E         'VV-R-2026-3915'
+E         'VV-R-2026-3820'
+E         'VV-R-2026-3815'
+E         'VV-R-2026-3854'
+== /app/backend/e1_tests/test_tscheck_drm1.py
+E       AssertionError: assert {'vvc1va0f506...01e3dd3', ...} == {'vvc1va0f506...01e3dd3', ...}
+E         
+E         Omitting 214 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'vvc1v9e7f124': None}
+E         Use -v to get more diff
+FAILED e1_tests/test_tscheck_drm1.py::test_book_room_pages_vibe_and_from_your_pdf
+1 failed, 21 passed, 1 warning in 74.50s (0:01:14)
+== /app/backend/e1_tests/test_tscheck_fm2_tag_cov_safety.py
+E       KeyError: 'versions'
+FAILED e1_tests/test_tscheck_fm2_tag_cov_safety.py::test_safety_no_prices_fit1_frozen
+1 failed, 2 passed in 36.28s
+== /app/backend/e1_tests/test_tscheck_fm4a.py
+E       AssertionError: assert 0 > 0
+E        +  where 0 = run(<module 'fit' from '/app/backend/fit.py'>, <coroutine object test_sketches_never_carry_a_credit.<locals>.go at 0xfec8651d5690>)
+E        +    where <coroutine object test_sketches_never_carry_a_credit.<locals>.go at 0xfec8651d5690> = <function test_sketches_never_carry_a_credit.<locals>.go at 0xfec891d57b00>()
+FAILED e1_tests/test_tscheck_fm4a.py::test_sketches_never_carry_a_credit - As...
+1 failed, 2 passed in 71.09s (0:01:11)
+== /app/backend/e1_tests/test_tscheck_fm5.py
+E       AssertionError: assert ([{'id': 'minimal-1', 'name': 'Rice Paper', 'level': 'Minimal', 'chosen': True, ...}] and 'A-207' == 'C-1102'
+E         
+E         - C-1102
+E         + A-207)
+FAILED e1_tests/test_tscheck_fm5.py::test_share_link_private_no_prices_expires_revokes
+1 failed, 1 passed in 25.35s
+== /app/backend/e1_tests/test_tscheck_gal2_errors.py
+E       assert '200 ok, v1' == "400 Couldn't...one in Studio"
+E         
+E         - 400 Couldn't confirm — This flat has no model yet — add one in Studio
+E         + 200 ok, v1
+FAILED e1_tests/test_tscheck_gal2_errors.py::test_every_confirm_path_has_a_plain_message
+1 failed in 30.37s
+== /app/backend/e1_tests/test_tscheck_lib1_iter140.py
+E       assert False
+E        +  where False = any(<generator object test_search_coverage.<locals>.<genexpr> at 0xfcd2b8133920>)
+FAILED e1_tests/test_tscheck_lib1_iter140.py::test_search_coverage - assert F...
+1 failed, 4 passed in 26.35s
+== /app/backend/e1_tests/test_tscheck_lib1w.py
+E           AssertionError: assert {'entries': [...al': 715, ...} == {'entries': [...al': 711, ...}
+E             
+E             Omitting 2 identical items, use -vv to show
+E             Differing items:
+E             {'categories': [{'code': 'balcony', 'name': 'Balcony Furniture', 'count': 114}, {'code': 'bathvanity', 'name': 'Bathro... {'code': 'bedside', 'name': 'Bedside Tables', 'count': 18}, {'code': 'benches', 'name': 'Benches', 'count': 18}, ...]} != {'
+E             {'entries': [{'key': 'rooms', 'la...
+E             
+E             ...Full output truncated, use '-vv' to show
+== /app/backend/e1_tests/test_tscheck_m57i.py
+2 passed in 25.87s
+== /app/backend/e1_tests/test_tscheck_mb23r.py
+E       assert 209 == 210
+E        +  where 209 = sum(<generator object test_m1_review_rounds.<locals>.<genexpr> at 0xf9425dec0790>)
+E       AssertionError: assert 'rejected' == 'approved'
+E         
+E         - approved
+E         + rejected
+E       AssertionError: assert 17653 == 1488
+E        +  where 17653 = count_documents({'kind': {'$nin': ['mbr3_image', 'mbr4_image', 'mbr5_image', 'vibe2_image', 'vibe3_image', 'mbr6_image', ...]}})
+== /app/backend/e1_tests/test_tscheck_p10_public.py
+E       assert 2 == 0
+FAILED e1_tests/test_tscheck_p10_public.py::test_rights_bulk_confirm_audit_restore
+1 failed, 5 passed in 154.82s (0:02:34)
+== /app/backend/e1_tests/test_tscheck_p4_sites.py
+E       AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'total': 529} != {'total': 528}
+E         {'mapped': 463} != {'mapped': 462}
+E         Use -v to get more diff
+FAILED e1_tests/test_tscheck_p4_sites.py::test_sites_units - AssertionError: ...
+== /app/backend/e1_tests/test_tscheck_p4b_masters.py
+E       assert (3, 529, 25) == (3, 528, 25)
+E         
+E         At index 1 diff: 529 != 528
+E         Use -v to get more diff
+FAILED e1_tests/test_tscheck_p4b_masters.py::test_seeded_projects_and_search
+1 failed, 7 passed in 38.87s
+== /app/backend/e1_tests/test_tscheck_p8_selection_v2.py
+E       AssertionError: 0
+E       assert 0 >= 18
+FAILED e1_tests/test_tscheck_p8_selection_v2.py::test_frozen_v1_pdfs_unchanged
+1 failed, 2 passed in 44.20s
+== /app/backend/e1_tests/test_tscheck_pat1_sdet.py
+E       AssertionError: {"error":{"status":409,"code":"incomplete","message":"Add a walkthrough or a gallery link first","reference":"VV-4487A59B464F"}}
+E       assert 'Add a walkth...ry link first' == 'Study: 1 of min 3 patterns'
+E         
+E         - Study: 1 of min 3 patterns
+E         + Add a walkthrough or a gallery link first
+FAILED e1_tests/test_tscheck_pat1_sdet.py::test_confirm_refused_names_study
+1 failed, 2 passed in 26.54s
+== /app/backend/e1_tests/test_tscheck_pdf_ratefreeze.py
+2 passed in 26.76s
+== /app/backend/e1_tests/test_tscheck_pool1.py
+E       StopIteration
+E       AssertionError: assert 'sp-6d4808a60de1' in {'sp-00b936b3d564', 'sp-0244b6137269', 'sp-0b502a478a14', 'sp-0cddd32efab3', 'sp-11a3fa57ae46', 'sp-152508353ac3', ...}
+FAILED e1_tests/test_tscheck_pool1.py::test_other_home_label_and_staff_only_place
+FAILED e1_tests/test_tscheck_pool1.py::test_private_on_then_restored - Assert...
+2 failed, 6 passed in 65.31s (0:01:05)
+== /app/backend/e1_tests/test_tscheck_rel1_load.py
+E           AssertionError: ('pack', 404, '{"error":{"status":404,"code":"not_found","message":"Flat not found","reference":"VV-D0D8C4F60E1B"}}')
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+E           AssertionError: Aqua
+E           assert 'Aqua' in '[]'
+E       AssertionError: (410, 21.90277000045171)
+E       assert (410 == 200)
+E        +  where 410 = <Response [410 Gone]>.status_code
+== /app/backend/e1_tests/test_tscheck_rel2_health.py
+E           pymongo.errors.DuplicateKeyError: E11000 duplicate key error collection: test_database.packages index: one_look_per_flat_type_style dup key: { layout_id: "rel2-orphan-layout", theme: null, style_no: null }, full error: {'index': 0, 'code': 11000, '
+FAILED e1_tests/test_tscheck_rel2_health.py::test_drop_orphans_after_purge - ...
+1 failed, 1 passed in 35.80s
+== /app/backend/e1_tests/test_tscheck_vibe1.py
+E       AssertionError: assert ({'MB-001', 'M...'MB-010', ...} == {'MB-002', 'M...'MB-011', ...}
+E         
+E         Extra items in the left set:
+E         'MB-001'
+E         Use -v to get more diff)
+FAILED e1_tests/test_tscheck_vibe1.py::test_one_vibe_board_per_approved_board
+1 failed, 5 passed in 25.12s

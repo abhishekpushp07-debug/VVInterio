@@ -32,7 +32,7 @@ def test_health_fast_and_root_alias():
     wait_boot(login("owner@vvinterio.test"))
     t0 = time.perf_counter()
     assert requests.get(f"{LOCAL}/api/health", timeout=5).json()["ok"] is True
-    assert requests.get(f"{LOCAL}/health", timeout=5).json() == {"ok": True}
+    assert requests.get(f"{LOCAL}/health", timeout=5).json()["ok"] is True  # REL3: health also carries host / origin_ok (LIVE2)
     assert time.perf_counter() - t0 < 1
 
 

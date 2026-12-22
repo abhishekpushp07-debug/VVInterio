@@ -1,0 +1,32 @@
+== /app/backend/e1_tests/test_qa1_zero_spend.py
+3 passed in 57.16s
+== /app/backend/e1_tests/test_tscheck_app3_mobile.py
+FAILED e1_tests/test_tscheck_app3_mobile.py::test_site_camera_upload_rejected_for_consultant
+ERROR e1_tests/test_tscheck_app3_mobile.py::test_heart_kitchen_pattern_visible_then_removed
+1 failed, 1 error in 90.94s (0:01:30)
+== /app/backend/e1_tests/test_tscheck_book1.py
+ERROR e1_tests/test_tscheck_book1.py::test_structure_flat_order_and_empty_rooms
+ERROR e1_tests/test_tscheck_book1.py::test_no_prices_in_book_json - httpx.Rea...
+ERROR e1_tests/test_tscheck_book1.py::test_pdf_a4_landscape_print_quality_no_prices
+ERROR e1_tests/test_tscheck_book1.py::test_frozen_selection_pdf_bytes_identical
+ERROR e1_tests/test_tscheck_book1.py::test_tv_mirrors_open_spread - httpx.Rea...
+ERROR e1_tests/test_tscheck_book1.py::test_share_link_book_read_only - httpx....
+ERROR e1_tests/test_tscheck_book1.py::test_roles - httpx.ReadTimeout: timed out
+ERROR e1_tests/test_tscheck_book1.py::test_hearts_land_in_rooms_and_loved - h...
+ERROR e1_tests/test_tscheck_book1.py::test_room_hearts_are_only_real_hearts
+ERROR e1_tests/test_tscheck_book1.py::test_every_share_book_image_loads_and_nothing_else
+ERROR e1_tests/test_tscheck_book1.py::test_every_tv_book_image_loads - httpx....
+1 passed, 2 warnings, 11 errors in 62.28s (0:01:02)
+== /app/backend/e1_tests/test_tscheck_book1_vibe2.py
+FAILED e1_tests/test_tscheck_book1_vibe2.py::test_book1_book_hearts_share - h...
+FAILED e1_tests/test_tscheck_book1_vibe2.py::test_frozen_selection_pdfs_unchanged
+2 failed in 61.18s (0:01:01)
+== /app/backend/e1_tests/test_tscheck_book2_qa.py
+ERROR e1_tests/test_tscheck_book2_qa.py::test_complete_every_heart_in_room_section
+ERROR e1_tests/test_tscheck_book2_qa.py::test_draft_no_leak_and_not_versioned
+ERROR e1_tests/test_tscheck_book2_qa.py::test_confirm_prompt_then_rich_version_sha
+ERROR e1_tests/test_tscheck_book2_qa.py::test_older_books_unchanged_vs_sha_before
+ERROR e1_tests/test_tscheck_book2_qa.py::test_draft_pdf_content_and_speed - h...
+ERROR e1_tests/test_tscheck_book2_qa.py::test_tv_on_version_never_draft - htt...
+1 passed, 6 errors in 62.27s (0:01:02)
+== /app/backend/e1_tests/test_tscheck_cat1_tags.py

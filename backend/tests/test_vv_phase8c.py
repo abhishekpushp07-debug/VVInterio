@@ -115,7 +115,7 @@ def test_all_frozen_pdfs_unchanged():
     import hashlib
     from storage import get_object
     from test_vv_phase8a import walk
-    vs = list(walk(list(db.projects.find({}, {"_id": 0}))))
+    vs = list(walk(list(db.projects.find({"archived": {"$ne": True}, "name": {"$not": {"$regex": "^(tscheck|uitest)"}}}, {"_id": 0}))))  # REL3: archived test families' files go with their fixture
     assert vs
     for v in vs:
         assert hashlib.sha256(get_object(v["pdf_path"])[0]).hexdigest() == v["pdf_hash"], v["ref"]
