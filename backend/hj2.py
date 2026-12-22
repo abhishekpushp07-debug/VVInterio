@@ -217,8 +217,8 @@ async def apply_review(ids, action, user, reason=None):
     st = {"approve": "approved", "unapprove": "ready", "hold": "held", "reject": "rejected"}[action]
     s = {"status": st, "reviewed_by": actor, "reviewed_at": at, **({"reason_label": reason} if reason else {})}
     s |= {"approved_by": actor, "approved_at": at} if action == "approve" else {"approved_by": None, "approved_at": None}
+    await _audit(ids, action, user, {"status": st, **({"reason": reason} if reason else {})}, uid)  # audit + undo row first: a failure can't half-apply unseen
     await db.hj_items.update_many({"id": {"$in": ids}}, {"$set": s})
-    await _audit(ids, action, user, {"status": st, **({"reason": reason} if reason else {})}, uid)
     n = len(ids)
     return {"updated": n, "undo": uid, "message": f"{n} {'picture' if n == 1 else 'pictures'} {st}"}
 

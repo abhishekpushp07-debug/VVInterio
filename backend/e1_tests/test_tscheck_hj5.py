@@ -1,6 +1,5 @@
 """HJ5: free gates (size, aspect, words, dedupe vs every hj_item, hero signal), own ledger (hj1's ₹1,000 cap never counts hj5), stop reasons,
 review sheet + approve with Undo on exact-ID uitest items. No network, 0 paid AI calls."""
-import asyncio
 import io
 import json
 import os
@@ -8,7 +7,6 @@ import re
 import sys
 import uuid
 
-import pytest
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,8 +25,7 @@ def pic(w, h, hero_item=True):
     return im
 
 
-def run(coro):
-    return asyncio.new_event_loop().run_until_complete(coro)
+from aloop import run  # noqa: E402
 
 
 def test_free_gates():
@@ -104,5 +101,31 @@ def test_sheet_and_approve_with_undo():
     finally:
         db.hj_items.delete_many({"id": {"$in": ids}, "uitest": True})
         db.hj_audit.delete_many({"item_ids": {"$in": ids}})
+        db.hj_undo.delete_many({"before.id": {"$in": ids}})
+        os.remove(f"{D}/{name}.json")
+
+
+def test_approve_is_audit_first(monkeypatch):
+    """REL3 step 0: the audit/undo row is written BEFORE any status change, so a failed audit can't half-apply."""
+    import hj2
+    import hj5
+    ids = [f"uitest-hj5-{uuid.uuid4().hex[:8]}" for _ in range(2)]
+    name = f"review_uitest_{uuid.uuid4().hex[:6]}"
+    db.hj_items.insert_many([{"id": i, "category": "vases", "status": "ready", "hj5": True, "uitest": True} for i in ids])
+    json.dump({str(n + 1): i for n, i in enumerate(ids)}, open(f"{D}/{name}.json", "w"))
+
+    async def boom(*a, **k):
+        raise RuntimeError("audit down")
+    monkeypatch.setattr(hj2, "_audit", boom)
+    try:
+        for call in (hj5.approve_sheet(name, []), hj2.apply_review(ids, "approve", {"name": "uitest", "role": "Owner"})):
+            try:
+                run(call)
+                raise AssertionError("expected the audit failure to surface")
+            except RuntimeError:
+                pass
+            assert {i["status"] for i in db.hj_items.find({"id": {"$in": ids}})} == {"ready"}
+    finally:
+        db.hj_items.delete_many({"id": {"$in": ids}, "uitest": True})
         db.hj_undo.delete_many({"before.id": {"$in": ids}})
         os.remove(f"{D}/{name}.json")

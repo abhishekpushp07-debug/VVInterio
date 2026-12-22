@@ -1,6 +1,5 @@
 """HJ5 Pinterest source: mocked Pinterest API only (0 real calls, 0 paid AI). Reads only, cache, board filter/mapping, 736 px floor,
 dry-run counts, bring → take() per new pin, 'Show Pinterest jewels' hides from meetings. Exact-ID settings restored after."""
-import asyncio
 import os
 import sys
 
@@ -23,11 +22,7 @@ PINS = {"b1": [{"id": "uitestp1", "title": "Brass lamp", "media": {"images": img
         "b2": [{"id": "uitestp4", "title": "Vase", "media": {"images": img(1200, 900)}}]}
 
 
-LOOP = asyncio.new_event_loop()  # one loop for the module: Motor binds to the loop of its first call
-
-
-def run(coro):
-    return LOOP.run_until_complete(coro)
+from aloop import run  # noqa: E402
 
 
 @pytest.fixture

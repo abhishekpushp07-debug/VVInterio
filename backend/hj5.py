@@ -330,9 +330,9 @@ async def approve_sheet(name, reject_tiles, by="CTO list"):
     ids = [i["id"] for i in await db.hj_items.find({"id": {"$in": list(m.values())}, "status": "ready", "hj5": True}, {"id": 1}).to_list(100)]
     _, uid = await hj2._snapshot(ids)
     at = now_iso()
+    await hj2._audit(ids, "hj5_review", user, {"sheet": name, "approved": len(good), "rejected": len(bad)}, uid)
     await db.hj_items.update_many({"id": {"$in": [i for i in good if i in ids]}}, {"$set": {"status": "approved", "approved_by": by, "approved_at": at}})
     await db.hj_items.update_many({"id": {"$in": [i for i in bad if i in ids]}}, {"$set": {"status": "rejected", "reason": "reviewer", "reason_label": "Rejected in review"}})
-    await hj2._audit(ids, "hj5_review", user, {"sheet": name, "approved": len(good), "rejected": len(bad)}, uid)
     hj3._CACHE["at"] = 0
     return {"approved": len([i for i in good if i in ids]), "rejected": len([i for i in bad if i in ids]), "undo": uid}
 
@@ -360,12 +360,10 @@ async def apply_pin_review(name, approve, recat, reject, by="CEO review, Pintere
             await db.hj_items.insert_one({"id": x["item_id"], "category": x["category"], "source": "pinterest", "source_id": x["pin"], "source_url": x["link"], "title": r["title"],
                                           "author": "Pinterest", "credit": r["credit"], "licence": r["licence"], "created_at": now_iso(), "hj5": True, "status": "rejected", "reason": "small",
                                           "reason_label": hj1.REASONS["small"]})
-    ids = [tiles[t]["item_id"] for t in [*approve, *reject] if tiles[t].get("item_id")]
-    _, uid = await hj2._snapshot(ids)
-    at = now_iso()
-    for t in approve:
+    at, sets = now_iso(), {}
+    for t in approve:  # prepare (downloads + assets) before any status change
         x, cat = tiles[t], recat.get(t) or tiles[t]["category"]
-        s = {"status": "approved", "approved_by": by, "approved_at": at, "category": cat, "hj_category": cat, "review_override": True}
+        sets[x["item_id"]] = {"status": "approved", "approved_by": by, "approved_at": at, "category": cat, "hj_category": cat, "review_override": True}
         if x["pin"] in pins:
             data = await run_in_threadpool(hj1._download, ps.row_of(*pins[x["pin"]]))
             await diskguard.wait("HJ5 review")
@@ -374,11 +372,14 @@ async def apply_pin_review(name, approve, recat, reject, by="CEO review, Pintere
             a = await run_in_threadpool(media.make_asset, "hj", f"hj:pinterest:{x['pin']}", data, mime, {"title": x["board"], "credit": {"name": "Pinterest", "url": x["link"]}}, supa1.asset_put("hj"), 1600)
             if not await db.assets.find_one({"id": a["id"]}, {"_id": 1}):
                 await db.assets.insert_one(a)
-            s.update(asset_id=a["id"], width=img.size[0], height=img.size[1])
-        await db.hj_items.update_one({"id": x["item_id"]}, {"$set": s, "$unset": {"reason": "", "reason_label": ""}})
+            sets[x["item_id"]].update(asset_id=a["id"], width=img.size[0], height=img.size[1])
+    ids = [tiles[t]["item_id"] for t in [*approve, *reject] if tiles[t].get("item_id")]
+    _, uid = await hj2._snapshot(ids)  # undo row + audit FIRST, then the status changes
+    await hj2._audit(ids, "hj5_review", {"name": by, "role": "Owner"}, {"sheet": name, "approved": len(approve), "rejected": len(reject), "recategorised": {str(k): v for k, v in recat.items()}}, uid)
+    for i, s in sets.items():
+        await db.hj_items.update_one({"id": i}, {"$set": s, "$unset": {"reason": "", "reason_label": ""}})
     for t, why in reject.items():
         if tiles[t].get("item_id"):
             await db.hj_items.update_one({"id": tiles[t]["item_id"]}, {"$set": {"status": "rejected", "reason": "reviewer", "reason_label": f"Rejected in review: {why}"}})
-    await hj2._audit(ids, "hj5_review", {"name": by, "role": "Owner"}, {"sheet": name, "approved": len(approve), "rejected": len(reject), "recategorised": {str(k): v for k, v in recat.items()}}, uid)
     hj3._CACHE["at"] = 0
     return {"approved": len(approve), "rejected": len(reject), "undo": uid}
