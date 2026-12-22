@@ -93,7 +93,7 @@ def gate(row, img, title, known_sha, known_ph, sha, ph):
     why = hj1.prefilter(img, t5, (floor, floor) if pin else (hj1.MIN_LONG, hj1.MIN_SHORT))
     if why:
         return why
-    return None if hero(img)["ok"] else "no_item"
+    return None if pin or hero(img)["ok"] else "no_item"  # CEO: Pinterest skips the free hero gate (the sheet review is the final step)
 
 
 async def known():
@@ -129,7 +129,9 @@ async def judge5(data, cat):
     return json.loads(m.group(0)) if m else {}
 
 
-def verdict5(j):
+def verdict5(j, pin=False):
+    if pin:  # CEO: Pinterest relaxes no_item + deity (brass decor with a figurine is fine); text/watermark stay
+        j = {**j, "room_overview": False, "deity_or_statue": False, "decor_item": True, "hero_fully_visible": True}
     why = hj1.verdict(j)
     if why:
         return why
@@ -207,7 +209,7 @@ async def take(row, key, name, run_id, sha, ph):
         j = await judge5(data, name)
     except RuntimeError as e:
         return str(e)
-    why = verdict5(j)
+    why = verdict5(j, row.get("source") == "pinterest")
     if why:
         await db.hj_items.insert_one({**b, "status": "rejected", "reason": why, "reason_label": hj1.REASONS.get(why, why), "sha256": s, "phash": p, "ai": j})
         return "rejected"
@@ -334,3 +336,50 @@ async def approve_sheet(name, reject_tiles, by="CTO list"):
     await hj2._audit(ids, "hj5_review", user, {"sheet": name, "approved": len(good), "rejected": len(bad)}, uid)
     hj3._CACHE["at"] = 0
     return {"approved": len([i for i in good if i in ids]), "rejected": len([i for i in bad if i in ids]), "undo": uid}
+
+
+async def apply_pin_review(name, approve, recat, reject, by="CEO review, Pinterest sheet 1"):
+    """CEO's sheet review overrides gates: one reversible batch (hj2 snapshot → Undo) + audit. approve=[tile], recat={tile: cat}, reject={tile: reason}."""
+    import diskguard
+    import hj2
+    import hj3
+    import media
+    import pinterest_src as ps
+    import supa1
+    tiles = {t["tile"]: t for t in json.load(open(f"/app/memory/product/hj5/{name}.json"))}
+    need = {tiles[t]["pin"] for t in approve if not (tiles[t].get("item_id") and (await db.hj_items.find_one({"id": tiles[t]["item_id"]}, {"asset_id": 1}) or {}).get("asset_id"))}
+    pins = {}
+    for b in await ps.boards():
+        for p in await ps.pins(b):
+            if p["id"] in need:
+                pins[p["id"]] = (p, b["category"])
+    for t in approve:  # placeholders first so Undo returns every tile to "not in meetings"
+        x = tiles[t]
+        if not x.get("item_id"):
+            x["item_id"] = uuid.uuid4().hex
+            r = ps.row_of(*pins[x["pin"]])
+            await db.hj_items.insert_one({"id": x["item_id"], "category": x["category"], "source": "pinterest", "source_id": x["pin"], "source_url": x["link"], "title": r["title"],
+                                          "author": "Pinterest", "credit": r["credit"], "licence": r["licence"], "created_at": now_iso(), "hj5": True, "status": "rejected", "reason": "small",
+                                          "reason_label": hj1.REASONS["small"]})
+    ids = [tiles[t]["item_id"] for t in [*approve, *reject] if tiles[t].get("item_id")]
+    _, uid = await hj2._snapshot(ids)
+    at = now_iso()
+    for t in approve:
+        x, cat = tiles[t], recat.get(t) or tiles[t]["category"]
+        s = {"status": "approved", "approved_by": by, "approved_at": at, "category": cat, "hj_category": cat, "review_override": True}
+        if x["pin"] in pins:
+            data = await run_in_threadpool(hj1._download, ps.row_of(*pins[x["pin"]]))
+            await diskguard.wait("HJ5 review")
+            _, _, img = await run_in_threadpool(hj1._hash, data)
+            mime = "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png"
+            a = await run_in_threadpool(media.make_asset, "hj", f"hj:pinterest:{x['pin']}", data, mime, {"title": x["board"], "credit": {"name": "Pinterest", "url": x["link"]}}, supa1.asset_put("hj"), 1600)
+            if not await db.assets.find_one({"id": a["id"]}, {"_id": 1}):
+                await db.assets.insert_one(a)
+            s.update(asset_id=a["id"], width=img.size[0], height=img.size[1])
+        await db.hj_items.update_one({"id": x["item_id"]}, {"$set": s, "$unset": {"reason": "", "reason_label": ""}})
+    for t, why in reject.items():
+        if tiles[t].get("item_id"):
+            await db.hj_items.update_one({"id": tiles[t]["item_id"]}, {"$set": {"status": "rejected", "reason": "reviewer", "reason_label": f"Rejected in review: {why}"}})
+    await hj2._audit(ids, "hj5_review", {"name": by, "role": "Owner"}, {"sheet": name, "approved": len(approve), "rejected": len(reject), "recategorised": {str(k): v for k, v in recat.items()}}, uid)
+    hj3._CACHE["at"] = 0
+    return {"approved": len(approve), "rejected": len(reject), "undo": uid}
