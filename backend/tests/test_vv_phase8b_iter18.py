@@ -12,6 +12,7 @@ import pytest
 from smoke_api import A, call, login
 from p7_fixture import db
 from test_vv_phase8a import raw
+SERIAL = "brand"  # REL3: writes the live brand / logo (conftest.serial_shared_state)
 
 
 @pytest.fixture(scope="module")

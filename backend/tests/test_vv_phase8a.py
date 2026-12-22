@@ -12,6 +12,7 @@ import pytest
 from PIL import Image
 from smoke_api import A, call, login
 from p7_fixture import db, fixture, op
+SERIAL = "brand"  # REL3: writes the live brand / logo (conftest.serial_shared_state)
 
 SFX = str(int(time.time()) % 100000).zfill(5)
 BAD = "Upload an SVG, or a PNG at least 512 px wide"
