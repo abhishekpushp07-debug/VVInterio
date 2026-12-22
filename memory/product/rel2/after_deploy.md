@@ -20,9 +20,10 @@ Go to **Studio → Import library from preview**, then the **Import library** ca
 
 ## 5. Home Jewels
 Go to **Import Home Jewels**, on the same page:
-1. Press **Dry run**. It says **"N jewels in the bundle, N to add"**.
+1. Press **Dry run**. It says **"395 jewels in the bundle, N to add"**. N counts only the jewels live doesn't have yet. If live already has the earlier 372, N is the **23 new Pinterest jewels**. The import only adds; it never changes or removes a live jewel. Each import can be undone exactly.
 2. Type **IMPORT** and press **Import Home Jewels**.
 3. Wait for **Done**.
+4. In **Studio → Home Jewels**, **"Show Pinterest jewels"** is ON by default. Turning it OFF hides all Pinterest jewels from meetings at once.
 
 ## 6. Vibe boards
 Go to **Import Vibe boards**, on the same page:
@@ -35,7 +36,7 @@ If any card in steps 4–6 says **"Stopped at … · Ref …"**, press **Retry**
 ## 7. Checks (back on Live setup)
 Both lines must be ticked:
 - **"The Vibe Board shows 504 vibes"**
-- **"Home Jewels shows N"**, where N is the number of jewels in the bundle
+- **"Home Jewels shows N"**, where N is the number of jewels in the bundle (395 now)
 
 Also check:
 - **"New uploads go to Supabase"** is ticked.

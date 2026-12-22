@@ -8,6 +8,7 @@ import pytest
 import requests
 from pymongo import MongoClient
 from dotenv import dotenv_values
+SERIAL = "cat1"  # REL3: shares the tag order / history with other modules (conftest.serial_shared_state)
 
 FE = dotenv_values("/app/frontend/.env")
 BE = dotenv_values("/app/backend/.env")

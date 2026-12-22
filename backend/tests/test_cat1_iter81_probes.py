@@ -2,6 +2,7 @@
 import pytest
 
 from test_cat1_tags_api import BASE_URL, CREATED, DB, RUN, add, rooms_of, sess, cleanup  # noqa: F401  (cleanup is the autouse fixture)
+SERIAL = "cat1"  # REL3: shares the tag order / history with other modules (conftest.serial_shared_state)
 
 
 @pytest.fixture(scope="module")

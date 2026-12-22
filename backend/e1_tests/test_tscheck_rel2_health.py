@@ -7,7 +7,20 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
 from uitest_card1_fixture import db  # noqa: E402
-from aloop import run  # noqa: E402
+
+
+def fresh_loop(mod, fn, *a):
+    """REL3: a new loop with its own Motor client — another module's asyncio.run may have closed the loop core.db is bound to."""
+    import asyncio
+    from motor.motor_asyncio import AsyncIOMotorClient
+
+    async def go():
+        old, mod.db = mod.db, AsyncIOMotorClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+        try:
+            return await fn(*a)
+        finally:
+            mod.db = old
+    return asyncio.new_event_loop().run_until_complete(go())
 
 
 def test_cat1_rebuild_never_empty_and_idempotent():
@@ -39,7 +52,7 @@ def test_drop_orphans_after_purge():
     db.package_revs.insert_one({"package_id": "rel2-orphan-pkg", "rev": 1})  # an older revision without layout_id
     db.fit_rooms.insert_one({"id": "rel2-orphan-room", "layout_id": lid})
     try:
-        n = run(mas1.drop_orphans(lid))  # REL3: the shared loop (asyncio.run closes it; Motor stays bound)
+        n = fresh_loop(mas1, mas1.drop_orphans, lid)
     finally:  # never leave the orphan room behind (startup fit.build_all would warn on it)
         db.fit_rooms.delete_one({"id": "rel2-orphan-room"})
     assert n == 3 and not db.packages.find_one({"layout_id": lid}) and not db.package_revs.find_one({"package_id": "rel2-orphan-pkg"}) and not db.fit_rooms.find_one({"layout_id": lid})

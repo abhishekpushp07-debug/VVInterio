@@ -45,6 +45,20 @@
 - Dry run: `cd /app/backend && set -a && . ./.env && set +a && PYTHONPATH=. python scripts/rel3_tidy.py`. Add `--apply` to archive and delete.
 - Archives are at `archive/rel3-{pdf-jobs,inventory,assets}/<stamp>-NNN.json.gz` in Supabase.
 
-## HJ5 state (stopped by the Owner)
-- Run `hj5-a840b550` stopped with "Owner: wait for Pinterest boards". The `hj5` paid switch is off and `/tmp/hj5.stop` is in place.
-- 2 pieces ready, 342 rejected; ₹1.16 spent on HJ5. Nothing approved.
+## HJ5 state
+- **Free sources:** stopped by the Owner. The `hj5` paid switch is off.
+- **Pinterest sheet 1:** the CEO review was applied as one batch, audited "CEO review, Pinterest sheet 1", undo `aad752c1fa0543fa993f40b4033f39a8`.
+  - 23 approved and 14 rejected.
+  - 395 jewels are approved in the published bundle. "Show Pinterest jewels" is ON.
+- **Pinterest-only gates:** the no_item and deity gates are relaxed. Size ≥ 736, text/watermark/phone and dedupe still apply.
+- **Approve batches** write the audit and undo rows before any status change. `test_approve_is_audit_first` proves it.
+
+## Steps 0–6 (REL3 round 2)
+- **Fresh meetings to try by hand:**
+  - Open an ended meeting whose family was deleted: you get a calm "This family isn't available" card.
+  - A guest meeting with no flat shows "nothing chosen yet" with no 400 in the console.
+- **A frozen Selection PDF whose stored file is gone** answers 404 `file_missing` ("This file is missing from storage"), never a 500.
+- **Films → Check all** finishes inside the gateway timeout: 11 tours, checked 8 at a time.
+- **Speed (first content, 1280 / 390):** posters 0.77 / 1.14 s, fresh-start 0.81 / 1.00 s (API 0.07 s), fit 0.87 / 1.25 s.
+- **Shared-state suites:** modules with `SERIAL = "<name>"` take a file lock (`/tmp/e1_serial_<name>.lock`, `/tmp/legacy_serial_<name>.lock`), so the two xdist workers never interleave on one live setting.
+- **Full suite:** `cd /app/backend && SUITE_OUT=/app/test_reports/<dir> python3 e1_tests/rel2_full_suite.py` (about 100 min, resumable; it exports REACT_APP_BACKEND_URL for the legacy tests).

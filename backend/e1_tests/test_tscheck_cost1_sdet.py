@@ -24,9 +24,13 @@ def snap():
     for col in ("deals", "payments", "agreements", "estimates", "rate_book", "rates"):
         if col not in DB.list_collection_names():
             continue
-        docs = sorted(json.dumps(d, sort_keys=True, default=str) for d in DB[col].find({}, {"_id": 0}) if "tscheck" not in json.dumps(d, default=str))
-        out[col] = (len(docs), hashlib.sha1("".join(docs).encode()).hexdigest())
+        out[col] = {str(d.get("id") or d.get("_id")): hashlib.sha1(json.dumps({k: v for k, v in d.items() if k != "_id"}, sort_keys=True, default=str).encode()).hexdigest()
+                    for d in DB[col].find({}) if "tscheck" not in json.dumps(d, default=str)}
     return out
+
+
+def unchanged(before, now):  # REL3: every earlier record is identical; rows the other xdist worker adds meanwhile are not ours to judge
+    return {c: [k for k, h in b.items() if now.get(c, {}).get(k) != h] for c, b in before.items() if any(now.get(c, {}).get(k) != h for k, h in b.items())}
 
 
 def test_consultant_makes_and_pdf_versions_clean(own):
@@ -57,4 +61,4 @@ def test_consultant_makes_and_pdf_versions_clean(own):
     v2b = own.patch(f"/quotations/{v2['id']}/lines/{x['id']}", json={"rate": 5000, "reason": "tscheckSecretWhy"}).json()
     t2 = " ".join(p.get_text() for p in pymupdf.open(stream=own.get(f"/quotations/{v2b['id']}/pdf").content, filetype="pdf"))
     assert "tscheckSecretWhy" not in t2
-    assert snap() == before  # non-tscheck deals/receipts/agreements/estimates/rate book unchanged
+    assert unchanged(before, snap()) == {}  # non-tscheck deals/receipts/agreements/estimates/rate book unchanged

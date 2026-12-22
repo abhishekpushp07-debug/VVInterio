@@ -5,6 +5,7 @@ import uuid
 import pytest
 import requests
 from pymongo import MongoClient
+SERIAL = "cat1"  # REL3: shares the tag order / history with other modules (conftest.serial_shared_state)
 
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL") or open("/app/frontend/.env").read().split("REACT_APP_BACKEND_URL=")[1].split()[0]
 BASE_URL = BASE_URL.rstrip("/") + "/api"

@@ -1,5 +1,6 @@
 # CAT1 C1.16 (narrow ignore, named fit styles) + C1.17 (category coverage) read-only probes
 import os, re, json, pytest, requests
+SERIAL = "cat1"  # REL3: shares the tag order / history with other modules (conftest.serial_shared_state)
 
 BASE = os.environ.get("REACT_APP_BACKEND_URL")
 if not BASE:
