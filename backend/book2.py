@@ -123,8 +123,8 @@ async def jewel_groups(rooms):
     """Hearted jewels per room with their photo credit (Home Jewels page); rooms without jewels are left out — no jewels, no page."""
     import hj3
     ids = [(str(j["key"]).split(":", 1)[-1] if str(j.get("key", "")).startswith("jewel:") else str(j.get("id"))) for sp in rooms for j in sp.get("jewels") or []]
-    cr = {i["id"]: f"Photo: {i.get('author') or 'Unknown'} · {hj3.licence_label(i.get('licence'))}"
-          async for i in db.hj_items.find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "author": 1, "licence": 1})} if ids else {}
+    want = set(ids)  # REL3: credits come through HJ3's approved-only door, like every other client surface
+    cr = {i["id"]: f"Photo: {i.get('author') or 'Unknown'} · {hj3.licence_label(i.get('licence'))}" for i in await hj3.approved() if i["id"] in want} if ids else {}
     return [(sp["name"], [{**j, "credit": cr.get((str(j["key"]).split(":", 1)[-1] if str(j.get("key", "")).startswith("jewel:") else str(j.get("id"))))} for j in sp["jewels"]]) for sp in rooms if sp.get("jewels")]
 
 

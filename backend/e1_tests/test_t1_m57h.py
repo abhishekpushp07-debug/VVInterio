@@ -1,7 +1,7 @@
 # M5.7h independent read-only check (T1): count 423, MB-216 rejected/hidden, c1dd Rejected, MB-432 v6, 8 Porch retitles + -n1 renders, repeats<=3 for 25f9, paid-AI off
 import json, os, pytest, requests
 from fm2_helpers import DB, approved  # noqa: E402
-AI0 = DB.ai_calls.count_documents({})  # TST1: ledger at module start
+AI0 = DB.ai_calls.count_documents({"mock": {"$ne": True}})  # TST1: ledger at module start
 
 BASE = os.environ.get("REACT_APP_BACKEND_URL", "").rstrip("/")
 if not BASE:
@@ -133,4 +133,4 @@ def test_paid_ai(s):
     assert r.status_code == 200, r.text
     sw = r.json()["switches"]
     assert sw["mbr3"] is False and sw["mbr4"] is False and sw["mbr5"] is False
-    assert DB.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
+    assert DB.ai_calls.count_documents({"mock": {"$ne": True}}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)

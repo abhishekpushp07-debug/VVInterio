@@ -4,7 +4,7 @@ import pytest
 
 from conftest import BASE, client_for
 from fm2_helpers import DB, approved  # noqa: E402
-AI0 = DB.ai_calls.count_documents({})  # TST1: ledger at module start
+AI0 = DB.ai_calls.count_documents({"mock": {"$ne": True}})  # TST1: ledger at module start
 
 REJ = {"MB-428", "MB-404", "MB-512", "MB-190", "MB-506", "MB-383", "MB-407", "MB-427", "MB-448", "MB-449", "MB-459", "MB-483", "MB-474", "MB-123"}  # + M5.7 full-resolution rejects
 
@@ -41,7 +41,7 @@ def test_jrn911_ai_credit_text():
 def test_jrn913_spend_safety(o):
     sw = o.get("/paid-ai").json()["switches"]
     assert sw.get("mbr3") is False and sw.get("mbr4") is False and sw.get("mbr5") is False
-    assert DB.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
+    assert DB.ai_calls.count_documents({"mock": {"$ne": True}}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
 
 
 def test_review_rounds_and_rights(o):

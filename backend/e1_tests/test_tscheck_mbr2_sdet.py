@@ -14,7 +14,7 @@ FID = "efa12c7b5c58"
 from fm2_helpers import approved  # noqa: E402  TST1: live approved count (was the 423 snapshot)
 APPROVED = approved()
 from fm2_helpers import DB as _DB  # noqa: E402
-AI0 = _DB.ai_calls.count_documents({})  # TST1: ledger at module start
+AI0 = _DB.ai_calls.count_documents({"mock": {"$ne": True}})  # TST1: ledger at module start
 
 
 def mdb_held():
@@ -83,6 +83,6 @@ def test_meeting_354_all_approved(mdb, own):
 
 def test_originals_and_spend(mdb):
     assert APPROVED - mdb.boards.count_documents({"mb23_review.reason": {"$regex": "^tscheck"}}) <= mdb.boards.count_documents({"mb23": True, "mb23_status": "approved"}) <= APPROVED  # parallel MB-001 toggle
-    assert mdb.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls
+    assert mdb.ai_calls.count_documents({"mock": {"$ne": True}}) == AI0  # TST1: rule — this module adds no paid AI calls
     m = client_for("owner@vvinterio.test").get("/mb23/review").json()
     assert m["phase"] == "MB23R" and 209 <= sum(x["approved"] for x in m["rounds"]) <= 210  # 209 while test_tscheck_mb23r un-approves MB-001

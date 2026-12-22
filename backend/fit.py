@@ -101,6 +101,8 @@ async def build_group(gid, force=False):
     lock = _locks.setdefault(gid, asyncio.Lock())
     async with lock:
         g = await db.fit_rooms.find_one({"id": gid}, {"_id": 0})
+        if not g or "room_def" not in g:  # REL3: a group removed / half-written mid-build (a test fixture going) is skipped, never a boot traceback
+            return g
         if g.get("cells") is not None and not force and g.get("plan_v") == PLAN_V:
             return g
         t0 = time.perf_counter()
@@ -124,6 +126,8 @@ async def group_cells(gid):
             t = asyncio.create_task(build_group(gid))
             _bg.add(t)
             t.add_done_callback(_bg.discard)
+        if not g or "room_def" not in g or g.get("cells") is None:  # REL3: the group is gone (removed mid-build) — no cells, no traceback
+            return []
         rd = {**g["room_def"], "voids": [tuple(v) for v in g["room_def"].get("voids", [])]}
         _cells[k] = [{**c, "room": rd["name"], "area_type": rd["area_type"], "room_def": rd} for c in g["cells"]]
     return _cells[k]

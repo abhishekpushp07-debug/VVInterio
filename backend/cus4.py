@@ -59,9 +59,14 @@ async def pack(month: str = Query(..., pattern=MONTH), user=Depends(money)):
 
         async def one(x):
             async with gate:
-                return x, await stored_pdf(pays[x["id"]])
+                p = pays.get(x["id"]) or {}
+                return x, (await stored_pdf(p) if p.get("pdf_path") else None)  # REL3: a receipt whose PDF isn't stored is listed, never a 500
+        no_pdf = []
         for done in asyncio.as_completed([one(x) for x in lines]):
             x, pdf = await done
+            if pdf is None:
+                no_pdf.append(x["receipt_no"])
+                continue
             z.writestr(f"{'receipts' if x['status'] == 'Received' else 'cancelled'}/{x['receipt_no']}.pdf", pdf)
         name, _, _ = await studio()
         z.writestr("summary.txt", "\n".join([
@@ -73,6 +78,7 @@ async def pack(month: str = Query(..., pattern=MONTH), user=Depends(money)):
             f"Taxable value: {inr(sum(x['taxable'] for x in withg))}",
             f"GST collected: {inr(sum(x['gst'] for x in withg))}",
             f"Cancelled receipts (not counted, see cancelled/): {len(lines) - len(ok)}", "",
+            *([f"Receipt PDFs not stored yet (not in this pack): {', '.join(sorted(no_pdf))}", ""] if no_pdf else []),
             "Receipt PDFs are the frozen originals, named by receipt number. Amounts are as stored on each receipt.", ""]).encode("utf-8"))
     return FileResponse(tmp.name, media_type="application/zip", background=BackgroundTask(os.unlink, tmp.name),
                         headers={"Content-Disposition": f'attachment; filename="VV-Accounts-{month}.zip"', "Cache-Control": "no-store"})

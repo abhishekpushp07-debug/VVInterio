@@ -5,7 +5,7 @@ import pytest
 
 from conftest import client_for
 from fm2_helpers import DB, approved  # noqa: E402
-AI0 = DB.ai_calls.count_documents({})  # TST1: ledger at module start
+AI0 = DB.ai_calls.count_documents({"mock": {"$ne": True}})  # TST1: ledger at module start
 
 OUT = "/app/memory/product/foot1"
 
@@ -53,7 +53,7 @@ def test_summary_number_single_prefix(o):
 
 
 def test_no_paid_calls():
-    assert DB.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
+    assert DB.ai_calls.count_documents({"mock": {"$ne": True}}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
 
 
 def test_pack_v12_guarded_swaps():

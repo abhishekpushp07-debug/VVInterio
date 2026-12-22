@@ -116,3 +116,16 @@ def new_cat(c, name, **kw):
     r = c.post("/studio/categories", json={"name": name, "confirm_new": True, **kw})
     assert r.status_code == 200, r.text
     return r.json()
+
+
+@pytest.fixture(scope="session", autouse=True)
+def keep_brand():
+    """REL3: a test that uploads a logo never leaves it on the real brand row — the row is put back exactly after the session."""
+    from dotenv import dotenv_values
+    from pymongo import MongoClient
+    env = dotenv_values("/app/backend/.env")
+    bdb = MongoClient(env["MONGO_URL"])[env["DB_NAME"]]
+    before = bdb.brand.find_one({"id": "brand"}, {"_id": 0})
+    yield
+    if before:
+        bdb.brand.replace_one({"id": "brand"}, before, upsert=True)

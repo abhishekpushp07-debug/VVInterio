@@ -1,5 +1,6 @@
-import os
 import io
+import logging
+import os
 import re
 from typing import Optional
 
@@ -13,6 +14,8 @@ from pydantic import BaseModel, Field
 from core import AppError, db, now_iso
 from routes_studio import roles_only
 from storage import get_object, put_object
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api", tags=["Brand kit (cycle 8A)"])
 owner = roles_only(["Owner"], "Only the owner can change the brand")
@@ -116,8 +119,11 @@ async def logo_bytes(variant="light"):
     b = await brand()
     lg = b.get(f"logo_{variant}")
     if lg:
-        data, _ = await run_in_threadpool(get_object, lg["path"])
-        return data, lg["mime"]
+        try:
+            data, _ = await run_in_threadpool(get_object, lg["path"])
+            return data, lg["mime"]
+        except Exception:  # noqa: BLE001 — REL3: a logo file that is gone falls back to the interim wordmark, never a 500
+            log.warning("logo_%s unreadable: %s", variant, lg.get("path"))
     return open(f"{ASSETS}/logo_{variant}.svg", "rb").read(), "image/svg+xml"
 
 

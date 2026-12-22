@@ -6,7 +6,7 @@ import fitz
 
 from conftest import BASE, client_for
 from fm2_helpers import DB, approved  # noqa: E402
-AI0 = DB.ai_calls.count_documents({})  # TST1: ledger at module start
+AI0 = DB.ai_calls.count_documents({"mock": {"$ne": True}})  # TST1: ledger at module start
 
 REJ = "MB-406 MB-290 MB-159 MB-193 MB-321".split()
 EYE = "MB-298 MB-306 MB-151 MB-300 MB-315 MB-307 MB-325 MB-066 MB-271 MB-456 MB-229".split()
@@ -63,7 +63,7 @@ def test_meeting_count(o):
 
 
 def test_spend_safety(o):
-    assert DB.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
+    assert DB.ai_calls.count_documents({"mock": {"$ne": True}}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
     sw = o.get("/paid-ai").json()["switches"]
     assert sw.get("mbr3") is False and not sw.get("mbr4")
 

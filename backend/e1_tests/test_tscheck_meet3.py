@@ -25,10 +25,10 @@ def o():
 @pytest.fixture(scope="module")
 def guard():
     before = {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({}, {"_id": 0, "id": 1, "pdf_sha256": 1})}
-    ai0, files0 = db.ai_calls.count_documents({}), db.store_files.count_documents(PDFQ)
+    ai0, files0 = db.ai_calls.count_documents({"mock": {"$ne": True}}), db.store_files.count_documents(PDFQ)
     yield files0
     assert {v["id"]: v.get("pdf_sha256") for v in db.pre5_versions.find({"id": {"$in": list(before)}}, {"_id": 0, "id": 1, "pdf_sha256": 1})} == before
-    assert db.ai_calls.count_documents({}) == ai0
+    assert db.ai_calls.count_documents({"mock": {"$ne": True}}) == ai0
 
 
 def confirm(o, sid):

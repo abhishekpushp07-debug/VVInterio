@@ -27,11 +27,11 @@ def f(name):
 def o():
     os.system(f"cd {os.path.dirname(os.path.abspath(__file__))} && python3 hj4_files.py > /dev/null 2>&1")
     was = db.settings.find_one({"id": "hj4"}, {"_id": 0})
-    paid0 = db.ai_calls.count_documents({})
+    paid0 = db.ai_calls.count_documents({"mock": {"$ne": True}})
     c = client_for("owner@vvinterio.test")
     switch(c, True)
     yield c
-    assert db.ai_calls.count_documents({}) == paid0  # Q-2623: 0 paid AI calls
+    assert db.ai_calls.count_documents({"mock": {"$ne": True}}) == paid0  # Q-2623: 0 paid AI calls
     ids = list(MADE["items"]) + [i["id"] for i in db.hj_items.find({"source": "upload", "batch": {"$in": list(MADE["batches"])}}, {"id": 1})]
     db.hj_items.delete_many({"id": {"$in": ids}, "source": "upload", "uitest": True})
     db.hj_audit.delete_many({"item_ids": {"$in": ids}})

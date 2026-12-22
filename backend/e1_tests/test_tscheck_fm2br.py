@@ -19,7 +19,7 @@ def mdb():
 
 
 def spend(mdb):
-    return round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"_id": 0, "cost_inr": 1})), 4), mdb.ai_calls.count_documents({})
+    return round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"_id": 0, "cost_inr": 1})), 4), mdb.ai_calls.count_documents({"mock": {"$ne": True}})
 
 
 def options(c, lid=OWNER3):

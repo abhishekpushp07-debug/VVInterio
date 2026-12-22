@@ -87,7 +87,7 @@ def test_sheet_and_approve_with_undo():
     name = f"review_uitest_{uuid.uuid4().hex[:6]}"
     db.hj_items.insert_many([{"id": i, "category": "vases", "status": "ready", "hj5": True, "uitest": True, "title": f"t{n}"} for n, i in enumerate(ids)])
     json.dump({str(n + 1): i for n, i in enumerate(ids)}, open(f"{D}/{name}.json", "w"))
-    paid0 = db.ai_calls.count_documents({})
+    paid0 = db.ai_calls.count_documents({"mock": {"$ne": True}})
     try:
         b = io.BytesIO()
         pic(800, 600).save(b, "JPEG")
@@ -100,7 +100,7 @@ def test_sheet_and_approve_with_undo():
         u = db.hj_undo.find_one({"id": r["undo"]})
         assert u and {x["id"] for x in u["before"]} == set(ids)  # Undo restores all three to ready
         assert db.hj_audit.find_one({"item_ids": ids[0], "action": "hj5_review"})
-        assert db.ai_calls.count_documents({}) == paid0
+        assert db.ai_calls.count_documents({"mock": {"$ne": True}}) == paid0
     finally:
         db.hj_items.delete_many({"id": {"$in": ids}, "uitest": True})
         db.hj_audit.delete_many({"item_ids": {"$in": ids}})

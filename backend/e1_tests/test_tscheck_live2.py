@@ -24,10 +24,10 @@ JTIS = []
 
 @pytest.fixture(scope="module")
 def o():
-    paid0 = db.ai_calls.count_documents({})
+    paid0 = db.ai_calls.count_documents({"mock": {"$ne": True}})
     yield client_for("owner@vvinterio.test")
     db.sessions.delete_many({"jti": {"$in": JTIS}})
-    assert db.ai_calls.count_documents({}) == paid0
+    assert db.ai_calls.count_documents({"mock": {"$ne": True}}) == paid0
 
 
 def test_health_origin_ok():

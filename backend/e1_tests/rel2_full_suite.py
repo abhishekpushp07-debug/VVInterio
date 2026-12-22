@@ -8,7 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = "/app/test_reports/rel2_full"
+OUT = os.environ.get("SUITE_OUT") or "/app/test_reports/rel3_full"  # REL3 run; REL2 results stay in rel2_full
 from dotenv import dotenv_values  # noqa: E402
 
 for f in (os.path.join(B, ".env"), os.path.join(os.path.dirname(B), "frontend", ".env")):  # same env as a shell with both .env files loaded

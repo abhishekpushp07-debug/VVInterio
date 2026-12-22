@@ -77,7 +77,7 @@ def test_credits_on_approved(owner):
 
 
 def _spend(mdb):
-    return mdb.ai_calls.count_documents({}), round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"cost_inr": 1})), 2)
+    return mdb.ai_calls.count_documents({"mock": {"$ne": True}}), round(sum(x.get("cost_inr") or 0 for x in mdb.ai_calls.find({}, {"cost_inr": 1})), 2)
 
 
 def test_paid_off_and_spend(owner, mdb):

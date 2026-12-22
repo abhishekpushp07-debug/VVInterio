@@ -19,7 +19,7 @@ def fx():
     held = lock()  # determinism: no browser fixture restore can remove this module's uploads mid-run
     try:
         f = standing()
-        f["ai0"] = db.ai_calls.count_documents({})
+        f["ai0"] = db.ai_calls.count_documents({"mock": {"$ne": True}})
         yield f
         standing()
     finally:
@@ -157,7 +157,7 @@ def test_roles(fx):
 
 
 def test_no_ai_calls(fx):
-    assert db.ai_calls.count_documents({}) == fx["ai0"]
+    assert db.ai_calls.count_documents({"mock": {"$ne": True}}) == fx["ai0"]
 
 
 def test_openapi(o):
@@ -193,7 +193,7 @@ def test_fix1_review_sheet_edit_box_add(fx, o):
     items = [i for g in r["pages"] for i in g["items"]]
     assert len(r["pages"]) >= 6 and len(items) >= 20 and all(g["image"] for g in r["pages"])
     assert sum(1 for i in items if i["category"]) >= 18 and all(i["room_id"] == liv["id"] for i in items)
-    assert r["ai"]["state"] is None and db.ai_calls.count_documents({}) == fx["ai0"]  # Read with AI never automatic
+    assert r["ai"]["state"] is None and db.ai_calls.count_documents({"mock": {"$ne": True}}) == fx["ai0"]  # Read with AI never automatic
     a, b, c = items[0], items[1], items[2]
     assert o.patch(f"/drm1/{sid}/candidates/{a['id']}", json={"title": "uitest Aria lamp", "room_id": din["id"], "category": "table_lamp"}).json()["room_id"] == din["id"]
     assert o.patch(f"/drm1/{sid}/candidates/{b['id']}", json={"on": False}).json()["on"] is False

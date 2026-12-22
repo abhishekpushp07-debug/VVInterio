@@ -80,13 +80,13 @@ def test_bc2c_mbr6b_switch_ledger_cap_and_never_under_tests():  # BC2c: portrait
     assert not any(sw.get(k) for k in ("vibe2", "vibe3", "mbr3", "mbr4", "mbr5", "mbr6", "mbr6b"))
     spent = sum(c["cost_inr"] for c in D.ai_calls.find({"kind": "mbr6b_image"}, {"cost_inr": 1}))
     assert spent <= 800.0
-    n = D.ai_calls.count_documents({})
+    n = D.ai_calls.count_documents({"mock": {"$ne": True}})
     try:
         asyncio.run(mbr6b_ai.gen("x", "test"))
         raise AssertionError("mbr6b ran under tests")
     except Exception as e:  # noqa: BLE001
         assert "never made under tests" in str(e)
-    assert D.ai_calls.count_documents({}) == n
+    assert D.ai_calls.count_documents({"mock": {"$ne": True}}) == n
 
 
 def test_bc2c_checks_and_blocks():  # BC2c: room-board review passes stored per render; a board block never fills that board's slots

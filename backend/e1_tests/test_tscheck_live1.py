@@ -21,7 +21,7 @@ M1, M2 = "live1-missing-1", "live1-missing-2"
 @pytest.fixture(scope="module")
 def fx():
     f = standing()
-    f["ai0"] = db.ai_calls.count_documents({})
+    f["ai0"] = db.ai_calls.count_documents({"mock": {"$ne": True}})
     yield f
     standing()
 
@@ -170,7 +170,7 @@ def test_import_job_progress_single_run_failure_resume_undo(fx, o):
     assert j["state"] == "done" and db.lib1_bundle_crops.count_documents({"_batch": jid2}) == 800
     o.post(f"/lib1/live/bundle/undo-job/{jid2}")
     wait_job(o)
-    assert db.ai_calls.count_documents({}) == fx["ai0"]
+    assert db.ai_calls.count_documents({"mock": {"$ne": True}}) == fx["ai0"]
 
 
 def test_job_functions_on_a_throwaway_db_resume_and_rerun():

@@ -96,7 +96,7 @@ def test_no_ai_call_when_switch_off_or_cap_reached(monkeypatch):
 
 def test_home_jewels_stay_out_of_client_surfaces():
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    users = [f for f in os.listdir(here) if f.endswith(".py") and f not in ("hj1.py", "hj2.py", "hj2_bundle.py", "hj2b.py", "hj3.py", "fresh1.py", "roomplan.py", "sto3.py", "lib1.py") and "hj_items" in open(os.path.join(here, f)).read()]
-    assert users == []  # roomplan (SEL1) reads APPROVED only; sto3 = Owner-only Supabase cleanup; lib1 = Studio image library. Otherwise only Studio (hj1/hj2), the production bundle (+ its Owner panel hj2b), Fresh start's Kept count and HJ3's approved-only store read hj_items
+    users = [f for f in os.listdir(here) if f.endswith(".py") and f not in ("hj1.py", "hj2.py", "hj2_bundle.py", "hj2b.py", "hj3.py", "fresh1.py", "roomplan.py", "sto3.py", "lib1.py", "hj4.py", "hj5.py", "live1.py") and "hj_items" in open(os.path.join(here, f)).read()]
+    assert users == []  # roomplan (SEL1) reads APPROVED only; sto3 = Owner-only Supabase cleanup; lib1 = Studio image library; hj4 / hj5 = Studio upload + collector; live1 = Owner Live setup count. Otherwise only Studio (hj1/hj2), the production bundle (+ its Owner panel hj2b), Fresh start's Kept count and HJ3's approved-only store read hj_items
     src = open(os.path.join(here, "hj3.py")).read()
     assert src.count("db.hj_items.find(") == 1 and '{"status": "approved"' in src  # HJ3: families, TV and share only ever see APPROVED jewels

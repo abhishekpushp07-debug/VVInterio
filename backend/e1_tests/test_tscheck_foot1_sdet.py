@@ -3,7 +3,7 @@ import json, re
 import httpx, fitz, pytest
 from conftest import BASE, client_for
 from fm2_helpers import DB, approved  # noqa: E402
-AI0 = DB.ai_calls.count_documents({})  # TST1: ledger at module start
+AI0 = DB.ai_calls.count_documents({"mock": {"$ne": True}})  # TST1: ledger at module start
 
 CODES = ["MB-001", "MB-002", "MB-063", "MB-176", "MB-529"]
 
@@ -48,7 +48,7 @@ def test_pixel_diff():
 
 
 def test_spend_rights(o):
-    assert DB.ai_calls.count_documents({}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
+    assert DB.ai_calls.count_documents({"mock": {"$ne": True}}) == AI0  # TST1: rule — this module adds no paid AI calls (the ledger grows only through Owner-approved runs)
     sw = o.get("/paid-ai").json()["switches"]
     assert not sw.get("mbr3") and not sw.get("mbr4")
     d = client_for("designer@vvinterio.test")
