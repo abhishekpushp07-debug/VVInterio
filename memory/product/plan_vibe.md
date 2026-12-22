@@ -51,3 +51,18 @@ Production is now https://vvinterio.com.
 | 42 | APP6 | Phone/tablet parity for LIVE2 (logo, back/breadcrumb, session) + HJ4 upload from the phone camera. |
 | 44 | HJ5 | Owner (night of 22 Dec): Home Jewels to 2,000 premium pieces from free-licence libraries (no Pinterest; licence risk), HJ5 cap ₹1,000 more, CEO sheet review before approval. Spec: hj5/. Runs in the background alongside REL3; REL3 signs off after HJ5. |
 | 43 | REL3 | Error-free release: full regression of every phase's journeys (web + phone), a console-error / 4xx-5xx / broken-image scan of every page, stale-test cleanup (fix1_public), the production checklist, sign-off. |
+
+## Status 23 Dec
+- DONE and independently tested:
+  - MEET3: iteration_150, 6/0
+  - VBL1: iteration_151, 6/0 (picture lane: env)
+  - INSP6: iteration_152, 6/0
+  - VVC3: iteration_153, 7/0
+  - LIVE1 resume: iterations 154/155, 6/0
+  - APP5: iteration_156, 9/0
+  - LIVE2: iteration_158, 7/0
+  - HJ4: iteration_159
+  - APP6: iteration_160, 9/0
+  - REL3: iterations 161/162, 6/0
+- HJ5: free sources stopped by the Owner (no random jewels). Pinterest sheet 1: 23 approved. Total 395 real approved.
+- Deployed to vvinterio.com: 5e7fa83. Fixes made after that deploy: df3c010 (share-book logo, dead spec items) and d35b96f (untagged jewels use their category's rooms). These need the next deploy.

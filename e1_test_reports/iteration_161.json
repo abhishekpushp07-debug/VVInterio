@@ -1,0 +1,49 @@
+{
+  "iteration": 161,
+  "phase": "43 (rel3) - real user journeys",
+  "preview_url": "https://vv-interiors--7a7aqah4.preview.emergentagent.com",
+  "passed": 6,
+  "failed": 1,
+  "flaky": 1,
+  "retest_needed": true,
+  "summary": "8 browser checks, one per acceptance criterion, run against the preview URL (the ingress path). 6 passed. 1 failed: the public share-book page (/s/<token>) shows no VV logo. 1 is flaky: the confirm and PDF part of the owner walk passed every assertion, but on the last run its fixture-restore step was blocked by preview-edge 429s, so the restore was finished through the API. No backend pytest files were written this round: every criterion is a UI journey, and the API evidence (status codes and bodies) was captured inside the checks and with curl.",
+  "bugs": [
+    {
+      "severity": "low",
+      "title": "Public share-book page (/s/<token>) shows no VV logo",
+      "criterion": "JRN-1983 public walk",
+      "evidence": "rel3-public-walk: share logo=false. microsite, favourites, estimate, walkthrough and tv all logo=true. Share cover shows 'TSCHECK GAL2 SEL1 OLIVE FAMILY / Your beautiful home as imagined / Your selections v53' with no logo img or brand testid. The right-hand cover panel is blank. API is healthy: GET /api/public/share/kfMv6N7.../book returned 200, and the PDF of the same version (Version 53 r1.pdf) has the logo on its cover (image at bottom-left, 48,475). 0 console errors and 0 4xx/5xx on the page. This is a frontend-only gap: the web share cover leaves out the logo the PDF cover has."
+    }
+  ],
+  "notes": [
+    "Present chapters walk: there were 24 console 'Failed to load resource 404' entries, all from /api/media/<id>/card (12 asset ids) in InDesign and Inspiration. The REL3 crawl counts these as missing_pictures, and the calm tile handles them, so they were not counted against the check. They still break the strict '0 console errors' reading of the criterion. The product owner should decide whether those 12 missing assets are accepted.",
+    "Home Jewels chapter: 347 jewel tiles rendered. The page text never says 'Pinterest' (credits are per photo), so the Pinterest jewels were judged visible by the tile count, not by a label.",
+    "Owner sign-in lands on /studio/home. The sign-in page shows the 'VV Interio' logo from /api/public/brand/logo.",
+    "Money: the product has no delete for payments, only POST /api/cus2/payments/{pid}/cancel with a reason. The test payment VV-R-2026-4250 (id fe529e7a549a, 1,180 incl. 18% GST; split shown as taxable 1,000 + GST 180) was cancelled, not deleted. Its receipt PDF returned 200 application/pdf with the logo at the top-right (bbox 507,16-541,50 on an A4 page).",
+    "Fixture residue: the fixture family 64b2b99c2cb9 had no deal, so the check set one (PUT /deal, 100000 at 18% GST) so the payment form could render. That deal is still there, along with the cancelled receipt. Confirmed versions v52 and v53 were added, plus the v53 r1 PDF. Hearts and Coffee table Keep were put back (hearts = board:USEL1 and specific:usel1-sofa only; Keep is ON, confirmed at 390). The share link, microsite and favourites tokens the checks made were revoked.",
+    "Final confirmation de-dupes: when the draft matched v52 exactly, the button showed 'v52 confirmed' and no new version was made. That is correct behaviour; the check now picks varied items.",
+    "Front desk: going straight to /studio/home-jewels and /studio/live-setup fires 10 expected 403s (hj4/settings, hj2/summary, hj/run, hj/categories, live1/setup). These are role refusals and show in the console as 'Failed to load resource 403'. There were no page errors."
+  ],
+  "action_items": [
+    {
+      "type": "flaky_restore_step",
+      "severity": "medium",
+      "detail": "rel3-owner-walk-confirm-pdf: the core flow passed. Hearting a jewel and a WoA card plus Keep OFF made v53 (v52 to v53); no PDF/Download buttons appeared in the meeting; Back to profile landed on /vv/customers/64b2b99c2cb9; Create PDF led to Download 'Version 53 r1.pdf' with the logo on the cover. The UI restore that follows stalled because the preview edge returned 429s and the Emergent overlay blocked clicks, so the restore was finished through /api/card1/{sid}/unheart. Rerun when the edge is quiet. Each rerun makes one more fixture version."
+    },
+    {
+      "type": "public_walk_tokens_revoked",
+      "severity": "low",
+      "detail": "rel3-public-walk uses share/microsite/favourites tokens made for this run, and they are now revoked. Before a rerun, make new ones (POST /api/families/64b2b99c2cb9/shares, POST /api/families/64b2b99c2cb9/microsite, POST /api/families/efa12c7b5c58/favourites/share) and update the paths in the script."
+    }
+  ],
+  "checks": [
+    {"criterion": "JRN-1982 Owner day walk (part 1)", "name": "rel3-owner-walk-chapters", "lane": "browser", "status": "passed", "evidence": "Sign-in logo visible. Home /studio/home, then nav Veena Vatika (/vv), then profile 64b2b99c2cb9, then Present opened /vv/meet/b0e8ef8735fa with present-brand-mark. Your home OK. InDesign shows '504 vibes'. Inspiration: WoA, then Living room crumbs; p3-tabs stay in viewport after scrolling; Back clears crumbs. Home Jewels: 347 jewel tiles. Heart hub-confirm and Summary 'v51 confirmed' render. 0 non-media 4xx/5xx; 24 media 404s (missing pictures)."},
+    {"criterion": "JRN-1982 Owner day walk (part 2)", "name": "rel3-owner-walk-confirm-pdf", "lane": "browser", "status": "flaky", "evidence": "Hearted jewel:ba54350f... and item:sofas:24, Coffee table Keep OFF, 'Final confirmation v53', then 'v53 confirmed'. 0 hub-download/book2-draft-pdf buttons. Back to profile went to /vv/customers/64b2b99c2cb9. GET /api/meet3/families/64b2b99c2cb9/confirmed top = 2328125fb19a 'Version 53'. Create PDF, then Download 'Version 53 r1.pdf' (10 pages, logo on cover). The restore step was blocked by edge 429s and finished through the API (unheart 200 200)."},
+    {"criterion": "JRN-1982 money", "name": "rel3-owner-payment-gst-receipt", "lane": "browser", "status": "passed", "evidence": "POST /api/cus2/families/64b2b99c2cb9/payments 200, receipt VV-R-2026-4250, gst_pct 18. Split: taxable 1,000 + GST 180. GET /api/cus2/payments/fe529e7a549a/receipt.pdf 200 application/pdf, downloaded, logo at top-right. Cancel (no delete endpoint) changed the status to Cancelled. 0 4xx/5xx."},
+    {"criterion": "JRN-1982 session", "name": "rel3-session-persist-signout", "lane": "browser", "status": "passed", "evidence": "After reload the owner was still signed in (Meera Kapoor shown). A new tab at /families was signed in. End session brought back the sign-in form at once, and GET /api/auth/session returned {user:null, studio:null}."},
+    {"criterion": "JRN-1983 public walk", "name": "rel3-public-walk", "lane": "browser", "status": "failed", "evidence": "share: logo=false, no amounts. microsite, favourites, walkthrough (/experience/marine/rooms/living) and tv: logo=true, no amounts. estimate: logo=true, amounts shown (allowed). Overflow 0 everywhere, 0 console errors, 0 4xx/5xx."},
+    {"criterion": "Front desk role", "name": "rel3-frontdesk-role-limits", "lane": "browser", "status": "passed", "evidence": "Profile 64b2b99c2cb9 as frontdesk: pay-add 0, payments-list 0, agreement-* 0, confirmed-make-* 0, no amounts. /studio/home-jewels: hj-tab-upload 0, pin-card 0. /studio/live-setup: live-step-* 0. Only expected 403 role refusals; 0 page errors."},
+    {"criterion": "Home Jewels upload + Pinterest card smoke", "name": "rel3-hj-upload-pinterest-smoke", "lane": "browser", "status": "passed", "evidence": "Owner /studio/home-jewels: pin-card visible with 9 pin-board-* rows, pin-not-connected 0, pin-error 0. Bring into review button present but NOT clicked. Upload tab opens with hj4-file input. Nothing was uploaded. 0 4xx/5xx."},
+    {"criterion": "390 phone walk", "name": "rel3-phone-390-meeting", "lane": "browser", "status": "passed", "evidence": "At 390x844: Present, then Inspiration, WoA, Living room crumbs; p3-tabs stay in viewport after scrolling; Back clears crumbs. Summary Coffee table Keep switch at x 255-303 (inside its 48-347 row) and ON. Horizontal overflow welcome/insp-room/summary = 0/0/0. 8 media 404s (missing pictures)."}
+  ]
+}

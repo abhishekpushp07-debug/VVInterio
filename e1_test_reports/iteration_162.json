@@ -1,0 +1,22 @@
+{
+  "iteration": 162,
+  "phase": "43 (rel3) retest",
+  "preview_url": "https://vv-interiors--7a7aqah4.preview.emergentagent.com",
+  "passed": 6,
+  "failed": 0,
+  "retest_needed": false,
+  "summary": "Both fixes (df3c010) are verified. The public share-book page shows share-book-brand-logo at 1280 and 390 with 0 console errors. The VV meeting walk had 0 /api/media 404s and 0 console errors at 1280 and 390. Regressions are fine: Vibe Board shows 504 vibes, Pinterest boards show in Home Jewels, and the pytest media suite passes. On its first run, rel3-public-walk hit 410/400 on share links that had already been revoked or were unusable. These were stale fixtures, not app bugs, so I created fresh links, re-ran the check, and revoked the links afterwards.",
+  "bugs": [],
+  "action_items": [
+    {"type": "fixture_note", "severity": "low", "detail": "rel3-public-walk.mjs and rel3-share-logo-390 hardcode share tokens. Those tokens are now revoked (share d49725c327ba, the microsite of 64b2b99c2cb9, and favourites xfr3YGjU... on efa12c7b5c58). Next time, recreate them with POST /api/families/{fid}/shares {unit_id}, POST /microsite and POST /favourites/share. The favourites link must be made on family efa12c7b5c58: the VV family 64b2 has no flat type, so its favourites endpoint returns 400 'This flat has no flat type yet'."},
+    {"type": "test_harness", "severity": "low", "detail": "test_tscheck_rel3_meeting_media.py::test_drop_gone imports backend core, so it needs backend/.env loaded (set -a; . ./.env). Without it the test fails with KeyError MONGO_URL."}
+  ],
+  "checks": [
+    {"criterion": "share-book logo 1280 (plus other public pages)", "name": "rel3-public-walk", "lane": "browser", "status": "passed", "evidence": "With fresh tokens, logo=true on share, microsite, favourites, estimate, walkthrough and tv. Amounts appear only on the estimate page, overflow is 0, ERRS [] and BAD []. The first run failed on revoked tokens (410) and a favourites link on a family with no flat type (400). Both were fixture problems."},
+    {"criterion": "share-book logo 390", "name": "rel3-share-logo-390", "lane": "browser", "status": "passed", "evidence": "At 390x844, /s/<fresh token>: share-book-brand-logo is visible, overflow 0, console errors [], API 4xx/5xx []."},
+    {"criterion": "meeting console clean 1280 + regression (Vibe 504, Jewels)", "name": "rel3-owner-walk-chapters", "lane": "browser", "status": "passed", "evidence": "/studio/home, then /vv, then /vv/meet/b0e8ef8735fa through every chapter incl. Inspiration WoA. Vibe 504 is present, jewel count 347, BAD [] (no /api/media 404s), CERR []."},
+    {"criterion": "meeting console clean 390", "name": "rel3-phone-390-meeting", "lane": "browser", "status": "passed", "evidence": "At 390: Inspiration > WoA > Living room crumbs, then Summary with Keep at x 255-303. Overflow 0 on welcome, inspiration room and summary."},
+    {"criterion": "regression: Home Jewels Pinterest", "name": "rel3-hj-upload-pinterest-smoke", "lane": "browser", "status": "passed", "evidence": "9 pin-board rows, not-connected 0, error 0, BAD []. 'Bring into review' was not clicked."},
+    {"criterion": "meeting media / drop_gone", "name": "test_tscheck_rel3_meeting_media.py", "lane": "backend", "status": "passed", "evidence": "3 passed in 56.9s with backend env loaded. The first run hit a KeyError MONGO_URL harness issue, not an app bug."}
+  ]
+}

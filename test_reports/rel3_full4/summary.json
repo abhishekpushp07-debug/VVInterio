@@ -1,0 +1,11 @@
+{
+ "totals": {
+  "tests": 2418,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 48,
+  "passed": 2370
+ },
+ "chunks": 37,
+ "failed": []
+}
