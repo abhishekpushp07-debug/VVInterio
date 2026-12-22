@@ -191,3 +191,15 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 - **Fixture hygiene:**
   - GAL1 fixtures drop older same-name test sites and families made before the exact-id registry.
   - The IND2 fixture never reuses an archived test project.
+
+## Final suite (after the deploy of 5e7fa83)
+- **Full run** `test_reports/rel3_full4`: **2,418 tests, 0 red, 48 skipped** (every skip has a written pytest reason).
+  - The pod restarted once mid-run, and the resumable runner picked up from the chunk it was on.
+  - The last 3 isolation fixes were rechecked with the suites they collided with. Legacy brand modules and cat1 modules: 55 passed, 3 skipped. The release subset plus sel1/vb1/vbl1_kinds/rel2_health: 80 passed.
+- **Isolation fixes:**
+  - One e1 event loop (`aloop` = `conftest.LOOP`).
+  - The legacy session fixtures keep the *first* worker's "before" value, so a second worker can no longer put back the other's ON. That had left MEET3 "PDF in meeting" ON again; it is restored to OFF.
+  - meet3 counts only its own family's versions and files.
+  - Legacy brand writers serialize.
+- **Posters list:** the nearest named colour is cached per hex and pictures are read with only the fields a slot uses. The output is identical.
+- **Crawl:** the final all-role crawl was stopped by the Owner's change of plan. The previous crawls read 0 for every role.

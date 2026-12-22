@@ -14,7 +14,7 @@ from conftest import client_for  # noqa: E402
 from uitest_live1_fixture import db  # noqa: E402
 SERIAL = "meet3"  # REL3: shares a live setting with other modules (see conftest.serial_shared_state)
 
-PDFQ = {"area": "pdf"}  # files Confirm used to store (jobs elsewhere keep adding other areas)
+PDFQ = {"area": "pdf", "key": {"$regex": "/meet3/"}}  # files Confirm used to store (REL3: only Confirm's own path — other modules render PDFs in parallel)
 FX = json.load(open("/app/memory/product/sel1/fixture.json"))
 
 
@@ -41,16 +41,18 @@ def confirm(o, sid):
 @pytest.mark.parametrize("kind", ["older", "vv"])
 def test_confirm_freezes_only_and_is_idempotent(o, guard, kind):
     sid = FX[kind]["session"]
-    files0 = db.store_files.count_documents(PDFQ)
+    fid = db.present_sessions.find_one({"id": sid}, {"family_id": 1})["family_id"]  # REL3: counted for this family only — other modules confirm in parallel
+    mine = {**PDFQ, "key": {"$regex": f"/meet3/{fid}/"}}
+    files0 = db.store_files.count_documents(mine)
     r, took = confirm(o, sid)
     assert r.status_code == 200, r.text[:300]
     n = r.json()["version"]["n"]
-    cnt = db.pre5_versions.count_documents({})
+    cnt = db.pre5_versions.count_documents({"family_id": fid})
     print(kind, f"confirm {took:.2f}s", "v", n, r.json().get("confirm_note"))
-    assert took < 5 and db.store_files.count_documents(PDFQ) == files0  # nothing stored by Confirm
+    assert took < 5 and db.store_files.count_documents(mine) == files0  # nothing stored by Confirm
     r2, _ = confirm(o, sid)
     assert r2.json()["version"]["n"] == n and r2.json()["confirm_note"].startswith("Already confirmed")
-    assert db.pre5_versions.count_documents({}) == cnt  # idempotent: no duplicate version
+    assert db.pre5_versions.count_documents({"family_id": fid}) == cnt  # idempotent: no duplicate version
     assert o.get(f"/card1/{sid}/versions/{n}").status_code == 200  # its book is made from the frozen snapshot on view
 
 
@@ -62,11 +64,12 @@ def test_vv_flat_without_model_confirms(o, guard):
         sid = o.post(f"/vv/customers/{b['Olive']['customer']}/present", json={"unit_id": b["Olive"]["unit"]}).json()["id"]
         h = o.get(f"/card1/{sid}/hub").json()
         assert h.get("older") is True and not h.get("no_flat")
-        files0 = db.store_files.count_documents(PDFQ)
+        mine = {**PDFQ, "key": {"$regex": f"/meet3/{b['Olive']['customer']}/"}}  # REL3: this family's files only — other modules render meet3 PDFs in parallel
+        files0 = db.store_files.count_documents(mine)
         r, took = confirm(o, sid)
         assert r.status_code == 200 and took < 5, r.text[:200]
         v = db.pre5_versions.find_one({"unit_id": b["Olive"]["unit"]}, {"_id": 0}, sort=[("n", -1)])
-        assert v["meet3"] and v["book"] is None and v["pdf_path"] is None and db.store_files.count_documents(PDFQ) == files0
+        assert v["meet3"] and v["book"] is None and v["pdf_path"] is None and db.store_files.count_documents(mine) == files0
         assert o.get(f"/card1/{sid}/versions/{v['n']}").status_code == 200  # book made from the frozen snapshot on view
         p = o.get(f"/card1/{sid}/versions/{v['n']}/pdf")
         assert p.status_code == 404 and p.json()["error"]["code"] == "no_pdf"
