@@ -1,6 +1,7 @@
 """MB1 poster engine API (/api/posters): board v2 poster sub-document on `boards`, slot assignment (focal crops, never upscale), Needs images, live template preview,
 render queue (worker = posters_render.py, preview only), versions in `poster_renders`. Unsplash only in the live view (hotlink rule); stored posters never contain it."""
 import asyncio
+import functools
 import time
 import hashlib
 import json
@@ -58,15 +59,20 @@ def _list(v):
         return []
 
 
-def named(pal):
+@functools.lru_cache(maxsize=4096)
+def _name_of(h):  # REL3: the nearest named colour, worked out once per hex (was ~0.4 s per poster list)
     import pictures_quality as Q
+    rgb = [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    return min(Q.NAMED, key=lambda n: sum((int(n[1][i * 2 + 1:i * 2 + 3], 16) - rgb[i]) ** 2 for i in range(3)))[0]
+
+
+def named(pal):
     out = []
     for x in pal:
         h = x.get("hex") or "#cccccc"
         name = x.get("name")
         if not name:
-            rgb = [int(h[i:i + 2], 16) for i in (1, 3, 5)]
-            name = min(Q.NAMED, key=lambda n: sum((int(n[1][i * 2 + 1:i * 2 + 3], 16) - rgb[i]) ** 2 for i in range(3)))[0]
+            name = _name_of(h.lower())
         out.append({"name": name, "hex": h.upper(), "role": x.get("role")})
     return out
 
@@ -110,7 +116,8 @@ async def candidates(b, live):
         q["room_class"] = {"$nin": ["bath", "utility", "ceiling", "balcony", "pooja"]}
     import pictures_quality as Q
     hexes = [r["hex"] for r in _list(b.get("roles")) if isinstance(r, dict) and r.get("hex")]
-    rows = [x async for x in db.pictures.find(q, {"_id": 0, "emb": 0, "phash": 0}).sort([("rank", 1), ("room_conf", -1)])]
+    rows = [x async for x in db.pictures.find(q, {"_id": 0, **{k: 1 for k in ("id", "stored", "width", "height", "focal", "credit", "source", "display", "asset_id", "palette", "kind", "vibe2_board")}})
+            .sort([("rank", 1), ("room_conf", -1)])]  # REL3: only the fields a slot uses
     if hexes:  # ID2: off-palette pictures never fill a poster slot; closest palette first
         dist = {x["id"]: Q.palette_distance(x["palette"], hexes) if x.get("palette") else 1 for x in rows}
         rows = sorted([x for x in rows if dist[x["id"]] <= PAL_MAX or (x.get("kind") == "ai" and x.get("vibe2_board") == b.get("code"))], key=lambda x: dist[x["id"]])  # MBR6: an AI photo made from this board's palette fits it
