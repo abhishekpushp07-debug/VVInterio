@@ -1,4 +1,5 @@
 """MB23R: board review, reject reason, credits, gating, toggle, rights, originals & spend."""
+import os
 import time
 import httpx
 from pymongo import MongoClient
@@ -62,8 +63,14 @@ def test_m3_gating(owner):
 def test_m3_toggle_restores_exact(owner):
     code = "MB-001"
     keys = {"mb23_review": 1, "mb23_status": 1, "hidden": 1, "_id": 0}
+    import json as _json
+    heal = "/app/.vv_local/mb23r_toggle_snap.json"  # REL3: a killed run once left MB-001 rejected — the snapshot is on disk first, and healed next run
+    if os.path.exists(heal):
+        db.boards.update_one({"code": code}, {"$set": _json.load(open(heal))})
     snap = db.boards.find_one({"code": code}, keys)
     assert snap["mb23_status"] == "approved"
+    os.makedirs(os.path.dirname(heal), exist_ok=True)
+    _json.dump(snap, open(heal, "w"))
     try:
         r = owner.post(f"/mb23/boards/{code}/review", json={"decision": "rejected", "reason": "tscheck toggle"})
         assert r.status_code == 200, r.text
@@ -77,6 +84,7 @@ def test_m3_toggle_restores_exact(owner):
         assert code in codes
     finally:
         db.boards.update_one({"code": code}, {"$set": snap})
+        os.remove(heal)
     assert db.boards.find_one({"code": code}, keys) == snap
 
 
@@ -90,8 +98,8 @@ def test_m4_rights():
 
 
 def test_m5_m6_originals_and_spend(owner):
-    assert db.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}}) == 1488  # own ledgers (VIBE2/3, MBR6) excluded;  # MBR3 (P15) + MBR4 (P16) spend under their shared ₹1,500 cap
-    s = sum(x.get("cost_inr") or 0 for x in db.ai_calls.find({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}}, {"cost_inr": 1}))
+    assert db.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image", "hj1_judge", "lib1_board", "hj2_tag", "lib1_tag", "pdf_ai", "vb1_lookalike", "hj5_judge"]}}) == 1488  # own ledgers (VIBE2/3, MBR6; REL3: + HJ1/2/5, LIB1, PDF2, VB1 — each has its own cap) excluded;  # MBR3 (P15) + MBR4 (P16) spend under their shared ₹1,500 cap
+    s = sum(x.get("cost_inr") or 0 for x in db.ai_calls.find({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image", "hj1_judge", "lib1_board", "hj2_tag", "lib1_tag", "pdf_ai", "vb1_lookalike", "hj5_judge"]}}, {"cost_inr": 1}))
     assert round(s, 2) == 1446.05
     orig = list(db.boards.find({"mb23": {"$ne": True}, "code": {"$not": {"$regex": "^tscheck"}}}, {"updated_at": 1, "code": 1}))
     print("originals", len(orig))

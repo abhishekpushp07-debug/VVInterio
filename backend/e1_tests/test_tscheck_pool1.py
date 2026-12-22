@@ -39,7 +39,7 @@ def W(owner):
     yield w
     for sid in (w.get("sid"), other["sid"]):  # exact-ID cleanup of this run's societies
         if sid:
-            for col in ("towers", "units", "floors"):
+            for col in ("towers", "units", "floors", "spec_items"):  # REL3: its SPEC1 pictures too — they leaked into real pools
                 DB[col].delete_many({"site_id": sid})
             DB.sites.delete_one({"id": sid})
 
@@ -80,7 +80,7 @@ def test_leak_sweep_five_flats(owner, W):
 
 def test_other_home_label_and_staff_only_place(owner, W):
     items, _ = all_pool(owner, W["unit"], source="home")
-    x = next(i for i in items if i["id"] == W["other_item"])
+    x = next((i for i in items if i["id"] == W["other_item"]), None)
     assert x["label"] == "From another VV home" and "tscheck-spec1-pool-other" in x["staff"]["place"]
     family_text = json.dumps({k: v for k, v in x.items() if k != "staff"})
     assert "tscheck-spec1" not in family_text  # Q-1422: no society name outside staff meta

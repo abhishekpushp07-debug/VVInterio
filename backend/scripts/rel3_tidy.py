@@ -29,6 +29,12 @@ def test_inventory(db, assets):
     return [r["id"] for r in db.lib1_inventory.find({"assets": {"$in": list(a)}}, {"_id": 0, "id": 1, "assets": 1}) if set(r.get("assets") or []) <= a]
 
 
+def test_spec_items(db):
+    """SPEC1 test pictures (caption / site 'tscheck…') whose test society is gone — they leaked into families' pools as 'From another VV home'."""
+    sites = set(db.sites.distinct("id"))
+    return [x["id"] for x in db.spec_items.find({"caption": {"$regex": "^tscheck"}}, {"_id": 0, "id": 1, "site_id": 1}) if x["site_id"] not in sites]
+
+
 def targets(db):
     models, sites = set(db.models.distinct("id")), set(db.sites.distinct("id"))
     return [j["id"] for j in db.pdf_jobs.find({"name": {"$regex": "^fix1-"}, "created_by": "owner@vvinterio.test"}, {"_id": 0, "id": 1, "place_id": 1, "site_id": 1})
@@ -54,7 +60,7 @@ def archive(db, coll, ids, kind, out, stamp):
 def main(apply):
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
     assets = test_assets(db)
-    todo = {"pdf-jobs": ("pdf_jobs", targets(db)), "inventory": ("lib1_inventory", test_inventory(db, assets)), "assets": ("assets", assets)}
+    todo = {"pdf-jobs": ("pdf_jobs", targets(db)), "inventory": ("lib1_inventory", test_inventory(db, assets)), "assets": ("assets", assets), "spec-items": ("spec_items", test_spec_items(db))}
     out = {"found": {k: len(v[1]) for k, v in todo.items()}, "archived": {}, "chunks": 0}
     if apply:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
