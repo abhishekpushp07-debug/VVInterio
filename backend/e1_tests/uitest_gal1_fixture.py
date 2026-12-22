@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conftest import client_for  # noqa: E402
 from uitest_card1_fixture import db  # noqa: E402
 from uitest_vvc1_fixture import drop as drop_vv  # noqa: E402
+from uitest_vvc1_fixture import register  # noqa: E402
 
 NAME = "uitest GAL1"
 SUGGEST = ["Living room", "Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Guest/Child room", "Study", "Balconies"]
@@ -71,6 +72,7 @@ def make(name=NAME, base=None, pre="63"):
     try:
         o = client_for("owner@vvinterio.test")
         p = o.post("/vv/projects", json={"name": name}).json()
+        register(name, "sites", [p["project"]["id"]])  # REL3: exact-id registry, so an interrupted run is dropped next time
         tw = {t["name"]: t["id"] for t in p["towers"]}
         for t in ("Olive", "Marine", "Pearl"):
             assert o.post(f"/vv/towers/{tw[t]}/paste", json={"text": "101\n102", "anyway": True}).status_code == 200
@@ -90,6 +92,7 @@ def make(name=NAME, base=None, pre="63"):
             assert o.post(f"/vv/towers/{tw[t]}/apply-model", json={"ids": [units[(t, "101")], units[(t, "102")]], "model_id": m["id"]}).status_code == 200
             c = o.post(f"/vv/projects/{out['project']}/customers", json={"name": f"{name} {t}", "mobile": f"{pre}0000000{len(out)}", "unit_id": units[(t, "101")]})
             assert c.status_code == 200, c.text
+            register(name, "families", [c.json()["id"]])
             out[t] = {"model": m["id"], "unit": units[(t, "101")], "customer": c.json()["id"], "link": link}
         return out
     finally:
