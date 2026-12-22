@@ -1,0 +1,984 @@
+{
+ "totals": {
+  "tests": 2483,
+  "failures": 149,
+  "errors": 13,
+  "skipped": 48,
+  "passed": 2273
+ },
+ "chunks": 37,
+ "failed": [
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_qa1_zero_spend::test_caught_blocked_call_still_fails",
+   "kind": "failure",
+   "msg": "AssertionError: \nassert ('QA1: test attempted an AI provider call' in '')\n +  where '' = CompletedProcess(args=['python3', '-m', 'pytest', '-q', '-n', '0', '-p', 'no:cacheprovider', '/app/backend/qa1_inner_tmp/test_inner.py'], returncode=1, stdout='', stderr='/usr/local/bin/python3: No module named "
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_app3_mobile::test_heart_kitchen_pattern_visible_then_removed",
+   "kind": "failure",
+   "msg": "KeyError: 'vv'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_book1::test_tv_mirrors_open_spread",
+   "kind": "failure",
+   "msg": "KeyError: 'book'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_book1::test_every_tv_book_image_loads",
+   "kind": "failure",
+   "msg": "KeyError: 'book'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_book2_qa::test_older_books_unchanged_vs_sha_before",
+   "kind": "failure",
+   "msg": "AssertionError: [('007ef0bf162f', 'a54e352a625783d5f4773b49c0205e699671aab8affb0d538896c174310e1bdb'), ('00faa1496712', 'a3566849088ef...cf8e94421e54a8bb0b5103a646c58b'), ('06e0990c8389', '062c3b71eb8ae36c4e209ebf2267bc38cd35bde5e84e29febdbf199048f9989c')]\n[+1 more line; full report in element text]"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_book1_vibe2::test_book1_book_hearts_share",
+   "kind": "failure",
+   "msg": "AssertionError: []\nassert 'picture:pic:2476d44d6cfe' in []"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_book1_vibe2::test_frozen_selection_pdfs_unchanged",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'8275bbe47ca...ce433f8b9e5b'} == {'a0780b1361d...bd2b188', ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Right contains 3 more items:\n  {'a0780b1361d8:SEL-2026-00201-v1': 'e7313441f5c92648605044f859948bc7b32fac3d26c0651ddadb7ba2d344eb2c',\n   'a0780b1361d8:SEL-2026-0"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_cat1_tags::test_jrn944_delete_move_undo",
+   "kind": "failure",
+   "msg": "assert 0 == 3"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_cat1_tags::test_jrn946_protected_room",
+   "kind": "failure",
+   "msg": "StopIteration"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_cus4::test_month_pack",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":500,\"code\":\"server_error\",\"message\":\"Something went wrong. Quote the reference to support\",\"reference\":\"VV-61E00EABB125\"}}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_drm1::test_fix1_review_sheet_edit_box_add",
+   "kind": "failure",
+   "msg": "AssertionError: assert (None is None and 18696 == 18688)\n +  where 18696 = count_documents({})\n +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls').count_documents\n +      where Colle"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_drm1::test_book_room_pages_vibe_and_from_your_pdf",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'vvc1va0f506...01e3dd3', ...} == {'vvc1va0f506...01e3dd3', ...}\n  \n  Omitting 214 identical items, use -vv to show\n  Right contains 1 more item:\n  {'vvc1v9e7f124': None}\n  Use -v to get more diff"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_fm2_tag_cov_safety::test_safety_no_prices_fit1_frozen",
+   "kind": "failure",
+   "msg": "KeyError: 'versions'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_fm5::test_share_link_private_no_prices_expires_revokes",
+   "kind": "failure",
+   "msg": "AssertionError: assert ([{'id': 'minimal-1', 'name': 'Rice Paper', 'level': 'Minimal', 'chosen': True, ...}] and 'A-207' == 'C-1102'\n  \n  - C-1102\n  + A-207)"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_fm4a::test_sketches_never_carry_a_credit",
+   "kind": "failure",
+   "msg": "AssertionError: assert 0 > 0\n +  where 0 = run(<module 'fit' from '/app/backend/fit.py'>, <coroutine object test_sketches_never_carry_a_credit.<locals>.go at 0xf97670f31930>)\n +    where <coroutine object test_sketches_never_carry_a_credit.<locals>.go at 0xf97670f31930> = <function test_sketches_nev"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_import_maps_rooms_and_plans",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_same_link_twice_stores_nothing_new",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_unreadable_link_changes_nothing",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_refresh_preview_apply_undo",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_map_rooms_skip_and_present_follows",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_manual_add_reorder_remove",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_meeting_plans_and_heart_vibe_without_studio_rights",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_tv_mirrors_photo_and_plans",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_no_imported_photos_keeps_the_embed",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal1::test_bad_gal_values_and_stale_preview",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":409,\"code\":\"duplicate_phone\",\"message\":\"This phone belongs to tscheck GAL1 Olive family (tscheck GAL1)\",\"reference\":\"VV-A8D9B7741BD7\",\"fields\":[\"existing:7d1947b6caad\",\"vv:5c59bcaf1c27\",\"name:tscheck GAL1 Olive family\",\"place:tscheck GAL1\"]}}\""
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_hj2::test_not_in_present_tv_share_book",
+   "kind": "failure",
+   "msg": "AssertionError: book2.py\nassert ('hj_items' not in '\"\"\"BOOK2 \u2014 ...safe(b, n)\\n'\n  \n  'hj_items' is contained here:\n    r i in db.hj_items.find({\"id\": {\"$in\": ids}}, {\"_id\": 0, \"id\": 1, \"author\": 1, \"licence\": 1})} if ids else {}\n  ?           ++++++++\n        return [(sp[\"name\"], [{**j, \"credit\": cr"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_hj1::test_home_jewels_stay_out_of_client_surfaces",
+   "kind": "failure",
+   "msg": "AssertionError: assert ['hj4.py', 'l...', 'book2.py'] == []\n  \n  Left contains 4 more items, first extra item: 'hj4.py'\n  Use -v to get more diff"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_gal2_errors::test_every_confirm_path_has_a_plain_message",
+   "kind": "failure",
+   "msg": "assert '200 ok, v1' == \"400 Couldn't...one in Studio\"\n  \n  - 400 Couldn't confirm \u2014 This flat has no model yet \u2014 add one in Studio\n  + 200 ok, v1"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_lib1_iter140::test_search_coverage",
+   "kind": "failure",
+   "msg": "assert False\n +  where False = any(<generator object test_search_coverage.<locals>.<genexpr> at 0xfa12f7876c00>)"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_lib1w::test_switch_off_is_exactly_the_old_woa_then_on_again",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'entries': [...al': 713, ...} == {'entries': [...al': 711, ...}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n[+3 more lines; full report in element text]"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_m57i::test_compose_caps_and_blocked",
+   "kind": "failure",
+   "msg": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_mb23r::test_m1_review_rounds",
+   "kind": "failure",
+   "msg": "assert 209 == 210\n +  where 209 = sum(<generator object test_m1_review_rounds.<locals>.<genexpr> at 0xfdde5997cd40>)"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_mb23r::test_m3_toggle_restores_exact",
+   "kind": "failure",
+   "msg": "AssertionError: assert 'rejected' == 'approved'\n  \n  - approved\n  + rejected"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_mb23r::test_m5_m6_originals_and_spend",
+   "kind": "failure",
+   "msg": "AssertionError: assert 17653 == 1488\n +  where 17653 = count_documents({'kind': {'$nin': ['mbr3_image', 'mbr4_image', 'mbr5_image', 'vibe2_image', 'vibe3_image', 'mbr6_image', ...]}})\n +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_awar"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_note1_api::test_tv_book_never_shows_notes",
+   "kind": "failure",
+   "msg": "KeyError: 'book'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_note1_api::test_versions_untouched",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'vvc1va0f506...01e3dd3', ...} == {'vvc1va0f506...01e3dd3', ...}\n  \n  Omitting 206 identical items, use -vv to show\n  Right contains 1 more item:\n  {'vvc1v9e7f124': None}\n  Use -v to get more diff"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_p10_public::test_rights_bulk_confirm_audit_restore",
+   "kind": "failure",
+   "msg": "assert 2 == 0"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_p4b_masters::test_seeded_projects_and_search",
+   "kind": "failure",
+   "msg": "assert (3, 529, 25) == (3, 528, 25)\n  \n  At index 1 diff: 529 != 528\n  Use -v to get more diff"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_p4_sites::test_sites_units",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'mapped': 463} != {'mapped': 462}\n  {'total': 529} != {'total': 528}\n  Use -v to get more diff"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_p8_selection_v2::test_frozen_v1_pdfs_unchanged",
+   "kind": "failure",
+   "msg": "AssertionError: 0\nassert 0 >= 18"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_pat1_sdet::test_confirm_refused_names_study",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":409,\"code\":\"incomplete\",\"message\":\"Add a walkthrough or a gallery link first\",\"reference\":\"VV-BE18926A4C00\"}}\nassert 'Add a walkth...ry link first' == 'Study: 1 of min 3 patterns'\n  \n  - Study: 1 of min 3 patterns\n  + Add a walkthrough or a gallery link first"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_pool1::test_other_home_label_and_staff_only_place",
+   "kind": "failure",
+   "msg": "StopIteration"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_pool1::test_private_on_then_restored",
+   "kind": "failure",
+   "msg": "AssertionError: assert 'sp-f45f2d99e041' in {'sp-0244b6137269', 'sp-13697b473e3a', 'sp-13879ae01dfe', 'sp-15738c41ed6b', 'sp-172641af963a', 'sp-19584425b77a', ...}"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_pdf_ratefreeze::test_pdf_contents",
+   "kind": "failure",
+   "msg": "assert (500 == 200)\n +  where 500 = <Response [500 Internal Server Error]>.status_code"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_rel1_load::test_load_p75_528_flats",
+   "kind": "failure",
+   "msg": "AssertionError: ('pack', 404, '{\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Flat not found\",\"reference\":\"VV-2AAD1D82DAB4\"}}')\nassert 404 == 200\n +  where 404 = <Response [404 Not Found]>.status_code"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_rel1_load::test_coverage_six_towers",
+   "kind": "failure",
+   "msg": "AssertionError: Aqua\nassert 'Aqua' in '[]'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_rel1_load::test_tv_state_fast",
+   "kind": "failure",
+   "msg": "AssertionError: (410, 23.19613000145182)\nassert (410 == 200)\n +  where 410 = <Response [410 Gone]>.status_code"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_sel1::test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('53ec6061-d75a-5159-b048-b1d3b82a29e3' is None)"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_sel1::test_tick_back_is_the_undo",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('From your vibe' == 'From your vibe'\n  \n    From your vibe and 'Round Braided Jute Rug' == 'Jute rug'\n  \n  - Jute rug\n  + Round Braided Jute Rug)"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_sel1::test_vv_book_rooms_from_plan_and_plan_pages",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('Sofa \u00b7 You chose \u2665' in ['Coffee table \u00b7 From your vibe', 'Rug \u00b7 From your vibe', 'Sofa \u00b7 You chose \u2665'] and 'Coffee table \u00b7 From your vibe' in ['Coffee table \u00b7 From your vibe', 'Rug \u00b7 From your vibe', 'Sofa \u00b7 You chose \u2665'] and not True)\n +  where True = any(<generator object "
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_sel1::test_vv_confirm_uses_the_plan",
+   "kind": "failure",
+   "msg": "assert (404 == 200)\n +  where 404 = <Response [404 Not Found]>.status_code"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_sel1::test_older_family_confirms_from_its_plan",
+   "kind": "failure",
+   "msg": "assert (404 == 200)\n +  where 404 = <Response [404 Not Found]>.status_code"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_sel1::test_vv_flat_without_model_still_says_so",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'vv': False,...ces': [], ...} == {'vv': False}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 8 more items:\n  {'hash': 'df3aa9dcfd08dd60bc605f12fc54e3cd30ef063f5b502b7180de45c36cda2d9b',\n   'missing': [],\n   'n_missing': 0,\n   'older': True,...\n  \n  ...Full "
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_sel1::test_staff_pick_a_picture_for_everyone_with_undo",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('53ec6061-d75a-5159-b048-b1d3b82a29e3' is None)"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_rel2_health::test_drop_orphans_after_purge",
+   "kind": "failure",
+   "msg": "RuntimeError: Event loop is closed"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_spec1::test_upload_many_category_required_room_default_and_refusals",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('not a photo' in 'notes.txt is not a photo \u2014 use JPG, PNG or WebP' and '25 MB' in 'huge.jpg is larger than 25 MB' and 'HEIC' in 'x.heic is not a photo \u2014 use JPG, PNG or WebP')"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_spec1::test_rights",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_spec1::test_inheritance_dedupe_labels",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_spec1::test_hide_from_flats_and_restore",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_spec1::test_edit_bulk_private",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_vibe1::test_one_vibe_board_per_approved_board",
+   "kind": "failure",
+   "msg": "AssertionError: assert ({'MB-001', 'M...'MB-010', ...} == {'MB-002', 'M...'MB-011', ...}\n  \n  Extra items in the left set:\n  'MB-001'\n  Use -v to get more diff)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_book1_hearts_iter91::test_tv_book_page",
+   "kind": "failure",
+   "msg": "KeyError: 'book'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_book1_iter90::test_tv_mirror",
+   "kind": "failure",
+   "msg": "KeyError: 'book'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_book2_api.TestDraftBook::test_older_session_refused",
+   "kind": "failure",
+   "msg": "assert 404 == 400\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_book2_api.TestOptions::test_get_vv",
+   "kind": "failure",
+   "msg": "AssertionError: assert (True is True and ['home', 'ind... 'notes', ...] == ['home', 'ind...s', 'closing']\n  \n  At index 5 diff: 'notes' != 'closing'\n  Left contains 2 more items, first extra item: 'remarks'\n  Use -v to get more diff)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_book2_api.TestOptions::test_older_filter_and_reset",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Family not found\",\"reference\":\"VV-7A225A409EBC\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fm1_media.TestFM1Media::test_no_link_empty",
+   "kind": "failure",
+   "msg": "KeyError: 'tours'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fm1_media.TestFM1Media::test_check_all",
+   "kind": "failure",
+   "msg": "AssertionError: <!DOCTYPE html>\n  <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n  <!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n  <!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n  <!--[if gt IE 8]><!--> <html class="
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fit1_retest::test_noflat_payload",
+   "kind": "failure",
+   "msg": "assert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_cus4.TestCUS4::test_month_pack_exact",
+   "kind": "failure",
+   "msg": "AssertionError: assert (156 == 254)\n +  where 156 = len(['receipts/VV-R-2026-3981.pdf', 'receipts/VV-R-2026-3982.pdf', 'receipts/VV-R-2026-3719.pdf', 'receipts/VV-R-2026-3956.pdf', 'receipts/VV-R-2026-3721.pdf', 'receipts/VV-R-2026-3983.pdf', ...])"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fit1.TestMeeting::test_family_noflat",
+   "kind": "failure",
+   "msg": "KeyError: 'has_sizes'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_studio_gallery_9_and_unmapped",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Model not found\",\"reference\":\"VV-0531C1785695\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_frontdesk_consultant_cannot_map",
+   "kind": "failure",
+   "msg": "KeyError: 'can_edit'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_broken_link_nothing_changes",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Model not found\",\"reference\":\"VV-2447437E29A9\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_refresh_apply_undo",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Model not found\",\"reference\":\"VV-A4B4AACFA799\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_map_and_skip_then_clear",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Model not found\",\"reference\":\"VV-BA642FD68133\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_order_remove_add",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Model not found\",\"reference\":\"VV-7E7E99E19CC2\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_meeting_gallery_and_plans",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Family not found\",\"reference\":\"VV-CA7BF5689027\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code\""
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_bad_gal_patch_no_500",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Family not found\",\"reference\":\"VV-CA7BF5689027\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code\""
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_tv_gallery",
+   "kind": "error",
+   "msg": "failed on setup with \"AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Family not found\",\"reference\":\"VV-CA7BF5689027\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code\""
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_gal1_gallery_api::test_pearl_no_gallery",
+   "kind": "failure",
+   "msg": "KeyError: 'id'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_hrt1_heart_t1::test_older_earlier_readonly",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Presentation not found\",\"reference\":\"VV-AD1D9D4067DA\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fm2_curation.TestChoose::test_choose_meeting_history_undo",
+   "kind": "failure",
+   "msg": "assert None is not None"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fm2_curation.TestKitBulkVV::test_kit_bulk_approve_reject",
+   "kind": "failure",
+   "msg": "TypeError: 'NoneType' object is not subscriptable"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_hj3_moment_tv::test_moment",
+   "kind": "failure",
+   "msg": "assert (None)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fm2_curation.TestCaptionNote::test_caption_note_never_in_meeting_or_tv",
+   "kind": "failure",
+   "msg": "TypeError: 'NoneType' object is not subscriptable"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fm2_retest.TestState::test_no_tscheck_fm2_layouts_and_card_clean",
+   "kind": "failure",
+   "msg": "AssertionError: assert False\n +  where False = <function exists at 0xf83737bc3420>('/app/test_reports/fm2/curation_sheet.jpg')\n +    where <function exists at 0xf83737bc3420> = <module 'posixpath' (frozen)>.exists\n +      where <module 'posixpath' (frozen)> = os.path"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fm2_retest.TestBulkDrop::test_bulk_drop_20_fast_and_progress",
+   "kind": "failure",
+   "msg": "assert 20 > 20"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_iter116_pdfpower_api::test_complex_free_read",
+   "kind": "failure",
+   "msg": "AssertionError: assert (4 == 1)\n +  where 4 = len([{'id': 'pc-07aaefba5c59', 'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-84a11edff9e2', 'page': 7, 'kind':...'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-eff55a2413d0', 'page': 7, 'kind': 'embedded', 'w': 316, ...}])"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_iter116_pdfpower_api::test_model_gaps",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Model not found\",\"reference\":\"VV-D5804215048C\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_id3b_finish::test_id3_12_tv_follows_viewer_picture_no_reactions",
+   "kind": "failure",
+   "msg": "KeyError: 'token'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_id3_pictures_api::test_indesign_hero_strip",
+   "kind": "failure",
+   "msg": "AssertionError: minimal-6\nassert None\n +  where None = <built-in method get of dict object at 0xfcc70e741880>('hero')\n +    where <built-in method get of dict object at 0xfcc70e741880> = {'style_id': 'minimal-6', 'name': 'Chalk Linen', 'label': 'Minimal 06', 'code': 'MIN-06', ...}.get"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_vv_model_type",
+   "kind": "failure",
+   "msg": "KeyError: 'guessed'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_heart_rooms",
+   "kind": "failure",
+   "msg": "KeyError: 'spaces'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_covers_unique[minimal]",
+   "kind": "failure",
+   "msg": "KeyError: 'styles'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_covers_unique[modern]",
+   "kind": "failure",
+   "msg": "KeyError: 'styles'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_covers_unique[royal]",
+   "kind": "failure",
+   "msg": "KeyError: 'styles'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_earlier_reactions_read",
+   "kind": "failure",
+   "msg": "KeyError: 'styles'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_heart_maybe_keeps_reactions",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ind2_iter123::test_vv_hearts_all_kinds_and_tv",
+   "kind": "failure",
+   "msg": "KeyError: 'spaces'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_iter40_fixes::test_per_design_marks_and_analytics",
+   "kind": "failure",
+   "msg": "assert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_iter40_fixes::test_react_pic_wrong_design_rejected",
+   "kind": "failure",
+   "msg": "assert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pool1_review::test_q1420_coverage",
+   "kind": "failure",
+   "msg": "AssertionError: assert ['pic:d7d9682...cfa1271', ...] == []\n  \n  Left contains 7 more items, first extra item: 'pic:d7d96823d40f'\n  Use -v to get more diff"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ops1_deploy::test_models_run_in_separate_env_only",
+   "kind": "failure",
+   "msg": "AssertionError: assert (False)\n +  where False = <function available at 0xfd6b6817b1a0>()\n +    where <function available at 0xfd6b6817b1a0> = <module 'pictures_clip' from '/app/backend/pictures_clip.py'>.available"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ops1_deploy::test_models_endpoint_and_auth",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'installed':... this server'} == {'installed':...essage': None}\n  \n  Differing items:\n  {'installed': False} != {'installed': True}\n  {'message': 'Picture models not installed on this server'} != {'message': None}\n  Use -v to get more diff"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ops1_t1_public::test_models_status",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'installed':... this server'} == {'installed':...essage': None}\n  \n  Differing items:\n  {'installed': False} != {'installed': True}\n  {'message': 'Picture models not installed on this server'} != {'message': None}\n  Use -v to get more diff"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_ops1_t1_public::test_stats_classifier_flag",
+   "kind": "failure",
+   "msg": "AssertionError: assert False is ('installed' != 'missing')\n +  where False = <built-in method get of dict object at 0xfd6b58e5dc80>('classifier')\n +    where <built-in method get of dict object at 0xfd6b58e5dc80> = {'auto': {'approved': 832, 'unsure': 0, 'reported': 0, 'audits': [{'id': 'auto_audit_"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sel1_roomplan_iter139::test_vv_plan",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('You chose \\u2665' == 'You chose \\u2665'\n  \n    You chose \u2665 and 'Uitest Specific sofa' == 'uitest Specific sofa'\n  \n  - uitest Specific sofa\n  ? ^\n  + Uitest Specific sofa\n  ? ^)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sel1_roomplan_iter139::test_vv_no_model_confirm",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'vv': False,...ces': [], ...} == {'vv': False}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 8 more items:\n  {'hash': 'df3aa9dcfd08dd60bc605f12fc54e3cd30ef063f5b502b7180de45c36cda2d9b',\n   'missing': [],\n   'n_missing': 0,\n   'older': True,...\n  \n  ...Full "
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres4::test_pricing_matches_engine",
+   "kind": "failure",
+   "msg": "KeyError: 'total'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres1.TestStart::test_project_tower_flat",
+   "kind": "failure",
+   "msg": "AssertionError: assert 'd659f56013a3' == '5e1f9f58459d'\n  \n  - 5e1f9f58459d\n  + d659f56013a3"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres1.TestStart::test_known_family_by_unit",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('d659f56013a3' == '5e1f9f58459d'\n  \n  - 5e1f9f58459d\n  + d659f56013a3)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres4::test_frozen_pdf_still_identical",
+   "kind": "failure",
+   "msg": "AssertionError: assert '3f70317b92d4...d323bc7579a52' == 'a8d0ca7dfd3a...456d2c53b2003'\n  \n  - a8d0ca7dfd3aa8859419fc02b235c4c9d7e0a8519bd041a30f5456d2c53b2003\n  + 3f70317b92d467d63dc7e5dede84e0efad246d381005e298f81d323bc7579a52"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres1.TestPlans::test_none_for_unplanned_flat",
+   "kind": "failure",
+   "msg": "KeyError: 'plans'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres1.TestFilms::test_c1102_flat_wins",
+   "kind": "failure",
+   "msg": "KeyError: 'films'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres3_iter48.TestReviewGapsPdf::test_carry_check",
+   "kind": "failure",
+   "msg": "assert 1 == 0\n +  where 1 = CompletedProcess(args=['python', '/app/test_reports/pres3/carry_check.py', '--check'], returncode=1, stdout='', stderr.../pres3/carry_check.py\", line 8, in <module>\\n    import requests\\nModuleNotFoundError: No module named \\'requests\\'\\n').returncode"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres3_iter48.TestDeleteFamily::test_delete_blocked_when_confirmed",
+   "kind": "failure",
+   "msg": "assert (404 == 400)\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_spec1_specific_pictures::test_upload_refusals_and_defaults",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('HEIC' in 'x.heic is not a photo \u2014 use JPG, PNG or WebP')"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_spec1_specific_pictures::test_inheritance",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_spec1_specific_pictures::test_hide_restore",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_spec1_specific_pictures::test_edit_bulk_archive",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_spec1_specific_pictures::test_bulk_bad_id_atomicity_probe",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sim1_simple_add.TestSim1::test_17_hidden_plan_not_in_meeting_media",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_spec1_specific_pictures::test_rights_readonly[consultant@vvinterio.test]",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_spec1_specific_pictures::test_rights_readonly[frontdesk@vvinterio.test]",
+   "kind": "failure",
+   "msg": "KeyError: 'tower_items'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sim2_present.TestSim2::test_12_archive_script_usage_and_dry",
+   "kind": "failure",
+   "msg": "assert (1 != 0 and 'usage' in 'traceback (most recent call last):\\n  file \"/app/backend/scripts/archive_tscheck.py\", line 6, in <module>\\n    from dotenv import load_dotenv\\nmodulenotfounderror: no module named \\'dotenv\\'\\n')\n +  where 1 = CompletedProcess(args=['python', 'scripts/archive_tscheck.py"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sim1_retest_iter27.TestRetest::test_04_films_stack",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sim1_retest_iter27.TestRetest::test_05_tours_stack",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sim1_retest_iter27.TestRetest::test_06_plans_stack",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sim1_retest_iter27.TestRetest::test_07_hide_tower_video_on_303",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_sim1_retest_iter27.TestRetest::test_08_legacy_single_per_level",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_t1_c10_3_slice2.TestReferrals::test_confirmed_code_link_and_paid",
+   "kind": "failure",
+   "msg": "AttributeError: 'NoneType' object has no attribute 'get'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_3_pitch::test_jrn383_move_in_two_months",
+   "kind": "failure",
+   "msg": "AssertionError: assert (200 == 200 and '2027-05' == '2027-02'\n  \n  - 2027-02\n  ?       ^\n  + 2027-05\n  ?       ^)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_3_pitch::test_settings_owner_only_and_validated",
+   "kind": "failure",
+   "msg": "KeyError: 'total_weeks'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase1::test_health_and_openapi",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'ok': True, ...gin_ok': None} == {'ok': True}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 3 more items:\n  {'host': 'vv-interiors--7a7aqah4.preview.emergentagent.com',\n   'origin_ok': None,\n   'page_host': None}\n  Use -v to get more diff"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10b_step0_and_hygiene::test_rights_summary_supplied_public_zero",
+   "kind": "failure",
+   "msg": "AssertionError: assert 2 == 0\n +  where 2 = <built-in method get of dict object at 0xfe62ac57eb80>('supplied_public', 0)\n +    where <built-in method get of dict object at 0xfe62ac57eb80> = {'ai_editorial_eligible': 329, 'ai_concepts_eligible': 162, 'supplied_public': 2, 'supplied_private': 4881, .."
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_5a_nav_demo::test_jrn400_402_403_demo_dataset",
+   "kind": "failure",
+   "msg": "assert not True\n +  where True = any(<generator object test_jrn400_402_403_demo_dataset.<locals>.<genexpr> at 0xfc169a95e960>)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_5b_viewer::test_jrn414_present_viewer_mirror_sanitised",
+   "kind": "failure",
+   "msg": "KeyError: 'token'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase3_calculator::test_save_share_pdf_send_enquiry",
+   "kind": "failure",
+   "msg": "assert (500 == 200)\n +  where 500 = <Response [500]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase10a_films::test_x1005_mp4_rendered_once_cached_and_x1006_outdated_on_new_revision",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('failed' == 'ready'\n  \n  - ready\n  + failed)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase4b::test_projects_and_search",
+   "kind": "failure",
+   "msg": "assert ((3, 529, 25) == (3, 528, 25)\n  \n  At index 1 diff: 529 != 528\n  Use -v to get more diff)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase4b::test_bulk_activate",
+   "kind": "failure",
+   "msg": "KeyError: 'not_ready'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase4b::test_matrix_flat_view_and_l05",
+   "kind": "failure",
+   "msg": "StopIteration"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase6::test_tv_privacy_and_follow",
+   "kind": "failure",
+   "msg": "KeyError: 'customise'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase4::test_seed_counts_and_unit_search",
+   "kind": "failure",
+   "msg": "assert (529 == 528)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase4b_iter7::test_override_reprices_only_that_flat",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'minimal-1':...7900000}, ...} == {'minimal-1':...6800000}, ...}\n  \n  Differing items:\n  {'minimal-4': {'low': 90400000, 'high': 127900000}} != {'minimal-4': {'low': 96400000, 'high': 136800000}}\n  {'minimal-21': {'low': 89700000, 'high': 127400000}} != {'minimal-21': {'low': "
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase4_extended::test_sites_search_floors_units",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'total': 529} != {'total': 528}\n  {'mapped': 463} != {'mapped': 462}\n  Use -v to get more diff"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase7::test_moodboards_flow_and_tv_privacy",
+   "kind": "failure",
+   "msg": "AssertionError: assert (341 >= 60 and 7 == 6)\n +  where 7 = len(({'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} - {'Board library'}))\n +    where {'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8b_iter17::test_logo_svgs",
+   "kind": "failure",
+   "msg": "assert (500 == 200)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8b_iter17::test_styles_and_gallery",
+   "kind": "failure",
+   "msg": "AssertionError: assert (7 == 6)\n +  where 7 = len(({'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} - {'Board library'}))\n +    where {'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutr"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase6_iter12::test_woa_level_and_search",
+   "kind": "failure",
+   "msg": "assert 8 == 0"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8b_iter18::test_logo_no_text[light]",
+   "kind": "failure",
+   "msg": "assert (500 == 200)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8b_iter18::test_logo_no_text[dark]",
+   "kind": "failure",
+   "msg": "AssertionError: assert (200 == 200 and False)\n +  where False = <built-in method startswith of str object at 0xf82bd1fe4c70>('image/svg+xml')\n +    where <built-in method startswith of str object at 0xf82bd1fe4c70> = 'image/png'.startswith"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8b::test_gallery_classic_unchanged_and_editorial_filter",
+   "kind": "failure",
+   "msg": "AssertionError: assert (341 >= 60 and 7 == 6)\n +  where 7 = len(({'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow', 'Warm neutrals', ...} - {'Board library'}))\n +    where {'Board library', 'Clay and sunlight', 'Garden greens', 'Jewel tones', 'Stone and shadow"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8a::test_brand_owner_only_and_details",
+   "kind": "failure",
+   "msg": "AssertionError: assert (200 == 200 and 'TEST Signatory' == 'TEST Signatory'\n  \n    TEST Signatory and True is False)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8a::test_interim_logo_is_vector",
+   "kind": "failure",
+   "msg": "assert (500 == 200)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8a::test_v2_confirm_template_versions_and_renders",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('TEST P8 Kapoor family' in 'TESTLOGO\\nS E L E C T I O N\\nTEST P8 Kapoor family\\nGreen Meadows \u00b7 C-1102 \u00b7 3 BHK Type C\\nI N D E S I G N   S T Y L ...e Paper \u00b7 Minimal\\nSEL-2026-16185-v1 \u00b7 22 Dec 2026, 07:06 AM IST\\nPrepared by Rohan Mehta\\nVV Interio \u00b7 TEST tagline\\n' and 'GST"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8a_iter16::test_public_brand_shape",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'logo', 'mar...o', 'website'} == {'logo', 'stu...e', 'website'}\n  \n  Extra items in the left set:\n  'mark'\n  'vv_logo'\n  Use -v to get more diff"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase9a::test_x905_discovery_only_and_import_requires_template",
+   "kind": "failure",
+   "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase9a::test_x912_count_once_guard",
+   "kind": "failure",
+   "msg": "IndexError: list index out of range"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase9a_iter20::test_discovery_import_messages",
+   "kind": "failure",
+   "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8c::test_all_frozen_pdfs_unchanged",
+   "kind": "failure",
+   "msg": "requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://integrations.emergentagent.com/objstore/api/v1/storage/objects/selections/0cacad810ff7/SEL-2026-14094-v1.pdf"
+  }
+ ]
+}

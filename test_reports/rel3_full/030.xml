@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="15" skipped="3" tests="99" time="60.283" timestamp="2026-12-22T01:19:34.857609+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_01_add_society_and_search" time="0.942" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_02_add_tower_range_and_skip_duplicates" time="0.271" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_03_rename_tower" time="0.079" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_04_rename_tower_to_existing_code" time="0.217" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_05_add_flat_floor_and_ready" time="0.229" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_06_floor_rules_and_duplicate" time="0.662" /><testcase classname="tests.test_spec1_specific_pictures" name="test_upload_refusals_and_defaults" time="3.670"><failure message="AssertionError: assert ('HEIC' in 'x.heic is not a photo — use JPG, PNG or WebP')">owner = &lt;requests.sessions.Session object at 0xfa9fc4705710&gt;
+cats = {'Bed': {'id': 'tg-cat-bed', 'group': 'categories', 'name': 'Bed', 'name_hi': None, ...}, 'Wardrobe': {'id': 'tg-cat-w...: None, ...}, 'TV unit': {'id': 'tg-cat-tv-unit', 'group': 'categories', 'name': 'TV unit', 'name_hi': None, ...}, ...}
+S = {'sid': 'f88c80e93f65', 'towers': {'T1': 'd700f03df6b0', 'T2': '96de3aa530e4'}, 'flats': {'T1': {'101': 'b2dd39054b97'...95', '301': '20102d1fd333'}, 'T2': {'101': '67ede676204b', '201': '525d9ecc069d', '301': 'e9c38f8207f2'}}, 'items': []}
+
+    def test_upload_refusals_and_defaults(owner, cats, S):
+        tid = S["towers"]["T1"]
+        r = owner.post(f"{API}/spec/tower/{tid}/photos", data={"category_id": ""}, files=[("files", ("a.jpg", jpg(1), "image/jpeg"))])
+        assert r.status_code == 400 and "Choose a category" in r.text
+        big = b"\xff\xd8" + b"0" * (26 * 1024 * 1024)
+        res = up(owner, "tower", tid, cats["Wardrobe"]["id"], [("a.jpg", jpg(101), "image/jpeg"), ("b.jpg", jpg(102), "image/jpeg"),
+                 ("n.txt", b"hi", "text/plain"), ("huge.jpg", big, "image/jpeg"), ("x.heic", b"\x00\x00\x00 ftypheic", "image/heic")])
+        assert len(res["items"]) == 2
+        why = {x["name"]: x["reason"] for x in res["refused"]}
+        assert set(why) == {"n.txt", "huge.jpg", "x.heic"}
+&gt;       assert "HEIC" in why["x.heic"] and "JPG" in why["x.heic"] and "25 MB" in why["huge.jpg"]
+E       AssertionError: assert ('HEIC' in 'x.heic is not a photo — use JPG, PNG or WebP')
+
+test_spec1_specific_pictures.py:81: AssertionError</failure></testcase><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_07_same_rooms_share_details" time="0.308" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_08_copy_to_flats_range_step" time="0.398" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_09_shared_edit_asks_then_only" time="0.459" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_10_shared_edit_all" time="0.385" /><testcase classname="tests.test_spec1_specific_pictures" name="test_upload_validation" time="0.438" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_11_tower_upload_inherited_and_hide" time="0.765" /><testcase classname="tests.test_spec1_specific_pictures" name="test_inheritance" time="0.506"><failure message="KeyError: 'tower_items'">owner = &lt;requests.sessions.Session object at 0xfa9fc4705710&gt;
+cats = {'Bed': {'id': 'tg-cat-bed', 'group': 'categories', 'name': 'Bed', 'name_hi': None, ...}, 'Wardrobe': {'id': 'tg-cat-w...: None, ...}, 'TV unit': {'id': 'tg-cat-tv-unit', 'group': 'categories', 'name': 'TV unit', 'name_hi': None, ...}, ...}
+S = {'sid': 'f88c80e93f65', 'towers': {'T1': 'd700f03df6b0', 'T2': '96de3aa530e4'}, 'flats': {'T1': {'101': 'b2dd39054b97'...201': '525d9ecc069d', '301': 'e9c38f8207f2'}}, 'items': ['sp-f8d38e9b930d', 'sp-d58edfd13296', 'sp-c852fb7c4080'], ...}
+
+    def test_inheritance(owner, cats, S):
+        fc = cats["False ceiling"]["id"]
+        pi = up(owner, "project", S["sid"], fc, [("p.jpg", jpg(120), "image/jpeg")])["items"][0]["id"]
+        same = jpg(130)
+        dt = up(owner, "tower", S["towers"]["T1"], fc, [("s.jpg", same, "image/jpeg")])["items"][0]["id"]
+        f201 = S["flats"]["T1"]["201"]
+        df = up(owner, "flat", f201, fc, [("s.jpg", same, "image/jpeg")])["items"][0]["id"]
+        S["items"] += [pi, dt, df]
+        S.update(project_item=pi, dup_tower=dt, dup_flat=df)
+        for code, flats in S["flats"].items():
+            for fcode, fid in flats.items():
+                got = resolved(owner, fid)
+                assert pi in got and got[pi]["from"].startswith("From project tscheck-t1spec")
+&gt;               for t in S["tower_items"]:
+                         ^^^^^^^^^^^^^^^^
+E               KeyError: 'tower_items'
+
+test_spec1_specific_pictures.py:113: KeyError</failure></testcase><testcase classname="tests.test_spec1_specific_pictures" name="test_hide_restore" time="0.000"><failure message="KeyError: 'tower_items'">owner = &lt;requests.sessions.Session object at 0xfa9fc4705710&gt;
+S = {'sid': 'f88c80e93f65', 'towers': {'T1': 'd700f03df6b0', 'T2': '96de3aa530e4'}, 'flats': {'T1': {'101': 'b2dd39054b97'...201': '525d9ecc069d', '301': 'e9c38f8207f2'}}, 'items': ['sp-f8d38e9b930d', 'sp-d58edfd13296', 'sp-c852fb7c4080'], ...}
+
+    def test_hide_restore(owner, S):
+&gt;       it = S["tower_items"][0]
+             ^^^^^^^^^^^^^^^^
+E       KeyError: 'tower_items'
+
+test_spec1_specific_pictures.py:126: KeyError</failure></testcase><testcase classname="tests.test_spec1_specific_pictures" name="test_hide_dedupe_leak_probe" time="0.984" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_12_society_upload_inherited" time="0.200" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_13_own_upload_on_flat" time="0.199" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_14_hide_unknown_key" time="0.117" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_15_roles" time="1.214" /><testcase classname="tests.test_spec1_specific_pictures" name="test_edit_bulk_archive" time="0.000"><failure message="KeyError: 'tower_items'">owner = &lt;requests.sessions.Session object at 0xfa9fc4705710&gt;
+cats = {'Bed': {'id': 'tg-cat-bed', 'group': 'categories', 'name': 'Bed', 'name_hi': None, ...}, 'Wardrobe': {'id': 'tg-cat-w...: None, ...}, 'TV unit': {'id': 'tg-cat-tv-unit', 'group': 'categories', 'name': 'TV unit', 'name_hi': None, ...}, ...}
+S = {'sid': 'f88c80e93f65', 'towers': {'T1': 'd700f03df6b0', 'T2': '96de3aa530e4'}, 'flats': {'T1': {'101': 'b2dd39054b97'...07f2'}}, 'items': ['sp-f8d38e9b930d', 'sp-d58edfd13296', 'sp-c852fb7c4080', 'sp-fe9c2e3791ae', 'sp-828abbcd754f'], ...}
+
+    def test_edit_bulk_archive(owner, cats, S):
+&gt;       it = S["tower_items"][0]
+             ^^^^^^^^^^^^^^^^
+E       KeyError: 'tower_items'
+
+test_spec1_specific_pictures.py:161: KeyError</failure></testcase><testcase classname="tests.test_spec1_specific_pictures" name="test_bulk_bad_id_atomicity_probe" time="0.000"><failure message="KeyError: 'tower_items'">owner = &lt;requests.sessions.Session object at 0xfa9fc4705710&gt;
+cats = {'Bed': {'id': 'tg-cat-bed', 'group': 'categories', 'name': 'Bed', 'name_hi': None, ...}, 'Wardrobe': {'id': 'tg-cat-w...: None, ...}, 'TV unit': {'id': 'tg-cat-tv-unit', 'group': 'categories', 'name': 'TV unit', 'name_hi': None, ...}, ...}
+S = {'sid': 'f88c80e93f65', 'towers': {'T1': 'd700f03df6b0', 'T2': '96de3aa530e4'}, 'flats': {'T1': {'101': 'b2dd39054b97'...07f2'}}, 'items': ['sp-f8d38e9b930d', 'sp-d58edfd13296', 'sp-c852fb7c4080', 'sp-fe9c2e3791ae', 'sp-828abbcd754f'], ...}
+
+    def test_bulk_bad_id_atomicity_probe(owner, cats, S):
+&gt;       it = S["tower_items"][1]
+             ^^^^^^^^^^^^^^^^
+E       KeyError: 'tower_items'
+
+test_spec1_specific_pictures.py:181: KeyError</failure></testcase><testcase classname="tests.test_spec1_specific_pictures" name="test_flat_page_inherited" time="0.148" /><testcase classname="tests.test_spec1_specific_pictures" name="test_personal_homes" time="1.697" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_16_delete_refusals_and_undo" time="0.558" /><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_17_hidden_plan_not_in_meeting_media" time="0.105"><failure message="IndexError: list index out of range">self = &lt;test_sim1_simple_add.TestSim1 object at 0xf955b70aef90&gt;
+
+    def test_17_hidden_plan_not_in_meeting_media(self):
+        import json
+        import subprocess
+        a, b = S["f303"], S["t1_flats"]["403"]
+        c = S["t1_flats"]["503"]
+        out = subprocess.run(["python", "/app/backend/tests/sim1_media_probe.py", a, b, c], capture_output=True, text=True, cwd="/app/backend")
+&gt;       d = json.loads(out.stdout.strip().splitlines()[-1])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_simple_add.py:205: IndexError</failure></testcase><testcase classname="tests.test_sim1_simple_add.TestSim1" name="test_99_cleanup" time="3.844" /><testcase classname="tests.test_spec1_specific_pictures" name="test_rights_readonly[consultant@vvinterio.test]" time="0.376"><failure message="KeyError: 'tower_items'">email = 'consultant@vvinterio.test'
+cats = {'Bed': {'id': 'tg-cat-bed', 'group': 'categories', 'name': 'Bed', 'name_hi': None, ...}, 'Wardrobe': {'id': 'tg-cat-w...: None, ...}, 'TV unit': {'id': 'tg-cat-tv-unit', 'group': 'categories', 'name': 'TV unit', 'name_hi': None, ...}, ...}
+S = {'sid': 'f88c80e93f65', 'towers': {'T1': 'd700f03df6b0', 'T2': '96de3aa530e4'}, 'flats': {'T1': {'101': 'b2dd39054b97'...07f2'}}, 'items': ['sp-f8d38e9b930d', 'sp-d58edfd13296', 'sp-c852fb7c4080', 'sp-fe9c2e3791ae', 'sp-828abbcd754f'], ...}
+
+    @pytest.mark.parametrize("email", ["consultant@vvinterio.test", "frontdesk@vvinterio.test"])
+    def test_rights_readonly(email, cats, S):
+        s = sess(email)
+        fid = S["flats"]["T1"]["101"]
+&gt;       it = S["tower_items"][1]
+             ^^^^^^^^^^^^^^^^
+E       KeyError: 'tower_items'
+
+test_spec1_specific_pictures.py:223: KeyError</failure></testcase><testcase classname="tests.test_spec1_specific_pictures" name="test_rights_readonly[frontdesk@vvinterio.test]" time="0.512"><failure message="KeyError: 'tower_items'">email = 'frontdesk@vvinterio.test'
+cats = {'Bed': {'id': 'tg-cat-bed', 'group': 'categories', 'name': 'Bed', 'name_hi': None, ...}, 'Wardrobe': {'id': 'tg-cat-w...: None, ...}, 'TV unit': {'id': 'tg-cat-tv-unit', 'group': 'categories', 'name': 'TV unit', 'name_hi': None, ...}, ...}
+S = {'sid': 'f88c80e93f65', 'towers': {'T1': 'd700f03df6b0', 'T2': '96de3aa530e4'}, 'flats': {'T1': {'101': 'b2dd39054b97'...07f2'}}, 'items': ['sp-f8d38e9b930d', 'sp-d58edfd13296', 'sp-c852fb7c4080', 'sp-fe9c2e3791ae', 'sp-828abbcd754f'], ...}
+
+    @pytest.mark.parametrize("email", ["consultant@vvinterio.test", "frontdesk@vvinterio.test"])
+    def test_rights_readonly(email, cats, S):
+        s = sess(email)
+        fid = S["flats"]["T1"]["101"]
+&gt;       it = S["tower_items"][1]
+             ^^^^^^^^^^^^^^^^
+E       KeyError: 'tower_items'
+
+test_spec1_specific_pictures.py:223: KeyError</failure></testcase><testcase classname="tests.test_spec1_specific_pictures" name="test_designer_can_write_and_signed_out" time="0.960" /><testcase classname="tests.test_spec1_specific_pictures" name="test_cat1_c119" time="0.310" /><testcase classname="tests.test_spec1_specific_pictures" name="test_guard" time="0.000" /><testcase classname="tests.test_spec1_specific_pictures" name="test_cleanup_archive" time="0.703" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_01_setup" time="1.003" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_01_health_openapi" time="0.302" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_02_shared_edit" time="0.581" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_02_create_sim_flats" time="0.972" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_03_uploads" time="12.661" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_03_present_new_family_named" time="0.510" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_04_present_new_family_no_name_is_guest" time="0.118" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_05_choose_family_adds_flat_keeps_others" time="0.280" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_06_choose_unknown_family_404" time="0.132" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_07_name_too_long_422" time="0.090" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_08_indesign_fit_badges_sorted" time="6.840" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_09_sim_cover_is_picture" time="0.252" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_10_no_rupee_in_indesign" time="0.238" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_11_guest_and_plain_start_still_work" time="0.190" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_11b_tv_indesign_best_fit_order" time="1.151" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_11c_consultant_no_sim_access" time="0.089" /><testcase classname="tests.test_sim2_present.TestSim2" name="test_12_archive_script_usage_and_dry" time="0.067"><failure message="assert (1 != 0 and 'usage' in 'traceback (most recent call last):\n  file &quot;/app/backend/scripts/archive_tscheck.py&quot;, line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nmodulenotfounderror: no module named \'dotenv\'\n')&#10; +  where 1 = CompletedProcess(args=['python', 'scripts/archive_tscheck.py'], returncode=1, stdout='', stderr='Traceback (most recen...check.py&quot;, line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n').returncode&#10;[+4 more lines; full report in element text]">self = &lt;test_sim2_present.TestSim2 object at 0xf955b7145810&gt;
+
+    def test_12_archive_script_usage_and_dry(self):
+        p = subprocess.run(["python", "scripts/archive_tscheck.py"], cwd="/app/backend", capture_output=True, text=True)
+&gt;       assert p.returncode != 0 and "usage" in (p.stderr + p.stdout).lower()
+E       assert (1 != 0 and 'usage' in 'traceback (most recent call last):\n  file "/app/backend/scripts/archive_tscheck.py", line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nmodulenotfounderror: no module named \'dotenv\'\n')
+E        +  where 1 = CompletedProcess(args=['python', 'scripts/archive_tscheck.py'], returncode=1, stdout='', stderr='Traceback (most recen...check.py", line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n').returncode
+E        +  and   'traceback (most recent call last):\n  file "/app/backend/scripts/archive_tscheck.py", line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nmodulenotfounderror: no module named \'dotenv\'\n' = &lt;built-in method lower of str object at 0xf955b46bf960&gt;()
+E        +    where &lt;built-in method lower of str object at 0xf955b46bf960&gt; = ('Traceback (most recent call last):\n  File "/app/backend/scripts/archive_tscheck.py", line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n' + '').lower
+E        +      where 'Traceback (most recent call last):\n  File "/app/backend/scripts/archive_tscheck.py", line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n' = CompletedProcess(args=['python', 'scripts/archive_tscheck.py'], returncode=1, stdout='', stderr='Traceback (most recen...check.py", line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n').stderr
+E        +      and   '' = CompletedProcess(args=['python', 'scripts/archive_tscheck.py'], returncode=1, stdout='', stderr='Traceback (most recen...check.py", line 6, in &lt;module&gt;\n    from dotenv import load_dotenv\nModuleNotFoundError: No module named \'dotenv\'\n').stdout
+
+test_sim2_present.py:194: AssertionError</failure></testcase><testcase classname="tests.test_vibe1_public" name="test_boards_list" time="0.507" /><testcase classname="tests.test_vibe1_public" name="test_filters" time="0.866" /><testcase classname="tests.test_vibe1_public" name="test_detail" time="0.823" /><testcase classname="tests.test_vibe1_public" name="test_best_all" time="0.377" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_04_films_stack" time="0.067"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfa9fc5068d10&gt;
+
+    def test_04_films_stack(self):
+&gt;       d = probe(S["f303"], S["f403"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('d7251ec7a95c', 'eb8c8c4cd9cd')
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_05_tours_stack" time="0.066"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfa9fc5069590&gt;
+
+    def test_05_tours_stack(self):
+&gt;       d = probe(S["f303"])
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('d7251ec7a95c',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_06_plans_stack" time="0.065"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfa9fc5069e50&gt;
+
+    def test_06_plans_stack(self):
+&gt;       p = probe(S["f303"])[S["f303"]]["plans"]
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('d7251ec7a95c',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_vibe1_public" name="test_by_board_codes" time="0.294" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_07_hide_tower_video_on_303" time="0.327"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfa9fc506a710&gt;
+owner = &lt;requests.sessions.Session object at 0xfa9fb46c9510&gt;
+
+    def test_07_hide_tower_video_on_303(self, owner):
+        inh = owner.get(f"{API}/sim/flats/{S['f303']}").json()["inherited"]
+        k = [x["key"] for x in inh if x["type"] == "Video" and x["from"] == "Tower T1"]
+        assert k, inh
+        assert owner.post(f"{API}/sim/flats/{S['f303']}/hide", json={"key": k[0], "hidden": True}).status_code == 200
+&gt;       f = probe(S["f303"])[S["f303"]]["films"]
+            ^^^^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('d7251ec7a95c',)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_08_legacy_single_per_level" time="0.068"><failure message="IndexError: list index out of range">self = &lt;test_sim1_retest_iter27.TestRetest object at 0xfa9fc506af90&gt;
+
+    def test_08_legacy_single_per_level(self):
+        units = [u["id"] for u in DB.units.find({"sim": {"$ne": True}, "archived": {"$ne": True}}, {"_id": 0, "id": 1}).limit(40)]
+&gt;       d = probe(*units)
+            ^^^^^^^^^^^^^
+
+test_sim1_retest_iter27.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = ('d0cdf361ad09', '8829023a5824', '64b39dd2b04c', '7eb2a5466d45', '1e7e4456e26e', '117a69477de3', ...)
+
+    def probe(*ids):
+        code = ("import asyncio,json,sys;sys.path.insert(0,'/app/backend');from dotenv import load_dotenv;load_dotenv('/app/backend/.env');import meetings,fm1\n"
+                "async def m(ids):\n o={}\n for u in ids:\n  o[u]={'plans':await meetings.plans_for('none',u),'films':await meetings.films_for_unit(u),'tours':await fm1.tours_for_unit(u)}\n print(json.dumps(o,default=str))\n"
+                "asyncio.run(m(sys.argv[1:]))")
+        out = subprocess.run(["python", "-c", code, *ids], capture_output=True, text=True, cwd="/app/backend")
+&gt;       return json.loads(out.stdout.strip().splitlines()[-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_sim1_retest_iter27.py:54: IndexError</failure></testcase><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_09_pearl_tour" time="0.003" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_10_fm2b_off" time="0.558" /><testcase classname="tests.test_sim1_retest_iter27.TestRetest" name="test_99_cleanup" time="1.063" /><testcase classname="tests.test_vibe1_public" name="test_move_rights_and_undo" time="2.419" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_01_create_society_tower_flat" time="0.849" /><testcase classname="tests.test_vibe1_public" name="test_report_and_reports" time="0.671" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_02_ranking_matches_active_packages" time="11.009" /><testcase classname="tests.test_vibe1_public" name="test_pack_add_only" time="0.623" /><testcase classname="tests.test_vibe1_public" name="test_pack_import_bad_id" time="0.096" /><testcase classname="tests.test_vibe1_public" name="test_signed_out" time="1.607" /><testcase classname="tests.test_vibe1_public" name="test_tv_mirror" time="3.235" /><testcase classname="tests.test_vv_c10_2_iter28" name="test_walkin_on_closed_day_is_waiting" time="0.916" /><testcase classname="tests.test_vv_c10_2_iter28" name="test_prefill_masking" time="0.034" /><testcase classname="tests.test_vv_c10_2_iter28" name="test_merge_refuses_merged_target" time="0.083" /><testcase classname="tests.test_vv_c10_2_iter28" name="test_tick_expired_hold_notifies_waitlist" time="0.058" /><testcase classname="tests.test_vv_c10_2_iter28" name="test_visit_detail_after_reschedule_and_cancel" time="0.078" /><testcase classname="tests.test_vv_c10_2_iter28" name="test_utilisation_consultant_forbidden" time="0.019" /><testcase classname="tests.test_t1_c10_3_slice2.TestGrowthPause" name="test_wave1_owner_paused" time="0.474" /><testcase classname="tests.test_t1_c10_3_slice2.TestGrowthPause" name="test_non_owner_pause_403" time="0.631" /><testcase classname="tests.test_t1_c10_3_slice2.TestGrowthPause" name="test_designer_cannot_resume_owner_pause" time="0.350"><skipped type="pytest.skip" message="PAID AI — 'Growth wave resume' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run">/app/backend/conftest.py:48: PAID AI — 'Growth wave resume' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run</skipped></testcase><testcase classname="tests.test_vv_c10_2_edge_iter27" name="test_concurrent_holds_only_capacity_succeeds" time="0.083" /><testcase classname="tests.test_vv_c10_2_edge_iter27" name="test_walkin_respects_consultant_availability" time="0.000"><skipped type="pytest.skip" message="Cannot control 'now'; bug reproduced manually: walk-in on Sunday 13 Dec 10:15 IST assigned to Rohan (weekly Sunday=None, branch closed) - visits.walk_in ignores weekly availability/leave/branch hours">/app/backend/tests/test_vv_c10_2_edge_iter27.py:56: Cannot control 'now'; bug reproduced manually: walk-in on Sunday 13 Dec 10:15 IST assigned to Rohan (weekly Sunday=None, branch closed) - visits.walk_in ignores weekly availability/leave/branch hours</skipped></testcase><testcase classname="tests.test_vv_c10_2_edge_iter27" name="test_cancelled_visit_absent_from_calendar" time="0.279" /><testcase classname="tests.test_vv_c10_2_iter26_t1" name="test_enquiry_fields_and_roles" time="1.574" /><testcase classname="tests.test_vv_c10_2_iter26_t1" name="test_canonical_label_film_and_public" time="1.155" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_03_family_and_meeting_fit" time="1.780" /><testcase classname="tests.test_vv_c10_2_iter26_t1" name="test_rerender_bumps_renderer" time="0.229"><skipped type="pytest.skip" message="no older cached film left">/app/backend/tests/test_vv_c10_2_iter26_t1.py:78: no older cached film left</skipped></testcase><testcase classname="tests.test_t1_c10_3_slice2.TestReferrals" name="test_not_confirmed_400" time="0.648" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_04_no_rebuild_when_current" time="2.282" /><testcase classname="tests.test_t1_c10_3_slice2.TestReferrals" name="test_confirmed_code_link_and_paid" time="0.668"><failure message="AttributeError: 'NoneType' object has no attribute 'get'">self = &lt;test_t1_c10_3_slice2.TestReferrals object at 0xf955b468c250&gt;
+O = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiJhNGJhNWQ2ZjZiMTE0ZDExOTNkMGMwYTlhNmQ2MzUyYiIsImV4cCI6MTc5Nzk0NTYxNn0.XFYFJD5GM224jxdXexJxEsZZ5XHgQJ2JGK8q09O4mEU'}
+C = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIwOWQ5NGZkNmFhYWE0NGRiYmQyMDhmNWY2OWQ5MGI5YSIsImV4cCI6MTc5Nzk0NTYxNX0.-bb4mBoFtv6gXR50ZSu5RI8JrQgsOMuWGV8ix69OCIQ'}
+E = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxY2I4NzEwMS04NDg2LTRmNDMtODM0ZS03ZjZjMjQ4OTU...kiOiI2YTgyZWQ1YjE3ZGM0NDRmOTIyMmJhZjAzMWM0OGI3MCIsImV4cCI6MTc5Nzk0NTYxNn0.k_hOrRRQ35Hh6x7IpVDzwTXG3CCuY15G6oH_P9ApNv4'}
+
+    def test_confirmed_code_link_and_paid(self, O, C, E):
+&gt;       had = DB.projects.find_one({"id": CONF_FID}, {"referral_code": 1}).get("referral_code")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'get'
+
+test_t1_c10_3_slice2.py:152: AttributeError</failure></testcase><testcase classname="tests.test_sim1_made_for_flat" name="test_99_cleanup" time="0.358" /><testcase classname="tests.test_t1_c10_3_slice2.TestOffers" name="test_offer_lifecycle" time="4.148" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_05_stale_partial_ranking_rebuilds" time="1.340" /><testcase classname="tests.test_sim1_made_for_flat.TestMadeForFlat" name="test_06_studio_fit_layout_ok" time="0.285" /><testcase classname="tests.test_t1_c10_3_slice2.TestMicrosite" name="test_flow" time="2.621" /><testcase classname="tests.test_t1_c10_3_slice2.TestTestimonials" name="test_crud_and_consent" time="12.641" /><testcase classname="tests.test_t1_c10_3_slice2.TestQuiz" name="test_quiz" time="1.397" /><testcase classname="tests.test_t1_c10_3_slice2.TestRegression" name="test_family_and_slice1" time="0.741" /><testcase classname="tests.test_t1_c10_3_slice2.TestProof" name="test_proof_hidden_below_3" time="0.780" /></testsuite></testsuites>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="83" time="496.978" timestamp="2026-12-22T01:26:32.404827+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_vv_phase4b" name="test_projects_and_search" time="0.625"><failure message="assert ((3, 529, 25) == (3, 528, 25)&#10;  &#10;  At index 1 diff: 529 != 528&#10;  Use -v to get more diff)">def test_projects_and_search():
+        a, g = proj("Aranya Heights"), proj("Green Meadows")
+&gt;       assert (a["towers"], a["flats"], a["flat_types"]) == (3, 528, 25) and (g["towers"], g["flats"], g["flat_types"]) == (8, 512, 6)
+E       assert ((3, 529, 25) == (3, 528, 25)
+E         
+E         At index 1 diff: 529 != 528
+E         Use -v to get more diff)
+
+test_vv_phase4b.py:62: AssertionError</failure></testcase><testcase classname="tests.test_vv_phase4b" name="test_tower_generation_skip_and_regenerate" time="1.379" /><testcase classname="tests.test_vv_phase4b" name="test_csv_import_and_status" time="1.260" /><testcase classname="tests.test_vv_phase4b" name="test_flat_type_rules" time="1.112" /><testcase classname="tests.test_vv_phase4b" name="test_profile_quick_entry_and_overrides" time="2.007" /><testcase classname="tests.test_vv_phase4b" name="test_styles_and_recipes" time="1.061" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_double_activate_409" time="7.086" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_concurrent_activate" time="0.412" /><testcase classname="tests.test_vv_phase4b" name="test_fifteen_looks_and_no_duplicates" time="5.743" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_concurrent_new_draft" time="0.717" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_active_immutable" time="0.369" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_copy_to_target_active_untouched" time="0.620" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_copy_to_stale_pointer_409" time="0.716" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_compare_area_prices" time="0.592" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_csv_unknown_tower" time="0.212" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_recipe_change_revert" time="1.848" /><testcase classname="tests.test_vv_phase4b_iter8" name="test_tower_regenerate_conflicts" time="0.901" /><testcase classname="tests.test_vv_phase4b" name="test_bulk_activate" time="3.603"><failure message="KeyError: 'not_ready'">def test_bulk_activate():
+        gid = proj("Green Meadows")["id"]
+        assert call("POST", f"/societies/{gid}/looks/activate", token=D)[0] == 403
+        r = call("POST", f"/societies/{gid}/looks/activate", token=P)[1]
+&gt;       ph = next(x for x in r["not_ready"] if x["flat_type"] == "PH" and x["style"] == "Champagne Mist")
+                             ^^^^^^^^^^^^^^
+E       KeyError: 'not_ready'
+
+test_vv_phase4b.py:184: KeyError</failure></testcase><testcase classname="tests.test_vv_phase4b_iter8" name="test_concurrent_recipe_apply" time="1.925" /><testcase classname="tests.test_vv_phase4b" name="test_override_and_recipe_update" time="7.547" /><testcase classname="tests.test_vv_phase5_iter9" name="test_create_fields" time="2.168" /><testcase classname="tests.test_vv_phase5_iter9" name="test_invalid_mobile[12345]" time="0.146" /><testcase classname="tests.test_vv_phase5_iter9" name="test_invalid_mobile[1234567890]" time="0.178" /><testcase classname="tests.test_vv_phase5_iter9" name="test_invalid_mobile[98765432]" time="0.176" /><testcase classname="tests.test_vv_phase5_iter9" name="test_invalid_mobile[abcdefghij]" time="0.156" /><testcase classname="tests.test_vv_phase5_iter9" name="test_duplicate_with_prefix" time="0.148" /><testcase classname="tests.test_vv_phase5_iter9" name="test_roles_forbidden" time="0.291" /><testcase classname="tests.test_vv_phase5_iter9" name="test_list_search_status" time="1.031" /><testcase classname="tests.test_vv_phase5_iter9" name="test_profile_edits" time="2.522" /><testcase classname="tests.test_vv_phase5_iter9" name="test_present_tv" time="4.955" /><testcase classname="tests.test_vv_phase4b" name="test_matrix_flat_view_and_l05" time="2.734"><failure message="StopIteration">def test_matrix_flat_view_and_l05():
+        aid, gid = proj("Aranya Heights")["id"], proj("Green Meadows")["id"]
+        t0 = time.time()
+        m = call("GET", f"/societies/{aid}/matrix", token=D)[1]
+        assert time.time() - t0 &lt; 5 and len(m["rows"]) == 25 and m["coverage"] == {"active": 25 * live(), "cells": 25 * live()}
+        for c in (c for r in m["rows"] for g in r["categories"] for c in g["cells"]):
+            assert c["rooms_filled"] == c["rooms_in_scope"] and c["cover_asset"] and c["price"]["low"] &gt; 0 and c["price_label"] == "Indicative — GST extra — before site measurement"
+        l05 = next(r for r in m["rows"] if r["code"] == "L05")
+        modern = next(g for g in l05["categories"] if g["theme"] == "modern")["cells"][0]
+        assert modern["style"] == "Graphite Line" and modern["package_id"] == db.packages.find_one({"layout_key": "L05", "theme": "modern", "style_no": 1})["id"]
+        v = call("GET", f"/societies/{gid}/flats/C-1102?theme=modern", token=D)[1]
+        assert v["flat_type"]["name"] == "3 BHK Type C" and [c["label"] for c in v["categories"]] == ["Minimal", "Modern", "Luxe"] and len(v["styles"]) == live("minimal")
+        for s in v["styles"]:
+            assert s["prepared"] and s["price"]["low"] &gt; 0 and all(r["cover"]["kind"] in ("board", "render") for r in s["rooms"])
+&gt;       ref = next(r["cover"]["reference"] for r in v["styles"][0]["rooms"] if r["cover"].get("reference"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+test_vv_phase4b.py:240: StopIteration</failure></testcase><testcase classname="tests.test_vv_phase4b" name="test_price_recompute_and_sweeps" time="33.598" /><testcase classname="tests.test_vv_phase5_iter9" name="test_films" time="2.542" /><testcase classname="tests.test_vv_phase5_iter10" name="test_profile_role_gate[publisher-403]" time="2.282" /><testcase classname="tests.test_vv_phase5_iter10" name="test_profile_role_gate[estimator-403]" time="0.142" /><testcase classname="tests.test_vv_phase5_iter10" name="test_profile_role_gate[owner-200]" time="0.121" /><testcase classname="tests.test_vv_phase5_iter10" name="test_profile_role_gate[consultant-200]" time="0.166" /><testcase classname="tests.test_vv_phase5_iter10" name="test_profile_role_gate[designer-200]" time="0.145" /><testcase classname="tests.test_vv_phase5_iter10" name="test_profile_role_gate[frontdesk-200]" time="0.138" /><testcase classname="tests.test_vv_phase5_iter10" name="test_source_language_archive_and_timeline" time="1.291" /><testcase classname="tests.test_vv_phase5_iter10" name="test_room_scope_timeline_uses_name" time="0.152" /><testcase classname="tests.test_vv_phase5_iter10" name="test_present_get_and_ended" time="1.976" /><testcase classname="tests.test_vv_phase5_iter10" name="test_family_list_family_roles_only" time="0.381" /><testcase classname="tests.test_vv_phase5" name="test_validation_and_duplicate" time="1.859" /><testcase classname="tests.test_vv_phase5" name="test_list_masked_and_profile" time="0.498" /><testcase classname="tests.test_vv_phase5" name="test_present_tv_privacy_and_end" time="1.276" /><testcase classname="tests.test_vv_phase5" name="test_films" time="1.147" /><testcase classname="tests.test_vv_phase5" name="test_openapi_has_cycle5" time="0.245" /><testcase classname="tests.test_vv_phase5" name="test_profile_private_to_family_roles" time="0.464" /><testcase classname="tests.test_vv_phase5" name="test_name_not_doubled_and_tv_shows_retained" time="0.896" /><testcase classname="tests.test_vv_phase6" name="test_indesign_styles_tour_and_why" time="2.237" /><testcase classname="tests.test_vv_phase6" name="test_reactions_compare_notes_choose_undo" time="4.501" /><testcase classname="tests.test_vv_phase6" name="test_customise_swap_restore_extra_undo_conflict" time="2.975" /><testcase classname="tests.test_vv_phase6" name="test_favourites_final_share_and_isolation" time="2.876" /><testcase classname="tests.test_vv_phase6" name="test_tv_privacy_and_follow" time="1.943"><failure message="KeyError: 'customise'">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiJiZTE2ZDQzNDU2MTE0YjEwYWM2NzRhZmYxMzliMTYxZiIsImV4cCI6MTc5Nzk0NjA0Mn0.-9KcZH-cIqN__eKYKQjfvtST5wTkHXeJRmdYOWIA3V0'}
+fam = {'id': '0f5e86ac0320', 'kind': 'family', 'ref': 'FS-2026-16162', 'name': 'TEST Six family', ...}
+
+    def test_tv_privacy_and_follow(tok, fam):
+        fid = fam["id"]
+        p = call("POST", f"/families/{fid}/present", token=tok["consultant"])[1]
+        code = call("POST", f"/present/{p['id']}/tv", token=tok["consultant"])[1]["code"]
+        t = call("POST", "/public/tv/claim", {"code": code})[1]["token"]
+        call("PATCH", f"/present/{p['id']}", {"chapter": "indesign", "show_prices": False, "focus": {"theme": "modern"}}, tok["consultant"])
+        st = call("GET", f"/public/tv/state?token={t}")[1]
+        blob = str(st)
+        assert st["indesign"]["theme"] == "modern" and "secretstaffnote" not in blob and "'price'" not in blob and "reaction" not in blob and "why" not in blob
+        call("PATCH", f"/present/{p['id']}", {"show_prices": True}, tok["consultant"])
+        assert "'price'" not in str(call("GET", f"/public/tv/state?token={t}")[1])  # QA1 (stale after PRES4): prices never reach the TV, even when asked
+        call("PATCH", f"/present/{p['id']}", {"chapter": "customise", "focus": {"room_id": fam["living"]}}, tok["consultant"])
+        st = call("GET", f"/public/tv/state?token={t}")[1]
+&gt;       assert st["customise"]["focus_room"] == fam["living"] and "note" not in str(st["customise"]) and "favourites" not in str(st["customise"])
+               ^^^^^^^^^^^^^^^
+E       KeyError: 'customise'
+
+test_vv_phase6.py:154: KeyError</failure></testcase><testcase classname="tests.test_vv_phase6" name="test_woa_menu_items_guest_report" time="2.448" /><testcase classname="tests.test_vv_phase6" name="test_undo_last_does_not_cross_style_switch" time="2.293" /><testcase classname="tests.test_vv_phase4b" name="test_phase4_unchanged_and_luxe" time="405.016" /><testcase classname="tests.test_vv_phase4" name="test_seed_counts_and_unit_search" time="0.297"><failure message="assert (529 == 528)">def test_seed_counts_and_unit_search():
+        s = call("GET", "/sites?q=AH", token=D)[1]["sites"]
+        assert [x["name"] for x in s] == ["Aranya Heights"]
+        site = call("GET", f"/sites/{s[0]['id']}", token=D)[1]
+&gt;       assert site["coverage"]["total"] == 528 and site["coverage"]["mapped"] + site["coverage"]["unmapped"] == 528
+E       assert (529 == 528)
+
+test_vv_phase4.py:36: AssertionError</failure></testcase><testcase classname="tests.test_vv_phase4" name="test_layout_rooms_and_measurements" time="0.921" /><testcase classname="tests.test_vv_phase4" name="test_package_rules_and_activation" time="1.361" /><testcase classname="tests.test_vv_phase4" name="test_project_five_bed_case_and_digest" time="2.292" /><testcase classname="tests.test_vv_phase4" name="test_revision_immutability_compare_upgrade" time="2.938" /><testcase classname="tests.test_vv_phase4" name="test_mapping_change_flags_project_and_mirrored_unit" time="1.416" /><testcase classname="tests.test_vv_phase5_iter11" name="test_display_name[TEST Mehta family-TEST Mehta family]" time="0.982" /><testcase classname="tests.test_vv_phase5_iter11" name="test_display_name[TEST Rao-TEST Rao family]" time="0.309" /><testcase classname="tests.test_vv_phase5_iter11" name="test_display_name[TEST Iyer FAMILY-TEST Iyer FAMILY]" time="0.311" /><testcase classname="tests.test_vv_phase5_iter11" name="test_display_name[  TEST   Das  -TEST Das family]" time="0.297" /><testcase classname="tests.test_vv_phase5_iter11" name="test_list_row_name" time="0.328" /><testcase classname="tests.test_vv_phase5_iter11" name="test_tv_state_flat_retained_later" time="1.227" /><testcase classname="tests.test_vv_phase4b_iter7" name="test_override_reprices_only_that_flat" time="2.382"><failure message="AssertionError: assert {'minimal-1':...7900000}, ...} == {'minimal-1':...6800000}, ...}&#10;  &#10;  Differing items:&#10;  {'minimal-4': {'low': 90400000, 'high': 127900000}} != {'minimal-4': {'low': 96400000, 'high': 136800000}}&#10;  {'minimal-21': {'low': 89700000, 'high': 127400000}} != {'minimal-21': {'low': 96900000, 'high': 137300000}}&#10;  {'minimal-8': {'low': 90200000, 'high': 129100000}} != {'minimal-8': {'low': 96700000, 'high': 138400000}}&#10;[+4 more lines; full report in element text]">D = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTg0NDIyZC1kZTkzLTQ3MTgtYTI2Ny05ZTQ3NTJiYzA...kiOiI2Y2UxNzQzMGMwNDU0MDcwODFjOGQ0MjhjMDhhZmM0OSIsImV4cCI6MTc5Nzk0NjA3M30._sOLW-9ZAXTR7LwdeSGSiuCfcqad5cmVgdTUJjhtNKg'}
+gm = 'dcd379aacebe'
+
+    def test_override_reprices_only_that_flat(D, gm):
+        prof = requests.get(B + f"/masters/projects/{gm}/towers/C/flats/1102", headers=D, timeout=60).json()
+        fid = prof.get("id") or prof["flat"]["id"]
+        c0, _ = prices(D, gm, "C-1102")
+        d0, _ = prices(D, gm, "D-1102")
+        r = requests.patch(B + f"/masters/flats/{fid}/areas/MBR01", json={"L": 22, "W": 18}, headers=D, timeout=60)
+        assert r.status_code == 200, r.text
+        try:
+            c1, v = prices(D, gm, "C-1102")
+            d1, _ = prices(D, gm, "D-1102")
+            print("C before", c0["minimal-1"], "after", c1["minimal-1"])
+            assert d1 == d0
+            assert c1 != c0, "price did not change after override"
+        finally:
+            rr = requests.patch(B + f"/masters/flats/{fid}/areas/MBR01", json={"reset": True}, headers=D, timeout=60)
+            assert rr.status_code == 200
+        c2, _ = prices(D, gm, "C-1102")
+&gt;       assert c2 == c0
+E       AssertionError: assert {'minimal-1':...7900000}, ...} == {'minimal-1':...6800000}, ...}
+E         
+E         Differing items:
+E         {'minimal-4': {'low': 90400000, 'high': 127900000}} != {'minimal-4': {'low': 96400000, 'high': 136800000}}
+E         {'minimal-21': {'low': 89700000, 'high': 127400000}} != {'minimal-21': {'low': 96900000, 'high': 137300000}}
+E         {'minimal-8': {'low': 90200000, 'high': 129100000}} != {'minimal-8': {'low': 96700000, 'high': 138400000}}
+E         {'minimal-13': {'low': 89600000, 'high': 127700000}} != {'minimal-13': {'low': 96500000, 'high': 137700000}}
+E         {'minimal-20': {'low': 90200000, 'high': 129100000}} != {'minimal-20': {'low': 96700000, 'high': 138400000}}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_vv_phase4b_iter7.py:46: AssertionError</failure></testcase><testcase classname="tests.test_vv_phase4b_iter7" name="test_override_validation" time="0.426" /><testcase classname="tests.test_vv_phase4b_iter7" name="test_tower_preview_counts" time="0.270" /><testcase classname="tests.test_vv_phase4b_iter7" name="test_regenerate_existing_tower_preview_protects_selected" time="0.290" /><testcase classname="tests.test_vv_phase4_extended" name="test_full_home_per_room_levels" time="0.287" /><testcase classname="tests.test_vv_phase4_extended" name="test_rates_not_reviewed_banner" time="0.197" /><testcase classname="tests.test_vv_phase4_extended" name="test_sites_search_floors_units" time="0.437"><failure message="AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Differing items:&#10;  {'total': 529} != {'total': 528}&#10;  {'mapped': 463} != {'mapped': 462}&#10;  Use -v to get more diff">def test_sites_search_floors_units():
+        assert [x["name"] for x in call("GET", "/sites?q=Aranya", token=D)[1]["sites"]] == ["Aranya Heights"]
+        site = call("GET", "/sites?q=AH", token=D)[1]["sites"][0]
+        v = call("GET", f"/sites/{site['id']}", token=D)[1]
+&gt;       assert v["coverage"] == {"total": 528, "mapped": 462, "unmapped": 66}
+E       AssertionError: assert {'total': 529...unmapped': 66} == {'total': 528...unmapped': 66}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'total': 529} != {'total': 528}
+E         {'mapped': 463} != {'mapped': 462}
+E         Use -v to get more diff
+
+test_vv_phase4_extended.py:59: AssertionError</failure></testcase><testcase classname="tests.test_vv_phase4_extended" name="test_layouts_grouped_and_l05" time="0.467" /><testcase classname="tests.test_vv_phase4_extended" name="test_variant_tour_pin_upload_revision" time="2.150" /><testcase classname="tests.test_vv_phase4_extended" name="test_theme_label_rename_keeps_code" time="0.585" /><testcase classname="tests.test_vv_phase4_extended" name="test_package_editor_details" time="0.604" /><testcase classname="tests.test_vv_phase4_extended" name="test_required_slot_blocks_activation_and_copy_to" time="19.526" /><testcase classname="tests.test_vv_phase4_extended" name="test_project_lines_and_replace_rules" time="0.956" /></testsuite></testsuites>

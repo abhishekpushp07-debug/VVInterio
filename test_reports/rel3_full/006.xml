@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="26" time="57.405" timestamp="2026-12-22T00:38:16.362237+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_fit_no_rejected_and_size" time="0.776" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_coverage_owner_only" time="0.907" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_coverage_matches_after" time="0.740" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_only_approved_items_shown" time="0.298" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_tier_order_in_meetings" time="0.345" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_credits_on_approved" time="0.100" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_switch_off_hides_free_tier_extras" time="0.388" /><testcase classname="e1_tests.test_tscheck_fm4a_http" name="test_paid_off_and_spend" time="0.248" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_new_categories_have_credited_pictures" time="0.108" /><testcase classname="e1_tests.test_tscheck_fm2br" name="test_paid_generation_stays_off" time="0.342" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_fit_truth_no_rejected_and_size" time="0.121" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_coverage_new_rows" time="0.524" /><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_coverage" time="5.776" /><testcase classname="e1_tests.test_tscheck_fm4b_http" name="test_paid_off_and_spend" time="0.221" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_review_records" time="0.084" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_placements_follow_review" time="27.507" /><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_tag_fix_changes_matching" time="4.062" /><testcase classname="e1_tests.test_tscheck_fm2_tag_cov_safety" name="test_safety_no_prices_fit1_frozen" time="4.051"><failure message="KeyError: 'versions'">owner = &lt;httpx.Client object at 0xfba17f2eca90&gt;
+
+    def test_safety_no_prices_fit1_frozen(owner):
+        n_ai = ai_calls()
+        for t in ("minimal", "modern", "royal"):
+            d = meet(owner, t)
+            assert d["mode"] == "fit" and d["has_sizes"] is True and len(d["made_for_flat"]) &gt;= 3
+            s = json.dumps(d, ensure_ascii=False)
+            assert "₹" not in s and not re.search(r'"(price|rate|amount|mrp|cost)"\s*:', s), t
+        fid = "64b2b99c2cb9"
+        rv = owner.get(f"/families/{fid}/review").json()
+&gt;       assert rv["versions"]
+               ^^^^^^^^^^^^^^
+E       KeyError: 'versions'
+
+test_tscheck_fm2_tag_cov_safety.py:59: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm5" name="test_share_link_private_no_prices_expires_revokes" time="0.317"><failure message="AssertionError: assert ([{'id': 'minimal-1', 'name': 'Rice Paper', 'level': 'Minimal', 'chosen': True, ...}] and 'A-207' == 'C-1102'&#10;  &#10;  - C-1102&#10;  + A-207)">mdb = (Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), ['06986de198a8'])
+owner = &lt;httpx.Client object at 0xfba16d8b0dd0&gt;
+
+    def test_share_link_private_no_prices_expires_revokes(mdb, owner):
+        d, made = mdb
+        r = owner.post(f"/families/{FID}/shares", json={})
+        assert r.status_code == 200
+        s = r.json()
+        made.append(s["id"])
+        tok = s["token"]
+        assert s["path"] == f"/s/{tok}" and s["status"] == "Active"
+        days = (datetime.fromisoformat(s["expires_at"]) - datetime.fromisoformat(s["created_at"])).total_seconds() / 86400
+        assert abs(days - 7) &lt; 0.01
+        assert d.share_links.count_documents({"token_hash": {"$exists": True}, "id": s["id"]}) == 1 and not d.share_links.find_one({"token": tok})  # only the hash is stored
+        pub = httpx.get(f"{BASE}/public/share/{tok}", timeout=60)
+        assert pub.status_code == 200 and "noindex" in pub.headers.get("x-robots-tag", "")
+        txt = json.dumps(pub.json()).lower()
+        for bad in ("price", "₹", "rate", "quantity", "meera", "rohan", "consultant", "token_hash", "created_by"):
+            assert bad not in txt, bad
+        p = pub.json()
+&gt;       assert p["designs"] and p["flat"] == "C-1102"
+E       AssertionError: assert ([{'id': 'minimal-1', 'name': 'Rice Paper', 'level': 'Minimal', 'chosen': True, ...}] and 'A-207' == 'C-1102'
+E         
+E         - C-1102
+E         + A-207)
+
+test_tscheck_fm5.py:48: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm5" name="test_note_staff_only_to_timeline" time="0.209" /><testcase classname="e1_tests.test_tscheck_fm2_vv_review" name="test_approve_reject_by_hand" time="3.998" /><testcase classname="e1_tests.test_tscheck_fm2b_hard_off" name="test_fm2b_refuses_when_off" time="0.261" /><testcase classname="e1_tests.test_tscheck_fm2br_fit_truth" name="test_fit_truth_owner3" time="0.293" /><testcase classname="e1_tests.test_tscheck_fm4a" name="test_sketches_never_carry_a_credit" time="24.702"><failure message="AssertionError: assert 0 &gt; 0&#10; +  where 0 = run(&lt;module 'fit' from '/app/backend/fit.py'&gt;, &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf97670f31930&gt;)&#10; +    where &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf97670f31930&gt; = &lt;function test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf97670b476a0&gt;()">mdb = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database')
+
+    def test_sketches_never_carry_a_credit(mdb):
+        # FM4-B: a to-scale sketch is our own drawing; it must never show a source / licence credit line
+        import fit
+    
+        async def go():
+            n = 0
+            async for lay in fit.db.fit_layouts.find({}, {"_id": 0, "layout_id": 1}):
+                d = await fit.fit_of(lay["layout_id"])
+                if not d:
+                    continue
+                for r in await fit.fit_rooms_view(d, layout_id=lay["layout_id"], meeting=True):
+                    for c in r["categories"]:
+                        for o in c["options"]:
+                            if not o.get("picture"):
+                                n += 1
+                                assert not any(k in o for k in ("credit", "licence", "provider", "landing_url")), (r["name"], c["category"], o["id"])
+            return n
+&gt;       assert run(fit, go()) &gt; 0
+E       AssertionError: assert 0 &gt; 0
+E        +  where 0 = run(&lt;module 'fit' from '/app/backend/fit.py'&gt;, &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf97670f31930&gt;)
+E        +    where &lt;coroutine object test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf97670f31930&gt; = &lt;function test_sketches_never_carry_a_credit.&lt;locals&gt;.go at 0xf97670b476a0&gt;()
+
+test_tscheck_fm4a.py:81: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_fm4b" name="test_pack_v5_only_approved_fm4b" time="0.370" /><testcase classname="e1_tests.test_tscheck_fm4b" name="test_coverage_after_matches_endpoint" time="0.544" /></testsuite></testsuites>

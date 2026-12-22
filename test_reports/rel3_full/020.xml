@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="50" time="34.934" timestamp="2026-12-22T01:02:18.013254+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_spec1_sdet" name="test_jrn960_961_tower_upload_inheritance" time="1.775" /><testcase classname="e1_tests.test_tscheck_spec1" name="test_upload_many_category_required_room_default_and_refusals" time="1.459"><failure message="AssertionError: assert ('not a photo' in 'notes.txt is not a photo — use JPG, PNG or WebP' and '25 MB' in 'huge.jpg is larger than 25 MB' and 'HEIC' in 'x.heic is not a photo — use JPG, PNG or WebP')">owner = &lt;httpx.Client object at 0xfb7bfe4444d0&gt;
+S = {'sid': '18214c0105ff', 'towers': {'T1': '71e8860ddcf9', 'T2': '7bcb929580cd'}, 'flats': {'T1': {'101': '5a298cf26563'...: '93c1991cc3e8', '301': '2a823ab06447'}, 'T2': {'101': '7ee3091ad853', '201': '968ef8e2e2e5', '301': '9239c83378d6'}}}
+
+    def test_upload_many_category_required_room_default_and_refusals(owner, S):
+        wardrobe = cat(owner, "Wardrobe")
+        tid = S["towers"]["T1"]
+        r = owner.post(f"/spec/tower/{tid}/photos", data={"category_id": ""}, files=[("files", ("a.jpg", jpg(1), "image/jpeg"))])
+        assert r.status_code == 400 and "category" in r.text.lower()
+        big = b"\xff\xd8" + b"0" * (26 * 1024 * 1024)
+        res = up(owner, "tower", tid, wardrobe["id"], [("a.jpg", jpg(1), "image/jpeg"), ("b.jpg", jpg(2), "image/jpeg"), ("c.png", jpg(3), "image/png"),
+                                                        ("notes.txt", b"hello", "text/plain"), ("huge.jpg", big, "image/jpeg"), ("x.heic", b"\x00\x00\x00 ftypheic", "image/heic")])
+        assert len(res["items"]) == 3, res
+        why = {x["name"]: x["reason"] for x in res["refused"]}
+&gt;       assert "not a photo" in why["notes.txt"] and "25 MB" in why["huge.jpg"] and "HEIC" in why["x.heic"] and "JPG" in why["x.heic"]
+E       AssertionError: assert ('not a photo' in 'notes.txt is not a photo — use JPG, PNG or WebP' and '25 MB' in 'huge.jpg is larger than 25 MB' and 'HEIC' in 'x.heic is not a photo — use JPG, PNG or WebP')
+
+test_tscheck_spec1.py:24: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_spec1_sdet" name="test_jrn962_963_project_and_dedupe" time="1.089" /><testcase classname="e1_tests.test_tscheck_spec1" name="test_rights" time="0.912"><failure message="KeyError: 'tower_items'">owner = &lt;httpx.Client object at 0xfb7bfe4444d0&gt;
+designer = &lt;httpx.Client object at 0xfb7bfe193410&gt;
+consultant = &lt;httpx.Client object at 0xfb7c0d2ac510&gt;
+S = {'sid': '18214c0105ff', 'towers': {'T1': '71e8860ddcf9', 'T2': '7bcb929580cd'}, 'flats': {'T1': {'101': '5a298cf26563'...: '93c1991cc3e8', '301': '2a823ab06447'}, 'T2': {'101': '7ee3091ad853', '201': '968ef8e2e2e5', '301': '9239c83378d6'}}}
+
+    def test_rights(owner, designer, consultant, S):
+        fid = S["flats"]["T1"]["101"]
+        fd = client_for("frontdesk@vvinterio.test")
+        bed = cat(owner, "Bed")["id"]
+        f = [("files", ("d.jpg", jpg(9), "image/jpeg"))]
+        assert consultant.post(f"/spec/flat/{fid}/photos", data={"category_id": bed}, files=f).status_code == 403
+        assert fd.post(f"/spec/flat/{fid}/photos", data={"category_id": bed}, files=f).status_code == 403
+        import httpx
+        assert httpx.post(f"{owner.base_url}spec/flat/{fid}/photos", data={"category_id": bed}, files=f).status_code == 401
+        for c in (consultant, fd):
+            assert c.get(f"/spec/flat/{fid}").status_code == 200 and c.get(f"/spec/flats/{fid}/resolved").status_code == 200
+&gt;           assert c.patch(f"/spec/items/{S['tower_items'][0]}", json={"caption": "x"}).status_code == 403
+                                          ^^^^^^^^^^^^^^^^
+E           KeyError: 'tower_items'
+
+test_tscheck_spec1.py:43: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_spec1" name="test_inheritance_dedupe_labels" time="0.263"><failure message="KeyError: 'tower_items'">owner = &lt;httpx.Client object at 0xfb7bfe4444d0&gt;
+S = {'sid': '18214c0105ff', 'towers': {'T1': '71e8860ddcf9', 'T2': '7bcb929580cd'}, 'flats': {'T1': {'101': '5a298cf26563'..., 'T2': {'101': '7ee3091ad853', '201': '968ef8e2e2e5', '301': '9239c83378d6'}}, 'project_item': 'sp-cfe1e4333a70', ...}
+
+    def test_inheritance_dedupe_labels(owner, S):
+        ceiling = cat(owner, "False ceiling")["id"]
+        S["project_item"] = up(owner, "project", S["sid"], ceiling, [("p.jpg", jpg(20), "image/jpeg")])["items"][0]["id"]
+        t1, t2 = S["towers"]["T1"], S["towers"]["T2"]
+        same = jpg(30)
+        S["dup_tower"] = up(owner, "tower", t1, ceiling, [("s.jpg", same, "image/jpeg")])["items"][0]["id"]
+        f201 = S["flats"]["T1"]["201"]
+        S["dup_flat"] = up(owner, "flat", f201, ceiling, [("s.jpg", same, "image/jpeg")])["items"][0]["id"]
+        mismatches = 0
+        for code, flats in S["flats"].items():
+            for fc, fid in flats.items():
+                got = resolved_ids(owner, fid)
+&gt;               want = {S["project_item"]} | (set(S["tower_items"]) | {S["dup_tower"]} if code == "T1" else set())
+                                                  ^^^^^^^^^^^^^^^^
+E               KeyError: 'tower_items'
+
+test_tscheck_spec1.py:63: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_spec1" name="test_hide_from_flats_and_restore" time="0.000"><failure message="KeyError: 'tower_items'">owner = &lt;httpx.Client object at 0xfb7bfe4444d0&gt;
+S = {'sid': '18214c0105ff', 'towers': {'T1': '71e8860ddcf9', 'T2': '7bcb929580cd'}, 'flats': {'T1': {'101': '5a298cf26563'..., 'T2': {'101': '7ee3091ad853', '201': '968ef8e2e2e5', '301': '9239c83378d6'}}, 'project_item': 'sp-cfe1e4333a70', ...}
+
+    def test_hide_from_flats_and_restore(owner, S):
+&gt;       iid, t1 = S["tower_items"][0], S["flats"]["T1"]
+                  ^^^^^^^^^^^^^^^^
+E       KeyError: 'tower_items'
+
+test_tscheck_spec1.py:80: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_spec1" name="test_edit_bulk_private" time="0.097"><failure message="KeyError: 'tower_items'">owner = &lt;httpx.Client object at 0xfb7bfe4444d0&gt;
+S = {'sid': '18214c0105ff', 'towers': {'T1': '71e8860ddcf9', 'T2': '7bcb929580cd'}, 'flats': {'T1': {'101': '5a298cf26563'..., 'T2': {'101': '7ee3091ad853', '201': '968ef8e2e2e5', '301': '9239c83378d6'}}, 'project_item': 'sp-cfe1e4333a70', ...}
+
+    def test_edit_bulk_private(owner, S):
+        bed, kids = cat(owner, "Bed")["id"], room(owner, "Kids room")["id"]
+&gt;       iid = S["tower_items"][1]
+              ^^^^^^^^^^^^^^^^
+E       KeyError: 'tower_items'
+
+test_tscheck_spec1.py:97: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_spec1" name="test_archive_restore" time="0.978" /><testcase classname="e1_tests.test_tscheck_spec1_sdet" name="test_jrn964_965_hide_restore_no_project_leak" time="0.561" /><testcase classname="e1_tests.test_tscheck_spec1_sdet" name="test_jrn966_968_edit_archive" time="0.877" /><testcase classname="e1_tests.test_tscheck_spec1" name="test_personal_home_only_itself" time="0.838" /><testcase classname="e1_tests.test_tscheck_spec1_sdet" name="test_jrn967_bad_files" time="0.246" /><testcase classname="e1_tests.test_tscheck_spec1_sdet" name="test_jrn969_independent_home" time="1.050" /><testcase classname="e1_tests.test_tscheck_spec1" name="test_guard_report" time="0.002" /><testcase classname="e1_tests.test_tscheck_sto3" name="test_uploads_go_to_supabase_only_no_emergent_copy" time="0.003" /><testcase classname="e1_tests.test_tscheck_sto3" name="test_fallbacks_record_reason_and_wait_to_move" time="0.003" /><testcase classname="e1_tests.test_tscheck_sto3" name="test_space_guard_warns_at_80_and_switches_at_95" time="0.000" /><testcase classname="e1_tests.test_tscheck_sto3" name="test_prefixes_never_collide" time="0.000" /><testcase classname="e1_tests.test_tscheck_sto3" name="test_sha_dedupe_reuses_the_same_supabase_file" time="0.003" /><testcase classname="e1_tests.test_tscheck_sto3" name="test_owner_endpoints_and_cleanup_guard" time="4.072" /><testcase classname="e1_tests.test_tscheck_spec1_sdet" name="test_jrn970_rights" time="3.168" /><testcase classname="e1_tests.test_tscheck_sto3" name="test_cleanup_never_touches_unrecorded_media_or_referenced_keys" time="4.177" /><testcase classname="e1_tests.test_tscheck_supa2" name="test_start_refused_when_unreachable_then_starts" time="1.139" /><testcase classname="e1_tests.test_tscheck_supa2" name="test_uploads_land_on_supabase_with_backup_and_folders" time="0.810" /><testcase classname="e1_tests.test_tscheck_supa2" name="test_fallback_and_over_limit_rows" time="0.132" /><testcase classname="e1_tests.test_tscheck_supa2" name="test_totals_filters_and_csv" time="0.215" /><testcase classname="e1_tests.test_tscheck_supa2" name="test_trial_end_never_switches_uploads_back_to_emergent" time="0.260" /><testcase classname="e1_tests.test_tscheck_supa2" name="test_roles_mirror_off_marine_unchanged_and_no_key" time="0.756" /><testcase classname="e1_tests.test_tscheck_supa2" name="test_drop_site_deletes_only_that_fixture" time="0.311" /><testcase classname="e1_tests.test_tscheck_sync1" name="test_validate_rules" time="0.012" /><testcase classname="e1_tests.test_tscheck_sync1" name="test_marine_source_unchanged" time="0.341" /><testcase classname="e1_tests.test_tscheck_sync1" name="test_roles_owner_only" time="1.376" /><testcase classname="e1_tests.test_tscheck_supa1_sdet" name="test_health_and_verify_connected" time="5.548" /><testcase classname="e1_tests.test_tscheck_sync1" name="test_http_source_refused" time="0.252" /><testcase classname="e1_tests.test_tscheck_sync1" name="test_fake_source_flow" time="1.545" /><testcase classname="e1_tests.test_tscheck_tour1" name="test_marine_entry_nine_views_plays_for_none" time="2.078" /><testcase classname="e1_tests.test_tscheck_tour1" name="test_link_to_tscheck_type_then_unlink" time="3.941" /><testcase classname="e1_tests.test_tscheck_supa1_sdet" name="test_access_control" time="0.475" /><testcase classname="e1_tests.test_tscheck_supa1_sdet" name="test_switches_off_mirror_409_no_supabase_records" time="0.709" /><testcase classname="e1_tests.test_tscheck_supa1_sdet" name="test_marine_media_serving" time="10.470" /><testcase classname="e1_tests.test_tscheck_tour1" name="test_library_rights" time="0.024" /><testcase classname="e1_tests.test_tscheck_tour1" name="test_atelier_film_entry" time="2.276" /><testcase classname="e1_tests.test_tscheck_tour1" name="test_hosted_tour_link_setting" time="0.880" /><testcase classname="e1_tests.test_tscheck_tst1_cors" name="test_unhandled_500_has_cors_headers" time="1.288" /><testcase classname="e1_tests.test_tscheck_tst1_cors" name="test_handled_errors_have_cors_headers_live" time="0.076" /><testcase classname="e1_tests.test_tscheck_studio" name="test_studio_roundtrip_and_validation" time="0.189" /><testcase classname="e1_tests.test_tscheck_supa1_sdet" name="test_secret_not_in_frontend" time="0.147" /><testcase classname="e1_tests.test_tscheck_supa1" name="test_verify_bucket_limit_and_no_key_leak" time="1.656" /><testcase classname="e1_tests.test_tscheck_supa1" name="test_switches_and_mirror_refuses" time="1.339" /><testcase classname="e1_tests.test_tscheck_supa1" name="test_existing_media_urls_unchanged" time="0.058" /></testsuite></testsuites>

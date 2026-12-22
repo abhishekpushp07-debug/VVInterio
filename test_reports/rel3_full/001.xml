@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="1" tests="55" time="78.734" timestamp="2026-12-22T00:31:04.453113+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_asset1" name="test_library_counts_match_collections" time="0.947" /><testcase classname="e1_tests.test_tscheck_asset1" name="test_import_draft_idempotent_never_deletes_and_validates" time="0.529" /><testcase classname="e1_tests.test_tscheck_asset1" name="test_suggest_ranked_and_assign_undo" time="0.216" /><testcase classname="e1_tests.test_tscheck_asset1" name="test_a1007_replace_retire_inplace_material_extract" time="1.522" /><testcase classname="e1_tests.test_tscheck_asset1" name="test_marine_v2_digest_41_drafts_and_blank_sizes" time="0.000"><skipped type="pytest.skip" message="Marine v2 manifest not staged in this container">/app/backend/e1_tests/test_tscheck_asset1.py:124: Marine v2 manifest not staged in this container</skipped></testcase><testcase classname="e1_tests.test_tscheck_asset1" name="test_a113_use_label_counts_flats_reached" time="0.156" /><testcase classname="e1_tests.test_tscheck_asset1" name="test_h1_handoff_zip_owner_only" time="0.580" /><testcase classname="e1_tests.test_tscheck_book1" name="test_structure_flat_order_and_empty_rooms" time="7.275" /><testcase classname="e1_tests.test_tscheck_book1" name="test_no_prices_in_book_json" time="0.002" /><testcase classname="e1_tests.test_tscheck_book1" name="test_pdf_a4_landscape_print_quality_no_prices" time="7.808" /><testcase classname="e1_tests.test_tscheck_book1_retest72" name="test_pool_loose_heart_on_loved_page" time="7.218" /><testcase classname="e1_tests.test_tscheck_book1_retest72" name="test_specific_heart_on_living" time="0.534" /><testcase classname="e1_tests.test_tscheck_book1_retest72" name="test_balcony_loved_board" time="0.475" /><testcase classname="e1_tests.test_tscheck_book1_retest72" name="test_archived_specific_excluded_json_share_pdf" time="7.562" /><testcase classname="e1_tests.test_tscheck_book1" name="test_frozen_selection_pdf_bytes_identical" time="15.179" /><testcase classname="e1_tests.test_tscheck_book1_retest72" name="test_room_hearts_have_kind_pieces_separate" time="0.480" /><testcase classname="e1_tests.test_tscheck_book1_retest72" name="test_clean_titles" time="0.498" /><testcase classname="e1_tests.test_tscheck_book1_retest72" name="test_share_media_serves_design_pieces" time="1.721" /><testcase classname="e1_tests.test_tscheck_book1" name="test_tv_mirrors_open_spread" time="0.418"><failure message="KeyError: 'book'">owner = &lt;httpx.Client object at 0xfac11fd6a850&gt;
+F = {'id': 'b9116d7ba808', 'living': 'LIV01', 'balcony': 'BAL01', 'rooms': ['Living', 'Kitchen', 'Dining'], ...}
+B = {'title': 'Your beautiful home as imagined', 'title_hi': 'आपका सुंदर घर, जैसा सोचा', 'family': 'tscheck-book1 7febb family', 'unit_id': '5c8e99951de3', ...}
+
+    def test_tv_mirrors_open_spread(owner, F, B):
+        sid = owner.post(f"/families/{F['id']}/present", json={}).json()["id"]
+        code = owner.post(f"/present/{sid}/tv").json()["code"]
+        tok = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}).json()["token"]
+        room = next(p for p in B["pages"] if p["kind"] == "room" and p["design"])
+        owner.patch(f"/present/{sid}", json={"chapter": "review", "focus": {"book_page": room["n"]}})
+        st = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=60).json()
+&gt;       assert st["book"]["n"] == room["n"] and st["book"]["title"] == room["title"] and st["book"]["total"] == B["total"]
+               ^^^^^^^^^^
+E       KeyError: 'book'
+
+test_tscheck_book1.py:117: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_book1" name="test_share_link_book_read_only" time="0.572" /><testcase classname="e1_tests.test_tscheck_book1" name="test_roles" time="0.605" /><testcase classname="e1_tests.test_tscheck_book1" name="test_hearts_land_in_rooms_and_loved" time="0.000" /><testcase classname="e1_tests.test_tscheck_book1" name="test_titles_sentence_case_only" time="0.381" /><testcase classname="e1_tests.test_tscheck_book1" name="test_room_hearts_are_only_real_hearts" time="0.000" /><testcase classname="e1_tests.test_tscheck_book1" name="test_every_share_book_image_loads_and_nothing_else" time="2.178" /><testcase classname="e1_tests.test_tscheck_book1" name="test_every_tv_book_image_loads" time="0.460"><failure message="KeyError: 'book'">owner = &lt;httpx.Client object at 0xfac11fd6a850&gt;
+F = {'id': 'b9116d7ba808', 'living': 'LIV01', 'balcony': 'BAL01', 'rooms': ['Living', 'Kitchen', 'Dining'], ...}
+B = {'title': 'Your beautiful home as imagined', 'title_hi': 'आपका सुंदर घर, जैसा सोचा', 'family': 'tscheck-book1 7febb family', 'unit_id': '5c8e99951de3', ...}
+
+    def test_every_tv_book_image_loads(owner, F, B):
+        sid = owner.post(f"/families/{F['id']}/present", json={}).json()["id"]
+        code = owner.post(f"/present/{sid}/tv").json()["code"]
+        tok = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}).json()["token"]
+        bad = []
+        for p in B["pages"]:
+            owner.patch(f"/present/{sid}", json={"chapter": "review", "focus": {"book_page": p["n"]}})
+&gt;           st = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=60).json()["book"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'book'
+
+test_tscheck_book1.py:209: KeyError</failure></testcase><testcase classname="e1_tests.test_tscheck_book2" name="test_draft_book_every_chapter_no_prices_not_stored" time="21.662" /><testcase classname="e1_tests.test_tscheck_book2" name="test_isolation_same_model" time="0.430" /><testcase classname="e1_tests.test_tscheck_book2" name="test_vv_options_toggle_and_cover" time="0.843" /><testcase classname="e1_tests.test_tscheck_book2" name="test_older_options_defaults_identical" time="1.890" /><testcase classname="e1_tests.test_tscheck_book2_qa" name="test_complete_every_heart_in_room_section" time="11.127" /><testcase classname="e1_tests.test_tscheck_book2_qa" name="test_draft_no_leak_and_not_versioned" time="7.410" /><testcase classname="e1_tests.test_tscheck_book2" name="test_confirm_version_is_rich_and_not_draft" time="0.310" /><testcase classname="e1_tests.test_tscheck_book2" name="test_tv_mirrors_draft_page" time="0.571" /><testcase classname="e1_tests.test_tscheck_book2" name="test_health" time="1.581" /><testcase classname="e1_tests.test_tscheck_auth_people" name="test_owner_me" time="0.005" /><testcase classname="e1_tests.test_tscheck_auth_people" name="test_wrong_password" time="0.221" /><testcase classname="e1_tests.test_tscheck_auth_people" name="test_people_create_duplicate_revoke" time="0.788" /><testcase classname="e1_tests.test_tscheck_auth_people" name="test_consultant_people_forbidden" time="0.386" /><testcase classname="e1_tests.test_tscheck_auth_people" name="test_unauth_api_and_private_image" time="0.245" /><testcase classname="e1_tests.test_tscheck_book2_qa" name="test_confirm_prompt_then_rich_version_sha" time="0.627" /><testcase classname="e1_tests.test_tscheck_book2_qa" name="test_older_books_unchanged_vs_sha_before" time="15.014"><failure message="AssertionError: [('007ef0bf162f', 'a54e352a625783d5f4773b49c0205e699671aab8affb0d538896c174310e1bdb'), ('00faa1496712', 'a3566849088ef...cf8e94421e54a8bb0b5103a646c58b'), ('06e0990c8389', '062c3b71eb8ae36c4e209ebf2267bc38cd35bde5e84e29febdbf199048f9989c')]&#10;[+1 more line; full report in element text]">fx = {'o': &lt;httpx.Client object at 0xfac10703fad0&gt;, 'd': {'vv_a': {'family': 'd385f8553377', 'session': 'cba67be92181', 'un...ly': 'bb94d18fe1f3', 'session': '796992747e55', 'present': '/present/796992747e55', 'unit': '22935a29c9f3', ...}, ...}}
+
+    def test_older_books_unchanged_vs_sha_before(fx):
+        """Older books are rebuilt on request and their cover carries the build date (IST); compared with the cover date pinned to the snapshot's."""
+        import subprocess
+        sb = json.load(open("/app/memory/product/book2/sha_before.json"))["older_books"]
+        fids = [fid for fid, want in list(sb.items())[:15] if isinstance(want, str)]
+        run = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "book2_pinned.py"), SNAP_DATE, ",".join(fids)]
+        got = json.loads(subprocess.run(run + ["no-note1"], capture_output=True, text=True, timeout=280).stdout.strip().splitlines()[-1])  # REL2: a rebuilt uitest family is absent
+        bad = [(fid, got[fid]) for fid in got if got[fid] != sb[fid]]
+        print("checked", len(got))
+&gt;       assert got and not bad, bad  # NOTE1 left out → every older book byte-identical
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: [('007ef0bf162f', 'a54e352a625783d5f4773b49c0205e699671aab8affb0d538896c174310e1bdb'), ('00faa1496712', 'a3566849088ef...cf8e94421e54a8bb0b5103a646c58b'), ('06e0990c8389', '062c3b71eb8ae36c4e209ebf2267bc38cd35bde5e84e29febdbf199048f9989c')]
+E       assert ({'007ef0bf162f': 'a54e352a625783d5f4773b49c0205e699671aab8affb0d538896c174310e1bdb', '00faa1496712': 'a3566849088ef082...eb0cf8e94421e54a8bb0b5103a646c58b', '06e0990c8389': '062c3b71eb8ae36c4e209ebf2267bc38cd35bde5e84e29febdbf199048f9989c'} and not [('007ef0bf162f', 'a54e352a625783d5f4773b49c0205e699671aab8affb0d538896c174310e1bdb'), ('00faa1496712', 'a3566849088ef...cf8e94421e54a8bb0b5103a646c58b'), ('06e0990c8389', '062c3b71eb8ae36c4e209ebf2267bc38cd35bde5e84e29febdbf199048f9989c')])
+
+test_tscheck_book2_qa.py:97: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_book1_hearts_sdet" name="test_cover_order_and_room_hearts" time="3.696" /><testcase classname="e1_tests.test_tscheck_book1_hearts_sdet" name="test_live_update_new_heart" time="0.540" /><testcase classname="e1_tests.test_tscheck_book1_hearts_sdet" name="test_pdf_pages_render_sane" time="7.832" /><testcase classname="e1_tests.test_tscheck_book1_hearts_sdet" name="test_share_revoked" time="0.295" /><testcase classname="e1_tests.test_tscheck_book1_retest73" name="test_all_book_images_200" time="7.507" /><testcase classname="e1_tests.test_tscheck_book2_qa" name="test_cover_date_is_today_in_ist" time="0.000" /><testcase classname="e1_tests.test_tscheck_book2_qa" name="test_draft_pdf_content_and_speed" time="6.222" /><testcase classname="e1_tests.test_tscheck_book1_retest73" name="test_privacy_foreign_asset_404_and_no_prices" time="0.242" /><testcase classname="e1_tests.test_tscheck_book1_retest73" name="test_hearts_fixture_content" time="0.030" /><testcase classname="e1_tests.test_tscheck_book1_overflow" name="test_overflow_room_hearts_not_dropped" time="4.151" /><testcase classname="e1_tests.test_tscheck_book2_qa" name="test_tv_on_version_never_draft" time="1.091" /><testcase classname="e1_tests.test_tscheck_book1_vibe2" name="test_book1_book_hearts_share" time="0.536"><failure message="AssertionError: []&#10;assert 'picture:pic:2476d44d6cfe' in []">def test_book1_book_hearts_share():
+        c = client_for("consultant@vvinterio.test")
+        assert c.get(f"/book/families/{F}").status_code == 200
+        keys = c.get(f"/insp2/families/{F}/hearts", params={"unit_id": UNIT}).json()["keys"]
+        for k in ("picture:pic:2476d44d6cfe", "poster:MB-206", "specific:sp-5d1b1a20c659"):
+&gt;           assert k in keys, keys
+E           AssertionError: []
+E           assert 'picture:pic:2476d44d6cfe' in []
+
+test_tscheck_book1_vibe2.py:23: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_book1_vibe2" name="test_frozen_selection_pdfs_unchanged" time="0.014"><failure message="AssertionError: assert {'8275bbe47ca...ce433f8b9e5b'} == {'a0780b1361d...bd2b188', ...}&#10;  &#10;  Omitting 4 identical items, use -vv to show&#10;  Right contains 3 more items:&#10;  {'a0780b1361d8:SEL-2026-00201-v1': 'e7313441f5c92648605044f859948bc7b32fac3d26c0651ddadb7ba2d344eb2c',&#10;   'a0780b1361d8:SEL-2026-00201-v2': '37c3df1c2a91ddf7ff721174615a8a25d2598dae33491cbf13262bcc74d27533',&#10;   'a0780b1361d8:SEL-2026-00201-v3': 'b1dd0ebef1e4d69e47c2561c7eb906f08f357ca3d8aea1830e48d581ec8b3497'}&#10;[+1 more line; full report in element text]">def test_frozen_selection_pdfs_unchanged():
+        ref = json.load(open("/app/memory/product/vibe1/guard_v2_end.json"))["selection_pdfs"]
+        now = {}
+        for p in DB.projects.find({"kind": "family", "name": {"$not": {"$regex": "tscheck", "$options": "i"}}}, {"_id": 0, "id": 1, "sels": 1}):
+            for s in (p.get("sels") or {}).values():
+                for v in s.get("versions") or []:
+                    now[f"{p['id']}:{v.get('ref')}"] = v.get("pdf_hash")
+&gt;       assert now == ref
+E       AssertionError: assert {'8275bbe47ca...ce433f8b9e5b'} == {'a0780b1361d...bd2b188', ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Right contains 3 more items:
+E         {'a0780b1361d8:SEL-2026-00201-v1': 'e7313441f5c92648605044f859948bc7b32fac3d26c0651ddadb7ba2d344eb2c',
+E          'a0780b1361d8:SEL-2026-00201-v2': '37c3df1c2a91ddf7ff721174615a8a25d2598dae33491cbf13262bcc74d27533',
+E          'a0780b1361d8:SEL-2026-00201-v3': 'b1dd0ebef1e4d69e47c2561c7eb906f08f357ca3d8aea1830e48d581ec8b3497'}
+E         Use -v to get more diff
+
+test_tscheck_book1_vibe2.py:42: AssertionError</failure></testcase></testsuite></testsuites>

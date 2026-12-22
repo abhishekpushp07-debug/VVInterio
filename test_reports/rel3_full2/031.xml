@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="42" time="51.835" timestamp="2026-12-22T10:12:20.384741+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_vv_c10_3_pitch" name="test_plan_rule_unit" time="0.298" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[2026-13]" time="1.497" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[2027-00]" time="0.345" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[abcd-ef]" time="0.326" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[2027-5]" time="0.131" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_jrn383_move_in_two_months" time="2.774" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_move_in_rejected[27-05]" time="0.134" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_good_and_empty_move_in_accepted" time="0.297"><failure message="AssertionError: assert (200 == 200 and '2027-09' == '2027-05'&#10;  &#10;  - 2027-05&#10;  ?       ^&#10;  + 2027-09&#10;  ?       ^)">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiJmNTlhZmE3NTlkZDk0YjI5YjVkNmVmZTg1MmM5NTI5ZCIsImV4cCI6MTc5Nzk3NzU0MX0.ANUXsfKDtHbQTQ9zXeg4oAVyKaTHXy1bxVKlHpK9sqc'}
+
+    def test_good_and_empty_move_in_accepted(tok):
+        assert call("PATCH", f"/families/{FID}", {"move_in": "2027-05"}, tok["consultant"])[0] == 200
+        s, p = call("GET", f"/families/{FID}/move-in-plan", token=tok["consultant"])
+&gt;       assert s == 200 and p["move_in"] == "2027-05"
+E       AssertionError: assert (200 == 200 and '2027-09' == '2027-05'
+E         
+E         - 2027-05
+E         ?       ^
+E         + 2027-09
+E         ?       ^)
+
+test_vv_c10_3_retest_iter30.py:35: AssertionError</failure></testcase><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_bad_stored_move_in_returns_400" time="0.132" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_whyvv_partial_row_hidden" time="0.395" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_settings_owner_only_and_validated" time="0.827"><failure message="KeyError: 'total_weeks'">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...3OWRmNzFjMDY1ZGM0MDc2OGZkYjVjYzczNTg1YjZlNyIsImV4cCI6MTc5Nzk3NzU0Mn0.MC98WO9yTEx1Cf7Re4LfAgAEzpiZFvZLuEc95041HHQ', ...}
+
+    def test_settings_owner_only_and_validated(tok):
+        cur = call("GET", "/pitch-settings", token=tok["consultant"])[1]
+        body = {"weeks": cur["weeks"], "milestones": cur["milestones"], "emi_rate_pct": 10.5}
+        assert call("PUT", "/pitch-settings", body, tok["consultant"])[0] == 403
+        assert call("PUT", "/pitch-settings", {**body, "milestones": [{"label": "All", "pct": 90}]}, tok["owner"])[0] == 400
+        assert call("PUT", "/pitch-settings", {**body, "weeks": {**cur["weeks"], "production": 40}}, tok["owner"])[0] == 400
+        s, d = call("PUT", "/pitch-settings", {**body, "weeks": {**cur["weeks"], "production": 6}}, tok["owner"])
+        assert s == 200 and d["emi_rate_pct"] == 10.5 and d["weeks"]["production"] == 6
+&gt;       assert call("GET", f"/families/{FID}/move-in-plan", token=tok["owner"])[1]["total_weeks"] == 12
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'total_weeks'
+
+test_vv_c10_3_pitch.py:59: KeyError</failure></testcase><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_whyvv_placeholder_cell_hidden" time="0.401" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_whyvv_full_rows_shown" time="0.372" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_jrn384_payment_comfort_toggle_and_privacy" time="1.093" /><testcase classname="tests.test_vv_c10_3_retest_iter30" name="test_leads_consultants_no_tscheck" time="0.161" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_bad_move_in_month_rejected" time="0.811" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn396_finder_c1102_fast_and_role_aware" time="2.643" /><testcase classname="tests.test_vv_c10_3_pitch" name="test_pres4_payment_comfort_is_sales_only" time="0.567" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn394_breadcrumbs" time="0.377" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn400_402_403_demo_dataset" time="0.217"><failure message="assert not True&#10; +  where True = any(&lt;generator object test_jrn400_402_403_demo_dataset.&lt;locals&gt;.&lt;genexpr&gt; at 0xf99d08b58ba0&gt;)">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiIwZTBiYWZhMjA0MGU0OWYxODliNTI2MGMwMzBmNDU2NSIsImV4cCI6MTc5Nzk3NzU0Nn0.OlugYBcHnYAdNg420Zh3IRkrsCQmkfuL06-2YAZDT-U'}
+
+    def test_jrn400_402_403_demo_dataset(tok):
+        names = [p["name"] for p in call("GET", "/masters/projects", token=tok["owner"])[1]["projects"]]
+        # QA1 (stale): later phases added real projects (e.g. the Owner's plan projects); the demo dataset is still all there
+        assert {"Aranya Heights", "Green Meadows", "Lotus Crest", "Skyline Residency", "Palm Grove", "Sea Breeze Towers"} &lt;= set(names)
+        from datetime import datetime, timedelta, timezone
+        from bson import ObjectId  # QA1 (isolation): tscheck projects made by the other worker during this run are archived at the end
+        fresh = {x["name"] for x in db.sites.find({"_id": {"$gte": ObjectId.from_datetime(datetime.now(timezone.utc) - timedelta(minutes=30))}}, {"name": 1})}
+&gt;       assert not any("tscheck" in n.lower() for n in names if n not in fresh)
+E       assert not True
+E        +  where True = any(&lt;generator object test_jrn400_402_403_demo_dataset.&lt;locals&gt;.&lt;genexpr&gt; at 0xf99d08b58ba0&gt;)
+
+test_vv_c10_5a_nav_demo.py:60: AssertionError</failure></testcase><testcase classname="tests.test_vv_c10b_iter25_fixes" name="test_public_price_matches_staff_paise" time="3.134" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn405_407_isolation" time="1.153" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_jrn406_remove_and_restore_without_duplicates" time="2.422" /><testcase classname="tests.test_vv_c10b_iter25_fixes" name="test_inr_grouping" time="0.024" /><testcase classname="tests.test_vv_c10b_iter25_fixes" name="test_lookup_limit_not_reset_by_spoofed_first_hop" time="0.064" /><testcase classname="tests.test_vv_c10b_iter25_fixes" name="test_flats_route_limited_30_per_min" time="19.160" /><testcase classname="tests.test_vv_c10_5a_nav_demo" name="test_include_demo_reports_audit" time="1.943" /><testcase classname="tests.test_vv_c10_3_proof" name="test_jrn381_proof_hidden_below_three_then_shown" time="5.126" /><testcase classname="tests.test_vv_c10_3_proof" name="test_jrn390_testimonials_need_consent" time="4.963" /><testcase classname="tests.test_vv_c10_3_proof" name="test_jrn391_referral_pending_earned_paid" time="1.286" /><testcase classname="tests.test_vv_c10_3_whyvv" name="test_seed_is_placeholder_and_public_hides_it" time="0.817" /><testcase classname="tests.test_vv_c10_3_whyvv" name="test_owner_edit_publishes_only_real_blocks" time="0.842" /><testcase classname="tests.test_vv_c10_3_whyvv" name="test_half_filled_comparison_row_stays_private" time="0.292" /><testcase classname="tests.test_vv_c10_3_quiz" name="test_jrn377_pairs_contrast_and_public_images" time="1.197" /><testcase classname="tests.test_vv_c10_3_quiz" name="test_scoring_saved_with_reason" time="0.770" /><testcase classname="tests.test_vv_c10_5b_viewer" name="test_jrn410_inspiration_board_public_only" time="1.534" /><testcase classname="tests.test_vv_c10b_iter25_fixes" name="test_public_film_room_images_match_or_none" time="19.965" /><testcase classname="tests.test_vv_c10_5b_viewer" name="test_jrn411_public_look_gallery_room_by_room" time="3.513" /><testcase classname="tests.test_vv_c10_3_offers" name="test_jrn385_offer_crud_and_countdown" time="2.806" /><testcase classname="tests.test_vv_c10_3_step0" name="test_public_enquiry_is_a_lead_immediately" time="1.212" /><testcase classname="tests.test_vv_c10_3_step0" name="test_residue_archived_not_deleted" time="0.154"><failure message="AssertionError: a fixture in use was archived&#10;assert not 29&#10; +  where 29 = count_documents({'id': {'$in': ['007521ad4756', '087039cd4eec', '11c7f4834edf', '1a2ce0035e29', '25ea9838cd75', '2bd894419fb9', ...]}, 'archived': True})&#10; +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'projects').count_documents&#10;[+1 more line; full report in element text]">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiI5ZTc2NjU0MzE4ZTk0Yjk0YTAwMTQyYzFhYzI2ZDFlYSIsImV4cCI6MTc5Nzk3NzU5MH0.wOyafjwQe6u3kcVFIOuWeLd4ItiCJB4KMsl_lIBURdY'}
+
+    def test_residue_archived_not_deleted(tok):
+        import archive_residue
+        from datetime import datetime, timedelta, timezone
+        # QA1 (isolation): archive only residue older than 10 min, so the other xdist worker's in-flight tscheck data is left alone
+        cut = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
+        keep = archive_residue.in_use(db)  # TST1: book1 fixtures with a live share link are never archived
+        archive_residue.run(db, before=cut, keep_fixtures=True)
+        again = archive_residue.run(db, before=cut, keep_fixtures=True)
+        assert {k: again[k] for k in ("leads", "families", "visits", "societies", "flat_types")} == {"leads": 0, "families": 0, "visits": 0, "societies": 0, "flat_types": 0}, again
+&gt;       assert not db.projects.count_documents({"id": {"$in": keep}, "archived": True}), "a fixture in use was archived"
+E       AssertionError: a fixture in use was archived
+E       assert not 29
+E        +  where 29 = count_documents({'id': {'$in': ['007521ad4756', '087039cd4eec', '11c7f4834edf', '1a2ce0035e29', '25ea9838cd75', '2bd894419fb9', ...]}, 'archived': True})
+E        +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'projects').count_documents
+E        +      where Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'projects') = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database').projects
+
+test_vv_c10_3_step0.py:58: AssertionError</failure></testcase><testcase classname="tests.test_vv_c10_3_step0" name="test_footer_reads_real_branches_else_content" time="0.471" /></testsuite></testsuites>

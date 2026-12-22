@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="44" time="53.379" timestamp="2026-12-22T01:01:00.336107+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_sel1_sdet" name="test_vv_plan_book_tv_version_agree" time="0.887" /><testcase classname="e1_tests.test_tscheck_sel1_sdet" name="test_vv_draft_pdf_living_page_and_plan_pages" time="1.566" /><testcase classname="e1_tests.test_tscheck_sel1_sdet" name="test_older_family_plan_and_confirm_keeps_sels" time="0.460" /><testcase classname="e1_tests.test_tscheck_sel1_sdet" name="test_tv_mirrors_plan_no_prices" time="0.352" /><testcase classname="e1_tests.test_tscheck_sel1_sdet" name="test_two_families_same_model_isolated" time="0.638" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked" time="3.585"><failure message="AssertionError: assert ('53ec6061-d75a-5159-b048-b1d3b82a29e3' is None)">o = &lt;httpx.Client object at 0xfe36c2fd9a50&gt;
+fx = {'vv': {'unit': '79a001a2ab96', 'model': '76a2ed54f729', 'customer': '86eb0a602f9c', 'session': 'e7246c80955f', ...}, 'older': {'family': 'e34e936f5d72', 'unit': 'f7eb7b69060b', 'session': '7ffaaeab6f78', 'living': 'LIV', ...}}
+
+    def test_vv_hearted_sofa_wins_vibe_fills_rest_rug_unticked(o, fx):
+        p = room(o.get(f"/roomplan/{fx['vv']['session']}").json(), "Living room")
+        assert p["sofa"]["label"] == "You chose ♥" and p["sofa"]["title"].lower() == "uitest specific sofa" and p["sofa"]["replaces"] == "Modern Bouclé Curved Loveseat"
+        assert p["coffee table"]["label"] == "From your vibe" and p["coffee table"]["unticked"] is False
+        assert p["coffee table"]["title"] == "Fluted Oak Drum Coffee Table" and p["coffee table"]["asset_id"] and p["coffee table"]["match"] == "exact"  # the library item's picture
+&gt;       assert p["rug"]["asset_id"] is None and p["rug"]["title"] == "Jute rug"  # no library rugs: the name, on a neutral tile
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('53ec6061-d75a-5159-b048-b1d3b82a29e3' is None)
+
+test_tscheck_sel1.py:38: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_sel1" name="test_tick_back_is_the_undo" time="0.042"><failure message="AssertionError: assert ('From your vibe' == 'From your vibe'&#10;  &#10;    From your vibe and 'Round Braided Jute Rug' == 'Jute rug'&#10;  &#10;  - Jute rug&#10;  + Round Braided Jute Rug)">o = &lt;httpx.Client object at 0xfe36c2fd9a50&gt;
+fx = {'vv': {'unit': '79a001a2ab96', 'model': '76a2ed54f729', 'customer': '86eb0a602f9c', 'session': 'e7246c80955f', ...}, 'older': {'family': 'e34e936f5d72', 'unit': 'f7eb7b69060b', 'session': '7ffaaeab6f78', 'living': 'LIV', ...}}
+
+    def test_tick_back_is_the_undo(o, fx):
+        s, living = fx["vv"]["session"], fx["vv"]["living"]
+        p = room(o.post(f"/roomplan/{s}/tick", json={"room_id": living, "category": "rug"}).json(), "Living room")
+&gt;       assert p["rug"]["label"] == "From your vibe" and p["rug"]["title"] == "Jute rug"
+E       AssertionError: assert ('From your vibe' == 'From your vibe'
+E         
+E           From your vibe and 'Round Braided Jute Rug' == 'Jute rug'
+E         
+E         - Jute rug
+E         + Round Braided Jute Rug)
+
+test_tscheck_sel1.py:45: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_sel1" name="test_older_family_look_swap_off_and_hearted" time="0.070" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_older_plan_is_exactly_customise" time="0.487" /><testcase classname="e1_tests.test_tscheck_sel1_sdet" name="test_earlier_versions_and_frozen_pdfs_unchanged" time="44.723" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_no_prices_and_every_row_has_a_source" time="0.135" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_speed_14_rooms_and_40_hearts" time="0.407" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_front_desk_may_untick_like_it_may_heart" time="0.618" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_vv_book_rooms_from_plan_and_plan_pages" time="0.293"><failure message="AssertionError: assert ('Sofa · You chose ♥' in ['Coffee table · From your vibe', 'Rug · From your vibe', 'Sofa · You chose ♥'] and 'Coffee table · From your vibe' in ['Coffee table · From your vibe', 'Rug · From your vibe', 'Sofa · You chose ♥'] and not True)&#10; +  where True = any(&lt;generator object test_vv_book_rooms_from_plan_and_plan_pages.&lt;locals&gt;.&lt;genexpr&gt; at 0xfe3680ad3b90&gt;)">o = &lt;httpx.Client object at 0xfe36c2fd9a50&gt;
+fx = {'vv': {'unit': '79a001a2ab96', 'model': '76a2ed54f729', 'customer': '86eb0a602f9c', 'session': 'e7246c80955f', ...}, 'older': {'family': 'e34e936f5d72', 'unit': 'f7eb7b69060b', 'session': '7ffaaeab6f78', 'living': 'LIV', ...}}
+
+    def test_vv_book_rooms_from_plan_and_plan_pages(o, fx):
+        s = fx["vv"]["session"]
+        bk = o.get(f"/book2/{s}/book").json()
+        living = next(p for p in bk["pages"] if p["kind"] == "selections" and p["title"] == "Living room")
+        labels = [i["label"] for i in living["items"]]
+&gt;       assert "Sofa · You chose ♥" in labels and "Coffee table · From your vibe" in labels and not any("Rug" in x for x in labels)
+E       AssertionError: assert ('Sofa · You chose ♥' in ['Coffee table · From your vibe', 'Rug · From your vibe', 'Sofa · You chose ♥'] and 'Coffee table · From your vibe' in ['Coffee table · From your vibe', 'Rug · From your vibe', 'Sofa · You chose ♥'] and not True)
+E        +  where True = any(&lt;generator object test_vv_book_rooms_from_plan_and_plan_pages.&lt;locals&gt;.&lt;genexpr&gt; at 0xfe3680ad3b90&gt;)
+
+test_tscheck_sel1.py:120: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_sel1" name="test_360_plan_pdf_gives_the_3d_pages" time="2.630" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_vibe_filled_categories_are_not_to_choose" time="0.157" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_vv_confirm_uses_the_plan" time="0.341"><failure message="assert (404 == 200)&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">o = &lt;httpx.Client object at 0xfe36c2fd9a50&gt;
+fx = {'vv': {'unit': '79a001a2ab96', 'model': '76a2ed54f729', 'customer': '86eb0a602f9c', 'session': 'e7246c80955f', ...}, 'older': {'family': 'e34e936f5d72', 'unit': 'f7eb7b69060b', 'session': '7ffaaeab6f78', 'living': 'LIV', ...}}
+
+    def test_vv_confirm_uses_the_plan(o, fx):
+        s = fx["vv"]["session"]
+        r = o.post(f"/card1/{s}/confirm", json={"anyway": True})
+        assert r.status_code == 200, r.text
+        n = r.json()["version"]["n"]
+        bk = o.get(f"/card1/{s}/versions/{n}").json()
+        assert any(p["kind"] == "planpage" for p in bk["pages"])
+        assert any("Coffee table · From your vibe" == i.get("label") for p in bk["pages"] for i in p.get("items") or [])
+        pdf = o.get(f"/card1/{s}/versions/{n}/pdf")
+&gt;       assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+E       assert (404 == 200)
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+test_tscheck_sel1.py:166: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_sel1" name="test_older_family_confirms_from_its_plan" time="0.508"><failure message="assert (404 == 200)&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">o = &lt;httpx.Client object at 0xfe36c2fd9a50&gt;
+fx = {'vv': {'unit': '79a001a2ab96', 'model': '76a2ed54f729', 'customer': '86eb0a602f9c', 'session': 'e7246c80955f', ...}, 'older': {'family': 'e34e936f5d72', 'unit': 'f7eb7b69060b', 'session': '7ffaaeab6f78', 'living': 'LIV', ...}}
+
+    def test_older_family_confirms_from_its_plan(o, fx):
+        s = fxm.OLD["session"]
+        before = json.dumps(db.projects.find_one({"id": fxm.OLD["family"]}, {"_id": 0, "sels": 1}), sort_keys=True, default=str)
+        hub = o.get(f"/card1/{s}/hub").json()
+        assert hub["older"] is True and hub["vv"] is False and hub["version"] is None
+        r = o.post(f"/card1/{s}/confirm", json={"anyway": False})
+        assert r.status_code == 200, r.text
+        d = r.json()
+        assert d["older"] and d["version"]["n"] == 1 and d["version"]["changed"] is False
+        bk = o.get(f"/card1/{s}/versions/1").json()
+        living = [i for p in bk["pages"] if p["kind"] == "selections" and p["title"].startswith("Living") for i in p["items"]]
+        labels = [i["label"] for i in living]
+        assert "Coffee table · You chose ♥" in labels and "Sofa · Your swap" in labels and not any(x and x.startswith("Tv unit") for x in labels)
+        pdf = o.get(f"/card1/{s}/versions/1/pdf")
+&gt;       assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+E       assert (404 == 200)
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+test_tscheck_sel1.py:190: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_sel1" name="test_vv_flat_without_model_still_says_so" time="0.333"><failure message="AssertionError: assert {'vv': False,...ces': [], ...} == {'vv': False}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Left contains 8 more items:&#10;  {'hash': 'df3aa9dcfd08dd60bc605f12fc54e3cd30ef063f5b502b7180de45c36cda2d9b',&#10;   'missing': [],&#10;   'n_missing': 0,&#10;   'older': True,...&#10;  &#10;  ...Full output truncated, use '-vv' to show">o = &lt;httpx.Client object at 0xfe36c2fd9a50&gt;
+
+    def test_vv_flat_without_model_still_says_so(o):
+        from gal2_borrow import borrow, give_back
+        b = borrow(o, "SEL1nm", model=False)
+        try:
+            sid = o.post(f"/vv/customers/{b['Olive']['customer']}/present", json={"unit_id": b["Olive"]["unit"]}).json()["id"]
+&gt;           assert o.get(f"/card1/{sid}/hub").json() == {"vv": False}
+E           AssertionError: assert {'vv': False,...ces': [], ...} == {'vv': False}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Left contains 8 more items:
+E             {'hash': 'df3aa9dcfd08dd60bc605f12fc54e3cd30ef063f5b502b7180de45c36cda2d9b',
+E              'missing': [],
+E              'n_missing': 0,
+E              'older': True,...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_tscheck_sel1.py:201: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_sel1" name="test_untick_after_confirm_is_changed_since" time="0.602" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_a_version_made_before_sel1_is_not_changed_by_the_release" time="0.090" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_skip_only_a_vibe_product_of_this_flat" time="0.199" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_board_matching_rules_are_strict" time="0.063" /><testcase classname="e1_tests.test_tscheck_sel1" name="test_staff_pick_a_picture_for_everyone_with_undo" time="0.040"><failure message="AssertionError: assert ('53ec6061-d75a-5159-b048-b1d3b82a29e3' is None)">o = &lt;httpx.Client object at 0xfe36c2fd9a50&gt;
+fx = {'vv': {'unit': '79a001a2ab96', 'model': '76a2ed54f729', 'customer': '86eb0a602f9c', 'session': 'e7246c80955f', ...}, 'older': {'family': 'e34e936f5d72', 'unit': 'f7eb7b69060b', 'session': '7ffaaeab6f78', 'living': 'LIV', ...}}
+
+    def test_staff_pick_a_picture_for_everyone_with_undo(o, fx):
+        s = fx["vv"]["session"]
+        rug = next(p for r in o.get(f"/roomplan/{s}").json()["rooms"] for p in r["products"] if p.get("board_item") == "Jute rug")
+&gt;       assert rug["asset_id"] is None and rug["board"] == "USEL1T"
+E       AssertionError: assert ('53ec6061-d75a-5159-b048-b1d3b82a29e3' is None)
+
+test_tscheck_sel1.py:256: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_sim2" name="test_present_new_and_choose_family" time="1.114" /><testcase classname="e1_tests.test_tscheck_sim2" name="test_family_size_edit_leaves_master" time="0.687" /><testcase classname="e1_tests.test_tscheck_sim2" name="test_best_fit_badges_and_tv" time="7.321" /><testcase classname="e1_tests.test_tscheck_sim2" name="test_guest_no_sizes_hint_and_fm2b_off" time="0.181" /><testcase classname="e1_tests.test_tscheck_sim1" name="test_society_towers_flat_copy_shared_inherit" time="1.258" /><testcase classname="e1_tests.test_tscheck_sim1" name="test_delete_undo_and_family_refusal" time="0.738" /><testcase classname="e1_tests.test_tscheck_sim1" name="test_existing_societies_and_roles" time="0.557" /><testcase classname="e1_tests.test_tscheck_space1" name="test_status_and_summary_agree_with_engine" time="0.703" /><testcase classname="e1_tests.test_tscheck_space1" name="test_layers_and_meeting_payload" time="0.234" /><testcase classname="e1_tests.test_tscheck_space1" name="test_quantities_owner_consultant_only" time="0.577" /><testcase classname="e1_tests.test_tscheck_rel2_health" name="test_cat1_rebuild_never_empty_and_idempotent" time="11.142" /><testcase classname="e1_tests.test_tscheck_rel2_health" name="test_drop_orphans_after_purge" time="0.009"><failure message="RuntimeError: Event loop is closed">def test_drop_orphans_after_purge():
+        import mas1
+        lid = "rel2-orphan-layout"
+        db.packages.insert_one({"id": "rel2-orphan-pkg", "layout_id": lid})
+        db.package_revs.insert_one({"package_id": "rel2-orphan-pkg", "rev": 1})  # an older revision without layout_id
+        db.fit_rooms.insert_one({"id": "rel2-orphan-room", "layout_id": lid})
+        try:
+&gt;           n = asyncio.run(mas1.drop_orphans(lid))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_tscheck_rel2_health.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+conftest.py:47: in &lt;lambda&gt;
+    asyncio.run = lambda coro, **kw: arun(coro)
+                                     ^^^^^^^^^^
+conftest.py:44: in arun
+    return LOOP.run_until_complete(coro)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+../mas1.py:343: in drop_orphans
+    if not lid or await db.layouts.find_one({"id": lid}, {"_id": 1}):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/motor/metaprogramming.py:75: in method
+    return framework.run_on_executor(
+/root/.venv/lib/python3.11/site-packages/motor/frameworks/asyncio/__init__.py:85: in run_on_executor
+    return loop.run_in_executor(_EXECUTOR, functools.partial(fn, *args, **kwargs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/asyncio/base_events.py:817: in run_in_executor
+    self._check_closed()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_UnixSelectorEventLoop running=False closed=True debug=False&gt;
+
+    def _check_closed(self):
+        if self._closed:
+&gt;           raise RuntimeError('Event loop is closed')
+E           RuntimeError: Event loop is closed
+
+/usr/local/lib/python3.11/asyncio/base_events.py:520: RuntimeError</failure></testcase><testcase classname="e1_tests.test_tscheck_rights_replace" name="test_rights_variants_replace_restore_hide" time="1.049" /><testcase classname="e1_tests.test_tscheck_sim1_archived_family_delete" name="test_flat_with_only_archived_family_can_be_deleted_and_undone" time="0.660" /><testcase classname="e1_tests.test_tscheck_space1_handoff" name="test_handoff_zip_owner_only" time="0.790" /><testcase classname="e1_tests.test_tscheck_rel3_robust" name="test_session_signed_out_is_200_null" time="0.268" /><testcase classname="e1_tests.test_tscheck_rel3_robust" name="test_odd_rows_never_500" time="2.964" /><testcase classname="e1_tests.test_tscheck_rel3_robust" name="test_live_setup_hj_target_reads_the_bundle_pointer" time="0.056" /><testcase classname="e1_tests.test_tscheck_rel3_robust" name="test_missing_file_is_404_outage_is_502" time="0.000" /><testcase classname="e1_tests.test_tscheck_rel3_robust" name="test_safeimg_reupload_is_not_a_nested_button" time="0.001" /></testsuite></testsuites>

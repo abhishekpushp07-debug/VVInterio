@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="43" time="24.266" timestamp="2026-12-22T00:49:09.719532+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_signed_out_401" time="0.318" /><testcase classname="e1_tests.test_tscheck_live1" name="test_report_is_deduplicated_and_checked_server_side" time="1.887" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_gallery_total" time="1.164" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_gallery_rejects_absent" time="2.491" /><testcase classname="e1_tests.test_tscheck_live1" name="test_roles" time="1.463" /><testcase classname="e1_tests.test_tscheck_live1" name="test_reupload_keeps_id_and_key_and_undo_restores" time="0.551" /><testcase classname="e1_tests.test_tscheck_live1" name="test_mark_as_gone_and_guard" time="0.243" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_gallery_approved_present" time="1.087" /><testcase classname="e1_tests.test_tscheck_live1" name="test_live_setup_state_and_dismiss" time="1.118" /><testcase classname="e1_tests.test_tscheck_live1" name="test_import_job_progress_single_run_failure_resume_undo" time="13.243" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_library" time="0.238" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_mb474_title" time="0.118" /><testcase classname="e1_tests.test_tscheck_m57_t1" name="test_paid_ai" time="0.097" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_held_tab_needs_and_rights" time="0.572" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_failed_renders_in_plain_words" time="0.032" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_edge_fix_template_and_redrafts" time="0.071" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_meeting_shows_only_approved" time="0.138" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_approved_rights_and_hero_reuse" time="0.017" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_pack_v8_add_only_approved" time="0.136" /><testcase classname="e1_tests.test_tscheck_mbr2" name="test_review_phases_kept_apart" time="0.142" /><testcase classname="e1_tests.test_tscheck_live2" name="test_health_origin_ok" time="0.064" /><testcase classname="e1_tests.test_tscheck_live2" name="test_sliding_session_renews_at_half_life_and_stops_at_7_days" time="0.377" /><testcase classname="e1_tests.test_tscheck_live2" name="test_logo_full_mark_favicons_and_brand" time="1.557" /><testcase classname="e1_tests.test_tscheck_live2" name="test_new_pdfs_carry_the_logo" time="2.957" /><testcase classname="e1_tests.test_tscheck_live1_p38" name="test_live_setup_steps_tick_from_state" time="0.582" /><testcase classname="e1_tests.test_tscheck_live1_p38" name="test_home_jewels_page_hearted_only_with_credit" time="1.891" /><testcase classname="e1_tests.test_tscheck_live1_p38" name="test_no_jewels_no_page" time="1.929" /><testcase classname="e1_tests.test_tscheck_mas1" name="test_library_search_and_usage" time="0.511" /><testcase classname="e1_tests.test_tscheck_mas1" name="test_create_without_project_dup_edit_delete_restore" time="1.244" /><testcase classname="e1_tests.test_tscheck_mas1" name="test_reuse_add_flats_and_warn_and_refuse" time="0.612" /><testcase classname="e1_tests.test_tscheck_m57i" name="test_compose_caps_and_blocked" time="0.133"><failure message="json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">def test_compose_caps_and_blocked():
+        use = _shown()
+        busy = next(p for p, n in use.items() if n &gt;= 3)
+        clean = next(p["id"] for p in DB.pictures.find({"status": "Approved", "reuse_blocked": {"$exists": False}, "asset_id": {"$exists": True}}, {"id": 1}) if p["id"] not in use)
+        blocked = DB.pictures.find_one({"reuse_blocked": {"$exists": True}, "status": "Approved"}, {"id": 1})["id"]
+        g = lambda *ids: {"hero": {"picture_id": ids[0]}, **{f"r{i}": {"picture_id": x} for i, x in enumerate(ids[1:])}}
+        cases = {"clean": g(clean), "busy_hero": g(busy), "busy_tile": g(clean, busy), "rejected": g(clean, "c1dd55cefecc"), "blocked": g(clean, blocked)}
+&gt;       out = json.loads(subprocess.run(["python", "-c", PROBE, json.dumps({"cases": cases, "ids": [busy, clean]})], capture_output=True, text=True, timeout=120).stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_tscheck_m57i.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;json.decoder.JSONDecoder object at 0xfe4675c38550&gt;, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+&gt;           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/local/lib/python3.11/json/decoder.py:355: JSONDecodeError</failure></testcase><testcase classname="e1_tests.test_tscheck_live1" name="test_job_functions_on_a_throwaway_db_resume_and_rerun" time="3.075" /><testcase classname="e1_tests.test_tscheck_m57i" name="test_composers_use_the_caps" time="0.004" /><testcase classname="e1_tests.test_tscheck_mb23r_builder" name="test_review_rules" time="1.057" /><testcase classname="e1_tests.test_tscheck_mb23r_builder" name="test_meeting_only_approved_with_credits" time="0.316" /><testcase classname="e1_tests.test_tscheck_live2_frozen_pdf" name="test_old_frozen_pdf_unchanged" time="0.531" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m1_review_rounds" time="0.256"><failure message="assert 209 == 210&#10; +  where 209 = sum(&lt;generator object test_m1_review_rounds.&lt;locals&gt;.&lt;genexpr&gt; at 0xfdde5997cd40&gt;)">owner = &lt;httpx.Client object at 0xfdde0bb0f2d0&gt;
+
+    def test_m1_review_rounds(owner):
+        r = owner.get("/mb23/review")
+        assert r.status_code == 200, r.text
+        d = r.json()
+        assert [x["round"] for x in d["rounds"]] == [1, 2, 3, 4, 5]
+&gt;       assert sum(x["approved"] for x in d["rounds"]) == 210
+E       assert 209 == 210
+E        +  where 209 = sum(&lt;generator object test_m1_review_rounds.&lt;locals&gt;.&lt;genexpr&gt; at 0xfdde5997cd40&gt;)
+
+test_tscheck_mb23r.py:19: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m1_reject_requires_reason" time="0.096" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m2_credits_and_palette" time="0.069" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m3_gating" time="0.387" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m3_toggle_restores_exact" time="0.001"><failure message="AssertionError: assert 'rejected' == 'approved'&#10;  &#10;  - approved&#10;  + rejected">owner = &lt;httpx.Client object at 0xfdde0bb0f2d0&gt;
+
+    def test_m3_toggle_restores_exact(owner):
+        code = "MB-001"
+        keys = {"mb23_review": 1, "mb23_status": 1, "hidden": 1, "_id": 0}
+        snap = db.boards.find_one({"code": code}, keys)
+&gt;       assert snap["mb23_status"] == "approved"
+E       AssertionError: assert 'rejected' == 'approved'
+E         
+E         - approved
+E         + rejected
+
+test_tscheck_mb23r.py:66: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m4_rights" time="0.293" /><testcase classname="e1_tests.test_tscheck_mb23r" name="test_m5_m6_originals_and_spend" time="0.009"><failure message="AssertionError: assert 17653 == 1488&#10; +  where 17653 = count_documents({'kind': {'$nin': ['mbr3_image', 'mbr4_image', 'mbr5_image', 'vibe2_image', 'vibe3_image', 'mbr6_image', ...]}})&#10; +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls').count_documents&#10;[+1 more line; full report in element text]">owner = &lt;httpx.Client object at 0xfdde0bb0f2d0&gt;
+
+    def test_m5_m6_originals_and_spend(owner):
+&gt;       assert db.ai_calls.count_documents({"kind": {"$nin": ["mbr3_image", "mbr4_image", "mbr5_image", "vibe2_image", "vibe3_image", "mbr6_image", "mbr6b_image"]}}) == 1488  # own ledgers (VIBE2/3, MBR6) excluded;  # MBR3 (P15) + MBR4 (P16) spend under their shared ₹1,500 cap
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 17653 == 1488
+E        +  where 17653 = count_documents({'kind': {'$nin': ['mbr3_image', 'mbr4_image', 'mbr5_image', 'vibe2_image', 'vibe3_image', 'mbr6_image', ...]}})
+E        +    where count_documents = Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls').count_documents
+E        +      where Collection(Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database'), 'ai_calls') = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'test_database').ai_calls
+
+test_tscheck_mb23r.py:93: AssertionError</failure></testcase></testsuite></testsuites>

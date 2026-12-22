@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="3" failures="14" skipped="0" tests="100" time="125.880" timestamp="2026-12-22T01:11:12.174838+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_gal1_gallery_api" name="test_studio_gallery_9_and_unmapped" time="0.657"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-0531C1785695&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def test_studio_gallery_9_and_unmapped(owner):
+&gt;       g = gal(owner)
+            ^^^^^^^^^^
+
+test_gal1_gallery_api.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-0531C1785695"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_fol1_followups_iter73" name="test_shape_and_route_order" time="2.231" /><testcase classname="tests.test_gal1_gallery_api" name="test_frontdesk_consultant_cannot_map" time="0.923"><failure message="KeyError: 'can_edit'">fd = &lt;requests.sessions.Session object at 0xfe9100edcf10&gt;
+
+    def test_frontdesk_consultant_cannot_map(fd):
+        for s in (fd, login("consultant@vvinterio.test")):
+            r = s.put(f"{BASE}/vv/models/{OLIVE_M}/gallery/map", json={"room": "Ensuite", "skip": True})
+            assert r.status_code == 403, r.text
+            g = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery").json()
+&gt;           assert g["can_edit"] is False
+                   ^^^^^^^^^^^^^
+E           KeyError: 'can_edit'
+
+test_gal1_gallery_api.py:58: KeyError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_estimator_no_present" time="0.426" /><testcase classname="tests.test_gal1_gallery_api" name="test_broken_link_nothing_changes" time="0.074"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-2447437E29A9&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def test_broken_link_nothing_changes(owner):
+&gt;       before = [i["id"] for i in gal(owner)["items"]]
+                                   ^^^^^^^^^^
+
+test_gal1_gallery_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-2447437E29A9"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_refresh_apply_undo" time="0.072"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-A4B4AACFA799&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def test_refresh_apply_undo(owner):
+        r = owner.post(f"{BASE}/vv/models/{OLIVE_M}/gallery/refresh", json={"url": "http://127.0.0.1:8765/olive-b/"})
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-A4B4AACFA799"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:78: AssertionError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_map_and_skip_then_clear" time="0.066"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-BA642FD68133&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def test_map_and_skip_then_clear(owner):
+&gt;       g = gal(owner)
+            ^^^^^^^^^^
+
+test_gal1_gallery_api.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-BA642FD68133"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[owner@vvinterio.test-200]" time="0.485" /><testcase classname="tests.test_gal1_gallery_api" name="test_order_remove_add" time="0.278"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-7E7E99E19CC2&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def test_order_remove_add(owner):
+&gt;       ids = [i["id"] for i in gal(owner)["items"]]
+                                ^^^^^^^^^^
+
+test_gal1_gallery_api.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xfe9103a30950&gt;
+
+    def gal(s):
+        r = s.get(f"{BASE}/vv/models/{OLIVE_M}/gallery")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-7E7E99E19CC2"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:36: AssertionError</failure></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_meeting_gallery_and_plans" time="0.077"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Family not found&quot;,&quot;reference&quot;:&quot;VV-CA7BF5689027&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code&quot;">fd = &lt;requests.sessions.Session object at 0xfe9100edcf10&gt;
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-CA7BF5689027"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:140: AssertionError</error></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_bad_gal_patch_no_500" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Family not found&quot;,&quot;reference&quot;:&quot;VV-CA7BF5689027&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code&quot;">fd = &lt;requests.sessions.Session object at 0xfe9100edcf10&gt;
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-CA7BF5689027"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:140: AssertionError</error></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_tv_gallery" time="0.000"><error message="failed on setup with &quot;AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Family not found&quot;,&quot;reference&quot;:&quot;VV-CA7BF5689027&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code&quot;">fd = &lt;requests.sessions.Session object at 0xfe9100edcf10&gt;
+
+    @pytest.fixture(scope="module")
+    def sid(fd):
+        r = fd.post(f"{BASE}/families/{OLIVE_F}/present")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Family not found","reference":"VV-CA7BF5689027"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_gal1_gallery_api.py:140: AssertionError</error></testcase><testcase classname="tests.test_gal1_gallery_api" name="test_pearl_no_gallery" time="0.119"><failure message="KeyError: 'id'">fd = &lt;requests.sessions.Session object at 0xfe9100edcf10&gt;
+
+    def test_pearl_no_gallery(fd):
+&gt;       s = fd.post(f"{BASE}/families/{PEARL_F}/present").json()["id"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+test_gal1_gallery_api.py:184: KeyError</failure></testcase><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[consultant@vvinterio.test-200]" time="0.678" /><testcase classname="tests.test_fol2_notes_iter75" name="test_group_order_and_card_fields" time="1.594" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[sales.manager@vvinterio.test-200]" time="0.513" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[estimator@vvinterio.test-403]" time="0.533" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[designer@vvinterio.test-403]" time="0.596" /><testcase classname="tests.test_fol2_notes_iter75" name="test_timeline_exact_and_one_per_note" time="2.812" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[frontdesk@vvinterio.test-403]" time="0.538" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[publisher@vvinterio.test-403]" time="0.471" /><testcase classname="tests.test_fol1_followups_iter73" name="test_roles[finance.maker@vvinterio.test-403]" time="0.685" /><testcase classname="tests.test_fol1_followups_iter73" name="test_signed_out_401" time="0.299" /><testcase classname="tests.test_fol1_followups_iter73" name="test_opened_today_via_public_open" time="1.089" /><testcase classname="tests.test_fol2_notes_iter75" name="test_validation_edges" time="1.518" /><testcase classname="tests.test_fol1_followups_iter73" name="test_ist_boundary" time="1.026" /><testcase classname="tests.test_fol2_notes_iter75" name="test_callback_full_cycle" time="1.274" /><testcase classname="tests.test_fol1_followups_iter73" name="test_opened_today_two_links_same_number" time="1.178" /><testcase classname="tests.test_fol2_notes_iter75" name="test_callback_removes_from_opened_today" time="0.946" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_boundaries_and_resend" time="1.621" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[estimator@vvinterio.test-403]" time="1.245" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_revoked_newest_falls_back" time="1.252" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[designer@vvinterio.test-403]" time="1.256" /><testcase classname="tests.test_fol1_followups_iter73" name="test_expiring_two_versions" time="1.154" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[frontdesk@vvinterio.test-403]" time="1.428" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_rules_and_resend_48h" time="1.202" /><testcase classname="tests.test_fol2_notes_iter75" name="test_roles_all_three_endpoints[None-401]" time="0.935" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_excludes_used_as_deal" time="0.702" /><testcase classname="tests.test_fol2_notes_iter75" name="test_unknown_and_archived_404" time="0.967" /><testcase classname="tests.test_fol1_followups_iter73" name="test_silent_latest_version_only" time="1.062" /><testcase classname="tests.test_hrt1_heart_t1" name="test_family_a_hearts" time="0.506" /><testcase classname="tests.test_hrt1_heart_t1" name="test_isolation_b" time="0.115" /><testcase classname="tests.test_fol1_followups_iter73" name="test_draft_not_listed_and_resend_refused" time="0.651" /><testcase classname="tests.test_hrt1_heart_t1" name="test_unauth_401" time="0.134" /><testcase classname="tests.test_hrt1_heart_t1" name="test_remove_undo" time="0.505" /><testcase classname="tests.test_hrt1_heart_t1" name="test_move_undo" time="0.683" /><testcase classname="tests.test_hrt1_heart_t1" name="test_move_look_clash_409" time="0.352" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_check_fills_files" time="0.944" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_recheck_no_duplicates" time="0.652" /><testcase classname="tests.test_hrt1_heart_t1" name="test_errors" time="0.674" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_download_attachment" time="0.316" /><testcase classname="tests.test_hrt1_heart_t1" name="test_older_earlier_readonly" time="0.078"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Presentation not found&quot;,&quot;reference&quot;:&quot;VV-AD1D9D4067DA&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">s = &lt;requests.sessions.Session object at 0xfe90fc2a3850&gt;
+
+    def test_older_earlier_readonly(s):
+&gt;       d = heart(s, OLD)
+            ^^^^^^^^^^^^^
+
+test_hrt1_heart_t1.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = &lt;requests.sessions.Session object at 0xfe90fc2a3850&gt;, sid = None
+
+    def heart(s, sid):
+        r = s.get(f"{BASE_URL}/api/hrt1/{sid}/heart")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Presentation not found","reference":"VV-AD1D9D4067DA"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_hrt1_heart_t1.py:29: AssertionError</failure></testcase><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_download_unknown_and_unauth" time="0.586" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_your_flat_tour_files" time="0.359" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_use_as_plan_then_restore_owner" time="2.077" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_layout_roles" time="3.009" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_file_rules" time="3.225" /><testcase classname="tests.test_fm1b_plans.TestTourFiles" name="test_use_as_plan_roles_and_404" time="0.755" /><testcase classname="tests.test_fm2_warnings" name="test_kitchen_card_on_bedroom_warns" time="0.674" /><testcase classname="tests.test_fm2_warnings" name="test_bedroom_card_on_bedroom_no_room_warning" time="0.282" /><testcase classname="tests.test_fm2_warnings" name="test_ceiling_closeups_on_false_ceiling_no_room_warning" time="0.402" /><testcase classname="tests.test_fm2_warnings" name="test_ceiling_closeup_on_beds_does_warn" time="0.163" /><testcase classname="tests.test_fm2_warnings" name="test_tv_wardrobe_walls_on_storage_no_room_warning" time="0.563" /><testcase classname="tests.test_fm2_warnings" name="test_dining_on_living_and_dining_no_warning_but_bedroom_warns" time="0.277" /><testcase classname="tests.test_fm2_warnings" name="test_curated_25_zero_warnings" time="14.895" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_unit_three_replacements_all_restorable" time="5.621" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_delete_then_restore" time="1.025" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_remove_type_plan_hides_plans" time="0.620" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_same_filename_different_content" time="1.248" /><testcase classname="tests.test_fm1b_plans.TestPlanHistory" name="test_history_requires_scope" time="0.820" /><testcase classname="tests.test_fol1_followups_iter74" name="test_revoked_v2_link_card_v2_and_resend_targets_v2" time="2.022" /><testcase classname="tests.test_fol1_followups_iter74" name="test_used_as_deal_via_api_not_expiring" time="1.080" /><testcase classname="tests.test_fol1_followups_iter74" name="test_v1_used_as_deal_while_v2_sent" time="1.210" /><testcase classname="tests.test_fol1_followups_iter74" name="test_opened_today_latest_open_and_no_dupes" time="1.227" /><testcase classname="tests.test_fol1_followups_iter74" name="test_no_duplicate_numbers_in_any_group" time="0.105" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_library_with_warnings" time="0.527" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_library_roles" time="0.456" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_choose_meeting_history_undo" time="0.617"><failure message="assert None is not None">self = &lt;test_fm2_curation.TestChoose object at 0xf8372c3d0150&gt;
+OH = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiI5MjBjYWY2OWUwNzI0OWViOWY5M2Y1NTJmOGEzNDEwMCIsImV4cCI6MTc5Nzk0NTExNH0.j_sXZEDJysDY3NCDjX8y-wkgbTtWYO5xidTm3yG1IAQ'}
+
+    def test_choose_meeting_history_undo(self, OH):
+        before = mopt(meet(OH), OID)
+&gt;       assert before is not None
+E       assert None is not None
+
+test_fm2_curation.py:91: AssertionError</failure></testcase><testcase classname="tests.test_fm2_curation.TestChoose" name="test_choose_unknown_and_unapproved_vv" time="0.420" /><testcase classname="tests.test_fm2_curation.TestChoose" name="test_undo_nothing_409" time="0.258" /><testcase classname="tests.test_fm2_curation.TestKitBulkVV" name="test_needed_ranked" time="9.345" /><testcase classname="tests.test_fm2_curation.TestKitBulkVV" name="test_coverage" time="6.347" /><testcase classname="tests.test_fm2_curation.TestKitBulkVV" name="test_kit_bulk_approve_reject" time="3.373"><failure message="TypeError: 'NoneType' object is not subscriptable">self = &lt;test_fm2_curation.TestKitBulkVV object at 0xfe90ff3be110&gt;
+OH = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiJkYTczZTU3YWMyNWY0MmUzOTE5ZjMyMmE0NDM3YzdkYyIsImV4cCI6MTc5Nzk0NTExNn0.enRvDLd3GQsJIJgkpiH0slCaP5bxCoPPhm2_SC953-k'}
+DH = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTg0NDIyZC1kZTkzLTQ3MTgtYTI2Ny05ZTQ3NTJiYzA...kiOiI2OGE3Y2M1YjY4YWE0YjJjODgzYWYzMGM1ZjE4Mjk0YiIsImV4cCI6MTc5Nzk0NTEyOX0.WUjPTUtuSnRvVtGfb-ZytziSsM1t3JkpyTscnAkT1ic'}
+SH = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkMDg4YTIxYS0yODk5LTQwZDMtYjk3YS1jMzY3MTA4NTY...kiOiJhNDYxMTdhYzRjN2M0MTU1Yjk2NmNlOWQxMmEwMGJhYiIsImV4cCI6MTc5Nzk0NTEzMH0.m4xpEEq4rLSByZhlV5Q7U5oNqi2Y2ZLbt-fNcbCfeRc'}
+
+    def test_kit_bulk_approve_reject(self, OH, DH, SH):
+        r = requests.get(f"{BASE}/fm2/layouts/{L}/kit.zip", headers=OH, timeout=180)
+        assert r.status_code == 200 and r.headers["content-type"] == "application/zip"
+        z = zipfile.ZipFile(io.BytesIO(r.content))
+        names = z.namelist()
+        assert "README.txt" in names
+        folder = next(n.split("/")[0] for n in names if OID.split("-")[-1] and "_Beds_6/" in n and "Bedroom_" in n)
+        kit = folder.split("_")[0]
+        assert {f"{folder}/prompt.txt", f"{folder}/sketch.png", f"{folder}/greybox.png"} &lt;= set(names)
+        assert kit in z.read("README.txt").decode()
+        assert z.read(f"{folder}/sketch.png")[:4] == b"\x89PNG"
+        files = [("files", (f"bedroom_{kit}_v1.jpg", jpg("white"), "image/jpeg")), ("files", ("TEST_nocode.jpg", jpg("grey"), "image/jpeg"))]
+        b = requests.post(f"{BASE}/fm2/bulk-drop", headers=DH, files=files, timeout=120)
+        assert b.status_code == 200, b.text
+        out = b.json()
+        assert len(out["placed"]) == 1 and out["missed"][0]["file"] == "TEST_nocode.jpg"
+        pl = out["placed"][0]
+        MADE.append(pl["picture_id"])
+        oid, vid = pl["oid"], pl["picture_id"]
+        print("placed on", oid)
+&gt;       assert mopt(meet(OH), oid)["source"] != "VV visualisation" or True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+test_fm2_curation.py:255: TypeError</failure></testcase><testcase classname="tests.test_fm2_retest.TestShare" name="test_share_choose_history_undo_null" time="18.824" /><testcase classname="tests.test_hj3_moment_tv" name="test_moment" time="1.432"><failure message="assert (None)">s = &lt;requests.sessions.Session object at 0xfe91115145d0&gt;
+
+    def test_moment(s):
+        rid = study(s)
+        t = tv(s)
+        assert "moment" not in requests.get(f"{BASE}/public/tv/state?token={t}", timeout=60).json()
+        pick = {"key": "uhj3:wallart", "kind": "specific", "title": "Wall art pick", "rooms": [rid], "category_name": "Wall art"}
+        r = s.post(f"{BASE}/card1/{SID}/heart", json=pick, timeout=60)
+        assert r.status_code == 200, r.text
+        c = r.json()["complete"]
+&gt;       assert c and c["message"] == "Study is complete — see Home Jewels for Study"
+E       assert (None)
+
+test_hj3_moment_tv.py:40: AssertionError</failure></testcase><testcase classname="tests.test_hj3_moment_tv" name="test_tv_jewels" time="0.766" /><testcase classname="tests.test_fm2_retest.TestShare" name="test_twin_own_choice_then_undo_then_null" time="2.159" /><testcase classname="tests.test_hj3_moment_tv" name="test_settings_perms" time="0.708" /><testcase classname="tests.test_fm2_retest.TestShare" name="test_curated_choices_untouched" time="0.008" /><testcase classname="tests.test_fm2_curation.TestCaptionNote" name="test_caption_note_never_in_meeting_or_tv" time="2.921"><failure message="TypeError: 'NoneType' object is not subscriptable">self = &lt;test_fm2_curation.TestCaptionNote object at 0xfe90ff3addd0&gt;
+OH = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiI4MTZjYTk4ZjA5ZGI0MjlmYTllMjRlZTg4YWNkYTFkOCIsImV4cCI6MTc5Nzk0NTEzN30.aJHDv2ixKhHbigaq6A1CtVbshr-VlZTEyWI3qapTyTo'}
+DH = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTg0NDIyZC1kZTkzLTQ3MTgtYTI2Ny05ZTQ3NTJiYzA...kiOiJlYjRjOWRmNDIzOWU0YjViODVjNDExMDc3ZTM1YWExOSIsImV4cCI6MTc5Nzk0NTEzN30.mHGbHIR6mssbHCKhCIuuG0BOipK8cSyzNJW5mAKxggA'}
+
+    def test_caption_note_never_in_meeting_or_tv(self, OH, DH):
+        cap, note = f"TEST_caption {STAMP}", f"TEST_secret_note_{STAMP}"
+        r = requests.patch(f"{BASE}/fm2/options/{OID}", headers=DH, json={"caption": cap, "note": note})
+        assert r.status_code == 200, r.text
+        s0 = requests.get(f"{BASE}/present/{SID}", headers=OH).json()
+        try:
+            d = meet(OH)
+&gt;           assert mopt(d, OID)["caption"] == cap
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: 'NoneType' object is not subscriptable
+
+test_fm2_curation.py:131: TypeError</failure></testcase><testcase classname="tests.test_fm2_curation.TestCaptionNote" name="test_caption_too_long_and_role" time="0.594" /><testcase classname="tests.test_fm2_curation.TestFM1bMinors" name="test_your_flat_family_check" time="0.304" /><testcase classname="tests.test_fm2_curation.TestFM1bMinors" name="test_archive_undo_restores_flat_plan" time="1.418" /><testcase classname="tests.test_fm2_curation.TestFlatCuration" name="test_hide_pin_order_made_for_and_undo" time="6.979" /><testcase classname="tests.test_fm1b_plans" name="test_your_flat_refuses_a_foreign_flat" time="0.654" /><testcase classname="tests.test_fm2_curation.TestFlatCuration" name="test_patch_unknown_layout_and_undo_409" time="0.283" /><testcase classname="tests.test_fm2_curation.TestTags" name="test_tag_fix_and_invalid" time="3.434" /><testcase classname="tests.test_fm2_retest.TestState" name="test_coverage_owner_3bhk" time="7.474" /><testcase classname="tests.test_fm2_retest.TestState" name="test_no_tscheck_fm2_layouts_and_card_clean" time="0.005"><failure message="AssertionError: assert False&#10; +  where False = &lt;function exists at 0xf83737bc3420&gt;('/app/test_reports/fm2/curation_sheet.jpg')&#10; +    where &lt;function exists at 0xf83737bc3420&gt; = &lt;module 'posixpath' (frozen)&gt;.exists&#10; +      where &lt;module 'posixpath' (frozen)&gt; = os.path">self = &lt;test_fm2_retest.TestState object at 0xf8372c3f9290&gt;
+
+    def test_no_tscheck_fm2_layouts_and_card_clean(self):
+        assert DB.layouts.count_documents({"name": {"$regex": "^tscheck-fm2", "$options": "i"}, "archived": {"$ne": True}}) == 0  # QA1: archived = test residue already put away
+        assert not (DB.fit_cards.find_one({"id": "0b7666601fca"}, {"_id": 0, "tag_fixes": 1}) or {}).get("tag_fixes")
+&gt;       assert os.path.exists("/app/test_reports/fm2/curation_sheet.jpg")
+E       AssertionError: assert False
+E        +  where False = &lt;function exists at 0xf83737bc3420&gt;('/app/test_reports/fm2/curation_sheet.jpg')
+E        +    where &lt;function exists at 0xf83737bc3420&gt; = &lt;module 'posixpath' (frozen)&gt;.exists
+E        +      where &lt;module 'posixpath' (frozen)&gt; = os.path
+
+test_fm2_retest.py:213: AssertionError</failure></testcase><testcase classname="tests.test_fm2_retest.TestBulkDrop" name="test_bulk_drop_20_fast_and_progress" time="52.149"><failure message="assert 20 &gt; 20">self = &lt;test_fm2_retest.TestBulkDrop object at 0xfe90ff3c7250&gt;
+OH = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiJiZGNmOTExYWE3OTE0OWY0OWMxOGU5MmZjMWY0ZDU0ZCIsImV4cCI6MTc5Nzk0NTE1Mn0.-8PiMWrw2wdquza8lZ-9Jd0ImyYhZNdgEVA1ILCQzkc'}
+
+    def test_bulk_drop_20_fast_and_progress(self, OH):
+        z = requests.get(f"{BASE}/fm2/layouts/{L}/kit.zip", headers=OH, timeout=120)
+        assert z.status_code == 200, z.text[:200]
+        names = zipfile.ZipFile(io.BytesIO(z.content)).namelist()
+        codes = sorted({m.group(1) for n in names for m in [re.match(r"^(K[0-9A-F]{6})_", n)] if m})
+        assert len(codes) &gt;= 20, codes
+        files = [("files", (f"tscheck_{c}.jpg", photo(i), "image/jpeg")) for i, c in enumerate(codes[:20])]
+        t0 = time.time()
+        r = requests.post(f"{BASE}/fm2/bulk-drop", headers=OH, files=files, timeout=120)
+        dt = time.time() - t0
+        print(f"bulk-drop 20 files took {dt:.1f}s")
+        assert r.status_code == 200, r.text
+        d = r.json()
+        assert len(d["placed"]) == 20 and d["missed"] == [] and d["cards_total"] == 20 and d["job"]
+        STATE["dt"] = dt
+        assert dt &lt;= 15, f"bulk drop took {dt:.1f}s"
+        p0 = requests.get(f"{BASE}/fm2/bulk-drop/{d['job']}", headers=OH).json()
+        assert p0["total"] == 20 and 0 &lt;= p0["done"] &lt;= 20
+        # other APIs stay responsive while cards build
+        t1 = time.time()
+        assert requests.get(f"{BASE}/fm2/coverage", headers=OH, timeout=60).status_code == 200
+        print(f"coverage during build {time.time() - t1:.1f}s")
+        time.sleep(30)
+        p1 = requests.get(f"{BASE}/fm2/bulk-drop/{d['job']}", headers=OH).json()
+        print("progress", p0, p1)
+&gt;       assert p1["done"] &gt; p0["done"]
+E       assert 20 &gt; 20
+
+test_fm2_retest.py:87: AssertionError</failure></testcase></testsuite></testsuites>

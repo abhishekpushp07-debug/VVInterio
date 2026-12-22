@@ -1,0 +1,36 @@
+{
+ "totals": {
+  "tests": 2421,
+  "failures": 4,
+  "errors": 0,
+  "skipped": 48,
+  "passed": 2369
+ },
+ "chunks": 37,
+ "failed": [
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_cost1_sdet::test_consultant_makes_and_pdf_versions_clean",
+   "kind": "failure",
+   "msg": "AssertionError: assert {'deals': (28...873d4cdfbf4')} == {'deals': (27...873d4cdfbf4')}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {'deals': (280, '6bed499f3b991cd3b50b00a0032b918e5bc3f8c0')} != {'deals': (277, '8fe702a693fbb8b90cb7b85e47bdf6d4df6cb7c9')}\n  Use -v to get m"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_rel2_health::test_drop_orphans_after_purge",
+   "kind": "failure",
+   "msg": "RuntimeError: Event loop is closed"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_cat1_iter81_probes::test_history_paging",
+   "kind": "failure",
+   "msg": "AssertionError: assert (5 == 5 and ['0f987e66699...703cfb86472e'] == ['af4bf96c90b...a3882cc69c9b']\n +  where 5 = len([{'id': '56d30657a176', 'at': '2026-12-22T11:35:36.941890+00:00', 'by': 'Meera Kapoor', 'by_id': '47cf3e29-9811-4218-9... 'at': '2026-12-22T11:35:36.493694+00:00', 'by': 'Meera Kapoo"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_hj3_moment_tv::test_moment",
+   "kind": "failure",
+   "msg": "assert (None)"
+  }
+ ]
+}

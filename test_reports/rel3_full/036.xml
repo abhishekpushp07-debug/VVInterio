@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="5" tests="89" time="117.686" timestamp="2026-12-22T01:37:09.517357+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_vv_phase9b" name="test_step0a_room_shot_is_edit_of_product_with_match_check" time="0.005" /><testcase classname="tests.test_vv_phase9b" name="test_x909_audit_every_non_supplied_asset_has_template_fields" time="0.024" /><testcase classname="tests.test_vv_phase9a" name="test_x901_usage_report_owner_only_no_blanks" time="2.083" /><testcase classname="tests.test_vv_phase9b" name="test_x921_concept_items_level_only" time="1.986" /><testcase classname="tests.test_vv_phase9b" name="test_x922_check_fit_planning_only" time="0.592" /><testcase classname="tests.test_vv_phase9a" name="test_x902_904_research_queue_tree" time="0.427" /><testcase classname="tests.test_vv_phase9a" name="test_x905_discovery_only_and_import_requires_template" time="0.160"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiIyOTBhMGY4NjExYTQ0N2VkOGIyZWNhMDkxNWI4ZTUwMyIsImV4cCI6MTc5Nzk0NjYzMX0.zxXhS1X9waCm14tT-pKD7o69bbmJAzqoSuY1IofneD4'}
+
+    def test_x905_discovery_only_and_import_requires_template(tok):
+        d = call("GET", "/research/discovery", token=tok["consultant"])[1]
+        assert len(d["links"]) == 120 and all(x["label"] == "Discovery only — open free page" and x["auto_download"] is False for x in d["links"])
+        import uuid, urllib.request, json
+        from smoke_api import A
+        def up(fields, t):
+            b = uuid.uuid4().hex
+            parts = "".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in fields.items()).encode()
+            body = parts + f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="x.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + open("/app/test_reports/cycle9a_concept1_product.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
+            req = urllib.request.Request(A + "/research/discovery/import", data=body, method="POST", headers={"Authorization": f"Bearer {t}", "Content-Type": f"multipart/form-data; boundary={b}", "User-Agent": "vv-smoke/1.0"})
+            try:
+                r = urllib.request.urlopen(req, timeout=60)
+                return r.status, json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                return e.code, json.loads(e.read())
+&gt;       s, e = up({"creator": "A", "provider": "Pexels"}, tok["designer"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_vv_phase9a.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fields = {'creator': 'A', 'provider': 'Pexels'}
+t = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTg0NDIyZC1kZTkzLTQ3MTgtYTI2Ny05ZTQ3NTJiYzAyZTkiLCJqdGkiOiIyOTBhMGY4NjExYTQ0N2VkOGIyZWNhMDkxNWI4ZTUwMyIsImV4cCI6MTc5Nzk0NjYzMX0.zxXhS1X9waCm14tT-pKD7o69bbmJAzqoSuY1IofneD4'
+
+    def up(fields, t):
+        b = uuid.uuid4().hex
+        parts = "".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in fields.items()).encode()
+&gt;       body = parts + f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="x.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + open("/app/test_reports/cycle9a_concept1_product.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
+                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'
+
+test_vv_phase9a.py:45: FileNotFoundError</failure></testcase><testcase classname="tests.test_vv_phase9b" name="test_x920_five_distinct_kitchens_per_level" time="0.009" /><testcase classname="tests.test_vv_phase9b" name="test_x920_looks_updated_through_publish_flow_not_mutated" time="0.153" /><testcase classname="tests.test_vv_phase9a" name="test_x906_907_routes_and_fit_data" time="0.301" /><testcase classname="tests.test_vv_phase9b" name="test_x919_wave1_plan_and_caps" time="0.162"><skipped type="pytest.skip" message="PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run">/app/backend/conftest.py:48: PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run</skipped></testcase><testcase classname="tests.test_vv_phase9b" name="test_x923_approved_pass_count_once_guard" time="0.003" /><testcase classname="tests.test_vv_phase9b" name="test_q398_library_48_grid_fast" time="0.156" /><testcase classname="tests.test_vv_phase9a" name="test_x908_unmatched_review" time="0.000"><skipped type="pytest.skip" message="PAID live AI call (Universal Key) — set VV_ALLOW_PAID_TESTS=1 to run">/app/backend/tests/test_vv_phase9a.py:71: PAID live AI call (Universal Key) — set VV_ALLOW_PAID_TESTS=1 to run</skipped></testcase><testcase classname="tests.test_vv_phase9a" name="test_x910_targets" time="0.144" /><testcase classname="tests.test_vv_phase9b" name="test_iter21_fixes_checkfit_bed_detection_and_generating_guard" time="0.269" /><testcase classname="tests.test_vv_phase9a" name="test_x912_count_once_guard" time="0.065"><failure message="IndexError: list index out of range">def test_x912_count_once_guard():
+        # QA1 (isolation): the app's Motor client binds to the first event loop in a worker; run the guard in its own process
+        import json
+        import subprocess
+        c = db.concepts.find_one({}, {"_id": 0, "family": 1, "name": 1, "form": 1, "mechanism": 1})
+        code = ("import asyncio, json, sys; sys.path.insert(0, '/app/backend'); from dotenv import load_dotenv; load_dotenv('/app/backend/.env'); import growth\n"
+                "c = json.loads(sys.argv[1])\n"
+                "async def go():\n"
+                "    return [await growth.guard(c['family'], {'name': 'Another ' + c['name'], 'form': c['form'], 'mechanism': c['mechanism']}),\n"
+                "            await growth.guard(c['family'], {'name': 'Hanging pod chair', 'form': 'suspended pod', 'mechanism': 'ceiling hook swivel'})]\n"
+                "print(json.dumps(asyncio.run(go())))")
+        p = subprocess.run(["python3", "-c", code, json.dumps(c)], capture_output=True, text=True, timeout=120, cwd="/app/backend")
+&gt;       dup, new = json.loads(p.stdout.strip().splitlines()[-1])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_vv_phase9a.py:104: IndexError</failure></testcase><testcase classname="tests.test_vv_phase9a" name="test_x913_916_concepts_waves_caps_and_balance_pause" time="0.484"><skipped type="pytest.skip" message="PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run">/app/backend/conftest.py:48: PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run</skipped></testcase><testcase classname="tests.test_vv_phase9a" name="test_x914_review_level_only" time="0.454" /><testcase classname="tests.test_vv_phase9a" name="test_x915_dashboard" time="0.140" /><testcase classname="tests.test_vv_phase9a" name="test_x917_cc0_official_api_only" time="2.077" /><testcase classname="tests.test_vvc1_customers_api" name="test_health_and_openapi" time="0.375" /><testcase classname="tests.test_vvc1_customers_api" name="test_list_and_search" time="1.011" /><testcase classname="tests.test_vvc1_customers_api" name="test_estimator_view_only" time="1.982" /><testcase classname="tests.test_vvc1_customers_api" name="test_dup_phone" time="0.487" /><testcase classname="tests.test_vvc1_customers_api" name="test_delete_kapoor_refused_and_frontdesk_cannot_delete" time="0.301" /><testcase classname="tests.test_vvc1_customers_api" name="test_create_move_undo_delete_restore" time="4.002" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_exactly_one_minimal_and_one_luxe_page" time="8.719" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_master_room_page_hero_tiles_and_item_photos" time="0.004" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_no_upscale_and_no_forbidden_words" time="0.010" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_only_approved_editorial_images_used" time="0.002" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_no_board_fallback" time="4.317" /><testcase classname="tests.test_vvc1_customers_api" name="test_families_hides_vv_and_note" time="0.172" /><testcase classname="tests.test_vvc1_customers_api" name="test_timing" time="1.157" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_editorial_job_counts" time="0.500" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_every_board_tiles_match_materials_exactly" time="0.003" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_luxury_new_deco_has_8_materials_incl_nero_marquina" time="0.001" /><testcase classname="tests.test_vv_phase8c_iter19" name="test_tidy_dry_run_zero_and_log_exists" time="0.677" /><testcase classname="tests.test_vv_phase9a_iter20" name="test_usage_24_rows_all_sections" time="1.801" /><testcase classname="tests.test_vv_phase9a_iter20" name="test_tree_briefs_keys" time="1.066" /><testcase classname="tests.test_vv_phase9b_retest" name="test_bedside_not_bed_sizing[bedside:23]" time="1.164" /><testcase classname="tests.test_vv_phase9a_iter20" name="test_discovery_import_messages" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiI5NzhiZmNhMmY1ZWE0ZDdkOWRjMzkxN2RkMzNmY2UxMiIsImV4cCI6MTc5Nzk0NjY0N30.HYny4xAmpx8F-qqvfaLWSm8Bv9k287HMNDsqNtvNohs'}
+
+    def test_discovery_import_messages(tok):
+&gt;       s, e = _up({}, tok["designer"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_vv_phase9a_iter20.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fields = {}
+t = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTg0NDIyZC1kZTkzLTQ3MTgtYTI2Ny05ZTQ3NTJiYzAyZTkiLCJqdGkiOiI5NzhiZmNhMmY1ZWE0ZDdkOWRjMzkxN2RkMzNmY2UxMiIsImV4cCI6MTc5Nzk0NjY0N30.HYny4xAmpx8F-qqvfaLWSm8Bv9k287HMNDsqNtvNohs'
+
+    def _up(fields, t):
+        b = uuid.uuid4().hex
+        parts = "".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in fields.items()).encode()
+&gt;       body = parts + f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="x.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + open("/app/test_reports/cycle9a_concept1_product.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
+                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'
+
+test_vv_phase9a_iter20.py:50: FileNotFoundError</failure></testcase><testcase classname="tests.test_vv_phase9a_iter20" name="test_unmatched_decision_no_paid" time="0.805" /><testcase classname="tests.test_vv_phase9b_retest" name="test_bedspreads_bedrunners_not_bed_sizing" time="3.733" /><testcase classname="tests.test_vv_phase9a_iter20" name="test_growth_access" time="1.118"><skipped type="pytest.skip" message="PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run">/app/backend/conftest.py:48: PAID AI — 'Growth wave' can call the Emergent LLM key; set VV_ALLOW_PAID_TESTS=1 (and the Owner switch in /api/paid-ai) to run</skipped></testcase><testcase classname="tests.test_vv_phase9a_iter20" name="test_cc0_fresh_and_cleanup" time="3.982" /><testcase classname="tests.test_vv_phase9b_retest" name="test_beds01_uses_king" time="0.139" /><testcase classname="tests.test_vv_phase9b_retest" name="test_concept_daybed_uses_concept_dims" time="0.150" /><testcase classname="tests.test_vv_phase9b_retest" name="test_invalid_room_dims_422" time="0.299" /><testcase classname="tests.test_vv_phase9b_retest" name="test_waves_names_caps" time="0.140" /><testcase classname="tests.test_vv_phase9b_retest" name="test_generating_patch_409" time="0.140"><skipped type="pytest.skip" message="No generating concepts present (Wave 1 paused)">/app/backend/tests/test_vv_phase9b_retest.py:90: No generating concepts present (Wave 1 paused)</skipped></testcase><testcase classname="tests.test_vv_phase8c" name="test_editorial_pages_per_distinct_board_and_rich_rooms" time="8.482" /><testcase classname="tests.test_vv_phase9a_iter20" name="test_two_device_stale_409" time="1.543" /><testcase classname="tests.test_vvc2_present_api.TestPresent" name="test_two_flat_requires_choice" time="0.500" /><testcase classname="tests.test_vvc2_present_api.TestPresent" name="test_unknown_flat_404" time="0.140" /><testcase classname="tests.test_vvc2_present_api.TestPresent" name="test_olive_then_pearl_content" time="2.685" /><testcase classname="tests.test_vvc2_present_api.TestPresent" name="test_marine_content_and_pack" time="0.663" /><testcase classname="tests.test_vvc2_present_api.TestPresent" name="test_meet_refuses_non_vv" time="0.145" /><testcase classname="tests.test_vvc2_present_api.TestPresent" name="test_pair_tv_code" time="0.610" /><testcase classname="tests.test_vvc2_present_api.TestPresent" name="test_estimator_cannot_present" time="0.510" /><testcase classname="tests.test_vv_phase8c" name="test_no_board_fallback_to_style_editorial" time="4.253" /><testcase classname="tests.test_vv_phase9b_api" name="test_check_fit_bench_note" time="0.877" /><testcase classname="tests.test_vv_phase9b_api" name="test_check_fit_bed_large_room_fits" time="0.167" /><testcase classname="tests.test_vv_phase9b_api" name="test_check_fit_validation" time="0.568" /><testcase classname="tests.test_vv_phase9b_api" name="test_concepts_level_only_all_levels" time="3.462" /><testcase classname="tests.test_vv_phase8c" name="test_every_material_has_its_own_tile" time="0.003" /><testcase classname="tests.test_vv_phase8c" name="test_material_tiles_ready_and_approved" time="0.002" /><testcase classname="tests.test_vv_phase8c" name="test_tidy_dry_run_lists_only_unreferenced" time="40.200" /><testcase classname="tests.test_vv_phase9b_api" name="test_woa_royal" time="0.326" /><testcase classname="tests.test_vv_phase9b_api" name="test_waves_and_dashboard_reports" time="0.311" /><testcase classname="tests.test_vvc2_present_api.TestProfile" name="test_meetings" time="0.145" /><testcase classname="tests.test_vvc2_present_api.TestProfile" name="test_hearts" time="0.138" /><testcase classname="tests.test_vvc2_present_api.TestProfile" name="test_versions_kapoor" time="0.478" /><testcase classname="tests.test_vvc2_present_api.TestProfile" name="test_tower_stats" time="0.142" /><testcase classname="tests.test_vv_phase9a_step0" name="test_step0a_room_type_image_match" time="0.364" /><testcase classname="tests.test_vv_phase9a_step0" name="test_step0b_whole_flat_is_inherited_room_is_custom" time="6.067" /><testcase classname="tests.test_vv_phase9a_step0" name="test_step0b_flat_board_is_not_the_no_board_fallback" time="3.459" /><testcase classname="tests.test_vvc2_present_api.TestTestCustomer" name="test_next_due_today_overdue_clear" time="0.798" /><testcase classname="tests.test_vvc2_present_api.TestTestCustomer" name="test_next_roles" time="0.437" /><testcase classname="tests.test_vvc2_present_api.TestTestCustomer" name="test_visit_moves_lead" time="0.653" /><testcase classname="tests.test_vvc2_present_api.TestExport" name="test_owner_and_sm_csv" time="0.642" /><testcase classname="tests.test_vvc2_present_api.TestExport" name="test_others_refused" time="0.268" /><testcase classname="tests.test_vvc2_present_api" name="test_health_and_openapi" time="0.537" /><testcase classname="tests.test_vv_phase8c" name="test_all_frozen_pdfs_unchanged" time="38.753"><failure message="requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://integrations.emergentagent.com/objstore/api/v1/storage/objects/selections/0cacad810ff7/SEL-2026-14094-v1.pdf">def test_all_frozen_pdfs_unchanged():
+        import hashlib
+        from storage import get_object
+        from test_vv_phase8a import walk
+        vs = list(walk(list(db.projects.find({}, {"_id": 0}))))
+        assert vs
+        for v in vs:
+&gt;           assert hashlib.sha256(get_object(v["pdf_path"])[0]).hexdigest() == v["pdf_hash"], v["ref"]
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_vv_phase8c.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../storage.py:87: in get_object
+    resp.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Response [404]&gt;
+
+    def raise_for_status(self) -&gt; None:
+        """Raises :class:`HTTPError`, if one occurred."""
+    
+        http_error_msg = ""
+        if isinstance(self.reason, bytes):
+            # We attempt to decode utf-8 first because some servers
+            # choose to localize their reason strings. If the string
+            # isn't utf-8, we fall back to iso-8859-1 for all other
+            # encodings. (See PR #3538)
+            try:
+                reason = self.reason.decode("utf-8")
+            except UnicodeDecodeError:
+                reason = self.reason.decode("iso-8859-1")
+        else:
+            reason = self.reason
+    
+        if 400 &lt;= self.status_code &lt; 500:
+            http_error_msg = (
+                f"{self.status_code} Client Error: {reason} for url: {self.url}"
+            )
+    
+        elif 500 &lt;= self.status_code &lt; 600:
+            http_error_msg = (
+                f"{self.status_code} Server Error: {reason} for url: {self.url}"
+            )
+    
+        if http_error_msg:
+&gt;           raise HTTPError(http_error_msg, response=self)
+E           requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://integrations.emergentagent.com/objstore/api/v1/storage/objects/selections/0cacad810ff7/SEL-2026-14094-v1.pdf
+
+/root/.venv/lib/python3.11/site-packages/requests/models.py:1167: HTTPError</failure></testcase><testcase classname="tests.test_vvc2_present_api.TestLinks" name="test_walkthrough_malformed[olive walkthrough]" time="0.560" /><testcase classname="tests.test_vvc2_present_api.TestLinks" name="test_walkthrough_malformed[htps://x]" time="0.144" /><testcase classname="tests.test_vvc2_present_api.TestLinks" name="test_walkthrough_malformed[https://nodot]" time="0.141" /><testcase classname="tests.test_vvc2_present_api.TestLinks" name="test_walkthrough_malformed[https://a.com/x y]" time="0.132" /><testcase classname="tests.test_vvc2_present_api.TestLinks" name="test_gallery_malformed" time="0.133" /></testsuite></testsuites>

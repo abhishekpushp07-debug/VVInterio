@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="37" time="295.675" timestamp="2026-12-22T09:35:34.964514+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="e1_tests.test_tscheck_lib1" name="test_taxonomy_maps_every_woa_aisle_and_board_names" time="0.015" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_clip_decides_only_where_metadata_could_not" time="0.001" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_need_a_look_one_tap_bulk_and_undo" time="1.203" /><testcase classname="e1_tests.test_tscheck_lib1w" name="test_old_aisles_keep_all_members_first_in_their_order" time="2.971" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_search_by_category_material_and_words" time="0.311" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_no_to_scale_sketch_reaches_a_family_surface" time="0.662" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_board_item_thumbnails_follow_the_lib1_order" time="0.434" /><testcase classname="e1_tests.test_tscheck_lib1" name="test_paid_pass_never_runs_with_the_switch_off" time="0.008" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_family_counts_sum" time="0.310" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_search_boucle" time="0.057" /><testcase classname="e1_tests.test_tscheck_lib1w" name="test_hidden_kinds_never_appear" time="0.209" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_modern_empty" time="0.049" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_free_refs_swatches_models" time="0.110" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_idea_save" time="0.139" /><testcase classname="e1_tests.test_tscheck_lib1w" name="test_crop_item_detail_credit_and_search" time="0.366" /><testcase classname="e1_tests.test_tscheck_library_free" name="test_boards_guides" time="0.262" /><testcase classname="e1_tests.test_tscheck_lib1w" name="test_heart_a_crop_and_undo" time="2.048" /><testcase classname="e1_tests.test_tscheck_lib1_iter140" name="test_lights_aisle_and_coffee_crops_no_dups" time="0.328" /><testcase classname="e1_tests.test_tscheck_lib1_iter140" name="test_board_items_and_flag" time="0.379" /><testcase classname="e1_tests.test_tscheck_lib1_iter140" name="test_hidden_kinds_absent" time="0.487" /><testcase classname="e1_tests.test_tscheck_lib1_iter140" name="test_search_coverage" time="0.561" /><testcase classname="e1_tests.test_tscheck_lib1_iter140" name="test_safety_cost_and_switch" time="0.401"><failure message="assert False is True">def test_safety_cost_and_switch():
+        req = pathlib.Path("/app/backend/requirements.txt").read_text().lower()
+        assert "torch" not in req and "open_clip" not in req
+        c = owner()
+        f = next(x for x in c.get("/paid-ai/overview").json()["features"] if x["key"] == "lib1")
+        assert f["on"] is False and f["month_inr"] &lt;= 1000
+&gt;       assert c.get("/woa/lib1-switch").json()["on"] is True
+E       assert False is True
+
+test_tscheck_lib1_iter140.py:67: AssertionError</failure></testcase><testcase classname="e1_tests.test_tscheck_lib1w" name="test_switch_off_is_exactly_the_old_woa_then_on_again" time="0.375" /><testcase classname="e1_tests.test_tscheck_lib1live" name="test_live_reader_cap_queue_switch_and_bundle_round_trip" time="4.049" /><testcase classname="e1_tests.test_tscheck_lib1w" name="test_menu_and_an_aisle_open_fast_warm" time="0.299" /><testcase classname="e1_tests.test_tscheck_ledger" name="test_ledger_counts" time="0.285" /><testcase classname="e1_tests.test_tscheck_ledger" name="test_ledger_rejections" time="0.398" /><testcase classname="e1_tests.test_tscheck_ledger" name="test_openapi" time="0.038" /><testcase classname="e1_tests.test_tscheck_lib1_fix3" name="test_board_flag_pictures_and_seen_products" time="0.421" /><testcase classname="e1_tests.test_tscheck_lib1_fix3" name="test_hidden_kinds_propagated_and_never_in_woa" time="0.024" /><testcase classname="e1_tests.test_tscheck_lib1_fix3" name="test_meeting_crop_cards_show_the_board_credit_chip" time="1.205" /><testcase classname="e1_tests.test_tscheck_lg_pdf" name="test_tscheck_lg_selection_pdf_no_prices" time="2.051" /><testcase classname="e1_tests.test_tscheck_lib1live" name="test_switch_on_live_only_after_bundle_import" time="3.243" /><testcase classname="e1_tests.test_tscheck_lib1_bundle_roundtrip" name="test_bundle_roundtrip" time="0.178" /><testcase classname="e1_tests.test_tscheck_lib1_precedence" name="test_staff_row_survives_full_rerun_and_rebuild" time="282.869"><failure message="subprocess.TimeoutExpired: Command '['/root/.venv/bin/python3', '-c', 'import asyncio, lib1, woa_lib1\nasync def go():\n    await lib1.build(); await lib1.build_aisles(); await woa_lib1.build()\nasyncio.run(go())']' timed out after 280 seconds">def test_staff_row_survives_full_rerun_and_rebuild():
+        from datetime import datetime, timezone
+        t0 = datetime.now(timezone.utc).isoformat()
+        before_real = fingerprint(real, t0)
+        clone()
+        rebuilt_tmp = None
+        try:
+            r = db.lib1_inventory.find_one({"kind": "product", "method": "metadata", "category": "sofa", "staff": {"$exists": False}, "ai": {"$exists": False},
+                                            "sources": "Interior Library"}, {"_id": 0, "id": 1})
+            batch = json.loads(run("import asyncio, json, lib1\nasync def go():\n    r = await lib1.set_tags(lib1.SetIn(ids=['%s'], category='bench'), %s)\n"
+                                   "    print(json.dumps({'batch': r['batch']}))\nasyncio.run(go())" % (r["id"], USER)))["batch"]
+            before = db.lib1_inventory.find_one({"id": r["id"]}, F)
+            assert before["method"] == "staff" and before["category"] == "bench"
+            staff_rows = {x["id"]: x for x in db.lib1_inventory.find({"staff": {"$nin": [None, {}]}}, {"_id": 0, "id": 1, "kind": 1, "category": 1, "method": 1})}
+            rules = {x["id"]: x for x in db.lib1_inventory.find({"rule": {"$exists": True}, "ai": {"$exists": False}, "staff": {"$exists": False}},
+                                                               {"_id": 0, "id": 1, "kind": 1, "category": 1})}
+&gt;           run("import asyncio, lib1, woa_lib1\nasync def go():\n    await lib1.build(); await lib1.build_aisles(); await woa_lib1.build()\nasyncio.run(go())")
+
+test_tscheck_lib1_precedence.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_tscheck_lib1_precedence.py:44: in run
+    r = subprocess.run([sys.executable, "-c", code], cwd="/app/backend", env=env, capture_output=True, text=True, timeout=280)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/subprocess.py:2116: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: -9 args: ['/root/.venv/bin/python3', '-c', 'import async...&gt;
+endtime = 88433.487125115, orig_timeout = 280, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() &gt; endtime:
+&gt;           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/root/.venv/bin/python3', '-c', 'import asyncio, lib1, woa_lib1\nasync def go():\n    await lib1.build(); await lib1.build_aisles(); await woa_lib1.build()\nasyncio.run(go())']' timed out after 280 seconds
+
+/usr/local/lib/python3.11/subprocess.py:1253: TimeoutExpired</failure></testcase><testcase classname="e1_tests.test_tscheck_lib1live" name="test_production_boot_without_torch_or_open_clip" time="2.165" /><testcase classname="e1_tests.test_tscheck_lib1live" name="test_reader_refuses_test_requests_and_spend_shows_in_ai_overview" time="0.416" /></testsuite></testsuites>

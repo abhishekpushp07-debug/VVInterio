@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="1" tests="104" time="88.891" timestamp="2026-12-22T01:13:42.439153+00:00" hostname="agent-env-4641c06c-5e34-431c-bd86-8958ea9604f0"><testcase classname="tests.test_iter116_pdfpower_api" name="test_health_openapi" time="0.403" /><testcase classname="tests.test_id3_pictures_api" name="test_room_param_kitchen" time="0.542" /><testcase classname="tests.test_id3_pictures_api" name="test_room_param_unknown" time="0.212" /><testcase classname="tests.test_id3_pictures_api" name="test_counts_and_drafts" time="0.318" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_paid_ai_overview" time="0.650" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_complex_free_read" time="0.120"><failure message="AssertionError: assert (4 == 1)&#10; +  where 4 = len([{'id': 'pc-07aaefba5c59', 'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-84a11edff9e2', 'page': 7, 'kind':...'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-eff55a2413d0', 'page': 7, 'kind': 'embedded', 'w': 316, ...}])">owner = &lt;requests.sessions.Session object at 0xf8be889d6390&gt;
+
+    def test_complex_free_read(owner):
+        p = review(owner)
+        p2 = emb(p[2])
+        assert len(p2) == 4 and {c["pick"]["name"] for c in p2} &gt;= {"Aria lamp"} and "LA-300" in {c["suggested"].get("code") for c in p2}
+        p3 = emb(p[3])
+        assert len(p3) == 6 and all(c["pick"]["name"] for c in p3)
+        p6 = emb(p[6])
+        assert len(p6) == 3 and {c["pick"]["category"] for c in p6} == {"Cushion", "Lamp", "Vase"}
+        p7 = emb(p[7])
+&gt;       assert len(p7) == 1 and p7[0]["confidence"] &lt; 0.6 and p7[0]["review"] is True
+E       AssertionError: assert (4 == 1)
+E        +  where 4 = len([{'id': 'pc-07aaefba5c59', 'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-84a11edff9e2', 'page': 7, 'kind':...'page': 7, 'kind': 'embedded', 'w': 318, ...}, {'id': 'pc-eff55a2413d0', 'page': 7, 'kind': 'embedded', 'w': 316, ...}])
+
+test_iter116_pdfpower_api.py:90: AssertionError</failure></testcase><testcase classname="tests.test_id3_pictures_api" name="test_public_design_minimal_06" time="0.222" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_complex_category_from_name_p3" time="0.115" /><testcase classname="tests.test_id3_pictures_api" name="test_public_design_404[minimal-99]" time="0.171" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_set_and_undo" time="0.626" /><testcase classname="tests.test_id3_pictures_api" name="test_public_design_404[garden-01]" time="0.141" /><testcase classname="tests.test_id3_pictures_api" name="test_public_design_404[minimal]" time="0.126" /><testcase classname="tests.test_id3_pictures_api" name="test_public_design_404[minimal-xx]" time="0.179" /><testcase classname="tests.test_id3_pictures_api" name="test_public_draft_luxe_404" time="0.486" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box0]" time="0.226" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box1]" time="0.208" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box2]" time="0.256" /><testcase classname="tests.test_id3_pictures_api" name="test_public_picture_route" time="0.683" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_bad[box3]" time="0.222" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_wrong_len_422" time="0.200" /><testcase classname="tests.test_id3_pictures_api" name="test_public_picture_not_in_live_design" time="7.287"><skipped type="pytest.skip" message="no draft-only stored picture found">/app/backend/tests/test_id3_pictures_api.py:127: no draft-only stored picture found</skipped></testcase><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_consultant_403" time="0.689" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_designer_ok" time="0.663" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_box_unknown_404" time="0.145" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_ai_estimate" time="0.113" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_simple_review" time="0.113" /><testcase classname="tests.test_iter116_pdfpower_api" name="test_model_gaps" time="0.093"><failure message="AssertionError: {&quot;error&quot;:{&quot;status&quot;:404,&quot;code&quot;:&quot;not_found&quot;,&quot;message&quot;:&quot;Model not found&quot;,&quot;reference&quot;:&quot;VV-D5804215048C&quot;}}&#10;assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">owner = &lt;requests.sessions.Session object at 0xf8be889d6390&gt;
+
+    def test_model_gaps(owner):
+        r = owner.get(f"{BASE}/api/vv/models/07e6b8ade998")
+&gt;       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"status":404,"code":"not_found","message":"Model not found","reference":"VV-D5804215048C"}}
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_iter116_pdfpower_api.py:166: AssertionError</failure></testcase><testcase classname="tests.test_id3b_finish" name="test_id3_09_react_picture_saved_and_cleared" time="3.420" /><testcase classname="tests.test_id3b_finish" name="test_id3_09_react_picture_negative" time="1.932" /><testcase classname="tests.test_id3b_finish" name="test_id3_21_19_18_picture_fields" time="0.536" /><testcase classname="tests.test_id3_pictures_api" name="test_bed_size_min01" time="0.295" /><testcase classname="tests.test_id3b_finish" name="test_id3_12_tv_follows_viewer_picture_no_reactions" time="2.452"><failure message="KeyError: 'token'">tok = {'owner': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDNhZTgiLCJqdGkiOi...kiOiJkYjI5YTEwNDAwZmY0N2M1ODcxMjUzMzliNGIwMWU2NyIsImV4cCI6MTc5Nzk0NTIyOH0.ePLmxU_Z8cmxGvKA10RcsD-nxTsA7Zd5y8oe8mlVSsg'}
+
+    def test_id3_12_tv_follows_viewer_picture_no_reactions(tok):
+        st = next(x for x in _view(tok)["styles"] if x["strip"])
+        pics = [x["picture"] for x in st["strip"]]
+        s, p = call("POST", f"/families/{FAM}/present", token=tok["consultant"])
+        assert s == 200
+        sid = p["id"]
+        _op(tok, {"op": "react_pic", "style_id": st["style_id"], "target_id": pics[0]["id"], "value": "love"})
+        try:
+            call("PATCH", f"/present/{sid}", {"chapter": "indesign"}, token=tok["consultant"])
+            code = call("POST", f"/present/{sid}/tv", token=tok["consultant"])[1]["code"]
+&gt;           tvt = requests.post(f"{LOCAL}/public/tv/claim", json={"code": code}, timeout=30).json()["token"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'token'
+
+test_id3b_finish.py:72: KeyError</failure></testcase><testcase classname="tests.test_id3_pictures_api" name="test_indesign_hero_strip" time="0.679"><failure message="AssertionError: minimal-6&#10;assert None&#10; +  where None = &lt;built-in method get of dict object at 0xfcc70e741880&gt;('hero')&#10; +    where &lt;built-in method get of dict object at 0xfcc70e741880&gt; = {'style_id': 'minimal-6', 'name': 'Chalk Linen', 'label': 'Minimal 06', 'code': 'MIN-06', ...}.get">consultant = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiIwMWIwODNlMWI1YjQ0NDczODYyNTNiZThmN2JkNDIwZCIsImV4cCI6MTc5Nzk0NTIzM30.8NTc75Vx2tphDtyhHaBMQcich3tC_ltC5b5lUCZb7kc'}
+
+    def test_indesign_hero_strip(consultant):
+        r = requests.get(f"{BASE_URL}/api/families/{FAM}/indesign", params={"theme": "minimal"}, headers=consultant, timeout=T)
+        assert r.status_code == 200, r.text[:300]
+        sts = r.json()["styles"]
+        assert sts
+        for s in sts:
+&gt;           assert s.get("hero"), s["style_id"]
+E           AssertionError: minimal-6
+E           assert None
+E            +  where None = &lt;built-in method get of dict object at 0xfcc70e741880&gt;('hero')
+E            +    where &lt;built-in method get of dict object at 0xfcc70e741880&gt; = {'style_id': 'minimal-6', 'name': 'Chalk Linen', 'label': 'Minimal 06', 'code': 'MIN-06', ...}.get
+
+test_id3_pictures_api.py:146: AssertionError</failure></testcase><testcase classname="tests.test_id3_pictures_api" name="test_public_requires_no_auth_and_staff_requires_auth" time="0.145" /><testcase classname="tests.test_mas1" name="test_library_lists_types_with_usage" time="0.638" /><testcase classname="tests.test_mas1" name="test_second_project_uses_master_type" time="0.290" /><testcase classname="tests.test_mas1" name="test_add_flats_refuses_duplicates" time="0.421" /><testcase classname="tests.test_mas1" name="test_edit_warns_with_usage" time="0.406" /><testcase classname="tests.test_id3b_finish" name="test_id3_22_views_hearts_report" time="2.386" /><testcase classname="tests.test_mas1" name="test_duplicate_edit_and_delete_roundtrip" time="2.145" /><testcase classname="tests.test_mas1" name="test_delete_refused_when_in_use" time="0.657" /><testcase classname="tests.test_id3b_finish" name="test_id3_22_negative" time="0.491" /><testcase classname="tests.test_mas1" name="test_delete_roles" time="3.398" /><testcase classname="tests.test_id3b_finish" name="test_id3_18_hotspots_reserved" time="1.936" /><testcase classname="tests.test_id3b_finish" name="test_id3_16_matrix_picture_thumbnails" time="0.606" /><testcase classname="tests.test_id3b_finish" name="test_id3_14_public_flat_gallery_design_pictures" time="2.647" /><testcase classname="tests.test_mas1" name="test_tower_regenerate_keeps_library_and_family_flats" time="0.283" /><testcase classname="tests.test_mas1" name="test_repeated_numbers_are_added_once" time="0.868" /><testcase classname="tests.test_mas1" name="test_restore_needs_parent_and_free_code" time="0.848" /><testcase classname="tests.test_id3b_finish" name="test_id3_13_film_from_real_pictures" time="0.447" /><testcase classname="tests.test_mas1" name="test_flat_type_with_film_links_refused" time="0.139" /><testcase classname="tests.test_mas1" name="test_duplicate_is_library_level" time="0.526" /><testcase classname="tests.test_id3b_finish" name="test_id3_13_film_negative" time="0.173" /><testcase classname="tests.test_id3b_finish" name="test_poster_gap_design_posters_from_stored_copies" time="4.699" /><testcase classname="tests.test_mas1" name="test_search_matches_any_project_and_bhk_normalised" time="0.143" /><testcase classname="tests.test_mas1_retest" name="test_tower_regenerate_preview_keeps_library_and_family_flats" time="0.917" /><testcase classname="tests.test_mas1_retest" name="test_add_flats_dedupes[911, 911-expect0]" time="1.959" /><testcase classname="tests.test_mas1_retest" name="test_add_flats_dedupes[912-914, 913-expect1]" time="2.406" /><testcase classname="tests.test_id3b_finish" name="test_poster_outdated_hidden_until_rerendered" time="9.002" /><testcase classname="tests.test_mas1_retest" name="test_restore_flat_refused_when_floor_or_type_deleted" time="3.969" /><testcase classname="tests.test_mas1_retest" name="test_restore_flat_type_code_taken_and_no_duplicate_looks" time="4.502" /><testcase classname="tests.test_mas1_retest" name="test_restore_tower_and_project_parent" time="1.694" /><testcase classname="tests.test_ind2_iter123" name="test_view_setting" time="0.940" /><testcase classname="tests.test_ind2_iter123" name="test_vv_model_type" time="0.067"><failure message="KeyError: 'guessed'">o = &lt;requests.sessions.Session object at 0xf8be88b45ad0&gt;
+k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;
+
+    def test_vv_model_type(o, k):
+        t = o.get(f"{BASE}/vv/models/{VV_MODEL}/indesign-type").json()
+&gt;       assert t["guessed"] is True and t["bedrooms"] == 3 and t["label"] == "3 BHK · 3C", t
+               ^^^^^^^^^^^^
+E       KeyError: 'guessed'
+
+test_ind2_iter123.py:53: KeyError</failure></testcase><testcase classname="tests.test_ind2_iter123" name="test_heart_rooms" time="0.087"><failure message="KeyError: 'spaces'">k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;
+
+    def test_heart_rooms(k):
+        for sid, first in ((OLD_SID, "Main bedroom"), (VV_SID, "Living room")):
+            d = k.get(f"{BASE}/card1/{sid}/heart-rooms").json()
+&gt;           assert d["spaces"] and d["spaces"][0]["name"] == first
+                   ^^^^^^^^^^^
+E           KeyError: 'spaces'
+
+test_ind2_iter123.py:69: KeyError</failure></testcase><testcase classname="tests.test_ind2_iter123" name="test_covers_unique[minimal]" time="0.079"><failure message="KeyError: 'styles'">k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;, theme = 'minimal'
+
+    @pytest.mark.parametrize("theme", ["minimal", "modern", "royal"])
+    def test_covers_unique(k, theme):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": theme, "unit_id": OLD_UNIT}).json()
+&gt;       assert d["styles"], f"no styles for {theme}"
+               ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:76: KeyError</failure></testcase><testcase classname="tests.test_ind2_iter123" name="test_covers_unique[modern]" time="0.090"><failure message="KeyError: 'styles'">k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;, theme = 'modern'
+
+    @pytest.mark.parametrize("theme", ["minimal", "modern", "royal"])
+    def test_covers_unique(k, theme):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": theme, "unit_id": OLD_UNIT}).json()
+&gt;       assert d["styles"], f"no styles for {theme}"
+               ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:76: KeyError</failure></testcase><testcase classname="tests.test_ind2_iter123" name="test_covers_unique[royal]" time="0.074"><failure message="KeyError: 'styles'">k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;, theme = 'royal'
+
+    @pytest.mark.parametrize("theme", ["minimal", "modern", "royal"])
+    def test_covers_unique(k, theme):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": theme, "unit_id": OLD_UNIT}).json()
+&gt;       assert d["styles"], f"no styles for {theme}"
+               ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:76: KeyError</failure></testcase><testcase classname="tests.test_ind2_iter123" name="test_earlier_reactions_read" time="0.096"><failure message="KeyError: 'styles'">k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;
+
+    def test_earlier_reactions_read(k):
+        d = k.get(f"{BASE}/families/{OLD_FAM}/indesign", params={"theme": "minimal", "unit_id": OLD_UNIT}).json()
+&gt;       r = {s["style_id"]: s.get("reaction") for s in d["styles"]}
+                                                       ^^^^^^^^^^^
+E       KeyError: 'styles'
+
+test_ind2_iter123.py:93: KeyError</failure></testcase><testcase classname="tests.test_ind2_iter123" name="test_heart_maybe_keeps_reactions" time="0.484"><failure message="IndexError: list index out of range">k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;
+
+    def test_heart_maybe_keeps_reactions(k):
+&gt;       before = mongo_reactions()
+                 ^^^^^^^^^^^^^^^^^
+
+test_ind2_iter123.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def mongo_reactions():
+        env = dict(l.split("=", 1) for l in open("/app/backend/.env").read().splitlines() if "=" in l)
+        url, dbn = env["MONGO_URL"].strip('"'), env["DB_NAME"].strip('"')
+&gt;       out = subprocess.run(["mongosh", "--quiet", f"{url}/{dbn}", "--eval",
+                              f'JSON.stringify((db.projects.findOne({{id:"{OLD_FAM}"}},{{_id:0,sels:1}})||{{}}).sels["{OLD_UNIT}"].reactions)'],
+                             capture_output=True, text=True).stdout.strip().splitlines()[-1]
+E       IndexError: list index out of range
+
+test_ind2_iter123.py:37: IndexError</failure></testcase><testcase classname="tests.test_ind2_iter123" name="test_vv_hearts_all_kinds_and_tv" time="0.100"><failure message="KeyError: 'spaces'">k = &lt;requests.sessions.Session object at 0xf8be88a6fd10&gt;
+
+    def test_vv_hearts_all_kinds_and_tv(k):
+&gt;       sp = k.get(f"{BASE}/card1/{VV_SID}/heart-rooms").json()["spaces"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'spaces'
+
+test_ind2_iter123.py:114: KeyError</failure></testcase><testcase classname="tests.test_insp5_media_aisles" name="test_health_openapi" time="0.307" /><testcase classname="tests.test_mas1_retest" name="test_no_orphans_after_quick_delete" time="45.691" /><testcase classname="tests.test_insp5_media_aisles" name="test_tabs_200" time="1.672" /><testcase classname="tests.test_insp5_media_aisles" name="test_sized_media[480]" time="0.312" /><testcase classname="tests.test_insp5_media_aisles" name="test_sized_media[960]" time="0.349" /><testcase classname="tests.test_insp5_media_aisles" name="test_unsupported_w_falls_back" time="0.222" /><testcase classname="tests.test_insp5_media_aisles" name="test_media_requires_auth" time="0.127" /><testcase classname="tests.test_insp5_media_aisles" name="test_unknown_asset_404" time="0.075" /><testcase classname="tests.test_insp5_media_aisles" name="test_woa_aisles_unique_one_sofa" time="0.003" /><testcase classname="tests.test_insp5_media_aisles" name="test_no_prices" time="0.003" /><testcase classname="tests.test_id2_designs_public_api" name="test_list_designs_all_roles" time="1.791" /><testcase classname="tests.test_id2_designs_public_api" name="test_list_designs_filter_and_errors" time="0.705" /><testcase classname="tests.test_id2_designs_public_api" name="test_coverage" time="0.134" /><testcase classname="tests.test_id2_designs_public_api" name="test_design_page_min06" time="0.235" /><testcase classname="tests.test_id2_designs_public_api" name="test_design_page_lowercase_and_404" time="0.350" /><testcase classname="tests.test_id2_designs_public_api" name="test_poster_render_present_for_most" time="3.043" /><testcase classname="tests.test_id2_designs_public_api" name="test_flat_view_live_only_numbered" time="0.260" /><testcase classname="tests.test_id2_designs_public_api" name="test_indicative_price_new_design" time="0.376" /><testcase classname="tests.test_id3b_verify" name="test_jrn466_all_designs_live_and_picture_gates" time="0.461" /><testcase classname="tests.test_id3b_verify" name="test_jrn470_draft_and_missing_design_not_public" time="2.067" /><testcase classname="tests.test_id3b_verify" name="test_jrn473_analytics_demo_excluded_by_default" time="2.239" /><testcase classname="tests.test_id3b_verify" name="test_jrn474_luxe_posters_stored_only" time="3.990" /><testcase classname="tests.test_id3b_verify" name="test_jrn467_hearts_never_public" time="0.030" /><testcase classname="tests.test_id3b_verify" name="test_jrn467_picture_marks_are_per_design" time="2.208" /><testcase classname="tests.test_iter40_fixes" name="test_per_design_marks_and_analytics" time="0.808"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">cons = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiI0MzUwZDIyYzVmZDk0MzI2ODU1MzczNWYxMzJkYzg3NyIsImV4cCI6MTc5Nzk0NTI4MX0.B6KO0-Os6wCuWVLcIybGopF_qc7a2tFbp_LlseWj00w'}
+owner = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0N2NmM2UyOS05ODExLTQyMTgtOTI0Mi03MWQzYmU2NDN...kiOiIxNzcxMzAyZTQxMDI0MjYwOTAxNWRjNjFkODlmMDZlOCIsImV4cCI6MTc5Nzk0NTI4Mn0.YEJf1d_qe4geQYHCTRlSjC9RM4C9YQlsmDWSza-ma8M'}
+
+    def test_per_design_marks_and_analytics(cons, owner):
+&gt;       pair = find_shared(cons)
+               ^^^^^^^^^^^^^^^^^
+
+test_iter40_fixes.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_iter40_fixes.py:35: in find_shared
+    v = view(h, theme)
+        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+h = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiI0MzUwZDIyYzVmZDk0MzI2ODU1MzczNWYxMzJkYzg3NyIsImV4cCI6MTc5Nzk0NTI4MX0.B6KO0-Os6wCuWVLcIybGopF_qc7a2tFbp_LlseWj00w'}
+theme = 'minimal'
+
+    def view(h, theme):
+        r = requests.get(f"{BASE}/families/{FID}/indesign?theme={theme}", headers=h, timeout=30)
+&gt;       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_iter40_fixes.py:29: AssertionError</failure></testcase><testcase classname="tests.test_iter40_fixes" name="test_react_pic_wrong_design_rejected" time="0.150"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">cons = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiI0MzUwZDIyYzVmZDk0MzI2ODU1MzczNWYxMzJkYzg3NyIsImV4cCI6MTc5Nzk0NTI4MX0.B6KO0-Os6wCuWVLcIybGopF_qc7a2tFbp_LlseWj00w'}
+
+    def test_react_pic_wrong_design_rejected(cons):
+&gt;       v = view(cons, "minimal")
+            ^^^^^^^^^^^^^^^^^^^^^
+
+test_iter40_fixes.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+h = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMzUxNjdkOC05NWFkLTQxMGItYjFmZC01ZjYyNDQzOTd...kiOiI0MzUwZDIyYzVmZDk0MzI2ODU1MzczNWYxMzJkYzg3NyIsImV4cCI6MTc5Nzk0NTI4MX0.B6KO0-Os6wCuWVLcIybGopF_qc7a2tFbp_LlseWj00w'}
+theme = 'minimal'
+
+    def view(h, theme):
+        r = requests.get(f"{BASE}/families/{FID}/indesign?theme={theme}", headers=h, timeout=30)
+&gt;       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404]&gt;.status_code
+
+test_iter40_fixes.py:29: AssertionError</failure></testcase><testcase classname="tests.test_iter40_fixes" name="test_confirm_schema_look" time="0.160" /><testcase classname="tests.test_iter40_fixes" name="test_book_visit_with_style_id_look" time="1.100" /><testcase classname="tests.test_mas1_retest" name="test_duplicate_is_library_with_source" time="1.543" /><testcase classname="tests.test_mas1_retest" name="test_search_any_project_and_bhk_norm" time="0.636" /><testcase classname="tests.test_mas1_retest" name="test_film_linked_type_refused" time="1.678" /><testcase classname="tests.test_mas1_retest" name="test_picture_in_use_refused" time="0.387" /><testcase classname="tests.test_mas1_retest" name="test_hearted_picture_refused" time="0.109" /></testsuite></testsuites>

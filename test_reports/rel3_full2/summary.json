@@ -1,0 +1,156 @@
+{
+ "totals": {
+  "tests": 2424,
+  "failures": 24,
+  "errors": 0,
+  "skipped": 47,
+  "passed": 2353
+ },
+ "chunks": 37,
+ "failed": [
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_cat1::test_c12_c14_owner_writes_delete_merge_history_undo",
+   "kind": "failure",
+   "msg": "AssertionError: assert ['tg-cat-bed'...t-study', ...] == ['tg-cat-bed'...t-study', ...]\n  \n  Left contains one more item: 'tg-cat-tscheck-bar-unit-13a193-cefd2b'\n  Use -v to get more diff"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_cat1_tags::test_jrn947_949_migration_and_order",
+   "kind": "failure",
+   "msg": "AssertionError: assert 400 == 200\n +  where 400 = <Response [400 Bad Request]>.status_code\n +    where <Response [400 Bad Request]> = post('/tags/reorder', json={'group': 'categories', 'ids': ['tg-cat-tscheck-order-6d907d-3a16cf', 'tg-cat-bed', 'tg-cat-wardrobe', 'tg-cat-false-ceiling', 'tg-cat-tv-u"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_lib1_iter140::test_safety_cost_and_switch",
+   "kind": "failure",
+   "msg": "assert False is True"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_lib1_precedence::test_staff_row_survives_full_rerun_and_rebuild",
+   "kind": "failure",
+   "msg": "subprocess.TimeoutExpired: Command '['/root/.venv/bin/python3', '-c', 'import asyncio, lib1, woa_lib1\\nasync def go():\\n    await lib1.build(); await lib1.build_aisles(); await woa_lib1.build()\\nasyncio.run(go())']' timed out after 280 seconds"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_meet3::test_family_link_pdf_refused_while_off",
+   "kind": "failure",
+   "msg": "assert (410 == 403)\n +  where 410 = <Response [410 Gone]>.status_code"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_meet3::test_pdf_switch_default_off_owner_only",
+   "kind": "failure",
+   "msg": "assert True is False"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_rel2_health::test_drop_orphans_after_purge",
+   "kind": "failure",
+   "msg": "RuntimeError: Event loop is closed"
+  },
+  {
+   "dir": "e1_tests",
+   "test": "e1_tests.test_tscheck_vbl1_regression::test_pdf_in_meeting_off_and_counts_stable",
+   "kind": "failure",
+   "msg": "AssertionError: {\"pdf_in_meeting\":true}\nassert (200 == 200 and True is False)\n +  where 200 = <Response [200 OK]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fit1_retest::test_noflat_payload",
+   "kind": "failure",
+   "msg": "assert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_cus4.TestCUS4::test_month_pack_exact",
+   "kind": "failure",
+   "msg": "AssertionError: assert (188 == 323)\n +  where 188 = len(['receipts/VV-R-2026-4072.pdf', 'receipts/VV-R-2026-4041.pdf', 'receipts/VV-R-2026-4068.pdf', 'receipts/VV-R-2026-4061.pdf', 'receipts/VV-R-2026-4081.pdf', 'receipts/VV-R-2026-4064.pdf', ...])"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_fit1.TestMeeting::test_family_noflat",
+   "kind": "failure",
+   "msg": "KeyError: 'has_sizes'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_hrt1_heart_t1::test_older_earlier_readonly",
+   "kind": "failure",
+   "msg": "AssertionError: {\"error\":{\"status\":404,\"code\":\"not_found\",\"message\":\"Presentation not found\",\"reference\":\"VV-DD9932E57A89\"}}\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_hj3_moment_tv::test_moment",
+   "kind": "failure",
+   "msg": "assert (None)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_id3_pictures_api::test_indesign_hero_strip",
+   "kind": "failure",
+   "msg": "AssertionError: minimal-6\nassert None\n +  where None = <built-in method get of dict object at 0xfb24e03ec6c0>('hero')\n +    where <built-in method get of dict object at 0xfb24e03ec6c0> = {'style_id': 'minimal-6', 'name': 'Chalk Linen', 'label': 'Minimal 06', 'code': 'MIN-06', ...}.get"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_id3b_finish::test_poster_outdated_hidden_until_rerendered",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('Ready' in ('Outdated', 'Needs images'))"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres4::test_pricing_matches_engine",
+   "kind": "failure",
+   "msg": "KeyError: 'total'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres4::test_frozen_pdf_still_identical",
+   "kind": "failure",
+   "msg": "AssertionError: assert 'a6ed7b11e127...be7d1ea52908b' == 'a8d0ca7dfd3a...456d2c53b2003'\n  \n  - a8d0ca7dfd3aa8859419fc02b235c4c9d7e0a8519bd041a30f5456d2c53b2003\n  + a6ed7b11e127aefea8a3fc5e326fba8c107b5d6f5055af629adbe7d1ea52908b"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_pres3_iter48.TestDeleteFamily::test_delete_blocked_when_confirmed",
+   "kind": "failure",
+   "msg": "assert (404 == 400)\n +  where 404 = <Response [404]>.status_code"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_3_retest_iter30::test_good_and_empty_move_in_accepted",
+   "kind": "failure",
+   "msg": "AssertionError: assert (200 == 200 and '2027-09' == '2027-05'\n  \n  - 2027-05\n  ?       ^\n  + 2027-09\n  ?       ^)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_3_pitch::test_settings_owner_only_and_validated",
+   "kind": "failure",
+   "msg": "KeyError: 'total_weeks'"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_5a_nav_demo::test_jrn400_402_403_demo_dataset",
+   "kind": "failure",
+   "msg": "assert not True\n +  where True = any(<generator object test_jrn400_402_403_demo_dataset.<locals>.<genexpr> at 0xf99d08b58ba0>)"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_c10_3_step0::test_residue_archived_not_deleted",
+   "kind": "failure",
+   "msg": "AssertionError: a fixture in use was archived\nassert not 29\n +  where 29 = count_documents({'id': {'$in': ['007521ad4756', '087039cd4eec', '11c7f4834edf', '1a2ce0035e29', '25ea9838cd75', '2bd894419fb9', ...]}, 'archived': True})\n +    where count_documents = Collection(Database(MongoClient(host=['lo"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase8a::test_v2_confirm_template_versions_and_renders",
+   "kind": "failure",
+   "msg": "AssertionError: assert ('TEST P8 Kapoor family' in 'TESTLOGO\\nS E L E C T I O N\\nTEST P8 Kapoor family\\nGreen Meadows \u00b7 C-1102 \u00b7 3 BHK Type C\\nI N D E S I G N   S T Y L ...Minimal\\nSEL-2026-16836-v1 \u00b7 22 Dec 2026, 03:50 PM IST\\nPrepared by Rohan Mehta\\nVV Interio \u00b7 Interior design studio\\n' and 'GST"
+  },
+  {
+   "dir": "tests",
+   "test": "tests.test_vv_phase9a_iter20::test_discovery_import_messages",
+   "kind": "failure",
+   "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/app/test_reports/cycle9a_concept1_product.png'"
+  }
+ ]
+}
