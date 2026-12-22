@@ -88,6 +88,8 @@ def refusal(name, data, ctype):
         img = Image.open(io.BytesIO(data))
         img.load()
     except UnidentifiedImageError:
+        if heic:  # REL3: HEIC is readable now (pillow-heif) — a HEIC that still won't open says so in plain words
+            return f"{name} couldn't be read as a HEIC photo — save it as JPG (on iPhone: Settings → Camera → Formats → Most Compatible) and upload again", None, None
         return f"{name} is not a photo — use JPG, PNG or WebP", None, None
     except Exception:
         return f"{name} could not be read — it may be damaged", None, None
