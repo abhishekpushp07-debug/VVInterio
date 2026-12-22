@@ -145,3 +145,14 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 - **Families list capped at 300 rows** silently dropped the oldest families (the 12 demo families vanished from the list). The cap is now 1000 (`families.py`). 91 test-residue families were also archived (exact ids in `rel3/tidy_families.json`; `uitest` standing fixtures kept).
 - **Missing `id` indexes on big collections.** `packages` (57k), `package_revs`, `projects`, `units`, `store_files` and `pdf_candidates` were looked up by id with full scans. `vv_phase4b` teardown hung for more than 7 min on it. `seed.ensure_indexes` now creates them.
 - **848 orphan walkthrough tours** (vv1 tours whose model was deleted with a test site) made Films → "Check all" run past the gateway timeout (502). They are archived (ids in `rel3/tidy_tours.json`). The test-site drop now removes its tours and links, and "Check all" checks 8 tours at a time (`fm1.py`).
+
+## O10: test PDF page images deleted (done)
+- **Pass 1 (05:59 today):** the manifest `sb://vv-assets/preview/archive/rel3_o10_manifest.json` (3,584 keys with sha256) was written and read back first. Then 3,584 objects were deleted, one job at a time in chunks of 200 under the disk guard. That covered 40 jobs and 8,377 store_files rows (marked `deleted_by: REL3 O10`), about 91 MB.
+- **Pass 2 (now):** 1 more test job (9 keys, 18 rows) went under its own manifest `…/rel3_o10_manifest_2.json`, so the first manifest is untouched.
+- **Counts:** before, 13,253 live page-image rows across 42 jobs. After, 4,999 rows in 2 jobs that are **kept**, because real records reference them:
+  - `pdf-25e78662aada` (no pdf_jobs row, referenced by real library rows), 3,999 rows
+  - `pdf-d1a830af0e42` "tscheck Hettich catalogue.pdf", 1,000 rows, referenced by real records
+- **Verification:**
+  - A re-scan of 14 collections finds 0 real records naming any deleted key or job.
+  - 25 random manifest keys read back as "not in the store".
+- **Disk:** /app has 2.5 GB free of 9.8 GB; the main disk has 117 GB free.

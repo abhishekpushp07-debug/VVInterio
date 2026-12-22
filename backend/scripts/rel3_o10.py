@@ -45,8 +45,9 @@ async def apply(db, pick, out):
     keys = sorted({r["key"] for r in pick})
     sha = {r["key"]: r.get("sha256") for r in pick}
     man = {"at": datetime.now(timezone.utc).isoformat(), "n": len(keys), "keys": [{"key": k, "sha256": sha[k]} for k in keys]}
-    supa1.put_bytes("archive/rel3_o10_manifest.json", json.dumps(man).encode(), "application/json", "archive")
-    back = json.loads(supa1.read("archive/rel3_o10_manifest.json", fallback=False)[0])
+    name = os.environ.get("O10_MANIFEST", "archive/rel3_o10_manifest.json")  # a later pass gets its own name: the first manifest is never overwritten
+    rec = supa1.put_bytes(name, json.dumps(man).encode(), "application/json", "archive")
+    back = json.loads(supa1.read(rec["path"], fallback=False)[0])
     assert back["n"] == len(keys) == len(back["keys"]), "manifest read-back mismatch"
     out["manifest_keys"] = back["n"]
     by_job = {}
