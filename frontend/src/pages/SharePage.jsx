@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import axios from "axios";
 import { BASE } from "../lib/api";
 import { BookReader } from "./book1/BookReader";
+import { BrandLogo } from "../components/BrandLogo";
 
 // FM5 F5.2: the family's private share page — loved designs + hearted pictures; no prices, no staff names
 const img = (token, im) => (im?.asset_id ? `${BASE}/api/public/share/${token}/media/${im.asset_id}` : im?.url || null);
@@ -43,10 +44,11 @@ export default function SharePage() {
       <div className="flex justify-center gap-3"><button type="button" onClick={loadBook} disabled={trying} className="rounded-full bg-[#1F1A14] px-5 py-2 text-sm text-[#F7F3EC] hover:bg-black disabled:opacity-60" data-testid="share-book-retry-btn">{trying ? "Trying…" : "Try again"}</button>
         <button type="button" onClick={() => setList(true)} className="rounded-full border border-[#C9BBA6] px-5 py-2 text-sm text-[#2B2620] hover:bg-white" data-testid="share-book-list-btn">See the list</button></div></div></main>;
   if (book && !list) return <main className="min-h-screen bg-[#EFE9DF] px-4 py-8 sm:px-10" data-testid="share-book">  {/* BOOK1: the read-only book */}
+    <div className="mx-auto mb-6 flex max-w-5xl justify-center"><BrandLogo className="h-14" testid="share-book-brand-logo" /></div>  {/* REL3: the VV logo, as on the other share pages */}
     <BookReader book={book} img={big} himg={(h) => (h?.asset_id ? big(h.asset_id) : h?.img || null)} onList={() => setList(true)} />
     <footer className="mx-auto mt-10 max-w-5xl text-center text-xs text-[#2B2620]/50">Private link · works until {new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "long" })}</footer></main>;
   return <main className="min-h-screen bg-[#F6F1E8] px-5 py-10 sm:px-10" data-testid="share-page">
-    <header className="mx-auto max-w-5xl space-y-2"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6A3B]">VV Interio · for the {d.family}</p>
+    <header className="mx-auto max-w-5xl space-y-2"><BrandLogo className="h-14" testid="share-page-brand-logo" /><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6A3B]">VV Interio · for the {d.family}</p>
       <h1 className="font-serif text-4xl text-[#2B2620] sm:text-5xl" data-testid="share-title">Your saved designs</h1>
       {(book || bookErr) && <button type="button" onClick={() => { setList(false); if (!book) loadBook(); }} className="rounded-full border border-[#C9BBA6] px-4 py-1.5 text-sm text-[#2B2620] hover:bg-white" data-testid="share-book-view-btn">Book view</button>}
       <p className="text-[#2B2620]/65" data-testid="share-flat">{[d.project, d.flat, d.flat_type].filter(Boolean).join(" · ")}</p></header>

@@ -203,3 +203,14 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
   - Legacy brand writers serialize.
 - **Posters list:** the nearest named colour is cached per hex and pictures are read with only the fields a slot uses. The output is identical.
 - **Crawl:** the final all-role crawl was stopped by the Owner's change of plan. The previous crawls read 0 for every role.
+
+## Iteration 161 fixes
+- **The share book `/s/<token>` had no VV logo.** It now has BrandLogo (`share-book-brand-logo`, and `share-page-brand-logo` on the older page), like the other share pages. Checked by a test, and by screenshots at 1280 and 390 with 0 console errors.
+- **12 meeting 404s were test data.** The fixture meeting's World of Aesthetics pool listed 12 "Made for a VV home" spec items whose society had been deleted, i.e. test residue from dropped tscheck sites. Their files went with the society.
+  - They are now archived (ids in `rel3/tidy_spec_items.json`).
+  - The pool now skips any spec item whose society no longer exists.
+- **1 real picture was also gone.** A vibe-board crop (lib1_crops2) had no asset record left.
+  - The meeting builder (`pre4.drop_gone`, used by both the WoA and Inspirational tabs) now leaves out any card whose asset record is gone or that the LIVE1 log marks missing/gone.
+  - Logged ones stay in Studio → Missing pictures for re-upload. This one has no asset record, so it has nothing to show there.
+  - Result: all 587 picture cards of the fixture meeting load with 200 (`test_tscheck_rel3_meeting_media`).
+- **Payments:** "cancel, not delete" is kept, as it is right for the audit trail.

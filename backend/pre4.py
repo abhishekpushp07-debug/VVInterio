@@ -219,6 +219,23 @@ async def shown_cards(tab, fid, uid):
     return lst, cats, rest
 
 
+async def drop_gone(d):
+    """REL3: a card whose picture is gone (no asset record, or the LIVE1 log says missing / gone) is left out, so a meeting never asks for a 404.
+    Logged ones stay in Studio → Missing pictures for re-upload."""
+    cards = [c for g in d.get("groups") or [] for c in g.get("cards") or [] if c.get("asset_id")]
+    ids = list({c["asset_id"] for c in cards})
+    if not ids:
+        return d
+    have = set(await db.assets.distinct("id", {"id": {"$in": ids}}))
+    gone = set(await db.media_missing.distinct("asset_id", {"asset_id": {"$in": ids}, "status": {"$in": ["missing", "gone"]}}))
+    bad = {i for i in ids if i not in have} | gone
+    if not bad:
+        return d
+    for g in d["groups"]:
+        g["cards"] = [c for c in g.get("cards") or [] if c.get("asset_id") not in bad]
+    return d
+
+
 async def build(tab, sid, room=None, cat=None, group=None):
     import insp6
     s, fid, uid = await ctx(sid)
@@ -270,12 +287,12 @@ async def inspirational(sid: str, room: Optional[str] = None, category: Optional
         await ranked("inspirational", fid, uid)
         await ranked("woa", fid, uid)
         return {"ok": True}
-    return await build("inspirational", sid, room, category, group)
+    return await drop_gone(await build("inspirational", sid, room, category, group))
 
 
 @router.get("/card1/{sid}/woa", summary="PRE4: World of Aesthetics — its products and boards as CARD1 cards by category; room / category filters; lazy rows")
 async def woa(sid: str, room: Optional[str] = None, category: Optional[str] = None, group: Optional[str] = None, user=Depends(front)):
-    return await build("woa", sid, room, category, group)
+    return await drop_gone(await build("woa", sid, room, category, group))
 
 
 async def tv(s):

@@ -161,7 +161,9 @@ async def build():
     async for s in db.spec_items.find({"archived_at": None}, {"_id": 0}):
         h = s.get("phash") or await spec_phash(s)
         if s["site_id"] not in names:
-            names[s["site_id"]] = (await db.sites.find_one({"id": s["site_id"]}, {"_id": 0, "name": 1}) or {}).get("name")
+            names[s["site_id"]] = (await db.sites.find_one({"id": s["site_id"]}, {"_id": 0, "name": 1}) or {"gone": True}).get("name", False)
+        if names[s["site_id"]] is False:  # REL3: an item whose society was deleted (test residue) never reaches a meeting — its file went with it
+            continue
         base.append({"key": f"spec:{s['id']}", "kind": "picture", "source": "home", "id": s["id"], "title": s.get("caption") or "Made for a VV home", "asset_id": s["asset_id"],
                      "thumb": f"/api/media/{s['asset_id']}/card", "large": f"/api/media/{s['asset_id']}/large", "room_key": s["room_id"].removeprefix("tg-roo-"),
                      "style": None, "level": "royal" if s.get("level") == "luxe" else (None if s.get("level") == "any" else s.get("level")), "categories": [s["category_id"]],
