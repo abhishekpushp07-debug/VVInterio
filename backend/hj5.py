@@ -236,7 +236,6 @@ async def live_total():
 
 
 async def stop_reason():
-    import diskguard
     if await spent5() >= CAP5 - 0.5:
         return f"cap ₹{CAP5:.0f} reached"
     if await live_total() >= GOAL:
