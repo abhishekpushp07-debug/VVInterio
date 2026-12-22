@@ -66,25 +66,30 @@ def _testy(s):
 async def societies():
     rows = [s async for s in db.sites.find({"library_only": {"$ne": True}}, {"_id": 0, "id": 1, "name": 1, "kind": 1, "vv1": 1, "test_only": 1, "uitest": 1, "builtin": 1, "created_at": 1}).sort("created_at", 1)]
     vv = [s for s in rows if s.get("vv1") and VV_NAME.search(s.get("name") or "") and not _testy(s)]
-    gate = asyncio.Semaphore(12)  # REL3: societies side by side (was one after another: 2.2 s of the 3.6 s page)
 
-    async def one(s):
-        async with gate:
-            return await _society(s, vv)
-    return list(await asyncio.gather(*(one(s) for s in rows)))
+    async def per_site(c):  # REL3: one grouped count per collection for every society (was ~10 queries per society)
+        return c, {r["_id"]: r["n"] async for r in db[c].aggregate([{"$group": {"_id": "$site_id", "n": {"$sum": 1}}}])}
+    counts = dict(await asyncio.gather(*(per_site(c) for c in [*LIBRARY_REFS, "towers", "models"])))
+    units = {}
+    async for u in db.units.find({}, {"_id": 0, "id": 1, "site_id": 1}):
+        units.setdefault(u.get("site_id"), []).append(u["id"])
+    unit_site = {u: sid for sid, us in units.items() for u in us}
+    fams = {}
+    async for f in db.projects.find({}, {"_id": 1, "site_id": 1, "flats.project.id": 1, "flats.unit_id": 1}):
+        for sid in {f.get("site_id"), *((x.get("project") or {}).get("id") for x in f.get("flats") or []), *(unit_site.get(x.get("unit_id")) for x in f.get("flats") or [])} - {None}:
+            fams[sid] = fams.get(sid, 0) + 1
+    return [_society(s, vv, units.get(s["id"], []), fams.get(s["id"], 0), counts) for s in rows]
 
 
-async def _society(s, vv):
+def _society(s, vv, uids, nfam, counts):
     sid = s["id"]
-    uids = await db.units.distinct("id", {"site_id": sid})
-    fams = await _families(sid, uids)
-    lib = dict(zip(LIBRARY_REFS, await asyncio.gather(*(db[c].count_documents({"site_id": sid}) for c in LIBRARY_REFS))))
+    lib = {c: counts[c].get(sid, 0) for c in LIBRARY_REFS}
     real_vv, builtin = len(vv) == 1 and s in vv, bool(s.get("builtin"))
     return {"id": sid, "name": s.get("name"), "kind": s.get("kind"), "vv": bool(s.get("vv1")), "test": _testy(s), "flats": len(uids),
-                "towers": await db.towers.count_documents({"site_id": sid}), "models": await db.models.count_documents({"site_id": sid}), "families": len(fams),
-                "library": {k: v for k, v in lib.items() if v}, "keeps_library": any(lib.values()), "locked": real_vv or builtin,
-                "reason": "The real Veena Vatika project" if real_vv else "Built-in (personal homes)" if builtin else "Possible Veena Vatika — you decide" if s in vv else "",
-                "default": not (real_vv or builtin or s in vv)}
+            "towers": counts["towers"].get(sid, 0), "models": counts["models"].get(sid, 0), "families": nfam,
+            "library": {k: v for k, v in lib.items() if v}, "keeps_library": any(lib.values()), "locked": real_vv or builtin,
+            "reason": "The real Veena Vatika project" if real_vv else "Built-in (personal homes)" if builtin else "Possible Veena Vatika — you decide" if s in vv else "",
+            "default": not (real_vv or builtin or s in vv)}
 
 
 async def _families(sid, uids):
@@ -236,18 +241,18 @@ def _out(run):
 
 async def _counts(groups, sites):
     out = {}
-    for g, c, f, _ in await plan(groups, sites):
-        out.setdefault(g, 0)
-        out[g] += await db[c].count_documents(f)
+    pl = await plan(groups, sites)
+    for (g, *_), n in zip(pl, await asyncio.gather(*[db[c].count_documents(f) for _, c, f, _ in pl])):  # REL3: counted together, not one by one
+        out[g] = out.get(g, 0) + n
     return out
 
 
 @router.get("")
 async def preview(user=Depends(OWNER)):
-    socs = await societies()
-    per = await _counts([g[0] for g in GROUPS], [])
-    kept = [{"label": lab, "count": await db[c].count_documents(f)} for lab, c, f in KEPT]
-    kept.insert(0, {"label": "Society shells kept only for their designs", "count": await db.sites.count_documents({"library_only": True})})
+    socs, per, kn, shells = await asyncio.gather(societies(), _counts([g[0] for g in GROUPS], []), asyncio.gather(*[db[c].count_documents(f) for _, c, f in KEPT]),
+                                                 db.sites.count_documents({"library_only": True}))
+    kept = [{"label": lab, "count": n} for (lab, _, _), n in zip(KEPT, kn)]
+    kept.insert(0, {"label": "Society shells kept only for their designs", "count": shells})
     for s in socs:
         if s["locked"]:
             kept.insert(0, {"label": f"{s['name']} — flats", "count": s["flats"]})

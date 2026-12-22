@@ -156,3 +156,11 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
   - A re-scan of 14 collections finds 0 real records naming any deleted key or job.
   - 25 random manifest keys read back as "not in the store".
 - **Disk:** /app has 2.5 GB free of 9.8 GB; the main disk has 117 GB free.
+
+## Speed (step 5, done)
+| Page | Before | Now (1280 / 390, first content) |
+|---|---|---|
+| /studio/posters | 4.9 s | 0.77 / 1.14 s |
+| /studio/fresh-start | 3.6 s | 0.81 / 1.00 s (API 3.6 s → 0.07 s) |
+| /studio/fit | — | 0.87 / 1.25 s (fit-spend 1.24 / 0.88, a type 0.82 / 0.81, session 0.71 / 0.80) |
+- **Fresh start:** the per-society counts were about 10 queries × 287 societies. They are now one grouped count per collection plus one pass over units and families, with byte-identical output. Site_id indexes were added for projects, towers, layouts, spec_items, vv_categories, pdf_jobs and plan_files.
