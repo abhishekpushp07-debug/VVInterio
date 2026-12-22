@@ -144,7 +144,7 @@ def run(role, filt=None):
         b.close()
     unresolved = [pr for pr in pats if not any(pats[pr].match(x["path"]) for x in res)]
     bad = [x for x in res if x["console"] or x["calls"] or x["broken"] or x["overflow"] > 1 or not x["first_s"] or x["first_s"] > 3]
-    json.dump({"role": role, "pages": len(res), "issues": len(bad), "unresolved_param_routes": unresolved, "results": res}, open(f"{OUT}/{role}.json", "w"), indent=1)
+    json.dump({"role": role, "pages": len(res), "issues": len(bad), "unresolved_param_routes": unresolved, "results": res}, open(f"{OUT}/{role}{'-' + re.sub(r'[^a-z0-9]+', '_', filt) if filt else ''}.json", "w"), indent=1)
     print(role, "pages", len(res), "issues", len(bad), "unresolved", len(unresolved))
 
 

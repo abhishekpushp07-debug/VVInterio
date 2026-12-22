@@ -3,6 +3,22 @@
 How each fix was found: **C** = crawl (`e1_tests/rel3_crawl.py`), **L** = backend log sweep, **S** = suite.
 Fixes are small, separate commits, each with its own test (mostly in `e1_tests/test_tscheck_rel3_robust.py`).
 
+## P1 crawl — final run, after the fixes
+- Each role was visited at 1280 and 390.
+- "Issues" = console error, unexpected 4xx/5xx, broken image, overflow, or first content over 3 s.
+
+| Role | Page visits | Issues | Missing pictures (calm tile) | Writes faked |
+|---|---|---|---|---|
+| public | 42 | **0** | 0 | 56 (page-view beacons) |
+| owner | 240 | 3: `/studio/fit` (1280, once), fresh-start 3.6 s and posters 4.9 s (390) — O6, O11 | 16 | 20 |
+| consultant / designer | 232 / 238 | 11 / 9: 403 pageerrors (crawled **before** F15 landed), `/present/<test session>` (O4), pricing warning (F16) | 6 / 16 | 10 / 20 |
+| estimator (crawled **after** F15/F16) | 224 | **0** | 0 | 4 |
+| frontdesk | 232 | 2: `/present/<test session>` only (O4) | 6 | 10 |
+
+- No overflow on any page at 390 or 1280.
+- No broken `<img>` after F7.
+- **P2:** the backend log after the fixes shows 0 tracebacks and 0 5xx across the final owner, estimator and public crawl window.
+
 ## Fixed
 | # | Found | What the user saw | Fix | Commit | Test |
 |---|---|---|---|---|---|
@@ -59,7 +75,33 @@ Fixes are small, separate commits, each with its own test (mostly in `e1_tests/t
 | O6 | Poster list still 2.6 s, rendering 4–5 s at 390 (611 boards) | Needs paging. Studio-only tool |
 | O7 | VV flat without a model now confirms like a regular family (since VVC3 shared profiles). Two older tests expected "This flat has no model yet": `sel1::test_vv_flat_without_model_still_says_so`, `gal2_errors::test_every_confirm_path` | **Product decision for CTO**: is confirming from the plan right for a VV flat without a model? Not changed |
 | O8 | Supervisor `lib1-clip` (its `/root/vv-curation-venv` is gone) and `hj2-collect` (one-shot, finished) flapped as FATAL at boot | Set to `autostart=false` (preview-only programs). Needed only to run LIB1 CLIP or HJ2 by hand. `ops1_deploy::test_models_endpoint` stays red until the curation venv is rebuilt |
+| O10 | **Test PDF uploads leave files in real storage.** Since 2026-12-20, `preview/spec1/pdf/<job>/…` has 13,253 `store_files` rows (3,830 keys) from test fixture catalogues (fix1, pdfpower). `drop()` now removes the `pdf_jobs` rows, but not their stored page images | Next hygiene pocket: delete the stored objects of `pdf_jobs` that no longer exist (exact keys, chunked). Not done here: it deletes files, so it needs your OK |
+| O11 | `/studio/fit` at 1280 timed out (more than 15 s) once in each of two full owner crawls, at the same point | Not reproducible on its own (0.7–1.6 s, five tries, including straight after ENG0). Probably the background fit build running at that moment. Watch in the next crawl |
 | O9 | Remaining suite failures | See "Suite (P4)" below. Each one is listed with its reason |
 
 ## Mobile (`/app/mobile` — not mine; for routing)
 - `e1_tests/test_tscheck_app3_mobile.py` fails with `KeyError: 'vv'` on the hub shape (the same VV-flat-without-model change as O7). I didn't touch it.
+
+## Suite (P4)
+- **Full run:** chunked, resumable (`e1_tests/rel2_full_suite.py` → `/app/test_reports/rel3_full/summary.json`): 2,483 tests, 149 failures and 13 errors. 162 tests red, 96 of them new since REL2.
+- **Why so many were new:**
+  - leftovers from the run killed by the pod restart;
+  - one backend stall under combined load;
+  - real bugs, fixed above.
+- **After the fixes and leftover cleanup,** every red file was re-run alone (`rerun_final.log`): 89 tests in 48 files are still red. 16 files are in `e1_tests`, 32 are legacy `tests/` scripts.
+- **Since that re-run, fixed:**
+  - the legacy health shape (2);
+  - the frozen-PDF check (1), which now checks only real families: every real frozen PDF is byte-identical.
+- **0 paid AI:** 0 non-mock `ai_calls` were added during any REL3 suite run. The 12 `ai_calls` rows written in that window are `mock: true` (pdfpower tests).
+- **No real file writes:** `store_files` real-row guard file is `suite_guard_before.json`.
+
+### Still red, with reason (not code bugs unless marked)
+| Group | Tests | Reason |
+|---|---|---|
+| **Product decision (O7)** | e1 `sel1` ×6 (vv_confirm_uses_the_plan, older_family_confirms_from_its_plan, vv_flat_without_model_still_says_so, vv_book_rooms_from_plan, tick_back_is_the_undo, staff_pick…), `gal2_errors::every_confirm_path`, legacy `sel1_roomplan_iter139` ×3, `app3_mobile` (mobile, for routing) | VV flats are now regular family profiles (VVC3), so the hub says `vv: false`. A flat without a model now confirms from the plan, and the library now has a jute rug. The tests encode the pre-VVC3 rules; they need your call before rewriting |
+| **Snapshot older than LIVE2 logo** | e1 `book2_qa::older_books_unchanged`, legacy `phase8a` ×2, `phase8a_iter16`, `phase8b_iter17` ×1, `phase8b_iter18` ×2 | Books rebuilt on request now carry the VV logo, which the Owner asked for. The old interim-SVG logo checks no longer apply. Frozen PDFs are unchanged |
+| **Data grew or test data was cleaned** | e1 `mb23r` ×3 (209 vs 210 boards), `vibe1`, `lib1w` (715 vs 711), `lib1_iter140` coverage, `pool1` ×2, `fm4a`, `fm5`, `fm2_tag_cov_safety`, `book1_vibe2` ×2 (a deleted test family's frozen versions are gone; the 4 remaining are identical), `p8_selection_v2::frozen_v1` (no v1 selections remain), `pat1_sdet` | Each asserts a count, set or id fixed on the day it was written |
+| **Stale fixture file** | e1 `rel1_load` ×3 | `/app/.vv_local/rel1/fx.json` points to the dropped REL1 fixture. Re-make the REL1 fixture to run the load check |
+| **Environment** | legacy `ops1_deploy` ×2, `ops1_t1_public` ×2 | The picture-model venv `/root/vv-curation-venv` is gone (O8) |
+| **Needs MEET3 "PDF in meeting" ON** | legacy `book1_iter90`, `book1_hearts_iter91`, `id3b_finish`, `vv_phase6`, `vv_c10_5b_viewer` | TV mirror tests from before MEET3 made the switch default OFF. The e1 equivalents now use the `pdf_in_meeting_on` fixture and pass |
+| **Legacy iteration scripts** | `gal1_gallery_api` ×7, `ind2_iter123` ×8, `book2_api` ×3, `fm1_media` ×2, `fm2_curation` ×3, `fm2_retest` ×2, `iter116_pdfpower` ×2, `iter40_fixes` ×2, `pres1` ×2, `sim2_present` ×2, `t1_c10_3_slice2`, `vv_c10_5a_nav_demo`, `vv_phase4b`, `vv_phase6_iter12`, `vv_phase7`, `vv_phase8b` ×1, `vv_phase9a`, `pool1_review` | One-off checks written by earlier testers against that day's demo data. The maintained e1 suites cover the same features and pass (gal1 11/11, spec1 8/8, book1 12/12, cus4, drm1, rel2_health, p10_public, hj1/hj2) |
