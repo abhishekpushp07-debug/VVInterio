@@ -66,19 +66,25 @@ def _testy(s):
 async def societies():
     rows = [s async for s in db.sites.find({"library_only": {"$ne": True}}, {"_id": 0, "id": 1, "name": 1, "kind": 1, "vv1": 1, "test_only": 1, "uitest": 1, "builtin": 1, "created_at": 1}).sort("created_at", 1)]
     vv = [s for s in rows if s.get("vv1") and VV_NAME.search(s.get("name") or "") and not _testy(s)]
-    out = []
-    for s in rows:
-        sid = s["id"]
-        uids = await db.units.distinct("id", {"site_id": sid})
-        fams = await _families(sid, uids)
-        lib = {c: await db[c].count_documents({"site_id": sid}) for c in LIBRARY_REFS}
-        real_vv, builtin = len(vv) == 1 and s in vv, bool(s.get("builtin"))
-        out.append({"id": sid, "name": s.get("name"), "kind": s.get("kind"), "vv": bool(s.get("vv1")), "test": _testy(s), "flats": len(uids),
-                    "towers": await db.towers.count_documents({"site_id": sid}), "models": await db.models.count_documents({"site_id": sid}), "families": len(fams),
-                    "library": {k: v for k, v in lib.items() if v}, "keeps_library": any(lib.values()), "locked": real_vv or builtin,
-                    "reason": "The real Veena Vatika project" if real_vv else "Built-in (personal homes)" if builtin else "Possible Veena Vatika — you decide" if s in vv else "",
-                    "default": not (real_vv or builtin or s in vv)})
-    return out
+    gate = asyncio.Semaphore(12)  # REL3: societies side by side (was one after another: 2.2 s of the 3.6 s page)
+
+    async def one(s):
+        async with gate:
+            return await _society(s, vv)
+    return list(await asyncio.gather(*(one(s) for s in rows)))
+
+
+async def _society(s, vv):
+    sid = s["id"]
+    uids = await db.units.distinct("id", {"site_id": sid})
+    fams = await _families(sid, uids)
+    lib = dict(zip(LIBRARY_REFS, await asyncio.gather(*(db[c].count_documents({"site_id": sid}) for c in LIBRARY_REFS))))
+    real_vv, builtin = len(vv) == 1 and s in vv, bool(s.get("builtin"))
+    return {"id": sid, "name": s.get("name"), "kind": s.get("kind"), "vv": bool(s.get("vv1")), "test": _testy(s), "flats": len(uids),
+                "towers": await db.towers.count_documents({"site_id": sid}), "models": await db.models.count_documents({"site_id": sid}), "families": len(fams),
+                "library": {k: v for k, v in lib.items() if v}, "keeps_library": any(lib.values()), "locked": real_vv or builtin,
+                "reason": "The real Veena Vatika project" if real_vv else "Built-in (personal homes)" if builtin else "Possible Veena Vatika — you decide" if s in vv else "",
+                "default": not (real_vv or builtin or s in vv)}
 
 
 async def _families(sid, uids):

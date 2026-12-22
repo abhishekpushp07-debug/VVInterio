@@ -4,6 +4,7 @@ from pymongo import ASCENDING as A
 from core import db
 
 INDEXES = {
+    "projects": [[("flats.unit_id", A)], [("kind", A)]],  # REL3: Fresh start / family lookups by flat were a collection scan
     "card1_selections": [[("family_id", A), ("unit_id", A)], [("family_id", A), ("key", A)]],
     "card1_audit": [[("family_id", A), ("at", -1)]],
     "card1_undo": [[("id", A)]],

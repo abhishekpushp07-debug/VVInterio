@@ -146,18 +146,3 @@ def pdf_in_meeting_on():
     else:
         s.delete_one({"id": "meet3"})
 
-
-@pytest.fixture
-def pdf_in_meeting_on():
-    """REL3: TV book-mirror tests need MEET3 'PDF in meeting' ON (default OFF since MEET3); the setting is put back exactly after."""
-    from dotenv import dotenv_values
-    from pymongo import MongoClient
-    env = dotenv_values("/app/backend/.env")
-    s = MongoClient(env["MONGO_URL"])[env["DB_NAME"]].settings
-    before = s.find_one({"id": "meet3"}, {"_id": 0})
-    s.update_one({"id": "meet3"}, {"$set": {"pdf_in_meeting": True}}, upsert=True)
-    yield
-    if before:
-        s.replace_one({"id": "meet3"}, before)
-    else:
-        s.delete_one({"id": "meet3"})

@@ -1,6 +1,7 @@
 """MB1 poster engine API (/api/posters): board v2 poster sub-document on `boards`, slot assignment (focal crops, never upscale), Needs images, live template preview,
 render queue (worker = posters_render.py, preview only), versions in `poster_renders`. Unsplash only in the live view (hotlink rule); stored posters never contain it."""
 import asyncio
+import time
 import hashlib
 import json
 import os
@@ -236,6 +237,19 @@ async def summary(b):
 
 @router.get("/boards", summary="Editorial boards with poster status, latest render and Needs images")
 async def boards(user=Depends(studio)):
+    sig = (await db.boards.estimated_document_count(), (await db.boards.find_one({}, {"_id": 0, "updated_at": 1}, sort=[("updated_at", -1)]) or {}).get("updated_at"),
+           (await db.poster_renders.find_one({}, {"_id": 0, "rendered_at": 1}, sort=[("rendered_at", -1)]) or {}).get("rendered_at"))
+    if _LIST.get("sig") == sig and time.time() - _LIST["at"] < 120:  # REL3: the poster list is cached until a board / render changes (≤ 2 min)
+        return _LIST["out"]
+    out = await _boards()
+    _LIST.update(sig=sig, at=time.time(), out=out)
+    return out
+
+
+_LIST = {"at": 0.0}
+
+
+async def _boards():
     rows = await db.boards.find({"type": {"$in": ["editorial", "design", "library"]}}, {"_id": 0}).sort("code", 1).to_list(5000)
     gate = asyncio.Semaphore(16)  # REL3: summaries side by side (was one after another: ~3.7 s for the poster list)
 
