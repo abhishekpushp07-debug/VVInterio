@@ -113,6 +113,10 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-94 | Live fixes after the vvinterio.com move: login that stays signed in, Back + breadcrumb + sticky section tabs in the presentation, the VV Interio logo everywhere (web, presentation, TV, share, PDFs, favicon) | Everyone | LIVE2 |
 | F-93 | Home Jewels upload: Owner/Designer upload pictures with category + tags, and PDFs processed by the shared PDF processor into Home Jewels | Owner / Designer | HJ4 |
 | F-92 | Families of Veena Vatika: rename "Customers", and the VV family profile gets the full family profile (measurement, documents, quotation, payments, receipts, agreement, timeline, confirmed selections) | Owner / Consultant | VVC3 |
+| F-95 | Walkthrough logo: no top-right logo (it covered the 2D mini-plan); left logo stays with the project name beside it, never on top | Consultant / Family | LIVE3 |
+| F-96 | Home Jewels as horizontal rows per category, each with "Show all (N)", best-first | Consultant / Family | LIVE3 |
+| F-97 | Premium content: False ceiling (Inspirational + WoA), Bedside tables, Beds — hide weak pictures reversibly, add CEO-reviewed AI designs (₹1,500 cap) | Consultant / Family | CONT1 |
+| F-98 | Home Jewels quality: CEO review of free-source jewels, weak ones hidden reversibly | Consultant / Family | CONT1 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |
@@ -185,6 +189,10 @@ Build cycles (each has its own requirement.md + journeys.md, written right befor
 - Dec 2026 (Present 2.0 programme closeout): PAT1 (it95/retest), PROD1 (it97), PDF2 (it98), SYNC1 (it99), PRE1 (it100), SUPA1 (it101; new Supabase project us-east-1, 50 MB/file, Mirror OFF, no existing asset copied), SUPA2 7-day trial (it102; preview only, ends 25 Dec 23:03 IST), CARD1 (it103), PRE3 (it104→105), PRE4 (it106), PRE5 (it107), COPY1 (it108→109), REL1 web release readiness (it110→111; production_pack.md + signoff.md in rel1/), APP3 phone parity (it112→113) — all passed independent E2E. Nothing deployed; Owner publishes. Region decision: keep us-east-1 (media streams through our US server). Next: Owner sign-off + real-phone checklist, then NEON phases 13–17.
 
 - OWNER LIVE FEEDBACK (after the 21 Dec evening deploy; full CTO authority, no questions): MEET3 → [meet3/requirement](meet3/requirement.md) · [journeys](meet3/journeys.md) (Confirm always works, vibe Keep toggle, PDF moved to the family profile) → VBL1 (Vibe boards to live + VB2 finish) → INSP6 (Specific horizontal, False ceiling swap, WoA category search main-first) → VVC3 (Families of Veena Vatika + full profile) → LIVE1 UI finish + HJ book page → APP5 phone/tablet parity → REL3. Plan: [plan_vibe.md](plan_vibe.md).
+
+- 23 Dec 2026: HJ5 Pinterest Sheet 2 DONE (832 jewels; ₹39.85 AI). MEAS1 feet+inches DONE web (it163→164) + mobile (2427419). Not deployed.
+- OWNER LIVE FEEDBACK 23 Dec (screenshot from the VV · Olive walkthrough): LIVE3 → [live3/requirement](live3/requirement.md) · [journeys](live3/journeys.md) (walkthrough logo, Home Jewels rows + Show all) → CONT1 → [cont1/requirement](cont1/requirement.md) · [journeys](cont1/journeys.md) (False ceiling, Bedside tables, Beds, Home Jewels quality; ₹1,500 AI cap, CTO).
+- 24 Dec 2026: LIVE3 DONE (it165→166, commits 6affb45, cc0ab95). CONT1 DONE (it167→168, 8b3b77f): hides FC Insp 448→245, FC WoA 137→21, Bedside 50→20, Beds 647→304, free HJ 372→296 (all Undo-able); 62 AI concepts published (FC 27, Bedside 28, Bed 7) AI-first in those categories; Owner steer: upper-middle-class, buildable, no repeats. AI spend ₹1,942 (cap raised to ₹2,100 by CTO). Phone app: LIVE3 rows/walkthrough bar not mirrored yet. Not deployed.
 
 Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updates the in-app ledger only for pockets that were actually tested.
 

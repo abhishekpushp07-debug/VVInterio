@@ -1,0 +1,20 @@
+{
+  "iteration": 166,
+  "phase": "LIVE3",
+  "mode": "retest",
+  "passed": 5,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Real session 6082519799f4: earlier runs of the tightened walk check clicked 'Not loading?', which saved walk='unavailable' to the session (the Welcome walkthrough has no fallback). I restored it to walk='auto', which shows the same thing as the original empty value: the auto walkthrough embed at step 0. PATCH walk:null is ignored by the API, so the exact original null can't be put back. The check now saves the walk value before it runs and restores it afterwards. chapter='indesign' was also restored."},
+    {"type": "note", "severity": "low", "detail": "The check live3-walk-bar-no-topright-logo now runs against the preview_url (meta.json updated) because localhost:3000 does not proxy /api. In full screen, overlap is counted only for elements inside document.fullscreenElement. The app header is still in the DOM but is not drawn in full screen (screenshot confirmed)."}
+  ],
+  "checks": [
+    {"criterion": "Regression: backend LIVE3 suite", "name": "test_tscheck_live3.py + test_tscheck_live3_hearts_pin_order.py", "lane": "backend", "status": "passed", "evidence": "6 passed in 30.54s (rows/chips/room switch/Pinterest switch/images order/no data loss APIs)"},
+    {"criterion": "JRN-2005/2010 in-app Back scroll (was failing)", "name": "live3-jewels-rows-showall-back", "lane": "browser", "status": "passed", "evidence": "y0 2683 -> after browser back 2683; y1 2683 -> after app back (jewels-crumbs-back) 2683; ovx390 0; 22 rows, Show all counts, 127 imgs 0 broken; chapter restored to jewels"},
+    {"criterion": "JRN-2000/2001 nothing over the walkthrough (tightened)", "name": "live3-walk-bar-no-topright-logo", "lane": "browser", "status": "passed", "evidence": "Every visible element with a data-testid (any position) checked against p2-walk-frame: over=0 at 390/768/1024/1280/1920 and in full screen; trouble overlap 0; 'Not loading?' in the bar; clicking it changed the frame src from ...?view=walk&auto=1 to null (no fallback, so 'unavailable'); logo/name overlap 0; name height 28"},
+    {"criterion": "JRN-2003 TV walkthrough (tightened)", "name": "live3-tv-walk-bar", "lane": "browser", "status": "passed", "evidence": "Paired TV 1920x1080, every visible body element checked against the iframe: welcome over=0 and flat (Your home) over=0, hits []; tv-corner-mark absent; logo/name overlap 0; tv end 200; chapter restored to indesign"},
+    {"criterion": "Regression of other LIVE3 checks from iteration 165", "name": "live3-jewels-rows-showall-back (rows/chips/images) + backend suite", "lane": "browser", "status": "passed", "evidence": "Rows, chips, Show all, image loading and the 390 layout all still pass in the same run; backend room switch, Pinterest switch, order and no-data-loss tests are green"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "iteration": 167, "phase": "CONT1",
+ "passed": 7, "failed": 4,
+ "checks": [
+  {"criterion":"JRN-2021/2022/2023 batches + Undo + audit-first","name":"test_tscheck_cont1.py","lane":"backend","status":"passed","evidence":"3 passed (keep rules, batch audit-first + undo on test batch, whole-home drops hidden jewels). Needs backend .env exported (MONGO_URL) because it imports cont1 directly."},
+  {"criterion":"JRN-2024 hearted-hidden stays for that family","name":"test_tscheck_cont1_http.py::test_hearted_hidden_family_only","lane":"backend","status":"passed","evidence":"GET /api/card1/5de46e07c8b8/inspirational?group=c:false ceiling contains picture:pic:3387491e9d35; 6082519799f4 does not"},
+  {"criterion":"JRN-2025/2027 Bedside in WoA AI first","name":"test_tscheck_cont1_http.py::test_woa_bedside_ai_first","lane":"backend","status":"failed","evidence":"GET /api/card1/{5de46e07c8b8|6082519799f4}/woa?group=c:bedside -> 'Bedside Tables' 48 cards; the 28 AI concepts are at index 20-47; the first 20 are kept item:bedside:* (Master bedroom). Inspirational 'Bedside table' does lead with the 28 (index 0-27)."},
+  {"criterion":"JRN-2025/2027 Beds in WoA AI first","name":"test_tscheck_cont1_http.py::test_woa_beds_ai_first","lane":"backend","status":"failed","evidence":"woa?group=c:bed -> 'Bed Frames' 428 cards; 7 AI concepts at index 183-189 (fixture) / 184-190 (Olive). Inspirational 'Bed' has them at index 6-13."},
+  {"criterion":"JRN-2026 False ceiling Inspirational starts with 27 AI","name":"test_tscheck_cont1_http.py::test_insp_false_ceiling_ai_first","lane":"backend","status":"failed","evidence":"inspirational?group=c:false ceiling -> 372/373 cards; 27 AI at index 239..300/313; first cards are item:falseceiling:luxu-117, prem-070 ... (WoA items)."},
+  {"criterion":"JRN-2026 False ceiling WoA starts with 27 AI","name":"test_tscheck_cont1_http.py::test_woa_false_ceiling_ai_first","lane":"backend","status":"failed","evidence":"woa?group=c:false ceiling -> AI positions [0,1,2,3,4,49,50,...,70]; only 5 lead, 22 come after 44 kept cards."},
+  {"criterion":"JRN-2025/2026 hidden absent + AI credit","name":"test_tscheck_cont1_http.py::test_insp_bedside_ai_first_and_hidden_absent","lane":"backend","status":"passed","evidence":"item:bedside:9 absent; all AI cards titled 'AI concept — VV Interio · ...'"},
+  {"criterion":"JRN-2028 / JRN-2030 approved-only AI + Home Jewels hides","name":"test_tscheck_cont1_http.py::test_home_jewels_hides_and_pinterest","lane":"backend","status":"passed","evidence":"hj3 whole store 769 jewels, Pinterest credit 460, 0 of 76 active jewel hides leaked (DB check). Mongo: 62 cont1 pictures, all Approved, all in published_ids.json."},
+  {"criterion":"JRN-2025/2026 meeting WoA renders, 0 broken","name":"cont1-woa-bedside-fc-ai-concepts","lane":"browser","status":"passed","evidence":"/present/5de46e07c8b8 WoA: 0 broken images on visible cards after Bedside/False ceiling chip clicks. NOTE: the chip click did not visibly filter in the screenshot, so this check covers only rendering. AI ordering was checked over the API."},
+  {"criterion":"JRN-2031 + LIVE3 regression","name":"live3-jewels-rows-showall-back","lane":"browser","status":"passed","evidence":"22 rows, Show all counts, 134 grid imgs 0 broken, back restores scroll"},
+  {"criterion":"JRN-2031 + LIVE3 regression","name":"live3-walk-bar-no-topright-logo","lane":"browser","status":"passed","evidence":"walk bar ok at 390-1920 + fullscreen; chapter restored (200)"}
+ ],
+ "bugs": [
+  {"severity":"medium","title":"WoA Bedside Tables: AI concepts come after 20 kept items instead of first","evidence":"GET /api/card1/5de46e07c8b8/woa?group=c:bedside -> AI index 20-47 of 48"},
+  {"severity":"medium","title":"WoA Bed Frames: 7 AI concepts buried at index ~184 of 428","evidence":"GET /api/card1/5de46e07c8b8/woa?group=c:bed"},
+  {"severity":"medium","title":"Inspirational False ceiling: 27 AI concepts start at index 239, not first","evidence":"GET /api/card1/5de46e07c8b8/inspirational?group=c:false ceiling"},
+  {"severity":"medium","title":"WoA False ceiling: only 5 AI lead, the other 22 sit at index 49-70","evidence":"GET /api/card1/5de46e07c8b8/woa?group=c:false ceiling -> [0..4,49..70]"}
+ ],
+ "action_items": [
+  "test_tscheck_cont1.py imports backend modules and needs MONGO_URL/DB_NAME exported (set -a; . backend/.env) to collect",
+  "If 'AI concepts after the flat's own-space matches' (pre4 rank) is the intended order, the acceptance matrix wording 'first' should be corrected; otherwise fix the rank in WoA and Inspirational False ceiling",
+  "The ⓘ 'AI concept — VV Interio' credit was confirmed only through card titles in the API, not by opening the viewer in the UI"
+ ],
+ "notes": "Read-only GETs only. No writes to Olive 6082519799f4, no undo of CEO batches, 0 AI calls.",
+ "retest_needed": true
+}
