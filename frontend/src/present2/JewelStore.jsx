@@ -51,7 +51,7 @@ export function JewelStore({ sid, patch, initRoom, onFocus }) {
   const [hearts, setHearts] = useState(d?.hearts || {});
   const filtered = Object.values(f).some(Boolean);
   const showAll = (k) => { at.current = window.scrollY; setAll(k); window.scrollTo({ top: 0 }); onFocus?.({ jewel_room: d.room || "whole", jewel_aisle: k, jewel_all: true }); };
-  const closeAll = () => { setAll(null); requestAnimationFrame(() => window.scrollTo({ top: at.current })); onFocus?.({ jewel_room: d?.room || "whole", jewel_aisle: null, jewel_all: false }); };
+  const closeAll = () => { setAll(null); const go = () => window.scrollTo({ top: at.current }); requestAnimationFrame(go); setTimeout(go, 120); onFocus?.({ jewel_room: d?.room || "whole", jewel_aisle: null, jewel_all: false }); };
   useBackLevel(!!all, closeAll);  // LIVE3: back leaves Show all (same scroll), then the filter
   useBackLevel(!!cat && !all, () => setCat(null));
   useBackLevel(filtered, () => setF({}));

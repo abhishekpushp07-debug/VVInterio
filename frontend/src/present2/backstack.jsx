@@ -18,6 +18,7 @@ function onPop() {
 function bind() {
   if (bound || typeof window === "undefined") return;
   window.addEventListener("popstate", onPop);
+  window.history.scrollRestoration = "manual";  // LIVE3: our levels restore their own scroll; the browser must not jump to the entry's old offset
   bound = true;
 }
 

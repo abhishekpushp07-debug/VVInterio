@@ -79,8 +79,8 @@ const TvSpaces = ({ spaces }) => <div className="mt-8 grid grid-cols-2 gap-4 xl:
     <div className="font-serif text-3xl text-ink">{x.name}</div>
     {x.size ? <><div className="mt-2 text-2xl text-ink/75" data-testid={`tv-space-ftin-${i}`}>{ft}</div><div className="mt-1 text-base text-ink/50">{m}</div></> : <div className="mt-2 text-lg text-ink/45">Size to be measured</div>}</div>;
 })}</div>;
-// MEAS1: over the walkthrough, a calm "Your home" list (top right, clear of the toolbar and zoom)
-const TvSpacesPanel = ({ spaces }) => <div className="pointer-events-none absolute right-28 top-40 z-20 w-[420px] rounded-[22px] bg-ink/55 p-5 text-white backdrop-blur-xl" data-testid="tv-spaces-panel">
+// MEAS1 / LIVE3: a calm "Your home" column beside the walkthrough (never on it)
+const TvSpacesPanel = ({ spaces }) => <div className="pointer-events-none absolute bottom-0 right-0 top-14 w-[440px] overflow-hidden bg-ink p-7 text-white" data-testid="tv-spaces-panel">
   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">Your home</div>
   {spaces.slice(0, 10).map((x, i) => <div key={`${x.name}-${i}`} className="mt-3" data-testid={`tv-spaces-panel-${i}`}><div className="font-serif text-xl leading-tight">{x.name}</div><div className="text-sm text-white/75">{x.size || "Size to be measured"}</div></div>)}</div>;
 const TvWaiting = ({ family }) => <div className="flex min-h-[60vh] flex-col items-start justify-center gap-4" data-testid="tv-waiting">
@@ -150,7 +150,7 @@ export function Stage({ s, onPlay, tvToken }) {
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
   if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <><TvHeart h={s.colours.heart} /><TvColours v={s.colours} t={tvToken} /></>;
   if (tvToken && ch.key === "flat" && s.gallery) return <><TvGallery g={s.gallery} token={tvToken} />{s.spaces?.length > 0 && <TvSpaces spaces={s.spaces} />}</>;  // GAL1 (+ MEAS1 spaces below)
-  if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><WalkBar project={s.flat?.project} tower={s.flat?.label} testid="tv-p2-names" /><div className={WALK_BELOW_BAR}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" /></div>
+  if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><WalkBar project={s.flat?.project} tower={s.flat?.label} testid="tv-p2-names" /><div className={`${WALK_BELOW_BAR} ${ch.key === "flat" && s.spaces?.length > 0 ? "right-[440px]" : ""}`}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" /></div>
     {ch.key === "flat" && s.spaces?.length > 0 && <TvSpacesPanel spaces={s.spaces} />}</div>;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} family={s.family} />;

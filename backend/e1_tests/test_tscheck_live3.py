@@ -47,5 +47,10 @@ def test_walkthrough_logo_bar_source():
     assert "p2-welcome-logo" not in w and "right-6 top-6" not in w  # REQ-2730: no top-right logo
     assert 'className="min-w-0 truncate whitespace-nowrap"' in w and "shrink-0" in w  # REQ-2733/2734: name beside the logo, one line, "…"
     assert "WALK_BELOW_BAR" in open(f"{SRC}/present2/HomeDetails.jsx").read() and "WalkBar" in open(f"{SRC}/pages/p5/Stage.jsx").read()  # Your home + TV
+    assert 'slot="p2-welcome-names-slot"' in w and "createPortal(" in w  # iteration 165: "Not loading?" in the bar, not on the embed
+    assert 'slot="p2-home-names-slot"' in open(f"{SRC}/present2/HomeDetails.jsx").read()
+    tv = open(f"{SRC}/pages/p5/Tv.jsx").read()
+    assert '!(s.walkthrough && ["welcome", "flat"].includes(s.chapter)' in tv  # TV corner mark off the walkthrough
+    assert "window.history.scrollRestoration = \"manual\"" in open(f"{SRC}/present2/backstack.jsx").read()  # ‹ Back keeps the row scroll
     js = open(f"{SRC}/present2/JewelStore.jsx").read()
     assert "jewels-showall-" in js and "Show all (" in js and "jewels-cat-" in js and "jewels-grid-toggle" not in js
