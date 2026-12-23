@@ -1,0 +1,420 @@
+[
+ {
+  "tile": 1,
+  "id": "ceiling_1",
+  "cell": "a simple perimeter cove with a hidden warm profile LED. A wide shot angled slightly upward",
+  "room": "living room",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 2,
+  "id": "ceiling_2",
+  "cell": "a single-step tray ceiling with a soft cove. A wide shot angled slightly upward so the cei",
+  "room": "entrance foyer",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 3,
+  "id": "ceiling_3",
+  "cell": "a double-step layered tray ceiling. A wide shot angled slightly upward so the ceiling is c",
+  "room": "guest bedroom",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 4,
+  "id": "ceiling_4",
+  "cell": "a shallow coffered grid in gypsum. A wide shot angled slightly upward so the ceiling is cl",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 5,
+  "id": "ceiling_5",
+  "cell": "linear wood-veneer battens across the centre of a white ceiling. A wide shot angled slight",
+  "room": "puja corner with a simple wooden mandir",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 6,
+  "id": "ceiling_6",
+  "cell": "three slim wooden rafter beams in veneer. A wide shot angled slightly upward so the ceilin",
+  "room": "study",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 7,
+  "id": "ceiling_7",
+  "cell": "a floating rectangular gypsum island panel with a shadow gap. A wide shot angled slightly ",
+  "room": "dining room",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 8,
+  "id": "ceiling_8",
+  "cell": "a grid of wood-veneer ceiling panels with fine grooves. A wide shot angled slightly upward",
+  "room": "premium kids bedroom (elegant, not cartoonish)",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 9,
+  "id": "ceiling_9",
+  "cell": "a POP border with one slim brass inlay line. A wide shot angled slightly upward so the cei",
+  "room": "living room",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 10,
+  "id": "ceiling_10",
+  "cell": "a circular recess over the dining table with a cove. A wide shot angled slightly upward so",
+  "room": "dining room",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 11,
+  "id": "ceiling_11",
+  "cell": "thin linear profile-light lines set into a flat gypsum ceiling. A wide shot angled slightl",
+  "room": "guest bedroom",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 12,
+  "id": "ceiling_12",
+  "cell": "a partial false ceiling bulkhead only over the TV wall. A wide shot angled slightly upward",
+  "room": "living room",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 13,
+  "id": "ceiling_13",
+  "cell": "a wood-veneer panel over the bed that wraps down the headboard wall. A wide shot angled sl",
+  "room": "master bedroom",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 14,
+  "id": "ceiling_14",
+  "cell": "a cove around a rectangular fluted MDF centre panel. A wide shot angled slightly upward so",
+  "room": "study",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 15,
+  "id": "ceiling_15",
+  "cell": "a criss-cross of shallow V-grooves in POP. A wide shot angled slightly upward so the ceili",
+  "room": "dining room",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 7,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 16,
+  "id": "ceiling_16",
+  "cell": "a perimeter drop hiding the curtain track, with a cove. A wide shot angled slightly upward",
+  "room": "premium kids bedroom (elegant, not cartoonish)",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 17,
+  "id": "ceiling_17",
+  "cell": "a small square tray with wooden beading over the mandir. A wide shot angled slightly upwar",
+  "room": "puja corner with a simple wooden mandir",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 18,
+  "id": "ceiling_18",
+  "cell": "a woven cane panel inset in a wooden ceiling frame. A wide shot angled slightly upward so ",
+  "room": "entrance foyer",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 19,
+  "id": "ceiling_19",
+  "cell": "a recessed black track-light channel in gypsum. A wide shot angled slightly upward so the ",
+  "room": "guest bedroom",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 20,
+  "id": "ceiling_20",
+  "cell": "a two-level ceiling separating the dining zone from the living zone. A wide shot angled sl",
+  "room": "living and dining room",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 21,
+  "id": "ceiling_21",
+  "cell": "a wooden frame border with a white centre panel. A wide shot angled slightly upward so the",
+  "room": "puja corner with a simple wooden mandir",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 22,
+  "id": "ceiling_22",
+  "cell": "a minimal flat ceiling with a slim shadow-gap border and spotlights. A wide shot angled sl",
+  "room": "study",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  }
+ }
+]

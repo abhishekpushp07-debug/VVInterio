@@ -1,0 +1,344 @@
+[
+ {
+  "tile": 1,
+  "id": "bedside_1",
+  "cell": "a bedside table with a fluted MDF front in PU paint with two drawers fills the foreground,",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 2,
+  "id": "bedside_2",
+  "cell": "a bedside table with a cane-panel door in a teak frame fills the foreground, sharply in fo",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 3,
+  "id": "bedside_3",
+  "cell": "a bedside table with an open shelf over one drawer on slim tapered legs, oak veneer fills ",
+  "room": "parents' bedroom",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 4,
+  "id": "bedside_4",
+  "cell": "a bedside table with a floating wall-hung single drawer with a soft under-glow fills the f",
+  "room": "guest bedroom",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 5,
+  "id": "bedside_5",
+  "cell": "a bedside table with a rounded pill-shaped body in matte laminate fills the foreground, sh",
+  "room": "master bedroom",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 6,
+  "id": "bedside_6",
+  "cell": "a bedside table with a waterfall-edge walnut-veneer box fills the foreground, sharply in f",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 7,
+  "id": "bedside_7",
+  "cell": "a bedside table with a tambour slatted sliding front fills the foreground, sharply in focu",
+  "room": "parents' bedroom",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 8,
+  "id": "bedside_8",
+  "cell": "a bedside table with a wooden box with a honed travertine top only fills the foreground, s",
+  "room": "guest bedroom",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 9,
+  "id": "bedside_9",
+  "cell": "a bedside table with two-tone: veneer frame and PU-painted drawers, three drawers fills th",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 10,
+  "id": "bedside_10",
+  "cell": "a bedside table with an open C-shaped frame fills the foreground, sharply in focus, with a",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 11,
+  "id": "bedside_11",
+  "cell": "a bedside table with a fabric-wrapped front with a thin brass trim fills the foreground, s",
+  "room": "parents' bedroom",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 12,
+  "id": "bedside_12",
+  "cell": "a bedside table with a ribbed half-round front fills the foreground, sharply in focus, wit",
+  "room": "guest bedroom",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 13,
+  "id": "bedside_13",
+  "cell": "a bedside table with a built-in ledge that is part of the headboard panel fills the foregr",
+  "room": "master bedroom",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 14,
+  "id": "bedside_14",
+  "cell": "a bedside table with an arched open niche over a drawer fills the foreground, sharply in f",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 15,
+  "id": "bedside_15",
+  "cell": "a bedside table with mid-century splayed legs in teak veneer fills the foreground, sharply",
+  "room": "parents' bedroom",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 16,
+  "id": "bedside_16",
+  "cell": "a bedside table with rattan-woven drawer fronts fills the foreground, sharply in focus, wi",
+  "room": "guest bedroom",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 17,
+  "id": "bedside_17",
+  "cell": "a bedside table with a solid plinth-base block with a leather pull fills the foreground, s",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 18,
+  "id": "bedside_18",
+  "cell": "a bedside table with a clear glass top on a slim wooden frame with a lower shelf fills the",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ }
+]

@@ -48,14 +48,17 @@ async def publish(r, src_dir):
 
 async def main():
     picks = json.load(open(sys.argv[1]))  # {"pilot": ["ceiling_1", ...], "scale": ["bedside_3", ...]}
-    out = []
+    out, audit = [], uuid.uuid4().hex
+    await db.cont1_audit.insert_one({"id": audit, "sheet": "publish", "by": "CEO picks, CONT1 publish", "at": now_iso(), "picks": picks, "state": "applying"})  # audit first
     for where, ids in picks.items():
         src = f"{DIR}/{where}"
         rows = json.load(open(f"{src}/{'pilot' if where == 'pilot' else 'scale'}.json"))
         rows = {r["id"]: r for r in (rows if isinstance(rows, list) else rows.values())}
         for i in ids:
             out.append((i, await publish(rows[i], src)))
-    await db.cont1_audit.insert_one({"id": uuid.uuid4().hex, "sheet": "publish", "by": "CEO picks, CONT1 publish", "at": now_iso(), "published": [p for _, p in out if p], "state": "applied"})
+    bid = uuid.uuid4().hex
+    await db.cont1_audit.update_one({"id": audit}, {"$set": {"published": [p for _, p in out if p], "state": "applied", "undo": {"pictures": [p for _, p in out if p], "set_status": "Withdrawn"}}})
+    print("undo id", audit, bid[:0])
     print(len([p for _, p in out if p]), "published")
 
 

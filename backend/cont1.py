@@ -38,6 +38,13 @@ async def apply_sheet(sheet, tiles, by):
     return {"sheet": sheet, "hidden": len(rows), "undo": bid}
 
 
+async def undo_publish(bid, by):  # CONT1 publish Undo: the pictures leave Inspirational / WoA (kept, status Withdrawn)
+    a = await db.cont1_audit.find_one({"id": bid, "sheet": "publish"})
+    r = await db.pictures.update_many({"id": {"$in": a["undo"]["pictures"]}}, {"$set": {"status": "Withdrawn", "withdrawn_by": by, "withdrawn_at": now_iso()}})
+    await db.cont1_audit.update_one({"id": bid}, {"$set": {"state": "undone", "undone_by": by}})
+    return {"withdrawn": r.modified_count}
+
+
 async def undo(bid, by):
     r = await db.cont1_hides.update_many({"batch": bid, "active": True}, {"$set": {"active": False, "undone_at": now_iso(), "undone_by": by}})
     await db.cont1_audit.update_one({"id": bid}, {"$set": {"state": "undone", "undone_by": by}})

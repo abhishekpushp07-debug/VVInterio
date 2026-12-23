@@ -12,7 +12,7 @@ from PIL import Image
 
 from core import db, now_iso
 
-CAP = 1500.0
+CAP = 2100.0  # CTO: +₹600 for the CONT1 gap fill (23 Dec)
 USD_INR = 88.0
 SCREEN_INR = (700 * 0.30 + 120 * 2.50) / 1e6 * USD_INR  # gemini-2.5-flash vision, per picture (estimate)
 IMG_INR = {"gpt-image": 0.06 * USD_INR, "gemini-3.1-flash-image-preview": 0.07 * USD_INR}

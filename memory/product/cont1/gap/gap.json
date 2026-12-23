@@ -1,0 +1,962 @@
+{
+ "ceiling_1": {
+  "id": "ceiling_1",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, living room, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a simple perimeter cove with a hidden warm profile LED. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette muted terracotta and cream, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a simple perimeter cove with a hidden warm profile LED. A wide shot angled slightly upward",
+  "room": "living room",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_2": {
+  "id": "ceiling_2",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, entrance foyer, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a single-step tray ceiling with a soft cove. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette olive and natural wood, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a single-step tray ceiling with a soft cove. A wide shot angled slightly upward so the cei",
+  "room": "entrance foyer",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_3": {
+  "id": "ceiling_3",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, guest bedroom, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a double-step layered tray ceiling. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette walnut and soft grey, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a double-step layered tray ceiling. A wide shot angled slightly upward so the ceiling is c",
+  "room": "guest bedroom",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_4": {
+  "id": "ceiling_4",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, master bedroom, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a shallow coffered grid in gypsum. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette soft navy and warm white, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a shallow coffered grid in gypsum. A wide shot angled slightly upward so the ceiling is cl",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_5": {
+  "id": "ceiling_5",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, puja corner with a simple wooden mandir, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: linear wood-veneer battens across the centre of a white ceiling. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette dusty rose and beige, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "linear wood-veneer battens across the centre of a white ceiling. A wide shot angled slight",
+  "room": "puja corner with a simple wooden mandir",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_6": {
+  "id": "ceiling_6",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, study, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: three slim wooden rafter beams in veneer. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette ivory and light oak, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "three slim wooden rafter beams in veneer. A wide shot angled slightly upward so the ceilin",
+  "room": "study",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_7": {
+  "id": "ceiling_7",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, dining room, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a floating rectangular gypsum island panel with a shadow gap. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette sage green and ivory, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a floating rectangular gypsum island panel with a shadow gap. A wide shot angled slightly ",
+  "room": "dining room",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_8": {
+  "id": "ceiling_8",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, premium kids bedroom (elegant, not cartoonish), normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a grid of wood-veneer ceiling panels with fine grooves. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette warm grey and linen, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a grid of wood-veneer ceiling panels with fine grooves. A wide shot angled slightly upward",
+  "room": "premium kids bedroom (elegant, not cartoonish)",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_9": {
+  "id": "ceiling_9",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, living room, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a POP border with one slim brass inlay line. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette muted terracotta and cream, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a POP border with one slim brass inlay line. A wide shot angled slightly upward so the cei",
+  "room": "living room",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_10": {
+  "id": "ceiling_10",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, dining room, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a circular recess over the dining table with a cove. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette olive and natural wood, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a circular recess over the dining table with a cove. A wide shot angled slightly upward so",
+  "room": "dining room",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_11": {
+  "id": "ceiling_11",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, guest bedroom, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: thin linear profile-light lines set into a flat gypsum ceiling. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette walnut and soft grey, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "thin linear profile-light lines set into a flat gypsum ceiling. A wide shot angled slightl",
+  "room": "guest bedroom",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_12": {
+  "id": "ceiling_12",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, living room, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a partial false ceiling bulkhead only over the TV wall. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette soft navy and warm white, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a partial false ceiling bulkhead only over the TV wall. A wide shot angled slightly upward",
+  "room": "living room",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_13": {
+  "id": "ceiling_13",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, master bedroom, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a wood-veneer panel over the bed that wraps down the headboard wall. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette dusty rose and beige, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a wood-veneer panel over the bed that wraps down the headboard wall. A wide shot angled sl",
+  "room": "master bedroom",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_14": {
+  "id": "ceiling_14",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, study, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a cove around a rectangular fluted MDF centre panel. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette ivory and light oak, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a cove around a rectangular fluted MDF centre panel. A wide shot angled slightly upward so",
+  "room": "study",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_15": {
+  "id": "ceiling_15",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, dining room, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a criss-cross of shallow V-grooves in POP. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette sage green and ivory, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a criss-cross of shallow V-grooves in POP. A wide shot angled slightly upward so the ceili",
+  "room": "dining room",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 7,
+   "premium": 5
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_16": {
+  "id": "ceiling_16",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, premium kids bedroom (elegant, not cartoonish), normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a perimeter drop hiding the curtain track, with a cove. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette warm grey and linen, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a perimeter drop hiding the curtain track, with a cove. A wide shot angled slightly upward",
+  "room": "premium kids bedroom (elegant, not cartoonish)",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_17": {
+  "id": "ceiling_17",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, puja corner with a simple wooden mandir, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a small square tray with wooden beading over the mandir. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette muted terracotta and cream, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a small square tray with wooden beading over the mandir. A wide shot angled slightly upwar",
+  "room": "puja corner with a simple wooden mandir",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_18": {
+  "id": "ceiling_18",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, entrance foyer, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a woven cane panel inset in a wooden ceiling frame. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette olive and natural wood, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a woven cane panel inset in a wooden ceiling frame. A wide shot angled slightly upward so ",
+  "room": "entrance foyer",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_19": {
+  "id": "ceiling_19",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, guest bedroom, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a recessed black track-light channel in gypsum. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette walnut and soft grey, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a recessed black track-light channel in gypsum. A wide shot angled slightly upward so the ",
+  "room": "guest bedroom",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_20": {
+  "id": "ceiling_20",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, living and dining room, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a two-level ceiling separating the dining zone from the living zone. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette soft navy and warm white, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a two-level ceiling separating the dining zone from the living zone. A wide shot angled sl",
+  "room": "living and dining room",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_21": {
+  "id": "ceiling_21",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, puja corner with a simple wooden mandir, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a wooden frame border with a white centre panel. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette dusty rose and beige, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a wooden frame border with a white centre panel. A wide shot angled slightly upward so the",
+  "room": "puja corner with a simple wooden mandir",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_22": {
+  "id": "ceiling_22",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, study, normal room size and a normal 10 ft ceiling height. The false ceiling is the hero: a minimal flat ceiling with a slim shadow-gap border and spotlights. A wide shot angled slightly upward so the ceiling is clearly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette ivory and light oak, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a minimal flat ceiling with a slim shadow-gap border and spotlights. A wide shot angled sl",
+  "room": "study",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 6
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_1": {
+  "id": "bedside_1",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, master bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a fluted MDF front in PU paint with two drawers fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette soft navy and warm white, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a fluted MDF front in PU paint with two drawers fills the foreground,",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_2": {
+  "id": "bedside_2",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, premium teen bedroom (elegant, not cartoonish), normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a cane-panel door in a teak frame fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette walnut and soft grey, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a cane-panel door in a teak frame fills the foreground, sharply in fo",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_3": {
+  "id": "bedside_3",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, parents' bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with an open shelf over one drawer on slim tapered legs, oak veneer fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette olive and natural wood, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with an open shelf over one drawer on slim tapered legs, oak veneer fills ",
+  "room": "parents' bedroom",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_4": {
+  "id": "bedside_4",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, guest bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a floating wall-hung single drawer with a soft under-glow fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette muted terracotta and cream, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a floating wall-hung single drawer with a soft under-glow fills the f",
+  "room": "guest bedroom",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_5": {
+  "id": "bedside_5",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, master bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a rounded pill-shaped body in matte laminate fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette warm grey and linen, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a rounded pill-shaped body in matte laminate fills the foreground, sh",
+  "room": "master bedroom",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_6": {
+  "id": "bedside_6",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, premium teen bedroom (elegant, not cartoonish), normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a waterfall-edge walnut-veneer box fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette sage green and ivory, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a waterfall-edge walnut-veneer box fills the foreground, sharply in f",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_7": {
+  "id": "bedside_7",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, parents' bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a tambour slatted sliding front fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette ivory and light oak, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a tambour slatted sliding front fills the foreground, sharply in focu",
+  "room": "parents' bedroom",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_8": {
+  "id": "bedside_8",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, guest bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a wooden box with a honed travertine top only fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette dusty rose and beige, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a wooden box with a honed travertine top only fills the foreground, s",
+  "room": "guest bedroom",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_9": {
+  "id": "bedside_9",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, master bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with two-tone: veneer frame and PU-painted drawers, three drawers fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette soft navy and warm white, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with two-tone: veneer frame and PU-painted drawers, three drawers fills th",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_10": {
+  "id": "bedside_10",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, premium teen bedroom (elegant, not cartoonish), normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with an open C-shaped frame fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette walnut and soft grey, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with an open C-shaped frame fills the foreground, sharply in focus, with a",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_11": {
+  "id": "bedside_11",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, parents' bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a fabric-wrapped front with a thin brass trim fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette olive and natural wood, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a fabric-wrapped front with a thin brass trim fills the foreground, s",
+  "room": "parents' bedroom",
+  "palette": "olive and natural wood",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_12": {
+  "id": "bedside_12",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, guest bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a ribbed half-round front fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette muted terracotta and cream, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a ribbed half-round front fills the foreground, sharply in focus, wit",
+  "room": "guest bedroom",
+  "palette": "muted terracotta and cream",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_13": {
+  "id": "bedside_13",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, master bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a built-in ledge that is part of the headboard panel fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette warm grey and linen, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a built-in ledge that is part of the headboard panel fills the foregr",
+  "room": "master bedroom",
+  "palette": "warm grey and linen",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_14": {
+  "id": "bedside_14",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, premium teen bedroom (elegant, not cartoonish), normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with an arched open niche over a drawer fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette sage green and ivory, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with an arched open niche over a drawer fills the foreground, sharply in f",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "sage green and ivory",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_15": {
+  "id": "bedside_15",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, parents' bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with mid-century splayed legs in teak veneer fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette ivory and light oak, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with mid-century splayed legs in teak veneer fills the foreground, sharply",
+  "room": "parents' bedroom",
+  "palette": "ivory and light oak",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_16": {
+  "id": "bedside_16",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, guest bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with rattan-woven drawer fronts fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette dusty rose and beige, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with rattan-woven drawer fronts fills the foreground, sharply in focus, wi",
+  "room": "guest bedroom",
+  "palette": "dusty rose and beige",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_17": {
+  "id": "bedside_17",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, master bedroom, normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a solid plinth-base block with a leather pull fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette soft navy and warm white, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a solid plinth-base block with a leather pull fills the foreground, s",
+  "room": "master bedroom",
+  "palette": "soft navy and warm white",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_18": {
+  "id": "bedside_18",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a real upper-middle-class Indian 3 BHK apartment, premium teen bedroom (elegant, not cartoonish), normal room size and a normal 10 ft ceiling height. Close, hero-forward framing: a bedside table with a clear glass top on a slim wooden frame with a lower shelf fills the foreground, sharply in focus, with a lamp and one or two decor pieces; the bed is partly visible. Buildable by a good local carpenter and false-ceiling contractor with laminate, wood veneer, PU paint, fluted MDF, cane, gypsum or POP and slim profile LED. Calm, elegant and liveable: colour palette walnut and soft grey, warm natural daylight, uncluttered styling. Not a hotel, not a palace: no chandelier, no heavy gold, no marble cladding. No people, no text, no logos, no watermark.",
+  "cell": "a bedside table with a clear glass top on a slim wooden frame with a lower shelf fills the",
+  "room": "premium teen bedroom (elegant, not cartoonish)",
+  "palette": "walnut and soft grey",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ }
+}
