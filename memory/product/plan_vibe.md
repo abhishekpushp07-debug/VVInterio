@@ -66,3 +66,6 @@ Production is now https://vvinterio.com.
   - REL3: iterations 161/162, 6/0
 - HJ5: free sources stopped by the Owner (no random jewels). Pinterest sheet 1: 23 approved. Total 395 real approved.
 - Deployed to vvinterio.com: 5e7fa83. Fixes made after that deploy: df3c010 (share-book logo, dead spec items) and d35b96f (untagged jewels use their category's rooms). These need the next deploy.
+
+| 45 | MEAS1 | Owner: feet + inches in every length input (web, then phone). Spec: meas1/. |
+| 44b | HJ5 Pinterest sheet 2+ | The Owner filled 9 VV boards (~130 pins each, ~1,180). Pull → gates → AI → CEO sheets → approve. |
