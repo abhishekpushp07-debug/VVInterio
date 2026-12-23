@@ -1,10 +1,16 @@
 """CONT1: display-only hides — keep() rules, audit-first batch + Undo, Home Jewels whole-home drops the CEO-hidden free jewels. 0 AI."""
 import json
+import os
+import re
 
-import cont1
-import httpx
-from aloop import run
-from core import db
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env"))  # collects without exported env
+
+import cont1  # noqa: E402
+import httpx  # noqa: E402
+from aloop import run  # noqa: E402
+from core import db  # noqa: E402
 
 B = "http://localhost:8001/api"
 SID = "5de46e07c8b8"
@@ -42,3 +48,23 @@ def test_whole_home_drops_hidden_free_jewels():
         return [h["key"] async for h in db.cont1_hides.find({"active": True, "key": {"$regex": "^jewel:"}}, {"key": 1})]
     hid = run(hidden())
     assert hid and not (set(hid) & shown) - set(d["hearts"])
+
+
+def test_ai_concepts_first_in_cont1_categories_both_tabs():
+    t = httpx.post(f"{B}/auth/login", json={"email": "owner@vvinterio.test", "password": "VVstudio#2026"}, timeout=30).json()["token"]
+    h = {"Authorization": f"Bearer {t}"}
+    pal = {}
+
+    async def prompts():
+        async for p in db.pictures.find({"cont1": True, "status": "Approved"}, {"id": 1, "prompt": 1}):
+            m = re.search(r"[Pp]alette:? ([a-z ]+?)(?:;|,|\.)", p.get("prompt") or "")
+            pal[p["id"]] = m and m.group(1).split(" and ")[0]
+    run(prompts())
+    for tab, gid in (("woa", "c:bedside"), ("woa", "c:bed"), ("inspirational", "c:false ceiling"), ("woa", "c:false ceiling")):
+        g = httpx.get(f"{B}/card1/{SID}/{tab}", params={"category": gid, "group": gid}, headers=h, timeout=90).json()
+        cards = [c for grp in g["groups"] for c in grp["cards"]]
+        idx = [i for i, c in enumerate(cards) if str(c.get("title", "")).startswith("AI concept — VV Interio")]
+        assert idx and idx == list(range(len(idx))), (tab, gid, idx[:5])  # the AI block is first and unbroken
+        p = [pal.get(c["key"].rsplit(":", 1)[-1]) for c in cards[:len(idx)]]
+        same = sum(1 for a, b in zip(p, p[1:]) if a and a == b)
+        assert same <= len(idx) // 6, (tab, gid, same)  # interleaved: look-alike palettes rarely touch

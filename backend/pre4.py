@@ -188,9 +188,13 @@ async def ranked(tab, fid, uid):
         seen.add(c["sha"])
         uniq.append(c)
     _, style, _lv = await pool1.family_wants(fid, uid)
+    import cont1
+    ai = await cont1.ai_order()
     for c in uniq:  # REQ-1911: this flat's spaces first, then its categories, then the chosen style; other VV homes before the pool on a tie
-        c["_rank"] = (bool(c.get("lib1")), not any(matches(c, sp) for sp in lst), not any(same_cat(c["group"][1], n) for n in cats),
-                      not str(c.get("title") or "").startswith("AI concept — VV Interio"),  # CONT1: CEO-approved AI concepts lead their category
+        a = (ai.get(c["key"].rsplit(":", 1)[-1]) if c["kind"] == "picture" else None) if cont1.is_cont1_group(c["group"][1]) else None  # CTO iter 167: AI concepts FIRST in CONT1 categories
+        if a is None and cont1.is_cont1_group(c["group"][1]) and str(c.get("title") or "").startswith("AI concept — VV Interio"):
+            a = 1000  # an older AI-concept catalogue item: still in the AI block, after the CONT1 set
+        c["_rank"] = (a is None, a or 0, bool(c.get("lib1")), not any(matches(c, sp) for sp in lst), not any(same_cat(c["group"][1], n) for n in cats),
                       not (style and pool1.style_key(c.get("style")) == style),
                       not str(c.get("source") or "").startswith("From"))
     uniq.sort(key=lambda c: c["_rank"])
@@ -260,7 +264,7 @@ async def build(tab, sid, room=None, cat=None, group=None):
     for c in shown:
         groups.setdefault(c["group"][0], []).append(c)
     for v in groups.values():
-        v.sort(key=lambda c: c["kind"] != "item")  # stable: rank order kept inside items and inside pictures
+        v.sort(key=lambda c: (c.get("_rank", (True, 0))[:2], c["kind"] != "item"))  # CTO iter 167: the AI block first (interleaved order), then items, then pictures; stable inside
     gcount = {}
     for c in in_room:
         gcount[c["group"][0]] = gcount.get(c["group"][0], 0) + 1

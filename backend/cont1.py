@@ -1,6 +1,7 @@
 """CONT1: display-only hides of weak pictures (CEO sheets). Records, assets, hearts, versions and PDFs are never changed.
 A family that hearted a picture before the hide keeps seeing it. One audited batch + Undo per sheet; the audit is written first."""
 import json
+import re
 import time
 import uuid
 
@@ -8,6 +9,35 @@ from core import db, now_iso
 
 OUT = "/app/memory/product/cont1"
 _cache = {"at": 0, "keys": set(), "shas": set()}
+
+
+_order = {"at": 0, "map": {}}
+CATS = re.compile(r"bedside|\bbeds?\b|bed frames|headboard|false ceiling|ceiling", re.I)
+
+
+def is_cont1_group(name):
+    return bool(CATS.search(str(name or "")))
+
+
+async def ai_order():
+    """CTO (iter 167): published AI concepts lead the CONT1 categories; within the block, palettes and layouts are interleaved so look-alikes never sit together."""
+    if time.time() - _order["at"] < 60:
+        return _order["map"]
+    rows = [r async for r in db.pictures.find({"cont1": True, "status": "Approved"}, {"_id": 0, "id": 1, "title": 1, "prompt": 1, "created_at": 1}).sort("created_at", 1)]
+    pal = lambda r: (re.search(r"[Pp]alette:? ([a-z ]+?)(?:;|,|\.)", r.get("prompt") or "") or re.search(r"palette ([a-z ]+?),", r.get("prompt") or "") or [None, ""])[1].split(" and ")[0]  # noqa: E731
+    shape = lambda r: (r.get("title") or "").split(" · ")[-1].split()[:3]  # noqa: E731
+    out, by = {}, {}
+    for r in rows:
+        by.setdefault((r.get("title") or "").split(" · ")[1] if " · " in (r.get("title") or "") else "", []).append(r)
+    for lst in by.values():
+        prev, left, n = None, list(lst), 0
+        while left:
+            nxt = next((r for r in left if not prev or (pal(r) != pal(prev) and shape(r) != shape(prev))), left[0])
+            left.remove(nxt)
+            out[nxt["id"]] = n
+            prev, n = nxt, n + 1
+    _order.update(at=time.time(), map=out)
+    return out
 
 
 async def hidden():

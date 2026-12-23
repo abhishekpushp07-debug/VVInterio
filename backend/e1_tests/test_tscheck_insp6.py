@@ -75,6 +75,7 @@ def test_heart_on_swapped_card_and_friendly_labels(o):
         o.patch("/insp6/settings", json={"fc_swap": True})
         d = o.get(f"/card1/{sid}/inspirational").json()
         g = next(x for x in d["groups"] if "ceiling" in x["name"].lower())
+        g = next(x for x in o.get(f"/card1/{sid}/inspirational", params={"group": g["id"]}).json()["groups"] if x["id"] == g["id"])  # CONT1: the AI block leads the aisle (iter 167)
         c = next(x for x in g["cards"] if x["key"].startswith("item:"))  # a WoA false ceiling now shown in Inspirational
         r = o.post(f"/card1/{sid}/heart", json={"key": c["key"], "kind": c["kind"], "title": c["title"], "asset_id": c.get("asset_id"), "source": c.get("source"), "rooms": [f["rooms"]["Living room"]]})
         assert r.status_code == 200 and c["key"] in r.json()["hearts"], r.text[:200]
