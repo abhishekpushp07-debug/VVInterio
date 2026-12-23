@@ -1,0 +1,962 @@
+[
+ {
+  "tile": 1,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 19,
+  "key": "picture:pic:d607a2740410",
+  "title": "a room for young people, decoration, architecture, interiors, interior, bed, the quilt, pillow, cabinet, frame, design, apartment, furniture, home, chandelier, window, the photo of the environment, re",
+  "q": 82.7,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 2,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 27,
+  "key": "picture:pic:681fc9fc96d3",
+  "title": "interior design, modern style, home, decor, apartment, bedroom, indoors, interior, asia style modern, tropical, room, simple room, concrete floor, concrete style, bedroom, interior, interior, concrete",
+  "q": 83.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 3,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 28,
+  "key": "picture:pic:6554bfa7a48a",
+  "title": "interior design, modern style, home, decor, apartment, bedroom, indoors, interior, asia style modern, tropical, room, simple room, concrete floor, concrete style, brown home, brown room, brown bedroom",
+  "q": 83.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 4,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 29,
+  "key": "picture:pic:e0882c2214d7",
+  "title": "bedroom, bed, sleep, relaxation, room, pillow, be, furniture, bedding, pillows, comfortably, pictures, lamp, curtains, windows, coffee table, shelf, wall, floor, chest of drawers, bedroom, bedroom, be",
+  "q": 83.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 5,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 33,
+  "key": "picture:pic:a77ca5a2ef69",
+  "title": "sleep, tropic, villa, rest, room, tropical, travel, resort, tourism, summer, landscape, nature, exotic, vacation, holiday, paradise, luxury, relax, bali, indoor, indonesia, relaxation, gray sleep, gra",
+  "q": 83.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 6,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 34,
+  "key": "picture:item:concept-8c9fdd1bd281",
+  "title": "Teak Strip on Telescopic Height-Adjust Posts",
+  "q": 83.0,
+  "why": "bare headboard corner",
+  "flags": {
+   "bare_headboard_corner": true,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 1
+  }
+ },
+ {
+  "tile": 7,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 35,
+  "key": "picture:pic:892b38c1268f",
+  "title": "bedroom, bed side lamp, luxury, decor, interior, room, style, indoors, pillow, lifestyle, home, l, luxury home, luxury lifestyle, beautiful home, luxury home interior, house, bed, green, brown bed, br",
+  "q": 83.1,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 8,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 36,
+  "key": "picture:pic:ce41503104a6",
+  "title": "bed, team, shopping centre, furniture, cabinet, bedroom, mirror, cabinet, cabinet, cabinet, cabinet, cabinet",
+  "q": 83.1,
+  "why": "empty slab",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 9,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 40,
+  "key": "picture:pic:3dde9b2aecb8",
+  "title": "children, search interior solutions, design, interior, design project, the interior of the nursery, 3d interior design, interior design, interior children's, repair, children's room, children's interi",
+  "q": 83.4,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 10,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 41,
+  "key": "picture:pic:f5da2ba9843a",
+  "title": "bedroom, interior, white, inside, furniture, home, room, relax, light, apartment, read, elegant, mobile, residential, style, bedroom, bedroom, bedroom, bedroom, bedroom",
+  "q": 83.4,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 11,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 42,
+  "key": "picture:pic:cb4bbb84c6ed",
+  "title": "bedroom, real estate, furniture, apartment, room, interior, property, comfortable, accommodation, lamp, cozy, brown bedroom, brown lamp",
+  "q": 83.5,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 12,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 43,
+  "key": "picture:pic:d18945e0a0b0",
+  "title": "indoor, home, bedroom, home, home, home, bedroom, bedroom, bedroom, bedroom, bedroom",
+  "q": 83.6,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 13,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 44,
+  "key": "picture:pic:0a83fc758f3e",
+  "title": "apartment, bedroom, metal bed, relaxation, the scenery, furniture, bedroom, bedroom, bedroom, bedroom, metal bed, metal bed, metal bed, metal bed, metal bed",
+  "q": 83.7,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 14,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 45,
+  "key": "picture:pic:bf31f48d2933",
+  "title": "interior, furniture, bedroom, mattress, decoration, window, blanket, bedding, mattress, mattress, mattress, mattress, mattress",
+  "q": 83.8,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 15,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 46,
+  "key": "picture:pic:8548420fc1e2",
+  "title": "real estate, bedroom, interior design, indoors, bed, furniture, window, chair, armchair, real estate, bedroom, bedroom, bedroom, bedroom, bedroom, Norway, Vestland, Os\u00f8yro",
+  "q": 83.9,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 16,
+  "sheet": "sheet_beds_8",
+  "sheet_tile": 48,
+  "key": "picture:pic:77c4b3baf8c0",
+  "title": "indoor, home, interior, room, table, furniture, lifestyle, luxury, white, chair, window, decor, design, modern, decoration, person, living, style, bedroom, bed, sleep, bedroom, bedroom, bedroom, bedro",
+  "q": 84.1,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 17,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 2,
+  "key": "picture:pic:b579f4aa3639",
+  "title": "bed, bedroom, bedding, pillows, furniture, comfort, comfortable, interior, sleep, sleeping",
+  "q": 84.1,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 18,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 3,
+  "key": "item:crop:3cde1ea61461187dbec7e179b996c1d3578a4362d529d1d51275ebb037c2e897",
+  "title": "Bed",
+  "q": 84.2,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 19,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 4,
+  "key": "picture:pic:9ccea1361df4",
+  "title": "bedroom, search interior solutions, design, interior, design project, bedroom interior, 3d interior design, interior design, interior bedroom, repair, bedroom, bedroom, bedroom, bedroom, bedroom, bedr",
+  "q": 84.3,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 20,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 5,
+  "key": "picture:pic:1e4213a17f28",
+  "title": "bed, yellow, white, spring, summer, nature, bright, day, design, gray bed",
+  "q": 84.3,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 21,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 8,
+  "key": "picture:pic:3ce172224516",
+  "title": "hallway, apartment, interior design, home, real estate, house, decor, modern",
+  "q": 84.5,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 22,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 9,
+  "key": "picture:pic:9e67bd853212",
+  "title": "furniture, bed, bedside table, bedside table, bedside table, bedside table, bedside table, bedside table",
+  "q": 84.5,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 23,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 10,
+  "key": "picture:pic:add6201648be",
+  "title": "bedroom, real estate, interior design, architecture, real, estate, house, home, room, furniture, interior, residential, bed, floor, bedding, elegance, domestic, white, style, decoration, living, sleep",
+  "q": 84.6,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 24,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 11,
+  "key": "picture:pic:6f70927837f1",
+  "title": "modern minimalist bedroom, contemporary, indoors, inside, interior, interior design, white, light, clean, apartment, architecture, interior, interior, interior design, interior design, interior design",
+  "q": 84.7,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 25,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 12,
+  "key": "picture:pic:6fa7338f4c86",
+  "title": "bed, bedroom, pillows, design, modern, comfort, lifestyle, luxury, residential, contemporary, linen, fabric, cushion, decor, bed, bed, bed, bedroom, bedroom, bedroom, bedroom, bedroom, linen, cushion",
+  "q": 84.7,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 26,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 13,
+  "key": "picture:pic:b525e4047de3",
+  "title": "apartment, interior design, indoors, decorate, room, house, interior, modern, space, model, living room, bedroom, kitchen, interior design, interior design, interior design, living room, living room, ",
+  "q": 84.8,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 27,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 14,
+  "key": "picture:pic:c81e0ea397bf",
+  "title": "interior design, bedroom, furniture, room, interior, bed, home decoration, home decor, home, house, real estate, modern, decor, luxury, blanket, pillow, view, window, art, design, bedroom, bedroom, be",
+  "q": 84.8,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 28,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 17,
+  "key": "picture:pic:66ac97cc146c",
+  "title": "sleep, pillow, room, sheets, comfortable, hotel, modern, aesthetic, beautiful, fashion, white, beauty, style, genre, pillow, pillow, pillow, pillow, pillow, hotel",
+  "q": 84.9,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 29,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 18,
+  "key": "picture:pic:b5ad5e33a4aa",
+  "title": "bedroom, bed, interior, house, building, design, architecture, modern, luxury, home, real estate, shelf",
+  "q": 84.9,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 30,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 21,
+  "key": "picture:pic:6def0f13a3de",
+  "title": "room, big, double, interior, living, luxury, contemporary, comfortable, residential, bed, linens, pillows, brown room, brown bed, brown interior, bed, bed, bed, bed, bed",
+  "q": 85.1,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 31,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 22,
+  "key": "picture:pic:73ba98f9b5cb",
+  "title": "bedroom, bed, interior, house, building, design, architecture, modern, luxury, home, real estate, pillow, guitar",
+  "q": 85.1,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 32,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 23,
+  "key": "picture:pic:50a822c165d7",
+  "title": "living room, interior design, apartment, real estate, home, house, modern",
+  "q": 85.2,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 1
+  }
+ },
+ {
+  "tile": 33,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 24,
+  "key": "picture:pic:fdd321194820",
+  "title": "modern minimalist bedroom, bedroom, bed, bedding, pillow, lamp, furniture, room, contemporary, indoors, inside, interior, interior design, white, light, clean, apartment, architecture, nobody, blue li",
+  "q": 85.2,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 34,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 25,
+  "key": "picture:pic:35d301e7dded",
+  "title": "bed, bedroom, carpet, curtains, pillows, cushions, interior, interior design, interior decoration, bedroom furniture, furniture, beddings, bed, bed, bedroom, bedroom, bedroom, bedroom, bedroom, curtai",
+  "q": 85.2,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 35,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 26,
+  "key": "picture:pic:14d8578a2d2a",
+  "title": "interior, bedroom, lifestyle, furniture, bed, room, decor, comfortable, style, bedroom, bedroom, bedroom, bedroom, bedroom, bed, room",
+  "q": 85.2,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 2
+  }
+ },
+ {
+  "tile": 36,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 27,
+  "key": "picture:pic:8683bde7a550",
+  "title": "apartment, architecture, bed, bedroom, comfortable, decor, design, furniture, home, hotel, house, indoor, interior, lamp, light, living, living room, luxury, nobody, pillow, room, sofa, table, wall, w",
+  "q": 85.2,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 37,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 29,
+  "key": "picture:pic:47c7799a7cb5",
+  "title": "indoor, home, interior, room, table, furniture, lifestyle, luxury, white, chair, window, decor, design, modern, decoration, person, living, style, bedroom, bed, sleep, bedroom, bedroom, bedroom, bedro",
+  "q": 85.3,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 38,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 30,
+  "key": "picture:pic:925d003b93b8",
+  "title": "bed, table, interior, plant, lampshade, frame, design, nature, bedroom, door",
+  "q": 85.3,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 39,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 31,
+  "key": "picture:pic:f09a378b00b2",
+  "title": "wardrobe, wardrobe design, bedroom wardrobes, wardrobes, wardrobe designs, wardrobe design for bedroom, bedroom design, bedrooms, bedroom interiors, brown bedroom, wardrobe, wardrobe, wardrobe, wardro",
+  "q": 85.3,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 40,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 33,
+  "key": "picture:pic:fc5380cbc370",
+  "title": "bedroom, bed, pillows, side table, wall art, decoration, real estate, interior, house, luxury, floor, wooden, art, design, hallway, carpet, home",
+  "q": 85.4,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 41,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 35,
+  "key": "picture:pic:ec66f2edb2d6",
+  "title": "interior design, bedroom, furniture, room, interior, bed, home decoration, home decor, home, house, real estate, modern, decor, luxury, blanket, pillow, view, window, art, design, interior design, bed",
+  "q": 85.4,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 42,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 36,
+  "key": "picture:pic:9dd63a247d4e",
+  "title": "bedroom, hotel, interior, luxury villas, tourism, vacation, cyprus, luxurious, bedroom, bedroom, bedroom, bedroom, bedroom, hotel, hotel",
+  "q": 85.4,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 43,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 40,
+  "key": "picture:pic:2fc1ac3e57f4",
+  "title": "bedroom, bed, interior, house, building, design, architecture, modern, luxury, home, real state",
+  "q": 85.4,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 44,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 42,
+  "key": "picture:pic:7ab38855947a",
+  "title": "clock, teal, bedroom, nightstand, alarm clock, teal, teal, teal, teal, teal, nightstand, nightstand, nightstand, nightstand, nightstand",
+  "q": 85.5,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": true,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 1
+  }
+ },
+ {
+  "tile": 45,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 44,
+  "key": "picture:pic:7daa2e73b1cc",
+  "title": "condo, lakeshore, ontario, toronto, bedroom, condo, condo, condo, condo, condo, bedroom",
+  "q": 85.5,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 46,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 45,
+  "key": "picture:pic:d789f106de98",
+  "title": "bedroom, mattress, bag, chair, desk, plant, ceiling fans, brown plant, brown desk, brown bedroom, nature, brown plants",
+  "q": 85.6,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 47,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 46,
+  "key": "picture:pic:26dcf4813c3a",
+  "title": "nightstand, furniture, magazine, coffee cup, bedroom, bed, coffee, cup",
+  "q": 85.6,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": true,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 48,
+  "sheet": "sheet_beds_9",
+  "sheet_tile": 48,
+  "key": "picture:pic:e537d025ba1d",
+  "title": "bedroom, interior, furniture, decor, heritage, antique, luxury, wood, lifestyle, palace, elegant, design, decoration, neelambagh, bhavnagar, india, brown bedroom",
+  "q": 85.7,
+  "why": "empty slab",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ }
+]

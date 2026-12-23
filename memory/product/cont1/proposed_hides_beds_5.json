@@ -1,0 +1,602 @@
+[
+ {
+  "tile": 1,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 6,
+  "key": "picture:pic:a50ea7a00985",
+  "title": "bed, bedroom, bedding, sleep, sleeping, furniture, house, home, interior, bedtime, pillows, comforter, lamps, decor, interior design, comfortable, gray home, gray house, gray sleep, gray sleeping, gra",
+  "q": 87.8,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 2,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 8,
+  "key": "picture:pic:c0244c44b874",
+  "title": "bed, furniture, sleep, interior, room, home, hotel, apartment, decor, salon, comfortable, bedding, white, design, decoration, pillows, relaxation, comfort, accommodation, modern, house, style, accommo",
+  "q": 88.1,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 3,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 9,
+  "key": "picture:pic:d6a8b4017516",
+  "title": "bedroom, bed, furniture, home, room, sleep, comfortable, bedding, interior design, decor, bedtime, bedroom, bedroom, bedtime, bedtime, bedtime, bedtime, bedtime",
+  "q": 88.1,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 4,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 12,
+  "key": "picture:pic:0b6f2e0d5e5b",
+  "title": "bed, hotel room, night, hotel, bedroom, room, interior, travel, luxury, pillow, furniture, decoration, relax, sleep, black travel, black sleep, black relax, black room, black sleeping, black bed, blac",
+  "q": 88.7,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 5,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 13,
+  "key": "picture:pic:08d27987ba40",
+  "title": "furniture, bed, house, furniture, furniture, furniture, furniture, furniture, bed",
+  "q": 88.8,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 6,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 14,
+  "key": "picture:pic:63a667407595",
+  "title": "furniture, noithat, bedroom, style sleeping, bed, bed room, bedroom, bedroom, bedroom, bedroom, bedroom, bed room",
+  "q": 88.8,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 7,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 16,
+  "key": "picture:pic:a4670186d58d",
+  "title": "inner space, hotel, rendering, visualization, architecture, visualization 3d, architectural visualization, landscape, building, cgi, hotel, hotel, hotel, hotel, hotel",
+  "q": 89.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 8,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 19,
+  "key": "picture:pic:21687e7c06de",
+  "title": "bed, bedroom, interior, furniture, pillows, bedding, home, comfortable, indoors, room, headboard, comforter, blanket, bed, bed, bed, bed, bedroom, bedroom, bedroom, pillows, headboard, headboard, head",
+  "q": 89.0,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 9,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 20,
+  "key": "picture:pic:eaafc82708c7",
+  "title": "interior design, bedroom, bed, interior, design, room, home, furniture, house, modern, decor, comfortable, pillow, luxury, indoors, bedroom, bedroom, bedroom, bedroom, bedroom",
+  "q": 89.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 10,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 25,
+  "key": "picture:item:concept-afae21e56567",
+  "title": "Sheesham Strip with Fold-Down Switch Flap",
+  "q": 89.3,
+  "why": "bare headboard corner",
+  "flags": {
+   "bare_headboard_corner": true,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 11,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 30,
+  "key": "item:beds:REF",
+  "title": "Bookshelf & Drawer Bed",
+  "q": 90.2,
+  "why": "empty slab",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 2
+  }
+ },
+ {
+  "tile": 12,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 32,
+  "key": "picture:pic:6d0d2b0f3c79",
+  "title": "bedroom, interior design, house, home, bed, furniture, bedroom furniture, room, room interior, contemporary, bedroom, bedroom, bedroom, bedroom, bedroom, interior design, house, house, home, bed, room",
+  "q": 90.3,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 13,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 33,
+  "key": "picture:pic:f7752c31197b",
+  "title": "Cozy bedroom setting with warm lighting and simple furniture in a private space.jpg",
+  "q": 90.3,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 14,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 36,
+  "key": "picture:pic:c8c323279967",
+  "title": "Cozy bedroom with a large bed and simple decor in a modern home.jpg",
+  "q": 90.6,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 15,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 37,
+  "key": "picture:item:concept-a0a5b5a80d56",
+  "title": "Teak Strip with Routed Switch Raceway",
+  "q": 90.6,
+  "why": "bare headboard corner",
+  "flags": {
+   "bare_headboard_corner": true,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 2
+  }
+ },
+ {
+  "tile": 16,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 40,
+  "key": "picture:pic:32c85df08814",
+  "title": "children's for girls, children's interior, children, the child's bedroom, for princess, inside, lamp, room, family, sofa, girl, baby, kids, interior, 3d graphics, 3d max, interior children's, children",
+  "q": 91.1,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 17,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 43,
+  "key": "picture:pic:4b6126341db7",
+  "title": "children's for girls, children's interior, children, the child's bedroom, for princess, inside, lamp, room, family, sofa, girl, baby, kids, interior, 3d graphics, 3d max, interior children's, children",
+  "q": 91.4,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 18,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 44,
+  "key": "picture:item:concept-8596bbcd56c6",
+  "title": "Webbing Sling Steel Bed",
+  "q": 91.5,
+  "why": "empty slab",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 19,
+  "sheet": "sheet_beds_13",
+  "sheet_tile": 45,
+  "key": "picture:pic:cf870064438f",
+  "title": "DSC 7518 Crisp modern hotel room neatly made bed with rolled towels navy accent pillows and a colorful geometric headboard softly lit from above.jpg",
+  "q": 92.2,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 20,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 7,
+  "key": "picture:item:concept-0c765621722d",
+  "title": "Ash Strip with Sliding Bed-Frame Rail Clamp",
+  "q": 93.0,
+  "why": "bare headboard corner",
+  "flags": {
+   "bare_headboard_corner": true,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 1
+  }
+ },
+ {
+  "tile": 21,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 8,
+  "key": "picture:item:concept-931e6dd6f20e",
+  "title": "Shadow-Gap Recessed Plinth Bed",
+  "q": 93.0,
+  "why": "empty slab",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 22,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 9,
+  "key": "picture:item:concept-e500a5e6facc",
+  "title": "Flip-Rail Dual-Height Bed",
+  "q": 93.0,
+  "why": "empty slab",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": true,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 23,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 11,
+  "key": "picture:pic:bd54c1273a18",
+  "title": "Four-poster bed in a country house on the \u00cele d'Orl\u00e9ans.jpg",
+  "q": 93.9,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 24,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 12,
+  "key": "picture:pic:02d5c54d8081",
+  "title": "Bedroom Mitcham.jpg",
+  "q": 94.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 25,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 14,
+  "key": "picture:pic:7a3e455b0b33",
+  "title": "Bedroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg",
+  "q": 94.8,
+  "why": "premium 4",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": false,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 26,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 18,
+  "key": "picture:pic:a1285e91c187",
+  "title": "DSC 8585 Cozy elegant bedroom with a plush king-size bed soft ambient lighting and large sliding glass doors opening onto a shaded outdoor seating area.jpg",
+  "q": 95.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 27,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 19,
+  "key": "picture:pic:1d1257940587",
+  "title": "DSC 8588 Cozy elegant bedroom with plush bedding soft ambient lighting and sliding glass doors opening to a private outdoor space.jpg",
+  "q": 95.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 28,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 20,
+  "key": "picture:pic:fc3761802d09",
+  "title": "Modern bedroom design in a stylish hotel room featuring geometric patterns and soft linens.jpg",
+  "q": 95.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 29,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 21,
+  "key": "picture:pic:fa83e7e5e34c",
+  "title": "Modern bedroom design with wooden mountain headboard in cozy space.jpg",
+  "q": 95.0,
+  "why": "cheap metal farmhouse or kids",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": true,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 30,
+  "sheet": "sheet_beds_14",
+  "sheet_tile": 22,
+  "key": "picture:pic:cef7a13dbfbf",
+  "title": "Interiors of Bagore Ki Haveli.jpg",
+  "q": 95.0,
+  "why": "hotel or stock photo",
+  "flags": {
+   "bare_headboard_corner": false,
+   "empty_slab": false,
+   "cheap_metal_farmhouse_or_kids": false,
+   "hotel_or_stock_photo": true,
+   "messy_closeup": false,
+   "black_border": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "premium": 6
+  }
+ }
+]

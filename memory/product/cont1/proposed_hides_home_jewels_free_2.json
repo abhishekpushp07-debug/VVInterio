@@ -1,0 +1,614 @@
+[
+ {
+  "tile": 1,
+  "sheet": "sheet_home_jewels_free_4",
+  "sheet_tile": 40,
+  "key": "jewel:74eb95f42c0d4be0abb6bc676e4f161d",
+  "title": "black glass bottles on white wooden shelf",
+  "q": 95.3,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 2,
+  "sheet": "sheet_home_jewels_free_4",
+  "sheet_tile": 47,
+  "key": "jewel:00d808102730406fbfd8b14b69fed939",
+  "title": "acrylic painting, pouring technique, interior design, decoration, vase, plant",
+  "q": 95.8,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 3,
+  "sheet": "sheet_home_jewels_free_4",
+  "sheet_tile": 48,
+  "key": "jewel:b363d64b7279441aa08864ea1aeefec0",
+  "title": "white egg on white egg rack",
+  "q": 95.8,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": true,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 4,
+  "sheet": "sheet_home_jewels_free_5",
+  "sheet_tile": 10,
+  "key": "jewel:598f54dcb7284912a3542dafafea71e9",
+  "title": "Collection of white dreamcatchers hanging on a wall",
+  "q": 96.6,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 5,
+  "sheet": "sheet_home_jewels_free_5",
+  "sheet_tile": 11,
+  "key": "jewel:06085c20b5df47d49a4d929fcae404b4",
+  "title": "tulip, ranunculus, flower, vase, glass, pink, white, bouquet, blossom, spring, decoration, still-life, ceramic, bird, wooden-background, floral, romantic, delicate, pastel, interior",
+  "q": 96.7,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 6,
+  "sheet": "sheet_home_jewels_free_5",
+  "sheet_tile": 23,
+  "key": "jewel:b251eb330e664d1fa838a47e8d79e61c",
+  "title": "White candles on wooden blocks beside a decorative lantern and a crescent moon arch",
+  "q": 97.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 7,
+  "sheet": "sheet_home_jewels_free_5",
+  "sheet_tile": 34,
+  "key": "jewel:2044def823114c99b83c1c79d3805525",
+  "title": "brown woven round baskets on brown wooden floor",
+  "q": 97.7,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 8,
+  "sheet": "sheet_home_jewels_free_5",
+  "sheet_tile": 39,
+  "key": "jewel:8e4a96b4f80f4668b00d8768fc5d3347",
+  "title": "brown round plastic on brown surface",
+  "q": 97.8,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": true,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 9,
+  "sheet": "sheet_home_jewels_free_5",
+  "sheet_tile": 41,
+  "key": "jewel:68c1f62fc89244288e80ee65483a54e1",
+  "title": "brown wooden floating shelf on white wall",
+  "q": 97.8,
+  "why": "tiny subject",
+  "flags": {
+   "cheap_plastic_or_craft": false,
+   "cluttered": false,
+   "tiny_subject": true,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 10,
+  "sheet": "sheet_home_jewels_free_6",
+  "sheet_tile": 25,
+  "key": "jewel:a9ee04c23d854588bcdb7d7b65433a7a",
+  "title": "Collection of framed photographs displayed on a white wall",
+  "q": 98.3,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 11,
+  "sheet": "sheet_home_jewels_free_6",
+  "sheet_tile": 30,
+  "key": "jewel:2ce50600a7704d35bd34e33425b9e43d",
+  "title": "Eucalyptus branches on a white wire grid above a shelf with small decorative objects",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 12,
+  "sheet": "sheet_home_jewels_free_6",
+  "sheet_tile": 34,
+  "key": "jewel:ed93ab050aca4771b2cbc61314635044",
+  "title": "a plant hanging from a rope on a wall",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 13,
+  "sheet": "sheet_home_jewels_free_6",
+  "sheet_tile": 48,
+  "key": "jewel:09e8386494e442ae9506e8b88f94e433",
+  "title": "green cactus plant near white wall",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 4
+  }
+ },
+ {
+  "tile": 14,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 11,
+  "key": "jewel:3be29681d5a04e7bbaa070a70fbb9ea3",
+  "title": "brown hanging decor",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 15,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 15,
+  "key": "jewel:64c016dcb6af40ad9d0d855142babe2b",
+  "title": "gold colored cross pendant on white couch",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 16,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 16,
+  "key": "jewel:2e912b30d0f34ddc837d91cc3a2df8c3",
+  "title": "a close up of a bed with pillows and a wall hanging",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 17,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 17,
+  "key": "jewel:477886576b0a415ebfecd75b17bcd659",
+  "title": "white and red flower painting",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 18,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 18,
+  "key": "jewel:c1581dd9e20b4ebea8db804e9845baa5",
+  "title": "green leafed plants",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 19,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 23,
+  "key": "jewel:2cec959a89d9458aab19a0aa73580b41",
+  "title": "gold oval pendant on white surface",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 20,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 24,
+  "key": "jewel:f2dadf66e8a44839a0682d177aeb1e73",
+  "title": "A room with a bed, a table and a window",
+  "q": 98.5,
+  "why": "tiny subject",
+  "flags": {
+   "cheap_plastic_or_craft": false,
+   "cluttered": false,
+   "tiny_subject": true,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 21,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 25,
+  "key": "jewel:af881f912155472c80b8e3a425e6940b",
+  "title": "brown round wooden wall decor",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 5
+  }
+ },
+ {
+  "tile": 22,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 26,
+  "key": "jewel:10cbd4ce26944fb5a8896fdc083c99d9",
+  "title": "Hallway with modern art and round mirror",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": true,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 23,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 27,
+  "key": "jewel:7457f18f376b496591ce1595200426ea",
+  "title": "two white-and-blue ceramic dinnerware",
+  "q": 98.5,
+  "why": "tiny subject",
+  "flags": {
+   "cheap_plastic_or_craft": false,
+   "cluttered": false,
+   "tiny_subject": true,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 24,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 31,
+  "key": "jewel:f168f8b9ef5e44099fb261e909916278",
+  "title": "a straw hat and a round straw hat on a white background",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 25,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 32,
+  "key": "jewel:8bbaf5e7407647c28bdc6935b80866ea",
+  "title": "black and white analog wall clock at 10 00",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 2
+  }
+ },
+ {
+  "tile": 26,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 36,
+  "key": "jewel:3524d429524f48c084dc053f02cd74b5",
+  "title": "Plate Granada Wall.jpg",
+  "q": 98.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 27,
+  "sheet": "sheet_home_jewels_free_7",
+  "sheet_tile": 42,
+  "key": "jewel:ca896f71b966444db88ee0c669ce7c41",
+  "title": "green plant on clear glass vase",
+  "q": 99.0,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 28,
+  "sheet": "sheet_home_jewels_free_8",
+  "sheet_tile": 2,
+  "key": "jewel:ef1535202fcf4bf187dd96c01c94a5df",
+  "title": "white chair beside five paintings",
+  "q": 99.0,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 29,
+  "sheet": "sheet_home_jewels_free_8",
+  "sheet_tile": 15,
+  "key": "jewel:4668b0c76de14dbfaf05a36fbd439b91",
+  "title": "blue and white ceramic plate",
+  "q": 99.0,
+  "why": "cluttered",
+  "flags": {
+   "cheap_plastic_or_craft": false,
+   "cluttered": true,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 6
+  }
+ },
+ {
+  "tile": 30,
+  "sheet": "sheet_home_jewels_free_8",
+  "sheet_tile": 17,
+  "key": "jewel:86687adcac404eed96b8081e07de1df0",
+  "title": "two decorative plates",
+  "q": 99.0,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 31,
+  "sheet": "sheet_home_jewels_free_8",
+  "sheet_tile": 26,
+  "key": "jewel:bd3d0eb4677d4a578a2725d26cb7dfb7",
+  "title": "How to make a circular macrame wall hanging (12152342596).jpg",
+  "q": 99.0,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 32,
+  "sheet": "sheet_home_jewels_free_8",
+  "sheet_tile": 27,
+  "key": "jewel:1e23240a9b234e3f9a53e7a6207d1b57",
+  "title": "green plant on brown pot",
+  "q": 99.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 33,
+  "sheet": "sheet_home_jewels_free_8",
+  "sheet_tile": 31,
+  "key": "jewel:2dd91156058944c1be737f3c52daa619",
+  "title": "a clock on a wall with a plant next to it",
+  "q": 99.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": true,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ },
+ {
+  "tile": 34,
+  "sheet": "sheet_home_jewels_free_8",
+  "sheet_tile": 35,
+  "key": "jewel:b796cb5693e443758aa8494a928ac8fc",
+  "title": "potted dumb cane plant",
+  "q": 99.5,
+  "why": "cheap plastic or craft",
+  "flags": {
+   "cheap_plastic_or_craft": true,
+   "cluttered": false,
+   "tiny_subject": false,
+   "text_or_watermark": false,
+   "blurry": false,
+   "black_border": false,
+   "premium": 3
+  }
+ }
+]

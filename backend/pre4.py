@@ -238,12 +238,14 @@ async def drop_gone(d):
 
 async def build(tab, sid, room=None, cat=None, group=None):
     import insp6
+    import cont1
     s, fid, uid = await ctx(sid)
     lst, cats, uniq = await shown_cards(tab, fid, uid)
+    st = await state(fid, uid)
+    uniq = cont1.keep(uniq, st["hearts"], *await cont1.hidden())  # CONT1: CEO-hidden weak pictures leave the meeting (hearted stay for that family)
     sp = next((x for x in lst if x["id"] == room), None)
     in_room = [c for c in uniq if not sp or matches(c, sp)]
     shown = [c for c in in_room if not cat or c["group"][0] == cat]
-    st = await state(fid, uid)
     # IND2: one aisle per category id — Bed / Beds (same cat_key) merge, the WoA name wins, WoA items first, then pictures
     counts = {}  # the WoA name wins — the biggest category's name when look-alikes merge
     for c in in_room:

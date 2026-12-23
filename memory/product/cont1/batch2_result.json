@@ -1,0 +1,561 @@
+{
+ "applied": [
+  {
+   "sheet": "sheet_false_ceiling_woa_1",
+   "hidden": 29,
+   "undo": "170c7700195940b09fb40c0287f3f3b9"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_2",
+   "hidden": 45,
+   "undo": "45266b248abe4bbaaab5b813316b6caa"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_3",
+   "hidden": 35,
+   "undo": "d65520361d6e4c7c862fb601fa06e08a"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "hidden": 31,
+   "undo": "7705e99a960b42b6a34bdb36090ccb45"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "hidden": 18,
+   "undo": "0204f1041e5645309e9fe9fadc02276e"
+  },
+  {
+   "sheet": "sheet_beds_3",
+   "hidden": 31,
+   "undo": "bea50a41a9454c9ea25eaeb5a18b13a5"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "hidden": 22,
+   "undo": "aaee804985ba4a169f27eb4de215b892"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "hidden": 13,
+   "undo": "ec0e779094074941804aebdf31ad0a53"
+  },
+  {
+   "sheet": "sheet_beds_6",
+   "hidden": 18,
+   "undo": "e89eba74cf0b4a0486e492148ec6c63a"
+  },
+  {
+   "sheet": "sheet_beds_7",
+   "hidden": 1,
+   "undo": "5b38479213634901b56ba0d6d97f7a47"
+  }
+ ],
+ "skipped": [
+  {
+   "sheet": "sheet_false_ceiling_woa_1",
+   "tile": 3,
+   "key": "picture:item:b8abadda-a424-5eec-9eaf-241f9f61b36f",
+   "title": "Classic Flat",
+   "used_in": "pre5_versions"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_1",
+   "tile": 8,
+   "key": "picture:item:64d2f746-f13e-54b2-8bb5-d8bfb798b6ec",
+   "title": "Twin Side Cove",
+   "used_in": "pre5_versions"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_1",
+   "tile": 19,
+   "key": "picture:item:935162c3-f8ba-518c-b637-fd46aef81922",
+   "title": "Single Wall Cove",
+   "used_in": "pre5_versions"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_1",
+   "tile": 37,
+   "key": "picture:pic:8fc16388f7d9",
+   "title": "dining room, modern interiors, interior design, natural interior, wall paneling, furniture, elm, seating, decorative laminate, clean design, plant container, window, chair, neutral colors, low lightin",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_1",
+   "tile": 47,
+   "key": "picture:pic:cbe849a51788",
+   "title": "room, bed, decor, interior decoration, tapestry, 3d, room, room, room, bed, bed, bed, bed, bed, tapestry, tapestry, tapestry, tapestry",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_2",
+   "tile": 4,
+   "key": "picture:pic:12a5e304d567",
+   "title": "bathroom, bathtub, 3d rendering, interior design, toilet, sink, bath, washroom, house, design, bathroom, washroom, washroom, washroom, washroom, washroom",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_false_ceiling_woa_2",
+   "tile": 14,
+   "key": "picture:pic:937d44f934fc",
+   "title": "luxury bathroom, freestanding bathtub, rainfall shower, glass shower, modern interior, elegant design, luxury residence, modern bathroom fixtures, relaxing bathroom, spa interior, cozy atmosphere, cur",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 9,
+   "key": "item:beds:20",
+   "title": "Minimalist Slab Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 16,
+   "key": "picture:item:d586988c-95bc-520e-afb1-256220cdae30",
+   "title": "Scandinavian Minimalist",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 20,
+   "key": "picture:item:3b5139d9-4ff3-5d87-9871-4ceed0891713",
+   "title": "Tatami-Style Low Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 21,
+   "key": "item:beds:31",
+   "title": "Low Floor Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 22,
+   "key": "picture:item:26101a44-c808-5831-87a2-52b41167d88a",
+   "title": "Extended Side-Wing Ledges",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 26,
+   "key": "picture:item:02f0d53d-cd8e-54c3-b340-1cdbe7fe946c",
+   "title": "Tapered Ply Leg Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 34,
+   "key": "picture:item:d787aff2-699b-5c8d-b601-8e110809a152",
+   "title": "Cross-Lap Joint Frame",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 36,
+   "key": "item:beds:25",
+   "title": "Wide-Ledge Low Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 38,
+   "key": "picture:pic:159f335a8d33",
+   "title": "pillow, bed, comfortable, sleep, full hd wallpaper, furniture, hd wallpaper, laptop wallpaper, room, house, decor, decoration, free background, background, light, style, wallpaper 4k, genre, cool back",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 39,
+   "key": "picture:item:a6a7bb44-8c67-5dc5-812f-6a74af86b463",
+   "title": "Wide-Ledge Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 40,
+   "key": "picture:item:4356d98e-f0a9-5b1e-bc47-d7c1804a2854",
+   "title": "Interlocking Block Base",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 42,
+   "key": "item:beds:35",
+   "title": "Slide-Out Desk Tray Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 43,
+   "key": "item:beds:19",
+   "title": "Tiered Plinth Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 44,
+   "key": "picture:item:63a4a6de-c662-50d4-8d50-ce903393933d",
+   "title": "Low Floating Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 45,
+   "key": "picture:item:dda5f0a2-0ac1-5907-af24-72e88df87348",
+   "title": "Sunken Mattress Well",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 46,
+   "key": "item:beds:29",
+   "title": "Cantilevered Wide Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_1",
+   "tile": 47,
+   "key": "picture:item:506dcb82-323c-5b4b-a96c-d9dcb830cf58",
+   "title": "Recessed Shadow-Line Base",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 1,
+   "key": "picture:item:d2c96f85-234d-5aa4-ac5f-6dddf6a37906",
+   "title": "End & Side Cubby Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 4,
+   "key": "picture:item:ce3da153-81de-5d8b-9322-61301cca8b9e",
+   "title": "Front & Side Drawers",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 5,
+   "key": "item:beds:26",
+   "title": "Family Lounge Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 6,
+   "key": "item:beds:34",
+   "title": "Montessori Floor Ply Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 7,
+   "key": "picture:item:300fdf22-2931-5470-8a0d-7f5f9852398f",
+   "title": "Floating LED Underglow Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 9,
+   "key": "item:beds:33",
+   "title": "Trundle Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 10,
+   "key": "item:beds:30",
+   "title": "Multi-Section Modular Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 12,
+   "key": "item:beds:40",
+   "title": "Corner Bench Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 13,
+   "key": "item:beds:39",
+   "title": "Reading Nook Low Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 17,
+   "key": "picture:item:83745031-4700-5e0c-a4a1-8ff8f9984323",
+   "title": "Chamfered Edge Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 18,
+   "key": "item:beds:38",
+   "title": "Modular Interlocking Base",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 20,
+   "key": "item:beds:28",
+   "title": "Heavy-Duty Timber-Ply Base",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 23,
+   "key": "picture:item:d93d720c-0646-5c65-87f4-ad48f83229d8",
+   "title": "Perimeter Cubby Base",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 26,
+   "key": "item:beds:32",
+   "title": "Toy Box Base",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 31,
+   "key": "item:beds:22",
+   "title": "Cal-King Wrap-Around Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 32,
+   "key": "item:beds:36",
+   "title": "Side-Step Storage Base",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 36,
+   "key": "item:beds:23",
+   "title": "Split-Level Ply Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 37,
+   "key": "item:beds:21",
+   "title": "Modular Step Platform",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 39,
+   "key": "picture:item:ba744528-c3e3-5c01-9378-e282379db611",
+   "title": "Natural White Oak Four-Poster Bed",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 40,
+   "key": "picture:item:concept-99e3e70a9174",
+   "title": "Side-Pivot Wall Murphy Bed",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 41,
+   "key": "item:beds:37",
+   "title": "Rolling Crate Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_2",
+   "tile": 47,
+   "key": "item:bframe:42",
+   "title": "French Provincial Cane Sleigh Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_3",
+   "tile": 12,
+   "key": "picture:item:62307463-290b-5e23-8ae7-6195efff36e9",
+   "title": "Heavy Pedestal Storage",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_3",
+   "tile": 20,
+   "key": "item:bframe:47",
+   "title": "Curved Plywood Scandinavian Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 4,
+   "key": "item:bframe:38",
+   "title": "French Louis XV Carved Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 21,
+   "key": "picture:item:a084cfcd-6c9a-5e88-afa2-6a013e5f30aa",
+   "title": "Whitewashed Oak Modern Canopy Bed",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 24,
+   "key": "item:bframe:4",
+   "title": "Japanese-Style Tatami-Edge Oak Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 25,
+   "key": "item:bframe:43",
+   "title": "Monolithic Concrete Platform Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 32,
+   "key": "item:bframe:6",
+   "title": "Rustic Reclaimed Barnwood Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 37,
+   "key": "item:bframe:35",
+   "title": "Woven Danish Cord Walnut Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 41,
+   "key": "item:bframe:41",
+   "title": "English Tudor Panel Oak Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_4",
+   "tile": 44,
+   "key": "item:bframe:48",
+   "title": "Black Ash Low Platform Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 11,
+   "key": "picture:item:aadf9152-0470-5301-8eb5-cc707d22d254",
+   "title": "Perforated Ply Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 14,
+   "key": "picture:item:67e7562b-b4ec-5120-a926-a0fbcebe1b89",
+   "title": "Under-Bed Drawer Platform",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 16,
+   "key": "picture:item:dff42a2b-31bb-585a-ade7-0098f0a5832a",
+   "title": "Natural White Oak Trestle Bed Frame",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 18,
+   "key": "item:bframe:5",
+   "title": "Traditional Spindle-Back Cherry Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 21,
+   "key": "item:bframe:3",
+   "title": "Live-Edge Walnut Slab Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 25,
+   "key": "picture:item:4eea3989-1e77-5535-be6d-fd2e32761e74",
+   "title": "White Powder-Coated Cottage Metal Bed",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 33,
+   "key": "picture:item:6a864345-11c4-5030-b9c2-2675bbd4369b",
+   "title": "Industrial Steel Pipeline Bed Frame",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 34,
+   "key": "item:bframe:39",
+   "title": "Traditional Mission-Style Oak Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 37,
+   "key": "picture:item:55cbe4b4-96a2-508b-8a79-f44724f857c7",
+   "title": "Cognac Leather Panel Bed Frame",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 39,
+   "key": "picture:item:55d2abc8-6fb7-5bda-9c1c-c36bcbb10192",
+   "title": "Industrial Iron Pipe Canopy Bed",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 40,
+   "key": "picture:item:6c1af24b-74ed-5bbf-853a-1423c1629b3e",
+   "title": "Black Wrought Iron Arch Bed Frame",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_5",
+   "tile": 48,
+   "key": "item:beds:27",
+   "title": "Pull-Out Crate Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_6",
+   "tile": 8,
+   "key": "picture:item:40006add-2da5-56c7-bf7b-45aba34230c2",
+   "title": "Modern Polished Chrome Bed Frame",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_6",
+   "tile": 18,
+   "key": "item:bframe:30",
+   "title": "Lift-Up Gas-Strut Upholstered Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_6",
+   "tile": 21,
+   "key": "item:bframe:33",
+   "title": "Woven Abaca Fiber Platform Bed Frame",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_7",
+   "tile": 22,
+   "key": "picture:item:d96b70d1-2f55-58d8-888f-23238f9704ef",
+   "title": "Wave-Panel Corner with Brass Hoop Tables",
+   "used_in": "pre5_versions"
+  }
+ ],
+ "dup_hides": 11
+}
