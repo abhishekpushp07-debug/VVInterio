@@ -78,20 +78,26 @@ async def welcome(sid: str, request: Request, user=Depends(front)):
     return {"project": n.get("project"), "tower": n.get("tower"), "walkthrough": await walk_for(uid, request)}
 
 
-def ftin(m):
+def ftin(m):  # MEAS1: same as the editor (lib/ftin.js) — 15′ 6″, and 14′ when no inches
     i = round(m / 0.0254)
-    return f"{i // 12}′{i % 12}″"
+    return f"{i // 12}′" + (f" {i % 12}″" if i % 12 else "")
 
 
-@router.get("/{sid}/home", summary="PRE1: Your home — only this flat: code, tower, floor, flat type, spaces (ft-in + m), plans, and its walkthrough on Gallery")
-async def home(sid: str, request: Request, user=Depends(front)):
-    uid = await unit_of(sid)
-    n = await names(uid)
+async def spaces_of(uid):
+    """VV model spaces for a flat: name + ft-in + metres (tablet Your home and the TV)."""
     p = uid and await unit_pack(uid)
     sp = []
     for s in ((p or {}).get("spaces") or {}).get("list") or []:
         f = 0.3048 if s.get("unit", "ft") == "ft" else 1
         lm, wm = (s.get("size_l") or 0) * f, (s.get("size_w") or 0) * f
         sp.append({"name": s["name"], "size": f"{ftin(lm)} × {ftin(wm)} · {lm:.2f} × {wm:.2f} m" if lm and wm else None})
+    return p, sp
+
+
+@router.get("/{sid}/home", summary="PRE1: Your home — only this flat: code, tower, floor, flat type, spaces (ft-in + m), plans, and its walkthrough on Gallery")
+async def home(sid: str, request: Request, user=Depends(front)):
+    uid = await unit_of(sid)
+    n = await names(uid)
+    p, sp = await spaces_of(uid)
     plans = {k: v and {"name": v.get("name"), "file": v.get("file"), "content_type": v.get("content_type"), "source": v.get("source")} for k, v in ((p or {}).get("plans") or {}).items()}
     return {**n, "spaces": sp, "plans": plans, "model": (p or {}).get("model") and p["model"]["name"], "walkthrough": await walk_for(uid, request)}

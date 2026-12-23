@@ -494,7 +494,12 @@ async def tv_state(token: str, request: Request):
     return {"seq": s["seq"], "chapter": s["chapter"], **({"show_prices": True} if s["show_prices"] else {}), "family": display_name(f["family"]["name"]), "guest": bool(f.get("guest")),
             "play": {k: fo.get(k) for k in ("welcome_playing", "film_level", "film_playing")}, "sub": s.get("sub"), "walk": s.get("walk"), "walkthrough": await _walk(s, f, request),
             "flat": flat and {"label": flat["label"], "project": (flat.get("project") or {}).get("name"), "flat_type": flat.get("flat_type") and {k: flat["flat_type"][k] for k in ("name", "bhk", "carpet_sqft")}},
-            "rooms": rooms, "welcome_film": film, **await tv_extra(link, s, f)}
+            "rooms": rooms, "spaces": await tv_spaces(s), "welcome_film": film, **await tv_extra(link, s, f)}
+
+
+async def tv_spaces(s):  # MEAS1: the tablet's "Your home" spaces (name + ft-in + m) for the TV flat chapter
+    import present2
+    return (await present2.spaces_of(await present2.unit_of(s["id"])))[1]
 
 
 async def tv_extra(link, s, f):

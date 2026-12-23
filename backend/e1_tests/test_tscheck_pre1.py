@@ -61,7 +61,7 @@ def test_your_home_only_this_flat_no_prices(fx):
     j = h.json()
     assert j["code"] == "101" and j["tower"] == "Aqua" and j["floor"]
     assert [s["name"] for s in j["spaces"]] == ["Living room", "Master bedroom"]
-    assert "14′0″ × 11′0″" in j["spaces"][0]["size"] and "4.27 × 3.35 m" in j["spaces"][0]["size"]
+    assert "14′ × 11′" in j["spaces"][0]["size"] and "4.27 × 3.35 m" in j["spaces"][0]["size"]
     assert j["walkthrough"]["gallery"] == "/experience/marine"
     low = h.text.lower()
     assert "price" not in low and "mobile" not in low and "₹" not in low

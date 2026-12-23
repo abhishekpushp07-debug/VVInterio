@@ -16,6 +16,7 @@ import { DraftMark } from "../book1/BookReader";
 import { WelcomeTableau } from "../../components/meeting/WelcomeTableau";
 import { TvGallery } from "../../present2/TvGallery";
 import { TvVibe } from "../../present2/vibe/TvVibe";
+import { ftin } from "../../lib/ftin";
 
 // FIT1 REQ-815: the TV follows Fits my rooms / World of Aesthetics: pictures and fit captions only (no specs, prices or staff notes)
 const TvFitVisual = ({ o, t, className }) => (o.picture ? <img src={tvPic(o.picture, t)} alt={o.caption} className={`object-cover ${className}`} /> : null);  // LIB1: never a to-scale sketch on the TV
@@ -71,6 +72,17 @@ export const Reveal = ({ text, className }) => <h1 className={`reveal font-serif
 
 
 const TvHeart = ({ h }) => h?.chip ? <div className="fixed right-10 top-10 z-10 flex items-center gap-2 rounded-full bg-[#A2384B] px-6 py-3 text-2xl font-semibold text-white shadow-xl" data-testid="tv-heart-chip">♥ {h.chip}</div> : null;
+// MEAS1: the tablet's "Your home" spaces on the TV — name, ft-in and metres; no amounts
+const TvSpaces = ({ spaces }) => <div className="mt-8 grid grid-cols-2 gap-4 xl:grid-cols-3" data-testid="tv-spaces">{spaces.map((x, i) => {
+  const [ft, m] = (x.size || "").split(" · ");
+  return <div key={`${x.name}-${i}`} style={{ animationDelay: `${i * 50}ms` }} className="animate-rise pearl rounded-[26px] p-6" data-testid={`tv-space-${i}`}>
+    <div className="font-serif text-3xl text-ink">{x.name}</div>
+    {x.size ? <><div className="mt-2 text-2xl text-ink/75" data-testid={`tv-space-ftin-${i}`}>{ft}</div><div className="mt-1 text-base text-ink/50">{m}</div></> : <div className="mt-2 text-lg text-ink/45">Size to be measured</div>}</div>;
+})}</div>;
+// MEAS1: over the walkthrough, a calm "Your home" list (top right, clear of the toolbar and zoom)
+const TvSpacesPanel = ({ spaces }) => <div className="pointer-events-none absolute right-28 top-40 z-20 w-[420px] rounded-[22px] bg-ink/55 p-5 text-white backdrop-blur-xl" data-testid="tv-spaces-panel">
+  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">Your home</div>
+  {spaces.slice(0, 10).map((x, i) => <div key={`${x.name}-${i}`} className="mt-3" data-testid={`tv-spaces-panel-${i}`}><div className="font-serif text-xl leading-tight">{x.name}</div><div className="text-sm text-white/75">{x.size || "Size to be measured"}</div></div>)}</div>;
 const TvWaiting = ({ family }) => <div className="flex min-h-[60vh] flex-col items-start justify-center gap-4" data-testid="tv-waiting">
   <Reveal text={`${family || "Welcome"} · Waiting for the presentation`} className="text-5xl xl:text-6xl" /></div>;  // IND2 REQ-2153: never a blank TV
 
@@ -84,7 +96,7 @@ function TvInDesign({ v, t, family }) {
     const r = rooms[0];
     return <div className="space-y-6" data-testid="tv-indesign-tour"><TvHeart h={v.heart} /><Reveal text={st.name} className="text-5xl xl:text-6xl" /><Palette colors={st.palette} />
       {r && <div className="grid gap-8 xl:grid-cols-[2fr_1fr]"><Cover cover={r.cover} tvToken={t} className="aspect-[16/10] w-full rounded-[32px]" />
-        <div className="space-y-3"><div className="font-serif text-4xl text-ink" data-testid="tv-tour-room">{r.name}</div><div className="text-lg text-ink/55">{r.L} × {r.W} ft</div>
+        <div className="space-y-3"><div className="font-serif text-4xl text-ink" data-testid="tv-tour-room">{r.name}</div><div className="text-lg text-ink/55">{ftin(r.L)} × {ftin(r.W)}</div>
           {r.retained && <div className="text-lg text-ink/80">Yours (retained): {r.retained}</div>}
           <ul className="space-y-1 text-lg text-ink/75">{r.items.map((i) => <li key={i.slot}>· {i.title}</li>)}</ul>
           {r.price && <div className="font-semibold text-ink">{range(r.price)} · GST extra</div>}</div></div>}</div>;
@@ -137,8 +149,9 @@ export function Stage({ s, onPlay, tvToken }) {
   if (s.vb1 && tvToken) return <TvVibe v={s.vb1} t={tvToken} />;  // VB1
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
   if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <><TvHeart h={s.colours.heart} /><TvColours v={s.colours} t={tvToken} /></>;
-  if (tvToken && ch.key === "flat" && s.gallery) return <TvGallery g={s.gallery} token={tvToken} />;  // GAL1
-  if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" /></div>;
+  if (tvToken && ch.key === "flat" && s.gallery) return <><TvGallery g={s.gallery} token={tvToken} />{s.spaces?.length > 0 && <TvSpaces spaces={s.spaces} />}</>;  // GAL1 (+ MEAS1 spaces below)
+  if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" />
+    {ch.key === "flat" && s.spaces?.length > 0 && <TvSpacesPanel spaces={s.spaces} />}</div>;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} family={s.family} />;
   if (ch.key === "customise" && s.customise) return <TvCustomise v={s.customise} t={tvToken} />;
@@ -154,11 +167,11 @@ export function Stage({ s, onPlay, tvToken }) {
       {s.flat?.flat_type && <p className="text-lg text-ink/60">{[s.flat.flat_type.bhk, s.flat.flat_type.carpet_sqft && `${Number(s.flat.flat_type.carpet_sqft).toLocaleString("en-IN")} sq ft carpet`].filter(Boolean).join(" · ")}</p>}
       <FilmsSection films={yf.films} level={s.play?.film_level} playing={!!s.play?.film_playing} tv />
       <PlansSection plans={yf.plans} src={(id) => tvMedia(id, tvToken, "large")} tv />
-      <div className="flex flex-wrap gap-3">{s.rooms.map((r, i) => <div key={r.name} style={{ flexGrow: Math.max(1, Math.round(((r.L * r.W) / total) * 40)), animationDelay: `${i * 50}ms` }}
+      {s.spaces?.length > 0 ? <TvSpaces spaces={s.spaces} /> : <div className="flex flex-wrap gap-3">{s.rooms.map((r, i) => <div key={r.name} style={{ flexGrow: Math.max(1, Math.round(((r.L * r.W) / total) * 40)), animationDelay: `${i * 50}ms` }}
         className={`animate-rise min-w-[150px] rounded-[26px] p-5 ${r.scope === "deferred" ? "glass border-2 border-dashed !border-ink/25" : "pearl"}`} data-testid={`stage-room-${i}`}>
         <div className="flex items-start justify-between gap-2"><div className={`font-serif text-2xl ${r.scope === "deferred" ? "text-ink/60" : "text-ink"}`}>{r.name}</div>{r.scope === "deferred" && <span className="droplet-teal rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em]" data-testid={`stage-room-later-${i}`}>Later</span>}</div>
-        <div className="mt-1 text-sm text-ink/55">{r.L} × {r.W} ft · {Math.round(r.L * r.W)} sq ft</div>
-        {r.retained && <div className="mt-2 text-sm text-ink/75" data-testid={`stage-room-retained-${i}`}>Yours (retained): {r.retained}</div>}</div>)}</div></div>;
+        <div className="mt-1 text-sm text-ink/55">{ftin(r.L)} × {ftin(r.W)} · {Math.round(r.L * r.W)} sq ft</div>
+        {r.retained && <div className="mt-2 text-sm text-ink/75" data-testid={`stage-room-retained-${i}`}>Yours (retained): {r.retained}</div>}</div>)}</div>}</div>;
   }
   if (tvToken) return <TvWaiting family={s.family} />;
   return <div key={ch.key} className="flex min-h-[50vh] flex-col items-start justify-center gap-4" data-testid={`chapter-${ch.key}`}><span className="droplet-pill rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink">Coming next</span>
