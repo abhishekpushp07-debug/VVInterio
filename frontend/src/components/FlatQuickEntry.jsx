@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { ArrowRight, TriangleAlert } from "lucide-react";
 import { api, errMsg } from "../lib/api";
 import { Chip, QuietButton } from "./glass";
+import { FtIn } from "./FtIn";
 
 const inp = "glass h-11 rounded-xl px-3 text-sm";
 
@@ -37,8 +38,8 @@ function AreaRow({ a, fid, onSaved }) {
   const save = async (reset) => { try { onSaved((await api.patch(`/masters/flats/${fid}/areas/${a.room_id}`, reset ? { reset: true } : { L: Number(L), W: Number(W) })).data); toast.success(reset ? "Back to flat-type size" : "Saved for this flat only"); } catch (e) { toast.error(errMsg(e)); } };
   return <tr className="border-t border-sand" data-testid={`profile-area-${a.room_id}`}>
     <td className="p-2.5"><div className="font-semibold text-forest">{a.name}</div><div className="text-[11px] text-ink/55">{a.area_name}</div></td>
-    <td className="p-2.5"><div className="flex items-center gap-1"><input type="number" step="0.5" className="glass h-9 w-16 rounded-lg px-2 text-sm" value={L} onChange={(e) => setL(e.target.value)} aria-label={`${a.name} length`} data-testid={`profile-l-${a.room_id}`} /><span className="text-ink/40">×</span>
-      <input type="number" step="0.5" className="glass h-9 w-16 rounded-lg px-2 text-sm" value={W} onChange={(e) => setW(e.target.value)} aria-label={`${a.name} width`} data-testid={`profile-w-${a.room_id}`} /><span className="text-xs text-ink/50">ft</span></div></td>
+    <td className="p-2.5"><div className="flex items-center gap-1"><FtIn value={Number(L)} onChange={setL} label={`${a.name} length`} ids={[`profile-l-${a.room_id}`, `profile-l-in-${a.room_id}`]} /><span className="text-ink/40">×</span>
+      <FtIn value={Number(W)} onChange={setW} label={`${a.name} width`} ids={[`profile-w-${a.room_id}`, `profile-w-in-${a.room_id}`]} /></div></td>
     <td className="p-2.5 tabular-nums">{a.sqft} sq ft</td>
     <td className="p-2.5">{a.differs && <Chip tone="pink" data-testid={`profile-differs-${a.room_id}`}>Differs from type · {a.type_size.L} × {a.type_size.W}</Chip>}</td>
     <td className="p-2.5 text-right">{dirty && <QuietButton onClick={() => save(false)} data-testid={`profile-save-${a.room_id}`}>Save</QuietButton>}{a.differs && !dirty && <button type="button" onClick={() => save(true)} className="text-xs font-semibold text-brass underline" data-testid={`profile-reset-${a.room_id}`}>Reset</button>}</td>

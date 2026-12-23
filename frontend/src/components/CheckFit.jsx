@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api, errMsg } from "../lib/api";
+import { FtIn } from "./FtIn";
 
 const inp = "h-11 w-20 rounded-xl border border-sand bg-white/80 px-3 text-sm";
 
@@ -16,10 +17,9 @@ export const CheckFit = ({ itemKey }) => {
     <div className="mt-6 rounded-2xl border border-sand bg-white/50 p-4" data-testid="check-fit">
       <p className="text-sm font-semibold text-forest">Check fit <span className="font-normal text-ink/60">· planning only</span></p>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-        <input className={inp} value={l} onChange={(e) => setL(e.target.value)} inputMode="decimal" aria-label="Room length (ft)" data-testid="check-fit-length" />
+        <FtIn value={Number(l)} onChange={setL} label="Room length" ids={["check-fit-length", "check-fit-length-in"]} />
         <span>×</span>
-        <input className={inp} value={w} onChange={(e) => setW(e.target.value)} inputMode="decimal" aria-label="Room width (ft)" data-testid="check-fit-width" />
-        <span>ft</span>
+        <FtIn value={Number(w)} onChange={setW} label="Room width" ids={["check-fit-width", "check-fit-width-in"]} />
         <button onClick={run} className="min-h-[44px] rounded-full bg-forest px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90" data-testid="check-fit-run">Check fit</button>
       </div>
       {r && <p className="mt-3 text-sm" data-testid="check-fit-result"><b>{r.verdict}</b>{r.footprint_cm.length > 0 && ` — ${r.footprint_cm.join(" × ")} cm footprint, ${r.clearance_cm} cm clearance`} ({r.basis}). {r.label}.</p>}

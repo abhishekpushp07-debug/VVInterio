@@ -9,6 +9,7 @@ import { media } from "../../lib/api";
 import { EditorialSummary, ProgressRing } from "../../components/kit";
 import { PicImg } from "../id1/common";
 import { PlanManager } from "../../components/meeting/PlanManager";
+import { FtIn } from "../../components/FtIn";
 
 const lakh = (p) => `₹${(p.low / 1e7).toFixed(1)}–${(p.high / 1e7).toFixed(1)} L`;
 
@@ -128,7 +129,7 @@ function RoomRow({ r, lay, areas, onSaved }) {
   const save = () => run(() => api.patch(`/layouts/${lay.key}/revisions/${lay.revision.rev}/rooms/${r.id}`, { area_type: v.area_type, L: Number(v.L), W: Number(v.W) }), "Room saved").then((x) => x && onSaved());
   return <tr className="border-t border-sand" data-testid={`ft-room-${r.id}`}><td className="p-2.5 font-semibold text-forest">{r.display_name || r.name}</td>
     <td className="p-2.5"><select className="rounded-lg glass px-2 py-1 text-xs" value={v.area_type || ""} onChange={(e) => setV({ ...v, area_type: e.target.value })} aria-label="Area type" data-testid={`ft-room-area-${r.id}`}>{areas.map((a) => <option key={a.code} value={a.code}>{a.name}</option>)}</select></td>
-    <td className="p-2.5"><input type="number" className="w-16 rounded-lg border border-sand px-2 py-1 text-xs" value={v.L} onChange={(e) => setV({ ...v, L: e.target.value })} aria-label="Length" data-testid={`ft-room-l-${r.id}`} /> × <input type="number" className="w-16 rounded-lg border border-sand px-2 py-1 text-xs" value={v.W} onChange={(e) => setV({ ...v, W: e.target.value })} aria-label="Width" data-testid={`ft-room-w-${r.id}`} /> ft</td>
+    <td className="p-2.5"><FtIn value={Number(v.L)} onChange={(x) => setV({ ...v, L: x })} label="Length" ids={[`ft-room-l-${r.id}`, `ft-room-l-in-${r.id}`]} /> × <FtIn value={Number(v.W)} onChange={(x) => setV({ ...v, W: x })} label="Width" ids={[`ft-room-w-${r.id}`, `ft-room-w-in-${r.id}`]} /> ft</td>
     <td className="p-2.5 text-right">{dirty && <QuietButton onClick={save} data-testid={`ft-room-save-${r.id}`}>Save</QuietButton>}</td></tr>;
 }
 

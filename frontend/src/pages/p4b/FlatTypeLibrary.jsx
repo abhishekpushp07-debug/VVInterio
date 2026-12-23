@@ -10,6 +10,8 @@ import { MediaPanel } from "../../components/fm1/MediaPanel";
 import { PlanManager, PlanPicker, plansNote, uploadPlans } from "../../components/meeting/PlanManager";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../../components/ui/sheet";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
+import { FtIn } from "../../components/FtIn";
+import { ftin } from "../../lib/ftin";
 
 const inp = "rounded-xl glass px-3 py-2 text-sm";
 
@@ -32,10 +34,10 @@ function Detail({ id, onChanged, close }) {
     <div className="text-sm text-ink/60">{d.bhk} · {d.carpet_sqft} sq ft carpet · plan revision {d.rev} · first used in <b>{d.first_used_in}</b></div>
     <div className="glass rounded-2xl p-4" data-testid="flat-type-usage"><div className="eyebrow">Used by {plural(d.usage.flats, "flat")} in {plural(d.usage.projects, "project")}</div>
       {d.usage.list.map((x) => <div key={`${x.project_id}-${x.tower}`} className="mt-1 text-sm"><b>{x.project}</b> · Tower {x.tower}: {x.flats.join(", ")}</div>)}</div>
-    <div className="space-y-1" data-testid="flat-type-rooms"><div className="eyebrow">Rooms (ft)</div>
-      {d.rooms.map((r) => <div key={r.id} className="flex items-center gap-2 text-sm"><span className="flex-1">{r.name}</span>
-        <input type="number" step="0.25" disabled={!may} className={`${inp} w-20`} value={sizes[r.id]?.L ?? r.L} onChange={(e) => set(r.id, "L", e.target.value)} aria-label={`${r.name} length`} data-testid={`room-L-${r.id}`} />×
-        <input type="number" step="0.25" disabled={!may} className={`${inp} w-20`} value={sizes[r.id]?.W ?? r.W} onChange={(e) => set(r.id, "W", e.target.value)} aria-label={`${r.name} width`} data-testid={`room-W-${r.id}`} /></div>)}
+    <div className="space-y-1" data-testid="flat-type-rooms"><div className="eyebrow">Rooms (ft + in)</div>
+      {d.rooms.map((r) => <div key={r.id} className="flex flex-wrap items-center gap-2 text-sm"><span className="flex-1">{r.name}</span>
+        {may ? <FtIn value={Number(sizes[r.id]?.L ?? r.L)} onChange={(x) => set(r.id, "L", x)} label={`${r.name} length`} ids={[`room-L-${r.id}`, `room-L-in-${r.id}`]} /> : <span data-testid={`room-L-${r.id}`}>{ftin(r.L)}</span>}×
+        {may ? <FtIn value={Number(sizes[r.id]?.W ?? r.W)} onChange={(x) => set(r.id, "W", x)} label={`${r.name} width`} ids={[`room-W-${r.id}`, `room-W-in-${r.id}`]} /> : <span data-testid={`room-W-${r.id}`}>{ftin(r.W)}</span>}</div>)}
       {may && <PrimaryButton disabled={!Object.keys(sizes).length} onClick={check} data-testid="flat-type-save-sizes">Save room sizes</PrimaryButton>}</div>
     {may && <div className="flex flex-wrap gap-2">
       <QuietButton onClick={() => setDup({ code: `${d.code}-B`, name: `${d.name} (copy)` })} data-testid="flat-type-duplicate"><Copy className="h-4 w-4" />Duplicate as new type</QuietButton>

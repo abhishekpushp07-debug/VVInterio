@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { Chip, PageHead, QuietButton } from "../../components/glass";
 import PlanCanvas from "../../components/PlanCanvas";
+import { FtIn } from "../../components/FtIn";
+import { ftin } from "../../lib/ftin";
 
 const inp = "glass h-11 rounded-xl px-3 text-sm";
 const run = async (fn, ok) => { try { const r = await fn(); if (ok) toast.success(ok); return r; } catch (e) { toast.error(errMsg(e)); return null; } };
@@ -80,12 +82,14 @@ export function LayoutDetail() {
         </section>
         <section className="space-y-3" data-testid="measurements-section"><h2 className="display text-3xl">Measurements</h2>
           {r.measurements.map((m) => <div key={m.id} className="flex flex-wrap items-center gap-2 rounded-2xl glass p-3 text-sm" data-testid={`measure-${m.id}`}>
-            <b>{m.target}</b> {m.label} {m.value} {m.unit} <Chip tone={m.status === "Measured" ? "forest" : "brass"} data-testid={`measure-status-${m.id}`}>{m.status}</Chip><span className="text-xs text-ink/50">{m.author}{m.confirmed_by ? ` · confirmed by ${m.confirmed_by}` : ""}</span>
+            <b>{m.target}</b> {m.label} {m.unit === "ft" ? ftin(m.value) : `${m.value} ${m.unit}`} <Chip tone={m.status === "Measured" ? "forest" : "brass"} data-testid={`measure-status-${m.id}`}>{m.status}</Chip><span className="text-xs text-ink/50">{m.author}{m.confirmed_by ? ` · confirmed by ${m.confirmed_by}` : ""}</span>
             {m.status !== "Measured" && <QuietButton onClick={() => run(() => api.post(`${base}/measurements/${m.id}/confirm`), "Confirmed as measured").then(() => load(r.rev))} data-testid={`confirm-measure-${m.id}`}>Confirm as measured</QuietButton>}</div>)}
           <div className="flex flex-wrap gap-2"><input className={`${inp} w-24`} placeholder="Room/wall" value={f.mt ?? ""} onChange={(e) => setF({ ...f, mt: e.target.value })} data-testid="measure-target-input" aria-label="Measured room or wall" />
-            <input type="number" className={`${inp} w-28`} placeholder="Width" value={f.mv ?? ""} onChange={(e) => setF({ ...f, mv: e.target.value })} data-testid="measure-value-input" aria-label="Width value" />
-            <select className={inp} value={f.mu ?? "mm"} onChange={(e) => setF({ ...f, mu: e.target.value })} data-testid="measure-unit-select" aria-label="Unit">{["mm", "cm", "m", "ft", "in"].map((u) => <option key={u}>{u}</option>)}</select>
-            <QuietButton onClick={() => run(() => api.post(`${base}/measurements`, { target: (f.mt || "").toUpperCase(), label: "Width", value: Number(f.mv), unit: f.mu || "mm" }), "Saved as Estimated").then(() => { setF({ ...f, mt: "", mv: "" }); load(r.rev); })} data-testid="measure-add-btn">Save estimated width</QuietButton></div>
+            {f.mu ? <><input type="number" className={`${inp} w-28`} placeholder="Width" value={f.mv ?? ""} onChange={(e) => setF({ ...f, mv: e.target.value })} data-testid="measure-value-input" aria-label="Width value" />
+              <select className={inp} value={f.mu} onChange={(e) => setF({ ...f, mu: e.target.value })} data-testid="measure-unit-select" aria-label="Unit">{["mm", "cm", "m", "in"].map((u) => <option key={u}>{u}</option>)}</select></>
+              : <FtIn key={f.k || 0} value={f.mv} onChange={(v) => setF({ ...f, mv: v })} label="Width" testid="measure-value" />}
+            <button type="button" onClick={() => setF({ ...f, mu: f.mu ? undefined : "mm", mv: "", k: (f.k || 0) + 1 })} className="min-h-[40px] text-xs font-semibold text-ink/60 underline" data-testid="measure-other-unit">{f.mu ? "Feet + inches" : "Other unit"}</button>
+            <QuietButton onClick={() => run(() => api.post(`${base}/measurements`, { target: (f.mt || "").toUpperCase(), label: "Width", value: Number(f.mv), unit: f.mu || "ft" }), "Saved as Estimated").then(() => { setF({ ...f, mt: "", mv: "", k: (f.k || 0) + 1 }); load(r.rev); })} data-testid="measure-add-btn">Save estimated width</QuietButton></div>
         </section>
       </div>
       <section className="glass space-y-3 rounded-[26px] p-5" data-testid="assign-section"><h2 className="display text-3xl">Assign units</h2>

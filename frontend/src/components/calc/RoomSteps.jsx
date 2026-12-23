@@ -3,6 +3,7 @@ import { api } from "../../lib/api";
 import { LEVELS, inr } from "../../lib/calc";
 import { GlassSearch } from "../glass";
 import { Counter, FieldLabel, NumberField, Section, Tiles, Toggle } from "./Controls";
+import { FtInField } from "../FtIn";
 
 const LEVEL_TILES = LEVELS.map((l) => ({ value: l.key, label: `${l.theme} · ${l.word}` }));
 const CORES = [["mdf", "MDF"], ["hdhmr", "HDHMR"], ["bwp", "BWP plywood"]];
@@ -29,7 +30,7 @@ function WSize({ inp, set, error, field }) {
   return (
     <div className="space-y-8">
       <div className="grid gap-4 sm:grid-cols-2">
-        <NumberField id="w-width" label={inp.wardrobe_type === "walkin" ? "Linear length" : "Wardrobe width"} unit="ft" value={inp.width} onChange={(v) => set({ width: v })} error={field === "width" ? error : null} testid="wardrobe-width-input" />
+        <FtInField label={inp.wardrobe_type === "walkin" ? "Linear length" : "Wardrobe width"} value={inp.width} onChange={(v) => set({ width: v })} error={field === "width" ? error : null} testid="wardrobe-width-input" />
         <div><FieldLabel>Height</FieldLabel><Tiles options={[{ value: "standard", label: "Standard", sub: "7 ft" }, { value: "ceiling", label: "Up to ceiling", sub: "8 ft" }]} value={inp.height} onChange={(v) => set({ height: v })} testid="wardrobe-height" cols="" /></div>
       </div>
       <Toggle label="Loft above the wardrobe" sub="2 ft high, at 70 % of the wardrobe rate" checked={inp.loft} onChange={(v) => set({ loft: v })} testid="wardrobe-loft-toggle" />
@@ -65,8 +66,8 @@ function WExtras({ inp, set, error, field }) {
           <Toggle label="False ceiling" sub="Room area at the level's typical design" checked={inp.false_ceiling} onChange={(v) => set({ false_ceiling: v })} testid="w-ceiling-toggle" />
           <Toggle label="Paint" sub="Walls = 2 × (L + W) × 10 ft × 0.85" checked={inp.paint} onChange={(v) => set({ paint: v })} testid="w-paint-toggle" />
         </div>
-        {inp.tv_unit && <div className="grid gap-4 sm:grid-cols-2"><NumberField id="wtv-w" label="TV unit width" unit="ft" value={inp.tv_width} onChange={(v) => set({ tv_width: v })} error={field === "tv_width" ? error : null} testid="w-tv-width" /><NumberField id="wtv-h" label="TV unit height" unit="ft" value={inp.tv_height} onChange={(v) => set({ tv_height: v })} error={field === "tv_height" ? error : null} testid="w-tv-height" /></div>}
-        {(inp.false_ceiling || inp.paint) && <div className="grid gap-4 sm:grid-cols-2"><NumberField id="w-L" label="Room length" unit="ft" value={inp.L} onChange={(v) => set({ L: v })} error={field === "L" ? error : null} testid="w-room-l" /><NumberField id="w-W" label="Room width" unit="ft" value={inp.W} onChange={(v) => set({ W: v })} error={field === "W" ? error : null} testid="w-room-w" /></div>}
+        {inp.tv_unit && <div className="grid gap-4 sm:grid-cols-2"><FtInField label="TV unit width" value={inp.tv_width} onChange={(v) => set({ tv_width: v })} error={field === "tv_width" ? error : null} testid="w-tv-width" /><FtInField label="TV unit height" value={inp.tv_height} onChange={(v) => set({ tv_height: v })} error={field === "tv_height" ? error : null} testid="w-tv-height" /></div>}
+        {(inp.false_ceiling || inp.paint) && <div className="grid gap-4 sm:grid-cols-2"><FtInField label="Room length" value={inp.L} onChange={(v) => set({ L: v })} error={field === "L" ? error : null} testid="w-room-l" /><FtInField label="Room width" value={inp.W} onChange={(v) => set({ W: v })} error={field === "W" ? error : null} testid="w-room-w" /></div>}
       </Section>
     </div>
   );
@@ -109,13 +110,13 @@ function LRoom({ inp, set, error, field }) {
     <div className="space-y-8">
       <Section title="Living & dining size" sub="Ceiling area = L × W · paint area = 2 × (L + W) × 10 ft × 0.85">
         <div className="grid gap-4 sm:grid-cols-2">
-          <NumberField id="l-L" label="Length" unit="ft" value={inp.L} onChange={(v) => set({ L: v })} error={field === "L" ? error : null} testid="living-l-input" />
-          <NumberField id="l-W" label="Width" unit="ft" value={inp.W} onChange={(v) => set({ W: v })} error={field === "W" ? error : null} testid="living-w-input" />
+          <FtInField label="Length" value={inp.L} onChange={(v) => set({ L: v })} error={field === "L" ? error : null} testid="living-l-input" />
+          <FtInField label="Width" value={inp.W} onChange={(v) => set({ W: v })} error={field === "W" ? error : null} testid="living-w-input" />
         </div>
       </Section>
       <Section title="TV / media unit">
         <Tiles options={[{ value: "", label: "None" }, { value: "low", label: "Low unit", sub: "2 ft high" }, { value: "wall_panel", label: "Wall panel", sub: "7 ft high" }, { value: "full_wall", label: "Full wall", sub: "9 ft high" }]} value={inp.tv_style || ""} onChange={(v) => set({ tv_style: v })} testid="tv-style" />
-        {inp.tv_style && <div className="max-w-xs"><NumberField id="tv-w" label="TV unit width" unit="ft" value={inp.tv_width} onChange={(v) => set({ tv_width: v })} error={field === "tv_width" ? error : null} testid="tv-width-input" /></div>}
+        {inp.tv_style && <div className="max-w-xs"><FtInField label="TV unit width" value={inp.tv_width} onChange={(v) => set({ tv_width: v })} error={field === "tv_width" ? error : null} testid="tv-width-input" /></div>}
       </Section>
     </div>
   );
@@ -125,8 +126,8 @@ function LUnits({ inp, set, error, field }) {
   return (
     <div className="space-y-8">
       <div className="grid gap-4 sm:grid-cols-3">
-        <NumberField id="crock" label="Crockery / display width" hint="7 ft high" unit="ft" value={inp.crockery_width || ""} onChange={(v) => set({ crockery_width: v })} error={field === "crockery_width" ? error : null} testid="crockery-input" />
-        <NumberField id="shoe" label="Foyer shoe unit width" hint="3.5 ft high" unit="ft" value={inp.shoe_width || ""} onChange={(v) => set({ shoe_width: v })} error={field === "shoe_width" ? error : null} testid="shoe-input" />
+        <FtInField label="Crockery / display width (7 ft high)" value={inp.crockery_width || ""} onChange={(v) => set({ crockery_width: v })} error={field === "crockery_width" ? error : null} testid="crockery-input" />
+        <FtInField label="Foyer shoe unit width (3.5 ft high)" value={inp.shoe_width || ""} onChange={(v) => set({ shoe_width: v })} error={field === "shoe_width" ? error : null} testid="shoe-input" />
         <NumberField id="panel" label="Wall panelling" unit="sq ft" value={inp.panelling || ""} onChange={(v) => set({ panelling: v })} error={field === "panelling" ? error : null} testid="panelling-input" />
       </div>
       <Section title="Puja unit"><Tiles options={[{ value: "", label: "None" }, { value: "small", label: "Small" }, { value: "medium", label: "Medium" }, { value: "large", label: "Large" }]} value={inp.puja || ""} onChange={(v) => set({ puja: v })} testid="puja-pick" /></Section>
@@ -162,7 +163,7 @@ function CSize({ inp, set, error, field }) {
       <Section title="Ceiling size">
         <div className="flex flex-wrap gap-2">{[["size", "Room length × width"], ["area", "I know the area"]].map(([k, l]) => <button key={k} type="button" onClick={() => set({ mode: k })} className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${inp.mode === k ? "border-blush-edge bg-blush text-ink" : "border-sand text-forest"}`} data-testid={`ceiling-mode-${k}`}>{l}</button>)}</div>
         {inp.mode === "area" ? <div className="max-w-xs"><NumberField id="c-area" label="Ceiling area" unit="sq ft" value={inp.area} onChange={(v) => set({ area: v })} error={field === "area" ? error : null} testid="ceiling-area-input" /></div>
-          : <div className="grid gap-4 sm:grid-cols-2"><NumberField id="c-L" label="Length" unit="ft" value={inp.L} onChange={(v) => set({ L: v })} error={field === "L" ? error : null} testid="ceiling-l-input" /><NumberField id="c-W" label="Width" unit="ft" value={inp.W} onChange={(v) => set({ W: v })} error={field === "W" ? error : null} testid="ceiling-w-input" /></div>}
+          : <div className="grid gap-4 sm:grid-cols-2"><FtInField label="Length" value={inp.L} onChange={(v) => set({ L: v })} error={field === "L" ? error : null} testid="ceiling-l-input" /><FtInField label="Width" value={inp.W} onChange={(v) => set({ W: v })} error={field === "W" ? error : null} testid="ceiling-w-input" /></div>}
       </Section>
       <Counter label="Cove / spot lighting points" value={inp.lighting_points} max={60} onChange={(v) => set({ lighting_points: v })} testid="ceiling-lighting" />
     </div>

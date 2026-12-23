@@ -32,7 +32,8 @@ PREMIUM = ["luxury {t} indian home", "elegant {t} living room", "{t} premium int
 CRAFT = ["dhokra {t}", "bidri {t}", "blue pottery {t}", "marble inlay {t}", "channapatna {t}", "moradabad brass {t}", "jaipur block print {t}"]
 PROMPT5 = hj1.PROMPT + """
 PREMIUM (HJ5): this is for an upper-middle / upper-class Indian home catalogue. The {cat} item must be the hero, beautifully lit, styled like a premium
-interiors magazine (Pinterest-quality), clean background. fit and beauty below 8 for anything ordinary, cheap-looking, cluttered or stock-catalogue-like."""
+interiors magazine (Pinterest-quality), clean background. fit and beauty below 8 for anything ordinary, cheap-looking, cluttered or stock-catalogue-like.
+Also add "rooms": the rooms of an Indian flat it suits, from ["Living room", "Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Puja room", "Study", "Balcony"]."""
 
 
 async def spent5():
@@ -192,7 +193,7 @@ async def take(row, key, name, run_id, sha, ph):
     import media
     import supa1
     title = f"{row.get('title', '')} {' '.join(row.get('tags') or [])}"
-    b = {"id": uuid.uuid4().hex, "category": key, "source": row["source"], "source_id": str(row["source_id"]), "source_url": row.get("landing_url"), "title": row.get("title", ""),
+    b = {"id": uuid.uuid4().hex, "category": key, "source": row["source"], "source_id": str(row["source_id"]), "source_url": row.get("landing_url"), "image_url": row.get("store_url"), "title": row.get("title", ""),
          "author": (row.get("credit") or {}).get("name"), "credit": row.get("credit"), "licence": row.get("licence"), "created_at": now_iso(), "hj5": True, "hj5_run": run_id}
     data = await run_in_threadpool(hj1._download, row)
     if not data:
@@ -364,6 +365,9 @@ async def apply_pin_review(name, approve, recat, reject, by="CEO review, Pintere
     for t in approve:  # prepare (downloads + assets) before any status change
         x, cat = tiles[t], recat.get(t) or tiles[t]["category"]
         sets[x["item_id"]] = {"status": "approved", "approved_by": by, "approved_at": at, "category": cat, "hj_category": cat, "review_override": True}
+        if x.get("suggested_rooms"):  # HJ5 sheet 2+: the sheet's suggested rooms (+ a moved pin's new category rooms) become its room tags
+            import hj3 as _h
+            sets[x["item_id"]]["tags.room"] = list(dict.fromkeys({"Balcony": "Balconies"}.get(r, r) for r in [*x["suggested_rooms"], *(_h.CAT_ROOMS.get(cat, []) if cat != x["category"] else [])]))
         if x["pin"] in pins:
             data = await run_in_threadpool(hj1._download, ps.row_of(*pins[x["pin"]]))
             await diskguard.wait("HJ5 review")

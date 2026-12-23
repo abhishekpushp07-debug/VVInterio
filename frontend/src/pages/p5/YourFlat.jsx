@@ -1,4 +1,5 @@
 import { BASE as API_BASE } from "../../lib/api";
+import { FtIn } from "../../components/FtIn";
 import { useCallback, useEffect, useState } from "react";
 import { WalkthroughSection } from "../../components/fm1/Walkthrough";
 import { toast } from "sonner";
@@ -123,6 +124,16 @@ function Details({ f, flat, saver }) {
   </section>;
 }
 
+// MEAS1: a room length in ft + in; saves (decimal ft) when focus leaves both boxes
+function Len({ label, value, k, saver, req, testid }) {
+  const [v, setV] = useState(value ?? "");
+  const go = (e) => { if (e.currentTarget.contains(e.relatedTarget) || v === "") return; if (Math.abs(Number(v) - Number(value || 0)) > 1e-9 || saver.st[k] === "failed") saver.send(k, { ...req(v), typed: v }); };
+  const s = saver.st[k];
+  return <div onBlur={go} className="min-w-0" data-testid={testid}><span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">{label}</span>
+    <FtIn value={value} onChange={setV} label={label} testid={`${testid}-box`} />
+    {s === "failed" && <span className="mt-1 block text-xs font-semibold text-rose-600" data-testid={`${testid}-retry`}>Not saved — change it again to retry</span>}
+    {s === "saved" && <span className="mt-1 block text-[11px] text-ink/45" data-testid={`${testid}-saved`}>Saved for this family</span>}</div>;
+}
 function Rooms({ f, flat, saver }) {
   if (!flat?.rooms?.length) return null;
   const R = (r, body) => (v) => ({ method: "patch", url: `/families/${f.id}/rooms`, data: { unit_id: flat.unit_id, room_id: r.room_id, ...body(v) } });
@@ -131,8 +142,8 @@ function Rooms({ f, flat, saver }) {
     <div className="flex flex-wrap gap-3">{flat.rooms.map((r) => <div key={r.room_id} style={{ flexGrow: Math.max(1, Math.round(((r.L * r.W) / total) * 40)) }}
       className={`min-w-[230px] space-y-2.5 rounded-[26px] p-4 ${r.scope === "in" ? "pearl" : "glass border-2 border-dashed !border-ink/20"}`} data-testid={`flat-room-${r.room_id}`}>
       <div className={`font-serif text-2xl ${r.scope === "in" ? "text-ink" : "text-ink/60"}`}>{r.name}</div>
-      <div className="grid grid-cols-2 gap-2"><Field value={r.L} k={`L-${r.room_id}`} saver={saver} type="number" suffix="ft" req={R(r, (v) => ({ L: Number(v) }))} testid={`edit-room-L-${r.room_id}`} />
-        <Field value={r.W} k={`W-${r.room_id}`} saver={saver} type="number" suffix="ft" req={R(r, (v) => ({ W: Number(v) }))} testid={`edit-room-W-${r.room_id}`} /></div>
+      <div className="space-y-2"><Len label="Length" value={r.L} k={`L-${r.room_id}`} saver={saver} req={R(r, (v) => ({ L: Number(v) }))} testid={`edit-room-L-${r.room_id}`} />
+        <Len label="Width" value={r.W} k={`W-${r.room_id}`} saver={saver} req={R(r, (v) => ({ W: Number(v) }))} testid={`edit-room-W-${r.room_id}`} /></div>
       <Segmented value={r.scope} onChange={(v) => saver.send(`scope-${r.room_id}`, { ...R(r, () => ({ scope: v }))(v), typed: v })} testid={`edit-room-scope-${r.room_id}`}
         options={[{ value: "in", label: "Now" }, { value: "deferred", label: "Later" }, { value: "out", label: "Not doing" }]} />
       <Field value={r.retained} k={`kept-${r.room_id}`} saver={saver} req={R(r, (v) => ({ retained: v }))} testid={`edit-room-kept-${r.room_id}`} label="They keep" />

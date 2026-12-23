@@ -1,7 +1,6 @@
-import { Segmented } from "../glass";
 import PlanDiagram from "./PlanDiagram";
-import { Counter, FieldError, NumberField, Section, Tiles, Toggle } from "./Controls";
-import { FT_PER_M } from "../../lib/calc";
+import { Counter, FieldError, Section, Tiles, Toggle } from "./Controls";
+import { FtInField } from "../FtIn";
 
 const SHAPES = [
   { value: "straight", label: "Straight", sub: "One wall · A" },
@@ -13,7 +12,7 @@ const WALLS = { straight: ["a"], l: ["a", "b"], u: ["a", "b", "c"], parallel: ["
 const ACC = [["cutlery", "Cutlery organiser"], ["tandem", "Tandem drawer"], ["carousel", "Corner carousel"], ["bottle", "Bottle pull-out"], ["pantry", "Tall pantry pull-out"], ["wicker", "Wicker basket"]];
 const APP = [["chimney", "Chimney"], ["hob", "Built-in hob"], ["oven", "Built-in oven"], ["dishwasher", "Dishwasher"]];
 
-const Plan = ({ inp }) => <PlanDiagram shape={inp.shape} walls={inp.walls} island={inp.island} islandLength={inp.island_length} unit={inp.unit || "ft"} />;
+const Plan = ({ inp }) => <PlanDiagram shape={inp.shape} walls={inp.walls} island={inp.island} islandLength={inp.island_length} unit="ft" />;
 
 export function KShape({ inp, set }) {
   return (
@@ -25,23 +24,17 @@ export function KShape({ inp, set }) {
 }
 
 export function KMeasure({ inp, set, error, field }) {
-  const m = inp.unit === "m";
-  const show = (ft) => (ft === "" || ft == null ? "" : m ? Math.round(ft / FT_PER_M * 100) / 100 : Math.round(ft * 100) / 100);
-  const toFt = (v) => (v === "" ? "" : m ? v * FT_PER_M : v);
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Section title="Wall lengths" sub="Measure along the wall where cabinets will sit."><span /></Section>
-        <Segmented options={[{ value: "ft", label: "Feet" }, { value: "m", label: "Metres" }]} value={inp.unit || "ft"} onChange={(v) => set({ unit: v })} testid="units" />
-      </div>
+      <Section title="Wall lengths" sub="Measure along the wall where cabinets will sit, in feet and inches."><span /></Section>
       <div className="grid gap-4 sm:grid-cols-3">
         {WALLS[inp.shape].map((w) => (
-          <NumberField key={w} id={`wall-${w}`} label={`Wall ${w.toUpperCase()}`} unit={m ? "m" : "ft"} value={show(inp.walls?.[w])}
-            onChange={(v) => set({ walls: { ...inp.walls, [w]: toFt(v) } })} error={field === `wall_${w}` ? error : null} testid={`wall-${w}-input`} />
+          <FtInField key={`${inp.shape}-${w}`} label={`Wall ${w.toUpperCase()}`} value={inp.walls?.[w]}
+            onChange={(v) => set({ unit: "ft", walls: { ...inp.walls, [w]: v } })} error={field === `wall_${w}` ? error : null} testid={`wall-${w}-input`} />
         ))}
       </div>
       <Toggle label="Add an island" sub="Default 6 ft — adds to base run and countertop" checked={inp.island} onChange={(v) => set({ island: v })} testid="island-toggle" />
-      {inp.island && <div className="max-w-xs"><NumberField id="island-len" label="Island length" unit={m ? "m" : "ft"} value={show(inp.island_length)} onChange={(v) => set({ island_length: toFt(v) })} error={field === "island_length" ? error : null} testid="island-length-input" /></div>}
+      {inp.island && <div className="max-w-xs"><FtInField label="Island length" value={inp.island_length} onChange={(v) => set({ island_length: v })} error={field === "island_length" ? error : null} testid="island-length-input" /></div>}
       <Plan inp={inp} />
     </div>
   );
