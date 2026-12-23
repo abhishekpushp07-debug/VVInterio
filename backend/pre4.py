@@ -189,7 +189,9 @@ async def ranked(tab, fid, uid):
         uniq.append(c)
     _, style, _lv = await pool1.family_wants(fid, uid)
     for c in uniq:  # REQ-1911: this flat's spaces first, then its categories, then the chosen style; other VV homes before the pool on a tie
-        c["_rank"] = (bool(c.get("lib1")), not any(matches(c, sp) for sp in lst), not any(same_cat(c["group"][1], n) for n in cats), not (style and pool1.style_key(c.get("style")) == style),
+        c["_rank"] = (bool(c.get("lib1")), not any(matches(c, sp) for sp in lst), not any(same_cat(c["group"][1], n) for n in cats),
+                      not str(c.get("title") or "").startswith("AI concept — VV Interio"),  # CONT1: CEO-approved AI concepts lead their category
+                      not (style and pool1.style_key(c.get("style")) == style),
                       not str(c.get("source") or "").startswith("From"))
     uniq.sort(key=lambda c: c["_rank"])
     if len(_cache) > 200:

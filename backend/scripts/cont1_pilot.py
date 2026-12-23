@@ -79,4 +79,5 @@ async def main():
     print(json.dumps([{k: r.get(k) for k in ("id", "model", "size", "dropped", "error")} for r in res]), "spent", await cont1_ai.spent())
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

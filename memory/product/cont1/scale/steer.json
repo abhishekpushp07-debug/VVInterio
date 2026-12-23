@@ -1,0 +1,525 @@
+{
+ "dropped": [
+  {
+   "id": "bedside_2",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "bedside_4",
+   "where": "scale",
+   "why": "bone / mother-of-pearl inlay"
+  },
+  {
+   "id": "bedside_10",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "bedside_11",
+   "where": "scale",
+   "why": "same lacquer as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_13",
+   "where": "scale",
+   "why": "same fluted walnut as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_15",
+   "where": "scale",
+   "why": "same brass inlay as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_16",
+   "where": "scale",
+   "why": "bone / mother-of-pearl inlay"
+  },
+  {
+   "id": "bedside_17",
+   "where": "scale",
+   "why": "same marble top as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_18",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "bedside_19",
+   "where": "scale",
+   "why": "same lacquer as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_8",
+   "where": "scale",
+   "why": "same boucle as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_9",
+   "where": "scale",
+   "why": "same floating as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_23",
+   "where": "scale",
+   "why": "same lacquer as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_24",
+   "where": "scale",
+   "why": "same sculpted as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_25",
+   "where": "scale",
+   "why": "same fluted walnut as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_26",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "bedside_27",
+   "where": "scale",
+   "why": "same brass inlay as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_29",
+   "where": "scale",
+   "why": "same marble top as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_28",
+   "where": "scale",
+   "why": "bone / mother-of-pearl inlay"
+  },
+  {
+   "id": "bedside_30",
+   "where": "scale",
+   "why": "same travertine as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_31",
+   "where": "scale",
+   "why": "same lacquer as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_20",
+   "where": "scale",
+   "why": "same boucle as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_33",
+   "where": "scale",
+   "why": "same floating as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_34",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "bedside_35",
+   "where": "scale",
+   "why": "same lacquer as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_1",
+   "where": "scale",
+   "why": "same fluted walnut as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_3",
+   "where": "pilot",
+   "why": "same cane as another \u2014 kept the better one"
+  },
+  {
+   "id": "bedside_5",
+   "where": "pilot",
+   "why": "same floating as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_4",
+   "where": "scale",
+   "why": "organic blob ceiling"
+  },
+  {
+   "id": "ceiling_5",
+   "where": "scale",
+   "why": "stretch-ceiling gimmick"
+  },
+  {
+   "id": "ceiling_9",
+   "where": "scale",
+   "why": "same perimeter cove as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_8",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "ceiling_10",
+   "where": "scale",
+   "why": "same coffered as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_3",
+   "where": "scale",
+   "why": "same rafter as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_12",
+   "where": "scale",
+   "why": "organic blob ceiling"
+  },
+  {
+   "id": "ceiling_13",
+   "where": "scale",
+   "why": "stretch-ceiling gimmick"
+  },
+  {
+   "id": "ceiling_14",
+   "where": "scale",
+   "why": "same panelled as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_15",
+   "where": "scale",
+   "why": "same pop false ceiling with fine brass as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_16",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "ceiling_1",
+   "where": "scale",
+   "why": "same perimeter cove as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_18",
+   "where": "scale",
+   "why": "same coffered as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_19",
+   "where": "scale",
+   "why": "same rafter as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_20",
+   "where": "scale",
+   "why": "organic blob ceiling"
+  },
+  {
+   "id": "ceiling_21",
+   "where": "scale",
+   "why": "stretch-ceiling gimmick"
+  },
+  {
+   "id": "ceiling_22",
+   "where": "scale",
+   "why": "same panelled as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_23",
+   "where": "scale",
+   "why": "same pop false ceiling with fine brass as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_24",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "ceiling_25",
+   "where": "scale",
+   "why": "same perimeter cove as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_26",
+   "where": "scale",
+   "why": "same coffered as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_27",
+   "where": "scale",
+   "why": "same rafter as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_28",
+   "where": "scale",
+   "why": "organic blob ceiling"
+  },
+  {
+   "id": "ceiling_29",
+   "where": "scale",
+   "why": "stretch-ceiling gimmick"
+  },
+  {
+   "id": "ceiling_30",
+   "where": "scale",
+   "why": "same panelled as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_17",
+   "where": "scale",
+   "why": "same perimeter cove as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_3",
+   "where": "pilot",
+   "why": "same rafter as another \u2014 kept the better one"
+  },
+  {
+   "id": "ceiling_5",
+   "where": "pilot",
+   "why": "stretch-ceiling gimmick"
+  },
+  {
+   "id": "bed_4",
+   "where": "scale",
+   "why": "canopy bed"
+  },
+  {
+   "id": "bed_7",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "bed_8",
+   "where": "scale",
+   "why": "leather hotel bed"
+  },
+  {
+   "id": "bed_10",
+   "where": "scale",
+   "why": "carved palace look"
+  },
+  {
+   "id": "bed_11",
+   "where": "scale",
+   "why": "same channel-tufted as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_2",
+   "where": "scale",
+   "why": "same wingback as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_13",
+   "where": "scale",
+   "why": "same cane as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_14",
+   "where": "scale",
+   "why": "canopy bed"
+  },
+  {
+   "id": "bed_15",
+   "where": "scale",
+   "why": "heavy gold"
+  },
+  {
+   "id": "bed_16",
+   "where": "scale",
+   "why": "same platform as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_18",
+   "where": "scale",
+   "why": "leather hotel bed"
+  },
+  {
+   "id": "bed_19",
+   "where": "scale",
+   "why": "same boucle as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_20",
+   "where": "scale",
+   "why": "carved palace look"
+  },
+  {
+   "id": "bed_1",
+   "where": "scale",
+   "why": "same channel-tufted as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_1",
+   "where": "pilot",
+   "why": "same channel-tufted as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_3",
+   "where": "scale",
+   "why": "same cane as another \u2014 kept the better one"
+  },
+  {
+   "id": "bed_5",
+   "where": "pilot",
+   "why": "same panelled as another \u2014 kept the better one"
+  }
+ ],
+ "kept": [
+  {
+   "tile": 1,
+   "cat": "bedside",
+   "id": "bedside_1",
+   "where": "pilot",
+   "cell": "fluted walnut"
+  },
+  {
+   "tile": 2,
+   "cat": "bedside",
+   "id": "bedside_3",
+   "where": "scale",
+   "cell": "brass inlay"
+  },
+  {
+   "tile": 3,
+   "cat": "bedside",
+   "id": "bedside_5",
+   "where": "scale",
+   "cell": "marble top"
+  },
+  {
+   "tile": 4,
+   "cat": "bedside",
+   "id": "bedside_6",
+   "where": "scale",
+   "cell": "travertine"
+  },
+  {
+   "tile": 5,
+   "cat": "bedside",
+   "id": "bedside_7",
+   "where": "scale",
+   "cell": "lacquer"
+  },
+  {
+   "tile": 6,
+   "cat": "bedside",
+   "id": "bedside_32",
+   "where": "scale",
+   "cell": "boucle"
+  },
+  {
+   "tile": 7,
+   "cat": "bedside",
+   "id": "bedside_21",
+   "where": "scale",
+   "cell": "floating"
+  },
+  {
+   "tile": 8,
+   "cat": "bedside",
+   "id": "bedside_14",
+   "where": "scale",
+   "cell": "cane"
+  },
+  {
+   "tile": 9,
+   "cat": "bedside",
+   "id": "bedside_22",
+   "where": "scale",
+   "cell": "pill"
+  },
+  {
+   "tile": 10,
+   "cat": "bedside",
+   "id": "bedside_12",
+   "where": "scale",
+   "cell": "sculpted"
+  },
+  {
+   "tile": 1,
+   "cat": "ceiling",
+   "id": "ceiling_2",
+   "where": "scale",
+   "cell": "coffered"
+  },
+  {
+   "tile": 2,
+   "cat": "ceiling",
+   "id": "ceiling_7",
+   "where": "scale",
+   "cell": "pop false ceiling with fine brass"
+  },
+  {
+   "tile": 3,
+   "cat": "ceiling",
+   "id": "ceiling_1",
+   "where": "pilot",
+   "cell": "perimeter cove"
+  },
+  {
+   "tile": 4,
+   "cat": "ceiling",
+   "id": "ceiling_11",
+   "where": "scale",
+   "cell": "rafter"
+  },
+  {
+   "tile": 5,
+   "cat": "ceiling",
+   "id": "ceiling_6",
+   "where": "scale",
+   "cell": "panelled"
+  },
+  {
+   "tile": 1,
+   "cat": "bed",
+   "id": "bed_3",
+   "where": "pilot",
+   "cell": "cane"
+  },
+  {
+   "tile": 2,
+   "cat": "bed",
+   "id": "bed_6",
+   "where": "scale",
+   "cell": "platform"
+  },
+  {
+   "tile": 3,
+   "cat": "bed",
+   "id": "bed_21",
+   "where": "scale",
+   "cell": "channel-tufted"
+  },
+  {
+   "tile": 4,
+   "cat": "bed",
+   "id": "bed_12",
+   "where": "scale",
+   "cell": "wingback"
+  },
+  {
+   "tile": 5,
+   "cat": "bed",
+   "id": "bed_5",
+   "where": "scale",
+   "cell": "panelled"
+  },
+  {
+   "tile": 6,
+   "cat": "bed",
+   "id": "bed_9",
+   "where": "scale",
+   "cell": "boucle"
+  },
+  {
+   "tile": 7,
+   "cat": "bed",
+   "id": "bed_17",
+   "where": "scale",
+   "cell": "arched"
+  }
+ ]
+}

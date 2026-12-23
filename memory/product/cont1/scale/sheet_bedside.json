@@ -1,0 +1,597 @@
+[
+ {
+  "tile": 1,
+  "id": "bedside_1",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a fluted walnut bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 2,
+  "id": "bedside_2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a natural cane-front teak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 3,
+  "id": "bedside_3",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a dark wood with fine brass inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 4,
+  "id": "bedside_4",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a bone and mother-of-pearl inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 5,
+  "id": "bedside_5",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a white marble top on a bronze frame bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 6,
+  "id": "bedside_6",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a honed travertine bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 7,
+  "id": "bedside_7",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a high-gloss lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 8,
+  "id": "bedside_8",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a boucle-wrapped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 9,
+  "id": "bedside_9",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a floating wall-hung oak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 10,
+  "id": "bedside_10",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a curved pill-shaped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 11,
+  "id": "bedside_11",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a two-tone walnut and beige lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 12,
+  "id": "bedside_12",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a sculpted solid-wood legs bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 13,
+  "id": "bedside_13",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a fluted walnut bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 14,
+  "id": "bedside_14",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a natural cane-front teak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 15,
+  "id": "bedside_15",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a dark wood with fine brass inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 16,
+  "id": "bedside_16",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a bone and mother-of-pearl inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 17,
+  "id": "bedside_17",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a white marble top on a bronze frame bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 18,
+  "id": "bedside_18",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a honed travertine bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 19,
+  "id": "bedside_19",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a high-gloss lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 20,
+  "id": "bedside_20",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a boucle-wrapped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 21,
+  "id": "bedside_21",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a floating wall-hung oak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 22,
+  "id": "bedside_22",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a curved pill-shaped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 23,
+  "id": "bedside_23",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a two-tone walnut and beige lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 24,
+  "id": "bedside_24",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a sculpted solid-wood legs bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 25,
+  "id": "bedside_25",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a fluted walnut bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 26,
+  "id": "bedside_26",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a natural cane-front teak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 27,
+  "id": "bedside_27",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a dark wood with fine brass inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 28,
+  "id": "bedside_28",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a bone and mother-of-pearl inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 29,
+  "id": "bedside_29",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a white marble top on a bronze frame bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 30,
+  "id": "bedside_30",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a honed travertine bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 31,
+  "id": "bedside_31",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a high-gloss lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 32,
+  "id": "bedside_32",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a boucle-wrapped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 33,
+  "id": "bedside_33",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a floating wall-hung oak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 34,
+  "id": "bedside_34",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a curved pill-shaped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 35,
+  "id": "bedside_35",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a two-tone walnut and beige lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ }
+]

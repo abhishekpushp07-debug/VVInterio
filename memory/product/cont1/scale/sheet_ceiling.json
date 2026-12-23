@@ -1,0 +1,512 @@
+[
+ {
+  "tile": 1,
+  "id": "ceiling_1",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 2,
+  "id": "ceiling_2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 3,
+  "id": "ceiling_3",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 4,
+  "id": "ceiling_4",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 5,
+  "id": "ceiling_5",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 6,
+  "id": "ceiling_6",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 7,
+  "id": "ceiling_7",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a POP false ceiling with fine brass inlay lines. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 8,
+  "id": "ceiling_8",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a layered tray false ceiling with two stepped levels and cove light. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: ivory and gold; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 9,
+  "id": "ceiling_9",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 10,
+  "id": "ceiling_10",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 11,
+  "id": "ceiling_11",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 12,
+  "id": "ceiling_12",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 13,
+  "id": "ceiling_13",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 14,
+  "id": "ceiling_14",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 15,
+  "id": "ceiling_15",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a POP false ceiling with fine brass inlay lines. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 16,
+  "id": "ceiling_16",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a layered tray false ceiling with two stepped levels and cove light. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: ivory and gold; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 17,
+  "id": "ceiling_17",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 18,
+  "id": "ceiling_18",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 19,
+  "id": "ceiling_19",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 20,
+  "id": "ceiling_20",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 21,
+  "id": "ceiling_21",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 22,
+  "id": "ceiling_22",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 23,
+  "id": "ceiling_23",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a POP false ceiling with fine brass inlay lines. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 24,
+  "id": "ceiling_24",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a layered tray false ceiling with two stepped levels and cove light. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: ivory and gold; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 25,
+  "id": "ceiling_25",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  }
+ },
+ {
+  "tile": 26,
+  "id": "ceiling_26",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 27,
+  "id": "ceiling_27",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 28,
+  "id": "ceiling_28",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 29,
+  "id": "ceiling_29",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 30,
+  "id": "ceiling_30",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ }
+]

@@ -1,0 +1,1808 @@
+{
+ "bedside_3": {
+  "id": "bedside_3",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a dark wood with fine brass inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_1": {
+  "id": "bedside_1",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a fluted walnut bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_2": {
+  "id": "bedside_2",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a natural cane-front teak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_5": {
+  "id": "bedside_5",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a white marble top on a bronze frame bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_4": {
+  "id": "bedside_4",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a bone and mother-of-pearl inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_6": {
+  "id": "bedside_6",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a honed travertine bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_7": {
+  "id": "bedside_7",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a high-gloss lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_8": {
+  "id": "bedside_8",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a boucle-wrapped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_9": {
+  "id": "bedside_9",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a floating wall-hung oak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_10": {
+  "id": "bedside_10",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a curved pill-shaped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_11": {
+  "id": "bedside_11",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a two-tone walnut and beige lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_12": {
+  "id": "bedside_12",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a sculpted solid-wood legs bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_13": {
+  "id": "bedside_13",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a fluted walnut bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_14": {
+  "id": "bedside_14",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a natural cane-front teak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_15": {
+  "id": "bedside_15",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a dark wood with fine brass inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_16": {
+  "id": "bedside_16",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a bone and mother-of-pearl inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_17": {
+  "id": "bedside_17",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a white marble top on a bronze frame bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_18": {
+  "id": "bedside_18",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a honed travertine bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_19": {
+  "id": "bedside_19",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a high-gloss lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_20": {
+  "id": "bedside_20",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a boucle-wrapped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_21": {
+  "id": "bedside_21",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a floating wall-hung oak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_22": {
+  "id": "bedside_22",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a curved pill-shaped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_23": {
+  "id": "bedside_23",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a two-tone walnut and beige lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_24": {
+  "id": "bedside_24",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a sculpted solid-wood legs bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_25": {
+  "id": "bedside_25",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a fluted walnut bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_26": {
+  "id": "bedside_26",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a natural cane-front teak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_27": {
+  "id": "bedside_27",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a dark wood with fine brass inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_29": {
+  "id": "bedside_29",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a white marble top on a bronze frame bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_28": {
+  "id": "bedside_28",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a bone and mother-of-pearl inlay bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: navy and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_30": {
+  "id": "bedside_30",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a honed travertine bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: charcoal and warm grey; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_31": {
+  "id": "bedside_31",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a high-gloss lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_32": {
+  "id": "bedside_32",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a boucle-wrapped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: emerald and brass; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_33": {
+  "id": "bedside_33",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a floating wall-hung oak bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_34": {
+  "id": "bedside_34",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. Close, hero-forward framing: a curved pill-shaped bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: ivory and gold; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bedside_35": {
+  "id": "bedside_35",
+  "cat": "bedside",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. Close, hero-forward framing: a two-tone walnut and beige lacquer bedside table fills the foreground, sharply in focus, with a lamp and two or three decor pieces; the bed is partly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_1": {
+  "id": "ceiling_1",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_2": {
+  "id": "ceiling_2",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_3": {
+  "id": "ceiling_3",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_4": {
+  "id": "ceiling_4",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_5": {
+  "id": "ceiling_5",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_6": {
+  "id": "ceiling_6",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_7": {
+  "id": "ceiling_7",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a POP false ceiling with fine brass inlay lines. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_9": {
+  "id": "ceiling_9",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_8": {
+  "id": "ceiling_8",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a layered tray false ceiling with two stepped levels and cove light. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: ivory and gold; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_10": {
+  "id": "ceiling_10",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_11": {
+  "id": "ceiling_11",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_12": {
+  "id": "ceiling_12",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_13": {
+  "id": "ceiling_13",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_14": {
+  "id": "ceiling_14",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_15": {
+  "id": "ceiling_15",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a POP false ceiling with fine brass inlay lines. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_16": {
+  "id": "ceiling_16",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a layered tray false ceiling with two stepped levels and cove light. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: ivory and gold; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_17": {
+  "id": "ceiling_17",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_18": {
+  "id": "ceiling_18",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_19": {
+  "id": "ceiling_19",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_20": {
+  "id": "ceiling_20",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_21": {
+  "id": "ceiling_21",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_22": {
+  "id": "ceiling_22",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_23": {
+  "id": "ceiling_23",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a POP false ceiling with fine brass inlay lines. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: dusty rose and walnut; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_24": {
+  "id": "ceiling_24",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a layered tray false ceiling with two stepped levels and cove light. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: ivory and gold; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_25": {
+  "id": "ceiling_25",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, living room. The false ceiling is the hero: a gypsum false ceiling with a deep perimeter cove and hidden warm LED. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: sage green and ivory; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 7
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_26": {
+  "id": "ceiling_26",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The false ceiling is the hero: a coffered false ceiling with a grid of recesses and slim brass trim. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: emerald and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_27": {
+  "id": "ceiling_27",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, dining room. The false ceiling is the hero: a wooden rafter false ceiling with walnut beams. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: terracotta and cream; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_28": {
+  "id": "ceiling_28",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, entrance foyer. The false ceiling is the hero: a curved, organic layered false ceiling with a hidden glow. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: charcoal and warm grey; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_29": {
+  "id": "ceiling_29",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, puja / mandir corner with a carved wooden mandir. The false ceiling is the hero: a back-lit stretch-fabric centre panel framed by a gypsum border. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: walnut and black; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "ceiling_30": {
+  "id": "ceiling_30",
+  "cat": "ceiling",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, premium kids bedroom (elegant, not cartoonish). The false ceiling is the hero: a panelled wood-veneer false ceiling with fine grooves. A wide shot angled slightly upward so the whole ceiling is clearly visible. Palette: navy and brass; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_1": {
+  "id": "bed_1",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a tall channel-tufted upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: navy and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_2": {
+  "id": "bed_2",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a wingback upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: sage green and ivory; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_3": {
+  "id": "bed_3",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a woven cane headboard, layered linen and cushions, a rug and a bedside lamp. Palette: charcoal and warm grey; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_4": {
+  "id": "bed_4",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a slim metal-frame canopy with sheer drapes, layered linen and cushions, a rug and a bedside lamp. Palette: dusty rose and walnut; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_5": {
+  "id": "bed_5",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a full-height panelled wall headboard with integrated lights, layered linen and cushions, a rug and a bedside lamp. Palette: emerald and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_6": {
+  "id": "bed_6",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a low upholstered platform base and wide padded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: walnut and black; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_7": {
+  "id": "bed_7",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a curved arched headboard, layered linen and cushions, a rug and a bedside lamp. Palette: ivory and gold; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_8": {
+  "id": "bed_8",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a stitched leather headboard, layered linen and cushions, a rug and a bedside lamp. Palette: terracotta and cream; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_9": {
+  "id": "bed_9",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a boucle-wrapped rounded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: navy and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_10": {
+  "id": "bed_10",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a carved Indian-contemporary solid-wood headboard, layered linen and cushions, a rug and a bedside lamp. Palette: sage green and ivory; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_11": {
+  "id": "bed_11",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a tall channel-tufted upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: charcoal and warm grey; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_12": {
+  "id": "bed_12",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a wingback upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: dusty rose and walnut; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_13": {
+  "id": "bed_13",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a woven cane headboard, layered linen and cushions, a rug and a bedside lamp. Palette: emerald and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_14": {
+  "id": "bed_14",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a slim metal-frame canopy with sheer drapes, layered linen and cushions, a rug and a bedside lamp. Palette: walnut and black; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_15": {
+  "id": "bed_15",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a full-height panelled wall headboard with integrated lights, layered linen and cushions, a rug and a bedside lamp. Palette: ivory and gold; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_16": {
+  "id": "bed_16",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a low upholstered platform base and wide padded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: terracotta and cream; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_17": {
+  "id": "bed_17",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a curved arched headboard, layered linen and cushions, a rug and a bedside lamp. Palette: navy and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_18": {
+  "id": "bed_18",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a stitched leather headboard, layered linen and cushions, a rug and a bedside lamp. Palette: sage green and ivory; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_19": {
+  "id": "bed_19",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a boucle-wrapped rounded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: charcoal and warm grey; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_20": {
+  "id": "bed_20",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a carved Indian-contemporary solid-wood headboard, layered linen and cushions, a rug and a bedside lamp. Palette: dusty rose and walnut; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ },
+ "bed_21": {
+  "id": "bed_21",
+  "cat": "bed",
+  "model": "gpt-image-2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a tall channel-tufted upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: emerald and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  },
+  "dropped": [],
+  "label": "AI concept \u2014 VV Interio",
+  "status": "hidden"
+ }
+}

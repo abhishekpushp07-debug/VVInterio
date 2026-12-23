@@ -1,0 +1,359 @@
+[
+ {
+  "tile": 1,
+  "id": "bed_1",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a tall channel-tufted upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: navy and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 2,
+  "id": "bed_2",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a wingback upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: sage green and ivory; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 3,
+  "id": "bed_3",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a woven cane headboard, layered linen and cushions, a rug and a bedside lamp. Palette: charcoal and warm grey; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 4,
+  "id": "bed_4",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a slim metal-frame canopy with sheer drapes, layered linen and cushions, a rug and a bedside lamp. Palette: dusty rose and walnut; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 5,
+  "id": "bed_5",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a full-height panelled wall headboard with integrated lights, layered linen and cushions, a rug and a bedside lamp. Palette: emerald and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 6,
+  "id": "bed_6",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a low upholstered platform base and wide padded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: walnut and black; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 7,
+  "id": "bed_7",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a curved arched headboard, layered linen and cushions, a rug and a bedside lamp. Palette: ivory and gold; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 9
+  }
+ },
+ {
+  "tile": 8,
+  "id": "bed_8",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a stitched leather headboard, layered linen and cushions, a rug and a bedside lamp. Palette: terracotta and cream; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 9,
+  "id": "bed_9",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a boucle-wrapped rounded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: navy and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 10,
+  "id": "bed_10",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a carved Indian-contemporary solid-wood headboard, layered linen and cushions, a rug and a bedside lamp. Palette: sage green and ivory; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 11,
+  "id": "bed_11",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a tall channel-tufted upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: charcoal and warm grey; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 12,
+  "id": "bed_12",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a wingback upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: dusty rose and walnut; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 13,
+  "id": "bed_13",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a woven cane headboard, layered linen and cushions, a rug and a bedside lamp. Palette: emerald and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 14,
+  "id": "bed_14",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a slim metal-frame canopy with sheer drapes, layered linen and cushions, a rug and a bedside lamp. Palette: walnut and black; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 15,
+  "id": "bed_15",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a full-height panelled wall headboard with integrated lights, layered linen and cushions, a rug and a bedside lamp. Palette: ivory and gold; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 16,
+  "id": "bed_16",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a low upholstered platform base and wide padded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: terracotta and cream; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 17,
+  "id": "bed_17",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a curved arched headboard, layered linen and cushions, a rug and a bedside lamp. Palette: navy and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 18,
+  "id": "bed_18",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a stitched leather headboard, layered linen and cushions, a rug and a bedside lamp. Palette: sage green and ivory; a window view of city towers. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 19,
+  "id": "bed_19",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a boucle-wrapped rounded headboard, layered linen and cushions, a rug and a bedside lamp. Palette: charcoal and warm grey; sheer curtains and soft daylight. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 20,
+  "id": "bed_20",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, master bedroom. The bed is the hero, fully visible: a king bed with a carved Indian-contemporary solid-wood headboard, layered linen and cushions, a rug and a bedside lamp. Palette: dusty rose and walnut; a balcony door with plants. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 8,
+   "premium": 8
+  }
+ },
+ {
+  "tile": 21,
+  "id": "bed_21",
+  "prompt": "Photoreal interior photograph of a premium upper-middle-class Indian apartment, guest bedroom. The bed is the hero, fully visible: a king bed with a tall channel-tufted upholstered headboard, layered linen and cushions, a rug and a bedside lamp. Palette: emerald and brass; a window view of green treetops. Soft natural daylight with warm accent lighting, high-end architectural interiors photography, realistic materials and proportions, sharp focus, magazine quality. No people, no text, no letters, no logos, no watermark.",
+  "size": [
+   1536,
+   1024
+  ],
+  "qa": {
+   "text_or_watermark": false,
+   "person": false,
+   "distorted_object": false,
+   "hero_clear": true,
+   "photoreal": 9,
+   "premium": 8
+  }
+ }
+]
