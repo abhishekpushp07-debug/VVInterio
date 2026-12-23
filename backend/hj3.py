@@ -130,6 +130,8 @@ async def store_data(fid, uid, room=None):
     jewels = [card(i) for i in await approved()]
     live = {c["key"] for c in jewels}
     st = await card1.state(fid, uid)
+    import cont1
+    jewels = cont1.keep(jewels, {r["key"] for r in st["selections"] if r.get("kind") == "jewel"}, *await cont1.hidden())  # CONT1: CEO-hidden free jewels (hearted stay for that family)
     rows = [r for r in st["selections"] if r.get("kind") != "jewel" or r["key"] in live]
     rooms = [{"id": sp["id"], "name": sp["name"]} for sp in lst]
     cur = next((sp for sp in lst if sp["id"] == room), None) if room != "whole" else None

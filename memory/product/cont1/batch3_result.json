@@ -1,0 +1,170 @@
+{
+ "applied": [
+  {
+   "sheet": "sheet_beds_7",
+   "hidden": 35,
+   "undo": "883a67b0510546ec93c3fc2b0c3a6dac"
+  },
+  {
+   "sheet": "sheet_beds_8",
+   "hidden": 25,
+   "undo": "5bc47abe6d7f4333836a167d589e085e"
+  },
+  {
+   "sheet": "sheet_beds_9",
+   "hidden": 30,
+   "undo": "9e76ff715bd54af3ad70c00effa58282"
+  },
+  {
+   "sheet": "sheet_beds_10",
+   "hidden": 28,
+   "undo": "17c135fc9dcb4c6db0f8fc37f7f4cd3c"
+  },
+  {
+   "sheet": "sheet_beds_11",
+   "hidden": 30,
+   "undo": "c259ca04dd724c1c980dbc4499d6803b"
+  },
+  {
+   "sheet": "sheet_beds_12",
+   "hidden": 33,
+   "undo": "d28b1e2b39e1418bba328c771332072c"
+  },
+  {
+   "sheet": "sheet_beds_13",
+   "hidden": 20,
+   "undo": "3cc985f40a114113b544700122c1d935"
+  },
+  {
+   "sheet": "sheet_beds_14",
+   "hidden": 9,
+   "undo": "79a391c9ed6e44c29e294a85d5749a0b"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_1",
+   "hidden": 9,
+   "undo": "3fccd52b185b4831bc2621e5843e9057"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_2",
+   "hidden": 13,
+   "undo": "0b9d39c5e1974042a96738fe9f8d6727"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_3",
+   "hidden": 17,
+   "undo": "e43fcafda2cc4742b39e83461499a2a9"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_4",
+   "hidden": 10,
+   "undo": "37feb0df84e045508c559ba0a781daf6"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_5",
+   "hidden": 5,
+   "undo": "4f442856349a4bd5b7a8c788f9d60d79"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_6",
+   "hidden": 4,
+   "undo": "141b6a1d47cb4bc0aef0450da652e649"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_7",
+   "hidden": 12,
+   "undo": "b8e7c54b2e3f4b639bb1447d60b9feba"
+  },
+  {
+   "sheet": "sheet_home_jewels_free_8",
+   "hidden": 6,
+   "undo": "40b7ce7789744395b4c5a988b43ce0d1"
+  }
+ ],
+ "skipped": [
+  {
+   "sheet": "sheet_beds_7",
+   "tile": 1,
+   "key": "item:beds:24",
+   "title": "Hydraulic Lift-Up Ply Base",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_7",
+   "tile": 22,
+   "key": "picture:item:d96b70d1-2f55-58d8-888f-23238f9704ef",
+   "title": "Wave-Panel Corner with Brass Hoop Tables",
+   "used_in": "pre5_versions"
+  },
+  {
+   "sheet": "sheet_beds_7",
+   "tile": 27,
+   "key": "picture:item:43bf4ae3-a7f9-5c2f-be12-6d48d937d16a",
+   "title": "Ribbed Travertine with Suspended Brass Trays",
+   "used_in": "pre5_versions"
+  },
+  {
+   "sheet": "sheet_beds_8",
+   "tile": 8,
+   "key": "picture:pic:2e8739ddc32b",
+   "title": "bed, bedroom, pillows, comforter, room, bedding, home, inter",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_beds_9",
+   "tile": 26,
+   "key": "picture:pic:14d8578a2d2a",
+   "title": "interior, bedroom, lifestyle, furniture, bed, room, decor, c",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_beds_9",
+   "tile": 31,
+   "key": "picture:pic:f09a378b00b2",
+   "title": "wardrobe, wardrobe design, bedroom wardrobes, wardrobes, war",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_beds_11",
+   "tile": 37,
+   "key": "picture:pic:dba0049c3d10",
+   "title": "bedroom, bed, interior, building, design, furnitures, real e",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_beds_12",
+   "tile": 16,
+   "key": "picture:pic:ef73f7dfc302",
+   "title": "bedroom, bed, interior design, furniture, pillow, comforter,",
+   "used_in": "vibe_boards"
+  },
+  {
+   "sheet": "sheet_beds_13",
+   "tile": 30,
+   "key": "item:beds:REF",
+   "title": "Bookshelf & Drawer Bed",
+   "used_in": "design_specs"
+  },
+  {
+   "sheet": "sheet_beds_13",
+   "tile": 44,
+   "key": "picture:item:concept-8596bbcd56c6",
+   "title": "Webbing Sling Steel Bed",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_14",
+   "tile": 8,
+   "key": "picture:item:concept-931e6dd6f20e",
+   "title": "Shadow-Gap Recessed Plinth Bed",
+   "used_in": "package_revs"
+  },
+  {
+   "sheet": "sheet_beds_14",
+   "tile": 9,
+   "key": "picture:item:concept-e500a5e6facc",
+   "title": "Flip-Rail Dual-Height Bed",
+   "used_in": "package_revs"
+  }
+ ]
+}

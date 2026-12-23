@@ -79,4 +79,5 @@ async def main():
     print(json.dumps(res), "\nskipped", len(skipped), json.dumps(skipped)[:1500], "\ndup hides", dup_hides)
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

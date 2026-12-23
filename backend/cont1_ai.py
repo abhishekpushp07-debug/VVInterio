@@ -15,7 +15,7 @@ from core import db, now_iso
 CAP = 1500.0
 USD_INR = 88.0
 SCREEN_INR = (700 * 0.30 + 120 * 2.50) / 1e6 * USD_INR  # gemini-2.5-flash vision, per picture (estimate)
-IMG_INR = {"gpt-image-1": 0.06 * USD_INR, "gemini-3.1-flash-image-preview": 0.07 * USD_INR}
+IMG_INR = {"gpt-image": 0.06 * USD_INR, "gemini-3.1-flash-image-preview": 0.07 * USD_INR}
 LABEL = "AI concept — VV Interio"
 
 
@@ -57,22 +57,25 @@ async def look(data, prompt, kind="cont1_screen"):
     return json.loads(m.group(0)) if m else {}
 
 
-def _openai(prompt):
+OPENAI = ["gpt-image-2", "gpt-image-1.5"]
+
+
+def _openai(prompt, model):
     import litellm
     import requests
     from emergentintegrations.llm.utils import get_integration_proxy_url
-    r = litellm.image_generation(model="openai/gpt-image-1", prompt=prompt, api_key=os.environ["EMERGENT_LLM_KEY"], api_base=get_integration_proxy_url() + "/llm", size="1536x1024", quality="high")
+    r = litellm.image_generation(model=f"openai/{model}", prompt=prompt, api_key=os.environ["EMERGENT_LLM_KEY"], api_base=get_integration_proxy_url() + "/llm", size="1536x1024", quality="high")
     d = r.data[0]
     return base64.b64decode(d.b64_json) if getattr(d, "b64_json", None) else requests.get(d.url, timeout=60).content
 
 
 async def gen(prompt, model):
     t = time.time()
-    inr = IMG_INR[model] * (2.5 if model == "gpt-image-1" else 1)  # high quality ≈ 2.5× medium
+    inr = IMG_INR["gpt-image" if model.startswith("gpt") else model] * (2.5 if model.startswith("gpt") else 1)  # high quality ≈ 2.5× medium
     await guard(inr)
     try:
-        if model == "gpt-image-1":
-            out = await asyncio.to_thread(_openai, prompt)
+        if model.startswith("gpt"):
+            out = await asyncio.to_thread(_openai, prompt, model)
         else:
             from emergentintegrations.llm.chat import LlmChat, UserMessage
             chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=uuid.uuid4().hex, system_message="You render photoreal interior photographs.").with_model("gemini", model).with_params(modalities=["image", "text"])
