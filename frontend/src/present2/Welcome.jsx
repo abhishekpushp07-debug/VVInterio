@@ -23,16 +23,24 @@ export function Walkthrough({ w, view = "auto", mode, onMode, onNext, tv, testid
   </div>;
 }
 
-/* Welcome: project + tower names over the flat's walkthrough in Auto walk, full bleed */
+/* LIVE3: a slim bar above the walkthrough — VV logo at the left, the project · tower name beside it (one line, "…"), the full-screen button at its right.
+   Nothing sits on the walkthrough itself, so its own logo, mode bar and 2D mini-plan stay fully visible. */
+export function WalkBar({ project, tower, testid }) {
+  return <div className="absolute inset-x-0 top-0 z-10 flex h-14 items-center gap-3 bg-ink pl-4 pr-44 text-white" data-testid={testid}>
+    <BrandLogo variant="dark" className="h-9 w-auto shrink-0" testid={`${testid}-logo`} />
+    <span className="min-w-0 truncate whitespace-nowrap" data-testid={`${testid}-name`}><span className="font-serif text-lg">{project || "Welcome"}</span>{tower && <span className="ml-2 text-sm text-white/75">· {tower}</span>}</span>
+  </div>;
+}
+export const WALK_BELOW_BAR = "absolute inset-x-0 bottom-0 top-14";
+
+/* Welcome: project + tower names above the flat's walkthrough in Auto walk, full bleed */
 export function Welcome({ sid, s, patch, onNext, fallback }) {
   const [d, setD] = useState(null);
   useEffect(() => { api.get(`/present2/${sid}/welcome`).then((r) => setD(r.data)).catch(() => setD({ walkthrough: null })); }, [sid]);
   if (!d) return null;
   if (!d.walkthrough) return fallback;  // no walkthrough anywhere → the existing welcome film stage
-  return <main data-testid="p2-welcome"><Stage testid="p2-welcome-stage">  {/* GAL2: the same full-bleed stage as Your home */}
-    <Walkthrough w={d.walkthrough} view="auto" mode={s.walk} onMode={(m) => patch({ walk: m })} onNext={onNext} />
-    <div className="pointer-events-none absolute left-6 top-6 rounded-full bg-black/35 px-4 py-2 text-white backdrop-blur" data-testid="p2-welcome-names">
-      <span className="font-serif text-lg">{d.project || "Welcome"}</span>{d.tower && <span className="ml-2 text-sm text-white/75">· {d.tower}</span>}</div>
-    <div className="pointer-events-none absolute right-6 top-6" data-testid="p2-welcome-logo"><BrandLogo variant="dark" className="h-24 sm:h-32" testid="welcome-logo" /></div>
+  return <main data-testid="p2-welcome"><Stage testid="p2-welcome-stage" fsAt="right-3 top-2.5">  {/* GAL2: the same full-bleed stage as Your home */}
+    <WalkBar project={d.project} tower={d.tower} testid="p2-welcome-names" />
+    <div className={WALK_BELOW_BAR}><Walkthrough w={d.walkthrough} view="auto" mode={s.walk} onMode={(m) => patch({ walk: m })} onNext={onNext} /></div>
   </Stage></main>;
 }

@@ -55,7 +55,7 @@ async def approved():
     if time.time() - _CACHE["at"] > 15:
         hide_pin = (await db.settings.find_one({"id": "pinterest"}, {"_id": 0, "show": 1}) or {}).get("show") is False  # HJ5: Owner switch "Show Pinterest jewels"
         _CACHE["rows"] = await db.hj_items.find({"status": "approved", "asset_id": {"$ne": None}, **({"source": {"$ne": "pinterest"}} if hide_pin else {})}, {"_id": 0, "id": 1, "category": 1, "tags": 1, "jewel_title": 1, "description": 1,
-                                                                                                    "author": 1, "licence": 1, "asset_id": 1, "score": 1, "uitest": 1}).to_list(5000)
+                                                                                                    "author": 1, "licence": 1, "asset_id": 1, "score": 1, "uitest": 1, "source": 1, "approved_at": 1, "created_at": 1}).to_list(5000)
         _CACHE["at"] = time.time()
     import supa1
     if supa1.ENVF.get() == "local":  # local API tests still see the uitest fixture jewels
@@ -78,7 +78,15 @@ def card(i):
     return {"key": f"jewel:{i['id']}", "kind": "jewel", "id": i["id"], "title": i.get("jewel_title") or NAMES.get(i["category"], "Home Jewel"), "description": i.get("description") or "",
             "credit": f"Photo: {i.get('author') or 'Unknown'} · {licence_label(i.get('licence'))}", "asset_id": a, "img": f"/api/media/{a}/card", "large": f"/api/media/{a}/large",
             "category": i["category"], "category_name": NAMES.get(i["category"], i["category"]), "style": t.get("style"), "material": t.get("material") or [],
-            "placement": t.get("placement"), "size": t.get("size"), "colours": [p["name"] for p in t.get("palette") or []], "rooms": t.get("room") or CAT_ROOMS.get(i["category"], ["Living room"]), "score": i.get("score") or 0}
+            "placement": t.get("placement"), "size": t.get("size"), "colours": [p["name"] for p in t.get("palette") or []], "rooms": t.get("room") or CAT_ROOMS.get(i["category"], ["Living room"]), "score": i.get("score") or 0,
+            "tier": 1 if i.get("source") in FREE else 0, "at": i.get("approved_at") or i.get("created_at") or ""}
+
+
+FREE = {"unsplash", "pixabay", "wikimedia"}  # LIVE3: Pinterest-reviewed and Owner uploads come before these
+
+
+def best_first(items):  # LIVE3 REQ-2741: reviewed/own first, then score, then newest
+    return sorted(sorted(items, key=lambda c: (c["at"], c["id"]), reverse=True), key=lambda c: (c["tier"], -c["score"]))
 
 
 async def palette_of(aid):
@@ -133,8 +141,8 @@ async def store_data(fid, uid, room=None):
         aid, style = await pattern_of(fid, uid, cur, rows)
         items, goes = rank(items, await palette_of(aid), style)
     else:
-        items, goes = sorted(jewels, key=lambda c: (-c["score"], c["id"])), []
-    aisles = [{"key": k, "name": NAMES[k], "keys": [c["key"] for c in items if c["category"] == k]} for k in ORDER]
+        items, goes = best_first(jewels), []
+    aisles = [{"key": k, "name": NAMES[k], "keys": [c["key"] for c in best_first(items) if c["category"] == k]} for k in ORDER]
     rid = cur["id"] if cur else None
     mine = [r["key"] for r in rows if r.get("kind") == "jewel" and r.get("room_id") == rid]
     hearts = {k: v for k, v in st["hearts"].items() if not k.startswith("jewel:") or k in live}
@@ -202,8 +210,11 @@ async def tv_jewels(link, s):
     aisle = next((a for a in d["aisles"] if a["key"] == fo.get("jewel_aisle")), None)
     by = {c["key"]: c for c in d["items"]}
     keys = aisle["keys"] if aisle else d["goes"] or [c["key"] for c in d["items"]]
-    cards = [{k: by[x][k] for k in ("key", "title", "asset_id", "category_name")} for x in keys[:8]]
-    ids = sorted({c["asset_id"] for c in cards} | ({d["hero"]["asset_id"]} if d["hero"] else set()))
+    pick = lambda x: {k: by[x][k] for k in ("key", "title", "asset_id", "category_name")}  # noqa: E731
+    cards = [pick(x) for x in keys[:12 if fo.get("jewel_all") else 8]]
+    # LIVE3 REQ-2745: the same rows as the tablet (read-only): the aisle in view, else the first rows; "all" = the tablet's Show all grid
+    rows = [{"key": a["key"], "name": a["name"], "n": len(a["keys"]), "cards": [pick(x) for x in a["keys"][:9]]} for a in ([aisle] if aisle else d["aisles"][:2])]
+    ids = sorted({c["asset_id"] for c in cards} | {c["asset_id"] for r in rows for c in r["cards"]} | ({d["hero"]["asset_id"]} if d["hero"] else set()))
     await db.tv_links.update_one({"token": link["token"]}, {"$addToSet": {"assets": {"$each": ids}}})
     return {"room": d["room_name"], "aisle": aisle["name"] if aisle else ("Goes with your pattern" if d["goes"] else None), "hero": d["hero"] and d["hero"]["asset_id"],
-            "line": f"Little things that make {d['room_name']} yours" if d["room"] else "Little things that make your home yours", "cards": cards, "mine": len(d["mine"])}
+            "line": f"Little things that make {d['room_name']} yours" if d["room"] else "Little things that make your home yours", "cards": cards, "rows": rows, "all": bool(aisle and fo.get("jewel_all")), "n": aisle and len(aisle["keys"]), "mine": len(d["mine"])}

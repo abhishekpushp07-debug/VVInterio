@@ -1,5 +1,5 @@
 import { BASE as API_BASE } from "../../lib/api";
-import { Walkthrough } from "../../present2/Welcome";
+import { WALK_BELOW_BAR, WalkBar, Walkthrough } from "../../present2/Welcome";
 import { EditorialCollage } from "../p8/Collage";
 import { BrandLogo } from "../../components/BrandLogo";
 import { Fragment } from "react";
@@ -150,7 +150,7 @@ export function Stage({ s, onPlay, tvToken }) {
   const ch = CHAPTERS.find((c) => c.key === s.chapter) || (s.chapter === "moodboards" ? { key: "moodboards", title: "Colours" } : CHAPTERS[0]);
   if ((ch.key === "moodboards" || (ch.key === "indesign" && s.sub === "colours")) && s.colours) return <><TvHeart h={s.colours.heart} /><TvColours v={s.colours} t={tvToken} /></>;
   if (tvToken && ch.key === "flat" && s.gallery) return <><TvGallery g={s.gallery} token={tvToken} />{s.spaces?.length > 0 && <TvSpaces spaces={s.spaces} />}</>;  // GAL1 (+ MEAS1 spaces below)
-  if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" />
+  if (tvToken && s.walkthrough && (ch.key === "welcome" || ch.key === "flat")) return <div className="fixed inset-0 bg-ink" data-testid={`tv-p2-${ch.key}`}><WalkBar project={s.flat?.project} tower={s.flat?.label} testid="tv-p2-names" /><div className={WALK_BELOW_BAR}><Walkthrough w={s.walkthrough} view={ch.key === "welcome" ? "auto" : "gallery"} mode={s.walk} tv testid="tv-p2-walk" /></div>
     {ch.key === "flat" && s.spaces?.length > 0 && <TvSpacesPanel spaces={s.spaces} />}</div>;
   if ((ch.key === "moodboards" || ch.key === "review") && s.moodboards) return <TvBoards v={{ ...s.moodboards, tvToken }} review={s.review} />;
   if (ch.key === "indesign" && s.indesign) return <TvInDesign v={s.indesign} t={tvToken} family={s.family} />;
